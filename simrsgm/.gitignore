@@ -1,0 +1,14 @@
+/apps/config/database.php
+/apps/config/config.php
+
+/public/files/*
+!/public/files/template/
+!/public/files/ttfontdata/
+!/public/files/.htaccess
+
+/apps/cache/
+
+/nbproject/
+/nbproject/private/
+
+/vendor/*
