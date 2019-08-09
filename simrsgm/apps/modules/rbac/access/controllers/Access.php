@@ -47,20 +47,45 @@ class Access extends CI_Controller {
                     'password' => $password,
                     'forgotten_password_code' => '',
                 );
+                // JWT Auth
+                  // $kunci_jwt              = $this->config->item('thekey');
+                  $kunci_jwt              = 'iNsyu6fWFli8MWBulk1fNkA5RDZbBGQo64X7b7uRLg25AQVKX3d6pam5aEHeH0qj';
+                  $token_jwt['id']        = $user_id->id;
+                  $token_jwt['username']  = $user_id->username;
+                  $date                   = new DateTime();
+                  $token_jwt['iat']       = $date->getTimestamp();
+                  $token_jwt['exp']       = $date->getTimestamp() + 60*5;
+                  $token_jwt_result       = JWT::encode( $token_jwt, $kunci_jwt );
+
+                  $this->load->helper('cookie');
+
+                  $my_cookie= array(
+                    'name'   => 'token_jwt',
+                    'value'  => $token_jwt_result,                            
+                    'expire' => '3000',                                                                                   
+                    'secure' => TRUE
+                   );
+                  $this->input->set_cookie($my_cookie);
+                  // echo $token_jwt_result;
+                  // return $token_jwt_result;
+                // JWT Auth
+
                 $this->ion_auth->update($user_id->id, $data);
-                $this->_set_session($user_id);
+                $this->_set_session($user_id, $token_jwt_result);
                 $res = array(
-                    'state' => '1',
-                    'title' => 'Login Berhasil!',
-                    'msg' => 'Selamat Datang, ' . $identity,
-                    'token' => $this->security->get_csrf_hash(),
+                    'state'     => '1',
+                    'title'     => 'Login Berhasil!',
+                    'msg'       => 'Selamat Datang, ' . $identity,
+                    'token'     => $this->security->get_csrf_hash(),
+                    'token_jwt' => $token_jwt_result
                 );
             } else {
                 $res = array(
-                    'state' => '0',
-                    'title' => 'Login Gagal!',
-                    'msg' => 'Username atau Password anda salah!',
-                    'token' => $this->security->get_csrf_hash(),
+                    'state'     => '0',
+                    'title'     => 'Login Gagal!',
+                    'msg'       => 'Username atau Password anda salah!',
+                    'token'     => $this->security->get_csrf_hash(),
+                    'token_jwt' => ''
                 );
             }
             echo json_encode($res);
@@ -221,7 +246,7 @@ class Access extends CI_Controller {
         );
     }
 
-    private function _set_session($user_id) {
+    private function _set_session($user_id, $token_jwt_result) {
         $user = $this->ion_auth->user($user_id->id)->row();
         $user_groups = $this->ion_auth->get_users_groups($user->id)->row();
         if ($this->agent->is_browser()) {
@@ -243,6 +268,7 @@ class Access extends CI_Controller {
             'browser' => $agent,
             'logged_in' => true,
             'log_tanggal' => $user->last_login,
+            'token_jwt' => $token_jwt_result
         );
         $this->session->set_userdata($data);
     }

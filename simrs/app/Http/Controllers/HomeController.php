@@ -38,6 +38,7 @@ class HomeController extends Controller {
       "kepala_cabang"         => "",
       "admin_penjualan"       => ""
     );
+    $this->middleware('jwt.auth');
   }
   
   public function index() {
