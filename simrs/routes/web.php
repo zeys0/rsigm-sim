@@ -1,4 +1,6 @@
 <?php
 Auth::routes();
 Route::get('/test', 'HomeController@index');
-Route::get('/home', 'HomeController@index')->name('home');
+Route::get('/', function(){
+  return view('login_page');
+});

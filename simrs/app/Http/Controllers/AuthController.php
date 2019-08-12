@@ -15,12 +15,12 @@ class AuthController extends Controller
   }
 
   public function login(Request $request){
+    // $data           = Request::json()->all();
     $username       = $request->input('username');
     $password       = $request->input('password');
-
-    if ($user=User::where('email', '=', $username)->first()){
+    if ($user=User::where('username', '=', $username)->first()){
       $credentials = [
-        'email'       => $username,
+        'email'       => $user->email,
         'password'    => $password
       ];
 
@@ -41,13 +41,17 @@ class AuthController extends Controller
       $response = [
         'api_status'  => 0,
         'api_message'   => 'Login sukses.',
+        'test'        => $user,
         'token'       => $token
       ];
       return response()->json($response,200);
     } else {
       $response = [
         'api_status'  => 0,
-        'api_message'   => 'Username tidak terdaftar.'
+        'api_message'   => 'Username tidak terdaftar.',
+        'username'      => $username,
+        'password'      => $password,
+        'data'          => Request::json()->all()
       ];
       return response()->json($response,404);
     }

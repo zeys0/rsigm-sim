@@ -37,7 +37,27 @@ $( "#form_login" ).submit(function( event ) {
             var obj = jQuery.parseJSON(resp);
             if(obj.state==="1"){
                 $("input[name='csrf_token']").val(obj.token);
-                location.replace(base_url('main'));
+                // login API Laravel
+                // var data    = $('#form_login').serialize();
+                var url_api = 'http://127.0.0.1:8000/api/v1/home';
+                $.ajax({
+                  headers: {
+                    "Authorization": "Bearer " + obj.token_api
+                  },
+                  contentType: "json",
+                  type: "get",
+                  dataType: "json",
+                  url: url_api,
+                  data: { 
+                          "username": username,
+                          "password": password 
+                  },
+                  success: function(resp){
+                    var resp = parseJSON(resp);
+                    // localStorage.setItem("api_token", resp.token);
+                    location.replace(base_url('main'));
+                  }
+                });
             }else{
                 $("input[name='csrf_token']").val(obj.token);
                 $("input[name='password']").val('');

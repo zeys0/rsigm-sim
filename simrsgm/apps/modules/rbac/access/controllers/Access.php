@@ -57,15 +57,15 @@ class Access extends CI_Controller {
                   $token_jwt['exp']       = $date->getTimestamp() + 60*5;
                   $token_jwt_result       = JWT::encode( $token_jwt, $kunci_jwt );
 
-                  $this->load->helper('cookie');
+                  // $this->load->helper('cookie');
 
-                  $my_cookie= array(
-                    'name'   => 'token_jwt',
-                    'value'  => $token_jwt_result,                            
-                    'expire' => '3000',                                                                                   
-                    'secure' => TRUE
-                   );
-                  $this->input->set_cookie($my_cookie);
+                  // $my_cookie= array(
+                  //   'name'   => 'token_jwt',
+                  //   'value'  => $token_jwt_result,                            
+                  //   'expire' => '3000',                                                                                   
+                  //   'secure' => TRUE
+                  //  );
+                  // $this->input->set_cookie($my_cookie);
                   // echo $token_jwt_result;
                   // return $token_jwt_result;
                 // JWT Auth
@@ -77,7 +77,7 @@ class Access extends CI_Controller {
                     'title'     => 'Login Berhasil!',
                     'msg'       => 'Selamat Datang, ' . $identity,
                     'token'     => $this->security->get_csrf_hash(),
-                    'token_jwt' => $token_jwt_result
+                    'token_api' => $token_jwt_result
                 );
             } else {
                 $res = array(
