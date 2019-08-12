@@ -88,27 +88,27 @@ $db['default'] = array(
 
 
 $db['rbac'] = array(
-    'dsn' => '',
-    'hostname' => 'localhost',
-    'username' => 'postgres',
-    'password' => '3335',
-    'database' => 'dbrsgm',
-    'schema' => 'rbac',
-    'dbdriver' => 'postgre',
-    'port' => '',
-    'dbprefix' => '',
-    'pconnect' => FALSE,
-    'db_debug' => FALSE,
-    'cache_on' => FALSE,
-    'cachedir' => '',
-    'char_set' => 'utf8',
-    'dbcollat' => 'utf8_general_ci',
-    'swap_pre' => '',
-    'encrypt' => FALSE,
-    'compress' => FALSE,
-    'stricton' => FALSE,
-    'failover' => array(),
-    'save_queries' => TRUE
+    'dsn'           => '',
+    'hostname'      => 'localhost',
+    'username'      => 'postgres',
+    'password'      => '3335',
+    'database'      => 'dbrsgm',
+    'schema'        => 'rbac',
+    'dbdriver'      => 'postgre',
+    'port'          => '',
+    'dbprefix'      => '',
+    'pconnect'      => FALSE,
+    'db_debug'      => FALSE,
+    'cache_on'      => FALSE,
+    'cachedir'      => '',
+    'char_set'      => 'utf8',
+    'dbcollat'      => 'utf8_general_ci',
+    'swap_pre'      => '',
+    'encrypt'       => FALSE,
+    'compress'      => FALSE,
+    'stricton'      => FALSE,
+    'failover'      => array(),
+    'save_queries'  => TRUE
 );
 
 

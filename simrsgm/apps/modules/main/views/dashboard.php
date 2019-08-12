@@ -1,3 +1,4 @@
+<?= $this->session->userdata('token_jwt')?>
 <!--Begin::Section-->
 <div class="m-portlet">
     <div class="m-portlet__body  m-portlet__body--no-padding">

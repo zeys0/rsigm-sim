@@ -49,7 +49,7 @@
         <!--begin:: Custom JS -->
         <script src="<?= base_url('assets/plugins/numeral/numeral.min.js'); ?>" type="text/javascript"></script>
         <script src="<?= base_url('assets/custom/js/my.js'); ?>" type="text/javascript"></script>
-        <script src="<?= base_url('assets/custom/js/login.js'); ?>" type="text/javascript"></script>
+        <script src="<?= base_url('assets/custom/js/login.js?v=011'); ?>" type="text/javascript"></script>
         <!--end:: Custom JS -->
     </body>
     <!-- end::Body -->

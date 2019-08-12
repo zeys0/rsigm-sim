@@ -69,7 +69,7 @@ $autoload['libraries'] = array('template',
     'rbac',
     'email',
     'ion_auth',
-    'paw_table',
+    'paw_table'
 );
 
 
@@ -100,7 +100,7 @@ $autoload['drivers'] = array();
 
 $autoload['helper'] = array('url', 'form', 'linktitle', 'skipclass', 'month', 
     'terbilang', 'month_before', 'strmonth', 'json_brackets','jual_bersih',
-    'label_barcode', 'hitung_umur','date_id','kode_psn','datetime_id','money_id');
+    'label_barcode', 'hitung_umur','date_id','kode_psn','datetime_id','money_id', 'jwt');
 
 
 /*
