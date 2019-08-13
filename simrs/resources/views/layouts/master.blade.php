@@ -99,10 +99,10 @@
                                     </div>
                                     <div class="m-card-user__details">
                                       <span class="m-card-user__name m--font-weight-500">
-                                        Nama User
+                                        {{ Session::get('user_full_name') }}
+                                        {{ Session::get('user_email') }}
                                       </span>
                                       <a href="" class="m-card-user__email m--font-weight-300 m-link">
-                                        Email User
                                       </a>
                                     </div>
                                   </div>
@@ -111,7 +111,7 @@
                                   <div class="m-dropdown__content">
                                     <ul class="m-nav m-nav--skin-light">
                                       <li class="m-nav__item">
-                                        <a href="#" class="btn m-btn--pill btn-danger m-btn m-btn--custom m-btn--label-brand m-btn--bolder btn-logout">
+                                        <a href="{{url('logout')}}" class="btn m-btn--pill btn-danger m-btn m-btn--custom m-btn--label-brand m-btn--bolder btn-logout">
                                           Logout
                                         </a>
                                       </li>

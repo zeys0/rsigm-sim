@@ -1,0 +1,48 @@
+<?php
+
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Users extends Model {
+  // protected $table 	= 'users';
+  public $timestamps = false;
+
+  protected $fillable = [
+    'id',
+    'ip_address',
+    'username',
+    'password',
+    'salt', 
+    'email', 
+    'activation_code',
+    'forgotten_password_code',
+    'forgotten_password_time',
+    'remember_code',
+    'created_on',
+    'last_login',
+    'active',
+    'full_name',
+    'peg_id',
+    'api_key',
+    'remember_token',
+    'api_token',
+    'name'
+  ];
+
+  protected $hidden = [
+    'password',
+    'salt',
+    'activation_code',
+    'forgotten_password_code',
+    'forgotten_password_time',
+    'remember_code',
+    'created_on',
+    'last_login',
+    'active',
+    'api_key',
+    'remember_token',
+    'api_token'
+  ];
+
+}
