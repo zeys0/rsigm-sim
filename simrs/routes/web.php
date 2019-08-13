@@ -19,6 +19,6 @@ Route::get('/', function(){
 Route::post('login', 'UserController@login');
 Route::get('logout', 'UserController@logout');
 
-Route::group(['middleware'=>'check_login'], function(){
+Route::group(['middleware'=>'login.check'], function(){
   Route::get('home', 'HomeController@index');
 });

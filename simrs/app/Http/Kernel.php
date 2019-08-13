@@ -62,7 +62,7 @@ class Kernel extends HttpKernel
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         // 'jwt.auth'=> \App\Http\Middleware\VerifyJWTToken::class,
         // 'cors' => \Barryvdh\Cors\HandleCors::class,
-        'check_login' => \App\Http\Middleware\LoginMiddleware::class,
+        'login.check' => \App\Http\Middleware\LoginMiddleware::class,
     ];
 
     /**
