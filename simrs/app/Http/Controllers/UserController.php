@@ -31,9 +31,9 @@ class UserController extends Controller {
       // return redirect('/');
     } else {
         if (Hash::check($password, $data->password)) {
-          Session::put('user_id',         $data->id         );
-          Session::put('user_full_name',  $data->full_name  );
-          Session::put('user_email',      $data->email      );
+          Session::put('user_id',   $data->id         );
+          Session::put('fullname',  $data->full_name  );
+          Session::put('email',     $data->email      );
           Session::flash('message',       'Login success.'  );
           return redirect('/');
         } else { 

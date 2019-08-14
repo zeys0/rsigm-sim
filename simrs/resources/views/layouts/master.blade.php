@@ -99,8 +99,8 @@
                                     </div>
                                     <div class="m-card-user__details">
                                       <span class="m-card-user__name m--font-weight-500">
-                                        {{ Session::get('user_full_name') }}
-                                        {{ Session::get('user_email') }}
+                                        {{ Session::get('fullname') }}
+                                        {{ Session::get('email') }}
                                       </span>
                                       <a href="" class="m-card-user__email m--font-weight-300 m-link">
                                       </a>
@@ -136,31 +136,7 @@
                 <div id="loader"></div>
                 <div class="loader-section"></div>
               </div>
-                <!-- BEGIN: Left Aside -->
-                  <button class="m-aside-left-close  m-aside-left-close--skin-light " id="m_aside_left_close_btn">
-                    <i class="la la-close"></i>
-                  </button>
-                  <div id="m_aside_left" class="m-grid__item m-aside-left  m-aside-left--skin-light ">
-                    <!-- BEGIN: Aside Menu -->
-                    <div id="m_ver_menu" class="m-aside-menu  m-aside-menu--skin-light m-aside-menu--submenu-skin-light " m-menu-vertical="1"m-menu-scrollable="1" m-menu-dropdown-timeout="500">
-                      <ul class="m-menu__nav  m-menu__nav--dropdown-submenu-arrow ">
-                        <li class="m-menu__item" aria-haspopup="true">
-                          <a href="#" title="Dashboard" class="m-menu__link">
-                            <i class="m-menu__link-icon flaticon-line-graph"></i>
-                            <span class="m-menu__link-title">
-                              <span class="m-menu__link-wrap">
-                                <span class="m-menu__link-text">
-                                  Dashboard
-                                </span>
-                              </span>
-                            </span>
-                          </a>
-                        </li>
-                      </ul>
-                    </div>
-                    <!-- END: Aside Menu -->
-                  </div>
-                <!-- END: Left Aside -->
+                @include("layouts.sidebar")
 
                 <div class="m-grid__item m-grid__item--fluid m-wrapper">
                   <div class="m-content" id="main-content">
@@ -175,11 +151,16 @@
               <div class="m-container m-container--fluid m-container--full-height m-page__container">
                 <div class="m-stack m-stack--flex-tablet-and-mobile m-stack--ver m-stack--desktop">
                   <div class="m-stack__item m-stack__item--left m-stack__item--middle m-stack__item--last">
-                    <span class="m-footer__copyright"></span>
+                    <span class="m-footer__copyright">
+                      <a href="#" title="RSIGM Sultan Agung Web Apps">RSIGM Sultan Agung Web Apps</a> © 2018 - 2019
+                    </span>
                   </div>
                   <div class="m-stack__item m-stack__item--right m-stack__item--middle m-stack__item--first">
                     <ul class="m-footer__nav m-nav m-nav--inline m--pull-right">
                       <li class="m-nav__item m-nav__item">
+                        <a href="#" class="m-nav__link" data-toggle="m-tooltip" title="" data-placement="left" data-original-title="Support Center">
+                          <i class="m-nav__link-icon flaticon-info m--icon-font-size-lg3"></i>
+                        </a>
                       </li>
                     </ul>
                   </div>
@@ -235,15 +216,9 @@
         <!-- Duallistbox -->
         <script src="{{ asset('assets/plugins/duallistbox/jquery.bootstrap-duallistbox.js') }}"></script>
 
-        <script src="{{ asset('assets/custom/js/my.js') }}" type="text/javascript"></script>
-        <script src="{{ asset('assets/custom/js/main.js') }}" type="text/javascript"></script>
+        <!-- <script src="{{ asset('assets/custom/js/my.js') }}" type="text/javascript"></script> -->
+        <!-- <script src="{{ asset('assets/custom/js/main.js') }}" type="text/javascript"></script> -->
         <!--end:: Custom JS -->
-        
-        <script type="text/javascript">
-            $(document).ready(function () {
-
-            });
-        </script>
         @yield("javascript")
       </body>
     <!-- end::Body -->

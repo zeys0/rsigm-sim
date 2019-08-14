@@ -39,25 +39,26 @@ $( "#form_login" ).submit(function( event ) {
                 $("input[name='csrf_token']").val(obj.token);
                 // login API Laravel
                 // var data    = $('#form_login').serialize();
-                var url_api = 'http://127.0.0.1:8000/api/v1/home';
-                $.ajax({
-                  headers: {
-                    "Authorization": "Bearer " + obj.token_api
-                  },
-                  contentType: "json",
-                  type: "get",
-                  dataType: "json",
-                  url: url_api,
-                  data: { 
-                          "username": username,
-                          "password": password 
-                  },
-                  success: function(resp){
-                    var resp = parseJSON(resp);
-                    // localStorage.setItem("api_token", resp.token);
-                    location.replace(base_url('main'));
-                  }
-                });
+                // var url_api = 'http://127.0.0.1:8000/api/v1/home';
+                // $.ajax({
+                //   headers: {
+                //     "Authorization": "Bearer " + obj.token_api
+                //   },
+                //   contentType: "json",
+                //   type: "get",
+                //   dataType: "json",
+                //   url: url_api,
+                //   data: { 
+                //           "username": username,
+                //           "password": password 
+                //   },
+                //   success: function(resp){
+                //     var resp = parseJSON(resp);
+                //     // localStorage.setItem("api_token", resp.token);
+                    
+                //   }
+                // });
+                location.replace(base_url('main'));
             }else{
                 $("input[name='csrf_token']").val(obj.token);
                 $("input[name='password']").val('');
