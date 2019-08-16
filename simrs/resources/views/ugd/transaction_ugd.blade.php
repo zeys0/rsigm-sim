@@ -132,9 +132,9 @@
           <div class="row">
             <div class="col-md-12 col-12">
               <div class="form-group row">
-                <label for="example-text-input" class="col-md-2 col-4 col-form-label">Dokter UGD</label>
+                <label class="col-md-2 col-4 col-form-label">Dokter UGD</label>
                 <div class="col-md-4 col-8">
-                  <select id="id_peg" class="form-control-sm select2" style="width: 100%">
+                  <select id="id_dokter" name="id_dokter" class="form-control-sm select2" style="width: 100%">
                     <?php 
                       foreach ($peg as $peg) {
                         echo '<option value="' . $peg->id . '">' . $peg->nm . '</option>';
@@ -144,9 +144,9 @@
                 </div>
               </div>
               <div class="form-group row">
-                <label for="example-text-input" class="col-md-2 col-4 col-form-label">Tanggal</label>
+                <label class="col-md-2 col-4 col-form-label">Tanggal</label>
                 <div class="col-md-4 col-8">
-                  <input class="form-control form-control-sm m-input" type="text" value="" placeholder="Tanggal">
+                  <input id="tanggal_ugd_transaction" name="tanggal_ugd_transaction" class="form-control form-control-sm m-input" type="text" value="" placeholder="Tanggal">
                 </div>
               </div>
               <div class="form-group row">

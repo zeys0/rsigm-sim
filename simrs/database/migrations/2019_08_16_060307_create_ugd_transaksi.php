@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateUgdTransactions extends Migration
+class CreateUgdTransaksi extends Migration
 {
     /**
      * Run the migrations.
@@ -13,12 +13,12 @@ class CreateUgdTransactions extends Migration
      */
     public function up()
     {
-      Schema::create('simrs.ugd_transaction', function (Blueprint $table) {
-        $table->bigIncrements('id_ugd_transaction');
-        $table->dateTime('date_ugd_transaction');
-        $table->char('time_ugd_transaction', 10);
+      Schema::create('simrs.ugd_transaksi', function (Blueprint $table) {
+        $table->bigIncrements('id_ugd_transaksi');
+        $table->dateTime('tanggal_ugd_transaksi');
+        $table->char('pukul_ugd_transaksi', 10);
         $table->bigInteger('id_user');
-        $table->bigInteger('id_doctor');
+        $table->bigInteger('id_dokter');
         $table->bigInteger('id_pasien');
         $table->longText('keluhan_utama');
         $table->boolean('riwayat_penyakit_tidak_ada');
@@ -61,9 +61,31 @@ class CreateUgdTransactions extends Migration
         $table->char('pemeriksaan_intra_oral_2_lainnya_desc', 50);
         $table->boolean('pemeriksaan_intra_oral_3_karies');
         $table->boolean('pemeriksaan_intra_oral_3_trauma');
-        $table->boolean('pemeriksaan_intra_oral_3_trauma');
-        $table->boolean('pemeriksaan_intra_oral_2_lainnya');
-        $table->char('pemeriksaan_intra_oral_2_lainnya_desc', 50);
+        $table->boolean('pemeriksaan_intra_oral_3_pendarahan');
+        $table->boolean('pemeriksaan_intra_oral_3_lainnya');
+        $table->char('pemeriksaan_intra_oral_3_lainnya_desc', 50);
+        $table->boolean('skala_nyeri_terasa');
+        $table->integer('skala_nyeri_angka');
+        $table->char('skala_nyeri_desc', 20);
+        $table->char('skala_nyeri_lokasi', 20);
+        $table->char('skala_nyeri_durasi', 20);
+        $table->char('skala_nyeri_frekuensi', 20);
+        $table->boolean('skala_psikologi_marah');
+        $table->boolean('skala_psikologi_cemas');
+        $table->boolean('skala_psikologi_gelisah');
+        $table->boolean('skala_psikologi_takut');
+        $table->boolean('skala_psikologi_tidak_masalah');
+        $table->boolean('skala_psikologi_bunuh_diri');
+        $table->boolean('skala_psikologi_depresi');
+        $table->boolean('skala_psikologi_lainnya');
+        $table->char('skala_psikologi_lainnya_desc', 50);
+        $table->char('resiko_jatuh', 20);
+        $table->longText('resiko_jatuh_alergi');
+        $table->integer('resiko_jatuh_tinggi_badan');
+        $table->integer('resiko_jatuh_berat_badan');
+        $table->longText('status_lokalis_diagnosa');
+        $table->longText('status_lokalis_rencana_bekerja');
+        $table->longText('evaluasi_hasil');
         $table->timestamps();
       });
     }
@@ -75,6 +97,6 @@ class CreateUgdTransactions extends Migration
      */
     public function down()
     {
-      Schema::dropIfExists('simrs.ugd_transactions');
+      Schema::dropIfExists('simrs.ugd_transaksi');
     }
 }
