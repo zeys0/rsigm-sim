@@ -36,6 +36,8 @@
         <link href="{{ asset('assets/metronic/vendors/base/vendors.bundle.css') }}" rel="stylesheet" type="text/css" />
         <link href="{{ asset('assets/metronic/demo/default/base/style.bundle.css') }}" rel="stylesheet" type="text/css" />
         <link href="{{ asset('assets/custom/css/my.css') }}" rel="stylesheet" type="text/css" />
+        <link href="{{ asset('assets/metronic/vendors/select2/dist/css/select2.css') }}" rel="stylesheet" type="text/css" />
+        <link href="{{ asset('assets/metronic/vendors/nouislider/distribute/nouislider.css') }}" rel="stylesheet" type="text/css" />
       <!--end::Base Styles -->
       <link rel="shortcut icon" href="{{ asset('assets/img/favicon.png') }}" />
       @yield("css")
@@ -210,9 +212,11 @@
         <script src="{{ asset('assets/plugins/numeral/numeral.min.js') }}" type="text/javascript"></script>
 
         <script src="{{ asset('assets/plugins/pace/pace.min.js') }}"></script>
-        <script src="{{ asset('assets/plugins/pre-loader/modernizr-2.6.2.min.js') }}"></script>    
-        <script src="{{ asset('assets/plugins/pre-loader/main.js') }}"></script>  
-        
+        <script src="{{ asset('assets/plugins/pre-loader/modernizr-2.6.2.min.js') }}"></script>
+        <script src="{{ asset('assets/plugins/pre-loader/main.js') }}"></script>
+        <script src="{{ asset('assets/metronic/vendors/select2/dist/js/select2.full.js') }}" type="text/javascript"></script>
+        <script src="{{ asset('assets/metronic/vendors/nouislider/distribute/nouislider.js') }}" type="text/javascript"></script>
+
         <!-- Duallistbox -->
         <script src="{{ asset('assets/plugins/duallistbox/jquery.bootstrap-duallistbox.js') }}"></script>
 

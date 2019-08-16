@@ -25,12 +25,25 @@
       margin-bottom: -1px;
     }
 
+    .input-group-text {
+      padding: .5rem 1rem;
+    }
+
+    .m-section {
+     margin: 0px; 
+    }
+
+    .m-radio, .m-checkbox {
+      margin-bottom: 5px;
+    }
+
     @media (min-width: 992px) {
       .modal-lg {
         max-width: 1100px;
       }
     }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/signature_pad@2.3.2/dist/signature_pad.min.js"></script>
 @endsection
 
 @section('body')
@@ -163,7 +176,7 @@
                         <a class="nav-link m-tabs__link" data-toggle="tab" href="#m_tabs_6_6" role="tab"><b>6.</b> Skala Psikologi</a>
                       </li>
                       <li class="nav-item m-tabs__item">
-                        <a class="nav-link m-tabs__link" data-toggle="tab" href="#m_tabs_6_7" role="tab"><b>7.</b> Status Lokalis</a>
+                        <a class="nav-link m-tabs__link" data-toggle="tab" href="#m_tabs_6_7" role="tab"><b>7.</b> Resiko Jatuh</a>
                       </li>
                       <li class="nav-item m-tabs__item">
                         <a class="nav-link m-tabs__link" data-toggle="tab" href="#m_tabs_6_8" role="tab"><b>8.</b> Status Lokalis</a>
@@ -291,9 +304,344 @@
                       <div class="tab-pane" id="m_tabs_6_4" role="tabpanel" style="min-height: 200px;">
                         <div class="row">
                           <div class="col-md-12 col-12">
-                            <div class="form-group row">
-                              <label for="example-text-input" class="col-md-2 col-12 col-form-label">-</label>
-                              <div class="col-md-10 col-12">
+                            <div class="m-portlet m-portlet--tab">
+                              <div class="m-portlet__head">
+                                <div class="m-portlet__head-caption">
+                                  <div class="m-portlet__head-title">
+                                    <span class="m-portlet__head-icon m--hide">
+                                      <i class="la la-gear"></i>
+                                    </span>
+                                    <h3 class="m-portlet__head-text">
+                                      UMUM
+                                    </h3>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="m-portlet__body">
+                                <div class="m-section">
+                                  <div class="row">
+                                    <div class="col-md-4 col-12 float-left">
+                                      <div class="form-group row">
+                                        <span style="font-weight: bold; padding-left: 14px;">TRIAGE I - EMEREGENCY</span>
+                                      </div>
+                                      <div class="form-group row">
+                                        <label for="example-text-input" class="col-md-2 col-12 col-form-label">Tensi</label>
+                                        <div class="col-md-10 col-12">
+                                          <div class="input-group form-control-sm">
+                                            <input type="text" class="form-control form-control-sm m-input" placeholder="Tensi" aria-describedby="basic-addon2">
+                                            <div class="input-group-append">
+                                              <span class="input-group-text" id="basic-addon2" style="width: 80px;">mmgh</span>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                      <div class="form-group row">
+                                        <label for="example-text-input" class="col-md-2 col-12 col-form-label">Nadi</label>
+                                        <div class="col-md-10 col-12">
+                                          <div class="input-group form-control-sm">
+                                            <input type="text" class="form-control form-control-sm m-input" placeholder="Nadi" aria-describedby="basic-addon2">
+                                            <div class="input-group-append">
+                                              <span class="input-group-text" id="basic-addon2" style="width: 80px;">x/mnt</span>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                      <div class="form-group row">
+                                        <label for="example-text-input" class="col-md-2 col-12 col-form-label">RR</label>
+                                        <div class="col-md-10 col-12">
+                                          <div class="input-group form-control-sm">
+                                            <input type="text" class="form-control form-control-sm m-input" placeholder="RR" aria-describedby="basic-addon2">
+                                            <div class="input-group-append">
+                                              <span class="input-group-text" id="basic-addon2" style="width: 80px;">x/mnt</span>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                      <div class="form-group row">
+                                        <label for="example-text-input" class="col-md-2 col-12 col-form-label">Suhu</label>
+                                        <div class="col-md-10 col-12">
+                                          <div class="input-group form-control-sm">
+                                            <input type="text" class="form-control form-control-sm m-input" placeholder="Suhu" aria-describedby="basic-addon2">
+                                            <div class="input-group-append">
+                                              <span class="input-group-text" id="basic-addon2" style="width: 80px;">&#176C</span>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <div class="col-md-4 col-12 float-left">
+                                      <div class="form-group row">
+                                        <span style="font-weight: bold; padding-left: 14px;">TRIAGE II - URGENTS</span>
+                                      </div>
+                                      <div class="form-group row">
+                                        <label for="example-text-input" class="col-md-2 col-12 col-form-label">Tensi</label>
+                                        <div class="col-md-10 col-12">
+                                          <div class="input-group form-control-sm">
+                                            <input type="text" class="form-control form-control-sm m-input" placeholder="Tensi" aria-describedby="basic-addon2">
+                                            <div class="input-group-append">
+                                              <span class="input-group-text" id="basic-addon2" style="width: 80px;">mmgh</span>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                      <div class="form-group row">
+                                        <label for="example-text-input" class="col-md-2 col-12 col-form-label">Nadi</label>
+                                        <div class="col-md-10 col-12">
+                                          <div class="input-group form-control-sm">
+                                            <input type="text" class="form-control form-control-sm m-input" placeholder="Nadi" aria-describedby="basic-addon2">
+                                            <div class="input-group-append">
+                                              <span class="input-group-text" id="basic-addon2" style="width: 80px;">x/mnt</span>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                      <div class="form-group row">
+                                        <label for="example-text-input" class="col-md-2 col-12 col-form-label">RR</label>
+                                        <div class="col-md-10 col-12">
+                                          <div class="input-group form-control-sm">
+                                            <input type="text" class="form-control form-control-sm m-input" placeholder="RR" aria-describedby="basic-addon2">
+                                            <div class="input-group-append">
+                                              <span class="input-group-text" id="basic-addon2" style="width: 80px;">x/mnt</span>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                      <div class="form-group row">
+                                        <label for="example-text-input" class="col-md-2 col-12 col-form-label">Suhu</label>
+                                        <div class="col-md-10 col-12">
+                                          <div class="input-group form-control-sm">
+                                            <input type="text" class="form-control form-control-sm m-input" placeholder="Suhu" aria-describedby="basic-addon2">
+                                            <div class="input-group-append">
+                                              <span class="input-group-text" id="basic-addon2" style="width: 80px;">&#176C</span>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <div class="col-md-4 col-12 float-left">
+                                      <div class="form-group row">
+                                        <span style="font-weight: bold; padding-left: 14px;">TRIAGE III - ROUTINE CARE</span>
+                                      </div>
+                                      <div class="form-group row">
+                                        <label for="example-text-input" class="col-md-2 col-12 col-form-label">Tensi</label>
+                                        <div class="col-md-10 col-12">
+                                          <div class="input-group form-control-sm">
+                                            <input type="text" class="form-control form-control-sm m-input" placeholder="Tensi" aria-describedby="basic-addon2">
+                                            <div class="input-group-append">
+                                              <span class="input-group-text" id="basic-addon2" style="width: 80px;">mmgh</span>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                      <div class="form-group row">
+                                        <label for="example-text-input" class="col-md-2 col-12 col-form-label">Nadi</label>
+                                        <div class="col-md-10 col-12">
+                                          <div class="input-group form-control-sm">
+                                            <input type="text" class="form-control form-control-sm m-input" placeholder="Nadi" aria-describedby="basic-addon2">
+                                            <div class="input-group-append">
+                                              <span class="input-group-text" id="basic-addon2" style="width: 80px;">x/mnt</span>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                      <div class="form-group row">
+                                        <label for="example-text-input" class="col-md-2 col-12 col-form-label">RR</label>
+                                        <div class="col-md-10 col-12">
+                                          <div class="input-group form-control-sm">
+                                            <input type="text" class="form-control form-control-sm m-input" placeholder="RR" aria-describedby="basic-addon2">
+                                            <div class="input-group-append">
+                                              <span class="input-group-text" id="basic-addon2" style="width: 80px;">x/mnt</span>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                      <div class="form-group row">
+                                        <label for="example-text-input" class="col-md-2 col-12 col-form-label">Suhu</label>
+                                        <div class="col-md-10 col-12">
+                                          <div class="input-group form-control-sm">
+                                            <input type="text" class="form-control form-control-sm m-input" placeholder="Suhu" aria-describedby="basic-addon2">
+                                            <div class="input-group-append">
+                                              <span class="input-group-text" id="basic-addon2" style="width: 80px;">&#176C</span>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+
+                            <!-- Extra Oral -->
+                            <div class="m-portlet m-portlet--tab">
+                              <div class="m-portlet__head">
+                                <div class="m-portlet__head-caption">
+                                  <div class="m-portlet__head-title">
+                                    <span class="m-portlet__head-icon m--hide">
+                                      <i class="la la-gear"></i>
+                                    </span>
+                                    <h3 class="m-portlet__head-text">
+                                      EXTRA ORAL
+                                    </h3>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="m-portlet__body">
+                                <div class="m-section">
+                                  <div class="row">
+                                    <div class="col-md-4 col-12 float-left">
+                                      <div class="form-group row">
+                                        <span style="font-weight: bold; padding-left: 14px;">TRIAGE I - EMEREGENCY</span>
+                                      </div>
+                                      <div class="m-checkbox-list">
+                                        <label class="m-checkbox">
+                                          <input type="checkbox"> Laserasih fasial
+                                          <span></span>
+                                        </label>
+                                        <label class="m-checkbox">
+                                          <input type="checkbox"> Pembengkakan
+                                          <span></span>
+                                        </label>
+                                        <label class="m-checkbox">
+                                          <input type="checkbox"> Pendarahan
+                                          <span></span>
+                                        </label>
+                                        <label class="m-checkbox">
+                                          <input type="checkbox"> Trimus >1 jari
+                                          <span></span>
+                                        </label>
+                                      </div>
+                                    </div>
+                                    <div class="col-md-4 col-12 float-left">
+                                      <div class="form-group row">
+                                        <span style="font-weight: bold; padding-left: 14px;">TRIAGE II - URGENTS</span>
+                                      </div>
+                                      <div class="m-checkbox-list">
+                                        <label class="m-checkbox">
+                                          <input type="checkbox"> Laserasih fasial
+                                          <span></span>
+                                        </label>
+                                        <label class="m-checkbox">
+                                          <input type="checkbox"> Pembengkakan
+                                          <span></span>
+                                        </label>
+                                      </div>
+                                    </div>
+                                    <div class="col-md-4 col-12 float-left">
+                                      <div class="form-group row">
+                                        <span style="font-weight: bold; padding-left: 14px;">TRIAGE III - ROUTINE CARE</span>
+                                      </div>
+                                      <div class="m-checkbox-list">
+                                        <label class="m-checkbox">
+                                          <input type="checkbox"> TAK
+                                          <span></span>
+                                        </label>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+
+                            <!-- Intra Oral -->
+                            <div class="m-portlet m-portlet--tab">
+                              <div class="m-portlet__head">
+                                <div class="m-portlet__head-caption">
+                                  <div class="m-portlet__head-title">
+                                    <span class="m-portlet__head-icon m--hide">
+                                      <i class="la la-gear"></i>
+                                    </span>
+                                    <h3 class="m-portlet__head-text">
+                                      INTRA ORAL
+                                    </h3>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="m-portlet__body">
+                                <div class="m-section">
+                                  <div class="row">
+                                    <div class="col-md-4 col-12 float-left">
+                                      <div class="form-group row">
+                                        <span style="font-weight: bold; padding-left: 14px;">TRIAGE I - EMEREGENCY</span>
+                                      </div>
+                                      <div class="m-checkbox-list">
+                                        <label class="m-checkbox">
+                                          <input type="checkbox"> Luxasi gigi
+                                          <span></span>
+                                        </label>
+                                        <label class="m-checkbox">
+                                          <input type="checkbox"> Pupil Terbuka
+                                          <span></span>
+                                        </label>
+                                        <label class="m-checkbox">
+                                          <input type="checkbox"> Pendarahan
+                                          <span></span>
+                                        </label>
+                                        <label class="m-checkbox">
+                                          <input type="checkbox"> Trimus >1 jari
+                                          <span></span>
+                                        </label>
+                                        <label class="m-checkbox">
+                                          <input type="checkbox"> Lain-lainnya
+                                          <span></span>
+                                        </label>
+                                        <input class="form-control form-control-sm m-input" type="text" value="" placeholder="Lain-lainnya">
+                                      </div>
+                                    </div>
+                                    <div class="col-md-4 col-12 float-left">
+                                      <div class="form-group row">
+                                        <span style="font-weight: bold; padding-left: 14px;">TRIAGE II - URGENTS</span>
+                                      </div>
+                                      <div class="m-checkbox-list">
+                                        <label class="m-checkbox">
+                                          <input type="checkbox"> Luxasi gigi
+                                          <span></span>
+                                        </label>
+                                        <label class="m-checkbox">
+                                          <input type="checkbox"> Pupil Terbuka
+                                          <span></span>
+                                        </label>
+                                        <label class="m-checkbox">
+                                          <input type="checkbox"> Pendarahan masiv pas eco
+                                          <span></span>
+                                        </label>
+                                        <label class="m-checkbox">
+                                          <input type="checkbox"> Trauma dental mayor
+                                          <span></span>
+                                        </label>
+                                        <label class="m-checkbox">
+                                          <input type="checkbox"> Lain-lainnya
+                                          <span></span>
+                                        </label>
+                                        <input class="form-control form-control-sm m-input" type="text" value="" placeholder="Lain-lainnya">
+                                      </div>
+                                    </div>
+                                    <div class="col-md-4 col-12 float-left">
+                                      <div class="form-group row">
+                                        <span style="font-weight: bold; padding-left: 14px;">TRIAGE III - ROUTINE CARE</span>
+                                      </div>
+                                      <div class="m-checkbox-list">
+                                        <label class="m-checkbox">
+                                          <input type="checkbox"> Karies dental dengan nyeri
+                                          <span></span>
+                                        </label>
+                                        <label class="m-checkbox">
+                                          <input type="checkbox"> Trauma dental minor
+                                          <span></span>
+                                        </label>
+                                        <label class="m-checkbox">
+                                          <input type="checkbox"> Pendarahan post exo
+                                          <span></span>
+                                        </label>
+                                        <label class="m-checkbox">
+                                          <input type="checkbox"> Lain-lainnya
+                                          <span></span>
+                                        </label>
+                                        <input class="form-control form-control-sm m-input" type="text" value="" placeholder="Lain-lainnya">
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
                               </div>
                             </div>
                           </div>
@@ -301,10 +649,47 @@
                       </div>
                       <div class="tab-pane" id="m_tabs_6_5" role="tabpanel" style="min-height: 200px;">
                         <div class="row">
-                          <div class="col-md-12 col-12">
+                          <div class="col-md-6 col-12">
                             <div class="form-group row">
-                              <label for="example-text-input" class="col-md-2 col-12 col-form-label">-</label>
-                              <div class="col-md-10 col-12">
+                              <label for="example-text-input" class="col-md-5 col-12 col-form-label">Apakah Pasien Mengalami Nyeri</label>
+                              <div class="col-md-7 col-12">
+                                <div class="m-radio-inline">
+                                  <label class="m-radio">
+                                    <input type="radio" name="example_3" value="1"> Tidak
+                                    <span></span>
+                                  </label>
+                                  <label class="m-radio">
+                                    <input type="radio" name="example_3" value="2"> Ya
+                                    <span></span>
+                                  </label>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="form-group row">
+                              <label for="example-text-input" class="col-md-5 col-12 col-form-label">Tingkat Nyeri</label>
+                              <div class="col-md-2 col-12">
+                                <input class="form-control form-control-sm m-input" type="text" value="0">
+                              </div>
+                              <div class="col-md-5 col-12">
+                                <input class="form-control form-control-sm m-input" type="text" value="Tidak Nyeri" placeholder="Tingkat Nyeri" readonly>
+                              </div>
+                            </div>
+                            <div class="form-group row">
+                              <label for="example-text-input" class="col-md-5 col-12 col-form-label">Lokasi</label>
+                              <div class="col-md-7 col-12">
+                                <input class="form-control form-control-sm m-input" type="text" value="" placeholder="Lokasi">
+                              </div>
+                            </div>
+                            <div class="form-group row">
+                              <label for="example-text-input" class="col-md-5 col-12 col-form-label">Durasi</label>
+                              <div class="col-md-7 col-12">
+                                <input class="form-control form-control-sm m-input" type="text" value="" placeholder="Durasi">
+                              </div>
+                            </div>
+                            <div class="form-group row">
+                              <label for="example-text-input" class="col-md-5 col-12 col-form-label">Frekuensi</label>
+                              <div class="col-md-7 col-12">
+                                <input class="form-control form-control-sm m-input" type="text" value="" placeholder="Frekuensi">
                               </div>
                             </div>
                           </div>
@@ -358,11 +743,38 @@
                       </div>
                       <div class="tab-pane" id="m_tabs_6_7" role="tabpanel" style="min-height: 200px;">
                         <div class="row">
-                          <div class="col-md-12 col-12">
+                          <div class="col-md-6 col-12">
                             <div class="form-group row">
-                              <label for="example-text-input" class="col-md-2 col-12 col-form-label">-</label>
-                              <div class="col-md-10 col-12">
-
+                              <label for="example-text-input" class="col-md-4 col-12 col-form-label">Resiko Jatuh</label>
+                              <div class="col-md-8 col-12">
+                                <div class="m-radio-inline">
+                                  <label class="m-radio">
+                                    <input type="radio" name="example_3" value="1"> Rendah
+                                    <span></span>
+                                  </label>
+                                  <label class="m-radio">
+                                    <input type="radio" name="example_3" value="2"> Tinggi
+                                    <span></span>
+                                  </label>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="form-group row">
+                              <label for="example-text-input" class="col-md-4 col-12 col-form-label">Alergi</label>
+                              <div class="col-md-8 col-12">
+                                <textarea class="form-control form-control-sm m-input" rows="4" placeholder="Alergi"></textarea>
+                              </div>
+                            </div>
+                            <div class="form-group row">
+                              <label for="example-text-input" class="col-md-4 col-12 col-form-label">Tinggi Badan</label>
+                              <div class="col-md-8 col-12">
+                                <input class="form-control form-control-sm m-input" type="text" value="" placeholder="Tinggi Badan">
+                              </div>
+                            </div>
+                            <div class="form-group row">
+                              <label for="example-text-input" class="col-md-4 col-12 col-form-label">Berat Badan</label>
+                              <div class="col-md-8 col-12">
+                                <input class="form-control form-control-sm m-input" type="text" value="" placeholder="Berat Badan">
                               </div>
                             </div>
                           </div>
@@ -371,9 +783,149 @@
                       <div class="tab-pane" id="m_tabs_6_8" role="tabpanel" style="min-height: 200px;">
                         <div class="row">
                           <div class="col-md-12 col-12">
+                            <center>
+                              <div id="odontogram-awal" class="hasSVG">
+                                <svg version="1.1" width="620px" height="280px">
+                                  <g transform="scale(1.5)">
+                                    <g transform="translate(385,150)">
+                                      <polygon points="0,0 20,0 15,5 5,5" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="5,15 15,15 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="15,5 20,0 20,20 15,15" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="0,0 5,5 5,15 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="5,5 15,5 15,15 5,15" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">38</text>
+                                    </g>
+                                    <g transform="translate(360,150)">
+                                      <polygon points="0,0 20,0 15,5 5,5" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="5,15 15,15 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="15,5 20,0 20,20 15,15" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="0,0 5,5 5,15 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="5,5 15,5 15,15 5,15" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">37</text>
+                                    </g>
+                                    <g transform="translate(335,150)">
+                                      <polygon points="0,0 20,0 15,5 5,5" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="5,15 15,15 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="15,5 20,0 20,20 15,15" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="0,0 5,5 5,15 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="5,5 15,5 15,15 5,15" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">36</text>
+                                    </g>
+                                    <g transform="translate(310,150)">
+                                      <polygon points="0,0 20,0 15,5 5,5" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="5,15 15,15 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="15,5 20,0 20,20 15,15" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="0,0 5,5 5,15 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="5,5 15,5 15,15 5,15" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">35</text>
+                                    </g>
+                                    <g transform="translate(285,150)">
+                                      <polygon points="0,0 20,0 15,5 5,5" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="5,15 15,15 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="15,5 20,0 20,20 15,15" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="0,0 5,5 5,15 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="5,5 15,5 15,15 5,15" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">34</text>
+                                    </g>
+                                    <g transform="translate(260,150)">
+                                      <polygon points="0,0 20,0 15,10 5,10" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="5,10 15,10 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="15,10 20,0 20,20 15,10" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="0,0 5,10 5,10 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">33</text>
+                                    </g>
+                                    <g transform="translate(235,150)">
+                                      <polygon points="0,0 20,0 15,10 5,10" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="5,10 15,10 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="15,10 20,0 20,20 15,10" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="0,0 5,10 5,10 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">32</text>
+                                    </g>
+                                    <g transform="translate(210,150)">
+                                      <polygon points="0,0 20,0 15,10 5,10" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="5,10 15,10 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="15,10 20,0 20,20 15,10" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="0,0 5,10 5,10 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">31</text>
+                                    </g>
+                                    <g transform="translate(310,100)">
+                                      <polygon points="0,0 20,0 15,5 5,5" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="5,15 15,15 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="15,5 20,0 20,20 15,15" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="0,0 5,5 5,15 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="5,5 15,5 15,15 5,15" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">75</text>
+                                    </g>
+                                    <g transform="translate(285,100)">
+                                      <polygon points="0,0 20,0 15,5 5,5" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="5,15 15,15 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="15,5 20,0 20,20 15,15" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="0,0 5,5 5,15 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="5,5 15,5 15,15 5,15" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">74</text>
+                                    </g>
+                                    <g transform="translate(260,100)">
+                                      <polygon points="0,0 20,0 15,10 5,10" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="5,10 15,10 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="15,10 20,0 20,20 15,10" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="0,0 5,10 5,10 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">73</text>
+                                    </g>
+                                    <g transform="translate(235,100)">
+                                      <polygon points="0,0 20,0 15,10 5,10" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="5,10 15,10 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="15,10 20,0 20,20 15,10" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="0,0 5,10 5,10 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">72</text>
+                                    </g>
+                                    <g transform="translate(210,100)">
+                                      <polygon points="0,0 20,0 15,10 5,10" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="5,10 15,10 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="15,10 20,0 20,20 15,10" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="0,0 5,10 5,10 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">71</text>
+                                    </g>
+                                    <g transform="translate(310,50)">
+                                      <polygon points="0,0 20,0 15,5 5,5" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="5,15 15,15 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="15,5 20,0 20,20 15,15" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="0,0 5,5 5,15 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="5,5 15,5 15,15 5,15" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">65</text>
+                                    </g>
+                                    <g transform="translate(285,50)">
+                                      <polygon points="0,0 20,0 15,5 5,5" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="5,15 15,15 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="15,5 20,0 20,20 15,15" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="0,0 5,5 5,15 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="5,5 15,5 15,15 5,15" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">64</text>
+                                    </g>
+                                    <g transform="translate(260,50)">
+                                      <polygon points="0,0 20,0 15,10 5,10" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="5,10 15,10 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="15,10 20,0 20,20 15,10" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <polygon points="0,0 5,10 5,10 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon>
+                                      <text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">63</text></g><g transform="translate(235,50)"><polygon points="0,0 20,0 15,10 5,10" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,10 15,10 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="15,10 20,0 20,20 15,10" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="0,0 5,10 5,10 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">62</text></g><g transform="translate(210,50)"><polygon points="0,0 20,0 15,10 5,10" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,10 15,10 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="15,10 20,0 20,20 15,10" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="0,0 5,10 5,10 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">61</text></g><g transform="translate(385,7)"><polygon points="0,0 20,0 15,5 5,5" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,15 15,15 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="15,5 20,0 20,20 15,15" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="0,0 5,5 5,15 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,5 15,5 15,15 5,15" fill="white" stroke="black" stroke-width="0.5"></polygon><text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">28</text></g><g transform="translate(360,7)"><polygon points="0,0 20,0 15,5 5,5" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,15 15,15 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="15,5 20,0 20,20 15,15" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="0,0 5,5 5,15 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,5 15,5 15,15 5,15" fill="white" stroke="black" stroke-width="0.5"></polygon><text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">27</text></g><g transform="translate(335,7)"><polygon points="0,0 20,0 15,5 5,5" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,15 15,15 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="15,5 20,0 20,20 15,15" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="0,0 5,5 5,15 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,5 15,5 15,15 5,15" fill="white" stroke="black" stroke-width="0.5"></polygon><text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">26</text></g><g transform="translate(310,7)"><polygon points="0,0 20,0 15,5 5,5" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,15 15,15 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="15,5 20,0 20,20 15,15" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="0,0 5,5 5,15 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,5 15,5 15,15 5,15" fill="white" stroke="black" stroke-width="0.5"></polygon><text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">25</text></g><g transform="translate(285,7)"><polygon points="0,0 20,0 15,5 5,5" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,15 15,15 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="15,5 20,0 20,20 15,15" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="0,0 5,5 5,15 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,5 15,5 15,15 5,15" fill="white" stroke="black" stroke-width="0.5"></polygon><text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">24</text></g><g transform="translate(260,7)"><polygon points="0,0 20,0 15,10 5,10" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,10 15,10 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="15,10 20,0 20,20 15,10" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="0,0 5,10 5,10 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">23</text></g><g transform="translate(235,7)"><polygon points="0,0 20,0 15,10 5,10" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,10 15,10 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="15,10 20,0 20,20 15,10" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="0,0 5,10 5,10 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">22</text></g><g transform="translate(210,7)"><polygon points="0,0 20,0 15,10 5,10" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,10 15,10 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="15,10 20,0 20,20 15,10" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="0,0 5,10 5,10 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">21</text></g><g transform="translate(175,150)"><polygon points="0,0 20,0 15,10 5,10" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,10 15,10 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="15,10 20,0 20,20 15,10" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="0,0 5,10 5,10 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">41</text></g><g transform="translate(150,150)"><polygon points="0,0 20,0 15,10 5,10" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,10 15,10 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="15,10 20,0 20,20 15,10" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="0,0 5,10 5,10 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">42</text></g><g transform="translate(125,150)"><polygon points="0,0 20,0 15,10 5,10" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,10 15,10 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="15,10 20,0 20,20 15,10" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="0,0 5,10 5,10 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">43</text></g><g transform="translate(100,150)"><polygon points="0,0 20,0 15,5 5,5" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,15 15,15 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="15,5 20,0 20,20 15,15" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="0,0 5,5 5,15 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,5 15,5 15,15 5,15" fill="white" stroke="black" stroke-width="0.5"></polygon><text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">44</text></g><g transform="translate(75,150)"><polygon points="0,0 20,0 15,5 5,5" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,15 15,15 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="15,5 20,0 20,20 15,15" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="0,0 5,5 5,15 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,5 15,5 15,15 5,15" fill="white" stroke="black" stroke-width="0.5"></polygon><text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">45</text></g><g transform="translate(50,150)"><polygon points="0,0 20,0 15,5 5,5" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,15 15,15 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="15,5 20,0 20,20 15,15" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="0,0 5,5 5,15 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,5 15,5 15,15 5,15" fill="white" stroke="black" stroke-width="0.5"></polygon><text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">46</text></g><g transform="translate(25,150)"><polygon points="0,0 20,0 15,5 5,5" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,15 15,15 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="15,5 20,0 20,20 15,15" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="0,0 5,5 5,15 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,5 15,5 15,15 5,15" fill="white" stroke="black" stroke-width="0.5"></polygon><text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">47</text></g><g transform="translate(0,150)"><polygon points="0,0 20,0 15,5 5,5" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,15 15,15 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="15,5 20,0 20,20 15,15" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="0,0 5,5 5,15 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,5 15,5 15,15 5,15" fill="white" stroke="black" stroke-width="0.5"></polygon><text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">48</text></g><g transform="translate(175,100)"><polygon points="0,0 20,0 15,10 5,10" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,10 15,10 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="15,10 20,0 20,20 15,10" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="0,0 5,10 5,10 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">81</text></g><g transform="translate(150,100)"><polygon points="0,0 20,0 15,10 5,10" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,10 15,10 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="15,10 20,0 20,20 15,10" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="0,0 5,10 5,10 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">82</text></g><g transform="translate(125,100)"><polygon points="0,0 20,0 15,10 5,10" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,10 15,10 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="15,10 20,0 20,20 15,10" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="0,0 5,10 5,10 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">83</text></g><g transform="translate(100,100)"><polygon points="0,0 20,0 15,5 5,5" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,15 15,15 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="15,5 20,0 20,20 15,15" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="0,0 5,5 5,15 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,5 15,5 15,15 5,15" fill="white" stroke="black" stroke-width="0.5"></polygon><text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">84</text></g><g transform="translate(75,100)"><polygon points="0,0 20,0 15,5 5,5" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,15 15,15 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="15,5 20,0 20,20 15,15" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="0,0 5,5 5,15 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,5 15,5 15,15 5,15" fill="white" stroke="black" stroke-width="0.5"></polygon><text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">85</text></g><g transform="translate(175,50)"><polygon points="0,0 20,0 15,10 5,10" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,10 15,10 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="15,10 20,0 20,20 15,10" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="0,0 5,10 5,10 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">51</text></g><g transform="translate(150,50)"><polygon points="0,0 20,0 15,10 5,10" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,10 15,10 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="15,10 20,0 20,20 15,10" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="0,0 5,10 5,10 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">52</text></g><g transform="translate(125,50)"><polygon points="0,0 20,0 15,10 5,10" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,10 15,10 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="15,10 20,0 20,20 15,10" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="0,0 5,10 5,10 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">53</text></g><g transform="translate(100,50)"><polygon points="0,0 20,0 15,5 5,5" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,15 15,15 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="15,5 20,0 20,20 15,15" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="0,0 5,5 5,15 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,5 15,5 15,15 5,15" fill="white" stroke="black" stroke-width="0.5"></polygon><text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">54</text></g><g transform="translate(75,50)"><polygon points="0,0 20,0 15,5 5,5" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,15 15,15 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="15,5 20,0 20,20 15,15" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="0,0 5,5 5,15 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,5 15,5 15,15 5,15" fill="white" stroke="black" stroke-width="0.5"></polygon><text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">55</text></g><g transform="translate(175,7)"><polygon points="0,0 20,0 15,10 5,10" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,10 15,10 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="15,10 20,0 20,20 15,10" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="0,0 5,10 5,10 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">11</text></g><g transform="translate(150,7)"><polygon points="0,0 20,0 15,10 5,10" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,10 15,10 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="15,10 20,0 20,20 15,10" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="0,0 5,10 5,10 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">12</text></g><g transform="translate(125,7)"><polygon points="0,0 20,0 15,10 5,10" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,10 15,10 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="15,10 20,0 20,20 15,10" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="0,0 5,10 5,10 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">13</text></g><g transform="translate(100,7)"><polygon points="0,0 20,0 15,5 5,5" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,15 15,15 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="15,5 20,0 20,20 15,15" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="0,0 5,5 5,15 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,5 15,5 15,15 5,15" fill="white" stroke="black" stroke-width="0.5"></polygon><text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">14</text></g><g transform="translate(75,7)"><polygon points="0,0 20,0 15,5 5,5" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,15 15,15 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="15,5 20,0 20,20 15,15" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="0,0 5,5 5,15 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,5 15,5 15,15 5,15" fill="white" stroke="black" stroke-width="0.5"></polygon><text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">15</text></g><g transform="translate(50,7)"><polygon points="0,0 20,0 15,5 5,5" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,15 15,15 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="15,5 20,0 20,20 15,15" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="0,0 5,5 5,15 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,5 15,5 15,15 5,15" fill="white" stroke="black" stroke-width="0.5"></polygon><text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">16</text></g><g transform="translate(25,7)"><polygon points="0,0 20,0 15,5 5,5" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,15 15,15 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="15,5 20,0 20,20 15,15" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="0,0 5,5 5,15 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,5 15,5 15,15 5,15" fill="white" stroke="black" stroke-width="0.5"></polygon><text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">17</text></g><g transform="translate(0,7)"><polygon points="0,0 20,0 15,5 5,5" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,15 15,15 20,20 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="15,5 20,0 20,20 15,15" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="0,0 5,5 5,15 0,20" fill="white" stroke="black" stroke-width="0.5"></polygon><polygon points="5,5 15,5 15,15 5,15" fill="white" stroke="black" stroke-width="0.5"></polygon><text x="6" y="35" fill="black" stroke="black" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">18</text></g></g></svg></div>
+                              <button type="button" class="btn btn-outline-primary m-btn--pill btn-sm btn-all-element">
+                                Semua Elemen Gigi
+                              </button>
+                              <hr>
+                            </center>
+                          </div>
+                          <div class="col-md-6 col-12">
                             <div class="form-group row">
-                              <label for="example-text-input" class="col-md-2 col-12 col-form-label">-</label>
-                              <div class="col-md-10 col-12">
+                              <label for="example-text-input" class="col-md-12 col-12 col-form-label">Diagnosa</label>
+                              <div class="col-md-12 col-12">
+                                <textarea class="form-control form-control-sm m-input" rows="20" placeholder="Diagnosa" style="height: 105px;"></textarea>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-6 col-12">
+                            <div class="form-group row">
+                              <label for="example-text-input" class="col-md-12 col-12 col-form-label">Rencana Bekerja</label>
+                              <div class="col-md-12 col-12">
+                                <textarea class="form-control form-control-sm m-input" rows="20" placeholder="Rencana Bekerja" style="height: 105px;"></textarea>
                               </div>
                             </div>
                           </div>
@@ -383,10 +935,18 @@
                         <div class="row">
                           <div class="col-md-12 col-12">
                             <div class="form-group row">
-                              <label for="example-text-input" class="col-md-2 col-12 col-form-label">-</label>
+                              <label for="example-text-input" class="col-md-2 col-12 col-form-label">Hasil Pemeriksaan</label>
                               <div class="col-md-10 col-12">
+                                <textarea class="form-control form-control-sm m-input" rows="20" placeholder="Hasil Pemeriksaan" style="height: 105px;"></textarea>
                               </div>
                             </div>
+                            <center>
+                              Tanda Tangan
+                              <br>
+
+                              <br>
+                              (..................................)
+                            </center>
                           </div>
                         </div>
                       </div>
@@ -396,7 +956,7 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-          <button type="button" class="btn btn-primary">Save</button>
+          <button type="button" class="btn btn-success">Save</button>
         </div>
       </div>
     </div>
