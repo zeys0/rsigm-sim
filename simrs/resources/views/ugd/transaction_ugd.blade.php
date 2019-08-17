@@ -37,6 +37,11 @@
       margin-bottom: 5px;
     }
 
+    .select2-container--default .select2-selection--single .select2-selection__arrow {
+      top: 15px;
+      right: 0px;
+    }
+
     @media (min-width: 992px) {
       .modal-lg {
         max-width: 1100px;
@@ -77,11 +82,11 @@
                     <label class="col-sm-12 col-form-label">Tanggal Pendaftaran</label>
                     <div class="col-sm-12">
                       <div class="input-group input-group-sm">
-                        <input type="text" name="tgl_trn_awal" value="01-08-2019" placeholder="Periode Awal" id="tgl_trn_awal" class="form-control form-control-sm calendar" autocomplete="off">
+                        <input type="text" name="tgl_trn_awal" value="{{ date('d-m-Y') }}" placeholder="Periode Awal" id="tgl_trn_awal" class="form-control form-control-sm tanggal" autocomplete="off">
                         <div class="input-group-append">
                           <span class="input-group-text" id="basic-addon2">S/D</span>
                         </div>
-                        <input type="text" name="tgl_trn_akhir" value="14-08-2019" placeholder="Periode Akhir" id="tgl_trn_akhir" class="form-control form-control-sm calendar" autocomplete="off">
+                        <input type="text" name="tgl_trn_akhir" value="{{ date('d-m-Y') }}" placeholder="Periode Akhir" id="tgl_trn_akhir" class="form-control form-control-sm tanggal" autocomplete="off">
                       </div>
                     </div>
                   </div>
@@ -135,24 +140,33 @@
                 <label class="col-md-2 col-4 col-form-label">Dokter UGD</label>
                 <div class="col-md-4 col-8">
                   <select id="id_dokter" name="id_dokter" class="form-control-sm select2" style="width: 100%">
-                    <?php 
-                      foreach ($peg as $peg) {
-                        echo '<option value="' . $peg->id . '">' . $peg->nm . '</option>';
-                      }
-                    ?>
                   </select>
                 </div>
               </div>
               <div class="form-group row">
                 <label class="col-md-2 col-4 col-form-label">Tanggal</label>
                 <div class="col-md-4 col-8">
-                  <input id="tanggal_ugd_transaction" name="tanggal_ugd_transaction" class="form-control form-control-sm m-input" type="text" value="" placeholder="Tanggal">
+                  <div class="input-group date">
+                    <input type="text" class="form-control form-control-sm m-input tanggal" value="{{ date('d-m-Y') }}" readonly placeholder="Tanggal"/>
+                    <div class="input-group-append">
+                      <span class="input-group-text">
+                        <i class="la la-calendar-check-o"></i>
+                      </span>
+                    </div>
+                  </div>
                 </div>
               </div>
-              <div class="form-group row">
-                <label for="example-text-input" class="col-md-2 col-4 col-form-label">Pukul</label>
+              <div class="form-group m-form__group row">
+                <label class="col-md-2 col-4 col-form-label">Pukul</label>
                 <div class="col-md-4 col-8">
-                  <input class="form-control form-control-sm m-input" type="text" value="" placeholder="Pukul">
+                  <div class="input-group timepicker">
+                    <input class="form-control form-control-sm m-input pukul" value="{{ date('H:i:s') }}" readonly placeholder="Pukul" type="text" />
+                    <div class="input-group-append">
+                      <span class="input-group-text">
+                        <i class="la la-clock-o"></i>
+                      </span>
+                    </div>
+                  </div>
                 </div>
               </div>
 
@@ -192,7 +206,9 @@
                             <div class="form-group row">
                               <label for="example-text-input" class="col-md-4 col-12 col-form-label">Nama Pasien</label>
                               <div class="col-md-8 col-12">
-                                <input class="form-control form-control-sm m-input" type="text" value="" placeholder="Nama Pasien">
+                                <!-- <input class="form-control form-control-sm m-input" type="text" value="" placeholder="Nama Pasien"> -->
+                                <select id="id_pasien" name="id_pasien" class="form-control-sm select2" style="width: 100%">
+                                </select>
                               </div>
                             </div>
                             <div class="form-group row">
@@ -966,6 +982,23 @@
 @section('javascript')
   <!-- javascript body here -->
   <script type="text/javascript">
+    $('.tanggal').datepicker({
+      format : "dd-mm-yyyy",
+      autoclose : true
+    });
+
+    $('.pukul').timepicker({
+      format : 'HH:mm',
+      defaultTime: 'value',
+      use24hours: true
+    });
+
+    $('#id_dokter').select2({
+      placeholder: {
+        text: '-- Pilih Nama Dokter --'
+      }
+    });
+
     $(document).ready(function () {
       refresh_data();
 
@@ -1004,6 +1037,124 @@
         //                   $(api.column(6).footer()).html(numeral(parseInt(json.total_sum.bayar)+parseInt(json.total_sum.debit)).format());
         //                 }
       });
+    }
+
+    $('#id_pasien').select2({
+      ajax: {
+        url:        'get_data_pasien',
+        dataType:   'json',
+        delay:      500,
+        data: function (params) {
+          return {
+            q: params.term, // search term
+            page: 30
+          };
+        },
+        processResults: function (data, params) {
+          // parse the results into the format expected by Select2
+          // since we are using custom formatting functions we do not need to
+          // alter the remote JSON data, except to indicate that infinite
+          // scrolling can be used
+          params.page = params.page || 1;
+
+          return {
+            results: data.items,
+            pagination: {
+              more: (params.page * 30) < data.total_count
+            }
+          };
+        },
+        cache: true
+      },
+      placeholder: '-- Pilih Nama Pasien --',
+      minimumInputLength: 3,
+      templateResult: formatRepo,
+      templateSelection: formatRepoSelection
+    });
+
+    function formatRepo (repo) {
+      if (repo.loading) {
+        return repo.text;
+      }
+
+      var $container = $(
+        "<div class='select2-result-repository clearfix'>" +
+          "<div class='select2-result-repository__meta'>" +
+            "<div class='select2-result-repository__title' style='font-weight: bold;'></div>" +
+            "<div class='select2-result-repository__statistics'>" +
+              "<div class='select2-result-repository__address'><i class='fa fa-home'></i> </div>" +
+              "<div class='select2-result-repository__birthday'><i class='fa fa-birthday-cake'></i> </div>" +
+              "<div class='select2-result-repository__phone'><i class='fa fa-phone'></i> </div>" +
+            "</div>" +
+          "</div>" +
+        "</div>"
+      );
+
+      $container.find(".select2-result-repository__title").text(repo.nm);
+      $container.find(".select2-result-repository__address").append(repo.almt);
+      $container.find(".select2-result-repository__birthday").append(repo.tgl_lhr);
+      $container.find(".select2-result-repository__phone").append(repo.telp);
+
+      return $container;
+    }
+
+    function formatRepoSelection (repo) {
+      return repo.nm || repo.nm;
+    }
+
+    $('#id_dokter').select2({
+      ajax: {
+        url:        'get_data_dokter',
+        dataType:   'json',
+        delay:      500,
+        data: function (params) {
+          return {
+            q: params.term, // search term
+            page: 30
+          };
+        },
+        processResults: function (data, params) {
+          // parse the results into the format expected by Select2
+          // since we are using custom formatting functions we do not need to
+          // alter the remote JSON data, except to indicate that infinite
+          // scrolling can be used
+          params.page = params.page || 1;
+
+          return {
+            results: data.items,
+            pagination: {
+              more: (params.page * 30) < data.total_count
+            }
+          };
+        },
+        cache: true
+      },
+      placeholder: '-- Pilih Nama Pasien --',
+      minimumInputLength: 3,
+      templateResult: formatRepoDokter,
+      templateSelection: formatRepoSelectionDokter
+    });
+
+    function formatRepoDokter (repo) {
+      if (repo.loading) {
+        return repo.text;
+      }
+
+      var $container = $(
+        "<div class='select2-result-repository clearfix'>" +
+          "<div class='select2-result-repository__meta'>" +
+            "<div class='select2-result-repository__title' style='font-weight: bold;'></div>" +
+          "</div>" +
+        "</div>"
+      );
+
+      $container.find(".select2-result-repository__title").text(repo.nm);
+
+      return $container;
+    }
+
+    function formatRepoSelectionDokter (repo) {
+      return repo.nm || repo.nm;
     }
   </script>
 @endsection
