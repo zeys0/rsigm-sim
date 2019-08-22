@@ -21,4 +21,7 @@ Route::get('logout', 'UserController@logout');
 
 Route::group(['middleware'=>'login.check'], function(){
   Route::get('home', 'HomeController@index');
+
+  // UGD
+    Route::get('transaction_ugd', 'UgdController@index');
 });
