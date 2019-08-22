@@ -121,7 +121,7 @@
                   <div class="m-login__desc">Silahkan login untuk mengakses aplikasi</div>
                 </div>
                 
-                <form action="{{ route('login') }}" id="form_login" name="form_login" class="m-login__form m-form" method="post" accept-charset="utf-8">
+                <form action="{{ url('login') }}" id="form_login" name="form_login" class="m-login__form m-form" method="post" accept-charset="utf-8">
                   {{ csrf_field() }} {{ method_field('POST') }}
                   <div class="form-group m-form__group">
                     <input type="text" name="username" value="" placeholder="Username" autocomplete="off" class="form-control m-input" required="">
@@ -150,6 +150,9 @@
                       Masuk
                     </button>
                   </div>
+                  <center>
+                    <span id="message">{{ Session::get('message') }}</span>
+                  </center>
                 </form>
               </div>
 
@@ -198,5 +201,9 @@
     <script src="{{ asset('assets/plugins/numeral/numeral.min.js') }}" type="text/javascript"></script>
     <!--end:: Custom JS -->
     <!-- end::Body -->
+    <script type="text/javascript">
+      $(document).ready(function(){
+      });
+    </script>
   </body>
 </html>

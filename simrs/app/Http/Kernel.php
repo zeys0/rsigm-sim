@@ -60,8 +60,9 @@ class Kernel extends HttpKernel
         'signed' => \Illuminate\Routing\Middleware\ValidateSignature::class,
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
-        'jwt.auth'=> \App\Http\Middleware\VerifyJWTToken::class,
-        'cors' => \Barryvdh\Cors\HandleCors::class,
+        // 'jwt.auth'=> \App\Http\Middleware\VerifyJWTToken::class,
+        // 'cors' => \Barryvdh\Cors\HandleCors::class,
+        'login.check' => \App\Http\Middleware\LoginMiddleware::class,
     ];
 
     /**
