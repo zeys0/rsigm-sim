@@ -23,5 +23,13 @@ Route::group(['middleware'=>'login.check'], function(){
   Route::get('home', 'HomeController@index');
 
   // UGD
-    Route::get('transaction_ugd', 'UgdController@index');
+    Route::get( 'ugd_transaksi',              'UgdTransaksiController@index'                    );
+    Route::post('simpan_ugd_transaksi',       'UgdTransaksiController@simpan_ugd_transaksi'     );
+    Route::get( 'cetak_nota_ugd_transaksi',   'UgdTransaksiController@cetak_nota_ugd_transaksi' );
+    Route::get( 'data_ugd_transaksi',         'UgdTransaksiController@data_ugd_transaksi'       );
+    Route::get( 'data_detail_ugd_transaksi',  'UgdTransaksiController@data_detail_ugd_transaksi');
+
+    Route::get( 'get_data_pasien',            'UgdTransaksiController@data_pasien_select_option');
+    Route::get( 'get_data_dokter',            'UgdTransaksiController@data_dokter_select_option');
+  // UGD
 });

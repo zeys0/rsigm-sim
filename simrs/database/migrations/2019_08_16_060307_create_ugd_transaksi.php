@@ -87,6 +87,7 @@ class CreateUgdTransaksi extends Migration
         $table->longText('status_lokalis_rencana_bekerja');
         $table->longText('evaluasi_hasil');
         $table->timestamps();
+        $table->softDeletes();
       });
     }
 
