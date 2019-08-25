@@ -44,6 +44,14 @@ class UgdTransaksiController extends Controller {
     return response()->json($result_pasien_select_option);
   }
 
+  public function data_detail_pasien(Request $request)
+  {
+    $data_detail_pasien             = Pasien::where('id', '=', $request->id)
+                                        ->where('del', '=', false)
+                                        ->first();
+    return response()->json($data_detail_pasien);
+  }
+
   public function data_dokter_select_option(Request $request)
   {
     $data_dokter_select_option      = M_peg::select('id', 'nm')

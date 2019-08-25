@@ -30,6 +30,10 @@ Route::group(['middleware'=>'login.check'], function(){
     Route::get( 'data_detail_ugd_transaksi',  'UgdTransaksiController@data_detail_ugd_transaksi');
 
     Route::get( 'get_data_pasien',            'UgdTransaksiController@data_pasien_select_option');
+    Route::get( 'get_data_detail_pasien',     'UgdTransaksiController@data_detail_pasien'       );
     Route::get( 'get_data_dokter',            'UgdTransaksiController@data_dokter_select_option');
+
+    Route::get( 'pendaftaran_pasien',         'PendaftaranController@index'                     );
+    Route::post('/data_pendaftaran_pasien',    'PendaftaranController@data_pendaftaran_pasien'   );
   // UGD
 });

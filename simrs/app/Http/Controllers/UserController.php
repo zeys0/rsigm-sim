@@ -24,7 +24,7 @@ class UserController extends Controller {
     $password       = $request->password;
     $time_check     = time()-1200;
     $data           = Users::where('username', '=', $username)->first();
-    if (count($data) == 0) {
+    if (empty($data)) {
       Session::flash('message', 'Username not found.'); 
       $data['app']  = $this->app;
       return view('login_page', $data);

@@ -19,6 +19,18 @@
                           </a>
                         </li>
                         <li class="m-menu__item" aria-haspopup="true">
+                          <a href="{{ url('pendaftaran_pasien')}}" title="Pendaftaran" class="m-menu__link">
+                            <i class="m-menu__link-icon flaticon-user"></i>
+                            <span class="m-menu__link-title">
+                              <span class="m-menu__link-wrap">
+                                <span class="m-menu__link-text">
+                                  Pendaftaran
+                                </span>
+                              </span>
+                            </span>
+                          </a>
+                        </li>
+                        <li class="m-menu__item" aria-haspopup="true">
                           <a href="{{ url('ugd_transaksi')}}" title="Dashboard" class="m-menu__link">
                             <i class="m-menu__link-icon flaticon-technology-2"></i>
                             <span class="m-menu__link-title">
