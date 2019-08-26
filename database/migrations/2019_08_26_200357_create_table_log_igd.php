@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateUgdTransaksi extends Migration
+class CreateTableLogIgd extends Migration
 {
     /**
      * Run the migrations.
@@ -13,13 +13,16 @@ class CreateUgdTransaksi extends Migration
      */
     public function up()
     {
-      Schema::create('simrs.ugd_transaksi', function (Blueprint $table) {
-        $table->bigIncrements('id_ugd_transaksi');
-        $table->dateTime('tanggal_ugd_transaksi');
-        $table->char('pukul_ugd_transaksi', 10);
-        $table->bigInteger('id_user');
-        $table->bigInteger('id_dokter');
-        $table->bigInteger('id_pasien');
+      Schema::connection('mysql')->create('log_igd', function (Blueprint $table) {
+        $table->bigIncrements('id');
+        $table->bigInteger('log_pendaftaran_id')->unsigned()->nullable();
+        $table->foreign('log_pendaftaran_id')->references('id')->on('log_pendaftaran');
+        $table->dateTime('datetime');
+        $table->bigInteger('user_id');
+        $table->bigInteger('dokter_id')->unsigned()->nullable();
+        $table->foreign('dokter_id')->references('id')->on('karyawan');
+        $table->bigInteger('pasien_id')->unsigned()->nullable();
+        $table->foreign('pasien_id')->references('id')->on('pasien');
         $table->longText('keluhan_utama');
         $table->boolean('riwayat_penyakit_tidak_ada');
         $table->boolean('riwayat_penyakit_hipertensi');
@@ -98,6 +101,6 @@ class CreateUgdTransaksi extends Migration
      */
     public function down()
     {
-      Schema::dropIfExists('simrs.ugd_transaksi');
+      Schema::connection('mysql')->dropIfExists('log_igd');
     }
 }
