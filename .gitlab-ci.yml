@@ -17,8 +17,6 @@ deploy_branch:
   tags:
     - rsigm-sim
   script:
-    - pwd
-    - ls
     - echo "Deploy to staging (branch) server"
     - sed -i 's/DB_HOST=127.0.0.1/DB_HOST=ls-ad3af5aa62ba4f20e8b1640b8accec64856424ec.csh2hunrotah.ap-southeast-1.rds.amazonaws.com/g' .env
     - sed -i 's/DB_DATABASE=homestead/DB_DATABASE=simrs/g' .env
