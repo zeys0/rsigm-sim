@@ -115,13 +115,6 @@
           <div class="modal-body">
             <div class="row">
               <div class="col-md-12 col-12">
-                <div class="form-group row">
-                  <label class="col-md-4 col-12 col-form-label">Nama Pasien</label>
-                  <div class="col-md-8 col-12">
-                    <select id="id_pasien" name="id_pasien" class="form-control-sm select2" style="width: 100%">
-                    </select>
-                  </div>
-                </div>
                 <!--begin: Form Wizard-->
                 <div class="m-wizard m-wizard--2 m-wizard--success" id="m_wizard">
                   <div class="m-portlet__padding-x">
@@ -180,6 +173,17 @@
                         <!--begin: Form Wizard Step 1-->
                         <div class="m-wizard__form-step m-wizard__form-step--current" id="m_wizard_form_step_1">
                           <div class="row">
+                            <div class="col-md-12 col-12">
+                              <div class="col-md-6 col-12">
+                                <div class="form-group row">
+                                  <label class="col-md-4 col-12 col-form-label">Nama Pasien</label>
+                                  <div class="col-md-8 col-12">
+                                    <select id="id_pasien" name="id_pasien" class="form-control-sm select2" style="width: 100%">
+                                    </select>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
                           </div>
                         </div>
                         <!--end: Form Wizard Step 1-->
@@ -1184,61 +1188,6 @@
     }
 
     function formatRepoSelection (repo) {
-      return repo.nm || repo.nm;
-    }
-
-    $('#id_dokter').select2({
-      ajax: {
-        url:        'get_data_dokter',
-        dataType:   'json',
-        delay:      500,
-        data: function (params) {
-          return {
-            q: params.term, // search term
-            page: 30
-          };
-        },
-        processResults: function (data, params) {
-          // parse the results into the format expected by Select2
-          // since we are using custom formatting functions we do not need to
-          // alter the remote JSON data, except to indicate that infinite
-          // scrolling can be used
-          params.page = params.page || 1;
-
-          return {
-            results: data.items,
-            pagination: {
-              more: (params.page * 30) < data.total_count
-            }
-          };
-        },
-        cache: true
-      },
-      placeholder: '-- Pilih Nama Pasien --',
-      minimumInputLength: 3,
-      templateResult: formatRepoDokter,
-      templateSelection: formatRepoSelectionDokter
-    });
-
-    function formatRepoDokter (repo) {
-      if (repo.loading) {
-        return repo.text;
-      }
-
-      var $container = $(
-        "<div class='select2-result-repository clearfix'>" +
-          "<div class='select2-result-repository__meta'>" +
-            "<div class='select2-result-repository__title' style='font-weight: bold;'></div>" +
-          "</div>" +
-        "</div>"
-      );
-
-      $container.find(".select2-result-repository__title").text(repo.nm);
-
-      return $container;
-    }
-
-    function formatRepoSelectionDokter (repo) {
       return repo.nm || repo.nm;
     }
   </script>

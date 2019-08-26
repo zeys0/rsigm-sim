@@ -25,7 +25,7 @@ class PendaftaranController extends Controller {
   
   public function index() {
     $data['app']    = $this->app;
-    $data['peg']    = M_peg::get();
+    // $data['peg']    = M_peg::get();
     return view('pasien.pendaftaran');
   }
   
