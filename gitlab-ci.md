@@ -43,7 +43,7 @@
   > shell
 
 # install php and composer
-- sudo apt install curl php-cli php-mbstring git unzip
+- sudo apt install curl php-cli php-mbstring git unzip php-xml
 - curl -sS https://getcomposer.org/installer -o composer-setup.php
 - sudo php composer-setup.php --install-dir=/usr/local/bin --filename=composer
 

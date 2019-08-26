@@ -1,4 +1,6 @@
-FROM composer:latest
+FROM php:alpine
+
+COPY --from=composer /usr/bin/composer /usr/bin/composer
 
 # Create app directory
 WORKDIR /opt/app
