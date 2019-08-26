@@ -18,7 +18,7 @@ deploy_branch:
   script:
     - echo "Deploy to staging (branch) server"
     - sed -i 's/DB_HOST=127.0.0.1/DB_HOST=dev.azuralabs.id/g' .env
-    - sed -i 's/DB_DATABASE=homestead/DB_DATABASE=rsigm_simrs/g' .env
+    - sed -i 's/DB_DATABASE=homestead/DB_DATABASE=rsigm_rs/g' .env
     - sed -i 's/DB_USERNAME=homestead/DB_USER=root/g' .env
     - sed -i 's/DB_PASSWORD=secret/DB_PASSWORD=azuraDEVpass313/g' .env
     - sed -i 's/DB_HOST_RBAC=127.0.0.1/DB_HOST=dev.azuralabs.id/g' .env
@@ -44,7 +44,7 @@ deploy_dev:
   script:
     - echo "Deploy to staging (dev) server"
     - sed -i 's/DB_HOST=127.0.0.1/DB_HOST=dev.azuralabs.id/g' .env
-    - sed -i 's/DB_DATABASE=homestead/DB_DATABASE=rsigm_simrs/g' .env
+    - sed -i 's/DB_DATABASE=homestead/DB_DATABASE=rsigm_rs/g' .env
     - sed -i 's/DB_USERNAME=homestead/DB_USER=root/g' .env
     - sed -i 's/DB_PASSWORD=secret/DB_PASSWORD=azuraDEVpass313/g' .env
     - sed -i 's/DB_HOST_RBAC=127.0.0.1/DB_HOST=dev.azuralabs.id/g' .env
