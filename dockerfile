@@ -5,4 +5,4 @@ WORKDIR /opt/app
 
 EXPOSE 8000
 
-CMD ["sh","-c","pwd && php artisan serve"]
+CMD ["sh","-c","ls && php artisan serve"]
