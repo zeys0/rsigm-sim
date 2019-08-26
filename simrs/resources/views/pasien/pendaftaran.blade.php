@@ -107,7 +107,7 @@
       
         <div class="modal-content">
           <div class="modal-header">
-            <h5 class="modal-title" id="exampleModalLabel">Assesment UGD Gawat Gigi dan Mulut</h5>
+            <h5 class="modal-title" id="exampleModalLabel">REGISTRASI</h5>
             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
               <span aria-hidden="true">×</span>
             </button>
@@ -116,39 +116,126 @@
             <div class="row">
               <div class="col-md-12 col-12">
                 <div class="form-group row">
-                  <label class="col-md-2 col-4 col-form-label">Dokter UGD</label>
-                  <div class="col-md-4 col-8">
-                    <select id="id_dokter" name="id_dokter" class="form-control-sm select2" style="width: 100%">
+                  <label class="col-md-4 col-12 col-form-label">Nama Pasien</label>
+                  <div class="col-md-8 col-12">
+                    <select id="id_pasien" name="id_pasien" class="form-control-sm select2" style="width: 100%">
                     </select>
                   </div>
                 </div>
-                <div class="form-group row">
-                  <label class="col-md-2 col-4 col-form-label">Tanggal</label>
-                  <div class="col-md-4 col-8">
-                    <div class="input-group date">
-                      <input id="" name="" type="text" class="form-control form-control-sm m-input tanggal" value="{{ date('d-m-Y') }}" readonly placeholder="Tanggal"/>
-                      <div class="input-group-append">
-                        <span class="input-group-text">
-                          <i class="la la-calendar-check-o"></i>
-                        </span>
+                <!--begin: Form Wizard-->
+                <div class="m-wizard m-wizard--2 m-wizard--success" id="m_wizard">
+                  <div class="m-portlet__padding-x">
+                  </div>
+                  <div class="m-wizard__head m-portlet__padding-x">
+                    <div class="m-wizard__progress">
+                      <div class="progress">
+                        <div class="progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                      </div>
+                    </div>
+                    <div class="m-wizard__nav">
+                      <div class="m-wizard__steps">
+                        <div class="m-wizard__step m-wizard__step--current" m-wizard-target="m_wizard_form_step_1">
+                          <a href="#" class="m-wizard__step-number">
+                            <span><i class="fa  flaticon-placeholder"></i></span>
+                          </a>
+                          <div class="m-wizard__step-info">
+                            <div class="m-wizard__step-title">
+                              1. Data Pasien
+                            </div>
+                            <div class="m-wizard__step-desc">
+                            </div>
+                          </div>
+                        </div>
+                        <div class="m-wizard__step" m-wizard-target="m_wizard_form_step_2">
+                          <a href="#" class="m-wizard__step-number">
+                            <span><i class="fa  flaticon-layers"></i></span>
+                          </a>
+                          <div class="m-wizard__step-info">
+                            <div class="m-wizard__step-title">
+                              2. Pilih Unit atau Poli
+                            </div>
+                            <div class="m-wizard__step-desc">
+                            </div>
+                          </div>
+                        </div>
+                        <div class="m-wizard__step" m-wizard-target="m_wizard_form_step_3">
+                          <a href="#" class="m-wizard__step-number">
+                            <span><i class="fa  flaticon-layers"></i></span>
+                          </a>
+                          <div class="m-wizard__step-info">
+                            <div class="m-wizard__step-title">
+                              3. Confirmation
+                            </div>
+                            <div class="m-wizard__step-desc">
+                            </div>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-                <div class="form-group m-form__group row">
-                  <label class="col-md-2 col-4 col-form-label">Pukul</label>
-                  <div class="col-md-4 col-8">
-                    <div class="input-group timepicker">
-                      <input id="" name="" class="form-control form-control-sm m-input pukul" value="{{ date('H:i:s') }}" readonly placeholder="Pukul" type="text" />
-                      <div class="input-group-append">
-                        <span class="input-group-text">
-                          <i class="la la-clock-o"></i>
-                        </span>
+
+                  <div class="m-wizard__form">
+                    <form class="m-form m-form--label-align-left- m-form--state-" id="m_form">
+                      <div class="m-portlet__body">
+                        <!--begin: Form Wizard Step 1-->
+                        <div class="m-wizard__form-step m-wizard__form-step--current" id="m_wizard_form_step_1">
+                          <div class="row">
+                          </div>
+                        </div>
+                        <!--end: Form Wizard Step 1-->
+
+                        <!--begin: Form Wizard Step 2-->
+                        <div class="m-wizard__form-step" id="m_wizard_form_step_2">
+                          <div class="row">
+                          </div>
+                        </div>
+                        <!--end: Form Wizard Step 2-->
+
+                        <!--begin: Form Wizard Step 3-->
+                        <div class="m-wizard__form-step" id="m_wizard_form_step_3">
+                          <div class="row">
+                          </div>
+                        </div>
+                        <!--end: Form Wizard Step 3-->
                       </div>
-                    </div>
+
+                      <!--begin: Form Actions -->
+                      <div class="m-portlet__foot m-portlet__foot--fit m--margin-top-40">
+                        <div class="m-form__actions">
+                          <div class="row">
+                            <div class="col-lg-2"></div>
+                            <div class="col-lg-4 m--align-left">
+                              <a href="#" class="btn btn-secondary m-btn m-btn--custom m-btn--icon" data-wizard-action="prev">
+                                <span>
+                                  <i class="la la-arrow-left"></i>&nbsp;&nbsp;
+                                  <span>Back</span>
+                                </span>
+                              </a>
+                            </div>
+                            <div class="col-lg-4 m--align-right">
+                              <a href="#" class="btn btn-primary m-btn m-btn--custom m-btn--icon" data-wizard-action="submit">
+                                <span>
+                                  <i class="la la-check"></i>&nbsp;&nbsp;
+                                  <span>Submit</span>
+                                </span>
+                              </a>
+                              <a href="#" class="btn btn-warning m-btn m-btn--custom m-btn--icon" data-wizard-action="next">
+                                <span>
+                                  <span>Save & Continue</span>&nbsp;&nbsp;
+                                  <i class="la la-arrow-right"></i>
+                                </span>
+                              </a>
+                            </div>
+                            <div class="col-lg-2"></div>
+                          </div>
+                        </div>
+                      </div>
+                      <!--end: Form Actions -->
+                    </form>
                   </div>
                 </div>
 
+              <!--end: Form Wizard-->
                 <ul class="nav nav-tabs  m-tabs-line m-tabs-line--2x m-tabs-line--success" role="tablist">
                   <li class="nav-item m-tabs__item">
                     <a class="nav-link m-tabs__link active" data-toggle="tab" href="#m_tabs_6_1" role="tab"><b>1.</b> Identitas</a>
@@ -182,13 +269,7 @@
                     <div class="tab-pane active" id="m_tabs_6_1" role="tabpanel" style="min-height: 200px;">
                       <div class="row">
                         <div class="col-md-6 col-12">
-                          <div class="form-group row">
-                            <label class="col-md-4 col-12 col-form-label">Nama Pasien</label>
-                            <div class="col-md-8 col-12">
-                              <select id="id_pasien" name="id_pasien" class="form-control-sm select2" style="width: 100%">
-                              </select>
-                            </div>
-                          </div>
+                          
                           <div class="form-group row">
                             <label class="col-md-4 col-12 col-form-label">Alamat Pasien</label>
                             <div class="col-md-8 col-12">
@@ -964,6 +1045,7 @@
 
 @section('javascript')
   <!-- javascript body here -->
+  <script src="{{asset('assets/metronic/demo/default/custom/crud/wizard/wizard.js')}}" type="text/javascript"></script>
   <script type="text/javascript">
     $('.tanggal').datepicker({
       format : "dd-mm-yyyy",
@@ -1037,7 +1119,7 @@
                               return create_tanggal_indo(data);
                             }
                           },
-                          { data: 'action',         class: 'text-center'  }
+                          { data: 'action',         class: 'text-center',   orderable: false,  searchable: false   }
                         ]
       });
     }
