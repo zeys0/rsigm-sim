@@ -1,0 +1,54 @@
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - simrs/vendor/
+
+before_script:
+    - cd simrs
+    - composer install
+    - mv .env.example .env
+    - php artisan key:generate
+
+stages:
+  - deploy
+
+deploy_branch:
+  stage: deploy
+  tags:
+    - rsigm-sim
+  script:
+    - echo "Deploy to staging (branch) server"
+    - sed -i 's/DB_HOST=127.0.0.1/DB_HOST=ls-ad3af5aa62ba4f20e8b1640b8accec64856424ec.csh2hunrotah.ap-southeast-1.rds.amazonaws.com/g' .env
+    - sed -i 's/DB_DATABASE=homestead/DB_DATABASE=simrs/g' .env
+    - sed -i 's/DB_USERNAME=homestead/DB_USER=wakaf/g' .env
+    - sed -i 's/DB_PASSWORD=secret/DB_PASSWORD=passwordwakaf/g' .env
+    - export COMPOSE_PROJECT_NAME=${CI_PROJECT_NAME}_branch
+    - export WEB_PORT=9012
+    - docker-compose up --build --force-recreate --remove-orphans -d
+  environment:
+    name: branch
+    url: http://dev.azuralabs.id:9012
+  only:
+    - branches
+  except:
+    - develop
+    - master
+
+deploy_dev:
+  stage: deploy
+  tags:
+    - rsigm-sim
+  script:
+    - echo "Deploy to staging (dev) server"
+    - sed -i 's/DB_HOST=127.0.0.1/DB_HOST=ls-ad3af5aa62ba4f20e8b1640b8accec64856424ec.csh2hunrotah.ap-southeast-1.rds.amazonaws.com/g' .env
+    - sed -i 's/DB_DATABASE=homestead/DB_DATABASE=simrs/g' .env
+    - sed -i 's/DB_USERNAME=homestead/DB_USER=wakaf/g' .env
+    - sed -i 's/DB_PASSWORD=secret/DB_PASSWORD=passwordwakaf/g' .env
+    - export COMPOSE_PROJECT_NAME=${CI_PROJECT_NAME}_dev
+    - export WEB_PORT=9011
+    - docker-compose up --build --force-recreate --remove-orphans -d
+  environment:
+    name: develop
+    url: http://dev.azuralabs.id:9011
+  only:
+    - develop
