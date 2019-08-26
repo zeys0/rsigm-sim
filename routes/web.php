@@ -12,7 +12,7 @@ Route::get('/', function(){
         'keywords'      =>  'RSIGM Sultan Agung',
         'author'        =>  'RSIGM Sultan Agung'
     );
-    return view('login_page', $data);
+    return view('login', $data);
   }
 });
 

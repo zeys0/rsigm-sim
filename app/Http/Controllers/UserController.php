@@ -27,7 +27,7 @@ class UserController extends Controller {
     if (count($data) == 0) {
       Session::flash('message', 'Username not found.'); 
       $data['app']  = $this->app;
-      return view('login_page', $data);
+      return view('login', $data);
       // return redirect('/');
     } else {
         if (Hash::check($password, $data->password)) {
@@ -39,7 +39,7 @@ class UserController extends Controller {
         } else { 
           Session::flash('message', 'Passwords not match.'); 
           $data['app']  =   $this->app;
-          return view('login_page', $data);
+          return view('login', $data);
         }
     }
   }
