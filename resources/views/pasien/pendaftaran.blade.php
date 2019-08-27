@@ -214,21 +214,19 @@
                                             <div class="form-group row">
                                               <label class="col-md-4 col-12 col-form-label">Nomor RM</label>
                                               <div class="col-md-8 col-12">
-                                                <input id="kd" name="kd" class="form-control form-control-sm m-input" type="text" value="" placeholder="Nomor RM">
+                                                <input id="nomor_rm" name="nomor_rm" class="form-control form-control-sm m-input" type="text" value="" placeholder="Nomor RM">
                                               </div>
                                             </div>
                                             <div class="form-group row">
                                               <label class="col-md-4 col-12 col-form-label">Nama Pasien</label>
                                               <div class="col-md-8 col-12">
-                                                {{-- <select id="id_pasien" name="id_pasien" class="form-control-sm select2" style="width: 100%">
-                                                </select> --}}
-                                                <input id="kd" name="kd" class="form-control form-control-sm m-input" type="text" value="" placeholder="Nama Pasien">
+                                                <input id="nama" name="nama" class="form-control form-control-sm m-input" type="text" value="" placeholder="Nama Pasien">
                                               </div>
                                             </div>
                                             <div class="form-group row">
                                               <label class="col-md-4 col-12 col-form-label">Alamat Lengkap</label>
                                               <div class="col-md-8 col-12">
-                                                <textarea id="almt" name="almt" class="form-control form-control-sm m-input" rows="6" placeholder="Alamat Lengkap" style="height: 105px;"></textarea>
+                                                <textarea id="alamat" name="alamat" class="form-control form-control-sm m-input" rows="6" placeholder="Alamat Lengkap" style="height: 105px;"></textarea>
                                               </div>
                                             </div>
                                             <div class="form-group row">
@@ -263,7 +261,7 @@
                                             <div class="form-group row">
                                               <label class="col-md-4 col-12 col-form-label">Tanggal Lahir</label>
                                               <div class="col-md-8 col-12">
-                                                <input id="tgl_lhr" name="tgl_lhr" class="form-control form-control-sm m-input" type="text" value="" placeholder="Tanggal Lahir">
+                                                <input id="tanggal_lahir" name="tanggal_lahir" class="form-control form-control-sm m-input" type="text" value="" placeholder="Tanggal Lahir">
                                               </div>
                                             </div>
                                             <div class="form-group row">
@@ -430,6 +428,12 @@
                                           </select>
                                         </div>
                                       </div>
+                                      <div class="form-group row">
+                                        <label class="col-md-4 col-12 col-form-label">Keluhan</label>
+                                        <div class="col-md-8 col-12">
+                                          <textarea id="almt" name="almt" class="form-control form-control-sm m-input" rows="6" placeholder="Alamat Lengkap" style="height: 105px;"></textarea>
+                                        </div>
+                                      </div>
                                     </div>
                                   </div>
                                 </div>
@@ -477,7 +481,6 @@
                                     </div>
                                     <div class="col-md-4 col-12 float-right">
                                       <span id="informasi3">
-                                        
                                       </span>
                                     </div>
                                   </div>

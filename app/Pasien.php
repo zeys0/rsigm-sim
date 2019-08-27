@@ -31,8 +31,8 @@ class Pasien extends Model
   protected $hidden = [
   ];
 
-  public function PasienGolongan(){
-    return $this->belongsTo('App\PasienGolongan', 'psn_gol_id', 'id');
+  public function logPendaftaran(){
+    return $this->belongsTo('App\LogPendaftaran', 'id', 'pasien_id');
   }
 
 }
