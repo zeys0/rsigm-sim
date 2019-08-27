@@ -6,7 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Pasien extends Model 
 {
-  protected $connection = 'mysql_rs';
+  protected $connection = 'mysql';
+  protected $table      = 'pasien';
   protected $softDelete = true;
 
   protected $fillable = [
@@ -23,7 +24,8 @@ class Pasien extends Model
     'ktp',
     'sim',
     'passport',
-    'alergi'
+    'alergi',
+    'created_at'
   ];
 
   protected $hidden = [
