@@ -1,0 +1,61 @@
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - vendor/
+
+before_script:
+    - composer install
+    - mv .env.example .env
+    - php artisan key:generate
+
+stages:
+  - deploy
+
+deploy_branch:
+  stage: deploy
+  tags:
+    - rsigm-sim
+  script:
+    - echo "Deploy to staging (branch) server"
+    - sed -i 's/DB_HOST=127.0.0.1/DB_HOST=dev.azuralabs.id/g' .env
+    - sed -i 's/DB_DATABASE=homestead/DB_DATABASE=rsigm_rs/g' .env
+    - sed -i 's/DB_USERNAME=homestead/DB_USER=root/g' .env
+    - sed -i 's/DB_PASSWORD=secret/DB_PASSWORD=azuraDEVpass313/g' .env
+    - sed -i 's/DB_HOST_RBAC=127.0.0.1/DB_HOST=dev.azuralabs.id/g' .env
+    - sed -i 's/DB_DATABASE_RBAC=homestead/DB_DATABASE=rsigm_rbac/g' .env
+    - sed -i 's/DB_USERNAME_RBAC=homestead/DB_USER=root/g' .env
+    - sed -i 's/DB_PASSWORD_RBAC=secret/DB_PASSWORD=azuraDEVpass313/g' .env
+    - export COMPOSE_PROJECT_NAME=${CI_PROJECT_NAME}_branch
+    - export WEB_PORT=9012
+    - docker-compose up --build --force-recreate --remove-orphans -d
+  environment:
+    name: branch
+    url: http://dev.azuralabs.id:9012
+  only:
+    - branches
+  except:
+    - develop
+    - master
+
+deploy_dev:
+  stage: deploy
+  tags:
+    - rsigm-sim
+  script:
+    - echo "Deploy to staging (dev) server"
+    - sed -i 's/DB_HOST=127.0.0.1/DB_HOST=dev.azuralabs.id/g' .env
+    - sed -i 's/DB_DATABASE=homestead/DB_DATABASE=rsigm_rs/g' .env
+    - sed -i 's/DB_USERNAME=homestead/DB_USER=root/g' .env
+    - sed -i 's/DB_PASSWORD=secret/DB_PASSWORD=azuraDEVpass313/g' .env
+    - sed -i 's/DB_HOST_RBAC=127.0.0.1/DB_HOST=dev.azuralabs.id/g' .env
+    - sed -i 's/DB_DATABASE_RBAC=homestead/DB_DATABASE=rsigm_rbac/g' .env
+    - sed -i 's/DB_USERNAME_RBAC=homestead/DB_USER=root/g' .env
+    - sed -i 's/DB_PASSWORD_RBAC=secret/DB_PASSWORD=azuraDEVpass313/g' .env
+    - export COMPOSE_PROJECT_NAME=${CI_PROJECT_NAME}_dev
+    - export WEB_PORT=9011
+    - docker-compose up --build --force-recreate --remove-orphans -d
+  environment:
+    name: develop
+    url: http://dev.azuralabs.id:9011
+  only:
+    - develop
