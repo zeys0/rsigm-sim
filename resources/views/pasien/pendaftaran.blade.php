@@ -1105,7 +1105,7 @@
         order:          [[6, 'desc']],
         ajax:           {
                           headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
-                          url: "data_pendaftaran_pasien",
+                          url: "pendaftaran/store",
                           method: 'POST',
                         },
         columns:        [
