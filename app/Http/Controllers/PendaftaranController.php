@@ -11,7 +11,8 @@ use App\M_peg;
 use App\Pasien;
 use Datatables;
 
-class PendaftaranController extends Controller {
+class PendaftaranController extends Controller
+{
 
   public function __construct() 
   {
@@ -23,13 +24,15 @@ class PendaftaranController extends Controller {
     );
   }
   
-  public function index() {
+  public function index()
+  {
     $data['app']    = $this->app;
     // $data['peg']    = M_peg::get();
     return view('pasien.pendaftaran');
   }
   
-  public function data_pendaftaran_pasien(){
+  public function data_pendaftaran_pasien()
+  {
     $data   = Pasien::where('del', '=', 'f');
     return Datatables::of($data)
       ->addColumn('action', function ($data) {

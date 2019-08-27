@@ -18,21 +18,21 @@ class AuthController extends Controller
     // $data           = Request::json()->all();
     $username       = $request->input('username');
     $password       = $request->input('password');
-    if ($user=User::where('username', '=', $username)->first()){
+    if ($user = User::where('username', '=', $username)->first()) {
       $credentials = [
         'email'       => $user->email,
         'password'    => $password
       ];
 
-      $token=null;
-      try{
+      $token = null;
+      try {
         if (!$token = JWTAuth::attempt($credentials)){
           return response()->json([
             'api_status'  => 0,
             'api_message'   => 'Password tidak sesuai'
           ],404);
         }
-      }catch (JWTAuthException $e){
+      } catch (JWTAuthException $e) {
         return response()->json([
           'api_status'  => 0,
           'api_message'   => 'Username dan Password tidak sesuai'
