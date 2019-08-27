@@ -4,7 +4,9 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Users extends Model {
+class Users extends Model 
+{
+  protected $connection = 'mysql_rbac';
   // protected $table 	= 'users';
   public $timestamps = false;
 

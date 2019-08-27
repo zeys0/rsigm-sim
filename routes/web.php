@@ -32,7 +32,7 @@ Route::group(['middleware' => 'login.check'], function() {
 
   Route::prefix('pendaftaran')->group(function() {
     Route::get( '',                           'PendaftaranController@index'                     );
-    Route::post('create',                     'PendaftaranController@data_pendaftaran_pasien'   );
+    Route::post('store',                      'PendaftaranController@dataPendaftaranPasien'     );
   });
 
   // TODO: Controllernya dipindah
