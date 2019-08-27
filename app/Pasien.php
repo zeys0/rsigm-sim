@@ -5,7 +5,8 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 
 class Pasien extends Model {
-  protected $table   = 'rs.m_psn';
+  protected $connection = 'mysql2';
+  protected $table      = 'm_psn';
   public $timestamps = false;
 
   protected $fillable = [

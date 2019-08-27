@@ -30,6 +30,11 @@ Route::group(['middleware' => 'login.check'], function() {
     Route::get( 'data_detail_ugd_transaksi',  'UgdTransaksiController@data_detail_ugd_transaksi');
   });
 
+  Route::prefix('pendaftaran')->group(function() {
+    Route::get( '',                           'PendaftaranController@index'                     );
+    Route::post('create',                     'PendaftaranController@data_pendaftaran_pasien'   );
+  });
+
   // TODO: Controllernya dipindah
   Route::prefix('master')->group(function() {
     Route::get( 'pasien',                     'UgdTransaksiController@data_pasien_select_option');

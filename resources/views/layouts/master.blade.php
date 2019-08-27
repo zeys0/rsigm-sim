@@ -223,6 +223,31 @@
         <!-- <script src="{{ asset('assets/custom/js/my.js') }}" type="text/javascript"></script> -->
         <!-- <script src="{{ asset('assets/custom/js/main.js') }}" type="text/javascript"></script> -->
         <!--end:: Custom JS -->
+        <script>
+          $('.rupiah').on('keyup',function(){
+            var awal 	= numeral($(this).val()).value();
+            $(this).val(numeral(awal).format());
+          });
+
+          $('.tanggal').datepicker({
+            format : "yyyy-mm-dd",
+            autoclose : true
+          });
+
+          function create_tanggal_indo(tanggal) {
+            var tahun 	= (tanggal).substring(0,4);
+            var bulan 	= (tanggal).substring(5,7);
+            var tanggal = (tanggal).substring(8,10);
+            return tanggal + '-' + bulan + '-' + tahun;
+          };
+
+          $('.select2').select2({
+            placeholder: {
+              text: 'Select an option',
+              allowClear: true
+            }
+          });
+        </script>
         @yield("javascript")
       </body>
     <!-- end::Body -->

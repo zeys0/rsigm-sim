@@ -5,7 +5,7 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 
 class PasienGolongan extends Model {
-  protected $table   = 'rs.m_psn_gol';
+  protected $table   = 'rsimg_rs.m_psn_gol';
   public $timestamps = false;
 
   protected $fillable = [

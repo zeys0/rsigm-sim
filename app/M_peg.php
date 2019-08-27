@@ -5,10 +5,11 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 
 class M_peg extends Model {
-  protected $table   = 'rs.m_peg';
-  public $timestamps = false;
+  protected $connection = 'mysql2';
+  protected $table      = 'm_peg';
+  public $timestamps    = false;
 
-  protected $fillable = [
+  protected $fillable   = [
     'id',
     'kd',
     'ref_id',
@@ -20,7 +21,7 @@ class M_peg extends Model {
     'foto'
   ];
 
-  protected $hidden = [
+  protected $hidden     = [
   ];
 
 }

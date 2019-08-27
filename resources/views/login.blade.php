@@ -24,7 +24,7 @@
     <link href="{{ asset('assets/metronic/vendors/base/vendors.bundle.css') }}" rel="stylesheet" type="text/css">
     <link href="{{ asset('assets/metronic/demo/default/base/style.bundle.css') }}" rel="stylesheet" type="text/css">
     <!--end::Base Styles -->
-    <link rel="shortcut icon" href="http://simrsgm.local/assets/img/favicon.png">
+    <link rel="shortcut icon" href="{{ asset('assets/img/favicon.png') }}">
     <style type="text/css">
       span.im-caret {
         -webkit-animation: 1s blink step-end infinite;
@@ -107,12 +107,12 @@
     <body class="m--skin- m-header--fixed m-header--fixed-mobile m-aside-left--enabled m-aside-left--skin-dark m-aside-left--offcanvas m-footer--push m-aside--offcanvas-default">
       <!-- begin:: Page -->
       <div class="m-grid m-grid--hor m-grid--root m-page">
-        <div class="m-grid__item m-grid__item--fluid m-grid m-grid--hor m-login m-login--signin m-login--2 m-login-2--skin-2" id="m_login" style="background-image: url('http://simrsgm.local/assets/metronic/app/media/img//bg/bg-3.jpg');">
+        <div class="m-grid__item m-grid__item--fluid m-grid m-grid--hor m-login m-login--signin m-login--2 m-login-2--skin-2" id="m_login" style="background-image: url({{ asset('assets/metronic/app/media/img//bg/bg-3.jpg') }});">
           <div class="m-grid__item m-grid__item--fluid m-login__wrapper">
             <div class="m-login__container">
               <div class="m-login__logo">
                 <a href="#">
-                  <img src="http://simrsgm.local/assets/img/logo.png" style="height: 100px;">
+                  <img src="{{ asset('assets/img/logo.png') }}" style="height: 100px;">
                 </a>
               </div>
               <div class="m-login__signin">      
@@ -162,7 +162,7 @@
                   <div class="m-login__desc">Masukkan nama pengguna untuk mereset password</div>
                 </div>
 
-                <form action="http://simrsgm.local/access/recover" id="form_recover" name="form_recover" class="m-login__form m-form" method="post" accept-charset="utf-8">                                                                                                     
+                <form action="#" id="form_recover" name="form_recover" class="m-login__form m-form" method="post" accept-charset="utf-8">
                   <div class="form-group m-form__group">
                     <input type="text" name="username" value="" placeholder="Username" autocomplete="off" class="form-control m-input" required="">
                   </div>
