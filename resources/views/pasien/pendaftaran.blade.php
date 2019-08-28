@@ -182,7 +182,7 @@
                   </div>
 
                   <div class="m-wizard__form">
-                    <form class="m-form m-form--label-align-left- m-form--state-" id="m_form">
+                    <form class="m-form m-form--label-align-left- m-form--state-" id="formPendaftaran">
                       <div class="m-portlet__body" style="border-bottom: 1px solid #e9ecef;">
                         <!--begin: Form Wizard Step 1-->
                         <div class="m-wizard__form-step m-wizard__form-step--current" id="m_wizard_form_step_1" style="min-height: 450px;">
@@ -214,27 +214,25 @@
                                             <div class="form-group row">
                                               <label class="col-md-4 col-12 col-form-label">Nomor RM</label>
                                               <div class="col-md-8 col-12">
-                                                <input id="kd" name="kd" class="form-control form-control-sm m-input" type="text" value="" placeholder="Nomor RM">
+                                                <input id="nomor_rm" name="nomor_rm" class="form-control form-control-sm m-input" type="text" value="-- Auto --" placeholder="Nomor RM" disabled>
                                               </div>
                                             </div>
                                             <div class="form-group row">
                                               <label class="col-md-4 col-12 col-form-label">Nama Pasien</label>
                                               <div class="col-md-8 col-12">
-                                                {{-- <select id="id_pasien" name="id_pasien" class="form-control-sm select2" style="width: 100%">
-                                                </select> --}}
-                                                <input id="kd" name="kd" class="form-control form-control-sm m-input" type="text" value="" placeholder="Nama Pasien">
+                                                <input id="nama" name="nama" class="form-control form-control-sm m-input" type="text" value="" placeholder="Nama Pasien" required>
                                               </div>
                                             </div>
                                             <div class="form-group row">
                                               <label class="col-md-4 col-12 col-form-label">Alamat Lengkap</label>
                                               <div class="col-md-8 col-12">
-                                                <textarea id="almt" name="almt" class="form-control form-control-sm m-input" rows="6" placeholder="Alamat Lengkap" style="height: 105px;"></textarea>
+                                                <textarea id="alamat" name="alamat" class="form-control form-control-sm m-input" rows="6" placeholder="Alamat Lengkap" style="height: 105px;" required></textarea>
                                               </div>
                                             </div>
                                             <div class="form-group row">
                                               <label class="col-md-4 col-12 col-form-label">Agama</label>
                                               <div class="col-md-8 col-12">
-                                                <input id="agama" name="agama" class="form-control form-control-sm m-input" type="text" value="" placeholder="Agama">
+                                                <input id="agama" name="agama" class="form-control form-control-sm m-input" type="text" value="" placeholder="Agama" required>
                                               </div>
                                             </div>
                                             <div class="form-group row">
@@ -242,19 +240,19 @@
                                               <div class="col-md-8 col-12">
                                                 <div class="m-radio-inline">
                                                   <label class="m-radio">
-                                                    <input id="golongan_darah" name="golongan_darah" type="radio" name="example_3" value="1"> A
+                                                    <input id="golongan_darah" name="golongan_darah" type="radio" name="example_3" value="A" checked="checked"> A
                                                     <span></span>
                                                   </label>
                                                   <label class="m-radio">
-                                                    <input id="golongan_darah" name="golongan_darah" type="radio" name="example_3" value="2"> B
+                                                    <input id="golongan_darah" name="golongan_darah" type="radio" name="example_3" value="B"> B
                                                     <span></span>
                                                   </label>
                                                   <label class="m-radio">
-                                                    <input id="golongan_darah" name="golongan_darah" type="radio" name="example_3" value="1"> AB
+                                                    <input id="golongan_darah" name="golongan_darah" type="radio" name="example_3" value="AB"> AB
                                                     <span></span>
                                                   </label>
                                                   <label class="m-radio">
-                                                    <input id="golongan_darah" name="golongan_darah" type="radio" name="example_3" value="2"> O
+                                                    <input id="golongan_darah" name="golongan_darah" type="radio" name="example_3" value="O"> O
                                                     <span></span>
                                                   </label>
                                                 </div>
@@ -263,7 +261,14 @@
                                             <div class="form-group row">
                                               <label class="col-md-4 col-12 col-form-label">Tanggal Lahir</label>
                                               <div class="col-md-8 col-12">
-                                                <input id="tgl_lhr" name="tgl_lhr" class="form-control form-control-sm m-input" type="text" value="" placeholder="Tanggal Lahir">
+                                                <div class="input-group date">
+                                                  <input id="tanggal_lahir" name="tanggal_lahir" type="text" class="form-control form-control-sm m-input tanggal" value="{{ date('d-m-Y') }}" readonly placeholder="Tanggal Lahir"/>
+                                                  <div class="input-group-append">
+                                                    <span class="input-group-text">
+                                                      <i class="la la-calendar-check-o"></i>
+                                                    </span>
+                                                  </div>
+                                                </div>
                                               </div>
                                             </div>
                                             <div class="form-group row">
@@ -271,11 +276,11 @@
                                               <div class="col-md-8 col-12">
                                                 <div class="m-radio-inline">
                                                   <label class="m-radio">
-                                                    <input id="klmn" name="klmn" type="radio" name="example_3" value="1"> Laki-laki
+                                                    <input id="kelamin" name="kelamin" type="radio" value="Laki-laki" checked="checked"> Laki-laki
                                                     <span></span>
                                                   </label>
                                                   <label class="m-radio">
-                                                    <input id="klmn" name="klmn" type="radio" name="example_3" value="2"> Perempuan
+                                                    <input id="kelamin" name="kelamin" type="radio" value="Perempuan"> Perempuan
                                                     <span></span>
                                                   </label>
                                                 </div>
@@ -288,11 +293,11 @@
                                               <div class="col-md-8 col-12">
                                                 <div class="m-radio-inline">
                                                   <label class="m-radio">
-                                                    <input id="status_pernikahan" name="status_pernikahan" type="radio" name="example_3" value="1"> Belum Menikah
+                                                    <input id="status_pernikahan" name="status_pernikahan" type="radio" value="Belum Menikah" checked="checked"kelamin> Belum Menikah
                                                     <span></span>
                                                   </label>
                                                   <label class="m-radio">
-                                                    <input id="status_pernikahan" name="status_pernikahan" type="radio" name="example_3" value="2"> Sudah Menikah
+                                                    <input id="status_pernikahan" name="status_pernikahan" type="radio" value="Sudah Menikah"> Sudah Menikah
                                                     <span></span>
                                                   </label>
                                                 </div>
@@ -301,20 +306,20 @@
                                             <div class="form-group row">
                                               <label class="col-md-4 col-12 col-form-label">Pekerjaan</label>
                                               <div class="col-md-8 col-12">
-                                                <input id="kd" name="kd" class="form-control form-control-sm m-input" type="text" value="" placeholder="Pekerjaan">
+                                                <input id="pekerjaan" name="pekerjaan" class="form-control form-control-sm m-input" type="text" value="" placeholder="Pekerjaan">
                                               </div>
                                             </div>
                                             <div class="form-group row">
                                               <label class="col-md-4 col-12 col-form-label">Telepon</label>
                                               <div class="col-md-8 col-12">
-                                                <input id="kd" name="kd" class="form-control form-control-sm m-input" type="text" value="" placeholder="Telepon">
+                                                <input id="telp" name="telp" class="form-control form-control-sm m-input" type="text" value="" placeholder="Telepon">
                                               </div>
                                             </div>
                                             <div class="form-group row">
                                               <label class="col-md-4 col-12 col-form-label">KTP</label>
                                               <div class="col-md-8 col-12">
                                                 <div class="m-input-icon m-input-icon--right">
-                                                  <input type="text" class="form-control form-control-sm m-input" placeholder="KTP">
+                                                  <input type="text" id="ktp" name="ktp" class="form-control form-control-sm m-input" placeholder="KTP">
                                                   <span class="m-input-icon__icon m-input-icon__icon--right">
                                                     <span><i class="la la-check" style="color: #299781;"></i></span>
                                                   </span>
@@ -325,7 +330,7 @@
                                               <label class="col-md-4 col-12 col-form-label">SIM</label>
                                               <div class="col-md-8 col-12">
                                                 <div class="m-input-icon m-input-icon--right">
-                                                  <input type="text" class="form-control form-control-sm m-input" placeholder="SIM">
+                                                  <input type="text" id="sim" name="sim" class="form-control form-control-sm m-input" placeholder="SIM">
                                                   <span class="m-input-icon__icon m-input-icon__icon--right">
                                                     <span><i class="la la-times" style="color: #f4516c;"></i></span>
                                                   </span>
@@ -336,7 +341,7 @@
                                               <label class="col-md-4 col-12 col-form-label">Passport</label>
                                               <div class="col-md-8 col-12">
                                                 <div class="m-input-icon m-input-icon--right">
-                                                  <input type="text" class="form-control form-control-sm m-input" placeholder="Passport">
+                                                  <input type="text" id="passport" name="passport" class="form-control form-control-sm m-input" placeholder="Passport">
                                                   <span class="m-input-icon__icon m-input-icon__icon--right">
                                                     <span><i class="la la-check" style="color: #299781;"></i></span>
                                                   </span>
@@ -346,7 +351,7 @@
                                             <div class="form-group row">
                                               <label class="col-md-4 col-12 col-form-label">Alergi</label>
                                               <div class="col-md-8 col-12">
-                                                <textarea id="almt" name="almt" class="form-control form-control-sm m-input" rows="6" placeholder="Alergi" style="height: 105px;"></textarea>
+                                                <textarea id="alergi" name="alergi" class="form-control form-control-sm m-input" rows="6" placeholder="Alergi" style="height: 105px;"></textarea>
                                               </div>
                                             </div>
                                           </div>
@@ -360,7 +365,7 @@
                                             <div class="form-group row">
                                               <label class="col-md-4 col-12 col-form-label">Nama Pasien</label>
                                               <div class="col-md-8 col-12">
-                                                <select id="id_pasien" name="id_pasien" class="form-control-sm select2" style="width: 100%">
+                                                <select id="pasien_id" name="pasien_id" class="form-control-sm select2" style="width: 100%">
                                                 </select>
                                               </div>
                                             </div>
@@ -426,8 +431,14 @@
                                       <div class="form-group row">
                                         <label class="col-md-4 col-12 col-form-label">Pilih Unit atau Poli</label>
                                         <div class="col-md-8 col-12">
-                                          <select id="poli" name="poli" class="form-control-sm select2" style="width: 100%">
+                                          <select id="unit_id" name="unit_id" class="form-control-sm select2" style="width: 100%">
                                           </select>
+                                        </div>
+                                      </div>
+                                      <div class="form-group row">
+                                        <label class="col-md-4 col-12 col-form-label">Keluhan</label>
+                                        <div class="col-md-8 col-12">
+                                          <textarea id="keluan" name="keluan" class="form-control form-control-sm m-input" rows="6" placeholder="Alamat Lengkap" style="height: 105px;"></textarea>
                                         </div>
                                       </div>
                                     </div>
@@ -477,7 +488,6 @@
                                     </div>
                                     <div class="col-md-4 col-12 float-right">
                                       <span id="informasi3">
-                                        
                                       </span>
                                     </div>
                                   </div>
@@ -485,15 +495,7 @@
                                   <div class="m-separator m-separator--dashed"></div>
 
                                   <div class="m-section row">
-                                    <div class="col-md-6 col-12 float-left">
-                                      <div class="form-group row">
-                                        <label class="col-md-4 col-12 col-form-label">Pilih Unit atau Poli</label>
-                                        <div class="col-md-8 col-12">
-                                          <select id="poli" name="poli" class="form-control-sm select2" style="width: 100%">
-                                          </select>
-                                        </div>
-                                      </div>
-                                    </div>
+
                                   </div>
                                 </div>
                               </div>
