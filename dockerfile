@@ -1,6 +1,4 @@
-FROM php:alpine
-
-RUN docker-php-ext-install pdo pdo_mysql pdo_pgsql
+FROM lorisleiva/laravel-docker
 
 # Create app directory
 WORKDIR /opt/app
