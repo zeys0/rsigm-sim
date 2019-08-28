@@ -81,10 +81,9 @@ class PendaftaranController extends Controller
             $statusIdCard++;
         };
 
-        if ($statusIdCard<3) {
+        if ($statusIdCard<=3) {
             $checkPasienAvailable   =   Pasien::where( 
-                function ($query) use ($request) 
-                {
+                function ($query) use ($request) {
                     if (!empty($request->ktp)) {
                         $query->orWhere('ktp', '=', $request->ktp);
                     }
@@ -99,35 +98,33 @@ class PendaftaranController extends Controller
             ->where('deleted_at', 'is not', null)
             ->get();
 
-            if (count($checkPasienAvailable)==0){
+            if (count($checkPasienAvailable)==0 ) {
                 DB::beginTransaction();
                 try {
-                    $newNomorRm   = $this->createNewNomorRm();
-                    $kode_baru    = DB::table('tabel_jual')->select(DB::raw('IFNULL(MAX(kode_jual),0) as id_max'))
-                        ->where('kode_jual', 'like', '%' . $awalan . '%')
-                        ->get();
-                    $kode_trans   = $awalan . str_pad(((int)(substr($kode_baru[0]->id_max,-5))+1), 5, "0", STR_PAD_LEFT);
-                    $idPasienCreated  = Pasien::create([
-                                            'nama'              =>  $request->nama,
-                                            'nomor_rm'          =>  $newNomorRm,
-                                            'alamat'            =>  $request->alamat,
-                                            'agama'             =>  $request->agama,
-                                            'golongan_darah'    =>  $request->golongan_darah,
-                                            'tanggal_lahir'     =>  date('Y-m-d', strtotime($request->tanggal_lahir)),
-                                            'kelamin'           =>  $request->kelamin,
-                                            'status_pernikahan' =>  $request->status_pernikahan,
-                                            'telp'              =>  $request->telp,
-                                            'ktp'               =>  ((!empty($request->ktp)) ? $request->ktp : ''),
-                                            'sim'               =>  ((!empty($request->ktp)) ? $request->ktp : ''),
-                                            'passport'          =>  ((!empty($request->ktp)) ? $request->ktp : ''),
-                                            'alergi'            =>  $request->alergi
-                                        ]);
+                    $newNomorRm       = $this->createNewNomorRm();
+                    $idPasienCreated  = Pasien::create( 
+                        [
+                            'nama'              =>  $request->nama,
+                            'nomor_rm'          =>  $newNomorRm,
+                            'alamat'            =>  $request->alamat,
+                            'agama'             =>  $request->agama,
+                            'golongan_darah'    =>  $request->golongan_darah,
+                            'tanggal_lahir'     =>  date('Y-m-d', strtotime($request->tanggal_lahir)),
+                            'kelamin'           =>  $request->kelamin,
+                            'status_pernikahan' =>  $request->status_pernikahan,
+                            'telp'              =>  $request->telp,
+                            'ktp'               =>  ((!empty($request->ktp)) ? $request->ktp : ''),
+                            'sim'               =>  ((!empty($request->ktp)) ? $request->ktp : ''),
+                            'passport'          =>  ((!empty($request->ktp)) ? $request->ktp : ''),
+                            'alergi'            =>  $request->alergi
+                        ]
+                    );
                     DB::commit();
                     // all good
                     $response         = array(
-                      'status'          =>  true,
-                      'message'         =>  'Simpan data sukses.',
-                      'note'            =>  $idPasienCreated
+                        'status'          =>  true,
+                        'message'         =>  'Simpan data sukses.',
+                        'note'            =>  $idPasienCreated
                     );
                 } catch (\Exception $e) {
                     DB::rollback();
@@ -158,12 +155,12 @@ class PendaftaranController extends Controller
 
     public function dataPasienSelectOption(Request $request)
     {
-        $dataPasienSelectOption      = Pasien::select('id', 'nm', 'almt', 'tgl_lhr', 'telp')
-                                            ->where('del', '=', false)
-                                            ->where(DB::raw('UPPER(nm)'), 'like', '%' . strtoupper($request->q) . '%')
-                                            ->offset(0)
-                                            ->limit($request->page)
-                                            ->get();
+        $dataPasienSelectOption      =  Pasien::select('id', 'nm', 'almt', 'tgl_lhr', 'telp')
+            ->where('del', '=', false)
+            ->where(DB::raw('UPPER(nm)'), 'like', '%' . strtoupper($request->q) . '%')
+            ->offset(0)
+            ->limit($request->page)
+            ->get();
         $result_pasien_select_option  = array(
             'total_count'                 => 0,
             'incomplete_results'          => true,
@@ -172,7 +169,7 @@ class PendaftaranController extends Controller
         return response()->json($result_pasien_select_option);
     }
 
-    public function data_detail_pasien(Request $request)
+    public function dataDetailPasien(Request $request) 
     {
         $data_detail_pasien             = Pasien::where('id', '=', $request->id)
                                             ->where('del', '=', false)
@@ -180,14 +177,14 @@ class PendaftaranController extends Controller
         return response()->json($data_detail_pasien);
     }
 
-    public function data_dokter_select_option(Request $request)
+    public function dataDokterSelectOption(Request $request)
     {
         $data_dokter_select_option      = M_peg::select('id', 'nm')
-                                            ->where('del', '=', false)
-                                            ->where(DB::raw('UPPER(nm)'), 'like', '%' . strtoupper($request->q) . '%')
-                                            ->offset(0)
-                                            ->limit($request->page)
-                                            ->get();
+            ->where('del', '=', false)
+            ->where(DB::raw('UPPER(nm)'), 'like', '%' . strtoupper($request->q) . '%')
+            ->offset(0)
+            ->limit($request->page)
+            ->get();
         $result_dokter_select_option  = array(
             'total_count'                 => 0,
             'incomplete_results'          => true,
@@ -200,9 +197,9 @@ class PendaftaranController extends Controller
     {
         $defaultFormat    = date('Y-m-');          
         $getLastNomorRm   = DB::table('pasien')->select(DB::raw('IFNULL(MAX(nomor_rm),0) as id_max'))
-                            ->where('kode_jual', 'like', '%' . $defaultFormat . '%')
-                            ->first();
-        $resultNewNomorRm = $awalan . str_pad(((int)(substr($getLastNomorRm->id_max,-5))+1), 5, "0", STR_PAD_LEFT);
+            ->where('nomor_rm', 'like', '%' . $defaultFormat . '%')
+            ->first();
+        $resultNewNomorRm = $defaultFormat . str_pad(((int)(substr($getLastNomorRm->id_max, -5))+1), 5, "0", STR_PAD_LEFT);
         return $resultNewNomorRm;
     }
 }

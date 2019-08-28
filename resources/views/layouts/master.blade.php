@@ -219,10 +219,8 @@
 
         <!-- Duallistbox -->
         <script src="{{ asset('assets/plugins/duallistbox/jquery.bootstrap-duallistbox.js') }}"></script>
+        <script src="{{ asset('assets/plugins/jquery.form/jquery.form.js') }}"></script>
 
-        <!-- <script src="{{ asset('assets/custom/js/my.js') }}" type="text/javascript"></script> -->
-        <!-- <script src="{{ asset('assets/custom/js/main.js') }}" type="text/javascript"></script> -->
-        <!--end:: Custom JS -->
         <script>
           $('.rupiah').on('keyup',function(){
             var awal 	= numeral($(this).val()).value();

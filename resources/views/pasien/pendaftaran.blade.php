@@ -83,7 +83,7 @@
               <ul class="m-portlet__nav">
                 <li class="m-portlet__nav-item">
                   <button type="button" id="btn-add" class="btn m-btn--pill btn-success m-btn--wide btn-sm float-right" style="min-width: 50px;"> 
-                    <i class="fa fa-plus-circle"> Add</i>
+                    <i class="fa fa-plus-circle"> Tambah Data</i>
                   </button>
                 </li>
               </ul>
@@ -519,7 +519,7 @@
                               </a>
                             </div>
                             <div class="col-md-6 col-12 m--align-right">
-                              <a href="#" class="btn btn-success m-btn m-btn--custom m-btn--icon" data-wizard-action="submit">
+                              <a href="#" id="btn-submit" class="btn btn-success m-btn m-btn--custom m-btn--icon" data-wizard-action="submit">
                                 <span>
                                   <i class="la la-check"></i>&nbsp;&nbsp;
                                   <span>Submit</span>
@@ -552,12 +552,6 @@
   <!-- javascript body here -->
   <script src="{{asset('assets/metronic/demo/default/custom/crud/wizard/wizard.js')}}" type="text/javascript"></script>
   <script type="text/javascript">
-    // $('.tanggal').datepicker({
-    //   // format : "dd-mm-yyyy",
-    //   dateFormat: 'dd-mm-yyyy',
-    //   autoclose : true
-    // });
-
     $('#id_dokter').select2({
       placeholder: {
         text: '-- Pilih Nama Dokter --'
@@ -591,40 +585,41 @@
 
       $('#btn-submit').on('click',function(){
         swal({
-          title: "Simpan Transaksi?",
-          text: "",
-          type: "",
-          imageUrl: 	"{{URL::asset('assets/icon/ask.png')}}",
-          showCancelButton: true,
-          showLoaderOnConfirm: true,
-          confirmButtonColor: "#00a65a",
-          confirmButtonText: "Simpan",
-          cancelButtonText: "Batal",
-          closeOnConfirm: false,
-          closeOnCancel: true
-        },
-        function(isConfirm){
-          if (isConfirm) {
-            $('#form-transaksi').ajaxForm({
-              success: 	function(response){
-                if(response.status==true){
-                  swal(response.message);
-                  // get_po();
-                  $('#modal-bayar').modal('hide');
-                  $('#btn-batal').click();
-
-                  var cetak = 'cetak_nota_retur_pembelian?kode=' + response.kode_trans;
-                  var win = window.open( cetak, '_blank');
-                }else{
-                  swal(response.message);
+            title: 'Simpan data pendaftaran?',
+            text: "",
+            type: "question",
+            showCancelButton: true,
+            confirmButtonText: 'Simpan'
+        }).then(function(result) {
+            if (result.value) {
+              var dataForm = $("#m_form").serialize();
+              $.ajax({
+                headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+                url: "pendaftaran/create",
+                type: "post",
+                data: dataForm ,
+                success: function (response) {
+                  if(response.status==true){
+                    swal({
+                      title:    response.message,
+                      type:     'success'
+                    });
+                    $('#modal-transaction').modal('hide');
+                    $('#m_form')[0].reset();
+                    refresh_data();
+                  }else{
+                    swal({
+                      title:    response.message,
+                      type:     'error'
+                    });
+                  }
+                },
+                error: function(jqXHR, textStatus, errorThrown) {
+                  console.log(textStatus, errorThrown);
                 }
-              },
-              error: function(){
-                swal('Transaksi Error');
-              }
-            }).submit();
-          }
-        });	
+              });
+            }
+        });
       });
     });
 
@@ -643,21 +638,22 @@
                           method: 'POST',
                         },
         columns:        [
-                          { data: 'DT_RowIndex',    class: 'text-center', width: '40px',  orderable: false,  searchable: false },
-                          { data: 'nomor_rm',             class: 'text-center'  },
+                          { data: 'DT_RowIndex',      class: 'text-center',   width: '40px',  orderable: false,  searchable: false },
+                          { data: 'nomor_rm',         class: 'text-center'    },
                           { data: 'nama',             },
                           { data: 'alamat'            },
-                          { data: 'tanggal_lahir',        class: 'text-center',   render: function (data, type, row) 
-                            {
-                            return create_tanggal_indo(data);}
-                          },
-                          { data: 'kelamin'            },
-                          { data: 'created_at',     class: 'text-center',   render: function (data, type, row) 
+                          { data: 'tanggal_lahir',    class: 'text-center',   render: function (data, type, row) 
                             {
                               return create_tanggal_indo(data);
                             }
                           },
-                          { data: 'action',         class: 'text-center',   orderable: false,  searchable: false   }
+                          { data: 'kelamin'           },
+                          { data: 'created_at',       class: 'text-center',   render: function (data, type, row) 
+                            {
+                              return create_tanggal_indo(data);
+                            }
+                          },
+                          { data: 'action',           class: 'text-center',   width: '60px',  orderable: false,  searchable: false }
                         ]
       });
     }
