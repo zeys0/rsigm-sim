@@ -90,35 +90,44 @@ class PendaftaranController extends Controller
                                     ->where('deleted_at', 'is not', null)
                                     ->get();
           if (count($checkPasienAvailable)==0){
-                try {
-                    $newNomorRm   = $this->createNewNomorRm();
-                    $kode_baru    = DB::table('tabel_jual')->select(DB::raw('IFNULL(MAX(kode_jual),0) as id_max'))
-                        ->where('kode_jual', 'like', '%' . $awalan . '%')
-                        ->get();
-                    $kode_trans   = $awalan . str_pad(((int)(substr($kode_baru[0]->id_max,-5))+1), 5, "0", STR_PAD_LEFT);
-                    $idPasienCreated  = Pasien::create([
-                                            'nama'              =>  $request->nama,
-                                            'nomor_rm'          =>  $newNomorRm,
-                                            'alamat'            =>  $request->alamat,
-                                            'agama'             =>  $request->agama,
-                                            'golongan_darah'    =>  $request->golongan_darah,
-                                            'tanggal_lahir'     =>  date('Y-m-d', strtotime($request->tanggal_lahir)),
-                                            'kelamin'           =>  $request->kelamin,
-                                            'status_pernikahan' =>  $request->status_pernikahan,
-                                            'telp'              =>  $request->telp,
-                                            'ktp'               =>  ((!empty($request->ktp)) ? $request->ktp : ''),
-                                            'sim'               =>  ((!empty($request->ktp)) ? $request->ktp : ''),
-                                            'passport'          =>  ((!empty($request->ktp)) ? $request->ktp : ''),
-                                            'alergi'            =>  $request->alergi
-                                        ]);
-                    $response         = array(
-                      'status'          =>  true,
-                      'message'         =>  'Simpan data sukses.',
-                      'note'            =>  $idPasienCreated
-                    );
-                } catch (\Exception $th) {
-                  //throw $th;
-                }
+              DB::beginTransaction();
+              try {
+                  $newNomorRm   = $this->createNewNomorRm();
+                  $kode_baru    = DB::table('tabel_jual')->select(DB::raw('IFNULL(MAX(kode_jual),0) as id_max'))
+                      ->where('kode_jual', 'like', '%' . $awalan . '%')
+                      ->get();
+                  $kode_trans   = $awalan . str_pad(((int)(substr($kode_baru[0]->id_max,-5))+1), 5, "0", STR_PAD_LEFT);
+                  $idPasienCreated  = Pasien::create([
+                                          'nama'              =>  $request->nama,
+                                          'nomor_rm'          =>  $newNomorRm,
+                                          'alamat'            =>  $request->alamat,
+                                          'agama'             =>  $request->agama,
+                                          'golongan_darah'    =>  $request->golongan_darah,
+                                          'tanggal_lahir'     =>  date('Y-m-d', strtotime($request->tanggal_lahir)),
+                                          'kelamin'           =>  $request->kelamin,
+                                          'status_pernikahan' =>  $request->status_pernikahan,
+                                          'telp'              =>  $request->telp,
+                                          'ktp'               =>  ((!empty($request->ktp)) ? $request->ktp : ''),
+                                          'sim'               =>  ((!empty($request->ktp)) ? $request->ktp : ''),
+                                          'passport'          =>  ((!empty($request->ktp)) ? $request->ktp : ''),
+                                          'alergi'            =>  $request->alergi
+                                      ]);
+                  DB::commit();
+                  // all good
+                  $response         = array(
+                    'status'          =>  true,
+                    'message'         =>  'Simpan data sukses.',
+                    'note'            =>  $idPasienCreated
+                  );
+              } catch (\Exception $e) {
+                  DB::rollback();
+                  // something went wrong
+                  $response   =   array(
+                      'status'    =>  false,
+                      'message'   =>  'Simpan data gagal.',
+                      'note'      =>  $e->getMessage()
+                  );
+              }
           } else {
               $response = array(
                   'status'  =>  false,
