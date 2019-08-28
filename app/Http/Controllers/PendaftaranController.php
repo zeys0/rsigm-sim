@@ -31,23 +31,15 @@ class PendaftaranController extends Controller
     return view('pasien.pendaftaran');
   }
   
-  public function data_pendaftaran_pasien()
+  public function dataPendaftaranPasien()
   {
-    $data   = Pasien::where('del', '=', 'f');
+    $data   = Pasien::where('deleted_at', '=', null);
     return Datatables::of($data)
       ->addColumn('action', function ($data) {
-        // return '<div class="btn-group">
-        //       <button id="btn-ubah" class="btn btn-xs btn-warning" 
-        //         data-kode="'  .   $data->id     . '" 
-        //         ><i class="icon-note"></i></button>
-        //       <button id="btn-hapus" class="btn btn-xs btn-danger" 
-        //         data-kode="'  .   $data->id   . '" 
-        //         ><i class="icon-trash"></i></button>
-        //     </div>';
-        return  '<a class="btn m-btn m-btn--hover-brand m-btn--icon m-btn--icon-only m-btn--pill btn-sm">
+       return  '<a class="btn m-btn m-btn--hover-brand m-btn--icon m-btn--icon-only m-btn--pill btn-sm" data-kode="' . $data->id . '">
                   <i class="fa fa-pencil-alt"></i>
                 </a>
-                <a class="btn m-btn m-btn--hover-brand m-btn--icon m-btn--icon-only m-btn--pill btn-sm">
+                <a class="btn m-btn m-btn--hover-brand m-btn--icon m-btn--icon-only m-btn--pill btn-sm" data-kode="' . $data->id . '">
                   <i class="fa fa-trash"></i>
                 </a>';
       })
@@ -55,9 +47,9 @@ class PendaftaranController extends Controller
       ->make(true);
   }
 
-  public function data_pasien_select_option(Request $request)
+  public function dataPasienSelectOption(Request $request)
   {
-    $data_pasien_select_option      = Pasien::select('id', 'nm', 'almt', 'tgl_lhr', 'telp')
+    $dataPasienSelectOption      = Pasien::select('id', 'nm', 'almt', 'tgl_lhr', 'telp')
                                         ->where('del', '=', false)
                                         ->where(DB::raw('UPPER(nm)'), 'like', '%' . strtoupper($request->q) . '%')
                                         ->offset(0)
