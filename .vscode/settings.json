@@ -1,5 +1,8 @@
 {
   "git.ignoreLimitWarning": true,
   "phpcs.standard": "./phpcs.xml",
-  "phpcs.showSources": true
+  "phpcs.showSources": true,
+  "phpcs.ignorePatterns": [
+    "/vendor"
+  ]
 }
