@@ -35,30 +35,37 @@ class PendaftaranController extends Controller
         $data   = Pasien::with('logPendaftaran')
                       ->where('deleted_at', '=', null);
         return Datatables::of($data)
-            ->addColumn('action', function ($data) { 
-                return  '<a class="btn m-btn m-btn--hover-brand m-btn--icon m-btn--icon-only m-btn--pill btn-sm" data-kode="' . $data->id . '">
-                            <i class="fa fa-pencil-alt"></i>
-                          </a>
-                          <a class="btn m-btn m-btn--hover-brand m-btn--icon m-btn--icon-only m-btn--pill btn-sm" data-kode="' . $data->id . '">
-                            <i class="fa fa-trash"></i>
-                          </a>';
-            })
+            ->addColumn(
+                'action',
+                function ($data) { 
+                    return  '<a class="btn m-btn m-btn--hover-brand m-btn--icon' .
+                             'm-btn--icon-only m-btn--pill btn-sm" data-kode="' . $data->id . '">
+                                <i class="fa fa-pencil-alt"></i>
+                            </a>
+                            <a class="btn m-btn m-btn--hover-brand m-btn--icon m-btn--icon-only m-btn--pill btn-sm" data-kode="' . $data->id . '">
+                                <i class="fa fa-trash"></i>
+                            </a>';
+                }
+            )
             ->addIndexColumn()
             ->make(true);
     }
 
     public function createPendaftaranPasien(Request $request) 
     {
-        $this->validate($request, [
-            'nama'              =>  'required',
-            'alamat'            =>  'required',
-            'agama'             =>  'required',
-            'golongan_darah'    =>  'required',
-            'tanggal_lahir'     =>  'required',
-            'kelamin'           =>  'required',
-            'status_pernikahan' =>  'required',
-            'telp'              =>  'required'
-        ]);
+        $this->validate(
+            $request, 
+            [
+                'nama'              =>  'required',
+                'alamat'            =>  'required',
+                'agama'             =>  'required',
+                'golongan_darah'    =>  'required',
+                'tanggal_lahir'     =>  'required',
+                'kelamin'           =>  'required',
+                'status_pernikahan' =>  'required',
+                'telp'              =>  'required'
+            ]
+        );
 
         $statusIdCard   = 0;
         // Jika value=3 maka pasien tidak memiliki idCard
@@ -75,19 +82,23 @@ class PendaftaranController extends Controller
         };
 
         if ($statusIdCard<3) {
-            $checkPasienAvailable   = Pasien::where(function($query) use ($request) {
-                                          if (!empty($request->ktp)) {
-                                              $query->orWhere('ktp', '=', $request->ktp);
-                                          }
-                                          if (!empty($request->sim)) {
-                                              $query->orWhere('sim', '=', $request->sim);
-                                          }
-                                          if (!empty($request->passport)) {
-                                            $query->orWhere('passport', '=', $request->passport);
-                                          }
-                                      })
-                                      ->where('deleted_at', 'is not', null)
-                                      ->get();
+            $checkPasienAvailable   =   Pasien::where( 
+                function ($query) use ($request) 
+                {
+                    if (!empty($request->ktp)) {
+                        $query->orWhere('ktp', '=', $request->ktp);
+                    }
+                    if (!empty($request->sim)) {
+                        $query->orWhere('sim', '=', $request->sim);
+                    }
+                    if (!empty($request->passport)) {
+                        $query->orWhere('passport', '=', $request->passport);
+                    }
+                }
+            )
+            ->where('deleted_at', 'is not', null)
+            ->get();
+
             if (count($checkPasienAvailable)==0){
                 DB::beginTransaction();
                 try {
