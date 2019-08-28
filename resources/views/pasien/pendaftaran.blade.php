@@ -182,7 +182,8 @@
                   </div>
 
                   <div class="m-wizard__form">
-                    <form class="m-form m-form--label-align-left- m-form--state-" id="formPendaftaran">
+                    <form class="m-form m-form--label-align-left- m-form--state-" id="m_form" method="POST" action="{{ url('pendaftaran/create') }}">
+                    {{ csrf_field() }} {{ method_field('POST') }}
                       <div class="m-portlet__body" style="border-bottom: 1px solid #e9ecef;">
                         <!--begin: Form Wizard Step 1-->
                         <div class="m-wizard__form-step m-wizard__form-step--current" id="m_wizard_form_step_1" style="min-height: 450px;">
@@ -220,19 +221,19 @@
                                             <div class="form-group row">
                                               <label class="col-md-4 col-12 col-form-label">Nama Pasien</label>
                                               <div class="col-md-8 col-12">
-                                                <input id="nama" name="nama" class="form-control form-control-sm m-input" type="text" value="" placeholder="Nama Pasien" required>
+                                                <input id="nama" name="nama" class="form-control form-control-sm m-input" type="text" value="" placeholder="Nama Pasien">
                                               </div>
                                             </div>
                                             <div class="form-group row">
                                               <label class="col-md-4 col-12 col-form-label">Alamat Lengkap</label>
                                               <div class="col-md-8 col-12">
-                                                <textarea id="alamat" name="alamat" class="form-control form-control-sm m-input" rows="6" placeholder="Alamat Lengkap" style="height: 105px;" required></textarea>
+                                                <textarea id="alamat" name="alamat" class="form-control form-control-sm m-input" rows="6" placeholder="Alamat Lengkap" style="height: 105px;"></textarea>
                                               </div>
                                             </div>
                                             <div class="form-group row">
                                               <label class="col-md-4 col-12 col-form-label">Agama</label>
                                               <div class="col-md-8 col-12">
-                                                <input id="agama" name="agama" class="form-control form-control-sm m-input" type="text" value="" placeholder="Agama" required>
+                                                <input id="agama" name="agama" class="form-control form-control-sm m-input" type="text" value="" placeholder="Agama">
                                               </div>
                                             </div>
                                             <div class="form-group row">
@@ -262,7 +263,7 @@
                                               <label class="col-md-4 col-12 col-form-label">Tanggal Lahir</label>
                                               <div class="col-md-8 col-12">
                                                 <div class="input-group date">
-                                                  <input id="tanggal_lahir" name="tanggal_lahir" type="text" class="form-control form-control-sm m-input tanggal" value="{{ date('d-m-Y') }}" readonly placeholder="Tanggal Lahir"/>
+                                                  <input id="tanggal_lahir" name="tanggal_lahir" type="text" class="form-control form-control-sm m-input tanggal" value="{{ date('d-m-Y') }}" placeholder="Tanggal Lahir"/>
                                                   <div class="input-group-append">
                                                     <span class="input-group-text">
                                                       <i class="la la-calendar-check-o"></i>
@@ -551,16 +552,11 @@
   <!-- javascript body here -->
   <script src="{{asset('assets/metronic/demo/default/custom/crud/wizard/wizard.js')}}" type="text/javascript"></script>
   <script type="text/javascript">
-    $('.tanggal').datepicker({
-      format : "dd-mm-yyyy",
-      autoclose : true
-    });
-
-    $('.pukul').timepicker({
-      format : 'HH:mm',
-      defaultTime: 'value',
-      use24hours: true
-    });
+    // $('.tanggal').datepicker({
+    //   // format : "dd-mm-yyyy",
+    //   dateFormat: 'dd-mm-yyyy',
+    //   autoclose : true
+    // });
 
     $('#id_dokter').select2({
       placeholder: {
@@ -591,6 +587,44 @@
             document.klmnsForm.klmn.value=response.klmn;
           }
         });
+      });
+
+      $('#btn-submit').on('click',function(){
+        swal({
+          title: "Simpan Transaksi?",
+          text: "",
+          type: "",
+          imageUrl: 	"{{URL::asset('assets/icon/ask.png')}}",
+          showCancelButton: true,
+          showLoaderOnConfirm: true,
+          confirmButtonColor: "#00a65a",
+          confirmButtonText: "Simpan",
+          cancelButtonText: "Batal",
+          closeOnConfirm: false,
+          closeOnCancel: true
+        },
+        function(isConfirm){
+          if (isConfirm) {
+            $('#form-transaksi').ajaxForm({
+              success: 	function(response){
+                if(response.status==true){
+                  swal(response.message);
+                  // get_po();
+                  $('#modal-bayar').modal('hide');
+                  $('#btn-batal').click();
+
+                  var cetak = 'cetak_nota_retur_pembelian?kode=' + response.kode_trans;
+                  var win = window.open( cetak, '_blank');
+                }else{
+                  swal(response.message);
+                }
+              },
+              error: function(){
+                swal('Transaksi Error');
+              }
+            }).submit();
+          }
+        });	
       });
     });
 

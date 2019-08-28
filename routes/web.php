@@ -1,4 +1,5 @@
 <?php
+
 use Illuminate\Support\Facades\Session;
 // Auth::routes();
 
@@ -33,6 +34,7 @@ Route::group(['middleware' => 'login.check'], function() {
   Route::prefix('pendaftaran')->group(function() {
     Route::get( '',                           'PendaftaranController@index'                     );
     Route::post('store',                      'PendaftaranController@dataPendaftaranPasien'     );
+    Route::post('create',                     'PendaftaranController@createPendaftaranPasien'     );
   });
 
   // TODO: Controllernya dipindah
