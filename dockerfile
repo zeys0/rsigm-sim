@@ -1,5 +1,7 @@
 FROM php:alpine
 
+RUN docker-php-ext-install pdo pdo_mysql pdo_pgsql
+
 # Create app directory
 WORKDIR /opt/app
 
