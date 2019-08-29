@@ -30,16 +30,15 @@ class PendaftaranController extends Controller
     public function index() 
     {
         $data['app']        = $this->app;
-        $data['instalasi']  = MasterInstalasi::where('deleted_at', '=', null)->get();
-        $data['unit']       = MasterUnit::where('deleted_at', '=', null)->get();
+        $data['instalasi']  = MasterInstalasi::get();
+        $data['unit']       = MasterUnit::get();
         return view('pasien.pendaftaran', $data);
     }
   
     public function dataPendaftaranPasien() 
     {
         $data   = LogPendaftaran::with('pasien')
-            ->with('masterInstalasi')
-            ->where('deleted_at', '=', null);
+            ->with('masterInstalasi');
 
         return Datatables::of($data)
             ->addColumn(

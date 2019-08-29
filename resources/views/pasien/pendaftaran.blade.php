@@ -671,13 +671,21 @@
                 data: dataForm ,
                 success: function (response) {
                   if(response.status==true){
+                    // swal({
+                    //   title:    response.message,
+                    //   type:     'success'
+                    // });
+                    // $('#modal-transaction').modal('hide');
+                    // $('#m_form')[0].reset();
+                    // refresh_data();
                     swal({
-                      title:    response.message,
-                      type:     'success'
+                      title: response.message,
+                      type: 'success',
+                      showCancelButton: false,
+                      confirmButtonText: 'OK'
+                    }).then(function(result) {
+                      location.reload();
                     });
-                    $('#modal-transaction').modal('hide');
-                    $('#m_form')[0].reset();
-                    refresh_data();
                   }else{
                     swal({
                       title:    response.message,

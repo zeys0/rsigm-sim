@@ -13,13 +13,12 @@ class MasterInstalasi extends Model
     protected $fillable     = [
         'id',
         'nama',
-        'deskripsi',
-        'created_at',
-        'updated_at',
-        'deleted_at'
+        'deskripsi'
     ];
 
     protected $hidden = [
+        'created_at',
+        'updated_at',
         'deleted_at'
     ];
 

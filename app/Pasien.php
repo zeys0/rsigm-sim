@@ -24,11 +24,13 @@ class Pasien extends Model
         'ktp',
         'sim',
         'passport',
-        'alergi',
-        'created_at'
+        'alergi'
     ];
 
     protected $hidden = [
+        'created_at',
+        'updated_at',
+        'deleted_at'
     ];
 
     public function logPendaftaran()
