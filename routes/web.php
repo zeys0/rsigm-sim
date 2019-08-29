@@ -42,14 +42,17 @@ Route::group(
                 Route::get('',                           'PendaftaranController@index');
                 Route::post('store',                     'PendaftaranController@dataPendaftaranPasien');
                 Route::post('create',                    'PendaftaranController@createPendaftaranPasien');
+                Route::get('checkKtp',                   'PendaftaranController@validasiKtp');
+                Route::get('checkSim',                   'PendaftaranController@validasiSim');
+                Route::get('checkPassport',              'PendaftaranController@validasiPassport');
             }
         );
 
         // TODO: Controllernya dipindah
         Route::prefix('master')->group( 
             function () {
-                Route::get('pasien',                     'UgdTransaksiController@data_pasien_select_option');
-                Route::get('dokter',                     'UgdTransaksiController@data_dokter_select_option');
+                Route::get('optionPasien',                'UgdTransaksiController@dataPasienSelectOption');
+                Route::get('optionDokter',                'UgdTransaksiController@dataDokterSelectOption');
             }
         );
     }

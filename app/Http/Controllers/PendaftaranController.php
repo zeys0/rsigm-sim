@@ -7,9 +7,12 @@ use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Hash;
 use DB;
 use App\Users;
-use App\M_peg;
 use App\Pasien;
+use App\LogPendaftaran;
+use App\MasterInstalasi;
+use App\MasterUnit;
 use Datatables;
+use Validator;
 
 class PendaftaranController extends Controller
 {
@@ -26,14 +29,18 @@ class PendaftaranController extends Controller
   
     public function index() 
     {
-        $data['app']    = $this->app;
-        return view('pasien.pendaftaran');
+        $data['app']        = $this->app;
+        $data['instalasi']  = MasterInstalasi::where('deleted_at', '=', null)->get();
+        $data['unit']       = MasterUnit::where('deleted_at', '=', null)->get();
+        return view('pasien.pendaftaran', $data);
     }
   
     public function dataPendaftaranPasien() 
     {
-        $data   = Pasien::with('logPendaftaran')
-                      ->where('deleted_at', '=', null);
+        $data   = LogPendaftaran::with('pasien')
+            ->with('masterInstalasi')
+            ->where('deleted_at', '=', null);
+
         return Datatables::of($data)
             ->addColumn(
                 'action',
@@ -53,103 +60,209 @@ class PendaftaranController extends Controller
 
     public function createPendaftaranPasien(Request $request) 
     {
-        $this->validate(
-            $request, 
-            [
-                'nama'              =>  'required',
-                'alamat'            =>  'required',
-                'agama'             =>  'required',
-                'golongan_darah'    =>  'required',
-                'tanggal_lahir'     =>  'required',
-                'kelamin'           =>  'required',
-                'status_pernikahan' =>  'required',
-                'telp'              =>  'required'
-            ]
-        );
-
-        $statusIdCard   = 0;
-        // Jika value=3 maka pasien tidak memiliki idCard
-        if (!empty($request->ktp)) {
-            $statusIdCard++;
-        };
-
-        if (!empty($request->sim)) {
-            $statusIdCard++;
-        };
-
-        if (!empty($request->passport)) {
-            $statusIdCard++;
-        };
-
-        if ($statusIdCard<=3) {
-            $checkPasienAvailable   =   Pasien::where( 
-                function ($query) use ($request) {
-                    if (!empty($request->ktp)) {
-                        $query->orWhere('ktp', '=', $request->ktp);
-                    }
-                    if (!empty($request->sim)) {
-                        $query->orWhere('sim', '=', $request->sim);
-                    }
-                    if (!empty($request->passport)) {
-                        $query->orWhere('passport', '=', $request->passport);
-                    }
-                }
-            )
-            ->where('deleted_at', 'is not', null)
-            ->get();
-
-            if (count($checkPasienAvailable)==0 ) {
-                DB::beginTransaction();
-                try {
-                    $newNomorRm       = $this->createNewNomorRm();
-                    $idPasienCreated  = Pasien::create( 
-                        [
-                            'nama'              =>  $request->nama,
-                            'nomor_rm'          =>  $newNomorRm,
-                            'alamat'            =>  $request->alamat,
-                            'agama'             =>  $request->agama,
-                            'golongan_darah'    =>  $request->golongan_darah,
-                            'tanggal_lahir'     =>  date('Y-m-d', strtotime($request->tanggal_lahir)),
-                            'kelamin'           =>  $request->kelamin,
-                            'status_pernikahan' =>  $request->status_pernikahan,
-                            'telp'              =>  $request->telp,
-                            'ktp'               =>  ((!empty($request->ktp)) ? $request->ktp : ''),
-                            'sim'               =>  ((!empty($request->ktp)) ? $request->ktp : ''),
-                            'passport'          =>  ((!empty($request->ktp)) ? $request->ktp : ''),
-                            'alergi'            =>  $request->alergi
-                        ]
-                    );
-                    DB::commit();
-                    // all good
-                    $response         = array(
-                        'status'          =>  true,
-                        'message'         =>  'Simpan data sukses.',
-                        'note'            =>  $idPasienCreated
-                    );
-                } catch (\Exception $e) {
-                    DB::rollback();
-                    // something went wrong
-                    $response   =   array(
-                        'status'    =>  false,
-                        'message'   =>  'Simpan data gagal.',
-                        'note'      =>  $e->getMessage()
-                    );
-                }
-            } else {
-                $response = array(
-                    'status'  =>  false,
-                    'message' =>  'Data sudah tersedia.',
-                    'note'    =>  ''
+        if (empty($request->pasien_id)) {
+            // return 'Pasien Baru';
+            // Pasien belum terdaftar, create pasien baru 
+            $validator = Validator::make( 
+                request()->all(), 
+                [
+                    'nama'              =>  'required',
+                    'alamat'            =>  'required',
+                    'agama'             =>  'required',
+                    'golongan_darah'    =>  'required',
+                    'tanggal_lahir'     =>  'required',
+                    'kelamin'           =>  'required',
+                    'status_pernikahan' =>  'required'
+                ]
+            );
+            
+            if ($validator->fails()) {
+                redirect()
+                    ->back()
+                    ->withErrors($validator->errors());
+                $response   =   array(
+                    'status'    =>  false,
+                    'message'   =>  'Data tidak lengkap.',
+                    'note'      =>  $validator->errors()
                 );
+            } else {
+                $statusIdCard   = 0;
+                // Jika value=3 maka pasien tidak memiliki idCard
+                if (!empty($request->ktp)) {
+                    $statusIdCard++;
+                };
+
+                if (!empty($request->sim)) {
+                    $statusIdCard++;
+                };
+
+                if (!empty($request->passport)) {
+                    $statusIdCard++;
+                };
+
+                if ($statusIdCard<=3) {
+                    $checkPasienAvailable   =   Pasien::where( 
+                        function ($query) use ($request) {
+                            if (!empty($request->ktp)) {
+                                $query->orWhere('ktp', '=', $request->ktp);
+                            }
+                            if (!empty($request->sim)) {
+                                $query->orWhere('sim', '=', $request->sim);
+                            }
+                            if (!empty($request->passport)) {
+                                $query->orWhere('passport', '=', $request->passport);
+                            }
+                        }
+                    )
+                    ->where('deleted_at', '=', null)
+                    ->get();
+
+                    if (count($checkPasienAvailable)==0 ) {
+                        DB::beginTransaction();
+                        try {
+                            $newNomorRm       = $this->createNewNomorRm();
+                            $idPasienCreated  = Pasien::create( 
+                                [
+                                    'nama'              =>  $request->nama,
+                                    'nomor_rm'          =>  $newNomorRm,
+                                    'alamat'            =>  $request->alamat,
+                                    'agama'             =>  $request->agama,
+                                    'golongan_darah'    =>  $request->golongan_darah,
+                                    'tanggal_lahir'     =>  date('Y-m-d', strtotime($request->tanggal_lahir)),
+                                    'kelamin'           =>  $request->kelamin,
+                                    'status_pernikahan' =>  $request->status_pernikahan,
+                                    'telp'              =>  $request->telp,
+                                    'ktp'               =>  ((!empty($request->ktp)) ? $request->ktp : ''),
+                                    'sim'               =>  ((!empty($request->ktp)) ? $request->ktp : ''),
+                                    'passport'          =>  ((!empty($request->ktp)) ? $request->ktp : ''),
+                                    'alergi'            =>  $request->alergi
+                                ]
+                            )->id;
+
+                            $idPendaftaranCreated   = LogPendaftaran::create(
+                                [
+                                    'nomor_pendaftaran'     => '',
+                                    'pasien_id'             => $idPasienCreated,
+                                    'nomor_rm'              => '',
+                                    'datetime'              => date('Y-m-d H:i:s'),
+                                    'user_id'               => Session::get('user_id'),
+                                    'instalasi_id'          => $request->instalasi_id
+                                ]
+                            )->id;
+                            DB::commit();
+                            // all good
+                            $response         = array(
+                                'status'          =>  true,
+                                'message'         =>  'Simpan data sukses.',
+                                'note'            =>  $idPasienCreated
+                            );
+                        } catch (\Exception $e) {
+                            DB::rollback();
+                            // something went wrong
+                            $response   =   array(
+                                'status'    =>  false,
+                                'message'   =>  'Simpan data gagal.',
+                                'note'      =>  $e->getMessage()
+                            );
+                        }
+                    } else {
+                        $response = array(
+                            'status'  =>  false,
+                            'message' =>  'Data sudah tersedia.',
+                            'note'    =>  ''
+                        );
+                    }
+                } else {
+                    $response = array(
+                        'status'  =>  false,
+                        'message' =>  'Setidaknya harus memiliki satu Tanda Pengenal (KTP/SIM/Passport).',
+                        'note'    =>  ''
+                    );
+                }
             }
         } else {
-            $response = array(
-                'status'  =>  false,
-                'message' =>  'Setidaknya harus memiliki satu Tanda Pengenal (KTP/SIM/Passport).',
-                'note'    =>  ''
+            // return 'Pasien Lama';
+            $idPendaftaranCreated   = LogPendaftaran::create(
+                [
+                    'nomor_pendaftaran'     => '',
+                    'pasien_id'             => $request->pasien_id,
+                    'nomor_rm'              => '',
+                    'datetime'              => date('Y-m-d H:i:s'),
+                    'user_id'               => Session::get('user_id'),
+                    'instalasi_id'          => $request->instalasi_id
+                ]
+            )->id;
+
+            $response         = array(
+                'status'          =>  true,
+                'message'         =>  'Simpan data sukses.',
+                'note'            =>  $idPendaftaranCreated
             );
         }
 
+        return response()->json($response);
+    }
+
+    public function validasiKtp(Request $request)
+    {
+        $checkValidasiKtp   = Pasien::where('ktp', '=', $request->id)
+        ->first();
+
+        if ($checkValidasiKtp) {
+            $response   = array(
+                'status'  => false,
+                'message' => 'KTP : ' . $request->id . ' sudah tersedia.',
+                'note'    => '<i class="la la-times" style="color: #f4516c;"></i>'
+            );
+        } else {
+            $response   = array(
+                'status'  => true,
+                'message' => 'KTP belum tersedia.',
+                'note'    => '<i class="la la-check" style="color: #299781;"></i>'
+            );
+        }
+        return response()->json($response);
+    }
+
+    public function validasiSim(Request $request)
+    {
+        $checkValidasiSim   = Pasien::where('sim', '=', $request->id)
+        ->first();
+
+        if ($checkValidasiSim) {
+            $response   = array(
+                'status'  => false,
+                'message' => 'SIM : ' . $request->id . ' sudah tersedia.',
+                'note'    => '<i class="la la-times" style="color: #f4516c;"></i>'
+            );
+        } else {
+            $response   = array(
+                'status'  => true,
+                'message' => 'SIM belum tersedia.',
+                'note'    => '<i class="la la-check" style="color: #299781;"></i>'
+            );
+        }
+        return response()->json($response);
+    }
+
+    public function validasiPassport(Request $request)
+    {
+        $checkValidasiPassport   = Pasien::where('passport', '=', $request->id)
+        ->first();
+
+        if ($checkValidasiPassport) {
+            $response   = array(
+                'status'  => false,
+                'message' => 'Passport : ' . $request->id . ' sudah tersedia.',
+                'note'    => '<i class="la la-times" style="color: #f4516c;"></i>'
+            );
+        } else {
+            $response   = array(
+                'status'  => true,
+                'message' => 'Passport belum tersedia.',
+                'note'    => '<i class="la la-check" style="color: #299781;"></i>'
+            );
+        }
         return response()->json($response);
     }
 

@@ -96,6 +96,7 @@
                   <thead>
                     <tr>
                       <th style="text-align: center;">Detail</th>
+                      <th style="text-align: center;">Instalasi</th>
                       <th style="text-align: center;">No. RM</th>
                       <th style="text-align: center;">Nama Pasien</th>
                       <th style="text-align: center;">Alamat Lengkap</th>
@@ -159,7 +160,7 @@
                           </a>
                           <div class="m-wizard__step-info">
                             <div class="m-wizard__step-title">
-                              2. Pilih Unit atau Poli
+                              2. Pilih Instalasi
                             </div>
                             <div class="m-wizard__step-desc">
                             </div>
@@ -322,7 +323,7 @@
                                                 <div class="m-input-icon m-input-icon--right">
                                                   <input type="text" id="ktp" name="ktp" class="form-control form-control-sm m-input" placeholder="KTP">
                                                   <span class="m-input-icon__icon m-input-icon__icon--right">
-                                                    <span><i class="la la-check" style="color: #299781;"></i></span>
+                                                    <span id="ktp_icon"></span>
                                                   </span>
                                                 </div>
                                               </div>
@@ -333,7 +334,7 @@
                                                 <div class="m-input-icon m-input-icon--right">
                                                   <input type="text" id="sim" name="sim" class="form-control form-control-sm m-input" placeholder="SIM">
                                                   <span class="m-input-icon__icon m-input-icon__icon--right">
-                                                    <span><i class="la la-times" style="color: #f4516c;"></i></span>
+                                                    <span id="sim_icon"></span>
                                                   </span>
                                                 </div>
                                               </div>
@@ -344,7 +345,7 @@
                                                 <div class="m-input-icon m-input-icon--right">
                                                   <input type="text" id="passport" name="passport" class="form-control form-control-sm m-input" placeholder="Passport">
                                                   <span class="m-input-icon__icon m-input-icon__icon--right">
-                                                    <span><i class="la la-check" style="color: #299781;"></i></span>
+                                                    <span id="passport_icon"></span>
                                                   </span>
                                                 </div>
                                               </div>
@@ -430,16 +431,21 @@
                                   <div class="m-section row">
                                     <div class="col-md-6 col-12 float-left">
                                       <div class="form-group row">
-                                        <label class="col-md-4 col-12 col-form-label">Pilih Unit atau Poli</label>
+                                        <label class="col-md-4 col-12 col-form-label">Pilihan Instalasi</label>
                                         <div class="col-md-8 col-12">
-                                          <select id="unit_id" name="unit_id" class="form-control-sm select2" style="width: 100%">
+                                          <select id="instalasi_id" name="instalasi_id" class="form-control-sm select2" style="width: 100%">
+                                            <?php
+                                              foreach ($instalasi as $instalasi) {
+                                                echo '<option value="' . $instalasi->id . '">' . $instalasi->nama . '</option>';
+                                              }
+                                            ?>
                                           </select>
                                         </div>
                                       </div>
                                       <div class="form-group row">
                                         <label class="col-md-4 col-12 col-form-label">Keluhan</label>
                                         <div class="col-md-8 col-12">
-                                          <textarea id="keluan" name="keluan" class="form-control form-control-sm m-input" rows="6" placeholder="Alamat Lengkap" style="height: 105px;"></textarea>
+                                          <textarea id="keluhan" name="keluhan" class="form-control form-control-sm m-input" rows="6" placeholder="Keluhan" style="height: 105px;"></textarea>
                                         </div>
                                       </div>
                                     </div>
@@ -552,11 +558,13 @@
   <!-- javascript body here -->
   <script src="{{asset('assets/metronic/demo/default/custom/crud/wizard/wizard.js')}}" type="text/javascript"></script>
   <script type="text/javascript">
-    $('#id_dokter').select2({
-      placeholder: {
-        text: '-- Pilih Nama Dokter --'
-      }
-    });
+    var informasiPasien1;
+    var informasiPasien2;
+    // $('#id_dokter').select2({
+    //   placeholder: {
+    //     text: '-- Pilih Nama Dokter --'
+    //   }
+    // });
 
     $(document).ready(function () {
       refresh_data();
@@ -581,6 +589,69 @@
             document.klmnsForm.klmn.value=response.klmn;
           }
         });
+      });
+
+      $('#ktp').on('change', function(){
+        if ($(this).val()!=''){
+          $.ajax({
+            url: "pendaftaran/checkKtp?id=" + $(this).val(),
+            type: "get",
+            success: function (response) {
+              if(response.status==true){
+                $('#ktp_icon').html(response.note);
+              }else{
+                $('#ktp_icon').html(response.note);
+              }
+            },
+            error: function(jqXHR, textStatus, errorThrown) {
+              console.log(textStatus, errorThrown);
+            }
+          });
+        } else {
+          $('#ktp_icon').html('');
+        }
+      });
+
+      $('#sim').on('change', function(){
+        if ($(this).val()!=''){
+          $.ajax({
+            url: "pendaftaran/checkSim?id=" + $(this).val(),
+            type: "get",
+            success: function (response) {
+              if(response.status==true){
+                $('#sim_icon').html(response.note);
+              }else{
+                $('#sim_icon').html(response.note);
+              }
+            },
+            error: function(jqXHR, textStatus, errorThrown) {
+              console.log(textStatus, errorThrown);
+            }
+          });
+        } else {
+          $('#sim_icon').html('');
+        }
+      });
+
+      $('#passport').on('change', function(){
+        if ($(this).val()!=''){
+          $.ajax({
+            url: "pendaftaran/checkPassport?id=" + $(this).val(),
+            type: "get",
+            success: function (response) {
+              if(response.status==true){
+                $('#passport_icon').html(response.note);
+              }else{
+                $('#passport_icon').html(response.note);
+              }
+            },
+            error: function(jqXHR, textStatus, errorThrown) {
+              console.log(textStatus, errorThrown);
+            }
+          });
+        } else {
+          $('#passport_icon').html('');
+        }
       });
 
       $('#btn-submit').on('click',function(){
@@ -638,29 +709,30 @@
                           method: 'POST',
                         },
         columns:        [
-                          { data: 'DT_RowIndex',      class: 'text-center',   width: '40px',  orderable: false,  searchable: false },
-                          { data: 'nomor_rm',         class: 'text-center'    },
-                          { data: 'nama',             },
-                          { data: 'alamat'            },
-                          { data: 'tanggal_lahir',    class: 'text-center',   render: function (data, type, row) 
+                          { data: 'DT_RowIndex',            class: 'text-center',   width: '40px',  orderable: false,  searchable: false },
+                          { data: 'master_instalasi.nama',  },
+                          { data: 'pasien.nomor_rm',        class: 'text-center'    },
+                          { data: 'pasien.nama',            },
+                          { data: 'pasien.alamat'           },
+                          { data: 'pasien.tanggal_lahir',   class: 'text-center',   render: function (data, type, row) 
                             {
                               return create_tanggal_indo(data);
                             }
                           },
-                          { data: 'kelamin'           },
-                          { data: 'created_at',       class: 'text-center',   render: function (data, type, row) 
+                          { data: 'pasien.kelamin'          },
+                          { data: 'created_at',             class: 'text-center',   render: function (data, type, row) 
                             {
                               return create_tanggal_indo(data);
                             }
                           },
-                          { data: 'action',           class: 'text-center',   width: '60px',  orderable: false,  searchable: false }
+                          { data: 'action',                 class: 'text-center',   width: '60px',  orderable: false,  searchable: false }
                         ]
       });
     }
 
-    $('#id_pasien').select2({
+    $('#pasien_id').select2({
       ajax: {
-        url:        'get_data_pasien',
+        url:        'master/optionPasien',
         dataType:   'json',
         delay:      500,
         data: function (params) {
@@ -670,10 +742,6 @@
           };
         },
         processResults: function (data, params) {
-          // parse the results into the format expected by Select2
-          // since we are using custom formatting functions we do not need to
-          // alter the remote JSON data, except to indicate that infinite
-          // scrolling can be used
           params.page = params.page || 1;
 
           return {
@@ -709,16 +777,16 @@
         "</div>"
       );
 
-      $container.find(".select2-result-repository__title").text(repo.nm);
-      $container.find(".select2-result-repository__address").append(repo.almt);
-      $container.find(".select2-result-repository__birthday").append(repo.tgl_lhr);
-      $container.find(".select2-result-repository__phone").append(repo.telp);
+      $container.find(".select2-result-repository__title").text(repo.nama);
+      $container.find(".select2-result-repository__address").append(repo.alamat);
+      $container.find(".select2-result-repository__birthday").append(repo.tanggal_lahir);
+      $container.find(".select2-result-repository__phone").append(repo.nomor_rm);
 
       return $container;
     }
 
     function formatRepoSelection (repo) {
-      return repo.nm || repo.nm;
+      return repo.nama || repo.nama;
     }
   </script>
 @endsection

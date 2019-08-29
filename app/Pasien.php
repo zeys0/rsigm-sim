@@ -4,35 +4,35 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Pasien extends Model 
+class Pasien extends Model
 {
-  protected $connection = 'mysql';
-  protected $table      = 'pasien';
-  protected $softDelete = true;
+    protected $connection   = 'mysql';
+    protected $table        = 'pasien';
+    protected $softDelete   = true;
 
-  protected $fillable = [
-    'id',
-    'nomor_rm',
-    'nama',
-    'alamat',
-    'agama', 
-    'golongan_darah', 
-    'tanggal_lahir',
-    'kelamin',
-    'status_pernikahan',
-    'telp',
-    'ktp',
-    'sim',
-    'passport',
-    'alergi',
-    'created_at'
-  ];
+    protected $fillable     = [
+        'id',
+        'nomor_rm',
+        'nama',
+        'alamat',
+        'agama', 
+        'golongan_darah', 
+        'tanggal_lahir',
+        'kelamin',
+        'status_pernikahan',
+        'telp',
+        'ktp',
+        'sim',
+        'passport',
+        'alergi',
+        'created_at'
+    ];
 
-  protected $hidden = [
-  ];
+    protected $hidden = [
+    ];
 
-  public function logPendaftaran(){
-    return $this->belongsTo('App\LogPendaftaran', 'id', 'pasien_id');
-  }
-
+    public function logPendaftaran()
+    {
+        return $this->hasMany('App\LogPendaftaran', 'id', 'pasien_id');
+    }
 }

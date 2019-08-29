@@ -10,61 +10,63 @@ use App\Users;
 use App\M_peg;
 use App\Pasien;
 
-class UgdTransaksiController extends Controller {
-
-  public function __construct() 
-  {
-    $this->app    = array(
-      'title'         =>  'RSIGM Sultan Agung',
-      'description'   =>  'RSIGM Sultan Agung',
-      'keywords'      =>  'RSIGM Sultan Agung',
-      'author'        =>  'RSIGM Sultan Agung'
-    );
-  }
+class UgdTransaksiController extends Controller
+{
+    public function __construct() 
+    {
+        $this->app    = array(
+            'title'         =>  'RSIGM Sultan Agung',
+            'description'   =>  'RSIGM Sultan Agung',
+            'keywords'      =>  'RSIGM Sultan Agung',
+            'author'        =>  'RSIGM Sultan Agung'
+        );
+    }
   
-  public function index() {
-    $data['app']    = $this->app;
-    $data['peg']    = M_peg::get();
-    return view('ugd.transaction_ugd');
-  }
+    public function index() 
+    {
+        $data['app']    = $this->app;
+        $data['peg']    = M_peg::get();
+        return view('ugd.transaction_ugd');
+    }
 
-  public function data_pasien_select_option(Request $request)
-  {
-    $data_pasien_select_option      = Pasien::select('id', 'nm', 'almt', 'tgl_lhr', 'telp')
-                                        ->where('del', '=', false)
-                                        ->where(DB::raw('UPPER(nm)'), 'like', '%' . strtoupper($request->q) . '%')
-                                        ->offset(0)
-                                        ->limit($request->page)
-                                        ->get();
-    $result_pasien_select_option  = array(
-      'total_count'                 => 0,
-      'incomplete_results'          => true,
-      'items'                       => $data_pasien_select_option
-    );
-    return response()->json($result_pasien_select_option);
-  }
+    public function dataDetailPasien(Request $request)
+    {
+        $dataDetailPasien     = Pasien::where('id', '=', $request->id)
+            ->where('del', '=', false)
+            ->first();
+        return response()->json($data_detail_pasien);
+    }
 
-  public function data_detail_pasien(Request $request)
-  {
-    $data_detail_pasien             = Pasien::where('id', '=', $request->id)
-                                        ->where('del', '=', false)
-                                        ->first();
-    return response()->json($data_detail_pasien);
-  }
+    public function dataPasienSelectOption(Request $request)
+    {
+        $dataPasienSelectOption      = Pasien::select('id', 'nama', 'alamat', 'tanggal_lahir', 'telp', 'nomor_rm')
+            ->where('deleted_at', '=', null)
+            ->where(DB::raw('UPPER(nama)'), 'like', '%' . strtoupper($request->q) . '%')
+            ->offset(0)
+            ->limit($request->page)
+            ->get();
 
-  public function data_dokter_select_option(Request $request)
-  {
-    $data_dokter_select_option      = M_peg::select('id', 'nm')
-                                        ->where('del', '=', false)
-                                        ->where(DB::raw('UPPER(nm)'), 'like', '%' . strtoupper($request->q) . '%')
-                                        ->offset(0)
-                                        ->limit($request->page)
-                                        ->get();
-    $result_dokter_select_option  = array(
-      'total_count'                 => 0,
-      'incomplete_results'          => true,
-      'items'                       => $data_dokter_select_option
-    );
-    return response()->json($result_dokter_select_option);
-  }
+        $resultPasienSelectOption   = array(
+            'total_count'             => 0,
+            'incomplete_results'      => true,
+            'items'                   => $dataPasienSelectOption
+        );
+        return response()->json($resultPasienSelectOption);
+    }
+
+    public function dataDokterSelectOption(Request $request)
+    {
+        $data_dokter_select_option      = M_peg::select('id', 'nm')
+            ->where('del', '=', false)
+            ->where(DB::raw('UPPER(nm)'), 'like', '%' . strtoupper($request->q) . '%')
+            ->offset(0)
+            ->limit($request->page)
+            ->get();
+        $result_dokter_select_option  = array(
+          'total_count'                 => 0,
+          'incomplete_results'          => true,
+          'items'                       => $data_dokter_select_option
+        );
+        return response()->json($result_dokter_select_option);
+    }
 }
