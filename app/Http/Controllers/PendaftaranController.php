@@ -34,6 +34,13 @@ class PendaftaranController extends Controller
         $data['unit']       = MasterUnit::get();
         return view('pasien.pendaftaran', $data);
     }
+
+    public function formPendaftaran() 
+    {
+        $data['instalasi']  = MasterInstalasi::get();
+        $data['unit']       = MasterUnit::get();
+        return view('pasien.form_pendaftaran', $data);
+    }
   
     public function dataPendaftaranPasien() 
     {
