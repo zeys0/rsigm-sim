@@ -33,7 +33,7 @@ class LogPendaftaran extends Model
     //     return $this->belongsTo('App\Users', 'user_id', 'id');
     // }
 
-    public function masterInstalasi() 
+    public function master_instalasi() 
     {
         return $this->belongsTo('App\MasterInstalasi', 'instalasi_id', 'id');
     }

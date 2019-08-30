@@ -287,11 +287,11 @@
                         Alergi<br>
                       </span>
                     </div>
-                    <div class="col-md-4 col-12 float-right">
+                    {{-- <div class="col-md-4 col-12 float-right">
                       <span id="informasi3">
                         
                       </span>
-                    </div>
+                    </div> --}}
                   </div>
 
                   <div class="m-separator m-separator--dashed"></div>
@@ -342,33 +342,20 @@
                 <div class="m-portlet__body">
                   <div class="m-section row" style="font-size: 14px;">
                     <div class="col-md-4 col-12 float-left">
-                      <span id="informasi1">
-                        <b>Nama Pasien</b><br>
-                        Alamat Lengkap<br>
-                        Pekerjaan<br>
-                        Agama<br>
-                        Golongan Darah<br>
-                        Umur<br>
+                      <span id="informasi4">
                       </span>
                     </div>
                     <div class="col-md-4 col-12 float-right">
-                      <span id="informasi2">
-                        Tanggal Lahir<br>
-                        Jenis Kelamin<br>
-                        Status Pernikahan<br>
-                        Nomor Telepon<br>
-                        Tanda Pengenal<br>
-                        Alergi<br>
+                      <span id="informasi5">
                       </span>
                     </div>
-                    <div class="col-md-4 col-12 float-right">
+                    {{-- <div class="col-md-4 col-12 float-right">
                       <span id="informasi3">
                       </span>
-                    </div>
+                    </div> --}}
                   </div>
 
                   <div class="m-separator m-separator--dashed"></div>
-
                   <div class="m-section row">
 
                   </div>
@@ -532,61 +519,92 @@
   });
 
   $('#pasien_id').select2({
-      ajax: {
-        url:        'master/optionPasien',
-        dataType:   'json',
-        delay:      500,
-        data: function (params) {
-          return {
-            q: params.term, // search term
-            page: 30
-          };
-        },
-        processResults: function (data, params) {
-          params.page = params.page || 1;
-
-          return {
-            results: data.items,
-            pagination: {
-              more: (params.page * 30) < data.total_count
-            }
-          };
-        },
-        cache: true
+    ajax: {
+      url:        'master/optionPasien',
+      dataType:   'json',
+      delay:      500,
+      data: function (params) {
+        return {
+          q: params.term, // search term
+          page: 30
+        };
       },
-      placeholder: '-- Pilih Nama Pasien --',
-      minimumInputLength: 3,
-      templateResult: formatRepo,
-      templateSelection: formatRepoSelection
-    });
+      processResults: function (data, params) {
+        params.page = params.page || 1;
 
-    function formatRepo (repo) {
-      if (repo.loading) {
-        return repo.text;
-      }
+        return {
+          results: data.items,
+          pagination: {
+            more: (params.page * 30) < data.total_count
+          }
+        };
+      },
+      cache: true
+    },
+    placeholder: '-- Pilih Nama Pasien --',
+    minimumInputLength: 3,
+    templateResult: formatRepo,
+    templateSelection: formatRepoSelection
+  });
 
-      var $container = $(
-        "<div class='select2-result-repository clearfix'>" +
-          "<div class='select2-result-repository__meta'>" +
-            "<div class='select2-result-repository__title' style='font-weight: bold;'></div>" +
-            "<div class='select2-result-repository__statistics'>" +
-              "<div class='select2-result-repository__address'><i class='fa fa-home'></i> </div>" +
-              "<div class='select2-result-repository__birthday'><i class='fa fa-birthday-cake'></i> </div>" +
-              "<div class='select2-result-repository__phone'><i class='fa fa-phone'></i> </div>" +
-            "</div>" +
+  $('#pasien_id').on('change', function(){
+    writeInformationPasien();
+  });
+
+  function formatRepo (repo) {
+    if (repo.loading) {
+      return repo.text;
+    }
+
+    var $container = $(
+      "<div class='select2-result-repository clearfix'>" +
+        "<div class='select2-result-repository__meta'>" +
+          "<div class='select2-result-repository__title' style='font-weight: bold;'></div>" +
+          "<div class='select2-result-repository__statistics'>" +
+            "<div class='select2-result-repository__address'><i class='fa fa-home'></i> </div>" +
+            "<div class='select2-result-repository__birthday'><i class='fa fa-birthday-cake'></i> </div>" +
+            "<div class='select2-result-repository__phone'><i class='fa fa-phone'></i> </div>" +
           "</div>" +
-        "</div>"
-      );
+        "</div>" +
+      "</div>"
+    );
 
-      $container.find(".select2-result-repository__title").text(repo.nama);
-      $container.find(".select2-result-repository__address").append(repo.alamat);
-      $container.find(".select2-result-repository__birthday").append(repo.tanggal_lahir);
-      $container.find(".select2-result-repository__phone").append(repo.nomor_rm);
+    $container.find(".select2-result-repository__title").text(repo.nama);
+    $container.find(".select2-result-repository__address").append(repo.alamat);
+    $container.find(".select2-result-repository__birthday").append(repo.tanggal_lahir);
+    $container.find(".select2-result-repository__phone").append(repo.nomor_rm);
 
-      return $container;
+    return $container;
+  }
+
+  function formatRepoSelection (repo) {
+    return repo.nama || repo.nama;
+    alert('test');
+  }
+
+  function writeInformationPasien() {
+    if ($('#pasien_id').val()!=null) {
+      $.ajax({
+        url: "master/getDetailPasien?id=" + $('#pasien_id').val(),
+        type: "get",
+        success: function (response) {
+          var informasi1 =  '<b>' + response.nama + '</b><br>' +
+                            response.alamat + '<br>' +
+                            response.agama + '<br>' +
+                            response.golongan_darah + '<br>';
+          var informasi2 =  response.tanggal_lahir + '<br>' +
+                            response.kelamin + '<br>' +
+                            response.status_pernikahan + '<br>' +
+                            response.telp + '<br>' + 
+                            response.alergi;
+          $('#informasi1').html(informasi1);
+          $('#informasi2').html(informasi2);
+          $('#informasi4').html(informasi1);
+          $('#informasi5').html(informasi2);
+        }
+      });
+    } else {
+      var informasi1  = "";
     }
-
-    function formatRepoSelection (repo) {
-      return repo.nama || repo.nama;
-    }
+  }
 </script>

@@ -45,7 +45,7 @@ class PendaftaranController extends Controller
     public function dataPendaftaranPasien() 
     {
         $data   = LogPendaftaran::with('pasien')
-            ->with('masterInstalasi');
+            ->with('master_instalasi');
 
         return Datatables::of($data)
             ->addColumn(

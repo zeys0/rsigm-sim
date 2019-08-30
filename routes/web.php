@@ -54,6 +54,7 @@ Route::group(
             function () {
                 Route::get('optionPasien',                'UgdTransaksiController@dataPasienSelectOption');
                 Route::get('optionDokter',                'UgdTransaksiController@dataDokterSelectOption');
+                Route::get('getDetailPasien',             'UgdTransaksiController@dataDetailPasien');
             }
         );
     }

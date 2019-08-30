@@ -31,10 +31,8 @@ class UgdTransaksiController extends Controller
 
     public function dataDetailPasien(Request $request)
     {
-        $dataDetailPasien     = Pasien::where('id', '=', $request->id)
-            ->where('del', '=', false)
-            ->first();
-        return response()->json($data_detail_pasien);
+        $dataDetailPasien     = Pasien::where('id', '=', $request->id)->first();
+        return response()->json($dataDetailPasien);
     }
 
     public function dataPasienSelectOption(Request $request)
