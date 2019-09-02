@@ -4,195 +4,326 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
-use Illuminate\Support\Facades\Hash;
 use DB;
-use App\Users;
-use App\M_peg;
 use App\Pasien;
+use App\LogPendaftaran;
+use App\MasterInstalasi;
+use App\MasterUnit;
 use Datatables;
+use Validator;
 
 class PendaftaranController extends Controller
 {
 
-  public function __construct() 
-  {
-    $this->app    = array(
-      'title'         =>  'RSIGM Sultan Agung',
-      'description'   =>  'RSIGM Sultan Agung',
-      'keywords'      =>  'RSIGM Sultan Agung',
-      'author'        =>  'RSIGM Sultan Agung'
-    );
-  }
+    public function __construct() 
+    {
+        $this->app    = array(
+            'title'         =>  'RSIGM Sultan Agung',
+            'description'   =>  'RSIGM Sultan Agung',
+            'keywords'      =>  'RSIGM Sultan Agung',
+            'author'        =>  'RSIGM Sultan Agung'
+        );
+    }
   
-  public function index()
-  {
-    $data['app']    = $this->app;
-    // $data['peg']    = M_peg::get();
-    return view('pasien.pendaftaran');
-  }
+    public function index() 
+    {
+        $data['app']        = $this->app;
+        $data['instalasi']  = MasterInstalasi::get();
+        $data['unit']       = MasterUnit::get();
+        return view('pasien.pendaftaran', $data);
+    }
+
+    public function formPendaftaran(Request $request) 
+    {
+        $data['instalasi']  = MasterInstalasi::get();
+        $data['unit']       = MasterUnit::get();
+        if (!empty($request->id)) {
+            
+        }
+        return view('pasien.form_pendaftaran', $data);
+    }
   
-  public function dataPendaftaranPasien()
-  {
-    $data   = Pasien::with('logPendaftaran')
-              ->where('deleted_at', '=', null);
-    return Datatables::of($data)
-      ->addColumn('action', function ($data) {
-       return  '<a class="btn m-btn m-btn--hover-brand m-btn--icon m-btn--icon-only m-btn--pill btn-sm" data-kode="' . $data->id . '">
-                  <i class="fa fa-pencil-alt"></i>
-                </a>
-                <a class="btn m-btn m-btn--hover-brand m-btn--icon m-btn--icon-only m-btn--pill btn-sm" data-kode="' . $data->id . '">
-                  <i class="fa fa-trash"></i>
-                </a>';
-      })
-      ->addIndexColumn()
-      ->make(true);
-  }
+    public function dataPendaftaranPasien() 
+    {
+        $data   = LogPendaftaran::with('pasien')
+            ->with('master_instalasi');
 
-  public function createPendaftaranPasien() 
-  {
-      $this->validate($request, [
-          'nama'              =>  'required',
-          'alamat'            =>  'required',
-          'agama'             =>  'required',
-          'golongan_darah'    =>  'required',
-          'tanggal_lahir'     =>  'required',
-          'kelamin'           =>  'required',
-          'status_pernikahan' =>  'required',
-          'telp'              =>  'required'
-      ]);
+        return Datatables::of($data)
+            ->addColumn(
+                'action',
+                function ($data) { 
+                    return  '<a class="btn m-btn m-btn--hover-brand m-btn--icon' .
+                             'm-btn--icon-only m-btn--pill btn-sm" data-kode="' . $data->id . '">
+                                <i class="fa fa-pencil-alt"></i>
+                            </a>';
+                }
+            )
+            ->addIndexColumn()
+            ->make(true);
+    }
 
-      $statusIdCard   = 0;
-      // Jika value=3 maka pasien tidak memiliki idCard
-      if (!empty($request->ktp)) {
-        $statusIdCard++;
-      };
+    public function createPendaftaranPasien(Request $request) 
+    {
+        if (empty($request->pasien_id)) {
+            // return 'Pasien Baru';
+            // Pasien belum terdaftar, create pasien baru 
+            $validator = Validator::make( 
+                request()->all(), 
+                [
+                    'nama'              =>  'required',
+                    'alamat'            =>  'required',
+                    'agama'             =>  'required',
+                    'golongan_darah'    =>  'required',
+                    'tanggal_lahir'     =>  'required',
+                    'kelamin'           =>  'required',
+                    'status_pernikahan' =>  'required'
+                ]
+            );
+            
+            if ($validator->fails()) {
+                redirect()
+                    ->back()
+                    ->withErrors($validator->errors());
+                $response   =   array(
+                    'status'    =>  false,
+                    'message'   =>  'Data tidak lengkap.',
+                    'note'      =>  $validator->errors()
+                );
+            } else {
+                $statusIdCard   = 0;
+                // Jika value=3 maka pasien tidak memiliki idCard
+                if (!empty($request->ktp)) {
+                    $statusIdCard++;
+                };
 
-      if (!empty($request->sim)) {
-        $statusIdCard++;
-      };
+                if (!empty($request->sim)) {
+                    $statusIdCard++;
+                };
 
-      if (!empty($request->passport)) {
-        $statusIdCard++;
-      };
+                if (!empty($request->passport)) {
+                    $statusIdCard++;
+                };
 
-      if ($statusIdCard<3) {
-          $checkPasienAvailable   = Pasien::where(function($query) use ($request) {
-                                        if (!empty($request->ktp)) {
-                                            $query->orWhere('ktp', '=', $request->ktp);
-                                        }
-                                        if (!empty($request->sim)) {
-                                            $query->orWhere('sim', '=', $request->sim);
-                                        }
-                                        if (!empty($request->passport)) {
-                                          $query->orWhere('passport', '=', $request->passport);
-                                        }
-                                    })
-                                    ->where('deleted_at', 'is not', null)
-                                    ->get();
-          if (count($checkPasienAvailable)==0){
-              DB::beginTransaction();
-              try {
-                  $newNomorRm   = $this->createNewNomorRm();
-                  $kode_baru    = DB::table('tabel_jual')->select(DB::raw('IFNULL(MAX(kode_jual),0) as id_max'))
-                      ->where('kode_jual', 'like', '%' . $awalan . '%')
-                      ->get();
-                  $kode_trans   = $awalan . str_pad(((int)(substr($kode_baru[0]->id_max,-5))+1), 5, "0", STR_PAD_LEFT);
-                  $idPasienCreated  = Pasien::create([
-                                          'nama'              =>  $request->nama,
-                                          'nomor_rm'          =>  $newNomorRm,
-                                          'alamat'            =>  $request->alamat,
-                                          'agama'             =>  $request->agama,
-                                          'golongan_darah'    =>  $request->golongan_darah,
-                                          'tanggal_lahir'     =>  date('Y-m-d', strtotime($request->tanggal_lahir)),
-                                          'kelamin'           =>  $request->kelamin,
-                                          'status_pernikahan' =>  $request->status_pernikahan,
-                                          'telp'              =>  $request->telp,
-                                          'ktp'               =>  ((!empty($request->ktp)) ? $request->ktp : ''),
-                                          'sim'               =>  ((!empty($request->ktp)) ? $request->ktp : ''),
-                                          'passport'          =>  ((!empty($request->ktp)) ? $request->ktp : ''),
-                                          'alergi'            =>  $request->alergi
-                                      ]);
-                  DB::commit();
-                  // all good
-                  $response         = array(
-                    'status'          =>  true,
-                    'message'         =>  'Simpan data sukses.',
-                    'note'            =>  $idPasienCreated
-                  );
-              } catch (\Exception $e) {
-                  DB::rollback();
-                  // something went wrong
-                  $response   =   array(
-                      'status'    =>  false,
-                      'message'   =>  'Simpan data gagal.',
-                      'note'      =>  $e->getMessage()
-                  );
-              }
-          } else {
-              $response = array(
-                  'status'  =>  false,
-                  'message' =>  'Data sudah tersedia.',
-                  'note'    =>  ''
-              );
-          }
-      } else {
-          $response = array(
-              'status'  =>  false,
-              'message' =>  'Setidaknya harus memiliki satu Tanda Pengenal (KTP/SIM/Passport).',
-              'note'    =>  ''
-          );
-      }
+                if ($statusIdCard<=3) {
+                    $checkPasienAvailable   =   Pasien::where( 
+                        function ($query) use ($request) {
+                            if (!empty($request->ktp)) {
+                                $query->orWhere('ktp', '=', $request->ktp);
+                            }
+                            if (!empty($request->sim)) {
+                                $query->orWhere('sim', '=', $request->sim);
+                            }
+                            if (!empty($request->passport)) {
+                                $query->orWhere('passport', '=', $request->passport);
+                            }
+                        }
+                    )
+                    ->where('deleted_at', '=', null)
+                    ->get();
 
-      return response()->json($response);
-  }
+                    if (count($checkPasienAvailable)==0 ) {
+                        DB::beginTransaction();
+                        try {
+                            // 1. Create Data Pasien (pasien). 
+                            // 2. Create Data Pendaftaran (log_pendaftaran).  
+                            // 3. Create Data Riwayat Pasien (riwayat_pasien).
+                            // 4. Create Data open Poli/IGD (sesuai refrensi instalasi masing-masing).
+                            $newNomorRm       = $this->createNewNomorRm();
+                            $idPasienCreated  = Pasien::create( 
+                                [
+                                    'nama'              =>  $request->nama,
+                                    'nomor_rm'          =>  $newNomorRm,
+                                    'alamat'            =>  $request->alamat,
+                                    'agama'             =>  $request->agama,
+                                    'golongan_darah'    =>  $request->golongan_darah,
+                                    'tanggal_lahir'     =>  date('Y-m-d', strtotime($request->tanggal_lahir)),
+                                    'kelamin'           =>  $request->kelamin,
+                                    'status_pernikahan' =>  $request->status_pernikahan,
+                                    'telp'              =>  $request->telp,
+                                    'ktp'               =>  ((!empty($request->ktp)) ? $request->ktp : ''),
+                                    'sim'               =>  ((!empty($request->ktp)) ? $request->ktp : ''),
+                                    'passport'          =>  ((!empty($request->ktp)) ? $request->ktp : ''),
+                                    'alergi'            =>  $request->alergi
+                                ]
+                            )->id;
 
-  public function dataPasienSelectOption(Request $request)
-  {
-    $dataPasienSelectOption      = Pasien::select('id', 'nm', 'almt', 'tgl_lhr', 'telp')
-                                        ->where('del', '=', false)
-                                        ->where(DB::raw('UPPER(nm)'), 'like', '%' . strtoupper($request->q) . '%')
-                                        ->offset(0)
-                                        ->limit($request->page)
-                                        ->get();
-    $result_pasien_select_option  = array(
-      'total_count'                 => 0,
-      'incomplete_results'          => true,
-      'items'                       => $data_pasien_select_option
-    );
-    return response()->json($result_pasien_select_option);
-  }
+                            $idPendaftaranCreated   = LogPendaftaran::create(
+                                [
+                                    'nomor_pendaftaran'     => '',
+                                    'pasien_id'             => $idPasienCreated,
+                                    'nomor_rm'              => '',
+                                    'datetime'              => date('Y-m-d H:i:s'),
+                                    'user_id'               => Session::get('user_id'),
+                                    'instalasi_id'          => $request->instalasi_id
+                                ]
+                            )->id;
 
-  public function data_detail_pasien(Request $request)
-  {
-    $data_detail_pasien             = Pasien::where('id', '=', $request->id)
-                                        ->where('del', '=', false)
-                                        ->first();
-    return response()->json($data_detail_pasien);
-  }
+                            return app('App\Http\Controllers\IgdTransaksiController')->testOther();
 
-  public function data_dokter_select_option(Request $request)
-  {
-    $data_dokter_select_option      = M_peg::select('id', 'nm')
-                                        ->where('del', '=', false)
-                                        ->where(DB::raw('UPPER(nm)'), 'like', '%' . strtoupper($request->q) . '%')
-                                        ->offset(0)
-                                        ->limit($request->page)
-                                        ->get();
-    $result_dokter_select_option  = array(
-      'total_count'                 => 0,
-      'incomplete_results'          => true,
-      'items'                       => $data_dokter_select_option
-    );
-    return response()->json($result_dokter_select_option);
-  }
+                            DB::commit();
+                            // all good
+                            $response         = array(
+                                'status'          =>  true,
+                                'message'         =>  'Simpan data sukses.',
+                                'note'            =>  $idPasienCreated
+                            );
+                        } catch (\Exception $e) {
+                            DB::rollback();
+                            // something went wrong
+                            $response   =   array(
+                                'status'    =>  false,
+                                'message'   =>  'Simpan data gagal.',
+                                'note'      =>  $e->getMessage()
+                            );
+                        }
+                    } else {
+                        $response = array(
+                            'status'  =>  false,
+                            'message' =>  'Data sudah tersedia.',
+                            'note'    =>  ''
+                        );
+                    }
+                } else {
+                    $response = array(
+                        'status'  =>  false,
+                        'message' =>  'Setidaknya harus memiliki satu Tanda Pengenal (KTP/SIM/Passport).',
+                        'note'    =>  ''
+                    );
+                }
+            }
+        } else {
+            // return 'Pasien Lama';
+            $idPendaftaranCreated   = LogPendaftaran::create(
+                [
+                    'nomor_pendaftaran'     => '',
+                    'pasien_id'             => $request->pasien_id,
+                    'nomor_rm'              => '',
+                    'datetime'              => date('Y-m-d H:i:s'),
+                    'user_id'               => Session::get('user_id'),
+                    'instalasi_id'          => $request->instalasi_id
+                ]
+            )->id;
 
-  public function createNewNomorRm() 
-  {
-      $defaultFormat    = date('Y-m-');          
-      $getLastNomorRm   = DB::table('pasien')->select(DB::raw('IFNULL(MAX(nomor_rm),0) as id_max'))
-                          ->where('kode_jual', 'like', '%' . $defaultFormat . '%')
-                          ->first();
-      $resultNewNomorRm = $awalan . str_pad(((int)(substr($getLastNomorRm->id_max,-5))+1), 5, "0", STR_PAD_LEFT);
-      return $resultNewNomorRm;
-  }
+            $response         = array(
+                'status'          =>  true,
+                'message'         =>  'Simpan data sukses.',
+                'note'            =>  $idPendaftaranCreated
+            );
+        }
+
+        return response()->json($response);
+    }
+
+    public function validasiKtp(Request $request)
+    {
+        $checkValidasiKtp   = Pasien::where('ktp', '=', $request->id)
+        ->first();
+
+        if ($checkValidasiKtp) {
+            $response   = array(
+                'status'  => false,
+                'message' => 'KTP : ' . $request->id . ' sudah tersedia.',
+                'note'    => '<i class="la la-times" style="color: #f4516c;"></i>'
+            );
+        } else {
+            $response   = array(
+                'status'  => true,
+                'message' => 'KTP belum tersedia.',
+                'note'    => '<i class="la la-check" style="color: #299781;"></i>'
+            );
+        }
+        return response()->json($response);
+    }
+
+    public function validasiSim(Request $request)
+    {
+        $checkValidasiSim   = Pasien::where('sim', '=', $request->id)
+        ->first();
+
+        if ($checkValidasiSim) {
+            $response   = array(
+                'status'  => false,
+                'message' => 'SIM : ' . $request->id . ' sudah tersedia.',
+                'note'    => '<i class="la la-times" style="color: #f4516c;"></i>'
+            );
+        } else {
+            $response   = array(
+                'status'  => true,
+                'message' => 'SIM belum tersedia.',
+                'note'    => '<i class="la la-check" style="color: #299781;"></i>'
+            );
+        }
+        return response()->json($response);
+    }
+
+    public function validasiPassport(Request $request)
+    {
+        $checkValidasiPassport   = Pasien::where('passport', '=', $request->id)
+        ->first();
+
+        if ($checkValidasiPassport) {
+            $response   = array(
+                'status'  => false,
+                'message' => 'Passport : ' . $request->id . ' sudah tersedia.',
+                'note'    => '<i class="la la-times" style="color: #f4516c;"></i>'
+            );
+        } else {
+            $response   = array(
+                'status'  => true,
+                'message' => 'Passport belum tersedia.',
+                'note'    => '<i class="la la-check" style="color: #299781;"></i>'
+            );
+        }
+        return response()->json($response);
+    }
+
+    public function dataPasienSelectOption(Request $request)
+    {
+        $dataPasienSelectOption      =  Pasien::select('id', 'nm', 'almt', 'tgl_lhr', 'telp')
+            ->where('del', '=', false)
+            ->where(DB::raw('UPPER(nm)'), 'like', '%' . strtoupper($request->q) . '%')
+            ->offset(0)
+            ->limit($request->page)
+            ->get();
+        $result_pasien_select_option  = array(
+            'total_count'                 => 0,
+            'incomplete_results'          => true,
+            'items'                       => $dataPasienSelectOption
+        );
+        return response()->json($result_pasien_select_option);
+    }
+
+    public function dataDetailPasien(Request $request) 
+    {
+        $data_detail_pasien             = Pasien::where('id', '=', $request->id)
+                                            ->where('del', '=', false)
+                                            ->first();
+        return response()->json($data_detail_pasien);
+    }
+
+    public function dataDokterSelectOption(Request $request)
+    {
+        $data_dokter_select_option      = M_peg::select('id', 'nm')
+            ->where('del', '=', false)
+            ->where(DB::raw('UPPER(nm)'), 'like', '%' . strtoupper($request->q) . '%')
+            ->offset(0)
+            ->limit($request->page)
+            ->get();
+        $result_dokter_select_option  = array(
+            'total_count'                 => 0,
+            'incomplete_results'          => true,
+            'items'                       => $data_dokter_select_option
+        );
+        return response()->json($result_dokter_select_option);
+    }
+
+    public function createNewNomorRm() 
+    {
+        $defaultFormat    = date('Y-m-');          
+        $getLastNomorRm   = DB::table('pasien')->select(DB::raw('IFNULL(MAX(nomor_rm),0) as id_max'))
+            ->where('nomor_rm', 'like', '%' . $defaultFormat . '%')
+            ->first();
+        $resultNewNomorRm = $defaultFormat . str_pad(((int)(substr($getLastNomorRm->id_max, -5))+1), 5, "0", STR_PAD_LEFT);
+        return $resultNewNomorRm;
+    }
 }
