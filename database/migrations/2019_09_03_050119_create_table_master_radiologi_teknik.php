@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class EditTableMasterPasien extends Migration
+class CreateTableMasterRadiologiTeknik extends Migration
 {
     /**
      * Run the migrations.
@@ -13,10 +13,14 @@ class EditTableMasterPasien extends Migration
      */
     public function up()
     {
-        Schema::connection('mysql')->table(
-            'pasien', 
+        Schema::create(
+            'master_radiologi_teknik', 
             function (Blueprint $table) {
-                $table->string('pekerjaan', 100)->nullable()->after('passport');
+                $table->bigIncrements('id');
+                $table->string('nama');
+                $table->string('tipe');
+                $table->timestamps();
+                $table->softDeletes();
             }
         );
     }
@@ -28,11 +32,6 @@ class EditTableMasterPasien extends Migration
      */
     public function down()
     {
-        Schema::connection('mysql')->table(
-            'pasien',
-            function (Blueprint $table) {
-                $table->dropColumn('pekerjaan');
-            }
-        );
+        Schema::dropIfExists('master_radiologi_teknik');
     }
 }
