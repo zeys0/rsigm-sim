@@ -4,9 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
-use Illuminate\Support\Facades\Hash;
 use DB;
-use App\Users;
 use App\Pasien;
 use App\LogPendaftaran;
 use App\MasterInstalasi;
@@ -35,10 +33,13 @@ class PendaftaranController extends Controller
         return view('pasien.pendaftaran', $data);
     }
 
-    public function formPendaftaran() 
+    public function formPendaftaran(Request $request) 
     {
         $data['instalasi']  = MasterInstalasi::get();
         $data['unit']       = MasterUnit::get();
+        if (!empty($request->id)) {
+            
+        }
         return view('pasien.form_pendaftaran', $data);
     }
   
@@ -54,9 +55,6 @@ class PendaftaranController extends Controller
                     return  '<a class="btn m-btn m-btn--hover-brand m-btn--icon' .
                              'm-btn--icon-only m-btn--pill btn-sm" data-kode="' . $data->id . '">
                                 <i class="fa fa-pencil-alt"></i>
-                            </a>
-                            <a class="btn m-btn m-btn--hover-brand m-btn--icon m-btn--icon-only m-btn--pill btn-sm" data-kode="' . $data->id . '">
-                                <i class="fa fa-trash"></i>
                             </a>';
                 }
             )
@@ -126,6 +124,10 @@ class PendaftaranController extends Controller
                     if (count($checkPasienAvailable)==0 ) {
                         DB::beginTransaction();
                         try {
+                            // 1. Create Data Pasien (pasien). 
+                            // 2. Create Data Pendaftaran (log_pendaftaran).  
+                            // 3. Create Data Riwayat Pasien (riwayat_pasien).
+                            // 4. Create Data open Poli/IGD (sesuai refrensi instalasi masing-masing).
                             $newNomorRm       = $this->createNewNomorRm();
                             $idPasienCreated  = Pasien::create( 
                                 [
@@ -155,6 +157,9 @@ class PendaftaranController extends Controller
                                     'instalasi_id'          => $request->instalasi_id
                                 ]
                             )->id;
+
+                            return app('App\Http\Controllers\IgdTransaksiController')->testOther();
+
                             DB::commit();
                             // all good
                             $response         = array(
@@ -283,7 +288,7 @@ class PendaftaranController extends Controller
         $result_pasien_select_option  = array(
             'total_count'                 => 0,
             'incomplete_results'          => true,
-            'items'                       => $data_pasien_select_option
+            'items'                       => $dataPasienSelectOption
         );
         return response()->json($result_pasien_select_option);
     }

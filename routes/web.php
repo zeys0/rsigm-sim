@@ -27,13 +27,13 @@ Route::group(
     function () {
         Route::get('home', 'HomeController@index');
 
-        Route::prefix('ugd')->group( 
+        Route::prefix('igd')->group( 
             function () {
-                Route::get('',                           'UgdTransaksiController@index');
-                Route::post('create',                    'UgdTransaksiController@simpan_ugd_transaksi');
-                Route::get('print',                      'UgdTransaksiController@cetak_nota_ugd_transaksi');
-                Route::get('data_ugd_transaksi',         'UgdTransaksiController@data_ugd_transaksi');
-                Route::get('data_detail_ugd_transaksi',  'UgdTransaksiController@data_detail_ugd_transaksi');
+                Route::get('',                           'IgdTransaksiController@index');
+                Route::post('create',                    'IgdTransaksiController@simpan_igd_transaksi');
+                Route::get('print',                      'IgdTransaksiController@cetak_nota_igd_transaksi');
+                Route::get('data_igd_transaksi',         'IgdTransaksiController@data_igd_transaksi');
+                Route::get('data_detail_igd_transaksi',  'IgdTransaksiController@data_detail_igd_transaksi');
             }
         );
 
@@ -52,9 +52,9 @@ Route::group(
         // TODO: Controllernya dipindah
         Route::prefix('master')->group( 
             function () {
-                Route::get('optionPasien',                'UgdTransaksiController@dataPasienSelectOption');
-                Route::get('optionDokter',                'UgdTransaksiController@dataDokterSelectOption');
-                Route::get('getDetailPasien',             'UgdTransaksiController@dataDetailPasien');
+                Route::get('optionPasien',                'IgdTransaksiController@dataPasienSelectOption');
+                Route::get('optionDokter',                'IgdTransaksiController@dataDokterSelectOption');
+                Route::get('getDetailPasien',             'IgdTransaksiController@dataDetailPasien');
             }
         );
     }

@@ -241,6 +241,16 @@
                             </div>
                           </div>
                         </div>
+                        <div class="col-md-12 col-12">
+                          <div class="col-md-4 col-12 float-left">
+                            <span id="informasi7">
+                            </span>
+                          </div>
+                          <div class="col-md-4 col-12 float-left">
+                            <span id="informasi8">
+                            </span>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -269,29 +279,12 @@
                   <div class="m-section row" style="font-size: 14px;">
                     <div class="col-md-4 col-12 float-left">
                       <span id="informasi1">
-                        <b>Nama Pasien</b><br>
-                        Alamat Lengkap<br>
-                        Pekerjaan<br>
-                        Agama<br>
-                        Golongan Darah<br>
-                        Umur<br>
                       </span>
                     </div>
                     <div class="col-md-4 col-12 float-right">
                       <span id="informasi2">
-                        Tanggal Lahir<br>
-                        Jenis Kelamin<br>
-                        Status Pernikahan<br>
-                        Nomor Telepon<br>
-                        Tanda Pengenal<br>
-                        Alergi<br>
                       </span>
                     </div>
-                    {{-- <div class="col-md-4 col-12 float-right">
-                      <span id="informasi3">
-                        
-                      </span>
-                    </div> --}}
                   </div>
 
                   <div class="m-separator m-separator--dashed"></div>
@@ -375,7 +368,7 @@
               <a href="#" class="btn btn-secondary m-btn m-btn--custom m-btn--icon" data-wizard-action="prev">
                 <span>
                   <i class="la la-arrow-left"></i>&nbsp;&nbsp;
-                  <span>Back</span>
+                  <span>Kembali</span>
                 </span>
               </a>
             </div>
@@ -383,12 +376,12 @@
               <a href="#" id="btn-submit" class="btn btn-success m-btn m-btn--custom m-btn--icon" data-wizard-action="submit">
                 <span>
                   <i class="la la-check"></i>&nbsp;&nbsp;
-                  <span>Submit</span>
+                  <span>Simpan</span>
                 </span>
               </a>
               <a href="#" class="btn btn-success m-btn m-btn--custom m-btn--icon" data-wizard-action="next">
                 <span>
-                  <span>Save & Continue</span>&nbsp;&nbsp;
+                  <span>Lanjut</span>&nbsp;&nbsp;
                   <i class="la la-arrow-right"></i>
                 </span>
               </a>
@@ -591,20 +584,27 @@
           var informasi1 =  '<b>' + response.nama + '</b><br>' +
                             response.alamat + '<br>' +
                             response.agama + '<br>' +
-                            response.golongan_darah + '<br>';
+                            'Gol. Darah : ' + response.golongan_darah + '<br>';
           var informasi2 =  response.tanggal_lahir + '<br>' +
                             response.kelamin + '<br>' +
                             response.status_pernikahan + '<br>' +
                             response.telp + '<br>' + 
-                            response.alergi;
+                            'Alergi : ' + response.alergi;
           $('#informasi1').html(informasi1);
           $('#informasi2').html(informasi2);
           $('#informasi4').html(informasi1);
           $('#informasi5').html(informasi2);
+          $('#informasi7').html(informasi1);
+          $('#informasi8').html(informasi2);
         }
       });
     } else {
-      var informasi1  = "";
+      $('#informasi1').html('');
+      $('#informasi2').html('');
+      $('#informasi4').html('');
+      $('#informasi5').html('');
+      $('#informasi7').html('');
+      $('#informasi8').html('');
     }
   }
 </script>

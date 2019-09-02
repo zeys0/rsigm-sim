@@ -10,7 +10,7 @@ use App\Users;
 use App\M_peg;
 use App\Pasien;
 
-class UgdTransaksiController extends Controller
+class IgdTransaksiController extends Controller
 {
     public function __construct() 
     {
@@ -25,8 +25,8 @@ class UgdTransaksiController extends Controller
     public function index() 
     {
         $data['app']    = $this->app;
-        $data['peg']    = M_peg::get();
-        return view('ugd.transaction_ugd');
+        // $data['peg']    = M_peg::get();
+        return view('igd.transaction_igd', $data);
     }
 
     public function dataDetailPasien(Request $request)
@@ -66,5 +66,10 @@ class UgdTransaksiController extends Controller
           'items'                       => $data_dokter_select_option
         );
         return response()->json($result_dokter_select_option);
+    }
+
+    public function testOther()
+    {
+        return 'Test';
     }
 }
