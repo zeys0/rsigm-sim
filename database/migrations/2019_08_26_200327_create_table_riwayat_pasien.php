@@ -13,17 +13,20 @@ class CreateTableRiwayatPasien extends Migration
      */
     public function up()
     {
-        Schema::connection('mysql')->create('riwayat_pasien', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->bigInteger('pasien_id')->unsigned();
-            $table->char('nomor_rm', 50);
-            $table->string('log', 50);
-            $table->bigInteger('log_id');
-            $table->string('nomor_referensi', 50);
-            $table->datetime('datetime');
-            $table->timestamps();
-            $table->softDeletes();
-        });
+        Schema::connection('mysql')->create(
+            'riwayat_pasien',
+            function (Blueprint $table) {
+                $table->bigIncrements('id');
+                $table->bigInteger('pasien_id')->unsigned();
+                $table->char('nomor_rm', 50);
+                $table->string('log', 50);
+                $table->bigInteger('log_id');
+                $table->string('nomor_referensi', 50);
+                $table->datetime('datetime');
+                $table->timestamps();
+                $table->softDeletes();
+            }
+        );
     }
 
     /**

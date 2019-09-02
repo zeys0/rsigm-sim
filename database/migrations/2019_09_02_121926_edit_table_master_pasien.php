@@ -13,13 +13,12 @@ class EditTableMasterPasien extends Migration
      */
     public function up()
     {
-        Schema::connection('mysql')
-            ->table(
-                'pasien', 
-                function (Blueprint $table) {
-                    $table->string('pekerjaan', 100)->nullable()->after('passport');
-                }
-            );
+        Schema::connection('mysql')->table(
+            'pasien', 
+            function (Blueprint $table) {
+                $table->string('pekerjaan', 100)->nullable()->after('passport');
+            }
+        );
     }
 
     /**
@@ -29,12 +28,11 @@ class EditTableMasterPasien extends Migration
      */
     public function down()
     {
-        Schema::connection('mysql')
-            ->table(
-                'pasien', 
-                function (Blueprint $table) {
-                    $table->dropColumn('pekerjaan');
-                }
-            );
+        Schema::connection('mysql')->table(
+            'pasien',
+            function (Blueprint $table) {
+                $table->dropColumn('pekerjaan');
+            }
+        );
     }
 }

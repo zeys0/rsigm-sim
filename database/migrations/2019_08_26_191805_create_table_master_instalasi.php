@@ -13,13 +13,16 @@ class CreateTableMasterInstalasi extends Migration
      */
     public function up()
     {
-        Schema::connection('mysql')->create('master_instalasi', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->string('nama', 50);
-            $table->text('deskripsi')->nullable();
-            $table->timestamps();
-            $table->softDeletes();
-        });
+        Schema::connection('mysql')->create(
+            'master_instalasi',
+            function (Blueprint $table) {
+                $table->bigIncrements('id');
+                $table->string('nama', 50);
+                $table->text('deskripsi')->nullable();
+                $table->timestamps();
+                $table->softDeletes();
+            }
+        );
     }
 
     /**

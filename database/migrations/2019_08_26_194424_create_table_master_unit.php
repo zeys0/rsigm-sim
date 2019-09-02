@@ -13,13 +13,16 @@ class CreateTableMasterUnit extends Migration
      */
     public function up()
     {
-        Schema::connection('mysql')->create('master_unit', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->string('unit', 100);
-            $table->text('deskripsi')->nullable();
-            $table->timestamps();
-            $table->softDeletes();
-        });
+        Schema::connection('mysql')->create(
+            'master_unit',
+            function (Blueprint $table) {
+                $table->bigIncrements('id');
+                $table->string('unit', 100);
+                $table->text('deskripsi')->nullable();
+                $table->timestamps();
+                $table->softDeletes();
+            }
+        );
     }
 
     /**
