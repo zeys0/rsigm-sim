@@ -4,5 +4,10 @@
   "phpcs.showSources": true,
   "phpcs.ignorePatterns": [
     "/vendor"
-  ]
+  ],
+  "eslint.validate": [
+    "javascript",
+    "html"
+  ],
+  "eslint.enable": true
 }

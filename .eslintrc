@@ -1,0 +1,8 @@
+{
+  "plugins": [
+    "html"
+  ],
+  "settings": {
+    "html/html-extensions": [".php"]
+  }
+}
