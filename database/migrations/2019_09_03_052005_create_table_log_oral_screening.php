@@ -17,11 +17,11 @@ class CreateTableLogOralScreening extends Migration
             'log_oral_screening',
             function (Blueprint $table) {
                 $table->bigIncrements('id');
-                $table->bigInteger('riwayat_id');
+                $table->bigInteger('riwayat_id')->unsigned();
                 $table->dateTime('tanggal');
-                $table->bigInteger('user_id');
-                $table->bigInteger('dokter_id')->nullable();
-                $table->bigInteger('pasien_id');
+                $table->bigInteger('user_id')->unsigned();
+                $table->bigInteger('dokter_id')->unsigned()->nullable();
+                $table->bigInteger('pasien_id')->unsigned();
                 $table->json('information');
                 $table->string('status');
                 $table->timestamps();
