@@ -119,7 +119,6 @@
 
   <div class="modal" id="modal-transaction">
     <div class="modal-dialog modal-lg">
-      
         <div class="modal-content">
           <div class="modal-header">
             <h5 class="modal-title" id="exampleModalLabel">REGISTRASI</h5>
@@ -150,6 +149,10 @@
       $('#btn-add').on('click', function () {
         refresh_form();
         $('#modal-transaction').modal('show');
+      });
+
+      $('#table-data').on('click', '#btn-edit', function(){
+        view_pasien_detail($(this).data('kode'));
       });
     });
 
@@ -197,6 +200,21 @@
         success: function (response) {
             $('#content-form').html(response);
             $.getScript("{{asset('assets/metronic/demo/default/custom/crud/wizard/wizard.js')}}");
+        },
+        error: function(jqXHR, textStatus, errorThrown) {
+          console.log(textStatus, errorThrown);
+        }
+      });
+    }
+
+    function view_pasien_detail(kode){
+      $.ajax({
+        headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+        url: "master/showFormPasienDetail?id=" + kode,
+        type: "get",
+        success: function (response) {
+            $('#content-form').html(response);
+            $('#modal-transaction').modal('show');
         },
         error: function(jqXHR, textStatus, errorThrown) {
           console.log(textStatus, errorThrown);

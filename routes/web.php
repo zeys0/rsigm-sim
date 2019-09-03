@@ -55,6 +55,9 @@ Route::group(
                 Route::get('optionPasien',                'IgdTransaksiController@dataPasienSelectOption');
                 Route::get('optionDokter',                'IgdTransaksiController@dataDokterSelectOption');
                 Route::get('getDetailPasien',             'IgdTransaksiController@dataDetailPasien');
+                Route::get('formPasienDetail',            'IgdTransaksiController@formDetailPasien');
+                Route::get('showFormPasienDetail',        'PendaftaranController@showFormDetailPasien');
+                Route::post('storeRiwayat',               'RiwayatPasienController@dataRiwayatPasien');
             }
         );
     }

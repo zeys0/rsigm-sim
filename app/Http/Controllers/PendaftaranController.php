@@ -42,6 +42,14 @@ class PendaftaranController extends Controller
         }
         return view('pasien.form_pendaftaran', $data);
     }
+
+    public function showFormDetailPasien(Request $request)
+    {
+        $data['instalasi']  = MasterInstalasi::get();
+        $data['unit']       = MasterUnit::get();
+        $data['pasien']     = Pasien::where('id', '=', $request->id)->first();
+        return view('pasien.form_pasien_detail', $data);
+    }
   
     public function dataPendaftaranPasien() 
     {
@@ -52,9 +60,9 @@ class PendaftaranController extends Controller
             ->addColumn(
                 'action',
                 function ($data) { 
-                    return  '<a class="btn m-btn m-btn--hover-brand m-btn--icon' .
-                             'm-btn--icon-only m-btn--pill btn-sm" data-kode="' . $data->id . '">
-                                <i class="fa fa-pencil-alt"></i>
+                    return  '<a id="btn-edit" class="btn m-btn m-btn--hover-brand m-btn--icon' .
+                             'm-btn--icon-only m-btn--pill btn-sm" data-kode="' . $data->pasien_id . '">
+                                <i class="la la-search"></i>
                             </a>';
                 }
             )
@@ -158,7 +166,7 @@ class PendaftaranController extends Controller
                                 ]
                             )->id;
 
-                            return app('App\Http\Controllers\IgdTransaksiController')->testOther();
+                            app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($idPasienCreated, '', 'log_pendaftaran', $idPendaftaranCreated, '');
 
                             DB::commit();
                             // all good
@@ -203,6 +211,9 @@ class PendaftaranController extends Controller
                     'instalasi_id'          => $request->instalasi_id
                 ]
             )->id;
+            
+            //Create Riwayat Pendaftaran
+            app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($request->pasien_id, '', 'log_pendaftaran', $idPendaftaranCreated, '');
 
             $response         = array(
                 'status'          =>  true,
