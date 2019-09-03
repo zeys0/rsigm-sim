@@ -19,13 +19,6 @@ class MasterRiwayatPasienTambahFieldTypeLog extends Migration
                 $table->string('log_type', 100)->nullable()->after('nomor_rm');
             }
         );
-
-        Schema::connection('mysql')->table(
-            'riwayat_pasien', 
-            function (Blueprint $table) {
-                $table->renameColumn('log', 'log_table');
-            }
-        );
     }
 
     /**
@@ -39,13 +32,6 @@ class MasterRiwayatPasienTambahFieldTypeLog extends Migration
             'riwayat_pasien',
             function (Blueprint $table) {
                 $table->dropColumn('log_type');
-            }
-        );
-
-        Schema::connection('mysql')->table(
-            'riwayat_pasien',
-            function (Blueprint $table) {
-                $table->renameColumn('log_table', 'log');
             }
         );
     }
