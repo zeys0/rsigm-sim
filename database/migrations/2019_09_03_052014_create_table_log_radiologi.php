@@ -23,7 +23,8 @@ class CreateTableLogRadiologi extends Migration
                 $table->bigInteger('dokter_id')->unsigned()->nullable();
                 $table->bigInteger('pasien_id')->unsigned();
                 $table->bigInteger('radiologi_teknik_id')->unsigned();
-                $table->json('information');
+                // $table->json('information');
+                $table->text('information')->nullable();
                 $table->string('status');
                 $table->timestamps();
                 $table->softDeletes();

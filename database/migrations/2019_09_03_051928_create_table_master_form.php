@@ -16,11 +16,11 @@ class CreateTableMasterForm extends Migration
         Schema::create(
             'master_form',
             function (Blueprint $table) {
-                $table->string('id');
-                $table->json('fields');
+                $table->string('id', 45);
+                // $table->json('fields')->nullable();
+                $table->text('fields')->nullable();
                 $table->timestamps();
                 $table->softDeletes();
-
                 $table->primary('id');
             }
         );
