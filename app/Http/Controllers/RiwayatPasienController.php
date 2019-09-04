@@ -22,7 +22,7 @@ class RiwayatPasienController extends Controller
         );
     }
 
-    public function createRiwayatPasien($pasien_id, $nomor_rm, $log, $log_id, $referensi)
+    public function createRiwayatPasien($pasien_id, $nomor_rm, $type, $log, $log_id, $referensi)
     {
         DB::beginTransaction();
         try {
@@ -30,7 +30,8 @@ class RiwayatPasienController extends Controller
                 [
                     'pasien_id'         =>  $pasien_id,
                     'nomor_rm'          =>  $nomor_rm,
-                    'log'               =>  $log,
+                    'log_type'          =>  $type,
+                    'log_table'         =>  $log,
                     'log_id'            =>  $log_id,
                     'nomor_referensi'   =>  $referensi,
                     'datetime'          =>  date('Y-m-d H:i:s')

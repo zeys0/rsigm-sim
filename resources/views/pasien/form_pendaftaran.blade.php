@@ -63,12 +63,12 @@
                   <div class="m-portlet__head-tools">
                     <ul class="nav nav-tabs m-tabs-line m-tabs-line--success m-tabs-line--2x" role="tablist">
                       <li class="nav-item m-tabs__item">
-                        <a class="nav-link m-tabs__link active show" data-toggle="tab" href="#m_portlet_base_demo_1_1_tab_content" role="tab" aria-selected="true">
+                        <a class="nav-link m-tabs__link active show" data-toggle="tab" href="#m_portlet_base_demo_1_1_tab_content" role="tab" aria-selected="true" onclick="clear_form();">
                           <i class="la la-user-plus"></i> Pasien Baru
                         </a>
                       </li>
                       <li class="nav-item m-tabs__item">
-                        <a class="nav-link m-tabs__link" data-toggle="tab" href="#m_portlet_base_demo_1_2_tab_content" role="tab" aria-selected="false">
+                        <a class="nav-link m-tabs__link" data-toggle="tab" href="#m_portlet_base_demo_1_2_tab_content" role="tab" aria-selected="false" onclick="clear_form();">
                           <i class="la la-user"></i> Pasien Lama
                         </a>
                       </li>
@@ -90,19 +90,19 @@
                             <div class="form-group row">
                               <label class="col-md-4 col-12 col-form-label">Nama Pasien</label>
                               <div class="col-md-8 col-12">
-                                <input id="nama" name="nama" class="form-control form-control-sm m-input" type="text" value="" placeholder="Nama Pasien">
+                                <input id="nama" name="nama" class="form-control form-control-sm m-input" type="text" value="" placeholder="Nama Pasien" onchange="writeInformationPasien();">
                               </div>
                             </div>
                             <div class="form-group row">
                               <label class="col-md-4 col-12 col-form-label">Alamat Lengkap</label>
                               <div class="col-md-8 col-12">
-                                <textarea id="alamat" name="alamat" class="form-control form-control-sm m-input" rows="6" placeholder="Alamat Lengkap" style="height: 105px;"></textarea>
+                                <textarea id="alamat" name="alamat" class="form-control form-control-sm m-input" rows="6" placeholder="Alamat Lengkap" style="height: 105px;" onchange="writeInformationPasien();"></textarea>
                               </div>
                             </div>
                             <div class="form-group row">
                               <label class="col-md-4 col-12 col-form-label">Agama</label>
                               <div class="col-md-8 col-12">
-                                <input id="agama" name="agama" class="form-control form-control-sm m-input" type="text" value="" placeholder="Agama">
+                                <input id="agama" name="agama" class="form-control form-control-sm m-input" type="text" value="" placeholder="Agama" onchange="writeInformationPasien();">
                               </div>
                             </div>
                             <div class="form-group row">
@@ -110,19 +110,19 @@
                               <div class="col-md-8 col-12">
                                 <div class="m-radio-inline">
                                   <label class="m-radio">
-                                    <input id="golongan_darah" name="golongan_darah" type="radio" name="example_3" value="A" checked="checked"> A
+                                    <input id="golongan_darah" name="golongan_darah" type="radio" name="example_3" value="A" checked="checked" onchange="writeInformationPasien();"> A
                                     <span></span>
                                   </label>
                                   <label class="m-radio">
-                                    <input id="golongan_darah" name="golongan_darah" type="radio" name="example_3" value="B"> B
+                                    <input id="golongan_darah" name="golongan_darah" type="radio" name="example_3" value="B" onchange="writeInformationPasien();"> B
                                     <span></span>
                                   </label>
                                   <label class="m-radio">
-                                    <input id="golongan_darah" name="golongan_darah" type="radio" name="example_3" value="AB"> AB
+                                    <input id="golongan_darah" name="golongan_darah" type="radio" name="example_3" value="AB" onchange="writeInformationPasien();"> AB
                                     <span></span>
                                   </label>
                                   <label class="m-radio">
-                                    <input id="golongan_darah" name="golongan_darah" type="radio" name="example_3" value="O"> O
+                                    <input id="golongan_darah" name="golongan_darah" type="radio" name="example_3" value="O" onchange="writeInformationPasien();"> O
                                     <span></span>
                                   </label>
                                 </div>
@@ -132,7 +132,7 @@
                               <label class="col-md-4 col-12 col-form-label">Tanggal Lahir</label>
                               <div class="col-md-8 col-12">
                                 <div class="input-group date">
-                                  <input id="tanggal_lahir" name="tanggal_lahir" type="text" class="form-control form-control-sm m-input tanggal" value="{{ date('d-m-Y') }}" placeholder="Tanggal Lahir"/>
+                                  <input id="tanggal_lahir" name="tanggal_lahir" type="text" class="form-control form-control-sm m-input tanggal" value="{{ date('d-m-Y') }}" placeholder="Tanggal Lahir" onchange="writeInformationPasien();"/>
                                   <div class="input-group-append">
                                     <span class="input-group-text">
                                       <i class="la la-calendar-check-o"></i>
@@ -146,11 +146,11 @@
                               <div class="col-md-8 col-12">
                                 <div class="m-radio-inline">
                                   <label class="m-radio">
-                                    <input id="kelamin" name="kelamin" type="radio" value="Laki-laki" checked="checked"> Laki-laki
+                                    <input id="kelamin" name="kelamin" type="radio" value="Laki-laki" checked="checked" onchange="writeInformationPasien();"> Laki-laki
                                     <span></span>
                                   </label>
                                   <label class="m-radio">
-                                    <input id="kelamin" name="kelamin" type="radio" value="Perempuan"> Perempuan
+                                    <input id="kelamin" name="kelamin" type="radio" value="Perempuan" onchange="writeInformationPasien();"> Perempuan
                                     <span></span>
                                   </label>
                                 </div>
@@ -163,11 +163,11 @@
                               <div class="col-md-8 col-12">
                                 <div class="m-radio-inline">
                                   <label class="m-radio">
-                                    <input id="status_pernikahan" name="status_pernikahan" type="radio" value="Belum Menikah" checked="checked"kelamin> Belum Menikah
+                                    <input id="status_pernikahan" name="status_pernikahan" type="radio" value="Belum Menikah" checked="checked" onchange="writeInformationPasien();"> Belum Menikah
                                     <span></span>
                                   </label>
                                   <label class="m-radio">
-                                    <input id="status_pernikahan" name="status_pernikahan" type="radio" value="Sudah Menikah"> Sudah Menikah
+                                    <input id="status_pernikahan" name="status_pernikahan" type="radio" value="Sudah Menikah" onchange="writeInformationPasien();"> Sudah Menikah
                                     <span></span>
                                   </label>
                                 </div>
@@ -176,20 +176,20 @@
                             <div class="form-group row">
                               <label class="col-md-4 col-12 col-form-label">Pekerjaan</label>
                               <div class="col-md-8 col-12">
-                                <input id="pekerjaan" name="pekerjaan" class="form-control form-control-sm m-input" type="text" value="" placeholder="Pekerjaan">
+                                <input id="pekerjaan" name="pekerjaan" class="form-control form-control-sm m-input" type="text" value="" placeholder="Pekerjaan" onchange="writeInformationPasien();">
                               </div>
                             </div>
                             <div class="form-group row">
                               <label class="col-md-4 col-12 col-form-label">Telepon</label>
                               <div class="col-md-8 col-12">
-                                <input id="telp" name="telp" class="form-control form-control-sm m-input" type="text" value="" placeholder="Telepon">
+                                <input id="telp" name="telp" class="form-control form-control-sm m-input" type="text" value="" placeholder="Telepon" onchange="writeInformationPasien();">
                               </div>
                             </div>
                             <div class="form-group row">
                               <label class="col-md-4 col-12 col-form-label">KTP</label>
                               <div class="col-md-8 col-12">
                                 <div class="m-input-icon m-input-icon--right">
-                                  <input type="text" id="ktp" name="ktp" class="form-control form-control-sm m-input" placeholder="KTP">
+                                  <input type="text" id="ktp" name="ktp" class="form-control form-control-sm m-input" placeholder="KTP" onchange="writeInformationPasien();">
                                   <span class="m-input-icon__icon m-input-icon__icon--right">
                                     <span id="ktp_icon"></span>
                                   </span>
@@ -200,7 +200,7 @@
                               <label class="col-md-4 col-12 col-form-label">SIM</label>
                               <div class="col-md-8 col-12">
                                 <div class="m-input-icon m-input-icon--right">
-                                  <input type="text" id="sim" name="sim" class="form-control form-control-sm m-input" placeholder="SIM">
+                                  <input type="text" id="sim" name="sim" class="form-control form-control-sm m-input" placeholder="SIM" onchange="writeInformationPasien();">
                                   <span class="m-input-icon__icon m-input-icon__icon--right">
                                     <span id="sim_icon"></span>
                                   </span>
@@ -211,7 +211,7 @@
                               <label class="col-md-4 col-12 col-form-label">Passport</label>
                               <div class="col-md-8 col-12">
                                 <div class="m-input-icon m-input-icon--right">
-                                  <input type="text" id="passport" name="passport" class="form-control form-control-sm m-input" placeholder="Passport">
+                                  <input type="text" id="passport" name="passport" class="form-control form-control-sm m-input" placeholder="Passport" onchange="writeInformationPasien();">
                                   <span class="m-input-icon__icon m-input-icon__icon--right">
                                     <span id="passport_icon"></span>
                                   </span>
@@ -221,7 +221,7 @@
                             <div class="form-group row">
                               <label class="col-md-4 col-12 col-form-label">Alergi</label>
                               <div class="col-md-8 col-12">
-                                <textarea id="alergi" name="alergi" class="form-control form-control-sm m-input" rows="6" placeholder="Alergi" style="height: 105px;"></textarea>
+                                <textarea id="alergi" name="alergi" class="form-control form-control-sm m-input" rows="6" placeholder="Alergi" style="height: 105px;" onchange="writeInformationPasien();"></textarea>
                               </div>
                             </div>
                           </div>
@@ -290,7 +290,7 @@
                   <div class="m-separator m-separator--dashed"></div>
 
                   <div class="m-section row">
-                    <div class="col-md-6 col-12 float-left">
+                    <div class="col-md-6 col-12">
                       <div class="form-group row">
                         <label class="col-md-4 col-12 col-form-label">Pilihan Instalasi</label>
                         <div class="col-md-8 col-12">
@@ -303,11 +303,37 @@
                           </select>
                         </div>
                       </div>
+                      <div class="form-group row" id="option_igd">
+                        <label class="col-md-4 col-12 col-form-label">Pilihan Tipe</label>
+                        <div class="col-md-8 col-12">
+                          <select id="igd_type" name="igd_type" class="form-control-sm select2" style="width: 100%">
+                            <option value="Dental">Dental</option>
+                            <option value="General">General</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="form-group row" id="option_unit">
+                        <label class="col-md-4 col-12 col-form-label">Pilihan Unit</label>
+                        <div class="col-md-8 col-12">
+                          <select id="unit_id" name="unit_id" class="form-control-sm select2" style="width: 100%">
+                            <?php
+                              foreach ($unit as $unit) {
+                                echo '<option value="' . $unit->id . '">' . $unit->unit . '</option>';
+                              }
+                            ?>
+                          </select>
+                        </div>
+                      </div>
                       <div class="form-group row">
                         <label class="col-md-4 col-12 col-form-label">Keluhan</label>
                         <div class="col-md-8 col-12">
                           <textarea id="keluhan" name="keluhan" class="form-control form-control-sm m-input" rows="6" placeholder="Keluhan" style="height: 105px;"></textarea>
                         </div>
+                      </div>
+                    </div>
+
+                    <div class="col-md-6 col-12">
+                      <div class="form-group row" id="alert_oral_screening">
                       </div>
                     </div>
                   </div>
@@ -397,6 +423,8 @@
 
 <script type="text/javascript">
 
+  instalasi_option();
+
   $('.tanggal').datepicker({
     format : "dd-mm-yyyy",
     autoclose : true
@@ -408,6 +436,8 @@
       allowClear: true
     }
   });
+
+  $('.select2').val(null).trigger('change');
 
   $('#ktp').on('change', function(){
     if ($(this).val()!=''){
@@ -544,6 +574,70 @@
     writeInformationPasien();
   });
 
+  $('#instalasi_id').on('change', function(){
+    // Search riwayat pasien Oral Screening
+    var alertMessage = '';
+    if ($('#pasien_id').val()!=null) {
+      $.ajax({
+        url: "pendaftaran/getLastRiwayatPasien?id=" + $('#pasien_id').val(),
+        type: "get",
+        success: function (response) {
+          if (response.status==false) {
+            // alert('x');
+            alertMessage =  '<div class="m-alert m-alert--icon alert alert-warning" role="alert" style="width: 100%;"> ' + 
+                                  '<div class="m-alert__icon">' +
+                                    '<i class="la la-warning"></i>' +
+                                  '</div>' +
+                                  '<div class="m-alert__text">' +
+                                    '<strong>Sudah lebih dari 3 Bulan!<br>Pasien terakhir melakukan Oral Screening pada tanggal : ' + create_tanggal_indo(response.data['datetime']) + '</strong>' +
+                                  '</div>' +
+                                '</div>';
+            $('#alert_oral_screening').html(alertMessage);
+          } else {
+            // alert('y');
+            alertMessage =  '<div class="m-alert m-alert--icon alert alert-success" role="alert" style="width: 100%;"> ' + 
+                                  '<div class="m-alert__icon">' +
+                                    '<i class="la la-check"></i>' +
+                                  '</div>' +
+                                  '<div class="m-alert__text">' +
+                                    '<strong>Pasien terakhir melakukan Oral Screening pada tanggal : ' + create_tanggal_indo(response.data['datetime']) + '</strong>' +
+                                  '</div>' +
+                                '</div>';
+            $('#alert_oral_screening').html(alertMessage);
+          }
+        }
+      });
+    } else {
+      alertMessage =  '<div class="m-alert m-alert--icon alert alert-warning" role="alert" style="width: 100%;"> ' + 
+                            '<div class="m-alert__icon">' +
+                              '<i class="la la-warning"></i>' +
+                            '</div>' +
+                            '<div class="m-alert__text">' +
+                              '<strong>Pasien Baru harus melakukan Oral Screening !</strong>' +
+                            '</div>' +
+                          '</div>';
+      $('#alert_oral_screening').html(alertMessage);
+    }
+    
+
+    switch ($('#instalasi_id').val())
+    {
+      case '1':
+        
+        break;
+      case '2':
+        
+        break;
+      case '3': 
+        
+        break;
+      default: 
+          console.log('Belum pilih instalasi')
+    }
+
+    instalasi_option();
+  });
+
   function formatRepo (repo) {
     if (repo.loading) {
       return repo.text;
@@ -585,7 +679,7 @@
                             response.alamat + '<br>' +
                             response.agama + '<br>' +
                             'Gol. Darah : ' + response.golongan_darah + '<br>';
-          var informasi2 =  response.tanggal_lahir + '<br>' +
+          var informasi2 =  create_tanggal_indo(response.tanggal_lahir) + '<br>' +
                             response.kelamin + '<br>' +
                             response.status_pernikahan + '<br>' +
                             response.telp + '<br>' + 
@@ -599,12 +693,57 @@
         }
       });
     } else {
-      $('#informasi1').html('');
-      $('#informasi2').html('');
-      $('#informasi4').html('');
-      $('#informasi5').html('');
-      $('#informasi7').html('');
-      $('#informasi8').html('');
+      var informasi1 =  '<b>' + $('#nama').val() + '</b> (Pasien Baru)<br>' +
+                        $('#alamat').val()  + '<br>' +
+                        $('#agama').val()  + '<br>' +
+                        'Gol. Darah : ' + $('#golongan_darah').val()  + '<br>';
+      var informasi2 =  $('#tanggal_lahir').val() + '<br>' +
+                        $('#kelamin').val()  + '<br>' +
+                        $('#status_pernikahan').val()  + '<br>' +
+                        $('#telp').val()  + '<br>' + 
+                        'Alergi : ' + $('#alergi').val() ;
+      $('#informasi1').html(informasi1);
+      $('#informasi2').html(informasi2);
+      $('#informasi4').html(informasi1);
+      $('#informasi5').html(informasi2);
+      $('#informasi7').html(informasi1);
+      $('#informasi8').html(informasi2);
+    }
+  }
+  
+  function clear_form() {
+    $('#m_form')[0].reset();
+    $('.select2').val(null).trigger('change');
+    $('#informasi1').html('');
+    $('#informasi2').html('');
+    $('#informasi4').html('');
+    $('#informasi5').html('');
+    $('#informasi7').html('');
+    $('#informasi8').html('');
+  }
+
+  function instalasi_option(){
+    switch ($('#instalasi_id').val())
+    {
+      case '1':
+        $('#igd_type').removeAttr('disabled');
+        $('#unit_id').attr('disabled', 'disabled');
+        break;
+      case '2':
+        $('#igd_type').attr('disabled', 'disabled');
+        $('#unit_id').removeAttr('disabled');
+        break;
+      case '3': 
+        $('#igd_type').attr('disabled', 'disabled');
+        $('#unit_id').removeAttr('disabled');
+        break;
+      case '': 
+        $('#igd_type').attr('disabled', 'disabled');
+        $('#unit_id').attr('disabled', 'disabled');
+        break;
+      default: 
+        $('#igd_type').attr('disabled', 'disabled');
+        $('#unit_id').attr('disabled', 'disabled');
     }
   }
 </script>

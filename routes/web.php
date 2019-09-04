@@ -46,6 +46,7 @@ Route::group(
                 Route::get('checkSim',                   'PendaftaranController@validasiSim');
                 Route::get('checkPassport',              'PendaftaranController@validasiPassport');
                 Route::get('getForm',                    'PendaftaranController@formPendaftaran');
+                Route::get('getLastRiwayatPasien',       'PendaftaranController@getRiwayatPasienOralScreening');
             }
         );
 

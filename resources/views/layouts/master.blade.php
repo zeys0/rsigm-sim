@@ -8,22 +8,19 @@
       <meta http-equiv="X-UA-Compatible" content="IE=edge">
       <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
       <meta name="csrf-token" content="{{ csrf_token() }}">
+
       <!--begin::Web font -->
-        <script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.16/webfont.js"></script>
-        <script>
-          WebFont.load({
-            google: {"families": ["Poppins:300,400,500,600,700", "Roboto:300,400,500,600,700", "Source Sans Pro:300,400,500,600,700"]},
-            active: function () {
-              sessionStorage.fonts = true;
-            }
-          });
-        </script>
+      <script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.16/webfont.js"></script>
+      <script>
+        WebFont.load({
+          google: {"families": ["Poppins:300,400,500,600,700", "Roboto:300,400,500,600,700", "Source Sans Pro:300,400,500,600,700"]},
+          active: function () {
+            sessionStorage.fonts = true;
+          }
+        });
+      </script>
       <!--end::Web font -->
 
-      <!--begin::Plugin -->  
-        <!-- Chosen -->
-        <link href="{{ asset('assets/plugins/chosen/bootstrap-chosen.css') }}" rel="stylesheet">
-      <!--end::Plugin -->  
       <!--begin::Base Styles -->  
         <!--begin::Page Vendors -->
         <link href="{{ asset('assets/metronic/vendors/custom/fullcalendar/fullcalendar.bundle.css') }}" rel="stylesheet" type="text/css" />
@@ -40,6 +37,26 @@
         <link href="{{ asset('assets/metronic/vendors/nouislider/distribute/nouislider.css') }}" rel="stylesheet" type="text/css" />
       <!--end::Base Styles -->
       <link rel="shortcut icon" href="{{ asset('assets/img/favicon.png') }}" />
+      <style>
+
+        ::placeholder { /* Chrome, Firefox, Opera, Safari 10.1+ */
+          color: #a4a2bb !important;
+          opacity: 1; /* Firefox */
+        }
+
+        table.dataTable.table-sm .sorting:before, table.dataTable.table-sm .sorting_asc:before, table.dataTable.table-sm .sorting_desc:before {
+          top: 3px;
+          right: 0.7em;
+        }
+
+        table.dataTable.table-sm .sorting:after, table.dataTable.table-sm .sorting_asc:after, table.dataTable.table-sm .sorting_desc:after {
+          top: 3px;
+        }
+
+        table.dataTable thead .sorting:after, table.dataTable thead .sorting_asc:after, table.dataTable thead .sorting_desc:after, table.dataTable thead .sorting_asc_disabled:after, table.dataTable thead .sorting_desc_disabled:after {
+          right: 0.2em;
+        }
+      </style>
       @yield("css")
     </head>
   <!-- end::Head -->

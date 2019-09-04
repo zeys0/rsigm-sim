@@ -9,8 +9,10 @@ use App\Pasien;
 use App\LogPendaftaran;
 use App\MasterInstalasi;
 use App\MasterUnit;
+use App\RiwayatPasien;
 use Datatables;
 use Validator;
+use Carbon\Carbon;
 
 class PendaftaranController extends Controller
 {
@@ -166,7 +168,7 @@ class PendaftaranController extends Controller
                                 ]
                             )->id;
 
-                            app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($idPasienCreated, '', 'log_pendaftaran', $idPendaftaranCreated, '');
+                            app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($idPasienCreated, '', 'Pendaftaran', 'log_pendaftaran', $idPendaftaranCreated, '');
 
                             DB::commit();
                             // all good
@@ -213,7 +215,7 @@ class PendaftaranController extends Controller
             )->id;
             
             //Create Riwayat Pendaftaran
-            app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($request->pasien_id, '', 'log_pendaftaran', $idPendaftaranCreated, '');
+            app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($request->pasien_id, '', 'Pendaftaran', 'log_pendaftaran', $idPendaftaranCreated, '');
 
             $response         = array(
                 'status'          =>  true,
@@ -336,5 +338,42 @@ class PendaftaranController extends Controller
             ->first();
         $resultNewNomorRm = $defaultFormat . str_pad(((int)(substr($getLastNomorRm->id_max, -5))+1), 5, "0", STR_PAD_LEFT);
         return $resultNewNomorRm;
+    }
+
+    public function getRiwayatPasienOralScreening(Request $request)
+    {
+        $getRiwayatPasienOralScreening   = RiwayatPasien::where('pasien_id', '=', $request->id)
+            ->where('log_type', '=', 'Oral Screening')
+            ->orderBy('datetime', 'desc')
+            ->first();
+
+        if ($getRiwayatPasienOralScreening) {
+            $dateStart  = Carbon::parse(date('Y-m-d H:i:s', strtotime($getRiwayatPasienOralScreening->datetime)));
+            $dateNow    = Carbon::now();
+
+            $diff = $dateStart->diffInMonths($dateNow);
+            if ($diff<=3) {
+                $response   = array(
+                    'status'  => true,
+                    'message' => 'Data ditemukan.',
+                    'data'    => $getRiwayatPasienOralScreening,
+                    'selisih' => $diff 
+                );
+            } else {
+                $response   = array(
+                    'status'  => false,
+                    'message' => 'Data ditemukan.',
+                    'data'    => $getRiwayatPasienOralScreening,
+                    'selisih' => $diff 
+                );
+            }
+        } else {
+            $response   = array(
+                'status'  => false,
+                'message' => 'Data tidak ditemukan.',
+                'data'    => $getRiwayatPasienOralScreening
+            );
+        }
+        return response()->json($response);
     }
 }

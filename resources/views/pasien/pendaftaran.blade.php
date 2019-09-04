@@ -95,15 +95,15 @@
                 <table id="table-data" class="table table-sm table-striped- table-bordered table-hover table-checkable dataTable">
                   <thead>
                     <tr>
-                      <th style="text-align: center;">Detail</th>
-                      <th style="text-align: center;">Instalasi</th>
-                      <th style="text-align: center;">No. RM</th>
-                      <th style="text-align: center;">Nama Pasien</th>
-                      <th style="text-align: center;">Alamat Lengkap</th>
-                      <th style="text-align: center;">Tgl. Lahir</th>
-                      <th style="text-align: center;">JK</th>
-                      <th style="text-align: center;">Tgl. Daftar</th>
-                      <th style="text-align: center;">Action</th>
+                      <th style="text-align: center !important;">Detail</th>
+                      <th style="text-align: center !important;">Instalasi</th>
+                      <th style="text-align: center !important;">No. RM</th>
+                      <th style="text-align: center !important;">Nama Pasien</th>
+                      <th style="text-align: center !important;">Alamat Lengkap</th>
+                      <th style="text-align: center !important;">Tgl. Lahir</th>
+                      <th style="text-align: center !important;">JK</th>
+                      <th style="text-align: center !important;">Tgl. Daftar</th>
+                      <th style="text-align: center !important;">Action</th>
                     </tr>
                   </thead>
                   <tbody></tbody>
@@ -187,7 +187,7 @@
                               return create_tanggal_indo(data);
                             }
                           },
-                          { data: 'action',                 class: 'text-center',   width: '60px',  orderable: false,  searchable: false }
+                          { data: 'action',                 class: 'text-center',   width: '40px',  orderable: false,  searchable: false }
                         ]
       });
     }

@@ -14,7 +14,8 @@ class RiwayatPasien extends Model
         'id',
         'pasien_id',
         'nomor_rm',
-        'log',
+        'log_type',
+        'log_table',
         'log_id',
         'nomor_referensi',
         'datetime'
