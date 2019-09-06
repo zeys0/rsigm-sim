@@ -62,7 +62,6 @@
       }
     }
   </style>
-  <script src="https://cdn.jsdelivr.net/npm/signature_pad@2.3.2/dist/signature_pad.min.js"></script>
 @endsection
 
 @section('body')
@@ -95,7 +94,8 @@
                 <table id="table-data" class="table table-sm table-striped- table-bordered table-hover table-checkable dataTable">
                   <thead>
                     <tr>
-                      <th style="text-align: center !important;">Detail</th>
+                      <th style="text-align: right !important;">No.</th>
+                      <th style="text-align: center !important;">No. Pendaftaran</th>
                       <th style="text-align: center !important;">Instalasi</th>
                       <th style="text-align: center !important;">No. RM</th>
                       <th style="text-align: center !important;">Nama Pasien</th>
@@ -164,14 +164,15 @@
         sort:           true,
         processing:     true,
         serverSide:     true,
-        order:          [[7, 'desc']],
+        order:          [[1, 'desc']],
         ajax:           {
                           headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
                           url: "pendaftaran/store",
                           method: 'POST',
                         },
         columns:        [
-                          { data: 'DT_RowIndex',            class: 'text-center',   width: '40px',  orderable: false,  searchable: false },
+                          { data: 'DT_RowIndex',            class: 'text-center',   width: '30px',  orderable: false,  searchable: false },
+                          { data: 'nomor_pendaftaran',      class: 'text-center'    },
                           { data: 'master_instalasi.nama',  },
                           { data: 'pasien.nomor_rm',        class: 'text-center'    },
                           { data: 'pasien.nama',            },
