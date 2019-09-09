@@ -296,9 +296,9 @@
                         <div class="col-md-8 col-12">
                           <select id="instalasi_id" name="instalasi_id" class="form-control-sm select2" style="width: 100%">
                             <?php
-                              foreach ($instalasi as $instalasi) {
-                                echo '<option value="' . $instalasi->id . '">' . $instalasi->nama . '</option>';
-                              }
+                                foreach ($instalasi as $instalasi) {
+                                    echo '<option value="' . $instalasi->id . '">' . $instalasi->nama . '</option>';
+                                }
                             ?>
                           </select>
                         </div>

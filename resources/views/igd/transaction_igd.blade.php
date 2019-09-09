@@ -67,7 +67,7 @@
             <div class="m-portlet__head-tools">
               <ul class="m-portlet__nav">
                 <li class="m-portlet__nav-item">
-                  <a href="javascript:void(0);" class="m-portlet__nav-link btn btn-sm btn-secondary m-btn m-btn--pill btn-sm btn-refersh">
+                  <a href="javascript:refresh_data();" class="m-portlet__nav-link btn btn-sm btn-secondary m-btn m-btn--pill btn-sm btn-refersh">
                     <i class="flaticon-refresh"></i> Refresh
                   </a>
                 </li>
@@ -104,6 +104,9 @@
                       <th style="text-align: center !important;">Keluhan Utama</th>
                       <th style="text-align: center !important;">Dokter</th>
                       <th style="text-align: center !important;">Status</th>
+                      <th style="text-align: right !important;">
+                        <i class="fa fa-th-large"></i>
+                      </th>
                     </tr>
                   </thead>
                   <tbody></tbody>
@@ -131,7 +134,7 @@
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-            <button type="button" class="btn btn-success">Save</button>
+            <button type="button" id="btn-simpan" class="btn btn-success">Simpan</button>
           </div>
         </div>
     </div>
@@ -169,6 +172,34 @@
           }
         });
       });
+
+      $('#btn-simpan').on('click',  function () {
+        var dataForm = $("#form_igd").serialize();
+        $.ajax({
+        headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+        url: "igd/update",
+        type: "post",
+        data: dataForm ,
+        success: function (response) {
+            if(response.status==true){
+            swal({
+                title: response.message,
+                type: 'success'
+            });
+            refresh_data();
+            $('#modal-transaction').modal('hide');
+            }else{
+            swal({
+                title:    response.message,
+                type:     'error'
+            });
+            }
+        },
+        error: function(jqXHR, textStatus, errorThrown) {
+            console.log(textStatus, errorThrown);
+        }
+        });
+      });
     });
 
     function refresh_data(){
@@ -202,7 +233,8 @@
                           { data: 'igd_type'                },
                           { data: 'keluhan_utama'           },
                           { data: 'dokter_id'               },
-                          { data: 'action',                 class: 'text-center',   width: '40px',  orderable: false,  searchable: false }
+                          { data: 'status_igd',             class: 'text-center'    },
+                          { data: 'action',                 class: 'text-center',   width: '30px',  orderable: false,  searchable: false }
                         ]
       });
     }

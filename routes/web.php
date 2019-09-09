@@ -30,8 +30,8 @@ Route::group(
         Route::prefix('igd')->group( 
             function () {
                 Route::get('',                           'IgdController@index');
-                Route::post('create',                    'IgdController@simpan_igd_transaksi');
-                Route::get('print',                      'IgdController@cetak_nota_igd_transaksi');
+                Route::post('update',                    'IgdController@updateIgd');
+                // Route::get('print',                      'IgdController@cetak_nota_igd_transaksi');
                 Route::post('store',                     'IgdController@dataIgd');
                 Route::get('dataDetailIgd',              'IgdController@formIgd');
             }
