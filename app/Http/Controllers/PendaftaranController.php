@@ -152,8 +152,8 @@ class PendaftaranController extends Controller
                                     'pekerjaan'         =>  $request->pekerjaan,
                                     'telp'              =>  $request->telp,
                                     'ktp'               =>  ((!empty($request->ktp)) ? $request->ktp : ''),
-                                    'sim'               =>  ((!empty($request->ktp)) ? $request->ktp : ''),
-                                    'passport'          =>  ((!empty($request->ktp)) ? $request->ktp : ''),
+                                    'sim'               =>  ((!empty($request->sim)) ? $request->sim : ''),
+                                    'passport'          =>  ((!empty($request->passport)) ? $request->passport : ''),
                                     'alergi'            =>  $request->alergi
                                 ]
                             )->id;

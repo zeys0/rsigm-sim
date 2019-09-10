@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Session;
 use App\Pasien;
 use App\LogIgd;
 use App\MasterInstalasi;
+use App\Karyawan;
 
 use DB;
 use Datatables;
@@ -35,9 +36,6 @@ class IgdController extends Controller
         $data['instalasi']  = MasterInstalasi::get();
         $data['dataIgd']    = LogIgd::where('id', '=', $request->id)->first();
         $data['information']= json_decode($data['dataIgd']->evaluasi_hasil);
-        if (!empty($request->id)) {
-
-        }
         return view('igd.form_igd', $data);
     }
 
@@ -59,7 +57,8 @@ class IgdController extends Controller
                 strtotime($request->tanggal_akhir)
             )
         )
-        ->with('pasien');
+        ->with('pasien')
+        ->with('dokter');
 
         return Datatables::of($data)
             ->addColumn(
@@ -256,7 +255,8 @@ class IgdController extends Controller
             LogIgd::where('id', '=', $request->igd_id)
                 ->update(
                     [
-                        'evaluasi_hasil'    => json_encode($information)
+                        'evaluasi_hasil'    => json_encode($information),
+                        'dokter_id'         => $request->id_dokter
                     ]
                 );
             DB::commit();
@@ -304,18 +304,18 @@ class IgdController extends Controller
 
     public function dataDokterSelectOption(Request $request)
     {
-        $data_dokter_select_option      = M_peg::select('id', 'nm')
-            ->where('del', '=', false)
-            ->where(DB::raw('UPPER(nm)'), 'like', '%' . strtoupper($request->q) . '%')
+        $dataDokterSelectOption      = Karyawan::select('id', 'nomor_induk', 'tipe', 'nama')
+            ->where('tipe', '=', 'Dokter')
+            ->where(DB::raw('UPPER(nama)'), 'like', '%' . strtoupper($request->q) . '%')
             ->offset(0)
             ->limit($request->page)
             ->get();
-        $result_dokter_select_option  = array(
+        $resultDokterSelectOption  = array(
           'total_count'                 => 0,
           'incomplete_results'          => true,
-          'items'                       => $data_dokter_select_option
+          'items'                       => $dataDokterSelectOption
         );
-        return response()->json($result_dokter_select_option);
+        return response()->json($resultDokterSelectOption);
     }
 
     public function testOther()

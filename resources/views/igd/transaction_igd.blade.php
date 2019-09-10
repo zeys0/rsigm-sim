@@ -232,7 +232,7 @@
                           },
                           { data: 'igd_type'                },
                           { data: 'keluhan_utama'           },
-                          { data: 'dokter_id'               },
+                          { data: 'dokter.nama'             },
                           { data: 'status_igd',             class: 'text-center'    },
                           { data: 'action',                 class: 'text-center',   width: '30px',  orderable: false,  searchable: false }
                         ]

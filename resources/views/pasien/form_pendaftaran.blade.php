@@ -572,69 +572,59 @@
 
   $('#pasien_id').on('change', function(){
     writeInformationPasien();
+    $('#instalasi_id').trigger('change');
   });
 
   $('#instalasi_id').on('change', function(){
     // Search riwayat pasien Oral Screening
     var alertMessage = '';
-    if ($('#pasien_id').val()!=null) {
-      $.ajax({
-        url: "pendaftaran/getLastRiwayatPasien?id=" + $('#pasien_id').val(),
-        type: "get",
-        success: function (response) {
-          if (response.status==false) {
-            // alert('x');
-            alertMessage =  '<div class="m-alert m-alert--icon alert alert-warning" role="alert" style="width: 100%;"> ' + 
-                                  '<div class="m-alert__icon">' +
-                                    '<i class="la la-warning"></i>' +
-                                  '</div>' +
-                                  '<div class="m-alert__text">' +
-                                    '<strong>Sudah lebih dari 3 Bulan!<br>Pasien terakhir melakukan Oral Screening pada tanggal : ' + create_tanggal_indo(response.data['datetime']) + '</strong>' +
-                                  '</div>' +
-                                '</div>';
-            $('#alert_oral_screening').html(alertMessage);
-          } else {
-            // alert('y');
-            alertMessage =  '<div class="m-alert m-alert--icon alert alert-success" role="alert" style="width: 100%;"> ' + 
-                                  '<div class="m-alert__icon">' +
-                                    '<i class="la la-check"></i>' +
-                                  '</div>' +
-                                  '<div class="m-alert__text">' +
-                                    '<strong>Pasien terakhir melakukan Oral Screening pada tanggal : ' + create_tanggal_indo(response.data['datetime']) + '</strong>' +
-                                  '</div>' +
-                                '</div>';
-            $('#alert_oral_screening').html(alertMessage);
+    if ($('#instalasi_id').val() != 1 && $('#instalasi_id').val() != null) {
+      if ($('#pasien_id').val() != null) {
+        $.ajax({
+          url: "pendaftaran/getLastRiwayatPasien?id=" + $('#pasien_id').val(),
+          type: "get",
+          success: function (response) {
+            if (response.status == false) {
+              // alert('x');
+              alertMessage = '<div class="m-alert m-alert--icon alert alert-warning" role="alert" style="width: 100%;"> ' +
+                '<div class="m-alert__icon">' +
+                '<i class="la la-warning"></i>' +
+                '</div>' +
+                '<div class="m-alert__text">' +
+                '<strong>Sudah lebih dari 3 Bulan!<br>Pasien terakhir melakukan Oral Screening pada tanggal : ' + create_tanggal_indo(response.data['datetime']) + '</strong>' +
+                '</div>' +
+                '</div>';
+              $('#alert_oral_screening').html(alertMessage);
+            } else {
+              // alert('y');
+              alertMessage = '<div class="m-alert m-alert--icon alert alert-success" role="alert" style="width: 100%;"> ' +
+                '<div class="m-alert__icon">' +
+                '<i class="la la-check"></i>' +
+                '</div>' +
+                '<div class="m-alert__text">' +
+                '<strong>Pasien terakhir melakukan Oral Screening pada tanggal : ' + create_tanggal_indo(response.data['datetime']) + '</strong>' +
+                '</div>' +
+                '</div>';
+              $('#alert_oral_screening').html(alertMessage);
+            }
           }
-        }
-      });
+        });
+      } else {
+        alertMessage =  '<div class="m-alert m-alert--icon alert alert-warning" role="alert" style="width: 100%;"> ' +
+                          '<div class="m-alert__icon">' +
+                            '<i class="la la-warning"></i>' +
+                          '</div>' +
+                          '<div class="m-alert__text">' +
+                            '<strong>Pasien Baru harus melakukan Oral Screening !</strong>' +
+                          '</div>' +
+                        '</div>';
+        $('#alert_oral_screening').html(alertMessage);
+      }
     } else {
-      alertMessage =  '<div class="m-alert m-alert--icon alert alert-warning" role="alert" style="width: 100%;"> ' + 
-                            '<div class="m-alert__icon">' +
-                              '<i class="la la-warning"></i>' +
-                            '</div>' +
-                            '<div class="m-alert__text">' +
-                              '<strong>Pasien Baru harus melakukan Oral Screening !</strong>' +
-                            '</div>' +
-                          '</div>';
+      alertMessage = '';
       $('#alert_oral_screening').html(alertMessage);
     }
     
-
-    switch ($('#instalasi_id').val())
-    {
-      case '1':
-        
-        break;
-      case '2':
-        
-        break;
-      case '3': 
-        
-        break;
-      default: 
-          console.log('Belum pilih instalasi')
-    }
-
     instalasi_option();
   });
 

@@ -90,4 +90,9 @@ class LogIgd extends Model
     {
         return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
     }
+
+    public function dokter()
+    {
+        return $this->belongsTo('App\Karyawan', 'dokter_id', 'id');
+    }
 }

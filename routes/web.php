@@ -31,9 +31,17 @@ Route::group(
             function () {
                 Route::get('',                           'IgdController@index');
                 Route::post('update',                    'IgdController@updateIgd');
-                // Route::get('print',                      'IgdController@cetak_nota_igd_transaksi');
                 Route::post('store',                     'IgdController@dataIgd');
                 Route::get('dataDetailIgd',              'IgdController@formIgd');
+            }
+        );
+
+        Route::prefix('oralScreening')->group( 
+            function () {
+                Route::get('',                           'OralScreeningController@index');
+                Route::post('update',                    'OralScreeningController@updateIgd');
+                Route::post('store',                     'OralScreeningController@dataIgd');
+                Route::get('dataDetailIgd',              'OralScreeningController@formIgd');
             }
         );
 

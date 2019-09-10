@@ -256,12 +256,12 @@
             return tanggal + '-' + bulan + '-' + tahun;
           };
 
-          $('.select2').select2({
-            placeholder: {
-              text: 'Select an option',
-              allowClear: true
-            }
-          });
+        //   $('.select2').select2({
+        //     placeholder: {
+        //       text: 'Select an option',
+        //       allowClear: true
+        //     }
+        //   });
         </script>
         @yield("javascript")
       </body>
