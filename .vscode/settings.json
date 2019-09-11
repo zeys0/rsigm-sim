@@ -9,5 +9,15 @@
     "javascript",
     "html"
   ],
-  "eslint.enable": true
+  "eslint.enable": true,
+  "editor.tabSize": 2,
+  "[php]": {
+    "editor.tabSize": 4
+  },
+  "[html]": {
+    "editor.tabSize": 2
+  },
+  "files.associations": {
+      "*.blade.php": "html"
+  }
 }
