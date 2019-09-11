@@ -20,6 +20,7 @@ class Pasien extends Model
         'tanggal_lahir',
         'kelamin',
         'status_pernikahan',
+        'pekerjaan',
         'telp',
         'ktp',
         'sim',

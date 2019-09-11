@@ -9,8 +9,10 @@ use App\Pasien;
 use App\LogPendaftaran;
 use App\MasterInstalasi;
 use App\MasterUnit;
+use App\RiwayatPasien;
 use Datatables;
 use Validator;
+use Carbon\Carbon;
 
 class PendaftaranController extends Controller
 {
@@ -42,8 +44,16 @@ class PendaftaranController extends Controller
         }
         return view('pasien.form_pendaftaran', $data);
     }
+
+    public function showFormDetailPasien(Request $request)
+    {
+        $data['instalasi']  = MasterInstalasi::get();
+        $data['unit']       = MasterUnit::get();
+        $data['pasien']     = Pasien::where('id', '=', $request->id)->first();
+        return view('pasien.form_pasien_detail', $data);
+    }
   
-    public function dataPendaftaranPasien() 
+    public function dataPendaftaranPasien(Request $request) 
     {
         $data   = LogPendaftaran::with('pasien')
             ->with('master_instalasi');
@@ -52,9 +62,9 @@ class PendaftaranController extends Controller
             ->addColumn(
                 'action',
                 function ($data) { 
-                    return  '<a class="btn m-btn m-btn--hover-brand m-btn--icon' .
-                             'm-btn--icon-only m-btn--pill btn-sm" data-kode="' . $data->id . '">
-                                <i class="fa fa-pencil-alt"></i>
+                    return  '<a id="btn-edit" class="btn m-btn m-btn--hover-brand m-btn--icon' .
+                             'm-btn--icon-only m-btn--pill btn-sm" data-kode="' . $data->pasien_id . '">
+                                <i class="la la-search"></i>
                             </a>';
                 }
             )
@@ -139,17 +149,19 @@ class PendaftaranController extends Controller
                                     'tanggal_lahir'     =>  date('Y-m-d', strtotime($request->tanggal_lahir)),
                                     'kelamin'           =>  $request->kelamin,
                                     'status_pernikahan' =>  $request->status_pernikahan,
+                                    'pekerjaan'         =>  $request->pekerjaan,
                                     'telp'              =>  $request->telp,
                                     'ktp'               =>  ((!empty($request->ktp)) ? $request->ktp : ''),
-                                    'sim'               =>  ((!empty($request->ktp)) ? $request->ktp : ''),
-                                    'passport'          =>  ((!empty($request->ktp)) ? $request->ktp : ''),
+                                    'sim'               =>  ((!empty($request->sim)) ? $request->sim : ''),
+                                    'passport'          =>  ((!empty($request->passport)) ? $request->passport : ''),
                                     'alergi'            =>  $request->alergi
                                 ]
                             )->id;
-
+                            
+                            $newNomorPendaftaran    = $this->createNewNomorPendaftaran();
                             $idPendaftaranCreated   = LogPendaftaran::create(
                                 [
-                                    'nomor_pendaftaran'     => '',
+                                    'nomor_pendaftaran'     => $newNomorPendaftaran,
                                     'pasien_id'             => $idPasienCreated,
                                     'nomor_rm'              => '',
                                     'datetime'              => date('Y-m-d H:i:s'),
@@ -158,7 +170,26 @@ class PendaftaranController extends Controller
                                 ]
                             )->id;
 
-                            return app('App\Http\Controllers\IgdTransaksiController')->testOther();
+                            app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($idPasienCreated, '', 'Pendaftaran', 'log_pendaftaran', $idPendaftaranCreated, '');
+
+                            switch ($request->instalasi_id) {
+                            case "1":
+                                // IGD
+                                app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($idPasienCreated, '', 'IGD', 'Log_igd', $idPendaftaranCreated, '');
+                                app('App\Http\Controllers\IgdController')->createIgd($idPendaftaranCreated, $request->igd_type, Session::get('user_id'), $idPasienCreated, $request->keluhan);
+                                break;
+                            case "2":
+                                // Rawat Inap
+                                
+                                break;
+                            case "3":
+                                // Rawat Jalan
+                                
+                                break;
+                            default:
+                                
+                            }
+                            
 
                             DB::commit();
                             // all good
@@ -193,9 +224,10 @@ class PendaftaranController extends Controller
             }
         } else {
             // return 'Pasien Lama';
+            $newNomorPendaftaran    = $this->createNewNomorPendaftaran();
             $idPendaftaranCreated   = LogPendaftaran::create(
                 [
-                    'nomor_pendaftaran'     => '',
+                    'nomor_pendaftaran'     => $newNomorPendaftaran,
                     'pasien_id'             => $request->pasien_id,
                     'nomor_rm'              => '',
                     'datetime'              => date('Y-m-d H:i:s'),
@@ -203,6 +235,27 @@ class PendaftaranController extends Controller
                     'instalasi_id'          => $request->instalasi_id
                 ]
             )->id;
+            
+            //Create Riwayat Pendaftaran
+            app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($request->pasien_id, '', 'Pendaftaran', 'log_pendaftaran', $idPendaftaranCreated, '');
+
+            switch ($request->instalasi_id) {
+            case "1":
+                // IGD
+                app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($request->pasien_id, '', 'IGD', 'Log_igd', $idPendaftaranCreated, '');
+                return app('App\Http\Controllers\IgdController')->createIgd($idPendaftaranCreated, $request->igd_type, Session::get('user_id'), $request->pasien_id, $request->keluhan);
+                break;
+            case "2":
+                // Rawat Inap
+                echo "Your favorite color is blue!";
+                break;
+            case "3":
+                // Rawat Jalan
+                echo "Your favorite color is green!";
+                break;
+            default:
+                echo "Your favorite color is neither red, blue, nor green!";
+            }
 
             $response         = array(
                 'status'          =>  true,
@@ -325,5 +378,52 @@ class PendaftaranController extends Controller
             ->first();
         $resultNewNomorRm = $defaultFormat . str_pad(((int)(substr($getLastNomorRm->id_max, -5))+1), 5, "0", STR_PAD_LEFT);
         return $resultNewNomorRm;
+    }
+
+    public function createNewNomorPendaftaran()
+    {
+        $defaultFormat    = date('Ymd-');
+        $getLastNomorPendaftaran   = DB::table('log_pendaftaran')->select(DB::raw('IFNULL(MAX(nomor_pendaftaran),0) as id_max'))
+            ->where('nomor_pendaftaran', 'like', '%' . $defaultFormat . '%')
+            ->first();
+        $resultNewNomorPendaftaran = $defaultFormat . str_pad(((int) (substr($getLastNomorPendaftaran->id_max, -4)) + 1), 4, "0", STR_PAD_LEFT);
+        return $resultNewNomorPendaftaran;
+    }
+
+    public function getRiwayatPasienOralScreening(Request $request)
+    {
+        $getRiwayatPasienOralScreening   = RiwayatPasien::where('pasien_id', '=', $request->id)
+            ->where('log_type', '=', 'Oral Screening')
+            ->orderBy('datetime', 'desc')
+            ->first();
+
+        if ($getRiwayatPasienOralScreening) {
+            $dateStart  = Carbon::parse(date('Y-m-d H:i:s', strtotime($getRiwayatPasienOralScreening->datetime)));
+            $dateNow    = Carbon::now();
+
+            $diff = $dateStart->diffInMonths($dateNow);
+            if ($diff<=3) {
+                $response   = array(
+                    'status'  => true,
+                    'message' => 'Data ditemukan.',
+                    'data'    => $getRiwayatPasienOralScreening,
+                    'selisih' => $diff 
+                );
+            } else {
+                $response   = array(
+                    'status'  => false,
+                    'message' => 'Data ditemukan.',
+                    'data'    => $getRiwayatPasienOralScreening,
+                    'selisih' => $diff 
+                );
+            }
+        } else {
+            $response   = array(
+                'status'  => false,
+                'message' => 'Data tidak ditemukan.',
+                'data'    => $getRiwayatPasienOralScreening
+            );
+        }
+        return response()->json($response);
     }
 }

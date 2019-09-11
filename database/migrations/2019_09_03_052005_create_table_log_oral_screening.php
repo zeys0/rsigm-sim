@@ -22,7 +22,8 @@ class CreateTableLogOralScreening extends Migration
                 $table->bigInteger('user_id')->unsigned();
                 $table->bigInteger('dokter_id')->unsigned()->nullable();
                 $table->bigInteger('pasien_id')->unsigned();
-                $table->json('information');
+                // $table->json('information');
+                $table->text('information')->nullable();
                 $table->string('status');
                 $table->timestamps();
                 $table->softDeletes();

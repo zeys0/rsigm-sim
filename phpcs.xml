@@ -7,5 +7,8 @@
         <exclude name="PEAR.Commenting.FunctionComment.Missing"/>
         <exclude name="Generic.Files.LineEndings.InvalidEOLChar"/>
         <exclude name="Generic.Files.LineLength.TooLong"/>
+        <exclude name="Generic.PHP.DisallowShortOpenTag.EchoFound"/>
+        <exclude name="PEAR.WhiteSpace.ScopeIndent.IncorrectExact"/>
+        <exclude name="Internal.NoCodeFound"/>
     </rule>
 </ruleset>

@@ -62,7 +62,6 @@
       }
     }
   </style>
-  <script src="https://cdn.jsdelivr.net/npm/signature_pad@2.3.2/dist/signature_pad.min.js"></script>
 @endsection
 
 @section('body')
@@ -95,15 +94,16 @@
                 <table id="table-data" class="table table-sm table-striped- table-bordered table-hover table-checkable dataTable">
                   <thead>
                     <tr>
-                      <th style="text-align: center;">Detail</th>
-                      <th style="text-align: center;">Instalasi</th>
-                      <th style="text-align: center;">No. RM</th>
-                      <th style="text-align: center;">Nama Pasien</th>
-                      <th style="text-align: center;">Alamat Lengkap</th>
-                      <th style="text-align: center;">Tgl. Lahir</th>
-                      <th style="text-align: center;">JK</th>
-                      <th style="text-align: center;">Tgl. Daftar</th>
-                      <th style="text-align: center;">Action</th>
+                      <th style="text-align: right !important;">No.</th>
+                      <th style="text-align: center !important;">No. Pendaftaran</th>
+                      <th style="text-align: center !important;">Instalasi</th>
+                      <th style="text-align: center !important;">No. RM</th>
+                      <th style="text-align: center !important;">Nama Pasien</th>
+                      <th style="text-align: center !important;">Alamat Lengkap</th>
+                      <th style="text-align: center !important;">Tgl. Lahir</th>
+                      <th style="text-align: center !important;">JK</th>
+                      <th style="text-align: center !important;">Tgl. Daftar</th>
+                      <th style="text-align: center !important;">Action</th>
                     </tr>
                   </thead>
                   <tbody></tbody>
@@ -119,7 +119,6 @@
 
   <div class="modal" id="modal-transaction">
     <div class="modal-dialog modal-lg">
-      
         <div class="modal-content">
           <div class="modal-header">
             <h5 class="modal-title" id="exampleModalLabel">REGISTRASI</h5>
@@ -151,6 +150,10 @@
         refresh_form();
         $('#modal-transaction').modal('show');
       });
+
+      $('#table-data').on('click', '#btn-edit', function(){
+        view_pasien_detail($(this).data('kode'));
+      });
     });
 
     function refresh_data(){
@@ -161,14 +164,15 @@
         sort:           true,
         processing:     true,
         serverSide:     true,
-        order:          [[7, 'desc']],
+        order:          [[1, 'desc']],
         ajax:           {
                           headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
                           url: "pendaftaran/store",
                           method: 'POST',
                         },
         columns:        [
-                          { data: 'DT_RowIndex',            class: 'text-center',   width: '40px',  orderable: false,  searchable: false },
+                          { data: 'DT_RowIndex',            class: 'text-center',   width: '30px',  orderable: false,  searchable: false },
+                          { data: 'nomor_pendaftaran',      class: 'text-center'    },
                           { data: 'master_instalasi.nama',  },
                           { data: 'pasien.nomor_rm',        class: 'text-center'    },
                           { data: 'pasien.nama',            },
@@ -184,7 +188,7 @@
                               return create_tanggal_indo(data);
                             }
                           },
-                          { data: 'action',                 class: 'text-center',   width: '60px',  orderable: false,  searchable: false }
+                          { data: 'action',                 class: 'text-center',   width: '40px',  orderable: false,  searchable: false }
                         ]
       });
     }
@@ -197,6 +201,21 @@
         success: function (response) {
             $('#content-form').html(response);
             $.getScript("{{asset('assets/metronic/demo/default/custom/crud/wizard/wizard.js')}}");
+        },
+        error: function(jqXHR, textStatus, errorThrown) {
+          console.log(textStatus, errorThrown);
+        }
+      });
+    }
+
+    function view_pasien_detail(kode){
+      $.ajax({
+        headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+        url: "master/showFormPasienDetail?id=" + kode,
+        type: "get",
+        success: function (response) {
+            $('#content-form').html(response);
+            $('#modal-transaction').modal('show');
         },
         error: function(jqXHR, textStatus, errorThrown) {
           console.log(textStatus, errorThrown);

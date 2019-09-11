@@ -29,11 +29,19 @@ Route::group(
 
         Route::prefix('igd')->group( 
             function () {
-                Route::get('',                           'IgdTransaksiController@index');
-                Route::post('create',                    'IgdTransaksiController@simpan_igd_transaksi');
-                Route::get('print',                      'IgdTransaksiController@cetak_nota_igd_transaksi');
-                Route::get('data_igd_transaksi',         'IgdTransaksiController@data_igd_transaksi');
-                Route::get('data_detail_igd_transaksi',  'IgdTransaksiController@data_detail_igd_transaksi');
+                Route::get('',                           'IgdController@index');
+                Route::post('update',                    'IgdController@updateIgd');
+                Route::post('store',                     'IgdController@dataIgd');
+                Route::get('dataDetailIgd',              'IgdController@formIgd');
+            }
+        );
+
+        Route::prefix('oralScreening')->group( 
+            function () {
+                Route::get('',                           'OralScreeningController@index');
+                Route::post('update',                    'OralScreeningController@updateIgd');
+                Route::post('store',                     'OralScreeningController@dataIgd');
+                Route::get('dataDetailIgd',              'OralScreeningController@formIgd');
             }
         );
 
@@ -46,15 +54,19 @@ Route::group(
                 Route::get('checkSim',                   'PendaftaranController@validasiSim');
                 Route::get('checkPassport',              'PendaftaranController@validasiPassport');
                 Route::get('getForm',                    'PendaftaranController@formPendaftaran');
+                Route::get('getLastRiwayatPasien',       'PendaftaranController@getRiwayatPasienOralScreening');
             }
         );
 
         // TODO: Controllernya dipindah
         Route::prefix('master')->group( 
             function () {
-                Route::get('optionPasien',                'IgdTransaksiController@dataPasienSelectOption');
-                Route::get('optionDokter',                'IgdTransaksiController@dataDokterSelectOption');
-                Route::get('getDetailPasien',             'IgdTransaksiController@dataDetailPasien');
+                Route::get('optionPasien',                'IgdController@dataPasienSelectOption');
+                Route::get('optionDokter',                'IgdController@dataDokterSelectOption');
+                Route::get('getDetailPasien',             'IgdController@dataDetailPasien');
+                Route::get('formPasienDetail',            'IgdController@formDetailPasien');
+                Route::get('showFormPasienDetail',        'PendaftaranController@showFormDetailPasien');
+                Route::post('storeRiwayat',               'RiwayatPasienController@dataRiwayatPasien');
             }
         );
     }

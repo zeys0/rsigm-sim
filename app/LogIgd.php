@@ -4,18 +4,19 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-class UgdTransaksi extends Model
+class LogIgd extends Model
 {
     protected $connection   = 'mysql';
     protected $table        = 'log_igd';
 
     protected $fillable     = [
-        'id_ugd_transaksi',
-        'tanggal_ugd_transaksi',
-        'pukul_ugd_transaksi',
-        'id_user',
-        'id_dokter',
-        'id_pasien',
+        'id',
+        'log_pendaftaran_id',
+        'igd_type',
+        'datetime',
+        'user_id',
+        'dokter_id',
+        'pasien_id',
         'keluhan_utama',
         'riwayat_penyakit_tidak_ada',
         'riwayat_penyakit_hipertensi',
@@ -81,6 +82,17 @@ class UgdTransaksi extends Model
         'resiko_jatuh_berat_badan',
         'status_lokalis_diagnosa',
         'status_lokalis_rencana_bekerja',
-        'evaluasi_hasil'
+        'evaluasi_hasil',
+        'status_igd'
     ];
+
+    public function pasien()
+    {
+        return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
+    }
+
+    public function dokter()
+    {
+        return $this->belongsTo('App\Karyawan', 'dokter_id', 'id');
+    }
 }
