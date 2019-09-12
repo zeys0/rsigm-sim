@@ -16,8 +16,8 @@
     }
 
     .col-form-label {
-     padding-top:     5px; 
-     padding-bottom:  5px; 
+     padding-top:     5px;
+     padding-bottom:  5px;
     }
 
     .m-tabs-line .m-tabs__item {
@@ -30,7 +30,7 @@
     }
 
     .m-section {
-     margin: 0px; 
+     margin: 0px;
     }
 
     .m-radio, .m-checkbox {
@@ -81,7 +81,7 @@
             <div class="m-portlet__head-tools">
               <ul class="m-portlet__nav">
                 <li class="m-portlet__nav-item">
-                  <button type="button" id="btn-add" class="btn m-btn--pill btn-success m-btn--wide btn-sm float-right" style="min-width: 50px;"> 
+                  <button type="button" id="btn-add" class="btn m-btn--pill btn-success m-btn--wide btn-sm float-right" style="min-width: 50px;">
                     <i class="fa fa-plus-circle"> Tambah Data</i>
                   </button>
                 </li>
@@ -107,7 +107,7 @@
                     </tr>
                   </thead>
                   <tbody></tbody>
-                </table> 
+                </table>
               </div>
               <!--end: Datatable -->
             </div>
@@ -148,7 +148,6 @@
 
       $('#btn-add').on('click', function () {
         refresh_form();
-        $('#modal-transaction').modal('show');
       });
 
       $('#table-data').on('click', '#btn-edit', function(){
@@ -177,13 +176,13 @@
                           { data: 'pasien.nomor_rm',        class: 'text-center'    },
                           { data: 'pasien.nama',            },
                           { data: 'pasien.alamat'           },
-                          { data: 'pasien.tanggal_lahir',   class: 'text-center',   render: function (data, type, row) 
+                          { data: 'pasien.tanggal_lahir',   class: 'text-center',   render: function (data, type, row)
                             {
                               return create_tanggal_indo(data);
                             }
                           },
                           { data: 'pasien.kelamin'          },
-                          { data: 'created_at',             class: 'text-center',   render: function (data, type, row) 
+                          { data: 'created_at',             class: 'text-center',   render: function (data, type, row)
                             {
                               return create_tanggal_indo(data);
                             }
@@ -201,6 +200,7 @@
         success: function (response) {
             $('#content-form').html(response);
             $.getScript("{{asset('assets/metronic/demo/default/custom/crud/wizard/wizard.js')}}");
+            $('#modal-transaction').modal('show');
         },
         error: function(jqXHR, textStatus, errorThrown) {
           console.log(textStatus, errorThrown);

@@ -17,7 +17,7 @@ use Carbon\Carbon;
 class PendaftaranController extends Controller
 {
 
-    public function __construct() 
+    public function __construct()
     {
         $this->app    = array(
             'title'         =>  'RSIGM Sultan Agung',
@@ -26,8 +26,8 @@ class PendaftaranController extends Controller
             'author'        =>  'RSIGM Sultan Agung'
         );
     }
-  
-    public function index() 
+
+    public function index()
     {
         $data['app']        = $this->app;
         $data['instalasi']  = MasterInstalasi::get();
@@ -35,12 +35,12 @@ class PendaftaranController extends Controller
         return view('pasien.pendaftaran', $data);
     }
 
-    public function formPendaftaran(Request $request) 
+    public function formPendaftaran(Request $request)
     {
         $data['instalasi']  = MasterInstalasi::get();
         $data['unit']       = MasterUnit::get();
         if (!empty($request->id)) {
-            
+
         }
         return view('pasien.form_pendaftaran', $data);
     }
@@ -52,8 +52,8 @@ class PendaftaranController extends Controller
         $data['pasien']     = Pasien::where('id', '=', $request->id)->first();
         return view('pasien.form_pasien_detail', $data);
     }
-  
-    public function dataPendaftaranPasien(Request $request) 
+
+    public function dataPendaftaranPasien(Request $request)
     {
         $data   = LogPendaftaran::with('pasien')
             ->with('master_instalasi');
@@ -61,7 +61,7 @@ class PendaftaranController extends Controller
         return Datatables::of($data)
             ->addColumn(
                 'action',
-                function ($data) { 
+                function ($data) {
                     return  '<a id="btn-edit" class="btn m-btn m-btn--hover-brand m-btn--icon' .
                              'm-btn--icon-only m-btn--pill btn-sm" data-kode="' . $data->pasien_id . '">
                                 <i class="la la-search"></i>
@@ -72,13 +72,13 @@ class PendaftaranController extends Controller
             ->make(true);
     }
 
-    public function createPendaftaranPasien(Request $request) 
+    public function createPendaftaranPasien(Request $request)
     {
         if (empty($request->pasien_id)) {
             // return 'Pasien Baru';
-            // Pasien belum terdaftar, create pasien baru 
-            $validator = Validator::make( 
-                request()->all(), 
+            // Pasien belum terdaftar, create pasien baru
+            $validator = Validator::make(
+                request()->all(),
                 [
                     'nama'              =>  'required',
                     'alamat'            =>  'required',
@@ -89,7 +89,7 @@ class PendaftaranController extends Controller
                     'status_pernikahan' =>  'required'
                 ]
             );
-            
+
             if ($validator->fails()) {
                 redirect()
                     ->back()
@@ -115,7 +115,7 @@ class PendaftaranController extends Controller
                 };
 
                 if ($statusIdCard<=3) {
-                    $checkPasienAvailable   =   Pasien::where( 
+                    $checkPasienAvailable   =   Pasien::where(
                         function ($query) use ($request) {
                             if (!empty($request->ktp)) {
                                 $query->orWhere('ktp', '=', $request->ktp);
@@ -134,12 +134,12 @@ class PendaftaranController extends Controller
                     if (count($checkPasienAvailable)==0 ) {
                         DB::beginTransaction();
                         try {
-                            // 1. Create Data Pasien (pasien). 
-                            // 2. Create Data Pendaftaran (log_pendaftaran).  
+                            // 1. Create Data Pasien (pasien).
+                            // 2. Create Data Pendaftaran (log_pendaftaran).
                             // 3. Create Data Riwayat Pasien (riwayat_pasien).
                             // 4. Create Data open Poli/IGD (sesuai refrensi instalasi masing-masing).
                             $newNomorRm       = $this->createNewNomorRm();
-                            $idPasienCreated  = Pasien::create( 
+                            $idPasienCreated  = Pasien::create(
                                 [
                                     'nama'              =>  $request->nama,
                                     'nomor_rm'          =>  $newNomorRm,
@@ -157,7 +157,7 @@ class PendaftaranController extends Controller
                                     'alergi'            =>  $request->alergi
                                 ]
                             )->id;
-                            
+
                             $newNomorPendaftaran    = $this->createNewNomorPendaftaran();
                             $idPendaftaranCreated   = LogPendaftaran::create(
                                 [
@@ -180,16 +180,16 @@ class PendaftaranController extends Controller
                                 break;
                             case "2":
                                 // Rawat Inap
-                                
+
                                 break;
                             case "3":
                                 // Rawat Jalan
-                                
+
                                 break;
                             default:
-                                
+
                             }
-                            
+
 
                             DB::commit();
                             // all good
@@ -235,7 +235,7 @@ class PendaftaranController extends Controller
                     'instalasi_id'          => $request->instalasi_id
                 ]
             )->id;
-            
+
             //Create Riwayat Pendaftaran
             app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($request->pasien_id, '', 'Pendaftaran', 'log_pendaftaran', $idPendaftaranCreated, '');
 
@@ -346,7 +346,7 @@ class PendaftaranController extends Controller
         return response()->json($result_pasien_select_option);
     }
 
-    public function dataDetailPasien(Request $request) 
+    public function dataDetailPasien(Request $request)
     {
         $data_detail_pasien             = Pasien::where('id', '=', $request->id)
                                             ->where('del', '=', false)
@@ -370,9 +370,9 @@ class PendaftaranController extends Controller
         return response()->json($result_dokter_select_option);
     }
 
-    public function createNewNomorRm() 
+    public function createNewNomorRm()
     {
-        $defaultFormat    = date('Y-m-');          
+        $defaultFormat    = date('Y-m-');
         $getLastNomorRm   = DB::table('pasien')->select(DB::raw('IFNULL(MAX(nomor_rm),0) as id_max'))
             ->where('nomor_rm', 'like', '%' . $defaultFormat . '%')
             ->first();
@@ -407,14 +407,14 @@ class PendaftaranController extends Controller
                     'status'  => true,
                     'message' => 'Data ditemukan.',
                     'data'    => $getRiwayatPasienOralScreening,
-                    'selisih' => $diff 
+                    'selisih' => $diff
                 );
             } else {
                 $response   = array(
                     'status'  => false,
                     'message' => 'Data ditemukan.',
                     'data'    => $getRiwayatPasienOralScreening,
-                    'selisih' => $diff 
+                    'selisih' => $diff
                 );
             }
         } else {

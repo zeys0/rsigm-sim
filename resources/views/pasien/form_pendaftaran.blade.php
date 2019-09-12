@@ -295,11 +295,9 @@
                         <label class="col-md-4 col-12 col-form-label">Pilihan Instalasi</label>
                         <div class="col-md-8 col-12">
                           <select id="instalasi_id" name="instalasi_id" class="form-control-sm select2" style="width: 100%">
-                            <?php
-                                foreach ($instalasi as $instalasi) {
-                                    echo '<option value="' . $instalasi->id . '">' . $instalasi->nama . '</option>';
-                                }
-                            ?>
+                            @foreach ($instalasi as $instalasi)
+                                <option value="{{ $instalasi->id }}">{{ $instalasi->nama }}</option>
+                            @endforeach
                           </select>
                         </div>
                       </div>
@@ -624,7 +622,7 @@
       alertMessage = '';
       $('#alert_oral_screening').html(alertMessage);
     }
-    
+
     instalasi_option();
   });
 
@@ -672,7 +670,7 @@
           var informasi2 =  create_tanggal_indo(response.tanggal_lahir) + '<br>' +
                             response.kelamin + '<br>' +
                             response.status_pernikahan + '<br>' +
-                            response.telp + '<br>' + 
+                            response.telp + '<br>' +
                             'Alergi : ' + response.alergi;
           $('#informasi1').html(informasi1);
           $('#informasi2').html(informasi2);
@@ -690,7 +688,7 @@
       var informasi2 =  $('#tanggal_lahir').val() + '<br>' +
                         $('#kelamin').val()  + '<br>' +
                         $('#status_pernikahan').val()  + '<br>' +
-                        $('#telp').val()  + '<br>' + 
+                        $('#telp').val()  + '<br>' +
                         'Alergi : ' + $('#alergi').val() ;
       $('#informasi1').html(informasi1);
       $('#informasi2').html(informasi2);
@@ -700,7 +698,7 @@
       $('#informasi8').html(informasi2);
     }
   }
-  
+
   function clear_form() {
     $('#m_form')[0].reset();
     $('.select2').val(null).trigger('change');
@@ -716,24 +714,24 @@
     switch ($('#instalasi_id').val())
     {
       case '1':
-        $('#igd_type').removeAttr('disabled');
-        $('#unit_id').attr('disabled', 'disabled');
+          $('#option_igd').show();
+          $('#option_unit').hide();
         break;
       case '2':
-        $('#igd_type').attr('disabled', 'disabled');
-        $('#unit_id').removeAttr('disabled');
+          $('#option_igd').hide();
+          $('#option_unit').show();
         break;
-      case '3': 
-        $('#igd_type').attr('disabled', 'disabled');
-        $('#unit_id').removeAttr('disabled');
+      case '3':
+          $('#option_igd').hide();
+          $('#option_unit').show();
         break;
-      case '': 
-        $('#igd_type').attr('disabled', 'disabled');
-        $('#unit_id').attr('disabled', 'disabled');
+      case '':
+          $('#option_igd').hide();
+          $('#option_unit').hide();
         break;
-      default: 
-        $('#igd_type').attr('disabled', 'disabled');
-        $('#unit_id').attr('disabled', 'disabled');
+      default:
+          $('#option_igd').hide();
+          $('#option_unit').hide();
     }
   }
 </script>
