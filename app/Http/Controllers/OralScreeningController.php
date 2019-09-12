@@ -32,9 +32,9 @@ class OralScreeningController extends Controller
 
     public function formIgd(Request $request)
     {
-        $data['instalasi']  = MasterInstalasi::get();
-        $data['dataIgd']    = LogIgd::where('id', '=', $request->id)->first();
-        $data['information']= json_decode($data['dataIgd']->evaluasi_hasil);
+        $data['instalasi']      = MasterInstalasi::get();
+        $data['dataIgd']        = LogIgd::where('id', '=', $request->id)->first();
+        $data['information']    = json_decode($data['dataIgd']->evaluasi_hasil);
         return view('oral_screening.form_oral_screening', $data);
     }
 

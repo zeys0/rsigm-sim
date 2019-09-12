@@ -35,7 +35,7 @@ class IgdController extends Controller
     {
         $data['instalasi']  = MasterInstalasi::get();
         $data['dataIgd']    = LogIgd::where('id', '=', $request->id)->first();
-        $data['information']= json_decode($data['dataIgd']->evaluasi_hasil);
+        $data['information']= json_decode($data['dataIgd']->information);
         return view('igd.form_igd', $data);
     }
 
@@ -161,7 +161,7 @@ class IgdController extends Controller
                     'user_id'               =>  $user_id,
                     'pasien_id'             =>  $pasien_id,
                     'keluhan_utama'         =>  $keluhan,
-                    'evaluasi_hasil'        =>  json_encode($information),
+                    'information'           =>  json_encode($information),
                     'status_igd'            =>  'Ready'
                 ]
             )->id;
@@ -261,7 +261,7 @@ class IgdController extends Controller
             LogIgd::where('id', '=', $request->igd_id)
                 ->update(
                     [
-                        'evaluasi_hasil'    => json_encode($information),
+                        'information'       => json_encode($information),
                         'dokter_id'         => $request->id_dokter,
                         'keluhan_utama'     => $request->keluhan_utama,
                         'datetime'          => date('Y-m-d', strtotime($request->tanggal)) . ' ' . $request->pukul
@@ -324,10 +324,5 @@ class IgdController extends Controller
           'items'                       => $dataDokterSelectOption
         );
         return response()->json($resultDokterSelectOption);
-    }
-
-    public function testOther()
-    {
-        return 'Test';
     }
 }
