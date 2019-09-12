@@ -247,14 +247,14 @@ class PendaftaranController extends Controller
                 break;
             case "2":
                 // Rawat Inap
-                echo "Your favorite color is blue!";
+                // echo "Your favorite color is blue!";
                 break;
             case "3":
                 // Rawat Jalan
-                echo "Your favorite color is green!";
+                // echo "Your favorite color is green!";
                 break;
             default:
-                echo "Your favorite color is neither red, blue, nor green!";
+                // echo "Your favorite color is neither red, blue, nor green!";
             }
 
             $response         = array(

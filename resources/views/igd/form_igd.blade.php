@@ -18,7 +18,7 @@
         <label class="col-md-2 col-4 col-form-label">Tanggal</label>
         <div class="col-md-4 col-8">
           <div class="input-group date">
-            <input id="" name="" type="text" class="form-control form-control-sm m-input tanggal" value="{{ date('d-m-Y') }}" readonly placeholder="Tanggal"/>
+            <input id="tanggal" name="tanggal" type="text" class="form-control form-control-sm m-input tanggal" value="{{ (!empty($dataIgd->datetime) ? date('d-m-Y', strtotime($dataIgd->datetime)) : date('d-m-Y') ) }}" readonly placeholder="Tanggal"/>
             <div class="input-group-append">
               <span class="input-group-text">
                 <i class="la la-calendar-check-o"></i>
@@ -31,7 +31,7 @@
         <label class="col-md-2 col-4 col-form-label">Pukul</label>
         <div class="col-md-4 col-8">
           <div class="input-group timepicker">
-            <input id="" name="" class="form-control form-control-sm m-input pukul" value="{{ date('H:i:s') }}" readonly placeholder="Pukul" type="text" />
+            <input id="pukul" name="pukul" class="form-control form-control-sm m-input pukul" value="{{ (!empty($dataIgd->datetime) ? date('H:i:s') : date('H:i:s', strtotime($dataIgd->datetime)) ) }}" readonly placeholder="Pukul" type="text" />
             <div class="input-group-append">
               <span class="input-group-text">
                 <i class="la la-clock-o"></i>
@@ -229,7 +229,7 @@
               <div class="form-group row">
                 <label class="col-md-2 col-12 col-form-label">Keluhan Utama</label>
                 <div class="col-md-10 col-12">
-                  <textarea class="form-control form-control-sm m-input" rows="20" placeholder="Keluhan Utama" style="height: 105px;"><?= $dataIgd->keluhan_utama ?></textarea>
+                  <textarea id="keluhan_utama" name="keluhan_utama" class="form-control form-control-sm m-input" rows="20" placeholder="Keluhan Utama" style="height: 105px;"><?= $dataIgd->keluhan_utama ?></textarea>
                 </div>
               </div>
             </div>
@@ -916,13 +916,6 @@
                   <textarea id="evaluasi_hasil" name="evaluasi_hasil" class="form-control form-control-sm m-input" rows="20" placeholder="Hasil Pemeriksaan" style="height: 105px;"><?= $information->evaluasi_hasil ?></textarea>
                 </div>
               </div>
-              <center>
-                Tanda Tangan
-                <br>
-
-                <br>
-                (..................................)
-              </center>
             </div>
           </div>
         </div>
@@ -932,15 +925,18 @@
 </form>
 
 <script>
+  var initDokter  = '{{$dataIgd->dokter_id}}';
+
   $('.tanggal').datepicker({
     format : "dd-mm-yyyy",
     autoclose : true
   });
 
   $('.pukul').timepicker({
-    format : 'HH:mm',
-    defaultTime: 'value',
-    use24hours: true
+      minuteStep: 1,
+      showSeconds: true,
+      showMeridian: false,
+      snapToStep: true
   });
 
   $('#id_dokter').select2({
@@ -994,5 +990,7 @@
     return repo.nama || repo.nama;
   }
 
-  $('#id_dokter').trigger('change');
+  if (initDokter!='') {
+    $('.select2-selection__rendered').html('{{$dataIgd->dokter->nama}}');
+  }
 </script>

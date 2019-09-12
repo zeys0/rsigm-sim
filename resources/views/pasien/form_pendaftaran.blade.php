@@ -656,7 +656,6 @@
 
   function formatRepoSelection (repo) {
     return repo.nama || repo.nama;
-    alert('test');
   }
 
   function writeInformationPasien() {

@@ -57,10 +57,17 @@ class IgdController extends Controller
                 strtotime($request->tanggal_akhir)
             )
         )
-        ->with('pasien')
-        ->with('dokter');
+        ->with('pasien');
 
         return Datatables::of($data)
+            ->addColumn(
+                'nama_dokter',
+                function ($data) {
+                    if ($data->dokter!=null) {
+                        return $data->dokter->nama;
+                    }
+                }
+            )
             ->addColumn(
                 'action',
                 function ($data) {
@@ -145,7 +152,6 @@ class IgdController extends Controller
                 'status_lokalis_rencana_bekerja'                    => '',
                 'evaluasi_hasil'                                    => ''
             );
-
 
             $idIgd  = LogIgd::create(
                 [
@@ -256,7 +262,9 @@ class IgdController extends Controller
                 ->update(
                     [
                         'evaluasi_hasil'    => json_encode($information),
-                        'dokter_id'         => $request->id_dokter
+                        'dokter_id'         => $request->id_dokter,
+                        'keluhan_utama'     => $request->keluhan_utama,
+                        'datetime'          => date('Y-m-d', strtotime($request->tanggal)) . ' ' . $request->pukul
                     ]
                 );
             DB::commit();
