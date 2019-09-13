@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
 
 use App\Pasien;
-use App\LogIgd;
+use App\LogOralScreening;
 use App\MasterInstalasi;
 
 use DB;
@@ -30,18 +30,18 @@ class OralScreeningController extends Controller
         return view('oral_screening.transaction_oral_screening', $data);
     }
 
-    public function formIgd(Request $request)
+    public function formOralScreening(Request $request)
     {
-        $data['instalasi']  = MasterInstalasi::get();
-        $data['dataIgd']    = LogIgd::where('id', '=', $request->id)->first();
-        $data['information']= json_decode($data['dataIgd']->evaluasi_hasil);
+        $data['instalasi']          = MasterInstalasi::get();
+        $data['dataOralScreening']  = LogOralScreening::where('id', '=', $request->id)->first();
+        $data['information']        = json_decode($data['dataOralScreening']->evaluasi_hasil);
         return view('oral_screening.form_oral_screening', $data);
     }
 
-    public function dataIgd(Request $request)
+    public function dataOralScreening(Request $request)
     {
-        $data   = LogIgd::where(
-            DB::raw('LEFT(datetime,10)'),
+        $data   = LogOralScreening::where(
+            DB::raw('LEFT(tanggal,10)'),
             '>=', 
             date(
                 'Y-m-d', 
@@ -49,7 +49,7 @@ class OralScreeningController extends Controller
             )
         )
         ->where(
-            DB::raw('LEFT(datetime,10)'),
+            DB::raw('LEFT(tanggal,10)'),
             '<=', 
             date(
                 'Y-m-d', 
@@ -72,89 +72,26 @@ class OralScreeningController extends Controller
             ->make(true);
     }
 
-    public function createIgd($pendaftaran_id, $igd_type, $user_id, $pasien_id, $keluhan)
+    public function createOralScreening($pendaftaran_id, $user_id, $pasien_id)
     {
         DB::beginTransaction();
         try {
             $information = array(
-                'riwayat_penyakit_tidak_ada'                        => '',
-                'riwayat_penyakit_hipertensi'                       => '',
-                'riwayat_penyakit_jantung'                          => '',
-                'riwayat_penyakit_paruparu'                         => '',
-                'riwayat_penyakit_ginjal'                           => '',
-                'riwayat_penyakit_lainnya'                          => '',
-                'riwayat_penyakit_lainnya_desc'                     => '',
-                'pemeriksaan_umum_1_tensi'                          => '',
-                'pemeriksaan_umum_1_nadi'                           => '',
-                'pemeriksaan_umum_1_rr'                             => '',
-                'pemeriksaan_umum_1_suhu'                           => '',
-                'pemeriksaan_umum_2_tensi'                          => '',
-                'pemeriksaan_umum_2_nadi'                           => '',
-                'pemeriksaan_umum_2_rr'                             => '',
-                'pemeriksaan_umum_2_suhu'                           => '',
-                'pemeriksaan_umum_3_tensi'                          => '',
-                'pemeriksaan_umum_3_nadi'                           => '',
-                'pemeriksaan_umum_3_rr'                             => '',
-                'pemeriksaan_umum_3_suhu'                           => '',
-                'pemeriksaan_extra_oral_1_laserasih_fasial'         => '',
-                'pemeriksaan_extra_oral_1_laserasih_pembengkakan'   => '',
-                'pemeriksaan_extra_oral_1_laserasih_pendarahan'     => '',
-                'pemeriksaan_extra_oral_1_laserasih_trimus'         => '',
-                'pemeriksaan_extra_oral_2_laserasih_fasial'         => '',
-                'pemeriksaan_extra_oral_2_laserasih_pembengkakan'   => '',
-                'pemeriksaan_extra_oral_3_tak'                      => '',
-                'pemeriksaan_intra_oral_1_luxasi_gigi'              => '',
-                'pemeriksaan_intra_oral_1_pupul_terbuka'            => '',
-                'pemeriksaan_intra_oral_1_pendarahan'               => '',
-                'pemeriksaan_intra_oral_1_trimus'                   => '',
-                'pemeriksaan_intra_oral_1_lainnya'                  => '',
-                'pemeriksaan_intra_oral_1_lainnya_desc'             => '',
-                'pemeriksaan_intra_oral_2_luxasi_gigi'              => '',
-                'pemeriksaan_intra_oral_2_pupil_terbuka'            => '',
-                'pemeriksaan_intra_oral_2_pendarahan'               => '',
-                'pemeriksaan_intra_oral_2_trauma'                   => '',
-                'pemeriksaan_intra_oral_2_lainnya'                  => '',
-                'pemeriksaan_intra_oral_2_lainnya_desc'             => '',
-                'pemeriksaan_intra_oral_3_karies'                   => '',
-                'pemeriksaan_intra_oral_3_trauma'                   => '',
-                'pemeriksaan_intra_oral_3_pendarahan'               => '',
-                'pemeriksaan_intra_oral_3_lainnya'                  => '',
-                'pemeriksaan_intra_oral_3_lainnya_desc'             => '',
-                'skala_nyeri_terasa'                                => '',
-                'skala_nyeri_angka'                                 => '',
-                'skala_nyeri_desc'                                  => '',
-                'skala_nyeri_lokasi'                                => '',
-                'skala_nyeri_durasi'                                => '',
-                'skala_nyeri_frekuensi'                             => '',
-                'skala_psikologi_marah'                             => '',
-                'skala_psikologi_cemas'                             => '',
-                'skala_psikologi_gelisah'                           => '',
-                'skala_psikologi_takut'                             => '',
-                'skala_psikologi_tidak_masalah'                     => '',
-                'skala_psikologi_bunuh_diri'                        => '',
-                'skala_psikologi_depresi'                           => '',
-                'skala_psikologi_lainnya'                           => '',
-                'skala_psikologi_lainnya_desc'                      => '',
-                'resiko_jatuh'                                      => '',
-                'resiko_jatuh_alergi'                               => '',
-                'resiko_jatuh_tinggi_badan'                         => '',
-                'resiko_jatuh_berat_badan'                          => '',
-                'status_lokalis_diagnosa'                           => '',
-                'status_lokalis_rencana_bekerja'                    => '',
-                'evaluasi_hasil'                                    => ''
+                'ortodogram_awal'                    => '',
+                'keterangan_diagnosa'                => '',
+                'keterangan_rujukan'                 => ''
             );
 
 
-            $idIgd  = LogIgd::create(
+            $idOralScreening  = LogOralScreening::create(
                 [
                     'log_pendaftaran_id'    =>  $pendaftaran_id,
-                    'igd_type'              =>  $igd_type,
-                    'datetime'              =>  date('Y-m-d H:i:s'),
+                    'riwayat_id'            =>  0,
+                    'tanggal'               =>  date('Y-m-d H:i:s'),
                     'user_id'               =>  $user_id,
                     'pasien_id'             =>  $pasien_id,
-                    'keluhan_utama'         =>  $keluhan,
                     'evaluasi_hasil'        =>  json_encode($information),
-                    'status_igd'            =>  'Ready'
+                    'status'                =>  'Ready'
                 ]
             )->id;
 
@@ -163,7 +100,7 @@ class OralScreeningController extends Controller
             $response         = array(
                 'status'          =>  true,
                 'message'         =>  'Create data sukses.',
-                'note'            =>  $idIgd
+                'note'            =>  $idOralScreening
             );
         } catch (\Exception $e) {
             DB::rollback();
@@ -178,7 +115,7 @@ class OralScreeningController extends Controller
         return response()->json($response);
     }
 
-    public function updateIgd(Request $request)
+    public function updateOralScreening(Request $request)
     {
         DB::beginTransaction();
         try {
@@ -250,7 +187,7 @@ class OralScreeningController extends Controller
                 'evaluasi_hasil'                                    => ( !empty($request->evaluasi_hasil)                                       ? $request->evaluasi_hasil                                      : '' ),
             );
 
-            LogIgd::where('id', '=', $request->igd_id)
+            LogOralScreening::where('id', '=', $request->igd_id)
                 ->update(
                     [
                         'evaluasi_hasil'    => json_encode($information)

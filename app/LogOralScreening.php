@@ -1,0 +1,33 @@
+<?php
+
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+class LogOralScreening extends Model
+{
+    protected $connection   = 'mysql';
+    protected $table        = 'log_oral_screening';
+
+    protected $fillable     = [
+        'id',
+        'log_pendaftaran_id',
+        'riwayat_id',
+        'tanggal',
+        'user_id',
+        'dokter_id',
+        'pasien_id',
+        'information',
+        'status'
+    ];
+
+    public function pasien()
+    {
+        return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
+    }
+
+    public function dokter()
+    {
+        return $this->belongsTo('App\Karyawan', 'dokter_id', 'id');
+    }
+}

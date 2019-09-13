@@ -1,4 +1,3 @@
-<!--begin: Form Wizard-->
 <div class="m-wizard m-wizard--2 m-wizard--success" id="m_wizard">
   <div class="m-portlet__padding-x">
   </div>
@@ -259,9 +258,7 @@
             </div>
           </div>
         </div>
-        <!--end: Form Wizard Step 1-->
 
-        <!--begin: Form Wizard Step 2-->
         <div class="m-wizard__form-step" id="m_wizard_form_step_2" style="min-height: 450px;">
           <div class="row">
             <div class="col-md-12 col-12">
@@ -331,6 +328,12 @@
                     </div>
 
                     <div class="col-md-6 col-12">
+                      <div class="form-group row">
+                        <label class="m-checkbox">
+                          <input id="oral_secreening" name="oral_secreening" type="checkbox" /> Lakukan Oral Screening
+                          <span></span>
+                        </label>
+                      </div>
                       <div class="form-group row" id="alert_oral_screening">
                       </div>
                     </div>
@@ -340,9 +343,7 @@
             </div>
           </div>
         </div>
-        <!--end: Form Wizard Step 2-->
 
-        <!--begin: Form Wizard Step 3-->
         <div class="m-wizard__form-step" id="m_wizard_form_step_3" style="min-height: 450px;">
           <div class="row">
             <div class="col-md-12 col-12">
@@ -366,25 +367,21 @@
                       <span id="informasi5">
                       </span>
                     </div>
-                    {{-- <div class="col-md-4 col-12 float-right">
+                    <div class="col-md-4 col-12 float-right">
                       <span id="informasi3">
                       </span>
-                    </div> --}}
+                    </div>
                   </div>
 
                   <div class="m-separator m-separator--dashed"></div>
-                  <div class="m-section row">
-
-                  </div>
+                  <div class="m-section row"></div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-        <!--end: Form Wizard Step 3-->
       </div>
 
-      <!--begin: Form Actions -->
       <div class="m-portlet__foot m-portlet__foot--fit">
         <div class="m-form__actions">
           <div class="row">
@@ -413,11 +410,9 @@
           </div>
         </div>
       </div>
-      <!--end: Form Actions -->
     </form>
   </div>
 </div>
-<!--end: Form Wizard-->
 
 <script type="text/javascript">
 
@@ -583,16 +578,28 @@
           type: "get",
           success: function (response) {
             if (response.status == false) {
-              // alert('x');
-              alertMessage = '<div class="m-alert m-alert--icon alert alert-warning" role="alert" style="width: 100%;"> ' +
-                '<div class="m-alert__icon">' +
-                '<i class="la la-warning"></i>' +
-                '</div>' +
-                '<div class="m-alert__text">' +
-                '<strong>Sudah lebih dari 3 Bulan!<br>Pasien terakhir melakukan Oral Screening pada tanggal : ' + create_tanggal_indo(response.data['datetime']) + '</strong>' +
-                '</div>' +
-                '</div>';
+              if (response.data==null) {
+                  alertMessage =  '<div class="m-alert m-alert--icon alert alert-warning" role="alert" style="width: 100%;"> ' +
+                                    '<div class="m-alert__icon">' +
+                                      '<i class="la la-warning"></i>' +
+                                    '</div>' +
+                                    '<div class="m-alert__text">' +
+                                      '<strong>Pasien belum pernah melakukan Oral Screening.</strong>' +
+                                    '</div>' +
+                                  '</div>';
+              } else {
+                  alertMessage =  '<div class="m-alert m-alert--icon alert alert-warning" role="alert" style="width: 100%;"> ' +
+                                    '<div class="m-alert__icon">' +
+                                      '<i class="la la-warning"></i>' +
+                                    '</div>' +
+                                    '<div class="m-alert__text">' +
+                                      '<strong>Sudah lebih dari 3 Bulan!<br>Pasien terakhir melakukan Oral Screening pada tanggal : ' + create_tanggal_indo(response.data['datetime']) + '</strong>' +
+                                    '</div>' +
+                                  '</div>';
+              }
+              
               $('#alert_oral_screening').html(alertMessage);
+              $('#oral_secreening').attr('checked', 'checked');
             } else {
               // alert('y');
               alertMessage = '<div class="m-alert m-alert--icon alert alert-success" role="alert" style="width: 100%;"> ' +
@@ -604,6 +611,7 @@
                 '</div>' +
                 '</div>';
               $('#alert_oral_screening').html(alertMessage);
+              $('#oral_secreening').removeAttr('checked');
             }
           }
         });
@@ -617,10 +625,12 @@
                           '</div>' +
                         '</div>';
         $('#alert_oral_screening').html(alertMessage);
+        $('#oral_secreening').attr('checked', 'checked');
       }
     } else {
       alertMessage = '';
       $('#alert_oral_screening').html(alertMessage);
+      $('#oral_secreening').removeAttr('checked');
     }
 
     instalasi_option();
@@ -654,7 +664,6 @@
 
   function formatRepoSelection (repo) {
     return repo.nama || repo.nama;
-    alert('test');
   }
 
   function writeInformationPasien() {

@@ -1031,7 +1031,7 @@
         order:          [],
         ajax:           {
                           headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
-                          url: "igd/store",
+                          url: "oralScreening/store",
                           method: 'POST',
                           data: {
                             'tanggal_awal'  : $('#tanggal_awal').val(),
@@ -1043,15 +1043,15 @@
                           { data: 'DT_RowIndex',            class: 'text-center',   width: '30px',  orderable: false,  searchable: false },
                           { data: 'pasien.nomor_rm',        class: 'text-center'    },
                           { data: 'pasien.nama',            },
-                          { data: 'datetime',               class: 'text-center',   render: function(data)
+                          { data: 'tanggal',               class: 'text-center',   render: function(data)
                             {
                               return create_tanggal_indo(data);
                             }
                           },
-                          { data: 'igd_type'                },
-                          { data: 'igd_type'                },
-                          { data: 'igd_type'                },
-                          { data: 'status_igd'              },
+                          { data: 'status'                },
+                          { data: 'status'                },
+                          { data: 'status'                },
+                          { data: 'status'              },
                           { data: 'action',                 class: 'text-center',   width: '40px',  orderable: false,  searchable: false }
                         ]
       });

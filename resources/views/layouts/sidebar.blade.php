@@ -43,7 +43,7 @@
                           </a>
                         </li>
                         <li class="m-menu__item" aria-haspopup="true">
-                          <a href="{{ url('oralScreaning')}}" title="Dashboard" class="m-menu__link">
+                          <a href="{{ url('oralScreening')}}" title="Dashboard" class="m-menu__link">
                             <i class="m-menu__link-icon flaticon-statistics"></i>
                             <span class="m-menu__link-title">
                               <span class="m-menu__link-wrap">
