@@ -148,7 +148,6 @@
 
       $('#btn-add').on('click', function () {
         refresh_form();
-        $('#modal-transaction').modal('show');
       });
 
       $('#table-data').on('click', '#btn-edit', function(){
@@ -201,6 +200,7 @@
         success: function (response) {
             $('#content-form').html(response);
             $.getScript("{{asset('assets/metronic/demo/default/custom/crud/wizard/wizard.js')}}");
+            $('#modal-transaction').modal('show');
         },
         error: function(jqXHR, textStatus, errorThrown) {
           console.log(textStatus, errorThrown);

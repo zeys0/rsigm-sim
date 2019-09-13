@@ -240,21 +240,26 @@ class PendaftaranController extends Controller
             app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($request->pasien_id, '', 'Pendaftaran', 'log_pendaftaran', $idPendaftaranCreated, '');
 
             switch ($request->instalasi_id) {
-            case "1":
-                // IGD
-                app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($request->pasien_id, '', 'IGD', 'Log_igd', $idPendaftaranCreated, '');
-                return app('App\Http\Controllers\IgdController')->createIgd($idPendaftaranCreated, $request->igd_type, Session::get('user_id'), $request->pasien_id, $request->keluhan);
-                break;
-            case "2":
-                // Rawat Inap
-                // echo "Your favorite color is blue!";
-                break;
-            case "3":
-                // Rawat Jalan
-                // echo "Your favorite color is green!";
-                break;
-            default:
-                // echo "Your favorite color is neither red, blue, nor green!";
+                case "1":
+                    // IGD
+                    $riwayatId  = app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($request->pasien_id, '', 'IGD', 'Log_igd', $idPendaftaranCreated, '');
+                    $igdId      = app('App\Http\Controllers\IgdController')->createIgd($idPendaftaranCreated, $request->igd_type, Session::get('user_id'), $request->pasien_id, $request->keluhan);
+                    if ($request->oral_screening=='on') {
+                        $idOralScreening    = app('App\Http\Controllers\OralScreeningController')->createOralScreening($idPendaftaranCreated, Session::get('user_id'), $request->pasien_id);
+                    }
+                    break;
+                case "2":
+                    // Rawat Inap
+                    $riwayatId  = app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($request->pasien_id, '', 'IGD', 'Log_igd', $idPendaftaranCreated, '');
+                    $igdId      = app('App\Http\Controllers\IgdController')->createIgd($idPendaftaranCreated, $request->igd_type, Session::get('user_id'), $request->pasien_id, $request->keluhan);
+                    // echo "Your favorite color is blue!";
+                    break;
+                case "3":
+                    // Rawat Jalan
+                    // echo "Your favorite color is green!";
+                    break;
+                default:
+                    // echo "Your favorite color is neither red, blue, nor green!";
             }
 
             $response         = array(
