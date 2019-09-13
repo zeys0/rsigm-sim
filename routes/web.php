@@ -22,6 +22,13 @@ Route::get(
 Route::post('login', 'UserController@login');
 Route::get('logout', 'UserController@logout');
 
+Route::get(
+    'blank', 
+    function () {
+        return view('blank_a');
+    }
+);
+
 Route::group(
     ['middleware' => 'login.check'], 
     function () {
