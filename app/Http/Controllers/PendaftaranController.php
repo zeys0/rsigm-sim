@@ -32,7 +32,7 @@ class PendaftaranController extends Controller
         $data['app']        = $this->app;
         $data['instalasi']  = MasterInstalasi::get();
         $data['unit']       = MasterUnit::get();
-        return view('pasien.pendaftaran', $data);
+        return view('pasien.pendaftaran_a', $data);
     }
 
     public function formPendaftaran(Request $request)
