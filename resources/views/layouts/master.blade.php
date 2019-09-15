@@ -111,7 +111,7 @@
                           <div class="m-dropdown__wrapper">
                               <span class="m-dropdown__arrow m-dropdown__arrow--right m-dropdown__arrow--adjust"></span>
                               <div class="m-dropdown__inner">
-                                <div class="m-dropdown__header m--align-center" style="background: url('{{ asset('assets/img/rsi-front.jpg') }}'); background-size: cover;">
+                                <div class="m-dropdown__header m--align-center" style="background: url({{ asset('assets/img/rsi-front.jpg') }}); background-size: cover;">
                                   <div class="m-card-user m-card-user--skin-dark">
                                     <div class="m-card-user__pic">
                                       <img src="{{ asset('assets/img/user-green.png') }}" class="m--img-rounded m--marginless" alt=""/>

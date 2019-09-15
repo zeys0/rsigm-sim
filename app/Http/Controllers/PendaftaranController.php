@@ -45,6 +45,16 @@ class PendaftaranController extends Controller
         return view('pasien.form_pendaftaran', $data);
     }
 
+    public function formPendaftaran2(Request $request)
+    {
+        $data['instalasi']  = MasterInstalasi::get();
+        $data['unit']       = MasterUnit::get();
+        if (!empty($request->id)) {
+
+        }
+        return view('pasien.form_pendaftaran_a', $data);
+    }
+
     public function showFormDetailPasien(Request $request)
     {
         $data['instalasi']  = MasterInstalasi::get();
@@ -62,10 +72,9 @@ class PendaftaranController extends Controller
             ->addColumn(
                 'action',
                 function ($data) {
-                    return  '<a id="btn-edit" class="btn m-btn m-btn--hover-brand m-btn--icon' .
-                             'm-btn--icon-only m-btn--pill btn-sm" data-kode="' . $data->pasien_id . '">
-                                <i class="la la-search"></i>
-                            </a>';
+                    return  '<button id="btn-edit" class="btn btn-xs btn-round btn-success" data-kode="' . $data->pasien_id . '">
+                                <i class="la flaticon-search-2"></i>
+                            </button>';
                 }
             )
             ->addIndexColumn()

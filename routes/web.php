@@ -34,6 +34,8 @@ Route::group(
     function () {
         Route::get('home', 'HomeController@index');
 
+        Route::get('testForm', 'PendaftaranController@testForm');
+
         Route::prefix('igd')->group( 
             function () {
                 Route::get('',                           'IgdController@index');
@@ -55,6 +57,7 @@ Route::group(
         Route::prefix('pendaftaran')->group(
             function () {
                 Route::get('',                           'PendaftaranController@index');
+                Route::get('form',                       'PendaftaranController@formPendaftaran2');
                 Route::post('store',                     'PendaftaranController@dataPendaftaranPasien');
                 Route::post('create',                    'PendaftaranController@createPendaftaranPasien');
                 Route::get('checkKtp',                   'PendaftaranController@validasiKtp');

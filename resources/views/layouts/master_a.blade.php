@@ -32,34 +32,9 @@
     <link rel="stylesheet" href="{{ asset('atlantis/css/atlantis.min.css') }}">
     <link rel="stylesheet" href="{{ asset('atlantis/js/plugin/datepicker/css/bootstrap-datepicker.css?v=001') }}">
     <link rel="stylesheet" href="{{ asset('atlantis/js/plugin/select2/dist/css/select2.css?v=001') }}">
+    <link rel="stylesheet" href="{{ asset('atlantis/css/custom.css?v=001') }}">
     <style>
-      .sidebar.sidebar-style-2 .nav.nav-primary>.nav-item.active>a {
-        background: #28a745!important;
-        box-shadow: 4px 4px 10px 0 rgba(0,0,0,.1),4px 4px 15px -5px rgba(21,114,232,.4)!important;
-      }
-
-      .bg-primary-gradient {
-        background: linear-gradient(-45deg,#57ca71,#28a745)!important;
-      }
-
-      .pb-5, .py-5 {
-        padding-bottom: 2rem!important;
-      }
-      
-      .pt-5, .py-5 {
-        padding-top: 1.5rem!important;
-      }
-
-      .main-panel>.content {
-        min-height: 82vh;
-      }
-
-      @media (min-width: 992px) {
-        .page-inner {
-          padding-right: 1rem;
-          padding-left: 1rem;
-        }
-      }
+      /* code css here */
     </style>
     @yield("css")
   </head>
@@ -111,7 +86,7 @@
                       <div class="dropdown-divider"></div>
                       <a class="dropdown-item" href="#">Ganti Password</a>
                       <div class="dropdown-divider"></div>
-                      <a class="dropdown-item" href="#">Logout</a>
+                      <a class="dropdown-item" href="{{url('logout')}}">Logout</a>
                     </li>
                   </div>
                 </ul>
@@ -132,16 +107,16 @@
             <nav class="pull-left">
               <ul class="nav">
                 <li class="nav-item">
-                  <a class="nav-link" href="#">
+                  <a class="nav-link" href="#"  style="color: #28a745; font-weight: bold; padding-left: 0px;">
                     RSIGM Sultan Agung Web Apps © 2018 - 2019
                   </a>
                 </li>
               </ul>
             </nav>
-            <div class="copyright ml-auto">
+            <!-- <div class="copyright ml-auto">
               2018, made with <i class="fa fa-heart heart text-danger"></i> by <a
                 href="https://www.themekita.com">ThemeKita</a>
-            </div>
+            </div> -->
           </div>
         </footer>
       </div>
