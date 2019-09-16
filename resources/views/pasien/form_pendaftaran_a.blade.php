@@ -152,19 +152,31 @@
                     <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">KTP</label>
                       <div class="col-md-8 p-0">
-                        <input type="pokok" id="ktp" name="ktp" class="form-control input-full" placeholder="KTP" value="">
+                        <div class="input-icon">
+                          <input type="pokok" id="ktp" name="ktp" class="form-control input-full" placeholder="KTP" value="">
+                          <span id="ktp_icon" class="input-icon-addon">
+                          </span>
+                        </div>
                       </div>
                     </div>
                     <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">SIM</label>
                       <div class="col-md-8 p-0">
-                        <input type="text" id="sim" name="sim" class="form-control input-full" placeholder="SIM" value="">
+                        <div class="input-icon">
+                          <input type="text" id="sim" name="sim" class="form-control input-full" placeholder="SIM" value="">
+                          <span id="sim_icon" class="input-icon-addon">
+                          </span>
+                        </div>
                       </div>
                     </div>
                     <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Passport</label>
                       <div class="col-md-8 p-0">
-                        <input type="text" id="passport" name="passport" class="form-control input-full" placeholder="Passport" value="">
+                        <div class="input-icon">
+                          <input type="text" id="passport" name="passport" class="form-control input-full" placeholder="Passport" value="">
+                          <span id="passport_icon" class="input-icon-addon">
+                          </span>
+                        </div>
                       </div>
                     </div>
                     <div class="form-group form-inline">
@@ -193,6 +205,16 @@
                   </div>
                   <div class="col-md-6">
                   </div>
+                  <div class="col-md-6">
+                    <div class="form-group form-inline">
+                      <span id="informasi1"></span>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group form-inline">
+                      <span id="informasi2"></span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -218,7 +240,7 @@
                     </select>
                   </div>
                 </div>
-                <div class="form-group form-inline">
+                <div class="form-group form-inline" id="option_igd">
                   <label for="agama" class="col-md-4 col-form-label" style="text-align: left;">Pilihan Tipe</label>
                   <div class="col-md-8 p-0">
                     <select id="igd_type" name="igd_type" class="form-control-sm select2" style="width: 100%">
@@ -227,7 +249,7 @@
                     </select>
                   </div>
                 </div>
-                <div class="form-group form-inline">
+                <div class="form-group form-inline" id="option_unit">
                   <label for="agama" class="col-md-4 col-form-label" style="text-align: left;">Pilihan Unit</label>
                   <div class="col-md-8 p-0">
                     <select id="unit_id" name="unit_id" class="form-control-sm select2" style="width: 100%">
@@ -244,6 +266,10 @@
                     <input type="checkbox" id="oral_secreening" name="oral_secreening" class="form-check-input">
                     <span class="form-check-sign">Lakukan Oral Screening</span>
                   </label>
+                </div>
+                <div class="form-group form-inline form-check">
+                  <div class="form-group row" id="alert_oral_screening">
+                  </div>
                 </div>
               </div>
             </div>
@@ -288,7 +314,7 @@
   $('#ktp').on('change', function () {
     if ($(this).val() != '') {
       $.ajax({
-        url: "pendaftaran/checkKtp?id=" + $(this).val(),
+        url: "{{ url('pendaftaran/checkKtp?id=') }}" + $(this).val(),
         type: "get",
         success: function (response) {
           if (response.status == true) {
@@ -309,7 +335,7 @@
   $('#sim').on('change', function () {
     if ($(this).val() != '') {
       $.ajax({
-        url: "pendaftaran/checkSim?id=" + $(this).val(),
+        url: "{{ url('pendaftaran/checkSim?id=') }}'" + $(this).val(),
         type: "get",
         success: function (response) {
           if (response.status == true) {
@@ -330,7 +356,7 @@
   $('#passport').on('change', function () {
     if ($(this).val() != '') {
       $.ajax({
-        url: "pendaftaran/checkPassport?id=" + $(this).val(),
+        url: "{{ url('pendaftaran/checkPassport?id=') }}" + $(this).val(),
         type: "get",
         success: function (response) {
           if (response.status == true) {
@@ -423,37 +449,24 @@
           success: function (response) {
             if (response.status == false) {
               if (response.data == null) {
-                alertMessage = '<div class="m-alert m-alert--icon alert alert-warning" role="alert" style="width: 100%;"> ' +
-                  '<div class="m-alert__icon">' +
-                  '<i class="la la-warning"></i>' +
-                  '</div>' +
-                  '<div class="m-alert__text">' +
-                  '<strong>Pasien belum pernah melakukan Oral Screening.</strong>' +
-                  '</div>' +
-                  '</div>';
+                alertMessage =  '<div class="alert alert-warning" role="alert" style="width: 100%;"> ' +
+                                  '<span data-notify="icon" class="fa fa-bell"></span>' +
+                                  '<strong style="padding-left: 40px;">Pasien belum pernah melakukan Oral Screening.</strong>' +
+                                '</div>';
               } else {
-                alertMessage = '<div class="m-alert m-alert--icon alert alert-warning" role="alert" style="width: 100%;"> ' +
-                  '<div class="m-alert__icon">' +
-                  '<i class="la la-warning"></i>' +
-                  '</div>' +
-                  '<div class="m-alert__text">' +
-                  '<strong>Sudah lebih dari 3 Bulan!<br>Pasien terakhir melakukan Oral Screening pada tanggal : ' + create_tanggal_indo(response.data['datetime']) + '</strong>' +
-                  '</div>' +
-                  '</div>';
+                alertMessage =  '<div class="alert alert-warning" role="alert" style="width: 100%;"> ' +
+                                  '<span data-notify="icon" class="fa fa-bell"></span>' +
+                                  '<strong style="padding-left: 40px;">Pasien terakhir melakukan Oral Screening pada tanggal : ' + create_tanggal_indo(response.data['datetime']) + '</strong>' +
+                                '</div>';
               }
 
               $('#alert_oral_screening').html(alertMessage);
               $('#oral_secreening').attr('checked', 'checked');
             } else {
-              // alert('y');
-              alertMessage = '<div class="m-alert m-alert--icon alert alert-success" role="alert" style="width: 100%;"> ' +
-                '<div class="m-alert__icon">' +
-                '<i class="la la-check"></i>' +
-                '</div>' +
-                '<div class="m-alert__text">' +
-                '<strong>Pasien terakhir melakukan Oral Screening pada tanggal : ' + create_tanggal_indo(response.data['datetime']) + '</strong>' +
-                '</div>' +
-                '</div>';
+              alertMessage =  '<div class="alert alert-success" role="alert" style="width: 100%;"> ' +
+                                '<span data-notify="icon" class="fas fa-check"></span>' +
+                                '<strong style="padding-left: 40px;">Pasien terakhir melakukan Oral Screening pada tanggal : ' + create_tanggal_indo(response.data['datetime']) + '</strong>' +
+                              '</div>';
               $('#alert_oral_screening').html(alertMessage);
               $('#oral_secreening').removeAttr('checked');
             }
@@ -480,10 +493,14 @@
     instalasi_option();
   });
 
+  $('#btn-batal').on('click', function () {
+    location.reload();
+  });
+
   function writeInformationPasien() {
     if ($('#pasien_id').val() != null) {
       $.ajax({
-        url: "master/getDetailPasien?id=" + $('#pasien_id').val(),
+        url: "{{ url('master/getDetailPasien?id=') }}" + $('#pasien_id').val(),
         type: "get",
         success: function (response) {
           var informasi1 = '<b>' + response.nama + '</b><br>' +
@@ -497,10 +514,6 @@
             'Alergi : ' + response.alergi;
           $('#informasi1').html(informasi1);
           $('#informasi2').html(informasi2);
-          $('#informasi4').html(informasi1);
-          $('#informasi5').html(informasi2);
-          $('#informasi7').html(informasi1);
-          $('#informasi8').html(informasi2);
         }
       });
     } else {
@@ -515,10 +528,6 @@
         'Alergi : ' + $('#alergi').val();
       $('#informasi1').html(informasi1);
       $('#informasi2').html(informasi2);
-      $('#informasi4').html(informasi1);
-      $('#informasi5').html(informasi2);
-      $('#informasi7').html(informasi1);
-      $('#informasi8').html(informasi2);
     }
   }
 
@@ -545,6 +554,11 @@
         $('#option_unit').hide();
     }
   }
+
+  $('#pasien_id').on('change', function () {
+    writeInformationPasien();
+    $('#instalasi_id').trigger('change');
+  });
 
   $('#pasien_id').select2({
     ajax: {

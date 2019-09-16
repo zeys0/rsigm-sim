@@ -290,13 +290,13 @@ class PendaftaranController extends Controller
             $response   = array(
                 'status'  => false,
                 'message' => 'KTP : ' . $request->id . ' sudah tersedia.',
-                'note'    => '<i class="la la-times" style="color: #f4516c;"></i>'
+                'note'    => '<i class="icon-close" style="color: #f4516c;"></i>'
             );
         } else {
             $response   = array(
                 'status'  => true,
                 'message' => 'KTP belum tersedia.',
-                'note'    => '<i class="la la-check" style="color: #299781;"></i>'
+                'note'    => '<i class="icon-check" style="color: #299781;"></i>'
             );
         }
         return response()->json($response);
@@ -311,13 +311,13 @@ class PendaftaranController extends Controller
             $response   = array(
                 'status'  => false,
                 'message' => 'SIM : ' . $request->id . ' sudah tersedia.',
-                'note'    => '<i class="la la-times" style="color: #f4516c;"></i>'
+                'note'    => '<i class="icon-close" style="color: #f4516c;"></i>'
             );
         } else {
             $response   = array(
                 'status'  => true,
                 'message' => 'SIM belum tersedia.',
-                'note'    => '<i class="la la-check" style="color: #299781;"></i>'
+                'note'    => '<i class="icon-check" style="color: #299781;"></i>'
             );
         }
         return response()->json($response);
@@ -332,13 +332,13 @@ class PendaftaranController extends Controller
             $response   = array(
                 'status'  => false,
                 'message' => 'Passport : ' . $request->id . ' sudah tersedia.',
-                'note'    => '<i class="la la-times" style="color: #f4516c;"></i>'
+                'note'    => '<i class="icon-close" style="color: #f4516c;"></i>'
             );
         } else {
             $response   = array(
                 'status'  => true,
                 'message' => 'Passport belum tersedia.',
-                'note'    => '<i class="la la-check" style="color: #299781;"></i>'
+                'note'    => '<i class="icon-check" style="color: #299781;"></i>'
             );
         }
         return response()->json($response);
