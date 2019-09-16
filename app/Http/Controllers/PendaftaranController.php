@@ -32,7 +32,7 @@ class PendaftaranController extends Controller
         $data['app']        = $this->app;
         $data['instalasi']  = MasterInstalasi::get();
         $data['unit']       = MasterUnit::get();
-        return view('pasien.pendaftaran', $data);
+        return view('pasien.pendaftaran_a', $data);
     }
 
     public function formPendaftaran(Request $request)
@@ -43,6 +43,16 @@ class PendaftaranController extends Controller
 
         }
         return view('pasien.form_pendaftaran', $data);
+    }
+
+    public function formPendaftaran2(Request $request)
+    {
+        $data['instalasi']  = MasterInstalasi::get();
+        $data['unit']       = MasterUnit::get();
+        if (!empty($request->id)) {
+
+        }
+        return view('pasien.form_pendaftaran_a', $data);
     }
 
     public function showFormDetailPasien(Request $request)
@@ -62,10 +72,9 @@ class PendaftaranController extends Controller
             ->addColumn(
                 'action',
                 function ($data) {
-                    return  '<a id="btn-edit" class="btn m-btn m-btn--hover-brand m-btn--icon' .
-                             'm-btn--icon-only m-btn--pill btn-sm" data-kode="' . $data->pasien_id . '">
-                                <i class="la la-search"></i>
-                            </a>';
+                    return  '<button id="btn-edit" class="btn btn-xs btn-round btn-success" data-kode="' . $data->pasien_id . '">
+                                <i class="la flaticon-search-2"></i>
+                            </button>';
                 }
             )
             ->addIndexColumn()
@@ -281,13 +290,13 @@ class PendaftaranController extends Controller
             $response   = array(
                 'status'  => false,
                 'message' => 'KTP : ' . $request->id . ' sudah tersedia.',
-                'note'    => '<i class="la la-times" style="color: #f4516c;"></i>'
+                'note'    => '<i class="icon-close" style="color: #f4516c;"></i>'
             );
         } else {
             $response   = array(
                 'status'  => true,
                 'message' => 'KTP belum tersedia.',
-                'note'    => '<i class="la la-check" style="color: #299781;"></i>'
+                'note'    => '<i class="icon-check" style="color: #299781;"></i>'
             );
         }
         return response()->json($response);
@@ -302,13 +311,13 @@ class PendaftaranController extends Controller
             $response   = array(
                 'status'  => false,
                 'message' => 'SIM : ' . $request->id . ' sudah tersedia.',
-                'note'    => '<i class="la la-times" style="color: #f4516c;"></i>'
+                'note'    => '<i class="icon-close" style="color: #f4516c;"></i>'
             );
         } else {
             $response   = array(
                 'status'  => true,
                 'message' => 'SIM belum tersedia.',
-                'note'    => '<i class="la la-check" style="color: #299781;"></i>'
+                'note'    => '<i class="icon-check" style="color: #299781;"></i>'
             );
         }
         return response()->json($response);
@@ -323,13 +332,13 @@ class PendaftaranController extends Controller
             $response   = array(
                 'status'  => false,
                 'message' => 'Passport : ' . $request->id . ' sudah tersedia.',
-                'note'    => '<i class="la la-times" style="color: #f4516c;"></i>'
+                'note'    => '<i class="icon-close" style="color: #f4516c;"></i>'
             );
         } else {
             $response   = array(
                 'status'  => true,
                 'message' => 'Passport belum tersedia.',
-                'note'    => '<i class="la la-check" style="color: #299781;"></i>'
+                'note'    => '<i class="icon-check" style="color: #299781;"></i>'
             );
         }
         return response()->json($response);

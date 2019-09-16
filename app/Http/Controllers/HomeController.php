@@ -13,6 +13,6 @@ class HomeController extends Controller
 
     public function index()
     {
-        return view('blank');
+        return view('blank_a');
     }
 }

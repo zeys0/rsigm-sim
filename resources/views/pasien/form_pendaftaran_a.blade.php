@@ -1,0 +1,622 @@
+@extends('layouts.master_a')
+
+@section('css')
+<!-- code css here -->
+<style>  
+</style>
+@endsection
+
+@section('body')
+<div class="panel-header bg-primary-gradient">
+  <div class="page-inner py-5">
+    <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
+      <div>
+        <h2 class="text-white pb-2 fw-bold">Form Pendaftaran Pasien</h2>
+        <h5 class="text-white op-7 mb-3">Transaksi Pencatatan Pendaftaran Seluruh Pasien RSIGM Sultan Agung</h5>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="page-inner mt--5">
+  <div class="row mt--2">
+    <div class="col-md-12">
+      <div class="card full-height">
+        <div class="card-body">
+          <form class="m-form m-form--label-align-left- m-form--state-" id="form_pendaftaran" method="POST" action="{{ url('pendaftaran/create') }}">
+            {{ csrf_field() }} {{ method_field('POST') }}
+            <ul class="nav nav-pills nav-secondary" id="pills-tab" role="tablist">
+              <li class="nav-item">
+                <a class="nav-link active" id="pills-home-tab" data-toggle="pill" href="#pills-home" role="tab"
+                  aria-controls="pills-home" aria-selected="true">
+                  <i class="icon-user-follow"> Pasien Baru</i>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" id="pills-profile-tab" data-toggle="pill" href="#pills-profile" role="tab"
+                  aria-controls="pills-profile" aria-selected="false">
+                  <i class="icon-user"> Pasien Lama</i>
+                </a>
+              </li>
+            </ul>
+            <div class="tab-content mt-2 mb-3" id="pills-tabContent">
+              <!-- tab pasien baru -->
+              <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab">
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Nomor RM</label>
+                      <div class="col-md-8 p-0">
+                        <input type="text" id="nomor_rm" name="nomor_rm" class="form-control input-full" value="-- Auto --"
+                          disabled="disabled" placeholder="Nomor RM">
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Nama Pasien</label>
+                      <div class="col-md-8 p-0">
+                        <input type="text" id="nama" name="nama" class="form-control input-full" value=""
+                          placeholder="Nama Pasien">
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Alamat Lengkap</label>
+                      <div class="col-md-8 p-0">
+                        <textarea id="alamat" name="alamat" rows="3" class="form-control input-full"
+                          placeholder="Alamat Lengkap"></textarea>
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Agama</label>
+                      <div class="col-md-8 p-0">
+                        <select id="agama" name="agama" class="form-group input-full required select2" style="width: 100%;">
+                          <option value="Islam" selected>Islam</option>
+                          <option value="Kristen">Kristen</option>
+                          <option value="Khatolik">Khatolik</option>
+                          <option value="Hindu">Hindu</option>
+                          <option value="Budha">Budha</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Golongan Darah</label>
+                      <div class="col-md-8 p-0">
+                        <div class="form-check" style="justify-content: left;">
+                          <label class="form-radio-label">
+                            <input class="form-radio-input" type="radio" id="golongan_darah" name="golongan_darah" value="A">
+                            <span class="form-radio-sign"> &nbsp;&nbsp;A</span>
+                          </label>
+                          <label class="form-radio-label">
+                            <input class="form-radio-input" type="radio" id="golongan_darah" name="golongan_darah" value="B">
+                            <span class="form-radio-sign"> &nbsp;&nbsp;B</span>
+                          </label>
+                          <label class="form-radio-label">
+                            <input class="form-radio-input" type="radio" id="golongan_darah" name="golongan_darah" value="AB">
+                            <span class="form-radio-sign"> &nbsp;&nbsp;AB</span>
+                          </label>
+                          <label class="form-radio-label">
+                            <input class="form-radio-input" type="radio" id="golongan_darah" name="golongan_darah" value="O">
+                            <span class="form-radio-sign"> &nbsp;&nbsp;O</span>
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Lahir</label>
+                      <div class="col-md-8 p-0">
+                        <input type="text" id="tanggal_lahir" name="tanggal_lahir" class="form-control input-full tanggal" placeholder="Tanggal Lahir" value="{{ date('d-m-Y') }}">
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Jenis Kelamin</label>
+                      <div class="col-md-8 p-0">
+                        <div class="form-check" style="justify-content: left;">
+                          <label class="form-radio-label">
+                            <input class="form-radio-input" type="radio" id="kelamin" name="kelamin" value="Laki-laki">
+                            <span class="form-radio-sign"> &nbsp;&nbsp;Laki-laki</span>
+                          </label>
+                          <label class="form-radio-label">
+                            <input class="form-radio-input" type="radio" id="kelamin" name="kelamin" value="Perempuan">
+                            <span class="form-radio-sign"> &nbsp;&nbsp;Perempuan</span>
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Status Pernikahan</label>
+                      <div class="col-md-8 p-0">
+                        <div class="form-check" style="justify-content: left;">
+                          <label class="form-radio-label">
+                            <input class="form-radio-input" type="radio" id="status_pernikahan" name="status_pernikahan" value="Belum Menikah">
+                            <span class="form-radio-sign"> &nbsp;&nbsp;Belum Menikah</span>
+                          </label>
+                          <label class="form-radio-label">
+                            <input class="form-radio-input" type="radio" id="status_pernikahan" name="status_pernikahan" value="Sudah Menikah">
+                            <span class="form-radio-sign"> &nbsp;&nbsp;Sudah Menikah</span>
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Pekerjaan</label>
+                      <div class="col-md-8 p-0">
+                        <input type="text" id="pekerjaan" name="pekerjaan" class="form-control input-full" placeholder="Pekerjaan" value="">
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Telepon</label>
+                      <div class="col-md-8 p-0">
+                        <input type="text" id="telp" name="telp" class="form-control input-full" placeholder="Telepon" value="">
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">KTP</label>
+                      <div class="col-md-8 p-0">
+                        <div class="input-icon">
+                          <input type="pokok" id="ktp" name="ktp" class="form-control input-full" placeholder="KTP" value="">
+                          <span id="ktp_icon" class="input-icon-addon">
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">SIM</label>
+                      <div class="col-md-8 p-0">
+                        <div class="input-icon">
+                          <input type="text" id="sim" name="sim" class="form-control input-full" placeholder="SIM" value="">
+                          <span id="sim_icon" class="input-icon-addon">
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Passport</label>
+                      <div class="col-md-8 p-0">
+                        <div class="input-icon">
+                          <input type="text" id="passport" name="passport" class="form-control input-full" placeholder="Passport" value="">
+                          <span id="passport_icon" class="input-icon-addon">
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Alergi</label>
+                      <div class="col-md-8 p-0">
+                        <textarea id="alergi" name="alergi" rows="3" class="form-control input-full"
+                          placeholder="Alergi"></textarea>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+        
+              <!-- tab pasien lama -->
+              <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab" style="min-height: 150px;">
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Nama Pasien</label>
+                      <div class="col-md-8 p-0">
+                        <select id="pasien_id" name="pasien_id" class="form-group input-full required select2" style="width: 100%;">
+                          
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group form-inline">
+                      <span id="informasi1"></span>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group form-inline">
+                      <span id="informasi2"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="dropdown-divider"></div>
+            
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group form-inline">
+                  <label class="col-md-4 label-control" style="text-align: left;">Keluhan Utama</label>
+                  <div class="col-md-8 p-0">
+                    <textarea id="alamat" name="alamat" rows="3" class="form-control input-full" placeholder="Alergi"
+                      style="height: 88px !important;"></textarea>
+                  </div>
+                </div>
+                <div class="form-group form-inline">
+                  <label for="agama" class="col-md-4 col-form-label" style="text-align: left;">Pilihan Instalasi</label>
+                  <div class="col-md-8 p-0">
+                    <select id="instalasi_id" name="instalasi_id" class="form-control-sm select2" style="width: 100%">
+                      @foreach ($instalasi as $instalasi)
+                      <option value="{{ $instalasi->id }}">{{ $instalasi->nama }}</option>
+                      @endforeach
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group form-inline" id="option_igd">
+                  <label for="agama" class="col-md-4 col-form-label" style="text-align: left;">Pilihan Tipe</label>
+                  <div class="col-md-8 p-0">
+                    <select id="igd_type" name="igd_type" class="form-control-sm select2" style="width: 100%">
+                      <option value="Dental">Dental</option>
+                      <option value="General">General</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group form-inline" id="option_unit">
+                  <label for="agama" class="col-md-4 col-form-label" style="text-align: left;">Pilihan Unit</label>
+                  <div class="col-md-8 p-0">
+                    <select id="unit_id" name="unit_id" class="form-control-sm select2" style="width: 100%">
+                      @foreach ($unit as $unit)
+                        <option value="{{ $unit->id }}">{{ $unit->unit }}</option>
+                      @endforeach
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group form-inline form-check">
+                  <label class="form-check-label float-left">
+                    <input type="checkbox" id="oral_secreening" name="oral_secreening" class="form-check-input">
+                    <span class="form-check-sign">Lakukan Oral Screening</span>
+                  </label>
+                </div>
+                <div class="form-group form-inline form-check">
+                  <div class="form-group row" id="alert_oral_screening">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group form-inline">
+                  <div class="btn-group" style="margin-top: 20px;">
+                    <button id="btn-batal" type="button" class="btn btn-lg btn-warning">Batal</button>
+                    <button id="btn-simpan" type="button" class="btn btn-lg btn-success">Simpan</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+@endsection
+
+@section('javascript')
+<!-- javascript body here -->
+
+<script type="text/javascript">
+  instalasi_option();
+
+  $('.tanggal').datepicker({
+    format: "dd-mm-yyyy",
+    autoclose: true
+  });
+
+  $('.select2').select2({
+    placeholder: {
+      text: 'Select an option',
+      allowClear: true
+    }
+  });
+
+  $('.select2').val(null).trigger('change');
+
+  $('#ktp').on('change', function () {
+    if ($(this).val() != '') {
+      $.ajax({
+        url: "{{ url('pendaftaran/checkKtp?id=') }}" + $(this).val(),
+        type: "get",
+        success: function (response) {
+          if (response.status == true) {
+            $('#ktp_icon').html(response.note);
+          } else {
+            $('#ktp_icon').html(response.note);
+          }
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+          console.log(textStatus, errorThrown);
+        }
+      });
+    } else {
+      $('#ktp_icon').html('');
+    }
+  });
+
+  $('#sim').on('change', function () {
+    if ($(this).val() != '') {
+      $.ajax({
+        url: "{{ url('pendaftaran/checkSim?id=') }}'" + $(this).val(),
+        type: "get",
+        success: function (response) {
+          if (response.status == true) {
+            $('#sim_icon').html(response.note);
+          } else {
+            $('#sim_icon').html(response.note);
+          }
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+          console.log(textStatus, errorThrown);
+        }
+      });
+    } else {
+      $('#sim_icon').html('');
+    }
+  });
+
+  $('#passport').on('change', function () {
+    if ($(this).val() != '') {
+      $.ajax({
+        url: "{{ url('pendaftaran/checkPassport?id=') }}" + $(this).val(),
+        type: "get",
+        success: function (response) {
+          if (response.status == true) {
+            $('#passport_icon').html(response.note);
+          } else {
+            $('#passport_icon').html(response.note);
+          }
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+          console.log(textStatus, errorThrown);
+        }
+      });
+    } else {
+      $('#passport_icon').html('');
+    }
+  });
+
+  $('#btn-simpan').on('click', function () {
+    swal({
+      title: "Simpan data pendaftaran?",
+      // text: "Simpan data pendaftaran?",
+      type: "info",
+      icon: "info",
+      showCancelButton: true,
+      showLoaderOnConfirm: true,
+      buttons: {
+        cancel: {
+          visible: true,
+          text: 'Tidak',
+          className: 'btn btn-warning'
+        },
+        confirm: {
+          text: 'Simpan',
+          className: 'btn btn-success'
+        }
+      }
+    }).then((Confirm) => {
+      if (Confirm) {
+        var dataForm = $("#form_pendaftaran").serialize();
+        $.ajax({
+          headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+          url: "{{ url('pendaftaran/create') }}",
+          type: "post",
+          data: dataForm,
+          success: function (response) {
+            if (response.status == true) {
+              swal({
+                title: response.message,
+                type: "success",
+                icon: "success",
+                showCancelButton: false,
+                showLoaderOnConfirm: true,
+                buttons: {
+                  confirm: {
+                    text: 'Ok',
+                    className: 'btn btn-info'
+                  }
+                }
+              }).then((Confirm) => {
+                if (Confirm) {
+                  location.replace('{{ url("pendaftaran") }}');
+                }
+              });
+            } else {
+              swal({
+                title: response.message,
+                type: 'error',
+                icon: 'error'
+              });
+            }
+          },
+          error: function (jqXHR, textStatus, errorThrown) {
+            console.log(textStatus, errorThrown);
+          }
+        });
+      } else {
+        swal.close();
+      }
+    });
+  });
+
+  $('#instalasi_id').on('change', function () {
+    // Search riwayat pasien Oral Screening
+    var alertMessage = '';
+    if ($('#instalasi_id').val() != 1 && $('#instalasi_id').val() != null) {
+      if ($('#pasien_id').val() != null) {
+        $.ajax({
+          url: "{{ url('pendaftaran/getLastRiwayatPasien?id=') }}" + $('#pasien_id').val(),
+          type: "get",
+          success: function (response) {
+            if (response.status == false) {
+              if (response.data == null) {
+                alertMessage =  '<div class="alert alert-warning" role="alert" style="width: 100%;"> ' +
+                                  '<span data-notify="icon" class="fa fa-bell"></span>' +
+                                  '<strong style="padding-left: 40px;">Pasien belum pernah melakukan Oral Screening.</strong>' +
+                                '</div>';
+              } else {
+                alertMessage =  '<div class="alert alert-warning" role="alert" style="width: 100%;"> ' +
+                                  '<span data-notify="icon" class="fa fa-bell"></span>' +
+                                  '<strong style="padding-left: 40px;">Pasien terakhir melakukan Oral Screening pada tanggal : ' + create_tanggal_indo(response.data['datetime']) + '</strong>' +
+                                '</div>';
+              }
+
+              $('#alert_oral_screening').html(alertMessage);
+              $('#oral_secreening').attr('checked', 'checked');
+            } else {
+              alertMessage =  '<div class="alert alert-success" role="alert" style="width: 100%;"> ' +
+                                '<span data-notify="icon" class="fas fa-check"></span>' +
+                                '<strong style="padding-left: 40px;">Pasien terakhir melakukan Oral Screening pada tanggal : ' + create_tanggal_indo(response.data['datetime']) + '</strong>' +
+                              '</div>';
+              $('#alert_oral_screening').html(alertMessage);
+              $('#oral_secreening').removeAttr('checked');
+            }
+          }
+        });
+      } else {
+        alertMessage = '<div class="m-alert m-alert--icon alert alert-warning" role="alert" style="width: 100%;"> ' +
+          '<div class="m-alert__icon">' +
+          '<i class="la la-warning"></i>' +
+          '</div>' +
+          '<div class="m-alert__text">' +
+          '<strong>Pasien Baru harus melakukan Oral Screening !</strong>' +
+          '</div>' +
+          '</div>';
+        $('#alert_oral_screening').html(alertMessage);
+        $('#oral_secreening').attr('checked', 'checked');
+      }
+    } else {
+      alertMessage = '';
+      $('#alert_oral_screening').html(alertMessage);
+      $('#oral_secreening').removeAttr('checked');
+    }
+
+    instalasi_option();
+  });
+
+  $('#btn-batal').on('click', function () {
+    location.reload();
+  });
+
+  function writeInformationPasien() {
+    if ($('#pasien_id').val() != null) {
+      $.ajax({
+        url: "{{ url('master/getDetailPasien?id=') }}" + $('#pasien_id').val(),
+        type: "get",
+        success: function (response) {
+          var informasi1 = '<b>' + response.nama + '</b><br>' +
+            response.alamat + '<br>' +
+            response.agama + '<br>' +
+            'Gol. Darah : ' + response.golongan_darah + '<br>';
+          var informasi2 = create_tanggal_indo(response.tanggal_lahir) + '<br>' +
+            response.kelamin + '<br>' +
+            response.status_pernikahan + '<br>' +
+            response.telp + '<br>' +
+            'Alergi : ' + response.alergi;
+          $('#informasi1').html(informasi1);
+          $('#informasi2').html(informasi2);
+        }
+      });
+    } else {
+      var informasi1 = '<b>' + $('#nama').val() + '</b> (Pasien Baru)<br>' +
+        $('#alamat').val() + '<br>' +
+        $('#agama').val() + '<br>' +
+        'Gol. Darah : ' + $('#golongan_darah').val() + '<br>';
+      var informasi2 = $('#tanggal_lahir').val() + '<br>' +
+        $('#kelamin').val() + '<br>' +
+        $('#status_pernikahan').val() + '<br>' +
+        $('#telp').val() + '<br>' +
+        'Alergi : ' + $('#alergi').val();
+      $('#informasi1').html(informasi1);
+      $('#informasi2').html(informasi2);
+    }
+  }
+
+  function instalasi_option() {
+    switch ($('#instalasi_id').val()) {
+      case '1':
+        $('#option_igd').show();
+        $('#option_unit').hide();
+        break;
+      case '2':
+        $('#option_igd').hide();
+        $('#option_unit').show();
+        break;
+      case '3':
+        $('#option_igd').hide();
+        $('#option_unit').show();
+        break;
+      case '':
+        $('#option_igd').hide();
+        $('#option_unit').hide();
+        break;
+      default:
+        $('#option_igd').hide();
+        $('#option_unit').hide();
+    }
+  }
+
+  $('#pasien_id').on('change', function () {
+    writeInformationPasien();
+    $('#instalasi_id').trigger('change');
+  });
+
+  $('#pasien_id').select2({
+    ajax: {
+      url: '{{ url("master/optionPasien") }}',
+      dataType: 'json',
+      delay: 500,
+      data: function (params) {
+        return {
+          q: params.term, // search term
+          page: 30
+        };
+      },
+      processResults: function (data, params) {
+        params.page = params.page || 1;
+
+        return {
+          results: data.items,
+          pagination: {
+            more: (params.page * 30) < data.total_count
+          }
+        };
+      },
+      cache: true
+    },
+    placeholder: '-- Pilih Nama Pasien --',
+    minimumInputLength: 3,
+    templateResult: formatRepo,
+    templateSelection: formatRepoSelection
+  });
+
+  function formatRepo(repo) {
+    if (repo.loading) {
+      return repo.text;
+    }
+
+    var $container = $(
+      "<div class='select2-result-repository clearfix'>" +
+      "<div class='select2-result-repository__meta'>" +
+      "<div class='select2-result-repository__title' style='font-weight: bold;'></div>" +
+      "<div class='select2-result-repository__statistics'>" +
+      "<div class='select2-result-repository__address'><i class='icon-map'></i> </div>" +
+      "<div class='select2-result-repository__birthday'><i class='icon-present'></i> </div>" +
+      "<div class='select2-result-repository__phone'><i class='icon-note'></i> </div>" +
+      "</div>" +
+      "</div>" +
+      "</div>"
+    );
+
+    $container.find(".select2-result-repository__title").text(repo.nama);
+    $container.find(".select2-result-repository__address").append(repo.alamat);
+    $container.find(".select2-result-repository__birthday").append(create_tanggal_indo(repo.tanggal_lahir));
+    $container.find(".select2-result-repository__phone").append(repo.nomor_rm);
+
+    return $container;
+  }
+
+  function formatRepoSelection(repo) {
+    return repo.nama || repo.nama;
+  }
+</script>
+@endsection

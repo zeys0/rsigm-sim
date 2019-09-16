@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="description" content="Sistem Informasi Manajemen Rumah Sakit Gigi dan Mulut">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>RSIGM Sultan Agung</title>
+    <link rel="icon" href="{{ asset('assets/img/favicon.png') }}" type="image/x-icon" />
+    
+    <script src="{{ asset('atlantis/js/plugin/webfont/webfont.min.js')}}"></script>
+    <script>
+      WebFont.load({
+        google: { "families": ["Lato:300,400,700,900"] },
+        custom: {
+          "families": [
+            "Flaticon",
+            "Font Awesome 5 Solid",
+            "Font Awesome 5 Regular",
+            "Font Awesome 5 Brands",
+            "simple-line-icons"
+          ],
+          urls: ["{{ asset('atlantis/css/fonts.min.css') }}"]
+        },
+        active: function () {
+          sessionStorage.fonts = true;
+        }
+      });
+    </script>
+
+    <link rel="stylesheet" href="{{ asset('atlantis/css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('atlantis/css/atlantis.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('atlantis/js/plugin/datepicker/css/bootstrap-datepicker.css?v=001') }}">
+    <link rel="stylesheet" href="{{ asset('atlantis/js/plugin/select2/dist/css/select2.css?v=001') }}">
+    <link rel="stylesheet" href="{{ asset('atlantis/css/custom.css?v=001') }}">
+    <style>
+      /* code css here */
+    </style>
+    @yield("css")
+  </head>
+
+  <body>
+    <div class="wrapper">
+      <div class="main-header">
+        <div class="logo-header" data-background-color="white">
+          <a href="{{ url('/') }}" class="logo">
+            <img src="{{ asset('assets/img/logo_rsi.png') }}" alt="navbar brand" class="navbar-brand" style="width: 160px;">
+          </a>
+          <button class="navbar-toggler sidenav-toggler ml-auto" type="button" data-toggle="collapse"
+            data-target="collapse" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon">
+              <i class="icon-menu"></i>
+            </span>
+          </button>
+          <button class="topbar-toggler more"><i class="icon-options-vertical"></i></button>
+          <div class="nav-toggle">
+            <button class="btn btn-toggle toggle-sidebar">
+              <i class="icon-menu"></i>
+            </button>
+          </div>
+        </div>
+
+        <nav class="navbar navbar-header navbar-expand-lg" data-background-color="white">
+          <div class="container-fluid">
+            <ul class="navbar-nav topbar-nav ml-md-auto align-items-center">
+              <li class="nav-item dropdown hidden-caret">
+                <a class="dropdown-toggle profile-pic" data-toggle="dropdown" href="#" aria-expanded="false">
+                  <div class="avatar-sm" style="border: 1px solid #28a745; border-radius: 20px; padding: 3px;">
+                    <img src="{{ asset('atlantis/img/doctor_male.png') }}" alt="..." class="avatar-img rounded-circle">
+                  </div>
+                </a>
+                <ul class="dropdown-menu dropdown-user animated fadeIn">
+                  <div class="dropdown-user-scroll scrollbar-outer">
+                    <li>
+                      <div class="user-box">
+                        <div class="avatar-lg" style="border: 1px solid #28a745; border-radius: 30px; padding: 3px;">
+                          <img src="{{ asset('atlantis/img/doctor_male.png') }}" alt="image profile" class="avatar-img rounded">
+                        </div>
+                        <div class="u-text">
+                          <h4>Hizrian</h4>
+                          <p class="text-muted">hello@example.com</p>
+                        </div>
+                      </div>
+                    </li>
+                    <li>
+                      <div class="dropdown-divider"></div>
+                      <a class="dropdown-item" href="#">Ganti Password</a>
+                      <div class="dropdown-divider"></div>
+                      <a class="dropdown-item" href="{{url('logout')}}">Logout</a>
+                    </li>
+                  </div>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      @include("layouts.sidebar_a")
+
+      <div class="main-panel">
+        <div class="content">
+          @yield("body")
+        </div>
+        <footer class="footer">
+          <div class="container-fluid">
+            <nav class="pull-left">
+              <ul class="nav">
+                <li class="nav-item">
+                  <a class="nav-link" href="#"  style="color: #28a745; font-weight: bold; padding-left: 0px;">
+                    RSIGM Sultan Agung Web Apps © 2018 - 2019
+                  </a>
+                </li>
+              </ul>
+            </nav>
+            <!-- <div class="copyright ml-auto">
+              2018, made with <i class="fa fa-heart heart text-danger"></i> by <a
+                href="https://www.themekita.com">ThemeKita</a>
+            </div> -->
+          </div>
+        </footer>
+      </div>
+    </div>
+    <!--   Core JS Files   -->
+    <script src="{{ asset('atlantis/js/core/jquery.3.2.1.min.js') }}"></script>
+    <script src="{{ asset('atlantis/js/core/popper.min.js') }}"></script>
+    <script src="{{ asset('atlantis/js/core/bootstrap.min.js') }}"></script>
+
+    <!-- jQuery UI -->
+    <script src="{{ asset('atlantis/js/plugin/jquery-ui-1.12.1.custom/jquery-ui.min.js') }}"></script>
+    <script src="{{ asset('atlantis/js/plugin/jquery-ui-touch-punch/jquery.ui.touch-punch.min.js') }}"></script>
+    <script src="{{ asset('atlantis/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js') }}"></script>
+
+    <script src="{{ asset('atlantis/js/plugin/datepicker/js/bootstrap-datepicker.js') }}"></script>
+    <script src="{{ asset('atlantis/js/plugin/datatables/datatables.min.js') }}"></script>
+    <script src="{{ asset('atlantis/js/plugin/select2/dist/js/select2.full.min.js')}}"></script>
+    <script src="{{ asset('atlantis/js/plugin/numeraljs/numeral.js') }}"></script>
+
+    <!-- Sweet Alert -->
+    <script src="{{ asset('atlantis/js/plugin/sweetalert/sweetalert.min.js') }}"></script>
+
+    <!-- Atlantis JS -->
+    <script src="{{ asset('atlantis/js/atlantis.min.js') }}"></script>
+    <script>
+      $('.rupiah').on('keyup', function () {
+        var awal = numeral($(this).val()).value();
+        $(this).val(numeral(awal).format());
+      });
+
+      $('.tanggal').datepicker({
+        format: "dd-mm-yyyy",
+        autoclose: true
+      });
+
+      function create_tanggal_indo(tanggal) {
+        var tahun = (tanggal).substring(0, 4);
+        var bulan = (tanggal).substring(5, 7);
+        var tanggal = (tanggal).substring(8, 10);
+        return tanggal + '-' + bulan + '-' + tahun;
+      };
+    </script>
+    @yield("javascript")
+  </body>
+
+</html>

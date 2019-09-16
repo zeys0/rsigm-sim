@@ -14,7 +14,7 @@ Route::get(
                 'keywords'      =>  'RSIGM Sultan Agung',
                 'author'        =>  'RSIGM Sultan Agung'
             );
-            return view('login', $data);
+            return view('login_a', $data);
         }
     }
 );
@@ -22,10 +22,19 @@ Route::get(
 Route::post('login', 'UserController@login');
 Route::get('logout', 'UserController@logout');
 
+Route::get(
+    'blank', 
+    function () {
+        return view('blank_a');
+    }
+);
+
 Route::group(
     ['middleware' => 'login.check'], 
     function () {
         Route::get('home', 'HomeController@index');
+
+        Route::get('testForm', 'PendaftaranController@testForm');
 
         Route::prefix('igd')->group( 
             function () {
@@ -48,6 +57,7 @@ Route::group(
         Route::prefix('pendaftaran')->group(
             function () {
                 Route::get('',                           'PendaftaranController@index');
+                Route::get('form',                       'PendaftaranController@formPendaftaran2');
                 Route::post('store',                     'PendaftaranController@dataPendaftaranPasien');
                 Route::post('create',                    'PendaftaranController@createPendaftaranPasien');
                 Route::get('checkKtp',                   'PendaftaranController@validasiKtp');
