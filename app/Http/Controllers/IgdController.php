@@ -33,7 +33,6 @@ class IgdController extends Controller
 
     public function formIgd(Request $request)
     {
-        $data['instalasi']  = MasterInstalasi::get();
         $data['dataIgd']    = LogIgd::where('id', '=', $request->id)->first();
         $data['information']= json_decode($data['dataIgd']->information);
         return view('igd.form_igd', $data);
@@ -71,10 +70,9 @@ class IgdController extends Controller
             ->addColumn(
                 'action',
                 function ($data) {
-                    return  '<a id="btn-edit" class="btn m-btn m-btn--hover-brand m-btn--icon' .
-                                'm-btn--icon-only m-btn--pill btn-sm" data-kode="' . $data->id . '">
-                                <i class="fa fa-pencil-alt"></i>
-                            </a>';
+                    return  '<button id="btn-edit" class="btn btn-xs btn-round btn-success" data-kode="' . $data->id . '">
+                                <i class="la flaticon-search-2"></i>
+                            </button>';
                 }
             )
             ->addIndexColumn()

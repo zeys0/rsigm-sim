@@ -30,29 +30,14 @@ class PendaftaranController extends Controller
     public function index()
     {
         $data['app']        = $this->app;
-        $data['instalasi']  = MasterInstalasi::get();
-        $data['unit']       = MasterUnit::get();
-        return view('pasien.pendaftaran_a', $data);
+        return view('pasien.pendaftaran', $data);
     }
 
     public function formPendaftaran(Request $request)
     {
         $data['instalasi']  = MasterInstalasi::get();
         $data['unit']       = MasterUnit::get();
-        if (!empty($request->id)) {
-
-        }
         return view('pasien.form_pendaftaran', $data);
-    }
-
-    public function formPendaftaran2(Request $request)
-    {
-        $data['instalasi']  = MasterInstalasi::get();
-        $data['unit']       = MasterUnit::get();
-        if (!empty($request->id)) {
-
-        }
-        return view('pasien.form_pendaftaran_a', $data);
     }
 
     public function showFormDetailPasien(Request $request)
