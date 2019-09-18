@@ -58,6 +58,13 @@
   </div>
 </div>
 <div class="page-inner mt--5">
+    @if(session('info'))
+    <div class="alert alert-info" role="alert">
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span
+                aria-hidden="true">&times;</span></button>
+        {{ session('info') }}
+    </div>
+    @endif
   <div class="row mt--2">
     <div class="col-md-12">
       <div class="card full-height">
