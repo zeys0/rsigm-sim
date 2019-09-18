@@ -25,7 +25,12 @@
 }
 
 .table td, .table th {
-  padding: 0 10px!important;
+    padding: 6px 6px!important;
+}
+
+.table td, .table th {
+    height: auto;
+    vertical-align: top !important;
 }
 
 .form-radio-input {
@@ -33,10 +38,16 @@
   margin-top: .1rem;
 }
 
+.form-inline {
+  align-items: self-end;
+}
+
 .nav-pills.nav-secondary .nav-link.active {
-  background: white;
-  color: #28a745 !important;
-  border: 2px solid #28a745;
+  /* background: white; */
+  /* color: #28a745 !important; */
+  background-color: #28a745;
+  color: white !important;
+  border: 1px solid #28a745;
   font-weight: bold;
 }
 
@@ -61,6 +72,23 @@
 
 .form-check [type=checkbox]+.form-check-sign:after, .form-check [type=checkbox]:checked+.form-check-sign:after, .form-check [type=checkbox]:not(:checked)+.form-check-sign:after {
   color: #28a745;
+}
+
+table.dataTable thead .sorting:before, table.dataTable thead .sorting_asc:before, table.dataTable thead .sorting_asc_disabled:before, table.dataTable thead .sorting_desc:before, table.dataTable thead .sorting_desc_disabled:before {
+    right: 0.7em;
+    content: "\2191";
+    font-size: 12px;
+}
+
+table.dataTable thead .sorting:after, table.dataTable thead .sorting_asc:after, table.dataTable thead .sorting_asc_disabled:after, table.dataTable thead .sorting_desc:after, table.dataTable thead .sorting_desc_disabled:after {
+    right: .3em;
+    content: "\2193";
+    font-size: 12px;
+}
+
+table.dataTable thead .sorting_asc:before, table.dataTable thead .sorting_desc:after {
+    opacity: 1;
+    color: #28a745;
 }
 
 @media (min-width: 992px) {

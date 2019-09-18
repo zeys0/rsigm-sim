@@ -1,242 +1,158 @@
-@extends('layouts.master')
+@extends('layouts.master_a')
 
 @section('css')
-  <!-- code css here -->
-  <style type="text/css">
-    div.dataTables_wrapper div.dataTables_filter input {
-      height: 18px !important;
-    }
+<!-- code css here -->
+<style>
+  .nav-pills.nav-secondary .nav-link.active {
+    background: #28a745;
+    border: 1px solid #28a745;
+  }
 
-    .modal .modal-content .modal-body {
-      padding: 15px;
-    }
+  .form-check,
+  .form-group {
+    padding: 5px;
+  }
 
-    .form-group {
-      margin-bottom: 0.5rem;
-    }
+  .form-inline label {
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-align: center;
+    align-items: left;
+    -ms-flex-pack: center;
+    justify-content: left;
+    margin-bottom: 0;
+    vertical-align: top;
+  }
 
-    .col-form-label {
-     padding-top:     5px; 
-     padding-bottom:  5px; 
+  @media (min-width: 992px) {
+    .modal-lg {
+      width: 950px !important;
+      max-width: 950px !important;
     }
+  }
 
-    .m-tabs-line .m-tabs__item {
-      margin-right: 15px;
-      margin-bottom: -1px;
+  @media (min-width: 1200px) {
+    .modal-lg {
+      width: 1100px !important;
+      max-width: 1100px !important;
     }
-
-    .input-group-text {
-      padding: .5rem 1rem;
-    }
-
-    .m-section {
-     margin: 0px; 
-    }
-
-    .m-radio, .m-checkbox {
-      margin-bottom: 5px;
-    }
-
-    .select2-container--default .select2-selection--single .select2-selection__arrow {
-      top: 15px;
-      right: 0px;
-    }
-
-    @media (min-width: 992px) {
-      .modal-lg {
-        max-width: 1100px;
-      }
-    }
-  </style>
+  }
+</style>
 @endsection
 
 @section('body')
-  <!-- code body here -->
-  <div class="animated fadeIn">
-    <div class="row">
-      <div class="col-md-12">
-        <div class="m-portlet m-portlet--mobile">
-          <div class="m-portlet__head">
-            <div class="m-portlet__head-caption">
-              <div class="m-portlet__head-title">
-                <h3 class="m-portlet__head-text card-title">Poli UGD
-                  <small>Transaksi poli spesialist</small>
-                </h3>
-              </div>
-            </div>
-            <div class="m-portlet__head-tools">
-              <ul class="m-portlet__nav">
-                <li class="m-portlet__nav-item">
-                  <a href="javascript:refresh_data();" class="m-portlet__nav-link btn btn-sm btn-secondary m-btn m-btn--pill btn-sm btn-refersh">
-                    <i class="flaticon-refresh"></i> Refresh
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
-            <div class="m-portlet__body">
-              <div class="row">
-                <div class="col-lg-4  float-left">
-                  <div class="form-group row">
-                    <label class="col-sm-12 col-form-label">Tanggal Pendaftaran</label>
-                    <div class="col-sm-12">
-                      <div class="input-group input-group-sm">
-                        <input id="tanggal_awal" name="tanggal_awal" type="text" name="tgl_trn_awal" value="{{ date('d-m-Y') }}" placeholder="Periode Awal" id="tgl_trn_awal" class="form-control form-control-sm tanggal" autocomplete="off">
-                        <div class="input-group-append">
-                          <span class="input-group-text" id="basic-addon2">S/D</span>
-                        </div>
-                        <input id="tanggal_akhir" name="tanggal_akhir" type="text" name="tgl_trn_akhir" value="{{ date('d-m-Y') }}" placeholder="Periode Akhir" id="tgl_trn_akhir" class="form-control form-control-sm tanggal" autocomplete="off">
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <!--begin: Datatable -->
-              <div class="table-responsive">
-                <table id="table-data" class="table table-sm table-striped- table-bordered table-hover table-checkable dataTable">
-                  <thead>
-                    <tr>
-                      <th style="text-align: right  !important;">No.</th>
-                      <th style="text-align: center !important;">No. RM</th>
-                      <th style="text-align: center !important;">Nama Pasien</th>
-                      <th style="text-align: center !important;">Tanggal kunjungan</th>
-                      <th style="text-align: center !important;">Tipe</th>
-                      <th style="text-align: center !important;">Keluhan Utama</th>
-                      <th style="text-align: center !important;">Dokter</th>
-                      <th style="text-align: center !important;">Status</th>
-                      <th style="text-align: right !important;">
-                        <i class="fa fa-th-large"></i>
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody></tbody>
-                </table> 
-              </div>
-              <!--end: Datatable -->
-            </div>
-        </div>
+<div class="panel-header bg-primary-gradient">
+  <div class="page-inner py-5">
+    <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
+      <div>
+        <h2 class="text-white pb-2 fw-bold">Poli IGD</h2>
+        <h5 class="text-white op-7 mb-3">Transaksi Poli IGD</h5>
       </div>
-      <!--/.col-->
     </div>
   </div>
-
-  <div class="modal" id="modal-transaction">
-    <div class="modal-dialog modal-lg">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title" id="exampleModalLabel">Assesment UGD Gawat Gigi dan Mulut</h5>
-            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-              <span aria-hidden="true">×</span>
+</div>
+<div class="page-inner mt--5">
+  <div class="row mt--2">
+    <div class="col-md-12">
+      <div class="card full-height">
+        <div class="card-body">
+          <div class="form-group col-md-2 float-left">
+            <label for="nama" class="form-label" style="text-align: left;">Tanggal Awal</label>
+            <div class="input-icon">
+              <input id="tanggal_awal" name="tanggal_awal" type="text" class="form-control tanggal" autocomplete="off" value="<?=date('d-m-Y')?>">
+              <span class="input-icon-addon">
+                <i class="icon-calendar"></i>
+              </span>
+            </div>
+          </div>
+          <div class="form-group col-md-2 float-left">
+            <label for="nama" class="form-label" style="text-align: left;">Tanggal Akhir</label>
+            <div class="input-icon">
+              <input id="tanggal_akhir" name="tanggal_akhir" type="text" class="form-control tanggal" autocomplete="off"
+                value="<?=date('d-m-Y')?>">
+              <span class="input-icon-addon">
+                <i class="icon-calendar"></i>
+              </span>
+            </div>
+          </div>
+          <div class="form-group col-md-2 float-left">
+            <button type="button" id="btn-refresh" class="btn btn-default btn-border btn-round" style="margin-top: 29px; height: 42px !important;" onclick="refresh_data();">
+              <i class="icon-refresh"></i> Filter
             </button>
           </div>
-          <div class="modal-body" id="content-form">
-            
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-            <button type="button" id="btn-simpan" class="btn btn-success">Simpan</button>
+          <div class="table-responsive" style="padding-top: 10px;">
+            <table id="tabel-data" class="display table table-striped" width="100%">
+              <thead>
+                <tr>
+                  <th style="text-align: center; vertical-align: middle;">No</th>
+                  <th style="text-align: center; vertical-align: middle;">No. RM</th>
+                  <th style="text-align: center; vertical-align: middle;">Pasien</th>
+                  <th style="text-align: center; vertical-align: middle;">Tgl. Kunjungan</th>
+                  <th style="text-align: center; vertical-align: middle;">Tipe</th>
+                  <th style="text-align: center; vertical-align: middle;">Keluhan Utama</th>
+                  <th style="text-align: center; vertical-align: middle;">Dokter</th>
+                  <th style="text-align: center; vertical-align: middle;">Status</th>
+                  <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i></th>
+                </tr>
+              </thead>
+            </table>
           </div>
         </div>
+      </div>
     </div>
   </div>
+</div>
 @endsection
 
 @section('javascript')
-  <!-- javascript body here -->
-  <script type="text/javascript">
-    $('.tanggal').datepicker({
-      format : "dd-mm-yyyy",
-      autoclose : true
+<!-- javascript body here -->
+
+<script type="text/javascript">
+
+  $(document).ready(function () {
+    refresh_data();
+
+    $('#tabel-data').on('click', '#btn-edit', function () {
+      var url = '{{ url("igd/dataDetailIgd?id=") }}' + $(this).data('kode');
+      window.location.href = url;
     });
+  });
 
-    $('.pukul').timepicker({
-      format : 'HH:mm',
-      defaultTime: 'value',
-      use24hours: true
-    });
-
-    $(document).ready(function () {
-      refresh_data();
-
-      $('#table-data').on('click', '#btn-edit', function(){
-        $.ajax({
-          headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
-          url: "igd/dataDetailIgd?id=" + $(this).data('kode'),
-          type: "get",
-          success: function (response) {
-              $('#content-form').html(response);
-              $('#modal-transaction').modal('show');
-          },
-          error: function(jqXHR, textStatus, errorThrown) {
-            console.log(textStatus, errorThrown);
-          }
-        });
-      });
-
-      $('#btn-simpan').on('click',  function () {
-        var dataForm = $("#form_igd").serialize();
-        $.ajax({
+  function refresh_data() {
+    tabel = $('#tabel-data').DataTable({
+      destroy: true,
+      paginate: true,
+      info: true,
+      sort: true,
+      processing: true,
+      serverSide: true,
+      order: [],
+      ajax: {
         headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
-        url: "igd/update",
-        type: "post",
-        data: dataForm ,
-        success: function (response) {
-            if(response.status==true){
-            swal({
-                title: response.message,
-                type: 'success'
-            });
-            refresh_data();
-            $('#modal-transaction').modal('hide');
-            }else{
-            swal({
-                title:    response.message,
-                type:     'error'
-            });
-            }
-        },
-        error: function(jqXHR, textStatus, errorThrown) {
-            console.log(textStatus, errorThrown);
+        url: "igd/store",
+        method: 'POST',
+        data: {
+          'tanggal_awal': $('#tanggal_awal').val(),
+          'tanggal_akhir': $('#tanggal_akhir').val(),
+          'igd_type': ''
         }
-        });
-      });
+      },
+      columns: [
+        { data: 'DT_RowIndex', class: 'text-center', width: '30px', orderable: false, searchable: false },
+        { data: 'pasien.nomor_rm', class: 'text-center' },
+        { data: 'pasien.nama', },
+        {
+          data: 'datetime', class: 'text-center', render: function (data) {
+            return create_tanggal_indo(data);
+          }
+        },
+        { data: 'igd_type', class: 'text-center' },
+        { data: 'keluhan_utama' },
+        { data: 'nama_dokter' },
+        { data: 'status_igd', class: 'text-center' },
+        { data: 'action', class: 'text-center', width: '30px', orderable: false, searchable: false }
+      ]
     });
-
-    function refresh_data(){
-      tabel = $('#table-data').DataTable({
-        destroy:        true,
-        paginate:       true,
-        info:           true,
-        sort:           true,
-        processing:     true,
-        serverSide:     true,
-        order:          [],
-        ajax:           {
-                          headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
-                          url: "igd/store",
-                          method: 'POST',
-                          data: {
-                            'tanggal_awal'  : $('#tanggal_awal').val(),
-                            'tanggal_akhir' : $('#tanggal_akhir').val(),
-                            'igd_type'      : ''
-                          }
-                        },
-        columns:        [
-                          { data: 'DT_RowIndex',            class: 'text-center',   width: '30px',  orderable: false,  searchable: false },
-                          { data: 'pasien.nomor_rm',        class: 'text-center'    },
-                          { data: 'pasien.nama',            },
-                          { data: 'datetime',               class: 'text-center',   render: function(data)
-                            {
-                              return create_tanggal_indo(data);
-                            }
-                          },
-                          { data: 'igd_type',               class: 'text-center'    },
-                          { data: 'keluhan_utama'           },
-                          { data: 'nama_dokter'             },
-                          { data: 'status_igd',             class: 'text-center'    },
-                          { data: 'action',                 class: 'text-center',   width: '30px',  orderable: false,  searchable: false }
-                        ]
-      });
-    }
-  </script>
+  };
+</script>
 @endsection

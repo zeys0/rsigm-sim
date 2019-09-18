@@ -25,7 +25,7 @@ Route::get('logout', 'UserController@logout');
 Route::get(
     'blank', 
     function () {
-        return view('blank_a');
+        return view('dashboard');
     }
 );
 
@@ -35,6 +35,12 @@ Route::group(
         Route::get('home', 'HomeController@index');
 
         Route::get('testForm', 'PendaftaranController@testForm');
+
+        Route::prefix('dashboard')->group( 
+            function () {
+                Route::get('countData',                   'DashboardController@headerCount');
+            }
+        );
 
         Route::prefix('igd')->group( 
             function () {
@@ -57,13 +63,12 @@ Route::group(
         Route::prefix('pendaftaran')->group(
             function () {
                 Route::get('',                           'PendaftaranController@index');
-                Route::get('form',                       'PendaftaranController@formPendaftaran2');
+                Route::get('form',                       'PendaftaranController@formPendaftaran');
                 Route::post('store',                     'PendaftaranController@dataPendaftaranPasien');
                 Route::post('create',                    'PendaftaranController@createPendaftaranPasien');
                 Route::get('checkKtp',                   'PendaftaranController@validasiKtp');
                 Route::get('checkSim',                   'PendaftaranController@validasiSim');
                 Route::get('checkPassport',              'PendaftaranController@validasiPassport');
-                Route::get('getForm',                    'PendaftaranController@formPendaftaran');
                 Route::get('getLastRiwayatPasien',       'PendaftaranController@getRiwayatPasienOralScreening');
             }
         );
