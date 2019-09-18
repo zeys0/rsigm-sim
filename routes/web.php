@@ -25,7 +25,7 @@ Route::get('logout', 'UserController@logout');
 Route::get(
     'blank', 
     function () {
-        return view('blank_a');
+        return view('dashboard');
     }
 );
 
@@ -35,6 +35,12 @@ Route::group(
         Route::get('home', 'HomeController@index');
 
         Route::get('testForm', 'PendaftaranController@testForm');
+
+        Route::prefix('dashboard')->group( 
+            function () {
+                Route::get('countData',                   'DashboardController@headerCount');
+            }
+        );
 
         Route::prefix('igd')->group( 
             function () {
