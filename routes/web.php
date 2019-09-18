@@ -23,26 +23,26 @@ Route::post('login', 'UserController@login');
 Route::get('logout', 'UserController@logout');
 
 Route::get(
-    'blank', 
+    'blank',
     function () {
         return view('dashboard');
     }
 );
 
 Route::group(
-    ['middleware' => 'login.check'], 
+    ['middleware' => 'login.check'],
     function () {
         Route::get('home', 'HomeController@index');
 
         Route::get('testForm', 'PendaftaranController@testForm');
 
-        Route::prefix('dashboard')->group( 
+        Route::prefix('dashboard')->group(
             function () {
                 Route::get('countData',                   'DashboardController@headerCount');
             }
         );
 
-        Route::prefix('igd')->group( 
+        Route::prefix('igd')->group(
             function () {
                 Route::get('',                           'IgdController@index');
                 Route::post('update',                    'IgdController@updateIgd');
@@ -51,7 +51,7 @@ Route::group(
             }
         );
 
-        Route::prefix('oralScreening')->group( 
+        Route::prefix('oralScreening')->group(
             function () {
                 Route::get('',                           'OralScreeningController@index');
                 Route::post('update',                    'OralScreeningController@updateOralScreening');
@@ -74,7 +74,7 @@ Route::group(
         );
 
         // TODO: Controllernya dipindah
-        Route::prefix('master')->group( 
+        Route::prefix('master')->group(
             function () {
                 Route::get('optionPasien',                'IgdController@dataPasienSelectOption');
                 Route::get('optionDokter',                'IgdController@dataDokterSelectOption');
