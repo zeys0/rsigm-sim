@@ -57,9 +57,12 @@ class PendaftaranController extends Controller
             ->addColumn(
                 'action',
                 function ($data) {
-                    return  '<button id="btn-edit" class="btn btn-xs btn-round btn-success" data-kode="' . $data->pasien_id . '">
-                                <i class="la flaticon-search-2"></i>
-                            </button>';
+                    // return  '<button id="btn-edit" class="btn btn-xs btn-round btn-success" data-kode="' . $data->pasien_id . '">
+                    //             <i class="la flaticon-search-2"></i>
+                    //         </button>';
+                    return  '<a href="' . url('pendaftaran/pendaftaranDetailPasien?id=') . $data->pasien_id  . '" class="btn btn-xs btn-round btn-success">
+                            <i class="la flaticon-search-2"></i>
+                        </a>';
                 }
             )
             ->addIndexColumn()
@@ -424,5 +427,11 @@ class PendaftaranController extends Controller
             );
         }
         return response()->json($response);
+    }
+
+    Public function detailKunjunganPasien(Request $request)
+    {
+        $data['dataPendaftaran'] = LogPendaftaran::where('id', '=', $request->id)->first();
+        return view('pasien.form_kunjungan_pasien', $data);
     }
 }
