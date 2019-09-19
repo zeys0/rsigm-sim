@@ -263,8 +263,8 @@ class IgdController extends Controller
                     [
                         'information'       => json_encode($information),
                         'dokter_id'         => $request->id_dokter,
-                        'keluhan_utama'     => $request->keluhan_utama,
-                        'datetime'          => date('Y-m-d', strtotime($request->tanggal)) . ' ' . $request->pukul
+                        'keluhan_utama'     => $request->keluhan_utama
+                        // 'datetime'          => date('Y-m-d', strtotime($request->tanggal)) . ' ' . $request->pukul
                     ]
                 );
             DB::commit();
