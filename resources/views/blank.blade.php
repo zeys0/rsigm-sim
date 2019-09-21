@@ -9,6 +9,6 @@
 	Blank Page.....
 @endsection
 
-@section('javascript')
+@push('javascript')
 	<!-- javascript body here -->
-@endsection
+@endpush

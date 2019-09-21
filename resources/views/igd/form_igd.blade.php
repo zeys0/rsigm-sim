@@ -1101,7 +1101,7 @@
 </div>
 @endsection
 
-@section('javascript')
+@push('javascript')
 <!-- javascript body here -->
 
 <script type="text/javascript">
@@ -1431,4 +1431,4 @@
         return repo.nama || repo.nama;
     }
 </script>
-@endsection
+@endpush

@@ -142,7 +142,7 @@
 </div>
 @endsection
 
-@section('javascript')
+@push('javascript')
 <!-- javascript body here -->
 <script src="{{ asset('atlantis/js/plugin/jquery-ui-touch-punch/jquery.ui.touch-punch.min.js') }}"></script>
 <!-- jQuery Scrollbar -->
@@ -268,4 +268,4 @@
 
   
 </script>
-@endsection
+@endpush
