@@ -111,18 +111,11 @@
                                             'value' => $dataIgd->pasien->alamat,
                                             'readonly' => true,
                                         ])
-                                        @include('components.forms.select', [
+                                        @include('components.forms.selects.agama', [
                                             'label' => 'Agama',
                                             'name' => 'agama',
                                             'value' => $dataIgd->pasien->agama,
                                             'readonly' => true,
-                                            'options' => [
-                                                ['value' => 'Islam'],
-                                                ['value' => 'Kristen'],
-                                                ['value' => 'Katolik'],
-                                                ['value' => 'Hindu'],
-                                                ['value' => 'Budha'],
-                                            ]
                                         ])
                                         <div class="form-group form-inline">
                                             <label class="col-md-4 col-form-label" style="text-align: left;">Golongan
