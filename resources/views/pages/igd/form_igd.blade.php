@@ -36,6 +36,7 @@
                 <div class="card-body">
                     <form id="form_pendaftaran" method="POST" action="{{ url('igd/update') }}">
                         {{ csrf_field() }} {{ method_field('POST') }}
+                        <input type="hidden" id="igd_id" name="igd_id" value="{{ $dataIgd->id }}">
                         <ul class="nav nav-pills nav-secondary" id="pills-tab" role="tablist"
                             style="padding-left: 20px;">
                             <li class="nav-item" style="background-color: white;">
@@ -94,41 +95,22 @@
                                     <div class="col-md-6">
                                         @include('components.forms.input', [
                                             'label' => 'Nomor RM',
-                                            'placeholder' => 'Nomor RM',
                                             'name' => 'nomor_rm',
                                             'value' => $dataIgd->pasien->nomor_rm,
                                             'readonly' => true,
                                         ])
-                                        <div class="form-group form-inline">
-                                            <label class="col-md-4 col-form-label" style="text-align: left;">Nomor
-                                                RM</label>
-                                            <div class="col-md-8">
-                                                <input type="hidden" id="igd_id" name="igd_id"
-                                                    value="{{ $dataIgd->id }}">
-                                                <input type="text" id="nomor_rm" name="nomor_rm"
-                                                    class="form-control input-full"
-                                                    value="{{ $dataIgd->pasien->nomor_rm }}" placeholder="Nomor RM"
-                                                    readonly>
-                                            </div>
-                                        </div>
-                                        <div class="form-group form-inline">
-                                            <label class="col-md-4 col-form-label" style="text-align: left;">Nama
-                                                Pasien</label>
-                                            <div class="col-md-8">
-                                                <input type="text" id="nama" name="nama" class="form-control input-full"
-                                                    value="{{ $dataIgd->pasien->nama }}" placeholder="Nama Pasien"
-                                                    readonly>
-                                            </div>
-                                        </div>
-                                        <div class="form-group form-inline">
-                                            <label class="col-md-4 col-form-label" style="text-align: left;">Alamat
-                                                Lengkap</label>
-                                            <div class="col-md-8">
-                                                <textarea id="alamat" name="alamat" rows="5"
-                                                    class="form-control input-full" placeholder="Alamat Lengkap"
-                                                    readonly>{{ $dataIgd->pasien->alamat }}</textarea>
-                                            </div>
-                                        </div>
+                                        @include('components.forms.input', [
+                                            'label' => 'Nama Pasien',
+                                            'name' => 'nama',
+                                            'value' => $dataIgd->pasien->nama,
+                                            'readonly' => true,
+                                        ])
+                                        @include('components.forms.textarea', [
+                                            'label' => 'Alamat Lengkap',
+                                            'name' => 'nomor_rm',
+                                            'value' => $dataIgd->pasien->alamat,
+                                            'readonly' => true,
+                                        ])
                                         <div class="form-group form-inline">
                                             <label class="col-md-4 col-form-label"
                                                 style="text-align: left;">Agama</label>
