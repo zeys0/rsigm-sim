@@ -111,21 +111,19 @@
                                             'value' => $dataIgd->pasien->alamat,
                                             'readonly' => true,
                                         ])
-                                        <div class="form-group form-inline">
-                                            <label class="col-md-4 col-form-label"
-                                                style="text-align: left;">Agama</label>
-                                            <div class="col-md-8">
-                                                <select id="agama" name="agama"
-                                                    class="form-group input-full required select2" style="width: 100%;"
-                                                    disabled="disabled">
-                                                    <option value="Islam">Islam</option>
-                                                    <option value="Kristen">Kristen</option>
-                                                    <option value="Khatolik">Khatolik</option>
-                                                    <option value="Hindu">Hindu</option>
-                                                    <option value="Budha">Budha</option>
-                                                </select>
-                                            </div>
-                                        </div>
+                                        @include('components.forms.select', [
+                                            'label' => 'Agama',
+                                            'name' => 'agama',
+                                            'value' => $dataIgd->pasien->agama,
+                                            'readonly' => true,
+                                            'options' => [
+                                                ['value' => 'Islam'],
+                                                ['value' => 'Kristen'],
+                                                ['value' => 'Katolik'],
+                                                ['value' => 'Hindu'],
+                                                ['value' => 'Budha'],
+                                            ]
+                                        ])
                                         <div class="form-group form-inline">
                                             <label class="col-md-4 col-form-label" style="text-align: left;">Golongan
                                                 Darah</label>
