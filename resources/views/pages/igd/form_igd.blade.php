@@ -117,74 +117,24 @@
                                             'value' => $dataIgd->pasien->agama,
                                             'readonly' => true,
                                         ])
-                                        <div class="form-group form-inline">
-                                            <label class="col-md-4 col-form-label" style="text-align: left;">Golongan
-                                                Darah</label>
-                                            <div class="col-md-8">
-                                                <div class="form-check" style="justify-content: left;">
-                                                    <label class="form-radio-label">
-                                                        <input class="form-radio-input" type="radio" id="golongan_darah"
-                                                            name="golongan_darah" value="A"
-                                                            {{ $dataIgd->pasien->golongan_darah=='A' ? 'checked="checked"' : '' }}
-                                                            disabled="disabled">
-                                                        <span class="form-radio-sign"> &nbsp;&nbsp;A</span>
-                                                    </label>
-                                                    <label class="form-radio-label">
-                                                        <input class="form-radio-input" type="radio" id="golongan_darah"
-                                                            name="golongan_darah" value="B"
-                                                            {{ $dataIgd->pasien->golongan_darah=='B' ? 'checked="checked"' : '' }}
-                                                            disabled="disabled">
-                                                        <span class="form-radio-sign"> &nbsp;&nbsp;B</span>
-                                                    </label>
-                                                    <label class="form-radio-label">
-                                                        <input class="form-radio-input" type="radio" id="golongan_darah"
-                                                            name="golongan_darah" value="AB"
-                                                            {{ $dataIgd->pasien->golongan_darah=='AB' ? 'checked="checked"' : '' }}
-                                                            disabled="disabled">
-                                                        <span class="form-radio-sign"> &nbsp;&nbsp;AB</span>
-                                                    </label>
-                                                    <label class="form-radio-label">
-                                                        <input class="form-radio-input" type="radio" id="golongan_darah"
-                                                            name="golongan_darah" value="O"
-                                                            {{ $dataIgd->pasien->golongan_darah=='O' ? 'checked="checked"' : '' }}
-                                                            disabled="disabled">
-                                                        <span class="form-radio-sign"> &nbsp;&nbsp;O</span>
-                                                    </label>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="form-group form-inline">
-                                            <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal
-                                                Lahir</label>
-                                            <div class="col-md-8">
-                                                <input type="text" id="tanggal_lahir" name="tanggal_lahir"
-                                                    class="form-control input-full tanggal" placeholder="Tanggal Lahir"
-                                                    value="{{ date('d-m-Y', strtotime($dataIgd->pasien->tanggal_lahir)) }}"
-                                                    disabled="disabled">
-                                            </div>
-                                        </div>
-                                        <div class="form-group form-inline">
-                                            <label class="col-md-4 col-form-label" style="text-align: left;">Jenis
-                                                Kelamin</label>
-                                            <div class="col-md-8">
-                                                <div class="form-check" style="justify-content: left;">
-                                                    <label class="form-radio-label">
-                                                        <input class="form-radio-input" type="radio" id="kelamin"
-                                                            name="kelamin" value="Laki-laki"
-                                                            {{ $dataIgd->pasien->kelamin=='Laki-laki' ? 'checked="checked"' : '' }}
-                                                            disabled="disabled">
-                                                        <span class="form-radio-sign"> &nbsp;&nbsp;Laki-laki</span>
-                                                    </label>
-                                                    <label class="form-radio-label">
-                                                        <input class="form-radio-input" type="radio" id="kelamin"
-                                                            name="kelamin" value="Perempuan"
-                                                            {{ $dataIgd->pasien->kelamin=='Perempuan' ? 'checked="checked"' : '' }}
-                                                            disabled="disabled">
-                                                        <span class="form-radio-sign"> &nbsp;&nbsp;Perempuan</span>
-                                                    </label>
-                                                </div>
-                                            </div>
-                                        </div>
+                                        @include('components.forms.radios.golongan_darah', [
+                                            'label' => 'Golongan Darah',
+                                            'name' => 'golongan_darah',
+                                            'value' => $dataIgd->pasien->golongan_darah,
+                                            'readonly' => true,
+                                        ])
+                                        @include('components.forms.input', [
+                                            'label' => 'Tanggal Lahir',
+                                            'name' => 'tanggal_lahir',
+                                            'value' => date('d F Y', strtotime($dataIgd->pasien->tanggal_lahir)),
+                                            'readonly' => true,
+                                        ])
+                                        @include('components.forms.radios.kelamin', [
+                                            'label' => 'Jenis Kelamin',
+                                            'name' => 'kelamin',
+                                            'value' => $dataIgd->pasien->kelamin,
+                                            'readonly' => true,
+                                        ])
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group form-inline">

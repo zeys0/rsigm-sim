@@ -6,7 +6,10 @@
     style="width: 100%;"
     {{ isset($readonly) ? 'disabled' : '' }}>
       @foreach($options as $option)
-        <option value="{{ $option['value'] }}">{{ $option['label'] ?? $option['value'] }}</option>
+        <option
+          value="{{ $option['value'] }}"
+          {{ $value == $option['value'] ? 'selected' : '' }}
+        >{{ $option['label'] ?? $option['value'] }}</option>
       @endforeach
   </select>
 @endcomponent
