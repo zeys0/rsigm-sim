@@ -92,6 +92,13 @@
                                 style="min-height: 300px;">
                                 <div class="row">
                                     <div class="col-md-6">
+                                        @include('components.forms.input', [
+                                            'label' => 'Nomor RM',
+                                            'placeholder' => 'Nomor RM',
+                                            'name' => 'nomor_rm',
+                                            'value' => $dataIgd->pasien->nomor_rm,
+                                            'readonly' => true,
+                                        ])
                                         <div class="form-group form-inline">
                                             <label class="col-md-4 col-form-label" style="text-align: left;">Nomor
                                                 RM</label>

@@ -28,14 +28,14 @@ class IgdController extends Controller
     public function index()
     {
         $data['app']    = $this->app;
-        return view('igd.transaction_igd', $data);
+        return view('pages.igd.transaction_igd', $data);
     }
 
     public function formIgd(Request $request)
     {
         $data['dataIgd']    = LogIgd::where('id', '=', $request->id)->first();
         $data['information'] = json_decode($data['dataIgd']->information);
-        return view('igd.form_igd', $data);
+        return view('pages.igd.form_igd', $data);
     }
 
     public function dataIgd(Request $request)
