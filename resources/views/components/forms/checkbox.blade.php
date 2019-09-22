@@ -11,12 +11,14 @@
       <span class="form-check-sign">{{ $option['label'] }}</span>
     </label>
   @endforeach
-  <input 
-    type="text" 
-    id="{{ $etcName }}"
-    name="{{ $etcName }}" 
-    class="form-control input-full"
-    value="{{ $value->{$etcName} }}"
-    placeholder="Lainnya"
-  />
+  @if (isset($checkboxEtcName))
+    <input 
+      type="text" 
+      id="{{ $checkboxEtcName }}"
+      name="{{ $checkboxEtcName }}" 
+      class="form-control input-full"
+      value="{{ $value->{$checkboxEtcName} }}"
+      placeholder="Lainnya"
+    />
+  @endif
 @endcomponent

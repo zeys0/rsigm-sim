@@ -2,11 +2,13 @@
   @foreach ($column as $formItem)
     @include('components.forms.' . $formItem['type'], [
       'label' => isset($formItem['label']) ? $formItem['label'] : null,
-      'name' => isset($formItem['name']) ? $formItem['name'] : [],
+      'name' => isset($formItem['name']) ? $formItem['name'] : null,
       'placeholder' => isset($formItem['placeholder']) ? $formItem['placeholder'] : null,
       'value' => isset($formItem['value']) ? $formItem['value'] : null,
       'readonly' => isset($formItem['readonly']) ? $formItem['readonly'] : false,
       'options' => isset($formItem['options']) ? $formItem['options'] : null,
+      'unit' => isset($formItem['unit']) ? $formItem['unit'] : null,
+      'checkboxEtcName' => isset($formItem['checkboxEtcName']) ? $formItem['checkboxEtcName'] : null,
     ])
   @endforeach
 </div>

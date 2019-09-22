@@ -164,19 +164,91 @@ class IgdController extends Controller
                             [
                                 [
                                     'type' => 'column_title',
-                                    'label' => 'TRIAGE I - EMEREGENCY'
+                                    'label' => 'TRIAGE I - EMERGENCY'
+                                ], [
+                                    'type' => 'inputs.measurement',
+                                    'label' => 'Tensi',
+                                    'name' => 'pemeriksaan_umum_1_tensi',
+                                    'value' => $data['information']->pemeriksaan_umum_1_tensi,
+                                    'unit' => 'mmgh',
+                                ], [
+                                    'type' => 'inputs.measurement',
+                                    'label' => 'Nade',
+                                    'name' => 'pemeriksaan_umum_1_nadi',
+                                    'value' => $data['information']->pemeriksaan_umum_1_nadi,
+                                    'unit' => 'x/mnt',
+                                ], [
+                                    'type' => 'inputs.measurement',
+                                    'label' => 'RR',
+                                    'name' => 'pemeriksaan_umum_1_rr',
+                                    'value' => $data['information']->pemeriksaan_umum_1_rr,
+                                    'unit' => 'x/mnt',
+                                ], [
+                                    'type' => 'inputs.measurement',
+                                    'label' => 'Suhu',
+                                    'name' => 'pemeriksaan_umum_1_suhu',
+                                    'value' => $data['information']->pemeriksaan_umum_1_suhu,
+                                    'unit' => '°C',
                                 ],
                             ],
                             [
                                 [
                                     'type' => 'column_title',
                                     'label' => 'TRIAGE II - URGENTS'
+                                ], [
+                                    'type' => 'inputs.measurement',
+                                    'label' => 'Tensi',
+                                    'name' => 'pemeriksaan_umum_2_tensi',
+                                    'value' => $data['information']->pemeriksaan_umum_2_tensi,
+                                    'unit' => 'mmgh',
+                                ], [
+                                    'type' => 'inputs.measurement',
+                                    'label' => 'Nade',
+                                    'name' => 'pemeriksaan_umum_2_nadi',
+                                    'value' => $data['information']->pemeriksaan_umum_2_nadi,
+                                    'unit' => 'x/mnt',
+                                ], [
+                                    'type' => 'inputs.measurement',
+                                    'label' => 'RR',
+                                    'name' => 'pemeriksaan_umum_2_rr',
+                                    'value' => $data['information']->pemeriksaan_umum_2_rr,
+                                    'unit' => 'x/mnt',
+                                ], [
+                                    'type' => 'inputs.measurement',
+                                    'label' => 'Suhu',
+                                    'name' => 'pemeriksaan_umum_2_suhu',
+                                    'value' => $data['information']->pemeriksaan_umum_2_suhu,
+                                    'unit' => '°C',
                                 ],
                             ],
                             [
                                 [
                                     'type' => 'column_title',
                                     'label' => 'TRIAGE III - ROUTINE CARE'
+                                ], [
+                                    'type' => 'inputs.measurement',
+                                    'label' => 'Tensi',
+                                    'name' => 'pemeriksaan_umum_3_tensi',
+                                    'value' => $data['information']->pemeriksaan_umum_3_tensi,
+                                    'unit' => 'mmgh',
+                                ], [
+                                    'type' => 'inputs.measurement',
+                                    'label' => 'Nade',
+                                    'name' => 'pemeriksaan_umum_3_nadi',
+                                    'value' => $data['information']->pemeriksaan_umum_3_nadi,
+                                    'unit' => 'x/mnt',
+                                ], [
+                                    'type' => 'inputs.measurement',
+                                    'label' => 'RR',
+                                    'name' => 'pemeriksaan_umum_3_rr',
+                                    'value' => $data['information']->pemeriksaan_umum_3_rr,
+                                    'unit' => 'x/mnt',
+                                ], [
+                                    'type' => 'inputs.measurement',
+                                    'label' => 'Suhu',
+                                    'name' => 'pemeriksaan_umum_3_suhu',
+                                    'value' => $data['information']->pemeriksaan_umum_3_suhu,
+                                    'unit' => '°C',
                                 ],
                             ],
                         ],
@@ -186,19 +258,41 @@ class IgdController extends Controller
                             [
                                 [
                                     'type' => 'column_title',
-                                    'label' => 'TRIAGE I - EMEREGENCY'
+                                    'label' => 'TRIAGE I - EMERGENCY'
+                                ], [
+                                    'type' => 'checkbox',
+                                    'value' => $data['information'],
+                                    'options' => [
+                                      ['name' => 'pemeriksaan_extra_oral_1_laserasih_fasial', 'label' => 'Laserasih fasial'],
+                                      ['name' => 'pemeriksaan_extra_oral_1_laserasih_pembengkakan', 'label' => 'Pembengkakan'],
+                                      ['name' => 'pemeriksaan_extra_oral_1_laserasih_pendarahan', 'label' => 'Pendarahan'],
+                                      ['name' => 'pemeriksaan_extra_oral_1_laserasih_trimus', 'label' => 'Trimus >1 jari'],
+                                    ],
                                 ],
                             ],
                             [
                                 [
                                     'type' => 'column_title',
                                     'label' => 'TRIAGE II - URGENTS'
+                                ], [
+                                    'type' => 'checkbox',
+                                    'value' => $data['information'],
+                                    'options' => [
+                                      ['name' => 'pemeriksaan_extra_oral_1_laserasih_fasial', 'label' => 'Laserasih fasial'],
+                                      ['name' => 'pemeriksaan_extra_oral_1_laserasih_pembengkakan', 'label' => 'Pembengkakan'],
+                                    ],
                                 ],
                             ],
                             [
                                 [
                                     'type' => 'column_title',
                                     'label' => 'TRIAGE III - ROUTINE CARE'
+                                ], [
+                                    'type' => 'checkbox',
+                                    'value' => $data['information'],
+                                    'options' => [
+                                      ['name' => 'pemeriksaan_extra_oral_3_tak', 'label' => 'TAK'],
+                                    ],
                                 ],
                             ],
                         ],
@@ -208,7 +302,18 @@ class IgdController extends Controller
                             [
                                 [
                                     'type' => 'column_title',
-                                    'label' => 'TRIAGE I - EMEREGENCY'
+                                    'label' => 'TRIAGE I - EMERGENCY'
+                                ], [
+                                    'type' => 'checkbox',
+                                    'value' => $data['information'],
+                                    'options' => [
+                                      ['name' => 'pemeriksaan_intra_oral_1_luxasi_gigi', 'label' => 'Luxasi gigi'],
+                                      ['name' => 'pemeriksaan_intra_oral_1_pupul_terbuka', 'label' => 'Pupil Terbuka'],
+                                      ['name' => 'pemeriksaan_intra_oral_1_pendarahan', 'label' => 'Pendarahan'],
+                                      ['name' => 'pemeriksaan_intra_oral_1_trimus', 'label' => 'Trimus >1 jari'],
+                                      ['name' => 'pemeriksaan_intra_oral_1_lainnya', 'label' => 'Lainnya'],
+                                    ],
+                                    'checkboxEtcName' => 'pemeriksaan_intra_oral_1_lainnya_desc'
                                 ],
                             ],
                             [

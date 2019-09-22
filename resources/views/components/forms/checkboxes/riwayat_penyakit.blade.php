@@ -10,5 +10,5 @@
     ['name' => 'riwayat_penyakit_ginjal', 'label' => 'Ginjal'],
     ['name' => 'riwayat_penyakit_lainnya', 'label' => 'Lainnya'],
   ],
-  'etcName' => 'riwayat_penyakit_lainnya_desc',
+  'checkboxEtcName' => 'riwayat_penyakit_lainnya_desc',
 ])

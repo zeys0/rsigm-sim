@@ -1,6 +1,10 @@
-<div class="form-group form-inline">
+<div class="form-group form-inline form-check">
+  @if (isset($label))
   <label class="col-md-4 col-form-label" style="text-align: left;">{{ $label }}</label>
   <div class="col-md-8">
+  @endif
     {{ $slot }}
+  @if (isset($label))
   </div>
+  @endif
 </div>

@@ -12,5 +12,5 @@
     ['name' => 'skala_psikologi_depresi', 'label' => 'Depresi'],
     ['name' => 'skala_psikologi_lainnya', 'label' => 'Lainnya'],
   ],
-  'etcName' => 'skala_psikologi_lainnya_desc',
+  'checkboxEtcName' => 'skala_psikologi_lainnya_desc',
 ])
