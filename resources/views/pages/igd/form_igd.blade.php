@@ -143,23 +143,18 @@
                                             'value' => $dataIgd->pasien->status_pernikahan,
                                             'readonly' => true,
                                         ])
-                                        <div class="form-group form-inline">
-                                            <label class="col-md-4 col-form-label"
-                                                style="text-align: left;">Pekerjaan</label>
-                                            <div class="col-md-8">
-                                                <input type="text" id="pekerjaan" name="pekerjaan"
-                                                    class="form-control input-full" placeholder="Pekerjaan"
-                                                    value="{{ $dataIgd->pasien->pekerjaan }}" readonly>
-                                            </div>
-                                        </div>
-                                        <div class="form-group form-inline">
-                                            <label class="col-md-4 col-form-label"
-                                                style="text-align: left;">Telepon</label>
-                                            <div class="col-md-8">
-                                                <input type="text" id="telp" name="telp" class="form-control input-full"
-                                                    placeholder="Telepon" value="{{ $dataIgd->pasien->telp }}" readonly>
-                                            </div>
-                                        </div>
+                                        @include('components.forms.input', [
+                                            'label' => 'Pekerjaan',
+                                            'name' => 'pekerjaan',
+                                            'value' => $dataIgd->pasien->pekerjaan,
+                                            'readonly' => true,
+                                        ])
+                                        @include('components.forms.input', [
+                                            'label' => 'Telepon',
+                                            'name' => 'telp',
+                                            'value' => $dataIgd->pasien->telp,
+                                            'readonly' => true,
+                                        ])
                                         @include('components.forms.input', [
                                             'label' => 'KTP',
                                             'name' => 'ktp',
@@ -178,15 +173,12 @@
                                             'value' => $dataIgd->pasien->passport,
                                             'readonly' => true,
                                         ])
-                                        <div class="form-group form-inline">
-                                            <label class="col-md-4 col-form-label"
-                                                style="text-align: left;">Alergi</label>
-                                            <div class="col-md-8">
-                                                <textarea id="alergi" name="alergi" rows="5"
-                                                    class="form-control input-full" placeholder="Alergi"
-                                                    readonly>{{ $dataIgd->pasien->alergi }}</textarea>
-                                            </div>
-                                        </div>
+                                        @include('components.forms.input', [
+                                            'label' => 'Alergi',
+                                            'name' => 'alergi',
+                                            'value' => $dataIgd->pasien->alergi,
+                                            'readonly' => true,
+                                        ])
                                     </div>
                                 </div>
                             </div>
