@@ -36,95 +36,157 @@ class IgdController extends Controller
         $data['dataIgd']     = LogIgd::where('id', '=', $request->id)->first();
         $data['information'] = json_decode($data['dataIgd']->information);
         $data['form'] = [
-            [
+            '1. Data Pasien' => [
                 [
-                    'type' => 'input',
-                    'label' => 'Nomor RM',
-                    'name' => 'nomor_rm',
-                    'value' => $data['dataIgd']->pasien->nomor_rm,
-                    'readonly' => true,
+                    [
+                        'type' => 'input',
+                        'label' => 'Nomor RM',
+                        'name' => 'nomor_rm',
+                        'value' => $data['dataIgd']->pasien->nomor_rm,
+                        'readonly' => true,
+                    ], [
+                        'type' => 'input',
+                        'label' => 'Nama Pasien',
+                        'name' => 'nama',
+                        'value' => $data['dataIgd']->pasien->nama,
+                        'readonly' => true,
+                    ], [
+                        'type' => 'textarea',
+                        'label' => 'Alamat Lengkap',
+                        'name' => 'nomor_rm',
+                        'value' => $data['dataIgd']->pasien->alamat,
+                        'readonly' => true,
+                    ], [
+                        'type' => 'selects.agama',
+                        'label' => 'Agama',
+                        'name' => 'agama',
+                        'value' => $data['dataIgd']->pasien->agama,
+                        'readonly' => true,
+                    ], [
+                        'type' => 'radios.golongan_darah',
+                        'label' => 'Golongan Darah',
+                        'name' => 'golongan_darah',
+                        'value' => $data['dataIgd']->pasien->golongan_darah,
+                        'readonly' => true,
+                    ], [
+                        'type' => 'inputs.date',
+                        'label' => 'Tanggal Lahir',
+                        'name' => 'tanggal_lahir',
+                        'value' => $data['dataIgd']->pasien->tanggal_lahir,
+                        'readonly' => true,
+                    ], [
+                        'type' => 'radios.kelamin',
+                        'label' => 'Jenis Kelamin',
+                        'name' => 'kelamin',
+                        'value' => $data['dataIgd']->pasien->kelamin,
+                        'readonly' => true,
+                    ]
                 ], [
-                    'type' => 'input',
-                    'label' => 'Nama Pasien',
-                    'name' => 'nama',
-                    'value' => $data['dataIgd']->pasien->nama,
-                    'readonly' => true,
-                ], [
-                    'type' => 'textarea',
-                    'label' => 'Alamat Lengkap',
-                    'name' => 'nomor_rm',
-                    'value' => $data['dataIgd']->pasien->alamat,
-                    'readonly' => true,
-                ], [
-                    'type' => 'selects.agama',
-                    'label' => 'Agama',
-                    'name' => 'agama',
-                    'value' => $data['dataIgd']->pasien->agama,
-                    'readonly' => true,
-                ], [
-                    'type' => 'radios.golongan_darah',
-                    'label' => 'Golongan Darah',
-                    'name' => 'golongan_darah',
-                    'value' => $data['dataIgd']->pasien->golongan_darah,
-                    'readonly' => true,
-                ], [
-                    'type' => 'inputs.date',
-                    'label' => 'Tanggal Lahir',
-                    'name' => 'tanggal_lahir',
-                    'value' => $data['dataIgd']->pasien->tanggal_lahir,
-                    'readonly' => true,
-                ], [
-                    'type' => 'radios.kelamin',
-                    'label' => 'Jenis Kelamin',
-                    'name' => 'kelamin',
-                    'value' => $data['dataIgd']->pasien->kelamin,
-                    'readonly' => true,
+                    [
+                        'type' => 'radios.status_pernikahan',
+                        'label' => 'Status Pernikahan',
+                        'name' => 'status_pernikahan',
+                        'value' => $data['dataIgd']->pasien->status_pernikahan,
+                        'readonly' => true,
+                    ], [
+                        'type' => 'input',
+                        'label' => 'Pekerjaan',
+                        'name' => 'pekerjaan',
+                        'value' => $data['dataIgd']->pasien->pekerjaan,
+                        'readonly' => true,
+                    ], [
+                        'type' => 'input',
+                        'label' => 'Telepon',
+                        'name' => 'telp',
+                        'value' => $data['dataIgd']->pasien->telp,
+                        'readonly' => true,
+                    ], [
+                        'type' => 'input',
+                        'label' => 'KTP',
+                        'name' => 'ktp',
+                        'value' => $data['dataIgd']->pasien->ktp,
+                        'readonly' => true,
+                    ], [
+                        'type' => 'input',
+                        'label' => 'SIM',
+                        'name' => 'sim',
+                        'value' => $data['dataIgd']->pasien->sim,
+                        'readonly' => true,
+                    ], [
+                        'type' => 'input',
+                        'label' => 'Passport',
+                        'name' => 'passport',
+                        'value' => $data['dataIgd']->pasien->passport,
+                        'readonly' => true,
+                    ], [
+                        'type' => 'input',
+                        'label' => 'Alergi',
+                        'name' => 'alergi',
+                        'value' => $data['dataIgd']->pasien->alergi,
+                        'readonly' => true,
+                    ]
                 ]
-            ], [
+            ],
+            '2. Keluhan Utama' => [
                 [
-                    'type' => 'radios.status_pernikahan',
-                    'label' => 'Status Pernikahan',
-                    'name' => 'status_pernikahan',
-                    'value' => $data['dataIgd']->pasien->status_pernikahan,
-                    'readonly' => true,
-                ], [
-                    'type' => 'input',
-                    'label' => 'Pekerjaan',
-                    'name' => 'pekerjaan',
-                    'value' => $data['dataIgd']->pasien->pekerjaan,
-                    'readonly' => true,
-                ], [
-                    'type' => 'input',
-                    'label' => 'Telepon',
-                    'name' => 'telp',
-                    'value' => $data['dataIgd']->pasien->telp,
-                    'readonly' => true,
-                ], [
-                    'type' => 'input',
-                    'label' => 'KTP',
-                    'name' => 'ktp',
-                    'value' => $data['dataIgd']->pasien->ktp,
-                    'readonly' => true,
-                ], [
-                    'type' => 'input',
-                    'label' => 'SIM',
-                    'name' => 'sim',
-                    'value' => $data['dataIgd']->pasien->sim,
-                    'readonly' => true,
-                ], [
-                    'type' => 'input',
-                    'label' => 'Passport',
-                    'name' => 'passport',
-                    'value' => $data['dataIgd']->pasien->passport,
-                    'readonly' => true,
-                ], [
-                    'type' => 'input',
-                    'label' => 'Alergi',
-                    'name' => 'alergi',
-                    'value' => $data['dataIgd']->pasien->alergi,
-                    'readonly' => true,
+                    [
+                        'type' => 'textarea',
+                        'label' => 'Keluhan Utama',
+                        'name' => 'keluhan_utama',
+                        'value' => $data['dataIgd']->keluhan_utama,
+                    ]
                 ]
-            ]
+            ],
+            '3. Riwayat Penyakit' => [
+                [
+                    [
+                        'type' => 'checkboxes.riwayat_penyakit',
+                        'label' => 'Riwayat Penyakit',
+                        'value' => $data['information'],
+                    ]
+                ]
+            ],
+            '4. Pemeriksaan' => [
+
+            ],
+            '5. Skala Nyeri' => [
+                [
+                    [
+                        'type' => 'input',
+                        'label' => 'Tingkat Nyeri (1 s/d 10)',
+                        'placeholder' => 'Tingkat Nyeri',
+                        'name' => 'skala_nyeri_angka',
+                        'value' => $data['information']->skala_nyeri_angka,
+                    ], [
+                        'type' => 'input',
+                        'label' => 'Lokasi',
+                        'name' => 'skala_nyeri_lokasi',
+                        'value' => $data['information']->skala_nyeri_lokasi,
+                    ], [
+                        'type' => 'input',
+                        'label' => 'Durasi',
+                        'name' => 'skala_nyeri_durasi',
+                        'value' => $data['information']->skala_nyeri_durasi,
+                    ], [
+                        'type' => 'input',
+                        'label' => 'Frekuensi',
+                        'name' => 'skala_nyeri_frekuensi',
+                        'value' => $data['information']->skala_nyeri_frekuensi,
+                    ]
+                ]
+            ],
+            '6. Skala Psikologi' => [
+
+            ],
+            '7. Resiko Jatuh' => [
+
+            ],
+            '8. Status Lokalis' => [
+
+            ],
+            '9. Evaluasi' => [
+
+            ],
         ];
         return view('pages.igd.form_igd', $data);
     }
