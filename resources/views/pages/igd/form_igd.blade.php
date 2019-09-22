@@ -123,10 +123,10 @@
                                             'value' => $dataIgd->pasien->golongan_darah,
                                             'readonly' => true,
                                         ])
-                                        @include('components.forms.input', [
+                                        @include('components.forms.inputs.date', [
                                             'label' => 'Tanggal Lahir',
                                             'name' => 'tanggal_lahir',
-                                            'value' => date('d F Y', strtotime($dataIgd->pasien->tanggal_lahir)),
+                                            'value' => $dataIgd->pasien->tanggal_lahir,
                                             'readonly' => true,
                                         ])
                                         @include('components.forms.radios.kelamin', [
@@ -137,30 +137,12 @@
                                         ])
                                     </div>
                                     <div class="col-md-6">
-                                        <div class="form-group form-inline">
-                                            <label class="col-md-4 col-form-label" style="text-align: left;">Status
-                                                Pernikahan</label>
-                                            <div class="col-md-8">
-                                                <div class="form-check" style="justify-content: left;">
-                                                    <label class="form-radio-label">
-                                                        <input class="form-radio-input" type="radio"
-                                                            id="status_pernikahan" name="status_pernikahan"
-                                                            value="Belum Menikah"
-                                                            {{ $dataIgd->pasien->status_pernikahan=='Belum Menikah' ? 'checked="checked"' : '' }}
-                                                            disabled="disabled">
-                                                        <span class="form-radio-sign"> &nbsp;&nbsp;Belum Menikah</span>
-                                                    </label>
-                                                    <label class="form-radio-label">
-                                                        <input class="form-radio-input" type="radio"
-                                                            id="status_pernikahan" name="status_pernikahan"
-                                                            value="Sudah Menikah"
-                                                            {{ $dataIgd->pasien->status_pernikahan=='Sudah Menikah' ? 'checked="checked"' : '' }}
-                                                            disabled="disabled">
-                                                        <span class="form-radio-sign"> &nbsp;&nbsp;Sudah Menikah</span>
-                                                    </label>
-                                                </div>
-                                            </div>
-                                        </div>
+                                        @include('components.forms.radios.status_pernikahan', [
+                                            'label' => 'Status Pernikahan',
+                                            'name' => 'status_pernikahan',
+                                            'value' => $dataIgd->pasien->status_pernikahan,
+                                            'readonly' => true,
+                                        ])
                                         <div class="form-group form-inline">
                                             <label class="col-md-4 col-form-label"
                                                 style="text-align: left;">Pekerjaan</label>

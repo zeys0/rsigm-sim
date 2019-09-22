@@ -4,7 +4,7 @@
     name="{{ $name }}"
     class="form-group input-full required select2" 
     style="width: 100%;"
-    {{ isset($readonly) ? 'disabled' : '' }}>
+    {{ isset($readonly) && $readonly ? 'disabled' : '' }}>
       @foreach($options as $option)
         <option
           value="{{ $option['value'] }}"

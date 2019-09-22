@@ -2,7 +2,7 @@
   'label' => $label,
   'name' => $name,
   'value' => $value,
-  'readonly' => $readonly,
+  'readonly' => isset($readonly) ? $readonly : false,
   'options' => [
     ['value' => 'A'],
     ['value' => 'B'],

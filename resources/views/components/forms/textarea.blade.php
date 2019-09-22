@@ -5,6 +5,6 @@
     rows="5"
     class="form-control input-full"
     placeholder="{{ $placeholder ?? $label }}"
-    {{ isset($readonly) ? 'readonly' : '' }}
+    {{ isset($readonly) && $readonly ? 'readonly' : '' }}
   >{{ $value }}</textarea>
 @endcomponent
