@@ -38,8 +38,8 @@
                         {{ csrf_field() }} {{ method_field('POST') }}
                         <input type="hidden" id="igd_id" name="igd_id" value="{{ $dataIgd->id }}">
                         
-                        @include('components.forms.sections.section_header', ['form' => $form])
-                        @include('components.forms.sections.section_content', ['form' => $form])
+                        @include('components.forms.tabs.tab_header', ['form' => $form])
+                        @include('components.forms.tabs.tab_content', ['form' => $form])
 
                         <div class="row">
                             <div class="col-md-6">
