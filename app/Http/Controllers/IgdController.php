@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
+use App\Http\Responses\SelectOptionResponse;
+
 use App\Http\Responses\IgdFormResponse;
 use App\Services\IgdService;
 use App\Pasien;
@@ -267,13 +269,7 @@ class IgdController extends Controller
             ->offset(0)
             ->limit($request->page)
             ->get();
-
-        $resultPasienSelectOption   = array(
-            'total_count'             => 0,
-            'incomplete_results'      => true,
-            'items'                   => $dataPasienSelectOption
-        );
-        return response()->json($resultPasienSelectOption);
+        return new SelectOptionResponse($dataPasienSelectOption);
     }
 
     public function dataDokterSelectOption(Request $request)
@@ -284,11 +280,6 @@ class IgdController extends Controller
             ->offset(0)
             ->limit($request->page)
             ->get();
-        $resultDokterSelectOption  = array(
-            'total_count'                 => 0,
-            'incomplete_results'          => true,
-            'items'                       => $dataDokterSelectOption
-        );
-        return response()->json($resultDokterSelectOption);
+        return new SelectOptionResponse($dataDokterSelectOption);
     }
 }

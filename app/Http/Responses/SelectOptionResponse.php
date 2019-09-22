@@ -3,7 +3,6 @@
 namespace App\Http\Responses;
 
 use Illuminate\Contracts\Support\Responsable;
-use App\LogIgd;
 
 class SelectOptionResponse implements Responsable
 {
