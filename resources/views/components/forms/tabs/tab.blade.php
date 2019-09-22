@@ -1,7 +1,7 @@
 <div class="tab-pane fade {{ $tabIndex == 0 ? 'show active' : '' }}" id="area-tab-{{ $tabIndex }}" role="tabpanel" style="min-height: 300px;">
   <div class="row">
     @foreach ($tab as $column)
-      <div class="col-md-6">
+      <div class="col-md-{{ 12 / sizeof($tab) }}">
         @foreach ($column as $formItem)
           @include('components.forms.' . $formItem['type'], [
             'label' => $formItem['label'],
