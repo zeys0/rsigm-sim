@@ -152,6 +152,15 @@ class IgdController extends Controller
             '5. Skala Nyeri' => [
                 [
                     [
+                        'type' => 'radio',
+                        'label' => 'Apakah merasa nyeri?',
+                        'name' => 'skala_nyeri_terasa',
+                        'value' => $data['information']->skala_nyeri_terasa,
+                        'options' => [
+                            ['value' => 'Ya'],
+                            ['value' => 'Tidak'],
+                        ]
+                    ], [
                         'type' => 'input',
                         'label' => 'Tingkat Nyeri (1 s/d 10)',
                         'placeholder' => 'Tingkat Nyeri',
@@ -176,16 +185,63 @@ class IgdController extends Controller
                 ]
             ],
             '6. Skala Psikologi' => [
-
+                [
+                    [
+                        'type' => 'checkboxes.psikologi',
+                        'label' => 'Psikologi',
+                        'value' => $data['information'],
+                    ]
+                ]
             ],
             '7. Resiko Jatuh' => [
-
+                [
+                    [
+                        'type' => 'radios.resiko_jatuh',
+                        'label' => 'Resiko Jatuh',
+                        'name' => 'resiko_jatuh',
+                        'value' => $data['information']->resiko_jatuh,
+                    ], [
+                        'type' => 'input',
+                        'label' => 'Alergi',
+                        'name' => 'resiko_jatuh_alergi',
+                        'value' => $data['information']->resiko_jatuh_alergi,
+                    ], [
+                        'type' => 'input',
+                        'label' => 'Tinggi Badan',
+                        'name' => 'resiko_jatuh_tinggi_badan',
+                        'value' => $data['information']->resiko_jatuh_tinggi_badan,
+                    ], [
+                        'type' => 'input',
+                        'label' => 'Berat Badan',
+                        'name' => 'resiko_jatuh_berat_badan',
+                        'value' => $data['information']->resiko_jatuh_berat_badan,
+                    ]
+                ]
             ],
             '8. Status Lokalis' => [
-
+                [
+                    [
+                        'type' => 'textarea',
+                        'label' => 'Tinggi Badan',
+                        'name' => 'status_lokalis_diagnosa',
+                        'value' => $data['information']->status_lokalis_rencana_bekerja,
+                    ], [
+                        'type' => 'textarea',
+                        'label' => 'Berat Badan',
+                        'name' => 'status_lokalis_rencana_bekerja',
+                        'value' => $data['information']->status_lokalis_rencana_bekerja,
+                    ]
+                ]
             ],
             '9. Evaluasi' => [
-
+                [
+                    [
+                        'type' => 'textarea',
+                        'label' => 'Evaluasi',
+                        'name' => 'evaluasi_hasil',
+                        'value' => $data['information']->evaluasi_hasil,
+                    ]
+                ]
             ],
         ];
         return view('pages.igd.form_igd', $data);

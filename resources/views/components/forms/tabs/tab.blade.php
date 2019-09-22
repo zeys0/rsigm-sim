@@ -9,6 +9,7 @@
             'placeholder' => isset($formItem['placeholder']) ? $formItem['placeholder'] : null,
             'value' => $formItem['value'],
             'readonly' => isset($formItem['readonly']) ? $formItem['readonly'] : false,
+            'options' => isset($formItem['options']) ? $formItem['options'] : null,
           ])
         @endforeach
       </div>
