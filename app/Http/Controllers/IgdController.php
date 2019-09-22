@@ -3,17 +3,14 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Session;
-use Illuminate\Support\Facades\Storage;
 
 use App\Http\Responses\IgdFormResponse;
+use App\Services\IgdService;
 use App\Pasien;
 use App\LogIgd;
-use App\MasterInstalasi;
 use App\Karyawan;
 
 use DB;
-use Datatables;
 
 class IgdController extends Controller
 {
@@ -39,45 +36,10 @@ class IgdController extends Controller
         return new IgdFormResponse($igd);
     }
 
-    public function dataIgd(Request $request)
+    public function dataIgd(Request $request, IgdService $igdService)
     {
-        $data   = LogIgd::where(
-            DB::raw('LEFT(datetime,10)'),
-            '>=',
-            date(
-                'Y-m-d',
-                strtotime($request->tanggal_awal)
-            )
-        )
-            ->where(
-                DB::raw('LEFT(datetime,10)'),
-                '<=',
-                date(
-                    'Y-m-d',
-                    strtotime($request->tanggal_akhir)
-                )
-            )
-            ->with('pasien');
-
-        return Datatables::of($data)
-            ->addColumn(
-                'nama_dokter',
-                function ($data) {
-                    if ($data->dokter != null) {
-                        return $data->dokter->nama;
-                    }
-                }
-            )
-            ->addColumn(
-                'action',
-                function ($data) {
-                    return  '<button id="btn-edit" class="btn btn-xs btn-round btn-success" data-kode="' . $data->id . '">
-                                <i class="la flaticon-search-2"></i>
-                            </button>';
-                }
-            )
-            ->addIndexColumn()
-            ->make(true);
+        $logIgdList = $igdService->getLogIgdInRange($request->tanggal_awal, $request->tanggal_akhir);
+        return $igdService->datatableLogIgd($logIgdList);
     }
 
     public function createIgd($pendaftaran_id, $igd_type, $user_id, $pasien_id, $keluhan)
