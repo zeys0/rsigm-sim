@@ -36,7 +36,7 @@
                 <div class="card-body">
                     <form id="form_pendaftaran" method="POST" action="{{ url('igd/update') }}">
                         {{ csrf_field() }} {{ method_field('POST') }}
-                        <input type="hidden" id="igd_id" name="igd_id" value="{{ $dataIgd->id }}">
+                        <input type="hidden" id="igd_id" name="igd_id" value="{{ $igd->id }}">
                         
                         @include('components.forms.tab', ['form' => $form])
                         @include('components.forms.action')
@@ -68,7 +68,7 @@
     });
 
     $('.select2').val(null).trigger('change');
-    $('#agama').val('{{ $dataIgd->pasien->agama }}').trigger('change');
+    $('#agama').val('{{ $igd->pasien->agama }}').trigger('change');
 
     $('#ktp').on('change', function () {
         if ($(this).val() != '') {
