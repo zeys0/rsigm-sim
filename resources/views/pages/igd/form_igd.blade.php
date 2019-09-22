@@ -160,40 +160,24 @@
                                                     placeholder="Telepon" value="{{ $dataIgd->pasien->telp }}" readonly>
                                             </div>
                                         </div>
-                                        <div class="form-group form-inline">
-                                            <label class="col-md-4 col-form-label" style="text-align: left;">KTP</label>
-                                            <div class="col-md-8">
-                                                <div class="input-icon">
-                                                    <input type="pokok" id="ktp" name="ktp"
-                                                        class="form-control input-full" placeholder="KTP"
-                                                        value="{{ $dataIgd->pasien->ktp }}" readonly>
-                                                    <span id="ktp_icon" class="input-icon-addon"></span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="form-group form-inline">
-                                            <label class="col-md-4 col-form-label" style="text-align: left;">SIM</label>
-                                            <div class="col-md-8">
-                                                <div class="input-icon">
-                                                    <input type="text" id="sim" name="sim"
-                                                        class="form-control input-full" placeholder="SIM"
-                                                        value="{{ $dataIgd->pasien->sim }}" readonly>
-                                                    <span id="sim_icon" class="input-icon-addon"></span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="form-group form-inline">
-                                            <label class="col-md-4 col-form-label"
-                                                style="text-align: left;">Passport</label>
-                                            <div class="col-md-8">
-                                                <div class="input-icon">
-                                                    <input type="text" id="passport" name="passport"
-                                                        class="form-control input-full" placeholder="Passport"
-                                                        value="{{ $dataIgd->pasien->passport }}" readonly>
-                                                    <span id="passport_icon" class="input-icon-addon"></span>
-                                                </div>
-                                            </div>
-                                        </div>
+                                        @include('components.forms.input', [
+                                            'label' => 'KTP',
+                                            'name' => 'ktp',
+                                            'value' => $dataIgd->pasien->ktp,
+                                            'readonly' => true,
+                                        ])
+                                        @include('components.forms.input', [
+                                            'label' => 'SIM',
+                                            'name' => 'sim',
+                                            'value' => $dataIgd->pasien->sim,
+                                            'readonly' => true,
+                                        ])
+                                        @include('components.forms.input', [
+                                            'label' => 'Passport',
+                                            'name' => 'passport',
+                                            'value' => $dataIgd->pasien->passport,
+                                            'readonly' => true,
+                                        ])
                                         <div class="form-group form-inline">
                                             <label class="col-md-4 col-form-label"
                                                 style="text-align: left;">Alergi</label>

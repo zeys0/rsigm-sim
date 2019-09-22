@@ -4,7 +4,7 @@
     id="{{ $name }}" 
     name="{{ $name }}"
     class="form-control input-full"
-    value="{{ $value }}" 
+    value="{{ isset($readonly) && $readonly && $value == '' ? '-' : $value }}" 
     placeholder="{{ $placeholder ?? $label }}"
     {{ isset($readonly) && $readonly ? 'readonly' : '' }}
   />
