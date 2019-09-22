@@ -37,211 +37,304 @@ class IgdController extends Controller
         $data['information'] = json_decode($data['dataIgd']->information);
         $data['form'] = [
             '1. Data Pasien' => [
-                [
+                'type' => 'normal',
+                'content' => [
                     [
-                        'type' => 'input',
-                        'label' => 'Nomor RM',
-                        'name' => 'nomor_rm',
-                        'value' => $data['dataIgd']->pasien->nomor_rm,
-                        'readonly' => true,
-                    ], [
-                        'type' => 'input',
-                        'label' => 'Nama Pasien',
-                        'name' => 'nama',
-                        'value' => $data['dataIgd']->pasien->nama,
-                        'readonly' => true,
-                    ], [
-                        'type' => 'textarea',
-                        'label' => 'Alamat Lengkap',
-                        'name' => 'nomor_rm',
-                        'value' => $data['dataIgd']->pasien->alamat,
-                        'readonly' => true,
-                    ], [
-                        'type' => 'selects.agama',
-                        'label' => 'Agama',
-                        'name' => 'agama',
-                        'value' => $data['dataIgd']->pasien->agama,
-                        'readonly' => true,
-                    ], [
-                        'type' => 'radios.golongan_darah',
-                        'label' => 'Golongan Darah',
-                        'name' => 'golongan_darah',
-                        'value' => $data['dataIgd']->pasien->golongan_darah,
-                        'readonly' => true,
-                    ], [
-                        'type' => 'inputs.date',
-                        'label' => 'Tanggal Lahir',
-                        'name' => 'tanggal_lahir',
-                        'value' => $data['dataIgd']->pasien->tanggal_lahir,
-                        'readonly' => true,
-                    ], [
-                        'type' => 'radios.kelamin',
-                        'label' => 'Jenis Kelamin',
-                        'name' => 'kelamin',
-                        'value' => $data['dataIgd']->pasien->kelamin,
-                        'readonly' => true,
-                    ]
-                ], [
-                    [
-                        'type' => 'radios.status_pernikahan',
-                        'label' => 'Status Pernikahan',
-                        'name' => 'status_pernikahan',
-                        'value' => $data['dataIgd']->pasien->status_pernikahan,
-                        'readonly' => true,
-                    ], [
-                        'type' => 'input',
-                        'label' => 'Pekerjaan',
-                        'name' => 'pekerjaan',
-                        'value' => $data['dataIgd']->pasien->pekerjaan,
-                        'readonly' => true,
-                    ], [
-                        'type' => 'input',
-                        'label' => 'Telepon',
-                        'name' => 'telp',
-                        'value' => $data['dataIgd']->pasien->telp,
-                        'readonly' => true,
-                    ], [
-                        'type' => 'input',
-                        'label' => 'KTP',
-                        'name' => 'ktp',
-                        'value' => $data['dataIgd']->pasien->ktp,
-                        'readonly' => true,
-                    ], [
-                        'type' => 'input',
-                        'label' => 'SIM',
-                        'name' => 'sim',
-                        'value' => $data['dataIgd']->pasien->sim,
-                        'readonly' => true,
-                    ], [
-                        'type' => 'input',
-                        'label' => 'Passport',
-                        'name' => 'passport',
-                        'value' => $data['dataIgd']->pasien->passport,
-                        'readonly' => true,
-                    ], [
-                        'type' => 'input',
-                        'label' => 'Alergi',
-                        'name' => 'alergi',
-                        'value' => $data['dataIgd']->pasien->alergi,
-                        'readonly' => true,
-                    ]
-                ]
-            ],
-            '2. Keluhan Utama' => [
-                [
-                    [
-                        'type' => 'textarea',
-                        'label' => 'Keluhan Utama',
-                        'name' => 'keluhan_utama',
-                        'value' => $data['dataIgd']->keluhan_utama,
-                    ]
-                ]
-            ],
-            '3. Riwayat Penyakit' => [
-                [
-                    [
-                        'type' => 'checkboxes.riwayat_penyakit',
-                        'label' => 'Riwayat Penyakit',
-                        'value' => $data['information'],
-                    ]
-                ]
-            ],
-            '4. Pemeriksaan' => [
-
-            ],
-            '5. Skala Nyeri' => [
-                [
-                    [
-                        'type' => 'radio',
-                        'label' => 'Apakah merasa nyeri?',
-                        'name' => 'skala_nyeri_terasa',
-                        'value' => $data['information']->skala_nyeri_terasa,
-                        'options' => [
-                            ['value' => 'Ya'],
-                            ['value' => 'Tidak'],
+                        [
+                            'type' => 'input',
+                            'label' => 'Nomor RM',
+                            'name' => 'nomor_rm',
+                            'value' => $data['dataIgd']->pasien->nomor_rm,
+                            'readonly' => true,
+                        ], [
+                            'type' => 'input',
+                            'label' => 'Nama Pasien',
+                            'name' => 'nama',
+                            'value' => $data['dataIgd']->pasien->nama,
+                            'readonly' => true,
+                        ], [
+                            'type' => 'textarea',
+                            'label' => 'Alamat Lengkap',
+                            'name' => 'nomor_rm',
+                            'value' => $data['dataIgd']->pasien->alamat,
+                            'readonly' => true,
+                        ], [
+                            'type' => 'selects.agama',
+                            'label' => 'Agama',
+                            'name' => 'agama',
+                            'value' => $data['dataIgd']->pasien->agama,
+                            'readonly' => true,
+                        ], [
+                            'type' => 'radios.golongan_darah',
+                            'label' => 'Golongan Darah',
+                            'name' => 'golongan_darah',
+                            'value' => $data['dataIgd']->pasien->golongan_darah,
+                            'readonly' => true,
+                        ], [
+                            'type' => 'inputs.date',
+                            'label' => 'Tanggal Lahir',
+                            'name' => 'tanggal_lahir',
+                            'value' => $data['dataIgd']->pasien->tanggal_lahir,
+                            'readonly' => true,
+                        ], [
+                            'type' => 'radios.kelamin',
+                            'label' => 'Jenis Kelamin',
+                            'name' => 'kelamin',
+                            'value' => $data['dataIgd']->pasien->kelamin,
+                            'readonly' => true,
                         ]
                     ], [
-                        'type' => 'input',
-                        'label' => 'Tingkat Nyeri (1 s/d 10)',
-                        'placeholder' => 'Tingkat Nyeri',
-                        'name' => 'skala_nyeri_angka',
-                        'value' => $data['information']->skala_nyeri_angka,
-                    ], [
-                        'type' => 'input',
-                        'label' => 'Lokasi',
-                        'name' => 'skala_nyeri_lokasi',
-                        'value' => $data['information']->skala_nyeri_lokasi,
-                    ], [
-                        'type' => 'input',
-                        'label' => 'Durasi',
-                        'name' => 'skala_nyeri_durasi',
-                        'value' => $data['information']->skala_nyeri_durasi,
-                    ], [
-                        'type' => 'input',
-                        'label' => 'Frekuensi',
-                        'name' => 'skala_nyeri_frekuensi',
-                        'value' => $data['information']->skala_nyeri_frekuensi,
+                        [
+                            'type' => 'radios.status_pernikahan',
+                            'label' => 'Status Pernikahan',
+                            'name' => 'status_pernikahan',
+                            'value' => $data['dataIgd']->pasien->status_pernikahan,
+                            'readonly' => true,
+                        ], [
+                            'type' => 'input',
+                            'label' => 'Pekerjaan',
+                            'name' => 'pekerjaan',
+                            'value' => $data['dataIgd']->pasien->pekerjaan,
+                            'readonly' => true,
+                        ], [
+                            'type' => 'input',
+                            'label' => 'Telepon',
+                            'name' => 'telp',
+                            'value' => $data['dataIgd']->pasien->telp,
+                            'readonly' => true,
+                        ], [
+                            'type' => 'input',
+                            'label' => 'KTP',
+                            'name' => 'ktp',
+                            'value' => $data['dataIgd']->pasien->ktp,
+                            'readonly' => true,
+                        ], [
+                            'type' => 'input',
+                            'label' => 'SIM',
+                            'name' => 'sim',
+                            'value' => $data['dataIgd']->pasien->sim,
+                            'readonly' => true,
+                        ], [
+                            'type' => 'input',
+                            'label' => 'Passport',
+                            'name' => 'passport',
+                            'value' => $data['dataIgd']->pasien->passport,
+                            'readonly' => true,
+                        ], [
+                            'type' => 'input',
+                            'label' => 'Alergi',
+                            'name' => 'alergi',
+                            'value' => $data['dataIgd']->pasien->alergi,
+                            'readonly' => true,
+                        ]
                     ]
-                ]
+                ],
+            ],
+            '2. Keluhan Utama' => [
+                'type' => 'normal',
+                'content' => [
+                    [
+                        [
+                            'type' => 'textarea',
+                            'label' => 'Keluhan Utama',
+                            'name' => 'keluhan_utama',
+                            'value' => $data['dataIgd']->keluhan_utama,
+                        ]
+                    ]
+                ],
+            ],
+            '3. Riwayat Penyakit' => [
+                'type' => 'normal',
+                'content' => [
+                    [
+                        [
+                            'type' => 'checkboxes.riwayat_penyakit',
+                            'label' => 'Riwayat Penyakit',
+                            'value' => $data['information'],
+                        ]
+                    ]
+                ],
+            ],
+            '4. Pemeriksaan' => [
+                'type' => 'section',
+                'content' => [
+                    [
+                        'section' => 'UMUM',
+                        'content' => [
+                            [
+                                [
+                                    'type' => 'column_title',
+                                    'label' => 'TRIAGE I - EMEREGENCY'
+                                ],
+                            ],
+                            [
+                                [
+                                    'type' => 'column_title',
+                                    'label' => 'TRIAGE II - URGENTS'
+                                ],
+                            ],
+                            [
+                                [
+                                    'type' => 'column_title',
+                                    'label' => 'TRIAGE III - ROUTINE CARE'
+                                ],
+                            ],
+                        ],
+                    ], [
+                        'section' => 'EXTRA ORAL',
+                        'content' => [
+                            [
+                                [
+                                    'type' => 'column_title',
+                                    'label' => 'TRIAGE I - EMEREGENCY'
+                                ],
+                            ],
+                            [
+                                [
+                                    'type' => 'column_title',
+                                    'label' => 'TRIAGE II - URGENTS'
+                                ],
+                            ],
+                            [
+                                [
+                                    'type' => 'column_title',
+                                    'label' => 'TRIAGE III - ROUTINE CARE'
+                                ],
+                            ],
+                        ],
+                    ], [
+                        'section' => 'INTRA ORAL',
+                        'content' => [
+                            [
+                                [
+                                    'type' => 'column_title',
+                                    'label' => 'TRIAGE I - EMEREGENCY'
+                                ],
+                            ],
+                            [
+                                [
+                                    'type' => 'column_title',
+                                    'label' => 'TRIAGE II - URGENTS'
+                                ],
+                            ],
+                            [
+                                [
+                                    'type' => 'column_title',
+                                    'label' => 'TRIAGE III - ROUTINE CARE'
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+            '5. Skala Nyeri' => [
+                'type' => 'normal',
+                'content' => [
+                    [
+                        [
+                            'type' => 'radio',
+                            'label' => 'Apakah merasa nyeri?',
+                            'name' => 'skala_nyeri_terasa',
+                            'value' => $data['information']->skala_nyeri_terasa,
+                            'options' => [
+                                ['value' => 'Ya'],
+                                ['value' => 'Tidak'],
+                            ]
+                        ], [
+                            'type' => 'input',
+                            'label' => 'Tingkat Nyeri (1 s/d 10)',
+                            'placeholder' => 'Tingkat Nyeri',
+                            'name' => 'skala_nyeri_angka',
+                            'value' => $data['information']->skala_nyeri_angka,
+                        ], [
+                            'type' => 'input',
+                            'label' => 'Lokasi',
+                            'name' => 'skala_nyeri_lokasi',
+                            'value' => $data['information']->skala_nyeri_lokasi,
+                        ], [
+                            'type' => 'input',
+                            'label' => 'Durasi',
+                            'name' => 'skala_nyeri_durasi',
+                            'value' => $data['information']->skala_nyeri_durasi,
+                        ], [
+                            'type' => 'input',
+                            'label' => 'Frekuensi',
+                            'name' => 'skala_nyeri_frekuensi',
+                            'value' => $data['information']->skala_nyeri_frekuensi,
+                        ]
+                    ]
+                ],
             ],
             '6. Skala Psikologi' => [
-                [
+                'type' => 'normal',
+                'content' => [
                     [
-                        'type' => 'checkboxes.psikologi',
-                        'label' => 'Psikologi',
-                        'value' => $data['information'],
+                        [
+                            'type' => 'checkboxes.psikologi',
+                            'label' => 'Psikologi',
+                            'value' => $data['information'],
+                        ]
                     ]
-                ]
+                    ],
             ],
             '7. Resiko Jatuh' => [
-                [
+                'type' => 'normal',
+                'content' => [
                     [
-                        'type' => 'radios.resiko_jatuh',
-                        'label' => 'Resiko Jatuh',
-                        'name' => 'resiko_jatuh',
-                        'value' => $data['information']->resiko_jatuh,
-                    ], [
-                        'type' => 'input',
-                        'label' => 'Alergi',
-                        'name' => 'resiko_jatuh_alergi',
-                        'value' => $data['information']->resiko_jatuh_alergi,
-                    ], [
-                        'type' => 'input',
-                        'label' => 'Tinggi Badan',
-                        'name' => 'resiko_jatuh_tinggi_badan',
-                        'value' => $data['information']->resiko_jatuh_tinggi_badan,
-                    ], [
-                        'type' => 'input',
-                        'label' => 'Berat Badan',
-                        'name' => 'resiko_jatuh_berat_badan',
-                        'value' => $data['information']->resiko_jatuh_berat_badan,
+                        [
+                            'type' => 'radios.resiko_jatuh',
+                            'label' => 'Resiko Jatuh',
+                            'name' => 'resiko_jatuh',
+                            'value' => $data['information']->resiko_jatuh,
+                        ], [
+                            'type' => 'input',
+                            'label' => 'Alergi',
+                            'name' => 'resiko_jatuh_alergi',
+                            'value' => $data['information']->resiko_jatuh_alergi,
+                        ], [
+                            'type' => 'input',
+                            'label' => 'Tinggi Badan',
+                            'name' => 'resiko_jatuh_tinggi_badan',
+                            'value' => $data['information']->resiko_jatuh_tinggi_badan,
+                        ], [
+                            'type' => 'input',
+                            'label' => 'Berat Badan',
+                            'name' => 'resiko_jatuh_berat_badan',
+                            'value' => $data['information']->resiko_jatuh_berat_badan,
+                        ]
                     ]
-                ]
+                ],
             ],
             '8. Status Lokalis' => [
-                [
+                'type' => 'normal',
+                'content' => [
                     [
-                        'type' => 'textarea',
-                        'label' => 'Tinggi Badan',
-                        'name' => 'status_lokalis_diagnosa',
-                        'value' => $data['information']->status_lokalis_rencana_bekerja,
-                    ], [
-                        'type' => 'textarea',
-                        'label' => 'Berat Badan',
-                        'name' => 'status_lokalis_rencana_bekerja',
-                        'value' => $data['information']->status_lokalis_rencana_bekerja,
+                        [
+                            'type' => 'textarea',
+                            'label' => 'Tinggi Badan',
+                            'name' => 'status_lokalis_diagnosa',
+                            'value' => $data['information']->status_lokalis_rencana_bekerja,
+                        ], [
+                            'type' => 'textarea',
+                            'label' => 'Berat Badan',
+                            'name' => 'status_lokalis_rencana_bekerja',
+                            'value' => $data['information']->status_lokalis_rencana_bekerja,
+                        ]
                     ]
-                ]
+                ],
             ],
             '9. Evaluasi' => [
-                [
+                'type' => 'normal',
+                'content' => [
                     [
-                        'type' => 'textarea',
-                        'label' => 'Evaluasi',
-                        'name' => 'evaluasi_hasil',
-                        'value' => $data['information']->evaluasi_hasil,
+                        [
+                            'type' => 'textarea',
+                            'label' => 'Evaluasi',
+                            'name' => 'evaluasi_hasil',
+                            'value' => $data['information']->evaluasi_hasil,
+                        ]
                     ]
-                ]
+                ],
             ],
         ];
         return view('pages.igd.form_igd', $data);

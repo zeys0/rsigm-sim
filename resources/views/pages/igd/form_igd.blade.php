@@ -38,21 +38,8 @@
                         {{ csrf_field() }} {{ method_field('POST') }}
                         <input type="hidden" id="igd_id" name="igd_id" value="{{ $dataIgd->id }}">
                         
-                        @include('components.forms.tabs.tab_header', ['form' => $form])
-                        @include('components.forms.tabs.tab_content', ['form' => $form])
-
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group form-inline">
-                                    <div class="btn-group" style="margin-top: 20px;">
-                                        <button id="btn-batal" type="button"
-                                            class="btn btn-lg btn-warning">Batal</button>
-                                        <button id="btn-simpan" type="submit"
-                                            class="btn btn-lg btn-success">Simpan</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        @include('components.forms.tab', ['form' => $form])
+                        @include('components.forms.action')
                     </form>
                 </div>
             </div>

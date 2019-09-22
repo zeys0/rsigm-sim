@@ -125,7 +125,7 @@
                             <div class="tab-pane fade" id="area-tab-4" role="tabpanel" style="min-height: 300px;">
                                 <div class="row">
                                     <div class="col-12">
-                                        <div class="card" style="box-shadow: none; margin-bottom: 0px;">
+                                        {{-- <div class="card" style="box-shadow: none; margin-bottom: 0px;"> --}}
                                             <div class="card-header">
                                                 <div class="card-title">UMUM</div>
                                             </div>
@@ -333,7 +333,7 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
+                                        {{-- </div> --}}
                                     </div>
 
                                     <div class="col-12">
