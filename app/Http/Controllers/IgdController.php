@@ -33,8 +33,99 @@ class IgdController extends Controller
 
     public function formIgd(Request $request)
     {
-        $data['dataIgd']    = LogIgd::where('id', '=', $request->id)->first();
+        $data['dataIgd']     = LogIgd::where('id', '=', $request->id)->first();
         $data['information'] = json_decode($data['dataIgd']->information);
+        $data['form'] = [
+            [
+                [
+                    'type' => 'input',
+                    'label' => 'Nomor RM',
+                    'name' => 'nomor_rm',
+                    'value' => $data['dataIgd']->pasien->nomor_rm,
+                    'readonly' => true,
+                ], [
+                    'type' => 'input',
+                    'label' => 'Nama Pasien',
+                    'name' => 'nama',
+                    'value' => $data['dataIgd']->pasien->nama,
+                    'readonly' => true,
+                ], [
+                    'type' => 'textarea',
+                    'label' => 'Alamat Lengkap',
+                    'name' => 'nomor_rm',
+                    'value' => $data['dataIgd']->pasien->alamat,
+                    'readonly' => true,
+                ], [
+                    'type' => 'selects.agama',
+                    'label' => 'Agama',
+                    'name' => 'agama',
+                    'value' => $data['dataIgd']->pasien->agama,
+                    'readonly' => true,
+                ], [
+                    'type' => 'radios.golongan_darah',
+                    'label' => 'Golongan Darah',
+                    'name' => 'golongan_darah',
+                    'value' => $data['dataIgd']->pasien->golongan_darah,
+                    'readonly' => true,
+                ], [
+                    'type' => 'inputs.date',
+                    'label' => 'Tanggal Lahir',
+                    'name' => 'tanggal_lahir',
+                    'value' => $data['dataIgd']->pasien->tanggal_lahir,
+                    'readonly' => true,
+                ], [
+                    'type' => 'radios.kelamin',
+                    'label' => 'Jenis Kelamin',
+                    'name' => 'kelamin',
+                    'value' => $data['dataIgd']->pasien->kelamin,
+                    'readonly' => true,
+                ]
+            ], [
+                [
+                    'type' => 'radios.status_pernikahan',
+                    'label' => 'Status Pernikahan',
+                    'name' => 'status_pernikahan',
+                    'value' => $data['dataIgd']->pasien->status_pernikahan,
+                    'readonly' => true,
+                ], [
+                    'type' => 'input',
+                    'label' => 'Pekerjaan',
+                    'name' => 'pekerjaan',
+                    'value' => $data['dataIgd']->pasien->pekerjaan,
+                    'readonly' => true,
+                ], [
+                    'type' => 'input',
+                    'label' => 'Telepon',
+                    'name' => 'telp',
+                    'value' => $data['dataIgd']->pasien->telp,
+                    'readonly' => true,
+                ], [
+                    'type' => 'input',
+                    'label' => 'KTP',
+                    'name' => 'ktp',
+                    'value' => $data['dataIgd']->pasien->ktp,
+                    'readonly' => true,
+                ], [
+                    'type' => 'input',
+                    'label' => 'SIM',
+                    'name' => 'sim',
+                    'value' => $data['dataIgd']->pasien->sim,
+                    'readonly' => true,
+                ], [
+                    'type' => 'input',
+                    'label' => 'Passport',
+                    'name' => 'passport',
+                    'value' => $data['dataIgd']->pasien->passport,
+                    'readonly' => true,
+                ], [
+                    'type' => 'input',
+                    'label' => 'Alergi',
+                    'name' => 'alergi',
+                    'value' => $data['dataIgd']->pasien->alergi,
+                    'readonly' => true,
+                ]
+            ]
+        ];
         return view('pages.igd.form_igd', $data);
     }
 

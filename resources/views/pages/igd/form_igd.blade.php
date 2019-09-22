@@ -92,94 +92,18 @@
                             <div class="tab-pane fade show active" id="area-tab-1" role="tabpanel"
                                 style="min-height: 300px;">
                                 <div class="row">
-                                    <div class="col-md-6">
-                                        @include('components.forms.input', [
-                                            'label' => 'Nomor RM',
-                                            'name' => 'nomor_rm',
-                                            'value' => $dataIgd->pasien->nomor_rm,
-                                            'readonly' => true,
-                                        ])
-                                        @include('components.forms.input', [
-                                            'label' => 'Nama Pasien',
-                                            'name' => 'nama',
-                                            'value' => $dataIgd->pasien->nama,
-                                            'readonly' => true,
-                                        ])
-                                        @include('components.forms.textarea', [
-                                            'label' => 'Alamat Lengkap',
-                                            'name' => 'nomor_rm',
-                                            'value' => $dataIgd->pasien->alamat,
-                                            'readonly' => true,
-                                        ])
-                                        @include('components.forms.selects.agama', [
-                                            'label' => 'Agama',
-                                            'name' => 'agama',
-                                            'value' => $dataIgd->pasien->agama,
-                                            'readonly' => true,
-                                        ])
-                                        @include('components.forms.radios.golongan_darah', [
-                                            'label' => 'Golongan Darah',
-                                            'name' => 'golongan_darah',
-                                            'value' => $dataIgd->pasien->golongan_darah,
-                                            'readonly' => true,
-                                        ])
-                                        @include('components.forms.inputs.date', [
-                                            'label' => 'Tanggal Lahir',
-                                            'name' => 'tanggal_lahir',
-                                            'value' => $dataIgd->pasien->tanggal_lahir,
-                                            'readonly' => true,
-                                        ])
-                                        @include('components.forms.radios.kelamin', [
-                                            'label' => 'Jenis Kelamin',
-                                            'name' => 'kelamin',
-                                            'value' => $dataIgd->pasien->kelamin,
-                                            'readonly' => true,
-                                        ])
-                                    </div>
-                                    <div class="col-md-6">
-                                        @include('components.forms.radios.status_pernikahan', [
-                                            'label' => 'Status Pernikahan',
-                                            'name' => 'status_pernikahan',
-                                            'value' => $dataIgd->pasien->status_pernikahan,
-                                            'readonly' => true,
-                                        ])
-                                        @include('components.forms.input', [
-                                            'label' => 'Pekerjaan',
-                                            'name' => 'pekerjaan',
-                                            'value' => $dataIgd->pasien->pekerjaan,
-                                            'readonly' => true,
-                                        ])
-                                        @include('components.forms.input', [
-                                            'label' => 'Telepon',
-                                            'name' => 'telp',
-                                            'value' => $dataIgd->pasien->telp,
-                                            'readonly' => true,
-                                        ])
-                                        @include('components.forms.input', [
-                                            'label' => 'KTP',
-                                            'name' => 'ktp',
-                                            'value' => $dataIgd->pasien->ktp,
-                                            'readonly' => true,
-                                        ])
-                                        @include('components.forms.input', [
-                                            'label' => 'SIM',
-                                            'name' => 'sim',
-                                            'value' => $dataIgd->pasien->sim,
-                                            'readonly' => true,
-                                        ])
-                                        @include('components.forms.input', [
-                                            'label' => 'Passport',
-                                            'name' => 'passport',
-                                            'value' => $dataIgd->pasien->passport,
-                                            'readonly' => true,
-                                        ])
-                                        @include('components.forms.input', [
-                                            'label' => 'Alergi',
-                                            'name' => 'alergi',
-                                            'value' => $dataIgd->pasien->alergi,
-                                            'readonly' => true,
-                                        ])
-                                    </div>
+                                    @foreach ($form as $section)
+                                        <div class="col-md-6">
+                                            @foreach ($section as $formItem)
+                                                @include('components.forms.' . $formItem['type'], [
+                                                    'label' => $formItem['label'],
+                                                    'name' => $formItem['name'],
+                                                    'value' => $formItem['value'],
+                                                    'readonly' => $formItem['readonly'],
+                                                ])
+                                            @endforeach
+                                        </div>
+                                    @endforeach
                                 </div>
                             </div>
 
