@@ -204,52 +204,10 @@
                             <div class="tab-pane fade" id="area-tab-3" role="tabpanel" style="min-height: 300px;">
                                 <div class="row">
                                     <div class="col-md-6">
-                                        <div class="form-group form-inline form-check">
-                                            <label class="col-md-4 col-form-label" style="text-align: left;">Riwayat
-                                                Penyakit</label>
-                                            <div class="col-md-8">
-                                                <label class="form-check-label float-left col-12 row">
-                                                    <input type="checkbox" id="riwayat_penyakit_tidak_ada"
-                                                        name="riwayat_penyakit_tidak_ada" class="form-check-input"
-                                                        {{ $information->riwayat_penyakit_tidak_ada=='on' ? 'checked="checked" ' : '' }}>
-                                                    <span class="form-check-sign">Tidak Ada</span>
-                                                </label>
-                                                <label class="form-check-label float-left col-12 row">
-                                                    <input type="checkbox" id="riwayat_penyakit_hipertensi"
-                                                        name="riwayat_penyakit_hipertensi" class="form-check-input"
-                                                        {{ $information->riwayat_penyakit_hipertensi=='on' ? 'checked="checked" ' : '' }}>
-                                                    <span class="form-check-sign">Hipertensi</span>
-                                                </label>
-                                                <label class="form-check-label float-left col-12 row">
-                                                    <input type="checkbox" id="riwayat_penyakit_jantung"
-                                                        name="riwayat_penyakit_jantung" class="form-check-input"
-                                                        {{ $information->riwayat_penyakit_jantung=='on' ? 'checked="checked" ' : '' }}>
-                                                    <span class="form-check-sign">Jantung</span>
-                                                </label>
-                                                <label class="form-check-label float-left col-12 row">
-                                                    <input type="checkbox" id="riwayat_penyakit_paruparu"
-                                                        name="riwayat_penyakit_paruparu" class="form-check-input"
-                                                        {{ $information->riwayat_penyakit_paruparu=='on' ? 'checked="checked" ' : '' }}>
-                                                    <span class="form-check-sign">Paru-paru</span>
-                                                </label>
-                                                <label class="form-check-label float-left col-12 row">
-                                                    <input type="checkbox" id="riwayat_penyakit_ginjal"
-                                                        name="riwayat_penyakit_ginjal" class="form-check-input"
-                                                        {{ $information->riwayat_penyakit_ginjal=='on' ? 'checked="checked" ' : '' }}>
-                                                    <span class="form-check-sign">Ginjal</span>
-                                                </label>
-                                                <label class="form-check-label float-left col-12 row">
-                                                    <input type="checkbox" id="riwayat_penyakit_lainnya"
-                                                        name="riwayat_penyakit_lainnya" class="form-check-input"
-                                                        {{ $information->riwayat_penyakit_lainnya=='on' ? 'checked="checked" ' : '' }}>
-                                                    <span class="form-check-sign">Lainnya</span>
-                                                </label>
-                                                <input type="text" id="riwayat_penyakit_lainnya_desc"
-                                                    name="riwayat_penyakit_lainnya_desc" class="form-control input-full"
-                                                    value="{{ $information->riwayat_penyakit_lainnya_desc }}"
-                                                    placeholder="Lainnya">
-                                            </div>
-                                        </div>
+                                        @include('components.forms.checkboxes.riwayat_penyakit', [
+                                            'label' => 'Riwayat Penyakit',
+                                            'value' => $information,
+                                        ])
                                     </div>
                                 </div>
                             </div>
