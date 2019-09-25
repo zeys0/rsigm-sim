@@ -27,4 +27,9 @@ class HomeController extends Controller
     {
         return view('pasien.form1');
     }
+
+    public function testAddForm2()
+    {
+        return view('pasien.form2');
+    }
 }

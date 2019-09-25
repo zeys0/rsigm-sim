@@ -49,14 +49,15 @@
               </div>
               <div class="col-md-6 col-12">
                 <div class="form-group form-inline">
-                  <label class="col-md-4 col-form-label" style="text-align: left;">Pilih Layanan</label>
+                  <label class="col-md-4 col-form-label" style="text-align: left;">Poli/Unit</label>
                   <div class="col-md-8 p-0">
                     <select id="agama" name="agama" class="form-group input-full required select2" style="width: 100%;">
-                      <option value="Layanan 1">Layanan 1</option>
-                      <option value="Layanan 2">Layanan 2</option>
-                      <option value="Layanan 3">Layanan 3</option>
-                      <option value="Layanan 4">Layanan 4</option>
-                      <option value="Layanan 5">Layanan 5</option>
+                      <option value="Layanan 1">Poli IGD</option>
+                      <option value="Layanan 2">Poli Spesialis</option>
+                      <option value="Layanan 5">Poli Teknik Gigi</option>
+                      <option value="Layanan 3">Unit Oral Screening</option>
+                      <option value="Layanan 4">Unit Radiologi</option>
+                      <option value="Layanan 5">Rawat Inap</option>
                     </select>
                   </div>
                 </div>
@@ -65,6 +66,9 @@
                     <button id="btn-tambah" type="button" class="btn btn-default">Tambah</button>
                   </div>
                 </div>
+                <span style="width: 100%; position: absolute; bottom: 10px; right: 20px; text-align: right; font-size: 26px; font-weight: bold;">
+                  GrandTotal : Rp. 400,000
+                </span>
               </div>
             </div>
           </div>
@@ -84,6 +88,7 @@
 <!-- javascript body here -->
 
 <script type="text/javascript">
+  var xxx = 0;
   $('.select2').select2({
     placeholder: {
       text: 'Select an option',
@@ -94,16 +99,32 @@
   $('.select2').val(null).trigger('change');
 
   $('#btn-tambah').on('click', function () {
-    $.ajax({
-      url: "{{ url('testAddForm') }}" + $(this).val(),
-      type: "get",
-      success: function (response) {
-        $('#card-content').append(response);
-      },
-      error: function (jqXHR, textStatus, errorThrown) {
-        console.log(textStatus, errorThrown);
-      }
-    });
+    xxx = xxx + 1;
+    if (xxx==1) {
+      $.ajax({
+        url: "{{ url('testAddForm') }}" + $(this).val(),
+        type: "get",
+        success: function (response) {
+          $('#card-content').append(response);
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+          console.log(textStatus, errorThrown);
+        }
+      });
+    } else {
+      $.ajax({
+        url: "{{ url('testAddForm2') }}" + $(this).val(),
+        type: "get",
+        success: function (response) {
+          $('#card-content').append(response);
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+          console.log(textStatus, errorThrown);
+        }
+      });
+      xxx = 0;
+    }
+    // alert(xxx);
   });
 </script>
 @endsection
