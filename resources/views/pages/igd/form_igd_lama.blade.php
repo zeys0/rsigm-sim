@@ -36,6 +36,7 @@
                 <div class="card-body">
                     <form id="form_pendaftaran" method="POST" action="{{ url('igd/update') }}">
                         {{ csrf_field() }} {{ method_field('POST') }}
+                        <input type="hidden" id="igd_id" name="igd_id" value="{{ $dataIgd->id }}">
                         <ul class="nav nav-pills nav-secondary" id="pills-tab" role="tablist"
                             style="padding-left: 20px;">
                             <li class="nav-item" style="background-color: white;">
@@ -85,216 +86,12 @@
                                 </a>
                             </li>
                         </ul>
+                        @include('components.forms.tabs.tab_header', ['form' => $form])
+
+                        @include('components.forms.tabs.tab_content', ['form' => $form])
+
                         <div class="tab-content mt-2 mb-3" id="pills-tabContent"
                             style="border: 1px solid #ebedf2; margin-top: -24px !important; padding-top: 30px !important; padding-bottom: 10px !important; box-shadow: 0px 5px 10px 0px rgba(69,65,78,0.1)">
-                            <!-- 1. Identitas -->
-                            <div class="tab-pane fade show active" id="area-tab-1" role="tabpanel"
-                                style="min-height: 300px;">
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="form-group form-inline">
-                                            <label class="col-md-4 col-form-label" style="text-align: left;">Nomor
-                                                RM</label>
-                                            <div class="col-md-8">
-                                                <input type="hidden" id="igd_id" name="igd_id"
-                                                    value="{{ $dataIgd->id }}">
-                                                <input type="text" id="nomor_rm" name="nomor_rm"
-                                                    class="form-control input-full"
-                                                    value="{{ $dataIgd->pasien->nomor_rm }}" placeholder="Nomor RM"
-                                                    readonly>
-                                            </div>
-                                        </div>
-                                        <div class="form-group form-inline">
-                                            <label class="col-md-4 col-form-label" style="text-align: left;">Nama
-                                                Pasien</label>
-                                            <div class="col-md-8">
-                                                <input type="text" id="nama" name="nama" class="form-control input-full"
-                                                    value="{{ $dataIgd->pasien->nama }}" placeholder="Nama Pasien"
-                                                    readonly>
-                                            </div>
-                                        </div>
-                                        <div class="form-group form-inline">
-                                            <label class="col-md-4 col-form-label" style="text-align: left;">Alamat
-                                                Lengkap</label>
-                                            <div class="col-md-8">
-                                                <textarea id="alamat" name="alamat" rows="5"
-                                                    class="form-control input-full" placeholder="Alamat Lengkap"
-                                                    readonly>{{ $dataIgd->pasien->alamat }}</textarea>
-                                            </div>
-                                        </div>
-                                        <div class="form-group form-inline">
-                                            <label class="col-md-4 col-form-label"
-                                                style="text-align: left;">Agama</label>
-                                            <div class="col-md-8">
-                                                <select id="agama" name="agama"
-                                                    class="form-group input-full required select2" style="width: 100%;"
-                                                    disabled="disabled">
-                                                    <option value="Islam">Islam</option>
-                                                    <option value="Kristen">Kristen</option>
-                                                    <option value="Khatolik">Khatolik</option>
-                                                    <option value="Hindu">Hindu</option>
-                                                    <option value="Budha">Budha</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                        <div class="form-group form-inline">
-                                            <label class="col-md-4 col-form-label" style="text-align: left;">Golongan
-                                                Darah</label>
-                                            <div class="col-md-8">
-                                                <div class="form-check" style="justify-content: left;">
-                                                    <label class="form-radio-label">
-                                                        <input class="form-radio-input" type="radio" id="golongan_darah"
-                                                            name="golongan_darah" value="A"
-                                                            {{ $dataIgd->pasien->golongan_darah=='A' ? 'checked="checked"' : '' }}
-                                                            disabled="disabled">
-                                                        <span class="form-radio-sign"> &nbsp;&nbsp;A</span>
-                                                    </label>
-                                                    <label class="form-radio-label">
-                                                        <input class="form-radio-input" type="radio" id="golongan_darah"
-                                                            name="golongan_darah" value="B"
-                                                            {{ $dataIgd->pasien->golongan_darah=='B' ? 'checked="checked"' : '' }}
-                                                            disabled="disabled">
-                                                        <span class="form-radio-sign"> &nbsp;&nbsp;B</span>
-                                                    </label>
-                                                    <label class="form-radio-label">
-                                                        <input class="form-radio-input" type="radio" id="golongan_darah"
-                                                            name="golongan_darah" value="AB"
-                                                            {{ $dataIgd->pasien->golongan_darah=='AB' ? 'checked="checked"' : '' }}
-                                                            disabled="disabled">
-                                                        <span class="form-radio-sign"> &nbsp;&nbsp;AB</span>
-                                                    </label>
-                                                    <label class="form-radio-label">
-                                                        <input class="form-radio-input" type="radio" id="golongan_darah"
-                                                            name="golongan_darah" value="O"
-                                                            {{ $dataIgd->pasien->golongan_darah=='O' ? 'checked="checked"' : '' }}
-                                                            disabled="disabled">
-                                                        <span class="form-radio-sign"> &nbsp;&nbsp;O</span>
-                                                    </label>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="form-group form-inline">
-                                            <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal
-                                                Lahir</label>
-                                            <div class="col-md-8">
-                                                <input type="text" id="tanggal_lahir" name="tanggal_lahir"
-                                                    class="form-control input-full tanggal" placeholder="Tanggal Lahir"
-                                                    value="{{ date('d-m-Y', strtotime($dataIgd->pasien->tanggal_lahir)) }}"
-                                                    disabled="disabled">
-                                            </div>
-                                        </div>
-                                        <div class="form-group form-inline">
-                                            <label class="col-md-4 col-form-label" style="text-align: left;">Jenis
-                                                Kelamin</label>
-                                            <div class="col-md-8">
-                                                <div class="form-check" style="justify-content: left;">
-                                                    <label class="form-radio-label">
-                                                        <input class="form-radio-input" type="radio" id="kelamin"
-                                                            name="kelamin" value="Laki-laki"
-                                                            {{ $dataIgd->pasien->kelamin=='Laki-laki' ? 'checked="checked"' : '' }}
-                                                            disabled="disabled">
-                                                        <span class="form-radio-sign"> &nbsp;&nbsp;Laki-laki</span>
-                                                    </label>
-                                                    <label class="form-radio-label">
-                                                        <input class="form-radio-input" type="radio" id="kelamin"
-                                                            name="kelamin" value="Perempuan"
-                                                            {{ $dataIgd->pasien->kelamin=='Perempuan' ? 'checked="checked"' : '' }}
-                                                            disabled="disabled">
-                                                        <span class="form-radio-sign"> &nbsp;&nbsp;Perempuan</span>
-                                                    </label>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="form-group form-inline">
-                                            <label class="col-md-4 col-form-label" style="text-align: left;">Status
-                                                Pernikahan</label>
-                                            <div class="col-md-8">
-                                                <div class="form-check" style="justify-content: left;">
-                                                    <label class="form-radio-label">
-                                                        <input class="form-radio-input" type="radio"
-                                                            id="status_pernikahan" name="status_pernikahan"
-                                                            value="Belum Menikah"
-                                                            {{ $dataIgd->pasien->status_pernikahan=='Belum Menikah' ? 'checked="checked"' : '' }}
-                                                            disabled="disabled">
-                                                        <span class="form-radio-sign"> &nbsp;&nbsp;Belum Menikah</span>
-                                                    </label>
-                                                    <label class="form-radio-label">
-                                                        <input class="form-radio-input" type="radio"
-                                                            id="status_pernikahan" name="status_pernikahan"
-                                                            value="Sudah Menikah"
-                                                            {{ $dataIgd->pasien->status_pernikahan=='Sudah Menikah' ? 'checked="checked"' : '' }}
-                                                            disabled="disabled">
-                                                        <span class="form-radio-sign"> &nbsp;&nbsp;Sudah Menikah</span>
-                                                    </label>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="form-group form-inline">
-                                            <label class="col-md-4 col-form-label"
-                                                style="text-align: left;">Pekerjaan</label>
-                                            <div class="col-md-8">
-                                                <input type="text" id="pekerjaan" name="pekerjaan"
-                                                    class="form-control input-full" placeholder="Pekerjaan"
-                                                    value="{{ $dataIgd->pasien->pekerjaan }}" readonly>
-                                            </div>
-                                        </div>
-                                        <div class="form-group form-inline">
-                                            <label class="col-md-4 col-form-label"
-                                                style="text-align: left;">Telepon</label>
-                                            <div class="col-md-8">
-                                                <input type="text" id="telp" name="telp" class="form-control input-full"
-                                                    placeholder="Telepon" value="{{ $dataIgd->pasien->telp }}" readonly>
-                                            </div>
-                                        </div>
-                                        <div class="form-group form-inline">
-                                            <label class="col-md-4 col-form-label" style="text-align: left;">KTP</label>
-                                            <div class="col-md-8">
-                                                <div class="input-icon">
-                                                    <input type="pokok" id="ktp" name="ktp"
-                                                        class="form-control input-full" placeholder="KTP"
-                                                        value="{{ $dataIgd->pasien->ktp }}" readonly>
-                                                    <span id="ktp_icon" class="input-icon-addon"></span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="form-group form-inline">
-                                            <label class="col-md-4 col-form-label" style="text-align: left;">SIM</label>
-                                            <div class="col-md-8">
-                                                <div class="input-icon">
-                                                    <input type="text" id="sim" name="sim"
-                                                        class="form-control input-full" placeholder="SIM"
-                                                        value="{{ $dataIgd->pasien->sim }}" readonly>
-                                                    <span id="sim_icon" class="input-icon-addon"></span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="form-group form-inline">
-                                            <label class="col-md-4 col-form-label"
-                                                style="text-align: left;">Passport</label>
-                                            <div class="col-md-8">
-                                                <div class="input-icon">
-                                                    <input type="text" id="passport" name="passport"
-                                                        class="form-control input-full" placeholder="Passport"
-                                                        value="{{ $dataIgd->pasien->passport }}" readonly>
-                                                    <span id="passport_icon" class="input-icon-addon"></span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="form-group form-inline">
-                                            <label class="col-md-4 col-form-label"
-                                                style="text-align: left;">Alergi</label>
-                                            <div class="col-md-8">
-                                                <textarea id="alergi" name="alergi" rows="5"
-                                                    class="form-control input-full" placeholder="Alergi"
-                                                    readonly>{{ $dataIgd->pasien->alergi }}</textarea>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
                             <!-- 2. Keluhan Utama -->
                             <div class="tab-pane fade" id="area-tab-2" role="tabpanel" style="min-height: 300px;">
                                 <div class="row">
@@ -316,52 +113,10 @@
                             <div class="tab-pane fade" id="area-tab-3" role="tabpanel" style="min-height: 300px;">
                                 <div class="row">
                                     <div class="col-md-6">
-                                        <div class="form-group form-inline form-check">
-                                            <label class="col-md-4 col-form-label" style="text-align: left;">Riwayat
-                                                Penyakit</label>
-                                            <div class="col-md-8">
-                                                <label class="form-check-label float-left col-12 row">
-                                                    <input type="checkbox" id="riwayat_penyakit_tidak_ada"
-                                                        name="riwayat_penyakit_tidak_ada" class="form-check-input"
-                                                        {{ $information->riwayat_penyakit_tidak_ada=='on' ? 'checked="checked" ' : '' }}>
-                                                    <span class="form-check-sign">Tidak Ada</span>
-                                                </label>
-                                                <label class="form-check-label float-left col-12 row">
-                                                    <input type="checkbox" id="riwayat_penyakit_hipertensi"
-                                                        name="riwayat_penyakit_hipertensi" class="form-check-input"
-                                                        {{ $information->riwayat_penyakit_hipertensi=='on' ? 'checked="checked" ' : '' }}>
-                                                    <span class="form-check-sign">Hipertensi</span>
-                                                </label>
-                                                <label class="form-check-label float-left col-12 row">
-                                                    <input type="checkbox" id="riwayat_penyakit_jantung"
-                                                        name="riwayat_penyakit_jantung" class="form-check-input"
-                                                        {{ $information->riwayat_penyakit_jantung=='on' ? 'checked="checked" ' : '' }}>
-                                                    <span class="form-check-sign">Jantung</span>
-                                                </label>
-                                                <label class="form-check-label float-left col-12 row">
-                                                    <input type="checkbox" id="riwayat_penyakit_paruparu"
-                                                        name="riwayat_penyakit_paruparu" class="form-check-input"
-                                                        {{ $information->riwayat_penyakit_paruparu=='on' ? 'checked="checked" ' : '' }}>
-                                                    <span class="form-check-sign">Paru-paru</span>
-                                                </label>
-                                                <label class="form-check-label float-left col-12 row">
-                                                    <input type="checkbox" id="riwayat_penyakit_ginjal"
-                                                        name="riwayat_penyakit_ginjal" class="form-check-input"
-                                                        {{ $information->riwayat_penyakit_ginjal=='on' ? 'checked="checked" ' : '' }}>
-                                                    <span class="form-check-sign">Ginjal</span>
-                                                </label>
-                                                <label class="form-check-label float-left col-12 row">
-                                                    <input type="checkbox" id="riwayat_penyakit_lainnya"
-                                                        name="riwayat_penyakit_lainnya" class="form-check-input"
-                                                        {{ $information->riwayat_penyakit_lainnya=='on' ? 'checked="checked" ' : '' }}>
-                                                    <span class="form-check-sign">Lainnya</span>
-                                                </label>
-                                                <input type="text" id="riwayat_penyakit_lainnya_desc"
-                                                    name="riwayat_penyakit_lainnya_desc" class="form-control input-full"
-                                                    value="{{ $information->riwayat_penyakit_lainnya_desc }}"
-                                                    placeholder="Lainnya">
-                                            </div>
-                                        </div>
+                                        @include('components.forms.checkboxes.riwayat_penyakit', [
+                                            'label' => 'Riwayat Penyakit',
+                                            'value' => $information,
+                                        ])
                                     </div>
                                 </div>
                             </div>
@@ -370,7 +125,7 @@
                             <div class="tab-pane fade" id="area-tab-4" role="tabpanel" style="min-height: 300px;">
                                 <div class="row">
                                     <div class="col-12">
-                                        <div class="card" style="box-shadow: none; margin-bottom: 0px;">
+                                        {{-- <div class="card" style="box-shadow: none; margin-bottom: 0px;"> --}}
                                             <div class="card-header">
                                                 <div class="card-title">UMUM</div>
                                             </div>
@@ -578,7 +333,7 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
+                                        {{-- </div> --}}
                                     </div>
 
                                     <div class="col-12">
@@ -885,7 +640,7 @@
                                             <div class="col-md-8">
                                                 <input type="text" id="skala_nyeri_lokasi" name="skala_nyeri_lokasi"
                                                     class="form-control input-full" placeholder="Lokasi"
-                                                    value="{{ $information->skala_nyeri_terasa }}">
+                                                    value="{{ $information->skala_nyeri_lokasi }}">
                                             </div>
                                         </div>
                                         <div class="form-group form-inline">
@@ -1101,7 +856,7 @@
 </div>
 @endsection
 
-@section('javascript')
+@push('javascript')
 <!-- javascript body here -->
 
 <script type="text/javascript">
@@ -1431,4 +1186,4 @@
         return repo.nama || repo.nama;
     }
 </script>
-@endsection
+@endpush

@@ -3,15 +3,16 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Session;
 
+use App\Http\Responses\SelectOptionResponse;
+
+use App\Http\Responses\IgdFormResponse;
+use App\Services\IgdService;
 use App\Pasien;
 use App\LogIgd;
-use App\MasterInstalasi;
 use App\Karyawan;
 
 use DB;
-use Datatables;
 
 class IgdController extends Controller
 {
@@ -28,55 +29,19 @@ class IgdController extends Controller
     public function index()
     {
         $data['app']    = $this->app;
-        return view('igd.transaction_igd', $data);
+        return view('pages.igd.transaction_igd', $data);
     }
 
     public function formIgd(Request $request)
     {
-        $data['dataIgd']    = LogIgd::where('id', '=', $request->id)->first();
-        $data['information'] = json_decode($data['dataIgd']->information);
-        return view('igd.form_igd', $data);
+        $igd = LogIgd::where('id', '=', $request->id)->first();
+        return new IgdFormResponse($igd);
     }
 
-    public function dataIgd(Request $request)
+    public function dataIgd(Request $request, IgdService $igdService)
     {
-        $data   = LogIgd::where(
-            DB::raw('LEFT(datetime,10)'),
-            '>=',
-            date(
-                'Y-m-d',
-                strtotime($request->tanggal_awal)
-            )
-        )
-            ->where(
-                DB::raw('LEFT(datetime,10)'),
-                '<=',
-                date(
-                    'Y-m-d',
-                    strtotime($request->tanggal_akhir)
-                )
-            )
-            ->with('pasien');
-
-        return Datatables::of($data)
-            ->addColumn(
-                'nama_dokter',
-                function ($data) {
-                    if ($data->dokter != null) {
-                        return $data->dokter->nama;
-                    }
-                }
-            )
-            ->addColumn(
-                'action',
-                function ($data) {
-                    return  '<button id="btn-edit" class="btn btn-xs btn-round btn-success" data-kode="' . $data->id . '">
-                                <i class="la flaticon-search-2"></i>
-                            </button>';
-                }
-            )
-            ->addIndexColumn()
-            ->make(true);
+        $logIgdList = $igdService->getLogIgdInRange($request->tanggal_awal, $request->tanggal_akhir);
+        return $igdService->datatableLogIgd($logIgdList);
     }
 
     public function createIgd($pendaftaran_id, $igd_type, $user_id, $pasien_id, $keluhan)
@@ -263,8 +228,8 @@ class IgdController extends Controller
                     [
                         'information'       => json_encode($information),
                         'dokter_id'         => $request->id_dokter,
-                        'keluhan_utama'     => $request->keluhan_utama,
-                        'datetime'          => date('Y-m-d', strtotime($request->tanggal)) . ' ' . $request->pukul
+                        'keluhan_utama'     => $request->keluhan_utama
+                        // 'datetime'          => date('Y-m-d', strtotime($request->tanggal)) . ' ' . $request->pukul
                     ]
                 );
             DB::commit();
@@ -304,13 +269,7 @@ class IgdController extends Controller
             ->offset(0)
             ->limit($request->page)
             ->get();
-
-        $resultPasienSelectOption   = array(
-            'total_count'             => 0,
-            'incomplete_results'      => true,
-            'items'                   => $dataPasienSelectOption
-        );
-        return response()->json($resultPasienSelectOption);
+        return new SelectOptionResponse($dataPasienSelectOption);
     }
 
     public function dataDokterSelectOption(Request $request)
@@ -321,11 +280,6 @@ class IgdController extends Controller
             ->offset(0)
             ->limit($request->page)
             ->get();
-        $resultDokterSelectOption  = array(
-            'total_count'                 => 0,
-            'incomplete_results'          => true,
-            'items'                       => $dataDokterSelectOption
-        );
-        return response()->json($resultDokterSelectOption);
+        return new SelectOptionResponse($dataDokterSelectOption);
     }
 }

@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Users extends Model
 {
-    protected $connection   = 'mysql_rbac';
+    protected $connection   = 'mysql';
     protected $table        = 'users';
     public $timestamps      = false;
 

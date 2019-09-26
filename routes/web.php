@@ -34,7 +34,9 @@ Route::group(
     function () {
         Route::get('home', 'HomeController@index');
 
-        Route::get('testForm', 'PendaftaranController@testForm');
+        Route::get('testForm', 'HomeController@testForm');
+        Route::get('testAddForm', 'HomeController@testAddForm');
+        Route::get('testAddForm2', 'HomeController@testAddForm2');
 
         Route::prefix('dashboard')->group(
             function () {
@@ -70,6 +72,7 @@ Route::group(
                 Route::get('checkSim',                   'PendaftaranController@validasiSim');
                 Route::get('checkPassport',              'PendaftaranController@validasiPassport');
                 Route::get('getLastRiwayatPasien',       'PendaftaranController@getRiwayatPasienOralScreening');
+                Route::get('pendaftaranDetailPasien',    'PendaftaranController@detailKunjunganPasien');
             }
         );
 
