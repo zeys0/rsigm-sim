@@ -114,7 +114,7 @@
 </div>
 @endsection
 
-@section('javascript')
+@push('javascript')
 <!-- javascript body here -->
 
 <script type="text/javascript">
@@ -176,4 +176,4 @@
         });
     };
 </script>
-@endsection
+@endpush

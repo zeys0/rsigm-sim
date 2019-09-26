@@ -4,6 +4,9 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
+
+use App\Http\Responses\SelectOptionResponse;
+
 use DB;
 use App\Pasien;
 use App\LogPendaftaran;
@@ -340,12 +343,7 @@ class PendaftaranController extends Controller
             ->offset(0)
             ->limit($request->page)
             ->get();
-        $result_pasien_select_option  = array(
-            'total_count'                 => 0,
-            'incomplete_results'          => true,
-            'items'                       => $dataPasienSelectOption
-        );
-        return response()->json($result_pasien_select_option);
+        return new SelectOptionResponse($dataPasienSelectOption);
     }
 
     public function dataDetailPasien(Request $request)
@@ -358,18 +356,13 @@ class PendaftaranController extends Controller
 
     public function dataDokterSelectOption(Request $request)
     {
-        $data_dokter_select_option      = M_peg::select('id', 'nm')
+        $dataDokterSelectOption      = M_peg::select('id', 'nm')
             ->where('del', '=', false)
             ->where(DB::raw('UPPER(nm)'), 'like', '%' . strtoupper($request->q) . '%')
             ->offset(0)
             ->limit($request->page)
             ->get();
-        $result_dokter_select_option  = array(
-            'total_count'                 => 0,
-            'incomplete_results'          => true,
-            'items'                       => $data_dokter_select_option
-        );
-        return response()->json($result_dokter_select_option);
+        return new SelectOptionResponse($dataDokterSelectOption);
     }
 
     public function createNewNomorRm()

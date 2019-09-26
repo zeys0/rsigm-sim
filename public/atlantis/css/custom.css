@@ -111,3 +111,8 @@ table.dataTable thead .sorting_asc:before, table.dataTable thead .sorting_desc:a
     padding-left: 1.5rem;
   }
 }
+
+.form-inline .form-check {
+  flex-direction: column;
+  align-items: flex-start;
+}
