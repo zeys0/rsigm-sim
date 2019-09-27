@@ -48,7 +48,7 @@ class IgdService
             ->addColumn(
                 'action',
                 function ($data) {
-                    return  '<button id="btn-edit" class="btn btn-xs btn-round btn-success" data-kode="' . $data->id . '">
+                    return  '<button id="btn-edit" class="btn btn-xs btn-round btn-success" data-kode="' . $data->log_pendaftaran_id . '">
                                 <i class="la flaticon-search-2"></i>
                             </button>';
                 }

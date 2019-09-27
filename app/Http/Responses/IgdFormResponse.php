@@ -411,12 +411,12 @@ class IgdFormResponse implements Responsable
                     [
                         [
                             'type' => 'textarea',
-                            'label' => 'Tinggi Badan',
+                            'label' => 'Diagnosa',
                             'name' => 'status_lokalis_diagnosa',
                             'value' => $this->information->status_lokalis_rencana_bekerja,
                         ], [
                             'type' => 'textarea',
-                            'label' => 'Berat Badan',
+                            'label' => 'Rencana Bekerja',
                             'name' => 'status_lokalis_rencana_bekerja',
                             'value' => $this->information->status_lokalis_rencana_bekerja,
                         ]

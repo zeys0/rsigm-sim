@@ -38,6 +38,12 @@ class IgdController extends Controller
         return new IgdFormResponse($igd);
     }
 
+    public function formIgd2(Request $request)
+    {
+        $igd = LogIgd::where('id', '=', $request->id)->first();
+        return new IgdFormResponse($igd);
+    }
+
     public function dataIgd(Request $request, IgdService $igdService)
     {
         $logIgdList = $igdService->getLogIgdInRange($request->tanggal_awal, $request->tanggal_akhir);

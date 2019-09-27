@@ -84,7 +84,7 @@
 </div>
 @endsection
 
-@section('javascript')
+@push('javascript')
 <!-- javascript body here -->
 
 <script type="text/javascript">
@@ -102,7 +102,7 @@
     xxx = xxx + 1;
     if (xxx==1) {
       $.ajax({
-        url: "{{ url('testAddForm') }}" + $(this).val(),
+        url: "{{ url('testAddForm?id=1') }}",
         type: "get",
         success: function (response) {
           $('#card-content').append(response);
@@ -127,4 +127,4 @@
     // alert(xxx);
   });
 </script>
-@endsection
+@endpush
