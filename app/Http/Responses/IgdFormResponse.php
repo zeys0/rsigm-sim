@@ -33,7 +33,6 @@ class IgdFormResponse implements Responsable
         $data = array_merge($data, json_decode(json_encode($this->igd), true));
         $data = array_merge($data, json_decode(json_encode($this->information), true));
         $data = array_merge($data, json_decode(json_encode($this->igd->pasien), true));
-        dd($data);
         $form = [
             '1. Data Pasien' => [
                 'type' => 'normal',
@@ -396,6 +395,6 @@ class IgdFormResponse implements Responsable
                 ],
             ],
         ];
-        return view('pages.igd.form_igd', $data);
+        return view('pages.igd.form_igd', compact('data', 'form'));
     }
 }

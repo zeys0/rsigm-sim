@@ -4,11 +4,13 @@
       @include('components.forms.tabs.tab_content_normal', [
         'tab' => $tab['content'],
         'tabIndex' => $loop->index,
+        'data' => $data,
       ])
     @elseif ($tab['type'] == 'section')
       @include('components.forms.tabs.tab_content_section', [
         'tab' => $tab['content'],
         'tabIndex' => $loop->index,
+        'data' => $data,
       ])
     @endif
   @endforeach

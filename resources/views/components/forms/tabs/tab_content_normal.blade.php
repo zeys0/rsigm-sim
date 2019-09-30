@@ -4,6 +4,7 @@
       @include('components.forms.tabs.section_content', [
         'tab' => $tab,
         'column' => $column,
+        'data' => $data,
       ])
     @endforeach
   </div>
