@@ -22,12 +22,13 @@ class RiwayatPasienController extends Controller
         );
     }
 
-    public function createRiwayatPasien($pasien_id, $nomor_rm, $type, $log, $log_id, $referensi)
+    public function createRiwayatPasien($pendaftaran_id, $pasien_id, $nomor_rm, $type, $log, $log_id, $referensi)
     {
         DB::beginTransaction();
         try {
             $idRiwayatPasien  = RiwayatPasien::create(
                 [
+                    'log_pendaftaran_id'=>  $pendaftaran_id,
                     'pasien_id'         =>  $pasien_id,
                     'nomor_rm'          =>  $nomor_rm,
                     'log_type'          =>  $type,

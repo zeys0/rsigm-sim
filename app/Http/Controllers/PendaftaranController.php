@@ -60,9 +60,6 @@ class PendaftaranController extends Controller
             ->addColumn(
                 'action',
                 function ($data) {
-                    // return  '<button id="btn-edit" class="btn btn-xs btn-round btn-success" data-kode="' . $data->pasien_id . '">
-                    //             <i class="la flaticon-search-2"></i>
-                    //         </button>';
                     return  '<a href="' . url('pendaftaran/pendaftaranDetailPasien?id=') . $data->pasien_id  . '" class="btn btn-xs btn-round btn-success">
                             <i class="la flaticon-search-2"></i>
                         </a>';
@@ -170,12 +167,12 @@ class PendaftaranController extends Controller
                                 ]
                             )->id;
 
-                            app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($idPasienCreated, '', 'Pendaftaran', 'log_pendaftaran', $idPendaftaranCreated, '');
+                            app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($idPendaftaranCreated, $idPasienCreated, '', 'Pendaftaran', 'log_pendaftaran', $idPendaftaranCreated, '');
 
                             switch ($request->instalasi_id) {
                             case "1":
                                 // IGD
-                                app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($idPasienCreated, '', 'IGD', 'Log_igd', $idPendaftaranCreated, '');
+                                app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($idPendaftaranCreated, $idPasienCreated, '', 'IGD', 'Log_igd', $idPendaftaranCreated, '');
                                 app('App\Http\Controllers\IgdController')->createIgd($idPendaftaranCreated, $request->igd_type, Session::get('user_id'), $idPasienCreated, $request->keluhan);
                                 break;
                             case "2":
@@ -237,12 +234,12 @@ class PendaftaranController extends Controller
             )->id;
 
             //Create Riwayat Pendaftaran
-            app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($request->pasien_id, '', 'Pendaftaran', 'log_pendaftaran', $idPendaftaranCreated, '');
+            app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($idPendaftaranCreated, $request->pasien_id, '', 'Pendaftaran', 'log_pendaftaran', $idPendaftaranCreated, '');
 
             switch ($request->instalasi_id) {
                 case "1":
                     // IGD
-                    $riwayatId  = app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($request->pasien_id, '', 'IGD', 'Log_igd', $idPendaftaranCreated, '');
+                    $riwayatId  = app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($idPendaftaranCreated, $request->pasien_id, '', 'IGD', 'Log_igd', $idPendaftaranCreated, '');
                     $igdId      = app('App\Http\Controllers\IgdController')->createIgd($idPendaftaranCreated, $request->igd_type, Session::get('user_id'), $request->pasien_id, $request->keluhan);
                     if ($request->oral_screening=='on') {
                         $idOralScreening    = app('App\Http\Controllers\OralScreeningController')->createOralScreening($idPendaftaranCreated, Session::get('user_id'), $request->pasien_id);
@@ -250,7 +247,7 @@ class PendaftaranController extends Controller
                     break;
                 case "2":
                     // Rawat Inap
-                    $riwayatId  = app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($request->pasien_id, '', 'IGD', 'Log_igd', $idPendaftaranCreated, '');
+                    $riwayatId  = app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($idPendaftaranCreated, $request->pasien_id, '', 'IGD', 'Log_igd', $idPendaftaranCreated, '');
                     $igdId      = app('App\Http\Controllers\IgdController')->createIgd($idPendaftaranCreated, $request->igd_type, Session::get('user_id'), $request->pasien_id, $request->keluhan);
                     // echo "Your favorite color is blue!";
                     break;
