@@ -37,9 +37,9 @@ class IgdFormResponse implements Responsable
 
     private function getMergedIgdData() {
         $data = [];
-        $data = array_merge($data, json_decode(json_encode($this->igd), true));
         $data = array_merge($data, json_decode(json_encode($this->information), true));
         $data = array_merge($data, json_decode(json_encode($this->igd->pasien), true));
+        $data = array_merge($data, json_decode(json_encode($this->igd), true));
         return $data;
     }
 }
