@@ -37,7 +37,7 @@
           <div class="col-12">
             <div class="row">
               <div class="col-md-6 col-12">
-                <h4><strong>Data Pasien</strong></h4>
+                <h4><strong>Data Pasien</strong> ({{ $dataPendaftaran->id }})</h4>
                 <span><strong><i class="icon-notebook"></i> {{$dataPendaftaran->pasien->nomor_rm}}</strong></span><br>
                 <span><i class="icon-user"></i> {{$dataPendaftaran->pasien->nama}}</span><br>
                 <span><i class="icon-map"></i> {{$dataPendaftaran->pasien->alamat}}</span><br>
@@ -74,8 +74,8 @@
           </div>
           
           <div class="dropdown-divider"></div>
-          
-          <div id="card-content">
+            {{ $dataPendaftaran->riwayat_pasien }}
+            <div id="card-content">
           </div>
         </div>
       </div>
