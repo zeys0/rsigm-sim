@@ -31,7 +31,7 @@ class IgdFormResponse implements Responsable
     public function toResponse($request)
     {
         $data = $this->getMergedIgdData();
-        $form = json_decode(MasterForm::find('IGD-Dental-1')->fields, true);
+        $form = json_decode(MasterForm::find($this->igd->form_type)->fields, true);
         return view('pages.igd.form_igd', compact('data', 'form'));
     }
 
