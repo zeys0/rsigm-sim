@@ -73,9 +73,9 @@ class UsersController extends Controller
      */
     public function store(Request $request)
     {
-        if (!auth()->user()->can('user.create')) {
-            abort(403, 'Anda Tidak Diijinkan Melakukan Aksi Ini.');
-        }
+        // if (!auth()->user()->can('user.create')) {
+        //     abort(403, 'Anda Tidak Diijinkan Melakukan Aksi Ini.');
+        // }
 
         $user_details = $request->all();
 
@@ -105,9 +105,9 @@ class UsersController extends Controller
      */
     public function edit($id)
     {
-        if (!auth()->user()->can('user.edit')) {
-            abort(403, 'Anda Tidak Diijinkan Melakukan Aksi Ini.');
-        }
+        // if (!auth()->user()->can('user.edit')) {
+        //     abort(403, 'Anda Tidak Diijinkan Melakukan Aksi Ini.');
+        // }
 
         $user = User::findOrFail($id);
 
