@@ -37,7 +37,7 @@
           <div class="col-12">
             <div class="row">
               <div class="col-md-6 col-12">
-                <h4><strong>Data Pasien</strong></h4>
+                <h4><strong>Data Pasien</strong> ({{ $dataPendaftaran->id }})</h4>
                 <span><strong><i class="icon-notebook"></i> {{$dataPendaftaran->pasien->nomor_rm}}</strong></span><br>
                 <span><i class="icon-user"></i> {{$dataPendaftaran->pasien->nama}}</span><br>
                 <span><i class="icon-map"></i> {{$dataPendaftaran->pasien->alamat}}</span><br>
@@ -67,14 +67,16 @@
                   </div>
                 </div>
                 <span style="width: 100%; position: absolute; bottom: 10px; right: 20px; text-align: right; font-size: 26px; font-weight: bold;">
-                  GrandTotal : Rp. 400,000
+                  GrandTotal : Rp. 0
                 </span>
               </div>
             </div>
           </div>
           
           <div class="dropdown-divider"></div>
-          
+            @foreach($form as $formDetail)
+              {{ dd($form) }}
+            @endforeach
           <div id="card-content">
           </div>
         </div>
@@ -84,7 +86,7 @@
 </div>
 @endsection
 
-@section('javascript')
+@push('javascript')
 <!-- javascript body here -->
 
 <script type="text/javascript">
@@ -102,7 +104,7 @@
     xxx = xxx + 1;
     if (xxx==1) {
       $.ajax({
-        url: "{{ url('testAddForm') }}" + $(this).val(),
+        url: "{{ url('testAddForm?id=1') }}",
         type: "get",
         success: function (response) {
           $('#card-content').append(response);
@@ -127,4 +129,4 @@
     // alert(xxx);
   });
 </script>
-@endsection
+@endpush

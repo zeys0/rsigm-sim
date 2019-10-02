@@ -134,7 +134,7 @@
         });
 
         $('#tabel-data').on('click', '#btn-edit', function () {
-            var url = '{{ url("igd/dataDetailIgd?id=") }}' + $(this).data('kode');
+            var url = '{{ url("pendaftaran/pendaftaranDetailPasien?id=") }}' + $(this).data('kode');
             window.location.href = url;
         });
     });

@@ -32,4 +32,9 @@ class LogIgd extends Model
     {
         return $this->belongsTo('App\Karyawan', 'dokter_id', 'id');
     }
+
+    public function pendaftaran()
+    {
+        return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');
+    }
 }

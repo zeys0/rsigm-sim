@@ -6,7 +6,7 @@ use App\Services\IgdService;
 use App\Services\PendaftaranService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
-
+use Illuminate\Database\Eloquent\Builder;
 use App\Http\Responses\SelectOptionResponse;
 
 use DB;
@@ -62,10 +62,7 @@ class PendaftaranController extends Controller
             ->addColumn(
                 'action',
                 function ($data) {
-                    // return  '<button id="btn-edit" class="btn btn-xs btn-round btn-success" data-kode="' . $data->pasien_id . '">
-                    //             <i class="la flaticon-search-2"></i>
-                    //         </button>';
-                    return  '<a href="' . url('pendaftaran/pendaftaranDetailPasien?id=') . $data->pasien_id  . '" class="btn btn-xs btn-round btn-success">
+                    return  '<a href="' . url('pendaftaran/pendaftaranDetailPasien?id=') . $data->id  . '" class="btn btn-xs btn-round btn-success">
                             <i class="la flaticon-search-2"></i>
                         </a>';
                 }
@@ -172,12 +169,19 @@ class PendaftaranController extends Controller
                                 ]
                             )->id;
 
-                            app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($idPasienCreated, '', 'Pendaftaran', 'log_pendaftaran', $idPendaftaranCreated, '');
+                            app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($idPendaftaranCreated, $idPasienCreated, '', 'Pendaftaran', 'log_pendaftaran', $idPendaftaranCreated, '');
 
                             switch ($request->instalasi_id) {
                             case PendaftaranService::INSTALASI_IGD:
                                 app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($idPasienCreated, '', 'IGD', 'Log_igd', $idPendaftaranCreated, '');
                                 $igdService->createLogIgd($idPendaftaranCreated, $request->igd_type, Session::get('user_id'), $idPasienCreated, $request->keluhan);
+                            case "1":
+                                // IGD
+                                $idIgd = app('App\Http\Controllers\IgdController')->createIgd($idPendaftaranCreated, $request->igd_type, Session::get('user_id'), $idPasienCreated, $request->keluhan);
+                                // dd($idIgd);
+                                if ($idIgd['status']==true) {
+                                    app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($idPendaftaranCreated, $idPasienCreated, '', 'IGD', 'log_igd', $idIgd['id'], '');
+                                }
                                 break;
                             case PendaftaranService::INSTALASI_RAWAT_INAP:
 
@@ -236,13 +240,13 @@ class PendaftaranController extends Controller
             )->id;
 
             //Create Riwayat Pendaftaran
-            app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($request->pasien_id, '', 'Pendaftaran', 'log_pendaftaran', $idPendaftaranCreated, '');
+            app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($idPendaftaranCreated, $request->pasien_id, '', 'Pendaftaran', 'log_pendaftaran', $idPendaftaranCreated, '');
 
             switch ($request->instalasi_id) {
                 case "1":
                     // IGD
                     $riwayatId  = app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($request->pasien_id, '', 'IGD', 'Log_igd', $idPendaftaranCreated, '');
-                    $igdId      = $igdService->createLogIgd($idPendaftaranCreated, $request->igd_type, Session::get('user_id'), $request->pasien_id, $request->keluhan);
+                    $igdId      = app('App\Http\Controllers\IgdController')->createIgd($idPendaftaranCreated, $request->igd_type, Session::get('user_id'), $request->pasien_id, $request->keluhan);
                     if ($request->oral_screening=='on') {
                         $idOralScreening    = app('App\Http\Controllers\OralScreeningController')->createOralScreening($idPendaftaranCreated, Session::get('user_id'), $request->pasien_id);
                     }
@@ -250,12 +254,15 @@ class PendaftaranController extends Controller
                 case "2":
                     // Rawat Inap
                     $riwayatId  = app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($request->pasien_id, '', 'IGD', 'Log_igd', $idPendaftaranCreated, '');
-                    $igdId      = $igdService->createLogIgd($idPendaftaranCreated, $request->igd_type, Session::get('user_id'), $request->pasien_id, $request->keluhan);
+                    $igdId      = app('App\Http\Controllers\IgdController')->createIgd($idPendaftaranCreated, $request->igd_type, Session::get('user_id'), $request->pasien_id, $request->keluhan);
+                    // echo "Your favorite color is blue!";
                     break;
                 case "3":
                     // Rawat Jalan
+                    // echo "Your favorite color is green!";
                     break;
                 default:
+                    // echo "Your favorite color is neither red, blue, nor green!";
             }
 
             $response         = array(
@@ -420,7 +427,17 @@ class PendaftaranController extends Controller
 
     Public function detailKunjunganPasien(Request $request)
     {
-        $data['dataPendaftaran'] = LogPendaftaran::where('id', '=', $request->id)->first();
+        $data['dataPendaftaran']    = LogPendaftaran::where('id', '=', $request->id)->first();
+        $form                       = array();
+        foreach ($data['dataPendaftaran']->riwayat_pasien as $dataForm) {
+            $form[]     = array(
+                'nama_transaksi'    => $dataForm->log_type,
+                'data'              => DB::table($dataForm->log_table)
+                    ->where('id', '=', $dataForm->log_id)
+                    ->first()
+            );
+        }
+        $data['form']               = $form;
         return view('pasien.form_kunjungan_pasien', $data);
     }
 }

@@ -35,7 +35,7 @@ Route::group(
         Route::get('home', 'HomeController@index');
 
         Route::get('testForm', 'HomeController@testForm');
-        Route::get('testAddForm', 'HomeController@testAddForm');
+        Route::get('testAddForm', 'IGdController@formIgd');
         Route::get('testAddForm2', 'HomeController@testAddForm2');
 
         Route::prefix('dashboard')->group(
