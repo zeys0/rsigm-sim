@@ -75,17 +75,15 @@
                             <span class="input-icon-addon">
                                 <i class="icon-user"></i>
                             </span>
-                            <div class="col-md-6">
-                                <input id="email" type="email"
-                                    class="form-control{{ $errors->has('email') ? ' is-invalid' : '' }}" name="email"
-                                    value="{{ $email ?? old('email') }}" required autofocus>
+                            <input id="email" type="email"
+                                class="form-control{{ $errors->has('email') ? ' is-invalid' : '' }}" name="email"
+                                value="{{ $email ?? old('email') }}" required autofocus readonly>
 
-                                @if ($errors->has('email'))
-                                <span class="invalid-feedback" role="alert">
-                                    <strong>{{ $errors->first('email') }}</strong>
-                                </span>
-                                @endif
-                            </div>
+                            @if ($errors->has('email'))
+                            <span class="invalid-feedback" role="alert">
+                                <strong>{{ $errors->first('email') }}</strong>
+                            </span>
+                            @endif
                         </div>
                     </div>
                     <div class="form-group">
@@ -95,7 +93,7 @@
                             </span>
                             <input id="password" type="password"
                                 class="form-control{{ $errors->has('password') ? ' is-invalid' : '' }}" name="password"
-                                required>
+                                placeholder="Ketik Password Baru" required>
 
                             @if ($errors->has('password'))
                             <span class="invalid-feedback" role="alert">
@@ -110,18 +108,16 @@
                                 <i class="icon-key"></i>
                             </span>
                             <input id="password-confirm" type="password" class="form-control"
-                                name="password_confirmation" required>
+                                name="password_confirmation" placeholder="Konfirmasi Password Baru" required>
                         </div>
                     </div>
-            </div>
+                    <div class="form-group">
+                        <button type="submit" class="btn form-control btn-success btn-round">Reset Password</button>
+                    </div>
 
-            <div class="form-group">
-                <button type="submit" class="btn form-control btn-success btn-round">Reset Password</button>
+                </form>
             </div>
-
-            </form>
-    </div>
-    </center>
+        </center>
     </div>
     <!-- ./wrapper -->
     <!--   Core JS Files   -->
@@ -131,19 +127,6 @@
     <script src="{{ asset('atlantis/js/plugin/jquery-ui-1.12.1.custom/jquery-ui.min.js') }}"></script>
     <!-- Atlantis JS -->
     <script src="{{ asset('atlantis/js/atlantis.min.js') }}"></script>
-    <script type="text/javascript">
-        function first() {
-            $('#message').fadeOut(5000);
-        };
-
-        $(document).ready(function () {
-            setTimeout(function () {
-                $('#username').val('');
-                $('#password').val('');
-                console.log('ok');
-            }, 500);
-        });
-    </script>
 </body>
 
 </html>
