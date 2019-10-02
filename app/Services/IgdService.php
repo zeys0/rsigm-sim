@@ -11,11 +11,11 @@ use Datatables;
 
 class IgdService
 {
-    public function createLogIgd(int $pendaftaranId, String $igdType, int $userId, int $pasienId, String $keluhan)
+    public function createLogIgd(int $pendaftaranId, String $igdType, int $userId, int $pasienId, $keluhan)
     {
         DB::beginTransaction();
         try {
-            LogIgd::create(
+            $idIgd = LogIgd::create(
                 [
                     'log_pendaftaran_id' => $pendaftaranId,
                     'igd_type' => $igdType,
@@ -27,15 +27,25 @@ class IgdService
                     'information' => json_encode(array()),
                     'status_igd' => 'Ready',
                 ]
-            );
+            )->id;
             DB::commit();
-
-            return 'Tambah Data IGD Sukses';
+            $response = array(
+                'status' => true,
+                'id' => $idIgd,
+                'message' => 'Tambah Data IGD Sukses',
+                'note' => '',
+            );
         } catch (\Exception $e) {
             DB::rollback();
-
-            return 'Tambah Data IGD Gagal Karena'.'$e->getMessage()';
+            $response = array(
+                'status' => false,
+                'id' => 0,
+                'message' => 'Tambah Data IGD Gagal',
+                'note' => $e->getMessage(),
+            );
         }
+
+        return $response;
     }
 
     public function updateLogIgd(Request $request)
@@ -96,11 +106,11 @@ class IgdService
     /**
      * Membuat data yang digunakan untuk datatable di tabel IGD.
      *
-     * @param array $logIgdList
+     * @param $logIgdList
      *
      * @return mixed
      */
-    public function datatableLogIgd(array $logIgdList)
+    public function datatableLogIgd($logIgdList)
     {
         return Datatables::of($logIgdList)
             ->addColumn(
@@ -114,7 +124,7 @@ class IgdService
             ->addColumn(
                 'action',
                 function ($data) {
-                    return  '<button id="btn-edit" class="btn btn-xs btn-round btn-success" data-kode="'.$data->id.'">
+                    return  '<button id="btn-edit" class="btn btn-xs btn-round btn-success" data-kode="'.$data->log_pendaftaran_id.'">
                                 <i class="la flaticon-search-2"></i>
                             </button>';
                 }

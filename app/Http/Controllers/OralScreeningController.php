@@ -15,7 +15,7 @@ class OralScreeningController extends Controller
     {
         $data['app'] = $this->app;
 
-        return view('oral_screening.transaction_oral_screening', $data);
+        return view('pages.oral_screening.transaction_oral_screening', $data);
     }
 
     public function formOralScreening(Request $request)
@@ -24,7 +24,7 @@ class OralScreeningController extends Controller
         $data['dataOralScreening'] = LogOralScreening::where('id', '=', $request->id)->first();
         $data['information'] = json_decode($data['dataOralScreening']->evaluasi_hasil);
 
-        return view('oral_screening.form_oral_screening', $data);
+        return view('pages.oral_screening.form_oral_screening', $data);
     }
 
     public function dataOralScreening(Request $request)
@@ -88,7 +88,8 @@ class OralScreeningController extends Controller
             $response = array(
                 'status' => true,
                 'message' => 'Create data sukses.',
-                'note' => $idOralScreening,
+                'id' => $idOralScreening,
+                'note' => '',
             );
         } catch (\Exception $e) {
             DB::rollback();
@@ -96,6 +97,7 @@ class OralScreeningController extends Controller
             $response = array(
                 'status' => false,
                 'message' => 'Create data gagal.',
+                'id' => 0,
                 'note' => $e->getMessage(),
             );
         }

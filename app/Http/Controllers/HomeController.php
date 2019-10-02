@@ -15,16 +15,16 @@ class HomeController extends Controller
     public function testForm(Request $request)
     {
         $data['pasien'] = Pasien::where('id', '=', $request->id)->first();
-        return view('pasien.form_kunjungan_pasien', $data);
+        return view('pages.pasien.form_kunjungan_pasien', $data);
     }
 
     public function testAddForm()
     {
-        return view('pasien.form1');
+        return view('pages.pasien.form1');
     }
 
     public function testAddForm2()
     {
-        return view('pasien.form2');
+        return view('pages.pasien.form2');
     }
 }

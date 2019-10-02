@@ -12,6 +12,7 @@ class RiwayatPasien extends Model
 
     protected $fillable = [
         'id',
+        'log_pendaftaran_id',
         'pasien_id',
         'nomor_rm',
         'log_type',
