@@ -243,11 +243,9 @@ class PendaftaranController extends Controller
                 case "1":
                     // IGD
                     $idIgd = app('App\Http\Controllers\IgdController')->createIgd($idPendaftaranCreated, $request->igd_type, Session::get('user_id'), $request->pasien_id, $request->keluhan);
-                    if ($idIgd->status==true) {
-                        app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($idPendaftaranCreated, $request->pasien_id, '', 'IGD', 'log_igd', $idIgd->id, '');
+                    if ($idIgd['status']==true) {
+                        app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($idPendaftaranCreated, $request->pasien_id, '', 'IGD', 'log_igd', $idIgd['id'], '');
                     }
-                    // $riwayatId  = app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($idPendaftaranCreated, $request->pasien_id, '', 'IGD', 'log_igd', $idPendaftaranCreated, '');
-                    // $igdId      = app('App\Http\Controllers\IgdController')->createIgd($idPendaftaranCreated, $request->igd_type, Session::get('user_id'), $request->pasien_id, $request->keluhan);
                     if ($request->oral_screening=='on') {
                         $idOralScreening    = app('App\Http\Controllers\OralScreeningController')->createOralScreening($idPendaftaranCreated, Session::get('user_id'), $request->pasien_id);
                     }
@@ -256,14 +254,14 @@ class PendaftaranController extends Controller
                     // Rawat Inap
                     $riwayatId  = app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($idPendaftaranCreated, $request->pasien_id, '', 'IGD', 'log_igd', $idPendaftaranCreated, '');
                     $igdId      = app('App\Http\Controllers\IgdController')->createIgd($idPendaftaranCreated, $request->igd_type, Session::get('user_id'), $request->pasien_id, $request->keluhan);
-                    // echo "Your favorite color is blue!";
+                    
                     break;
                 case "3":
                     // Rawat Jalan
-                    // echo "Your favorite color is green!";
+                    
                     break;
                 default:
-                    // echo "Your favorite color is neither red, blue, nor green!";
+                    // Default
             }
 
             $response         = array(
