@@ -1,20 +1,22 @@
 <?php
 
-use Illuminate\Support\Facades\Session;
+// use Illuminate\Support\Facades\Session;
+// Route::get('/', function () {
+//     if (Session::has('user_id')) {
+//         return redirect('home');
+//     } else {
+//         $data['app'] = array(
+//                 'title' => 'RSIGM Sultan Agung',
+//                 'description' => 'RSIGM Sultan Agung',
+//                 'keywords' => 'RSIGM Sultan Agung',
+//                 'author' => 'RSIGM Sultan Agung',
+//             );
+//     return view('auth.login');
+//     }
+// });
 
 Route::get('/', function () {
-    if (Session::has('user_id')) {
-        return redirect('home');
-    } else {
-        $data['app'] = array(
-                'title' => 'RSIGM Sultan Agung',
-                'description' => 'RSIGM Sultan Agung',
-                'keywords' => 'RSIGM Sultan Agung',
-                'author' => 'RSIGM Sultan Agung',
-            );
-
-        return view('auth.login', $data);
-    }
+    return view('auth.login');
 });
 
 Auth::routes();
@@ -22,7 +24,7 @@ Auth::routes();
 // Route::post('login', 'UserController@login');
 // Route::get('logout', 'UserController@logout');
 
-Route::group(['middleware' => 'login.check'], function () {
+Route::group(['middleware' => 'auth'], function () {
     Route::get('home', 'HomeController@index');
 
     Route::get('testForm', 'PendaftaranController@testForm');
@@ -42,7 +44,7 @@ Route::group(['middleware' => 'login.check'], function () {
         Route::resource('datausers', 'UsersController');
     });
 
-    Route::get('profil/{id}', 'UsersController@profil');
+    Route::get('user/{id}/profil', 'UsersController@profil');
 
     Route::prefix('oralScreening')->group(function () {
         Route::get('', 'OralScreeningController@index');

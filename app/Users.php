@@ -6,31 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class Users extends Model
 {
-    protected $connection   = 'mysql_rbac';
-    protected $table        = 'users';
-    public $timestamps      = false;
+    // protected $connection = 'mysql_rbac';
+    protected $table = 'users';
+    public $timestamps = false;
 
-    protected $fillable     = [
-        'id',
-        'ip_address',
-        'username',
-        'password',
-        'salt', 
-        'email', 
-        'activation_code',
-        'forgotten_password_code',
-        'forgotten_password_time',
-        'remember_code',
-        'created_on',
-        'last_login',
-        'active',
-        'full_name',
-        'peg_id',
-        'api_key',
-        'remember_token',
-        'api_token',
-        'name'
-    ];
+    protected $fillable = ['ip_address', 'username', 'name', 'password', 'email', 'salt', 'activation_code', 'forgotten_password_code', 'forgotten_password_time', 'remember_code', 'created_on', 'last_login', 'active', 'full_name', 'peg_id', 'api_key', 'remember_token', 'api_token'];
 
     protected $hidden = [
         'password',
@@ -44,6 +24,6 @@ class Users extends Model
         'active',
         'api_key',
         'remember_token',
-        'api_token'
+        'api_token',
     ];
 }
