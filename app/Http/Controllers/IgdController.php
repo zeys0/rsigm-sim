@@ -47,12 +47,6 @@ class IgdController extends Controller
         return $this->igdService->datatableLogIgd($logIgdList);
     }
 
-    public function createLogIgd($pendaftaranId, $igdType, $userId, $pasienId, $keluhan)
-    {
-        $response = $this->igdService->createLogIgd($pendaftaranId, $igdType, $userId, $pasienId, $keluhan);
-        return redirect('igd')->with('info', $response);
-    }
-
     public function updateLogIgd(Request $request)
     {
         $response = $this->igdService->updateLogIgd($request);

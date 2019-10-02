@@ -20,6 +20,7 @@ class IgdService
                 [
                     'log_pendaftaran_id'    =>  $pendaftaranId,
                     'igd_type'              =>  $igdType,
+                    'form_type'             =>  $this->igdFormType($igdType),
                     'datetime'              =>  date('Y-m-d H:i:s'),
                     'user_id'               =>  $userId,
                     'pasien_id'             =>  $pasienId,
@@ -112,6 +113,18 @@ class IgdService
             ->addIndexColumn()
             ->make(true);
     }
+
+    private function igdFormType(String $igdType)
+    {
+        switch ($igdType) {
+            case "Dental":
+                return "IGD-Dental-1";
+            case "General":
+                return "IGD-General-1";
+        }
+    }
+
+    // TODO: Kayaknya method-method di bawah ini kurang relevan untuk ditaruh di sini
 
     public function getPasienByName(Request $request) {
         return Pasien::select('id', 'nama', 'alamat', 'tanggal_lahir', 'telp', 'nomor_rm')

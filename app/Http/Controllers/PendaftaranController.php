@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\IgdService;
+use App\Services\PendaftaranService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
 
@@ -174,17 +175,14 @@ class PendaftaranController extends Controller
                             app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($idPasienCreated, '', 'Pendaftaran', 'log_pendaftaran', $idPendaftaranCreated, '');
 
                             switch ($request->instalasi_id) {
-                            case "1":
-                                // IGD
+                            case PendaftaranService::INSTALASI_IGD:
                                 app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($idPasienCreated, '', 'IGD', 'Log_igd', $idPendaftaranCreated, '');
                                 $igdService->createLogIgd($idPendaftaranCreated, $request->igd_type, Session::get('user_id'), $idPasienCreated, $request->keluhan);
                                 break;
-                            case "2":
-                                // Rawat Inap
+                            case PendaftaranService::INSTALASI_RAWAT_INAP:
 
                                 break;
-                            case "3":
-                                // Rawat Jalan
+                            case PendaftaranService::INSTALASI_RAWAT_JALAN:
 
                                 break;
                             default:

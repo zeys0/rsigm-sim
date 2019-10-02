@@ -13,6 +13,7 @@ class LogIgd extends Model
         'id',
         'log_pendaftaran_id',
         'igd_type',
+        'form_type',
         'datetime',
         'user_id',
         'dokter_id',
