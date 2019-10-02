@@ -27,7 +27,7 @@ class IgdService
                     'information' => json_encode(array()),
                     'status_igd' => 'Ready',
                 ]
-            )->id;
+            );
             DB::commit();
 
             return 'Tambah Data IGD Sukses';
@@ -96,7 +96,7 @@ class IgdService
     /**
      * Membuat data yang digunakan untuk datatable di tabel IGD.
      *
-     * @param $logIgdList
+     * @param array $logIgdList
      *
      * @return mixed
      */

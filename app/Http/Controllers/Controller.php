@@ -14,7 +14,6 @@ class Controller extends BaseController
 
     public function __construct()
     {
-        parent::__construct();
         $this->app    = array(
             'title'         =>  'RSIGM Sultan Agung',
             'description'   =>  'RSIGM Sultan Agung',
