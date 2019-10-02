@@ -47,8 +47,8 @@ Route::group(
         Route::prefix('igd')->group(
             function () {
                 Route::get('',                           'IgdController@index');
-                Route::post('update',                    'IgdController@updateIgd');
-                Route::post('store',                     'IgdController@dataIgd');
+                Route::post('update',                    'IgdController@updateLogIgd');
+                Route::post('store',                     'IgdController@getLogIgd');
                 Route::get('dataDetailIgd',              'IgdController@formIgd');
             }
         );

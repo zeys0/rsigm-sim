@@ -6,7 +6,7 @@
         id="{{ $option['name'] }}"
         name="{{ $option['name'] }}" 
         class="form-check-input"
-        {!! $value->{$option['name']} == 'on' ? 'checked="checked" ' : '' !!}
+        {!! isset($value[$option['name']]) && $value[$option['name']] == 'on' ? 'checked="checked" ' : '' !!}
       />
       <span class="form-check-sign">{{ $option['label'] }}</span>
     </label>
@@ -17,7 +17,7 @@
       id="{{ $checkboxEtcName }}"
       name="{{ $checkboxEtcName }}" 
       class="form-control input-full"
-      value="{{ $value->{$checkboxEtcName} }}"
+      value="{{ $value[$checkboxEtcName] ?? '' }}"
       placeholder="Lainnya"
     />
   @endif
