@@ -24,7 +24,7 @@ class IgdService
                     'user_id'               =>  $userId,
                     'pasien_id'             =>  $pasienId,
                     'keluhan_utama'         =>  $keluhan,
-                    'information'           =>  array(),
+                    'information'           =>  json_encode(array()),
                     'status_igd'            =>  'Ready'
                 ]
             )->id;
