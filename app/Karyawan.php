@@ -6,21 +6,21 @@ use Illuminate\Database\Eloquent\Model;
 
 class Karyawan extends Model
 {
-    protected $connection   = 'mysql';
-    protected $table        = 'karyawan';
-    protected $softDelete   = true;
+    protected $connection = 'mysql';
+    protected $table = 'karyawan';
+    protected $softDelete = true;
 
-    protected $fillable     = [
+    protected $fillable = [
         'id',
         'nomor_induk',
         'tipe',
-        'nama'
+        'nama',
     ];
 
     protected $hidden = [
         'created_at',
         'updated_at',
-        'deleted_at'
+        'deleted_at',
     ];
 
     public function logIgd()

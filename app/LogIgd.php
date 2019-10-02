@@ -6,10 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class LogIgd extends Model
 {
-    protected $connection   = 'mysql';
-    protected $table        = 'log_igd';
+    protected $connection = 'mysql';
+    protected $table = 'log_igd';
 
-    protected $fillable     = [
+    protected $fillable = [
         'id',
         'log_pendaftaran_id',
         'igd_type',
@@ -20,7 +20,7 @@ class LogIgd extends Model
         'pasien_id',
         'keluhan_utama',
         'information',
-        'status_igd'
+        'status_igd',
     ];
 
     public function pasien()
