@@ -30,11 +30,23 @@ class IgdService
                 ]
             )->id;
             DB::commit();
-            return 'Tambah Data IGD Sukses';
+            $response = array(
+                'status'    => true,
+                'id'        => $idIgd,
+                'message'   => 'Tambah Data IGD Sukses',
+                'note'      => ''
+            );
         } catch (\Exception $e) {
             DB::rollback();
-            return 'Tambah Data IGD Gagal Karena' . '$e->getMessage()';
+            $response = array(
+                'status'    => false,
+                'id'        => 0,
+                'message'   => 'Tambah Data IGD Gagal',
+                'note'      => $e->getMessage()
+            );
         }
+
+        return $response;
     }
 
     public function updateLogIgd(Request $request)

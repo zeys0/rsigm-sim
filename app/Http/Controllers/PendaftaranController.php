@@ -173,14 +173,15 @@ class PendaftaranController extends Controller
 
                             switch ($request->instalasi_id) {
                             case PendaftaranService::INSTALASI_IGD:
-                                app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($idPasienCreated, '', 'IGD', 'Log_igd', $idPendaftaranCreated, '');
-                                $igdService->createLogIgd($idPendaftaranCreated, $request->igd_type, Session::get('user_id'), $idPasienCreated, $request->keluhan);
-                            case "1":
-                                // IGD
-                                $idIgd = app('App\Http\Controllers\IgdController')->createIgd($idPendaftaranCreated, $request->igd_type, Session::get('user_id'), $idPasienCreated, $request->keluhan);
-                                // dd($idIgd);
-                                if ($idIgd['status']==true) {
-                                    app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($idPendaftaranCreated, $idPasienCreated, '', 'IGD', 'log_igd', $idIgd['id'], '');
+                                $igd    = $igdService->createLogIgd($idPendaftaranCreated, $request->igd_type, Session::get('user_id'), $idPasienCreated, $request->keluhan);
+                                if ($igd['status']==true) {
+                                    app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($idPendaftaranCreated, $idPasienCreated, '', 'IGD', 'log_igd', $igd['id'], '');
+                                }
+                                if ($request->oral_screening=='on') {
+                                    $oralScreening    = app('App\Http\Controllers\OralScreeningController')->createOralScreening($idPendaftaranCreated, Session::get('user_id'), $idPasienCreated);
+                                    if ($oralScreening['status']==true) {
+                                        app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($idPendaftaranCreated, $idPasienCreated, '', 'Oral Screening', 'log_oralscreening', $oralScreening['id'], '');
+                                    }
                                 }
                                 break;
                             case PendaftaranService::INSTALASI_RAWAT_INAP:
@@ -245,10 +246,15 @@ class PendaftaranController extends Controller
             switch ($request->instalasi_id) {
                 case "1":
                     // IGD
-                    $riwayatId  = app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($request->pasien_id, '', 'IGD', 'Log_igd', $idPendaftaranCreated, '');
-                    $igdId      = app('App\Http\Controllers\IgdController')->createIgd($idPendaftaranCreated, $request->igd_type, Session::get('user_id'), $request->pasien_id, $request->keluhan);
+                    $igd    = $igdService->createLogIgd($idPendaftaranCreated, $request->igd_type, Session::get('user_id'), $request->pasien_id, $request->keluhan);
+                    if ($igd['status']==true) {
+                        app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($idPendaftaranCreated, $request->pasien_id, '', 'IGD', 'log_igd', $igd['id'], '');
+                    }
                     if ($request->oral_screening=='on') {
-                        $idOralScreening    = app('App\Http\Controllers\OralScreeningController')->createOralScreening($idPendaftaranCreated, Session::get('user_id'), $request->pasien_id);
+                        $oralScreening    = app('App\Http\Controllers\OralScreeningController')->createOralScreening($idPendaftaranCreated, Session::get('user_id'), $request->pasien_id);
+                        if ($oralScreening['status']==true) {
+                            app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($idPendaftaranCreated, $request->pasien_id, '', 'Oral Screening', 'log_oralscreening', $oralScreening['id'], '');
+                        }
                     }
                     break;
                 case "2":

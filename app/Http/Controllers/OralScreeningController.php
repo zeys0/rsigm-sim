@@ -98,9 +98,10 @@ class OralScreeningController extends Controller
             DB::commit();
             // all good
             $response         = array(
-                'status'          =>  true,
-                'message'         =>  'Create data sukses.',
-                'note'            =>  $idOralScreening
+                'status'            =>  true,
+                'message'           =>  'Create data sukses.',
+                'id'                =>  $idOralScreening,
+                'note'              =>  ''
             );
         } catch (\Exception $e) {
             DB::rollback();
@@ -108,6 +109,7 @@ class OralScreeningController extends Controller
             $response   =   array(
                 'status'    =>  false,
                 'message'   =>  'Create data gagal.',
+                'id'        =>  0,
                 'note'      =>  $e->getMessage()
             );
         }
