@@ -3,7 +3,7 @@
 
 <head>
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <title>RSIGM Sultan XXX Agung</title>
+    <title>RSIGM Sultan Agung</title>
     <meta content='width=device-width, initial-scale=1.0, shrink-to-fit=no' name='viewport' />
     <link rel="icon" href="{{ asset('assets/img/favicon.png') }}" type="image/x-icon" />
 
@@ -60,7 +60,7 @@
         <center>
             <div class="box_login" style="max-width: 400px;">
                 <form id="form-login" method="post" action="{{ url('login') }}">
-                    {{ csrf_field() }} {{ method_field('POST') }}
+                    {{ csrf_field() }}
                     <div>
                         <center>
                             <img src="{{ asset('assets\img\logo.png') }}" style="height: 100px; width: 100px;">
@@ -76,8 +76,14 @@
                             <span class="input-icon-addon">
                                 <i class="icon-user"></i>
                             </span>
-                            <input id="username" name="username" type="text" class="form-control" placeholder="Username"
-                                autocomplete="off">
+                            <input id="email" type="text"
+                                class="form-control{{ $errors->has('email') ? ' is-invalid' : '' }}" name="email"
+                                value="{{ old('email') }}" placeholder="Username / E-Mail" required autofocus>
+                            @if ($errors->has('email'))
+                            <span class="invalid-feedback" role="alert">
+                                <strong>{{ $errors->first('email') }}</strong>
+                            </span>
+                            @endif
                         </div>
                     </div>
                     <div class="form-group">
@@ -85,18 +91,25 @@
                             <span class="input-icon-addon">
                                 <i class="icon-key"></i>
                             </span>
-                            <input id="password" name="password" type="password" class="form-control"
-                                placeholder="Password" autocomplete="off">
+                            <input id="password" type="password"
+                                class="form-control{{ $errors->has('password') ? ' is-invalid' : '' }}" name="password"
+                                placeholder="Password" required>
+                            @if ($errors->has('password'))
+                            <span class="invalid-feedback" role="alert">
+                                <strong>{{ $errors->first('password') }}</strong>
+                            </span>
+                            @endif
                         </div>
                     </div>
                     <div class="form-group" style="font-size: 14px; font-weight: bold; margin-bottom: 15px;">
                         <div class="form-check">
                             <label class="form-check-label float-left">
-                                <input class="form-check-input" type="checkbox" value="">
+                                <input class="form-check-input" id="remember" type="checkbox"
+                                    {{ old('remember') ? 'checked' : '' }}>
                                 <span class="form-check-sign">Remember me</span>
                             </label>
                             <label class="form-check-label float-right" style="margin-right: 0px;">
-                                <a href="{{ url('password/reset') }}"><span class="form-check-sign float-right">Lupa
+                                <a href="{{ route('password.request') }}"><span class="form-check-sign float-right">Lupa
                                         Password ?</span></a>
                             </label>
                         </div>
@@ -105,15 +118,9 @@
                         <button type="submit" class="btn form-control btn-success btn-round">Masuk</button>
                     </div>
 
-                    <div id="message" class="form-group">
-                        <?php
-                  if (Session::has('message')){
-                    echo '<span class="btn btn-danger btn-sm form-control">' . strtoupper(Session::get('message')) . '</span>';
-                  }
-                ?>
-                    </div>
-                </form>
             </div>
+
+            </form>
         </center>
     </div>
     <!-- ./wrapper -->
@@ -124,19 +131,7 @@
     <script src="{{ asset('atlantis/js/plugin/jquery-ui-1.12.1.custom/jquery-ui.min.js') }}"></script>
     <!-- Atlantis JS -->
     <script src="{{ asset('atlantis/js/atlantis.min.js') }}"></script>
-    <script type="text/javascript">
-        function first() {
-            $('#message').fadeOut(5000);
-        };
 
-        $(document).ready(function () {
-            setTimeout(function () {
-                $('#username').val('');
-                $('#password').val('');
-                console.log('ok');
-            }, 500);
-        });
-    </script>
 </body>
 
 </html>

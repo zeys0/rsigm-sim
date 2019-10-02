@@ -59,7 +59,7 @@
         <div id="overlay"></div>
         <center>
             <div class="box_login" style="max-width: 400px;">
-                <form id="form-login" method="post" action="{{ url('password/email') }}">
+                <form id="form-login" method="post" action="{{ route('password.email') }}">
                     {{ csrf_field() }} {{ method_field('POST') }}
                     <div>
                         <center>
@@ -76,8 +76,15 @@
                             <span class="input-icon-addon">
                                 <i class="icon-envelope"></i>
                             </span>
-                            <input id="email" name="email" type="mail" class="form-control" placeholder="E-mail"
-                                autocomplete="off">
+                            <input id="email" type="email"
+                                class="form-control{{ $errors->has('email') ? ' is-invalid' : '' }}" name="email"
+                                value="{{ old('email') }}" required>
+
+                            @error('email')
+                            <span class="invalid-feedback" role="alert">
+                                <strong>{{ $message }}</strong>
+                            </span>
+                            @enderror
                         </div>
                     </div>
 

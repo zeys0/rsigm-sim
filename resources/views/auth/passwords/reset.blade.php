@@ -59,7 +59,7 @@
         <div id="overlay"></div>
         <center>
             <div class="box_login" style="max-width: 400px;">
-                <form id="form-login" method="post" action="{{ url('password/email') }}">
+                <form id="form-login" method="post" action="{{ url('login') }}">
                     {{ csrf_field() }} {{ method_field('POST') }}
                     <div>
                         <center>
@@ -67,7 +67,6 @@
                             <br><br>
                             <span style="font-size: 20px;">RSIGM Sultan Agung</span>
                             <br><br>
-                            <span>Silahkan Masukkan Email Anda Untuk Mereset Password</span>
                             <br><br>
                         </center>
                     </div>
@@ -76,25 +75,53 @@
                             <span class="input-icon-addon">
                                 <i class="icon-user"></i>
                             </span>
-                            <input id="email" name="email" type="mail" class="form-control" placeholder="E-mail"
-                                autocomplete="off">
+                            <div class="col-md-6">
+                                <input id="email" type="email"
+                                    class="form-control{{ $errors->has('email') ? ' is-invalid' : '' }}" name="email"
+                                    value="{{ $email ?? old('email') }}" required autofocus>
+
+                                @if ($errors->has('email'))
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $errors->first('email') }}</strong>
+                                </span>
+                                @endif
+                            </div>
                         </div>
                     </div>
-
                     <div class="form-group">
-                        <button type="submit" class="btn form-control btn-success btn-round">Kirim Reset Link</button>
-                    </div>
+                        <div class="input-icon">
+                            <span class="input-icon-addon">
+                                <i class="icon-key"></i>
+                            </span>
+                            <input id="password" type="password"
+                                class="form-control{{ $errors->has('password') ? ' is-invalid' : '' }}" name="password"
+                                required>
 
-                    <div id="message" class="form-group">
-                        <?php
-                  if (Session::has('message')){
-                    echo '<span class="btn btn-danger btn-sm form-control">' . strtoupper(Session::get('message')) . '</span>';
-                  }
-                ?>
+                            @if ($errors->has('password'))
+                            <span class="invalid-feedback" role="alert">
+                                <strong>{{ $errors->first('password') }}</strong>
+                            </span>
+                            @endif
+                        </div>
                     </div>
-                </form>
+                    <div class="form-group">
+                        <div class="input-icon">
+                            <span class="input-icon-addon">
+                                <i class="icon-key"></i>
+                            </span>
+                            <input id="password-confirm" type="password" class="form-control"
+                                name="password_confirmation" required>
+                        </div>
+                    </div>
             </div>
-        </center>
+
+            <div class="form-group">
+                <button type="submit" class="btn form-control btn-success btn-round">Reset Password</button>
+            </div>
+
+            </form>
+    </div>
+    </center>
     </div>
     <!-- ./wrapper -->
     <!--   Core JS Files   -->
