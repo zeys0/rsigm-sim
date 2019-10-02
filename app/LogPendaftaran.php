@@ -35,6 +35,7 @@ class LogPendaftaran extends Model
 
     public function riwayat_pasien()
     {
-        return $this->hasMany('App\RiwayatPasien', 'log_pendaftaran_id', 'id')->where('log_table', '<>', 'log_pendaftaran');
+        // return $this->hasMany('App\RiwayatPasien', 'log_pendaftaran_id', 'id')->where('log_table', '<>', 'log_pendaftaran');
+        return $this->hasMany('App\RiwayatPasien', 'log_pendaftaran_id', 'id');
     }
 }

@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
-
+use Illuminate\Database\Eloquent\Builder;
 use App\Http\Responses\SelectOptionResponse;
 
 use DB;
@@ -172,8 +172,11 @@ class PendaftaranController extends Controller
                             switch ($request->instalasi_id) {
                             case "1":
                                 // IGD
-                                app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($idPendaftaranCreated, $idPasienCreated, '', 'IGD', 'log_igd', $idPendaftaranCreated, '');
-                                app('App\Http\Controllers\IgdController')->createIgd($idPendaftaranCreated, $request->igd_type, Session::get('user_id'), $idPasienCreated, $request->keluhan);
+                                $idIgd = app('App\Http\Controllers\IgdController')->createIgd($idPendaftaranCreated, $request->igd_type, Session::get('user_id'), $idPasienCreated, $request->keluhan);
+                                // dd($idIgd);
+                                if ($idIgd['status']==true) {
+                                    app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($idPendaftaranCreated, $idPasienCreated, '', 'IGD', 'log_igd', $idIgd['id'], '');
+                                }
                                 break;
                             case "2":
                                 // Rawat Inap
@@ -239,8 +242,12 @@ class PendaftaranController extends Controller
             switch ($request->instalasi_id) {
                 case "1":
                     // IGD
-                    $riwayatId  = app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($idPendaftaranCreated, $request->pasien_id, '', 'IGD', 'log_igd', $idPendaftaranCreated, '');
-                    $igdId      = app('App\Http\Controllers\IgdController')->createIgd($idPendaftaranCreated, $request->igd_type, Session::get('user_id'), $request->pasien_id, $request->keluhan);
+                    $idIgd = app('App\Http\Controllers\IgdController')->createIgd($idPendaftaranCreated, $request->igd_type, Session::get('user_id'), $request->pasien_id, $request->keluhan);
+                    if ($idIgd->status==true) {
+                        app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($idPendaftaranCreated, $request->pasien_id, '', 'IGD', 'log_igd', $idIgd->id, '');
+                    }
+                    // $riwayatId  = app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($idPendaftaranCreated, $request->pasien_id, '', 'IGD', 'log_igd', $idPendaftaranCreated, '');
+                    // $igdId      = app('App\Http\Controllers\IgdController')->createIgd($idPendaftaranCreated, $request->igd_type, Session::get('user_id'), $request->pasien_id, $request->keluhan);
                     if ($request->oral_screening=='on') {
                         $idOralScreening    = app('App\Http\Controllers\OralScreeningController')->createOralScreening($idPendaftaranCreated, Session::get('user_id'), $request->pasien_id);
                     }
@@ -421,7 +428,17 @@ class PendaftaranController extends Controller
 
     Public function detailKunjunganPasien(Request $request)
     {
-        $data['dataPendaftaran'] = LogPendaftaran::where('id', '=', $request->id)->first();
+        $data['dataPendaftaran']    = LogPendaftaran::where('id', '=', $request->id)->first();
+        $form                       = array();
+        foreach ($data['dataPendaftaran']->riwayat_pasien as $dataForm) {
+            $form[]     = array(
+                'nama_transaksi'    => $dataForm->log_type,
+                'data'              => DB::table($dataForm->log_table)
+                    ->where('id', '=', $dataForm->log_id)
+                    ->first()
+            );
+        }
+        $data['form']               = $form;
         return view('pasien.form_kunjungan_pasien', $data);
     }
 }

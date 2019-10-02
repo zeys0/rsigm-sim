@@ -67,15 +67,17 @@
                   </div>
                 </div>
                 <span style="width: 100%; position: absolute; bottom: 10px; right: 20px; text-align: right; font-size: 26px; font-weight: bold;">
-                  GrandTotal : Rp. 400,000
+                  GrandTotal : Rp. 0
                 </span>
               </div>
             </div>
           </div>
           
           <div class="dropdown-divider"></div>
-            {{ $dataPendaftaran->riwayat_pasien }}
-            <div id="card-content">
+            @foreach($form as $formDetail)
+              {{ dd($form) }}
+            @endforeach
+          <div id="card-content">
           </div>
         </div>
       </div>

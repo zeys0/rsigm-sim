@@ -40,7 +40,7 @@ class IgdController extends Controller
 
     public function formIgd2(Request $request)
     {
-        $igd = LogIgd::where('id', '=', $request->id)->first();
+        $igd = LogIgd::where('pendaftaran_id', '=', $request->id)->first();
         return new IgdFormResponse($igd);
     }
 
@@ -136,25 +136,20 @@ class IgdController extends Controller
             )->id;
 
             DB::commit();
-            // all good
-            // $response         = array(
-            //     'status'          =>  true,
-            //     'message'         =>  'Tambah Data IGD Sukses',
-            //     'note'            =>  $idIgd
-            // );
-            $response = 'Tambah Data IGD Sukses';
+            $response = array(
+                'status'    => true,
+                'id'        => $idIgd,
+                'note'      => 'Create data IGD sukses.'
+            );
         } catch (\Exception $e) {
             DB::rollback();
-            // something went wrong
-            // $response   =   array(
-            //     'status'    =>  false,
-            //     'message'   =>  'Tambah Data IGD Gagal',
-            //     'note'      =>  $e->getMessage()
-            // );
-            $response = 'Tambah Data IGD Gagal Karena' . '$e->getMessage()';
+            $response = array(
+                'status'    => true,
+                'id'        => 0,
+                'note'      => $e->getMessage()
+            );
         }
-
-        return redirect('igd')->with('info', $response);
+        return $response;
     }
 
     public function updateIgd(Request $request)
