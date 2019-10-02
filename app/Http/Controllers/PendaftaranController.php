@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\IgdService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
 
@@ -72,7 +73,7 @@ class PendaftaranController extends Controller
             ->make(true);
     }
 
-    public function createPendaftaranPasien(Request $request)
+    public function createPendaftaranPasien(Request $request, IgdService $igdService)
     {
         if (empty($request->pasien_id)) {
             // return 'Pasien Baru';
@@ -176,7 +177,7 @@ class PendaftaranController extends Controller
                             case "1":
                                 // IGD
                                 app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($idPasienCreated, '', 'IGD', 'Log_igd', $idPendaftaranCreated, '');
-                                app('App\Http\Controllers\IgdController')->createLogIgd($idPendaftaranCreated, $request->igd_type, Session::get('user_id'), $idPasienCreated, $request->keluhan);
+                                $igdService->createLogIgd($idPendaftaranCreated, $request->igd_type, Session::get('user_id'), $idPasienCreated, $request->keluhan);
                                 break;
                             case "2":
                                 // Rawat Inap
@@ -243,7 +244,7 @@ class PendaftaranController extends Controller
                 case "1":
                     // IGD
                     $riwayatId  = app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($request->pasien_id, '', 'IGD', 'Log_igd', $idPendaftaranCreated, '');
-                    $igdId      = app('App\Http\Controllers\IgdController')->createLogIgd($idPendaftaranCreated, $request->igd_type, Session::get('user_id'), $request->pasien_id, $request->keluhan);
+                    $igdId      = $igdService->createLogIgd($idPendaftaranCreated, $request->igd_type, Session::get('user_id'), $request->pasien_id, $request->keluhan);
                     if ($request->oral_screening=='on') {
                         $idOralScreening    = app('App\Http\Controllers\OralScreeningController')->createOralScreening($idPendaftaranCreated, Session::get('user_id'), $request->pasien_id);
                     }
@@ -251,15 +252,12 @@ class PendaftaranController extends Controller
                 case "2":
                     // Rawat Inap
                     $riwayatId  = app('App\Http\Controllers\RiwayatPasienController')->createRiwayatPasien($request->pasien_id, '', 'IGD', 'Log_igd', $idPendaftaranCreated, '');
-                    $igdId      = app('App\Http\Controllers\IgdController')->createLogIgd($idPendaftaranCreated, $request->igd_type, Session::get('user_id'), $request->pasien_id, $request->keluhan);
-                    // echo "Your favorite color is blue!";
+                    $igdId      = $igdService->createLogIgd($idPendaftaranCreated, $request->igd_type, Session::get('user_id'), $request->pasien_id, $request->keluhan);
                     break;
                 case "3":
                     // Rawat Jalan
-                    // echo "Your favorite color is green!";
                     break;
                 default:
-                    // echo "Your favorite color is neither red, blue, nor green!";
             }
 
             $response         = array(

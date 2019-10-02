@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use App\Karyawan;
+use App\Pasien;
 use Illuminate\Http\Request;
 use App\LogIgd;
 
@@ -10,22 +12,22 @@ use Datatables;
 
 class IgdService
 {
-    public function createLogIgd($pendaftaran_id, $igd_type, $user_id, $pasien_id, $keluhan) {
+    public function createLogIgd($pendaftaranId, $igdType, $userId, $pasienId, $keluhan)
+    {
         DB::beginTransaction();
         try {
             $idIgd  = LogIgd::create(
                 [
-                    'log_pendaftaran_id'    =>  $pendaftaran_id,
-                    'igd_type'              =>  $igd_type,
+                    'log_pendaftaran_id'    =>  $pendaftaranId,
+                    'igd_type'              =>  $igdType,
                     'datetime'              =>  date('Y-m-d H:i:s'),
-                    'user_id'               =>  $user_id,
-                    'pasien_id'             =>  $pasien_id,
+                    'user_id'               =>  $userId,
+                    'pasien_id'             =>  $pasienId,
                     'keluhan_utama'         =>  $keluhan,
                     'information'           =>  array(),
                     'status_igd'            =>  'Ready'
                 ]
             )->id;
-
             DB::commit();
             return 'Tambah Data IGD Sukses';
         } catch (\Exception $e) {
@@ -34,7 +36,8 @@ class IgdService
         }
     }
 
-    public function updateLogIgd(Request $request) {
+    public function updateLogIgd(Request $request)
+    {
         DB::beginTransaction();
         try {
             LogIgd::where('id', '=', $request->igd_id)
@@ -46,17 +49,22 @@ class IgdService
                     ]
                 );
             DB::commit();
-            $response = 'Update Data Pasien IGD Sukses';
+            return 'Update Data Pasien IGD Sukses';
         } catch (\Exception $e) {
             DB::rollback();
-            $response = 'Update Data IGD Gagal Karena' . '$e->getMessage()';
+            return 'Update Data IGD Gagal Karena' . '$e->getMessage()';
         }
     }
 
     /**
      * Mengambil data log IGD diantara 2 tanggal
+     *
+     * @param  String $startDate
+     * @param  String $endDate
+     * @return mixed
      */
-    public function getLogIgdInRange(String $startDate, String $endDate) {
+    public function getLogIgdInRange(String $startDate, String $endDate)
+    {
         return LogIgd::where(
             DB::raw('LEFT(datetime,10)'),
             '>=',
@@ -78,9 +86,13 @@ class IgdService
 
     /**
      * Membuat data yang digunakan untuk datatable di tabel IGD
+     *
+     * @param $logIgdList
+     * @return mixed
      */
-    public function datatableLogIgd($data) {
-        return Datatables::of($data)
+    public function datatableLogIgd($logIgdList)
+    {
+        return Datatables::of($logIgdList)
             ->addColumn(
                 'nama_dokter',
                 function ($data) {
@@ -99,5 +111,23 @@ class IgdService
             )
             ->addIndexColumn()
             ->make(true);
+    }
+
+    public function getPasienByName(Request $request) {
+        return Pasien::select('id', 'nama', 'alamat', 'tanggal_lahir', 'telp', 'nomor_rm')
+            ->where('deleted_at', '=', null)
+            ->where(DB::raw('UPPER(nama)'), 'like', '%' . strtoupper($request->q) . '%')
+            ->offset(0)
+            ->limit($request->page)
+            ->get();
+    }
+
+    public function getDokterByName(Request $request) {
+        return Karyawan::select('id', 'nomor_induk', 'tipe', 'nama')
+            ->where('tipe', '=', 'Dokter')
+            ->where(DB::raw('UPPER(nama)'), 'like', '%' . strtoupper($request->q) . '%')
+            ->offset(0)
+            ->limit($request->page)
+            ->get();
     }
 }
