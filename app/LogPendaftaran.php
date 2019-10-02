@@ -6,34 +6,34 @@ use Illuminate\Database\Eloquent\Model;
 
 class LogPendaftaran extends Model
 {
-    protected $connection   = 'mysql';
-    protected $table        = 'log_pendaftaran';
-    protected $softDelete   = true;
+    protected $connection = 'mysql';
+    protected $table = 'log_pendaftaran';
+    protected $softDelete = true;
 
-    protected $fillable     = [
+    protected $fillable = [
         'id',
         'nomor_pendaftaran',
         'pasien_id',
         'nomor_rm',
-        'datetime', 
-        'user_id', 
-        'instalasi_id'
+        'datetime',
+        'user_id',
+        'instalasi_id',
     ];
 
-    protected $hidden       = [
+    protected $hidden = [
     ];
 
-    public function pasien() 
+    public function pasien()
     {
         return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
     }
 
-    // public function user() 
+    // public function user()
     // {
     //     return $this->belongsTo('App\Users', 'user_id', 'id');
     // }
 
-    public function master_instalasi() 
+    public function master_instalasi()
     {
         return $this->belongsTo('App\MasterInstalasi', 'instalasi_id', 'id');
     }

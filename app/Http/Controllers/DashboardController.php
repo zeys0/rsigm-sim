@@ -13,17 +13,6 @@ use Carbon\Carbon;
 
 class DashboardController extends Controller
 {
-
-    public function __construct()
-    {
-        $this->app    = array(
-            'title'         =>  'RSIGM Sultan Agung',
-            'description'   =>  'RSIGM Sultan Agung',
-            'keywords'      =>  'RSIGM Sultan Agung',
-            'author'        =>  'RSIGM Sultan Agung'
-        );
-    }
-
     public function headerCount(Request $request)
     {
         $pengunjung         = LogPendaftaran::where(DB::raw('LEFT(datetime,10)'), '=', date('Y-m-d'))->count();

@@ -6,11 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class RiwayatPasien extends Model
 {
-    protected $connection   = 'mysql';
-    protected $table        = 'riwayat_pasien';
-    protected $softDelete   = true;
+    protected $connection = 'mysql';
+    protected $table = 'riwayat_pasien';
+    protected $softDelete = true;
 
-    protected $fillable     = [
+    protected $fillable = [
         'id',
         'pasien_id',
         'nomor_rm',
@@ -18,13 +18,13 @@ class RiwayatPasien extends Model
         'log_table',
         'log_id',
         'nomor_referensi',
-        'datetime'
+        'datetime',
     ];
 
     protected $hidden = [
         'created_at',
         'updated_at',
-        'deleted_at'
+        'deleted_at',
     ];
 
     public function pasien()
