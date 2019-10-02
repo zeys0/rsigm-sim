@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>RSIGM Sultan Agung</title>
+    <meta content='width=device-width, initial-scale=1.0, shrink-to-fit=no' name='viewport' />
+    <link rel="icon" href="{{ asset('assets/img/favicon.png') }}" type="image/x-icon" />
+
+    <!-- Fonts and icons -->
+    <script src="{{ asset('atlantis/js/plugin/webfont/webfont.min.js')}}"></script>
+    <script>
+        WebFont.load({
+            google: { "families": ["Lato:300,400,700,900"] },
+            custom: {
+                "families": [
+                    "Flaticon",
+                    "Font Awesome 5 Solid",
+                    "Font Awesome 5 Regular",
+                    "Font Awesome 5 Brands",
+                    "simple-line-icons"
+                ],
+                urls: ["{{ asset('atlantis/css/fonts.min.css') }}"]
+            },
+            active: function () {
+                sessionStorage.fonts = true;
+            }
+        });
+    </script>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="{{ asset('atlantis/css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('atlantis/css/atlantis.css') }}">
+
+    <style type="text/css">
+        .login_page {
+            background-image: url("{{ asset('atlantis/img/bg-3.jpg') }}");
+            background-repeat: no-repeat;
+            background-size: cover;
+            height: auto;
+        }
+
+        .box_login {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 30em;
+            height: 18em;
+            margin-top: -18em;
+            /*set to a negative number 1/2 of your height*/
+            margin-left: -15em;
+            /*set to a negative number 1/2 of your width*/
+        }
+    </style>
+</head>
+
+<body class="login_page">
+    <div class="wrapper">
+        <div id="overlay"></div>
+        <center>
+            <div class="box_login" style="max-width: 400px;">
+                <form id="form-login" method="post" action="{{ url('password/email') }}">
+                    {{ csrf_field() }} {{ method_field('POST') }}
+                    <div>
+                        <center>
+                            <img src="{{ asset('assets\img\logo.png') }}" style="height: 100px; width: 100px;">
+                            <br><br>
+                            <span style="font-size: 20px;">RSIGM Sultan Agung</span>
+                            <br><br>
+                            <span>Silahkan Masukkan Email Anda Untuk Mereset Password</span>
+                            <br><br>
+                        </center>
+                    </div>
+                    <div class="form-group">
+                        <div class="input-icon">
+                            <span class="input-icon-addon">
+                                <i class="icon-user"></i>
+                            </span>
+                            <input id="email" name="email" type="mail" class="form-control" placeholder="E-mail"
+                                autocomplete="off">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <button type="submit" class="btn form-control btn-success btn-round">Kirim Reset Link</button>
+                    </div>
+
+                    <div id="message" class="form-group">
+                        <?php
+                  if (Session::has('message')){
+                    echo '<span class="btn btn-danger btn-sm form-control">' . strtoupper(Session::get('message')) . '</span>';
+                  }
+                ?>
+                    </div>
+                </form>
+            </div>
+        </center>
+    </div>
+    <!-- ./wrapper -->
+    <!--   Core JS Files   -->
+    <script src="{{ asset('atlantis/js/core/jquery.3.2.1.min.js') }}"></script>
+    <script src="{{ asset('atlantis/js/core/bootstrap.min.js') }}"></script>
+    <!-- jQuery UI -->
+    <script src="{{ asset('atlantis/js/plugin/jquery-ui-1.12.1.custom/jquery-ui.min.js') }}"></script>
+    <!-- Atlantis JS -->
+    <script src="{{ asset('atlantis/js/atlantis.min.js') }}"></script>
+    <script type="text/javascript">
+        function first() {
+            $('#message').fadeOut(5000);
+        };
+
+        $(document).ready(function () {
+            setTimeout(function () {
+                $('#username').val('');
+                $('#password').val('');
+                console.log('ok');
+            }, 500);
+        });
+    </script>
+</body>
+
+</html>
