@@ -39,12 +39,16 @@ class IgdService
 
     public function updateLogIgd(Request $request)
     {
+        $information = array_filter($request->all());
+        unset($information['_token']);
+        unset($information['_method']);
+        unset($information['igd_id']);
         DB::beginTransaction();
         try {
             LogIgd::where('id', '=', $request->igd_id)
                 ->update(
                     [
-                        'information'       => json_encode(array_filter($request->all())),
+                        'information'       => json_encode($information),
                         'dokter_id'         => $request->id_dokter,
                         'keluhan_utama'     => $request->keluhan_utama
                     ]
