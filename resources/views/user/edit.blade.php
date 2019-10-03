@@ -1,9 +1,5 @@
 @extends('layouts.master_a')
 
-@section('title')
-Edit Data User #{{ $user->nama }}
-@endsection
-
 @section('body')
 <div class="panel-header bg-primary-gradient">
     <div class="page-inner py-5">
@@ -28,7 +24,7 @@ Edit Data User #{{ $user->nama }}
             <div class="card full-height">
                 <div class="card-body">
 
-                    <form method="POST" action="{{ url('/user/' . $user->id) }}" accept-charset="UTF-8"
+                    <form method="POST" action="{{ url('admin/datausers/' . $user->id) }}" accept-charset="UTF-8"
                         class="form-horizontal form-bordered" enctype="multipart/form-data">
                         {{ method_field('PATCH') }}
                         {{ csrf_field() }}
@@ -39,7 +35,7 @@ Edit Data User #{{ $user->nama }}
                                     <div class="form-group">
                                         <label for="name" class="control-label"><strong>Nama</strong></label>
                                         <input id="name" name="name" class="form-control form-control-sm m-input"
-                                            type="text" placeholder="Nama">
+                                            type="text" placeholder="Nama" value="{{ $user->name }}">
                                     </div>
                                 </div>
                                 <div class="col-md-2"></div>
@@ -48,7 +44,7 @@ Edit Data User #{{ $user->nama }}
                                         <label for="username" class="control-label"><strong>Username</strong></label>
                                         <input id="username" name="username"
                                             class="form-control form-control-sm m-input" type="text"
-                                            placeholder="Username">
+                                            placeholder="Username" value="{{ $user->username }}">
                                     </div>
                                 </div>
                                 <div class="col-md-5">
@@ -67,7 +63,7 @@ Edit Data User #{{ $user->nama }}
                                     <div class="form-group">
                                         <label for="email" class="control-label"><strong>E-Mail</strong></label>
                                         <input id="email" name="email" class="form-control form-control-sm m-input"
-                                            type="email" placeholder="E-Mail">
+                                            type="email" placeholder="E-Mail" value="{{ $user->email }}">
                                     </div>
                                 </div>
                                 <div class="col-md-5">
@@ -75,7 +71,7 @@ Edit Data User #{{ $user->nama }}
                                         <label for="password" class="control-label"><strong>Password</strong></label>
                                         <input id="password" name="password"
                                             class="form-control form-control-sm m-input" type="password"
-                                            placeholder="Password">
+                                            placeholder="Password" value="">
                                     </div>
                                 </div>
                                 <div class="col-md-2"></div>
@@ -150,12 +146,12 @@ Edit Data User #{{ $user->nama }}
 
 @section('css')
 <!-- iCheck -->
-<link rel="stylesheet" href="{{ asset('vendor/iCheck/square/blue.css') }}">
+<link rel="stylesheet" href="{{ asset('atlantis/js/plugin/iCheck/square/blue.css') }}">
 
 @endsection
-@section('js')
+@section('javascript')
 <!-- iCheck -->
-<script src="{{ asset('vendor/iCheck/icheck.min.js') }}"></script>
+<script src="{{ asset('atlantis/js/plugin/iCheck/icheck.min.js') }}"></script>
 
 <script class="text/javascript">
     $(document).ready(function () {

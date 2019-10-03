@@ -1,9 +1,5 @@
 @extends('layouts.master_a')
 
-@section('title')
-Data User
-@endsection
-
 @section('body')
 <div class="panel-header bg-primary-gradient">
     <div class="page-inner py-5">
@@ -27,16 +23,16 @@ Data User
         <div class="col-md-12">
             <div class="card full-height">
                 <div class="card-body">
-
                     <div class="row">
                         <div class="col-md-4">
-                            <a href="{{ url('admin/datausers/create') }}" class="btn btn-success btn-sm"
+                            <a href="{{ url('admin/datausers/create') }}" class="btn btn-primary btn-sm"
                                 title="Tambah Data Karyawan">
                                 <i class="fa fa-plus" aria-hidden="true"></i> Tambah User
                             </a>
                         </div>
-                        <div class="col-md-4 col-md-offset-4">
-                            <form method="GET" action="{{ url('/user') }}" accept-charset="UTF-8" role="search">
+                        <div class="col-md-4 ml-auto">
+                            <form method="GET" action="{{ url('admin/datausers') }}" accept-charset="UTF-8"
+                                role="search">
                                 <div class="input-group">
                                     <input type="text" class="form-control" name="search" placeholder="Search..."
                                         value="{{ request('search') }}">
@@ -52,53 +48,51 @@ Data User
 
                     <div class="row">
                         @foreach($user as $item)
-                        <div class="col-md-4 col-lg-3">
-                            <section class="panel">
-                                <div class="panel-body">
-                                    <div class="thumb-info mb-md">
-                                        <img src="@if(is_null($item->image)){{ asset('images/!logged-user.jpg') }}@else{{ asset('images/imageuser/'. $item->image) }}@endif"
-                                            class="rounded img-responsive" alt="{{ $item->nama }}">
-                                        <div class="thumb-info-title">
-                                            <span class="thumb-info-inner">{{ $item->nama }}</span>
-
+                        <div class="col-md-4">
+                            <div class="card card-post card-round">
+                                <img class="card-img-top"
+                                    src="@if(is_null($item->image)){{ asset('images/!logged-user.jpg') }}@else{{ asset('images/imageuser/'. $item->image) }}@endif"
+                                    alt="Card image cap">
+                                <div class="card-body">
+                                    <div class="d-flex">
+                                        <div class="avatar">
+                                            <img src="@if(is_null($item->image)){{ asset('images/!logged-user.jpg') }}@else{{ asset('images/imageuser/'. $item->image) }}@endif"
+                                                alt="" class="avatar-img rounded-circle">
+                                        </div>
+                                        <div class="info-post ml-2">
+                                            <p class="username">{{ $item->name }}</p>
+                                            <p class="date text-muted">{{ $item->email }}</p>
                                         </div>
                                     </div>
-                                    <hr class="dotted short">
+                                    <div class="separator-solid"></div>
+                                    <p class="card-category text-info mb-1"><a href="#"></a></p>
+                                    <h3 class="card-title">
+                                        <a href="#"></a>
+                                    </h3>
                                     <a href="{{ url('admin/datausers/' . $item->id . '/profil') }}"><button
-                                            type="button" class="mb-xs mt-xs mr-xs btn btn-sm"><i
-                                                class="fa fa-cloud"></i>Profil</button></a>
+                                            type="button" class="btn btn-primary btn-rounded btn btn-sm"><i
+                                                class="fa fa-cloud"></i> Profil</button></a>
                                     <a href="{{ url('admin/datausers/' . $item->id . '/edit') }}"
-                                        title="Edit User"><button class="btn btn-primary btn-sm"><i
+                                        title="Edit User"><button class="btn btn-success btn-rounded btn-sm"><i
                                                 class="fa fa-pencil-square-o" aria-hidden="true"></i>
                                             Edit</button></a>
-                                    <form method="POST" action="{{ url('/user' . '/' . $item->id) }}"
+                                    <form method="POST" action="{{ url('/admin/datausers' . '/' . $item->id) }}"
                                         accept-charset="UTF-8" style="display:inline">
                                         {{ method_field('DELETE') }}
                                         {{ csrf_field() }}
-                                        <button type="submit" class="btn btn-danger btn-sm" title="Delete User"
+                                        <button type="submit" class="btn btn-danger btn-rounded btn-sm"
+                                            title="Delete User"
                                             onclick="return confirm(&quot;Yakin Akan dihapus?&quot;)"><i
                                                 class="fa fa-trash-o" aria-hidden="true"></i> Delete</button>
                                     </form>
-
-                                    <hr class="dotted short">
-                                    <ul class="simple-user-list">
-                                        <li>
-                                            <span class="title">Alamat Email :</span>
-                                            <span class="message truncate">{{ $item->email }}</span>
-                                            <span class="title">Username :</span>
-                                            <span class="message truncate">{{ $item->username }}</span>
-                                        </li>
-                                    </ul>
-
                                 </div>
-                            </section>
-
+                            </div>
                         </div>
-                        @endforeach
-
                     </div>
+                    @endforeach
 
                 </div>
+
             </div>
         </div>
     </div>

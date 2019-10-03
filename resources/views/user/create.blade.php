@@ -28,7 +28,7 @@ Register User
             <div class="card full-height">
                 <div class="card-body">
 
-                    <form method="POST" action="{{ url('/user') }}" accept-charset="UTF-8"
+                    <form method="POST" action="{{ url('admin/datausers') }}" accept-charset="UTF-8"
                         class="form-horizontal form-bordered" enctype="multipart/form-data">
                         {{ csrf_field() }}
 
@@ -80,11 +80,11 @@ Register User
                                 <div class="col-md-2"></div>
                                 <div class="col-md-5">
                                     <div class="form-group">
-                                        <label for="password" class="control-label"><strong>Konfirmasi
+                                        <label for="password_confirm" class="control-label"><strong>Konfirmasi
                                                 Password</strong></label>
-                                        <input id="password" name="password"
+                                        <input id="password_confirm" name="password_confirm"
                                             class="form-control form-control-sm m-input" type="password"
-                                            placeholder="Password">
+                                            placeholder="Konfirmasi Password">
                                     </div>
                                 </div>
                             </div>
@@ -95,7 +95,6 @@ Register User
                                 <h4>Permission User</h4>
                             </div>
                         </div>
-
                         <hr class="mt-md mb-md">
                         <div class="row check_group">
                             <div class="col-md-2">
@@ -165,12 +164,12 @@ Register User
 
 @section('css')
 <!-- iCheck -->
-<link rel="stylesheet" href="{{ asset('vendor/iCheck/square/blue.css') }}">
+<link rel="stylesheet" href="{{ asset('atlantis/js/plugin/iCheck/square/blue.css') }}">
 
 @endsection
-@section('js')
+@section('javascript')
 <!-- iCheck -->
-<script src="{{ asset('vendor/iCheck/icheck.min.js') }}"></script>
+<script src="{{ asset('atlantis/js/plugin/iCheck/icheck.min.js') }}"></script>
 
 <script class="text/javascript">
     $(document).ready(function () {
