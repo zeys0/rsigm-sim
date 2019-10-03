@@ -1,9 +1,5 @@
 @extends('layouts.master_a')
 
-@section('title')
-Profil User #{{ $user->nama }}
-@endsection
-
 @section('body')
 <div class="panel-header bg-primary-gradient">
     <div class="page-inner py-5">
@@ -23,228 +19,221 @@ Profil User #{{ $user->nama }}
         {!! session('info') !!}
     </div>
     @endif
-    <div class="row mt--2">
-        <div class="col-md-12">
-            <div class="card full-height">
-                <div class="card-body">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card card-with-nav">
+                <div class="card-header">
+                    <div class="row row-nav-line">
+                        <ul class="nav nav-tabs nav-line nav-color-secondary w-100 pl-3" role="tablist">
+                            <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#profile" role="tab"
+                                    aria-selected="false">Profile</a> </li>
+                        </ul>
+                    </div>
+                </div>
+                <form method="POST" action="{{ url('/user/' . $user->id . '/profil') }}" accept-charset="UTF-8"
+                    class="form-horizontal form-bordered" enctype="multipart/form-data">
+                    {{ method_field('PATCH') }}
+                    {{ csrf_field() }}
 
-                    <!-- start: page -->
-                    <div class="row">
-                        <div class="col-md-4 col-lg-3">
-                            <section class="panel">
-                                <div class="panel-body">
-                                    <div class="thumb-info mb-md">
-                                        <img src="@if(is_null($user->image)){{ asset('images/!logged-user.jpg') }}@else{{ asset('images/imageuser/'.$user->image) }}@endif"
-                                            id="imageFoto" class="rounded img-responsive" alt="{{ $user->nama }}">
-                                        <div class="thumb-info-title">
-                                            <span class="thumb-info-inner">{{ $user->nama }}</span>
-                                            <span class="thumb-info-type"></span>
-                                        </div>
-                                    </div>
-                                    <hr class="dotted short">
-                                    <div class="form-group">
-                                        <form enctype="multipart/form-data"
-                                            action="{{ url('/user/' . $user->id . '/uploadfoto') }}" method="POST">
-                                            {{ csrf_field() }}
-                                            <input type="file" id="image" name="image" />
-                                            <input type="submit"
-                                                class="mb-xs mt-xs mr-xs btn btn-block btn-sm btn-warning" name="image"
-                                                value="Upload Image" />
-                                        </form>
-                                    </div>
-                                    <hr class="dotted short">
+                    <div class="card-body">
+                        <div class="row mt-3">
+                            <div class="col-md-6">
+                                <div class="form-group form-group-default">
+                                    <label>Name</label>
+                                    <input type="text" class="form-control" name="name" placeholder="Name"
+                                        value="{{ $user->name }}">
                                 </div>
-                            </section>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group form-group-default">
+                                    <label>Email</label>
+                                    <input type="email" class="form-control" name="email" placeholder="Name"
+                                        value="{{ $user->email }}">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-md-8">
+                                <div class="form-group form-group-default">
+                                    <label>Role</label>
+                                    <select name="role" id="role" class="form-control"
+                                        value="{{ $user->role['name'] }}">
+                                        <option value="">Pilih Role</option>
+                                        @foreach ($roles as $key => $value)
+                                        <option value="{{ $key }}">{{ $value }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="password">Password</label>
+                                <input id="password" name="password" class="form-control form-control-sm m-input"
+                                    type="password" placeholder="Password">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="password_confirm">Konfirmasi Password</strong></label>
+                                <input id="password_confirm" name="password_confirm"
+                                    class="form-control form-control-sm m-input" type="password"
+                                    placeholder="Konfirmasi Password">
+                            </div>
+                        </div>
+                        <div class="text-right mt-3 mb-3">
+                            <button class="btn btn-success">Simpan</button>
                         </div>
                     </div>
 
-                    <div class="col-md-8 col-lg-9">
-
-                        <div class="panel-body">
-
-                            <form method="POST" action="{{ url('/user/' . $user->id . '/profil') }}"
-                                accept-charset="UTF-8" class="form-horizontal form-bordered"
-                                enctype="multipart/form-data">
-                                {{ method_field('PATCH') }}
-                                {{ csrf_field() }}
-
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="col-md-5">
-                                            <div class="form-group">
-                                                <label for="name" class="control-label"><strong>Nama</strong></label>
-                                                <input id="name" name="name"
-                                                    class="form-control form-control-sm m-input" type="text"
-                                                    placeholder="Nama" readonly>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-2"></div>
-                                        <div class="col-md-5">
-                                            <div class="form-group">
-                                                <label for="username"
-                                                    class="control-label"><strong>Username</strong></label>
-                                                <input id="username" name="username"
-                                                    class="form-control form-control-sm m-input" type="text"
-                                                    placeholder="Username" readonly>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-5">
-                                            <div class="form-group">
-                                                <label for="role" class="control-label"><strong>Role</strong></label>
-                                                <select name="role" id="role" class="form-control">
-                                                    <option value="">Pilih Role</option>
-                                                    @foreach ($roles as $key => $value)
-                                                    <option value="{{ $key }}">{{ $value }}</option>
-                                                    @endforeach
-                                                </select>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-2"></div>
-                                        <div class="col-md-5">
-                                            <div class="form-group">
-                                                <label for="email" class="control-label"><strong>E-Mail</strong></label>
-                                                <input id="email" name="email"
-                                                    class="form-control form-control-sm m-input" type="email"
-                                                    placeholder="E-Mail" readonly>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-5">
-                                            <div class="form-group">
-                                                <label for="password"
-                                                    class="control-label"><strong>Password</strong></label>
-                                                <input id="password" name="password"
-                                                    class="form-control form-control-sm m-input" type="password"
-                                                    placeholder="Password" readonly>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-2"></div>
-                                        <div class="col-md-5">
-                                            <div class="form-group">
-                                                <label for="password" class="control-label"><strong>Konfirmasi
-                                                        Password</strong></label>
-                                                <input id="password" name="password"
-                                                    class="form-control form-control-sm m-input" type="password"
-                                                    placeholder="Password" readonly>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <hr class="mt-md mb-md">
-                                <div class="row">
-                                    <div class="col-md-3">
-                                        <h4>Permission User</h4>
-                                    </div>
-                                </div>
-
-                                <hr class="mt-md mb-md">
-                                <div class="row check_group">
-                                    <div class="col-md-2">
-                                        <h5>Menu Sistem Admin</h5>
-                                    </div>
-                                    <div class="col-md-2">
-                                        <div class="checkbox">
-                                            <label>
-                                                <input type="checkbox" class="check_all input-icheck"> Pilih semua
-                                            </label>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-8">
-                                        <div class="col-md-12">
-                                            <div class="checkbox">
-                                                <label>
-                                                    <input class="input-icheck" name="permissions[]" type="checkbox"
-                                                        value="user.list">
-                                                    Lihat List Data User
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-12">
-                                            <div class="checkbox">
-                                                <label>
-                                                    <input class="input-icheck" name="permissions[]" type="checkbox"
-                                                        value="user.create"> Tambah Data User
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-12">
-                                            <div class="checkbox">
-                                                <label>
-                                                    <input class="input-icheck" name="permissions[]" type="checkbox"
-                                                        value="user.edit">
-                                                    Edit Data User
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-12">
-                                            <div class="checkbox">
-                                                <label>
-                                                    <input class="input-icheck" name="permissions[]" type="checkbox"
-                                                        value="user.delete"> Delete Data User
-                                                </label>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-
-                                <hr class="mt-md mb-md">
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <button type="submit" class="btn btn-primary pull-right">Simpan</button>
-                                    </div>
-                                </div>
-                            </form>
-
-
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card card-profile">
+                <div class="card-header"
+                    style="background-image: url('@if(is_null($user->image)){{ asset('images/!logged-user.jpg') }}@else{{ asset('images/imageuser/'. $user->image) }}@endif')">
+                    <div class="profile-picture">
+                        <div class="avatar avatar-xl">
+                            <img src="@if(is_null($user->image)){{ asset('images/!logged-user.jpg') }}@else{{ asset('images/imageuser/'. $user->image) }}@endif"
+                                class="avatar-img rounded-circle">
                         </div>
                     </div>
                 </div>
+                <div class="card-body">
+                    <div class="user-profile text-center">
+                        <div class="name">{{ $user->name}}</div>
+                        <div class="job">{{ $user->email }}</div>
+                        <div class="desc"></div>
+                        <div class="view-profile">
+                            <a href="#" class="btn btn-secondary btn-block">Upload Foto</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                </div>
             </div>
         </div>
-        @endsection
+    </div>
 
-        @section('css')
-        <!-- iCheck -->
-        <link rel="stylesheet" href="{{ asset('vendor/iCheck/square/blue.css') }}">
+    @role('admin')
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card card-with-nav">
+                <div class="card-body">
 
-        @endsection
-        @section('js')
-        <!-- iCheck -->
-        <script src="{{ asset('vendor/iCheck/icheck.min.js') }}"></script>
+                    <hr class="mt-md mb-md">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <h4>Permission User</h4>
+                        </div>
+                    </div>
 
-        <script class="text/javascript">
-            $(document).ready(function () {
-                //initialize iCheck
-                $('input[type="checkbox"].input-icheck, input[type="radio"].input-icheck').iCheck({
-                    checkboxClass: 'icheckbox_square-blue',
-                    radioClass: 'iradio_square-blue'
-                });
-                $(document).on('ifChecked', '.check_all', function () {
-                    $(this).closest('.check_group').find('.input-icheck').each(function () {
-                        $(this).iCheck('check');
-                    });
-                });
-                $(document).on('ifUnchecked', '.check_all', function () {
-                    $(this).closest('.check_group').find('.input-icheck').each(function () {
-                        $(this).iCheck('uncheck');
-                    });
-                });
-                $('.check_all').each(function () {
-                    var length = 0;
-                    var checked_length = 0;
-                    $(this).closest('.check_group').find('.input-icheck').each(function () {
-                        length += 1;
-                        if ($(this).iCheck('update')[0].checked) {
-                            checked_length += 1;
-                        }
-                    });
-                    length = length - 1;
-                    if (checked_length != 0 && length == checked_length) {
-                        $(this).iCheck('check');
-                    }
-                });
+                    <hr class="mt-md mb-md">
+                    <div class="row check_group">
+                        <div class="col-md-2">
+                            <h5>Menu Sistem Admin</h5>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="checkbox">
+                                <label>
+                                    <input type="checkbox" class="check_all input-icheck"> Pilih semua
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="col-md-12">
+                                <div class="checkbox">
+                                    <label>
+                                        <input class="input-icheck" name="permissions[]" type="checkbox"
+                                            value="user.list">
+                                        Lihat List Data User
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="checkbox">
+                                    <label>
+                                        <input class="input-icheck" name="permissions[]" type="checkbox"
+                                            value="user.create"> Tambah Data User
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="checkbox">
+                                    <label>
+                                        <input class="input-icheck" name="permissions[]" type="checkbox"
+                                            value="user.edit">
+                                        Edit Data User
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="checkbox">
+                                    <label>
+                                        <input class="input-icheck" name="permissions[]" type="checkbox"
+                                            value="user.delete"> Delete Data User
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <hr class="mt-md mb-md">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <button type="submit" class="btn btn-primary pull-right">Simpan</button>
+                        </div>
+                    </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    @endrole
+</div>
+
+@endsection
+
+@section('css')
+<!-- iCheck -->
+<link rel="stylesheet" href="{{ asset('vendor/iCheck/square/blue.css') }}">
+
+@endsection
+@section('javascript')
+<!-- iCheck -->
+<script src="{{ asset('vendor/iCheck/icheck.min.js') }}"></script>
+
+<script class="text/javascript">
+    $(document).ready(function () {
+        //initialize iCheck
+        $('input[type="checkbox"].input-icheck, input[type="radio"].input-icheck').iCheck({
+            checkboxClass: 'icheckbox_square-blue',
+            radioClass: 'iradio_square-blue'
+        });
+        $(document).on('ifChecked', '.check_all', function () {
+            $(this).closest('.check_group').find('.input-icheck').each(function () {
+                $(this).iCheck('check');
             });
+        });
+        $(document).on('ifUnchecked', '.check_all', function () {
+            $(this).closest('.check_group').find('.input-icheck').each(function () {
+                $(this).iCheck('uncheck');
+            });
+        });
+        $('.check_all').each(function () {
+            var length = 0;
+            var checked_length = 0;
+            $(this).closest('.check_group').find('.input-icheck').each(function () {
+                length += 1;
+                if ($(this).iCheck('update')[0].checked) {
+                    checked_length += 1;
+                }
+            });
+            length = length - 1;
+            if (checked_length != 0 && length == checked_length) {
+                $(this).iCheck('check');
+            }
+        });
+    });
 
-        </script>
+</script>
 
-        @endsection
+@endsection

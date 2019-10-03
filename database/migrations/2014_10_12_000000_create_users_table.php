@@ -31,7 +31,8 @@ class CreateUsersTable extends Migration
             $table->string('anggota_id', 20)->nullable();
             $table->string('cabang_id', 20)->nullable();
             $table->rememberToken();
-            // $table->timestamps();
+            $table->softDeletes();
+            $table->timestamps();
         });
     }
 

@@ -91,7 +91,7 @@ class UsersController extends Controller
         $permissions = $request->input('permissions');
         $user->givePermissionTo($permissions);
 
-        alert()->success('Menambahkan User Baru', 'Sukses')->autoclose(4500);
+        // alert()->success('Menambahkan User Baru', 'Sukses')->autoclose(4500);
 
         return redirect()->back();
     }
@@ -117,6 +117,7 @@ class UsersController extends Controller
             $roles[$key] = $value;
         }
 
+        dd($roles);
         $misi = $user->getAllPermissions();
         $permission = [];
         foreach ($misi as $perm) {
@@ -137,9 +138,9 @@ class UsersController extends Controller
      */
     public function update(Request $request, $id)
     {
-        if (!auth()->user()->can('user.edit')) {
-            abort(403, 'Anda Tidak Diijinkan Melakukan Aksi Ini.');
-        }
+        // if (!auth()->user()->can('user.edit')) {
+        //     abort(403, 'Anda Tidak Diijinkan Melakukan Aksi Ini.');
+        // }
 
         $user_data = $request->all();
 
@@ -165,7 +166,7 @@ class UsersController extends Controller
         //$user->revokePermissionTo($permissions);
         $user->syncPermissions($permissions);
 
-        alert()->success('Mengupdate Data User', 'Sukses')->autoclose(4500);
+        // alert()->success('Mengupdate Data User', 'Sukses')->autoclose(4500);
 
         return redirect()->back();
     }
@@ -179,12 +180,12 @@ class UsersController extends Controller
      */
     public function destroy($id)
     {
-        if (!auth()->user()->can('user.delete')) {
-            abort(403, 'Anda Tidak Diijinkan Melakukan Aksi Ini.');
-        }
-
+        // if (!auth()->user()->can('user.delete')) {
+        //     abort(403, 'Anda Tidak Diijinkan Melakukan Aksi Ini.');
+        // }
         User::destroy($id);
-        alert()->success('Menghapus Data User', 'Sukses')->autoclose(4500);
+
+        // alert()->success('Menghapus Data User', 'Sukses')->autoclose(4500);
 
         return redirect()->back();
     }
@@ -194,7 +195,7 @@ class UsersController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function getProfile($id)
+    public function profil($id)
     {
         $user = User::findOrFail($id);
 
@@ -244,9 +245,9 @@ class UsersController extends Controller
      */
     public function storefotoUpload(Request $request, $id)
     {
-        if (!auth()->user()->can('user.edit')) {
-            abort(403, 'Anda Tidak Diijinkan Melakukan Aksi Ini.');
-        }
+        // if (!auth()->user()->can('user.edit')) {
+        //     abort(403, 'Anda Tidak Diijinkan Melakukan Aksi Ini.');
+        // }
 
         $requestData = $request->all();
 

@@ -4,7 +4,7 @@
         <div class="sidebar-content">
             <ul class="nav nav-primary">
                 <li class="nav-item">
-                    <a href="{{ url('/') }}">
+                    <a href="{{ url('/home') }}">
                         <i class="la flaticon-analytics"></i>
                         <p>Dashboard</p>
                     </a>
