@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\PendaftaranRequest;
 use App\Services\PendaftaranService;
+use App\Services\RiwayatPasienService;
+use App\Http\Responses\IgdFormResponse;
 use Illuminate\Http\Request;
 use App\Http\Responses\SelectOptionResponse;
 use DB;
@@ -14,6 +16,8 @@ use App\MasterUnit;
 use App\RiwayatPasien;
 use Datatables;
 use Carbon\Carbon;
+
+use App\LogIgd;
 
 class PendaftaranController extends Controller
 {
@@ -218,12 +222,24 @@ class PendaftaranController extends Controller
         $data['dataPendaftaran'] = LogPendaftaran::where('id', '=', $request->id)->first();
         $form = array();
         foreach ($data['dataPendaftaran']->riwayat_pasien as $dataForm) {
-            $form[] = array(
-                'nama_transaksi' => $dataForm->log_type,
-                'data' => DB::table($dataForm->log_table)
-                    ->where('id', '=', $dataForm->log_id)
-                    ->first(),
-            );
+            // $form[] = array(
+            //     'nama_transaksi' => $dataForm->log_type,
+            //     'data' => DB::table($dataForm->log_table)
+            //         ->where('id', '=', $dataForm->log_id)
+            //         ->first(),
+            // );
+            
+            switch ($dataForm->log_type) {
+                case 'Pendaftaran':
+                    $igd        = LogIgd::where('id', '=', $dataForm->log_id)->first();
+                    $form[]     = new IgdFormResponse($igd);
+                    break;
+                case 'Oral Screening':
+                    // Rawat Jalan
+                    break;
+                default:
+                // echo "Your favorite color is neither red, blue, nor green!";
+            }
         }
         $data['form'] = $form;
 

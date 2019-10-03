@@ -74,9 +74,9 @@
           </div>
           
           <div class="dropdown-divider"></div>
-            @foreach($form as $formDetail)
+            
               {{ dd($form) }}
-            @endforeach
+
           <div id="card-content">
           </div>
         </div>
