@@ -2,7 +2,7 @@
 
 @section('css')
 <!-- code css here -->
-<style>  
+<style>
 </style>
 @endsection
 
@@ -189,7 +189,7 @@
                   </div>
                 </div>
               </div>
-        
+
               <!-- tab pasien lama -->
               <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab" style="min-height: 150px;">
                 <div class="row">
@@ -198,7 +198,7 @@
                       <label class="col-md-4 col-form-label" style="text-align: left;">Cari Nama Pasien</label>
                       <div class="col-md-8 p-0">
                         <select id="pasien_id" name="pasien_id" class="form-group input-full required select2" style="width: 100%;">
-                          
+
                         </select>
                       </div>
                     </div>
@@ -222,7 +222,7 @@
                 </div>
               </div>
             </div>
-            
+
             <div class="row">
               <div class="col-md-6">
                 <div class="form-group form-inline">
@@ -431,7 +431,14 @@
             }
           },
           error: function (jqXHR, textStatus, errorThrown) {
-            console.log(textStatus, errorThrown);
+            if (jqXHR.status == 422) {
+                swal({
+                    title: jqXHR.responseJSON.message,
+                    text: Object.values(jqXHR.responseJSON.errors).map(error => error[0]).join('\n'),
+                    type: 'error',
+                    icon: 'error'
+                });
+            }
           }
         });
       } else {

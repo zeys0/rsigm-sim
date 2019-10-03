@@ -11,41 +11,29 @@ use Datatables;
 
 class IgdService
 {
-    public function createLogIgd(int $pendaftaranId, String $igdType, int $userId, int $pasienId, $keluhan)
+    protected $riwayatPasienService;
+    public function __construct(RiwayatPasienService $riwayatPasienService)
     {
-        DB::beginTransaction();
-        try {
-            $idIgd = LogIgd::create(
-                [
-                    'log_pendaftaran_id' => $pendaftaranId,
-                    'igd_type' => $igdType,
-                    'form_type' => $this->igdFormType($igdType),
-                    'datetime' => date('Y-m-d H:i:s'),
-                    'user_id' => $userId,
-                    'pasien_id' => $pasienId,
-                    'keluhan_utama' => $keluhan,
-                    'information' => json_encode(array()),
-                    'status_igd' => 'Ready',
-                ]
-            )->id;
-            DB::commit();
-            $response = array(
-                'status' => true,
-                'id' => $idIgd,
-                'message' => 'Tambah Data IGD Sukses',
-                'note' => '',
-            );
-        } catch (\Exception $e) {
-            DB::rollback();
-            $response = array(
-                'status' => false,
-                'id' => 0,
-                'message' => 'Tambah Data IGD Gagal',
-                'note' => $e->getMessage(),
-            );
-        }
+        $this->riwayatPasienService = $riwayatPasienService;
+    }
 
-        return $response;
+    public function createLogIgd(int $pendaftaranId, String $igdType, int $userId, int $pasienId, ?string $keluhan)
+    {
+        $idIgd = LogIgd::create(
+            [
+                'log_pendaftaran_id' => $pendaftaranId,
+                'igd_type' => $igdType,
+                'form_type' => $this->igdFormType($igdType),
+                'datetime' => date('Y-m-d H:i:s'),
+                'user_id' => $userId,
+                'pasien_id' => $pasienId,
+                'keluhan_utama' => $keluhan,
+                'information' => json_encode(array()),
+                'status_igd' => 'Ready',
+            ]
+        )->id;
+
+        $this->riwayatPasienService->createRiwayatPasien($pendaftaranId, $pasienId, '', 'IGD', 'log_igd',$idIgd, '');
     }
 
     public function updateLogIgd(Request $request)

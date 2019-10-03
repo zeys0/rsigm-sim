@@ -61,50 +61,6 @@ class OralScreeningController extends Controller
             ->make(true);
     }
 
-    public function createOralScreening($pendaftaran_id, $user_id, $pasien_id)
-    {
-        DB::beginTransaction();
-        try {
-            $information = array(
-                'ortodogram_awal' => '',
-                'keterangan_diagnosa' => '',
-                'keterangan_rujukan' => '',
-            );
-
-            $idOralScreening = LogOralScreening::create(
-                [
-                    'log_pendaftaran_id' => $pendaftaran_id,
-                    'riwayat_id' => 0,
-                    'tanggal' => date('Y-m-d H:i:s'),
-                    'user_id' => $user_id,
-                    'pasien_id' => $pasien_id,
-                    'evaluasi_hasil' => json_encode($information),
-                    'status' => 'Ready',
-                ]
-            )->id;
-
-            DB::commit();
-            // all good
-            $response = array(
-                'status' => true,
-                'message' => 'Create data sukses.',
-                'id' => $idOralScreening,
-                'note' => '',
-            );
-        } catch (\Exception $e) {
-            DB::rollback();
-            // something went wrong
-            $response = array(
-                'status' => false,
-                'message' => 'Create data gagal.',
-                'id' => 0,
-                'note' => $e->getMessage(),
-            );
-        }
-
-        return response()->json($response);
-    }
-
     public function updateOralScreening(Request $request)
     {
         DB::beginTransaction();
