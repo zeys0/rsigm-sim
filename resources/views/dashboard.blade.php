@@ -77,7 +77,6 @@
             </div>
             <div class="flex-1 pt-1 ml-2">
               <h6 class="fw-bold mb-1">IGD</h6>
-              <!-- <small class="text-muted">Cascading Style Sheets</small> -->
             </div>
             <div class="d-flex ml-auto align-items-center">
               <h3 class="text-info fw-bold">+17</h3>
@@ -90,7 +89,6 @@
             </div>
             <div class="flex-1 pt-1 ml-2">
               <h6 class="fw-bold mb-1">Oral Screening</h6>
-              <!-- <small class="text-muted">The Best Donuts</small> -->
             </div>
             <div class="d-flex ml-auto align-items-center">
               <h3 class="text-info fw-bold">+300</h3>
@@ -103,7 +101,6 @@
             </div>
             <div class="flex-1 pt-1 ml-2">
               <h6 class="fw-bold mb-1">Radiologi</h6>
-              <!-- <small class="text-muted">Bootstrap 4 Admin Dashboard</small> -->
             </div>
             <div class="d-flex ml-auto align-items-center">
               <h3 class="text-info fw-bold">+350</h3>
@@ -116,7 +113,6 @@
             </div>
             <div class="flex-1 pt-1 ml-2">
               <h6 class="fw-bold mb-1">Teknik Gigi</h6>
-              <!-- <small class="text-muted">The Best Donuts</small> -->
             </div>
             <div class="d-flex ml-auto align-items-center">
               <h3 class="text-info fw-bold">+300</h3>

@@ -200,9 +200,4 @@ class OralScreeningController extends Controller
 
         return response()->json($result_dokter_select_option);
     }
-
-    public function testOther()
-    {
-        return 'Test';
-    }
 }

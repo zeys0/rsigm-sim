@@ -15,6 +15,7 @@ class HomeController extends Controller
     public function testForm(Request $request)
     {
         $data['pasien'] = Pasien::where('id', '=', $request->id)->first();
+
         return view('pages.pasien.form_kunjungan_pasien', $data);
     }
 
