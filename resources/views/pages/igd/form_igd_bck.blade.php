@@ -37,7 +37,7 @@
                     <form id="form_pendaftaran" method="POST" action="{{ url('igd/update') }}">
                         {{ csrf_field() }} {{ method_field('POST') }}
                         <input type="hidden" id="igd_id" name="igd_id" value="{{ $igd->id }}">
-                        
+
                         @include('components.forms.tab', ['form' => $form])
                         @include('components.forms.action')
                     </form>
@@ -220,14 +220,14 @@
                             }
 
                             $('#alert_oral_screening').html(alertMessage);
-                            $('#oral_secreening').attr('checked', 'checked');
+                            $('#oral_screening').attr('checked', 'checked');
                         } else {
                             alertMessage = '<div class="alert alert-success" role="alert" style="width: 100%;"> ' +
                                 '<span data-notify="icon" class="fas fa-check"></span>' +
                                 '<strong style="padding-left: 40px;">Pasien terakhir melakukan Oral Screening pada tanggal : ' + create_tanggal_indo(response.data['datetime']) + '</strong>' +
                                 '</div>';
                             $('#alert_oral_screening').html(alertMessage);
-                            $('#oral_secreening').removeAttr('checked');
+                            $('#oral_screening').removeAttr('checked');
                         }
                     }
                 });
@@ -241,12 +241,12 @@
                     '</div>' +
                     '</div>';
                 $('#alert_oral_screening').html(alertMessage);
-                $('#oral_secreening').attr('checked', 'checked');
+                $('#oral_screening').attr('checked', 'checked');
             }
         } else {
             alertMessage = '';
             $('#alert_oral_screening').html(alertMessage);
-            $('#oral_secreening').removeAttr('checked');
+            $('#oral_screening').removeAttr('checked');
         }
 
         instalasi_option();
