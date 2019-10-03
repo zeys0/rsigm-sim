@@ -67,31 +67,6 @@ class PendaftaranController extends Controller
 
     public function createPendaftaranPasien(PendaftaranRequest $request, PendaftaranService $pendaftaranService)
     {
-//        $validator = Validator::make(
-//            request()->all(),
-//            [
-//                'nama' => 'required',
-//                'alamat' => 'required',
-//                'agama' => 'required',
-//                'golongan_darah' => 'required',
-//                'tanggal_lahir' => 'required',
-//                'kelamin' => 'required',
-//                'status_pernikahan' => 'required',
-//            ]
-//        );
-//
-//        if ($validator->fails()) {
-//            redirect()
-//                ->back()
-//                ->withErrors($validator->errors());
-//            $response = array(
-//                'status' => false,
-//                'message' => 'Data tidak lengkap.',
-//                'note' => $validator->errors(),
-//            );
-//            return response()->json($response);
-//        }
-
         try {
             $pendaftaranService->validateNewPasien($request);
             $pendaftaranService->createPendaftaran($request);
