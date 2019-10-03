@@ -76,11 +76,10 @@
               <img src="{{ asset('atlantis/img/logoproduct.svg') }}" alt="..." class="avatar-img rounded-circle">
             </div>
             <div class="flex-1 pt-1 ml-2">
-              <h6 class="fw-bold mb-1">CSS</h6>
-              <small class="text-muted">Cascading Style Sheets</small>
+              <h6 class="fw-bold mb-1">IGD</h6>
             </div>
             <div class="d-flex ml-auto align-items-center">
-              <h3 class="text-info fw-bold">+$17</h3>
+              <h3 class="text-info fw-bold">+17</h3>
             </div>
           </div>
           <div class="separator-dashed"></div>
@@ -89,11 +88,10 @@
               <img src="{{ asset('atlantis/img/logoproduct.svg') }}" alt="..." class="avatar-img rounded-circle">
             </div>
             <div class="flex-1 pt-1 ml-2">
-              <h6 class="fw-bold mb-1">J.CO Donuts</h6>
-              <small class="text-muted">The Best Donuts</small>
+              <h6 class="fw-bold mb-1">Oral Screening</h6>
             </div>
             <div class="d-flex ml-auto align-items-center">
-              <h3 class="text-info fw-bold">+$300</h3>
+              <h3 class="text-info fw-bold">+300</h3>
             </div>
           </div>
           <div class="separator-dashed"></div>
@@ -102,11 +100,10 @@
               <img src="{{ asset('atlantis/img/logoproduct3.svg') }}" alt="..." class="avatar-img rounded-circle">
             </div>
             <div class="flex-1 pt-1 ml-2">
-              <h6 class="fw-bold mb-1">Ready Pro</h6>
-              <small class="text-muted">Bootstrap 4 Admin Dashboard</small>
+              <h6 class="fw-bold mb-1">Radiologi</h6>
             </div>
             <div class="d-flex ml-auto align-items-center">
-              <h3 class="text-info fw-bold">+$350</h3>
+              <h3 class="text-info fw-bold">+350</h3>
             </div>
           </div>
           <div class="separator-dashed"></div>
@@ -115,11 +112,10 @@
               <img src="{{ asset('atlantis/img/logoproduct.svg') }}" alt="..." class="avatar-img rounded-circle">
             </div>
             <div class="flex-1 pt-1 ml-2">
-              <h6 class="fw-bold mb-1">J.CO Donuts</h6>
-              <small class="text-muted">The Best Donuts</small>
+              <h6 class="fw-bold mb-1">Teknik Gigi</h6>
             </div>
             <div class="d-flex ml-auto align-items-center">
-              <h3 class="text-info fw-bold">+$300</h3>
+              <h3 class="text-info fw-bold">+300</h3>
             </div>
           </div>
           <div class="separator-dashed"></div>
@@ -142,7 +138,7 @@
 </div>
 @endsection
 
-@section('javascript')
+@push('javascript')
 <!-- javascript body here -->
 <script src="{{ asset('atlantis/js/plugin/jquery-ui-touch-punch/jquery.ui.touch-punch.min.js') }}"></script>
 <!-- jQuery Scrollbar -->
@@ -261,11 +257,5 @@
       console.log(textStatus, errorThrown);
     }
   });
-
-  
-
-  
-
-  
 </script>
-@endsection
+@endpush

@@ -6,10 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class LogOralScreening extends Model
 {
-    protected $connection   = 'mysql';
-    protected $table        = 'log_oral_screening';
+    protected $connection = 'mysql';
+    protected $table = 'log_oral_screening';
 
-    protected $fillable     = [
+    protected $fillable = [
         'id',
         'log_pendaftaran_id',
         'riwayat_id',
@@ -18,7 +18,7 @@ class LogOralScreening extends Model
         'dokter_id',
         'pasien_id',
         'information',
-        'status'
+        'status',
     ];
 
     public function pasien()

@@ -1,19 +1,21 @@
 <?php
 
-// use Illuminate\Support\Facades\Session;
-// Route::get('/', function () {
-//     if (Session::has('user_id')) {
-//         return redirect('home');
-//     } else {
-//         $data['app'] = array(
-//                 'title' => 'RSIGM Sultan Agung',
-//                 'description' => 'RSIGM Sultan Agung',
-//                 'keywords' => 'RSIGM Sultan Agung',
-//                 'author' => 'RSIGM Sultan Agung',
-//             );
-//     return view('auth.login');
-//     }
-// });
+use Illuminate\Support\Facades\Session;
+
+Route::get('/', function () {
+    if (Session::has('user_id')) {
+        return redirect('home');
+    } else {
+        $data['app'] = array(
+            'title' => 'RSIGM Sultan Agung',
+            'description' => 'RSIGM Sultan Agung',
+            'keywords' => 'RSIGM Sultan Agung',
+            'author' => 'RSIGM Sultan Agung',
+        );
+
+        return view('auth.login');
+    }
+});
 
 Route::get('/', function () {
     return view('auth.login');

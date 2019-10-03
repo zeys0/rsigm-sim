@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Services;
+
+use App\RiwayatPasien;
+use DB;
+
+class RiwayatPasienService
+{
+    /**
+     * @param int $pendaftaranId
+     * @param int $pasienId
+     * @param string $nomorRm
+     * @param string $logType
+     * @param string $logTable
+     * @param int $logId
+     * @param $referensi
+     * @return array
+     */
+    public function createRiwayatPasien(int $pendaftaranId, int $pasienId, string $nomorRm, string $logType, string $logTable, int $logId, ?string $referensi)
+    {
+        RiwayatPasien::create(
+            [
+                'log_pendaftaran_id' => $pendaftaranId,
+                'pasien_id' => $pasienId,
+                'nomor_rm' => $nomorRm,
+                'log_type' => $logType,
+                'log_table' => $logTable,
+                'log_id' => $logId,
+                'nomor_referensi' => $referensi,
+                'datetime' => date('Y-m-d H:i:s'),
+            ]
+        );
+    }
+}

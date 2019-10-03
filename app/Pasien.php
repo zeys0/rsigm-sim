@@ -6,17 +6,17 @@ use Illuminate\Database\Eloquent\Model;
 
 class Pasien extends Model
 {
-    protected $connection   = 'mysql';
-    protected $table        = 'pasien';
-    protected $softDelete   = true;
+    protected $connection = 'mysql';
+    protected $table = 'pasien';
+    protected $softDelete = true;
 
-    protected $fillable     = [
+    protected $fillable = [
         'id',
         'nomor_rm',
         'nama',
         'alamat',
-        'agama', 
-        'golongan_darah', 
+        'agama',
+        'golongan_darah',
         'tanggal_lahir',
         'kelamin',
         'status_pernikahan',
@@ -25,13 +25,13 @@ class Pasien extends Model
         'ktp',
         'sim',
         'passport',
-        'alergi'
+        'alergi',
     ];
 
     protected $hidden = [
         'created_at',
         'updated_at',
-        'deleted_at'
+        'deleted_at',
     ];
 
     public function logPendaftaran()

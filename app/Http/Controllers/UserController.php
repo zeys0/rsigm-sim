@@ -9,16 +9,6 @@ use App\Users;
 
 class UserController extends Controller
 {
-    public function __construct()
-    {
-        $this->app = array(
-        'title' => 'RSIGM Sultan Agung',
-        'description' => 'RSIGM Sultan Agung',
-        'keywords' => 'RSIGM Sultan Agung',
-        'author' => 'RSIGM Sultan Agung',
-        );
-    }
-
     public function login(Request $request)
     {
         $username = $request->username;

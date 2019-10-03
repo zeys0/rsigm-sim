@@ -10,42 +10,32 @@ use App\RiwayatPasien;
 
 class DashboardController extends Controller
 {
-    public function __construct()
-    {
-        $this->app = array(
-            'title' => 'RSIGM Sultan Agung',
-            'description' => 'RSIGM Sultan Agung',
-            'keywords' => 'RSIGM Sultan Agung',
-            'author' => 'RSIGM Sultan Agung',
-        );
-    }
-
     public function headerCount(Request $request)
     {
         $pengunjung = LogPendaftaran::where(DB::raw('LEFT(datetime,10)'), '=', date('Y-m-d'))->count();
         $pengunjung7day = DB::select(
             'SELECT LEFT(datetime,10) AS tanggal, COUNT(id) AS qty
-            FROM log_pendaftaran
-            GROUP BY LEFT(datetime,10)
-            ORDER BY LEFT(datetime,10) DESC
+            FROM log_pendaftaran 
+            GROUP BY LEFT(datetime,10) 
+            ORDER BY LEFT(datetime,10) DESC 
             LIMIT 7;'
         );
 
         $pasien = Pasien::count();
         $pasien7day = DB::select(
             'SELECT LEFT(created_at,10) AS tanggal, COUNT(id) AS qty
-            FROM pasien
-            GROUP BY LEFT(created_at,10)
-            ORDER BY LEFT(created_at,10) DESC
+            FROM pasien 
+            GROUP BY LEFT(created_at,10) 
+            ORDER BY LEFT(created_at,10) DESC 
             LIMIT 7;'
         );
 
         $layanan = RiwayatPasien::where(DB::raw('LEFT(datetime,10)'), '=', date('Y-m-d'))->count();
         $layanan7day = DB::select(
             'SELECT LEFT(datetime,10) AS tanggal, COUNT(id) AS qty
-            FROM riwayat_pasien
-            GROUP BY LEFT(datetime,10)
-            ORDER BY LEFT(datetime,10) DESC
+            FROM riwayat_pasien 
+            GROUP BY LEFT(datetime,10) 
+            ORDER BY LEFT(datetime,10) DESC 
             LIMIT 7;'
         );
 

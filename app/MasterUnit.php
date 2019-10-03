@@ -6,20 +6,20 @@ use Illuminate\Database\Eloquent\Model;
 
 class MasterUnit extends Model
 {
-    protected $connection   = 'mysql';
-    protected $table        = 'master_unit';
-    protected $softDelete   = true;
+    protected $connection = 'mysql';
+    protected $table = 'master_unit';
+    protected $softDelete = true;
 
-    protected $fillable     = [
+    protected $fillable = [
         'id',
         'unit',
         'deskripsi',
         'created_at',
         'updated_at',
-        'deleted_at'
+        'deleted_at',
     ];
 
     protected $hidden = [
-        'deleted_at'
+        'deleted_at',
     ];
 }

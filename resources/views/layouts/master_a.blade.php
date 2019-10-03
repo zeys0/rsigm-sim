@@ -176,7 +176,7 @@
             return tanggal + '-' + bulan + '-' + tahun;
         };
     </script>
-    @yield("javascript")
+    @stack("javascript")
 </body>
 
 </html>
