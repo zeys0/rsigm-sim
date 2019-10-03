@@ -265,7 +265,7 @@
               <div class="col-md-6">
                 <div class="form-group form-inline form-check">
                   <label class="form-check-label float-left">
-                    <input type="checkbox" id="oral_secreening" name="oral_secreening" class="form-check-input">
+                    <input type="checkbox" id="oral_screening" name="oral_screening" class="form-check-input">
                     <span class="form-check-sign">Lakukan Oral Screening</span>
                   </label>
                 </div>
@@ -470,14 +470,14 @@
               }
 
               $('#alert_oral_screening').html(alertMessage);
-              $('#oral_secreening').attr('checked', 'checked');
+              $('#oral_screening').attr('checked', 'checked');
             } else {
               alertMessage =  '<div class="alert alert-success" role="alert" style="width: 100%;"> ' +
                                 '<span data-notify="icon" class="fas fa-check"></span>' +
                                 '<strong style="padding-left: 40px;">Pasien terakhir melakukan Oral Screening pada tanggal : ' + create_tanggal_indo(response.data['datetime']) + '</strong>' +
                               '</div>';
               $('#alert_oral_screening').html(alertMessage);
-              $('#oral_secreening').removeAttr('checked');
+              $('#oral_screening').removeAttr('checked');
             }
           }
         });
@@ -491,12 +491,12 @@
           '</div>' +
           '</div>';
         $('#alert_oral_screening').html(alertMessage);
-        $('#oral_secreening').attr('checked', 'checked');
+        $('#oral_screening').attr('checked', 'checked');
       }
     } else {
       alertMessage = '';
       $('#alert_oral_screening').html(alertMessage);
-      $('#oral_secreening').removeAttr('checked');
+      $('#oral_screening').removeAttr('checked');
     }
 
     instalasi_option();

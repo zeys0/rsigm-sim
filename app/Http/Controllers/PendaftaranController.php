@@ -3,13 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\PendaftaranRequest;
-use App\Services\IgdService;
-use App\Services\OralScreeningService;
-use App\Services\PasienService;
 use App\Services\PendaftaranService;
-use App\Services\RiwayatPasienService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Session;
 use App\Http\Responses\SelectOptionResponse;
 use DB;
 use App\Pasien;
@@ -18,7 +13,6 @@ use App\MasterInstalasi;
 use App\MasterUnit;
 use App\RiwayatPasien;
 use Datatables;
-use Validator;
 use Carbon\Carbon;
 
 class PendaftaranController extends Controller
@@ -81,13 +75,13 @@ class PendaftaranController extends Controller
                 'note' => $exception->getMessage(),
             );
         }
+
         return response()->json($response);
     }
 
     public function validasiKtp(Request $request)
     {
-        $checkValidasiKtp = Pasien::where('ktp', '=', $request->id)
-        ->first();
+        $checkValidasiKtp = Pasien::where('ktp', '=', $request->id)->first();
 
         if ($checkValidasiKtp) {
             $response = array(
@@ -108,8 +102,7 @@ class PendaftaranController extends Controller
 
     public function validasiSim(Request $request)
     {
-        $checkValidasiSim = Pasien::where('sim', '=', $request->id)
-        ->first();
+        $checkValidasiSim = Pasien::where('sim', '=', $request->id)->first();
 
         if ($checkValidasiSim) {
             $response = array(
@@ -130,8 +123,7 @@ class PendaftaranController extends Controller
 
     public function validasiPassport(Request $request)
     {
-        $checkValidasiPassport = Pasien::where('passport', '=', $request->id)
-        ->first();
+        $checkValidasiPassport = Pasien::where('passport', '=', $request->id)->first();
 
         if ($checkValidasiPassport) {
             $response = array(

@@ -38,9 +38,6 @@ class PendaftaranService
         switch ($request->instalasi_id) {
             case PendaftaranService::INSTALASI_IGD:
                 $this->igdService->createLogIgd($pendaftaranId, $request->igd_type, Session::get('user_id'), $pasienId, $request->keluhan);
-                if ($request->oral_screening == 'on') {
-                    $this->oralScreeningService->createOralScreening($pendaftaranId, Session::get('user_id'), $pasienId);
-                }
                 break;
             case PendaftaranService::INSTALASI_RAWAT_INAP:
 
@@ -48,7 +45,11 @@ class PendaftaranService
             case PendaftaranService::INSTALASI_RAWAT_JALAN:
 
                 break;
-            default:
+            default: break;
+        }
+
+        if ($request->oral_screening == 'on') {
+            $this->oralScreeningService->createOralScreening($pendaftaranId, Session::get('user_id'), $pasienId);
         }
 
         return $pasienId;

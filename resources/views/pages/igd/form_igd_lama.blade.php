@@ -401,7 +401,7 @@
                                                             <label class="form-check-label float-left col-12 row">
                                                                 <input type="checkbox"
                                                                     id="pemeriksaan_extra_oral_2_laserasih_pembengkakan"
-                                                                    name="oral_secreening" class="form-check-input"
+                                                                    name="oral_screening" class="form-check-input"
                                                                     {{ $information->pemeriksaan_extra_oral_2_laserasih_pembengkakan=='on' ? 'checked="checked" ' : '' }}>
                                                                 <span class="form-check-sign">Pembengkakan</span>
                                                             </label>
@@ -1028,14 +1028,14 @@
                             }
 
                             $('#alert_oral_screening').html(alertMessage);
-                            $('#oral_secreening').attr('checked', 'checked');
+                            $('#oral_screening').attr('checked', 'checked');
                         } else {
                             alertMessage = '<div class="alert alert-success" role="alert" style="width: 100%;"> ' +
                                 '<span data-notify="icon" class="fas fa-check"></span>' +
                                 '<strong style="padding-left: 40px;">Pasien terakhir melakukan Oral Screening pada tanggal : ' + create_tanggal_indo(response.data['datetime']) + '</strong>' +
                                 '</div>';
                             $('#alert_oral_screening').html(alertMessage);
-                            $('#oral_secreening').removeAttr('checked');
+                            $('#oral_screening').removeAttr('checked');
                         }
                     }
                 });
@@ -1049,12 +1049,12 @@
                     '</div>' +
                     '</div>';
                 $('#alert_oral_screening').html(alertMessage);
-                $('#oral_secreening').attr('checked', 'checked');
+                $('#oral_screening').attr('checked', 'checked');
             }
         } else {
             alertMessage = '';
             $('#alert_oral_screening').html(alertMessage);
-            $('#oral_secreening').removeAttr('checked');
+            $('#oral_screening').removeAttr('checked');
         }
 
         instalasi_option();
