@@ -40,4 +40,14 @@ class User extends Authenticatable
         'remember_token',
         'api_token',
     ];
+
+    /**
+     * Send the password reset notification.
+     *
+     * @param string $token
+     */
+    public function sendPasswordResetNotification($token)
+    {
+        $this->notify(new MailResetPasswordNotification($token));
+    }
 }
