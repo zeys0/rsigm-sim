@@ -1,25 +1,5 @@
 <?php
 
-use Illuminate\Support\Facades\Session;
-
-Route::get(
-    '/', 
-    function () {
-        if (Session::has('user_id')) {
-            return redirect('home');
-        } else {
-            $data['app'] = array(
-                'title' => 'RSIGM Sultan Agung',
-                'description' => 'RSIGM Sultan Agung',
-                'keywords' => 'RSIGM Sultan Agung',
-                'author' => 'RSIGM Sultan Agung',
-            );
-
-            return view('auth.login');
-        }
-    }
-);
-
 Route::get(
     '/', 
     function () {
@@ -28,9 +8,6 @@ Route::get(
 );
 
 Auth::routes();
-
-// Route::post('login', 'UserController@login');
-// Route::get('logout', 'UserController@logout');
 
 Route::group(
     ['middleware' => 'auth'], 
@@ -79,10 +56,10 @@ Route::group(
                 Route::get('checkSim', 'PendaftaranController@validasiSim');
                 Route::get('checkPassport', 'PendaftaranController@validasiPassport');
                 Route::get('getLastRiwayatPasien', 'PendaftaranController@getRiwayatPasienOralScreening');
+                Route::get('pendaftaranDetailPasien', 'PendaftaranController@detailKunjunganPasien');
             }
         );
 
-        // TODO: Controllernya dipindah
         Route::prefix('master')->group(
             function () {
                 Route::get('optionPasien', 'IgdController@dataPasienSelectOption');
