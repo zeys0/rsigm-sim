@@ -31,7 +31,6 @@ Register User
                     <form method="POST" action="{{ url('admin/datausers') }}" accept-charset="UTF-8"
                         class="form-horizontal form-bordered" enctype="multipart/form-data">
                         {{ csrf_field() }}
-
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="col-md-5">
@@ -143,8 +142,149 @@ Register User
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                            <div class="col-md-12"></div><br>
+                            <div class="col-md-2">
+                                <h5>Menu Pendaftaran</h5>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="checkbox">
+                                    <label>
+                                        <input type="checkbox" class="check_all input-icheck"> Pilih semua
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="col-md-12">
+                                    <div class="checkbox">
+                                        <label>
+                                            <input class="input-icheck" name="permissions[]" type="checkbox"
+                                                value="pendaftaran.list">
+                                            Lihat List Data Pendaftaran
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="checkbox">
+                                        <label>
+                                            <input class="input-icheck" name="permissions[]" type="checkbox"
+                                                value="pendaftaran.create"> Tambah Data Pendaftaran
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="checkbox">
+                                        <label>
+                                            <input class="input-icheck" name="permissions[]" type="checkbox"
+                                                value="pendaftaran.edit">
+                                            Edit Data Pendaftaran
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="checkbox">
+                                        <label>
+                                            <input class="input-icheck" name="permissions[]" type="checkbox"
+                                                value="pendaftaran.delete"> Delete Data Pendaftaran
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12"></div><br>
+                            <div class="col-md-2">
+                                <h5>Menu IGD</h5>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="checkbox">
+                                    <label>
+                                        <input type="checkbox" class="check_all input-icheck"> Pilih semua
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="col-md-12">
+                                    <div class="checkbox">
+                                        <label>
+                                            <input class="input-icheck" name="permissions[]" type="checkbox"
+                                                value="igd.list">
+                                            Lihat List Data IGD
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="checkbox">
+                                        <label>
+                                            <input class="input-icheck" name="permissions[]" type="checkbox"
+                                                value="igd.create"> Tambah Data IGD
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="checkbox">
+                                        <label>
+                                            <input class="input-icheck" name="permissions[]" type="checkbox"
+                                                value="igd.edit">
+                                            Edit Data IGD
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="checkbox">
+                                        <label>
+                                            <input class="input-icheck" name="permissions[]" type="checkbox"
+                                                value="igd.delete"> Delete Data IGD
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12"></div><br>
+                            <div class="col-md-2">
+                                <h5>Menu Oral Screening</h5>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="checkbox">
+                                    <label>
+                                        <input type="checkbox" class="check_all input-icheck"> Pilih semua
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="col-md-12">
+                                    <div class="checkbox">
+                                        <label>
+                                            <input class="input-icheck" name="permissions[]" type="checkbox"
+                                                value="oral.list">
+                                            Lihat List Data Oral Screening
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="checkbox">
+                                        <label>
+                                            <input class="input-icheck" name="permissions[]" type="checkbox"
+                                                value="oral.create"> Tambah Data Oral Screening
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="checkbox">
+                                        <label>
+                                            <input class="input-icheck" name="permissions[]" type="checkbox"
+                                                value="oral.edit">
+                                            Edit Data Oral Screening
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="checkbox">
+                                        <label>
+                                            <input class="input-icheck" name="permissions[]" type="checkbox"
+                                                value="oral.delete"> Delete Data Oral Screening
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
 
+                        </div>
                         <hr class="mt-md mb-md">
                         <div class="row">
                             <div class="col-md-12">

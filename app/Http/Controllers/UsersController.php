@@ -78,7 +78,8 @@ class UsersController extends Controller
         // }
 
         $user_details = $request->all();
-
+        $permissions = $request->input('permissions');
+        //dd($permissions);
         $user_details['password'] = bcrypt($user_details['password']);
 
         //Buat User
@@ -88,7 +89,6 @@ class UsersController extends Controller
         $role = Role::findOrFail($role_id);
         $user->assignRole($role->name);
 
-        $permissions = $request->input('permissions');
         $user->givePermissionTo($permissions);
 
         // alert()->success('Menambahkan User Baru', 'Sukses')->autoclose(4500);
@@ -117,7 +117,6 @@ class UsersController extends Controller
             $roles[$key] = $value;
         }
 
-        dd($roles);
         $misi = $user->getAllPermissions();
         $permission = [];
         foreach ($misi as $perm) {
@@ -215,9 +214,12 @@ class UsersController extends Controller
     }
 
     /**
-     * updates user profile.
+     * Update Profil User.
      *
-     * @return \Illuminate\Http\Response
+     * @param \Illuminate\Http\Request $request
+     * @param int                      $id
+     *
+     * @return \Illuminate\Http\RedirectResponse|\Illuminate\Routing\Redirector
      */
     public function updateProfile(Request $request, $id)
     {
