@@ -2,38 +2,43 @@
 
 namespace App\Services;
 
-use App\Karyawan;
-use App\Pasien;
+use App\Repositories\LogIgdRepository;
+use App\Repositories\RiwayatPasienRepository;
 use Illuminate\Http\Request;
-use App\LogIgd;
 use DB;
 use Datatables;
 
 class IgdService
 {
-    protected $riwayatPasienService;
-    public function __construct(RiwayatPasienService $riwayatPasienService)
+    protected $riwayatPasienRepository;
+    protected $logIgdRepository;
+
+    public function __construct(RiwayatPasienRepository $riwayatPasienRepository, LogIgdRepository $logIgdRepository)
     {
-        $this->riwayatPasienService = $riwayatPasienService;
+        $this->riwayatPasienRepository = $riwayatPasienRepository;
+        $this->logIgdRepository = $logIgdRepository;
     }
 
     public function createLogIgd(int $pendaftaranId, String $igdType, int $userId, int $pasienId, ?string $keluhan)
     {
-        $idIgd = LogIgd::create(
-            [
-                'log_pendaftaran_id' => $pendaftaranId,
-                'igd_type' => $igdType,
-                'form_type' => $this->igdFormType($igdType),
-                'datetime' => date('Y-m-d H:i:s'),
-                'user_id' => $userId,
-                'pasien_id' => $pasienId,
-                'keluhan_utama' => $keluhan,
-                'information' => json_encode(array()),
-                'status_igd' => 'Ready',
-            ]
-        )->id;
+        $igd = $this->logIgdRepository->createLogIgd(
+            $pendaftaranId,
+            $igdType,
+            $this->igdFormType($igdType),
+            $userId,
+            $pasienId,
+            $keluhan
+        );
 
-        $this->riwayatPasienService->createRiwayatPasien($pendaftaranId, $pasienId, '', 'IGD', 'log_igd',$idIgd, '');
+        $this->riwayatPasienRepository->createRiwayatPasien(
+            $pendaftaranId,
+            $pasienId,
+            '',
+            'IGD',
+            'log_igd',
+            $igd->id,
+            ''
+        );
     }
 
     public function updateLogIgd(Request $request)
@@ -44,14 +49,12 @@ class IgdService
         unset($information['igd_id']);
         DB::beginTransaction();
         try {
-            LogIgd::where('id', '=', $request->igd_id)
-                ->update(
-                    [
-                        'information' => json_encode($information),
-                        'dokter_id' => $request->id_dokter,
-                        'keluhan_utama' => $request->keluhan_utama,
-                    ]
-                );
+            $this->logIgdRepository->updateLogIgd(
+                $request->igd_id,
+                json_encode($request->information),
+                $request->dokter_id,
+                $request->keluahan_utama
+            );
             DB::commit();
 
             return 'Update Data Pasien IGD Sukses';
@@ -60,35 +63,6 @@ class IgdService
 
             return 'Update Data IGD Gagal Karena'.'$e->getMessage()';
         }
-    }
-
-    /**
-     * Mengambil data log IGD diantara 2 tanggal.
-     *
-     * @param string $startDate
-     * @param string $endDate
-     *
-     * @return mixed
-     */
-    public function getLogIgdInRange(String $startDate, String $endDate)
-    {
-        return LogIgd::where(
-            DB::raw('LEFT(datetime,10)'),
-            '>=',
-            date(
-                'Y-m-d',
-                strtotime($startDate)
-            )
-        )
-            ->where(
-                DB::raw('LEFT(datetime,10)'),
-                '<=',
-                date(
-                    'Y-m-d',
-                    strtotime($endDate)
-                )
-            )
-            ->with('pasien');
     }
 
     /**
@@ -101,22 +75,16 @@ class IgdService
     public function datatableLogIgd($logIgdList)
     {
         return Datatables::of($logIgdList)
-            ->addColumn(
-                'nama_dokter',
-                function ($data) {
-                    if ($data->dokter != null) {
-                        return $data->dokter->nama;
-                    }
+            ->addColumn('nama_dokter', function ($data) {
+                if ($data->dokter != null) {
+                    return $data->dokter->nama;
                 }
-            )
-            ->addColumn(
-                'action',
-                function ($data) {
-                    return  '<button id="btn-edit" class="btn btn-xs btn-round btn-success" data-kode="'.$data->log_pendaftaran_id.'">
-                                <i class="la flaticon-search-2"></i>
-                            </button>';
-                }
-            )
+            })
+            ->addColumn('action', function ($data) {
+                return  '<button id="btn-edit" class="btn btn-xs btn-round btn-success" data-kode="'.$data->log_pendaftaran_id.'">
+                            <i class="la flaticon-search-2"></i>
+                        </button>';
+            })
             ->addIndexColumn()
             ->make(true);
     }
@@ -129,27 +97,5 @@ class IgdService
             case 'General':
                 return 'IGD-General-1';
         }
-    }
-
-    // TODO: Kayaknya method-method di bawah ini kurang relevan untuk ditaruh di sini
-
-    public function getPasienByName(Request $request)
-    {
-        return Pasien::select('id', 'nama', 'alamat', 'tanggal_lahir', 'telp', 'nomor_rm')
-            ->where('deleted_at', '=', null)
-            ->where(DB::raw('UPPER(nama)'), 'like', '%'.strtoupper($request->q).'%')
-            ->offset(0)
-            ->limit($request->page)
-            ->get();
-    }
-
-    public function getDokterByName(Request $request)
-    {
-        return Karyawan::select('id', 'nomor_induk', 'tipe', 'nama')
-            ->where('tipe', '=', 'Dokter')
-            ->where(DB::raw('UPPER(nama)'), 'like', '%'.strtoupper($request->q).'%')
-            ->offset(0)
-            ->limit($request->page)
-            ->get();
     }
 }

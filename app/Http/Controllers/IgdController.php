@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Repositories\LogIgdRepository;
+use App\Repositories\KaryawanRepository;
+use App\Repositories\PasienRepository;
 use Illuminate\Http\Request;
 use App\Http\Responses\SelectOptionResponse;
 use App\Http\Responses\IgdFormResponse;
@@ -11,14 +14,6 @@ use App\LogIgd;
 
 class IgdController extends Controller
 {
-    protected $igdService;
-
-    public function __construct(IgdService $igdService)
-    {
-        parent::__construct();
-        $this->igdService = $igdService;
-    }
-
     public function index()
     {
         $data['app'] = $this->app;
@@ -33,16 +28,16 @@ class IgdController extends Controller
         return new IgdFormResponse($igd);
     }
 
-    public function getLogIgd(Request $request)
+    public function getLogIgd(Request $request, LogIgdRepository $igdRepository, IgdService $igdService)
     {
-        $logIgdList = $this->igdService->getLogIgdInRange($request->tanggal_awal, $request->tanggal_akhir);
+        $logIgdList = $igdRepository->getLogIgdInRange($request->tanggal_awal, $request->tanggal_akhir);
 
-        return $this->igdService->datatableLogIgd($logIgdList);
+        return $igdService->datatableLogIgd($logIgdList);
     }
 
-    public function updateLogIgd(Request $request)
+    public function updateLogIgd(Request $request, IgdService $igdService)
     {
-        $response = $this->igdService->updateLogIgd($request);
+        $response = $igdService->updateLogIgd($request);
 
         return redirect('igd')->with('info', $response);
     }
@@ -54,16 +49,16 @@ class IgdController extends Controller
         return response()->json($dataDetailPasien);
     }
 
-    public function dataPasienSelectOption(Request $request)
+    public function dataPasienSelectOption(Request $request, PasienRepository $pasienRepository)
     {
-        $dataPasienSelectOption = $this->igdService->getPasienByName($request);
+        $dataPasienSelectOption = $pasienRepository->getPasienByName($request->q, $request->page);
 
         return new SelectOptionResponse($dataPasienSelectOption);
     }
 
-    public function dataDokterSelectOption(Request $request)
+    public function dataDokterSelectOption(Request $request, KaryawanRepository $karyawanRepository)
     {
-        $dataDokterSelectOption = $this->igdService->getDokterByName($request);
+        $dataDokterSelectOption = $karyawanRepository->getDokterByName($request->q, $request->page);
 
         return new SelectOptionResponse($dataDokterSelectOption);
     }
