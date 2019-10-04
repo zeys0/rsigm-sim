@@ -1,0 +1,75 @@
+<?php
+
+
+namespace App\Repositories;
+
+
+use App\LogIgd;
+
+class LogIgdRepository
+{
+    /**
+     * Mengambil data log IGD diantara 2 tanggal.
+     *
+     * @param string $startDate
+     * @param string $endDate
+     *
+     * @return mixed
+     */
+    public function getLogIgdInRange(string $startDate, string $endDate)
+    {
+        return LogIgd::where(
+            DB::raw('LEFT(datetime,10)'), '>=', date('Y-m-d', strtotime($startDate))
+        )
+            ->where(DB::raw('LEFT(datetime,10)'), '<=', date('Y-m-d', strtotime($endDate)))
+            ->with('pasien');
+    }
+
+    /**
+     * Membuat log IGD baru
+     *
+     * @param int $pendaftaranId
+     * @param String $igdType
+     * @param string $formType
+     * @param int $userId
+     * @param int $pasienId
+     * @param string|null $keluhan
+     * @return mixed
+     */
+    public function createLogIgd(int $pendaftaranId, String $igdType, string $formType, int $userId, int $pasienId, ?string $keluhan)
+    {
+        return LogIgd::create(
+            [
+                'log_pendaftaran_id' => $pendaftaranId,
+                'igd_type' => $igdType,
+                'form_type' => $formType,
+                'datetime' => date('Y-m-d H:i:s'),
+                'user_id' => $userId,
+                'pasien_id' => $pasienId,
+                'keluhan_utama' => $keluhan,
+                'information' => json_encode(array()),
+                'status_igd' => 'Ready',
+            ]
+        );
+    }
+
+    /**
+     * Update data log IGD
+     *
+     * @param int $igdId
+     * @param string|null $information
+     * @param int|null $dokterId
+     * @param string $keluhanUtama
+     */
+    public function updateLogIgd(int $igdId, ?string $information, ?int $dokterId, string $keluhanUtama)
+    {
+        LogIgd::where('id', '=', $igdId)
+            ->update(
+                [
+                    'information' => json_encode($information),
+                    'dokter_id' => $dokterId,
+                    'keluhan_utama' => $keluhanUtama,
+                ]
+            );
+    }
+}

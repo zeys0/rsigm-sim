@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Services;
+
+namespace App\Repositories;
 
 use App\RiwayatPasien;
-use DB;
 
-class RiwayatPasienService
+class RiwayatPasienRepository
 {
     /**
      * @param int $pendaftaranId

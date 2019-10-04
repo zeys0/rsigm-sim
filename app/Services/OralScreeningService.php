@@ -5,13 +5,14 @@ namespace App\Services;
 
 
 use App\LogOralScreening;
+use App\Repositories\RiwayatPasienRepository;
 
 class OralScreeningService
 {
-    protected $riwayatPasienService;
-    public function __construct(RiwayatPasienService $riwayatPasienService)
+    protected $riwayatPasienRepository;
+    public function __construct(RiwayatPasienRepository $riwayatPasienRepository)
     {
-        $this->riwayatPasienService = $riwayatPasienService;
+        $this->riwayatPasienRepository = $riwayatPasienRepository;
     }
 
     /**
@@ -39,7 +40,15 @@ class OralScreeningService
             ]
         )->id;
 
-        $this->riwayatPasienService->createRiwayatPasien($pendaftaranId, $pasienId, '', 'Oral Screening', 'log_oralscreening', $logId, '');
+        $this->riwayatPasienRepository->createRiwayatPasien(
+            $pendaftaranId,
+            $pasienId,
+            '',
+            'Oral Screening',
+            'log_oralscreening',
+            $logId,
+            ''
+        );
     }
 
 }
