@@ -7,6 +7,7 @@ use App\Services\PendaftaranService;
 use App\Http\Responses\IgdFormResponse;
 use Illuminate\Http\Request;
 use App\Http\Responses\SelectOptionResponse;
+use App\Services\IgdService;
 use DB;
 use App\Pasien;
 use App\LogPendaftaran;
@@ -19,6 +20,14 @@ use App\LogIgd;
 
 class PendaftaranController extends Controller
 {
+    protected $igdService;
+
+    public function __construct(IgdService $igdService)
+    {
+        parent::__construct();
+        $this->igdService = $igdService;
+    }
+
     public function index()
     {
         $data['app'] = $this->app;
@@ -218,18 +227,16 @@ class PendaftaranController extends Controller
     {
         $data['dataPendaftaran'] = LogPendaftaran::where('id', '=', $request->id)->first();
         $form = array();
+        // dd($data['dataPendaftaran']->riwayat_pasien);
         foreach ($data['dataPendaftaran']->riwayat_pasien as $dataForm) {
-            // $form[] = array(
-            //     'nama_transaksi' => $dataForm->log_type,
-            //     'data' => DB::table($dataForm->log_table)
-            //         ->where('id', '=', $dataForm->log_id)
-            //         ->first(),
-            // );
-
             switch ($dataForm->log_type) {
-                case 'Pendaftaran':
+                case 'IGD':
                     $igd = LogIgd::where('id', '=', $dataForm->log_id)->first();
-                    $form[] = new IgdFormResponse($igd);
+                    // dd($dataForm->log_id);
+                    // $igd = LogIgd::find($dataForm->log_id);
+                    // dd($igd);
+                    // $form[] = return new IgdFormResponse($igd);
+                    return new IgdFormResponse($igd);
                     break;
                 case 'Oral Screening':
                     // Rawat Jalan

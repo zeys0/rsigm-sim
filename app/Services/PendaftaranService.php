@@ -6,6 +6,7 @@ use App\LogPendaftaran;
 use App\Pasien;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
+use Auth;
 
 use DB;
 
@@ -37,7 +38,7 @@ class PendaftaranService
 
         switch ($request->instalasi_id) {
             case PendaftaranService::INSTALASI_IGD:
-                $this->igdService->createLogIgd($pendaftaranId, $request->igd_type, Session::get('user_id'), $pasienId, $request->keluhan);
+                $this->igdService->createLogIgd($pendaftaranId, $request->igd_type, Auth::user()->id, $pasienId, $request->keluhan);
                 break;
             case PendaftaranService::INSTALASI_RAWAT_INAP:
 
@@ -49,7 +50,7 @@ class PendaftaranService
         }
 
         if ($request->oral_screening == 'on') {
-            $this->oralScreeningService->createOralScreening($pendaftaranId, Session::get('user_id'), $pasienId);
+            $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId);
         }
 
         return $pasienId;
@@ -102,7 +103,7 @@ class PendaftaranService
                 'pasien_id' => $pasienId,
                 'nomor_rm' => '',
                 'datetime' => date('Y-m-d H:i:s'),
-                'user_id' => Session::get('user_id'),
+                'user_id' => Auth::user()->id,
                 'instalasi_id' => $instalasiId,
             ]
         )->id;
