@@ -3,7 +3,8 @@
 
 namespace App\Repositories;
 
-
+use DB;
+use Auth;
 use App\LogPendaftaran;
 use Illuminate\Support\Facades\Session;
 
@@ -24,7 +25,7 @@ class LogPendaftaranRepository
                 'pasien_id' => $pasienId,
                 'nomor_rm' => '',
                 'datetime' => date('Y-m-d H:i:s'),
-                'user_id' => Session::get('user_id'),
+                'user_id' => Auth::user()->id,
                 'instalasi_id' => $instalasiId,
             ]
         );

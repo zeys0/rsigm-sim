@@ -3,7 +3,7 @@
 
 namespace App\Repositories;
 
-
+use DB;
 use App\LogIgd;
 
 class LogIgdRepository

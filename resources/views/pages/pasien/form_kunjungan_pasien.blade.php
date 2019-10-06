@@ -74,9 +74,9 @@
           </div>
           
           <div class="dropdown-divider"></div>
-            
-              {{ dd($form) }}
-
+          @for ($i = 0; $i < count($form); $i++)
+              {!! $form[$i] !!}
+          @endfor
           <div id="card-content">
           </div>
         </div>

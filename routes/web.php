@@ -24,7 +24,7 @@ Route::group(
             function () {
                 Route::get('', 'IgdController@index');
                 Route::post('update', 'IgdController@updateIgd');
-                Route::post('store', 'IgdController@dataIgd');
+                Route::post('store', 'IgdController@getLogIgd');
                 Route::get('dataDetailIgd', 'IgdController@formIgd');
             }
         );

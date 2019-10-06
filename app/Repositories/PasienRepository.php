@@ -3,6 +3,7 @@
 namespace App\Repositories;
 
 use App\Pasien;
+use DB;
 use Illuminate\Http\Request;
 
 class PasienRepository

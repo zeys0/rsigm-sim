@@ -232,11 +232,8 @@ class PendaftaranController extends Controller
             switch ($dataForm->log_type) {
                 case 'IGD':
                     $igd = LogIgd::where('id', '=', $dataForm->log_id)->first();
-                    // dd($dataForm->log_id);
-                    // $igd = LogIgd::find($dataForm->log_id);
-                    // dd($igd);
-                    // $form[] = return new IgdFormResponse($igd);
-                    return new IgdFormResponse($igd);
+                    $form[] = new IgdFormResponse($igd);
+                    // return new IgdFormResponse($igd);
                     break;
                 case 'Oral Screening':
                     // Rawat Jalan
