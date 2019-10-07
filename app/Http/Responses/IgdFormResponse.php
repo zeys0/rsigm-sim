@@ -34,7 +34,7 @@ class IgdFormResponse implements Responsable
         $data = $this->getMergedIgdData();
         $form = json_decode(MasterForm::find($this->igd->form_type)->fields, true);
 
-        return view('pages.igd.form_igd', compact('data', 'form'));
+        return view('pages.igd.form_igd_bck', compact('data', 'form'));
     }
 
     private function getMergedIgdData()

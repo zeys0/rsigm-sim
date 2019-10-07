@@ -16,7 +16,9 @@ use App\MasterUnit;
 use App\RiwayatPasien;
 use Datatables;
 use Carbon\Carbon;
+
 use App\LogIgd;
+use App\LogOralScreening;
 
 class PendaftaranController extends Controller
 {
@@ -227,16 +229,17 @@ class PendaftaranController extends Controller
     {
         $data['dataPendaftaran'] = LogPendaftaran::where('id', '=', $request->id)->first();
         $form = array();
-        // dd($data['dataPendaftaran']->riwayat_pasien);
         foreach ($data['dataPendaftaran']->riwayat_pasien as $dataForm) {
             switch ($dataForm->log_type) {
                 case 'IGD':
-                    $igd = LogIgd::where('id', '=', $dataForm->log_id)->first();
-                    $form[] = new IgdFormResponse($igd);
+                    // IGD Skip Dulu
+                    // $dataDetail = LogIgd::where('id', '=', $dataForm->log_id)->first();
+                    // $form[] = new IgdFormResponse($dataDetail);
                     // return new IgdFormResponse($igd);
                     break;
                 case 'Oral Screening':
-                    // Rawat Jalan
+                    $dataDetail = LogOralScreening::where('id', '=', $dataForm->logId)->first();
+                    $form[] = view('oral_screening.form_oral_screening', $dataDetail);
                     break;
                 default:
                 // echo "Your favorite color is neither red, blue, nor green!";
