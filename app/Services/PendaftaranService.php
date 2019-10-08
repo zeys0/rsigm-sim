@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Repositories\LogPendaftaranRepository;
+use App\Repositories\LogRadiologiRepository;
 use App\Repositories\PasienRepository;
 use App\Repositories\RiwayatPasienRepository;
 use Illuminate\Http\Request;
@@ -17,15 +18,19 @@ class PendaftaranService
     const INSTALASI_RAWAT_INAP = '2';
     const INSTALASI_RAWAT_JALAN = '3';
 
+    const UNIT_RADIOLOGI = 1;
+
     protected $riwayatPasienRepository;
     protected $igdService;
     protected $oralScreeningService;
     protected $pasienRepository;
     protected $logPendaftaranRepository;
+    protected $logRadiologiRepository;
 
     public function __construct(
         RiwayatPasienRepository $riwayatPasienRepository,
         LogPendaftaranRepository $logPendaftaranRepository,
+        LogRadiologiRepository $logRadiologiRepository,
         IgdService $igdService,
         OralScreeningService $oralScreeningService,
         PasienRepository $pasienRepository
@@ -35,6 +40,7 @@ class PendaftaranService
         $this->oralScreeningService = $oralScreeningService;
         $this->pasienRepository = $pasienRepository;
         $this->logPendaftaranRepository = $logPendaftaranRepository;
+        $this->logRadiologiRepository = $logRadiologiRepository;
     }
 
     public function createPendaftaran(Request $request)
@@ -53,7 +59,7 @@ class PendaftaranService
 
                 break;
             case PendaftaranService::INSTALASI_RAWAT_JALAN:
-
+                $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->unit_id, $request->keluhan);
                 break;
             default: break;
         }
@@ -65,6 +71,12 @@ class PendaftaranService
         return $pasienId;
     }
 
+    /**
+     * PEngecekan jika identitas pasien sudah terdaftar atau belum
+     *
+     * @param Request $request
+     * @throws \Exception
+     */
     public function validateNewPasien(Request $request)
     {
         if (!empty($request->pasien_id)) {
@@ -80,6 +92,38 @@ class PendaftaranService
         }
     }
 
+    /**
+     * Membuat log unit untuk rawat jalan
+     *
+     * @param int $pendaftaranId
+     * @param int $userId
+     * @param int $pasienId
+     * @param int $unitId
+     * @param Request $request
+     */
+    public function createUnitLog(int $pendaftaranId, int $userId, int $pasienId, int $unitId, Request $request)
+    {
+        switch ($unitId) {
+            case self::UNIT_RADIOLOGI:
+                $this->logRadiologiRepository->create(
+                    $pendaftaranId,
+                    $userId,
+                    $pasienId,
+                    [
+                        'radiologi_teknik_id' => $request->radiologi_teknik_id
+                    ]
+                );
+            default: break;
+        }
+    }
+
+    /**
+     * Membuat log pendaftaran pasien
+     *
+     * @param $pasienId
+     * @param $instalasiId
+     * @return mixed
+     */
     public function createLogPendaftaran($pasienId, $instalasiId)
     {
         $pendaftaranId = $this->logPendaftaranRepository->createLogPendaftaran(

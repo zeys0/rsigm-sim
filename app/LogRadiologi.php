@@ -7,14 +7,12 @@ use Illuminate\Database\Eloquent\Model;
 class LogRadiologi extends Model
 {
     protected $connection = 'mysql';
-    protected $table = 'log_igd';
+    protected $table = 'log_radiologi';
 
     protected $fillable = [
         'id',
         'log_pendaftaran_id',
-        'igd_type',
-        'form_type',
-        'datetime',
+        'tanggal',
         'user_id',
         'dokter_id',
         'pasien_id',

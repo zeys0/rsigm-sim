@@ -23,11 +23,13 @@ class IgdService
     {
         $igd = $this->logIgdRepository->create(
             $pendaftaranId,
-            $igdType,
-            $this->igdFormType($igdType),
             $userId,
             $pasienId,
-            $keluhan
+            [
+                'keluhan_utama' => $keluhan,
+                'igd_type' => $igdType,
+                'form_type' => $this->igdFormType($igdType),
+            ]
         );
 
         $this->riwayatPasienRepository->createRiwayatPasien(
@@ -47,13 +49,14 @@ class IgdService
         unset($information['_token']);
         unset($information['_method']);
         unset($information['igd_id']);
+        unset($information['keluhan_utama']);
         DB::beginTransaction();
         try {
             $this->logIgdRepository->update(
                 $request->igd_id,
                 json_encode($information),
                 $request->dokter_id,
-                $request->keluahan_utama
+                $request->keluhan_utama
             );
             DB::commit();
 
@@ -61,7 +64,7 @@ class IgdService
         } catch (\Exception $e) {
             DB::rollback();
 
-            return 'Update Data IGD Gagal Karena'.'$e->getMessage()';
+            return 'Update Data IGD Gagal Karena'.$e->getMessage();
         }
     }
 

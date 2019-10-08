@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\PendaftaranRequest;
 use App\Http\Responses\IgdFormResponse;
+use App\MasterTeknikRadiologi;
 use App\Services\PendaftaranService;
 use Illuminate\Http\Request;
 use App\Http\Responses\SelectOptionResponse;
@@ -39,6 +40,7 @@ class PendaftaranController extends Controller
     {
         $data['instalasi'] = MasterInstalasi::get();
         $data['unit'] = MasterUnit::get();
+        $data['teknikRadiologiList'] = MasterTeknikRadiologi::get();
 
         return view('pages.pasien.form_pendaftaran', $data);
     }

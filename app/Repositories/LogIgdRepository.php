@@ -5,7 +5,7 @@ namespace App\Repositories;
 use DB;
 use App\LogIgd;
 
-class LogIgdRepository
+class LogIgdRepository implements LogRepository
 {
     /**
      * Mengambil data log IGD diantara 2 tanggal.
@@ -28,28 +28,23 @@ class LogIgdRepository
      * Membuat log IGD baru.
      *
      * @param int         $pendaftaranId
-     * @param string      $igdType
-     * @param string      $formType
      * @param int         $userId
      * @param int         $pasienId
-     * @param string|null $keluhan
+     * @param array|null  $detail
      *
      * @return mixed
      */
-    public function create(int $pendaftaranId, String $igdType, string $formType, int $userId, int $pasienId, ?string $keluhan)
+    public function create(int $pendaftaranId, int $userId, int $pasienId, ?array $detail)
     {
         return LogIgd::create(
-            [
+            array_merge([
                 'log_pendaftaran_id' => $pendaftaranId,
-                'igd_type' => $igdType,
-                'form_type' => $formType,
                 'datetime' => date('Y-m-d H:i:s'),
                 'user_id' => $userId,
                 'pasien_id' => $pasienId,
-                'keluhan_utama' => $keluhan,
                 'information' => json_encode(array()),
                 'status_igd' => 'Ready',
-            ]
+            ], $detail)
         );
     }
 
