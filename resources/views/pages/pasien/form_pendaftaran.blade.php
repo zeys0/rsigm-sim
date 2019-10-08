@@ -256,7 +256,7 @@
                   <div class="col-md-8 p-0">
                     <select id="unit_id" name="unit_id" class="form-control-sm select2" style="width: 100%">
                       @foreach ($unit as $unit)
-                        <option value="{{ $unit->unit }}">{{ $unit->unit }}</option>
+                        <option value="{{ $unit->id }}">{{ $unit->unit }}</option>
                       @endforeach
                     </select>
                   </div>
@@ -520,7 +520,7 @@
 
   function onUnitChange() {
     switch ($('#unit_id').val()) {
-      case 'Radiologi':
+      case '1':
         $('#option_teknik_radiologi').show();
         break;
       default:

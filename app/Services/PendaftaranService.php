@@ -15,8 +15,8 @@ use DB;
 class PendaftaranService
 {
     const INSTALASI_IGD = '1';
-    const INSTALASI_RAWAT_INAP = '2';
-    const INSTALASI_RAWAT_JALAN = '3';
+    const INSTALASI_RAWAT_JALAN = '2';
+    const INSTALASI_RAWAT_INAP = '3';
 
     const UNIT_RADIOLOGI = 1;
 
@@ -59,7 +59,7 @@ class PendaftaranService
 
                 break;
             case PendaftaranService::INSTALASI_RAWAT_JALAN:
-                $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->unit_id, $request->keluhan);
+                $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->unit_id, $request);
                 break;
             default: break;
         }
@@ -110,7 +110,7 @@ class PendaftaranService
                     $userId,
                     $pasienId,
                     [
-                        'radiologi_teknik_id' => $request->radiologi_teknik_id
+                        'teknik_radiologi_id' => $request->teknik_radiologi_id
                     ]
                 );
             default: break;

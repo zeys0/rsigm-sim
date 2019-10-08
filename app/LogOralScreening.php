@@ -13,7 +13,7 @@ class LogOralScreening extends Model
         'id',
         'log_pendaftaran_id',
         'riwayat_id',
-        'tanggal',
+        'datetime',
         'user_id',
         'dokter_id',
         'pasien_id',

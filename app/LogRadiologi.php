@@ -12,13 +12,13 @@ class LogRadiologi extends Model
     protected $fillable = [
         'id',
         'log_pendaftaran_id',
-        'tanggal',
+        'datetime',
         'user_id',
         'dokter_id',
         'pasien_id',
         'keluhan_utama',
         'information',
-        'status_igd',
+        'teknik_radiologi_id',
     ];
 
     public function pasien()

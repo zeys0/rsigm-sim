@@ -2,8 +2,8 @@
 
 namespace App\Repositories;
 
-use App\LogIgd;
 use App\LogRadiologi;
+use Debugbar;
 
 class LogRadiologiRepository implements LogRepository
 {
@@ -20,10 +20,18 @@ class LogRadiologiRepository implements LogRepository
 
     public function create(int $pendaftaranId, int $userId, int $pasienId, ?array $detail)
     {
-        return LogIgd::create(
+        Debugbar::info($detail);
+        Debugbar::info(array_merge([
+            'log_pendaftaran_id' => $pendaftaranId,
+            'datetime' => date('Y-m-d H:i:s'),
+            'user_id' => $userId,
+            'pasien_id' => $pasienId,
+            'information' => json_encode(array()),
+        ], $detail));
+        return LogRadiologi::create(
             array_merge([
                 'log_pendaftaran_id' => $pendaftaranId,
-                'tanggal' => date('Y-m-d H:i:s'),
+                'datetime' => date('Y-m-d H:i:s'),
                 'user_id' => $userId,
                 'pasien_id' => $pasienId,
                 'information' => json_encode(array()),

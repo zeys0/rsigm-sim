@@ -18,6 +18,9 @@ class LogRadiologiAddLogPendaftaranId extends Migration
             function (Blueprint $table) {
                 $table->bigInteger('log_pendaftaran_id')->after('id')->unsigned();
                 $table->foreign('log_pendaftaran_id')->references('id')->on('log_pendaftaran');
+
+                $table->dropForeign(['riwayat_id']);
+                $table->dropColumn('riwayat_id');
             }
         );
     }
