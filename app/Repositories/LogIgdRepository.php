@@ -75,6 +75,6 @@ class LogIgdRepository
 
     public function getLogIgd(int $igdId)
     {
-        return LogIgd::where('id', '=', $igdId);
+        return LogIgd::where('id', '=', $igdId)->first();
     }
 }

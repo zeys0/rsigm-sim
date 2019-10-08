@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\PendaftaranRequest;
+use App\Http\Responses\IgdFormResponse;
 use App\Services\PendaftaranService;
 use Illuminate\Http\Request;
 use App\Http\Responses\SelectOptionResponse;
@@ -12,6 +13,7 @@ use App\Pasien;
 use App\LogPendaftaran;
 use App\MasterInstalasi;
 use App\MasterUnit;
+use App\Repositories\LogIgdRepository;
 use App\RiwayatPasien;
 use Datatables;
 use Carbon\Carbon;
@@ -221,17 +223,18 @@ class PendaftaranController extends Controller
         return response()->json($response);
     }
 
-    public function detailKunjunganPasien(Request $request, IgdService $igdService)
+    public function detailKunjunganPasien(Request $request, LogIgdRepository $logIgdRepository)
     {
         $data['dataPendaftaran'] = LogPendaftaran::where('id', '=', $request->id)->first();
         $form = array();
         foreach ($data['dataPendaftaran']->riwayat_pasien as $dataForm) {
             switch ($dataForm->log_type) {
                 case 'IGD':
-                    $form[] = $igdService->getIgdForm($dataForm->log_id);
+                    $igdResponse = new IgdFormResponse($logIgdRepository->getLogIgd($dataForm->log_id));
+                    $form[] = $igdResponse->toView();
                     break;
                 case 'Oral Screening':
-                    $data['dataDetail'] = LogOralScreening::where('id', '=', $dataForm->logId)->first();
+                    $data['dataDetail'] = LogOralScreening::where('id', '=', $dataForm->log_id)->first();
                     $form[] = View::make('oral_screening.form_oral_screening', $data);
                     break;
                 default:

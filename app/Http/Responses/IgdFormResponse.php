@@ -31,10 +31,20 @@ class IgdFormResponse implements Responsable
      */
     public function toResponse($request)
     {
+        return view('pages.igd.igd_detail', $this->getData());
+    }
+
+    public function toView()
+    {
+        return \View::make('pages.igd.form_igd', $this->getData());
+    }
+
+    private function getData()
+    {
         $data = $this->getMergedIgdData();
         $form = json_decode(MasterForm::find($this->igd->form_type)->fields, true);
 
-        return view('pages.igd.form_igd', compact('data', 'form'));
+        return compact('data', 'form');
     }
 
     private function getMergedIgdData()
