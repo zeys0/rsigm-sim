@@ -1,6 +1,6 @@
 <div class="row">
     <div class="col-md-12">
-        <div class="card full-height" style="margin-top: 35px;">
+        <div class="card" style="margin-top: 30px;">
             <div class="card-header-custom">
               ORAL SCREENING
             </div>

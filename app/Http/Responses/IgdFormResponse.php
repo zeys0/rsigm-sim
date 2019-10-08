@@ -36,7 +36,7 @@ class IgdFormResponse implements Responsable
 
     public function toView()
     {
-        return \View::make('pages.igd.form_igd', $this->getData());
+        return \View::make('pages.igd.form_igd_kunjungan', $this->getData());
     }
 
     private function getData()

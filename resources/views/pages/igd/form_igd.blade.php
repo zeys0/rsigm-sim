@@ -1,10 +1,7 @@
 
-<div class="row">
+<div class="row mt--2">
     <div class="col-md-12">
-        <div class="card full-height" style="margin-top: 35px;">
-            <div class="card-header-custom">
-                IGD
-              </div>
+        <div class="card full-height">
             <div class="card-body">
                 <form id="form_pendaftaran" method="POST" action="{{ url('igd/update') }}">
                     {{ csrf_field() }} {{ method_field('POST') }}
