@@ -15,6 +15,7 @@
     background: linear-gradient(-45deg,#57ca71,#28a745)!important;
     color: white;
   }
+
 </style>
 @endsection
 

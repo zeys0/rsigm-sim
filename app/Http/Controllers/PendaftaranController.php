@@ -11,12 +11,14 @@ use App\Services\IgdService;
 use DB;
 use App\Pasien;
 use App\LogPendaftaran;
+use App\LogOralScreening;
 use App\MasterInstalasi;
 use App\MasterUnit;
 use App\Repositories\LogIgdRepository;
 use App\RiwayatPasien;
 use Datatables;
 use Carbon\Carbon;
+use View;
 
 class PendaftaranController extends Controller
 {
@@ -235,7 +237,7 @@ class PendaftaranController extends Controller
                     break;
                 case 'Oral Screening':
                     $data['dataDetail'] = LogOralScreening::where('id', '=', $dataForm->log_id)->first();
-                    $form[] = View::make('oral_screening.form_oral_screening', $data);
+                    $form[] = View::make('pages.oral_screening.form_oral_screening', $data);
                     break;
                 default:
                 // echo "Your favorite color is neither red, blue, nor green!";

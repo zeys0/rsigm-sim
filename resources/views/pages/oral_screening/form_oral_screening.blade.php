@@ -1,39 +1,49 @@
-<form class="m-form m-form--label-align-left- m-form--state-" id="form_igd" method="POST" action="{{ url('igd/update') }}">
-  <div class="row">
-    <div class="col-md-12 col-12">
-      <ul class="nav nav-tabs  m-tabs-line m-tabs-line--2x m-tabs-line--success" role="tablist">
-        <li class="nav-item m-tabs__item">
-          <a class="nav-link m-tabs__link active" data-toggle="tab" href="#m_tabs_6_1" role="tab"><b>1.</b> Ortodogram Awal</a>
-        </li>
-        <li class="nav-item m-tabs__item">
-          <a class="nav-link m-tabs__link" data-toggle="tab" href="#m_tabs_6_2" role="tab"><b>2.</b> Rujukan</a>
-        </li>
-      </ul>
-        <div class="tab-content">
+<div class="row">
+    <div class="col-md-12">
+        <div class="card full-height" style="margin-top: 35px;">
+            <div class="card-header-custom">
+              ORAL SCREENING
+            </div>
+            <div class="card-body">
+              <form class="m-form m-form--label-align-left- m-form--state-" id="form_igd" method="POST" action="{{ url('igd/update') }}">
+                <div class="row">
+                  <div class="col-md-12 col-12">
+                    <ul class="nav nav-tabs  m-tabs-line m-tabs-line--2x m-tabs-line--success" role="tablist">
+                      <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link active" data-toggle="tab" href="#m_tabs_6_1" role="tab"><b>1.</b> Ortodogram Awal</a>
+                      </li>
+                      <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link" data-toggle="tab" href="#m_tabs_6_2" role="tab"><b>2.</b> Rujukan</a>
+                      </li>
+                    </ul>
+                      <div class="tab-content">
 
-          <div class="tab-pane active" id="m_tabs_6_1" role="tabpanel" style="min-height: 200px;">
-            <div class="row">
-              <div class="col-md-12 col-12">
-                <div class="col-md-6 col-12 float-left">
-                  
+                        <div class="tab-pane active" id="m_tabs_6_1" role="tabpanel" style="min-height: 200px;">
+                          <div class="row">
+                            <div class="col-md-12 col-12">
+                              <div class="col-md-6 col-12 float-left">
+                                
+                              </div>
+                              <div class="col-md-6 col-12 float-right">
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="tab-pane" id="m_tabs_6_2" role="tabpanel" style="min-height: 200px;">
+                          <div class="row">
+                            <div class="col-md-12 col-12">
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                  </div>
                 </div>
-                <div class="col-md-6 col-12 float-right">
-                </div>
-              </div>
+              </form>
             </div>
           </div>
-
-          <div class="tab-pane" id="m_tabs_6_2" role="tabpanel" style="min-height: 200px;">
-            <div class="row">
-              <div class="col-md-12 col-12">
-              </div>
-            </div>
-          </div>
-        </div>
-    </div>
+      </div>
   </div>
-</form>
-
 <script>
   $('.tanggal').datepicker({
     format : "dd-mm-yyyy",
