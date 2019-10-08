@@ -45,7 +45,6 @@ deploy_dev:
 
     - sed -i 's/DB_HOST=127.0.0.1/DB_HOST=dev.azuralabs.id/g' .env
     - sed -i 's/DB_DATABASE=rsigm_rs/DB_DATABASE=rsigm_rs/g' .env
-    - sed -i 's/DB_DATABASE_RBAC=rsigm_rbac/DB_DATABASE=rsigm_rbac/g' .env
     - sed -i 's/DB_USERNAME=homestead/DB_USER=root/g' .env
     - sed -i 's/DB_PASSWORD=secret/DB_PASSWORD=azuraDEVpass313/g' .env
 

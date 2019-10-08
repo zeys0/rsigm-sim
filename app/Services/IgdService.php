@@ -89,6 +89,25 @@ class IgdService
             ->make(true);
     }
 
+    public function getIgdForm($igdId)
+    {
+        $igd = $this->logIgdRepository->getLogIgd($igdId);
+        $data = $this->getMergedIgdData($igd);
+        $form = json_decode(MasterForm::find($this->igd->form_type)->fields, true);
+
+        return View::make('pages.igd.form_igd', compact('data', 'form'));
+    }
+
+    private function getMergedIgdData($igd)
+    {
+        $data = [];
+        $data = array_merge($data, json_decode(json_encode($igd->information), true));
+        $data = array_merge($data, json_decode(json_encode($igd->pasien), true));
+        $data = array_merge($data, json_decode(json_encode($igd), true));
+
+        return $data;
+    }
+
     private function igdFormType(String $igdType)
     {
         switch ($igdType) {

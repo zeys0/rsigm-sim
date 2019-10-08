@@ -1,6 +1,5 @@
 <?php
 
-
 namespace App\Repositories;
 
 use DB;
@@ -26,14 +25,15 @@ class LogIgdRepository
     }
 
     /**
-     * Membuat log IGD baru
+     * Membuat log IGD baru.
      *
-     * @param int $pendaftaranId
-     * @param String $igdType
-     * @param string $formType
-     * @param int $userId
-     * @param int $pasienId
+     * @param int         $pendaftaranId
+     * @param string      $igdType
+     * @param string      $formType
+     * @param int         $userId
+     * @param int         $pasienId
      * @param string|null $keluhan
+     *
      * @return mixed
      */
     public function createLogIgd(int $pendaftaranId, String $igdType, string $formType, int $userId, int $pasienId, ?string $keluhan)
@@ -54,12 +54,12 @@ class LogIgdRepository
     }
 
     /**
-     * Update data log IGD
+     * Update data log IGD.
      *
-     * @param int $igdId
+     * @param int         $igdId
      * @param string|null $information
-     * @param int|null $dokterId
-     * @param string $keluhanUtama
+     * @param int|null    $dokterId
+     * @param string      $keluhanUtama
      */
     public function updateLogIgd(int $igdId, ?string $information, ?int $dokterId, string $keluhanUtama)
     {
@@ -71,5 +71,10 @@ class LogIgdRepository
                     'keluhan_utama' => $keluhanUtama,
                 ]
             );
+    }
+
+    public function getLogIgd(int $igdId)
+    {
+        return LogIgd::where('id', '=', $igdId);
     }
 }

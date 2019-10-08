@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\PendaftaranRequest;
 use App\Services\PendaftaranService;
-use App\Http\Responses\IgdFormResponse;
 use Illuminate\Http\Request;
 use App\Http\Responses\SelectOptionResponse;
 use App\Services\IgdService;
@@ -16,7 +15,6 @@ use App\MasterUnit;
 use App\RiwayatPasien;
 use Datatables;
 use Carbon\Carbon;
-use App\LogIgd;
 
 class PendaftaranController extends Controller
 {
@@ -223,7 +221,7 @@ class PendaftaranController extends Controller
         return response()->json($response);
     }
 
-    public function detailKunjunganPasien(Request $request)
+    public function detailKunjunganPasien(Request $request, IgdService $igdService)
     {
         $data['dataPendaftaran'] = LogPendaftaran::where('id', '=', $request->id)->first();
         $form = array();
@@ -231,9 +229,7 @@ class PendaftaranController extends Controller
         foreach ($data['dataPendaftaran']->riwayat_pasien as $dataForm) {
             switch ($dataForm->log_type) {
                 case 'IGD':
-                    $igd = LogIgd::where('id', '=', $dataForm->log_id)->first();
-                    $form[] = new IgdFormResponse($igd);
-                    // return new IgdFormResponse($igd);
+                    $form[] = $igdService->getIgdForm($dataForm->log_id);
                     break;
                 case 'Oral Screening':
                     // Rawat Jalan
