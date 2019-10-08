@@ -43,6 +43,12 @@
                         <p>Oral Screening</p>
                     </a>
                 </li>
+                <li class="nav-item">
+                  <a href="{{ url('radiologi')}}">
+                      <i class="la flaticon-list"></i>
+                      <p>Radiologi</p>
+                  </a>
+              </li>
             </ul>
         </div>
     </div>

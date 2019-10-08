@@ -225,14 +225,14 @@ class PendaftaranController extends Controller
     {
         $data['dataPendaftaran'] = LogPendaftaran::where('id', '=', $request->id)->first();
         $form = array();
-        // dd($data['dataPendaftaran']->riwayat_pasien);
         foreach ($data['dataPendaftaran']->riwayat_pasien as $dataForm) {
             switch ($dataForm->log_type) {
                 case 'IGD':
                     $form[] = $igdService->getIgdForm($dataForm->log_id);
                     break;
                 case 'Oral Screening':
-                    // Rawat Jalan
+                    $data['dataDetail'] = LogOralScreening::where('id', '=', $dataForm->logId)->first();
+                    $form[] = View::make('oral_screening.form_oral_screening', $data);
                     break;
                 default:
                 // echo "Your favorite color is neither red, blue, nor green!";

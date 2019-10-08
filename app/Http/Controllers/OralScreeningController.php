@@ -45,16 +45,16 @@ class OralScreeningController extends Controller
                 strtotime($request->tanggal_akhir)
             )
         )
-        ->with('pasien');
+        ->with('pasien')
+        ->with('pendaftaran:id,nomor_pendaftaran');
 
         return Datatables::of($data)
             ->addColumn(
                 'action',
                 function ($data) {
-                    return  '<a id="btn-edit" class="btn m-btn m-btn--hover-brand m-btn--icon'.
-                                'm-btn--icon-only m-btn--pill btn-sm" data-kode="'.$data->id.'">
-                                <i class="fa fa-pencil-alt"></i>
-                            </a>';
+                    return  '<button id="btn-edit" class="btn btn-xs btn-round btn-success" data-kode="'.$data->log_pendaftaran_id.'">
+                                <i class="la flaticon-search-2"></i>
+                            </button>';
                 }
             )
             ->addIndexColumn()
