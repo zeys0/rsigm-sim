@@ -230,7 +230,7 @@ class PendaftaranController extends Controller
         foreach ($data['dataPendaftaran']->riwayat_pasien as $dataForm) {
             switch ($dataForm->log_type) {
                 case 'IGD':
-                    $igdResponse = new IgdFormResponse($logIgdRepository->getLogIgd($dataForm->log_id));
+                    $igdResponse = new IgdFormResponse($logIgdRepository->get($dataForm->log_id));
                     $form[] = $igdResponse->toView();
                     break;
                 case 'Oral Screening':

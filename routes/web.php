@@ -1,7 +1,7 @@
 <?php
 
 Route::get(
-    '/', 
+    '/',
     function () {
         return view('auth.login');
     }
@@ -10,7 +10,7 @@ Route::get(
 Auth::routes();
 
 Route::group(
-    ['middleware' => 'auth'], 
+    ['middleware' => 'auth'],
     function () {
         Route::get('home', 'HomeController@index');
         Route::get('testForm', 'PendaftaranController@testForm');
@@ -23,9 +23,9 @@ Route::group(
         Route::prefix('igd')->group(
             function () {
                 Route::get('', 'IgdController@index');
-                Route::post('update', 'IgdController@updateIgd');
+                Route::get('dataDetailIgd', 'IgdController@show');
+                Route::post('update', 'IgdController@update');
                 Route::post('store', 'IgdController@getLogIgd');
-                Route::get('dataDetailIgd', 'IgdController@formIgd');
             }
         );
 
@@ -68,6 +68,12 @@ Route::group(
                 Route::get('formPasienDetail', 'IgdController@formDetailPasien');
                 Route::get('showFormPasienDetail', 'PendaftaranController@showFormDetailPasien');
                 Route::post('storeRiwayat', 'RiwayatPasienController@dataRiwayatPasien');
+            }
+        );
+
+        Route::prefix('radiologi')->group(
+            function () {
+                Route::get('{id}', 'RadiologiController@show');
             }
         );
     }

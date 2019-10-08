@@ -21,7 +21,7 @@ class IgdService
 
     public function createLogIgd(int $pendaftaranId, String $igdType, int $userId, int $pasienId, ?string $keluhan)
     {
-        $igd = $this->logIgdRepository->createLogIgd(
+        $igd = $this->logIgdRepository->create(
             $pendaftaranId,
             $igdType,
             $this->igdFormType($igdType),
@@ -49,9 +49,9 @@ class IgdService
         unset($information['igd_id']);
         DB::beginTransaction();
         try {
-            $this->logIgdRepository->updateLogIgd(
+            $this->logIgdRepository->update(
                 $request->igd_id,
-                json_encode($request->information),
+                json_encode($information),
                 $request->dokter_id,
                 $request->keluahan_utama
             );

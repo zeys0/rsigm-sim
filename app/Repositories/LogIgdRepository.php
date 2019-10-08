@@ -15,7 +15,7 @@ class LogIgdRepository
      *
      * @return mixed
      */
-    public function getLogIgdInRange(string $startDate, string $endDate)
+    public function getInRange(string $startDate, string $endDate)
     {
         return LogIgd::where(
             DB::raw('LEFT(datetime,10)'), '>=', date('Y-m-d', strtotime($startDate))
@@ -36,7 +36,7 @@ class LogIgdRepository
      *
      * @return mixed
      */
-    public function createLogIgd(int $pendaftaranId, String $igdType, string $formType, int $userId, int $pasienId, ?string $keluhan)
+    public function create(int $pendaftaranId, String $igdType, string $formType, int $userId, int $pasienId, ?string $keluhan)
     {
         return LogIgd::create(
             [
@@ -59,21 +59,27 @@ class LogIgdRepository
      * @param int         $igdId
      * @param string|null $information
      * @param int|null    $dokterId
-     * @param string      $keluhanUtama
+     * @param string|null $keluhanUtama
      */
-    public function updateLogIgd(int $igdId, ?string $information, ?int $dokterId, string $keluhanUtama)
+    public function update(int $igdId, ?string $information, ?int $dokterId, ?string $keluhanUtama)
     {
         LogIgd::where('id', '=', $igdId)
             ->update(
                 [
-                    'information' => json_encode($information),
+                    'information' => $information,
                     'dokter_id' => $dokterId,
                     'keluhan_utama' => $keluhanUtama,
                 ]
             );
     }
 
-    public function getLogIgd(int $igdId)
+    /**
+     * Ambil data log IGD
+     *
+     * @param int $igdId
+     * @return mixed
+     */
+    public function get(int $igdId)
     {
         return LogIgd::where('id', '=', $igdId)->first();
     }
