@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\PendaftaranRequest;
 use App\Services\PendaftaranService;
 use App\Http\Responses\IgdFormResponse;
+use View;
 use Illuminate\Http\Request;
 use App\Http\Responses\SelectOptionResponse;
 use App\Services\IgdService;
@@ -238,8 +239,8 @@ class PendaftaranController extends Controller
                     // return new IgdFormResponse($igd);
                     break;
                 case 'Oral Screening':
-                    $dataDetail = LogOralScreening::where('id', '=', $dataForm->logId)->first();
-                    $form[] = view('oral_screening.form_oral_screening', $dataDetail);
+                    $data['dataDetail'] = LogOralScreening::where('id', '=', $dataForm->logId)->first();
+                    $form[] = View::make('oral_screening.form_oral_screening', $data);
                     break;
                 default:
                 // echo "Your favorite color is neither red, blue, nor green!";
