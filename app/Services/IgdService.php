@@ -97,8 +97,8 @@ class IgdService
         switch ($igdType) {
             case 'Dental':
                 return 'IGD-Dental-1';
-            case 'General':
-                return 'IGD-General-1';
+            case 'Umum':
+                return 'IGD-Umum-1';
         }
     }
 }

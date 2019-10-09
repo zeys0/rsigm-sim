@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\PendaftaranRequest;
 use App\Http\Responses\IgdFormResponse;
+use App\Http\Responses\RadiologiFormResponse;
 use App\LogOralScreening;
 use App\MasterTeknikRadiologi;
+use App\Repositories\LogRadiologiRepository;
 use App\Services\PendaftaranService;
 use Illuminate\Http\Request;
 use App\Http\Responses\SelectOptionResponse;
@@ -231,19 +233,23 @@ class PendaftaranController extends Controller
         return response()->json($response);
     }
 
-    public function detailKunjunganPasien(string $id, LogIgdRepository $logIgdRepository)
+    public function detailKunjunganPasien(string $id, LogIgdRepository $logIgdRepository, LogRadiologiRepository $logRadiologiRepository)
     {
         $data['dataPendaftaran'] = LogPendaftaran::where('id', '=', $id)->firstOrFail();
         $form = array();
         foreach ($data['dataPendaftaran']->riwayat_pasien as $dataForm) {
             switch ($dataForm->log_type) {
                 case 'IGD':
-                    $igdResponse = new IgdFormResponse($logIgdRepository->get($dataForm->log_id));
-                    $form[] = $igdResponse->toView();
+                    $response = new IgdFormResponse($logIgdRepository->get($dataForm->log_id));
+                    $form[] = $response->toView();
                     break;
                 case 'Oral Screening':
                     $data['dataDetail'] = LogOralScreening::where('id', '=', $dataForm->log_id)->first();
                     $form[] = View::make('pages.oral_screening.form_oral_screening', $data);
+                    break;
+                case 'Radiologi':
+                    $response = new RadiologiFormResponse($logRadiologiRepository->get($dataForm->log_id));
+                    $form[] = $response->toView();
                     break;
                 default:
                 // echo "Your favorite color is neither red, blue, nor green!";

@@ -41,13 +41,13 @@ class IgdFormResponse implements Responsable
 
     private function getData()
     {
-        $data = $this->getMergedIgdData();
+        $data = $this->getMergedData();
         $form = json_decode(MasterForm::find($this->igd->form_type)->fields, true);
 
         return compact('data', 'form');
     }
 
-    private function getMergedIgdData()
+    private function getMergedData()
     {
         $data = [];
         $data = array_merge($data, json_decode(json_encode($this->igd->pasien), true));

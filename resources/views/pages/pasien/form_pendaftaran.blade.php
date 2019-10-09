@@ -247,7 +247,7 @@
                   <div class="col-md-8 p-0">
                     <select id="igd_type" name="igd_type" class="form-control-sm select2" style="width: 100%">
                       <option value="Dental">Dental</option>
-                      <option value="General">General</option>
+                      <option value="Umum">Umum</option>
                     </select>
                   </div>
                 </div>
