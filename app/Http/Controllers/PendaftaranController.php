@@ -2,23 +2,26 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\PendaftaranRequest;
-use App\Http\Responses\IgdFormResponse;
-use App\Services\PendaftaranService;
 use Illuminate\Http\Request;
-use App\Http\Responses\SelectOptionResponse;
+use App\Http\Requests\PendaftaranRequest;
+use App\Services\PendaftaranService;
 use App\Services\IgdService;
-use DB;
+use App\Http\Responses\SelectOptionResponse;
+use App\Http\Responses\IgdFormResponse;
+use App\Repositories\LogIgdRepository;
+
 use App\Pasien;
 use App\LogPendaftaran;
 use App\LogOralScreening;
 use App\MasterInstalasi;
 use App\MasterUnit;
-use App\Repositories\LogIgdRepository;
 use App\RiwayatPasien;
-use Datatables;
+use App\Karyawan;
+
 use Carbon\Carbon;
+use Datatables;
 use View;
+use DB;
 
 class PendaftaranController extends Controller
 {
@@ -227,7 +230,9 @@ class PendaftaranController extends Controller
 
     public function detailKunjunganPasien(Request $request, LogIgdRepository $logIgdRepository)
     {
-        $data['dataPendaftaran'] = LogPendaftaran::where('id', '=', $request->id)->first();
+        $data['dataPendaftaran']    = LogPendaftaran::where('id', '=', $request->id)->first();
+        $data['instalasi']          = MasterUnit::all();
+        $data['dokter']             = Karyawan::where('tipe', '=', 'Dokter')->get();
         $form = array();
         foreach ($data['dataPendaftaran']->riwayat_pasien as $dataForm) {
             switch ($dataForm->log_type) {

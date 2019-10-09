@@ -60,6 +60,15 @@ Route::group(
             }
         );
 
+        Route::prefix('rujukan')->group(
+            function () {
+                Route::get('', 'RujukanController@index');
+                Route::post('update', 'RujukanController@create');
+                Route::post('update', 'RujukanController@update');
+                Route::get('delete', 'RujukanController@delete');
+            }
+        );
+
         Route::prefix('master')->group(
             function () {
                 Route::get('optionPasien', 'IgdController@dataPasienSelectOption');
