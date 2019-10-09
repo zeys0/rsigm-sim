@@ -7,9 +7,8 @@ use App\Repositories\LogRadiologiRepository;
 use App\Repositories\PasienRepository;
 use App\Repositories\RiwayatPasienRepository;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Session;
 use Auth;
-
+use Exception;
 use DB;
 
 class PendaftaranService
@@ -75,7 +74,7 @@ class PendaftaranService
      * PEngecekan jika identitas pasien sudah terdaftar atau belum
      *
      * @param Request $request
-     * @throws \Exception
+     * @throws Exception
      */
     public function validateNewPasien(Request $request)
     {
@@ -100,12 +99,16 @@ class PendaftaranService
      * @param int $pasienId
      * @param int $unitId
      * @param Request $request
+     * @throws Exception
      */
     public function createUnitLog(int $pendaftaranId, int $userId, int $pasienId, int $unitId, Request $request)
     {
+        $logType = null;
+        $logTable = null;
+        $logId = null;
         switch ($unitId) {
             case self::UNIT_RADIOLOGI:
-                $this->logRadiologiRepository->create(
+                $log = $this->logRadiologiRepository->create(
                     $pendaftaranId,
                     $userId,
                     $pasienId,
@@ -113,8 +116,24 @@ class PendaftaranService
                         'teknik_radiologi_id' => $request->teknik_radiologi_id
                     ]
                 );
+                $logId = $log->id;
+                $logType = 'Radiologi';
+                $logTable = 'log_radiologi';
             default: break;
         }
+
+        if ($logTable == null || $logId == null || $logType == null) {
+            throw new \Exception('Unit tidak ditemukan');
+        }
+        $this->riwayatPasienRepository->createRiwayatPasien(
+            $pendaftaranId,
+            $pasienId,
+            '',
+            $logType,
+            $logTable,
+            $logId,
+            ''
+        );
     }
 
     /**

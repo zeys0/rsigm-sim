@@ -4,20 +4,23 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\PendaftaranRequest;
 use App\Http\Responses\IgdFormResponse;
+use App\LogOralScreening;
 use App\MasterTeknikRadiologi;
 use App\Services\PendaftaranService;
 use Illuminate\Http\Request;
 use App\Http\Responses\SelectOptionResponse;
 use App\Services\IgdService;
-use DB;
 use App\Pasien;
 use App\LogPendaftaran;
 use App\MasterInstalasi;
 use App\MasterUnit;
 use App\Repositories\LogIgdRepository;
 use App\RiwayatPasien;
-use Datatables;
 use Carbon\Carbon;
+
+use Datatables;
+use DB;
+use View;
 
 class PendaftaranController extends Controller
 {
@@ -62,7 +65,7 @@ class PendaftaranController extends Controller
             ->addColumn(
                 'action',
                 function ($data) {
-                    return  '<a href="'.url('pendaftaran/pendaftaranDetailPasien?id=').$data->id.'" class="btn btn-xs btn-round btn-success">
+                    return  '<a href="'.url('pendaftaran/'.$data->id).'" class="btn btn-xs btn-round btn-success">
                             <i class="la flaticon-search-2"></i>
                         </a>';
                 }
@@ -74,13 +77,16 @@ class PendaftaranController extends Controller
     public function createPendaftaranPasien(PendaftaranRequest $request, PendaftaranService $pendaftaranService)
     {
         try {
+            DB::beginTransaction();
             $pendaftaranService->validateNewPasien($request);
             $pendaftaranService->createPendaftaran($request);
+            DB::commit();
             $response = array(
                 'status' => true,
                 'message' => 'Simpan data sukses.',
             );
         } catch (\Exception $exception) {
+            DB::rollback();
             $response = array(
                 'status' => false,
                 'message' => 'Simpan data gagal.',
@@ -225,9 +231,9 @@ class PendaftaranController extends Controller
         return response()->json($response);
     }
 
-    public function detailKunjunganPasien(Request $request, LogIgdRepository $logIgdRepository)
+    public function detailKunjunganPasien(string $id, LogIgdRepository $logIgdRepository)
     {
-        $data['dataPendaftaran'] = LogPendaftaran::where('id', '=', $request->id)->first();
+        $data['dataPendaftaran'] = LogPendaftaran::where('id', '=', $id)->firstOrFail();
         $form = array();
         foreach ($data['dataPendaftaran']->riwayat_pasien as $dataForm) {
             switch ($dataForm->log_type) {
@@ -237,7 +243,7 @@ class PendaftaranController extends Controller
                     break;
                 case 'Oral Screening':
                     $data['dataDetail'] = LogOralScreening::where('id', '=', $dataForm->log_id)->first();
-                    $form[] = View::make('oral_screening.form_oral_screening', $data);
+                    $form[] = View::make('pages.oral_screening.form_oral_screening', $data);
                     break;
                 default:
                 // echo "Your favorite color is neither red, blue, nor green!";

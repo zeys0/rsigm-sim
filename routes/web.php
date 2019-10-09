@@ -56,7 +56,7 @@ Route::group(
                 Route::get('checkSim', 'PendaftaranController@validasiSim');
                 Route::get('checkPassport', 'PendaftaranController@validasiPassport');
                 Route::get('getLastRiwayatPasien', 'PendaftaranController@getRiwayatPasienOralScreening');
-                Route::get('pendaftaranDetailPasien', 'PendaftaranController@detailKunjunganPasien');
+                Route::get('{id}', 'PendaftaranController@detailKunjunganPasien');
             }
         );
 
@@ -73,6 +73,8 @@ Route::group(
 
         Route::prefix('radiologi')->group(
             function () {
+                Route::get('', 'RadiologiController@index');
+                Route::post('list', 'RadiologiController@list');
                 Route::get('{id}', 'RadiologiController@show');
             }
         );
