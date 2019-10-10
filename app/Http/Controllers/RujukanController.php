@@ -10,15 +10,15 @@ use Doctrine\DBAL\Types\BigIntType;
 class RujukanController extends Controller
 {
 
-    public function create(BigIntType $riwayat_asal_id, BigIntType $riwayat_rujukan_id, BigIntType $dokter_id, text $description)
+    public function create(Request $request)
     {
         $rujukanId  = Rujukan::create(
             [
-                'riwayat_pasien_asal_id'    => $riwayat_asal_id,
-                'riwayat_pasien_rujukan_id' => $riwayat_rujukan_id,
-                'dokter_id'                 => $dokter_id,
+                'riwayat_pasien_asal_id'    => $request->riwayat_asal_id,
+                'riwayat_pasien_rujukan_id' => $request->riwayat_rujukan_id,
+                'dokter_id'                 => $request->dokter_id,
                 'created_by'                => Auth::user()->id,
-                'description'               => $description
+                'description'               => $request->description
             ]
         )->id;
 

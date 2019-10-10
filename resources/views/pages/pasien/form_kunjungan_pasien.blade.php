@@ -71,7 +71,7 @@
                     </div>
                   </div>
                   <div class="form-group form-inline">
-                    <label class="col-md-4 col-form-label" style="text-align: left;">Dokter Rujukan (Optional)</label>
+                    <label class="col-md-4 col-form-label" style="text-align: left;">Dokter Rujukan</label>
                     <div class="col-md-8 p-0">
                       <select id="dokter_id" name="dokter_id" class="form-group input-full required select2" style="width: 100%;">
                         @foreach($dokter as $dokter1)
