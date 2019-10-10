@@ -247,7 +247,7 @@
                   <div class="col-md-8 p-0">
                     <select id="igd_type" name="igd_type" class="form-control-sm select2" style="width: 100%">
                       <option value="Dental">Dental</option>
-                      <option value="General">General</option>
+                      <option value="Umum">Umum</option>
                     </select>
                   </div>
                 </div>
@@ -257,6 +257,16 @@
                     <select id="unit_id" name="unit_id" class="form-control-sm select2" style="width: 100%">
                       @foreach ($unit as $unit)
                         <option value="{{ $unit->id }}">{{ $unit->unit }}</option>
+                      @endforeach
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group form-inline" id="option_teknik_radiologi">
+                  <label for="agama" class="col-md-4 col-form-label" style="text-align: left;">Pilihan Teknik Radiologi</label>
+                  <div class="col-md-8 p-0">
+                    <select id="teknik_radiologi_id" name="teknik_radiologi_id" class="form-control-sm select2" style="width: 100%">
+                      @foreach ($teknikRadiologiList as $teknikRadiologi)
+                        <option value="{{ $teknikRadiologi->id }}">{{ $teknikRadiologi->nama }}</option>
                       @endforeach
                     </select>
                   </div>
@@ -297,8 +307,6 @@
 <!-- javascript body here -->
 
 <script type="text/javascript">
-  instalasi_option();
-
   $('.tanggal').datepicker({
     format: "dd-mm-yyyy",
     autoclose: true
@@ -310,6 +318,10 @@
       allowClear: true
     }
   });
+
+  $('#option_unit').hide();
+  $('#option_igd').hide();
+  $('#option_teknik_radiologi').hide();
 
   $('.select2').val(null).trigger('change');
 
@@ -501,6 +513,21 @@
 
     instalasi_option();
   });
+
+  $('#unit_id').on('change', function () {
+    onUnitChange();
+  });
+
+  function onUnitChange() {
+    switch ($('#unit_id').val()) {
+      case '1':
+        $('#option_teknik_radiologi').show();
+        break;
+      default:
+        $('#option_teknik_radiologi').hide();
+        break;
+    }
+  }
 
   $('#btn-batal').on('click', function () {
     location.reload();

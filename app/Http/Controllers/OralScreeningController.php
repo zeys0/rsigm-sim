@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\DatatableService;
 use Illuminate\Http\Request;
 use App\Pasien;
 use App\LogOralScreening;
@@ -27,10 +28,10 @@ class OralScreeningController extends Controller
         return view('pages.oral_screening.form_oral_screening', $data);
     }
 
-    public function dataOralScreening(Request $request)
+    public function dataOralScreening(Request $request, DatatableService $datatableService)
     {
         $data = LogOralScreening::where(
-            DB::raw('LEFT(tanggal,10)'),
+            DB::raw('LEFT(`log_oral_screening`.`datetime`, 10)'),
             '>=',
             date(
                 'Y-m-d',
@@ -38,7 +39,7 @@ class OralScreeningController extends Controller
             )
         )
         ->where(
-            DB::raw('LEFT(tanggal,10)'),
+            DB::raw('LEFT(`log_oral_screening`.`datetime`, 10)'),
             '<=',
             date(
                 'Y-m-d',
@@ -48,17 +49,9 @@ class OralScreeningController extends Controller
         ->with('pasien')
         ->with('pendaftaran:id,nomor_pendaftaran');
 
-        return Datatables::of($data)
-            ->addColumn(
-                'action',
-                function ($data) {
-                    return  '<button id="btn-edit" class="btn btn-xs btn-round btn-success" data-kode="'.$data->log_pendaftaran_id.'">
-                                <i class="la flaticon-search-2"></i>
-                            </button>';
-                }
-            )
-            ->addIndexColumn()
-            ->make(true);
+        return $datatableService->logTransaction($data, function($datum) {
+            return url('/pendaftaran/'.$datum->log_pendaftaran_id);
+        });
     }
 
     public function updateOralScreening(Request $request)

@@ -21,13 +21,15 @@ class IgdService
 
     public function createLogIgd(int $pendaftaranId, String $igdType, int $userId, int $pasienId, ?string $keluhan)
     {
-        $igd = $this->logIgdRepository->createLogIgd(
+        $igd = $this->logIgdRepository->create(
             $pendaftaranId,
-            $igdType,
-            $this->igdFormType($igdType),
             $userId,
             $pasienId,
-            $keluhan
+            [
+                'keluhan_utama' => $keluhan,
+                'igd_type' => $igdType,
+                'form_type' => $this->igdFormType($igdType),
+            ]
         );
 
         $this->riwayatPasienRepository->createRiwayatPasien(
@@ -47,13 +49,14 @@ class IgdService
         unset($information['_token']);
         unset($information['_method']);
         unset($information['igd_id']);
+        unset($information['keluhan_utama']);
         DB::beginTransaction();
         try {
-            $this->logIgdRepository->updateLogIgd(
+            $this->logIgdRepository->update(
                 $request->igd_id,
-                json_encode($request->information),
+                json_encode($information),
                 $request->dokter_id,
-                $request->keluahan_utama
+                $request->keluhan_utama
             );
             DB::commit();
 
@@ -61,7 +64,7 @@ class IgdService
         } catch (\Exception $e) {
             DB::rollback();
 
-            return 'Update Data IGD Gagal Karena'.'$e->getMessage()';
+            return 'Update Data IGD Gagal Karena'.$e->getMessage();
         }
     }
 
@@ -94,8 +97,8 @@ class IgdService
         switch ($igdType) {
             case 'Dental':
                 return 'IGD-Dental-1';
-            case 'General':
-                return 'IGD-General-1';
+            case 'Umum':
+                return 'IGD-Umum-1';
         }
     }
 }

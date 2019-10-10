@@ -13,23 +13,24 @@
 @endsection
 
 @section('body')
-<div class="panel-header bg-primary-gradient">
-    <div class="page-inner py-5">
-        <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
-            <div>
-                <h2 class="text-white pb-2 fw-bold">Form IGD Dental</h2>
-                <h5 class="text-white op-7 mb-3">Transaksi Pencatatan IGD Dental - RSIGM Sultan Agung</h5>
+    <div class="panel-header bg-primary-gradient">
+        <div class="page-inner py-5">
+            <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
+                <div>
+                    <h2 class="text-white pb-2 fw-bold">Form IGD Dental</h2>
+                    <h5 class="text-white op-7 mb-3">Transaksi Pencatatan IGD Dental - RSIGM Sultan Agung</h5>
+                </div>
             </div>
         </div>
     </div>
-</div>
-<div class="page-inner mt--5">
-    @if (session('info'))
-    <div class="alert alert-success alert-dismissible" role="alert">
-        <button type="button" class="close" data-dismiss="alert" aria-label="Close" style="padding-right:30px;"><span
-                aria-hidden="true">&times;</span></button>
-        {!! session('info') !!}
+    <div class="page-inner mt--5">
+        @if (session('info'))
+        <div class="alert alert-success alert-dismissible" role="alert">
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close" style="padding-right:30px;"><span
+                    aria-hidden="true">&times;</span></button>
+            {!! session('info') !!}
+        </div>
+        @endif
     </div>
-    @endif
     @include('pages.igd.form_igd', ['form' => $form, 'data' => $data])
 @endsection

@@ -21,21 +21,21 @@ class IgdController extends Controller
         return view('pages.igd.transaction_igd', $data);
     }
 
-    public function formIgd(Request $request)
+    public function show(Request $request, LogIgdRepository $logIgdRepository)
     {
-        $igd = LogIgd::where('id', '=', $request->id)->first();
+        $igd = $logIgdRepository->get($request->id);
 
         return new IgdFormResponse($igd);
     }
 
     public function getLogIgd(Request $request, LogIgdRepository $igdRepository, IgdService $igdService)
     {
-        $logIgdList = $igdRepository->getLogIgdInRange($request->tanggal_awal, $request->tanggal_akhir);
+        $logIgdList = $igdRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir);
 
         return $igdService->datatableLogIgd($logIgdList);
     }
 
-    public function updateLogIgd(Request $request, IgdService $igdService)
+    public function update(Request $request, IgdService $igdService)
     {
         $response = $igdService->updateLogIgd($request);
 

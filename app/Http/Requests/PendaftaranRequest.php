@@ -30,6 +30,7 @@ class PendaftaranRequest extends FormRequest
             'golongan_darah' => 'required_without:pasien_id',
             'tanggal_lahir' => 'required_without:pasien_id',
             'kelamin' => 'required_without:pasien_id',
+            'keluhan' => 'required',
             'status_pernikahan' => 'required_without:pasien_id',
             'instalasi_id' => 'required',
             'igd_type' => 'required_if:instalasi_id,1',

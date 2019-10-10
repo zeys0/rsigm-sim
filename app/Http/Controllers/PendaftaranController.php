@@ -4,24 +4,27 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Http\Requests\PendaftaranRequest;
+use App\Http\Responses\IgdFormResponse;
+use App\Http\Responses\RadiologiFormResponse;
+use App\LogOralScreening;
+use App\MasterTeknikRadiologi;
+use App\Repositories\LogRadiologiRepository;
 use App\Services\PendaftaranService;
 use App\Services\IgdService;
-use App\Http\Responses\SelectOptionResponse;
-use App\Http\Responses\IgdFormResponse;
-use App\Repositories\LogIgdRepository;
-
 use App\Pasien;
 use App\LogPendaftaran;
 use App\LogOralScreening;
 use App\MasterInstalasi;
 use App\MasterUnit;
 use App\RiwayatPasien;
-use App\Karyawan;
-
 use Carbon\Carbon;
 use Datatables;
 use View;
 use DB;
+
+use Datatables;
+use DB;
+use View;
 
 class PendaftaranController extends Controller
 {
@@ -44,6 +47,7 @@ class PendaftaranController extends Controller
     {
         $data['instalasi'] = MasterInstalasi::get();
         $data['unit'] = MasterUnit::get();
+        $data['teknikRadiologiList'] = MasterTeknikRadiologi::get();
 
         return view('pages.pasien.form_pendaftaran', $data);
     }
@@ -65,7 +69,7 @@ class PendaftaranController extends Controller
             ->addColumn(
                 'action',
                 function ($data) {
-                    return  '<a href="'.url('pendaftaran/pendaftaranDetailPasien?id=').$data->id.'" class="btn btn-xs btn-round btn-success">
+                    return  '<a href="'.url('pendaftaran/'.$data->id).'" class="btn btn-xs btn-round btn-success">
                             <i class="la flaticon-search-2"></i>
                         </a>';
                 }
@@ -77,13 +81,16 @@ class PendaftaranController extends Controller
     public function createPendaftaranPasien(PendaftaranRequest $request, PendaftaranService $pendaftaranService)
     {
         try {
+            DB::beginTransaction();
             $pendaftaranService->validateNewPasien($request);
             $pendaftaranService->createPendaftaran($request);
+            DB::commit();
             $response = array(
                 'status' => true,
                 'message' => 'Simpan data sukses.',
             );
         } catch (\Exception $exception) {
+            DB::rollback();
             $response = array(
                 'status' => false,
                 'message' => 'Simpan data gagal.',
@@ -228,21 +235,23 @@ class PendaftaranController extends Controller
         return response()->json($response);
     }
 
-    public function detailKunjunganPasien(Request $request, LogIgdRepository $logIgdRepository)
+    public function detailKunjunganPasien(string $id, LogIgdRepository $logIgdRepository, LogRadiologiRepository $logRadiologiRepository)
     {
-        $data['dataPendaftaran']    = LogPendaftaran::where('id', '=', $request->id)->first();
-        $data['instalasi']          = MasterUnit::all();
-        $data['dokter']             = Karyawan::where('tipe', '=', 'Dokter')->get();
+        $data['dataPendaftaran'] = LogPendaftaran::where('id', '=', $id)->firstOrFail();
         $form = array();
         foreach ($data['dataPendaftaran']->riwayat_pasien as $dataForm) {
             switch ($dataForm->log_type) {
                 case 'IGD':
-                    $igdResponse = new IgdFormResponse($logIgdRepository->getLogIgd($dataForm->log_id));
-                    $form[] = $igdResponse->toView();
+                    $response = new IgdFormResponse($logIgdRepository->get($dataForm->log_id));
+                    $form[] = $response->toView();
                     break;
                 case 'Oral Screening':
                     $data['dataDetail'] = LogOralScreening::where('id', '=', $dataForm->log_id)->first();
                     $form[] = View::make('pages.oral_screening.form_oral_screening', $data);
+                    break;
+                case 'Radiologi':
+                    $response = new RadiologiFormResponse($logRadiologiRepository->get($dataForm->log_id));
+                    $form[] = $response->toView();
                     break;
                 default:
                 // echo "Your favorite color is neither red, blue, nor green!";

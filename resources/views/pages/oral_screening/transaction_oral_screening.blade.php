@@ -17,7 +17,7 @@
     display: -ms-flexbox;
     display: flex;
     -ms-flex-align: center;
-    align-items: left;
+    align-items: flex-start;
     -ms-flex-pack: center;
     justify-content: left;
     margin-bottom: 0;
@@ -117,17 +117,6 @@
 <script type="text/javascript">
   $(document).ready(function () {
     refresh_data();
-
-    $('#btn-tambah').on('click', function () {
-      // refresh_form();
-      // $('#modal-pendaftaran').modal('show');
-      location.replace('{{ url("pendaftaran/form") }}');
-    });
-    
-    $('#tabel-data').on('click', '#btn-edit', function () {
-      var url = '{{ url("pendaftaran/pendaftaranDetailPasien?id=") }}' + $(this).data('kode');
-      window.location.href = url;
-    });
   });
 
   function refresh_data() {
@@ -144,9 +133,9 @@
         url: "oralScreening/store",
         method: 'POST',
         data: {
-                'tanggal_awal': $('#tanggal_awal').val(),
-                'tanggal_akhir': $('#tanggal_akhir').val()
-              }
+          'tanggal_awal': $('#tanggal_awal').val(),
+          'tanggal_akhir': $('#tanggal_akhir').val()
+        }
       },
       columns:
         [
@@ -163,37 +152,6 @@
           { data: 'pasien.kelamin' },
           { data: 'action', class: 'text-center', width: '20px', orderable: false, searchable: false }
         ]
-    });
-  }
-
-  function refresh_form() {
-    $.ajax({
-      headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
-      url: "pendaftaran/getForm",
-      type: "get",
-      success: function (response) {
-        $('#content-form').html(response);
-        $.getScript("{{asset('assets/metronic/demo/default/custom/crud/wizard/wizard.js')}}");
-        $('#modal-transaction').modal('show');
-      },
-      error: function (jqXHR, textStatus, errorThrown) {
-        console.log(textStatus, errorThrown);
-      }
-    });
-  }
-
-  function view_pasien_detail(kode) {
-    $.ajax({
-      headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
-      url: "master/showFormPasienDetail?id=" + kode,
-      type: "get",
-      success: function (response) {
-        $('#content-form').html(response);
-        $('#modal-transaction').modal('show');
-      },
-      error: function (jqXHR, textStatus, errorThrown) {
-        console.log(textStatus, errorThrown);
-      }
     });
   }
 </script>

@@ -14,7 +14,7 @@ class CreateTableMasterRadiologiTeknik extends Migration
     public function up()
     {
         Schema::create(
-            'master_radiologi_teknik', 
+            'master_teknik_radiologi',
             function (Blueprint $table) {
                 $table->bigIncrements('id');
                 $table->string('nama');
@@ -32,6 +32,6 @@ class CreateTableMasterRadiologiTeknik extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('master_radiologi_teknik');
+        Schema::dropIfExists('master_teknik_radiologi');
     }
 }

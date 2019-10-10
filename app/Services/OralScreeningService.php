@@ -32,7 +32,7 @@ class OralScreeningService
         $logId = LogOralScreening::create(
             [
                 'log_pendaftaran_id' => $pendaftaranId,
-                'tanggal' => date('Y-m-d H:i:s'),
+                'datetime' => date('Y-m-d H:i:s'),
                 'user_id' => $userId,
                 'pasien_id' => $pasienId,
                 'evaluasi_hasil' => json_encode($information),
