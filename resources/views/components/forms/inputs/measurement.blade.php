@@ -10,7 +10,7 @@
         placeholder="{{ $placeholder ?? $label }}"
         value="{{ $value }}">
       <div class="input-group-append">
-        <span class="input-group-text">{{ $unit }}</span>
+        <span class="input-group-text">{!! $unit !!}</span>
       </div>
     </div>
   </div>

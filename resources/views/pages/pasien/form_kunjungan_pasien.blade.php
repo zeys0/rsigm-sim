@@ -48,27 +48,53 @@
                 <span><i class="fas fa-exclamation-triangle" style="color:#ebb134"></i> Alergi : {{$dataPendaftaran->pasien->alergi}}</span><br>
               </div>
               <div class="col-md-6 col-12">
-                <div class="form-group form-inline">
-                  <label class="col-md-4 col-form-label" style="text-align: left;">Poli/Unit</label>
-                  <div class="col-md-8 p-0">
-                    <select id="agama" name="agama" class="form-group input-full required select2" style="width: 100%;">
-                      <option value="Layanan 1">Poli IGD</option>
-                      <option value="Layanan 2">Poli Spesialis</option>
-                      <option value="Layanan 5">Poli Teknik Gigi</option>
-                      <option value="Layanan 3">Unit Oral Screening</option>
-                      <option value="Layanan 4">Unit Radiologi</option>
-                      <option value="Layanan 5">Rawat Inap</option>
-                    </select>
+                <form id="form_rujukan" method="POST" action="{{ url('rujukan/create') }}">
+                  <div class="form-group form-inline">
+                    <!-- Karena belum ada inisialisasi user ketika bekerja berada di Poli/Unit mana, maka masih berupa inputan -->
+                    <label class="col-md-4 col-form-label" style="text-align: left;">Rujukan Dari</label>
+                    <div class="col-md-8 p-0">
+                      <select id="master_unit_dari" name="master_unit_dari" class="form-group input-full required select2" style="width: 100%;">
+                        @foreach($instalasi as $instalasi1)
+                          <option value="{{$instalasi1->id}}">{{$instalasi1->unit}}</option>
+                        @endforeach
+                      </select>
+                    </div>
                   </div>
-                </div>
-                <div class="form-group form-inline float-right">
-                  <div class="btn-group">
-                    <button id="btn-tambah" type="button" class="btn btn-default">Tambah</button>
+                  <div class="form-group form-inline">
+                    <label class="col-md-4 col-form-label" style="text-align: left;">Rujukan Ke</label>
+                    <div class="col-md-8 p-0">
+                      <select id="master_unit_ke" name="master_unit_ke" class="form-group input-full required select2" style="width: 100%;">
+                        @foreach($instalasi as $instalasi2)
+                          <option value="{{$instalasi2->id}}">{{$instalasi2->unit}}</option>
+                        @endforeach
+                      </select>
+                    </div>
                   </div>
-                </div>
-                <span style="width: 100%; position: absolute; bottom: 10px; right: 20px; text-align: right; font-size: 26px; font-weight: bold;">
-                  GrandTotal : Rp. 0
-                </span>
+                  <div class="form-group form-inline">
+                    <label class="col-md-4 col-form-label" style="text-align: left;">Dokter Rujukan</label>
+                    <div class="col-md-8 p-0">
+                      <select id="dokter_id" name="dokter_id" class="form-group input-full required select2" style="width: 100%;">
+                        @foreach($dokter as $dokter1)
+                          <option value="{{$dokter1->id}}">{{$dokter1->nama}}</option>
+                        @endforeach
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group form-inline">
+                    <label class="col-md-4 col-form-label" style="text-align: left;">Keterangan</label>
+                    <div class="col-md-8 p-0">
+                      <textarea id="description" name="description" class="form-control input-full" placeholder="Keterangan" rows="3"></textarea>
+                    </div>
+                  </div>
+                  <div class="form-group form-inline float-right">
+                    <div class="btn-group">
+                      <button id="btn-tambah" type="button" class="btn btn-default">Tambah</button>
+                    </div>
+                  </div>
+                  <!-- <span style="width: 100%; position: absolute; bottom: 10px; right: 20px; text-align: right; font-size: 26px; font-weight: bold;">
+                    GrandTotal : Rp. 0
+                  </span> -->
+                </form>
               </div>
             </div>
           </div>

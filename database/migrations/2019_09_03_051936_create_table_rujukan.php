@@ -17,20 +17,13 @@ class CreateTableRujukan extends Migration
             'rujukan',
             function (Blueprint $table) {
                 $table->bigIncrements('id');
-                $table->bigInteger('riwayat_origin_id')->unsigned();
-                $table->bigInteger('riwayat_destination_id')->unsigned()->nullable();
-                $table->bigInteger('unit_id')->unsigned();
+                $table->bigInteger('riwayat_pasien_asal_id')->unsigned();
+                $table->bigInteger('riwayat_pasien_rujukan_id')->unsigned();
                 $table->bigInteger('dokter_id')->unsigned()->nullable();
-                $table->bigInteger('radiologi_teknik_id')->unsigned();
                 $table->string('description')->nullable();
+                $table->bigInteger('created_by')->unsigned();
                 $table->timestamps();
                 $table->softDeletes();
-
-                $table->foreign('riwayat_origin_id')->references('id')->on('riwayat_pasien');
-                $table->foreign('riwayat_destination_id')->references('id')->on('riwayat_pasien');
-                $table->foreign('unit_id')->references('id')->on('master_unit');
-                $table->foreign('dokter_id')->references('id')->on('karyawan');
-                $table->foreign('radiologi_teknik_id')->references('id')->on('master_radiologi_teknik');
             }
         );
     }

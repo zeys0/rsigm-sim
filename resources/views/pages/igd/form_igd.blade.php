@@ -10,7 +10,6 @@
                     @include('components.forms.tab', ['form' => $form, 'data' => $data])
                     @include('components.forms.action')
                 </form>
-                </div>
             </div>
         </div>
     </div>
