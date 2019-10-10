@@ -9,7 +9,8 @@ use App\Http\Responses\RadiologiFormResponse;
 use App\LogOralScreening;
 use App\MasterTeknikRadiologi;
 use App\Repositories\LogRadiologiRepository;
-use App\Http\Controllers\LogIgdRepository;
+use App\Http\Responses\SelectOptionResponse;
+use App\Repositories\LogIgdRepository;
 use App\Services\PendaftaranService;
 use App\Services\IgdService;
 use App\Pasien;
@@ -18,6 +19,7 @@ use App\MasterInstalasi;
 use App\MasterUnit;
 use App\RiwayatPasien;
 use Carbon\Carbon;
+use App\Karyawan;
 use Datatables;
 use DB;
 use View;
@@ -234,6 +236,8 @@ class PendaftaranController extends Controller
     public function detailKunjunganPasien(string $id, LogIgdRepository $logIgdRepository, LogRadiologiRepository $logRadiologiRepository)
     {
         $data['dataPendaftaran'] = LogPendaftaran::where('id', '=', $id)->firstOrFail();
+        $data['instalasi']       = MasterInstalasi::all();
+        $data['dokter']          = Karyawan::where('tipe', '=', 'Dokter')->get();
         $form = array();
         foreach ($data['dataPendaftaran']->riwayat_pasien as $dataForm) {
             switch ($dataForm->log_type) {
