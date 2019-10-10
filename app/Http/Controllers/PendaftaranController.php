@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\Request;
 use App\Http\Requests\PendaftaranRequest;
 use App\Http\Responses\IgdFormResponse;
 use App\Http\Responses\RadiologiFormResponse;
@@ -9,16 +10,17 @@ use App\LogOralScreening;
 use App\MasterTeknikRadiologi;
 use App\Repositories\LogRadiologiRepository;
 use App\Services\PendaftaranService;
-use Illuminate\Http\Request;
-use App\Http\Responses\SelectOptionResponse;
 use App\Services\IgdService;
 use App\Pasien;
 use App\LogPendaftaran;
+use App\LogOralScreening;
 use App\MasterInstalasi;
 use App\MasterUnit;
-use App\Repositories\LogIgdRepository;
 use App\RiwayatPasien;
 use Carbon\Carbon;
+use Datatables;
+use View;
+use DB;
 
 use Datatables;
 use DB;

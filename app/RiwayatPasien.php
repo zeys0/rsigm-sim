@@ -32,4 +32,14 @@ class RiwayatPasien extends Model
     {
         return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
     }
+
+    public function rujukan_dari()
+    {
+        return $this->belongsTo('App\Rujukan', 'id', 'riwayat_pasien_asal_id');
+    }
+
+    public function rujukan_ke()
+    {
+        return $this->belongsTo('App\Rujukan', 'id', 'riwayat_pasien_rujukan_id');
+    }
 }
