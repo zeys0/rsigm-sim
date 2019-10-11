@@ -5,7 +5,10 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Rujukan;
 use Auth;
-use Doctrine\DBAL\Types\BigIntType;
+use DB;
+use App\logIgd;
+use App\LogOralScreening;
+use App\RiwayatPasien;
 
 class RujukanController extends Controller
 {
@@ -37,7 +40,7 @@ class RujukanController extends Controller
                             'information'           => json_encode(array()),
                             'status_igd'            => 'Ready'
                         ]
-                    );
+                    )->id;
                     $riwayatId  = RiwayatPasien::create(
                         [
                             'log_pendaftaran_id'    => $request->log_pendaftaran_id,
@@ -49,7 +52,7 @@ class RujukanController extends Controller
                             'nomor_referensi'       => '',
                             'datetime'              => date('Y-m-d H:i:s')
                         ]
-                    );
+                    )->id;
                     break;
                 case 'Oral Screening':
                     $information = [
@@ -71,8 +74,8 @@ class RujukanController extends Controller
 
                     $riwayatId  = RiwayatPasien::create(
                         [
-                            'log_pendaftaran_id'    => $request->log_pendaftaran_id,
-                            'pasien_id'             => $request->pasien_id,
+                            'log_pendaftaran_id'    => (int)$request->log_pendaftaran_id,
+                            'pasien_id'             => (int)$request->pasien_id,
                             'nomor_rm'              => '',
                             'log_type'              => 'Oral Screening',
                             'log_table'             => 'log_oral_screening',
@@ -80,7 +83,7 @@ class RujukanController extends Controller
                             'nomor_referensi'       => '',
                             'datetime'              => date('Y-m-d H:i:s')
                         ]
-                    );
+                    )->id;
                     break;
                 case 'Radiologi':
                     # code...
@@ -93,7 +96,7 @@ class RujukanController extends Controller
             if (isset($riwayatId)) {
                 Rujukan::create(
                     [
-                        'riwayat_pasien_asal_id'    => $request->riwayat_asal_id,
+                        'riwayat_pasien_asal_id'    => $request->riwayat_pasien_asal_id,
                         'riwayat_pasien_rujukan_id' => $riwayatId,
                         'dokter_id'                 => $request->dokter_id,
                         'created_by'                => Auth::user()->id,

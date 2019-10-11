@@ -70,9 +70,10 @@
                   </div>
                 </div>
                 <div id="modal-body" class="modal-body">
-                    <form id="form_rujukan" method="POST" action="{{ url('rujukan/create') }}">\
+                    <form id="form-rujukan" method="POST" action="{{ url('rujukan/create') }}">\
                       {{ csrf_field() }} {{ method_field('POST') }}
                       <input type="hidden" id="rujukan_log_pendaftaran_id" name="log_pendaftaran_id" value="{{ $dataPendaftaran->id }}">
+                      <input type="hidden" id="rujukan_riwayat_pasien_asal_id" name="riwayat_pasien_asal_id" value="{{ $dataPendaftaran->id }}">
                       <input type="hidden" id="rujukan_pasien_id" name="pasien_id" value="{{ $dataPendaftaran->pasien->id }}">
                       <div class="form-group form-inline">
                         <label class="col-md-4 col-form-label" style="text-align: left;">Dokter yang Merujuk</label>
@@ -89,7 +90,7 @@
                         <div class="col-md-8 p-0">
                           <select id="master_unit" name="master_unit" class="form-group input-full required select2" style="width: 100%;">
                             @foreach($instalasi as $instalasi2)
-                              <option value="{{$instalasi2->log_table}}">{{$instalasi2->unit}}</option>
+                              <option value="{{$instalasi2->log_type}}">{{$instalasi2->unit}}</option>
                             @endforeach
                           </select>
                         </div>
@@ -113,7 +114,7 @@
                       <div class="form-group form-inline float-right">
                         <div class="btn-group">
                             <button type="button" class="btn btn-warning" data-dismiss="modal">Batal</button>
-                          <button id="btn-tambah" type="submit" class="btn btn-success">Simpan</button>
+                          <button id="btn-tambah-kunjungan" type="button" class="btn btn-success" onclick="simpan_rujukan();">Simpan</button>
                         </div>
                       </div>
                     </form>
@@ -178,8 +179,27 @@
   });
 
   function open_modal(a) {
-    $('.modal-title').html('Rujukan Dari : ' + $(a).data('type'));
+    $('.modal-title').html('Rujukan Dari : ' + $(a).data('log_type'));
+    $('#rujukan_riwayat_pasien_asal_id').val($(a).data('riwayat_pasien_id'));
     $('#modal-rujukan').modal('show');
-  }
+  };
+
+  function simpan_rujukan(){
+    $('#form-rujukan').ajaxForm({
+      success:  function(response){
+        if (response.status==true){
+          location.reload();
+        }
+      },
+      error: function(){
+        swal({
+          title:    'Transaksi Error',
+          type:     'error',
+          icon:     'error'
+        });
+      }
+    }).submit();
+  };
+  
 </script>
 @endpush

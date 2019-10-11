@@ -13,6 +13,8 @@ class MasterUnit extends Model
     protected $fillable = [
         'id',
         'unit',
+        'log_type',
+        'log_table',
         'deskripsi',
         'created_at',
         'updated_at',

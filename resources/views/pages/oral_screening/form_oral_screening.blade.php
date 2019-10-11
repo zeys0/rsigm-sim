@@ -3,7 +3,7 @@
         <div class="card" style="margin-top: 30px;">
             <div class="card-header-custom">
               ORAL SCREENING
-              <button type="button" data-id="{{$riwayatId->id}}" data-type="{{$riwayatId->log_type}}" class="btn btn-white btn-border btn-round btn-sm float-right" onclick="open_modal(this);">
+              <button type="button" data-riwayat_pasien_id="{{$riwayatId->id}}" data-log_type="{{$riwayatId->log_type}}" class="btn btn-white btn-border btn-round btn-sm float-right" onclick="open_modal(this);">
                 <i class="icon-action-redo"> Rujukan</i>
               </button>
             </div>
