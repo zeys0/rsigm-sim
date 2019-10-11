@@ -142,6 +142,7 @@
     <script src="{{ asset('atlantis/js/core/jquery.3.2.1.min.js') }}"></script>
     <script src="{{ asset('atlantis/js/core/popper.min.js') }}"></script>
     <script src="{{ asset('atlantis/js/core/bootstrap.min.js') }}"></script>
+    <script src="{{ asset('js/jquery.form.js') }}"></script>
 
     <!-- jQuery UI -->
     <script src="{{ asset('atlantis/js/plugin/jquery-ui-1.12.1.custom/jquery-ui.min.js') }}"></script>
