@@ -54,7 +54,7 @@
 <div class="page-inner mt--5">
     @if(session('info'))
     <div class="alert alert-info" role="alert">
-        <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close" onclick="open_modal(this);"><span
                 aria-hidden="true">&times;</span></button>
         {{ session('info') }}
     </div>

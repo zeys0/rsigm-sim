@@ -3,6 +3,9 @@
         <div class="card" style="margin-top: 30px;">
             <div class="card-header-custom">
               ORAL SCREENING
+              <button type="button" data-riwayat_pasien_id="{{$riwayatId->id}}" data-log_type="{{$riwayatId->log_type}}" class="btn btn-white btn-border btn-round btn-sm float-right" onclick="open_modal(this);">
+                <i class="icon-action-redo"> Rujukan</i>
+              </button>
             </div>
             <div class="card-body">
               <form class="m-form m-form--label-align-left- m-form--state-" id="form_igd" method="POST" action="{{ url('igd/update') }}">
@@ -78,66 +81,3 @@
           </div>
       </div>
   </div>
-<script>
-  $('.tanggal').datepicker({
-    format : "dd-mm-yyyy",
-    autoclose : true
-  });
-
-  $('.pukul').timepicker({
-    format : 'HH:mm',
-    defaultTime: 'value',
-    use24hours: true
-  });
-
-  $('#id_dokter').select2({
-    ajax: {
-      url:        'get_data_dokter',
-      dataType:   'json',
-      delay:      500,
-      data: function (params) {
-        return {
-          q: params.term,
-          page: 30
-        };
-      },
-      processResults: function (data, params) {
-        params.page = params.page || 1;
-
-        return {
-          results: data.items,
-          pagination: {
-            more: (params.page * 30) < data.total_count
-          }
-        };
-      },
-      cache: true
-    },
-    placeholder: '-- Pilih Nama Pasien --',
-    minimumInputLength: 3,
-    templateResult: formatRepoDokter,
-    templateSelection: formatRepoSelectionDokter
-  });
-
-  function formatRepoDokter (repo) {
-    if (repo.loading) {
-      return repo.text;
-    }
-
-    var $container = $(
-      "<div class='select2-result-repository clearfix'>" +
-        "<div class='select2-result-repository__meta'>" +
-          "<div class='select2-result-repository__title' style='font-weight: bold;'></div>" +
-        "</div>" +
-      "</div>"
-    );
-
-    $container.find(".select2-result-repository__title").text(repo.nm);
-
-    return $container;
-  }
-
-  function formatRepoSelectionDokter (repo) {
-    return repo.nm || repo.nm;
-  }
-</script>
