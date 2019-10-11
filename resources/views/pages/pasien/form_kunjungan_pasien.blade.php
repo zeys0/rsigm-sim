@@ -5,15 +5,21 @@
 <style>  
   .card-header-custom {
     width: calc(100% - 30px);
-    padding-left: 10px;
-    margin-top: -20px;
+    margin-top: -25px;
     margin-left: 15px !important;
-    padding: 10px;
+    padding: 10px 10px 10px 10px;
     border-radius: 5px;
-    font-size: 14px;
+    font-size: 20px;
     font-weight: bold;
     background: linear-gradient(-45deg,#57ca71,#28a745)!important;
     color: white;
+    vertical-align: middle;
+  }
+
+  .btn-border.btn-white {
+    color: #fff!important;
+    border: 2px solid #fff!important;
+    font-size: 12px;
   }
 </style>
 @endsection
@@ -48,53 +54,70 @@
                 <span><i class="fas fa-exclamation-triangle" style="color:#ebb134"></i> Alergi : {{$dataPendaftaran->pasien->alergi}}</span><br>
               </div>
               <div class="col-md-6 col-12">
-                <form id="form_rujukan" method="POST" action="{{ url('rujukan/create') }}">
-                  <div class="form-group form-inline">
-                    <!-- Karena belum ada inisialisasi user ketika bekerja berada di Poli/Unit mana, maka masih berupa inputan -->
-                    <label class="col-md-4 col-form-label" style="text-align: left;">Rujukan Dari</label>
-                    <div class="col-md-8 p-0">
-                      <select id="master_unit_dari" name="master_unit_dari" class="form-group input-full required select2" style="width: 100%;">
-                        @foreach($instalasi as $instalasi1)
-                          <option value="{{$instalasi1->id}}">{{$instalasi1->unit}}</option>
-                        @endforeach
-                      </select>
-                    </div>
+                <span style="width: 100%; position: absolute; bottom: 10px; right: 20px; text-align: right; font-size: 26px; font-weight: bold;">
+                  GrandTotal : Rp. 0
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal" id="modal-rujukan">
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <div class="modal-header card-success">
+                  <div class="modal-title" style="font-size: 20px;">
+                    Rujukan Internal
                   </div>
-                  <div class="form-group form-inline">
-                    <label class="col-md-4 col-form-label" style="text-align: left;">Rujukan Ke</label>
-                    <div class="col-md-8 p-0">
-                      <select id="master_unit_ke" name="master_unit_ke" class="form-group input-full required select2" style="width: 100%;">
-                        @foreach($instalasi as $instalasi2)
-                          <option value="{{$instalasi2->id}}">{{$instalasi2->unit}}</option>
-                        @endforeach
-                      </select>
-                    </div>
-                  </div>
-                  <div class="form-group form-inline">
-                    <label class="col-md-4 col-form-label" style="text-align: left;">Dokter Rujukan</label>
-                    <div class="col-md-8 p-0">
-                      <select id="dokter_id" name="dokter_id" class="form-group input-full required select2" style="width: 100%;">
-                        @foreach($dokter as $dokter1)
-                          <option value="{{$dokter1->id}}">{{$dokter1->nama}}</option>
-                        @endforeach
-                      </select>
-                    </div>
-                  </div>
-                  <div class="form-group form-inline">
-                    <label class="col-md-4 col-form-label" style="text-align: left;">Keterangan</label>
-                    <div class="col-md-8 p-0">
-                      <textarea id="description" name="description" class="form-control input-full" placeholder="Keterangan" rows="3"></textarea>
-                    </div>
-                  </div>
-                  <div class="form-group form-inline float-right">
-                    <div class="btn-group">
-                      <button id="btn-tambah" type="button" class="btn btn-default">Tambah</button>
-                    </div>
-                  </div>
-                  <!-- <span style="width: 100%; position: absolute; bottom: 10px; right: 20px; text-align: right; font-size: 26px; font-weight: bold;">
-                    GrandTotal : Rp. 0
-                  </span> -->
-                </form>
+                </div>
+                <div id="modal-body" class="modal-body">
+                    <form id="form_rujukan" method="POST" action="{{ url('rujukan/create') }}">\
+                      {{ csrf_field() }} {{ method_field('POST') }}
+                      <input type="hidden" id="rujukan_log_pendaftaran_id" name="log_pendaftaran_id" value="{{ $dataPendaftaran->id }}">
+                      <input type="hidden" id="rujukan_pasien_id" name="pasien_id" value="{{ $dataPendaftaran->pasien->id }}">
+                      <div class="form-group form-inline">
+                        <label class="col-md-4 col-form-label" style="text-align: left;">Dokter yang Merujuk</label>
+                        <div class="col-md-8 p-0">
+                          <select id="dokter_asal_id" name="dokter_asal_id" class="form-group input-full required select2" style="width: 100%;">
+                            @foreach($dokter as $dokter1)
+                              <option value="{{$dokter1->id}}">{{$dokter1->nama}}</option>
+                            @endforeach
+                          </select>
+                        </div>
+                      </div>
+                      <div class="form-group form-inline">
+                        <label class="col-md-4 col-form-label" style="text-align: left;">Rujukan Ke</label>
+                        <div class="col-md-8 p-0">
+                          <select id="master_unit" name="master_unit" class="form-group input-full required select2" style="width: 100%;">
+                            @foreach($instalasi as $instalasi2)
+                              <option value="{{$instalasi2->log_table}}">{{$instalasi2->unit}}</option>
+                            @endforeach
+                          </select>
+                        </div>
+                      </div>
+                      <div class="form-group form-inline">
+                        <label class="col-md-4 col-form-label" style="text-align: left;">Dokter yang Dirujuk</label>
+                        <div class="col-md-8 p-0">
+                          <select id="dokter_id" name="dokter_id" class="form-group input-full required select2" style="width: 100%;">
+                            @foreach($dokter as $dokter2)
+                              <option value="{{$dokter2->id}}">{{$dokter2->nama}}</option>
+                            @endforeach
+                          </select>
+                        </div>
+                      </div>
+                      <div class="form-group form-inline">
+                        <label class="col-md-4 col-form-label" style="text-align: left;">Keterangan</label>
+                        <div class="col-md-8 p-0">
+                          <textarea id="description" name="description" class="form-control input-full" placeholder="Keterangan" rows="3"></textarea>
+                        </div>
+                      </div>
+                      <div class="form-group form-inline float-right">
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-warning" data-dismiss="modal">Batal</button>
+                          <button id="btn-tambah" type="submit" class="btn btn-success">Simpan</button>
+                        </div>
+                      </div>
+                    </form>
+                </div>
               </div>
             </div>
           </div>
@@ -152,7 +175,11 @@
       });
       xxx = 0;
     }
-    // alert(xxx);
   });
+
+  function open_modal(a) {
+    $('.modal-title').html('Rujukan Dari : ' + $(a).data('type'));
+    $('#modal-rujukan').modal('show');
+  }
 </script>
 @endpush

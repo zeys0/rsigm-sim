@@ -236,7 +236,7 @@ class PendaftaranController extends Controller
     public function detailKunjunganPasien(string $id, LogIgdRepository $logIgdRepository, LogRadiologiRepository $logRadiologiRepository)
     {
         $data['dataPendaftaran'] = LogPendaftaran::where('id', '=', $id)->firstOrFail();
-        $data['instalasi']       = MasterInstalasi::all();
+        $data['instalasi']       = MasterUnit::get();
         $data['dokter']          = Karyawan::where('tipe', '=', 'Dokter')->get();
         $form = array();
         foreach ($data['dataPendaftaran']->riwayat_pasien as $dataForm) {
@@ -246,6 +246,7 @@ class PendaftaranController extends Controller
                     $form[] = $response->toView();
                     break;
                 case 'Oral Screening':
+                    $data['riwayatId'] = $dataForm;
                     $data['dataDetail'] = LogOralScreening::where('id', '=', $dataForm->log_id)->first();
                     $form[] = View::make('pages.oral_screening.form_oral_screening', $data);
                     break;

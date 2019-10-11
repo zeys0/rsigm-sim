@@ -4,6 +4,9 @@
         <div class="card" style="margin-top: 30px;">
             <div class="card-header-custom">
                 IGD
+                <button type="button" data-id="" class="btn btn-white btn-border btn-round btn-sm float-right">
+                  <i class="icon-action-redo"> Rujukan</i>
+                </button>
               </div>
             <div class="card-body">
                 <form id="form_pendaftaran" method="POST" action="{{ url('igd/update') }}">
