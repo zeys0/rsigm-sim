@@ -16,12 +16,12 @@
                 <div class="col-md-2 col-12">
                   <ul class="nav flex-column nav-pills nav-secondary" id="pills-tab" role="tablist" aria-orientation="vertical">
                     <li class="nav-item" style="background-color: white;">
-                      <a class="nav-link active" id="btn-tab-1-{{$riwayatId->id}}" data-toggle="pill" href="#area-tab-1-{{$riwayatId->id}}" role="tab">
+                      <a class="nav-link active" id="btn-tab-1-{{$riwayatId->id}}" data-toggle="pill" href="#area-tab-1-{{$riwayatId->id}}" role="tab" style="text-align: left; padding-left: 5px;">
                         1. Ortodogram Awal
                       </a>
                     </li>
                     <li class="nav-item" style="background-color: white;">
-                      <a class="nav-link" id="btn-tab-2-{{$riwayatId->id}}" data-toggle="pill" href="#area-tab-2-{{$riwayatId->id}}" role="tab">
+                      <a class="nav-link" id="btn-tab-2-{{$riwayatId->id}}" data-toggle="pill" href="#area-tab-2-{{$riwayatId->id}}" role="tab" style="text-align: left; padding-left: 5px;">
                         2. Rujukan
                       </a>
                     </li>
