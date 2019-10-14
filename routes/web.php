@@ -85,6 +85,7 @@ Route::group(
                 Route::get('', 'RadiologiController@index');
                 Route::post('list', 'RadiologiController@list');
                 Route::get('{id}', 'RadiologiController@show');
+                Route::post('update', 'RadiologiController@update');
             }
         );
     }
