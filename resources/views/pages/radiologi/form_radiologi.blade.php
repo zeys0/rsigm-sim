@@ -1,6 +1,13 @@
 <div class="row mt--2">
     <div class="col-md-12">
-        <div class="card full-height">
+        <div class="card" style="margin-top: 30px;">
+            <div class="card-header-custom">
+                Radiologi
+                <button type="button" data-riwayat_pasien_id="{{$data['id']}}" data-log_type="{{$data['id']}}"
+                    class="btn btn-white btn-border btn-round btn-sm float-right" onclick="open_modal(this);">
+                    <i class="icon-action-redo"> Rujukan</i>
+                </button>
+            </div>
             <div class="card-body">
                 <form id="form_pendaftaran" method="POST" action="{{ url('radiologi/update') }}"
                     enctype="multipart/form-data">
@@ -14,6 +21,7 @@
         </div>
     </div>
 </div>
+
 
 @push('javascript')
 <!-- javascript body here -->

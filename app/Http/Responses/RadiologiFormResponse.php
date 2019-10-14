@@ -16,8 +16,9 @@ class RadiologiFormResponse implements Responsable
      *
      * @param $radiologi
      */
-    public function __construct(LogRadiologi $radiologi)
+    public function __construct(LogRadiologi $radiologi, $riwayat)
     {
+        $this->riwayat = $riwayat;
         $this->radiologi = $radiologi;
         $this->information = json_decode($radiologi->information);
     }
@@ -63,7 +64,7 @@ class RadiologiFormResponse implements Responsable
         $data = array_merge($data, json_decode(json_encode($this->radiologi->pasien), true));
         $data = array_merge($data, json_decode(json_encode($this->radiologi), true));
         $data = array_merge($data, json_decode(json_encode([
-            'teknik_radiologi_nama' => $this->radiologi->teknikRadiologi->nama
+            'teknik_radiologi_nama' => $this->radiologi->teknikRadiologi->nama,
         ]), true));
         $data = array_merge($data, json_decode(json_encode($this->information), true));
 
