@@ -3,7 +3,6 @@
 
 namespace App\Repositories;
 
-
 use App\Karyawan;
 use Illuminate\Http\Request;
 
@@ -25,5 +24,21 @@ class KaryawanRepository
             ->offset($offset)
             ->limit($limit)
             ->get();
+    }
+
+    public function getAllDokter()
+    {
+        return Karyawan::where('tipe', '=', 'Dokter')->get();
+    }
+
+    public function getAllDokterAsOptions()
+    {
+        $optionsMapper = function ($dokter) {
+            return [
+                'value' => $dokter['id'],
+                'label' => $dokter['nama'],
+            ];
+        };
+        return array_map($optionsMapper, $this->getAllDokter()->toArray());
     }
 }

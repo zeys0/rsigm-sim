@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Repositories\KaryawanRepository;
 use App\Repositories\RiwayatPasienRepository;
 use Illuminate\Http\Request;
 use App\Http\Requests\PendaftaranRequest;
@@ -234,11 +235,11 @@ class PendaftaranController extends Controller
         return response()->json($response);
     }
 
-    public function detailKunjunganPasien(string $id, LogIgdRepository $logIgdRepository, LogRadiologiRepository $logRadiologiRepository, RiwayatPasienRepository $riwayatPasienRepository)
+    public function detailKunjunganPasien(string $id, LogIgdRepository $logIgdRepository, LogRadiologiRepository $logRadiologiRepository, RiwayatPasienRepository $riwayatPasienRepository, KaryawanRepository $karyawanRepository)
     {
         $data['dataPendaftaran'] = LogPendaftaran::where('id', '=', $id)->firstOrFail();
         $data['instalasi'] = MasterUnit::get();
-        $data['dokter'] = Karyawan::where('tipe', '=', 'Dokter')->get();
+        $data['dokter'] = $karyawanRepository->getAllDokter();
         $form = array();
         foreach ($data['dataPendaftaran']->riwayat_pasien as $dataForm) {
             switch ($dataForm->log_type) {
