@@ -19,7 +19,7 @@ class CreateTableMasterLayanan extends Migration
                 $table->bigIncrements('id');
                 $table->string('nama_layanan');
                 $table->text('keterangan')->nullable();
-                $table->decimal('harga',12, 0)->default(0);
+                $table->decimal('harga', 12, 0)->default(0);
                 $table->timestamps();
                 $table->softDeletes();
             }
