@@ -235,11 +235,10 @@ class PendaftaranController extends Controller
         return response()->json($response);
     }
 
-    public function detailKunjunganPasien(string $id, LogIgdRepository $logIgdRepository, LogRadiologiRepository $logRadiologiRepository, RiwayatPasienRepository $riwayatPasienRepository, KaryawanRepository $karyawanRepository)
+    public function detailKunjunganPasien(string $id, LogIgdRepository $logIgdRepository, LogRadiologiRepository $logRadiologiRepository, RiwayatPasienRepository $riwayatPasienRepository)
     {
         $data['dataPendaftaran'] = LogPendaftaran::where('id', '=', $id)->firstOrFail();
         $data['instalasi'] = MasterUnit::get();
-        $data['dokter'] = $karyawanRepository->getAllDokter();
         $form = array();
         foreach ($data['dataPendaftaran']->riwayat_pasien as $dataForm) {
             switch ($dataForm->log_type) {

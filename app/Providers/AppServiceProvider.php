@@ -31,5 +31,11 @@ class AppServiceProvider extends ServiceProvider
                 $view->with('dokterList', $karyawanRepository->getAllDokterAsOptions());
             }
         );
+        View::composer(
+            'pages.pasien.form_kunjungan_pasien',
+            function ($view) use ($karyawanRepository) {
+                $view->with('dokterList', $karyawanRepository->getAllDokter());
+            }
+        );
     }
 }
