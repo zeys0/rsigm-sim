@@ -2,6 +2,7 @@
 
 namespace App\Http\Responses;
 
+use App\RiwayatPasien;
 use Illuminate\Contracts\Support\Responsable;
 use App\LogRadiologi;
 use App\MasterForm;
@@ -9,6 +10,7 @@ use App\MasterForm;
 class RadiologiFormResponse implements Responsable
 {
     private $radiologi;
+    private $riwayatPasien;
     private $information;
 
     /**
@@ -16,9 +18,9 @@ class RadiologiFormResponse implements Responsable
      *
      * @param $radiologi
      */
-    public function __construct(LogRadiologi $radiologi, $riwayat)
+    public function __construct(LogRadiologi $radiologi, RiwayatPasien $riwayatPasien)
     {
-        $this->riwayat = $riwayat;
+        $this->riwayatPasien = $riwayatPasien;
         $this->radiologi = $radiologi;
         $this->information = json_decode($radiologi->information);
     }
@@ -45,8 +47,9 @@ class RadiologiFormResponse implements Responsable
         $tipe = $this->radiologi->teknikRadiologi->tipe;
         $data = $this->getMergedData();
         $form = json_decode(MasterForm::find($this->radiologiForm($tipe))->fields, true);
+        $riwayatId = $this->riwayatPasien->id;
 
-        return compact('data', 'form');
+        return compact('data', 'form', 'riwayatId');
     }
 
     private function radiologiForm($tipe)

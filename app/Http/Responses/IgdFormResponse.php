@@ -2,6 +2,7 @@
 
 namespace App\Http\Responses;
 
+use App\RiwayatPasien;
 use Illuminate\Contracts\Support\Responsable;
 use App\LogIgd;
 use App\MasterForm;
@@ -9,6 +10,7 @@ use App\MasterForm;
 class IgdFormResponse implements Responsable
 {
     private $igd;
+    private $riwayatPasien;
     private $information;
 
     /**
@@ -16,9 +18,10 @@ class IgdFormResponse implements Responsable
      *
      * @param $igd
      */
-    public function __construct(LogIgd $igd)
+    public function __construct(LogIgd $igd, RiwayatPasien $riwayatPasien)
     {
         $this->igd = $igd;
+        $this->riwayatPasien = $riwayatPasien;
         $this->information = json_decode($igd->information);
     }
 
@@ -43,8 +46,9 @@ class IgdFormResponse implements Responsable
     {
         $data = $this->getMergedData();
         $form = json_decode(MasterForm::find($this->igd->form_type)->fields, true);
+        $riwayatId = $this->riwayatPasien->id;
 
-        return compact('data', 'form');
+        return compact('data', 'form', 'riwayatId');
     }
 
     private function getMergedData()

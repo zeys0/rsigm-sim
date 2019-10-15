@@ -1,4 +1,4 @@
-<div class="tab-pane fade {{ $tabIndex == 0 ? 'show active' : '' }}" id="area-tab-{{ $tabIndex }}" role="tabpanel" style="min-height: 300px;">
+<div class="tab-pane fade {{ $tabIndex == 0 ? 'show active' : '' }}" id="area-tab-{{ $tabIndex }}-{{ $riwayatId }}" role="tabpanel" style="min-height: 300px;">
   <div class="row">
     @foreach ($tab as $column)
       @include('components.forms.tabs.section_content', [
