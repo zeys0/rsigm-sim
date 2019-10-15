@@ -8,7 +8,7 @@
         </button>
       </div>
       <div class="card-body">
-        <form id="form_pendaftaran" method="POST" action="{{ url('igd/update') }}">
+        <form id="form_oral_secreening" method="POST" action="#">
           {{ csrf_field() }} {{ method_field('POST') }}
           <div class="row">
             <div class="col-md-12 col-12">
@@ -29,23 +29,72 @@
                 </div>
                 <div class="col-md-10 col-12">
                   <div class="tab-content mt-2 mb-3" id="pills-tabContent" style="border: 1px solid #ebedf2; margin-top: 0px !important; padding-top: 10px !important; padding-bottom: 10px !important; box-shadow: 0px 5px 10px 0px rgba(69,65,78,0.1)">
-                    <div class="tab-pane fade show active" id="area-tab-1-{{$riwayatId->id}}" role="tabpanel" style="min-height: 300px;">
+                    <div class="tab-pane fade show active" id="area-tab-1-{{$riwayatId->id}}" role="tabpanel" style="min-height: 300px; padding: 0px 15px;">
                       <div class="row"> 
                         <div class="col-12">
+                          <div class="row">
+                            <div class="col-md-3 col-12">
+                              <div class="form-group form-inline">
+                                <label class="col-form-label" style="text-align: left;">Element Gigi</label>
+                                <select id="element_gigi-{{$riwayatId->id}}" name="element_gigi" class="form-group input-full required select2" style="width: 100%;">
+                                  <option value="Element1">Element 1</option>
+                                  <option value="Element2">Element 2</option>
+                                  <option value="Element3">Element 3</option>
+                                  <option value="Element4">Element 4</option>
+                                  <option value="Element5">Element 5</option>
+                                </select>
+                              </div>
+                            </div>
+                            <div class="col-md-3 col-12">
+                              <div class="form-group form-inline">
+                                <label class="col-form-label" style="text-align: left;">Sisi Gigi</label>
+                                <select id="sisi_gigi-{{$riwayatId->id}}" name="sisi_gigi" class="form-group input-full required select2" style="width: 100%;">
+                                  <option value="Sisi1">Sisi 1</option>
+                                  <option value="Sisi2">Sisi 2</option>
+                                  <option value="Sisi3">Sisi 3</option>
+                                  <option value="Sisi4">Sisi 4</option>
+                                  <option value="Sisi5">Sisi 5</option>
+                                </select>
+                              </div>
+                            </div>
+                            <div class="col-md-3 col-12">
+                              <div class="form-group form-inline">
+                                <label class="col-form-label" style="text-align: left;">Diagnosa</label>
+                                <select id="diagnosa_gigi-{{$riwayatId->id}}" name="diagnosa_gigi" class="form-group input-full required select2" style="width: 100%;">
+                                  <option value="Diagnosa1">Diagnosa 1</option>
+                                  <option value="Diagnosa2">Diagnosa 2</option>
+                                  <option value="Diagnosa3">Diagnosa 3</option>
+                                  <option value="Diagnosa4">Diagnosa 4</option>
+                                  <option value="Diagnosa5">Diagnosa 5</option>
+                                </select>
+                              </div>
+                            </div>
+                            <div class="col-md-3 col-12">
+                              <div class="form-group form-inline">
+                                <label class="col-form-label" style="text-align: left;">Tindakan</label>
+                                <select id="tindakan-{{$riwayatId->id}}" name="tindakan" class="form-group input-full required select2" style="width: 100%;">
+                                  <option value="Tindakan1">Tindakan 1</option>
+                                  <option value="Tindakan2">Tindakan 2</option>
+                                  <option value="Tindakan3">Tindakan 3</option>
+                                  <option value="Tindakan4">Tindakan 4</option>
+                                  <option value="Tindakan5">Tindakan 5</option>
+                                </select>
+                              </div>
+                            </div>
+                          </div>
+                          <button type="button" class="btn btn-info float-right" onclick="addItemIntoTable({{$riwayatId->id}});">Tambah</button>
                           <div class="table-responsive">
-                            <table id="tabel-data" class="display table table-striped" width="100%">
+                            <table id="tabel-data-{{$riwayatId->id}}" class="display table table-striped" width="100%">
                               <thead>
                                 <tr>
-                                  <th style="text-align: center; vertical-align: middle;">No</th>
-                                  <th style="text-align: center; vertical-align: middle;">No Pendaftaran</th>
-                                  <th style="text-align: center; vertical-align: middle;">Tgl. Daftar</th>
-                                  <th style="text-align: center; vertical-align: middle;">Nomor RM</th>
-                                  <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
-                                  <th style="text-align: center; vertical-align: middle;">Alamat Lengkap</th>
-                                  <th style="text-align: center; vertical-align: middle;">Kelamin</th>
-                                  <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i></th>
+                                  <th style="vertical-align: middle;">Element Gigi</th>
+                                  <th style="vertical-align: middle;">Sisi Gigi</th>
+                                  <th style="vertical-align: middle;">Diagnosa Gigi</th>
+                                  <th style="vertical-align: middle;">Tindakan</th>
+                                  <th style="text-align: center; vertical-align: middle; width: 50px;"><i class="icon-grid"></i></th>
                                 </tr>
                               </thead>
+                              <tbody></tbody>
                             </table>
                           </div>
                         </div>
@@ -82,3 +131,32 @@
     </div>
   </div>
 </div>
+
+<script>
+  function addItemIntoTable(riwayatId) {
+    var tambah 	=   '<tr>' + 
+                      '<td>' + 
+                        '<input type="hidden" name="element[]" class="form-control input-sm" value="'   + $('#element_gigi-' + riwayatId).val()  + '">' + 
+                        '<input type="hidden" name="sisi[]" class="form-control input-sm" value="'      + $('#sisi_gigi-' + riwayatId).val()     + '">' +
+                        '<input type="hidden" name="diagnosa[]" class="form-control input-sm" value="'  + $('#diagnosa_gigi-' + riwayatId).val() + '">' +
+                        '<input type="hidden" name="tindakan[]" class="form-control input-sm" value="'  + $('#tindakan_gigi-' + riwayatId).val() + '">' +
+                        $('#element_gigi-' + riwayatId).val() +
+                      '</td>'+
+                      '<td>' + 
+                        $('#sisi_gigi-' + riwayatId).val() + 
+                      '</td>'+
+                      '<td>' + 
+                        $('#diagnosa_gigi-' + riwayatId).val() + 
+                      '</td>'+
+                      '<td>' + 
+                        $('#tindakan-' + riwayatId).val() + 
+                      '</td>'+
+                      '<td style="text-align: center;">'+
+                        '<button id="btn-hapus" type="button" class="btn btn-danger btn-sm" onClick="hapus(this);">' +
+                          '<i class="icon-trash"></i>'+		
+                        '</button>'+ 
+                      '</td>'+
+                    '</tr>';
+    $('#tabel-data-' + riwayatId).append(tambah);
+  }
+</script>
