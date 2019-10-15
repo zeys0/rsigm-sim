@@ -25,8 +25,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(KaryawanRepository $karyawanRepository)
     {
-        View::composer('components.forms.selects.dokter', function($view) use ($karyawanRepository) {
-            $view->with('dokterList', $karyawanRepository->getAllDokterAsOptions());
-        });
+        View::composer(
+            'components.forms.selects.dokter',
+            function ($view) use ($karyawanRepository) {
+                $view->with('dokterList', $karyawanRepository->getAllDokterAsOptions());
+            }
+        );
     }
 }
