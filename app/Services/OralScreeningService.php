@@ -23,20 +23,16 @@ class OralScreeningService
      */
     public function createOralScreening(int $pendaftaranId, int $userId, int $pasienId)
     {
-        $information = [
-            'ortodogram_awal' => '',
-            'keterangan_diagnosa' => '',
-            'keterangan_rujukan' => '',
-        ];
+        $information = array();
 
         $logId = LogOralScreening::create(
             [
-                'log_pendaftaran_id' => $pendaftaranId,
-                'datetime' => date('Y-m-d H:i:s'),
-                'user_id' => $userId,
-                'pasien_id' => $pasienId,
-                'evaluasi_hasil' => json_encode($information),
-                'status' => 'Ready',
+                'log_pendaftaran_id'    => $pendaftaranId,
+                'datetime'              => date('Y-m-d H:i:s'),
+                'user_id'               => $userId,
+                'pasien_id'             => $pasienId,
+                'information'           => '[]',
+                'status'                => 'Ready',
             ]
         )->id;
 
