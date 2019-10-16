@@ -39,19 +39,19 @@ class IgdFormResponse implements Responsable
 
     public function toView()
     {
-        return \View::make('pages.igd.form_igd_kunjungan', $this->getData());
+        return \View::make('pages.igd.form_igd', $this->getData());
     }
 
-    private function getData()
+    protected function getData()
     {
         $data = $this->getMergedData();
         $form = json_decode(MasterForm::find($this->igd->form_type)->fields, true);
-        $riwayatId = $this->riwayatPasien->id;
+        $riwayatPasien = $this->riwayatPasien;
 
-        return compact('data', 'form', 'riwayatId');
+        return compact('data', 'form', 'riwayatPasien');
     }
 
-    private function getMergedData()
+    protected function getMergedData()
     {
         $data = [];
         $data = array_merge($data, json_decode(json_encode($this->igd->pasien), true));

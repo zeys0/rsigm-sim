@@ -30,7 +30,7 @@
                 <div class="col-md-10 col-12">
                   <div class="tab-content mt-2 mb-3" id="pills-tabContent" style="border: 1px solid #ebedf2; margin-top: 0px !important; padding-top: 10px !important; padding-bottom: 10px !important; box-shadow: 0px 5px 10px 0px rgba(69,65,78,0.1)">
                     <div class="tab-pane fade show active" id="area-tab-1-{{$riwayatId->id}}" role="tabpanel" style="min-height: 300px;">
-                      <div class="row"> 
+                      <div class="row">
                         <div class="col-12">
                           <div class="table-responsive">
                             <table id="tabel-data" class="display table table-striped" width="100%">

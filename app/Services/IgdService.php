@@ -68,30 +68,6 @@ class IgdService
         }
     }
 
-    /**
-     * Membuat data yang digunakan untuk datatable di tabel IGD.
-     *
-     * @param $logIgdList
-     *
-     * @return mixed
-     */
-    public function datatableLogIgd($logIgdList)
-    {
-        return Datatables::of($logIgdList)
-            ->addColumn('nama_dokter', function ($data) {
-                if ($data->dokter != null) {
-                    return $data->dokter->nama;
-                }
-            })
-            ->addColumn('action', function ($data) {
-                return  '<button id="btn-edit" class="btn btn-xs btn-round btn-success" data-kode="'.$data->id.'">
-                            <i class="la flaticon-search-2"></i>
-                        </button>';
-            })
-            ->addIndexColumn()
-            ->make(true);
-    }
-
     private function igdFormType(String $igdType)
     {
         switch ($igdType) {

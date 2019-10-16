@@ -42,33 +42,44 @@ class RadiologiFormResponse implements Responsable
         return \View::make('pages.radiologi.form_radiologi', $this->getData());
     }
 
-    private function getData()
+    protected function getData()
     {
         $tipe = $this->radiologi->teknikRadiologi->tipe;
         $data = $this->getMergedData();
         $form = json_decode(MasterForm::find($this->radiologiForm($tipe))->fields, true);
-        $riwayatId = $this->riwayatPasien->id;
+        $riwayatPasien = $this->riwayatPasien;
 
-        return compact('data', 'form', 'riwayatId');
+        return compact('data', 'form', 'riwayatPasien');
     }
 
-    private function radiologiForm($tipe)
+    protected function radiologiForm($tipe)
     {
         switch ($tipe) {
-            case 'normal': return 'Radiologi-Normal-1';
-            case 'cbct': return 'Radiologi-CBCT-1';
-            default: return '';
+            case 'normal':
+                return 'Radiologi-Normal-1';
+            case 'cbct':
+                return 'Radiologi-CBCT-1';
+            default:
+                return '';
         }
     }
 
-    private function getMergedData()
+    protected function getMergedData()
     {
         $data = [];
         $data = array_merge($data, json_decode(json_encode($this->radiologi->pasien), true));
         $data = array_merge($data, json_decode(json_encode($this->radiologi), true));
-        $data = array_merge($data, json_decode(json_encode([
-            'teknik_radiologi_nama' => $this->radiologi->teknikRadiologi->nama,
-        ]), true));
+        $data = array_merge(
+            $data,
+            json_decode(
+                json_encode(
+                    [
+                    'teknik_radiologi_nama' => $this->radiologi->teknikRadiologi->nama,
+                    ]
+                ),
+                true
+            )
+        );
         $data = array_merge($data, json_decode(json_encode($this->information), true));
 
         return $data;
