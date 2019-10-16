@@ -34,7 +34,7 @@
                       <div class="row"> 
                         <div class="col-12">
                           <div class="row">
-                            <div class="col-md-3 col-12">
+                            <div class="col-md-6 col-12">
                               <div class="form-group form-inline">
                                 <label class="col-form-label" style="text-align: left;">Element Gigi</label>
                                 <select id="element_gigi-{{$riwayatId->id}}" name="element_gigi" class="form-group input-full required select2" style="width: 100%;">
@@ -46,7 +46,7 @@
                                 </select>
                               </div>
                             </div>
-                            <div class="col-md-3 col-12">
+                            <div class="col-md-6 col-12">
                               <div class="form-group form-inline">
                                 <label class="col-form-label" style="text-align: left;">Sisi Gigi</label>
                                 <select id="sisi_gigi-{{$riwayatId->id}}" name="sisi_gigi" class="form-group input-full required select2" style="width: 100%;">
@@ -58,7 +58,7 @@
                                 </select>
                               </div>
                             </div>
-                            <div class="col-md-3 col-12">
+                            <div class="col-md-6 col-12">
                               <div class="form-group form-inline">
                                 <label class="col-form-label" style="text-align: left;">Diagnosa</label>
                                 <select id="diagnosa_gigi-{{$riwayatId->id}}" name="diagnosa_gigi" class="form-group input-full required select2" style="width: 100%;">
@@ -70,7 +70,7 @@
                                 </select>
                               </div>
                             </div>
-                            <div class="col-md-3 col-12">
+                            <div class="col-md-6 col-12">
                               <div class="form-group form-inline">
                                 <label class="col-form-label" style="text-align: left;">Tindakan</label>
                                 <select id="tindakan-{{$riwayatId->id}}" name="tindakan" class="form-group input-full required select2" style="width: 100%;">
@@ -105,11 +105,11 @@
                                       <input type="hidden" name="tindakan[]" class="form-control input-sm" value="{{ $information->tindakan }}">
                                       {{ $information->element }}
                                     </td>
-                                    <td>{{ $information->element }}</td>
-                                    <td>{{ $information->element }}</td>
-                                    <td>{{ $information->element }}</td>
+                                    <td>{{ $information->sisi }}</td>
+                                    <td>{{ $information->diagnosa }}</td>
+                                    <td>{{ $information->tindakan }}</td>
                                     <td style="text-align: center;">
-                                      <button id="btn-hapus" type="button" class="btn btn-danger btn-sm" onClick="hapus(this);">
+                                      <button id="btn-hapus" type="button" class="btn btn-danger btn-sm" onClick="hapus_row_oral_screening(this, 'tabel-data-{{$riwayatId->id}}');">
                                         <i class="icon-trash"></i>
                                       </button>
                                     </td>
@@ -155,6 +155,7 @@
 
 <script>
   function addItemIntoTable(riwayatId) {
+    var action  =   "hapus_row_oral_screening(this, 'tabel-data-" + riwayatId + "')";
     var tambah 	=   '<tr>' + 
                       '<td>' + 
                         '<input type="hidden" name="element[]" class="form-control input-sm" value="'   + $('#element_gigi-' + riwayatId).val()  + '">' + 
@@ -173,7 +174,7 @@
                         $('#tindakan-' + riwayatId).val() + 
                       '</td>'+
                       '<td style="text-align: center;">'+
-                        '<button id="btn-hapus" type="button" class="btn btn-danger btn-sm" onClick="hapus(this);">' +
+                        '<button id="btn-hapus" type="button" class="btn btn-danger btn-sm" onclick="' + action +';">' +
                           '<i class="icon-trash"></i>'+		
                         '</button>'+ 
                       '</td>'+

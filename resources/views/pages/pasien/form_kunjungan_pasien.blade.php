@@ -189,5 +189,10 @@
       }
     }).submit();
   }
+
+  function hapus_row_oral_screening(r, tableNameId) {
+    var i = r.parentNode.parentNode.rowIndex;
+    document.getElementById(tableNameId).deleteRow(i);
+  };
 </script>
 @endpush
