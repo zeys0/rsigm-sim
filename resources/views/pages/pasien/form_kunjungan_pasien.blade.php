@@ -150,34 +150,6 @@
 
   $('.select2').val(null).trigger('change');
 
-  $('#btn-tambah').on('click', function () {
-    xxx = xxx + 1;
-    if (xxx==1) {
-      $.ajax({
-        url: "{{ url('testAddForm?id=1') }}",
-        type: "get",
-        success: function (response) {
-          $('#card-content').append(response);
-        },
-        error: function (jqXHR, textStatus, errorThrown) {
-          console.log(textStatus, errorThrown);
-        }
-      });
-    } else {
-      $.ajax({
-        url: "{{ url('testAddForm2') }}" + $(this).val(),
-        type: "get",
-        success: function (response) {
-          $('#card-content').append(response);
-        },
-        error: function (jqXHR, textStatus, errorThrown) {
-          console.log(textStatus, errorThrown);
-        }
-      });
-      xxx = 0;
-    }
-  });
-
   function open_modal(a) {
     $('.modal-title').html('Rujukan Dari : ' + $(a).data('log_type'));
     $('#rujukan_riwayat_pasien_asal_id').val($(a).data('riwayat_pasien_id'));
@@ -201,5 +173,21 @@
     }).submit();
   };
   
+  function submit_form(formNameId) {
+    alert(formNameId);
+    $('#' + formNameId).ajaxForm({
+      success: 	function(response){
+        if(response.status==true){
+          swal(response.message);
+          location.reload();
+        }else{
+          swal(response.message);
+        }
+      },
+      error: function(){
+        swal('Transaksi Error');
+      }
+    }).submit();
+  }
 </script>
 @endpush

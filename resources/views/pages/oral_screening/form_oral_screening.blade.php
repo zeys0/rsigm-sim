@@ -8,8 +8,9 @@
         </button>
       </div>
       <div class="card-body">
-        <form id="form_oral_secreening" method="POST" action="#">
+        <form id="form-oral-secreening-{{$riwayatId->id}}" method="POST" action="{{ url('oralScreening/update') }}">
           {{ csrf_field() }} {{ method_field('POST') }}
+          <input type="hidden" name="log_id" value="{{$riwayatId->log_id}}">
           <div class="row">
             <div class="col-md-12 col-12">
               <div class="row">
@@ -94,7 +95,27 @@
                                   <th style="text-align: center; vertical-align: middle; width: 50px;"><i class="icon-grid"></i></th>
                                 </tr>
                               </thead>
-                              <tbody></tbody>
+                              <tbody>
+                                @foreach ($information as $information)
+                                  <tr>
+                                    <td>
+                                      <input type="hidden" name="element[]" class="form-control input-sm" value="{{ $information->element }}">
+                                      <input type="hidden" name="sisi[]" class="form-control input-sm" value="{{ $information->sisi }}">
+                                      <input type="hidden" name="diagnosa[]" class="form-control input-sm" value="{{ $information->diagnosa }}">
+                                      <input type="hidden" name="tindakan[]" class="form-control input-sm" value="{{ $information->tindakan }}">
+                                      {{ $information->element }}
+                                    </td>
+                                    <td>{{ $information->element }}</td>
+                                    <td>{{ $information->element }}</td>
+                                    <td>{{ $information->element }}</td>
+                                    <td style="text-align: center;">
+                                      <button id="btn-hapus" type="button" class="btn btn-danger btn-sm" onClick="hapus(this);">
+                                        <i class="icon-trash"></i>
+                                      </button>
+                                    </td>
+                                  </tr>
+                                @endforeach
+                              </tbody>
                             </table>
                           </div>
                         </div>
@@ -118,8 +139,8 @@
                 <div class="col-12">
                   <div class="form-group form-inline">
                     <div class="btn-group" style="margin-top: 20px;">
-                      <button id="btn-batal" type="button" class="btn btn-lg btn-warning">Batal</button>
-                      <button id="btn-simpan" type="submit" class="btn btn-lg btn-success">Simpan</button>
+                      <button type="button" class="btn btn-lg btn-warning">Batal</button>
+                      <button type="button" class="btn btn-lg btn-success" onclick="submit_form('form-oral-secreening-{{$riwayatId->id}}');">Simpan</button>
                     </div>
                   </div>
                 </div>
@@ -139,7 +160,7 @@
                         '<input type="hidden" name="element[]" class="form-control input-sm" value="'   + $('#element_gigi-' + riwayatId).val()  + '">' + 
                         '<input type="hidden" name="sisi[]" class="form-control input-sm" value="'      + $('#sisi_gigi-' + riwayatId).val()     + '">' +
                         '<input type="hidden" name="diagnosa[]" class="form-control input-sm" value="'  + $('#diagnosa_gigi-' + riwayatId).val() + '">' +
-                        '<input type="hidden" name="tindakan[]" class="form-control input-sm" value="'  + $('#tindakan_gigi-' + riwayatId).val() + '">' +
+                        '<input type="hidden" name="tindakan[]" class="form-control input-sm" value="'  + $('#tindakan-' + riwayatId).val() + '">' +
                         $('#element_gigi-' + riwayatId).val() +
                       '</td>'+
                       '<td>' + 
