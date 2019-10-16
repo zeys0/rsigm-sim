@@ -174,7 +174,6 @@
   };
   
   function submit_form(formNameId) {
-    alert(formNameId);
     $('#' + formNameId).ajaxForm({
       success: 	function(response){
         if(response.status==true){
