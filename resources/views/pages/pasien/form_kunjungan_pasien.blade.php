@@ -2,7 +2,7 @@
 
 @section('css')
 <!-- code css here -->
-<style>  
+<style>
   .card-header-custom {
     width: calc(100% - 30px);
     margin-top: -25px;
@@ -79,8 +79,8 @@
                         <label class="col-md-4 col-form-label" style="text-align: left;">Dokter yang Merujuk</label>
                         <div class="col-md-8 p-0">
                           <select id="dokter_asal_id" name="dokter_asal_id" class="form-group input-full required select2" style="width: 100%;">
-                            @foreach($dokter as $dokter1)
-                              <option value="{{$dokter1->id}}">{{$dokter1->nama}}</option>
+                            @foreach($dokterList as $dokter)
+                              <option value="{{$dokter->id}}">{{$dokter->nama}}</option>
                             @endforeach
                           </select>
                         </div>
@@ -99,8 +99,8 @@
                         <label class="col-md-4 col-form-label" style="text-align: left;">Dokter yang Dirujuk</label>
                         <div class="col-md-8 p-0">
                           <select id="dokter_id" name="dokter_id" class="form-group input-full required select2" style="width: 100%;">
-                            @foreach($dokter as $dokter2)
-                              <option value="{{$dokter2->id}}">{{$dokter2->nama}}</option>
+                            @foreach($dokterList as $dokter)
+                              <option value="{{$dokter->id}}">{{$dokter->nama}}</option>
                             @endforeach
                           </select>
                         </div>
@@ -122,7 +122,7 @@
               </div>
             </div>
           </div>
-          
+
           <div class="dropdown-divider"></div>
           @for ($i = 0; $i < count($form); $i++)
               {!! $form[$i] !!}

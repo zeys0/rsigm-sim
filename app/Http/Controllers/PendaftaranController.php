@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Repositories\KaryawanRepository;
+use App\Repositories\RiwayatPasienRepository;
 use Illuminate\Http\Request;
 use App\Http\Requests\PendaftaranRequest;
 use App\Http\Responses\IgdFormResponse;
@@ -233,16 +235,18 @@ class PendaftaranController extends Controller
         return response()->json($response);
     }
 
-    public function detailKunjunganPasien(string $id, LogIgdRepository $logIgdRepository, LogRadiologiRepository $logRadiologiRepository)
+    public function detailKunjunganPasien(string $id, LogIgdRepository $logIgdRepository, LogRadiologiRepository $logRadiologiRepository, RiwayatPasienRepository $riwayatPasienRepository)
     {
         $data['dataPendaftaran'] = LogPendaftaran::where('id', '=', $id)->firstOrFail();
         $data['instalasi'] = MasterUnit::get();
-        $data['dokter'] = Karyawan::where('tipe', '=', 'Dokter')->get();
         $form = array();
         foreach ($data['dataPendaftaran']->riwayat_pasien as $dataForm) {
             switch ($dataForm->log_type) {
                 case 'IGD':
-                    $response = new IgdFormResponse($logIgdRepository->get($dataForm->log_id));
+                    $response = new IgdFormResponse(
+                        $logIgdRepository->get($dataForm->log_id),
+                        $riwayatPasienRepository->get('IGD', $dataForm->log_id)
+                    );
                     $form[] = $response->toView();
                     break;
                 case 'Oral Screening':
@@ -255,7 +259,10 @@ class PendaftaranController extends Controller
                     $form[] = View::make('pages.oral_screening.form_oral_screening', $data);
                     break;
                 case 'Radiologi':
-                    $response = new RadiologiFormResponse($logRadiologiRepository->get($dataForm->log_id), $dataForm);
+                    $response = new RadiologiFormResponse(
+                        $logRadiologiRepository->get($dataForm->log_id),
+                        $riwayatPasienRepository->get('Radiologi', $dataForm->log_id)
+                    );
                     $form[] = $response->toView();
                     break;
                 default:

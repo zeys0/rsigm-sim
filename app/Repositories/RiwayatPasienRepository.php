@@ -32,4 +32,14 @@ class RiwayatPasienRepository
             ]
         );
     }
+
+    /**
+     * @param string $logType
+     * @param int $logId
+     * @return mixed
+     */
+    function get(string $logType, int $logId)
+    {
+        return RiwayatPasien::where('log_type', '=', $logType)->where('log_id', '=', $logId)->firstOrFail();
+    }
 }
