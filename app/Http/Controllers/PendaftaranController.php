@@ -258,8 +258,20 @@ class PendaftaranController extends Controller
                     $response = new RadiologiFormResponse($logRadiologiRepository->get($dataForm->log_id), $dataForm);
                     $form[] = $response->toView();
                     break;
+
+                case 'Rawat Inap':
+                    // Belum Siap
+                    break;
+
+                case 'Farmasi':
+                    // Belum Siap
+                    break;
+
+                case 'Spesialis':
+                    // Belum Siap
+                    break;
                 default:
-                // echo "Your favorite color is neither red, blue, nor green!";
+                // Nothing
             }
         }
         $data['form'] = $form;
