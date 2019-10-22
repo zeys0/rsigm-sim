@@ -73,8 +73,8 @@
           <div class="form-group form-inline">
               <label class="col-form-label" style="text-align: left;">Sisi Gigi</label>
               <select id="sisi_gigi-{{$riwayatPasien->id}}" name="sisi_gigi" class="form-group input-full required select2" style="width: 100%;">
-                @foreach($sisi_gigi as $sisi_gigi)
-                <option value="{{ $sisi_gigi->nm }}">{{ $sisi_gigi->nm }}</option>
+                @foreach($sisiGigi as $sisiGigi)
+                <option value="{{ $sisiGigi->nm }}">{{ $sisiGigi->nm }}</option>
                 @endforeach
               </select>
             </div>
@@ -114,6 +114,7 @@
             </tr>
           </thead>
           <tbody>
+            @if (isset($information))
             @foreach ($information as $information)
               <tr>
                 <td>
@@ -133,6 +134,7 @@
                 </td>
               </tr>
             @endforeach
+            @endif
           </tbody>
         </table>
       </div>
