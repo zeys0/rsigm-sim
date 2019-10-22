@@ -38,7 +38,7 @@
 <div class="page-inner mt--5">
   <div class="row mt--2">
     <div class="col-md-12">
-      <div class="card full-height">
+      <div class="card full-height mb-5">
         <div class="card-body">
           <div class="col-12">
             <div class="row">
@@ -127,8 +127,6 @@
           @for ($i = 0; $i < count($form); $i++)
               {!! $form[$i] !!}
           @endfor
-          <div id="card-content">
-          </div>
         </div>
       </div>
     </div>
