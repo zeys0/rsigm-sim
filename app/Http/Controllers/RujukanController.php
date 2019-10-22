@@ -26,7 +26,7 @@ class RujukanController extends Controller
                 case 'IGD':
                     $riwayatPasien = $igdService->createLogIgd(
                         $request->log_pendaftaran_id,
-                        $request->igd_type,
+                        'Dental',
                         Auth::user()->id,
                         $request->pasien_id,
                         ''
@@ -40,6 +40,7 @@ class RujukanController extends Controller
                     );
                     break;
                 case 'Radiologi':
+                    $request->teknik_radiologi_id = 4;
                     $riwayatPasien = $pendaftaranService->createUnitLog(
                         $request->log_pendaftaran_id,
                         Auth::user()->id,

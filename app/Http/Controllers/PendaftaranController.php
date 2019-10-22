@@ -251,7 +251,7 @@ class PendaftaranController extends Controller
                     $form[] = $response->toView();
                     break;
                 case 'Oral Screening':
-                    $data['riwayatPasien']  = $riwayatPasienRepository->get('IGD', $dataForm->log_id);
+                    $data['riwayatPasien']  = $riwayatPasienRepository->get('Oral Screening', $dataForm->log_id);
                     $data['dataDetail']     = LogOralScreening::where('id', '=', $dataForm->log_id)->first();
                     $data['information']    = json_decode($data['dataDetail']->information);
                     $data['sisiGigi']       = DB::select("SELECT * FROM master_sisi_gigi");
