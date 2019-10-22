@@ -3,63 +3,49 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Session;
 use DB;
 use App\Pasien;
 use App\LogPendaftaran;
 use App\RiwayatPasien;
-use Datatables;
-use Carbon\Carbon;
 
 class DashboardController extends Controller
 {
-
-    public function __construct()
-    {
-        $this->app    = array(
-            'title'         =>  'RSIGM Sultan Agung',
-            'description'   =>  'RSIGM Sultan Agung',
-            'keywords'      =>  'RSIGM Sultan Agung',
-            'author'        =>  'RSIGM Sultan Agung'
-        );
-    }
-
     public function headerCount(Request $request)
     {
-        $pengunjung         = LogPendaftaran::where(DB::raw('LEFT(datetime,10)'), '=', date('Y-m-d'))->count();
-        $pengunjung7day     = DB::select(
-            "SELECT LEFT(datetime,10) AS tanggal, COUNT(id) AS qty
+        $pengunjung = LogPendaftaran::where(DB::raw('LEFT(datetime,10)'), '=', date('Y-m-d'))->count();
+        $pengunjung7day = DB::select(
+            'SELECT LEFT(datetime,10) AS tanggal, COUNT(id) AS qty
             FROM log_pendaftaran 
             GROUP BY LEFT(datetime,10) 
             ORDER BY LEFT(datetime,10) DESC 
-            LIMIT 7;"
+            LIMIT 7;'
         );
 
-        $pasien             = Pasien::count();
-        $pasien7day         = DB::select(
-            "SELECT LEFT(created_at,10) AS tanggal, COUNT(id) AS qty
+        $pasien = Pasien::count();
+        $pasien7day = DB::select(
+            'SELECT LEFT(created_at,10) AS tanggal, COUNT(id) AS qty
             FROM pasien 
             GROUP BY LEFT(created_at,10) 
             ORDER BY LEFT(created_at,10) DESC 
-            LIMIT 7;"
+            LIMIT 7;'
         );
 
-        $layanan            = RiwayatPasien::where(DB::raw('LEFT(datetime,10)'), '=', date('Y-m-d'))->count();
-        $layanan7day        = DB::select(
-            "SELECT LEFT(datetime,10) AS tanggal, COUNT(id) AS qty
+        $layanan = RiwayatPasien::where(DB::raw('LEFT(datetime,10)'), '=', date('Y-m-d'))->count();
+        $layanan7day = DB::select(
+            'SELECT LEFT(datetime,10) AS tanggal, COUNT(id) AS qty
             FROM riwayat_pasien 
             GROUP BY LEFT(datetime,10) 
             ORDER BY LEFT(datetime,10) DESC 
-            LIMIT 7;"
+            LIMIT 7;'
         );
 
-        $result     = array(
-            'countPengunjung'   => $pengunjung,
-            'last7Pengunjung'   => $pengunjung7day,
-            'countPasien'       => $pasien,
-            'last7Pasien'       => $pasien7day,
-            'countLayanan'      => $layanan,
-            'last7Layanan'      => $layanan7day
+        $result = array(
+            'countPengunjung' => $pengunjung,
+            'last7Pengunjung' => $pengunjung7day,
+            'countPasien' => $pasien,
+            'last7Pasien' => $pasien7day,
+            'countLayanan' => $layanan,
+            'last7Layanan' => $layanan7day,
         );
 
         return response()->json($result);

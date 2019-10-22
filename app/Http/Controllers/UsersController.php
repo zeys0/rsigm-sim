@@ -1,0 +1,280 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Spatie\Permission\Models\Role;
+use Illuminate\Http\Request;
+use App\User;
+use Image;
+use DB;
+
+class UsersController extends Controller
+{
+    /*
+    |--------------------------------------------------------------------------
+    | UserController
+    |--------------------------------------------------------------------------
+    |
+    | This controller handles the manipualtion of user
+    |
+   */
+
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index(Request $request)
+    {
+        // if (!auth()->user()->can('user.list')) {
+        //     abort(403, 'Anda Tidak Diijinkan Melakukan Aksi Ini.');
+        // }
+
+        $keyword = $request->get('search');
+        $perPage = 15;
+
+        if (!empty($keyword)) {
+            $user = User::where('nama', 'LIKE', "%$keyword%")
+                  ->orWhere('email', 'LIKE', "%$keyword%")
+                  ->latest()->paginate($perPage);
+        } else {
+            $user = User::orderBy('id', 'asc')->paginate($perPage);
+        }
+
+        return view('user.index', compact('user'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        // if (!auth()->user()->can('user.create')) {
+        //     abort(403, 'Anda Tidak Diijinkan Melakukan Aksi Ini.');
+        // }
+
+        $roles_array = Role::all()->pluck('name', 'id');
+        $roles = [];
+        foreach ($roles_array as $key => $value) {
+            $roles[$key] = $value;
+        }
+
+        return view('user.create')->with(compact('roles'));
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param \Illuminate\Http\Request $request
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        // if (!auth()->user()->can('user.create')) {
+        //     abort(403, 'Anda Tidak Diijinkan Melakukan Aksi Ini.');
+        // }
+
+        $user_details = $request->all();
+        $permissions = $request->input('permissions');
+        //dd($permissions);
+        $user_details['password'] = bcrypt($user_details['password']);
+
+        //Buat User
+        $user = User::create($user_details);
+
+        $role_id = $request->input('role');
+        $role = Role::findOrFail($role_id);
+        $user->assignRole($role->name);
+
+        $user->givePermissionTo($permissions);
+
+        // alert()->success('Menambahkan User Baru', 'Sukses')->autoclose(4500);
+
+        return redirect()->back();
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param int $id
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function edit($id)
+    {
+        // if (!auth()->user()->can('user.edit')) {
+        //     abort(403, 'Anda Tidak Diijinkan Melakukan Aksi Ini.');
+        // }
+
+        $user = User::findOrFail($id);
+
+        $roles_array = Role::all()->pluck('name', 'id');
+        $roles = [];
+        foreach ($roles_array as $key => $value) {
+            $roles[$key] = $value;
+        }
+
+        $misi = $user->getAllPermissions();
+        $permission = [];
+        foreach ($misi as $perm) {
+            $permission[] = $perm->name;
+        }
+
+        //dd($user);
+        return view('user.edit')->with(compact('roles', 'permission', 'user'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param \Illuminate\Http\Request $request
+     * @param int                      $id
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        // if (!auth()->user()->can('user.edit')) {
+        //     abort(403, 'Anda Tidak Diijinkan Melakukan Aksi Ini.');
+        // }
+
+        $user_data = $request->all();
+
+        if (!empty($request->input('password'))) {
+            $user_data['password'] = bcrypt($request->input('password'));
+        }
+
+        $user = User::findOrFail($id);
+        $user->update($user_data);
+
+        $role_id = $request->input('role');
+        $user_role = $user->roles->first();
+
+        if ($user_role->id != $role_id) {
+            $user->removeRole($user_role->name);
+
+            $role = Role::findOrFail($role_id);
+            $user->assignRole($role->name);
+        }
+
+        $permissions = $request->input('permissions');
+
+        //$user->revokePermissionTo($permissions);
+        $user->syncPermissions($permissions);
+
+        // alert()->success('Mengupdate Data User', 'Sukses')->autoclose(4500);
+
+        return redirect()->back();
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param int $id
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        // if (!auth()->user()->can('user.delete')) {
+        //     abort(403, 'Anda Tidak Diijinkan Melakukan Aksi Ini.');
+        // }
+        User::destroy($id);
+
+        // alert()->success('Menghapus Data User', 'Sukses')->autoclose(4500);
+
+        return redirect()->back();
+    }
+
+    /**
+     * Shows profile of logged in user.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function profil($id)
+    {
+        $user = User::findOrFail($id);
+
+        $roles_array = Role::all()->pluck('name', 'id');
+        $roles = [];
+        foreach ($roles_array as $key => $value) {
+            $roles[$key] = $value;
+        }
+
+        $misi = $user->getAllPermissions();
+        $permission = [];
+        foreach ($misi as $perm) {
+            $permission[] = $perm->name;
+        }
+
+        return view('user.profile')->with(compact('roles', 'permission', 'user'));
+    }
+
+    /**
+     * Update Profil User.
+     *
+     * @param \Illuminate\Http\Request $request
+     * @param int                      $id
+     *
+     * @return \Illuminate\Http\RedirectResponse|\Illuminate\Routing\Redirector
+     */
+    public function updateProfile(Request $request, $id)
+    {
+        $user_data = $request->all();
+
+        if (!empty($request->input('password'))) {
+            $user_data['password'] = bcrypt($request->input('password'));
+        }
+
+        $user = User::findOrFail($id);
+        $user->update($user_data);
+
+        alert()->success('Mengupdate Data User', 'Sukses')->autoclose(4500);
+
+        return redirect()->back();
+    }
+
+    /**
+     * Store Foto User.
+     *
+     * @param \Illuminate\Http\Request $request
+     * @param int                      $id
+     *
+     * @return \Illuminate\Http\RedirectResponse|\Illuminate\Routing\Redirector
+     */
+    public function storefotoUpload(Request $request, $id)
+    {
+        // if (!auth()->user()->can('user.edit')) {
+        //     abort(403, 'Anda Tidak Diijinkan Melakukan Aksi Ini.');
+        // }
+
+        $requestData = $request->all();
+
+        $this->validate($request, [
+      'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:4096',
+    ]);
+
+        if ($request->hasFile('image')) {
+            $photo = $request->image;
+
+            // create instance
+            $img = Image::make($photo);
+            // resize image to fixed size
+            $img->resize(585, 585);
+
+            $namafoto = uniqid().'.png';
+            $path = public_path('images/imageuser/'.$namafoto);
+            $img->save($path);
+
+            DB::table('users')->where('id', $id)
+        ->update(['image' => $namafoto]);
+        }
+
+        alert()->success('Upload Foto User', 'Sukses')->autoclose(4500);
+
+        return redirect()->back();
+    }
+}

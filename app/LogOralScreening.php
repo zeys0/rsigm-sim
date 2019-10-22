@@ -6,19 +6,18 @@ use Illuminate\Database\Eloquent\Model;
 
 class LogOralScreening extends Model
 {
-    protected $connection   = 'mysql';
-    protected $table        = 'log_oral_screening';
+    protected $connection = 'mysql';
+    protected $table = 'log_oral_screening';
 
-    protected $fillable     = [
+    protected $fillable = [
         'id',
         'log_pendaftaran_id',
-        'riwayat_id',
-        'tanggal',
+        'datetime',
         'user_id',
         'dokter_id',
         'pasien_id',
         'information',
-        'status'
+        'status',
     ];
 
     public function pasien()
@@ -29,5 +28,10 @@ class LogOralScreening extends Model
     public function dokter()
     {
         return $this->belongsTo('App\Karyawan', 'dokter_id', 'id');
+    }
+
+    public function pendaftaran()
+    {
+        return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');
     }
 }

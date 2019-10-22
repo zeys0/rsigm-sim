@@ -1,0 +1,45 @@
+<?php
+
+
+namespace App\Repositories;
+
+use App\RiwayatPasien;
+
+class RiwayatPasienRepository
+{
+    /**
+     * @param int $pendaftaranId
+     * @param int $pasienId
+     * @param string $nomorRm
+     * @param string $logType
+     * @param string $logTable
+     * @param int $logId
+     * @param $referensi
+     * @return array
+     */
+    public function create(int $pendaftaranId, int $pasienId, string $nomorRm, string $logType, string $logTable, int $logId, ?string $referensi)
+    {
+        RiwayatPasien::create(
+            [
+                'log_pendaftaran_id' => $pendaftaranId,
+                'pasien_id' => $pasienId,
+                'nomor_rm' => $nomorRm,
+                'log_type' => $logType,
+                'log_table' => $logTable,
+                'log_id' => $logId,
+                'nomor_referensi' => $referensi,
+                'datetime' => date('Y-m-d H:i:s'),
+            ]
+        );
+    }
+
+    /**
+     * @param string $logType
+     * @param int $logId
+     * @return mixed
+     */
+    function get(string $logType, int $logId)
+    {
+        return RiwayatPasien::where('log_type', '=', $logType)->where('log_id', '=', $logId)->firstOrFail();
+    }
+}

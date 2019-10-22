@@ -6,29 +6,40 @@ use Illuminate\Database\Eloquent\Model;
 
 class RiwayatPasien extends Model
 {
-    protected $connection   = 'mysql';
-    protected $table        = 'riwayat_pasien';
-    protected $softDelete   = true;
+    protected $connection = 'mysql';
+    protected $table = 'riwayat_pasien';
+    protected $softDelete = true;
 
-    protected $fillable     = [
+    protected $fillable = [
         'id',
+        'log_pendaftaran_id',
         'pasien_id',
         'nomor_rm',
         'log_type',
         'log_table',
         'log_id',
         'nomor_referensi',
-        'datetime'
+        'datetime',
     ];
 
     protected $hidden = [
         'created_at',
         'updated_at',
-        'deleted_at'
+        'deleted_at',
     ];
 
     public function pasien()
     {
         return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
+    }
+
+    public function rujukan_dari()
+    {
+        return $this->belongsTo('App\Rujukan', 'id', 'riwayat_pasien_asal_id');
+    }
+
+    public function rujukan_ke()
+    {
+        return $this->belongsTo('App\Rujukan', 'id', 'riwayat_pasien_rujukan_id');
     }
 }

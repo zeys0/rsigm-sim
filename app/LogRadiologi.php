@@ -1,0 +1,44 @@
+<?php
+
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+class LogRadiologi extends Model
+{
+    protected $connection = 'mysql';
+    protected $table = 'log_radiologi';
+
+    protected $fillable = [
+        'id',
+        'log_pendaftaran_id',
+        'datetime',
+        'user_id',
+        'dokter_id',
+        'pasien_id',
+        'keluhan_utama',
+        'information',
+        'teknik_radiologi_id',
+    ];
+
+    public function pasien()
+    {
+        return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
+    }
+
+    public function dokter()
+    {
+        return $this->belongsTo('App\Karyawan', 'dokter_id', 'id');
+    }
+
+    public function pendaftaran()
+    {
+        return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');
+    }
+
+    public function teknikRadiologi()
+    {
+        return $this->belongsTo('App\MasterTeknikRadiologi', 'teknik_radiologi_id', 'id');
+    }
+}
+

@@ -1,0 +1,44 @@
+<?php
+
+
+namespace App\Repositories;
+
+use App\Karyawan;
+use Illuminate\Http\Request;
+
+class KaryawanRepository
+{
+    /**
+     * Mengambil data dokter dari tabel karyawan berdasarkan nama
+     *
+     * @param string $query
+     * @param int $limit
+     * @param int $offset
+     * @return mixed
+     */
+    public function getDokterByName(string $query, int $limit, int $offset = 0)
+    {
+        return Karyawan::select('id', 'nomor_induk', 'tipe', 'nama')
+            ->where('tipe', '=', 'Dokter')
+            ->where(DB::raw('UPPER(nama)'), 'like', '%'.strtoupper($query).'%')
+            ->offset($offset)
+            ->limit($limit)
+            ->get();
+    }
+
+    public function getAllDokter()
+    {
+        return Karyawan::where('tipe', '=', 'Dokter')->get();
+    }
+
+    public function getAllDokterAsOptions()
+    {
+        $optionsMapper = function ($dokter) {
+            return [
+                'value' => $dokter['id'],
+                'label' => $dokter['nama'],
+            ];
+        };
+        return array_map($optionsMapper, $this->getAllDokter()->toArray());
+    }
+}

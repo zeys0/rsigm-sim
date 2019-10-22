@@ -1,0 +1,105 @@
+{
+    "1. Informasi": {
+        "type": "normal",
+        "content": [
+            [
+                {
+                    "type": "input",
+                    "label": "Nomor RM",
+                    "name": "nomor_rm",
+                    "readonly": true
+                },
+                {
+                    "type": "input",
+                    "label": "Nama Pasien",
+                    "name": "nama",
+                    "readonly": true
+                },
+                {
+                    "type": "input",
+                    "label": "Tipe Radiologi",
+                    "name": "teknik_radiologi_nama",
+                    "readonly": true
+                }
+            ],
+            [
+                {
+                    "type": "checkbox",
+                    "options": [
+                        {"label": "Rontgen sudah dilakukan", "name": "rontgen_done"}
+                    ]
+                },
+                {
+                    "type": "checkbox",
+                    "options": [
+                        {"label": "Foto rontgen sudah diambil", "name": "rontgen_taken"}
+                    ]
+                },
+                {
+                    "type": "image",
+                    "label": "Gambar Radiologi",
+                    "name": "radiologi_image"
+                }
+            ]
+        ]
+    },
+    "2. Interpretasi": {
+        "type": "normal",
+        "content": [
+            [
+                {
+                    "type": "selects.dokter",
+                    "label": "Dokter Interpretasi",
+                    "name": "dokter_interpretasi"
+                },
+                {
+                    "type": "textarea",
+                    "label": "Intro",
+                    "name": "interpretasi_intro"
+                },
+                {
+                    "type": "textarea",
+                    "label": "Data Klinik",
+                    "name": "interpretasi_data_klinik"
+                },
+                {
+                    "type": "textarea",
+                    "label": "Radiologis Fading",
+                    "name": "interpretasi_fading"
+                },
+                {
+                    "type": "textarea",
+                    "label": "Analisa Axial",
+                    "name": "interpretasi_axial"
+                },
+                {
+                    "type": "textarea",
+                    "label": "Analisa Sagital",
+                    "name": "interpretasi_sagital"
+                },
+                {
+                    "type": "textarea",
+                    "label": "Analisa Koronal",
+                    "name": "interpretasi_koronal"
+                },
+                {
+                    "type": "textarea",
+                    "label": "Pesan",
+                    "name": "interpretasi_pesan"
+                },
+                {
+                    "type": "textarea",
+                    "label": "Suspek",
+                    "name": "interpretasi_suspek"
+                }
+            ], [
+                {
+                    "type": "checkbox",
+                    "options": [
+                        {"label": "Interpretasi sudah final", "name": "interpretation_done"}
+                    ]
+                }
+            ]
+        ]
+    }
+}

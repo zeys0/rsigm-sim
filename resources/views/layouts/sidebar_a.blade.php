@@ -4,10 +4,26 @@
     <div class="sidebar-content">
       <ul class="nav nav-primary">
         <li class="nav-item">
-          <a href="{{ url('/') }}">
+          <a href="{{ url('/home') }}">
             <i class="la flaticon-analytics"></i>
             <p>Dashboard</p>
           </a>
+        </li>
+        <li class="nav-item">
+          <a data-toggle="collapse" href="#admin" class="collapsed" aria-expanded="false">
+            <i class="la flaticon-lock"></i>
+            <p>Admin</p>
+            <span class="caret"></span>
+          </a>
+          <div class="collapse" id="admin">
+            <ul class="nav nav-collapse">
+              <li>
+                <a href="{{ url('admin/datausers') }}">
+                  <span class="sub-item">Data Users</span>
+                </a>
+              </li>
+            </ul>
+          </div>
         </li>
         <li class="nav-item">
           <a href="{{ url('pendaftaran')}}">
@@ -25,6 +41,18 @@
           <a href="{{ url('oralScreening')}}">
             <i class="la flaticon-multimedia"></i>
             <p>Oral Screening</p>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="{{ url('radiologi')}}">
+            <i class="la flaticon-list"></i>
+            <p>Radiologi</p>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="{{ url('rawatInap')}}">
+            <i class="fas fa-procedures"></i>
+            <p>Rawat Inap</p>
           </a>
         </li>
       </ul>
