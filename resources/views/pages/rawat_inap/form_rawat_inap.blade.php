@@ -2,7 +2,7 @@
   <div class="col-md-12">
     <div class="card" style="margin-top: 30px;">
       <div class="card-header-custom">
-        ORAL SCREENING
+        RAWAT INAP
         <button type="button" data-riwayat_pasien_id="{{$riwayatId->id}}" data-log_type="{{$riwayatId->log_type}}" class="btn btn-white btn-border btn-round btn-sm float-right" onclick="open_modal(this);">
           <i class="icon-action-redo"> Rujukan</i>
         </button>
@@ -81,29 +81,14 @@
                   </div>
                   <div class="form-group form-inline">
                       <label class="col-form-label" style="text-align: left;">Sisi Gigi</label>
-                      <select id="sisi_gigi-{{$riwayatId->id}}" name="sisi_gigi" class="form-group input-full required select2" style="width: 100%;">
-                        @foreach($sisi_gigi as $sisi_gigi)
-                        <option value="{{ $sisi_gigi->nm }}">{{ $sisi_gigi->nm }}</option>
-                        @endforeach
-                      </select>
                     </div>
                 </div>
                 <div class="col-md-6 col-12">
                   <div class="form-group form-inline">
                     <label class="col-form-label" style="text-align: left;">Diagnosa</label>
-                    <select id="diagnosa_gigi-{{$riwayatId->id}}" name="diagnosa_gigi" class="form-group input-full required select2" style="width: 100%;">
-                        @foreach($diagnosa as $diagnosa)
-                        <option value="{{ $diagnosa->nama_diagnosis }}">{{ $diagnosa->nama_diagnosis }}</option>
-                        @endforeach
-                    </select>
                   </div>
                   <div class="form-group form-inline">
                     <label class="col-form-label" style="text-align: left;">Tindakan</label>
-                    <select id="tindakan-{{$riwayatId->id}}" name="tindakan" class="form-group input-full required select2" style="width: 100%;">
-                        @foreach($tindakan as $tindakan)
-                        <option value="{{ $tindakan->nama_terapi }}">{{ $tindakan->nama_terapi }}</option>
-                        @endforeach
-                    </select>
                   </div>
                 </div>
               </div>
@@ -115,33 +100,16 @@
                 <table id="tabel-data-{{$riwayatId->id}}" class="display table table-striped" width="100%">
                   <thead>
                     <tr>
-                      <th style="vertical-align: middle;">Element Gigi</th>
-                      <th style="vertical-align: middle;">Sisi Gigi</th>
-                      <th style="vertical-align: middle;">Diagnosa Gigi</th>
-                      <th style="vertical-align: middle;">Tindakan</th>
+                      <th style="vertical-align: middle;">No.</th>
+                      <th style="vertical-align: middle;">Tanggal</th>
+                      <th style="vertical-align: middle;">Layanan / Tindakan</th>
+                      <th style="vertical-align: middle;">Tenaga Medis</th>
+                      <th style="vertical-align: middle;">Keterangan</th>
                       <th style="text-align: center; vertical-align: middle; width: 50px;"><i class="icon-grid"></i></th>
                     </tr>
                   </thead>
                   <tbody>
-                    @foreach ($information as $information)
-                      <tr>
-                        <td>
-                          <input type="hidden" name="element[]" class="form-control input-sm" value="{{ $information->element }}">
-                          <input type="hidden" name="sisi[]" class="form-control input-sm" value="{{ $information->sisi }}">
-                          <input type="hidden" name="diagnosa[]" class="form-control input-sm" value="{{ $information->diagnosa }}">
-                          <input type="hidden" name="tindakan[]" class="form-control input-sm" value="{{ $information->tindakan }}">
-                          {{ $information->element }}
-                        </td>
-                        <td>{{ $information->sisi }}</td>
-                        <td>{{ $information->diagnosa }}</td>
-                        <td>{{ $information->tindakan }}</td>
-                        <td style="text-align: center;">
-                          <button id="btn-hapus" type="button" class="btn btn-danger btn-xs btn-round" onclick="hapus_row_oral_screening(this, 'tabel-data-{{$riwayatId->id}}');">
-                            <i class="icon-trash"></i>
-                          </button>
-                        </td>
-                      </tr>
-                    @endforeach
+
                   </tbody>
                 </table>
               </div>
