@@ -13,7 +13,6 @@ class UserController extends Controller
     {
         $username = $request->username;
         $password = $request->password;
-        $time_check = time() - 1200;
         $data = Users::where('username', '=', $username)->first();
         if ($data) {
             if (Hash::check($password, $data->password)) {

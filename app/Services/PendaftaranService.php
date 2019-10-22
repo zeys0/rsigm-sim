@@ -48,7 +48,7 @@ class PendaftaranService
     {
         $pasienId = $request->pasien_id;
         if (empty($pasienId)) {
-            $pasienId = $this->pasienRepository->createPasien($request);
+            $pasienId = $this->pasienRepository->create($request);
         }
         $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id);
 
@@ -127,7 +127,7 @@ class PendaftaranService
         if ($logTable == null || $logId == null || $logType == null) {
             throw new \Exception('Unit tidak ditemukan');
         }
-        $this->riwayatPasienRepository->createRiwayatPasien(
+        return $this->riwayatPasienRepository->create(
             $pendaftaranId,
             $pasienId,
             '',
@@ -147,11 +147,11 @@ class PendaftaranService
      */
     public function createLogPendaftaran($pasienId, $instalasiId)
     {
-        $pendaftaranId = $this->logPendaftaranRepository->createLogPendaftaran(
+        $pendaftaranId = $this->logPendaftaranRepository->create(
             $pasienId,
             $instalasiId
         )->id;
-        $this->riwayatPasienRepository->createRiwayatPasien(
+        $this->riwayatPasienRepository->create(
             $pendaftaranId,
             $pasienId,
             '',

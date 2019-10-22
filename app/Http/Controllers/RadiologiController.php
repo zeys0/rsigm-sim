@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Responses\RadiologiFormResponse;
 use App\LogRadiologi;
-use App\Radiologi_Image;
+use App\RadiologiImage;
 use App\Repositories\LogRadiologiRepository;
 use App\Services\DatatableService;
 use Illuminate\Http\Request;
@@ -75,7 +75,7 @@ class RadiologiController extends Controller
                 Image::make($gImg)->fit(320, 240)->save('images/radiologi/small/small-'.$filename);
                 Image::make($gImg)->save('images/radiologi/full/full-'.$filename);
 
-                $dcoImg = new Radiologi_Image();
+                $dcoImg = new RadiologiImage();
                 $dcoImg->image = $filename;
                 $dcoImg->log_radiologi_id = $id_radiologi;
 

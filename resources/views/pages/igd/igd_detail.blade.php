@@ -9,6 +9,24 @@
         min-width: 80px;
         text-align: center;
     }
+    .card-header-custom {
+        width: calc(100% - 30px);
+        margin-top: -25px;
+        margin-left: 15px !important;
+        padding: 10px 10px 10px 10px;
+        border-radius: 5px;
+        font-size: 20px;
+        font-weight: bold;
+        background: linear-gradient(-45deg,#57ca71,#28a745)!important;
+        color: white;
+        vertical-align: middle;
+    }
+
+    .btn-border.btn-white {
+        color: #fff!important;
+        border: 2px solid #fff!important;
+        font-size: 12px;
+    }
 </style>
 @endsection
 

@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Repositories\KaryawanRepository;
+use App\Repositories\RiwayatPasienRepository;
 use Illuminate\Http\Request;
 use App\Http\Requests\PendaftaranRequest;
 use App\Http\Responses\IgdFormResponse;
@@ -234,29 +236,35 @@ class PendaftaranController extends Controller
         return response()->json($response);
     }
 
-    public function detailKunjunganPasien(string $id, LogIgdRepository $logIgdRepository, LogRadiologiRepository $logRadiologiRepository)
+    public function detailKunjunganPasien(string $id, LogIgdRepository $logIgdRepository, LogRadiologiRepository $logRadiologiRepository, RiwayatPasienRepository $riwayatPasienRepository)
     {
         $data['dataPendaftaran'] = LogPendaftaran::where('id', '=', $id)->firstOrFail();
         $data['instalasi'] = MasterUnit::get();
-        $data['dokter'] = Karyawan::where('tipe', '=', 'Dokter')->get();
         $form = array();
         foreach ($data['dataPendaftaran']->riwayat_pasien as $dataForm) {
             switch ($dataForm->log_type) {
                 case 'IGD':
-                    $response = new IgdFormResponse($logIgdRepository->get($dataForm->log_id));
+                    $response = new IgdFormResponse(
+                        $logIgdRepository->get($dataForm->log_id),
+                        $riwayatPasienRepository->get('IGD', $dataForm->log_id)
+                    );
+                    // dd($response->toView());
                     $form[] = $response->toView();
                     break;
                 case 'Oral Screening':
-                    $data['riwayatId']      = $dataForm;
+                    $data['riwayatPasien']  = $riwayatPasienRepository->get('Oral Screening', $dataForm->log_id);
                     $data['dataDetail']     = LogOralScreening::where('id', '=', $dataForm->log_id)->first();
                     $data['information']    = json_decode($data['dataDetail']->information);
-                    $data['sisi_gigi']      = DB::select("SELECT * FROM m_sisi_gigi");
+                    $data['sisiGigi']       = DB::select("SELECT * FROM master_sisi_gigi");
                     $data['diagnosa']       = DB::select("SELECT * FROM default_diagnosis_gigi");
                     $data['tindakan']       = DB::select("SELECT * FROM default_terapi_gigi");
                     $form[] = View::make('pages.oral_screening.form_oral_screening', $data);
                     break;
                 case 'Radiologi':
-                    $response = new RadiologiFormResponse($logRadiologiRepository->get($dataForm->log_id), $dataForm);
+                    $response = new RadiologiFormResponse(
+                        $logRadiologiRepository->get($dataForm->log_id),
+                        $riwayatPasienRepository->get('Radiologi', $dataForm->log_id)
+                    );
                     $form[] = $response->toView();
                     break;
 

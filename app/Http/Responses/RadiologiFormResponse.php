@@ -2,6 +2,7 @@
 
 namespace App\Http\Responses;
 
+use App\RiwayatPasien;
 use Illuminate\Contracts\Support\Responsable;
 use App\LogRadiologi;
 use App\MasterForm;
@@ -9,6 +10,7 @@ use App\MasterForm;
 class RadiologiFormResponse implements Responsable
 {
     private $radiologi;
+    private $riwayatPasien;
     private $information;
 
     /**
@@ -16,9 +18,9 @@ class RadiologiFormResponse implements Responsable
      *
      * @param $radiologi
      */
-    public function __construct(LogRadiologi $radiologi, $riwayat)
+    public function __construct(LogRadiologi $radiologi, RiwayatPasien $riwayatPasien)
     {
-        $this->riwayat = $riwayat;
+        $this->riwayatPasien = $riwayatPasien;
         $this->radiologi = $radiologi;
         $this->information = json_decode($radiologi->information);
     }
@@ -40,32 +42,44 @@ class RadiologiFormResponse implements Responsable
         return \View::make('pages.radiologi.form_radiologi', $this->getData());
     }
 
-    private function getData()
+    protected function getData()
     {
         $tipe = $this->radiologi->teknikRadiologi->tipe;
         $data = $this->getMergedData();
         $form = json_decode(MasterForm::find($this->radiologiForm($tipe))->fields, true);
+        $riwayatPasien = $this->riwayatPasien;
 
-        return compact('data', 'form');
+        return compact('data', 'form', 'riwayatPasien');
     }
 
-    private function radiologiForm($tipe)
+    protected function radiologiForm($tipe)
     {
         switch ($tipe) {
-            case 'normal': return 'Radiologi-Normal-1';
-            case 'cbct': return 'Radiologi-CBCT-1';
-            default: return '';
+            case 'normal':
+                return 'Radiologi-Normal-1';
+            case 'cbct':
+                return 'Radiologi-CBCT-1';
+            default:
+                return '';
         }
     }
 
-    private function getMergedData()
+    protected function getMergedData()
     {
         $data = [];
         $data = array_merge($data, json_decode(json_encode($this->radiologi->pasien), true));
         $data = array_merge($data, json_decode(json_encode($this->radiologi), true));
-        $data = array_merge($data, json_decode(json_encode([
-            'teknik_radiologi_nama' => $this->radiologi->teknikRadiologi->nama,
-        ]), true));
+        $data = array_merge(
+            $data,
+            json_decode(
+                json_encode(
+                    [
+                    'teknik_radiologi_nama' => $this->radiologi->teknikRadiologi->nama,
+                    ]
+                ),
+                true
+            )
+        );
         $data = array_merge($data, json_decode(json_encode($this->information), true));
 
         return $data;

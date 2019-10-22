@@ -18,14 +18,4 @@ class HomeController extends Controller
 
         return view('pages.pasien.form_kunjungan_pasien', $data);
     }
-
-    public function testAddForm()
-    {
-        return view('pages.pasien.form1');
-    }
-
-    public function testAddForm2()
-    {
-        return view('pages.pasien.form2');
-    }
 }

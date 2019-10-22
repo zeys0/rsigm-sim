@@ -17,7 +17,7 @@ class RiwayatPasienRepository
      * @param $referensi
      * @return array
      */
-    public function createRiwayatPasien(int $pendaftaranId, int $pasienId, string $nomorRm, string $logType, string $logTable, int $logId, ?string $referensi)
+    public function create(int $pendaftaranId, int $pasienId, string $nomorRm, string $logType, string $logTable, int $logId, ?string $referensi)
     {
         RiwayatPasien::create(
             [
@@ -31,5 +31,15 @@ class RiwayatPasienRepository
                 'datetime' => date('Y-m-d H:i:s'),
             ]
         );
+    }
+
+    /**
+     * @param string $logType
+     * @param int $logId
+     * @return mixed
+     */
+    function get(string $logType, int $logId)
+    {
+        return RiwayatPasien::where('log_type', '=', $logType)->where('log_id', '=', $logId)->firstOrFail();
     }
 }

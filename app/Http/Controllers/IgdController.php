@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Repositories\LogIgdRepository;
 use App\Repositories\KaryawanRepository;
 use App\Repositories\PasienRepository;
+use App\Repositories\RiwayatPasienRepository;
+use App\Services\DatatableService;
 use Illuminate\Http\Request;
 use App\Http\Responses\SelectOptionResponse;
 use App\Http\Responses\IgdFormResponse;
@@ -21,18 +23,21 @@ class IgdController extends Controller
         return view('pages.igd.transaction_igd', $data);
     }
 
-    public function show(Request $request, LogIgdRepository $logIgdRepository)
+    public function show(Request $request, LogIgdRepository $logIgdRepository, RiwayatPasienRepository $riwayatPasienRepository)
     {
-        $igd = $logIgdRepository->get($request->id);
-
-        return new IgdFormResponse($igd);
+        return new IgdFormResponse(
+            $logIgdRepository->get($request->id),
+            $riwayatPasienRepository->get('IGD', $request->id)
+        );
     }
 
-    public function getLogIgd(Request $request, LogIgdRepository $igdRepository, IgdService $igdService)
+    public function getLogIgd(Request $request, LogIgdRepository $igdRepository, DatatableService $datatableService)
     {
         $logIgdList = $igdRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir);
 
-        return $igdService->datatableLogIgd($logIgdList);
+        return $datatableService->logTransaction($logIgdList, function ($datum) {
+            return url('/pendaftaran/'.$datum->log_pendaftaran_id);
+        });
     }
 
     public function update(Request $request, IgdService $igdService)
