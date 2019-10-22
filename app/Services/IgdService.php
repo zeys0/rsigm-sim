@@ -32,7 +32,7 @@ class IgdService
             ]
         );
 
-        $this->riwayatPasienRepository->createRiwayatPasien(
+        return $this->riwayatPasienRepository->create(
             $pendaftaranId,
             $pasienId,
             '',

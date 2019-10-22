@@ -23,8 +23,6 @@ class OralScreeningService
      */
     public function createOralScreening(int $pendaftaranId, int $userId, int $pasienId)
     {
-        $information = array();
-
         $logId = LogOralScreening::create(
             [
                 'log_pendaftaran_id'    => $pendaftaranId,
@@ -36,7 +34,7 @@ class OralScreeningService
             ]
         )->id;
 
-        $this->riwayatPasienRepository->createRiwayatPasien(
+        return $this->riwayatPasienRepository->create(
             $pendaftaranId,
             $pasienId,
             '',

@@ -27,7 +27,7 @@ class PasienRepository
             ->get();
     }
 
-    public function createPasien(Request $request)
+    public function create(Request $request)
     {
         return Pasien::create(
             [

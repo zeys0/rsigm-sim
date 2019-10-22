@@ -17,7 +17,7 @@ class LogPendaftaranRepository
      * @param int $instalasiId
      * @return mixed
      */
-    public function createLogPendaftaran(int $pasienId, int $instalasiId)
+    public function create(int $pasienId, int $instalasiId)
     {
         return LogPendaftaran::create(
             [

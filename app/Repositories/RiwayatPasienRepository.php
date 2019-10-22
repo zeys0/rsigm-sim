@@ -17,7 +17,7 @@ class RiwayatPasienRepository
      * @param $referensi
      * @return array
      */
-    public function createRiwayatPasien(int $pendaftaranId, int $pasienId, string $nomorRm, string $logType, string $logTable, int $logId, ?string $referensi)
+    public function create(int $pendaftaranId, int $pasienId, string $nomorRm, string $logType, string $logTable, int $logId, ?string $referensi)
     {
         RiwayatPasien::create(
             [

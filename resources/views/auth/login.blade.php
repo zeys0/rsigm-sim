@@ -117,6 +117,14 @@
                     <div class="form-group">
                         <button type="submit" class="btn form-control btn-success btn-round">Masuk</button>
                     </div>
+                    <div>
+                        <div>SIM RSIGM Sultan Agung - © 2019</div>
+                        <div>Version 0.2.0</div>
+                        <div>Tampilan Terbaik Gunakan 
+                        <a style="color:#536c79;text-decoration: underline;" href="https://www.google.com/chrome/browser/desktop/" target="blank">Google Chrome</a> 
+                        Terbaru
+                        </div>
+                    </div>
 
             </div>
 
