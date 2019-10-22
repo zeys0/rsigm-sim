@@ -6,14 +6,20 @@ use App\Http\Requests\CreateRujukanRequest;
 use App\Repositories\RujukanRepository;
 use App\Services\IgdService;
 use App\Services\OralScreeningService;
+use App\Services\PendaftaranService;
 use Auth;
 use DB;
 
 class RujukanController extends Controller
 {
     
-    public function createRujukan(CreateRujukanRequest $request, IgdService $igdService, OralScreeningService $oralScreeningService, RujukanRepository $rujukanRepository)
-    {
+    public function createRujukan(
+        CreateRujukanRequest $request,
+        IgdService $igdService,
+        OralScreeningService $oralScreeningService,
+        PendaftaranService $pendaftaranService,
+        RujukanRepository $rujukanRepository
+    ) {
         DB::beginTransaction();
         try {
             switch ($request->master_unit) {
@@ -34,7 +40,13 @@ class RujukanController extends Controller
                     );
                     break;
                 case 'Radiologi':
-                    # code...
+                    $riwayatPasien = $pendaftaranService->createUnitLog(
+                        $request->log_pendaftaran_id,
+                        Auth::user()->id,
+                        $request->pasien_id,
+                        PendaftaranService::UNIT_RADIOLOGI,
+                        $request
+                    );
                     break;
                 default:
                     # code...

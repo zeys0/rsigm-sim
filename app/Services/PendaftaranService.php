@@ -125,7 +125,7 @@ class PendaftaranService
         if ($logTable == null || $logId == null || $logType == null) {
             throw new \Exception('Unit tidak ditemukan');
         }
-        $this->riwayatPasienRepository->create(
+        return $this->riwayatPasienRepository->create(
             $pendaftaranId,
             $pasienId,
             '',
