@@ -22,6 +22,7 @@ use App\MasterUnit;
 use App\RiwayatPasien;
 use Carbon\Carbon;
 use App\Karyawan;
+use App\LogRawatInap;
 use Datatables;
 use DB;
 use View;
@@ -266,8 +267,23 @@ class PendaftaranController extends Controller
                     );
                     $form[] = $response->toView();
                     break;
+
+                case 'Rawat Inap':
+                    $data['riwayatId']      = $dataForm;
+                    $data['dataDetail']     = LogRawatInap::where('id', '=', $dataForm->log_id)->first();
+                    $data['information']    = json_decode($data['dataDetail']->information);
+                    $form[] = View::make('pages.rawat_inap.form_rawat_inap', $data);
+                    break;
+
+                case 'Farmasi':
+                    // Belum Siap
+                    break;
+
+                case 'Spesialis':
+                    // Belum Siap
+                    break;
                 default:
-                // echo "Your favorite color is neither red, blue, nor green!";
+                // Nothing
             }
         }
         $data['form'] = $form;

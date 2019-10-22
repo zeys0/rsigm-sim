@@ -39,7 +39,7 @@ class OralScreeningService
             $pasienId,
             '',
             'Oral Screening',
-            'log_oralscreening',
+            'log_oral_screening',
             $logId,
             ''
         );

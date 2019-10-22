@@ -32,7 +32,8 @@ class PendaftaranService
         LogRadiologiRepository $logRadiologiRepository,
         IgdService $igdService,
         OralScreeningService $oralScreeningService,
-        PasienRepository $pasienRepository
+        PasienRepository $pasienRepository,
+        RawatInapService $rawatInapService
     ) {
         $this->riwayatPasienRepository = $riwayatPasienRepository;
         $this->igdService = $igdService;
@@ -40,6 +41,7 @@ class PendaftaranService
         $this->pasienRepository = $pasienRepository;
         $this->logPendaftaranRepository = $logPendaftaranRepository;
         $this->logRadiologiRepository = $logRadiologiRepository;
+        $this->rawatInapService = $rawatInapService;
     }
 
     public function createPendaftaran(Request $request)
@@ -55,7 +57,7 @@ class PendaftaranService
                 $this->igdService->createLogIgd($pendaftaranId, $request->igd_type, Auth::user()->id, $pasienId, $request->keluhan);
                 break;
             case PendaftaranService::INSTALASI_RAWAT_INAP:
-
+                $this->rawatInapService->createRawatInap($pendaftaranId, Auth::user()->id, $pasienId);
                 break;
             case PendaftaranService::INSTALASI_RAWAT_JALAN:
                 $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->unit_id, $request);

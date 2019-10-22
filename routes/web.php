@@ -46,6 +46,15 @@ Route::group(
             }
         );
 
+        Route::prefix('rawatInap')->group(
+            function () {
+                Route::get('', 'RawatInapController@index');
+                Route::post('update', 'RawatInapController@updateRawatInap');
+                Route::post('store', 'RawatInapController@dataRawatInap');
+                Route::get('dataDetailRawatInap', 'RawatInapController@formRawatInap');
+            }
+        );
+
         Route::prefix('pendaftaran')->group(
             function () {
                 Route::get('', 'PendaftaranController@index');
