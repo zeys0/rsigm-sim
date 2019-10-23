@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Repositories\LogPendaftaranRepository;
 use App\Repositories\LogRadiologiRepository;
+use App\Repositories\LogSpesialisRepository;
 use App\Repositories\PasienRepository;
 use App\Repositories\RiwayatPasienRepository;
 use Illuminate\Http\Request;
@@ -25,11 +26,13 @@ class PendaftaranService
     protected $pasienRepository;
     protected $logPendaftaranRepository;
     protected $logRadiologiRepository;
+    protected $logSpesialisRepository;
 
     public function __construct(
         RiwayatPasienRepository $riwayatPasienRepository,
         LogPendaftaranRepository $logPendaftaranRepository,
         LogRadiologiRepository $logRadiologiRepository,
+        LogSpesialisRepository $logSpesialisRepository,
         IgdService $igdService,
         OralScreeningService $oralScreeningService,
         PasienRepository $pasienRepository,
@@ -41,6 +44,7 @@ class PendaftaranService
         $this->pasienRepository = $pasienRepository;
         $this->logPendaftaranRepository = $logPendaftaranRepository;
         $this->logRadiologiRepository = $logRadiologiRepository;
+        $this->logSpesialisRepository = $logSpesialisRepository;
         $this->rawatInapService = $rawatInapService;
     }
 
@@ -121,7 +125,18 @@ class PendaftaranService
                 $logId = $log->id;
                 $logType = 'Radiologi';
                 $logTable = 'log_radiologi';
-            default: break;
+            default:
+                $log = $this->logSpesialisRepository->create(
+                    $pendaftaranId,
+                    $userId,
+                    $pasienId,
+                    [
+                        'unit_id' => $unitId
+                    ]
+                );
+                $logId = $log->id;
+                $logType = 'Spesialis';
+                $logTable = 'log_spesialis';
         }
 
         if ($logTable == null || $logId == null || $logType == null) {

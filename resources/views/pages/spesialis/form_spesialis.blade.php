@@ -1,0 +1,10 @@
+@component('components.base_form_kunjungan', ['title' => $data['unit'], 'riwayatPasien' => $riwayatPasien])
+    <form id="form_spesialis" method="POST" action="{{ url('spesialis/update') }}"
+        enctype="multipart/form-data">
+        {{ csrf_field() }} {{ method_field('POST') }}
+        <input type="hidden" id="spesialis_id" name="spesialis_id" value="{{ $data['id'] }}" />
+
+        @include('components.forms.tab', ['form' => $form, 'data' => $data])
+        @include('components.forms.action')
+    </form>
+@endcomponent

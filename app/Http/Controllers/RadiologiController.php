@@ -6,6 +6,7 @@ use App\Http\Responses\RadiologiFormResponse;
 use App\LogRadiologi;
 use App\RadiologiImage;
 use App\Repositories\LogRadiologiRepository;
+use App\Repositories\RiwayatPasienRepository;
 use App\Services\DatatableService;
 use Illuminate\Http\Request;
 use DB;
@@ -18,37 +19,22 @@ class RadiologiController extends Controller
         return view('pages.radiologi.transaction_radiologi');
     }
 
-    public function list(Request $request, DatatableService $datatableService)
+    public function list(Request $request, DatatableService $datatableService, LogRadiologiRepository $logRadiologiRepository)
     {
-        $data = LogRadiologi::where(
-            DB::raw('LEFT(`log_radiologi`.`datetime`, 10)'),
-            '>=',
-            date(
-                'Y-m-d',
-                strtotime($request->tanggal_awal)
-            )
-        )
-        ->where(
-            DB::raw('LEFT(`log_radiologi`.`datetime`, 10)'),
-            '<=',
-            date(
-                'Y-m-d',
-                strtotime($request->tanggal_akhir)
-            )
-        )
-        ->with('pasien')
-        ->with('pendaftaran:id,nomor_pendaftaran');
-
+        $data = $logRadiologiRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir);
         return $datatableService->logTransaction($data, function ($datum) {
             return url('/pendaftaran/'.$datum->log_pendaftaran_id);
         });
     }
 
-    public function show($id, LogRadiologiRepository $logRadiologiRepository)
+    public function show($id, LogRadiologiRepository $logRadiologiRepository, RiwayatPasienRepository $riwayatPasienRepository)
     {
         $radiologi = $logRadiologiRepository->get($id);
 
-        return new RadiologiFormResponse($radiologi);
+        return new RadiologiFormResponse(
+            $radiologi,
+            $riwayatPasienRepository->get('Radiologi', $id),
+        );
     }
 
     /**
@@ -61,7 +47,6 @@ class RadiologiController extends Controller
      */
     public function update(Request $request)
     {
-        $response = $request->all();
         $id_radiologi = $request->radiologi_id;
 
         //Upload Image Multiple

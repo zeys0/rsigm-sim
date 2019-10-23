@@ -20,8 +20,6 @@ class RawatInapService
      */
     public function createRawatInap(int $pendaftaranId, int $userId, int $pasienId)
     {
-        $information = array();
-
         $logId = LogRawatInap::create(
             [
                 'log_pendaftaran_id'    => $pendaftaranId,

@@ -12,6 +12,7 @@ use App\LogOralScreening;
 use App\MasterTeknikRadiologi;
 use App\Repositories\LogRadiologiRepository;
 use App\Http\Responses\SelectOptionResponse;
+use App\Http\Responses\SpesialisFormResponse;
 use App\Repositories\LogIgdRepository;
 use App\Services\PendaftaranService;
 use App\Services\IgdService;
@@ -23,6 +24,7 @@ use App\RiwayatPasien;
 use Carbon\Carbon;
 use App\Karyawan;
 use App\LogRawatInap;
+use App\Repositories\LogSpesialisRepository;
 use Datatables;
 use DB;
 use View;
@@ -236,7 +238,7 @@ class PendaftaranController extends Controller
         return response()->json($response);
     }
 
-    public function detailKunjunganPasien(string $id, LogIgdRepository $logIgdRepository, LogRadiologiRepository $logRadiologiRepository, RiwayatPasienRepository $riwayatPasienRepository)
+    public function detailKunjunganPasien(string $id, LogIgdRepository $logIgdRepository, LogRadiologiRepository $logRadiologiRepository, LogSpesialisRepository $logSpesialisRepository, RiwayatPasienRepository $riwayatPasienRepository)
     {
         $data['dataPendaftaran'] = LogPendaftaran::where('id', '=', $id)->firstOrFail();
         $data['instalasi'] = MasterUnit::get();
@@ -248,7 +250,6 @@ class PendaftaranController extends Controller
                         $logIgdRepository->get($dataForm->log_id),
                         $riwayatPasienRepository->get('IGD', $dataForm->log_id)
                     );
-                    // dd($response->toView());
                     $form[] = $response->toView();
                     break;
                 case 'Oral Screening':
@@ -280,7 +281,11 @@ class PendaftaranController extends Controller
                     break;
 
                 case 'Spesialis':
-                    // Belum Siap
+                    $response = new SpesialisFormResponse(
+                        $logSpesialisRepository->get($dataForm->log_id),
+                        $riwayatPasienRepository->get('Spesialis', $dataForm->log_id)
+                    );
+                    $form[] = $response->toView();
                     break;
                 default:
                 // Nothing
