@@ -43,7 +43,7 @@ class LogIgdRepository implements LogRepository
                 'user_id' => $userId,
                 'pasien_id' => $pasienId,
                 'information' => json_encode(array()),
-                'status_igd' => 'Ready',
+                'status' => 'Ready',
             ], $detail)
         );
     }
