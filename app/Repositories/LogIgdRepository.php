@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use DB;
 use App\LogIgd;
+use App\Models\StatusTransaksi;
 
 class LogIgdRepository implements LogRepository
 {
@@ -43,7 +44,7 @@ class LogIgdRepository implements LogRepository
                 'user_id' => $userId,
                 'pasien_id' => $pasienId,
                 'information' => json_encode(array()),
-                'status' => 'Ready',
+                'status' => StatusTransaksi::READY,
             ], $detail)
         );
     }

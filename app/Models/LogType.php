@@ -1,0 +1,13 @@
+<?php
+
+namespace App\Models;
+
+class LogType
+{
+    const IGD = 'IGD';
+    const ORAL_SCREENING = 'Oral Screening';
+    const RADIOLOGI = 'Radiologi';
+    const FARMASI = 'Farmasi';
+    const SPESIALIS = 'Spesialis';
+    const RAWAT_INAP = 'Rawat Inap';
+}

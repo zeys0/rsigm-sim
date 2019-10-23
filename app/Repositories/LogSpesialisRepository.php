@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use DB;
 use App\LogSpesialis;
+use App\Models\StatusTransaksi;
 
 class LogSpesialisRepository implements LogRepository
 {
@@ -26,7 +27,7 @@ class LogSpesialisRepository implements LogRepository
                 'user_id' => $userId,
                 'pasien_id' => $pasienId,
                 'information' => json_encode(array()),
-                'status' => 'Ready',
+                'status' => StatusTransaksi::READY,
             ], $detail)
         );
     }

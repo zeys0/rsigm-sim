@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\LogType;
 use App\Repositories\LogPendaftaranRepository;
 use App\Repositories\LogRadiologiRepository;
 use App\Repositories\LogSpesialisRepository;
@@ -123,7 +124,7 @@ class PendaftaranService
                     ]
                 );
                 $logId = $log->id;
-                $logType = 'Radiologi';
+                $logType = LogType::RADIOLOGI;
                 $logTable = 'log_radiologi';
             default:
                 $log = $this->logSpesialisRepository->create(
@@ -135,7 +136,7 @@ class PendaftaranService
                     ]
                 );
                 $logId = $log->id;
-                $logType = 'Spesialis';
+                $logType = LogType::SPESIALIS;
                 $logTable = 'log_spesialis';
         }
 

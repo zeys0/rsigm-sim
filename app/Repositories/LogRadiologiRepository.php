@@ -3,6 +3,7 @@
 namespace App\Repositories;
 
 use App\LogRadiologi;
+use App\Models\StatusTransaksi;
 use Debugbar;
 
 class LogRadiologiRepository implements LogRepository
@@ -57,7 +58,7 @@ class LogRadiologiRepository implements LogRepository
                 'user_id' => $userId,
                 'pasien_id' => $pasienId,
                 'information' => json_encode(array()),
-                'status' => 'Ready',
+                'status' => StatusTransaksi::READY,
             ], $detail)
         );
     }

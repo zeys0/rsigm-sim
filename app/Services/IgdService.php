@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\LogType;
 use App\Repositories\LogIgdRepository;
 use App\Repositories\RiwayatPasienRepository;
 use Illuminate\Http\Request;
@@ -36,7 +37,7 @@ class IgdService
             $pendaftaranId,
             $pasienId,
             '',
-            'IGD',
+            LogType::IGD,
             'log_igd',
             $igd->id,
             ''

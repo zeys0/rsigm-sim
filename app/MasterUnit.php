@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class MasterUnit extends Model
 {
+    const UNIT_RADIOLOGI_ID = 1;
+
     protected $connection = 'mysql';
     protected $table = 'master_unit';
     protected $softDelete = true;

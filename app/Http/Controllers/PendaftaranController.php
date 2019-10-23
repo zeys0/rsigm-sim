@@ -24,6 +24,7 @@ use App\RiwayatPasien;
 use Carbon\Carbon;
 use App\Karyawan;
 use App\LogRawatInap;
+use App\Models\LogType;
 use App\Repositories\LogSpesialisRepository;
 use Datatables;
 use DB;
@@ -245,15 +246,15 @@ class PendaftaranController extends Controller
         $form = array();
         foreach ($data['dataPendaftaran']->riwayat_pasien as $dataForm) {
             switch ($dataForm->log_type) {
-                case 'IGD':
+                case LogType::IGD:
                     $response = new IgdFormResponse(
                         $logIgdRepository->get($dataForm->log_id),
-                        $riwayatPasienRepository->get('IGD', $dataForm->log_id)
+                        $riwayatPasienRepository->get(LogType::IGD, $dataForm->log_id)
                     );
                     $form[] = $response->toView();
                     break;
-                case 'Oral Screening':
-                    $data['riwayatPasien']  = $riwayatPasienRepository->get('Oral Screening', $dataForm->log_id);
+                case LogType::ORAL_SCREENING:
+                    $data['riwayatPasien']  = $riwayatPasienRepository->get(LogType::ORAL_SCREENING, $dataForm->log_id);
                     $data['dataDetail']     = LogOralScreening::where('id', '=', $dataForm->log_id)->first();
                     $data['information']    = json_decode($data['dataDetail']->information);
                     $data['sisiGigi']       = DB::select("SELECT * FROM master_sisi_gigi");
@@ -261,29 +262,29 @@ class PendaftaranController extends Controller
                     $data['tindakan']       = DB::select("SELECT * FROM default_terapi_gigi");
                     $form[] = View::make('pages.oral_screening.form_oral_screening', $data);
                     break;
-                case 'Radiologi':
+                case LogType::RADIOLOGI:
                     $response = new RadiologiFormResponse(
                         $logRadiologiRepository->get($dataForm->log_id),
-                        $riwayatPasienRepository->get('Radiologi', $dataForm->log_id)
+                        $riwayatPasienRepository->get(LogType::RADIOLOGI, $dataForm->log_id)
                     );
                     $form[] = $response->toView();
                     break;
 
-                case 'Rawat Inap':
+                case LogType::RAWAT_INAP:
                     $data['riwayatId']      = $dataForm;
                     $data['dataDetail']     = LogRawatInap::where('id', '=', $dataForm->log_id)->first();
                     $data['information']    = json_decode($data['dataDetail']->information);
                     $form[] = View::make('pages.rawat_inap.form_rawat_inap', $data);
                     break;
 
-                case 'Farmasi':
+                case LogType::FARMASI:
                     // Belum Siap
                     break;
 
-                case 'Spesialis':
+                case LogType::SPESIALIS:
                     $response = new SpesialisFormResponse(
                         $logSpesialisRepository->get($dataForm->log_id),
-                        $riwayatPasienRepository->get('Spesialis', $dataForm->log_id)
+                        $riwayatPasienRepository->get(LogType::SPESIALIS, $dataForm->log_id)
                     );
                     $form[] = $response->toView();
                     break;

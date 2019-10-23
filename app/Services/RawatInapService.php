@@ -2,6 +2,8 @@
 namespace App\Services;
 
 use App\LogRawatInap;
+use App\Models\LogType;
+use App\Models\StatusTransaksi;
 use App\Repositories\RiwayatPasienRepository;
 
 class RawatInapService
@@ -16,7 +18,6 @@ class RawatInapService
      * @param int $pendaftaranId
      * @param int $userId
      * @param int $pasienId
-     * @param $referensi
      */
     public function createRawatInap(int $pendaftaranId, int $userId, int $pasienId)
     {
@@ -27,7 +28,7 @@ class RawatInapService
                 'user_id'               => $userId,
                 'pasien_id'             => $pasienId,
                 'information'           => '[]',
-                'status'                => 'Ready',
+                'status'                => StatusTransaksi::READY,
             ]
         )->id;
 
@@ -35,7 +36,7 @@ class RawatInapService
             $pendaftaranId,
             $pasienId,
             '',
-            'Rawat Inap',
+            LogType::RAWAT_INAP,
             'log_rawat_inap',
             $logId,
             ''
