@@ -8,6 +8,7 @@ use App\RadiologiImage;
 use App\Repositories\LogRadiologiRepository;
 use App\Repositories\RiwayatPasienRepository;
 use App\Services\DatatableService;
+use App\Services\RadiologiService;
 use Illuminate\Http\Request;
 use DB;
 use Image;
@@ -41,33 +42,14 @@ class RadiologiController extends Controller
      * Update Baru Upload Gambar.
      *
      * @param \Illuminate\Http\Request $request
-     * @param int                      $id
+     * @param App\Services\RadiologiService $radiologiService
      *
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request)
+    public function update(Request $request, RadiologiService $radiologiService)
     {
-        $id_radiologi = $request->radiologi_id;
+        $radiologiService->update($request);
 
-        //Upload Image Multiple
-        if ($request->hasFile('radiologi_image')) {
-            $gImgs = $request->radiologi_image;
-
-            foreach ($gImgs as $gImg) {
-                $filename = $id_radiologi.'_'.time().'.'.$gImg->getClientOriginalExtension();
-
-                Image::make($gImg)->resize(1280, 720)->save('images/radiologi/big/big-'.$filename);
-                Image::make($gImg)->fit(320, 240)->save('images/radiologi/small/small-'.$filename);
-                Image::make($gImg)->save('images/radiologi/full/full-'.$filename);
-
-                $dcoImg = new RadiologiImage();
-                $dcoImg->image = $filename;
-                $dcoImg->log_radiologi_id = $id_radiologi;
-
-                $dcoImg->save();
-            }
-        }
-
-        return redirect()->back()->with('info', 'Sukses Save Your Image file.');
+        return redirect()->back()->with('info', 'Sukses simpan data anda.');
     }
 }

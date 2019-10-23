@@ -62,4 +62,22 @@ class LogRadiologiRepository implements LogRepository
             ], $detail)
         );
     }
+
+    /**
+     * Update data log Radiologi.
+     *
+     * @param int         $logRadiologiId
+     * @param string|null $information
+     * @param int|null    $dokterId
+     */
+    public function update(int $logRadiologiId, ?string $information, ?int $dokterId)
+    {
+        LogRadiologi::where('id', '=', $logRadiologiId)
+            ->update(
+                [
+                    'information' => $information,
+                    'dokter_id' => $dokterId,
+                ]
+            );
+    }
 }
