@@ -173,15 +173,15 @@
   
   function submit_form(formNameId) {
     $('#' + formNameId).ajaxForm({
-      success: 	function(response){
-        if(response.status==true){
+      success: function(response) {
+        if(response.status === true) {
           swal(response.message);
           location.reload();
-        }else{
+        } else {
           swal(response.message);
         }
       },
-      error: function(){
+      error: function() {
         swal('Transaksi Error');
       }
     }).submit();
