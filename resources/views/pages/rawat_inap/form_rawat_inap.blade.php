@@ -12,85 +12,112 @@
           {{ csrf_field() }} {{ method_field('POST') }}
           <input type="hidden" name="log_id" value="{{$riwayatId->log_id}}">
           <div class="row">
-            <div class="col-12">
-              <div class="row">
-                <div class="col-md-6 col-12">
-                  <div class="form-group form-inline row">
-                    <label class="col-form-label col-md-4 col-12" style="text-align: left;">Type Ruangan</label>
-                    <div class="col-md-8 col-12">
-                      <select id="element_gigi-{{$riwayatId->id}}" name="element_gigi" class="form-group input-full required select2" style="width: 100%;">
-                      </select>
-                    </div>
-                  </div>
-                  <div class="form-group form-inline row">
-                    <label class="col-form-label col-md-4 col-12" style="text-align: left;">Nomor Ruangan</label>
-                    <div class="col-md-8 col-12">
-                      <select id="element_gigi-{{$riwayatId->id}}" name="element_gigi" class="form-group input-full required select2" style="width: 100%;">
-                      </select>
-                    </div>
-                  </div>
-                  <div class="form-group form-inline row">
-                    <label class="col-form-label col-md-4 col-12" style="text-align: left;">Dokter (DPJP)</label>
-                    <div class="col-md-8 col-12">
-                      <select id="element_gigi-{{$riwayatId->id}}" name="element_gigi" class="form-group input-full required select2" style="width: 100%;">
-                      </select>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-6 col-12">
-                  <div class="form-group form-inline row">
-                    <label class="col-form-label col-md-4 col-12" style="text-align: left;">Keterangan</label>
-                    <div class="col-md-8 col-12">
-                      <textarea id="element_gigi-{{$riwayatId->id}}" name="element_gigi" class="form-group input-full required" rows="6" style="width: 100%; height: 145px;"></textarea>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="dropdown-divider"></div>
-              <div class="row">
-                <div class="col-12">
-                  <div class="form-group form-inline row">
-                    <label class="col-form-label col-md-4 col-12" style="text-align: left;">Layanan / Tindakan</label>
-                    <div class="col-md-8 col-12">
-                      <select id="element_gigi-{{$riwayatId->id}}" name="element_gigi" class="form-group input-full required select2" style="width: 100%;">
-                      </select>
-                    </div>
-                  </div>
-                  <div class="form-group form-inline row">
-                    <label class="col-form-label col-md-4 col-12" style="text-align: left;">Tenaga Medis</label>
-                    <div class="col-md-8 col-12">
-                      <select id="element_gigi-{{$riwayatId->id}}" name="element_gigi" class="form-group input-full required select2" style="width: 100%;">
-                      </select>
-                    </div>
-                  </div>
-                  <div class="form-group form-inline row">
-                    <label class="col-form-label col-md-4 col-12" style="text-align: left;">Keterangan</label>
-                    <div class="col-md-8 col-12">
-                      <textarea id="element_gigi-{{$riwayatId->id}}" name="element_gigi" class="form-group input-full required" rows="6" style="width: 100%; height: 145px;"></textarea>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="dropdown-divider"></div>
-              <div class="table-responsive">
-                <table id="tabel-data-{{$riwayatId->id}}" class="display table table-striped" width="100%">
-                  <thead>
-                    <tr>
-                      <th style="vertical-align: middle;">No.</th>
-                      <th style="vertical-align: middle;">Tanggal</th>
-                      <th style="vertical-align: middle;">Layanan / Tindakan</th>
-                      <th style="vertical-align: middle;">Tenaga Medis</th>
-                      <th style="vertical-align: middle;">Keterangan</th>
-                      <th style="text-align: center; vertical-align: middle; width: 50px;"><i class="icon-grid"></i></th>
-                    </tr>
-                  </thead>
-                  <tbody>
-
-                  </tbody>
-                </table>
-              </div>
+            <div class="col-md-2 col-12">
+              <ul class="nav flex-column nav-pills nav-secondary" id="pills-tab" role="tablist" aria-orientation="vertical">
+                <li class="nav-item" style="background-color: white;">
+                  <a class="nav-link active" id="btn-tab-1-xx1" data-toggle="pill" href="#area-tab-1-xx1" role="tab" style="text-align: left; padding-left: 5px;">
+                    1. Informasi
+                  </a>
+                </li>
+                <li class="nav-item" style="background-color: white;">
+                  <a class="nav-link" id="btn-tab-2-xx2" data-toggle="pill" href="#area-tab-1-xx2" role="tab" style="text-align: left; padding-left: 5px;">
+                    2. Tindakan
+                  </a>
+                </li>
+              </ul>
             </div>
 
+            <div class="col-md-10 col-12">
+              <div class="tab-content" id="pills-tabContent" style="border: 1px solid #ebedf2; margin-top: 0px !important; padding-top: 10px !important; padding-bottom: 10px !important; box-shadow: 0px 5px 10px 0px rgba(69,65,78,0.1)">
+                <div class="tab-pane fade show active" id="area-tab-1-xx1" role="tabpanel" style="min-height: 300px;">
+                  <div class="card-body">
+                    <div class="row">
+                      <div class="col-12">
+                        <div class="form-group form-inline row">
+                          <label class="col-form-label col-md-2 col-12" style="text-align: left;">Type Ruangan</label>
+                          <div class="col-md-10 col-12">
+                            <select id="element_gigi-{{$riwayatId->id}}" name="element_gigi" class="form-group input-full required select2" style="width: 100%;">
+                            </select>
+                          </div>
+                        </div>
+                        <div class="form-group form-inline row">
+                          <label class="col-form-label col-md-2 col-12" style="text-align: left;">Nomor Ruangan</label>
+                          <div class="col-md-10 col-12">
+                            <select id="element_gigi-{{$riwayatId->id}}" name="element_gigi" class="form-group input-full required select2" style="width: 100%;">
+                            </select>
+                          </div>
+                        </div>
+                        <div class="form-group form-inline row">
+                          <label class="col-form-label col-md-2 col-12" style="text-align: left;">Dokter (DPJP)</label>
+                          <div class="col-md-10 col-12">
+                            <select id="element_gigi-{{$riwayatId->id}}" name="element_gigi" class="form-group input-full required select2" style="width: 100%;">
+                            </select>
+                          </div>
+                        </div>
+                        <div class="form-group form-inline row">
+                          <label class="col-form-label col-md-2 col-12" style="text-align: left;">Keterangan</label>
+                          <div class="col-md-10 col-12">
+                            <textarea id="element_gigi-{{$riwayatId->id}}" name="element_gigi" class="form-group input-full required" rows="6" style="width: 100%; height: 145px;"></textarea>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="tab-pane fade" id="area-tab-1-xx2" role="tabpanel" style="min-height: 300px;">
+                  <div class="card-body">
+                    <div class="row">
+                      <div class="col-12">
+                        <div class="row">
+                          <div class="col-12">
+                            <div class="form-group form-inline row">
+                              <label class="col-form-label col-md-2 col-12" style="text-align: left;">Layanan / Tindakan</label>
+                              <div class="col-md-10 col-12">
+                                <select id="element_gigi-{{$riwayatId->id}}" name="element_gigi" class="form-group input-full required select2" style="width: 100%;">
+                                </select>
+                              </div>
+                            </div>
+                            <div class="form-group form-inline row">
+                              <label class="col-form-label col-md-2 col-12" style="text-align: left;">Tenaga Medis</label>
+                              <div class="col-md-10 col-12">
+                                <select id="element_gigi-{{$riwayatId->id}}" name="element_gigi" class="form-group input-full required select2" style="width: 100%;">
+                                </select>
+                              </div>
+                            </div>
+                            <div class="form-group form-inline row">
+                              <label class="col-form-label col-md-2 col-12" style="text-align: left;">Keterangan</label>
+                              <div class="col-md-10 col-12">
+                                <textarea id="element_gigi-{{$riwayatId->id}}" name="element_gigi" class="form-group input-full required" rows="6" style="width: 100%; height: 145px;"></textarea>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="table-responsive">
+                          <table id="tabel-data-{{$riwayatId->id}}" class="display table table-striped" width="100%">
+                            <thead>
+                              <tr>
+                                <th style="vertical-align: middle;">No.</th>
+                                <th style="vertical-align: middle;">Tanggal</th>
+                                <th style="vertical-align: middle;">Layanan / Tindakan</th>
+                                <th style="vertical-align: middle;">Tenaga Medis</th>
+                                <th style="vertical-align: middle;">Keterangan</th>
+                                <th style="text-align: center; vertical-align: middle; width: 50px;"><i class="icon-grid"></i></th>
+                              </tr>
+                            </thead>
+                            <tbody>
+          
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row">
             <div class="col-12">
               <div class="form-group form-inline">
                 <div class="btn-group" style="margin-top: 20px;">
