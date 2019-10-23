@@ -27,6 +27,7 @@ class LogRadiologiRepository implements LogRepository
                 'user_id' => $userId,
                 'pasien_id' => $pasienId,
                 'information' => json_encode(array()),
+                'status' => 'Ready',
             ], $detail)
         );
     }

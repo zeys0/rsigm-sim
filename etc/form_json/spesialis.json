@@ -1,0 +1,31 @@
+{
+    "A. Pengkajian Keperawatan": {
+        "type": "normal",
+        "content": [
+            [
+                {
+                    "type": "textarea",
+                    "label": "Tinggi Badan",
+                    "name": "status_lokalis_diagnosa"
+                },
+                {
+                    "type": "textarea",
+                    "label": "Berat Badan",
+                    "name": "status_lokalis_rencana_bekerja"
+                }
+            ]
+        ]
+    },
+    "B. Pengkajian Medis": {
+        "type": "normal",
+        "content": [
+            [
+                {
+                    "type": "textarea",
+                    "label": "Evaluasi",
+                    "name": "evaluasi_hasil"
+                }
+            ]
+        ]
+    }
+}
