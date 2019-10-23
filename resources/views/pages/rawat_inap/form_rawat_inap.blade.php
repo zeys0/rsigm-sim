@@ -8,7 +8,7 @@
         </button>
       </div>
       <div class="card-body">
-        <form id="form-oral-secreening-{{$riwayatId->id}}" method="POST" action="{{ url('oralScreening/update') }}">
+        <form id="form-oral-screening-{{$riwayatId->id}}" method="POST" action="{{ url('oralScreening/update') }}">
           {{ csrf_field() }} {{ method_field('POST') }}
           <input type="hidden" name="log_id" value="{{$riwayatId->log_id}}">
           <div class="row">
@@ -119,7 +119,7 @@
               <div class="form-group form-inline">
                 <div class="btn-group" style="margin-top: 20px;">
                   <button type="button" class="btn btn-lg btn-warning">Batal</button>
-                  <button type="button" class="btn btn-lg btn-success" onclick="submit_form('form-oral-secreening-{{$riwayatId->id}}');">Simpan</button>
+                  <button type="button" class="btn btn-lg btn-success" onclick="submit_form('form-oral-screening-{{$riwayatId->id}}');">Simpan</button>
                 </div>
               </div>
             </div>

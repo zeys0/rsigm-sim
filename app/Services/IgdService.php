@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\LogType;
 use App\Repositories\LogIgdRepository;
 use App\Repositories\RiwayatPasienRepository;
 use Illuminate\Http\Request;
@@ -36,36 +37,27 @@ class IgdService
             $pendaftaranId,
             $pasienId,
             '',
-            'IGD',
+            LogType::IGD,
             'log_igd',
             $igd->id,
             ''
         );
     }
 
-    public function updateLogIgd(Request $request)
+    public function update(Request $request)
     {
         $information = array_filter($request->all());
         unset($information['_token']);
         unset($information['_method']);
         unset($information['igd_id']);
         unset($information['keluhan_utama']);
-        DB::beginTransaction();
-        try {
-            $this->logIgdRepository->update(
-                $request->igd_id,
-                json_encode($information),
-                $request->dokter_id,
-                $request->keluhan_utama
-            );
-            DB::commit();
-
-            return 'Update Data Pasien IGD Sukses';
-        } catch (\Exception $e) {
-            DB::rollback();
-
-            return 'Update Data IGD Gagal Karena'.$e->getMessage();
-        }
+        
+        $this->logIgdRepository->update(
+            $request->igd_id,
+            json_encode($information),
+            $request->dokter_id,
+            $request->keluhan_utama
+        );
     }
 
     private function igdFormType(String $igdType)

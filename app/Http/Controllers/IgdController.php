@@ -42,9 +42,8 @@ class IgdController extends Controller
 
     public function update(Request $request, IgdService $igdService)
     {
-        $response = $igdService->updateLogIgd($request);
-
-        return redirect('igd')->with('info', $response);
+        $igdService->update($request);
+        return redirect()->back()->with('info', 'Sukses simpan data anda.');
     }
 
     public function dataDetailPasien(Request $request)

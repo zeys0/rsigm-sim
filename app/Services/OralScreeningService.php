@@ -5,6 +5,8 @@ namespace App\Services;
 
 
 use App\LogOralScreening;
+use App\Models\LogType;
+use App\Models\StatusTransaksi;
 use App\Repositories\RiwayatPasienRepository;
 
 class OralScreeningService
@@ -30,7 +32,7 @@ class OralScreeningService
                 'user_id'               => $userId,
                 'pasien_id'             => $pasienId,
                 'information'           => '[]',
-                'status'                => 'Ready',
+                'status'                => StatusTransaksi::READY,
             ]
         )->id;
 
@@ -38,7 +40,7 @@ class OralScreeningService
             $pendaftaranId,
             $pasienId,
             '',
-            'Oral Screening',
+            LogType::ORAL_SCREENING,
             'log_oral_screening',
             $logId,
             ''
