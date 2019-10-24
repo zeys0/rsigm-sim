@@ -34,30 +34,29 @@
                     <div class="row">
                       <div class="col-12">
                         <div class="form-group form-inline row">
-                          <label class="col-form-label col-md-2 col-12" style="text-align: left;">Type Ruangan</label>
-                          <div class="col-md-10 col-12">
-                            <select id="element_gigi-{{$riwayatPasien->id}}" name="element_gigi" class="form-group input-full required select2" style="width: 100%;">
-                            </select>
-                          </div>
-                        </div>
-                        <div class="form-group form-inline row">
                           <label class="col-form-label col-md-2 col-12" style="text-align: left;">Nomor Ruangan</label>
                           <div class="col-md-10 col-12">
-                            <select id="element_gigi-{{$riwayatPasien->id}}" name="element_gigi" class="form-group input-full required select2" style="width: 100%;">
+                            <select id="kamar_id-{{$riwayatPasien->id}}" name="kamar_id" class="form-group input-full required select2" style="width: 100%;">
+                              @foreach($kamarList as $kamar)
+                              <option value="{{ $kamar->id }}">{{ $kamar->kamar_type->type}} - {{ $kamar->nomor }}</option>
+                              @endforeach
                             </select>
                           </div>
                         </div>
                         <div class="form-group form-inline row">
                           <label class="col-form-label col-md-2 col-12" style="text-align: left;">Dokter (DPJP)</label>
                           <div class="col-md-10 col-12">
-                            <select id="element_gigi-{{$riwayatPasien->id}}" name="element_gigi" class="form-group input-full required select2" style="width: 100%;">
+                            <select id="dokter_id-{{$riwayatPasien->id}}" name="dokter_id" class="form-group input-full required select2" style="width: 100%;">
+                              @foreach($dokterList as $dokter)
+                              <option value="{{ $dokter->id }}">{{ $dokter->nama }}</option>
+                              @endforeach
                             </select>
                           </div>
                         </div>
                         <div class="form-group form-inline row">
                           <label class="col-form-label col-md-2 col-12" style="text-align: left;">Keterangan</label>
                           <div class="col-md-10 col-12">
-                            <textarea id="element_gigi-{{$riwayatPasien->id}}" name="element_gigi" class="form-group input-full required" rows="6" style="width: 100%; height: 145px;"></textarea>
+                            <textarea id="keterangan-{{$riwayatPasien->id}}" name="keterangan" class="form-group input-full required" rows="6" style="width: 100%; height: 145px;"></textarea>
                           </div>
                         </div>
                       </div>
@@ -73,15 +72,28 @@
                             <div class="form-group form-inline row">
                               <label class="col-form-label col-md-2 col-12" style="text-align: left;">Layanan / Tindakan</label>
                               <div class="col-md-10 col-12">
-                                <select id="element_gigi-{{$riwayatPasien->id}}" name="element_gigi" class="form-group input-full required select2" style="width: 100%;">
+                                <select id="tindakan_id-{{$riwayatPasien->id}}" name="tindakan_id" class="form-group input-full required select2" style="width: 100%;">
+                                  @foreach($tindakanList as $tindakan)
+                                  <option value="{{ $tindakan->idterapi_gigi }}">{{ $tindakan->nama_terapi }}</option>
+                                  @endforeach
                                 </select>
                               </div>
                             </div>
                             <div class="form-group form-inline row">
                               <label class="col-form-label col-md-2 col-12" style="text-align: left;">Tenaga Medis</label>
-                              <div class="col-md-10 col-12">
-                                <select id="element_gigi-{{$riwayatPasien->id}}" name="element_gigi" class="form-group input-full required select2" style="width: 100%;">
-                                </select>
+                              <div class="col-md-10 col-12" id="tenaga_medis-{{$riwayatPasien->id}}">
+                                <div class="input-group">
+                                  <div class="input-group-prepend" style="width: 20%;">
+                                    <button class="btn btn-default btn-border" type="button" style="width: 100%;" onclick="addKaryawanList('tenaga_medis-{{$riwayatPasien->id}}');">
+                                      Tambah
+                                    </button>
+                                  </div>
+                                  <select id="dokter_id-{{$riwayatPasien->id}}" name="dokter_id" class="form-group input-full required select2" style="width: 80%;">
+                                    @foreach($dokterList as $dokter)
+                                    <option value="{{ $dokter->id }}">{{ $dokter->nama }}</option>
+                                    @endforeach
+                                  </select>
+                                </div>
                               </div>
                             </div>
                             <div class="form-group form-inline row">
@@ -134,6 +146,23 @@
 </div>
 
 <script>
+  function addKaryawanList(targetAppend){
+    var action        = "addKaryawanList('tenaga_medis-{{$riwayatPasien->id}}')";
+    var karyawanList  = '<div class="input-group" style="margin-top: 5px;">' +
+                          '<div class="input-group-prepend" style="width: 20%;">' +
+                            '<button class="btn btn-default btn-border" type="button" style="width: 100%;" onclick="' + action + '">' +
+                              'Tambah' +
+                            '</button>' +
+                          '</div>' +
+                          '<select id="dokter_id-{{$riwayatPasien->id}}" name="dokter_id" class="form-group input-full required select2" style="width: 80%;">' +
+                            '@foreach($dokterList as $dokter)' +
+                            '<option value="{{ $dokter->id }}">{{ $dokter->nama }}</option>' +
+                            '@endforeach' +
+                          '</select>' +
+                        '</div>';
+    $('#' + targetAppend).append(karyawanList);
+  }
+  
   function addItemIntoTable(riwayatId) {
     var action  =   "hapus_row_oral_screening(this, 'tabel-data-" + riwayatId + "')";
     var tambah 	=   '<tr>' + 

@@ -8,6 +8,8 @@ use App\LogRawatInap;
 use App\MasterInstalasi;
 use DB;
 use Datatables;
+use Kamar;
+use DafaultTerapiGigi;
 
 class RawatInapController extends Controller
 {
@@ -20,11 +22,12 @@ class RawatInapController extends Controller
 
     public function formRawatInap(Request $request)
     {
-        $data['instalasi']      = MasterInstalasi::get();
-        $data['dataRawatInap']  = LogRawatInap::where('id', '=', $request->id)->first();
-        $data['information']    = json_decode($data['dataRawatInap']->information);
+        $instalasi      = MasterInstalasi::get();
+        $dataRawatInap  = LogRawatInap::where('id', '=', $request->id)->first();
+        $information    = json_decode($data['dataRawatInap']->information);
+        $kamarList      = Kamar::get();
 
-        return view('pages.rawat_inap.form_rawat_inap', $data);
+        return view('pages.rawat_inap.form_rawat_inap', compact('instalasi', 'dataRawatInap', 'informasi', 'kamarList'));
     }
 
     public function dataRawatInap(Request $request, DatatableService $datatableService)
@@ -96,47 +99,5 @@ class RawatInapController extends Controller
         }
 
         return response()->json($response);
-    }
-
-    public function dataDetailPasien(Request $request)
-    {
-        $dataDetailPasien = Pasien::where('id', '=', $request->id)->first();
-
-        return response()->json($dataDetailPasien);
-    }
-
-    public function dataPasienSelectOption(Request $request)
-    {
-        $dataPasienSelectOption = Pasien::select('id', 'nama', 'alamat', 'tanggal_lahir', 'telp', 'nomor_rm')
-            ->where('deleted_at', '=', null)
-            ->where(DB::raw('UPPER(nama)'), 'like', '%'.strtoupper($request->q).'%')
-            ->offset(0)
-            ->limit($request->page)
-            ->get();
-
-        $resultPasienSelectOption = array(
-            'total_count' => 0,
-            'incomplete_results' => true,
-            'items' => $dataPasienSelectOption,
-        );
-
-        return response()->json($resultPasienSelectOption);
-    }
-
-    public function dataDokterSelectOption(Request $request)
-    {
-        $data_dokter_select_option = M_peg::select('id', 'nm')
-            ->where('del', '=', false)
-            ->where(DB::raw('UPPER(nm)'), 'like', '%'.strtoupper($request->q).'%')
-            ->offset(0)
-            ->limit($request->page)
-            ->get();
-        $result_dokter_select_option = array(
-          'total_count' => 0,
-          'incomplete_results' => true,
-          'items' => $data_dokter_select_option,
-        );
-
-        return response()->json($result_dokter_select_option);
     }
 }
