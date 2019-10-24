@@ -83,12 +83,12 @@
                               <label class="col-form-label col-md-2 col-12" style="text-align: left;">Tenaga Medis</label>
                               <div class="col-md-10 col-12" id="tenaga_medis-{{$riwayatPasien->id}}">
                                 <div class="input-group">
-                                  <div class="input-group-prepend" style="width: 20%;">
+                                  <div class="input-group-prepend" style="width: 10%;">
                                     <button class="btn btn-default btn-border" type="button" style="width: 100%;" onclick="addKaryawanList('tenaga_medis-{{$riwayatPasien->id}}');">
-                                      Tambah
+                                      <i class="fas fa-plus"></i>
                                     </button>
                                   </div>
-                                  <select id="dokter_id-{{$riwayatPasien->id}}" name="dokter_id" class="form-group input-full required select2" style="width: 80%;">
+                                  <select id="dokter_id-{{$riwayatPasien->id}}" name="dokter_id" class="form-group input-full required select2" style="width: 90%;">
                                     @foreach($dokterList as $dokter)
                                     <option value="{{ $dokter->id }}">{{ $dokter->nama }}</option>
                                     @endforeach
@@ -149,12 +149,12 @@
   function addKaryawanList(targetAppend){
     var action        = "addKaryawanList('tenaga_medis-{{$riwayatPasien->id}}')";
     var karyawanList  = '<div class="input-group" style="margin-top: 5px;">' +
-                          '<div class="input-group-prepend" style="width: 20%;">' +
+                          '<div class="input-group-prepend" style="width: 10%;">' +
                             '<button class="btn btn-default btn-border" type="button" style="width: 100%;" onclick="' + action + '">' +
-                              'Tambah' +
+                              '<i class="fas fa-plus"></i>' +
                             '</button>' +
                           '</div>' +
-                          '<select id="dokter_id-{{$riwayatPasien->id}}" name="dokter_id" class="form-group input-full required select2" style="width: 80%;">' +
+                          '<select id="dokter_id-{{$riwayatPasien->id}}" name="dokter_id" class="form-group input-full required select2" style="width: 90%;">' +
                             '@foreach($dokterList as $dokter)' +
                             '<option value="{{ $dokter->id }}">{{ $dokter->nama }}</option>' +
                             '@endforeach' +
