@@ -3,21 +3,21 @@
     <div class="card" style="margin-top: 30px;">
       <div class="card-header-custom">
         RAWAT INAP
-        <button type="button" data-riwayat_pasien_id="{{$riwayatId->id}}" data-log_type="{{$riwayatId->log_type}}" class="btn btn-white btn-border btn-round btn-sm float-right" onclick="open_modal(this);">
+        <button type="button" data-riwayat_pasien_id="{{$riwayatPasien->id}}" data-log_type="{{$riwayatPasien->log_type}}" class="btn btn-white btn-border btn-round btn-sm float-right" onclick="open_modal(this);">
           <i class="icon-action-redo"> Rujukan</i>
         </button>
       </div>
       <div class="card-body">
-        <form id="form-oral-screening-{{$riwayatId->id}}" method="POST" action="{{ url('oralScreening/update') }}">
+        <form id="form-oral-screening-{{$riwayatPasien->id}}" method="POST" action="{{ url('oralScreening/update') }}">
           {{ csrf_field() }} {{ method_field('POST') }}
-          <input type="hidden" name="log_id" value="{{$riwayatId->log_id}}">
+          <input type="hidden" name="log_id" value="{{$riwayatPasien->log_id}}">
           <div class="row">
             <div class="col-12">
               <div class="row">
                 <div class="col-md-6 col-12">
                   <div class="form-group form-inline">
                     <label class="col-form-label" style="text-align: left;">Element Gigi</label>
-                    <select id="element_gigi-{{$riwayatId->id}}" name="element_gigi" class="form-group input-full required select2" style="width: 100%;">
+                    <select id="element_gigi-{{$riwayatPasien->id}}" name="element_gigi" class="form-group input-full required select2" style="width: 100%;">
                       <option value="11">11</option>
                       <option value="12">12</option>
                       <option value="13">13</option>
@@ -93,11 +93,11 @@
                 </div>
               </div>
               <div class="col-12 row">
-                <button type="button" class="btn btn-sm btn-default" onclick="addItemIntoTable({{$riwayatId->id}});">Tambah</button>
+                <button type="button" class="btn btn-sm btn-default" onclick="addItemIntoTable({{$riwayatPasien->id}});">Tambah</button>
               </div>
               <div class="dropdown-divider"></div>
               <div class="table-responsive">
-                <table id="tabel-data-{{$riwayatId->id}}" class="display table table-striped" width="100%">
+                <table id="tabel-data-{{$riwayatPasien->id}}" class="display table table-striped" width="100%">
                   <thead>
                     <tr>
                       <th style="vertical-align: middle;">No.</th>
@@ -119,7 +119,7 @@
               <div class="form-group form-inline">
                 <div class="btn-group" style="margin-top: 20px;">
                   <button type="button" class="btn btn-lg btn-warning">Batal</button>
-                  <button type="button" class="btn btn-lg btn-success" onclick="submit_form('form-oral-screening-{{$riwayatId->id}}');">Simpan</button>
+                  <button type="button" class="btn btn-lg btn-success" onclick="submit_form('form-oral-screening-{{$riwayatPasien->id}}');">Simpan</button>
                 </div>
               </div>
             </div>
