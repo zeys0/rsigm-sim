@@ -66,6 +66,7 @@ Route::group(
                 Route::get('checkPassport', 'PendaftaranController@validasiPassport');
                 Route::get('getLastRiwayatPasien', 'PendaftaranController@getRiwayatPasienOralScreening');
                 Route::get('{id}', 'PendaftaranController@detailKunjunganPasien');
+                Route::get('getSubInstalasi', 'PendaftaranController@subInstalasi');
             }
         );
 

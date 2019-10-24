@@ -298,4 +298,16 @@ class PendaftaranController extends Controller
 
         return view('pages.pasien.form_kunjungan_pasien', compact('form', 'unitList', 'logPendaftaran'));
     }
+
+    public function subInstalasi(Request $request)
+    {
+        $response = array(
+            'status'    => true,
+            'message'   => 'Test Response',
+            'note'      => $request->id,
+            'data'      => ''
+        );
+
+        return response()->json($response);
+    }
 }

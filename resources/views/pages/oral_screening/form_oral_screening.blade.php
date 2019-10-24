@@ -99,7 +99,7 @@
         </div>
       </div>
       <div class="col-12 row">
-        <button type="button" class="btn btn-sm btn-default" onclick="addItemIntoTable({{$riwayatPasien->id}});">Tambah</button>
+        <button type="button" class="btn btn-default" onclick="addItemIntoTable({{$riwayatPasien->id}});" style="margin-left: 5px;">Tambah</button>
       </div>
       <div class="dropdown-divider"></div>
       <div class="table-responsive">

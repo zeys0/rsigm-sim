@@ -116,6 +116,9 @@
                     </div>
                     <div class="form-group">
                         <button type="submit" class="btn form-control btn-success btn-round">Masuk</button>
+                        <a href="{{ url('register') }}" target="_self">
+                          <button type="button" class="btn form-control btn-default btn-round" style="margin-top: 5px;">Register</button>
+                        </a>
                     </div>
                     <div>
                         <div>SIM RSIGM Sultan Agung - © 2019</div>
