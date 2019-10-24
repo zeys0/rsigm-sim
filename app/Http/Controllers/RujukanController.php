@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\CreateRujukanRequest;
+use App\MasterUnit;
 use App\Repositories\RujukanRepository;
 use App\Services\IgdService;
 use App\Services\OralScreeningService;
@@ -12,7 +13,7 @@ use DB;
 
 class RujukanController extends Controller
 {
-    
+
     public function createRujukan(
         CreateRujukanRequest $request,
         IgdService $igdService,
@@ -22,8 +23,8 @@ class RujukanController extends Controller
     ) {
         DB::beginTransaction();
         try {
-            switch ($request->master_unit) {
-                case 'IGD':
+            switch ($request->unit_id) {
+                case MasterUnit::IGD_ID:
                     $riwayatPasien = $igdService->createLogIgd(
                         $request->log_pendaftaran_id,
                         'Dental',
@@ -32,26 +33,31 @@ class RujukanController extends Controller
                         ''
                     );
                     break;
-                case 'Oral Screening':
+                case MasterUnit::ORAL_SCREENING_ID:
                     $riwayatPasien = $oralScreeningService->createOralScreening(
                         $request->log_pendaftaran_id,
                         Auth::user()->id,
                         $request->pasien_id
                     );
                     break;
-                case 'Radiologi':
+                case MasterUnit::RADIOLOGI_ID:
                     $request->teknik_radiologi_id = 4;
                     $riwayatPasien = $pendaftaranService->createUnitLog(
                         $request->log_pendaftaran_id,
                         Auth::user()->id,
                         $request->pasien_id,
-                        PendaftaranService::UNIT_RADIOLOGI,
+                        MasterUnit::RADIOLOGI_ID,
                         $request
                     );
                     break;
                 default:
-                    # code...
-                    break;
+                    $riwayatPasien = $pendaftaranService->createUnitLog(
+                        $request->log_pendaftaran_id,
+                        Auth::user()->id,
+                        $request->pasien_id,
+                        $request->unit_id,
+                        $request
+                    );
             }
 
             if (isset($riwayatPasien)) {
@@ -68,7 +74,6 @@ class RujukanController extends Controller
             $response   = array(
                 'status'        => true,
                 'message'       => 'Simpan Transaksi Sukses',
-                'id'            => '',
                 'note'          => ''
             );
         } catch (\Exception $exception) {
@@ -76,7 +81,6 @@ class RujukanController extends Controller
             $response = array(
                 'status'        => false,
                 'message'       => 'Simpan data gagal.',
-                'id'            => '',
                 'note'          => $exception->getMessage(),
             );
         }

@@ -20,7 +20,7 @@ class LogIgd extends Model
         'pasien_id',
         'keluhan_utama',
         'information',
-        'status_igd',
+        'status',
     ];
 
     public function pasien()

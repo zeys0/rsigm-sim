@@ -3,14 +3,14 @@
     <div class="card" style="margin-top: 30px;">
       <div class="card-header-custom">
         RAWAT INAP
-        <button type="button" data-riwayat_pasien_id="{{$riwayatId->id}}" data-log_type="{{$riwayatId->log_type}}" class="btn btn-white btn-border btn-round btn-sm float-right" onclick="open_modal(this);">
+        <button type="button" data-riwayat_pasien_id="{{$riwayatPasien->id}}" data-log_type="{{$riwayatPasien->log_type}}" class="btn btn-white btn-border btn-round btn-sm float-right" onclick="open_modal(this);">
           <i class="icon-action-redo"> Rujukan</i>
         </button>
       </div>
       <div class="card-body">
-        <form id="form-oral-secreening-{{$riwayatId->id}}" method="POST" action="{{ url('oralScreening/update') }}">
+        <form id="form-oral-screening-{{$riwayatPasien->id}}" method="POST" action="{{ url('oralScreening/update') }}">
           {{ csrf_field() }} {{ method_field('POST') }}
-          <input type="hidden" name="log_id" value="{{$riwayatId->log_id}}">
+          <input type="hidden" name="log_id" value="{{$riwayatPasien->log_id}}">
           <div class="row">
             <div class="col-md-2 col-12">
               <ul class="nav flex-column nav-pills nav-secondary" id="pills-tab" role="tablist" aria-orientation="vertical">
@@ -122,7 +122,7 @@
               <div class="form-group form-inline">
                 <div class="btn-group" style="margin-top: 20px;">
                   <button type="button" class="btn btn-lg btn-warning">Batal</button>
-                  <button type="button" class="btn btn-lg btn-success" onclick="submit_form('form-oral-secreening-{{$riwayatId->id}}');">Simpan</button>
+                  <button type="button" class="btn btn-lg btn-success" onclick="submit_form('form-oral-screening-{{$riwayatPasien->id}}');">Simpan</button>
                 </div>
               </div>
             </div>

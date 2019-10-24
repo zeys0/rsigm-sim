@@ -174,7 +174,7 @@
                 },
                 { data: 'igd_type', class: 'text-center' },
                 { data: 'keluhan_utama' },
-                { data: 'status_igd', class: 'text-center' },
+                { data: 'status', class: 'text-center' },
                 { data: 'action', class: 'text-center', width: '30px', orderable: false, searchable: false }
             ]
         });

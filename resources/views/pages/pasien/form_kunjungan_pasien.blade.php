@@ -43,15 +43,15 @@
           <div class="col-12">
             <div class="row">
               <div class="col-md-6 col-12">
-                <h4><strong>Data Pasien</strong> ({{ $dataPendaftaran->id }})</h4>
-                <span><strong><i class="icon-notebook"></i> {{$dataPendaftaran->pasien->nomor_rm}}</strong></span><br>
-                <span><i class="icon-user"></i> {{$dataPendaftaran->pasien->nama}}</span><br>
-                <span><i class="icon-map"></i> {{$dataPendaftaran->pasien->alamat}}</span><br>
-                <span><i class="icon-present"></i> {{ Carbon\Carbon::create(date('Y-m-d', strtotime($dataPendaftaran->pasien->tanggal_lahir)))->locale('id')->isoFormat('Do MMMM YYYY') }} ( {{ Carbon\Carbon::parse(date('Y-m-d', strtotime($dataPendaftaran->pasien->tanggal_lahir)))->age }} Tahun )</span><br>
-                <span>{!! $dataPendaftaran->pasien->kelamin=='Laki-laki' ? '<i class="icon-symbol-male"></i> Laki-laki' : '<i class="icon-symbol-female"></i> Perempuan' !!}</span><br>
-                <span>{!! $dataPendaftaran->pasien->status_pernikahan=='Belum Menikah' ? '<i class="flaticon-like-1"></i> Belum Menikah' : '<i class="fas fa-heart" style="color: red;"></i> Menikah' !!}</span><br>
-                <span><i class="icon-phone"></i> {{$dataPendaftaran->pasien->telp}}</span><br>
-                <span><i class="fas fa-exclamation-triangle" style="color:#ebb134"></i> Alergi : {{$dataPendaftaran->pasien->alergi}}</span><br>
+                <h4><strong>Data Pasien</strong> ({{ $logPendaftaran->id }})</h4>
+                <span><strong><i class="icon-notebook"></i> {{$logPendaftaran->pasien->nomor_rm}}</strong></span><br>
+                <span><i class="icon-user"></i> {{$logPendaftaran->pasien->nama}}</span><br>
+                <span><i class="icon-map"></i> {{$logPendaftaran->pasien->alamat}}</span><br>
+                <span><i class="icon-present"></i> {{ Carbon\Carbon::create(date('Y-m-d', strtotime($logPendaftaran->pasien->tanggal_lahir)))->locale('id')->isoFormat('Do MMMM YYYY') }} ( {{ Carbon\Carbon::parse(date('Y-m-d', strtotime($logPendaftaran->pasien->tanggal_lahir)))->age }} Tahun )</span><br>
+                <span>{!! $logPendaftaran->pasien->kelamin=='Laki-laki' ? '<i class="icon-symbol-male"></i> Laki-laki' : '<i class="icon-symbol-female"></i> Perempuan' !!}</span><br>
+                <span>{!! $logPendaftaran->pasien->status_pernikahan=='Belum Menikah' ? '<i class="flaticon-like-1"></i> Belum Menikah' : '<i class="fas fa-heart" style="color: red;"></i> Menikah' !!}</span><br>
+                <span><i class="icon-phone"></i> {{$logPendaftaran->pasien->telp}}</span><br>
+                <span><i class="fas fa-exclamation-triangle" style="color:#ebb134"></i> Alergi : {{$logPendaftaran->pasien->alergi}}</span><br>
               </div>
               <div class="col-md-6 col-12">
                 <span style="width: 100%; position: absolute; bottom: 10px; right: 20px; text-align: right; font-size: 26px; font-weight: bold;">
@@ -72,9 +72,9 @@
                 <div id="modal-body" class="modal-body">
                     <form id="form-rujukan" method="POST" action="{{ url('rujukan/create') }}">\
                       {{ csrf_field() }} {{ method_field('POST') }}
-                      <input type="hidden" id="rujukan_log_pendaftaran_id" name="log_pendaftaran_id" value="{{ $dataPendaftaran->id }}">
-                      <input type="hidden" id="rujukan_riwayat_pasien_asal_id" name="riwayat_pasien_asal_id" value="{{ $dataPendaftaran->id }}">
-                      <input type="hidden" id="rujukan_pasien_id" name="pasien_id" value="{{ $dataPendaftaran->pasien->id }}">
+                      <input type="hidden" id="rujukan_log_pendaftaran_id" name="log_pendaftaran_id" value="{{ $logPendaftaran->id }}">
+                      <input type="hidden" id="rujukan_riwayat_pasien_asal_id" name="riwayat_pasien_asal_id" value="{{ $logPendaftaran->id }}">
+                      <input type="hidden" id="rujukan_pasien_id" name="pasien_id" value="{{ $logPendaftaran->pasien->id }}">
                       <div class="form-group form-inline">
                         <label class="col-md-4 col-form-label" style="text-align: left;">Dokter yang Merujuk</label>
                         <div class="col-md-8 p-0">
@@ -88,9 +88,9 @@
                       <div class="form-group form-inline">
                         <label class="col-md-4 col-form-label" style="text-align: left;">Rujukan Ke</label>
                         <div class="col-md-8 p-0">
-                          <select id="master_unit" name="master_unit" class="form-group input-full required select2" style="width: 100%;">
-                            @foreach($instalasi as $instalasi2)
-                              <option value="{{$instalasi2->log_type}}">{{$instalasi2->unit}}</option>
+                          <select id="unit_id" name="unit_id" class="form-group input-full required select2" style="width: 100%;">
+                            @foreach($unitList as $unit)
+                              <option value="{{$unit->id}}">{{$unit->unit}}</option>
                             @endforeach
                           </select>
                         </div>
@@ -170,18 +170,18 @@
       }
     }).submit();
   };
-  
+
   function submit_form(formNameId) {
     $('#' + formNameId).ajaxForm({
-      success: 	function(response){
-        if(response.status==true){
+      success: function(response) {
+        if(response.status === true) {
           swal(response.message);
           location.reload();
-        }else{
+        } else {
           swal(response.message);
         }
       },
-      error: function(){
+      error: function() {
         swal('Transaksi Error');
       }
     }).submit();

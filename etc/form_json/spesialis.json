@@ -1,0 +1,288 @@
+{
+    "A. Pengkajian Keperawatan": {
+        "type": "section",
+        "content": [
+            {
+                "section": "Data Antropometri",
+                "content": [
+                    [
+                        {
+                            "type": "inputs.measurement",
+                            "label": "Tinggi Badan",
+                            "name": "tinggi_badan",
+                            "unit": "cm"
+                        },
+                        {
+                            "type": "inputs.measurement",
+                            "label": "Berat Badan",
+                            "name": "berat_badan",
+                            "unit": "°C"
+                        }
+                    ]
+                ]
+            },
+            {
+                "section": "Tanda Vital",
+                "content": [
+                    [
+                        {
+                            "type": "inputs.measurement",
+                            "label": "Tekanan Darah",
+                            "name": "tekanan_darah",
+                            "unit": "mm"
+                        },
+                        {
+                            "type": "inputs.measurement",
+                            "label": "Tekanan Darah",
+                            "name": "tekanan_darah",
+                            "unit": "hg"
+                        },
+                        {
+                            "type": "select",
+                            "label": "Tipe Tekanan Darah",
+                            "name": "tipe_tekanan_darah",
+                            "options": [
+                                {
+                                    "value": "Tipe Tekanan Darah"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "inputs.measurement",
+                            "label": "Temperature",
+                            "name": "temperature",
+                            "unit": "°C"
+                        },
+                        {
+                            "type": "inputs.measurement",
+                            "label": "Nadi",
+                            "name": "nadi",
+                            "unit": "x/menit"
+                        },
+                        {
+                            "type": "inputs.measurement",
+                            "label": "Respiration rate",
+                            "name": "respiration_rate",
+                            "unit": "x/menit"
+                        }
+                    ]
+                ]
+            },
+            {
+                "section": "Fungsional",
+                "content": [
+                    [
+                        {
+                            "type": "radio",
+                            "label": "Alat Bantu",
+                            "name": "alat_bantu",
+                            "options": [
+                                {
+                                    "value": "Ya"
+                                },
+                                {
+                                    "value": "Tidak"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "select",
+                            "label": "ADL",
+                            "name": "adl",
+                            "options": [
+                                {
+                                    "value": "-- Pilih ADL --"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "select",
+                            "label": "Pilih Resiko Jatuh",
+                            "name": "pilih_resiko_jatuh",
+                            "options": [
+                                {
+                                    "value": "-- Pilih Resiko Jatuh --"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "select",
+                            "label": "Pilih Skala Nyeri [0-10]",
+                            "name": "pilih_skala_nyeri_[0-10]",
+                            "options": [
+                                {
+                                    "value": "0"
+                                },
+                                {
+                                    "value": "1"
+                                },
+                                {
+                                    "value": "2"
+                                },
+                                {
+                                    "value": "3"
+                                },
+                                {
+                                    "value": "4"
+                                },
+                                {
+                                    "value": "5"
+                                },
+                                {
+                                    "value": "6"
+                                },
+                                {
+                                    "value": "7"
+                                },
+                                {
+                                    "value": "8"
+                                },
+                                {
+                                    "value": "9"
+                                },
+                                {
+                                    "value": "10"
+                                }
+                            ]
+                        }
+                    ]
+                ]
+            },
+            {
+                "section": "Pengkajian Nutrisi & Riwayat Alergi Obat dan Makanan",
+                "content": [
+                    [
+                        {
+                            "type": "select",
+                            "label": "Pengkajian Nutrisi",
+                            "name": "pengkajian_nutrisi",
+                            "options": [
+                                {
+                                    "value": "-- Pilih Pengkajian Nutrisi --"
+                                }
+                            ]
+                        },
+                        {
+                            "label": "Edukasi",
+                            "type": "checkbox",
+                            "options": [
+                                {
+                                    "name": "edukasi_penyakit",
+                                    "label": "Penyakit, penanganan"
+                                },
+                                {
+                                    "name": "edukasi_pemeriksaan",
+                                    "label": "Pemeriksaan penunjang"
+                                },
+                                {
+                                    "name": "edukasi_pedoman",
+                                    "label": "Pedoman nutrisi"
+                                },
+                                {
+                                    "name": "edukasi_manajemen",
+                                    "label": "Manajemen nyeri"
+                                },
+                                {
+                                    "name": "edukasi_motivasi",
+                                    "label": "Motivasi kesembuhan"
+                                },
+                                {
+                                    "name": "edukasi_tindakan",
+                                    "label": "Tindakan pencegahan"
+                                },
+                                {
+                                    "name": "edukasi_obat",
+                                    "label": "Obat-obatan"
+                                },
+                                {
+                                    "name": "edukasi_penggunaan",
+                                    "label": "Penggunaan peralatan medis"
+                                },
+                                {
+                                    "name": "edukasi_teknik",
+                                    "label": "Teknik rehabilitasi"
+                                },
+                                {
+                                    "name": "edukasi_pemasangan",
+                                    "label": "Pemasangan gelang identitas"
+                                }
+                            ]
+                        }
+                    ]
+                ]
+            },
+            {
+                "section": "Hambatan Komunikasi",
+                "content": [
+                    [
+                        {
+                            "type": "radio",
+                            "label": "Alergi Obat dan Makanan",
+                            "name": "alergi_obat_dan_makanan",
+                            "options": [
+                                {
+                                    "value": "Ya"
+                                },
+                                {
+                                    "value": "Tidak"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "radio",
+                            "label": "Hambatan Komunikasi",
+                            "name": "alergi_obat_dan_makanan",
+                            "options": [
+                                {
+                                    "value": "Ya"
+                                },
+                                {
+                                    "value": "Tidak"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "select",
+                            "label": "Pilih Perawat",
+                            "name": "pilih_perawat",
+                            "options": [
+                                {
+                                    "value": "-- Pilih Perawat --"
+                                }
+                            ]
+                        }
+                    ]
+                ]
+            }
+        ]
+    },
+    "B. Pengkajian Medis": {
+        "type": "normal",
+        "content": [
+            [
+                {
+                    "type": "textarea",
+                    "label": "Keluhan Utama",
+                    "name": "keluhan_utama"
+                },
+                {
+                    "type": "textarea",
+                    "label": "Pemeriksaan Objektif",
+                    "name": "pemeriksaan_objektif"
+                }
+            ],
+            [
+                {
+                    "type": "textarea",
+                    "label": "Anamnesa",
+                    "name": "anamnesa"
+                },
+                {
+                    "type": "textarea",
+                    "label": "Pemeriksaan Penunjang",
+                    "name": "pemeriksaan_penunjang"
+                }
+            ]
+        ]
+    }
+}

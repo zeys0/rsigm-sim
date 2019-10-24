@@ -19,6 +19,7 @@ class LogRadiologi extends Model
         'keluhan_utama',
         'information',
         'teknik_radiologi_id',
+        'status',
     ];
 
     public function pasien()

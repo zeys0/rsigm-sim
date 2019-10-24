@@ -3,6 +3,7 @@
 namespace App\Repositories;
 
 use App\LogRadiologi;
+use App\Models\StatusTransaksi;
 use Debugbar;
 
 class LogRadiologiRepository implements LogRepository
@@ -18,6 +19,36 @@ class LogRadiologiRepository implements LogRepository
         return LogRadiologi::where('id', '=', $radiologiId)->first();
     }
 
+    /**
+     * Mengambil data log radiologi diantara 2 tanggal.
+     *
+     * @param string $startDate
+     * @param string $endDate
+     *
+     * @return mixed
+     */
+    public function getInRange($startDate, $endDate)
+    {
+        return LogRadiologi::where(
+            DB::raw('LEFT(`log_radiologi`.`datetime`, 10)'),
+            '>=',
+            date(
+                'Y-m-d',
+                strtotime($startDate)
+            )
+        )
+        ->where(
+            DB::raw('LEFT(`log_radiologi`.`datetime`, 10)'),
+            '<=',
+            date(
+                'Y-m-d',
+                strtotime($endDate)
+            )
+        )
+        ->with('pasien')
+        ->with('pendaftaran:id,nomor_pendaftaran');
+    }
+
     public function create(int $pendaftaranId, int $userId, int $pasienId, ?array $detail)
     {
         return LogRadiologi::create(
@@ -27,7 +58,26 @@ class LogRadiologiRepository implements LogRepository
                 'user_id' => $userId,
                 'pasien_id' => $pasienId,
                 'information' => json_encode(array()),
+                'status' => StatusTransaksi::READY,
             ], $detail)
         );
+    }
+
+    /**
+     * Update data log Radiologi.
+     *
+     * @param int         $logRadiologiId
+     * @param string|null $information
+     * @param int|null    $dokterId
+     */
+    public function update(int $logRadiologiId, ?string $information, ?int $dokterId)
+    {
+        LogRadiologi::where('id', '=', $logRadiologiId)
+            ->update(
+                [
+                    'information' => $information,
+                    'dokter_id' => $dokterId,
+                ]
+            );
     }
 }

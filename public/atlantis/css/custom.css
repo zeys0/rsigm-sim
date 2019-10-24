@@ -38,10 +38,6 @@
   margin-top: .1rem;
 }
 
-.form-inline {
-  align-items: self-end;
-}
-
 .nav-pills.nav-secondary .nav-link.active {
   /* background: white; */
   /* color: #28a745 !important; */

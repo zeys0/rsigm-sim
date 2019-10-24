@@ -2,8 +2,11 @@
 
 namespace App\Services;
 
+use App\MasterUnit;
+use App\Models\LogType;
 use App\Repositories\LogPendaftaranRepository;
 use App\Repositories\LogRadiologiRepository;
+use App\Repositories\LogSpesialisRepository;
 use App\Repositories\PasienRepository;
 use App\Repositories\RiwayatPasienRepository;
 use Illuminate\Http\Request;
@@ -17,19 +20,19 @@ class PendaftaranService
     const INSTALASI_RAWAT_JALAN = '2';
     const INSTALASI_RAWAT_INAP = '3';
 
-    const UNIT_RADIOLOGI = 1;
-
     protected $riwayatPasienRepository;
     protected $igdService;
     protected $oralScreeningService;
     protected $pasienRepository;
     protected $logPendaftaranRepository;
     protected $logRadiologiRepository;
+    protected $logSpesialisRepository;
 
     public function __construct(
         RiwayatPasienRepository $riwayatPasienRepository,
         LogPendaftaranRepository $logPendaftaranRepository,
         LogRadiologiRepository $logRadiologiRepository,
+        LogSpesialisRepository $logSpesialisRepository,
         IgdService $igdService,
         OralScreeningService $oralScreeningService,
         PasienRepository $pasienRepository,
@@ -41,6 +44,7 @@ class PendaftaranService
         $this->pasienRepository = $pasienRepository;
         $this->logPendaftaranRepository = $logPendaftaranRepository;
         $this->logRadiologiRepository = $logRadiologiRepository;
+        $this->logSpesialisRepository = $logSpesialisRepository;
         $this->rawatInapService = $rawatInapService;
     }
 
@@ -109,7 +113,7 @@ class PendaftaranService
         $logTable = null;
         $logId = null;
         switch ($unitId) {
-            case self::UNIT_RADIOLOGI:
+            case MasterUnit::RADIOLOGI_ID:
                 $log = $this->logRadiologiRepository->create(
                     $pendaftaranId,
                     $userId,
@@ -119,9 +123,21 @@ class PendaftaranService
                     ]
                 );
                 $logId = $log->id;
-                $logType = 'Radiologi';
+                $logType = LogType::RADIOLOGI;
                 $logTable = 'log_radiologi';
-            default: break;
+                break;
+            default:
+                $log = $this->logSpesialisRepository->create(
+                    $pendaftaranId,
+                    $userId,
+                    $pasienId,
+                    [
+                        'unit_id' => $unitId
+                    ]
+                );
+                $logId = $log->id;
+                $logType = LogType::SPESIALIS;
+                $logTable = 'log_spesialis';
         }
 
         if ($logTable == null || $logId == null || $logType == null) {

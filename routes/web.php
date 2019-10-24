@@ -98,5 +98,14 @@ Route::group(
                 Route::post('update', 'RadiologiController@update');
             }
         );
+
+        Route::prefix('spesialis')->group(
+            function () {
+                Route::get('', 'SpesialisController@index');
+                Route::post('list', 'SpesialisController@list');
+                Route::get('{id}', 'SpesialisController@show');
+                Route::post('update', 'SpesialisController@update');
+            }
+        );
     }
 );
