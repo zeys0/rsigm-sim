@@ -36,28 +36,28 @@
                         <div class="form-group form-inline row">
                           <label class="col-form-label col-md-2 col-12" style="text-align: left;">Type Ruangan</label>
                           <div class="col-md-10 col-12">
-                            <select id="element_gigi-{{$riwayatId->id}}" name="element_gigi" class="form-group input-full required select2" style="width: 100%;">
+                            <select id="element_gigi-{{$riwayatPasien->id}}" name="element_gigi" class="form-group input-full required select2" style="width: 100%;">
                             </select>
                           </div>
                         </div>
                         <div class="form-group form-inline row">
                           <label class="col-form-label col-md-2 col-12" style="text-align: left;">Nomor Ruangan</label>
                           <div class="col-md-10 col-12">
-                            <select id="element_gigi-{{$riwayatId->id}}" name="element_gigi" class="form-group input-full required select2" style="width: 100%;">
+                            <select id="element_gigi-{{$riwayatPasien->id}}" name="element_gigi" class="form-group input-full required select2" style="width: 100%;">
                             </select>
                           </div>
                         </div>
                         <div class="form-group form-inline row">
                           <label class="col-form-label col-md-2 col-12" style="text-align: left;">Dokter (DPJP)</label>
                           <div class="col-md-10 col-12">
-                            <select id="element_gigi-{{$riwayatId->id}}" name="element_gigi" class="form-group input-full required select2" style="width: 100%;">
+                            <select id="element_gigi-{{$riwayatPasien->id}}" name="element_gigi" class="form-group input-full required select2" style="width: 100%;">
                             </select>
                           </div>
                         </div>
                         <div class="form-group form-inline row">
                           <label class="col-form-label col-md-2 col-12" style="text-align: left;">Keterangan</label>
                           <div class="col-md-10 col-12">
-                            <textarea id="element_gigi-{{$riwayatId->id}}" name="element_gigi" class="form-group input-full required" rows="6" style="width: 100%; height: 145px;"></textarea>
+                            <textarea id="element_gigi-{{$riwayatPasien->id}}" name="element_gigi" class="form-group input-full required" rows="6" style="width: 100%; height: 145px;"></textarea>
                           </div>
                         </div>
                       </div>
@@ -73,28 +73,28 @@
                             <div class="form-group form-inline row">
                               <label class="col-form-label col-md-2 col-12" style="text-align: left;">Layanan / Tindakan</label>
                               <div class="col-md-10 col-12">
-                                <select id="element_gigi-{{$riwayatId->id}}" name="element_gigi" class="form-group input-full required select2" style="width: 100%;">
+                                <select id="element_gigi-{{$riwayatPasien->id}}" name="element_gigi" class="form-group input-full required select2" style="width: 100%;">
                                 </select>
                               </div>
                             </div>
                             <div class="form-group form-inline row">
                               <label class="col-form-label col-md-2 col-12" style="text-align: left;">Tenaga Medis</label>
                               <div class="col-md-10 col-12">
-                                <select id="element_gigi-{{$riwayatId->id}}" name="element_gigi" class="form-group input-full required select2" style="width: 100%;">
+                                <select id="element_gigi-{{$riwayatPasien->id}}" name="element_gigi" class="form-group input-full required select2" style="width: 100%;">
                                 </select>
                               </div>
                             </div>
                             <div class="form-group form-inline row">
                               <label class="col-form-label col-md-2 col-12" style="text-align: left;">Keterangan</label>
                               <div class="col-md-10 col-12">
-                                <textarea id="element_gigi-{{$riwayatId->id}}" name="element_gigi" class="form-group input-full required" rows="6" style="width: 100%; height: 145px;"></textarea>
+                                <textarea id="element_gigi-{{$riwayatPasien->id}}" name="element_gigi" class="form-group input-full required" rows="6" style="width: 100%; height: 145px;"></textarea>
                               </div>
                             </div>
                           </div>
                         </div>
                         <div class="dropdown-divider"></div>
                         <div class="table-responsive">
-                          <table id="tabel-data-{{$riwayatId->id}}" class="display table table-striped" width="100%">
+                          <table id="tabel-data-{{$riwayatPasien->id}}" class="display table table-striped" width="100%">
                             <thead>
                               <tr>
                                 <th style="vertical-align: middle;">No.</th>
