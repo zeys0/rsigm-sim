@@ -6,7 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class MasterUnit extends Model
 {
-    const UNIT_RADIOLOGI_ID = 1;
+    const RADIOLOGI_ID = 1;
+    const ORAL_SCREENING_ID = 2;
+    const IGD_ID = 7;
 
     protected $connection = 'mysql';
     protected $table = 'master_unit';

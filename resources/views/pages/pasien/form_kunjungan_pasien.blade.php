@@ -88,9 +88,9 @@
                       <div class="form-group form-inline">
                         <label class="col-md-4 col-form-label" style="text-align: left;">Rujukan Ke</label>
                         <div class="col-md-8 p-0">
-                          <select id="master_unit" name="master_unit" class="form-group input-full required select2" style="width: 100%;">
-                            @foreach($instalasiList as $instalasi)
-                              <option value="{{$instalasi->log_type}}">{{$instalasi->unit}}</option>
+                          <select id="unit_id" name="unit_id" class="form-group input-full required select2" style="width: 100%;">
+                            @foreach($unitList as $unit)
+                              <option value="{{$unit->id}}">{{$unit->unit}}</option>
                             @endforeach
                           </select>
                         </div>
@@ -170,7 +170,7 @@
       }
     }).submit();
   };
-  
+
   function submit_form(formNameId) {
     $('#' + formNameId).ajaxForm({
       success: function(response) {

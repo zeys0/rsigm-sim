@@ -243,7 +243,7 @@ class PendaftaranController extends Controller
     public function detailKunjunganPasien(string $id, LogIgdRepository $logIgdRepository, LogRadiologiRepository $logRadiologiRepository, LogSpesialisRepository $logSpesialisRepository, MasterDataService $masterDataService)
     {
         $logPendaftaran = LogPendaftaran::where('id', '=', $id)->firstOrFail();
-        $instalasiList = MasterUnit::get();
+        $unitList = MasterUnit::get();
         $form = array();
         foreach ($logPendaftaran->riwayat_pasien as $riwayatPasien) {
             switch ($riwayatPasien->log_type) {
@@ -296,6 +296,6 @@ class PendaftaranController extends Controller
             }
         }
 
-        return view('pages.pasien.form_kunjungan_pasien', compact('form', 'instalasiList', 'logPendaftaran'));
+        return view('pages.pasien.form_kunjungan_pasien', compact('form', 'unitList', 'logPendaftaran'));
     }
 }
