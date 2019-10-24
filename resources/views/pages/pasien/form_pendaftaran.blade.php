@@ -230,6 +230,7 @@
                   <div class="col-md-8 p-0">
                     <textarea id="keluhan" name="keluhan" rows="3" class="form-control input-full" placeholder="Keluhan Utama"
                       style="height: 88px !important;"></textarea>
+                    <div class="text-danger">* Keluhan Utama wajib diisi</div>
                   </div>
                 </div>
                 <div class="form-group form-inline">
@@ -240,6 +241,7 @@
                       <option value="{{ $instalasi->id }}">{{ $instalasi->nama }}</option>
                       @endforeach
                     </select>
+                    <div class="text-danger">* Unit wajib diisi</div>
                   </div>
                 </div>
                 <div class="form-group form-inline" id="option_igd">

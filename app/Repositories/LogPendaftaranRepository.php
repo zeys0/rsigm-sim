@@ -13,16 +13,16 @@ class LogPendaftaranRepository
     /**
      * Membuat log pendaftaran baru
      *
-     * @param int $pasienId
+     * @param mixed $pasienId
      * @param int $instalasiId
      * @return mixed
      */
-    public function create(int $pasienId, int $instalasiId)
+    public function create($pasienId, int $instalasiId)
     {
         return LogPendaftaran::create(
             [
                 'nomor_pendaftaran' => $this->createNomorPendaftaran(),
-                'pasien_id' => $pasienId,
+                'pasien_id' => (int)$pasienId,
                 'nomor_rm' => '',
                 'datetime' => date('Y-m-d H:i:s'),
                 'user_id' => Auth::user()->id,
