@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\MasterUnit;
 use App\Models\LogType;
 use App\Repositories\LogPendaftaranRepository;
 use App\Repositories\LogRadiologiRepository;
@@ -18,8 +19,6 @@ class PendaftaranService
     const INSTALASI_IGD = '1';
     const INSTALASI_RAWAT_JALAN = '2';
     const INSTALASI_RAWAT_INAP = '3';
-
-    const UNIT_RADIOLOGI = 1;
 
     protected $riwayatPasienRepository;
     protected $igdService;
@@ -114,7 +113,7 @@ class PendaftaranService
         $logTable = null;
         $logId = null;
         switch ($unitId) {
-            case self::UNIT_RADIOLOGI:
+            case MasterUnit::RADIOLOGI_ID:
                 $log = $this->logRadiologiRepository->create(
                     $pendaftaranId,
                     $userId,
@@ -126,6 +125,7 @@ class PendaftaranService
                 $logId = $log->id;
                 $logType = LogType::RADIOLOGI;
                 $logTable = 'log_radiologi';
+                break;
             default:
                 $log = $this->logSpesialisRepository->create(
                     $pendaftaranId,
