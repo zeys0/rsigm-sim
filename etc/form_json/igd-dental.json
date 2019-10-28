@@ -1,98 +1,5 @@
 {
-    "1. Data Pasien": {
-        "type": "normal",
-        "content": [
-            [
-                {
-                    "type": "input",
-                    "label": "Nomor RM",
-                    "name": "nomor_rm",
-                    "readonly": true
-                },
-                {
-                    "type": "input",
-                    "label": "Nama Pasien",
-                    "name": "nama",
-                    "readonly": true
-                },
-                {
-                    "type": "textarea",
-                    "label": "Alamat Lengkap",
-                    "name": "alamat",
-                    "readonly": true
-                },
-                {
-                    "type": "selects.agama",
-                    "label": "Agama",
-                    "name": "agama",
-                    "readonly": true
-                },
-                {
-                    "type": "radios.golongan_darah",
-                    "label": "Golongan Darah",
-                    "name": "golongan_darah",
-                    "readonly": true
-                },
-                {
-                    "type": "inputs.date",
-                    "label": "Tanggal Lahir",
-                    "name": "tanggal_lahir",
-                    "readonly": true
-                },
-                {
-                    "type": "radios.kelamin",
-                    "label": "Jenis Kelamin",
-                    "name": "kelamin",
-                    "readonly": true
-                }
-            ],
-            [
-                {
-                    "type": "radios.status_pernikahan",
-                    "label": "Status Pernikahan",
-                    "name": "status_pernikahan",
-                    "readonly": true
-                },
-                {
-                    "type": "input",
-                    "label": "Pekerjaan",
-                    "name": "pekerjaan",
-                    "readonly": true
-                },
-                {
-                    "type": "input",
-                    "label": "Telepon",
-                    "name": "telp",
-                    "readonly": true
-                },
-                {
-                    "type": "input",
-                    "label": "KTP",
-                    "name": "ktp",
-                    "readonly": true
-                },
-                {
-                    "type": "input",
-                    "label": "SIM",
-                    "name": "sim",
-                    "readonly": true
-                },
-                {
-                    "type": "input",
-                    "label": "Passport",
-                    "name": "passport",
-                    "readonly": true
-                },
-                {
-                    "type": "input",
-                    "label": "Alergi",
-                    "name": "alergi",
-                    "readonly": true
-                }
-            ]
-        ]
-    },
-    "2. Keluhan Utama": {
+    "1. Keluhan Utama": {
         "type": "normal",
         "content": [
             [
@@ -104,7 +11,7 @@
             ]
         ]
     },
-    "3. Riwayat Penyakit": {
+    "2. Riwayat Penyakit": {
         "type": "normal",
         "content": [
             [
@@ -115,7 +22,7 @@
             ]
         ]
     },
-    "4. Pemeriksaan": {
+    "3. Pemeriksaan": {
         "type": "section",
         "content": [
             {
@@ -330,7 +237,7 @@
             }
         ]
     },
-    "5. Skala Nyeri": {
+    "4. Skala Nyeri": {
         "type": "normal",
         "content": [
             [
@@ -371,7 +278,7 @@
             ]
         ]
     },
-    "6. Skala Psikologi": {
+    "5. Skala Psikologi": {
         "type": "normal",
         "content": [
             [
@@ -382,7 +289,7 @@
             ]
         ]
     },
-    "7. Resiko Jatuh": {
+    "6. Resiko Jatuh": {
         "type": "normal",
         "content": [
             [
@@ -409,7 +316,7 @@
             ]
         ]
     },
-    "8. Status Lokalis": {
+    "7. Status Lokalis": {
         "type": "normal",
         "content": [
             [
@@ -426,7 +333,7 @@
             ]
         ]
     },
-    "9. Evaluasi": {
+    "8. Evaluasi": {
         "type": "normal",
         "content": [
             [
