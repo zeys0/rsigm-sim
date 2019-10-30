@@ -21,6 +21,9 @@ use App\LogPendaftaran;
 use App\MasterInstalasi;
 use App\MasterUnit;
 use App\RiwayatPasien;
+use App\Kamar;
+use App\DefaultTerapiGigi;
+
 use Carbon\Carbon;
 use App\Karyawan;
 use App\LogRawatInap;
@@ -274,10 +277,20 @@ class PendaftaranController extends Controller
 
                 case LogType::RAWAT_INAP:
                     $dataDetail = LogRawatInap::where('id', '=', $riwayatPasien->log_id)->first();
-
-                    $data['riwayatPasien']  = $riwayatPasien;
-                    $data['information']    = json_decode($dataDetail->information);
-                    $form[] = View::make('pages.rawat_inap.form_rawat_inap', $data);
+                    // dd($dataDetail->rawat_inap_layanan);
+                    $riwayatPasien  = $riwayatPasien;
+                    // $information    = json_decode($dataDetail->information);
+                    if ($dataDetail->kamar_id=='') {
+                        $kamarList      = Kamar::get();
+                        $dokterList     = Karyawan::where('tipe', '=', 'Dokter')->get();
+                        $karyawanList   = Karyawan::get();
+                        $tindakanList   = DefaultTerapiGigi::get();
+                        $form[] = View::make('pages.rawat_inap.form_rawat_inap', compact('riwayatPasien', 'dataDetail', 'kamarList', 'dokterList', 'karyawanList', 'tindakanList'));
+                    } else {
+                        $karyawanList   = Karyawan::get();
+                        $tindakanList   = DefaultTerapiGigi::get();
+                        $form[] = View::make('pages.rawat_inap.form_rawat_inap', compact('riwayatPasien', 'dataDetail', 'karyawanList', 'tindakanList'));
+                    }
                     break;
 
                 case LogType::FARMASI:

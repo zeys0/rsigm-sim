@@ -5,6 +5,7 @@ namespace App\Repositories;
 use App\LogRadiologi;
 use App\Models\StatusTransaksi;
 use Debugbar;
+use DB;
 
 class LogRadiologiRepository implements LogRepository
 {

@@ -16,6 +16,7 @@ class LogRawatInap extends Model
         'user_id',
         'dokter_id',
         'pasien_id',
+        'kamar_id',
         'information',
         'status',
     ];
@@ -30,8 +31,18 @@ class LogRawatInap extends Model
         return $this->belongsTo('App\Karyawan', 'dokter_id', 'id');
     }
 
+    public function kamar()
+    {
+        return $this->belongsTo('App\Kamar', 'kamar_id', 'id');
+    }
+
     public function pendaftaran()
     {
         return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');
+    }
+
+    public function rawat_inap_layanan() 
+    {
+        return $this->hasMany('App\LogRawatInapLayanan', 'log_rawat_inap_id', 'id');
     }
 }

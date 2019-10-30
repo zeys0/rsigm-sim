@@ -8,108 +8,157 @@
         </button>
       </div>
       <div class="card-body">
-        <form id="form-oral-screening-{{$riwayatPasien->id}}" method="POST" action="{{ url('oralScreening/update') }}">
-          {{ csrf_field() }} {{ method_field('POST') }}
-          <input type="hidden" name="log_id" value="{{$riwayatPasien->log_id}}">
-          <div class="row">
-            <div class="col-md-2 col-12">
-              <ul class="nav flex-column nav-pills nav-secondary" id="pills-tab" role="tablist" aria-orientation="vertical">
-                <li class="nav-item" style="background-color: white;">
-                  <a class="nav-link active" id="btn-tab-1-xx1" data-toggle="pill" href="#area-tab-1-xx1" role="tab" style="text-align: left; padding-left: 5px;">
-                    1. Informasi
-                  </a>
-                </li>
-                <li class="nav-item" style="background-color: white;">
-                  <a class="nav-link" id="btn-tab-2-xx2" data-toggle="pill" href="#area-tab-1-xx2" role="tab" style="text-align: left; padding-left: 5px;">
-                    2. Tindakan
-                  </a>
-                </li>
-              </ul>
-            </div>
+        <div class="row">
+          <div class="col-md-2 col-12">
+            <ul class="nav flex-column nav-pills nav-secondary" id="pills-tab" role="tablist" aria-orientation="vertical">
+              <li class="nav-item" style="background-color: white;">
+                <a class="nav-link active" id="btn-tab-1-xx1" data-toggle="pill" href="#area-tab-1-xx1" role="tab" style="text-align: left; padding-left: 5px;">
+                  1. Informasi
+                </a>
+              </li>
+              <li class="nav-item" style="background-color: white;">
+                <a class="nav-link" id="btn-tab-2-xx2" data-toggle="pill" href="#area-tab-1-xx2" role="tab" style="text-align: left; padding-left: 5px;">
+                  2. Tindakan
+                </a>
+              </li>
+            </ul>
+          </div>
 
-            <div class="col-md-10 col-12">
-              <div class="tab-content" id="pills-tabContent" style="border: 1px solid #ebedf2; margin-top: 0px !important; padding-top: 10px !important; padding-bottom: 10px !important; box-shadow: 0px 5px 10px 0px rgba(69,65,78,0.1)">
-                <div class="tab-pane fade show active" id="area-tab-1-xx1" role="tabpanel" style="min-height: 300px;">
-                  <div class="card-body">
+          <div class="col-md-10 col-12">
+            <div class="tab-content" id="pills-tabContent" style="border: 1px solid #ebedf2; margin-top: 0px !important; padding-top: 10px !important; padding-bottom: 10px !important; box-shadow: 0px 5px 10px 0px rgba(69,65,78,0.1)">
+              <div class="tab-pane fade show active" id="area-tab-1-xx1" role="tabpanel" style="min-height: 300px;">
+                <div class="card-body">
+                  <form id="form-rawat-inap-{{$riwayatPasien->id}}" method="POST" action="{{ url('rawatInap/update') }}">
+                    {{ csrf_field() }} {{ method_field('POST') }}
+                    <input type="hidden" name="log_id" value="{{$riwayatPasien->log_id}}">
                     <div class="row">
                       <div class="col-12">
                         <div class="form-group form-inline row">
-                          <label class="col-form-label col-md-2 col-12" style="text-align: left;">Type Ruangan</label>
-                          <div class="col-md-10 col-12">
-                            <select id="element_gigi-{{$riwayatId->id}}" name="element_gigi" class="form-group input-full required select2" style="width: 100%;">
-                            </select>
-                          </div>
-                        </div>
-                        <div class="form-group form-inline row">
                           <label class="col-form-label col-md-2 col-12" style="text-align: left;">Nomor Ruangan</label>
                           <div class="col-md-10 col-12">
-                            <select id="element_gigi-{{$riwayatId->id}}" name="element_gigi" class="form-group input-full required select2" style="width: 100%;">
-                            </select>
+                            @if($dataDetail->kamar_id=='')
+                              <select id="kamar_id-{{$riwayatPasien->id}}" name="kamar_id" class="form-group input-full required select2" style="width: 100%;">
+                                @foreach($kamarList as $kamar)
+                                <option value="{{ $kamar->id }}">{{ $kamar->kamar_type->type}} - {{ $kamar->nomor }}</option>
+                                @endforeach
+                              </select>
+                            @else
+                              <input class="form-control input-full" value="{{$dataDetail->kamar->kamar_type->type}} | {{$dataDetail->kamar->nomor}}" readonly>
+                            @endif
                           </div>
                         </div>
                         <div class="form-group form-inline row">
                           <label class="col-form-label col-md-2 col-12" style="text-align: left;">Dokter (DPJP)</label>
                           <div class="col-md-10 col-12">
-                            <select id="element_gigi-{{$riwayatId->id}}" name="element_gigi" class="form-group input-full required select2" style="width: 100%;">
-                            </select>
+                            @if($dataDetail->kamar_id=='')
+                              <select id="dokter_id-{{$riwayatPasien->id}}" name="dokter_id" class="form-group input-full required select2" style="width: 100%;">
+                                @foreach($dokterList as $dokter)
+                                <option value="{{ $dokter->id }}">{{ $dokter->nama }}</option>
+                                @endforeach
+                              </select>
+                            @else 
+                              <input class="form-control input-full" value="{{$dataDetail->dokter->nama}}" readonly>
+                            @endif
                           </div>
                         </div>
                         <div class="form-group form-inline row">
                           <label class="col-form-label col-md-2 col-12" style="text-align: left;">Keterangan</label>
                           <div class="col-md-10 col-12">
-                            <textarea id="element_gigi-{{$riwayatId->id}}" name="element_gigi" class="form-group input-full required" rows="6" style="width: 100%; height: 145px;"></textarea>
+                            @if($dataDetail->kamar_id=='')
+                              <textarea id="keterangan-{{$riwayatPasien->id}}" name="keterangan" class="form-control form-group input-full required" rows="6" style="width: 100%; height: 145px;"></textarea>
+                            @else
+                              <textarea id="keterangan-{{$riwayatPasien->id}}" name="keterangan" class="form-control form-group input-full" rows="6" style="width: 100%; height: 145px;" readonly>{{ $dataDetail->information }}</textarea>
+                            @endif
                           </div>
                         </div>
+                        @if($dataDetail->kamar_id=='')
+                          <div class="form-group form-inline float-right">
+                            <div class="btn-group" style="margin-top: 20px;">
+                              <button type="button" class="btn btn-lg btn-warning">Batal</button>
+                              <button type="button" class="btn btn-lg btn-success" onclick="submit_form('form-rawat-inap-{{$riwayatPasien->id}}');">Simpan</button>
+                            </div>
+                          </div>
+                        @endif
                       </div>
                     </div>
-                  </div>
+                  </form>
                 </div>
-                <div class="tab-pane fade" id="area-tab-1-xx2" role="tabpanel" style="min-height: 300px;">
-                  <div class="card-body">
-                    <div class="row">
-                      <div class="col-12">
+              </div>
+              <div class="tab-pane fade" id="area-tab-1-xx2" role="tabpanel" style="min-height: 300px;">
+                <div class="card-body">
+                  <div class="row">
+                    <div class="col-12">
+                      <form id="form-rawat-inap2-{{$riwayatPasien->id}}" method="POST" action="{{ url('rawatInap/insertTindakan') }}">
+                        {{ csrf_field() }} {{ method_field('POST') }}
+                        <input type="hidden" name="log_id" value="{{$riwayatPasien->log_id}}">
                         <div class="row">
                           <div class="col-12">
                             <div class="form-group form-inline row">
                               <label class="col-form-label col-md-2 col-12" style="text-align: left;">Layanan / Tindakan</label>
                               <div class="col-md-10 col-12">
-                                <select id="element_gigi-{{$riwayatId->id}}" name="element_gigi" class="form-group input-full required select2" style="width: 100%;">
+                                <select id="tindakan_id-{{$riwayatPasien->id}}" name="tindakan_id" class="form-group input-full required select2" style="width: 100%;">
+                                  @foreach($tindakanList as $tindakan)
+                                  <option value="{{ $tindakan->idterapi_gigi }}">{{ $tindakan->nama_terapi }}</option>
+                                  @endforeach
                                 </select>
                               </div>
                             </div>
                             <div class="form-group form-inline row">
                               <label class="col-form-label col-md-2 col-12" style="text-align: left;">Tenaga Medis</label>
-                              <div class="col-md-10 col-12">
-                                <select id="element_gigi-{{$riwayatId->id}}" name="element_gigi" class="form-group input-full required select2" style="width: 100%;">
-                                </select>
+                              <div class="col-md-10 col-12" id="tenaga_medis-{{$riwayatPasien->id}}">
+                                <div class="input-group">
+                                  <div class="input-group-prepend" style="width: 10%;">
+                                    <button class="btn btn-default btn-border" type="button" style="width: 100%;" onclick="addKaryawanList('tenaga_medis-{{$riwayatPasien->id}}');">
+                                      <i class="fas fa-plus"></i>
+                                    </button>
+                                  </div>
+                                  <select id="tenaga_medis_id-{{$riwayatPasien->id}}[]" name="tenaga_medis_id[]" class="form-group input-full required select2" style="width: 90%;">
+                                    @foreach($karyawanList as $dokter)
+                                    <option value="{{ $dokter->id }}">{{ $dokter->nama }}</option>
+                                    @endforeach
+                                  </select>
+                                </div>
                               </div>
                             </div>
                             <div class="form-group form-inline row">
                               <label class="col-form-label col-md-2 col-12" style="text-align: left;">Keterangan</label>
                               <div class="col-md-10 col-12">
-                                <textarea id="element_gigi-{{$riwayatId->id}}" name="element_gigi" class="form-group input-full required" rows="6" style="width: 100%; height: 145px;"></textarea>
+                                <textarea id="keterangan-tindakan-{{$riwayatPasien->id}}" name="keterangan_tindakan" class="form-group input-full required" rows="6" style="width: 100%; height: 145px;"></textarea>
                               </div>
                             </div>
                           </div>
+                          <div class="col-12">
+                            <button type="button" class="btn btn-success" onclick="submit_form('form-rawat-inap2-{{$riwayatPasien->id}}');" style="margin-left: 5px;">Simpan</button>
+                          </div>
                         </div>
-                        <div class="dropdown-divider"></div>
-                        <div class="table-responsive">
-                          <table id="tabel-data-{{$riwayatId->id}}" class="display table table-striped" width="100%">
-                            <thead>
+                      </form>
+                      <div class="dropdown-divider"></div>
+                      <div class="table-responsive">
+                        <table id="tabel-data-{{$riwayatPasien->id}}" class="display table table-striped" width="100%">
+                          <thead>
+                            <tr>
+                              <th style="vertical-align: middle;">Tanggal</th>
+                              <th style="vertical-align: middle;">Layanan / Tindakan</th>
+                              <th style="vertical-align: middle;">Tenaga Medis</th>
+                              <th style="vertical-align: middle;">Keterangan</th>
+                              <!-- <th style="text-align: center; vertical-align: middle; width: 50px;"><i class="icon-grid"></i></th> -->
+                            </tr>
+                          </thead>
+                          <tbody>
+                            @foreach ($dataDetail->rawat_inap_layanan as $rawatInapTindakan)
                               <tr>
-                                <th style="vertical-align: middle;">No.</th>
-                                <th style="vertical-align: middle;">Tanggal</th>
-                                <th style="vertical-align: middle;">Layanan / Tindakan</th>
-                                <th style="vertical-align: middle;">Tenaga Medis</th>
-                                <th style="vertical-align: middle;">Keterangan</th>
-                                <th style="text-align: center; vertical-align: middle; width: 50px;"><i class="icon-grid"></i></th>
+                                <td>{{ $rawatInapTindakan->created_at }}</td>
+                                <td>{{ $rawatInapTindakan->layanan->nama_terapi }}</td>
+                                <td>
+                                  @foreach ($rawatInapTindakan->tenaga_medis as $rawatInapTenagaMedis)
+                                    {{ $rawatInapTenagaMedis->karyawan->nama }}<br>
+                                  @endforeach
+                                </td>
+                                <td>{{ $rawatInapTindakan->keterangan }}</td>
                               </tr>
-                            </thead>
-                            <tbody>
-          
-                            </tbody>
-                          </table>
-                        </div>
+                            @endforeach
+                          </tbody>
+                        </table>
                       </div>
                     </div>
                   </div>
@@ -117,41 +166,43 @@
               </div>
             </div>
           </div>
-          <div class="row">
-            <div class="col-12">
-              <div class="form-group form-inline">
-                <div class="btn-group" style="margin-top: 20px;">
-                  <button type="button" class="btn btn-lg btn-warning">Batal</button>
-                  <button type="button" class="btn btn-lg btn-success" onclick="submit_form('form-oral-screening-{{$riwayatPasien->id}}');">Simpan</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </form>
+        </div>
       </div>
     </div>
   </div>
 </div>
 
 <script>
-  function addItemIntoTable(riwayatId) {
+  function addKaryawanList(targetAppend){
+    var action        = "addKaryawanList('tenaga_medis-{{$riwayatPasien->id}}')";
+    var karyawanList  = '<div class="input-group" style="margin-top: 5px;">' +
+                          '<div class="input-group-prepend" style="width: 10%;">' +
+                            '<button class="btn btn-default btn-border" type="button" style="width: 100%;" onclick="' + action + '">' +
+                              '<i class="fas fa-plus"></i>' +
+                            '</button>' +
+                          '</div>' +
+                          '<select id="tenaga_medis_id-{{$riwayatPasien->id}}[]" name="tenaga_medis_id[]" class="form-group input-full required select2" style="width: 90%;">' +
+                            '@foreach($karyawanList as $dokter)' +
+                            '<option value="{{ $dokter->id }}">{{ $dokter->nama }}</option>' +
+                            '@endforeach' +
+                          '</select>' +
+                        '</div>';
+    $('#' + targetAppend).append(karyawanList);
+  }
+  
+  function addItemIntoTableRawatInap(riwayatId) {
+    alert(($('#tenaga_medis_id-' + riwayatId)).length);
     var action  =   "hapus_row_oral_screening(this, 'tabel-data-" + riwayatId + "')";
     var tambah 	=   '<tr>' + 
+                      '<td>{{ date("Y-m-d H:i") }}</td>'+
                       '<td>' + 
-                        '<input type="hidden" name="element[]" class="form-control input-sm" value="'   + $('#element_gigi-' + riwayatId).val()  + '">' + 
-                        '<input type="hidden" name="sisi[]" class="form-control input-sm" value="'      + $('#sisi_gigi-' + riwayatId).val()     + '">' +
-                        '<input type="hidden" name="diagnosa[]" class="form-control input-sm" value="'  + $('#diagnosa_gigi-' + riwayatId).val() + '">' +
-                        '<input type="hidden" name="tindakan[]" class="form-control input-sm" value="'  + $('#tindakan-' + riwayatId).val() + '">' +
-                        $('#element_gigi-' + riwayatId).val() +
+                        $('#tindakan_id-' + riwayatId).val() + 
                       '</td>'+
                       '<td>' + 
-                        $('#sisi_gigi-' + riwayatId).val() + 
+                        $('#tenaga_medis_id-' + riwayatId[1]).val() + 
                       '</td>'+
                       '<td>' + 
-                        $('#diagnosa_gigi-' + riwayatId).val() + 
-                      '</td>'+
-                      '<td>' + 
-                        $('#tindakan-' + riwayatId).val() + 
+                        $('#keterangan-tindakan-' + riwayatId).val() + 
                       '</td>'+
                       '<td style="text-align: center;">'+
                         '<button id="btn-hapus" type="button" class="btn btn-danger btn-xs btn-round" onclick="' + action +';">' +

@@ -57,28 +57,28 @@ class PendaftaranService
     {
         $pasienId = $request->pasien_id;
         if (empty($pasienId)) {
-            $pasien = $this->pasienRepository->create($request);
+            $pasienId = $this->pasienRepository->create($request)->id;
         }
-        $pendaftaranId = $this->createLogPendaftaran($pasien->id, $request->instalasi_id);
+        $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id);
 
         switch ($request->instalasi_id) {
             case PendaftaranService::INSTALASI_IGD:
-                $this->igdService->createLogIgd($pendaftaranId, $request->igd_type, Auth::user()->id, $pasien->id, $request->keluhan);
+                $this->igdService->createLogIgd($pendaftaranId, $request->igd_type, Auth::user()->id, $pasienId, $request->keluhan);
                 break;
             case PendaftaranService::INSTALASI_RAWAT_INAP:
-                $this->rawatInapService->createRawatInap($pendaftaranId, Auth::user()->id, $pasien->id);
+                $this->rawatInapService->createRawatInap($pendaftaranId, Auth::user()->id, $pasienId);
                 break;
             case PendaftaranService::INSTALASI_RAWAT_JALAN:
-                $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasien->id, $request->unit_id, $request);
+                $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->unit_id, $request);
                 break;
             default: break;
         }
 
         if ($request->oral_screening == 'on') {
-            $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasien->id);
+            $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId);
         }
 
-        return $pasien;
+        return $pasienId;
     }
 
     /**

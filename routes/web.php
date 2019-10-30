@@ -50,6 +50,7 @@ Route::group(
             function () {
                 Route::get('', 'RawatInapController@index');
                 Route::post('update', 'RawatInapController@updateRawatInap');
+                Route::post('insertTindakan', 'RawatInapController@insertTindakanRawatInap');
                 Route::post('store', 'RawatInapController@dataRawatInap');
                 Route::get('dataDetailRawatInap', 'RawatInapController@formRawatInap');
             }
