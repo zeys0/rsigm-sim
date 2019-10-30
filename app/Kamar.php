@@ -15,6 +15,7 @@ class Kamar extends Model
         'kamar_type_id',
         'nomor',
         'keterangan',
+        'status_kamar',
         'created_at',
         'updated_at',
         'deleted_at',

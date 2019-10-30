@@ -17,6 +17,7 @@ class CreateTableKamar extends Migration
             $table->bigIncrements('id');
             $table->bigInteger('kamar_type_id')->unsigned();
             $table->string('nomor');
+            $table->string('status_kamar', 10);
             $table->text('keterangan')->nullable();
             $table->timestamps();
             $table->softDeletes();

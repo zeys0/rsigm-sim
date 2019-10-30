@@ -32,7 +32,7 @@ class RawatInapService
             ]
         )->id;
 
-        $this->riwayatPasienRepository->createRiwayatPasien(
+        $this->riwayatPasienRepository->create(
             $pendaftaranId,
             $pasienId,
             '',

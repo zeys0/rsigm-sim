@@ -4,7 +4,10 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\LogRawatInap;
+use App\layananKaryawan;
+use App\LogRawatInapLayanan;
 use DB;
+use Auth;
 use App\Services\DatatableService;
 
 class RawatInapController extends Controller
@@ -12,7 +15,6 @@ class RawatInapController extends Controller
     public function index()
     {
         $data['app'] = $this->app;
-
         return view('pages.rawat_inap.transaction_rawat_inap', $data);
     }
 
@@ -30,32 +32,24 @@ class RawatInapController extends Controller
     {
         DB::beginTransaction();
         try {
-            $oralScreeningInformation = array();
-            $element    = $request->element;
-            $sisi       = $request->sisi;
-            $diagnosa   = $request->diagnosa;
-            $tindakan   = $request->tindakan;
-
-            for ($i=0; $i < count($element); $i++) { 
-                $oralScreeningInformation[] = array(
-                    'element'   => $element[$i],
-                    'sisi'      => $sisi[$i],
-                    'diagnosa'  => $diagnosa[$i],
-                    'tindakan'  => $tindakan[$i]
-                );
-            }
+            // $element    = $request->element;
+            // $sisi       = $request->sisi;
+            // $diagnosa   = $request->diagnosa;
+            // $tindakan   = $request->tindakan;
 
             LogRawatInap::where('id', '=', $request->log_id)
                 ->update(
                     [
-                        'information' => json_encode($oralScreeningInformation),
+                        'kamar_id'    => $request->kamar_id,
+                        'dokter_id'   => $request->dokter_id,
+                        'information' => $request->keterangan,
                     ]
                 );
             DB::commit();
             // all good
             $response = array(
                 'status' => true,
-                'message' => 'Create data sukses.',
+                'message' => 'Update data sukses.',
                 'note' => '',
             );
         } catch (\Exception $e) {
@@ -63,7 +57,53 @@ class RawatInapController extends Controller
             // something went wrong
             $response = array(
                 'status' => false,
-                'message' => 'Create data gagal.',
+                'message' => 'Update data gagal.',
+                'note' => $e->getMessage(),
+            );
+        }
+
+        return response()->json($response);
+    }
+
+    public function insertTindakanRawatInap(Request $request)
+    {
+        DB::beginTransaction();
+        try {
+            $request->tindakan_id;
+            $request->tenaga_medis_id;
+            $request->keterangan_tindakan;
+
+            $LogRawatInapLayananId  = LogRawatInapLayanan::create(
+                [
+                    "log_rawat_inap_id"     => $request->log_id,
+                    "layanan_id"            => $request->tindakan_id,
+                    "keterangan"            => $request->keterangan_tindakan,
+                    "harga"                 => 0,
+                    "user_id"               => Auth::user()->id
+                ]
+            )->id;
+
+            for ($i=0; $i < count($request->tenaga_medis_id); $i++) { 
+                LayananKaryawan::create(
+                    [
+                        "log_rawat_inap_layanan_id" => $LogRawatInapLayananId,
+                        "karyawan_id"               => $request->tenaga_medis_id[$i]
+                    ]
+                );
+            }
+            DB::commit();
+            // all good
+            $response = array(
+                'status' => true,
+                'message' => 'Update data sukses.',
+                'note' => '',
+            );
+        } catch (\Exception $e) {
+            DB::rollback();
+            // something went wrong
+            $response = array(
+                'status' => false,
+                'message' => 'Update data gagal.',
                 'note' => $e->getMessage(),
             );
         }
