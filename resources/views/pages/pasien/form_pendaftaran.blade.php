@@ -581,7 +581,7 @@
         break;
       case '3':
         $('#option_igd').hide();
-        $('#option_unit').show();
+        $('#option_unit').hide();
         break;
       case '':
         $('#option_igd').hide();
