@@ -580,6 +580,7 @@
         $('#option_unit').show();
         break;
       case '3':
+        $('#unit_id').val('2').trigger('change');
         $('#option_igd').hide();
         $('#option_unit').hide();
         break;
