@@ -19,7 +19,7 @@ class RiwayatPasienRepository
      */
     public function create(int $pendaftaranId, int $pasienId, string $nomorRm, string $logType, string $logTable, int $logId, ?string $referensi)
     {
-        RiwayatPasien::create(
+        $resultRiwayatPasienCreated = RiwayatPasien::create(
             [
                 'log_pendaftaran_id' => $pendaftaranId,
                 'pasien_id' => $pasienId,
@@ -31,6 +31,8 @@ class RiwayatPasienRepository
                 'datetime' => date('Y-m-d H:i:s'),
             ]
         );
+
+        return $resultRiwayatPasienCreated;
     }
 
     /**

@@ -166,6 +166,28 @@
               </div>
             </div>
           </div>
+
+          <div class="col-md-12 col-12">
+            <div class="dropdown-divider"></div>
+            <div class="row">
+            <div class="col-md-6 col-12">
+              Rujukan Dari :
+              <p>
+                @if ($riwayatPasien->rujukan_dari<>null)
+                  {{ $riwayatPasien->rujukan_dari->id }}
+                @endif
+              </p>
+            </div>
+            <div class="col-md-6 col-12">
+              Rujukan Ke :
+              <p>
+                @if ($riwayatPasien->rujukan_ke<>null)
+                  {{ $riwayatPasien->rujukan_ke->id }}
+                @endif
+              </p>
+            </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

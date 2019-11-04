@@ -39,6 +39,7 @@ class RujukanController extends Controller
                         Auth::user()->id,
                         $request->pasien_id
                     );
+                    // dd($riwayatPasien);
                     break;
                 case MasterUnit::RADIOLOGI_ID:
                     $request->teknik_radiologi_id = 4;
@@ -59,7 +60,7 @@ class RujukanController extends Controller
                         $request
                     );
             }
-
+            // dd($riwayatPasien);
             if (isset($riwayatPasien)) {
                 $rujukanRepository->create(
                     $request->riwayat_pasien_asal_id,

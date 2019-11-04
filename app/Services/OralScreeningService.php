@@ -35,8 +35,8 @@ class OralScreeningService
                 'status'                => StatusTransaksi::READY,
             ]
         )->id;
-
-        return $this->riwayatPasienRepository->create(
+        
+        return  $this->riwayatPasienRepository->create(
             $pendaftaranId,
             $pasienId,
             '',
