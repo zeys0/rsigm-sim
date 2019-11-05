@@ -17,9 +17,18 @@
                 },
                 {
                     "type": "input",
-                    "label": "Tipe Radiologi",
+                    "label": "Jenis Pemeriksaan Radiologi",
                     "name": "teknik_radiologi_nama",
                     "readonly": true
+                },
+                {
+                    "type": "lists.riwayat_dosis_radiologi"
+                },
+                {
+                    "type": "inputs.measurement",
+                    "label": "Riwayat Dosis",
+                    "name": "dosis",
+                    "unit": "msv"
                 }
             ],
             [
@@ -54,17 +63,17 @@
                 },
                 {
                     "type": "textarea",
-                    "label": "Data Interpretasi",
-                    "name": "interpretasi_data"
-                },
-                {
-                    "type": "textarea",
                     "label": "Kesan",
                     "name": "interpretasi_kesan"
                 },
                 {
                     "type": "textarea",
-                    "label": "Suspek Radiologis",
+                    "label": "Data Interpretasi",
+                    "name": "interpretasi_data"
+                },
+                {
+                    "type": "textarea",
+                    "label": "Radio Diagnosis",
                     "name": "interpretasi_suspek"
                 },
                 {

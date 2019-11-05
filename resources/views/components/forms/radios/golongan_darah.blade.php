@@ -8,5 +8,6 @@
     ['value' => 'B'],
     ['value' => 'AB'],
     ['value' => 'O'],
+    ['value' => 'Tidak Tahu'],
   ]
 ])

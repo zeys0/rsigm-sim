@@ -6,7 +6,7 @@
         type="text"
         id="{{ $name }}"
         name="{{ $name }}"
-        class="form-control rupiah" 
+        class="form-control" 
         placeholder="{{ $placeholder ?? $label }}"
         value="{{ $value }}">
       <div class="input-group-append">
