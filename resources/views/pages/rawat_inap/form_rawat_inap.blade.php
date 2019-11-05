@@ -171,20 +171,58 @@
             <div class="dropdown-divider"></div>
             <div class="row">
             <div class="col-md-6 col-12">
-              Rujukan Dari :
-              <p>
-                @if ($riwayatPasien->rujukan_dari<>null)
-                  {{ $riwayatPasien->rujukan_dari->id }}
+              <b>Rujukan Dari</b>
+              <table>
+                @if ($riwayatPasien->rujukan_ke<>null)
+                  <tr>
+                    <td>Dokter yang merujuk</td>
+                    <td>:</td>
+                    <td>{{ $riwayatPasien->rujukan_ke->dokter_asal->nama }}</td>
+                  </tr>
+                  <tr>
+                    <td>Poli/Unit</td>
+                    <td>:</td>
+                    <td>{{ $riwayatPasien->rujukan_ke->riwayat_pasien_asal->log_type }}</td>
+                  </tr>
+                  <tr>
+                    <td>Dokter yang dirujuk</td>
+                    <td>:</td>
+                    <td>{{ $riwayatPasien->rujukan_ke->dokter->nama }}</td>
+                  </tr>
+                  <tr>
+                    <td>Keterangan</td>
+                    <td>:</td>
+                    <td>{{ $riwayatPasien->rujukan_ke->description }}</td>
+                  </tr>
                 @endif
-              </p>
+              </table>
             </div>
             <div class="col-md-6 col-12">
-              Rujukan Ke :
-              <p>
-                @if ($riwayatPasien->rujukan_ke<>null)
-                  {{ $riwayatPasien->rujukan_ke->id }}
+              <b>Rujukan Ke</b>
+              <table>
+                @if ($riwayatPasien->rujukan_dari<>null)
+                  <tr>
+                    <td>Dokter yang merujuk</td>
+                    <td>:</td>
+                    <td>{{ $riwayatPasien->rujukan_dari->dokter_asal->nama }}</td>
+                  </tr>
+                  <tr>
+                    <td>Poli/Unit</td>
+                    <td>:</td>
+                    <td>{{ $riwayatPasien->rujukan_dari->riwayat_pasien_rujukan->log_type }}</td>
+                  </tr>
+                  <tr>
+                    <td>Dokter yang dirujuk</td>
+                    <td>:</td>
+                    <td>{{ $riwayatPasien->rujukan_dari->dokter->nama }}</td>
+                  </tr>
+                  <tr>
+                    <td>Keterangan</td>
+                    <td>:</td>
+                    <td>{{ $riwayatPasien->rujukan_dari->description }}</td>
+                  </tr>
                 @endif
-              </p>
+              </table>
             </div>
             </div>
           </div>
