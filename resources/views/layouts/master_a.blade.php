@@ -34,11 +34,32 @@
     <link rel="stylesheet" href="{{ asset('atlantis/js/plugin/datepicker/css/bootstrap-datepicker.css?v=001') }}">
     <link rel="stylesheet" href="{{ asset('atlantis/js/plugin/select2/dist/css/select2.css?v=001') }}">
     <link rel="stylesheet" href="{{ asset('atlantis/css/custom.css?v=001') }}">
+    <style>
+      #overlay {
+        background: rgba(225, 225, 225, 0.5);
+        z-index: 100000;
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .star { 
+        margin: 25% 50%;
+        transform-origin:50% 50%;
+        animation:2s rotateRight infinite linear; 
+      }
 
+      @keyframes rotateRight{
+        100%{ transform:rotate(360deg); }
+      }
+    </style>
     @yield("css")
 </head>
 
 <body>
+    <div id="overlay" style="display: none;"><img src="{{URL::asset('assets/img/favicon.png')}}" class="star"></div>
     <div class="wrapper">
         <div class="main-header">
             <div class="logo-header" data-background-color="white">
@@ -82,8 +103,8 @@
                                                     alt="image profile" class="avatar-img rounded">
                                             </div>
                                             <div class="u-text">
-                                                <h4>Hizrian</h4>
-                                                <p class="text-muted">hello@example.com</p>
+                                                <h4>{{ Auth::user()->name }}</h4>
+                                                <p class="text-muted">{{ Auth::user()->email }}</p>
                                             </div>
                                         </div>
                                     </li>

@@ -277,9 +277,7 @@ class PendaftaranController extends Controller
 
                 case LogType::RAWAT_INAP:
                     $dataDetail = LogRawatInap::where('id', '=', $riwayatPasien->log_id)->first();
-                    // dd($dataDetail->rawat_inap_layanan);
                     $riwayatPasien  = $riwayatPasien;
-                    // $information    = json_decode($dataDetail->information);
                     if ($dataDetail->kamar_id=='') {
                         $kamarList      = Kamar::get();
                         $dokterList     = Karyawan::where('tipe', '=', 'Dokter')->get();

@@ -186,16 +186,20 @@
   };
 
   function submit_form(formNameId) {
+    $('#overlay').show();
     $('#' + formNameId).ajaxForm({
       success: function(response) {
         if(response.status === true) {
+          $('#overlay').hide();
           swal(response.message);
           location.reload();
         } else {
+          $('#overlay').hide();
           swal(response.message);
         }
       },
       error: function() {
+        $('#overlay').hide();
         swal('Transaksi Error');
       }
     }).submit();
