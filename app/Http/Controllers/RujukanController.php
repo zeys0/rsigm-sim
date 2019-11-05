@@ -67,7 +67,8 @@ class RujukanController extends Controller
                     $riwayatPasien->id,
                     $request->dokter_id,
                     Auth::user()->id,
-                    $request->description
+                    $request->description,
+                    $request->dokter_asal_id
                 );
             }
 
