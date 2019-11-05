@@ -2,8 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Repositories\KaryawanRepository;
-use App\Repositories\RiwayatPasienRepository;
 use Illuminate\Http\Request;
 use App\Http\Requests\PendaftaranRequest;
 use App\Http\Responses\IgdFormResponse;

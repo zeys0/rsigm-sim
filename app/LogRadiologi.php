@@ -2,6 +2,7 @@
 
 namespace App;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 
 class LogRadiologi extends Model
@@ -22,6 +23,10 @@ class LogRadiologi extends Model
         'status',
     ];
 
+    protected $dates = [
+        'datetime',
+    ];
+
     public function pasien()
     {
         return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
@@ -40,6 +45,11 @@ class LogRadiologi extends Model
     public function teknikRadiologi()
     {
         return $this->belongsTo('App\MasterTeknikRadiologi', 'teknik_radiologi_id', 'id');
+    }
+
+    public function getDatetime()
+    {
+        return $this->datetime->format('d M Y');
     }
 }
 

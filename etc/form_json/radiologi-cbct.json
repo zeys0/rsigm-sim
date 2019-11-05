@@ -17,9 +17,18 @@
                 },
                 {
                     "type": "input",
-                    "label": "Tipe Radiologi",
+                    "label": "Jenis Pemeriksaan Radiologi",
                     "name": "teknik_radiologi_nama",
                     "readonly": true
+                },
+                {
+                    "type": "lists.riwayat_dosis_radiologi"
+                },
+                {
+                    "type": "inputs.measurement",
+                    "label": "Riwayat Dosis",
+                    "name": "dosis",
+                    "unit": "msv"
                 }
             ],
             [

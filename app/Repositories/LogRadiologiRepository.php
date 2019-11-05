@@ -21,6 +21,17 @@ class LogRadiologiRepository implements LogRepository
     }
 
     /**
+     * Ambil seluruh data log Radiologi untuk seorang pasien
+     *
+     * @param int $pasienId
+     * @return mixed
+     */
+    public function getByPasien(int $pasienId)
+    {
+        return LogRadiologi::where('pasien_id', '=', $pasienId)->get();
+    }
+
+    /**
      * Mengambil data log radiologi diantara 2 tanggal.
      *
      * @param string $startDate
