@@ -84,7 +84,7 @@
                   </div>
                 </div>
                 <div id="modal-body" class="modal-body">
-                    <form id="form-rujukan" method="POST" action="{{ url('rujukan/create') }}">\
+                    <form id="form-rujukan" method="POST" action="{{ url('rujukan/create') }}" data-parsley-validate>
                       {{ csrf_field() }} {{ method_field('POST') }}
                       <input type="hidden" id="rujukan_log_pendaftaran_id" name="log_pendaftaran_id" value="{{ $logPendaftaran->id }}">
                       <input type="hidden" id="rujukan_riwayat_pasien_asal_id" name="riwayat_pasien_asal_id" value="{{ $logPendaftaran->id }}">
@@ -92,7 +92,7 @@
                       <div class="form-group form-inline">
                         <label class="col-md-4 col-form-label" style="text-align: left;">Dokter yang Merujuk</label>
                         <div class="col-md-8 p-0">
-                          <select id="dokter_asal_id" name="dokter_asal_id" class="form-group input-full required select2" style="width: 100%;">
+                          <select id="dokter_asal_id" name="dokter_asal_id" class="form-group input-full required select2" style="width: 100%;" required data-parsley-errors-messages-disabled>
                             @foreach($dokterList as $dokter)
                               <option value="{{$dokter->id}}">{{$dokter->nama}}</option>
                             @endforeach
@@ -102,7 +102,7 @@
                       <div class="form-group form-inline">
                         <label class="col-md-4 col-form-label" style="text-align: left;">Rujukan Ke</label>
                         <div class="col-md-8 p-0">
-                          <select id="unit_id" name="unit_id" class="form-group input-full required select2" style="width: 100%;">
+                          <select id="unit_id" name="unit_id" class="form-group input-full required select2" style="width: 100%;" required data-parsley-errors-messages-disabled>
                             @foreach($unitList as $unit)
                               <option value="{{$unit->id}}">{{$unit->unit}}</option>
                             @endforeach
@@ -122,7 +122,7 @@
                       <div class="form-group form-inline">
                         <label class="col-md-4 col-form-label" style="text-align: left;">Keterangan</label>
                         <div class="col-md-8 p-0">
-                          <textarea id="description" name="description" class="form-control input-full" placeholder="Keterangan" rows="3"></textarea>
+                          <textarea id="description" name="description" class="form-control input-full" placeholder="Keterangan" rows="3" required data-parsley-errors-messages-disabled></textarea>
                         </div>
                       </div>
                       <div class="form-group form-inline float-right">
