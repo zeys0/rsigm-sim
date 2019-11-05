@@ -29,9 +29,7 @@
                     "label": "Riwayat Dosis",
                     "name": "dosis",
                     "unit": "msv"
-                }
-            ],
-            [
+                },
                 {
                     "type": "checkbox",
                     "options": [
