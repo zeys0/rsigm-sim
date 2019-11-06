@@ -56,7 +56,7 @@
       }
 
       .parsley-error {
-        border-color: #dc3545;
+        border-color: #dc3545 !important;
       }
     </style>
     @yield("css")
