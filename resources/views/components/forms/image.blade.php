@@ -5,4 +5,22 @@
             value="{{ isset($readonly) && $readonly && $value == '' ? '-' : $value }}"
             placeholder="{{ $placeholder ?? $label }}" {{ isset($readonly) && $readonly ? 'readonly' : '' }} multiple />
     </div>
+    <br><br><br>
+    <div class="col-md-6 ml-auto mr-auto">
+        <div class="row image-gallery">
+            <a href="https://source.unsplash.com/eWFdaPRFjwE/1500x1000" data-fancybox="images"
+                class="col-6 col-md-3 mb-4">
+                <img src="https://source.unsplash.com/eWFdaPRFjwE/240x160" class="img-fluid" />
+            </a>
+            <a href="https://source.unsplash.com/eWFdaPRFjwE/1500x1000" data-fancybox="images"
+                class="col-6 col-md-3 mb-4">
+                <img src="https://source.unsplash.com/eWFdaPRFjwE/240x160" class="img-fluid" />
+            </a>
+            <a href="https://source.unsplash.com/eWFdaPRFjwE/1500x1000" data-fancybox="images"
+                class="col-6 col-md-3 mb-4">
+                <img src="https://source.unsplash.com/eWFdaPRFjwE/240x160" class="img-fluid" />
+            </a>
+        </div>
+    </div>
+
 </div>
