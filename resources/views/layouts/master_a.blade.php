@@ -54,6 +54,10 @@
       @keyframes rotateRight{
         100%{ transform:rotate(360deg); }
       }
+
+      .parsley-error {
+        border-color: #dc3545 !important;
+      }
     </style>
     @yield("css")
 </head>
@@ -177,6 +181,7 @@
 
     <!-- Sweet Alert -->
     <script src="{{ asset('atlantis/js/plugin/sweetalert/sweetalert.min.js') }}"></script>
+    <script src="{{ asset('atlantis/js/plugin/parsleyjs/dist/parsley.min.js') }}"></script>
 
     <!-- Atlantis JS -->
     <script src="{{ asset('atlantis/js/atlantis.min.js') }}"></script>

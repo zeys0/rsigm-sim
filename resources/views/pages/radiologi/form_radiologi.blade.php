@@ -18,7 +18,10 @@
               <tr>
                 <td>Dokter yang merujuk</td>
                 <td>:</td>
-                <td>{{ $riwayatPasien->rujukan_ke->dokter_asal->nama }}</td>
+                <td>
+                  @if ($riwayatPasien->rujukan_ke<>null)
+                    {{ $riwayatPasien->rujukan_ke->dokter_asal->nama }}
+                  @endif
               </tr>
               <tr>
                 <td>Poli/Unit</td>
@@ -28,7 +31,11 @@
               <tr>
                 <td>Dokter yang dirujuk</td>
                 <td>:</td>
-                <td>{{ $riwayatPasien->rujukan_ke->dokter->nama }}</td>
+                <td>
+                  @if ($riwayatPasien->rujukan_ke<>null)
+                    {{ $riwayatPasien->rujukan_ke->dokter->nama }}
+                  @endif
+                </td>
               </tr>
               <tr>
                 <td>Keterangan</td>
@@ -45,7 +52,11 @@
               <tr>
                 <td>Dokter yang merujuk</td>
                 <td>:</td>
-                <td>{{ $riwayatPasien->rujukan_dari->dokter_asal->nama }}</td>
+                <td>
+                  @if ($riwayatPasien->rujukan_dari<>null)
+                    {{ $riwayatPasien->rujukan_dari->dokter_asal->nama }}
+                  @endif
+                  </td>
               </tr>
               <tr>
                 <td>Poli/Unit</td>
@@ -55,7 +66,11 @@
               <tr>
                 <td>Dokter yang dirujuk</td>
                 <td>:</td>
-                <td>{{ $riwayatPasien->rujukan_dari->dokter->nama }}</td>
+                <td>
+                  @if ($riwayatPasien->rujukan_dari<>null)
+                    {{ $riwayatPasien->rujukan_dari->dokter->nama }}
+                  @endif
+                </td>
               </tr>
               <tr>
                 <td>Keterangan</td>
