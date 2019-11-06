@@ -194,6 +194,7 @@
   };
 
   function simpan_rujukan(){
+    $('#overlay').show();
     $('#form-rujukan').ajaxForm({
       success:  function(response){
         if (response.status==true){
