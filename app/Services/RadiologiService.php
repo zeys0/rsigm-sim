@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Repositories\LogRadiologiRepository;
 use Illuminate\Http\Request;
+use App\RadiologiImage;
 use Image;
 
 class RadiologiService
