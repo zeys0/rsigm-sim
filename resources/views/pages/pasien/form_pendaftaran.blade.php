@@ -224,7 +224,7 @@
             </div>
 
             <div class="row">
-              <div class="col-md-6">
+              <div class="col-md-12 col-12">
                 <div class="form-group form-inline">
                   <label class="col-md-4 label-control" style="text-align: left;">Keluhan Utama</label>
                   <div class="col-md-8 p-0">
@@ -273,16 +273,14 @@
                     </select>
                   </div>
                 </div>
-              </div>
-              <div class="col-md-6">
                 <div class="form-group form-inline form-check">
-                  <label class="form-check-label float-left">
+                  <label class="col-12 form-check-label float-left">
                     <input type="checkbox" id="oral_screening" name="oral_screening" class="form-check-input">
                     <span class="form-check-sign">Lakukan Oral Screening</span>
                   </label>
                 </div>
                 <div class="form-group form-inline form-check">
-                  <div class="form-group row" id="alert_oral_screening">
+                  <div class="col-12 form-group" id="alert_oral_screening">
                   </div>
                 </div>
               </div>
