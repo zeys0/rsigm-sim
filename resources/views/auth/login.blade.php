@@ -42,7 +42,7 @@
 
         .box_login {
             position: fixed;
-            top: 50%;
+            top: 40%;
             left: 50%;
             width: 30em;
             height: 18em;

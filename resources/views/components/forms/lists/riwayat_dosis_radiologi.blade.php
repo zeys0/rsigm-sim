@@ -12,7 +12,11 @@
           <tr>
             <td>{{ $loop->iteration }}.</td>
             <td>{{ $logRadiologi->getDatetime() }}</td>
-            <td>{{ json_decode($logRadiologi->information)->dosis }} msv</td>
+            @if(isset(json_decode($logRadiologi->information)->dosis))
+              <td>{{ json_decode($logRadiologi->information)->dosis }} msv</td>
+            @else
+              <td>~</td>
+            @endif
           </tr>
         @endforeach
       </tbody>

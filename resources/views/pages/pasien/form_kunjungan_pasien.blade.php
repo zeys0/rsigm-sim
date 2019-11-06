@@ -90,8 +90,8 @@
                       <input type="hidden" id="rujukan_riwayat_pasien_asal_id" name="riwayat_pasien_asal_id" value="{{ $logPendaftaran->id }}">
                       <input type="hidden" id="rujukan_pasien_id" name="pasien_id" value="{{ $logPendaftaran->pasien->id }}">
                       <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Dokter yang Merujuk</label>
-                        <div class="col-md-8 p-0">
+                        <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Dokter yang Merujuk</label>
+                        <div class="col-md-7 col-12 p-0">
                           <select id="dokter_asal_id" name="dokter_asal_id" class="form-group input-full required select2" style="width: 100%;" required data-parsley-errors-messages-disabled>
                             @foreach($dokterList as $dokter)
                               <option value="{{$dokter->id}}">{{$dokter->nama}}</option>
@@ -100,8 +100,8 @@
                         </div>
                       </div>
                       <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Rujukan Ke</label>
-                        <div class="col-md-8 p-0">
+                        <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Rujukan Ke</label>
+                        <div class="col-md-7 col-12 p-0">
                           <select id="unit_id" name="unit_id" class="form-group input-full required select2" style="width: 100%;" required data-parsley-errors-messages-disabled>
                             @foreach($unitList as $unit)
                               <option value="{{$unit->id}}">{{$unit->unit}}</option>
@@ -109,9 +109,19 @@
                           </select>
                         </div>
                       </div>
+                      <div class="form-group form-inline" id="option_teknik_radiologi" style="display: none;">
+                        <label for="agama" class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Jenis Pemeriksaan Radiologi</label>
+                        <div class="col-md-7 col-12 p-0">
+                          <select id="teknik_radiologi_id" name="teknik_radiologi_id" class="form-control-sm select2" style="width: 100%">
+                            @foreach ($teknikRadiologiList as $teknikRadiologi)
+                              <option value="{{ $teknikRadiologi->id }}">{{ $teknikRadiologi->nama }}</option>
+                            @endforeach
+                          </select>
+                        </div>
+                      </div>
                       <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Dokter yang Dirujuk</label>
-                        <div class="col-md-8 p-0">
+                        <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Dokter yang Dirujuk</label>
+                        <div class="col-md-7 col-12 p-0">
                           <select id="dokter_id" name="dokter_id" class="form-group input-full required select2" style="width: 100%;">
                             @foreach($dokterList as $dokter)
                               <option value="{{$dokter->id}}">{{$dokter->nama}}</option>
@@ -120,8 +130,8 @@
                         </div>
                       </div>
                       <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Keterangan</label>
-                        <div class="col-md-8 p-0">
+                        <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Keterangan</label>
+                        <div class="col-md-7 col-12 p-0">
                           <textarea id="description" name="description" class="form-control input-full" placeholder="Keterangan" rows="3" required data-parsley-errors-messages-disabled></textarea>
                         </div>
                       </div>
@@ -160,15 +170,31 @@
     }
   });
 
+  $('#unit_id').on('change', function(){
+    if ($('#unit_id').val()==='1') {
+      $('#option_teknik_radiologi').show();
+      $('#teknik_radiologi_id').attr('required');
+    } else {
+      $('#option_teknik_radiologi').hide();
+      $('#teknik_radiologi_id').removeAttr('required');
+    }
+  });
+
   $('.select2').val(null).trigger('change');
 
   function open_modal(a) {
+    $('#form-rujukan')[0].reset();
+    $('#dokter_asal_id').val(null).trigger('change');
+    $('#unit_id').val(null).trigger('change');
+    $('#teknik_radiologi_id').val(null).trigger('change');
+    $('#dokter_id').val(null).trigger('change');
     $('.modal-title').html('Rujukan Dari : ' + $(a).data('log_type'));
     $('#rujukan_riwayat_pasien_asal_id').val($(a).data('riwayat_pasien_id'));
     $('#modal-rujukan').modal('show');
   };
 
   function simpan_rujukan(){
+    $('#overlay').show();
     $('#form-rujukan').ajaxForm({
       success:  function(response){
         if (response.status==true){

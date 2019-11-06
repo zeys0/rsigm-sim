@@ -20,7 +20,7 @@ class CreateTablePasien extends Migration
                 $table->string('nama', 200);
                 $table->text('alamat');
                 $table->string('agama', 20);
-                $table->char('golongan_darah', 5);
+                $table->char('golongan_darah', 10);
                 $table->date('tanggal_lahir');
                 $table->string('kelamin', 20);
                 $table->string('status_pernikahan', 20);

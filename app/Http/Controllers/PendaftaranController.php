@@ -245,6 +245,7 @@ class PendaftaranController extends Controller
     {
         $logPendaftaran = LogPendaftaran::where('id', '=', $id)->firstOrFail();
         $unitList = MasterUnit::get();
+        $teknikRadiologiList = MasterTeknikRadiologi::get();
         $form = array();
         foreach ($logPendaftaran->riwayat_pasien as $riwayatPasien) {
             switch ($riwayatPasien->log_type) {
@@ -258,12 +259,12 @@ class PendaftaranController extends Controller
                 case LogType::ORAL_SCREENING:
                     $logDetail     = LogOralScreening::where('id', '=', $riwayatPasien->log_id)->first();
 
-                    $data['riwayatPasien']  = $riwayatPasien;
-                    $data['information']    = json_decode($logDetail->information);
-                    $data['sisiGigi']       = $masterDataService->getSisiGigi();
-                    $data['diagnosa']       = $masterDataService->getDiagnosaGigi();
-                    $data['tindakan']       = $masterDataService->getTindakanGigi();
-                    $form[] = View::make('pages.oral_screening.form_oral_screening', $data);
+                    $riwayatPasien  = $riwayatPasien;
+                    $information    = json_decode($logDetail->information);
+                    $sisiGigi       = $masterDataService->getSisiGigi();
+                    $diagnosa       = $masterDataService->getDiagnosaGigi();
+                    $tindakan       = $masterDataService->getTindakanGigi();
+                    $form[] = View::make('pages.oral_screening.form_oral_screening', compact('riwayatPasien', 'information', 'sisiGigi', 'diagnosa', 'tindakan'));
                     break;
                 case LogType::RADIOLOGI:
                     $response = new RadiologiFormResponse(
@@ -305,7 +306,7 @@ class PendaftaranController extends Controller
             }
         }
 
-        return view('pages.pasien.form_kunjungan_pasien', compact('form', 'unitList', 'logPendaftaran'));
+        return view('pages.pasien.form_kunjungan_pasien', compact('form', 'unitList', 'logPendaftaran', 'teknikRadiologiList'));
     }
 
     public function subInstalasi(Request $request)
