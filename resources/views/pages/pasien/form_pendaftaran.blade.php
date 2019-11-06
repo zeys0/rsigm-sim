@@ -58,10 +58,86 @@
                       </div>
                     </div>
                     <div class="form-group form-inline">
+                      <div class="col-md-4" style="padding-left: 10px; padding-right: 10px;">
+                        <select id="identitas" class="input-full" style="height: 42px; color: #495057; font-weight: bold; border: transparent;" onChange="identitasOption();">
+                          <option value="KTP" selected>KTP</option>
+                          <option value="SIM">SIM</option>
+                          <option value="Passport">Passport</option>
+                        </select>
+                      </div>
+                      <div class="col-md-8 p-0">
+                        <div class="input-icon" id="identitas-ktp">
+                          <input type="pokok" id="ktp" name="ktp" class="form-control input-full" placeholder="KTP" value="">
+                          <span id="ktp_icon" class="input-icon-addon">
+                          </span>
+                        </div>
+                        <div class="input-icon" id="identitas-sim">
+                          <input type="text" id="sim" name="sim" class="form-control input-full" placeholder="SIM" value="">
+                          <span id="sim_icon" class="input-icon-addon">
+                          </span>
+                        </div>
+                        <div class="input-icon" id="identitas-passport">
+                          <input type="text" id="passport" name="passport" class="form-control input-full" placeholder="Passport" value="">
+                          <span id="passport_icon" class="input-icon-addon">
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Jenis Kelamin</label>
+                      <div class="col-md-8 p-0">
+                        <div class="form-check" style="justify-content: left;">
+                          <label class="form-radio-label">
+                            <input class="form-radio-input" type="radio" id="kelamin" name="kelamin" value="Laki-laki">
+                            <span class="form-radio-sign"> &nbsp;&nbsp;Laki-laki</span>
+                          </label>
+                          <label class="form-radio-label">
+                            <input class="form-radio-input" type="radio" id="kelamin" name="kelamin" value="Perempuan">
+                            <span class="form-radio-sign"> &nbsp;&nbsp;Perempuan</span>
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Status Pernikahan</label>
+                      <div class="col-md-8 p-0">
+                        <div class="form-check" style="justify-content: left;">
+                          <label class="form-radio-label">
+                            <input class="form-radio-input" type="radio" id="status_pernikahan" name="status_pernikahan" value="Belum Menikah">
+                            <span class="form-radio-sign"> &nbsp;&nbsp;Belum Menikah</span>
+                          </label>
+                          <label class="form-radio-label">
+                            <input class="form-radio-input" type="radio" id="status_pernikahan" name="status_pernikahan" value="Sudah Menikah">
+                            <span class="form-radio-sign"> &nbsp;&nbsp;Sudah Menikah</span>
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Lahir</label>
+                      <div class="col-md-8 p-0">
+                        <input type="text" id="tanggal_lahir" name="tanggal_lahir" class="form-control input-full tanggal" placeholder="Tanggal Lahir" value="{{ date('d-m-Y') }}">
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Alamat Lengkap</label>
                       <div class="col-md-8 p-0">
                         <textarea id="alamat" name="alamat" rows="3" class="form-control input-full"
                           placeholder="Alamat Lengkap"></textarea>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Telepon</label>
+                      <div class="col-md-8 p-0">
+                        <input type="text" id="telp" name="telp" class="form-control input-full" placeholder="Telepon" value="">
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Pekerjaan</label>
+                      <div class="col-md-8 p-0">
+                        <input type="text" id="pekerjaan" name="pekerjaan" class="form-control input-full" placeholder="Pekerjaan" value="">
                       </div>
                     </div>
                     <div class="form-group form-inline">
@@ -96,86 +172,10 @@
                             <input class="form-radio-input" type="radio" id="golongan_darah" name="golongan_darah" value="O">
                             <span class="form-radio-sign"> &nbsp;&nbsp;O</span>
                           </label>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="form-group form-inline">
-                      <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Lahir</label>
-                      <div class="col-md-8 p-0">
-                        <input type="text" id="tanggal_lahir" name="tanggal_lahir" class="form-control input-full tanggal" placeholder="Tanggal Lahir" value="{{ date('d-m-Y') }}">
-                      </div>
-                    </div>
-                    <div class="form-group form-inline">
-                      <label class="col-md-4 col-form-label" style="text-align: left;">Jenis Kelamin</label>
-                      <div class="col-md-8 p-0">
-                        <div class="form-check" style="justify-content: left;">
                           <label class="form-radio-label">
-                            <input class="form-radio-input" type="radio" id="kelamin" name="kelamin" value="Laki-laki">
-                            <span class="form-radio-sign"> &nbsp;&nbsp;Laki-laki</span>
+                            <input class="form-radio-input" type="radio" id="golongan_darah" name="golongan_darah" value="Tidak Tahu">
+                            <span class="form-radio-sign"> &nbsp;&nbsp;Tidak Tahu</span>
                           </label>
-                          <label class="form-radio-label">
-                            <input class="form-radio-input" type="radio" id="kelamin" name="kelamin" value="Perempuan">
-                            <span class="form-radio-sign"> &nbsp;&nbsp;Perempuan</span>
-                          </label>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="form-group form-inline">
-                      <label class="col-md-4 col-form-label" style="text-align: left;">Status Pernikahan</label>
-                      <div class="col-md-8 p-0">
-                        <div class="form-check" style="justify-content: left;">
-                          <label class="form-radio-label">
-                            <input class="form-radio-input" type="radio" id="status_pernikahan" name="status_pernikahan" value="Belum Menikah">
-                            <span class="form-radio-sign"> &nbsp;&nbsp;Belum Menikah</span>
-                          </label>
-                          <label class="form-radio-label">
-                            <input class="form-radio-input" type="radio" id="status_pernikahan" name="status_pernikahan" value="Sudah Menikah">
-                            <span class="form-radio-sign"> &nbsp;&nbsp;Sudah Menikah</span>
-                          </label>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="form-group form-inline">
-                      <label class="col-md-4 col-form-label" style="text-align: left;">Pekerjaan</label>
-                      <div class="col-md-8 p-0">
-                        <input type="text" id="pekerjaan" name="pekerjaan" class="form-control input-full" placeholder="Pekerjaan" value="">
-                      </div>
-                    </div>
-                    <div class="form-group form-inline">
-                      <label class="col-md-4 col-form-label" style="text-align: left;">Telepon</label>
-                      <div class="col-md-8 p-0">
-                        <input type="text" id="telp" name="telp" class="form-control input-full" placeholder="Telepon" value="">
-                      </div>
-                    </div>
-                    <div class="form-group form-inline">
-                      <label class="col-md-4 col-form-label" style="text-align: left;">KTP</label>
-                      <div class="col-md-8 p-0">
-                        <div class="input-icon">
-                          <input type="pokok" id="ktp" name="ktp" class="form-control input-full" placeholder="KTP" value="">
-                          <span id="ktp_icon" class="input-icon-addon">
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="form-group form-inline">
-                      <label class="col-md-4 col-form-label" style="text-align: left;">SIM</label>
-                      <div class="col-md-8 p-0">
-                        <div class="input-icon">
-                          <input type="text" id="sim" name="sim" class="form-control input-full" placeholder="SIM" value="">
-                          <span id="sim_icon" class="input-icon-addon">
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="form-group form-inline">
-                      <label class="col-md-4 col-form-label" style="text-align: left;">Passport</label>
-                      <div class="col-md-8 p-0">
-                        <div class="input-icon">
-                          <input type="text" id="passport" name="passport" class="form-control input-full" placeholder="Passport" value="">
-                          <span id="passport_icon" class="input-icon-addon">
-                          </span>
                         </div>
                       </div>
                     </div>
@@ -323,6 +323,8 @@
 
   $('#option_unit').hide();
   $('#option_igd').hide();
+  identitasOption();
+
   $('#option_teknik_radiologi').hide();
 
   $('.select2').val(null).trigger('change');
@@ -657,5 +659,36 @@
   function formatRepoSelection(repo) {
     return repo.nama || repo.nama;
   }
+
+  function identitasOption() {
+    $('#ktp').val('');
+    $('#sim').val('');
+    $('#passport').val('');
+    switch ($('#identitas').val()) {
+      case 'KTP':
+        $('#identitas-ktp').show();
+        $('#identitas-sim').hide();
+        $('#identitas-passport').hide();
+        break;
+      
+      case 'SIM':
+        $('#identitas-ktp').hide();
+        $('#identitas-sim').show();
+        $('#identitas-passport').hide();
+        break;
+      
+      case 'Passport':
+        $('#identitas-ktp').hide();
+        $('#identitas-sim').hide();
+        $('#identitas-passport').show();
+        break;
+
+      default:
+        $('#identitas-ktp').show();
+        $('#identitas-sim').hide();
+        $('#identitas-passport').hide();
+        break;
+    }
+  };
 </script>
 @endpush
