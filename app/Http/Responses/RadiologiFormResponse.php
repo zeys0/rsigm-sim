@@ -6,20 +6,23 @@ use App\RiwayatPasien;
 use Illuminate\Contracts\Support\Responsable;
 use App\LogRadiologi;
 use App\MasterForm;
+use App\RadiologiImage;
 
 class RadiologiFormResponse implements Responsable
 {
     private $radiologi;
     private $riwayatPasien;
     private $information;
+    private $radiologi_image;
 
     /**
      * Create new instances for dependencies.
      *
      * @param $radiologi
      */
-    public function __construct(LogRadiologi $radiologi, RiwayatPasien $riwayatPasien)
+    public function __construct(LogRadiologi $radiologi, RiwayatPasien $riwayatPasien, RadiologiImage $radiologi_image)
     {
+        $this->radiologi_image = $radiologi_image;
         $this->riwayatPasien = $riwayatPasien;
         $this->radiologi = $radiologi;
         $this->information = json_decode($radiologi->information);
