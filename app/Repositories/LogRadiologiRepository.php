@@ -3,6 +3,7 @@
 namespace App\Repositories;
 
 use App\LogRadiologi;
+use App\RadiologiImage;
 use App\Models\StatusTransaksi;
 use Debugbar;
 use DB;
@@ -91,5 +92,16 @@ class LogRadiologiRepository implements LogRepository
                     'dokter_id' => $dokterId,
                 ]
             );
+    }
+
+    /**
+     * Ambil data Radiologi Image
+     *
+     * @param int $radiologiId
+     * @return mixed
+     */
+    public function getImage(int $radiologiId)
+    {
+        return RadiologiImage::where('log_radiologi_id', '=', $radiologiId)->first();
     }
 }
