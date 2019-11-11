@@ -143,6 +143,9 @@
                     </div>
                     <div class="form-group" style="font-size: 14px; font-weight: bold; margin-bottom: 15px;">
                         <div class="form-check">
+                            <label class="form-check-label float-left" style="margin-right: 0px;">
+                                <a href="/"><span class="form-check-sign float-right">Login</span></a>
+                            </label>
                             <label class="form-check-label float-right" style="margin-right: 0px;">
                                 <a href="{{ route('password.request') }}"><span class="form-check-sign float-right">Lupa
                                         Password ?</span></a>
