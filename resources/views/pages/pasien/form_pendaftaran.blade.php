@@ -411,6 +411,7 @@
       }
     }).then((Confirm) => {
       if (Confirm) {
+        $('#overlay').show();
         var dataForm = $("#form_pendaftaran").serialize();
         $.ajax({
           headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
@@ -419,6 +420,7 @@
           data: dataForm,
           success: function (response) {
             if (response.status == true) {
+              $('#overlay').hide();
               swal({
                 title: response.message,
                 type: "success",
@@ -437,6 +439,7 @@
                 }
               });
             } else {
+              $('#overlay').hide();
               swal({
                 title: response.message,
                 type: 'error',
@@ -446,16 +449,18 @@
           },
           error: function (jqXHR, textStatus, errorThrown) {
             if (jqXHR.status == 422) {
-                swal({
-                    title: jqXHR.responseJSON.message,
-                    text: Object.values(jqXHR.responseJSON.errors).map(error => error[0]).join('\n'),
-                    type: 'error',
-                    icon: 'error'
-                });
+              $('#overlay').hide();
+              swal({
+                title: jqXHR.responseJSON.message,
+                text: Object.values(jqXHR.responseJSON.errors).map(error => error[0]).join('\n'),
+                type: 'error',
+                icon: 'error'
+              });
             }
           }
         });
       } else {
+        $('#overlay').hide();
         swal.close();
       }
     });
