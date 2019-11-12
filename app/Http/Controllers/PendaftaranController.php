@@ -244,7 +244,7 @@ class PendaftaranController extends Controller
     public function detailKunjunganPasien(string $id, LogIgdRepository $logIgdRepository, LogRadiologiRepository $logRadiologiRepository, LogSpesialisRepository $logSpesialisRepository, MasterDataService $masterDataService)
     {
         $logPendaftaran = LogPendaftaran::where('id', '=', $id)->firstOrFail();
-        $unitList = MasterUnit::get();
+        $unitList = MasterUnit::where('deleted_at', '=', null)->get();
         $teknikRadiologiList = MasterTeknikRadiologi::get();
         $form = array();
         foreach ($logPendaftaran->riwayat_pasien as $riwayatPasien) {

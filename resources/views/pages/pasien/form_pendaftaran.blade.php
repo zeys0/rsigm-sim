@@ -120,39 +120,6 @@
                       </div>
                     </div>
                     <div class="form-group form-inline">
-                      <label class="col-md-4 col-form-label" style="text-align: left;">Alamat Lengkap</label>
-                      <div class="col-md-8 p-0">
-                        <textarea id="alamat" name="alamat" rows="3" class="form-control input-full"
-                          placeholder="Alamat Lengkap"></textarea>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="form-group form-inline">
-                      <label class="col-md-4 col-form-label" style="text-align: left;">Telepon</label>
-                      <div class="col-md-8 p-0">
-                        <input type="text" id="telp" name="telp" class="form-control input-full" placeholder="Telepon" value="">
-                      </div>
-                    </div>
-                    <div class="form-group form-inline">
-                      <label class="col-md-4 col-form-label" style="text-align: left;">Pekerjaan</label>
-                      <div class="col-md-8 p-0">
-                        <input type="text" id="pekerjaan" name="pekerjaan" class="form-control input-full" placeholder="Pekerjaan" value="">
-                      </div>
-                    </div>
-                    <div class="form-group form-inline">
-                      <label class="col-md-4 col-form-label" style="text-align: left;">Agama</label>
-                      <div class="col-md-8 p-0">
-                        <select id="agama" name="agama" class="form-group input-full required select2" style="width: 100%;">
-                          <option value="Islam" selected>Islam</option>
-                          <option value="Kristen">Kristen</option>
-                          <option value="Khatolik">Khatolik</option>
-                          <option value="Hindu">Hindu</option>
-                          <option value="Budha">Budha</option>
-                        </select>
-                      </div>
-                    </div>
-                    <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Golongan Darah</label>
                       <div class="col-md-8 p-0">
                         <div class="form-check" style="justify-content: left;">
@@ -180,9 +147,96 @@
                       </div>
                     </div>
                     <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Agama</label>
+                      <div class="col-md-8 p-0">
+                        <select id="agama" name="agama" class="form-group input-full required select2" style="width: 100%;">
+                          <option value="Islam" selected>Islam</option>
+                          <option value="Kristen">Kristen</option>
+                          <option value="Khatolik">Khatolik</option>
+                          <option value="Hindu">Hindu</option>
+                          <option value="Budha">Budha</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Alamat</label>
+                      <div class="col-md-8 p-0">
+                        <textarea id="alamat" name="alamat" rows="2" class="form-control input-full"
+                          placeholder="Alamat"></textarea>
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Provinsi</label>
+                      <div class="col-md-8 p-0">
+                        <select id="agama" name="agama" class="form-group input-full required select2" style="width: 100%;">
+                          <option value="Islam" selected>Islam</option>
+                          <option value="Kristen">Kristen</option>
+                          <option value="Khatolik">Khatolik</option>
+                          <option value="Hindu">Hindu</option>
+                          <option value="Budha">Budha</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Kota</label>
+                      <div class="col-md-8 p-0">
+                        <select id="agama" name="agama" class="form-group input-full required select2" style="width: 100%;">
+                          <option value="Islam" selected>Islam</option>
+                          <option value="Kristen">Kristen</option>
+                          <option value="Khatolik">Khatolik</option>
+                          <option value="Hindu">Hindu</option>
+                          <option value="Budha">Budha</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Kecamatan</label>
+                      <div class="col-md-8 p-0">
+                        <select id="agama" name="agama" class="form-group input-full required select2" style="width: 100%;">
+                          <option value="Islam" selected>Islam</option>
+                          <option value="Kristen">Kristen</option>
+                          <option value="Khatolik">Khatolik</option>
+                          <option value="Hindu">Hindu</option>
+                          <option value="Budha">Budha</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Kelurahan</label>
+                      <div class="col-md-8 p-0">
+                        <select id="agama" name="agama" class="form-group input-full required select2" style="width: 100%;">
+                          <option value="Islam" selected>Islam</option>
+                          <option value="Kristen">Kristen</option>
+                          <option value="Khatolik">Khatolik</option>
+                          <option value="Hindu">Hindu</option>
+                          <option value="Budha">Budha</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Telepon</label>
+                      <div class="col-md-8 p-0">
+                        <input type="text" id="telp" name="telp" class="form-control input-full" placeholder="Telepon" value="">
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Pendidikan Terakhir</label>
+                      <div class="col-md-8 p-0">
+                        <input type="text" id="pendidikan_terakhir" name="pendidikan_terakhir" class="form-control input-full" placeholder="Pekerjaan" value="">
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Pekerjaan</label>
+                      <div class="col-md-8 p-0">
+                        <input type="text" id="pekerjaan" name="pekerjaan" class="form-control input-full" placeholder="Pekerjaan" value="">
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Alergi</label>
                       <div class="col-md-8 p-0">
-                        <textarea id="alergi" name="alergi" rows="3" class="form-control input-full"
+                        <textarea id="alergi" name="alergi" rows="2" class="form-control input-full"
                           placeholder="Alergi"></textarea>
                       </div>
                     </div>
@@ -225,6 +279,25 @@
 
             <div class="row">
               <div class="col-md-12 col-12">
+                <div class="form-group form-inline">
+                  <label class="col-md-4 col-form-label" style="text-align: left;">Tipe Pasien</label>
+                  <div class="col-md-8 p-0">
+                    <div class="form-check" style="justify-content: left;">
+                      <label class="form-radio-label">
+                        <input class="form-radio-input" type="radio" id="tipe_pasien" name="tipe_pasien" value="Umum">
+                        <span class="form-radio-sign"> &nbsp;&nbsp;Umum</span>
+                      </label>
+                      <label class="form-radio-label">
+                        <input class="form-radio-input" type="radio" id="tipe_pasien" name="tipe_pasien" value="Pediatric">
+                        <span class="form-radio-sign"> &nbsp;&nbsp;Pediatric</span>
+                      </label>
+                      <label class="form-radio-label">
+                        <input class="form-radio-input" type="radio" id="tipe_pasien" name="tipe_pasien" value="Geriatri">
+                        <span class="form-radio-sign"> &nbsp;&nbsp;Geriatri</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
                 <div class="form-group form-inline">
                   <label class="col-md-4 label-control" style="text-align: left;">Keluhan Utama</label>
                   <div class="col-md-8 p-0">
