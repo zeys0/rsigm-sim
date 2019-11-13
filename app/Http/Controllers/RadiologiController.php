@@ -31,9 +31,11 @@ class RadiologiController extends Controller
     public function show($id, LogRadiologiRepository $logRadiologiRepository, RiwayatPasienRepository $riwayatPasienRepository)
     {
         $radiologi = $logRadiologiRepository->get($id);
+        $radiologi_image = $logRadiologiRepository->getImage($id);
 
         return new RadiologiFormResponse(
             $radiologi,
+            $radiologi_image,
             $riwayatPasienRepository->get('Radiologi', $id),
         );
     }

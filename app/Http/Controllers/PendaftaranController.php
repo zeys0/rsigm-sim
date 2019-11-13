@@ -21,7 +21,6 @@ use App\MasterUnit;
 use App\RiwayatPasien;
 use App\Kamar;
 use App\DefaultTerapiGigi;
-
 use Carbon\Carbon;
 use App\Karyawan;
 use App\LogRawatInap;
@@ -257,35 +256,36 @@ class PendaftaranController extends Controller
                     $form[] = $response->toView();
                     break;
                 case LogType::ORAL_SCREENING:
-                    $logDetail     = LogOralScreening::where('id', '=', $riwayatPasien->log_id)->first();
+                    $logDetail = LogOralScreening::where('id', '=', $riwayatPasien->log_id)->first();
 
-                    $riwayatPasien  = $riwayatPasien;
-                    $information    = json_decode($logDetail->information);
-                    $sisiGigi       = $masterDataService->getSisiGigi();
-                    $diagnosa       = $masterDataService->getDiagnosaGigi();
-                    $tindakan       = $masterDataService->getTindakanGigi();
+                    $riwayatPasien = $riwayatPasien;
+                    $information = json_decode($logDetail->information);
+                    $sisiGigi = $masterDataService->getSisiGigi();
+                    $diagnosa = $masterDataService->getDiagnosaGigi();
+                    $tindakan = $masterDataService->getTindakanGigi();
                     $form[] = View::make('pages.oral_screening.form_oral_screening', compact('riwayatPasien', 'information', 'sisiGigi', 'diagnosa', 'tindakan'));
                     break;
                 case LogType::RADIOLOGI:
                     $response = new RadiologiFormResponse(
                         $logRadiologiRepository->get($riwayatPasien->log_id),
-                        $riwayatPasien
+                        $riwayatPasien,
+                        $logRadiologiRepository->getImage($riwayatPasien->log_id)
                     );
                     $form[] = $response->toView();
                     break;
 
                 case LogType::RAWAT_INAP:
                     $dataDetail = LogRawatInap::where('id', '=', $riwayatPasien->log_id)->first();
-                    $riwayatPasien  = $riwayatPasien;
-                    if ($dataDetail->kamar_id=='') {
-                        $kamarList      = Kamar::get();
-                        $dokterList     = Karyawan::where('tipe', '=', 'Dokter')->get();
-                        $karyawanList   = Karyawan::get();
-                        $tindakanList   = DefaultTerapiGigi::get();
+                    $riwayatPasien = $riwayatPasien;
+                    if ($dataDetail->kamar_id == '') {
+                        $kamarList = Kamar::get();
+                        $dokterList = Karyawan::where('tipe', '=', 'Dokter')->get();
+                        $karyawanList = Karyawan::get();
+                        $tindakanList = DefaultTerapiGigi::get();
                         $form[] = View::make('pages.rawat_inap.form_rawat_inap', compact('riwayatPasien', 'dataDetail', 'kamarList', 'dokterList', 'karyawanList', 'tindakanList'));
                     } else {
-                        $karyawanList   = Karyawan::get();
-                        $tindakanList   = DefaultTerapiGigi::get();
+                        $karyawanList = Karyawan::get();
+                        $tindakanList = DefaultTerapiGigi::get();
                         $form[] = View::make('pages.rawat_inap.form_rawat_inap', compact('riwayatPasien', 'dataDetail', 'karyawanList', 'tindakanList'));
                     }
                     break;
@@ -312,10 +312,10 @@ class PendaftaranController extends Controller
     public function subInstalasi(Request $request)
     {
         $response = array(
-            'status'    => true,
-            'message'   => 'Test Response',
-            'note'      => $request->id,
-            'data'      => ''
+            'status' => true,
+            'message' => 'Test Response',
+            'note' => $request->id,
+            'data' => '',
         );
 
         return response()->json($response);

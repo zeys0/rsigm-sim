@@ -3,16 +3,17 @@
 namespace App\Repositories;
 
 use App\LogRadiologi;
+use App\RadiologiImage;
 use App\Models\StatusTransaksi;
-use Debugbar;
 use DB;
 
 class LogRadiologiRepository implements LogRepository
 {
     /**
-     * Ambil data log Radiologi
+     * Ambil data log Radiologi.
      *
      * @param int $radiologiId
+     *
      * @return mixed
      */
     public function get(int $radiologiId)
@@ -21,9 +22,10 @@ class LogRadiologiRepository implements LogRepository
     }
 
     /**
-     * Ambil seluruh data log Radiologi untuk seorang pasien
+     * Ambil seluruh data log Radiologi untuk seorang pasien.
      *
      * @param int $pasienId
+     *
      * @return mixed
      */
     public function getByPasien(int $pasienId)
@@ -91,5 +93,17 @@ class LogRadiologiRepository implements LogRepository
                     'dokter_id' => $dokterId,
                 ]
             );
+    }
+
+    /**
+     * Ambil data Radiologi Image.
+     *
+     * @param int $radiologiId
+     *
+     * @return mixed
+     */
+    public function getImage(int $radiologiId)
+    {
+        return RadiologiImage::where('log_radiologi_id', '=', $radiologiId)->latest('created_at')->first();
     }
 }
