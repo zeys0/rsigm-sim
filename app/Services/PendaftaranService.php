@@ -75,7 +75,7 @@ class PendaftaranService
         }
 
         if ($request->oral_screening == 'on') {
-            $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId);
+            $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $request->tipe_pasien);
         }
 
         return $pasienId;

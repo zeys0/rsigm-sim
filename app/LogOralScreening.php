@@ -12,6 +12,7 @@ class LogOralScreening extends Model
     protected $fillable = [
         'id',
         'log_pendaftaran_id',
+        'tipe_pasien',
         'datetime',
         'user_id',
         'dokter_id',
