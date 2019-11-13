@@ -40,7 +40,8 @@ Route::group(
         Route::prefix('oralScreening')->group(
             function () {
                 Route::get('', 'OralScreeningController@index');
-                Route::post('update', 'OralScreeningController@updateOralScreening');
+                Route::post('update', 'OralScreeningController@update');
+                Route::post('updateOdontogram', 'OralScreeningController@updateOdontogram');
                 Route::post('store', 'OralScreeningController@dataOralScreening');
                 Route::get('dataDetailOralScreening', 'OralScreeningController@formOralScreening');
             }

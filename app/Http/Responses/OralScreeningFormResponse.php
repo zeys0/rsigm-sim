@@ -1,0 +1,75 @@
+<?php
+
+namespace App\Http\Responses;
+
+use App\RiwayatPasien;
+use Illuminate\Contracts\Support\Responsable;
+use App\LogOralScreening;
+use App\MasterForm;
+
+class OralScreeningFormResponse implements Responsable
+{
+    private $oralScreening;
+    private $riwayatPasien;
+    private $information;
+
+    /**
+     * Create new instances for dependencies.
+     *
+     * @param $oralScreening
+     */
+    public function __construct(LogOralScreening $oralScreening, RiwayatPasien $riwayatPasien)
+    {
+        $this->riwayatPasien = $riwayatPasien;
+        $this->oralScreening = $oralScreening;
+        $this->information = json_decode($oralScreening->information);
+    }
+
+    /**
+     * Create an HTTP response that represents the object.
+     *
+     * @param \Illuminate\Http\Request $request
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function toResponse($request)
+    {
+        return view('pages.oral_screening.oral_screening_detail', $this->getData());
+    }
+
+    public function toView()
+    {
+        return \View::make('pages.oral_screening.form_oral_screening', $this->getData());
+    }
+
+    protected function getData()
+    {
+        $data = $this->getMergedData();
+        $form = json_decode(MasterForm::find($this->oralScreeningFormType($this->oralScreening->tipe_pasien))->fields, true);
+        $riwayatPasien = $this->riwayatPasien;
+
+        return compact('data', 'form', 'riwayatPasien');
+    }
+
+    private function oralScreeningFormType(String $pasienType)
+    {
+        switch ($pasienType) {
+            case 'Umum':
+                return 'Oral-Screening-1';
+            case 'Pediatric':
+                return 'Oral-Screening-Pediatric-1';
+            case 'Geriatri':
+                return 'Oral-Screening-Geriatri-1';
+        }
+    }
+
+    protected function getMergedData()
+    {
+        $data = [];
+        $data = array_merge($data, json_decode(json_encode($this->oralScreening->pasien), true));
+        $data = array_merge($data, json_decode(json_encode($this->oralScreening), true));
+        $data = array_merge($data, json_decode(json_encode($this->information), true));
+
+        return $data;
+    }
+}

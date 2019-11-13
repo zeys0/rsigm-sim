@@ -1,6 +1,6 @@
 <div class="col-md-{{ 12 / sizeof($tab) }}">
   @foreach ($column as $formItem)
-    @include('components.forms.' . $formItem['type'], [
+    @include('components.forms.' . ($formItem['type'] ?? 'column_title'), [
       'label' => $formItem['label'] ?? null,
       'name' => $formItem['name'] ?? null,
       'placeholder' => $formItem['placeholder'] ?? null,

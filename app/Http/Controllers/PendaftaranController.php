@@ -21,11 +21,12 @@ use App\MasterUnit;
 use App\RiwayatPasien;
 use App\Kamar;
 use App\DefaultTerapiGigi;
-
+use App\Http\Responses\OralScreeningFormResponse;
 use Carbon\Carbon;
 use App\Karyawan;
 use App\LogRawatInap;
 use App\Models\LogType;
+use App\Repositories\LogOralScreeningRepository;
 use App\Repositories\LogSpesialisRepository;
 use App\Services\MasterDataService;
 use Datatables;
@@ -241,8 +242,14 @@ class PendaftaranController extends Controller
         return response()->json($response);
     }
 
-    public function detailKunjunganPasien(string $id, LogIgdRepository $logIgdRepository, LogRadiologiRepository $logRadiologiRepository, LogSpesialisRepository $logSpesialisRepository, MasterDataService $masterDataService)
-    {
+    public function detailKunjunganPasien(
+        string $id,
+        LogIgdRepository $logIgdRepository,
+        LogRadiologiRepository $logRadiologiRepository,
+        LogSpesialisRepository $logSpesialisRepository,
+        LogOralScreeningRepository $logOralScreeningRepository,
+        MasterDataService $masterDataService
+    ) {
         $logPendaftaran = LogPendaftaran::where('id', '=', $id)->firstOrFail();
         $unitList = MasterUnit::get();
         $teknikRadiologiList = MasterTeknikRadiologi::get();
@@ -257,14 +264,18 @@ class PendaftaranController extends Controller
                     $form[] = $response->toView();
                     break;
                 case LogType::ORAL_SCREENING:
-                    $logDetail     = LogOralScreening::where('id', '=', $riwayatPasien->log_id)->first();
+                    $response = new OralScreeningFormResponse(
+                        $logOralScreeningRepository->get($riwayatPasien->log_id),
+                        $riwayatPasien
+                    );
+                    $form[] = $response->toView();
 
-                    $riwayatPasien  = $riwayatPasien;
-                    $information    = json_decode($logDetail->information);
-                    $sisiGigi       = $masterDataService->getSisiGigi();
-                    $diagnosa       = $masterDataService->getDiagnosaGigi();
-                    $tindakan       = $masterDataService->getTindakanGigi();
-                    $form[] = View::make('pages.oral_screening.form_oral_screening', compact('riwayatPasien', 'information', 'sisiGigi', 'diagnosa', 'tindakan'));
+                    // $riwayatPasien  = $riwayatPasien;
+                    // $information    = json_decode($logDetail->information);
+                    // $sisiGigi       = $masterDataService->getSisiGigi();
+                    // $diagnosa       = $masterDataService->getDiagnosaGigi();
+                    // $tindakan       = $masterDataService->getTindakanGigi();
+                    // $form[] = View::make('pages.oral_screening.form_oral_screening', compact('riwayatPasien', 'information', 'sisiGigi', 'diagnosa', 'tindakan'));
                     break;
                 case LogType::RADIOLOGI:
                     $response = new RadiologiFormResponse(

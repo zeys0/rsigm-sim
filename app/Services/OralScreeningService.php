@@ -7,14 +7,19 @@ namespace App\Services;
 use App\LogOralScreening;
 use App\Models\LogType;
 use App\Models\StatusTransaksi;
+use App\Repositories\LogOralScreeningRepository;
 use App\Repositories\RiwayatPasienRepository;
+use Illuminate\Http\Request;
 
 class OralScreeningService
 {
     protected $riwayatPasienRepository;
-    public function __construct(RiwayatPasienRepository $riwayatPasienRepository)
+    protected $logOralScreeningRepository;
+
+    public function __construct(RiwayatPasienRepository $riwayatPasienRepository, LogOralScreeningRepository $logOralScreeningRepository)
     {
         $this->riwayatPasienRepository = $riwayatPasienRepository;
+        $this->logOralScreeningRepository = $logOralScreeningRepository;
     }
 
     /**
@@ -44,6 +49,21 @@ class OralScreeningService
             'log_oral_screening',
             $logId,
             ''
+        );
+    }
+
+    /**
+     * @param Request $request
+     */
+    public function update(Request $request)
+    {
+        $information = array_filter($request->all());
+        unset($information['_token']);
+        unset($information['_method']);
+        
+        $this->logOralScreeningRepository->update(
+            $request->oral_screening_id,
+            json_encode($information)
         );
     }
 
