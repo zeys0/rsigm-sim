@@ -55,6 +55,12 @@
             <p>Rawat Inap</p>
           </a>
         </li>
+        <li class="nav-item">
+          <a href="{{ url('rawatInap')}}">
+            <i class="fas fa-procedures"></i>
+            <p>Rujukan Eksternal</p>
+          </a>
+        </li>
       </ul>
     </div>
   </div>

@@ -34,30 +34,35 @@
     <link rel="stylesheet" href="{{ asset('atlantis/js/plugin/datepicker/css/bootstrap-datepicker.css?v=001') }}">
     <link rel="stylesheet" href="{{ asset('atlantis/js/plugin/select2/dist/css/select2.css?v=001') }}">
     <link rel="stylesheet" href="{{ asset('atlantis/css/custom.css?v=001') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css" />
+
     <style>
-      #overlay {
-        background: rgba(225, 225, 225, 0.5);
-        z-index: 100000;
-        position: fixed;
-        left: 0;
-        top: 0;
-        width: 100%;
-        height: 100%;
-        display: block;
-      }
-      .star { 
-        margin: 25% 50%;
-        transform-origin:50% 50%;
-        animation:2s rotateRight infinite linear; 
-      }
+        #overlay {
+            background: rgba(225, 225, 225, 0.5);
+            z-index: 100000;
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
 
-      @keyframes rotateRight{
-        100%{ transform:rotate(360deg); }
-      }
+        .star {
+            margin: 25% 50%;
+            transform-origin: 50% 50%;
+            animation: 2s rotateRight infinite linear;
+        }
 
-      .parsley-error {
-        border-color: #dc3545 !important;
-      }
+        @keyframes rotateRight {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .parsley-error {
+            border-color: #dc3545 !important;
+        }
     </style>
     @yield("css")
 </head>
@@ -173,6 +178,7 @@
     <script src="{{ asset('atlantis/js/plugin/jquery-ui-1.12.1.custom/jquery-ui.min.js') }}"></script>
     <script src="{{ asset('atlantis/js/plugin/jquery-ui-touch-punch/jquery.ui.touch-punch.min.js') }}"></script>
     <script src="{{ asset('atlantis/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
 
     <script src="{{ asset('atlantis/js/plugin/datepicker/js/bootstrap-datepicker.js') }}"></script>
     <script src="{{ asset('atlantis/js/plugin/datatables/datatables.min.js') }}"></script>

@@ -6,7 +6,6 @@ use Illuminate\Http\Request;
 use App\Http\Requests\PendaftaranRequest;
 use App\Http\Responses\IgdFormResponse;
 use App\Http\Responses\RadiologiFormResponse;
-use App\LogOralScreening;
 use App\MasterTeknikRadiologi;
 use App\Repositories\LogRadiologiRepository;
 use App\Http\Responses\SelectOptionResponse;
@@ -251,7 +250,7 @@ class PendaftaranController extends Controller
         MasterDataService $masterDataService
     ) {
         $logPendaftaran = LogPendaftaran::where('id', '=', $id)->firstOrFail();
-        $unitList = MasterUnit::get();
+        $unitList = MasterUnit::where('deleted_at', '=', null)->get();
         $teknikRadiologiList = MasterTeknikRadiologi::get();
         $form = array();
         foreach ($logPendaftaran->riwayat_pasien as $riwayatPasien) {
@@ -280,23 +279,24 @@ class PendaftaranController extends Controller
                 case LogType::RADIOLOGI:
                     $response = new RadiologiFormResponse(
                         $logRadiologiRepository->get($riwayatPasien->log_id),
-                        $riwayatPasien
+                        $riwayatPasien,
+                        $logRadiologiRepository->getImage($riwayatPasien->log_id)
                     );
                     $form[] = $response->toView();
                     break;
 
                 case LogType::RAWAT_INAP:
                     $dataDetail = LogRawatInap::where('id', '=', $riwayatPasien->log_id)->first();
-                    $riwayatPasien  = $riwayatPasien;
-                    if ($dataDetail->kamar_id=='') {
-                        $kamarList      = Kamar::get();
-                        $dokterList     = Karyawan::where('tipe', '=', 'Dokter')->get();
-                        $karyawanList   = Karyawan::get();
-                        $tindakanList   = DefaultTerapiGigi::get();
+                    $riwayatPasien = $riwayatPasien;
+                    if ($dataDetail->kamar_id == '') {
+                        $kamarList = Kamar::get();
+                        $dokterList = Karyawan::where('tipe', '=', 'Dokter')->get();
+                        $karyawanList = Karyawan::get();
+                        $tindakanList = DefaultTerapiGigi::get();
                         $form[] = View::make('pages.rawat_inap.form_rawat_inap', compact('riwayatPasien', 'dataDetail', 'kamarList', 'dokterList', 'karyawanList', 'tindakanList'));
                     } else {
-                        $karyawanList   = Karyawan::get();
-                        $tindakanList   = DefaultTerapiGigi::get();
+                        $karyawanList = Karyawan::get();
+                        $tindakanList = DefaultTerapiGigi::get();
                         $form[] = View::make('pages.rawat_inap.form_rawat_inap', compact('riwayatPasien', 'dataDetail', 'karyawanList', 'tindakanList'));
                     }
                     break;
@@ -323,10 +323,10 @@ class PendaftaranController extends Controller
     public function subInstalasi(Request $request)
     {
         $response = array(
-            'status'    => true,
-            'message'   => 'Test Response',
-            'note'      => $request->id,
-            'data'      => ''
+            'status' => true,
+            'message' => 'Test Response',
+            'note' => $request->id,
+            'data' => '',
         );
 
         return response()->json($response);

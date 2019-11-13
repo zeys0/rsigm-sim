@@ -28,11 +28,12 @@ class OralScreeningService
      * @param int $pasienId
      * @param $referensi
      */
-    public function createOralScreening(int $pendaftaranId, int $userId, int $pasienId)
+    public function createOralScreening(int $pendaftaranId, int $userId, int $pasienId, String $tipePasien)
     {
         $logId = LogOralScreening::create(
             [
                 'log_pendaftaran_id'    => $pendaftaranId,
+                'tipe_pasien'           => $tipePasien,
                 'datetime'              => date('Y-m-d H:i:s'),
                 'user_id'               => $userId,
                 'pasien_id'             => $pasienId,
