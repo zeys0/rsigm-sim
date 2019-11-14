@@ -224,13 +224,21 @@
                     <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Pendidikan Terakhir</label>
                       <div class="col-md-8 p-0">
-                        <input type="text" id="pendidikan_terakhir" name="pendidikan_terakhir" class="form-control input-full" placeholder="Pekerjaan" value="">
+                        <select id="pendidian_id" name="pendidian_id" class="form-group input-full required select2" style="width: 100%;">
+                          @foreach($pendidikanList as $pendidikan)
+                            <option value="{{ $pendidikan->id }}">{{ $pendidikan->pendidikan }}</option>
+                          @endforeach
+                        </select>
                       </div>
                     </div>
                     <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Pekerjaan</label>
                       <div class="col-md-8 p-0">
-                        <input type="text" id="pekerjaan" name="pekerjaan" class="form-control input-full" placeholder="Pekerjaan" value="">
+                        <select id="pekerjaan_id" name="pekerjaan_id" class="form-group input-full required select2" style="width: 100%;">
+                          @foreach($pekerjaanList as $pekerjaan)
+                            <option value="{{ $pekerjaan->id }}">{{ $pekerjaan->pekerjaan }}</option>
+                          @endforeach
+                        </select>
                       </div>
                     </div>
                     <div class="form-group form-inline">

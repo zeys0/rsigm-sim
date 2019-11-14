@@ -38,4 +38,14 @@ class Pasien extends Model
     {
         return $this->hasMany('App\LogPendaftaran', 'id', 'pasien_id');
     }
+
+    public function pasien_pendidikan() 
+    {
+        return $this->belongsTo('App\PasienPendidikan', 'pendidikan_id', 'id');
+    }
+
+    public function pasien_pekerjaan() 
+    {
+        return $this->belongsTo('App\PasienPekerjaan', 'pekerjaan_id', 'id');
+    }
 }

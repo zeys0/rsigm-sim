@@ -63,6 +63,10 @@
         .parsley-error {
             border-color: #dc3545 !important;
         }
+
+        .form-inline label {
+          white-space: normal;
+        }
     </style>
     @yield("css")
 </head>

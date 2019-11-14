@@ -20,6 +20,8 @@ use App\MasterUnit;
 use App\RiwayatPasien;
 use App\Kamar;
 use App\DefaultTerapiGigi;
+use App\PasienPendidikan;
+use App\PasienPekerjaan;
 use App\Http\Responses\OralScreeningFormResponse;
 use Carbon\Carbon;
 use App\Karyawan;
@@ -51,17 +53,19 @@ class PendaftaranController extends Controller
 
     public function formPendaftaran(Request $request)
     {
-        $data['instalasi'] = MasterInstalasi::get();
-        $data['unit'] = MasterUnit::get();
-        $data['teknikRadiologiList'] = MasterTeknikRadiologi::get();
+        $instalasi              = MasterInstalasi::get();
+        $unit                   = MasterUnit::where('deleted_at', '=', null)->get();
+        $teknikRadiologiList    = MasterTeknikRadiologi::get();
+        $pendidikanList         = PasienPendidikan::get();
+        $pekerjaanList          = PasienPekerjaan::get();
 
-        return view('pages.pasien.form_pendaftaran', $data);
+        return view('pages.pasien.form_pendaftaran', compact('instalasi', 'unit', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList'));
     }
 
     public function showFormDetailPasien(Request $request)
     {
         $data['instalasi'] = MasterInstalasi::get();
-        $data['unit'] = MasterUnit::get();
+        $data['unit'] = MasterUnit::where('deleted_at', '=', null)->get();
         $data['pasien'] = Pasien::where('id', '=', $request->id)->first();
 
         return view('pages.pasien.form_pasien_detail', $data);
