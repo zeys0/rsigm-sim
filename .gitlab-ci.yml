@@ -21,6 +21,9 @@ deploy_dev:
     - sudo ln -sf $(pwd) /var/www/rsigm-sim
     - sudo chgrp -R www-data storage bootstrap/cache
     - sudo chmod -R ug+rwx storage bootstrap/cache
+    - php artisan view:clear
+    - php artisan route:clear
+    - php artisan cache:clear
 
   environment:
     name: develop
