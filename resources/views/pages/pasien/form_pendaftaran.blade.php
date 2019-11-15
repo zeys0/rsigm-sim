@@ -170,48 +170,32 @@
                     <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Provinsi</label>
                       <div class="col-md-8 p-0">
-                        <select id="agama" name="agama" class="form-group input-full required select2" style="width: 100%;">
-                          <option value="Islam" selected>Islam</option>
-                          <option value="Kristen">Kristen</option>
-                          <option value="Khatolik">Khatolik</option>
-                          <option value="Hindu">Hindu</option>
-                          <option value="Budha">Budha</option>
+                        <select id="provinsi_id" name="provinsi_id" class="form-group input-full required select2" style="width: 100%;">
+                          
                         </select>
                       </div>
                     </div>
                     <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Kota</label>
                       <div class="col-md-8 p-0">
-                        <select id="agama" name="agama" class="form-group input-full required select2" style="width: 100%;">
-                          <option value="Islam" selected>Islam</option>
-                          <option value="Kristen">Kristen</option>
-                          <option value="Khatolik">Khatolik</option>
-                          <option value="Hindu">Hindu</option>
-                          <option value="Budha">Budha</option>
+                        <select id="kota_id" name="kota_id" class="form-group input-full required select2" style="width: 100%;">
+                          
                         </select>
                       </div>
                     </div>
                     <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Kecamatan</label>
                       <div class="col-md-8 p-0">
-                        <select id="agama" name="agama" class="form-group input-full required select2" style="width: 100%;">
-                          <option value="Islam" selected>Islam</option>
-                          <option value="Kristen">Kristen</option>
-                          <option value="Khatolik">Khatolik</option>
-                          <option value="Hindu">Hindu</option>
-                          <option value="Budha">Budha</option>
+                        <select id="kecamatan_id" name="kecamatan_id" class="form-group input-full required select2" style="width: 100%;">
+                          
                         </select>
                       </div>
                     </div>
                     <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Kelurahan</label>
                       <div class="col-md-8 p-0">
-                        <select id="agama" name="agama" class="form-group input-full required select2" style="width: 100%;">
-                          <option value="Islam" selected>Islam</option>
-                          <option value="Kristen">Kristen</option>
-                          <option value="Khatolik">Khatolik</option>
-                          <option value="Hindu">Hindu</option>
-                          <option value="Budha">Budha</option>
+                        <select id="Kelurahan_id" name="Kelurahan_id" class="form-group input-full required select2" style="width: 100%;">
+                          
                         </select>
                       </div>
                     </div>
