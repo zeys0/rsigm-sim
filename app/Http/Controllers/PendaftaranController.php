@@ -271,6 +271,7 @@ class PendaftaranController extends Controller
                         $logOralScreeningRepository->get($riwayatPasien->log_id),
                         $riwayatPasien
                     );
+                    // dd($response);
                     $form[] = $response->toView();
 
                     // $riwayatPasien  = $riwayatPasien;
@@ -303,10 +304,6 @@ class PendaftaranController extends Controller
                         $tindakanList = DefaultTerapiGigi::get();
                         $form[] = View::make('pages.rawat_inap.form_rawat_inap', compact('riwayatPasien', 'dataDetail', 'karyawanList', 'tindakanList'));
                     }
-                    break;
-
-                case LogType::FARMASI:
-                    // Belum Siap
                     break;
 
                 case LogType::SPESIALIS:

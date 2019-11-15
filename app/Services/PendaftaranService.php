@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\MasterUnit;
 use App\Models\LogType;
+use App\LogOralScreening;
 use App\Repositories\LogPendaftaranRepository;
 use App\Repositories\LogRadiologiRepository;
 use App\Repositories\LogSpesialisRepository;
@@ -69,6 +70,19 @@ class PendaftaranService
                 $this->rawatInapService->createRawatInap($pendaftaranId, Auth::user()->id, $pasienId);
                 break;
             case PendaftaranService::INSTALASI_RAWAT_JALAN:
+                //oralScreeaningGetLastId
+                $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
+                    ->orderBy('id', 'desc')->first();
+                $this->riwayatPasienRepository->create(
+                    $pendaftaranId,
+                    $pasienId,
+                    '',
+                    'Oral Screening',
+                    'log_oral_screening',
+                    $oralScreeaningGetLastId->id,
+                    ''
+                );
+
                 $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->unit_id, $request);
                 break;
             default: break;
