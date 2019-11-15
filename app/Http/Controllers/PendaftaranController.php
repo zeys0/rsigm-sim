@@ -271,6 +271,7 @@ class PendaftaranController extends Controller
                         $logOralScreeningRepository->get($riwayatPasien->log_id),
                         $riwayatPasien
                     );
+                    // dd($response);
                     $form[] = $response->toView();
 
                     // $riwayatPasien  = $riwayatPasien;

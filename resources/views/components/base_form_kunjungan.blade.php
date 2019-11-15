@@ -4,9 +4,18 @@
             <div class="card-header-custom">
                 {{ $title }}
                 @if ($title<>"Radiologi")
-                <button type="button" data-riwayat_pasien_id="{{$riwayatPasien->id}}" data-log_type="{{$riwayatPasien->log_type}}" class="btn btn-white btn-border btn-round btn-sm float-right" onclick="open_modal(this);">
+                  @if ($title=="Oral Screening")
+                    @if($riwayatPasien->log_pendaftaran_id<>$data['log_pendaftaran_id'])
+                    @else
+                    <button type="button" data-riwayat_pasien_id="{{$riwayatPasien->id}}" data-log_type="{{$riwayatPasien->log_type}}" class="btn btn-white btn-border btn-round btn-sm float-right" onclick="open_modal(this);">
+                      <i class="icon-action-redo"> Rujukan</i>
+                    </button>
+                    @endif
+                  @else
+                  <button type="button" data-riwayat_pasien_id="{{$riwayatPasien->id}}" data-log_type="{{$riwayatPasien->log_type}}" class="btn btn-white btn-border btn-round btn-sm float-right" onclick="open_modal(this);">
                     <i class="icon-action-redo"> Rujukan</i>
-                </button>
+                  </button>
+                  @endif
                 @endif
             </div>
             <div class="card-body">
