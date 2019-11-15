@@ -23,7 +23,7 @@ deploy_dev:
 
     - sudo ln -sf $(pwd) /var/www/rsigm-sim
     - sudo chgrp -R www-data storage bootstrap/cache
-    - sudo chmod -R 766 storage bootstrap/cache
+    - sudo chmod -R g+s storage bootstrap/cache
 
   environment:
     name: develop
