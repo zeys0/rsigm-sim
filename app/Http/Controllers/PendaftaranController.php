@@ -305,10 +305,6 @@ class PendaftaranController extends Controller
                     }
                     break;
 
-                case LogType::FARMASI:
-                    // Belum Siap
-                    break;
-
                 case LogType::SPESIALIS:
                     $response = new SpesialisFormResponse(
                         $logSpesialisRepository->get($riwayatPasien->log_id),
