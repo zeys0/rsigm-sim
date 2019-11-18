@@ -57,9 +57,13 @@
           <div class="col-12">
             <div class="row">
               <div class="col-md-6 col-12">
-                <h4><strong>Data Pasien</strong> ({{ $logPendaftaran->id }})</h4>
+                <h4><strong>Data Pasien</strong> ( Nomor Pendaftaran : {{ $logPendaftaran->id }}, Tanggal Pendaftaran : {{ date('Y-m-d', strtotime($logPendaftaran->datetime)) }} )</h4>
                 <span><strong><i class="icon-notebook"></i> {{$logPendaftaran->pasien->nomor_rm}}</strong></span><br>
                 <span><i class="icon-user"></i> {{$logPendaftaran->pasien->nama}}</span><br>
+                <span><i class="icon-location-pin"></i>Provinsi : {{$logPendaftaran->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi->nama}}</span><br>
+                <span><i class="icon-location-pin"></i>Kota : {{$logPendaftaran->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->nama}}</span><br>
+                <span><i class="icon-location-pin"></i>Kecamatan : {{$logPendaftaran->pasien->wilayah_kelurahan->wilayah_kecamatan->nama}}</span><br>
+                <span><i class="icon-location-pin"></i>Kelurahan : {{$logPendaftaran->pasien->wilayah_kelurahan->nama}}</span><br>
                 <span><i class="icon-map"></i> {{$logPendaftaran->pasien->alamat}}</span><br>
                 <span><i class="icon-present"></i> {{ Carbon\Carbon::create(date('Y-m-d', strtotime($logPendaftaran->pasien->tanggal_lahir)))->locale('id')->isoFormat('Do MMMM YYYY') }} ( {{ Carbon\Carbon::parse(date('Y-m-d', strtotime($logPendaftaran->pasien->tanggal_lahir)))->age }} Tahun )</span><br>
                 <span>{!! $logPendaftaran->pasien->kelamin=='Laki-laki' ? '<i class="icon-symbol-male"></i> Laki-laki' : '<i class="icon-symbol-female"></i> Perempuan' !!}</span><br>

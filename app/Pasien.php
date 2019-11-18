@@ -26,6 +26,9 @@ class Pasien extends Model
         'sim',
         'passport',
         'alergi',
+        'pendidikan_id',
+        'pekerjaan_id',
+        'kelurahan_id'
     ];
 
     protected $hidden = [
@@ -47,5 +50,10 @@ class Pasien extends Model
     public function pasien_pekerjaan() 
     {
         return $this->belongsTo('App\PasienPekerjaan', 'pekerjaan_id', 'id');
+    }
+
+    public function wilayah_kelurahan() 
+    {
+        return $this->belongsTo('App\WilayahKelurahan', 'kelurahan_id', 'id');
     }
 }

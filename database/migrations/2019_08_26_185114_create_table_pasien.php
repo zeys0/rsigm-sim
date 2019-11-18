@@ -29,6 +29,7 @@ class CreateTablePasien extends Migration
                 $table->char('sim', 30);
                 $table->char('passport', 30);
                 $table->text('alergi');
+                $table->char('kelurahan_id', 10);
                 $table->timestamps();
                 $table->softDeletes();
             }

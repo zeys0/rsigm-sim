@@ -208,7 +208,7 @@
                     <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Pendidikan Terakhir</label>
                       <div class="col-md-8 p-0">
-                        <select id="pendidian_id" name="pendidian_id" class="form-group input-full required select2" style="width: 100%;">
+                        <select id="pendidikan_id" name="pendidikan_id" class="form-group input-full required select2" style="width: 100%;">
                           @foreach($pendidikanList as $pendidikan)
                             <option value="{{ $pendidikan->id }}">{{ $pendidikan->pendidikan }}</option>
                           @endforeach

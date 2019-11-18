@@ -15,7 +15,7 @@ class CreateTableMasterPasienPekerjaan extends Migration
     {
         Schema::create('pasien_pekerjaan', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->string('pendidikan', 100);
+            $table->string('pekerjaan', 100);
             $table->timestamps();
             $table->softDeletes();
         });
