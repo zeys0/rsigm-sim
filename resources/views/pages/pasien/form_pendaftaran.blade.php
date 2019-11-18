@@ -797,19 +797,12 @@
       "<div class='select2-result-repository clearfix'>" +
       "<div class='select2-result-repository__meta'>" +
       "<div class='select2-result-repository__title' style='font-weight: bold;'></div>" +
-      // "<div class='select2-result-repository__statistics'>" +
-      // "<div class='select2-result-repository__address'><i class='icon-map'></i> </div>" +
-      // "<div class='select2-result-repository__birthday'><i class='icon-present'></i> </div>" +
-      // "<div class='select2-result-repository__phone'><i class='icon-note'></i> </div>" +
       "</div>" +
       "</div>" +
       "</div>"
     );
 
     $container.find(".select2-result-repository__title").text(repo.nama);
-    // $container.find(".select2-result-repository__address").append(repo.alamat);
-    // $container.find(".select2-result-repository__birthday").append(create_tanggal_indo(repo.tanggal_lahir));
-    // $container.find(".select2-result-repository__phone").append(repo.nomor_rm);
 
     return $container;
   }
@@ -853,10 +846,7 @@
       "<div class='select2-result-repository clearfix'>" +
       "<div class='select2-result-repository__meta'>" +
       "<div class='select2-result-repository__title' style='font-weight: bold;'></div>" +
-      // "<div class='select2-result-repository__statistics'>" +
       "<div class='select2-result-repository__address'><i class='icon-map'></i> </div>" +
-      // "<div class='select2-result-repository__birthday'><i class='icon-present'></i> </div>" +
-      // "<div class='select2-result-repository__phone'><i class='icon-note'></i> </div>" +
       "</div>" +
       "</div>" +
       "</div>"
@@ -864,8 +854,6 @@
 
     $container.find(".select2-result-repository__title").text(repo.nama);
     $container.find(".select2-result-repository__address").append('PROVINSI : ' + repo.wilayah_provinsi.nama);
-    // $container.find(".select2-result-repository__birthday").append(create_tanggal_indo(repo.tanggal_lahir));
-    // $container.find(".select2-result-repository__phone").append(repo.nomor_rm);
 
     return $container;
   }

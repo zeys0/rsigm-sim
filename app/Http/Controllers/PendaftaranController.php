@@ -18,6 +18,7 @@ use App\LogPendaftaran;
 use App\MasterInstalasi;
 use App\MasterUnit;
 use App\RiwayatPasien;
+use App\LogOralScreening;
 use App\Kamar;
 use App\DefaultTerapiGigi;
 use App\PasienPendidikan;
@@ -209,8 +210,7 @@ class PendaftaranController extends Controller
 
     public function getRiwayatPasienOralScreening(Request $request)
     {
-        $getRiwayatPasienOralScreening = RiwayatPasien::where('pasien_id', '=', $request->id)
-            ->where('log_type', '=', 'Oral Screening')
+        $getRiwayatPasienOralScreening = LogOralScreening::where('pasien_id', '=', $request->id)
             ->orderBy('datetime', 'desc')
             ->first();
 
