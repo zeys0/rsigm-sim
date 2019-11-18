@@ -18,7 +18,7 @@ class WilayahKota extends Model
     protected $hidden = [
     ];
 
-    public function wilayah_propinsi()
+    public function wilayah_provinsi()
     {
         return $this->belongsTo('App\WilayahProvinsi', 'provinsi_id', 'id');
     }

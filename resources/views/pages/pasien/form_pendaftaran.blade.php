@@ -170,7 +170,7 @@
                     <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Provinsi</label>
                       <div class="col-md-8 p-0">
-                        <select id="provinsi_id" name="provinsi_id" class="form-group input-full required select2" style="width: 100%;">
+                        <select id="provinsi_id" name="provinsi_id" class="form-group input-full required" style="width: 100%;">
                           
                         </select>
                       </div>
@@ -178,7 +178,7 @@
                     <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Kota</label>
                       <div class="col-md-8 p-0">
-                        <select id="kota_id" name="kota_id" class="form-group input-full required select2" style="width: 100%;">
+                        <select id="kota_id" name="kota_id" class="form-group input-full required" style="width: 100%;">
                           
                         </select>
                       </div>
@@ -186,7 +186,7 @@
                     <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Kecamatan</label>
                       <div class="col-md-8 p-0">
-                        <select id="kecamatan_id" name="kecamatan_id" class="form-group input-full required select2" style="width: 100%;">
+                        <select id="kecamatan_id" name="kecamatan_id" class="form-group input-full required" style="width: 100%;">
                           
                         </select>
                       </div>
@@ -194,7 +194,7 @@
                     <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Kelurahan</label>
                       <div class="col-md-8 p-0">
-                        <select id="Kelurahan_id" name="Kelurahan_id" class="form-group input-full required select2" style="width: 100%;">
+                        <select id="kelurahan_id" name="kelurahan_id" class="form-group input-full required" style="width: 100%;">
                           
                         </select>
                       </div>
@@ -758,5 +758,234 @@
         break;
     }
   };
+
+  $('#provinsi_id').select2({
+    ajax: {
+      url: '{{ url("wilayah/provinsi") }}',
+      dataType: 'json',
+      delay: 500,
+      data: function (params) {
+        return {
+          q: params.term, // search term
+          page: 30
+        };
+      },
+      processResults: function (data, params) {
+        params.page = params.page || 1;
+
+        return {
+          results: data.items,
+          pagination: {
+            more: (params.page * 30) < data.total_count
+          }
+        };
+      },
+      cache: true
+    },
+    placeholder: '-- Pilih Provinsi --',
+    minimumInputLength: 3,
+    templateResult: formatRepoWilayahProvinsi,
+    templateSelection: formatRepoSelection
+  });
+
+  function formatRepoWilayahProvinsi(repo) {
+    if (repo.loading) {
+      return repo.text;
+    }
+
+    var $container = $(
+      "<div class='select2-result-repository clearfix'>" +
+      "<div class='select2-result-repository__meta'>" +
+      "<div class='select2-result-repository__title' style='font-weight: bold;'></div>" +
+      // "<div class='select2-result-repository__statistics'>" +
+      // "<div class='select2-result-repository__address'><i class='icon-map'></i> </div>" +
+      // "<div class='select2-result-repository__birthday'><i class='icon-present'></i> </div>" +
+      // "<div class='select2-result-repository__phone'><i class='icon-note'></i> </div>" +
+      "</div>" +
+      "</div>" +
+      "</div>"
+    );
+
+    $container.find(".select2-result-repository__title").text(repo.nama);
+    // $container.find(".select2-result-repository__address").append(repo.alamat);
+    // $container.find(".select2-result-repository__birthday").append(create_tanggal_indo(repo.tanggal_lahir));
+    // $container.find(".select2-result-repository__phone").append(repo.nomor_rm);
+
+    return $container;
+  }
+
+  $('#kota_id').select2({
+    ajax: {
+      url: '{{ url("wilayah/kota") }}',
+      dataType: 'json',
+      delay: 500,
+      data: function (params) {
+        return {
+          q: params.term, // search term
+          provinsi_id: $('#provinsi_id').val(),
+          page: 30
+        };
+      },
+      processResults: function (data, params) {
+        params.page = params.page || 1;
+
+        return {
+          results: data.items,
+          pagination: {
+            more: (params.page * 30) < data.total_count
+          }
+        };
+      },
+      cache: true
+    },
+    placeholder: '-- Pilih Kota --',
+    minimumInputLength: 3,
+    templateResult: formatRepoWilayahKota,
+    templateSelection: formatRepoSelection
+  });
+
+  function formatRepoWilayahKota(repo) {
+    if (repo.loading) {
+      return repo.text;
+    }
+
+    var $container = $(
+      "<div class='select2-result-repository clearfix'>" +
+      "<div class='select2-result-repository__meta'>" +
+      "<div class='select2-result-repository__title' style='font-weight: bold;'></div>" +
+      // "<div class='select2-result-repository__statistics'>" +
+      "<div class='select2-result-repository__address'><i class='icon-map'></i> </div>" +
+      // "<div class='select2-result-repository__birthday'><i class='icon-present'></i> </div>" +
+      // "<div class='select2-result-repository__phone'><i class='icon-note'></i> </div>" +
+      "</div>" +
+      "</div>" +
+      "</div>"
+    );
+
+    $container.find(".select2-result-repository__title").text(repo.nama);
+    $container.find(".select2-result-repository__address").append('PROVINSI : ' + repo.wilayah_provinsi.nama);
+    // $container.find(".select2-result-repository__birthday").append(create_tanggal_indo(repo.tanggal_lahir));
+    // $container.find(".select2-result-repository__phone").append(repo.nomor_rm);
+
+    return $container;
+  }
+
+  $('#kecamatan_id').select2({
+    ajax: {
+      url: '{{ url("wilayah/kecamatan") }}',
+      dataType: 'json',
+      delay: 500,
+      data: function (params) {
+        return {
+          q: params.term, // search term
+          provinsi_id: $('#provinsi_id').val(),
+          kota_id: $('#kota_id').val(),
+          page: 30
+        };
+      },
+      processResults: function (data, params) {
+        params.page = params.page || 1;
+
+        return {
+          results: data.items,
+          pagination: {
+            more: (params.page * 30) < data.total_count
+          }
+        };
+      },
+      cache: true
+    },
+    placeholder: '-- Pilih Kecamatan --',
+    minimumInputLength: 3,
+    templateResult: formatRepoWilayahKecamatan,
+    templateSelection: formatRepoSelection
+  });
+
+  function formatRepoWilayahKecamatan(repo) {
+    if (repo.loading) {
+      return repo.text;
+    }
+
+    var $container = $(
+      "<div class='select2-result-repository clearfix'>" +
+      "<div class='select2-result-repository__meta'>" +
+      "<div class='select2-result-repository__title' style='font-weight: bold;'></div>" +
+      // "<div class='select2-result-repository__statistics'>" +
+      "<div class='select2-result-repository__address'><i class='icon-map'></i> </div>" +
+      "<div class='select2-result-repository__birthday'><i class='icon-present'></i> </div>" +
+      // "<div class='select2-result-repository__phone'><i class='icon-note'></i> </div>" +
+      "</div>" +
+      "</div>" +
+      "</div>"
+    );
+
+    $container.find(".select2-result-repository__title").text(repo.nama);
+    $container.find(".select2-result-repository__address").append('PROVINSI : ' + repo.wilayah_kota.wilayah_provinsi.nama);
+    $container.find(".select2-result-repository__birthday").append('KOTA : ' + repo.wilayah_kota.nama);
+    // $container.find(".select2-result-repository__phone").append(repo.nomor_rm);
+
+    return $container;
+  }
+
+  $('#kelurahan_id').select2({
+    ajax: {
+      url: '{{ url("wilayah/kelurahan") }}',
+      dataType: 'json',
+      delay: 500,
+      data: function (params) {
+        return {
+          q: params.term, // search term
+          provinsi_id: $('#provinsi_id').val(),
+          kota_id: $('#kota_id').val(),
+          kecamatan_id: $('#kecamatan_id').val(),
+          page: 30
+        };
+      },
+      processResults: function (data, params) {
+        params.page = params.page || 1;
+
+        return {
+          results: data.items,
+          pagination: {
+            more: (params.page * 30) < data.total_count
+          }
+        };
+      },
+      cache: true
+    },
+    placeholder: '-- Pilih Kelurahan --',
+    minimumInputLength: 3,
+    templateResult: formatRepoWilayahKelurahan,
+    templateSelection: formatRepoSelection
+  });
+
+  function formatRepoWilayahKelurahan(repo) {
+    if (repo.loading) {
+      return repo.text;
+    }
+
+    var $container = $(
+      "<div class='select2-result-repository clearfix'>" +
+      "<div class='select2-result-repository__meta'>" +
+      "<div class='select2-result-repository__title' style='font-weight: bold;'></div>" +
+      "<div class='select2-result-repository__address'><i class='icon-map'></i> </div>" +
+      "<div class='select2-result-repository__birthday'><i class='icon-present'></i> </div>" +
+      "<div class='select2-result-repository__phone'><i class='icon-note'></i> </div>" +
+      "</div>" +
+      "</div>" +
+      "</div>"
+    );
+
+    $container.find(".select2-result-repository__title").text(repo.nama);
+    $container.find(".select2-result-repository__address").append('PROVINSI : ' + repo.wilayah_kecamatan.wilayah_kota.wilayah_provinsi.nama);
+    $container.find(".select2-result-repository__birthday").append('KOTA : ' + repo.wilayah_kecamatan.wilayah_kota.nama);
+    $container.find(".select2-result-repository__phone").append('KECAMATAN : ' + repo.wilayah_kecamatan.nama);
+
+    return $container;
+  }
+
+  function formatRepoSelection(repo) {
+    return repo.nama || repo.nama;
+  }
 </script>
 @endpush

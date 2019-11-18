@@ -11,20 +11,20 @@ class WilayahKecamatan extends Model
 
     protected $fillable = [
         'id',
-        'provinsi_id',
+        'kota_id',
         'nama'
     ];
 
     protected $hidden = [
     ];
 
-    public function wilayah_propinsi()
+    public function wilayah_kota()
     {
-        return $this->belongsTo('App\WilayahProvinsi', 'provinsi_id', 'id');
+        return $this->belongsTo('App\WilayahKota', 'kota_id', 'id');
     }
 
-    public function wilayah_kecamatan()
+    public function wilayah_kelurahan()
     {
-        return $this->hasMany('App\WilayahKecamatan', 'id', 'kota_id');
+        return $this->hasMany('App\WilayahKelurahan', 'id', 'kecamatan_id');
     }
 }

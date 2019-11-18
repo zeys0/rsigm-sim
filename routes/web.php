@@ -27,7 +27,7 @@ Route::group(
 
         Route::prefix('wilayah')->group(
             function () {
-                Route::get('provinsi',      'WilayahController@selectPorvinsi');
+                Route::get('provinsi',      'WilayahController@selectProvinsi');
                 Route::get('kota',          'WilayahController@selectKota');
                 Route::get('kecamatan',     'WilayahController@selectKecamatan');
                 Route::get('kelurahan',     'WilayahController@selectKelurahan');

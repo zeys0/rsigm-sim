@@ -18,7 +18,7 @@ class WilayahKelurahan extends Model
     protected $hidden = [
     ];
 
-    public function wilayah_propinsi()
+    public function wilayah_kecamatan()
     {
         return $this->belongsTo('App\WilayahKecamatan', 'kecamatan_id', 'id');
     }
