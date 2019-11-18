@@ -25,6 +25,15 @@ Route::group(
             }
         );
 
+        Route::prefix('wilayah')->group(
+            function () {
+                Route::get('provinsi',      'WilayahController@selectProvinsi');
+                Route::get('kota',          'WilayahController@selectKota');
+                Route::get('kecamatan',     'WilayahController@selectKecamatan');
+                Route::get('kelurahan',     'WilayahController@selectKelurahan');
+            }
+        );
+
         Route::prefix('igd')->group(
             function () {
                 Route::get('', 'IgdController@index');

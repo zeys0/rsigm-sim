@@ -45,6 +45,9 @@ class PasienRepository
                 'sim' => ((!empty($request->sim)) ? $request->sim : ''),
                 'passport' => ((!empty($request->passport)) ? $request->passport : ''),
                 'alergi' => $request->alergi,
+                'kelurahan_id' => $request->kelurahan_id,
+                'pekerjaan_id' => $request->pekerjaan_id,
+                'pendidikan_id' => $request->pendidikan_id
             ]
         );
     }
