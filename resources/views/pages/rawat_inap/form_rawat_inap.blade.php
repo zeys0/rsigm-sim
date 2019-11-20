@@ -232,24 +232,7 @@
   </div>
 </div>
 
-<script>
-  function addKaryawanList(targetAppend){
-    var action        = "addKaryawanList('tenaga_medis-{{$riwayatPasien->id}}')";
-    var karyawanList  = '<div class="input-group" style="margin-top: 5px;">' +
-                          '<div class="input-group-prepend" style="width: 10%;">' +
-                            '<button class="btn btn-default btn-border" type="button" style="width: 100%;" onclick="' + action + '">' +
-                              '<i class="fas fa-plus"></i>' +
-                            '</button>' +
-                          '</div>' +
-                          '<select id="tenaga_medis_id-{{$riwayatPasien->id}}[]" name="tenaga_medis_id[]" class="form-group input-full required select2" style="width: 90%;">' +
-                            '@foreach($karyawanList as $dokter)' +
-                            '<option value="{{ $dokter->id }}">{{ $dokter->nama }}</option>' +
-                            '@endforeach' +
-                          '</select>' +
-                        '</div>';
-    $('#' + targetAppend).append(karyawanList);
-  }
-  
+<script>  
   function addItemIntoTableRawatInap(riwayatId) {
     alert(($('#tenaga_medis_id-' + riwayatId)).length);
     var action  =   "hapus_row_oral_screening(this, 'tabel-data-" + riwayatId + "')";
