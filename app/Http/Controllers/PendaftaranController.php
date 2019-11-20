@@ -283,13 +283,13 @@ class PendaftaranController extends Controller
                 case LogType::RADIOLOGI:
                     $radiologiImage = $logRadiologiRepository->getImage($riwayatPasien->log_id);
                     $log = $logRadiologiRepository->get($riwayatPasien->log_id);
-                    // dd($radiologiImage);
                     $response = new RadiologiFormResponse(
                         $log,
                         $riwayatPasien,
                         $radiologiImage
                     );
                     $form[] = $response->toView();
+                    //dd($form);
                     break;
 
                 case LogType::RAWAT_INAP:

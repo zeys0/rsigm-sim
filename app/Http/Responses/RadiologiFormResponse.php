@@ -13,7 +13,7 @@ class RadiologiFormResponse implements Responsable
     private $radiologi;
     private $riwayatPasien;
     private $information;
-    private $radiologiImage;
+    public $radiologiImage;
 
     /**
      * Create new instances for dependencies.
@@ -51,8 +51,9 @@ class RadiologiFormResponse implements Responsable
         $data = $this->getMergedData();
         $form = json_decode(MasterForm::find($this->radiologiForm($tipe))->fields, true);
         $riwayatPasien = $this->riwayatPasien;
+        $radiologiImage = $this->radiologiImage;
 
-        return compact('data', 'form', 'riwayatPasien');
+        return compact('data', 'form', 'riwayatPasien', 'radiologiImage');
     }
 
     protected function radiologiForm($tipe)
