@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Services;
 
 use App\LogRawatInap;
@@ -9,6 +10,7 @@ use App\Repositories\RiwayatPasienRepository;
 class RawatInapService
 {
     protected $riwayatPasienRepository;
+
     public function __construct(RiwayatPasienRepository $riwayatPasienRepository)
     {
         $this->riwayatPasienRepository = $riwayatPasienRepository;
@@ -23,12 +25,12 @@ class RawatInapService
     {
         $logId = LogRawatInap::create(
             [
-                'log_pendaftaran_id'    => $pendaftaranId,
-                'datetime'              => date('Y-m-d H:i:s'),
-                'user_id'               => $userId,
-                'pasien_id'             => $pasienId,
-                'information'           => '[]',
-                'status'                => StatusTransaksi::READY,
+                'log_pendaftaran_id' => $pendaftaranId,
+                'datetime' => date('Y-m-d H:i:s'),
+                'user_id' => $userId,
+                'pasien_id' => $pasienId,
+                'information' => '[]',
+                'status' => StatusTransaksi::READY,
             ]
         )->id;
 
@@ -42,5 +44,4 @@ class RawatInapService
             ''
         );
     }
-
 }

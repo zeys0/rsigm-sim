@@ -3,15 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Http\Responses\RadiologiFormResponse;
-use App\LogRadiologi;
-use App\RadiologiImage;
 use App\Repositories\LogRadiologiRepository;
 use App\Repositories\RiwayatPasienRepository;
 use App\Services\DatatableService;
 use App\Services\RadiologiService;
 use Illuminate\Http\Request;
-use DB;
-use Image;
 
 class RadiologiController extends Controller
 {
@@ -23,6 +19,7 @@ class RadiologiController extends Controller
     public function list(Request $request, DatatableService $datatableService, LogRadiologiRepository $logRadiologiRepository)
     {
         $data = $logRadiologiRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir);
+
         return $datatableService->logTransaction($data, function ($datum) {
             return url('/pendaftaran/'.$datum->log_pendaftaran_id);
         });
@@ -36,14 +33,14 @@ class RadiologiController extends Controller
         return new RadiologiFormResponse(
             $radiologi,
             $radiologi_image,
-            $riwayatPasienRepository->get('Radiologi', $id),
+            $riwayatPasienRepository->get('Radiologi', $id)
         );
     }
 
     /**
      * Update Baru Upload Gambar.
      *
-     * @param \Illuminate\Http\Request $request
+     * @param \Illuminate\Http\Request      $request
      * @param App\Services\RadiologiService $radiologiService
      *
      * @return \Illuminate\Http\Response
