@@ -43,6 +43,7 @@ class LogRawatInap extends Model
 
     public function rawat_inap_layanan() 
     {
-        return $this->hasMany('App\LogRawatInapLayanan', 'log_rawat_inap_id', 'id');
+        // return $this->hasMany('App\LogRawatInapLayanan', 'log_rawat_inap_id', 'id');
+        return $this->hasMany('App\LogTindakan', 'log_id', 'id');
     }
 }

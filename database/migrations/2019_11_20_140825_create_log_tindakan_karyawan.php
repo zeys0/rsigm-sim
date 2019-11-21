@@ -17,7 +17,7 @@ class CreateLogTindakanKaryawan extends Migration
             'log_tindakan_karyawan', 
             function (Blueprint $table) {
                 $table->bigIncrements('id');
-                $table->bigInteger('log_tindakan')->unsigned();
+                $table->bigInteger('log_tindakan_id')->unsigned();
                 $table->bigInteger('karyawan_id')->unsigned();
                 $table->string('sebagai', 45)->default('Perawat');
                 $table->timestamps();
