@@ -36,7 +36,7 @@ class RadiologiController extends Controller
         return new RadiologiFormResponse(
             $radiologi,
             $radiologi_image,
-            $riwayatPasienRepository->get('Radiologi', $id),
+            $riwayatPasienRepository->get('Radiologi', $id)
         );
     }
 
