@@ -1,8 +1,6 @@
 <?php
 
-
 namespace App\Services;
-
 
 use App\Repositories\LogSpesialisRepository;
 use Illuminate\Http\Request;
@@ -15,6 +13,7 @@ class SpesialisService
     {
         $this->logSpesialisRepository = $logSpesialisRepository;
     }
+
     /**
      * Update data log Spesialis.
      *
