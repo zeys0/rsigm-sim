@@ -67,29 +67,46 @@ class PendaftaranService
                 $this->igdService->createLogIgd($pendaftaranId, $request->igd_type, Auth::user()->id, $pasienId, $request->keluhan);
                 break;
             case PendaftaranService::INSTALASI_RAWAT_INAP:
+                //oralScreeaningGetLastId
+                if ($request->oral_screening == 'on') {
+                    $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $request->tipe_pasien);
+                } else {
+                    $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
+                        ->orderBy('id', 'desc')->first();
+                    $this->riwayatPasienRepository->create(
+                        $pendaftaranId,
+                        $pasienId,
+                        '',
+                        'Oral Screening',
+                        'log_oral_screening',
+                        $oralScreeaningGetLastId->id,
+                        ''
+                    );
+                }
+                
                 $this->rawatInapService->createRawatInap($pendaftaranId, Auth::user()->id, $pasienId);
                 break;
             case PendaftaranService::INSTALASI_RAWAT_JALAN:
                 //oralScreeaningGetLastId
-                $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
-                    ->orderBy('id', 'desc')->first();
-                $this->riwayatPasienRepository->create(
-                    $pendaftaranId,
-                    $pasienId,
-                    '',
-                    'Oral Screening',
-                    'log_oral_screening',
-                    $oralScreeaningGetLastId->id,
-                    ''
-                );
+                if ($request->oral_screening == 'on') {
+                    $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $request->tipe_pasien);
+                } else {
+                    $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
+                        ->orderBy('id', 'desc')->first();
+                    $this->riwayatPasienRepository->create(
+                        $pendaftaranId,
+                        $pasienId,
+                        '',
+                        'Oral Screening',
+                        'log_oral_screening',
+                        $oralScreeaningGetLastId->id,
+                        ''
+                    );
+                }
 
                 $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->unit_id, $request);
                 break;
             default: break;
-        }
-
-        if ($request->oral_screening == 'on') {
-            $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $request->tipe_pasien);
         }
 
         return $pasienId;
@@ -186,6 +203,7 @@ class PendaftaranService
             $pasienId,
             $instalasiId
         )->id;
+
         $this->riwayatPasienRepository->create(
             $pendaftaranId,
             $pasienId,

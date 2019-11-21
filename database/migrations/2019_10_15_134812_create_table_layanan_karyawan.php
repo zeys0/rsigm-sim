@@ -13,13 +13,16 @@ class CreateTableLayananKaryawan extends Migration
      */
     public function up()
     {
-        Schema::create('layanan_karyawan', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->bigInteger('log_rawat_inap_layanan_id')->unsigned();
-            $table->bigInteger('karyawan_id')->unsigned();
-            $table->timestamps();
-            $table->softDeletes();
-        });
+        Schema::create(
+            'layanan_karyawan', 
+            function (Blueprint $table) {
+                $table->bigIncrements('id');
+                $table->bigInteger('log_rawat_inap_layanan_id')->unsigned();
+                $table->bigInteger('karyawan_id')->unsigned();
+                $table->timestamps();
+                $table->softDeletes();
+            }
+        );
     }
 
     /**

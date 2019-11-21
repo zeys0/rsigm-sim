@@ -21,14 +21,17 @@ class LogSpesialisRepository implements LogRepository
     public function create(int $pendaftaranId, int $userId, int $pasienId, ?array $detail)
     {
         return LogSpesialis::create(
-            array_merge([
-                'log_pendaftaran_id' => $pendaftaranId,
-                'datetime' => date('Y-m-d H:i:s'),
-                'user_id' => $userId,
-                'pasien_id' => $pasienId,
-                'information' => json_encode(array()),
-                'status' => StatusTransaksi::READY,
-            ], $detail)
+            array_merge(
+                [
+                    'log_pendaftaran_id' => $pendaftaranId,
+                    'datetime' => date('Y-m-d H:i:s'),
+                    'user_id' => $userId,
+                    'pasien_id' => $pasienId,
+                    'information' => json_encode(array()),
+                    'status' => StatusTransaksi::READY,
+                ], 
+                $detail
+            )
         );
     }
 
