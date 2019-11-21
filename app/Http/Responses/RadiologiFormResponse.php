@@ -6,26 +6,26 @@ use App\RiwayatPasien;
 use Illuminate\Contracts\Support\Responsable;
 use App\LogRadiologi;
 use App\MasterForm;
-use App\RadiologiImage;
+use Illuminate\Support\Collection;
 
 class RadiologiFormResponse implements Responsable
 {
     private $radiologi;
     private $riwayatPasien;
     private $information;
-    private $radiologi_image;
+    public $radiologiImage;
 
     /**
      * Create new instances for dependencies.
      *
      * @param $radiologi
      */
-    public function __construct(LogRadiologi $radiologi, RiwayatPasien $riwayatPasien, RadiologiImage $radiologi_image)
+    public function __construct(LogRadiologi $radiologi, RiwayatPasien $riwayatPasien, Collection $radiologiImage)
     {
-        $this->radiologi_image = $radiologi_image;
-        $this->riwayatPasien = $riwayatPasien;
         $this->radiologi = $radiologi;
         $this->information = json_decode($radiologi->information);
+        $this->riwayatPasien = $riwayatPasien;
+        $this->radiologiImage = $radiologiImage;
     }
 
     /**
@@ -51,8 +51,9 @@ class RadiologiFormResponse implements Responsable
         $data = $this->getMergedData();
         $form = json_decode(MasterForm::find($this->radiologiForm($tipe))->fields, true);
         $riwayatPasien = $this->riwayatPasien;
+        $radiologiImage = $this->radiologiImage;
 
-        return compact('data', 'form', 'riwayatPasien');
+        return compact('data', 'form', 'riwayatPasien', 'radiologiImage');
     }
 
     protected function radiologiForm($tipe)

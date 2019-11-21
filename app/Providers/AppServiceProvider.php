@@ -11,18 +11,13 @@ class AppServiceProvider extends ServiceProvider
 {
     /**
      * Register any application services.
-     *
-     * @return void
      */
     public function register()
     {
-        //
     }
 
     /**
      * Bootstrap any application services.
-     *
-     * @return void
      */
     public function boot(KaryawanRepository $karyawanRepository, LogRadiologiRepository $logRadiologiRepository)
     {
@@ -37,6 +32,13 @@ class AppServiceProvider extends ServiceProvider
             function ($view) use ($logRadiologiRepository) {
                 $pasienId = $view->getData()['value']['pasien_id'];
                 $view->with('logRadiologiList', $logRadiologiRepository->getByPasien($pasienId));
+            }
+        );
+        View::composer(
+            'components.forms.lists.image_list_radiologi',
+            function ($view) use ($logRadiologiRepository) {
+                $pasienId = $view->getData()['value']['pasien_id'];
+                $view->with('logRadiologiList', $logRadiologiRepository->getImage($pasienId));
             }
         );
         View::composer(
