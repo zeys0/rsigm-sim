@@ -11,27 +11,18 @@ class LogTindakanKaryawan extends Model
 
     protected $fillable = [
         'id',
-        'log_type',
-        'log_table',
-        'log_id',
-        'tindakan_id',
-        'keterangan',
-        'harga',
-        'user_id'
+        'log_tindakan_id',
+        'karyawan_id',
+        'sebagai'
     ];
 
-    public function layanan()
+    public function tindakan()
     {
-        return $this->belongsTo('App\MasterLayanan', 'layanan_id', 'id');
-    }
-
-    public function tenaga_medis()
-    {
-        return $this->hasMany('App\LogTindakanKaryawan', 'log_rawat_inap_layanan_id', 'id');
+        return $this->belongsTo('App\LogTindakan', 'log_tindakan_id', 'id');
     }
 
     public function karyawan()
     {
-        return $this->belongsTo('App\Karyawan', 'user_id', 'id');
+        return $this->belongsTo('App\Karyawan', 'karyawan_id', 'id');
     }
 }

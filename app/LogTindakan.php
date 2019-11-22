@@ -22,12 +22,12 @@ class LogTindakan extends Model
 
     public function layanan()
     {
-        return $this->belongsTo('App\MasterLayanan', 'layanan_id', 'id');
+        return $this->belongsTo('App\MasterTindakan', 'tindakan_id', 'id');
     }
 
     public function tenaga_medis()
     {
-        return $this->hasMany('App\LogTindakanKaryawan', 'log_rawat_inap_layanan_id', 'id');
+        return $this->hasMany('App\LogTindakanKaryawan', 'log_tindakan_id', 'id');
     }
 
     public function karyawan()
