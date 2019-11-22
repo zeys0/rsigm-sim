@@ -148,7 +148,7 @@
                             @foreach ($dataDetail->rawat_inap_layanan as $rawatInapTindakan)
                               <tr>
                                 <td>{{ $rawatInapTindakan->created_at }}</td>
-                                <td>{{ $rawatInapTindakan->layanan->nama_terapi }}</td>
+                                <td>{{ $rawatInapTindakan->layanan->tindakan }}</td>
                                 <td>
                                   @foreach ($rawatInapTindakan->tenaga_medis as $rawatInapTenagaMedis)
                                     {{ $rawatInapTenagaMedis->karyawan->nama }}<br>
