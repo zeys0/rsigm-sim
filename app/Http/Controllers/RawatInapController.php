@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\LogRawatInap;
-use App\layananKaryawan;
-use App\LogRawatInapLayanan;
+use App\logTindakan;
+use App\LogTindakanKaryawan;
 use DB;
 use Auth;
 use App\Services\DatatableService;
@@ -73,21 +73,23 @@ class RawatInapController extends Controller
             $request->tenaga_medis_id;
             $request->keterangan_tindakan;
 
-            $LogRawatInapLayananId  = LogRawatInapLayanan::create(
+            $LogTindakanId  = LogTindakan::create(
                 [
-                    "log_rawat_inap_id"     => $request->log_id,
-                    "layanan_id"            => $request->tindakan_id,
-                    "keterangan"            => $request->keterangan_tindakan,
-                    "harga"                 => 0,
-                    "user_id"               => Auth::user()->id
+                    'log_type'          => 'Rawat Inap',
+                    'log_table'         => 'log_rawat_inap',
+                    'log_id'            => $request->log_id,
+                    'tindakan_id'       => $request->tindakan_id,
+                    'keterangan'        => $request->keterangan_tindakan,
+                    'harga'             => 0,
+                    'user_id'           => Auth::user()->id
                 ]
             )->id;
 
             for ($i=0; $i < count($request->tenaga_medis_id); $i++) { 
-                LayananKaryawan::create(
+                LogTindakanKaryawan::create(
                     [
-                        "log_rawat_inap_layanan_id" => $LogRawatInapLayananId,
-                        "karyawan_id"               => $request->tenaga_medis_id[$i]
+                        'log_tindakan_id'   => $LogTindakanId,
+                        'karyawan_id'       => $request->tenaga_medis_id[$i]
                     ]
                 );
             }
