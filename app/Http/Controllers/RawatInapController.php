@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\LogRawatInap;
-use App\logTindakan;
+use App\LogTindakan;
 use App\LogTindakanKaryawan;
 use DB;
 use Auth;
