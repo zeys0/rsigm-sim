@@ -1,0 +1,22 @@
+<div class="tab-pane fade {{ $tabIndex == 0 ? 'show active' : '' }}" id="area-tab-{{ $tabIndex }}-{{ $riwayatPasien->id }}" role="tabpanel" style="min-height: 300px;">
+  <div class="row">
+    @include('components.forms.tabs.dynamic_table', [
+      'headerTable' =>  array(
+                          [
+                            'name' => 'Tanggal',
+                            'align' => 'left'
+                          ],[
+                            'name' => 'Tindakan',
+                            'align' => 'left'
+                          ],[
+                            'name' => 'Tenaga Medis',
+                            'align' => 'left'
+                          ],[
+                          'name' => 'Keterangan',
+                          'align' => 'left'
+                          ]
+                        ),
+      'data'  => $data
+    ])
+  </div>
+</div>

@@ -55,9 +55,11 @@ class IgdFormResponse implements Responsable
     {
         $data = [];
         $data = array_merge($data, json_decode(json_encode($this->igd->pasien), true));
+        $data = array_merge($data, json_decode(json_encode($this->igd->tindakan), true));
         $data = array_merge($data, json_decode(json_encode($this->igd), true));
         $data = array_merge($data, json_decode(json_encode($this->information), true));
-
+        
+        // dd($data);
         return $data;
     }
 }

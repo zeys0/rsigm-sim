@@ -267,21 +267,15 @@ class PendaftaranController extends Controller
                     );
                     $form[] = $response->toView();
                     break;
+                    
                 case LogType::ORAL_SCREENING:
                     $response = new OralScreeningFormResponse(
                         $logOralScreeningRepository->get($riwayatPasien->log_id),
                         $riwayatPasien
                     );
-                    // dd($response);
                     $form[] = $response->toView();
-
-                    // $riwayatPasien  = $riwayatPasien;
-                    // $information    = json_decode($logDetail->information);
-                    // $sisiGigi       = $masterDataService->getSisiGigi();
-                    // $diagnosa       = $masterDataService->getDiagnosaGigi();
-                    // $tindakan       = $masterDataService->getTindakanGigi();
-                    // $form[] = View::make('pages.oral_screening.form_oral_screening', compact('riwayatPasien', 'information', 'sisiGigi', 'diagnosa', 'tindakan'));
                     break;
+
                 case LogType::RADIOLOGI:
                     $radiologiImage = $logRadiologiRepository->getImage($riwayatPasien->log_id);
                     $log = $logRadiologiRepository->get($riwayatPasien->log_id);
@@ -291,7 +285,6 @@ class PendaftaranController extends Controller
                         $radiologiImage
                     );
                     $form[] = $response->toView();
-                    //dd($form);
                     break;
 
                 case LogType::RAWAT_INAP:

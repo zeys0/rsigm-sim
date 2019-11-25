@@ -37,4 +37,9 @@ class LogIgd extends Model
     {
         return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');
     }
+
+    public function tindakan() 
+    {
+        return $this->hasMany('App\LogTindakan', 'log_id', 'id')->where('log_type', 'IGD');
+    }
 }

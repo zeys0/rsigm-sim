@@ -17,7 +17,8 @@ class LogTindakan extends Model
         'tindakan_id',
         'keterangan',
         'harga',
-        'user_id'
+        'user_id',
+        'created_at'
     ];
 
     public function layanan()
