@@ -9,8 +9,9 @@
                     >Batal</button>
                 <button 
                     id="btn-simpan" 
-                    type="submit"
+                    type="button"
                     class="btn btn-lg btn-success"
+                    onclick="submit_form('form-{{ $riwayatId }}');"
                     >Simpan</button>
             </div>
         </div>

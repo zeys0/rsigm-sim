@@ -11,7 +11,7 @@
           <tbody>
             @foreach ($data as $dataDetail)
             <tr>
-              <td>{{ $dataDetail->created_at }}</td>
+              <td>{{ date('Y-m-d H:i', strtotime($dataDetail->created_at)) }}</td>
               <td>{{ $dataDetail->layanan->tindakan }}</td>
               <td>
                 @foreach ($dataDetail->tenaga_medis as $tenagaMedis)

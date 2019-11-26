@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Repositories\KaryawanRepository;
 use App\Repositories\LogRadiologiRepository;
 use Illuminate\Support\ServiceProvider;
+use App\Services\MasterDataService;
 use View;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,7 +20,7 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Bootstrap any application services.
      */
-    public function boot(KaryawanRepository $karyawanRepository, LogRadiologiRepository $logRadiologiRepository)
+    public function boot(KaryawanRepository $karyawanRepository, LogRadiologiRepository $logRadiologiRepository, MasterDataService $masterDataService)
     {
         View::composer(
             'components.forms.selects.dokter',
@@ -43,6 +44,19 @@ class AppServiceProvider extends ServiceProvider
         );
         View::composer(
             'pages.pasien.form_kunjungan_pasien',
+            function ($view) use ($karyawanRepository) {
+                $view->with('dokterList', $karyawanRepository->getAllDokter());
+            }
+        );
+        View::composer(
+            'pages.tindakan.form_tindakan',
+            function ($view) use ($masterDataService) {
+                $view->with('tindakanList', $masterDataService->getTindakan($view->getData()['riwayatPasien']->log_type));
+            }
+        );
+
+        View::composer(
+            'pages.tindakan.form_tindakan',
             function ($view) use ($karyawanRepository) {
                 $view->with('dokterList', $karyawanRepository->getAllDokter());
             }

@@ -6,6 +6,9 @@ use App\Models\LogType;
 use App\Repositories\LogIgdRepository;
 use App\Repositories\RiwayatPasienRepository;
 use Illuminate\Http\Request;
+use Auth;
+use App\LogTindakan;
+use App\LogTindakanKaryawan;
 use DB;
 use Datatables;
 
@@ -58,6 +61,32 @@ class IgdService
             $request->dokter_id,
             $request->keluhan_utama
         );
+
+        // Simpan Tindakan
+        if (!empty($request->tindakan_id)) {
+            $LogTindakanId = LogTindakan::create(
+                [
+                    'log_type'      => 'IGD',
+                    'log_table'     => 'log_igd',
+                    'log_id'        => $request->igd_id,
+                    'tindakan_id'   => $request->tindakan_id,
+                    'keterangan'    => $request->keterangan_tindakan,
+                    'harga'         => 0,
+                    'user_id'       => Auth::user()->id
+                ]
+            )->id;
+            if (!empty($request->tenaga_medis_id)) {
+                for ($i=0; $i < count($request->tenaga_medis_id); $i++) { 
+                    LogTindakanKaryawan::create(
+                        [
+                            'log_tindakan_id'   => $LogTindakanId,
+                            'karyawan_id'       => $request->tenaga_medis_id[$i],
+                            'sebagai'           => 'Perawat'
+                        ]
+                    );
+                }
+            }
+        }
     }
 
     private function igdFormType(String $igdType)

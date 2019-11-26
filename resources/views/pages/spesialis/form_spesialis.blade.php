@@ -5,6 +5,6 @@
         <input type="hidden" id="spesialis_id" name="spesialis_id" value="{{ $data['id'] }}" />
 
         @include('components.forms.tab', ['form' => $form, 'data' => $data])
-        @include('components.forms.action')
+        @include('components.forms.action', [ 'riwayatId' => $riwayatPasien->id ])
     </form>
 @endcomponent
