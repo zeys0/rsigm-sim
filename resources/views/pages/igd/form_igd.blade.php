@@ -2,9 +2,8 @@
     <form id="form-{{$riwayatPasien->id}}" method="POST" action="{{ url('igd/update') }}">
         {{ csrf_field() }} {{ method_field('POST') }}
         <input type="hidden" id="igd_id" name="igd_id" value="{{ $data['id'] }}">
-
-        @include('components.forms.tab', ['form' => $form, 'data' => $data])
-        @include('components.forms.action')
+        @include('components.forms.tab', ['form' => $form, 'data' => $data, 'dataTindakan' => $dataTindakan])
+        @include('components.forms.action', [ 'riwayatId' => $riwayatPasien->id ])
     </form>
     
     <div class="col-md-12 col-12">

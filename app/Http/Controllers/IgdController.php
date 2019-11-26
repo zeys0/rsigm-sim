@@ -43,7 +43,12 @@ class IgdController extends Controller
     public function update(Request $request, IgdService $igdService)
     {
         $igdService->update($request);
-        return redirect()->back()->with('info', 'Sukses simpan data anda.');
+        $response = array(
+            'status' => true,
+            'message' => 'Update data sukses.',
+            'note' => ''
+        );
+        return response()->json($response);
     }
 
     public function dataDetailPasien(Request $request)

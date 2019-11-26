@@ -6,11 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class MasterTindakan extends Model
 {
-    protected $connection = 'mysql';
-    protected $table = 'master_tindakan';
-    protected $softDelete = true;
+    protected $connection   = 'mysql';
+    protected $table        = 'master_tindakan';
+    protected $softDelete   = true;
 
-    protected $fillable = [
+    protected $fillable     = [
         'id',
         'log_type',
         'tindakan',
@@ -21,7 +21,7 @@ class MasterTindakan extends Model
         'deleted_at'
     ];
 
-    protected $hidden = [
+    protected $hidden       = [
         'created_at',
         'updated_at',
         'deleted_at',

@@ -33,24 +33,21 @@
     <link rel="stylesheet" href="{{ asset('atlantis/css/atlantis.css') }}">
 
     <style type="text/css">
-        .login_page {
-            background-image: url("{{ asset('atlantis/img/bg-3.jpg') }}");
-            background-repeat: no-repeat;
-            background-size: cover;
-            height: auto;
-        }
+      .login_page {
+        background-image: url("{{ asset('atlantis/img/bg-3.jpg') }}");
+        background-repeat: no-repeat;
+        background-size: cover;
+        height: auto;
+      }
 
-        .box_login {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            width: 30em;
-            height: 18em;
-            margin-top: -18em;
-            /*set to a negative number 1/2 of your height*/
-            margin-left: -15em;
-            /*set to a negative number 1/2 of your width*/
-        }
+      .box_login {
+        position: fixed;
+        top: 15%;
+        left: 50%;
+        width: 30em;
+        height: 18em;
+        margin-left: -15em;
+      }
     </style>
 </head>
 
@@ -64,10 +61,9 @@
                     <div>
                         <center>
                             <img src="{{ asset('assets\img\logo.png') }}" style="height: 100px; width: 100px;">
-                            <br><br>
+                            <br>
                             <span style="font-size: 20px;">RSIGM Sultan Agung</span>
-                            <br><br>
-                            <br><br>
+                            <br>
                         </center>
                     </div>
                     <div class="form-group">

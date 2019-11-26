@@ -44,11 +44,11 @@ class IgdFormResponse implements Responsable
 
     protected function getData()
     {
-        $data = $this->getMergedData();
-        $form = json_decode(MasterForm::find($this->igd->form_type)->fields, true);
-        $riwayatPasien = $this->riwayatPasien;
-
-        return compact('data', 'form', 'riwayatPasien');
+        $data           = $this->getMergedData();
+        $form           = json_decode(MasterForm::find($this->igd->form_type)->fields, true);
+        $riwayatPasien  = $this->riwayatPasien;
+        $dataTindakan   = $this->igd->tindakan;
+        return compact('data', 'form', 'riwayatPasien', 'dataTindakan');
     }
 
     protected function getMergedData()
@@ -58,8 +58,6 @@ class IgdFormResponse implements Responsable
         $data = array_merge($data, json_decode(json_encode($this->igd->tindakan), true));
         $data = array_merge($data, json_decode(json_encode($this->igd), true));
         $data = array_merge($data, json_decode(json_encode($this->information), true));
-        
-        // dd($data);
         return $data;
     }
 }

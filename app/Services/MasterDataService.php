@@ -20,4 +20,9 @@ class MasterDataService
     {
         return DB::select("SELECT * FROM default_terapi_gigi");
     }
+
+    public function getTindakan($logType)
+    {
+        return DB::select("SELECT * FROM master_tindakan WHERE log_type='$logType' AND deleted_at IS NULL ORDER BY tindakan DESC");
+    }
 }

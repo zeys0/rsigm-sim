@@ -17,7 +17,7 @@
           @include('components.forms.tabs.tab_content_table', [
             'tab' => $tab['content'],
             'tabIndex' => $loop->index,
-            'data' => $data,
+            'data' => $dataTindakan,
           ])
         @endif
       @endforeach
