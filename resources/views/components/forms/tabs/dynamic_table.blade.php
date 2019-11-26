@@ -9,12 +9,16 @@
             @endforeach
           </thead>
           <tbody>
-            @foreach ($data['tindakan'] as $dataDetail)
+            @foreach ($data as $dataDetail)
             <tr>
-              <td>{{ $dataDetail['created_at'] }}</td>
-              <td>{{ $dataDetail['tindakan_id'] }}</td>
-              <td>{{ $dataDetail['keterangan'] }}</td>
-              <td>{{ $dataDetail['keterangan'] }}</td>
+              <td>{{ $dataDetail->created_at }}</td>
+              <td>{{ $dataDetail->layanan->tindakan }}</td>
+              <td>
+                @foreach ($dataDetail->tenaga_medis as $tenagaMedis)
+                  {{ $tenagaMedis->karyawan->nama }} ( {{ $tenagaMedis->sebagai }} )<br>
+                @endforeach
+              </td>
+              <td>{{ $dataDetail->keterangan }}</td>
             </tr>
             @endforeach
           </tbody>
