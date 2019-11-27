@@ -3,6 +3,9 @@ cache:
   paths:
     - vendor/
 
+variables:
+  GIT_CLEAN_FLAGS: none
+
 before_script:
     - composer install
     - cp .env.dev .env
