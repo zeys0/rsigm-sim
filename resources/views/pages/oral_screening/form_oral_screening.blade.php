@@ -5,7 +5,7 @@
     <input type="hidden" id="oral_screening_id" name="oral_screening_id" value="{{ $data['id'] }}" />
     @include('components.forms.tab', ['form' => $form, 'data' => $data])
     @if($riwayatPasien->log_pendaftaran_id==$data['log_pendaftaran_id'])
-      @include('components.forms.action')
+      @include('components.forms.action', [ 'riwayatId' => $riwayatPasien->id ])
     @endif
   </form>
 @endcomponent
