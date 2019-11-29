@@ -14,6 +14,10 @@ Route::get(
 
 Auth::routes();
 
+Route::get('mukosa', function(){
+    return view('pages.odontogram.form_mukosa');
+});
+
 Route::group(
     ['middleware' => 'auth'],
     function () {
