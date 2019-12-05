@@ -450,11 +450,12 @@
 </div>
 
 <?php 
-  $selectTindakan   = '<select>';
-    foreach ($tindakanList as $tindakanList1) {
-      $selectTindakan .= '<option>' . $tindakanList1->tindakan . '</option>';
+  $selectDiagnosa   = '<select class="form-control">';
+    $selectDiagnosa .= '<option value="" selected>-- Pilih Diagnosa --</option>';
+    foreach ($diagnosaList as $diagnosaList1) {
+      $selectDiagnosa .= '<option value="' . $diagnosaList1->diagnosa . '">' . $diagnosaList1->diagnosa . '</option>';
     } 
-  $selectTindakan   .= '</select>';
+  $selectDiagnosa   .= '</select>';
 ?>
 
 <script type="text/javascript">
@@ -486,8 +487,8 @@
                       '<td>' + 
                         nomorGigi + 
                       '</td>'+
-                      '<td>{!! $selectTindakan !!}</td>'+
-                      '<td>Terapi</td>'+
+                      '<td>{!! $selectDiagnosa !!}</td>'+
+                      '<td><select class="form-control" disabled="disabled"><option value="" selected>-- Pilih Terapi --</option><select></td>'+
                       '<td style="text-align: center;">'+
                         '<button id="' + nomorGigi + '" type="button" class="btn btn-danger btn-xs btn-round" onclick="' + action +';">' +
                           '<i class="icon-trash"></i>'+		
@@ -495,6 +496,7 @@
                       '</td>'+
                     '</tr>';
     $('#tabel-data-' + riwayatId).append(tambah);
+    // $.getScript({{ asset('atlantis/js/plugin/select2/dist/js/select2.full.min.js')}});
   }
 
   function hapus_row_odontogram(r, tableNameId) {
