@@ -6,8 +6,10 @@
     @include('components.forms.tabs.dynamic_table', [
       'headerTable' =>  array(
                           [
-                            'name' => 'Tanggal',
-                            'align' => 'left'
+                            'name'    => 'Tanggal',
+                            'align'   => 'left',
+                            'source'  => 'created_at',
+                            'type'    => 'date'
                           ],[
                             'name' => 'Tindakan',
                             'align' => 'left'

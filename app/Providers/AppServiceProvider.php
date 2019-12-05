@@ -61,5 +61,13 @@ class AppServiceProvider extends ServiceProvider
                 $view->with('dokterList', $karyawanRepository->getAllDokter());
             }
         );
+
+        View::composer(
+            'pages.odontogram.form_odontogram',
+            function ($view) use ($masterDataService) {
+                // $view->with('tindakanList', $masterDataService->getTindakan($view->getData()['riwayatPasien']->log_type));
+                $view->with('tindakanList', $masterDataService->getTindakan('IGD'));
+            }
+        );
     }
 }
