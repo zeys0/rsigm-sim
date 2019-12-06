@@ -450,10 +450,10 @@
 </div>
 
 <?php 
-  $selectDiagnosa   = '<select class="form-control">';
+  $selectDiagnosa   = '<select class="form-control" name="diagnosa_id[]">';
     $selectDiagnosa .= '<option value="" selected>-- Pilih Diagnosa --</option>';
     foreach ($diagnosaList as $diagnosaList1) {
-      $selectDiagnosa .= '<option value="' . $diagnosaList1->diagnosa . '">' . $diagnosaList1->diagnosa . '</option>';
+      $selectDiagnosa .= '<option value="' . $diagnosaList1->id . '">' . $diagnosaList1->diagnosa . '</option>';
     } 
   $selectDiagnosa   .= '</select>';
 ?>
@@ -481,11 +481,10 @@
   }
 
   function addItemIntoTableRawatInap(riwayatId, nomorGigi) {
-    // alert(($('#tenaga_medis_id-' + riwayatId)).length);
     var action  =   "hapus_row_odontogram(this, 'tabel-data-" + riwayatId + "')";
     var tambah 	=   '<tr>' + 
                       '<td>' + 
-                        nomorGigi + 
+                        '<input type="text" name="posisi_gigi[]" value="' + nomorGigi + '">' +
                       '</td>'+
                       '<td>{!! $selectDiagnosa !!}</td>'+
                       '<td><select class="form-control" disabled="disabled"><option value="" selected>-- Pilih Terapi --</option><select></td>'+

@@ -1,15 +1,16 @@
 <?php
 
-
 namespace App\Services;
 
-
 use App\LogOralScreening;
+use App\LogOdontogram;
+use App\LogOdontogramDetail;
 use App\Models\LogType;
 use App\Models\StatusTransaksi;
 use App\Repositories\LogOralScreeningRepository;
 use App\Repositories\RiwayatPasienRepository;
 use Illuminate\Http\Request;
+use Auth;
 
 class OralScreeningService
 {
@@ -66,6 +67,29 @@ class OralScreeningService
             $request->oral_screening_id,
             json_encode($information)
         );
+
+        $logOdontogramId = LogOdontogram::create(
+            [
+                'log_type'      => 'Oral Screening',
+                'log_table'     => 'log_oral_screening',
+                'log_id'        => $request->oral_screening_id,
+                'keterangan'    => '',                      //kosongkan dahulu
+                'user_id'       => Auth::user()->id
+            ]
+        )->id;
+
+        $posisiGigi     = $request->posisi_gigi;
+        $diagnosaId     = $request->diagnosa_id;
+        
+        for ($i=0; $i < count($posisiGigi); $i++) { 
+            LogOdontogramDetail::create(
+                [
+                    'log_odontogram_id'     => $logOdontogramId,
+                    'posisi_gigi'           => $posisiGigi[$i],
+                    'diagnosa_id'           => $diagnosaId[$i]
+                ]
+            );
+        }
     }
 
 }

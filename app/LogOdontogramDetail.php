@@ -12,6 +12,7 @@ class LogOdontogramDetail extends Model
     protected $fillable = [
         'id',
         'log_odontogram_id',
+        'posisi_gigi',
         'diagnosa_id',
         'tindakan_id',
         'created_at'

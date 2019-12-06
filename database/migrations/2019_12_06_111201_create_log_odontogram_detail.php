@@ -16,6 +16,7 @@ class CreateLogOdontogramDetail extends Migration
         Schema::create('log_odontogram_detail', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->bigInteger('log_odontogram_id')->unsigned()->comment('ID relasi sesuai log_table');
+            $table->string('posisi_gigi', 50);
             $table->bigInteger('diagnosa_id')->unsigned(0);
             $table->bigInteger('tindakan_id')->unsigned(0);
             $table->timestamps();
