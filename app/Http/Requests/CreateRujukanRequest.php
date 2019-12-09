@@ -28,7 +28,7 @@ class CreateRujukanRequest extends FormRequest
             'log_pendaftaran_id'        => 'required',
             'pasien_id'                 => 'required',
             'riwayat_pasien_asal_id'    => 'required',
-            'dokter_asal_id'            => 'required',
+            // 'dokter_asal_id'            => 'required',
             'description'               => 'required',
             'unit_id'               => 'required'
         ];

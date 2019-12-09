@@ -65,10 +65,8 @@ class RujukanController extends Controller
                 $rujukanRepository->create(
                     $request->riwayat_pasien_asal_id,
                     $riwayatPasien->id,
-                    $request->dokter_id,
                     Auth::user()->id,
-                    $request->description,
-                    $request->dokter_asal_id
+                    $request->description
                 );
             }
 
