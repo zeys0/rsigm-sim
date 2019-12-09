@@ -60,7 +60,19 @@ class PendaftaranService
         if (empty($pasienId)) {
             $pasienId = $this->pasienRepository->create($request)->id;
         }
-        $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id);
+        if (isset($request->penanggung_jawab_nama)) {
+            $information = array(
+                'penanggung_jawab_nama'         => $request->penanggung_jawab_nama,
+                'penanggung_jawab_ktp'          => $request->penanggung_jawab_ktp,
+                'penanggung_jawab_umur'         => $request->penanggung_jawab_umur,
+                // 'penangung_jawab_hubungan'      => $request->penanggung_jawab_hubungan,
+                'penanggung_jawab_alamat'       => $request->penanggung_jawab_alamat,
+                'penanggung_jawab_pekerjaan'    => $request->penanggung_jawab_pekerjaan
+            );
+        } else {
+            $information = array();
+        }
+        $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $information);
 
         switch ($request->instalasi_id) {
             case PendaftaranService::INSTALASI_IGD:
@@ -197,11 +209,12 @@ class PendaftaranService
      * @param $instalasiId
      * @return mixed
      */
-    public function createLogPendaftaran($pasienId, $instalasiId)
+    public function createLogPendaftaran($pasienId, $instalasiId, $information)
     {
         $pendaftaranId = $this->logPendaftaranRepository->create(
             $pasienId,
-            $instalasiId
+            $instalasiId, 
+            $information
         )->id;
 
         $this->riwayatPasienRepository->create(

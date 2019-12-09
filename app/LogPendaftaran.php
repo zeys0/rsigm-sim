@@ -18,6 +18,7 @@ class LogPendaftaran extends Model
         'datetime',
         'user_id',
         'instalasi_id',
+        'information'
     ];
 
     protected $hidden = [
