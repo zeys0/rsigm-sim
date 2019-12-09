@@ -49,6 +49,13 @@ class RadiologiController extends Controller
     {
         $radiologiService->update($request);
 
-        return redirect()->back()->with('info', 'Sukses simpan data anda.');
+        // return redirect()->back()->with('info', 'Sukses simpan data anda.');
+        $response = array(
+            'status' => true,
+            'message' => 'Update data sukses.',
+            'note' => '',
+        );
+
+        return response()->json($response);
     }
 }

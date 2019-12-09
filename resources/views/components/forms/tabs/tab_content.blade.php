@@ -19,6 +19,18 @@
             'tabIndex' => $loop->index,
             'data' => $dataTindakan,
           ])
+        @elseif ($tab['type'] == 'odontogram')
+          @include('components.forms.tabs.tab_content_odontogram', [
+            'tab' => $tab['content'],
+            'tabIndex' => $loop->index,
+            'data' => $data
+          ])
+        @elseif ($tab['type'] == 'mukosa')
+          @include('components.forms.tabs.tab_content_mukosa', [
+            'tab' => $tab['content'],
+            'tabIndex' => $loop->index,
+            'data' => $data
+          ])
         @endif
       @endforeach
     </div>

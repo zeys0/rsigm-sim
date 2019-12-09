@@ -54,7 +54,7 @@ class OralScreeningFormResponse implements Responsable
     private function oralScreeningFormType(String $pasienType)
     {
         switch ($pasienType) {
-            case 'Umum':
+            case 'Dewasa':
                 return 'Oral-Screening-1';
             case 'Pediatric':
                 return 'Oral-Screening-Pediatric-1';

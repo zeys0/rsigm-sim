@@ -1,0 +1,1 @@
+delete table log_rawat_inap_layanan karena sudah diganti dengan log_tindakan

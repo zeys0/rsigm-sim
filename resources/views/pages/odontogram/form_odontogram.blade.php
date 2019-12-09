@@ -427,6 +427,36 @@
   </div>
   </center>
 </div style="margin-bottom: 20px;">
+<div class="col-12">
+  <div class="dropdown-divider"></div>
+</div>
+<div class="col-md-12">
+  <div class="form-group">
+    <div class="col-md-12">
+      <div class="table-responsive">
+        <table id="tabel-data-{{$riwayatPasien->id}}" class="display table table-striped" width="100%">
+          <thead>
+            <th style="text-align: center;">No. Gigi</th>
+            <th style="text-align: center;">Diagnosis</th>
+            <th style="text-align: center;">Terapi</th>
+            <th style="text-align: center;">Action</th>
+          </thead>
+          <tbody>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<?php 
+  $selectDiagnosa   = '<select class="form-control" name="diagnosa_id[]">';
+    $selectDiagnosa .= '<option value="" selected>-- Pilih Diagnosa --</option>';
+    foreach ($diagnosaList as $diagnosaList1) {
+      $selectDiagnosa .= '<option value="' . $diagnosaList1->id . '">' . $diagnosaList1->diagnosa . '</option>';
+    } 
+  $selectDiagnosa   .= '</select>';
+?>
 
 <script type="text/javascript">
   var color_lapiz = 'navy';
@@ -437,8 +467,8 @@
   
   $('polygon').click(function (evt) {
     var sector = $(evt.target); 
-    var strdebug = sector.parent().attr('id') + ' - ' + sector.attr('id');
-    // alert(strdebug);
+    var strdebug = sector.parent().attr('id') + '-' + sector.attr('id');
+    addItemIntoTableRawatInap( {{ $riwayatPasien->id }}, strdebug );
   });
 
   function ganti(a){
@@ -447,6 +477,40 @@
     } else {
       $(a).attr('fill', 'white');
     }
+
   }
+
+  function addItemIntoTableRawatInap(riwayatId, nomorGigi) {
+    var action  =   "hapus_row_odontogram(this, 'tabel-data-" + riwayatId + "')";
+    var tambah 	=   '<tr>' + 
+                      '<td>' + 
+                        '<input type="text" name="posisi_gigi[]" value="' + nomorGigi + '">' +
+                      '</td>'+
+                      '<td>{!! $selectDiagnosa !!}</td>'+
+                      '<td><select class="form-control" disabled="disabled"><option value="" selected>-- Pilih Terapi --</option><select></td>'+
+                      '<td style="text-align: center;">'+
+                        '<button id="' + nomorGigi + '" type="button" class="btn btn-danger btn-xs btn-round" onclick="' + action +';">' +
+                          '<i class="icon-trash"></i>'+		
+                        '</button>'+ 
+                      '</td>'+
+                    '</tr>';
+    $('#tabel-data-' + riwayatId).append(tambah);
+    // $.getScript({{ asset('atlantis/js/plugin/select2/dist/js/select2.full.min.js')}});
+  }
+
+  function hapus_row_odontogram(r, tableNameId) {
+    var i       = r.parentNode.parentNode.rowIndex;
+    nomorGigi   = ($(r).attr('id')).substr(0,3);
+    sisiGigi    = ($(r).attr('id')).substr(4,1);
+    parent = document.getElementById(nomorGigi); 
+    children = parent.querySelectorAll('polygon'); 
+    console.log(children);
+    for (let index = 0; index < children.length; index++) {
+      if (children[index].id==sisiGigi){
+        children[index].attributes['fill'].nodeValue='white';
+      }
+    }
+    document.getElementById(tableNameId).deleteRow(i);
+  };
   
 </script>

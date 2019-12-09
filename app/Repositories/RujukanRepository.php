@@ -7,14 +7,12 @@ use App\Rujukan;
 
 class RujukanRepository
 {
-    public function create(int $riwayatPasienAsalId, int $riwayatPasienRujukanId, string $dokterId, int $userId, string $description, string $dokterAsalId)
+    public function create(int $riwayatPasienAsalId, int $riwayatPasienRujukanId, int $userId, string $description )
     {
         return Rujukan::create(
             [
-                'dokter_asal_id'            => $dokterAsalId,
                 'riwayat_pasien_asal_id'    => $riwayatPasienAsalId,
                 'riwayat_pasien_rujukan_id' => $riwayatPasienRujukanId,
-                'dokter_id'                 => $dokterId,
                 'created_by'                => $userId,
                 'description'               => $description
             ]

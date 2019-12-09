@@ -270,21 +270,21 @@
             </div>
 
             <div class="row">
-              <div class="col-md-12 col-12">
+              <div class="col-md-6 col-12">
                 <div class="form-group form-inline">
                   <label class="col-md-4 col-form-label" style="text-align: left;">Tipe Pasien</label>
                   <div class="col-md-8 p-0">
                     <div class="form-check" style="justify-content: left;">
                       <label class="form-radio-label">
-                        <input class="form-radio-input" type="radio" id="tipe_pasien" name="tipe_pasien" value="Umum">
-                        <span class="form-radio-sign"> &nbsp;&nbsp;Umum</span>
+                        <input class="form-radio-input" type="radio" id="tipe_pasien" name="tipe_pasien" value="Dewasa" onchange="showHidePenangguangJawab(this);">
+                        <span class="form-radio-sign"> &nbsp;&nbsp;Dewasa</span>
                       </label>
                       <label class="form-radio-label">
-                        <input class="form-radio-input" type="radio" id="tipe_pasien" name="tipe_pasien" value="Pediatric">
+                        <input class="form-radio-input" type="radio" id="tipe_pasien" name="tipe_pasien" value="Pediatric" onchange="showHidePenangguangJawab(this);">
                         <span class="form-radio-sign"> &nbsp;&nbsp;Pediatric</span>
                       </label>
                       <label class="form-radio-label">
-                        <input class="form-radio-input" type="radio" id="tipe_pasien" name="tipe_pasien" value="Geriatri">
+                        <input class="form-radio-input" type="radio" id="tipe_pasien" name="tipe_pasien" value="Geriatri" onchange="showHidePenangguangJawab(this);">
                         <span class="form-radio-sign"> &nbsp;&nbsp;Geriatri</span>
                       </label>
                     </div>
@@ -349,6 +349,39 @@
                   </div>
                 </div>
               </div>
+              <div class="col-md-6 col-12">
+                <div class="form-group form-inline penanggung_jawab_form">
+                  <label class="col-md-4 col-form-label" style="text-align: left;">Penanggung Jawab</label>
+                  <div class="col-md-8 p-0">
+                    <input type="text" id="penanggung_jawab_nama" name="penanggung_jawab_nama" class="form-control input-full" value="" placeholder="Penanggung Jawab">
+                  </div>
+                </div>
+                <div class="form-group form-inline penanggung_jawab_form">
+                  <label class="col-md-4 col-form-label" style="text-align: left;">KTP</label>
+                  <div class="col-md-8 p-0">
+                    <input type="text" id="penanggung_jawab_ktp" name="penanggung_jawab_ktp" class="form-control input-full" value="" placeholder="KTP">
+                  </div>
+                </div>
+                <div class="form-group form-inline penanggung_jawab_form">
+                  <label class="col-md-4 col-form-label" style="text-align: left;">Umur</label>
+                  <div class="col-md-8 p-0">
+                    <input type="number" id="penanggung_jawab_umur" name="penanggung_jawab_umur" class="form-control input-full" value="0" placeholder="Umur">
+                  </div>
+                </div>
+                <div class="form-group form-inline penanggung_jawab_form">
+                  <label class="col-md-4 col-form-label" style="text-align: left;">Pekerjaan</label>
+                  <div class="col-md-8 p-0">
+                    <input type="text" id="penanggung_jawab_pekerjaan" name="penanggung_jawab_pekerjaan" class="form-control input-full" value="" placeholder="Pekerjaan">
+                  </div>
+                </div>
+                <div class="form-group form-inline penanggung_jawab_form">
+                  <label class="col-md-4 label-control" style="text-align: left;">Alamat</label>
+                  <div class="col-md-8 p-0">
+                    <textarea id="penanggung_jawab_alamat" name="penanggung_jawab_alamat" rows="3" class="form-control input-full" placeholder="Alamat" style="height: 88px !important;">
+                    </textarea>
+                  </div>
+                </div>
+              </div>
             </div>
             <div class="row">
               <div class="col-md-6">
@@ -386,6 +419,7 @@
 
   $('#option_unit').hide();
   $('#option_igd').hide();
+  $('.penanggung_jawab_form').hide();
   identitasOption();
 
   $('#option_teknik_radiologi').hide();
@@ -974,6 +1008,14 @@
 
   function formatRepoSelection(repo) {
     return repo.nama || repo.nama;
+  }
+
+  function showHidePenangguangJawab(a) {
+    if ($(a).val()=='Pediatric') {
+      $('.penanggung_jawab_form').show();
+    } else {
+      $('.penanggung_jawab_form').hide();
+    }
   }
 </script>
 @endpush

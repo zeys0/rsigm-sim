@@ -99,10 +99,10 @@
                       <input type="hidden" id="rujukan_log_pendaftaran_id" name="log_pendaftaran_id" value="{{ $logPendaftaran->id }}">
                       <input type="hidden" id="rujukan_riwayat_pasien_asal_id" name="riwayat_pasien_asal_id" value="{{ $logPendaftaran->id }}">
                       <input type="hidden" id="rujukan_pasien_id" name="pasien_id" value="{{ $logPendaftaran->pasien->id }}">
-                      <div class="form-group form-inline">
+                      <div class="form-group form-inline" style="display: none;">
                         <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Dokter yang Merujuk</label>
                         <div class="col-md-7 col-12 p-0">
-                          <select id="dokter_asal_id" name="dokter_asal_id" class="form-group input-full required select2" style="width: 100%;" required data-parsley-errors-messages-disabled>
+                          <select id="dokter_asal_id" name="dokter_asal_id" class="form-group input-full select2" style="width: 100%;">
                             @foreach($dokterList as $dokter)
                               <option value="{{$dokter->id}}">{{$dokter->nama}}</option>
                             @endforeach
@@ -129,10 +129,10 @@
                           </select>
                         </div>
                       </div>
-                      <div class="form-group form-inline">
+                      <div class="form-group form-inline" style="display: none;">
                         <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Dokter yang Dirujuk</label>
                         <div class="col-md-7 col-12 p-0">
-                          <select id="dokter_id" name="dokter_id" class="form-group input-full required select2" style="width: 100%;">
+                          <select id="dokter_id" name="dokter_id" class="form-group input-full select2" style="width: 100%;">
                             @foreach($dokterList as $dokter)
                               <option value="{{$dokter->id}}">{{$dokter->nama}}</option>
                             @endforeach

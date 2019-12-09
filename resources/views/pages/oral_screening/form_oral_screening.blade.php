@@ -1,4 +1,4 @@
-@component('components.base_form_kunjungan', ['title' => 'Oral Screening', 'riwayatPasien' => $riwayatPasien, 'data' => $data ])
+@component('components.base_form_kunjungan', ['title' => 'Oral Screening - ' . $data['tipe_pasien'] , 'riwayatPasien' => $riwayatPasien, 'data' => $data ])
   <form id="form-{{$riwayatPasien->id}}" method="POST" action="{{ url('oralScreening/update') }}"
     enctype="multipart/form-data">
     {{ csrf_field() }} {{ method_field('POST') }}

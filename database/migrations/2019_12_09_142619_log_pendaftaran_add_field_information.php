@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateTableLayananKaryawan extends Migration
+class LogPendaftaranAddFieldInformation extends Migration
 {
     /**
      * Run the migrations.
@@ -13,14 +13,10 @@ class CreateTableLayananKaryawan extends Migration
      */
     public function up()
     {
-        Schema::create(
-            'layanan_karyawan', 
+        Schema::connection('mysql')->table(
+            'log_pendaftaran',
             function (Blueprint $table) {
-                $table->bigIncrements('id');
-                $table->bigInteger('log_rawat_inap_layanan_id')->unsigned();
-                $table->bigInteger('karyawan_id')->unsigned();
-                $table->timestamps();
-                $table->softDeletes();
+                $table->text('information')->default(null)->after('instalasi_id');
             }
         );
     }
@@ -32,6 +28,11 @@ class CreateTableLayananKaryawan extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('layanan_karyawan');
+        Schema::connection('mysql')->table(
+            'log_pendaftaran',
+            function (Blueprint $table) {
+                $table->dropColumn('information');
+            }
+        );
     }
 }

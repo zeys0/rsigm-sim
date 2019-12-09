@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateTableLogIgdDetail extends Migration
+class CreateMasterDiagnosa extends Migration
 {
     /**
      * Run the migrations.
@@ -13,9 +13,13 @@ class CreateTableLogIgdDetail extends Migration
      */
     public function up()
     {
-        Schema::create('table_log_igd_detail', function (Blueprint $table) {
+        Schema::create('master_diagnosa', function (Blueprint $table) {
             $table->bigIncrements('id');
+            $table->string('log_type', 45);
+            $table->string('diagnosa', 155);
+            $table->bigInteger('master_unit_id')->default(0);
             $table->timestamps();
+            $table->softdeletes();
         });
     }
 
@@ -26,6 +30,6 @@ class CreateTableLogIgdDetail extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('table_log_igd_detail');
+        Schema::dropIfExists('master_diagnosa');
     }
 }

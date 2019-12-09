@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateTableLogRawatInapLayanan extends Migration
+class CreateLogOdontogramDetail extends Migration
 {
     /**
      * Run the migrations.
@@ -13,13 +13,12 @@ class CreateTableLogRawatInapLayanan extends Migration
      */
     public function up()
     {
-        Schema::create('log_rawat_inap_layanan', function (Blueprint $table) {
+        Schema::create('log_odontogram_detail', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->bigInteger('log_rawat_inap_id')->unsigned();
-            $table->bigInteger('layanan_id')->unsigned();
-            $table->text('keterangan')->nullable();
-            $table->decimal('harga', 12, 0)->default(0);
-            $table->bigInteger('user_id')->unsigned();
+            $table->bigInteger('log_odontogram_id')->unsigned()->comment('ID relasi sesuai log_table');
+            $table->string('posisi_gigi', 50);
+            $table->bigInteger('diagnosa_id')->unsigned(0);
+            $table->bigInteger('tindakan_id')->unsigned(0);
             $table->timestamps();
             $table->softDeletes();
         });
@@ -32,6 +31,6 @@ class CreateTableLogRawatInapLayanan extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('log_rawat_inap_layanan');
+        Schema::dropIfExists('log_odontogram_detail');
     }
 }
