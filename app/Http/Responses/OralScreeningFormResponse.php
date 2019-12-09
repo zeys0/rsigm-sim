@@ -47,8 +47,9 @@ class OralScreeningFormResponse implements Responsable
         $data = $this->getMergedData();
         $form = json_decode(MasterForm::find($this->oralScreeningFormType($this->oralScreening->tipe_pasien))->fields, true);
         $riwayatPasien = $this->riwayatPasien;
+        $dataOdontogram = $this->oralScreening->odontogram->odontogram_detail;
 
-        return compact('data', 'form', 'riwayatPasien');
+        return compact('data', 'form', 'riwayatPasien', 'dataOdontogram');
     }
 
     private function oralScreeningFormType(String $pasienType)

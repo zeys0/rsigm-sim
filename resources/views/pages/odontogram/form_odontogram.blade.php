@@ -442,6 +442,18 @@
             <th style="text-align: center;">Action</th>
           </thead>
           <tbody>
+            @foreach($dataOdontogram as $dataOdontogram1)
+              <tr>
+                <td style="text-align: center;">{{ $dataOdontogram1->posisi_gigi }}</td>
+                <td>{{ $dataOdontogram1->diagnosa->diagnosa }}</td>
+                <td>{{ ($dataOdontogram1->tindakan==null ? '~' : $dataOdontogram1->tindakan->tindakan) }}</td>
+                <td style="text-align: center;">
+                  <button id="{{ $dataOdontogram1->posisi_gigi }}" type="button" class="btn btn-danger btn-xs btn-round" disabled="disabled">
+                    <i class="icon-trash"></i>
+                  </button>
+                </td>
+              </tr>
+            @endforeach
           </tbody>
         </table>
       </div>
@@ -477,8 +489,11 @@
     } else {
       $(a).attr('fill', 'white');
     }
-
   }
+  
+  @foreach($dataOdontogram as $dataOdontogram2)
+    tag_odontogram('{{ $dataOdontogram2->posisi_gigi }}');
+  @endforeach
 
   function addItemIntoTableRawatInap(riwayatId, nomorGigi) {
     var action  =   "hapus_row_odontogram(this, 'tabel-data-" + riwayatId + "')";
@@ -511,6 +526,19 @@
       }
     }
     document.getElementById(tableNameId).deleteRow(i);
+  };
+
+  function tag_odontogram(posisiGigi) {
+    nomorGigi   = (posisiGigi).substr(0,3);
+    sisiGigi    = (posisiGigi).substr(4,1);
+    parent = document.getElementById(nomorGigi); 
+    children = parent.querySelectorAll('polygon'); 
+    console.log(children);
+    for (let index = 0; index < children.length; index++) {
+      if (children[index].id==sisiGigi){
+        children[index].attributes['fill'].nodeValue='red';
+      }
+    }
   };
   
 </script>
