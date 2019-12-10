@@ -444,7 +444,10 @@
           <tbody>
             @foreach($dataOdontogram as $dataOdontogram1)
               <tr>
-                <td style="text-align: center;">{{ $dataOdontogram1->posisi_gigi }}</td>
+                <td style="text-align: center;">
+                  <input type="hidden" name="posisi_gigi[]" value="{{ $dataOdontogram1->posisi_gigi }}">
+                  {{ $dataOdontogram1->posisi_gigi }}
+                </td>
                 <td>{{ $dataOdontogram1->diagnosa->diagnosa }}</td>
                 <td>{{ ($dataOdontogram1->tindakan==null ? '~' : $dataOdontogram1->tindakan->tindakan) }}</td>
                 <td style="text-align: center;">
@@ -502,7 +505,7 @@
                         '<input type="text" name="posisi_gigi[]" value="' + nomorGigi + '">' +
                       '</td>'+
                       '<td>{!! $selectDiagnosa !!}</td>'+
-                      '<td><select class="form-control" disabled="disabled"><option value="" selected>-- Pilih Terapi --</option><select></td>'+
+                      '<td><select class="form-control"><option value="" selected>-- Pilih Terapi --</option><select></td>'+
                       '<td style="text-align: center;">'+
                         '<button id="' + nomorGigi + '" type="button" class="btn btn-danger btn-xs btn-round" onclick="' + action +';">' +
                           '<i class="icon-trash"></i>'+		
