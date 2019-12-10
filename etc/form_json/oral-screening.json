@@ -344,8 +344,8 @@
                 },
                 {
                     "type": "input",
-                    "label": "Catatan",
-                    "name": "catatan_lainnya"
+                    "label": "Catatan Khusus Radiologi",
+                    "name": "radiologi_catatan_khusus"
                 },
                 {
                     "type": "textarea",
@@ -515,7 +515,7 @@
                 },
                 {
                     "label": "Tes Angin",
-                    "type": "checkbox",
+                    "type": "radio",
                     "options": [
                         {
                             "name": "tes_angin_sakit",
@@ -529,7 +529,7 @@
                 },
                 {
                     "label": "Status Fungsional",
-                    "type": "checkbox",
+                    "type": "radio",
                     "options": [
                         {
                             "name": "status_fungsional_mandiri",
@@ -547,13 +547,13 @@
                 },
                 {
                     "type": "input",
-                    "label": "Catatan Sebutkan",
-                    "name": "catatan_sebutkan"
+                    "label": "Catatan Status Fungsional (isi jika anda memilih 'Perlu bantuan, Sebutkan')",
+                    "name": "status_fungsional_catatan"
                 },
                 {
                     "type": "inputs.measurement",
-                    "label": "Pukul",
-                    "name": "pukul",
+                    "label": "Ketergantungan Total dilaporkan pada pukul (isi jika terjadi ketergantungan total)",
+                    "name": "status_fungsional_pukul",
                     "unit": "WIB"
                 },
                 {
@@ -590,7 +590,7 @@
                 },
                 {
                     "label": "Tingkat Pendidikan",
-                    "type": "checkbox",
+                    "type": "radio",
                     "options": [
                         {
                             "name": "tingkat_pendidikan_sd",
@@ -655,7 +655,7 @@
                 {
                     "type": "input",
                     "label": "Catatan Lainnya",
-                    "name": "catatan_lainnya"
+                    "name": "perawat_catatan_lainnya"
                 }
             ]
         ]
@@ -835,8 +835,8 @@
                 },
                 {
                     "type": "input",
-                    "label": "Catatan Ada",
-                    "name": "catatan_ada"
+                    "label": "Catatan Hambatan Kognitif (isi jika ada hambatan kognitif)",
+                    "name": "hambatan_kognitif_catatan"
                 },
                 {
                     "label": "Hambatan Sosial",
@@ -1064,33 +1064,27 @@
                     ]
                 },
                 {
-                    "label": "Penyakit lainnya",
-                    "type": "checkbox",
+                    "label": "Penyakit Lainnya",
+                    "type": "radio",
                     "options": [
                         {
-                            "name": "penyakit_lainnya_ada",
-                            "label": "Ada"
-                        }
-                    ]
-                },
-                {
-                    "label": "Penyakit lainnya",
-                    "type": "checkbox",
-                    "options": [
+                            "name": "penyakit_lainnya_tidak_ada",
+                            "label": "Tidak Ada"
+                        },
                         {
                             "name": "penyakit_lainnya_menular",
-                            "label": "Menular"
+                            "label": "Ada, Menular"
                         },
                         {
                             "name": "penyakit_lainnya_tidak_menular",
-                            "label": "Tidak Menular"
+                            "label": "Ada, Tidak Menular"
                         }
                     ]
                 },
                 {
                     "type": "input",
-                    "label": "Catatan Ada",
-                    "name": "catatan_ada"
+                    "label": "Catatan Penyakit Lainnya (isi jika ada penyakit lainnya)",
+                    "name": "penyakit_lainnya_catatan"
                 },
                 {
                     "label": "Alergi terhadap obat - obatan",
@@ -1104,8 +1098,8 @@
                 },
                 {
                     "type": "input",
-                    "label": "Catatan Ada",
-                    "name": "catatan_ada"
+                    "label": "Catatan Alergi terhadap obat - obatan (isi jika ada alergi)",
+                    "name": "alergi_terhadap_obat_obatan_catatan"
                 },
                 {
                     "label": "Alergi terhadap makanan",
@@ -1119,8 +1113,8 @@
                 },
                 {
                     "type": "input",
-                    "label": "Catatan Ada",
-                    "name": "catatan_ada"
+                    "label": "Catatan Alergi terhadap makanan (isi jika ada alergi)",
+                    "name": "alergi_terhadap_makanan_catatan"
                 },
                 {
                     "label": "Pasien menggunakan gigi palsu",
@@ -1142,29 +1136,29 @@
                 },
                 {
                     "label": "Apakah pasien mengalami penurunan BB yang tidak diinginkan dalam 6 bulan terakhir ?",
-                    "type": "checkbox",
+                    "type": "radio",
                     "options": [
                         {
                             "name": "apakah_pasien_mengalami_penurunan_BB_yang_tidak_diinginkan_dalam_6_bulan_terakhir_tidak_penurunan",
-                            "label": "Tidak penurunan berat badan Skor 0"
+                            "label": "Tidak ada penurunan berat badan - Skor 0"
                         },
                         {
                             "name": "apakah_pasien_mengalami_penurunan_BB_yang_tidak_diinginkan_dalam_6_bulan_terakhir_tidak_yakin",
-                            "label": "Tidak yakin Skor 2"
+                            "label": "Tidak yakin - Skor 2"
                         },
                         {
                             "name": "apakah_pasien_mengalami_penurunan_BB_yang_tidak_diinginkan_dalam_6_bulan_terakhir_tidak_tahu",
-                            "label": "Tidak tahu Skor 2"
+                            "label": "Tidak tahu = Skor 2"
                         },
                         {
                             "name": "apakah_pasien_mengalami_penurunan_BB_yang_tidak_diinginkan_dalam_6_bulan_terakhir_terasa",
-                            "label": "Terasa baju lebih longgar Skor 2"
+                            "label": "Terasa baju lebih longgar - Skor 2"
                         }
                     ]
                 },
                 {
                     "label": "Jika ya, berapa penurunan berat badan tersebut",
-                    "type": "checkbox",
+                    "type": "radio",
                     "options": [
                         {
                             "name": "Jika_ya_berapa_penurunan_berat_badan_tersebut_1",
@@ -1186,7 +1180,7 @@
                 },
                 {
                     "label": "Pasien dengan diagnosis khusus",
-                    "type": "checkbox",
+                    "type": "radio",
                     "options": [
                         {
                             "name": "pasien_dengan_diagnosis_khusus_ya",
@@ -1235,8 +1229,8 @@
                 },
                 {
                     "type": "input",
-                    "label": "Catatan Lainnya",
-                    "name": "catatan_lainnya"
+                    "label": "Catatan Masalah Keperawatan",
+                    "name": "catatan_masalah_keperawatan"
                 },
                 {
                     "type": "textarea",
