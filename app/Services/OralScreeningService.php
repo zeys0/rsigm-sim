@@ -73,23 +73,52 @@ class OralScreeningService
                 'log_type'      => 'Oral Screening',
                 'log_table'     => 'log_oral_screening',
                 'log_id'        => $request->oral_screening_id,
-                'keterangan'    => '',                      //kosongkan dahulu
+                'keterangan'    => 'Odontogram',                      //Odontogram atau Mukosa
                 'user_id'       => Auth::user()->id
             ]
         )->id;
 
-        $posisiGigi     = $request->posisi_gigi;
-        $diagnosaId     = $request->diagnosa_id;
-        
-        for ($i=0; $i < count($diagnosaId); $i++) { 
-            if ($diagnosaId[$i]<>null) {
-                LogOdontogramDetail::create(
-                    [
-                        'log_odontogram_id'     => $logOdontogramId,
-                        'posisi_gigi'           => $posisiGigi[$i],
-                        'diagnosa_id'           => $diagnosaId[$i]
-                    ]
-                );
+        if (isset($request->diagnosa_id)) {
+            $posisiGigi     = $request->posisi_gigi;
+            $diagnosaId     = $request->diagnosa_id;
+            
+            for ($i=0; $i < count($diagnosaId); $i++) { 
+                if ($diagnosaId[$i]<>null) {
+                    LogOdontogramDetail::create(
+                        [
+                            'log_odontogram_id'     => $logOdontogramId,
+                            'posisi_gigi'           => $posisiGigi[$i],
+                            'diagnosa_id'           => $diagnosaId[$i]
+                        ]
+                    );
+                }
+            }
+        }
+
+        $logMukosaId = LogOdontogram::create(
+            [
+                'log_type'      => 'Oral Screening',
+                'log_table'     => 'log_oral_screening',
+                'log_id'        => $request->oral_screening_id,
+                'keterangan'    => 'Mukosa',                      //Odontogram atau Mukosa
+                'user_id'       => Auth::user()->id
+            ]
+        )->id;
+
+        if (isset($request->mukosa_diagnosa_id)) { 
+            $mukosaNomor        = $request->mukosa_nomor;
+            $mukosaDiagnosaId   = $request->mukosa_diagnosa_id;
+            
+            for ($i=0; $i < count($mukosaDiagnosaId); $i++) { 
+                if ($mukosaDiagnosaId[$i]<>null) {
+                    LogOdontogramDetail::create(
+                        [
+                            'log_odontogram_id'     => $logMukosaId,
+                            'posisi_gigi'           => $mukosaNomor[$i],
+                            'diagnosa_id'           => $mukosaDiagnosaId[$i]
+                        ]
+                    );
+                }
             }
         }
     }

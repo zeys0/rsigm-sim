@@ -485,7 +485,7 @@
   $('polygon').click(function (evt) {
     var sector = $(evt.target); 
     var strdebug = sector.parent().attr('id') + '-' + sector.attr('id');
-    addItemIntoTableRawatInap( {{ $riwayatPasien->id }}, strdebug );
+    addIntoTableOdontogram( {{ $riwayatPasien->id }}, strdebug );
   });
 
   function ganti(a){
@@ -500,7 +500,7 @@
     tag_odontogram('{{ $dataOdontogram2->posisi_gigi }}');
   @endforeach
 
-  function addItemIntoTableRawatInap(riwayatId, nomorGigi) {
+  function addIntoTableOdontogram(riwayatId, nomorGigi) {
     var rows        = document.getElementById("tabel-data-{{$riwayatPasien->id}}").rows.length;
     var ketemu      = 0;
     var removeIndex = 0;

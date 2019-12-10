@@ -53,7 +53,13 @@ class OralScreeningFormResponse implements Responsable
             $dataOdontogram = [];
         }
 
-        return compact('data', 'form', 'riwayatPasien', 'dataOdontogram');
+        if ($dataMukosa     = $this->oralScreening->mukosa!=null) {
+            $dataMukosa     = $this->oralScreening->mukosa->odontogram_detail;
+        } else {
+            $dataMukosa     = [];
+        }
+
+        return compact('data', 'form', 'riwayatPasien', 'dataOdontogram', 'dataMukosa');
     }
 
     private function oralScreeningFormType(String $pasienType)
