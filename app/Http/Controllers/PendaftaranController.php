@@ -95,10 +95,11 @@ class PendaftaranController extends Controller
         try {
             DB::beginTransaction();
             $pendaftaranService->validateNewPasien($request);
-            $pendaftaranService->createPendaftaran($request);
+            $pendaftaranId = $pendaftaranService->createPendaftaran($request);
             DB::commit();
             $response = array(
                 'status' => true,
+                'pendaftaranId' => $pendaftaranId,
                 'message' => 'Simpan data sukses.',
             );
         } catch (\Exception $exception) {
