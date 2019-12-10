@@ -436,10 +436,10 @@
       <div class="table-responsive">
         <table id="tabel-data-{{$riwayatPasien->id}}" class="display table table-striped" width="100%">
           <thead>
-            <th style="text-align: center;">No. Gigi</th>
+            <th style="text-align: center; width: 100px;">No. Gigi</th>
             <th style="text-align: center;">Diagnosis</th>
             <th style="text-align: center;">Terapi</th>
-            <th style="text-align: center;">Action</th>
+            <th style="text-align: center; width: 70px;">Action</th>
           </thead>
           <tbody>
             @foreach($dataOdontogram as $dataOdontogram1)
@@ -497,24 +497,39 @@
   }
   
   @foreach($dataOdontogram as $dataOdontogram2)
-    tag_odontogram('{{ $dataOdontogram2->posisi_gigi }}', 'First');
+    tag_odontogram('{{ $dataOdontogram2->posisi_gigi }}');
   @endforeach
 
   function addItemIntoTableRawatInap(riwayatId, nomorGigi) {
-    var action  =   "hapus_row_odontogram(this, 'tabel-data-" + riwayatId + "')";
-    var tambah 	=   '<tr>' + 
-                      '<td style="text-align: center;">' + 
-                        '<input type="hidden" name="posisi_gigi[]" value="' + nomorGigi + '">' + nomorGigi +
-                      '</td>'+
-                      '<td>{!! $selectDiagnosa !!}</td>'+
-                      '<td><select class="form-control"><option value="" selected>-- Pilih Terapi --</option><select></td>'+
-                      '<td style="text-align: center;">'+
-                        '<button id="' + nomorGigi + '" type="button" class="btn btn-danger btn-xs btn-round" onclick="' + action +';">' +
-                          '<i class="icon-trash"></i>'+		
-                        '</button>'+ 
-                      '</td>'+
-                    '</tr>';
-    $('#tabel-data-' + riwayatId).append(tambah);
+    var rows        = document.getElementById("tabel-data-{{$riwayatPasien->id}}").rows.length;
+    var ketemu      = 0;
+    var removeIndex = 0;
+    
+    for (i = 1; i < rows; i++) {
+      if (nomorGigi==document.getElementById("tabel-data-{{$riwayatPasien->id}}").rows[i].cells[0].getElementsByTagName("input")[0].value){
+        ketemu++;
+        removeIndex = i;
+      }
+    }
+
+    if (ketemu==0) {
+      var action  =   "hapus_row_odontogram(this, 'tabel-data-" + riwayatId + "')";
+      var tambah 	=   '<tr>' + 
+                        '<td style="text-align: center;">' + 
+                          '<input type="hidden" name="posisi_gigi[]" value="' + nomorGigi + '">' + nomorGigi +
+                        '</td>'+
+                        '<td>{!! $selectDiagnosa !!}</td>'+
+                        '<td><select class="form-control" disabled="disabled"><option value="" selected>-- Pilih Terapi --</option><select></td>'+
+                        '<td style="text-align: center;">'+
+                          '<button id="' + nomorGigi + '" type="button" class="btn btn-danger btn-xs btn-round" onclick="' + action +';">' +
+                            '<i class="icon-trash"></i>'+		
+                          '</button>'+ 
+                        '</td>'+
+                      '</tr>';
+      $('#tabel-data-' + riwayatId).append(tambah);
+    } else {
+      document.getElementById("tabel-data-{{$riwayatPasien->id}}").deleteRow(removeIndex);
+    }
   }
 
   function hapus_row_odontogram(r, tableNameId) {
@@ -532,31 +547,15 @@
     document.getElementById(tableNameId).deleteRow(i);
   };
 
-  function tag_odontogram(posisiGigi, timeInsert) {
-
-    var rows      = document.getElementById("tabel-data-{{$riwayatPasien->id}}").rows.length;
-    var ketemu    = 0;
-
-    if (timeInsert!='First') {
-      for (i = 1; i < rows-1; i++) {
-        if (posisiGigi==document.getElementById("tabel-data-{{$riwayatPasien->id}}").rows[i].cells[0].getElementsByTagName("input")[0].value){
-          ketemu++;
-        }
+  function tag_odontogram(posisiGigi) {
+    nomorGigi   = (posisiGigi).substr(0,3);
+    sisiGigi    = (posisiGigi).substr(4,1);
+    parent      = document.getElementById(nomorGigi); 
+    children    = parent.querySelectorAll('polygon'); 
+    for (let index = 0; index < children.length; index++) {
+      if (children[index].id==sisiGigi){
+        children[index].attributes['fill'].nodeValue='red';
       }
-    }
-
-    if (ketemu==0) {
-      nomorGigi   = (posisiGigi).substr(0,3);
-      sisiGigi    = (posisiGigi).substr(4,1);
-      parent      = document.getElementById(nomorGigi); 
-      children    = parent.querySelectorAll('polygon'); 
-      for (let index = 0; index < children.length; index++) {
-        if (children[index].id==sisiGigi){
-          children[index].attributes['fill'].nodeValue='red';
-        }
-      }
-    } else {
-      alert( posisiGigi + 'sudah tersedia.');
     }
   };
   
