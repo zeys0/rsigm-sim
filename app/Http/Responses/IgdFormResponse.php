@@ -48,7 +48,12 @@ class IgdFormResponse implements Responsable
         $form           = json_decode(MasterForm::find($this->igd->form_type)->fields, true);
         $riwayatPasien  = $this->riwayatPasien;
         $dataTindakan   = $this->igd->tindakan;
-        return compact('data', 'form', 'riwayatPasien', 'dataTindakan');
+        if ($dataOdontogram = $this->igd->odontogram!=null) {
+            $dataOdontogram = $this->igd->odontogram->odontogram_detail;
+        } else {
+            $dataOdontogram = [];
+        }
+        return compact('data', 'form', 'riwayatPasien', 'dataTindakan', 'dataOdontogram');
     }
 
     protected function getMergedData()

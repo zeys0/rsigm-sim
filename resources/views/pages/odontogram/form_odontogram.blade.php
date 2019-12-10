@@ -448,10 +448,12 @@
                   <input type="hidden" name="posisi_gigi[]" value="{{ $dataOdontogram1->posisi_gigi }}">
                   {{ $dataOdontogram1->posisi_gigi }}
                 </td>
-                <td>{{ $dataOdontogram1->diagnosa->diagnosa }}</td>
+                <td>
+                    <input type="hidden" name="diagnosa_id[]" value="{{ $dataOdontogram1->diagnosa_id }}">
+                    {{ $dataOdontogram1->diagnosa->diagnosa }}</td>
                 <td>{{ ($dataOdontogram1->tindakan==null ? '~' : $dataOdontogram1->tindakan->tindakan) }}</td>
                 <td style="text-align: center;">
-                  <button id="{{ $dataOdontogram1->posisi_gigi }}" type="button" class="btn btn-danger btn-xs btn-round" disabled="disabled">
+                  <button id="{{ $dataOdontogram1->posisi_gigi }}" type="button" class="btn btn-danger btn-xs btn-round" onclick="hapus_row_odontogram(this, 'tabel-data-{{$riwayatPasien->id}}');">
                     <i class="icon-trash"></i>
                   </button>
                 </td>
@@ -495,14 +497,14 @@
   }
   
   @foreach($dataOdontogram as $dataOdontogram2)
-    tag_odontogram('{{ $dataOdontogram2->posisi_gigi }}');
+    tag_odontogram('{{ $dataOdontogram2->posisi_gigi }}', 'First');
   @endforeach
 
   function addItemIntoTableRawatInap(riwayatId, nomorGigi) {
     var action  =   "hapus_row_odontogram(this, 'tabel-data-" + riwayatId + "')";
     var tambah 	=   '<tr>' + 
-                      '<td>' + 
-                        '<input type="text" name="posisi_gigi[]" value="' + nomorGigi + '">' +
+                      '<td style="text-align: center;">' + 
+                        '<input type="hidden" name="posisi_gigi[]" value="' + nomorGigi + '">' + nomorGigi +
                       '</td>'+
                       '<td>{!! $selectDiagnosa !!}</td>'+
                       '<td><select class="form-control"><option value="" selected>-- Pilih Terapi --</option><select></td>'+
@@ -513,7 +515,6 @@
                       '</td>'+
                     '</tr>';
     $('#tabel-data-' + riwayatId).append(tambah);
-    // $.getScript({{ asset('atlantis/js/plugin/select2/dist/js/select2.full.min.js')}});
   }
 
   function hapus_row_odontogram(r, tableNameId) {
@@ -531,16 +532,31 @@
     document.getElementById(tableNameId).deleteRow(i);
   };
 
-  function tag_odontogram(posisiGigi) {
-    nomorGigi   = (posisiGigi).substr(0,3);
-    sisiGigi    = (posisiGigi).substr(4,1);
-    parent = document.getElementById(nomorGigi); 
-    children = parent.querySelectorAll('polygon'); 
-    console.log(children);
-    for (let index = 0; index < children.length; index++) {
-      if (children[index].id==sisiGigi){
-        children[index].attributes['fill'].nodeValue='red';
+  function tag_odontogram(posisiGigi, timeInsert) {
+
+    var rows      = document.getElementById("tabel-data-{{$riwayatPasien->id}}").rows.length;
+    var ketemu    = 0;
+
+    if (timeInsert!='First') {
+      for (i = 1; i < rows-1; i++) {
+        if (posisiGigi==document.getElementById("tabel-data-{{$riwayatPasien->id}}").rows[i].cells[0].getElementsByTagName("input")[0].value){
+          ketemu++;
+        }
       }
+    }
+
+    if (ketemu==0) {
+      nomorGigi   = (posisiGigi).substr(0,3);
+      sisiGigi    = (posisiGigi).substr(4,1);
+      parent      = document.getElementById(nomorGigi); 
+      children    = parent.querySelectorAll('polygon'); 
+      for (let index = 0; index < children.length; index++) {
+        if (children[index].id==sisiGigi){
+          children[index].attributes['fill'].nodeValue='red';
+        }
+      }
+    } else {
+      alert( posisiGigi + 'sudah tersedia.');
     }
   };
   

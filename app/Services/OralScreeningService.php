@@ -81,14 +81,16 @@ class OralScreeningService
         $posisiGigi     = $request->posisi_gigi;
         $diagnosaId     = $request->diagnosa_id;
         
-        for ($i=0; $i < count($posisiGigi); $i++) { 
-            LogOdontogramDetail::create(
-                [
-                    'log_odontogram_id'     => $logOdontogramId,
-                    'posisi_gigi'           => $posisiGigi[$i],
-                    'diagnosa_id'           => $diagnosaId[$i]
-                ]
-            );
+        for ($i=0; $i < count($diagnosaId); $i++) { 
+            if ($diagnosaId[$i]<>null) {
+                LogOdontogramDetail::create(
+                    [
+                        'log_odontogram_id'     => $logOdontogramId,
+                        'posisi_gigi'           => $posisiGigi[$i],
+                        'diagnosa_id'           => $diagnosaId[$i]
+                    ]
+                );
+            }
         }
     }
 
