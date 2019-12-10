@@ -1,3 +1,4 @@
+// Versi 2
 {
     "1. Informasi Umum": {
         "type": "normal",
@@ -41,13 +42,12 @@
                         {
                             "label": "Wajah",
                             "type": "radio",
+                            "name": "wajah_simetris",
                             "options": [
                                 {
-                                    "name": "wajah_simetris",
                                     "label": "Simetris"
                                 },
                                 {
-                                    "name": "wajah_asimetris",
                                     "label": "Asimetris"
                                 }
                             ]
@@ -55,13 +55,12 @@
                         {
                             "label": "Pipi",
                             "type": "radio",
+                            "name": "pipi_simetris",
                             "options": [
                                 {
-                                    "name": "pipi_simetris",
                                     "label": "Simetris"
                                 },
                                 {
-                                    "name": "pipi_asimetris",
                                     "label": "Asimetris"
                                 }
                             ]
@@ -69,13 +68,12 @@
                         {
                             "label": "Bibir",
                             "type": "radio",
+                            "name": "bibir_simetris",
                             "options": [
                                 {
-                                    "name": "bibir_simetris",
                                     "label": "Simetris"
                                 },
                                 {
-                                    "name": "bibir_asimetris",
                                     "label": "Asimetris"
                                 }
                             ]
@@ -83,13 +81,12 @@
                         {
                             "label": "Limfenodi",
                             "type": "radio",
+                            "name": "limfenodi_teraba",
                             "options": [
                                 {
-                                    "name": "limfenodi_teraba",
                                     "label": "Teraba"
                                 },
                                 {
-                                    "name": "limfenodi_tidak_teraba",
                                     "label": "Tidak Teraba"
                                 }
                             ]
@@ -104,13 +101,12 @@
                         {
                             "label": "Mukosa Pipi",
                             "type": "radio",
+                            "name": "mukosa_pipi_sehat",
                             "options": [
                                 {
-                                    "name": "mukosa_pipi_sehat",
                                     "label": "Sehat"
                                 },
                                 {
-                                    "name": "mukosa_pipi_ada_kelainan",
                                     "label": "Ada Kelainan"
                                 }
                             ]
@@ -145,17 +141,15 @@
                         {
                             "label": "Oklusi",
                             "type": "radio",
+                            "name": "oklusi",
                             "options": [
                                 {
-                                    "name": "oklusi_normal_bite",
                                     "label": "Normal Bite"
                                 },
                                 {
-                                    "name": "oklusi_cross_bite",
                                     "label": "Cross Bite"
                                 },
                                 {
-                                    "name": "oklusi_steep_bite",
                                     "label": "Steep Bite"
                                 }
                             ]
@@ -163,21 +157,18 @@
                         {
                             "label": "Torus Palatinus",
                             "type": "radio",
+                            "name": "torus_palatinus",
                             "options": [
                                 {
-                                    "name": "torus_palatinus_tidak_ada",
                                     "label": "Tidak Ada"
                                 },
                                 {
-                                    "name": "torus_palatinus_kecil_sedang",
                                     "label": "Kecil Sedang"
                                 },
                                 {
-                                    "name": "torus_palatinus_besar",
                                     "label": "Besar"
                                 },
                                 {
-                                    "name": "torus_palatinus_multiple",
                                     "label": "Multiple"
                                 }
                             ]
@@ -185,21 +176,18 @@
                         {
                             "label": "Torus Mandibularis",
                             "type": "radio",
+                            "name": "torus_mandibularis",
                             "options": [
                                 {
-                                    "name": "torus_mandibularis_tidak_ada",
                                     "label": "Tidak Ada"
                                 },
                                 {
-                                    "name": "torus_mandibularis_sisi_kiri",
                                     "label": "Sisi Kiri"
                                 },
                                 {
-                                    "name": "torus_mandibularis_sisi_kanan",
                                     "label": "Sisi Kanan"
                                 },
                                 {
-                                    "name": "torus_mandibularis_kedua_sisi",
                                     "label": "Kedua Sisi"
                                 }
                             ]
@@ -207,17 +195,15 @@
                         {
                             "label": "Palatum",
                             "type": "radio",
+                            "name": "palatum",
                             "options": [
                                 {
-                                    "name": "palatum_dalam",
                                     "label": "Dalam"
                                 },
                                 {
-                                    "name": "palatum_sedang",
                                     "label": "Sedang"
                                 },
                                 {
-                                    "name": "palatum_rendah",
                                     "label": "Rendah"
                                 }
                             ]
@@ -244,13 +230,12 @@
                         {
                             "label": "Gigi Anomali",
                             "type": "radio",
+                            "name": "gigi_anomali",
                             "options": [
                                 {
-                                    "name": "gigi_anomali_tidak_ada",
                                     "label": "Tidak Ada"
                                 },
                                 {
-                                    "name": "gigi_anomali_ada",
                                     "label": "Ada"
                                 }
                             ]
