@@ -140,15 +140,15 @@
                             ]
                         },
                         {
-                            "label": "Limfenodu",
+                            "label": "Limfenodi",
                             "type": "checkbox",
                             "options": [
                                 {
-                                    "name": "limfenodu_teraba",
+                                    "name": "limfenodi_teraba",
                                     "label": "Teraba"
                                 },
                                 {
-                                    "name": "limfenodu_tidak_teraba",
+                                    "name": "limfenodi_tidak_teraba",
                                     "label": "Tidak Teraba"
                                 }
                             ]

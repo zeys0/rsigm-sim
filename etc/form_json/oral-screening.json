@@ -4,18 +4,14 @@
         "content": [
             [
                 {
-                    "label": "Dokter",
-                    "type": "checkbox",
-                    "options": [
-                        {
-                            "name": "a_dokter_auto_anamnesa",
-                            "label": "Auto Anamnesa"
-                        },
-                        {
-                            "name": "a_dokter_allo_anamnesa",
-                            "label": "Allo Anamnesa"
-                        }
-                    ]
+                    "type": "input",
+                    "label": "Unit",
+                    "name": "unit_id"
+                },
+                {
+                    "type": "selects.dokter",
+                    "label": "Nama Dokter",
+                    "name": "dokter_id"
                 },
                 {
                     "type": "textarea",
@@ -24,8 +20,8 @@
                 },
                 {
                     "type": "textarea",
-                    "label": "Alloanamnesa",
-                    "name": "alloanamnesa"
+                    "label": "Anamnesa",
+                    "name": "anamnesa"
                 },
                 {
                     "type": "textarea",
@@ -44,7 +40,7 @@
                     [
                         {
                             "label": "Wajah",
-                            "type": "checkbox",
+                            "type": "radio",
                             "options": [
                                 {
                                     "name": "wajah_simetris",
@@ -58,7 +54,7 @@
                         },
                         {
                             "label": "Pipi",
-                            "type": "checkbox",
+                            "type": "radio",
                             "options": [
                                 {
                                     "name": "pipi_simetris",
@@ -72,7 +68,7 @@
                         },
                         {
                             "label": "Bibir",
-                            "type": "checkbox",
+                            "type": "radio",
                             "options": [
                                 {
                                     "name": "bibir_simetris",
@@ -85,15 +81,15 @@
                             ]
                         },
                         {
-                            "label": "Limfenodu",
-                            "type": "checkbox",
+                            "label": "Limfenodi",
+                            "type": "radio",
                             "options": [
                                 {
-                                    "name": "limfenodu_teraba",
+                                    "name": "limfenodi_teraba",
                                     "label": "Teraba"
                                 },
                                 {
-                                    "name": "limfenodu_tidak_teraba",
+                                    "name": "limfenodi_tidak_teraba",
                                     "label": "Tidak Teraba"
                                 }
                             ]
@@ -107,7 +103,7 @@
                     [
                         {
                             "label": "Mukosa Pipi",
-                            "type": "checkbox",
+                            "type": "radio",
                             "options": [
                                 {
                                     "name": "mukosa_pipi_sehat",
@@ -138,12 +134,17 @@
                     [
                         {
                             "type": "textarea",
+                            "label": "Odontogram",
+                            "name": "odontogram"
+                        },
+                        {
+                            "type": "textarea",
                             "label": "Deskripsi lesi / kelainan yang ditemukan :",
-                            "name": "deskripsi"
+                            "name": "mukosa_mulut_deskripsi"
                         },
                         {
                             "label": "Oklusi",
-                            "type": "checkbox",
+                            "type": "radio",
                             "options": [
                                 {
                                     "name": "oklusi_normal_bite",
@@ -161,7 +162,7 @@
                         },
                         {
                             "label": "Torus Palatinus",
-                            "type": "checkbox",
+                            "type": "radio",
                             "options": [
                                 {
                                     "name": "torus_palatinus_tidak_ada",
@@ -183,7 +184,7 @@
                         },
                         {
                             "label": "Torus Mandibularis",
-                            "type": "checkbox",
+                            "type": "radio",
                             "options": [
                                 {
                                     "name": "torus_mandibularis_tidak_ada",
@@ -205,7 +206,7 @@
                         },
                         {
                             "label": "Palatum",
-                            "type": "checkbox",
+                            "type": "radio",
                             "options": [
                                 {
                                     "name": "palatum_dalam",
@@ -222,27 +223,27 @@
                             ]
                         },
                         {
-                            "label": "Diasterma",
-                            "type": "checkbox",
+                            "label": "Diastema",
+                            "type": "radio",
                             "options": [
                                 {
-                                    "name": "diasterma_tidak_ada",
+                                    "name": "diastema_tidak_ada",
                                     "label": "Tidak Ada"
                                 },
                                 {
-                                    "name": "diasterma_ada",
+                                    "name": "diastema_ada",
                                     "label": "Ada"
                                 }
                             ]
                         },
                         {
                             "type": "textarea",
-                            "label": "Catatan Ada (dijelaskan dimana dan berapa lebarnya)",
-                            "name": "catatan_opsi_ada"
+                            "label": "Catatan Diastema",
+                            "name": "catatan_diastema"
                         },
                         {
                             "label": "Gigi Anomali",
-                            "type": "checkbox",
+                            "type": "radio",
                             "options": [
                                 {
                                     "name": "gigi_anomali_tidak_ada",
@@ -256,13 +257,13 @@
                         },
                         {
                             "type": "textarea",
-                            "label": "Catatan Ada (dijelaskan dimana dan berapa lebarnya)",
-                            "name": "catatan_opsi_ada"
+                            "label": "Catatan Gigi Anomali",
+                            "name": "catatan_gigi_anomali"
                         },
                         {
                             "type": "textarea",
-                            "label": "Lain-lain",
-                            "name": "lain_lain"
+                            "label": "Catatan Lain-lain",
+                            "name": "mukosa_mulut_catatan_lain_lain"
                         },
                         {
                             "type": "input",
@@ -343,12 +344,7 @@
                 },
                 {
                     "type": "input",
-                    "label": "Catatan Periapikal, regio",
-                    "name": "catatan_periapikal_regio"
-                },
-                {
-                    "type": "input",
-                    "label": "Catatan Lainnya",
+                    "label": "Catatan",
                     "name": "catatan_lainnya"
                 },
                 {
@@ -371,11 +367,6 @@
                     ]
                 },
                 {
-                    "type": "input",
-                    "label": "Catatan Lainnya",
-                    "name": "catatan_lainnya"
-                },
-                {
                     "type": "textarea",
                     "label": "Hasil Laboratorium",
                     "name": "hasil_laboratorium"
@@ -386,13 +377,13 @@
                 },
                 {
                     "type": "textarea",
-                    "label": "Utama",
-                    "name": "utama"
+                    "label": "Diagnosis Utama",
+                    "name": "diagnosis_utama"
                 },
                 {
                     "type": "textarea",
-                    "label": "Tambahan",
-                    "name": "tambahan"
+                    "label": "Diagnosis Tambahan",
+                    "name": "diagnosis_tambahan"
                 },
                 {
                     "type": "textarea",
@@ -401,8 +392,8 @@
                 },
                 {
                     "type": "textarea",
-                    "label": "Masalah Keperawatan",
-                    "name": "masalah_keperawatan"
+                    "label": "Masalah Kesehatan",
+                    "name": "masalah_kesehatan"
                 },
                 {
                     "type": "textarea",
@@ -428,7 +419,7 @@
             [
                 {
                     "label": "Perawat Skrining Nyeri",
-                    "type": "checkbox",
+                    "type": "radio",
                     "options": [
                         {
                             "name": "perawat_skrining_nyeri_tidak_nyeri",
@@ -496,7 +487,7 @@
                 },
                 {
                     "label": "Perkusi",
-                    "type": "checkbox",
+                    "type": "radio",
                     "options": [
                         {
                             "name": "perkusi_sakit",
@@ -510,7 +501,7 @@
                 },
                 {
                     "label": "Tes Sensitifitas",
-                    "type": "checkbox",
+                    "type": "radio",
                     "options": [
                         {
                             "name": "tes_sensitifitas_sakit",
@@ -585,7 +576,7 @@
                 },
                 {
                     "label": "b. Hambatan belajar",
-                    "type": "checkbox",
+                    "type": "radio",
                     "options": [
                         {
                             "name": "b_hambatan_belajar_tidak_ada",
@@ -839,10 +830,6 @@
                         {
                             "name": "hambatan_kognitif_ada",
                             "label": "Ada"
-                        },
-                        {
-                            "name": "hambatan_kognitif_tidak_ada",
-                            "label": "Tidak Ada"
                         }
                     ]
                 },
@@ -891,7 +878,7 @@
                 },
                 {
                     "label": "Keyakinan dan  nilai - nilai pribadi",
-                    "type": "checkbox",
+                    "type": "radio",
                     "options": [
                         {
                             "name": "keyakinan_dan_nilai_nilai_pribadi_tidak",
@@ -1031,10 +1018,6 @@
                     "type": "checkbox",
                     "options": [
                         {
-                            "name": "penyakit_jantung_tidak_ada",
-                            "label": "Tidak Ada"
-                        },
-                        {
                             "name": "penyakit_jantung_ada",
                             "label": "Ada"
                         }
@@ -1044,10 +1027,6 @@
                     "label": "Diabetes",
                     "type": "checkbox",
                     "options": [
-                        {
-                            "name": "diabetes_tidak_ada",
-                            "label": "Tidak Ada"
-                        },
                         {
                             "name": "diabetes_ada",
                             "label": "Ada"
@@ -1059,10 +1038,6 @@
                     "type": "checkbox",
                     "options": [
                         {
-                            "name": "haemophilia_tidak_ada",
-                            "label": "Tidak Ada"
-                        },
-                        {
                             "name": "haemophilia_ada",
                             "label": "Ada"
                         }
@@ -1072,10 +1047,6 @@
                     "label": "Hepatitis",
                     "type": "checkbox",
                     "options": [
-                        {
-                            "name": "hepatitis_tidak_ada",
-                            "label": "Tidak Ada"
-                        },
                         {
                             "name": "hepatitis_ada",
                             "label": "Ada"
@@ -1087,10 +1058,6 @@
                     "type": "checkbox",
                     "options": [
                         {
-                            "name": "gastritis_tidak_ada",
-                            "label": "Tidak Ada"
-                        },
-                        {
                             "name": "gastritis_ada",
                             "label": "Ada"
                         }
@@ -1100,10 +1067,6 @@
                     "label": "Penyakit lainnya",
                     "type": "checkbox",
                     "options": [
-                        {
-                            "name": "penyakit_lainnya_tidak_ada",
-                            "label": "Tidak Ada"
-                        },
                         {
                             "name": "penyakit_lainnya_ada",
                             "label": "Ada"
@@ -1134,10 +1097,6 @@
                     "type": "checkbox",
                     "options": [
                         {
-                            "name": "alergi_terhadap_obat_obatan_tidak_ada",
-                            "label": "Tidak Ada"
-                        },
-                        {
                             "name": "alergi_terhadap_obat_obatan_ada",
                             "label": "Ada"
                         }
@@ -1153,10 +1112,6 @@
                     "type": "checkbox",
                     "options": [
                         {
-                            "name": "alergi_terhadap_makanan_tidak_ada",
-                            "label": "Tidak Ada"
-                        },
-                        {
                             "name": "alergi_terhadap_makanan_ada",
                             "label": "Ada"
                         }
@@ -1171,10 +1126,6 @@
                     "label": "Pasien menggunakan gigi palsu",
                     "type": "checkbox",
                     "options": [
-                        {
-                            "name": "pasien_menggunakan_gigi_palsu_tidak_ada",
-                            "label": "Tidak Ada"
-                        },
                         {
                             "name": "pasien_menggunakan_gigi_palsu_ada",
                             "label": "Ada"
