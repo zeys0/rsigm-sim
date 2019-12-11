@@ -1,26 +1,18 @@
+// Versi 2
 {
     "1. Informasi Umum": {
         "type": "normal",
         "content": [
             [
                 {
-                    "label": "A. DOKTER",
-                    "type": "checkbox",
-                    "options": [
-                        {
-                            "name": "a_dokter_auto_anamnesa",
-                            "label": "Auto Anamnesa"
-                        },
-                        {
-                            "name": "a_dokter_allo_anamnesa",
-                            "label": "Allo Anamnesa"
-                        }
-                    ]
+                    "type": "input",
+                    "label": "Unit",
+                    "name": "unit_id"
                 },
                 {
-                    "type": "textarea",
-                    "label": "Obat Yang Rutin Dikonsumsi",
-                    "name": "obat_yang_rutin_dikonsumsi"
+                    "type": "selects.dokter",
+                    "label": "Nama Dokter",
+                    "name": "dokter_id"
                 },
                 {
                     "type": "textarea",
@@ -79,8 +71,8 @@
                 },
                 {
                     "type": "textarea",
-                    "label": "Alloanamnesa",
-                    "name": "alloanamnesa"
+                    "label": "Anamnesa",
+                    "name": "anamnesa"
                 },
                 {
                     "type": "textarea",
@@ -99,56 +91,52 @@
                     [
                         {
                             "label": "Wajah",
-                            "type": "checkbox",
+                            "type": "radio",
+                            "name": "wajah_simetris",
                             "options": [
                                 {
-                                    "name": "wajah_simetris",
                                     "label": "Simetris"
                                 },
                                 {
-                                    "name": "wajah_asimetris",
                                     "label": "Asimetris"
                                 }
                             ]
                         },
                         {
                             "label": "Pipi",
-                            "type": "checkbox",
+                            "type": "radio",
+                            "name": "pipi_simetris",
                             "options": [
                                 {
-                                    "name": "pipi_simetris",
                                     "label": "Simetris"
                                 },
                                 {
-                                    "name": "pipi_asimetris",
                                     "label": "Asimetris"
                                 }
                             ]
                         },
                         {
                             "label": "Bibir",
-                            "type": "checkbox",
+                            "type": "radio",
+                            "name": "bibir_simetris",
                             "options": [
                                 {
-                                    "name": "bibir_simetris",
                                     "label": "Simetris"
                                 },
                                 {
-                                    "name": "bibir_asimetris",
                                     "label": "Asimetris"
                                 }
                             ]
                         },
                         {
                             "label": "Limfenodi",
-                            "type": "checkbox",
+                            "type": "radio",
+                            "name": "limfenodi_teraba",
                             "options": [
                                 {
-                                    "name": "limfenodi_teraba",
                                     "label": "Teraba"
                                 },
                                 {
-                                    "name": "limfenodi_tidak_teraba",
                                     "label": "Tidak Teraba"
                                 }
                             ]
@@ -162,14 +150,13 @@
                     [
                         {
                             "label": "Mukosa Pipi",
-                            "type": "checkbox",
+                            "type": "radio",
+                            "name": "mukosa_pipi_sehat",
                             "options": [
                                 {
-                                    "name": "mukosa_pipi_sehat",
                                     "label": "Sehat"
                                 },
                                 {
-                                    "name": "mukosa_pipi_ada_kelainan",
                                     "label": "Ada Kelainan"
                                 }
                             ]
@@ -193,131 +180,126 @@
                     [
                         {
                             "type": "textarea",
+                            "label": "Odontogram",
+                            "name": "odontogram"
+                        },
+                        {
+                            "type": "textarea",
                             "label": "Deskripsi lesi / kelainan yang ditemukan :",
-                            "name": "deskripsi"
+                            "name": "mukosa_mulut_deskripsi"
                         },
                         {
                             "label": "Oklusi",
-                            "type": "checkbox",
+                            "type": "radio",
+                            "name": "oklusi",
                             "options": [
                                 {
-                                    "name": "oklusi_normal_bite",
                                     "label": "Normal Bite"
                                 },
                                 {
-                                    "name": "oklusi_cross_bite",
                                     "label": "Cross Bite"
                                 },
                                 {
-                                    "name": "oklusi_steep_bite",
                                     "label": "Steep Bite"
                                 }
                             ]
                         },
                         {
                             "label": "Torus Palatinus",
-                            "type": "checkbox",
+                            "type": "radio",
+                            "name": "torus_palatinus",
                             "options": [
                                 {
-                                    "name": "torus_palatinus_tidak_ada",
                                     "label": "Tidak Ada"
                                 },
                                 {
-                                    "name": "torus_palatinus_kecil_sedang",
                                     "label": "Kecil Sedang"
                                 },
                                 {
-                                    "name": "torus_palatinus_besar",
                                     "label": "Besar"
                                 },
                                 {
-                                    "name": "torus_palatinus_multiple",
                                     "label": "Multiple"
                                 }
                             ]
                         },
                         {
                             "label": "Torus Mandibularis",
-                            "type": "checkbox",
+                            "type": "radio",
+                            "name": "torus_mandibularis",
                             "options": [
                                 {
-                                    "name": "torus_mandibularis_tidak_ada",
                                     "label": "Tidak Ada"
                                 },
                                 {
-                                    "name": "torus_mandibularis_sisi_kiri",
                                     "label": "Sisi Kiri"
                                 },
                                 {
-                                    "name": "torus_mandibularis_sisi_kanan",
                                     "label": "Sisi Kanan"
                                 },
                                 {
-                                    "name": "torus_mandibularis_kedua_sisi",
                                     "label": "Kedua Sisi"
                                 }
                             ]
                         },
                         {
                             "label": "Palatum",
-                            "type": "checkbox",
+                            "type": "radio",
+                            "name": "palatum",
                             "options": [
                                 {
-                                    "name": "palatum_dalam",
                                     "label": "Dalam"
                                 },
                                 {
-                                    "name": "palatum_sedang",
                                     "label": "Sedang"
                                 },
                                 {
-                                    "name": "palatum_rendah",
                                     "label": "Rendah"
                                 }
                             ]
                         },
                         {
-                            "label": "Diasterma",
-                            "type": "checkbox",
+                            "label": "Diastema",
+                            "type": "radio",
+                            "name": "diastema",
                             "options": [
                                 {
-                                    "name": "diasterma_tidak_ada",
+                                
                                     "label": "Tidak Ada"
                                 },
                                 {
-                                    "name": "diasterma_ada",
+                                
                                     "label": "Ada"
                                 }
                             ]
                         },
                         {
                             "type": "textarea",
-                            "label": "Catatan Ada (dijelaskan dimana dan berapa lebarnya)",
-                            "name": "catatan_opsi_ada"
+                            "label": "Catatan Diastema",
+                            "name": "catatan_diastema"
                         },
                         {
                             "label": "Gigi Anomali",
-                            "type": "checkbox",
+                            "type": "radio",
+                            "name": "gigi_anomali",
                             "options": [
                                 {
-                                    "name": "gigi_anomali_tidak_ada",
                                     "label": "Tidak Ada"
                                 },
                                 {
-                                    "name": "gigi_anomali_ada",
                                     "label": "Ada"
                                 }
                             ]
                         },
                         {
                             "type": "textarea",
-                            "label": "Catatan Ada (dijelaskan dimana dan berapa lebarnya)",
-                            "name": "catatan_opsi_ada"
+                            "label": "Catatan Gigi Anomali",
+                            "name": "catatan_gigi_anomali"
                         },
                         {
                             "type": "textarea",
-                            "label": "Lain-lain",
-                            "name": "lain_lain"
+                            "label": "Catatan Lain-lain",
+                            "name": "mukosa_mulut_catatan_lain_lain"
                         },
                         {
                             "type": "input",
@@ -398,13 +380,8 @@
                 },
                 {
                     "type": "input",
-                    "label": "Catatan Periapikal, regio",
-                    "name": "catatan_periapikal_regio"
-                },
-                {
-                    "type": "input",
-                    "label": "Catatan Lainnya",
-                    "name": "catatan_lainnya"
+                    "label": "Catatan Khusus Radiologi",
+                    "name": "radiologi_catatan_khusus"
                 },
                 {
                     "type": "textarea",
@@ -426,11 +403,6 @@
                     ]
                 },
                 {
-                    "type": "input",
-                    "label": "Catatan Lainnya",
-                    "name": "catatan_lainnya"
-                },
-                {
                     "type": "textarea",
                     "label": "Hasil Laboratorium",
                     "name": "hasil_laboratorium"
@@ -441,13 +413,13 @@
                 },
                 {
                     "type": "textarea",
-                    "label": "Utama",
-                    "name": "utama"
+                    "label": "Diagnosis Utama",
+                    "name": "diagnosis_utama"
                 },
                 {
                     "type": "textarea",
-                    "label": "Tambahan",
-                    "name": "tambahan"
+                    "label": "Diagnosis Tambahan",
+                    "name": "diagnosis_tambahan"
                 },
                 {
                     "type": "textarea",
@@ -456,8 +428,8 @@
                 },
                 {
                     "type": "textarea",
-                    "label": "Masalah Keperawatan",
-                    "name": "masalah_keperawatan"
+                    "label": "Masalah Kesehatan",
+                    "name": "masalah_kesehatan"
                 },
                 {
                     "type": "textarea",
@@ -483,18 +455,16 @@
             [
                 {
                     "label": "Perawat Skrining Nyeri",
-                    "type": "checkbox",
+                    "type": "radio",
+                    "name": "perawat_skrining_nyeri",
                     "options": [
                         {
-                            "name": "perawat_skrining_nyeri_tidak_nyeri",
                             "label": "Tidak Nyeri"
                         },
                         {
-                            "name": "perawat_skrining_nyeri_nyeri_kronis",
                             "label": "Nyeri Kronis"
                         },
                         {
-                            "name": "perawat_skrining_nyeri_nyeri_akut",
                             "label": "Nyeri Akut"
                         }
                     ]
@@ -551,73 +521,68 @@
                 },
                 {
                     "label": "Perkusi",
-                    "type": "checkbox",
+                    "type": "radio",
+                    "name": "perkusi",
                     "options": [
                         {
-                            "name": "perkusi_sakit",
                             "label": "Sakit"
                         },
                         {
-                            "name": "perkusi_tidak_sakit",
                             "label": "Tidak Sakit"
                         }
                     ]
                 },
                 {
                     "label": "Tes Sensitifitas",
-                    "type": "checkbox",
+                    "type": "radio",
+                    "name": "tes_sensitifitas",
                     "options": [
                         {
-                            "name": "tes_sensitifitas_sakit",
                             "label": "Sakit"
                         },
                         {
-                            "name": "tes_sensitifitas_tidak_sakit",
                             "label": "Tidak Sakit"
                         }
                     ]
                 },
                 {
                     "label": "Tes Angin",
-                    "type": "checkbox",
+                    "type": "radio",
+                    "name": "tes_angin_sakit",
                     "options": [
                         {
-                            "name": "tes_angin_sakit",
                             "label": "Sakit"
                         },
                         {
-                            "name": "tes_angin_tidak_sakit",
                             "label": "Tidak Sakit"
                         }
                     ]
                 },
                 {
                     "label": "Status Fungsional",
-                    "type": "checkbox",
+                    "type": "radio",
+                    "name": "status_fungsional",
                     "options": [
                         {
-                            "name": "status_fungsional_mandiri",
                             "label": "Mandiri"
                         },
                         {
-                            "name": "status_fungsional_perlu_bantuan",
                             "label": "Perlu bantuan, Sebutkan"
                         },
                         {
-                            "name": "status_fungsional_ketergantungan_total",
                             "label": "Ketergantungan total, dilaporkan kedokter pukul"
                         }
                     ]
                 },
                 {
                     "type": "input",
-                    "label": "Catatan Sebutkan",
-                    "name": "catatan_sebutkan"
+                    "label": "Catatan Status Fungsional (isi jika anda memilih 'Perlu bantuan, Sebutkan')",
+                    "name": "status_fungsional_catatan"
                 },
                 {
                     "type": "inputs.measurement",
-                    "label": "Pukul",
-                    "name": "pukul",
+                    "label": "Ketergantungan Total dilaporkan pada pukul (isi jika terjadi ketergantungan total)",
+                    "name": "status_fungsional_pukul",
                     "unit": "WIB"
                 },
                 {
@@ -626,62 +591,54 @@
                 },
                 {
                     "label": "a. Bahasa sehari-hari",
-                    "type": "checkbox",
+                    "type": "radio",
+                    "name": "a_bahasa_sehari_hari",
                     "options": [
                         {
-                            "name": "a_bahasa_sehari_hari_indonesia",
                             "label": "Indonesia"
                         },
                         {
-                            "name": "a_bahasa_sehari_hari_lainnya",
                             "label": "Lainnya"
                         }
                     ]
                 },
                 {
                     "label": "b. Hambatan belajar",
-                    "type": "checkbox",
+                    "type": "radio",
+                    "name": "b_hambatan_belajar",
                     "options": [
                         {
-                            "name": "b_hambatan_belajar_tidak_ada",
                             "label": "Tidak ada"
                         },
                         {
-                            "name": "b_hambatan_belajar_lainnya",
                             "label": "Lainnya: Bahasa/Penglihatan/Pendengaran/Sensori/Hilang Memori"
                         }
                     ]
                 },
                 {
                     "label": "Tingkat Pendidikan",
-                    "type": "checkbox",
+                    "type": "radio",
+                    "name": "tingkat_pendidikan",
                     "options": [
                         {
-                            "name": "tingkat_pendidikan_sd",
                             "label": "SD"
                         },
                         {
-                            "name": "tingkat_pendidikan_smp",
                             "label": "SMP"
                         },
                         {
-                            "name": "tingkat_pendidikan_sma",
                             "label": "SMA"
                         },
                         {
-                            "name": "tingkat_pendidikan_d3",
                             "label": "D3"
                         },
                         {
-                            "name": "tingkat_pendidikan_s1",
                             "label": "S1"
                         },
                         {
-                            "name": "tingkat_pendidikan_s2",
                             "label": "S2"
                         },
                         {
-                            "name": "tingkat_pendidikan_s3",
                             "label": "S3"
                         }
                     ]
@@ -719,7 +676,7 @@
                 {
                     "type": "input",
                     "label": "Catatan Lainnya",
-                    "name": "catatan_lainnya"
+                    "name": "perawat_catatan_lainnya"
                 }
             ]
         ]
@@ -894,17 +851,13 @@
                         {
                             "name": "hambatan_kognitif_ada",
                             "label": "Ada"
-                        },
-                        {
-                            "name": "hambatan_kognitif_tidak_ada",
-                            "label": "Tidak Ada"
                         }
                     ]
                 },
                 {
                     "type": "input",
-                    "label": "Catatan Ada",
-                    "name": "catatan_ada"
+                    "label": "Catatan Hambatan Kognitif (isi jika ada hambatan kognitif)",
+                    "name": "hambatan_kognitif_catatan"
                 },
                 {
                     "label": "Hambatan Sosial",
@@ -946,14 +899,13 @@
                 },
                 {
                     "label": "Keyakinan dan  nilai - nilai pribadi",
-                    "type": "checkbox",
+                    "type": "radio",
+                    "name": "keyakinan_dan_nilai_nilai_pribadi",
                     "options": [
                         {
-                            "name": "keyakinan_dan_nilai_nilai_pribadi_tidak",
                             "label": "Tidak ada kebutuhan khusus"
                         },
                         {
-                            "name": "keyakinan_dan_nilai_nilai_pribadi_ada",
                             "label": "Ada kebutuhan khusus terkait (tandai pilihan)"
                         }
                     ]
@@ -1074,7 +1026,6 @@
                     "unit": "GCS"
                 },
                 {
-                    "type": "column_title",
                     "label": "Pemeriksaan Lain"
                 },
                 {
@@ -1087,10 +1038,6 @@
                     "type": "checkbox",
                     "options": [
                         {
-                            "name": "penyakit_jantung_tidak_ada",
-                            "label": "Tidak Ada"
-                        },
-                        {
                             "name": "penyakit_jantung_ada",
                             "label": "Ada"
                         }
@@ -1100,10 +1047,6 @@
                     "label": "Diabetes",
                     "type": "checkbox",
                     "options": [
-                        {
-                            "name": "diabetes_tidak_ada",
-                            "label": "Tidak Ada"
-                        },
                         {
                             "name": "diabetes_ada",
                             "label": "Ada"
@@ -1115,10 +1058,6 @@
                     "type": "checkbox",
                     "options": [
                         {
-                            "name": "haemophilia_tidak_ada",
-                            "label": "Tidak Ada"
-                        },
-                        {
                             "name": "haemophilia_ada",
                             "label": "Ada"
                         }
@@ -1128,10 +1067,6 @@
                     "label": "Hepatitis",
                     "type": "checkbox",
                     "options": [
-                        {
-                            "name": "hepatitis_tidak_ada",
-                            "label": "Tidak Ada"
-                        },
                         {
                             "name": "hepatitis_ada",
                             "label": "Ada"
@@ -1143,56 +1078,36 @@
                     "type": "checkbox",
                     "options": [
                         {
-                            "name": "gastritis_tidak_ada",
-                            "label": "Tidak Ada"
-                        },
-                        {
                             "name": "gastritis_ada",
                             "label": "Ada"
                         }
                     ]
                 },
                 {
-                    "label": "Penyakit lainnya",
-                    "type": "checkbox",
+                    "label": "Penyakit Lainnya",
+                    "type": "radio",
+                    "name": "penyakit_lainnya",
                     "options": [
                         {
-                            "name": "penyakit_lainnya_tidak_ada",
                             "label": "Tidak Ada"
                         },
                         {
-                            "name": "penyakit_lainnya_ada",
-                            "label": "Ada"
-                        }
-                    ]
-                },
-                {
-                    "label": "Penyakit lainnya",
-                    "type": "checkbox",
-                    "options": [
-                        {
-                            "name": "penyakit_lainnya_menular",
-                            "label": "Menular"
+                            "label": "Ada, Menular"
                         },
                         {
-                            "name": "penyakit_lainnya_tidak_menular",
-                            "label": "Tidak Menular"
+                            "label": "Ada, Tidak Menular"
                         }
                     ]
                 },
                 {
                     "type": "input",
-                    "label": "Catatan Ada",
-                    "name": "catatan_ada"
+                    "label": "Catatan Penyakit Lainnya (isi jika ada penyakit lainnya)",
+                    "name": "penyakit_lainnya_catatan"
                 },
                 {
                     "label": "Alergi terhadap obat - obatan",
                     "type": "checkbox",
                     "options": [
-                        {
-                            "name": "alergi_terhadap_obat_obatan_tidak_ada",
-                            "label": "Tidak Ada"
-                        },
                         {
                             "name": "alergi_terhadap_obat_obatan_ada",
                             "label": "Ada"
@@ -1201,17 +1116,13 @@
                 },
                 {
                     "type": "input",
-                    "label": "Catatan Ada",
-                    "name": "catatan_ada"
+                    "label": "Catatan Alergi terhadap obat - obatan (isi jika ada alergi)",
+                    "name": "alergi_terhadap_obat_obatan_catatan"
                 },
                 {
                     "label": "Alergi terhadap makanan",
                     "type": "checkbox",
                     "options": [
-                        {
-                            "name": "alergi_terhadap_makanan_tidak_ada",
-                            "label": "Tidak Ada"
-                        },
                         {
                             "name": "alergi_terhadap_makanan_ada",
                             "label": "Ada"
@@ -1220,17 +1131,13 @@
                 },
                 {
                     "type": "input",
-                    "label": "Catatan Ada",
-                    "name": "catatan_ada"
+                    "label": "Catatan Alergi terhadap makanan (isi jika ada alergi)",
+                    "name": "alergi_terhadap_makanan_catatan"
                 },
                 {
                     "label": "Pasien menggunakan gigi palsu",
                     "type": "checkbox",
                     "options": [
-                        {
-                            "name": "pasien_menggunakan_gigi_palsu_tidak_ada",
-                            "label": "Tidak Ada"
-                        },
                         {
                             "name": "pasien_menggunakan_gigi_palsu_ada",
                             "label": "Ada"
@@ -1247,58 +1154,51 @@
                 },
                 {
                     "label": "Apakah pasien mengalami penurunan BB yang tidak diinginkan dalam 6 bulan terakhir ?",
-                    "type": "checkbox",
+                    "type": "radio",
+                    "name": "apakah_pasien_mengalami_penurunan_BB_yang_tidak_diinginkan_dalam_6_bulan_terakhir",
                     "options": [
                         {
-                            "name": "apakah_pasien_mengalami_penurunan_BB_yang_tidak_diinginkan_dalam_6_bulan_terakhir_tidak_penurunan",
-                            "label": "Tidak penurunan berat badan Skor 0"
+                            "label": "Tidak ada penurunan berat badan - Skor 0"
                         },
                         {
-                            "name": "apakah_pasien_mengalami_penurunan_BB_yang_tidak_diinginkan_dalam_6_bulan_terakhir_tidak_yakin",
-                            "label": "Tidak yakin Skor 2"
+                            "label": "Tidak yakin - Skor 2"
                         },
                         {
-                            "name": "apakah_pasien_mengalami_penurunan_BB_yang_tidak_diinginkan_dalam_6_bulan_terakhir_tidak_tahu",
-                            "label": "Tidak tahu Skor 2"
+                            "label": "Tidak tahu = Skor 2"
                         },
                         {
-                            "name": "apakah_pasien_mengalami_penurunan_BB_yang_tidak_diinginkan_dalam_6_bulan_terakhir_terasa",
-                            "label": "Terasa baju lebih longgar Skor 2"
+                            "label": "Terasa baju lebih longgar - Skor 2"
                         }
                     ]
                 },
                 {
                     "label": "Jika ya, berapa penurunan berat badan tersebut",
-                    "type": "checkbox",
+                    "type": "radio",
+                    "name": "Jika_ya_berapa_penurunan_berat_badan_tersebut",
                     "options": [
                         {
-                            "name": "Jika_ya_berapa_penurunan_berat_badan_tersebut_1",
                             "label": "1 - 5 Skor 1"
                         },
                         {
-                            "name": "Jika_ya_berapa_penurunan_berat_badan_tersebut_6",
                             "label": "6 - 10 Skor 2"
                         },
                         {
-                            "name": "Jika_ya_berapa_penurunan_berat_badan_tersebut_11",
                             "label": "11 - 15 Skor 3"
                         },
                         {
-                            "name": "Jika_ya_berapa_penurunan_berat_badan_tersebut_16",
                             "label": "16 Skor 4"
                         }
                     ]
                 },
                 {
                     "label": "Pasien dengan diagnosis khusus",
-                    "type": "checkbox",
+                    "type": "radio",
+                    "name": "pasien_dengan_diagnosis_khusus",
                     "options": [
                         {
-                            "name": "pasien_dengan_diagnosis_khusus_ya",
                             "label": "Ya"
                         },
                         {
-                            "name": "pasien_dengan_diagnosis_khusus_tidak",
                             "label": "Tidak"
                         }
                     ]
@@ -1340,8 +1240,8 @@
                 },
                 {
                     "type": "input",
-                    "label": "Catatan Lainnya",
-                    "name": "catatan_lainnya"
+                    "label": "Catatan Masalah Keperawatan",
+                    "name": "catatan_masalah_keperawatan"
                 },
                 {
                     "type": "textarea",

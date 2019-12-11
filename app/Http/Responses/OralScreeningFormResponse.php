@@ -57,9 +57,9 @@ class OralScreeningFormResponse implements Responsable
             case 'Dewasa':
                 return 'Oral-Screening-2';
             case 'Pediatric':
-                return 'Oral-Screening-Pediatric-1';
+                return 'Oral-Screening-Pediatric-2';
             case 'Geriatri':
-                return 'Oral-Screening-Geriatri-1';
+                return 'Oral-Screening-Geriatri-2';
         }
     }
 
