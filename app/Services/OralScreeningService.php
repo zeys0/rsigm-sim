@@ -105,17 +105,17 @@ class OralScreeningService
             ]
         )->id;
 
-        if (isset($request->mukosa_diagnosa_id)) { 
+        if (isset($request->keterangan_mukosa)) { 
             $mukosaNomor        = $request->mukosa_nomor;
-            $mukosaDiagnosaId   = $request->mukosa_diagnosa_id;
+            $keteranganMukosa   = $request->keterangan_mukosa;
             
-            for ($i=0; $i < count($mukosaDiagnosaId); $i++) { 
-                if ($mukosaDiagnosaId[$i]<>null) {
+            for ($i=0; $i < count($keteranganMukosa); $i++) { 
+                if ($keteranganMukosa[$i]<>null) {
                     LogOdontogramDetail::create(
                         [
-                            'log_odontogram_id'     => $logMukosaId,
-                            'posisi_gigi'           => $mukosaNomor[$i],
-                            'diagnosa_id'           => $mukosaDiagnosaId[$i]
+                            'log_odontogram_id'             => $logMukosaId,
+                            'posisi_gigi'                   => $mukosaNomor[$i],
+                            'keterangan_odontogram_detail'  => $keteranganMukosa[$i]
                         ]
                     );
                 }

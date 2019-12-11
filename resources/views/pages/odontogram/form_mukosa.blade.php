@@ -82,19 +82,19 @@
         <table id="tabel-data-mukosa-{{$riwayatPasien->id}}" class="display table table-striped" width="100%">
           <thead>
             <th style="text-align: center; width: 100px;">Nomor</th>
-            <th style="text-align: center;">Diagnosis</th>
+            <th style="text-align: left;">Keterangan</th>
             <th style="text-align: center; width: 70px;">Action</th>
           </thead>
           <tbody>
             @foreach($dataMukosa as $dataMukosa1)
               <tr>
                 <td style="text-align: center;">
-                  <input type="hidden" name="mukosa_nomor[]" value="{{ $dataMukosa1->posisi_gigi }}">a
+                  <input type="hidden" name="mukosa_nomor[]" value="{{ $dataMukosa1->posisi_gigi }}">
                   {{ $dataMukosa1->posisi_gigi }}
                 </td>
                 <td>
-                    <input type="hidden" name="mukosa_diagnosa_id[]" value="{{ $dataMukosa1->diagnosa_id }}">
-                    {{ $dataMukosa1->diagnosa->diagnosa }}</td>
+                    <input type="hidden" name="keterangan_mukosa[]" value="{{ $dataMukosa1->keterangan_odontogram_detail }}">
+                    {{ $dataMukosa1->keterangan_odontogram_detail }}</td>
                 <td style="text-align: center;">
                   <button id="{{ $dataMukosa1->posisi_gigi }}" type="button" class="btn btn-danger btn-xs btn-round" onclick="hapus_row_mukosa(this, 'tabel-data-mukosa-{{$riwayatPasien->id}}');">
                     <i class="icon-trash"></i>
@@ -108,15 +108,6 @@
     </div>
   </div>
 </div>
-
-<?php 
-  $selectDiagnosaMukosa   = '<select class="form-control" name="mukosa_diagnosa_id[]">';
-    $selectDiagnosaMukosa .= '<option value="" selected>-- Pilih Diagnosa --</option>';
-    foreach ($diagnosaList as $diagnosaList1) {
-      $selectDiagnosaMukosa .= '<option value="' . $diagnosaList1->id . '">' . $diagnosaList1->diagnosa . '</option>';
-    } 
-  $selectDiagnosaMukosa   .= '</select>';
-?>
 
 <script type="text/javascript">
   $('.track').click(function (obj) {
@@ -147,7 +138,7 @@
                         '<td style="text-align: center;">' + 
                           '<input type="hidden" name="mukosa_nomor[]" value="' + nomorMukosa + '">' + nomorMukosa +
                         '</td>'+
-                        '<td>{!! $selectDiagnosaMukosa !!}</td>'+
+                        '<td><input class="form-control input-full" name="keterangan_mukosa[]" rows="2" placeholder="Keterangan"></td>'+
                         '<td style="text-align: center;">'+
                           '<button id="' + nomorMukosa + '" type="button" class="btn btn-danger btn-xs btn-round" onclick="' + action +';">' +
                             '<i class="icon-trash"></i>'+		

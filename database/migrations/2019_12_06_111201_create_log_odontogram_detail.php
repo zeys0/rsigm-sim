@@ -17,8 +17,9 @@ class CreateLogOdontogramDetail extends Migration
             $table->bigIncrements('id');
             $table->bigInteger('log_odontogram_id')->unsigned()->comment('ID relasi sesuai log_table');
             $table->string('posisi_gigi', 50);
-            $table->bigInteger('diagnosa_id')->unsigned(0);
-            $table->bigInteger('tindakan_id')->unsigned(0);
+            $table->bigInteger('diagnosa_id')->unsigned(0)->nullable();
+            $table->bigInteger('tindakan_id')->unsigned(0)->nullable();
+            $table->text('keterangan_odontogram_detail')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });
