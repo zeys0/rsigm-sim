@@ -183,11 +183,11 @@
                     "name": "sendi_temporomandibula",
                     "options": [
                         {
-                            "name": "sendi_temporomandibula_normal",
+                            "value": "sendi_temporomandibula_normal",
                             "label": "Normal"
                         },
                         {
-                            "name": "sendi_temporomandibula_lainnya",
+                            "value": "sendi_temporomandibula_lainnya",
                             "label": "Lainnya"
                         }
                     ]
@@ -246,8 +246,8 @@
                 },
                 {
                     "label": "Debris, Stain, Kalkulus:",
-                    "name": "debris_stain_kalkulus_ada",
                     "type": "radio",
+                    "name": "debris_stain_kalkulus",
                     "options": [
                         {
                             "value": "debris_stain_kalkulus_ada",
@@ -276,103 +276,108 @@
                 },
                 {
                     "type": "input",
-                    "label": "Catatan Mukosa",
+                    "label": "Catatan Mukosa (isi jika ada kelainan)",
                     "name": "mukosa_catatan"
                 },
                 {
                     "label": "Palatum:",
                     "type": "checkbox",
+                    "name": "palatum",
                     "options": [
                         {
-                            "name": "palatum_normal",
+                            "value": "palatum_normal",
                             "label": "Normal"
                         },
                         {
-                            "name": "palatum_ada_kelainan",
+                            "value": "palatum_ada_kelainan",
                             "label": "Ada Kelainan"
                         }
                     ]
                 },
                 {
                     "type": "input",
-                    "label": "Ada kelainan",
-                    "name": "ada_kelainan"
+                    "label": "Catatan Palatum (isi jika ada kelainan)",
+                    "name": "palatum_catatan"
                 },
                 {
                     "label": "Lidah:",
                     "type": "checkbox",
+                    "name": "lidah",
                     "options": [
                         {
-                            "name": "lidah_normal",
+                            "value": "lidah_normal",
                             "label": "Normal"
                         },
                         {
-                            "name": "lidah_ada_kelainan",
+                            "value": "lidah_ada_kelainan",
                             "label": "Ada Kelainan"
                         }
                     ]
                 },
                 {
                     "type": "input",
-                    "label": "Ada kelainan",
-                    "name": "ada_kelainan"
+                    "label": "Catatan Lidah (isi jika ada kelainan)",
+                    "name": "lidah_catatan"
                 },
                 {
                     "label": "Dasar Mulut:",
                     "type": "checkbox",
+                    "name": "dasar_mulut",
                     "options": [
                         {
-                            "name": "dasar_mulut_normal",
+                            "value": "dasar_mulut_normal",
                             "label": "Normal"
                         },
                         {
-                            "name": "dasar_mulut_ada_kelainan",
+                            "value": "dasar_mulut_ada_kelainan",
                             "label": "Ada Kelainan"
                         }
                     ]
                 },
                 {
                     "type": "input",
-                    "label": "Ada kelainan",
-                    "name": "ada_kelainan"
+                    "label": "Catatan Dasar Mulut (isi jika ada kelainan)",
+                    "name": "dasar_mulut_catatan"
                 },
                 {
                     "label": "Oklusi:",
                     "type": "checkbox",
+                    "name": "oklusi",
                     "options": [
                         {
-                            "name": "oklusi_normal",
+                            "value": "oklusi_normal",
                             "label": "Normal"
                         },
                         {
-                            "name": "oklusi_ada_kelainan",
+                            "value": "oklusi_ada_kelainan",
                             "label": "Ada Kelainan"
                         }
                     ]
                 },
                 {
                     "type": "input",
-                    "label": "Ada kelainan",
-                    "name": "ada_kelainan"
+                    "label": "Catatan Oklusi (isi jika ada kelainan)",
+                    "name": "oklusi_catatan"
                 },
                 {
                     "label": "Kelainan Gigi geligi:",
                     "type": "checkbox",
+                    "name": "kelainan_gigi_geligi",
                     "options": [
                         {
-                            "name": "kelainan_gigi_geligi_normal",
+                            "value": "kelainan_gigi_geligi_normal",
                             "label": "Normal"
                         },
                         {
-                            "name": "kelainan_gigi_geligi_ada_kelainan",
+                            "value": "kelainan_gigi_geligi_ada_kelainan",
                             "label": "Ada Kelainan"
                         }
                     ]
                 },
                 {
                     "type": "input",
-                    "label": "Ada kelainan",
-                    "name": "ada_kelainan"
+                    "label": "Catatan Kelaianan Gigi Geligi (isi jika ada kelainan)",
+                    "name": "gigi_geligi_catatan"
                 },
                 {
                     "type": "input",
@@ -425,19 +430,14 @@
                     ]
                 },
                 {
-                        "type": "input",
-                        "label": "Periapikal, regio",
-                        "name": "periapikal_regio"
+                    "type": "input",
+                    "label": "Catatan Khusus Radiologi",
+                    "name": "radiologi_catatan_khusus"
                 },
                 {
-                        "type": "input",
-                        "label": "Lainnya",
-                        "name": "lainnya"
-                },
-                {
-                        "type": "textarea",
-                        "label": "Hasil Interpretasi Foto",
-                        "name": "hasil_interpretasi_foto"
+                    "type": "textarea",
+                    "label": "Hasil Interpretasi Foto",
+                    "name": "hasil_interpretasi_foto"
                 },
                 {
                         "label": "Laboratorium",
@@ -455,8 +455,8 @@
                 },
                 {
                         "type": "input",
-                        "label": "Lainnya",
-                        "name": "lainnya"
+                        "label": "Catatan Khusus Laboratorium",
+                        "name": "laboratorium_catatan_khusus"
                 },
                 {
                         "type": "textarea",

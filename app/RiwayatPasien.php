@@ -42,4 +42,9 @@ class RiwayatPasien extends Model
     {
         return $this->belongsTo('App\Rujukan', 'id', 'riwayat_pasien_rujukan_id');
     }
+
+    public function get_list_log() 
+    {
+        //
+    }
 }

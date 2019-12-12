@@ -1,3 +1,4 @@
+// Versi 2
 {
     "1. Informasi Umum": {
         "type": "normal",
@@ -41,56 +42,52 @@
                         {
                             "label": "Wajah",
                             "type": "radio",
+                            "name": "wajah_simetris",
                             "options": [
                                 {
-                                    "name": "wajah_simetris",
-                                    "label": "Simetris"
+                                    "value": "Simetris"
                                 },
                                 {
-                                    "name": "wajah_asimetris",
-                                    "label": "Asimetris"
+                                    "value": "Asimetris"
                                 }
                             ]
                         },
                         {
                             "label": "Pipi",
                             "type": "radio",
+                            "name": "pipi_simetris",
                             "options": [
                                 {
-                                    "name": "pipi_simetris",
-                                    "label": "Simetris"
+                                    "value": "Simetris"
                                 },
                                 {
-                                    "name": "pipi_asimetris",
-                                    "label": "Asimetris"
+                                    "value": "Asimetris"
                                 }
                             ]
                         },
                         {
                             "label": "Bibir",
                             "type": "radio",
+                            "name": "bibir_simetris",
                             "options": [
                                 {
-                                    "name": "bibir_simetris",
-                                    "label": "Simetris"
+                                    "value": "Simetris"
                                 },
                                 {
-                                    "name": "bibir_asimetris",
-                                    "label": "Asimetris"
+                                    "value": "Asimetris"
                                 }
                             ]
                         },
                         {
                             "label": "Limfenodi",
                             "type": "radio",
+                            "name": "limfenodi_teraba",
                             "options": [
                                 {
-                                    "name": "limfenodi_teraba",
-                                    "label": "Teraba"
+                                    "value": "Teraba"
                                 },
                                 {
-                                    "name": "limfenodi_tidak_teraba",
-                                    "label": "Tidak Teraba"
+                                    "value": "Tidak Teraba"
                                 }
                             ]
                         }
@@ -104,14 +101,13 @@
                         {
                             "label": "Mukosa Pipi",
                             "type": "radio",
+                            "name": "mukosa_pipi_sehat",
                             "options": [
                                 {
-                                    "name": "mukosa_pipi_sehat",
-                                    "label": "Sehat"
+                                    "value": "Sehat"
                                 },
                                 {
-                                    "name": "mukosa_pipi_ada_kelainan",
-                                    "label": "Ada Kelainan"
+                                    "value": "Ada Kelainan"
                                 }
                             ]
                         },
@@ -145,94 +141,85 @@
                         {
                             "label": "Oklusi",
                             "type": "radio",
+                            "name": "oklusi",
                             "options": [
                                 {
-                                    "name": "oklusi_normal_bite",
-                                    "label": "Normal Bite"
+                                    "value": "Normal Bite"
                                 },
                                 {
-                                    "name": "oklusi_cross_bite",
-                                    "label": "Cross Bite"
+                                    "value": "Cross Bite"
                                 },
                                 {
-                                    "name": "oklusi_steep_bite",
-                                    "label": "Steep Bite"
+                                    "value": "Steep Bite"
                                 }
                             ]
                         },
                         {
                             "label": "Torus Palatinus",
                             "type": "radio",
+                            "name": "torus_palatinus",
                             "options": [
                                 {
-                                    "name": "torus_palatinus_tidak_ada",
-                                    "label": "Tidak Ada"
+                                    "value": "Tidak Ada"
                                 },
                                 {
-                                    "name": "torus_palatinus_kecil_sedang",
-                                    "label": "Kecil Sedang"
+                                    "value": "Kecil Sedang"
                                 },
                                 {
-                                    "name": "torus_palatinus_besar",
-                                    "label": "Besar"
+                                    "value": "Besar"
                                 },
                                 {
-                                    "name": "torus_palatinus_multiple",
-                                    "label": "Multiple"
+                                    "value": "Multiple"
                                 }
                             ]
                         },
                         {
                             "label": "Torus Mandibularis",
                             "type": "radio",
+                            "name": "torus_mandibularis",
                             "options": [
                                 {
-                                    "name": "torus_mandibularis_tidak_ada",
-                                    "label": "Tidak Ada"
+                                    "value": "Tidak Ada"
                                 },
                                 {
-                                    "name": "torus_mandibularis_sisi_kiri",
-                                    "label": "Sisi Kiri"
+                                    "value": "Sisi Kiri"
                                 },
                                 {
-                                    "name": "torus_mandibularis_sisi_kanan",
-                                    "label": "Sisi Kanan"
+                                    "value": "Sisi Kanan"
                                 },
                                 {
-                                    "name": "torus_mandibularis_kedua_sisi",
-                                    "label": "Kedua Sisi"
+                                    "value": "Kedua Sisi"
                                 }
                             ]
                         },
                         {
                             "label": "Palatum",
                             "type": "radio",
+                            "name": "palatum",
                             "options": [
                                 {
-                                    "name": "palatum_dalam",
-                                    "label": "Dalam"
+                                    "value": "Dalam"
                                 },
                                 {
-                                    "name": "palatum_sedang",
-                                    "label": "Sedang"
+                                    "value": "Sedang"
                                 },
                                 {
-                                    "name": "palatum_rendah",
-                                    "label": "Rendah"
+                                    "value": "Rendah"
                                 }
                             ]
                         },
                         {
                             "label": "Diastema",
                             "type": "radio",
+                            "name": "diastema",
                             "options": [
                                 {
-                                    "name": "diastema_tidak_ada",
-                                    "label": "Tidak Ada"
+                                
+                                    "value": "Tidak Ada"
                                 },
                                 {
-                                    "name": "diastema_ada",
-                                    "label": "Ada"
+                                
+                                    "value": "Ada"
                                 }
                             ]
                         },
@@ -244,14 +231,13 @@
                         {
                             "label": "Gigi Anomali",
                             "type": "radio",
+                            "name": "gigi_anomali",
                             "options": [
                                 {
-                                    "name": "gigi_anomali_tidak_ada",
-                                    "label": "Tidak Ada"
+                                    "value": "Tidak Ada"
                                 },
                                 {
-                                    "name": "gigi_anomali_ada",
-                                    "label": "Ada"
+                                    "value": "Ada"
                                 }
                             ]
                         },
@@ -420,18 +406,16 @@
                 {
                     "label": "Perawat Skrining Nyeri",
                     "type": "radio",
+                    "name": "perawat_skrining_nyeri",
                     "options": [
                         {
-                            "name": "perawat_skrining_nyeri_tidak_nyeri",
-                            "label": "Tidak Nyeri"
+                            "value": "Tidak Nyeri"
                         },
                         {
-                            "name": "perawat_skrining_nyeri_nyeri_kronis",
-                            "label": "Nyeri Kronis"
+                            "value": "Nyeri Kronis"
                         },
                         {
-                            "name": "perawat_skrining_nyeri_nyeri_akut",
-                            "label": "Nyeri Akut"
+                            "value": "Nyeri Akut"
                         }
                     ]
                 },
@@ -488,60 +472,55 @@
                 {
                     "label": "Perkusi",
                     "type": "radio",
+                    "name": "perkusi",
                     "options": [
                         {
-                            "name": "perkusi_sakit",
-                            "label": "Sakit"
+                            "value": "Sakit"
                         },
                         {
-                            "name": "perkusi_tidak_sakit",
-                            "label": "Tidak Sakit"
+                            "value": "Tidak Sakit"
                         }
                     ]
                 },
                 {
                     "label": "Tes Sensitifitas",
                     "type": "radio",
+                    "name": "tes_sensitifitas",
                     "options": [
                         {
-                            "name": "tes_sensitifitas_sakit",
-                            "label": "Sakit"
+                            "value": "Sakit"
                         },
                         {
-                            "name": "tes_sensitifitas_tidak_sakit",
-                            "label": "Tidak Sakit"
+                            "value": "Tidak Sakit"
                         }
                     ]
                 },
                 {
                     "label": "Tes Angin",
                     "type": "radio",
+                    "name": "tes_angin_sakit",
                     "options": [
                         {
-                            "name": "tes_angin_sakit",
-                            "label": "Sakit"
+                            "value": "Sakit"
                         },
                         {
-                            "name": "tes_angin_tidak_sakit",
-                            "label": "Tidak Sakit"
+                            "value": "Tidak Sakit"
                         }
                     ]
                 },
                 {
                     "label": "Status Fungsional",
                     "type": "radio",
+                    "name": "status_fungsional",
                     "options": [
                         {
-                            "name": "status_fungsional_mandiri",
-                            "label": "Mandiri"
+                            "value": "Mandiri"
                         },
                         {
-                            "name": "status_fungsional_perlu_bantuan",
-                            "label": "Perlu bantuan, Sebutkan"
+                            "value": "Perlu bantuan, Sebutkan"
                         },
                         {
-                            "name": "status_fungsional_ketergantungan_total",
-                            "label": "Ketergantungan total, dilaporkan kedokter pukul"
+                            "value": "Ketergantungan total, dilaporkan kedokter pukul"
                         }
                     ]
                 },
@@ -562,63 +541,55 @@
                 },
                 {
                     "label": "a. Bahasa sehari-hari",
-                    "type": "checkbox",
+                    "type": "radio",
+                    "name": "a_bahasa_sehari_hari",
                     "options": [
                         {
-                            "name": "a_bahasa_sehari_hari_indonesia",
-                            "label": "Indonesia"
+                            "value": "Indonesia"
                         },
                         {
-                            "name": "a_bahasa_sehari_hari_lainnya",
-                            "label": "Lainnya"
+                            "value": "Lainnya"
                         }
                     ]
                 },
                 {
                     "label": "b. Hambatan belajar",
                     "type": "radio",
+                    "name": "b_hambatan_belajar",
                     "options": [
                         {
-                            "name": "b_hambatan_belajar_tidak_ada",
-                            "label": "Tidak ada"
+                            "value": "Tidak ada"
                         },
                         {
-                            "name": "b_hambatan_belajar_lainnya",
-                            "label": "Lainnya: Bahasa/Penglihatan/Pendengaran/Sensori/Hilang Memori"
+                            "value": "Lainnya: Bahasa/Penglihatan/Pendengaran/Sensori/Hilang Memori"
                         }
                     ]
                 },
                 {
                     "label": "Tingkat Pendidikan",
                     "type": "radio",
+                    "name": "tingkat_pendidikan",
                     "options": [
                         {
-                            "name": "tingkat_pendidikan_sd",
-                            "label": "SD"
+                            "value": "SD"
                         },
                         {
-                            "name": "tingkat_pendidikan_smp",
-                            "label": "SMP"
+                            "value": "SMP"
                         },
                         {
-                            "name": "tingkat_pendidikan_sma",
-                            "label": "SMA"
+                            "value": "SMA"
                         },
                         {
-                            "name": "tingkat_pendidikan_d3",
-                            "label": "D3"
+                            "value": "D3"
                         },
                         {
-                            "name": "tingkat_pendidikan_s1",
-                            "label": "S1"
+                            "value": "S1"
                         },
                         {
-                            "name": "tingkat_pendidikan_s2",
-                            "label": "S2"
+                            "value": "S2"
                         },
                         {
-                            "name": "tingkat_pendidikan_s3",
-                            "label": "S3"
+                            "value": "S3"
                         }
                     ]
                 },
@@ -879,14 +850,13 @@
                 {
                     "label": "Keyakinan dan  nilai - nilai pribadi",
                     "type": "radio",
+                    "name": "keyakinan_dan_nilai_nilai_pribadi",
                     "options": [
                         {
-                            "name": "keyakinan_dan_nilai_nilai_pribadi_tidak",
-                            "label": "Tidak ada kebutuhan khusus"
+                            "value": "Tidak ada kebutuhan khusus"
                         },
                         {
-                            "name": "keyakinan_dan_nilai_nilai_pribadi_ada",
-                            "label": "Ada kebutuhan khusus terkait (tandai pilihan)"
+                            "value": "Ada kebutuhan khusus terkait (tandai pilihan)"
                         }
                     ]
                 },
@@ -1066,18 +1036,16 @@
                 {
                     "label": "Penyakit Lainnya",
                     "type": "radio",
+                    "name": "penyakit_lainnya",
                     "options": [
                         {
-                            "name": "penyakit_lainnya_tidak_ada",
-                            "label": "Tidak Ada"
+                            "value": "Tidak Ada"
                         },
                         {
-                            "name": "penyakit_lainnya_menular",
-                            "label": "Ada, Menular"
+                            "value": "Ada, Menular"
                         },
                         {
-                            "name": "penyakit_lainnya_tidak_menular",
-                            "label": "Ada, Tidak Menular"
+                            "value": "Ada, Tidak Menular"
                         }
                     ]
                 },
@@ -1137,58 +1105,51 @@
                 {
                     "label": "Apakah pasien mengalami penurunan BB yang tidak diinginkan dalam 6 bulan terakhir ?",
                     "type": "radio",
+                    "name": "apakah_pasien_mengalami_penurunan_BB_yang_tidak_diinginkan_dalam_6_bulan_terakhir",
                     "options": [
                         {
-                            "name": "apakah_pasien_mengalami_penurunan_BB_yang_tidak_diinginkan_dalam_6_bulan_terakhir_tidak_penurunan",
-                            "label": "Tidak ada penurunan berat badan - Skor 0"
+                            "value": "Tidak ada penurunan berat badan - Skor 0"
                         },
                         {
-                            "name": "apakah_pasien_mengalami_penurunan_BB_yang_tidak_diinginkan_dalam_6_bulan_terakhir_tidak_yakin",
-                            "label": "Tidak yakin - Skor 2"
+                            "value": "Tidak yakin - Skor 2"
                         },
                         {
-                            "name": "apakah_pasien_mengalami_penurunan_BB_yang_tidak_diinginkan_dalam_6_bulan_terakhir_tidak_tahu",
-                            "label": "Tidak tahu = Skor 2"
+                            "value": "Tidak tahu = Skor 2"
                         },
                         {
-                            "name": "apakah_pasien_mengalami_penurunan_BB_yang_tidak_diinginkan_dalam_6_bulan_terakhir_terasa",
-                            "label": "Terasa baju lebih longgar - Skor 2"
+                            "value": "Terasa baju lebih longgar - Skor 2"
                         }
                     ]
                 },
                 {
                     "label": "Jika ya, berapa penurunan berat badan tersebut",
                     "type": "radio",
+                    "name": "Jika_ya_berapa_penurunan_berat_badan_tersebut",
                     "options": [
                         {
-                            "name": "Jika_ya_berapa_penurunan_berat_badan_tersebut_1",
-                            "label": "1 - 5 Skor 1"
+                            "value": "1 - 5 Skor 1"
                         },
                         {
-                            "name": "Jika_ya_berapa_penurunan_berat_badan_tersebut_6",
-                            "label": "6 - 10 Skor 2"
+                            "value": "6 - 10 Skor 2"
                         },
                         {
-                            "name": "Jika_ya_berapa_penurunan_berat_badan_tersebut_11",
-                            "label": "11 - 15 Skor 3"
+                            "value": "11 - 15 Skor 3"
                         },
                         {
-                            "name": "Jika_ya_berapa_penurunan_berat_badan_tersebut_16",
-                            "label": "16 Skor 4"
+                            "value": "16 Skor 4"
                         }
                     ]
                 },
                 {
                     "label": "Pasien dengan diagnosis khusus",
                     "type": "radio",
+                    "name": "pasien_dengan_diagnosis_khusus",
                     "options": [
                         {
-                            "name": "pasien_dengan_diagnosis_khusus_ya",
-                            "label": "Ya"
+                            "value": "Ya"
                         },
                         {
-                            "name": "pasien_dengan_diagnosis_khusus_tidak",
-                            "label": "Tidak"
+                            "value": "Tidak"
                         }
                     ]
                 },

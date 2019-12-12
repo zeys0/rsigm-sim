@@ -57,7 +57,14 @@ class OralScreeningController extends Controller
     public function update(Request $request, OralScreeningService $oralScreeningService)
     {
         $oralScreeningService->update($request);
-        return redirect()->back()->with('info', 'Sukses simpan data anda.');
+        $response = array(
+            'status'    => true,
+            'message'   => 'Update data sukses.',
+            'note'      => '',
+        );
+
+        return response()->json($response);
+        // return redirect()->back()->with('info', 'Sukses simpan data anda.');
     }
 
     public function updateOdontogram(Request $request)

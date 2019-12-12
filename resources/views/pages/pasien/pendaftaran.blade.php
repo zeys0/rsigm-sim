@@ -128,7 +128,7 @@
                 return create_tanggal_indo(data);
               }
             },
-            { data: 'master_instalasi.nama',  width: '100px'},
+            { data: 'instalasi',  width: '100px'},
             { data: 'pasien.nomor_rm',        class: 'text-center',   width: '100px' },
             { data: 'pasien.nama'             },
             { data: 'pasien.alamat'           },

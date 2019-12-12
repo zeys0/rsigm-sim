@@ -47,8 +47,19 @@ class OralScreeningFormResponse implements Responsable
         $data = $this->getMergedData();
         $form = json_decode(MasterForm::find($this->oralScreeningFormType($this->oralScreening->tipe_pasien))->fields, true);
         $riwayatPasien = $this->riwayatPasien;
+        if ($dataOdontogram = $this->oralScreening->odontogram!=null) {
+            $dataOdontogram = $this->oralScreening->odontogram->odontogram_detail;
+        } else {
+            $dataOdontogram = [];
+        }
 
-        return compact('data', 'form', 'riwayatPasien');
+        if ($dataMukosa     = $this->oralScreening->mukosa!=null) {
+            $dataMukosa     = $this->oralScreening->mukosa->odontogram_detail;
+        } else {
+            $dataMukosa     = [];
+        }
+
+        return compact('data', 'form', 'riwayatPasien', 'dataOdontogram', 'dataMukosa');
     }
 
     private function oralScreeningFormType(String $pasienType)
@@ -57,9 +68,9 @@ class OralScreeningFormResponse implements Responsable
             case 'Dewasa':
                 return 'Oral-Screening-2';
             case 'Pediatric':
-                return 'Oral-Screening-Pediatric-1';
+                return 'Oral-Screening-Pediatric-2';
             case 'Geriatri':
-                return 'Oral-Screening-Geriatri-1';
+                return 'Oral-Screening-Geriatri-2';
         }
     }
 
