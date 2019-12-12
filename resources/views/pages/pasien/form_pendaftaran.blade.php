@@ -534,7 +534,7 @@
                 }
               }).then((Confirm) => {
                 if (Confirm) {
-                  location.replace('{{ url("pendaftaran") }}');
+                  location.replace(`{{ url("pendaftaran") }}/${response.pendaftaranId}`);
                 }
               });
             } else {

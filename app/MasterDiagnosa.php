@@ -1,4 +1,4 @@
-MasterDiagnoasa.php<?php
+<?php
 
 namespace App;
 

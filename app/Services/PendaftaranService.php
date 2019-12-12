@@ -121,7 +121,7 @@ class PendaftaranService
             default: break;
         }
 
-        return $pasienId;
+        return $pendaftaranId;
     }
 
     /**

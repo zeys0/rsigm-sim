@@ -98,7 +98,7 @@
                               <div class="col-md-10 col-12">
                                 <select id="tindakan_id-{{$riwayatPasien->id}}" name="tindakan_id" class="form-group input-full required select2" style="width: 100%;">
                                   @foreach($tindakanList as $tindakan)
-                                  <option value="{{ $tindakan->idterapi_gigi }}">{{ $tindakan->nama_terapi }}</option>
+                                  <option value="{{ $tindakan->id }}">{{ $tindakan->tindakan }}</option>
                                   @endforeach
                                 </select>
                               </div>
