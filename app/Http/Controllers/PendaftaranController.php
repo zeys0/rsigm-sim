@@ -75,18 +75,33 @@ class PendaftaranController extends Controller
 
     public function dataPendaftaranPasien(Request $request)
     {
-        $data = LogPendaftaran::with('pasien')->with('master_instalasi');
+        $dataPendaftaranPasien = LogPendaftaran::with('pasien')->with('master_instalasi');
 
-        return Datatables::of($data)
+        return Datatables::of($dataPendaftaranPasien)
+            ->addColumn(
+                'instalasi',
+                function ($dataPendaftaranPasien) {
+                    $getRiwayatPasienList   = $dataPendaftaranPasien->riwayat_pasien;
+                    $resultList             = '<b><u>' . $dataPendaftaranPasien->master_instalasi->nama . '</u></b><br>';
+                    foreach ($getRiwayatPasienList as $riwayatPasienList) {
+                        if ($riwayatPasienList->log_type!='Pendaftaran') {
+                            $resultList     .= $riwayatPasienList->log_type . '<br>';
+                        }
+                    }
+
+                    return $resultList;
+                }
+            )
             ->addColumn(
                 'action',
-                function ($data) {
-                    return  '<a href="'.url('pendaftaran/'.$data->id).'" class="btn btn-xs btn-round btn-success">
+                function ($dataPendaftaranPasien) {
+                    return  '<a href="'.url('pendaftaran/'.$dataPendaftaranPasien->id).'" class="btn btn-xs btn-round btn-success">
                             <i class="la flaticon-search-2"></i>
                         </a>';
                 }
             )
             ->addIndexColumn()
+            ->rawColumns(['action', 'instalasi'])
             ->make(true);
     }
 

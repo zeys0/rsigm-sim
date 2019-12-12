@@ -25,13 +25,13 @@ class LogOdontogram extends Model
         'updated_at'
     ];
 
-    // public function tenaga_medis()
-    // {
-    //     return $this->hasMany('App\LogOdontogramKaryawan', 'log_odontogram_id', 'id');
-    // }
-
     public function karyawan()
     {
         return $this->belongsTo('App\Karyawan', 'user_id', 'id');
+    }
+
+    public function odontogram_detail()
+    {
+        return $this->hasMany('App\LogOdontogramDetail', 'log_odontogram_id', 'id');
     }
 }

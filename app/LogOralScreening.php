@@ -35,4 +35,20 @@ class LogOralScreening extends Model
     {
         return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');
     }
+
+    public function odontogram() 
+    {
+        return $this->belongsTo('App\LogOdontogram', 'id', 'log_id')
+            ->where('log_type', '=', 'Oral Screening')
+            ->where('keterangan', '=', 'Odontogram')
+            ->orderBy('id', 'DESC');
+    }
+
+    public function mukosa() 
+    {
+        return $this->belongsTo('App\LogOdontogram', 'id', 'log_id')
+            ->where('log_type', '=', 'Oral Screening')
+            ->where('keterangan', '=', 'Mukosa')
+            ->orderBy('id', 'DESC');
+    }
 }
