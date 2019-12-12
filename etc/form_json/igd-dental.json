@@ -183,11 +183,11 @@
                     "name": "sendi_temporomandibula",
                     "options": [
                         {
-                            "name": "sendi_temporomandibula_normal",
+                            "value": "sendi_temporomandibula_normal",
                             "label": "Normal"
                         },
                         {
-                            "name": "sendi_temporomandibula_lainnya",
+                            "value": "sendi_temporomandibula_lainnya",
                             "label": "Lainnya"
                         }
                     ]
