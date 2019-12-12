@@ -310,12 +310,11 @@ class PendaftaranController extends Controller
                         $kamarList = Kamar::get();
                         $dokterList = Karyawan::where('tipe', '=', 'Dokter')->get();
                         $karyawanList = Karyawan::get();
-                        $tindakanList = MasterTindakan::where('log_type', '=', 'Rawat Inap')
-                            ->get();
+                        $tindakanList = MasterTindakan::where('log_type', '=', 'Rawat Inap')->get();
                         $form[] = View::make('pages.rawat_inap.form_rawat_inap', compact('riwayatPasien', 'dataDetail', 'kamarList', 'dokterList', 'karyawanList', 'tindakanList'));
                     } else {
                         $karyawanList = Karyawan::get();
-                        $tindakanList = DefaultTerapiGigi::get();
+                        $tindakanList = MasterTindakan::where('log_type', '=', 'Rawat Inap')->get();
                         $form[] = View::make('pages.rawat_inap.form_rawat_inap', compact('riwayatPasien', 'dataDetail', 'karyawanList', 'tindakanList'));
                     }
                     break;

@@ -77,13 +77,5 @@ class AppServiceProvider extends ServiceProvider
                 $view->with('diagnosaList', $masterDataService->getDiagnosa('odontogram'));
             }
         );
-
-        View::composer(
-            'pages.odontogram.form_mukosa',
-            function ($view) use ($masterDataService) {
-                // $view->with('tindakanList', $masterDataService->getTindakan($view->getData()['riwayatPasien']->log_type));
-                $view->with('diagnosaList', $masterDataService->getDiagnosa('odontogram'));
-            }
-        );
     }
 }
