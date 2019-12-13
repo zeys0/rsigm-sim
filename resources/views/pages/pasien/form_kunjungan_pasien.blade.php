@@ -227,16 +227,28 @@
       success: function(response) {
         if(response.status === true) {
           $('#overlay').hide();
-          swal(response.message);
+          swal({
+            title:    response.message,
+            type:     'success',
+            icon:     'success'
+          });
           location.reload();
         } else {
           $('#overlay').hide();
-          swal(response.message);
+          swal({
+            title:    response.message,
+            type:     'warning',
+            icon:     'warning'
+          });
         }
       },
       error: function() {
         $('#overlay').hide();
-        swal('Transaksi Error');
+        swal({
+          title:    'Transaksi Error',
+          type:     'error',
+          icon:     'error'
+        });
       }
     }).submit();
   }
