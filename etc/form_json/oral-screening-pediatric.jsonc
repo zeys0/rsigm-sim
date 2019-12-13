@@ -914,10 +914,10 @@
                     "name": "keyakinan_dan_nilai_nilai_pribadi",
                     "options": [
                         {
-                            "label": "Tidak ada kebutuhan khusus"
+                            "value": "Tidak ada kebutuhan khusus"
                         },
                         {
-                            "label": "Ada kebutuhan khusus terkait (tandai pilihan)"
+                            "value": "Ada kebutuhan khusus terkait (tandai pilihan)"
                         }
                     ]
                 },
