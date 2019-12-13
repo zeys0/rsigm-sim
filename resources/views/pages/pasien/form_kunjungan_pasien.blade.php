@@ -166,6 +166,31 @@
     </div>
   </div>
 </div>
+
+<!-- Pendaftaran Modal -->
+<div class="modal fade" id="pendaftaran-modal">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header card-success">
+        <div class="modal-title" style="font-size: 20px;">
+          Apakah anda yakin untuk mereset data?
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="text-center">
+          <div>Seluruh data yang belum disimpan akan terhapus.</div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="btn-group">
+          <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Batal</button>
+          <button type="button" class="btn btn-warning" onclick="window.location.reload()">Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Pendaftaran Modal -->
 @endsection
 
 @push('javascript')
@@ -244,6 +269,10 @@
   function hapus_row_oral_screening(r, tableNameId) {
     var i = r.parentNode.parentNode.rowIndex;
     document.getElementById(tableNameId).deleteRow(i);
+  };
+
+  function open_reset_modal() {
+    $('#pendaftaran-modal').modal('show');
   };
 </script>
 @endpush
