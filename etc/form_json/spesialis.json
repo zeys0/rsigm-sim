@@ -262,25 +262,44 @@
             [
                 {
                     "type": "textarea",
-                    "label": "Keluhan Utama",
-                    "name": "keluhan_utama"
+                    "label": "Subjective",
+                    "name": "subjective"
                 },
                 {
                     "type": "textarea",
-                    "label": "Pemeriksaan Objektif",
-                    "name": "pemeriksaan_objektif"
-                }
-            ],
-            [
+                    "label": "Objective",
+                    "name": "objective"
+                },
                 {
-                    "type": "textarea",
-                    "label": "Anamnesa",
-                    "name": "anamnesa"
+                    "type": "select",
+                    "label": "Assesment",
+                    "name": "assesment",
+                    "options": [
+                        {
+                            "value": "Pilihan 1"
+                        },
+                        {
+                            "value": "Pilihan 2"
+                        }
+                    ]
                 },
                 {
                     "type": "textarea",
-                    "label": "Pemeriksaan Penunjang",
-                    "name": "pemeriksaan_penunjang"
+                    "label": "DD",
+                    "name": "dd"
+                },
+                {
+                    "type": "select",
+                    "label": "Planning",
+                    "name": "planning",
+                    "options": [
+                        {
+                            "value": "Pilihan 1"
+                        },
+                        {
+                            "value": "Pilihan 2"
+                        }
+                    ]
                 }
             ]
         ]
