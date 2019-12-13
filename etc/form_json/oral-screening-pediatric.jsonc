@@ -380,8 +380,8 @@
                 },
                 {
                     "type": "input",
-                    "label": "Catatan Khusus Radiologi",
-                    "name": "radiologi_catatan_khusus"
+                    "label": "Catatan Lainnya Khusus Radiologi",
+                    "name": "radiologi_catatan_lainnya_khusus"
                 },
                 {
                     "type": "textarea",
@@ -401,6 +401,11 @@
                             "label": "Lainnya"
                         }
                     ]
+                },
+                {
+                    "type": "input",
+                    "label": "Catatan Lainnya Khusus Laboratorium",
+                    "name": "laboratorium_catatan_lainnya_khusus"
                 },
                 {
                     "type": "textarea",
@@ -616,9 +621,9 @@
                     ]
                 },
                 {
-                    "label": "Tingkat Pendidikan",
+                    "label": "c. Tingkat Pendidikan",
                     "type": "radio",
-                    "name": "tingkat_pendidikan",
+                    "name": "c_tingkat_pendidikan",
                     "options": [
                         {
                             "value": "SD"
@@ -675,8 +680,8 @@
                 },
                 {
                     "type": "input",
-                    "label": "Catatan Lainnya",
-                    "name": "perawat_catatan_lainnya"
+                    "label": "Catatan Lainnya Khusus Kebutuhan Edukasi Pasien",
+                    "name": "kebutuhan_edukasi_pasien_catatan_lainnya_khusus"
                 }
             ]
         ]
@@ -725,94 +730,98 @@
                 },
                 {
                     "label": "Gangguan Jiwa",
-                    "type": "checkbox",
+                    "type": "radio",
+                    "name": "gangguan_jiwa",
                     "options": [
                         {
-                            "name": "gangguan_jiwa_tidak",
+                            "value": "gangguan_jiwa_tidak",
                             "label": "Tidak"
                         },
                         {
-                            "name": "gangguan_jiwa_ya",
+                            "value": "gangguan_jiwa_ya",
                             "label": "Ya"
                         }
                     ]
                 },
                 {
                     "type": "input",
-                    "label": "Ket:",
-                    "name": "ket"
+                    "label": "Keterangan Khusus Gangguan Jiwa:",
+                    "name": "keterangan_khusus_gangguan_jiwa"
                 },
                 {
                     "label": "Motivasi Menerima Informasi",
-                    "type": "checkbox",
+                    "type": "radio",
+                    "name": "motivasi_menerima_informasi",
                     "options": [
                         {
-                            "name": "motivasi_menerima_informasi_siap",
+                            "value": "motivasi_menerima_informasi_siap",
                             "label": "Siap"
                         },
                         {
-                            "name": "motivasi_menerima_informasi_ragu",
+                            "value": "motivasi_menerima_informasi_ragu",
                             "label": "Ragu-ragu"
                         },
                         {
-                            "name": "motivasi_menerima_informasi_tidak_siap",
+                            "value": "motivasi_menerima_informasi_tidak_siap",
                             "label": "Tidak Siap"
                         },
                         {
-                            "name": "motivasi_menerima_informasi_tidak_mau",
+                            "value": "motivasi_menerima_informasi_tidak_mau",
                             "label": "Tidak Mau"
                         }
                     ]
                 },
                 {
                     "label": "Status Pernikahan",
-                    "type": "checkbox",
+                    "type": "radio",
+                    "name": "status_pernikahan",
                     "options": [
                         {
-                            "name": "status_pernikahan_lajang",
+                            "value": "status_pernikahan_lajang",
                             "label": "Lajang"
                         },
                         {
-                            "name": "status_pernikahan_menikah",
+                            "value": "status_pernikahan_menikah",
                             "label": "Menikah"
                         },
                         {
-                            "name": "status_pernikahan_cerai",
+                            "value": "status_pernikahan_cerai",
                             "label": "Cerai Tinggal Bersama Keluarga :"
                         },
                         {
-                            "name": "status_pernikahan_ya",
+                            "value": "status_pernikahan_ya",
                             "label": "ya"
                         },
                         {
-                            "name": "status_pernikahan_tidak",
+                            "value": "status_pernikahan_tidak",
                             "label": "tidak, jelaskan"
                         }
                     ]
                 },
                 {
                     "type": "input",
-                    "label": "Catatan Jelaskan",
+                    "label": "Catatan Jelaskan (isi jika memilih tidak)",
                     "name": "catatan_jelaskan"
                 },
                 {
                     "label": "Riwayat Kebiasaan",
-                    "type": "checkbox",
+                    "type": "radio",
+                    "name": "riwayat_kebiasaan",
                     "options": [
                         {
-                            "name": "riwayat_kebiasaan_merokok",
+                            "value": "riwayat_kebiasaan_merokok",
                             "label": "Merokok"
                         },
                         {
-                            "name": "riwayat_kebiasaan_alkohol",
+                            "value": "riwayat_kebiasaan_alkohol",
                             "label": "Alkohol"
                         },
                         {
-                            "name": "riwayat_kebiasaan_lainnya",
+                            "value": "riwayat_kebiasaan_lainnya",
                             "label": "Lainnya"
                         },
                         {
-                            "name": "riwayat_kebiasaan_tidak_ada",
+                            "value": "riwayat_kebiasaan_tidak_ada",
                             "label": "Tidak Ada"
                         }
                     ]
@@ -824,22 +833,23 @@
                 },
                 {
                     "label": "Hambatan Fisik",
-                    "type": "checkbox",
+                    "type": "radio",
+                    "name": "hambatan_fisik",
                     "options": [
                         {
-                            "name": "hambatan_fisik_pendengaran",
+                            "value": "hambatan_fisik_pendengaran",
                             "label": "Pendengaran"
                         },
                         {
-                            "name": "hambatan_fisik_bicara",
+                            "value": "hambatan_fisik_bicara",
                             "label": "Bicara"
                         },
                         {
-                            "name": "hambatan_fisik_penglihatan",
+                            "value": "hambatan_fisik_penglihatan",
                             "label": "Penglihatan"
                         },
                         {
-                            "name": "hambatan_fisik_tidak_ada",
+                            "value": "hambatan_fisik_tidak_ada",
                             "label": "Tidak Ada"
                         }
                     ]
@@ -885,14 +895,15 @@
                 },
                 {
                     "label": "Kebiasaan teratur beribadah",
-                    "type": "checkbox",
+                    "type": "radio",
+                    "name": "kebiasaan_teratur_beribadah",
                     "options": [
                         {
-                            "name": "kebiasaan_teratur_beribadah_ya",
+                            "value": "kebiasaan_teratur_beribadah_ya",
                             "label": "Ya"
                         },
                         {
-                            "name": "kebiasaan_teratur_beribadah_tidak",
+                            "value": "kebiasaan_teratur_beribadah_tidak",
                             "label": "Tidak"
                         }
                     ]
@@ -903,10 +914,10 @@
                     "name": "keyakinan_dan_nilai_nilai_pribadi",
                     "options": [
                         {
-                            "value": "Tidak ada kebutuhan khusus"
+                            "label": "Tidak ada kebutuhan khusus"
                         },
                         {
-                            "value": "Ada kebutuhan khusus terkait (tandai pilihan)"
+                            "label": "Ada kebutuhan khusus terkait (tandai pilihan)"
                         }
                     ]
                 },
@@ -969,22 +980,30 @@
                 },
                 {
                     "label": "Ekonomi",
-                    "type": "checkbox",
+                    "type": "radio",
+                    "name": "ekonomi",
                     "options": [
                         {
-                            "name": "ekonomi_baik",
+                            "value": "ekonomi_baik",
                             "label": "Baik"
                         },
                         {
-                            "name": "ekonomi_sedang",
+                            "value": "ekonomi_sedang",
                             "label": "Sedang"
                         },
                         {
-                            "name": "ekonomi_rendah",
+                            "value": "ekonomi_rendah",
                             "label": "Rendah"
                         }
                     ]
-                },
+                }
+            ]
+        ]
+    },
+    "6. Pemeriksaan Fisik": {
+        "type": "normal",
+        "content": [
+            [
                 {
                     "type": "column_title",
                     "label": "Pemeriksaan Fisik"
@@ -1143,7 +1162,14 @@
                             "label": "Ada"
                         }
                     ]
-                },
+                }
+            ]
+        ]
+    },
+    "7. Gizi": {
+        "type": "normal",
+        "content": [
+            [
                 {
                     "type": "column_title",
                     "label": "Skrining Gizi Berdasarkan Nutrisional"
