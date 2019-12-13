@@ -1,4 +1,3 @@
-// Versi 2
 {
     "1. Informasi Umum": {
         "type": "normal",
@@ -18,56 +17,6 @@
                     "type": "textarea",
                     "label": "Keluhan Utama",
                     "name": "keluhan_utama"
-                },
-                {
-                    "label": "Kebutuhan Khusus",
-                    "type": "checkbox",
-                    "options": [
-                        {
-                            "name": "kebutuhan_khusus_normal",
-                            "label": "Normal"
-                        },
-                        {
-                            "name": "kebutuhan_khusus_tuna_netra",
-                            "label": "Tuna Netra"
-                        },
-                        {
-                            "name": "kebutuhan_khusus_tuna_rungu",
-                            "label": "Tuna Rungu"
-                        },
-                        {
-                            "name": "kebutuhan_khusus_tuna_laras",
-                            "label": "Tuna Laras"
-                        },
-                        {
-                            "name": "kebutuhan_khusus_tuna_daksa",
-                            "label": "Tuna Daksa"
-                        },
-                        {
-                            "name": "kebutuhan_khusus_tuna_grahita",
-                            "label": "Tuna Grahita"
-                        },
-                        {
-                            "name": "kebutuhan_khusus_cerebral_palsy",
-                            "label": "Cerebral Palsy"
-                        },
-                        {
-                            "name": "kebutuhan_khusus_anak_tidak_kooperatif",
-                            "label": "Anak Tidak Kooperatif"
-                        },
-                        {
-                            "name": "kebutuhan_khusus_autisme",
-                            "label": "Autisme"
-                        },
-                        {
-                            "name": "kebutuhan_khusus_anak_tidak_adhd",
-                            "label": "ADHD"
-                        },
-                        {
-                            "name": "kebutuhan_khusus_down_syndrome",
-                            "label": "Down Syndrome"
-                        }
-                    ]
                 },
                 {
                     "type": "textarea",
@@ -785,23 +734,19 @@
                             "label": "Menikah"
                         },
                         {
-                            "value": "status_pernikahan_cerai",
-                            "label": "Cerai Tinggal Bersama Keluarga :"
+                            "value": "status_pernikahan_cerai_tinggal",
+                            "label": "Cerai, tinggal Bersama Keluarga"
                         },
                         {
-                            "value": "status_pernikahan_ya",
-                            "label": "ya"
-                        },
-                        {
-                            "value": "status_pernikahan_tidak",
-                            "label": "tidak, jelaskan"
+                            "value": "status_pernikahan_cerai_tidak",
+                            "label": "Cerai, tidak tinggal Bersama Keluarga"
                         }
                     ]
                 },
                 {
                     "type": "input",
-                    "label": "Catatan Jelaskan (isi jika memilih tidak)",
-                    "name": "catatan_jelaskan"
+                    "label": "Catatan Cerai (isi jika status cerai)",
+                    "name": "catatan_status_pernikahan"
                 },
                 {
                     "label": "Riwayat Kebiasaan",
