@@ -167,30 +167,28 @@
   </div>
 </div>
 
-<!-- Pendaftaran Modal -->
-<div class="modal fade" id="pendaftaran-modal">
+<!-- Kunjungan Reset Modal -->
+<div class="modal fade" id="kunjungan-reset-modal">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
-      <div class="modal-header card-success">
+      <div class="modal-header card-success text-center" style="font-size: 20px;">
         <div class="modal-title" style="font-size: 20px;">
-          Apakah anda yakin untuk mereset data?
+          Reset Data
         </div>
       </div>
       <div class="modal-body">
         <div class="text-center">
-          <div>Seluruh data yang belum disimpan akan terhapus.</div>
+          <div>Seluruh data yang belum disimpan akan terhapus. Apakah anda yakin untuk mereset data?</div>
         </div>
       </div>
       <div class="modal-footer">
-        <div class="btn-group">
-          <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Batal</button>
-          <button type="button" class="btn btn-warning" onclick="window.location.reload()">Reset</button>
-        </div>
+        <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Batal</button>
+        <button type="button" class="btn btn-warning" onclick="window.location.reload()">Reset</button>
       </div>
     </div>
   </div>
 </div>
-<!-- Pendaftaran Modal -->
+<!-- Kunjungan Reset Modal -->
 @endsection
 
 @push('javascript')
@@ -246,9 +244,10 @@
     }).submit();
   };
 
-  function submit_form(formNameId) {
+  function submit_form(formNameId, data) {
     $('#overlay').show();
     $('#' + formNameId).ajaxForm({
+      data: data,
       success: function(response) {
         if(response.status === true) {
           $('#overlay').hide();
@@ -272,7 +271,15 @@
   };
 
   function open_reset_modal() {
-    $('#pendaftaran-modal').modal('show');
+    $('#kunjungan-reset-modal').modal('show');
   };
+
+  function open_finalize_modal(riwayatId) {
+    $('#kunjungan-finalize-modal-' + riwayatId).modal('show');
+  };
+
+  function finalize(formNameId) {
+    submit_form(formNameId, { finalize: true });
+  }
 </script>
 @endpush

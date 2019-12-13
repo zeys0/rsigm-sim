@@ -5,7 +5,11 @@
     <input type="hidden" id="radiologi_id" name="radiologi_id" value="{{ $data['id'] }}" />
 
     @include('components.forms.tab', ['form' => $form, 'data' => $data])
-    @include('components.forms.action', [ 'riwayatId' => $riwayatPasien->id ])
+    @include('components.forms.action', [
+        'riwayatId' => $riwayatPasien->id,
+        'unit' => 'Radiologi',
+        'pasienName' => $data['pasien']['nama']
+    ])
 </form>
 
 <div class="col-md-12 col-12">
