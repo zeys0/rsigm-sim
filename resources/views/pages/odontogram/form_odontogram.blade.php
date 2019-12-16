@@ -438,14 +438,14 @@
       <div class="table-responsive">
         <table id="tabel-data-{{$riwayatPasien->id}}" class="display table table-striped" width="100%">
           <thead>
-            <th style="text-align: center; width: 200px;">Element-Lokasi</th>
-            <th style="text-align: center;">Diagnosis</th>
+            <th style="text-align: left; width: 200px;">Element - Lokasi</th>
+            <th style="text-align: left;">Diagnosis</th>
             <th style="text-align: center; width: 70px;">Action</th>
           </thead>
           <tbody>
             @foreach($dataOdontogram as $dataOdontogram1)
               <tr>
-                <td style="text-align: center;">
+                <td style="text-align: left;">
                   <input type="hidden" name="posisi_gigi[]" value="{{ $dataOdontogram1->posisi_gigi }}">
                   {{ $dataOdontogram1->posisi_gigi }}
                 </td>
@@ -453,7 +453,7 @@
                     <input type="hidden" name="diagnosa_id[]" value="{{ $dataOdontogram1->diagnosa_id }}">
                     {{ $dataOdontogram1->diagnosa->diagnosa }}</td>
                 <td style="text-align: center;">
-                  <button id="{{ $dataOdontogram1->posisi_gigi }}" type="button" class="btn btn-danger btn-xs btn-round" onclick="hapus_row_odontogram(this, 'tabel-data-{{$riwayatPasien->id}}');">
+                  <button data-gigi="{{ $dataOdontogram1->posisi_gigi }}" type="button" class="btn btn-danger btn-xs btn-round" onclick="hapus_row_odontogram(this, 'tabel-data-{{$riwayatPasien->id}}');">
                     <i class="icon-trash"></i>
                   </button>
                 </td>
@@ -476,15 +476,9 @@
 ?>
 
 <script type="text/javascript">
-  var color_lapiz = 'navy';
-
-  $('polygon').attr('stroke', color_lapiz);
-  $('text').attr('stroke', color_lapiz);
-  $('text').attr('fill', color_lapiz);
-  
   $('polygon').click(function (evt) {
     var sector = $(evt.target); 
-    var strdebug = sector.parent().attr('id') + '-' + sector.attr('id');
+    var strdebug = (sector.parent().attr('id')).substr(1,2) + ' - ' + sector.attr('id');
     addIntoTableOdontogram( {{ $riwayatPasien->id }}, strdebug );
   });
 
@@ -512,15 +506,16 @@
       }
     }
 
+    console.log(nomorGigi);
     if (ketemu==0) {
       var action  =   "hapus_row_odontogram(this, 'tabel-data-" + riwayatId + "')";
       var tambah 	=   '<tr>' + 
-                        '<td style="text-align: center;">' + 
+                        '<td style="text-align: left;">' + 
                           '<input type="hidden" name="posisi_gigi[]" value="' + nomorGigi + '">' + nomorGigi +
                         '</td>'+
                         '<td>{!! $selectDiagnosa !!}</td>'+
                         '<td style="text-align: center;">'+
-                          '<button id="' + nomorGigi + '" type="button" class="btn btn-danger btn-xs btn-round" onclick="' + action +';">' +
+                          '<button data-gigi="' + nomorGigi + '" type="button" class="btn btn-danger btn-xs btn-round" onclick="' + action +';">' +
                             '<i class="icon-trash"></i>'+		
                           '</button>'+ 
                         '</td>'+
@@ -532,12 +527,12 @@
   }
 
   function hapus_row_odontogram(r, tableNameId) {
-    var i       = r.parentNode.parentNode.rowIndex;
-    nomorGigi   = ($(r).attr('id')).substr(0,3);
-    sisiGigi    = ($(r).attr('id')).substr(4,1);
-    parent = document.getElementById(nomorGigi); 
-    children = parent.querySelectorAll('polygon'); 
-    console.log(children);
+    var i           = r.parentNode.parentNode.rowIndex;
+    var lenOfText   = ($(r).attr('data-gigi')).length;
+    nomorGigi       = 'P' + ($(r).attr('data-gigi')).substr(0,2);
+    sisiGigi        = ($(r).attr('data-gigi')).substr(5, lenOfText-4);
+    parent          = document.getElementById(nomorGigi); 
+    children        = parent.querySelectorAll('polygon'); 
     for (let index = 0; index < children.length; index++) {
       if (children[index].id==sisiGigi){
         children[index].attributes['fill'].nodeValue='white';
@@ -547,10 +542,11 @@
   };
 
   function tag_odontogram(posisiGigi) {
-    nomorGigi   = (posisiGigi).substr(0,3);
-    sisiGigi    = (posisiGigi).substr(4,1);
-    parent      = document.getElementById(nomorGigi); 
-    children    = parent.querySelectorAll('polygon'); 
+    var lenOfText   = (posisiGigi).length;
+    nomorGigi       = 'P' + (posisiGigi).substr(0,2);
+    sisiGigi        = (posisiGigi).substr(5, lenOfText-4);
+    parent          = document.getElementById(nomorGigi); 
+    children        = parent.querySelectorAll('polygon'); 
     for (let index = 0; index < children.length; index++) {
       if (children[index].id==sisiGigi){
         children[index].attributes['fill'].nodeValue='red';
