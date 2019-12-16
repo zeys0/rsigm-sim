@@ -806,11 +806,16 @@
                 },
                 {
                     "label": "Hambatan Kognitif",
-                    "type": "checkbox",
+                    "type": "radio",
+                    "name": "hambatan_kognitif",
                     "options": [
                         {
-                            "name": "hambatan_kognitif_ada",
+                            "value": "hambatan_kognitif_ada",
                             "label": "Ada"
+                        },
+                        {
+                            "value": "hambatan_kognitif_tidak_ada",
+                            "label": "Tidak Ada"
                         }
                     ]
                 },
