@@ -14,6 +14,7 @@ class LogOdontogram extends Model
         'log_type',
         'log_table',
         'log_id',
+        'pasien_id',
         'dokter_id',
         'keterangan',
         'user_id',
