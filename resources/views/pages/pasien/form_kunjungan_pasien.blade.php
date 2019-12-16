@@ -279,7 +279,7 @@
   };
 
   function finalize(formNameId) {
-    submit_form(formNameId, { finalize: true });
+    submit_form(formNameId, { finalize: 1 });
   }
 </script>
 @endpush

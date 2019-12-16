@@ -11,14 +11,15 @@ class LogOralScreeningRepository
      *
      * @param int         $logOralScreeningId
      * @param string|null $information
-     * @param int|null    $dokterId
+     * @param string|null $status
      */
-    public function update(int $logOralScreeningId, ?string $information)
+    public function update(int $logOralScreeningId, ?string $information, ?string $status)
     {
         LogOralScreening::where('id', '=', $logOralScreeningId)
             ->update(
                 [
                     'information' => $information,
+                    'status'      => $status,
                 ]
             );
     }

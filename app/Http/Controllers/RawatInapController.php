@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\LogRawatInap;
 use App\LogTindakan;
 use App\LogTindakanKaryawan;
+use App\Models\StatusTransaksi;
 use DB;
 use Auth;
 use App\Services\DatatableService;
@@ -43,6 +44,7 @@ class RawatInapController extends Controller
                         'kamar_id'    => $request->kamar_id,
                         'dokter_id'   => $request->dokter_id,
                         'information' => $request->keterangan,
+                        'status'      => isset($request->finalize) ? StatusTransaksi::DONE : StatusTransaksi::READY,
                     ]
                 );
             DB::commit();

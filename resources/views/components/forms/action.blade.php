@@ -16,8 +16,8 @@
       <button 
         type="button"
         class="btn btn-lg btn-success"
-        onclick="open_finalize_modal('form-{{ $riwayatId }}');"
-        >Simpan dan Selesai</button>
+        onclick="open_finalize_modal({{ $riwayatId }});"
+        >Finalisasi</button>
     </div>
   </div>
 </div>

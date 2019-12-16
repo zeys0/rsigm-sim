@@ -56,8 +56,9 @@ class LogIgdRepository implements LogRepository
      * @param string|null $information
      * @param int|null    $dokterId
      * @param string|null $keluhanUtama
+     * @param string|null $status
      */
-    public function update(int $igdId, ?string $information, ?int $dokterId, ?string $keluhanUtama)
+    public function update(int $igdId, ?string $information, ?int $dokterId, ?string $keluhanUtama, ?string $status)
     {
         LogIgd::where('id', '=', $igdId)
             ->update(
@@ -65,6 +66,7 @@ class LogIgdRepository implements LogRepository
                     'information' => $information,
                     'dokter_id' => $dokterId,
                     'keluhan_utama' => $keluhanUtama,
+                    'status' => $status,
                 ]
             );
     }

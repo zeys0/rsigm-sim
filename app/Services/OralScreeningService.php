@@ -65,7 +65,8 @@ class OralScreeningService
         
         $this->logOralScreeningRepository->update(
             $request->oral_screening_id,
-            json_encode($information)
+            json_encode($information),
+            isset($request->finalize) ? StatusTransaksi::DONE : StatusTransaksi::READY,
         );
 
         $logOdontogramId = LogOdontogram::create(

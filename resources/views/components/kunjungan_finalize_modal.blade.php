@@ -14,7 +14,7 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Batal</button>
-        <button type="button" class="btn btn-success" onclick="finalize('form-{{ $riwayatId }}')">Finalisasi</button>
+        <button type="button" class="btn btn-success" data-dismiss="modal" onclick="finalize('form-{{ $riwayatId }}')">Finalisasi</button>
       </div>
     </div>
   </div>
