@@ -4,10 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Http\Responses\SpesialisFormResponse;
 use App\Repositories\RiwayatPasienRepository;
+use App\Repositories\LogSpesialisRepository;
 use App\Services\DatatableService;
 use App\Services\SpesialisService;
 use Illuminate\Http\Request;
-use Image;
 
 class SpesialisController extends Controller
 {
@@ -30,7 +30,7 @@ class SpesialisController extends Controller
 
         return new SpesialisFormResponse(
             $spesialis,
-            $riwayatPasienRepository->get('Spesialis', $id),
+            $riwayatPasienRepository->get('Spesialis', $id)
         );
     }
 

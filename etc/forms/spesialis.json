@@ -1,0 +1,57 @@
+{
+    "Pengkajian Medis": {
+        "type": "normal",
+        "content": [
+            [
+                {
+                    "type": "selects.dokter",
+                    "label": "Nama Dokter",
+                    "name": "dokter_id"
+                },
+                {
+                    "type": "textarea",
+                    "label": "Subjective",
+                    "name": "subjective"
+                },
+                {
+                    "type": "textarea",
+                    "label": "Objective",
+                    "name": "objective"
+                },
+                {
+                    "type": "select",
+                    "label": "Assesment",
+                    "name": "assesment",
+                    "multiple": true,
+                    "options": [
+                        {
+                            "value": "Pilihan 1"
+                        },
+                        {
+                            "value": "Pilihan 2"
+                        }
+                    ]
+                },
+                {
+                    "type": "textarea",
+                    "label": "DD",
+                    "name": "dd"
+                },
+                {
+                    "type": "select",
+                    "label": "Planning",
+                    "name": "planning",
+                    "multiple": true,
+                    "options": [
+                        {
+                            "value": "Pilihan 1"
+                        },
+                        {
+                            "value": "Pilihan 2"
+                        }
+                    ]
+                }
+            ]
+        ]
+    }
+}
