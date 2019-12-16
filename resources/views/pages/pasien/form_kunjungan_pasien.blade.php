@@ -82,6 +82,13 @@
                   GrandTotal : Rp. 0
                 </span>
               </div>
+              <div class="col-12">
+                @foreach($logPendaftaran->riwayat_pasien as $riwayatPasien)
+                  @if($riwayatPasien->log_type!='Pendaftaran')
+                  <button type="button" class="btn btn-sm btn-round btn-border btn-info" onclick="getFormFocus('title-{{ $riwayatPasien->id }}');">{{ $riwayatPasien->log_type }}</button>
+                  @endif
+                @endforeach
+              </div>
             </div>
           </div>
 
@@ -257,5 +264,9 @@
     var i = r.parentNode.parentNode.rowIndex;
     document.getElementById(tableNameId).deleteRow(i);
   };
+
+  function getFormFocus(targetForm) {
+    document.getElementById(targetForm).scrollIntoView();
+  }
 </script>
 @endpush
