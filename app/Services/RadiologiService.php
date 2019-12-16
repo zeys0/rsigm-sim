@@ -33,7 +33,8 @@ class RadiologiService
         $this->logRadiologiRepository->update(
             $radiologiId,
             json_encode($information),
-            $request->dokter_id
+            $request->dokter_id,
+            isset($request->finalize) ? StatusTransaksi::DONE : StatusTransaksi::READY,
         );
 
         //Upload Image Multiple

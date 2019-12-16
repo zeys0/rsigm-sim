@@ -59,7 +59,8 @@ class IgdService
             $request->igd_id,
             json_encode($information),
             $request->dokter_id,
-            $request->keluhan_utama
+            $request->keluhan_utama,
+            isset($request->finalize) ? StatusTransaksi::DONE : StatusTransaksi::READY,
         );
 
         // Simpan Tindakan

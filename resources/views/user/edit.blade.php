@@ -1,4 +1,4 @@
-@extends('layouts.master_a')
+@extends('layouts.master')
 
 @section('body')
 <div class="panel-header bg-primary-gradient">

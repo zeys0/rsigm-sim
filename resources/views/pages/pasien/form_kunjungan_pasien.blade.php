@@ -1,4 +1,4 @@
-@extends('layouts.master_a')
+@extends('layouts.master')
 
 @section('css')
 <!-- code css here -->
@@ -62,33 +62,50 @@
             </div>
             <div class="row">
               <div class="col-md-4 col-12">
-                <span><strong><i class="icon-notebook"></i> {{$logPendaftaran->pasien->nomor_rm}}</strong></span><br>
-                <span><i class="icon-user"></i> {{$logPendaftaran->pasien->nama}}</span><br>
-                <span><i class="icon-present"></i> {{ Carbon\Carbon::create(date('Y-m-d', strtotime($logPendaftaran->pasien->tanggal_lahir)))->locale('id')->isoFormat('Do MMMM YYYY') }} ( {{ Carbon\Carbon::parse(date('Y-m-d', strtotime($logPendaftaran->pasien->tanggal_lahir)))->age }} Tahun )</span><br>
-                <span>{!! $logPendaftaran->pasien->kelamin=='Laki-laki' ? '<i class="icon-symbol-male"></i> Laki-laki' : '<i class="icon-symbol-female"></i> Perempuan' !!}</span><br>
-                <span>{!! $logPendaftaran->pasien->status_pernikahan=='Belum Menikah' ? '<i class="flaticon-like-1"></i> Belum Menikah' : '<i class="fas fa-heart" style="color: red;"></i> Menikah' !!}</span><br>
-                <span><i class="fas fa-exclamation-triangle" style="color:#ebb134"></i> Alergi : {{$logPendaftaran->pasien->alergi}}</span><br>
+                <div class="card" style="width: 100%;">
+                  <ul class="list-group list-group-flush">
+                    @php
+                      $riwayatIndex = 1;
+                    @endphp
+                    @foreach($logPendaftaran->riwayat_pasien as $riwayatPasien)
+                      @if($riwayatPasien->log_type!='Pendaftaran')
+                        <li onclick="getFormFocus('title-{{ $riwayatPasien->id }}');" class="list-group-item">{{ $riwayatIndex++ }}. {{ $riwayatPasien->log_type }}</li>
+                      @endif
+                    @endforeach
+                  </ul>
+                </div>
               </div>
               <div class="col-md-4 col-12">
-                <span><i class="icon-phone"></i> {{$logPendaftaran->pasien->telp}}</span><br>
-                <span><i class="icon-map"></i> {{$logPendaftaran->pasien->alamat}}</span><br>
-                <span>Kel  : {{$logPendaftaran->pasien->wilayah_kelurahan->nama}}</span><br>
-                <span>Kec  : {{$logPendaftaran->pasien->wilayah_kelurahan->wilayah_kecamatan->nama}}</span><br>
-                <span>Kota : {{$logPendaftaran->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->nama}}</span><br>
-                <span>Prov : {{$logPendaftaran->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi->nama}}</span><br>
+                <span><strong><i class="icon-notebook"></i>&nbsp;&nbsp;Nomor RM: {{$logPendaftaran->pasien->nomor_rm}}</strong></span><br>
+                <span><i class="icon-user"></i>&nbsp;&nbsp;{{$logPendaftaran->pasien->nama}}</span><br>
+                <span><i class="icon-present"></i>&nbsp;&nbsp;{{ Carbon\Carbon::create(date('Y-m-d', strtotime($logPendaftaran->pasien->tanggal_lahir)))->locale('id')->isoFormat('Do MMMM YYYY') }} ( {{ Carbon\Carbon::parse(date('Y-m-d', strtotime($logPendaftaran->pasien->tanggal_lahir)))->age }} Tahun )</span><br>
+                @if($logPendaftaran->pasien->kelamin=='Laki-laki')
+                  <span><i class="icon-symbol-male"></i>&nbsp;&nbsp;Laki-laki</span>
+                @else
+                  <span><i class="icon-symbol-female"></i>&nbsp;&nbsp;Perempuan</span>
+                @endif<br>
+                @if($logPendaftaran->pasien->status_pernikahan=='Belum Menikah')
+                  <span><i class="flaticon-like-1"></i>&nbsp;&nbsp;Belum Menikah</span>
+                @else
+                  <span><i class="fas fa-heart" style="color: red;"></i>&nbsp;&nbsp;Menikah</span>
+                @endif<br>
+                <span><i class="fas fa-exclamation-triangle" style="color:#ebb134"></i>&nbsp;&nbsp;Alergi : {{$logPendaftaran->pasien->alergi}}</span><br>
               </div>
               <div class="col-md-4 col-12">
+                <span><i class="icon-phone"></i>&nbsp;&nbsp;{{$logPendaftaran->pasien->telp}}</span><br>
+                <span><i class="icon-map"></i>&nbsp;&nbsp;
+                  {{$logPendaftaran->pasien->alamat}},&nbsp;
+                  {{$logPendaftaran->pasien->wilayah_kelurahan->nama}},&nbsp;
+                  {{$logPendaftaran->pasien->wilayah_kelurahan->wilayah_kecamatan->nama}},&nbsp;
+                  {{$logPendaftaran->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->nama}},&nbsp;
+                  {{$logPendaftaran->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi->nama}}
+                </span><br>
+              </div>
+              <!-- <div class="col-md-4 col-12">
                 <span style="width: 100%; position: absolute; bottom: 0px; right: 0px; text-align: right; font-size: 20px; font-weight: bold;">
                   GrandTotal : Rp. 0
                 </span>
-              </div>
-              <div class="col-12">
-                @foreach($logPendaftaran->riwayat_pasien as $riwayatPasien)
-                  @if($riwayatPasien->log_type!='Pendaftaran')
-                  <button type="button" class="btn btn-sm btn-round btn-border btn-info" onclick="getFormFocus('title-{{ $riwayatPasien->id }}');">{{ $riwayatPasien->log_type }}</button>
-                  @endif
-                @endforeach
-              </div>
+              </div> -->
             </div>
           </div>
 
@@ -174,30 +191,28 @@
   </div>
 </div>
 
-<!-- Pendaftaran Modal -->
-<div class="modal fade" id="pendaftaran-modal">
+<!-- Kunjungan Reset Modal -->
+<div class="modal fade" id="kunjungan-reset-modal">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
-      <div class="modal-header card-success">
+      <div class="modal-header card-success text-center" style="font-size: 20px;">
         <div class="modal-title" style="font-size: 20px;">
-          Apakah anda yakin untuk mereset data?
+          Reset Data
         </div>
       </div>
       <div class="modal-body">
         <div class="text-center">
-          <div>Seluruh data yang belum disimpan akan terhapus.</div>
+          <div>Seluruh data yang belum disimpan akan terhapus. Apakah anda yakin untuk mereset data?</div>
         </div>
       </div>
       <div class="modal-footer">
-        <div class="btn-group">
-          <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Batal</button>
-          <button type="button" class="btn btn-warning" onclick="window.location.reload()">Reset</button>
-        </div>
+        <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Batal</button>
+        <button type="button" class="btn btn-warning" onclick="window.location.reload()">Reset</button>
       </div>
     </div>
   </div>
 </div>
-<!-- Pendaftaran Modal -->
+<!-- Kunjungan Reset Modal -->
 @endsection
 
 @push('javascript')
@@ -253,9 +268,10 @@
     }).submit();
   };
 
-  function submit_form(formNameId) {
+  function submit_form(formNameId, data) {
     $('#overlay').show();
     $('#' + formNameId).ajaxForm({
+      data: data,
       success: function(response) {
         if(response.status === true) {
           $('#overlay').hide();
@@ -289,6 +305,18 @@
     var i = r.parentNode.parentNode.rowIndex;
     document.getElementById(tableNameId).deleteRow(i);
   };
+
+  function open_reset_modal() {
+    $('#kunjungan-reset-modal').modal('show');
+  };
+
+  function open_finalize_modal(riwayatId) {
+    $('#kunjungan-finalize-modal-' + riwayatId).modal('show');
+  };
+
+  function finalize(formNameId) {
+    submit_form(formNameId, { finalize: 1 });
+  }
 
   function getFormFocus(targetForm) {
     document.getElementById(targetForm).scrollIntoView();

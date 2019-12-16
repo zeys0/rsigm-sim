@@ -45,7 +45,11 @@ class SpesialisController extends Controller
     public function update(Request $request, SpesialisService $spesialisService)
     {
         $spesialisService->update($request);
-
-        return redirect()->back();
+        $response = array(
+            'status' => true,
+            'message' => 'Update data sukses.',
+            'note' => ''
+        );
+        return response()->json($response);
     }
 }

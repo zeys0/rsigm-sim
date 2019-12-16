@@ -1,4 +1,4 @@
-@extends('layouts.master_a')
+@extends('layouts.master')
 
 @section('css')
 <link href="https://unpkg.com/bootstrap-datepicker@1.9.0/dist/css/bootstrap-datepicker3.min.css" rel="stylesheet">

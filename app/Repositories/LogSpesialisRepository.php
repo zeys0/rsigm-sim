@@ -41,14 +41,16 @@ class LogSpesialisRepository implements LogRepository
      * @param int         $logSpesialisId
      * @param string|null $information
      * @param int|null    $dokterId
+     * @param string|null $status
      */
-    public function update(int $logSpesialisId, ?string $information, ?int $dokterId)
+    public function update(int $logSpesialisId, ?string $information, ?int $dokterId, ?string $status = StatusTransaksi::READY)
     {
         LogSpesialis::where('id', '=', $logSpesialisId)
             ->update(
                 [
                     'information' => $information,
                     'dokter_id' => $dokterId,
+                    'status' => $status,
                 ]
             );
     }
