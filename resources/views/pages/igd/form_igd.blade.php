@@ -3,11 +3,13 @@
   {{ csrf_field() }} {{ method_field('POST') }}
   <input type="hidden" id="igd_id" name="igd_id" value="{{ $data['id'] }}">
   @include('components.forms.tab', ['form' => $form, 'data' => $data, 'dataTindakan' => $dataTindakan])
-  @include('components.forms.action', [
-    'riwayatId' => $riwayatPasien->id,
-    'unit' => 'IGD',
-    'pasienName' => $data['pasien']['nama']
-  ])
+  @if($data['status'] !== 'Done')
+    @include('components.forms.action', [
+      'riwayatId' => $riwayatPasien->id,
+      'unit' => 'IGD',
+      'pasienName' => $data['pasien']['nama']
+    ])
+  @endif
 </form>
 
 <div class="col-md-12 col-12">
