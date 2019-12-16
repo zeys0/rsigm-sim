@@ -1229,16 +1229,16 @@
                     "name": "apakah_pasien_mengalami_penurunan_BB_yang_tidak_diinginkan_dalam_6_bulan_terakhir",
                     "options": [
                         {
-                            "value": "Tidak ada penurunan berat badan - Skor 0"
+                            "value": "Tidak ada penurunan berat badan = Skor 0"
                         },
                         {
-                            "value": "Tidak yakin - Skor 2"
+                            "value": "Tidak yakin = Skor 2"
                         },
                         {
                             "value": "Tidak tahu = Skor 2"
                         },
                         {
-                            "value": "Terasa baju lebih longgar - Skor 2"
+                            "value": "Terasa baju lebih longgar = Skor 2"
                         }
                     ]
                 },
@@ -1248,16 +1248,16 @@
                     "name": "Jika_ya_berapa_penurunan_berat_badan_tersebut",
                     "options": [
                         {
-                            "value": "1 - 5 Skor 1"
+                            "value": "1 - 5 = Skor 1"
                         },
                         {
-                            "value": "6 - 10 Skor 2"
+                            "value": "6 - 10 = Skor 2"
                         },
                         {
-                            "value": "11 - 15 Skor 3"
+                            "value": "11 - 15 = Skor 3"
                         },
                         {
-                            "value": "16 Skor 4"
+                            "value": "16 = Skor 4"
                         }
                     ]
                 },
