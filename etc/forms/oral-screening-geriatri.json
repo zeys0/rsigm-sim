@@ -1010,51 +1010,76 @@
                 },
                 {
                     "label": "Penyakit Jantung",
-                    "type": "checkbox",
+                    "type": "radio",
+                    "name": "penyakit_jantung",
                     "options": [
                         {
-                            "name": "penyakit_jantung_ada",
+                            "value": "penyakit_jantung_ada",
                             "label": "Ada"
+                        },
+                        {
+                            "value": "penyakit_jantung_tidak_ada",
+                            "label": "Tidak Ada"
                         }
                     ]
                 },
                 {
                     "label": "Diabetes",
-                    "type": "checkbox",
+                    "type": "radio",
+                    "name": "diabetes",
                     "options": [
                         {
-                            "name": "diabetes_ada",
+                            "value": "diabetes_ada",
                             "label": "Ada"
+                        },
+                        {
+                            "value": "diabetes_tidak_ada",
+                            "label": "Tidak Ada"
                         }
                     ]
                 },
                 {
                     "label": "Haemophilia",
-                    "type": "checkbox",
+                    "type": "radio",
+                    "name": "haemophilia",
                     "options": [
                         {
-                            "name": "haemophilia_ada",
+                            "value": "haemophilia_ada",
                             "label": "Ada"
+                        },
+                        {
+                            "value": "haemophilia_tidak_ada",
+                            "label": "Tidak Ada"
                         }
                     ]
                 },
                 {
                     "label": "Hepatitis",
-                    "type": "checkbox",
+                    "type": "radio",
+                    "name": "hepatitis",
                     "options": [
                         {
-                            "name": "hepatitis_ada",
+                            "value": "hepatitis_ada",
                             "label": "Ada"
+                        },
+                        {
+                            "value": "hepatitis_tidak_ada",
+                            "label": "Tidak Ada"
                         }
                     ]
                 },
                 {
                     "label": "Gastritis",
-                    "type": "checkbox",
+                    "type": "radio",
+                    "name": "gastritis",
                     "options": [
                         {
-                            "name": "gastritis_ada",
+                            "value": "gastritis_ada",
                             "label": "Ada"
+                        },
+                        {
+                            "value": "gastritis_tidak_ada",
+                            "label": "Tidak Ada"
                         }
                     ]
                 },
@@ -1081,11 +1106,16 @@
                 },
                 {
                     "label": "Alergi terhadap obat - obatan",
-                    "type": "checkbox",
+                    "type": "radio",
+                    "name": "alergi_terhadap_obat_obatan",
                     "options": [
                         {
-                            "name": "alergi_terhadap_obat_obatan_ada",
+                            "value": "alergi_terhadap_obat_obatan_ada",
                             "label": "Ada"
+                        },
+                        {
+                            "value": "alergi_terhadap_obat_obatan_tidak_ada",
+                            "label": "Tidak Ada"
                         }
                     ]
                 },
@@ -1096,11 +1126,16 @@
                 },
                 {
                     "label": "Alergi terhadap makanan",
-                    "type": "checkbox",
+                    "type": "radio",
+                    "name": "alergi_terhadap_makanan",
                     "options": [
                         {
-                            "name": "alergi_terhadap_makanan_ada",
+                            "value": "alergi_terhadap_makanan_ada",
                             "label": "Ada"
+                        },
+                        {
+                            "value": "alergi_terhadap_makanan_tidak_ada",
+                            "label": "Tidak Ada"
                         }
                     ]
                 },
@@ -1111,11 +1146,16 @@
                 },
                 {
                     "label": "Pasien menggunakan gigi palsu",
-                    "type": "checkbox",
+                    "type": "radio",
+                    "name": "pasien_menggunakan_gigi_palsu",
                     "options": [
                         {
                             "name": "pasien_menggunakan_gigi_palsu_ada",
                             "label": "Ada"
+                        },
+                        {
+                            "name": "pasien_menggunakan_gigi_palsu_tidak_ada",
+                            "label": "Tidak Ada"
                         }
                     ]
                 }
