@@ -888,14 +888,15 @@
                 },
                 {
                     "label": "b. Menolak perawatan hari tertentu",
-                    "type": "checkbox",
+                    "type": "radio",
+                    "name": "b_menolak_perawatan_hari_tertentu",
                     "options": [
                         {
-                            "name": "b_menolak_perawatan_hari_tertentu_ya",
+                            "value": "b_menolak_perawatan_hari_tertentu_ya",
                             "label": "Ya"
                         },
                         {
-                            "name": "b_menolak_perawatan_hari_tertentu_tidak",
+                            "value": "b_menolak_perawatan_hari_tertentu_tidak",
                             "label": "Tidak (sebutkan hari)"
                         }
                     ]
