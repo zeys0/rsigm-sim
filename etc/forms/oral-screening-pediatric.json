@@ -922,14 +922,15 @@
                 },
                 {
                     "label": "a. Perawatan dilakukan oleh dokter berjenis kelamin",
-                    "type": "checkbox",
+                    "type": "radio",
+                    "name": "a_perawatan_dilakukan_oleh_dokter_berjenis_kelamin",
                     "options": [
                         {
-                            "name": "a_perawatan_dilakukan_oleh_dokter_berjenis_kelamin_perempuan",
+                            "value": "a_perawatan_dilakukan_oleh_dokter_berjenis_kelamin_perempuan",
                             "label": "Perempuan"
                         },
                         {
-                            "name": "a_perawatan_dilakukan_oleh_dokter_berjenis_kelamin_laki",
+                            "value": "a_perawatan_dilakukan_oleh_dokter_berjenis_kelamin_laki",
                             "label": "Laki - laki"
                         }
                     ]
