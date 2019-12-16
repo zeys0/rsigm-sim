@@ -82,6 +82,13 @@
                   GrandTotal : Rp. 0
                 </span>
               </div>
+              <div class="col-12 mt-4">
+                @foreach($logPendaftaran->riwayat_pasien as $riwayatPasien)
+                  @if($riwayatPasien->log_type!='Pendaftaran')
+                  <button type="button" class="btn btn-sm btn-round btn-border btn-info" onclick="getFormFocus('title-{{ $riwayatPasien->id }}');">{{ $riwayatPasien->log_type }}</button>
+                  @endif
+                @endforeach
+              </div>
             </div>
           </div>
 
@@ -251,16 +258,28 @@
       success: function(response) {
         if(response.status === true) {
           $('#overlay').hide();
-          swal(response.message);
+          swal({
+            title:    response.message,
+            type:     'success',
+            icon:     'success'
+          });
           location.reload();
         } else {
           $('#overlay').hide();
-          swal(response.message);
+          swal({
+            title:    response.message,
+            type:     'warning',
+            icon:     'warning'
+          });
         }
       },
       error: function() {
         $('#overlay').hide();
-        swal('Transaksi Error');
+        swal({
+          title:    'Transaksi Error',
+          type:     'error',
+          icon:     'error'
+        });
       }
     }).submit();
   }
@@ -280,6 +299,10 @@
 
   function finalize(formNameId) {
     submit_form(formNameId, { finalize: 1 });
+  }
+
+  function getFormFocus(targetForm) {
+    document.getElementById(targetForm).scrollIntoView();
   }
 </script>
 @endpush
