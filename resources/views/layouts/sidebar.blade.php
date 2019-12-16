@@ -1,61 +1,68 @@
-								<!-- BEGIN: Left Aside -->
-                  <button class="m-aside-left-close  m-aside-left-close--skin-light " id="m_aside_left_close_btn">
-                    <i class="la la-close"></i>
-                  </button>
-                  <div id="m_aside_left" class="m-grid__item m-aside-left  m-aside-left--skin-light ">
-                    <!-- BEGIN: Aside Menu -->
-                    <div id="m_ver_menu" class="m-aside-menu  m-aside-menu--skin-light m-aside-menu--submenu-skin-light " m-menu-vertical="1"m-menu-scrollable="1" m-menu-dropdown-timeout="500">
-                      <ul class="m-menu__nav  m-menu__nav--dropdown-submenu-arrow ">
-                        <li class="m-menu__item" aria-haspopup="true">
-                          <a href="{{ url('/') }}" title="Dashboard" class="m-menu__link">
-                            <i class="m-menu__link-icon flaticon-line-graph"></i>
-                            <span class="m-menu__link-title">
-                              <span class="m-menu__link-wrap">
-                                <span class="m-menu__link-text">
-                                  Dashboard
-                                </span>
-                              </span>
-                            </span>
-                          </a>
-                        </li>
-                        <li class="m-menu__item" aria-haspopup="true">
-                          <a href="{{ url('pendaftaran')}}" title="Pendaftaran" class="m-menu__link">
-                            <i class="m-menu__link-icon flaticon-user"></i>
-                            <span class="m-menu__link-title">
-                              <span class="m-menu__link-wrap">
-                                <span class="m-menu__link-text">
-                                  Pendaftaran
-                                </span>
-                              </span>
-                            </span>
-                          </a>
-                        </li>
-                        <li class="m-menu__item" aria-haspopup="true">
-                          <a href="{{ url('igd')}}" title="Dashboard" class="m-menu__link">
-                            <i class="m-menu__link-icon flaticon-technology-2"></i>
-                            <span class="m-menu__link-title">
-                              <span class="m-menu__link-wrap">
-                                <span class="m-menu__link-text">
-                                  IGD
-                                </span>
-                              </span>
-                            </span>
-                          </a>
-                        </li>
-                        <li class="m-menu__item" aria-haspopup="true">
-                          <a href="{{ url('oralScreening')}}" title="Dashboard" class="m-menu__link">
-                            <i class="m-menu__link-icon flaticon-statistics"></i>
-                            <span class="m-menu__link-title">
-                              <span class="m-menu__link-wrap">
-                                <span class="m-menu__link-text">
-                                  Oral Screening
-                                </span>
-                              </span>
-                            </span>
-                          </a>
-                        </li>
-                      </ul>
-                    </div>
-                    <!-- END: Aside Menu -->
-                  </div>
-                <!-- END: Left Aside -->
+<!-- Sidebar -->
+<div class="sidebar sidebar-style-2">
+  <div class="sidebar-wrapper scrollbar scrollbar-inner">
+    <div class="sidebar-content">
+      <ul class="nav nav-primary">
+        <li class="nav-item">
+          <a href="{{ url('/home') }}">
+            <i class="la flaticon-analytics"></i>
+            <p>Dashboard</p>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a data-toggle="collapse" href="#admin" class="collapsed" aria-expanded="false">
+            <i class="la flaticon-lock"></i>
+            <p>Admin</p>
+            <span class="caret"></span>
+          </a>
+          <div class="collapse" id="admin">
+            <ul class="nav nav-collapse">
+              <li>
+                <a href="{{ url('admin/datausers') }}">
+                  <span class="sub-item">Data Users</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a href="{{ url('pendaftaran')}}">
+            <i class="la flaticon-add-user"></i>
+            <p>Pendaftaran</p>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="{{ url('igd')}}">
+            <i class="la flaticon-stopwatch"></i>
+            <p>IGD</p>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="{{ url('oralScreening')}}">
+            <i class="la flaticon-multimedia"></i>
+            <p>Oral Screening</p>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="{{ url('radiologi')}}">
+            <i class="la flaticon-list"></i>
+            <p>Radiologi</p>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="{{ url('rawatInap')}}">
+            <i class="fas fa-procedures"></i>
+            <p>Rawat Inap</p>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="{{ url('rawatInap')}}">
+            <i class="fas fa-procedures"></i>
+            <p>Rujukan Eksternal</p>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+<!-- End Sidebar -->

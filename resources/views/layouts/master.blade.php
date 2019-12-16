@@ -1,269 +1,224 @@
 <!DOCTYPE html>
-<html lang="en" >
-  <!-- begin::Head -->
-    <head>
-      <meta charset="utf-8" />
-      <title>RSIGM Sultan Agung</title>
-      <meta name="description" content="Sistem Informasi Manajemen Rumah Sakit Gigi dan Mulut">
-      <meta http-equiv="X-UA-Compatible" content="IE=edge">
-      <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-      <meta name="csrf-token" content="{{ csrf_token() }}">
+<html lang="en">
 
-      <!--begin::Web font -->
-      <script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.16/webfont.js"></script>
-      <script>
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="description" content="Sistem Informasi Manajemen Rumah Sakit Gigi dan Mulut">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>RSIGM Sultan Agung</title>
+    <link rel="icon" href="{{ asset('assets/img/favicon.png') }}" type="image/x-icon" />
+
+    <script src="{{ asset('atlantis/js/plugin/webfont/webfont.min.js')}}"></script>
+    <script>
         WebFont.load({
-          google: {"families": ["Poppins:300,400,500,600,700", "Roboto:300,400,500,600,700", "Source Sans Pro:300,400,500,600,700"]},
-          active: function () {
-            sessionStorage.fonts = true;
-          }
+            google: { "families": ["Lato:300,400,700,900"] },
+            custom: {
+                "families": [
+                    "Flaticon",
+                    "Font Awesome 5 Solid",
+                    "Font Awesome 5 Regular",
+                    "Font Awesome 5 Brands",
+                    "simple-line-icons"
+                ],
+                urls: ["{{ asset('atlantis/css/fonts.min.css') }}"]
+            },
+            active: function () {
+                sessionStorage.fonts = true;
+            }
         });
-      </script>
-      <!--end::Web font -->
+    </script>
 
-      <!--begin::Base Styles -->  
-        <!--begin::Page Vendors -->
-        <link href="{{ asset('assets/metronic/vendors/custom/fullcalendar/fullcalendar.bundle.css') }}" rel="stylesheet" type="text/css" />
-        <link href="{{ asset('assets/metronic/vendors/custom/datatables/datatables.bundle.css') }}" rel="stylesheet" type="text/css" />
-        <!-- pre-loader -->
-        <link href="{{ asset('assets/plugins/pre-loader/normalize.css') }}" rel="stylesheet">
-        <link href="{{ asset('assets/plugins/pre-loader/main.css') }}" rel="stylesheet">  
-        <!-- Duallistbox -->
-        <link href="{{ asset('assets/plugins/duallistbox/bootstrap-duallistbox.css') }}"rel="stylesheet" >
-        <link href="{{ asset('assets/metronic/vendors/base/vendors.bundle.css') }}" rel="stylesheet" type="text/css" />
-        <link href="{{ asset('assets/metronic/demo/default/base/style.bundle.css') }}" rel="stylesheet" type="text/css" />
-        <link href="{{ asset('assets/custom/css/my.css') }}" rel="stylesheet" type="text/css" />
-        <link href="{{ asset('assets/metronic/vendors/select2/dist/css/select2.css') }}" rel="stylesheet" type="text/css" />
-        <link href="{{ asset('assets/metronic/vendors/nouislider/distribute/nouislider.css') }}" rel="stylesheet" type="text/css" />
-      <!--end::Base Styles -->
-      <link rel="shortcut icon" href="{{ asset('assets/img/favicon.png') }}" />
-      <style>
+    <link rel="stylesheet" href="{{ asset('atlantis/css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('atlantis/css/atlantis.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('atlantis/js/plugin/datepicker/css/bootstrap-datepicker.css?v=001') }}">
+    <link rel="stylesheet" href="{{ asset('atlantis/js/plugin/select2/dist/css/select2.css?v=001') }}">
+    <link rel="stylesheet" href="{{ asset('atlantis/css/custom.css?v=001') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css" />
 
-        ::placeholder { /* Chrome, Firefox, Opera, Safari 10.1+ */
-          color: #a4a2bb !important;
-          opacity: 1; /* Firefox */
+    <style>
+        #overlay {
+            background: rgba(225, 225, 225, 0.5);
+            z-index: 100000;
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
         }
 
-        table.dataTable.table-sm .sorting:before, table.dataTable.table-sm .sorting_asc:before, table.dataTable.table-sm .sorting_desc:before {
-          top: 3px;
-          right: 0.7em;
+        .star {
+            margin: 25% 50%;
+            transform-origin: 50% 50%;
+            animation: 2s rotateRight infinite linear;
         }
 
-        table.dataTable.table-sm .sorting:after, table.dataTable.table-sm .sorting_asc:after, table.dataTable.table-sm .sorting_desc:after {
-          top: 3px;
+        @keyframes rotateRight {
+            100% {
+                transform: rotate(360deg);
+            }
         }
 
-        table.dataTable thead .sorting:after, table.dataTable thead .sorting_asc:after, table.dataTable thead .sorting_desc:after, table.dataTable thead .sorting_asc_disabled:after, table.dataTable thead .sorting_desc_disabled:after {
-          right: 0.2em;
+        .parsley-error {
+            border-color: #dc3545 !important;
         }
-      </style>
-      @yield("css")
-    </head>
-  <!-- end::Head -->
-  <!-- end::Body -->
-    <body  class="m-page--fluid m--skin- m-content--skin-light2 m-header--fixed m-header--fixed-mobile m-aside-left--enabled m-aside-left--skin-dark m-aside-left--fixed m-aside-left--offcanvas m-footer--push m-aside--offcanvas-default"  >
-      <!-- begin:: Page -->
-        <div class="m-grid m-grid--hor m-grid--root m-page">
-          <!-- BEGIN: Header -->
-            <header id="m_header" class="m-grid__item    m-header "  m-minimize-offset="200" m-minimize-mobile-offset="200" >
-              <div class="m-container m-container--fluid m-container--full-height">
-                <div class="m-stack m-stack--ver m-stack--desktop">
-                  <!-- BEGIN: Brand -->
-                  <div class="m-stack__item m-brand  m-brand--skin-light ">
-                    <div class="m-stack m-stack--ver m-stack--general">
-                      <div class="m-stack__item m-stack__item--middle m-brand__logo">
-                        <a href="{{url('/')}}" class="m-brand__logo-wrapper">
-                          <img alt="" src="{{ asset('assets/img/logo_rsi.png') }}" style="width: 100px;"/>
-                        </a>
-                      </div>
-                      <div class="m-stack__item m-stack__item--middle m-brand__tools">
-                      <!-- BEGIN: Left Aside Minimize Toggle -->
-                      <a href="#" id="m_aside_left_minimize_toggle" class="m-brand__icon m-brand__toggler m-brand__toggler--left m--visible-desktop-inline-block">
-                        <span></span>
-                      </a>
-                      <!-- END -->
-                      <!-- BEGIN: Responsive Aside Left Menu Toggler -->
-                      <a href="#" id="m_aside_left_offcanvas_toggle" class="m-brand__icon m-brand__toggler m-brand__toggler--left m--visible-tablet-and-mobile-inline-block">
-                        <span></span>
-                      </a>
-                      <!-- END -->
-                      <!-- BEGIN: Topbar Toggler -->
-                      <a id="m_aside_header_topbar_mobile_toggle" href="#" class="m-brand__icon m--visible-tablet-and-mobile-inline-block">
-                        <i class="flaticon-more"></i>
-                      </a>
-                      <!-- BEGIN: Topbar Toggler -->
-                    </div>
-                  </div>
-                </div>
-                <!-- END: Brand -->
-                <div class="m-stack__item m-stack__item--fluid m-header-head" id="m_header_nav">					
-                  <!-- BEGIN: Topbar -->
-                  <div id="m_header_topbar" class="m-topbar  m-stack m-stack--ver m-stack--general m-stack--fluid">
-                    <div class="m-stack__item m-topbar__nav-wrapper">
-                      <ul class="m-topbar__nav m-nav m-nav--inline">
-                        <li class="m-nav__item m-topbar__user-profile m-topbar__user-profile--img  m-dropdown m-dropdown--medium m-dropdown--arrow m-dropdown--header-bg-fill m-dropdown--align-right m-dropdown--mobile-full-width m-dropdown--skin-light" m-dropdown-toggle="click">
-                          <a href="#" class="m-nav__link m-dropdown__toggle">
-                            <span class="m-topbar__userpic">
-                              <img src="{{ asset('assets/img/user-green.png') }}" class="m--img-rounded m--marginless m--img-centered" alt=""/>
-                            </span>
-                            <span class="m-topbar__username m--hide">Nick</span>
-                          </a>
-                          <div class="m-dropdown__wrapper">
-                              <span class="m-dropdown__arrow m-dropdown__arrow--right m-dropdown__arrow--adjust"></span>
-                              <div class="m-dropdown__inner">
-                                <div class="m-dropdown__header m--align-center" style="background: url({{ asset('assets/img/rsi-front.jpg') }}); background-size: cover;">
-                                  <div class="m-card-user m-card-user--skin-dark">
-                                    <div class="m-card-user__pic">
-                                      <img src="{{ asset('assets/img/user-green.png') }}" class="m--img-rounded m--marginless" alt=""/>
-                                    </div>
-                                    <div class="m-card-user__details">
-                                      <span class="m-card-user__name m--font-weight-500">
-                                        {{ Session::get('fullname') }}
-                                        {{ Session::get('email') }}
-                                      </span>
-                                      <a href="" class="m-card-user__email m--font-weight-300 m-link">
-                                      </a>
-                                    </div>
-                                  </div>
-                                </div>
-                                <div class="m-dropdown__body">
-                                  <div class="m-dropdown__content">
-                                    <ul class="m-nav m-nav--skin-light">
-                                      <li class="m-nav__item">
-                                        <a href="{{url('logout')}}" class="btn m-btn--pill btn-danger m-btn m-btn--custom m-btn--label-brand m-btn--bolder btn-logout">
-                                          Logout
-                                        </a>
-                                      </li>
-                                    </ul>
-                                  </div>
-                                </div>
-                              </div>
-                          </div>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                  <!-- END: Topbar -->
-                </div>
-              </div>
-            </header>
-          <!-- END: Header -->	
 
-          <!-- begin::Body -->
-            <div class="m-grid__item m-grid__item--fluid m-grid m-grid--ver-desktop m-grid--desktop m-body">
-              <div id="loader-wrapper">
-                <div id="loader"></div>
-                <div class="loader-section"></div>
-              </div>
-                @include("layouts.sidebar")
+        .form-inline label {
+            white-space: normal;
+        }
 
-                <div class="m-grid__item m-grid__item--fluid m-wrapper">
-                  <div class="m-content" id="main-content">
-                    @yield("body")
-                  </div>
-                </div>
-            </div>
-          <!-- end:: Body -->
+        .list-group-item:hover {
+            background-color: #28a745;
+            color: white;
+        }
+    </style>
+    @yield("css")
+</head>
 
-          <!-- begin::Footer -->
-            <footer class="m-grid__item	m-footer ">
-              <div class="m-container m-container--fluid m-container--full-height m-page__container">
-                <div class="m-stack m-stack--flex-tablet-and-mobile m-stack--ver m-stack--desktop">
-                  <div class="m-stack__item m-stack__item--left m-stack__item--middle m-stack__item--last">
-                    <span class="m-footer__copyright">
-                      <a href="#" title="RSIGM Sultan Agung Web Apps">RSIGM Sultan Agung Web Apps</a> © 2018 - 2019
+<body>
+    <div id="overlay" style="display: none;"><img src="{{URL::asset('assets/img/favicon.png')}}" class="star"></div>
+    <div class="wrapper">
+        <div class="main-header">
+            <div class="logo-header" data-background-color="white">
+                <a href="{{ url('/') }}" class="logo">
+                    <img src="{{ asset('assets/img/logo_rsi.png') }}" alt="navbar brand" class="navbar-brand"
+                        style="width: 160px;">
+                </a>
+                <button class="navbar-toggler sidenav-toggler ml-auto" type="button" data-toggle="collapse"
+                    data-target="collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon">
+                        <i class="icon-menu"></i>
                     </span>
-                  </div>
-                  <div class="m-stack__item m-stack__item--right m-stack__item--middle m-stack__item--first">
-                    <ul class="m-footer__nav m-nav m-nav--inline m--pull-right">
-                      <li class="m-nav__item m-nav__item">
-                        <a href="#" class="m-nav__link" data-toggle="m-tooltip" title="" data-placement="left" data-original-title="Support Center">
-                          <i class="m-nav__link-icon flaticon-info m--icon-font-size-lg3"></i>
-                        </a>
-                      </li>
-                    </ul>
-                  </div>
+                </button>
+                <button class="topbar-toggler more"><i class="icon-options-vertical"></i></button>
+                <div class="nav-toggle">
+                    <button class="btn btn-toggle toggle-sidebar">
+                        <i class="icon-menu"></i>
+                    </button>
                 </div>
-              </div>
-            </footer>
-          <!-- end::Footer -->
-        </div>
-        <!-- end:: Page -->
-
-        <!-- Form Modal -->
-          <div class="modal fade" id="form-modal" role="dialog" data-backdrop="static" aria-labelledby="form-modal" aria-hidden="true">
-            <div class="modal-dialog modal-lg" role="document">
-              <div class="modal-content">
-                <div class="modal-header">
-                  <h4 class="modal-title" id="form-modal-title" style="font-size: 18px;"></h4>
-                  <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">×</span>
-                  </button>
-                </div>
-                <div class="modal-body">
-                  <div id="form-modal-content"></div>
-                </div>
-              </div>
             </div>
-          </div>
-        <!-- Form Modal -->
 
-        <!-- begin::Scroll Top -->
-          <div id="m_scroll_top" class="m-scroll-top">
-            <i class="la la-arrow-up"></i>
-          </div>
-        <!-- end::Scroll Top -->
+            <nav class="navbar navbar-header navbar-expand-lg" data-background-color="white">
+                <div class="container-fluid">
+                    <ul class="navbar-nav topbar-nav ml-md-auto align-items-center">
+                        <li class="nav-item dropdown hidden-caret">
+                            <a class="dropdown-toggle profile-pic" data-toggle="dropdown" href="#"
+                                aria-expanded="false">
+                                <div class="avatar-sm"
+                                    style="border: 1px solid #28a745; border-radius: 20px; padding: 3px;">
+                                    <img src="{{ asset('atlantis/img/doctor_male.png') }}" alt="..."
+                                        class="avatar-img rounded-circle">
+                                </div>
+                            </a>
+                            <ul class="dropdown-menu dropdown-user animated fadeIn">
+                                <div class="dropdown-user-scroll scrollbar-outer">
+                                    <li>
+                                        <div class="user-box">
+                                            <div class="avatar-lg"
+                                                style="border: 1px solid #28a745; border-radius: 30px; padding: 3px;">
+                                                <img src="{{ asset('atlantis/img/doctor_male.png') }}"
+                                                    alt="image profile" class="avatar-img rounded">
+                                            </div>
+                                            <div class="u-text">
+                                                <h4>{{ Auth::user()->name }}</h4>
+                                                <p class="text-muted">{{ Auth::user()->email }}</p>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="dropdown-divider"></div>
+                                        <a class="dropdown-item"
+                                            href="{{ url('/user/' . auth()->user()->id . '/profil') }}">Ganti
+                                            Password</a>
+                                        <div class="dropdown-divider"></div>
+                                        <a class="dropdown-item" href="{{ route('logout') }}" onclick="event.preventDefault();
+                                                     document.getElementById('logout-form').submit();">
+                                            {{ __('Logout') }}
+                                        </a>
 
-        <!--begin::Base Scripts -->
-          <script src="{{ asset('assets/metronic/vendors/base/vendors.bundle.js') }}" type="text/javascript"></script>
-          <script src="{{ asset('assets/metronic/demo/default/base/scripts.bundle.js') }}" type="text/javascript"></script>
-        <!--end::Base Scripts -->   
-        
-        <!--begin::Page Vendors -->
-          <script src="{{ asset('assets/metronic/vendors/custom/fullcalendar/fullcalendar.bundle.js') }}" type="text/javascript"></script>
-        <!--end::Page Vendors -->  
+                                        <form id="logout-form" action="{{ route('logout') }}" method="POST"
+                                            style="display: none;">
+                                            @csrf
+                                        </form>
+                                    </li>
+                                </div>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
 
-        <!--begin:: Custom JS -->
-        <script src="{{ asset('assets/metronic/vendors/custom/datatables/datatables.bundle.js') }}" type="text/javascript"></script>
-        <script src="{{ asset('assets/plugins/chosen/chosen.jquery.js') }}" type="text/javascript"></script>
-        <script src="{{ asset('assets/plugins/numeral/numeral.min.js') }}" type="text/javascript"></script>
+        @include("layouts.sidebar")
 
-        <script src="{{ asset('assets/plugins/pace/pace.min.js') }}"></script>
-        <script src="{{ asset('assets/plugins/pre-loader/modernizr-2.6.2.min.js') }}"></script>
-        <script src="{{ asset('assets/plugins/pre-loader/main.js') }}"></script>
-        <script src="{{ asset('assets/metronic/vendors/select2/dist/js/select2.full.js') }}" type="text/javascript"></script>
-        <script src="{{ asset('assets/metronic/vendors/nouislider/distribute/nouislider.js') }}" type="text/javascript"></script>
+        <div class="main-panel">
+            <div class="content">
 
-        <!-- Duallistbox -->
-        <script src="{{ asset('assets/plugins/duallistbox/jquery.bootstrap-duallistbox.js') }}"></script>
-        <script src="{{ asset('assets/plugins/jquery.form/jquery.form.js') }}"></script>
+                @yield("body")
+            </div>
+            <footer class="footer">
+                <div class="container-fluid">
+                    <nav class="pull-left">
+                        <ul class="nav">
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"
+                                    style="color: #28a745; font-weight: bold; padding-left: 0px;">
+                                    RSIGM Sultan Agung Web Apps © 2018 - 2019
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                    <!-- <div class="copyright ml-auto">
+              2018, made with <i class="fa fa-heart heart text-danger"></i> by <a
+                href="https://www.themekita.com">ThemeKita</a>
+            </div> -->
+                </div>
+            </footer>
+        </div>
+    </div>
+    <!--   Core JS Files   -->
+    <script src="{{ asset('atlantis/js/core/jquery.3.2.1.min.js') }}"></script>
+    <script src="{{ asset('atlantis/js/core/popper.min.js') }}"></script>
+    <script src="{{ asset('atlantis/js/core/bootstrap.min.js') }}"></script>
+    <script src="{{ asset('js/jquery.form.js') }}"></script>
 
-        <script>
-          $('.rupiah').on('keyup',function(){
-            var awal 	= numeral($(this).val()).value();
+    <!-- jQuery UI -->
+    <script src="{{ asset('atlantis/js/plugin/jquery-ui-1.12.1.custom/jquery-ui.min.js') }}"></script>
+    <script src="{{ asset('atlantis/js/plugin/jquery-ui-touch-punch/jquery.ui.touch-punch.min.js') }}"></script>
+    <script src="{{ asset('atlantis/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
+
+    <script src="{{ asset('atlantis/js/plugin/datepicker/js/bootstrap-datepicker.js') }}"></script>
+    <script src="{{ asset('atlantis/js/plugin/datatables/datatables.min.js') }}"></script>
+    <script src="{{ asset('atlantis/js/plugin/select2/dist/js/select2.full.min.js')}}"></script>
+    <script src="{{ asset('atlantis/js/plugin/numeraljs/numeral.js') }}"></script>
+
+    <!-- Sweet Alert -->
+    <script src="{{ asset('atlantis/js/plugin/sweetalert/sweetalert.min.js') }}"></script>
+    <script src="{{ asset('atlantis/js/plugin/parsleyjs/dist/parsley.min.js') }}"></script>
+
+    <!-- Atlantis JS -->
+    <script src="{{ asset('atlantis/js/atlantis.min.js') }}"></script>
+    <script>
+        $('.rupiah').on('keyup', function () {
+            var awal = numeral($(this).val()).value();
             $(this).val(numeral(awal).format());
-          });
+        });
 
-          $('.tanggal').datepicker({
-            format : "dd-mm-yyyy",
-            autoclose : true
-          });
+        $('.tanggal').datepicker({
+            format: "dd-mm-yyyy",
+            autoclose: true
+        });
 
-          function create_tanggal_indo(tanggal) {
-            var tahun 	= (tanggal).substring(0,4);
-            var bulan 	= (tanggal).substring(5,7);
-            var tanggal = (tanggal).substring(8,10);
+        function create_tanggal_indo(tanggal) {
+            var tahun = (tanggal).substring(0, 4);
+            var bulan = (tanggal).substring(5, 7);
+            var tanggal = (tanggal).substring(8, 10);
             return tanggal + '-' + bulan + '-' + tahun;
-          };
+        };
+    </script>
+    @stack("javascript")
+</body>
 
-        //   $('.select2').select2({
-        //     placeholder: {
-        //       text: 'Select an option',
-        //       allowClear: true
-        //     }
-        //   });
-        </script>
-        @yield("javascript")
-      </body>
-    <!-- end::Body -->
 </html>

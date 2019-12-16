@@ -1,4 +1,4 @@
-@extends('layouts.master_a')
+@extends('layouts.master')
 
 @section('css')
   <!-- code css here -->
