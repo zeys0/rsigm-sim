@@ -607,6 +607,11 @@
                     ]
                 },
                 {
+                    "type": "input",
+                    "label": "Catatan Lainnya Khusus Bahasa Sehari-hari",
+                    "name": "bahasa_seharihari__catatan_lainnya_khusus"
+                },
+                {
                     "label": "b. Hambatan belajar",
                     "type": "radio",
                     "name": "b_hambatan_belajar",
