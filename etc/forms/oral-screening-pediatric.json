@@ -609,7 +609,7 @@
                 {
                     "type": "input",
                     "label": "Catatan Lainnya Khusus Bahasa Sehari-hari",
-                    "name": "bahasa_seharihari__catatan_lainnya_khusus"
+                    "name": "bahasa_seharihari_catatan_lainnya_khusus"
                 },
                 {
                     "label": "b. Hambatan belajar",
@@ -829,6 +829,11 @@
                             "label": "Tidak Ada"
                         }
                     ]
+                },
+                {
+                    "type": "input",
+                    "label": "Catatan Lainnya Khusus Riwayat Kebiasaan",
+                    "name": "riwayat_kebiasaan_catatan_lainnya_khusus"
                 },
                 {
                     "type": "input",
