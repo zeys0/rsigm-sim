@@ -61,14 +61,16 @@ class OralScreeningService
             ]
         )->id;
 
-        foreach ($LastOdontogram->odontogram_detail as $LastOdontogramDetail) {
-            LogOdontogramDetail::create(
-                [
-                    'log_odontogram_id'     => $logOdontogramId,
-                    'posisi_gigi'           => $LastOdontogramDetail->posisi_gigi,
-                    'diagnosa_id'           => $LastOdontogramDetail->diagnosa_id
-                ]
-            );
+        if ($LastOdontogram) {
+            foreach ($LastOdontogram->odontogram_detail as $LastOdontogramDetail) {
+                LogOdontogramDetail::create(
+                    [
+                        'log_odontogram_id'     => $logOdontogramId,
+                        'posisi_gigi'           => $LastOdontogramDetail->posisi_gigi,
+                        'diagnosa_id'           => $LastOdontogramDetail->diagnosa_id
+                    ]
+                );
+            }
         }
 
         $logMukosaId = LogOdontogram::create(
