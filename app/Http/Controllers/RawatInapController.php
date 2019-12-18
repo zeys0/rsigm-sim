@@ -91,7 +91,8 @@ class RawatInapController extends Controller
                 LogTindakanKaryawan::create(
                     [
                         'log_tindakan_id'   => $LogTindakanId,
-                        'karyawan_id'       => $request->tenaga_medis_id[$i]
+                        'karyawan_id'       => $request->tenaga_medis_id[$i],
+                        'sebagai'           => $request->sebagai[$i]
                     ]
                 );
             }
