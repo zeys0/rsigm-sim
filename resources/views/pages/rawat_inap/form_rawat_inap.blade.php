@@ -1,3 +1,4 @@
+<div class="row" id="title-{{$riwayatPasien->id}}" style="height: 45px;"></div>
 <div class="row">
   <div class="col-md-12">
     <div class="card" style="margin-top: 30px;">
