@@ -99,6 +99,15 @@ Route::group(
             }
         );
 
+        Route::prefix('rujukan_eksternal')->group(
+            function () {
+                Route::get('', 'RujukanEksternalController@index');
+                Route::post('create', 'RujukanEksternalController@createRujukan');
+                Route::post('update', 'RujukanEksternalController@update');
+                Route::get('delete', 'RujukanEksternalController@delete');
+            }
+        );
+
         Route::prefix('master')->group(
             function () {
                 Route::get('optionPasien', 'IgdController@dataPasienSelectOption');
