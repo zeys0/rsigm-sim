@@ -228,11 +228,12 @@
               </div>
             </div>
             <div class="dropdown-divider"></div>
-            <center><h3>Monitoring Pasien <button type="button" class="btn btn-default btn-sm">Tambah</button></h3></center>
+            <center><h3>Monitoring Pasien <button type="button" id="btn-tambah" class="btn btn-default btn-sm">Tambah</button></h3></center>
             <div class="table-responsive">
-              <table id="tabel-data-rujukan" class="display table table-striped" width="100%">
+              <table id="tabel-data-detail" class="display table table-striped" width="100%">
                 <thead>
                   <tr>
+                    <th style="vertical-align: middle;">Status Transfer</th>
                     <th style="vertical-align: middle;">Keadaan Umum</th>
                     <th style="vertical-align: middle;">Td</th>
                     <th style="vertical-align: middle;">Nadi</th>
@@ -266,6 +267,90 @@
     </div>
   </div>
 </div>
+
+<div class="modal" id="modal-detail">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div id="header-modal" class="modal-header">
+        <h4 class="modal-title" id="modal-title">Monitoring Pasien</h4>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="form-detail" data-parsley-validate method="POST" enctype="multipart/form-data" action="{{ url('tambah_barang') }}">
+          {{ csrf_field() }} {{ method_field('POST') }}
+          <div class="row">
+              <div class="col-md-12">
+                <div class="form-group form-inline">
+                  <label class="col-md-4 col-form-label" style="text-align: left;">Status Transfer</label>
+                  <div class="col-md-8 p-0">
+                    <select id="status_transfer" name="status_transfer" class="form-control input-full" style="width: 100%;">
+                      <option value="Sebelum Transfer" selected>Sebelum Transfer</option>
+                      <option value="Selama Transfer">Selama Transfer</option>
+                      <option value="Sampai RS Tujuan">Sampai RS Transfer</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group form-inline">
+                  <label class="col-md-4 col-form-label" style="text-align: left;">Keadaan Umum</label>
+                  <div class="col-md-8 p-0">
+                    <input type="text" id="keadaan_umum" class="form-control input-full" placeholder="Keadaan Umum">
+                  </div>
+                </div>
+                <div class="form-group form-inline">
+                  <label class="col-md-4 col-form-label" style="text-align: left;">Td</label>
+                  <div class="col-md-8 p-0">
+                    <input type="text" id="td" class="form-control input-full" placeholder="Td">
+                  </div>
+                </div>
+                <div class="form-group form-inline">
+                  <label for="beli" class="col-md-4 col-form-label" style="text-align: left;">Nadi</label>
+                  <div class="col-md-8 p-0">
+                    <input type="text" id="nadi" class="form-control input-full" placeholder="Nadi">
+                  </div>
+                </div>
+                <div class="form-group form-inline">
+                  <label class="col-md-4 col-form-label" style="text-align: left;">Pernapasan</label>
+                  <div class="col-md-8 p-0">
+                    <input type="text" id="pernapasan" class="form-control input-full" placeholder="Pernapasan">
+                  </div>
+                </div>
+                <div class="form-group form-inline">
+                  <label class="col-md-4 col-form-label" style="text-align: left;">Suhu</label>
+                  <div class="col-md-8 p-0">
+                    <input type="text" id="suhu" class="form-control input-full" placeholder="Suhu">
+                  </div>
+                </div>
+                <div class="form-group form-inline">
+                  <label class="col-md-4 col-form-label" style="text-align: left;">Nyeri</label>
+                  <div class="col-md-8 p-0">
+                    <input type="text" id="nyeri" class="form-control input-full" placeholder="Nyeri">
+                  </div>
+                </div>
+                <div class="form-group form-inline">
+                  <label class="col-md-4 col-form-label" style="text-align: left;">SpO2</label>
+                  <div class="col-md-8 p-0">
+                    <input type="text" id="spo2" class="form-control input-full" placeholder="SpO2">
+                  </div>
+                </div>
+                <div class="form-group form-inline">
+                  <label class="col-md-4 col-form-label" style="text-align: left;">Keterangan</label>
+                  <div class="col-md-8 p-0">
+                    <input type="text" id="keterangan" class="form-control input-full" placeholder="Keterangan">
+                  </div>
+                </div>
+              </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Keluar</button>
+        <button id="btn-tambah-list" type="button" class="btn btn-primary" onclick="addListIntoTable();">Tambah</button>
+      </div>
+    </div>
+  </div>
+</div>
 @endsection
 
 @push('javascript')
@@ -285,6 +370,10 @@
   });
 
   $('.select2').val(null).trigger('change');
+
+  $('#btn-tambah').on('click', function () {
+    $('#modal-detail').modal('show');
+  })
 
   $('#btn-simpan').on('click', function () {
     swal({
@@ -428,6 +517,22 @@
 
   function formatRepoSelection(repo) {
     return repo.nama || repo.nama;
+  }
+
+  function addListIntoTable() {
+    $addItem  = '<tr>' + 
+                  '<td><input type="hidden" name="status_transfer[]" value="' + $('#status_transfer').val() + '">' + $('#status_transfer').val() + '</td>' + 
+                  '<td><input type="hidden" name="keadaan_umum[]" value="' + $('#keadaan_umum').val() + '">' + $('#keadaan_umum').val() + '</td>' +  
+                  '<td><input type="hidden" name="td[]" value="' + $('#td').val() + '">' + $('#td').val() + '</td>' +  
+                  '<td><input type="hidden" name="nadi[]" value="' + $('#nadi').val() + '">' + $('#nadi').val() + '</td>' + 
+                  '<td><input type="hidden" name="pernapasan[]" value="' + $('#pernapasan').val() + '">' + $('#pernapasan').val() + '</td>' +  
+                  '<td><input type="hidden" name="suhu[]" value="' + $('#suhu').val() + '">' + $('#suhu').val() + '</td>' +  
+                  '<td><input type="hidden" name="nyeri[]" value="' + $('#nyeri').val() + '">' + $('#nyeri').val() + '</td>' +  
+                  '<td><input type="hidden" name="spo2[]" value="' + $('#spo2').val() + '">' + $('#spo2').val() + '</td>' +  
+                  '<td><input type="hidden" name="keterangan[]" value="' + $('#keterangan').val() + '">' + $('#keterangan').val() + '</td>' + 
+                  '<td>Delete</td>' + 
+                '</tr>';
+    $('#tabel-data-detail').append($addItem);
   }
 </script>
 @endpush

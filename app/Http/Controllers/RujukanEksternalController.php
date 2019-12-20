@@ -17,8 +17,24 @@ class RujukanEksternalController extends Controller
 
     public function create(Request $request) 
     {
+        if (isset($request->status_transfer)) {
+            $monitoring     = array();
+            for ($i=0; $i < count($request->status_transfer); $i++) { 
+                $monitoring[]   = array(
+                    "status_transfer"   => $request->status_transfer[$i],
+                    "keadaan_umum"      => $request->keadaan_umum[$i],
+                    "td"                => $request->td[$i],
+                    "nadi"              => $request->nadi[$i],
+                    "pernapasan"        => $request->pernapasan[$i],
+                    "suhu"              => $request->suhu[$i],
+                    "nyeri"             => $request->nyeri[$i],
+                    "spo2"              => $request->spo2[$i],
+                    "keterangan"        => $request->keterangan[$i]
+                );
+            }
+        }
         $information = array(
-            "alasan_rujukan"                => $request->alasan_transfer,
+            "alasan_rujukan"                => $request->alasan_rujukan,
             "atas_rekomendasi_rujukan"      => $request->atas_rekomendasi_rujukan,
             "kategori_rujukan"              => $request->kategori_rujukan,
             "pendamping_rujukan"            => $request->pendamping_rujukan,
@@ -30,7 +46,8 @@ class RujukanEksternalController extends Controller
             "tindakan"                      => $request->tindakan,
             "obat"                          => $request->obat,
             "cairan"                        => $request->cairan,
-            "catatan_tambahan"              => $request->catatan_tambahan
+            "catatan_tambahan"              => $request->catatan_tambahan,
+            "monitoring_list"               => $monitoring
         );
 
         LogRujukanEksternal::create(
