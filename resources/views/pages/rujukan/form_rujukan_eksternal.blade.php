@@ -22,14 +22,22 @@
     <div class="col-md-12">
       <div class="card full-height">
         <div class="card-body">
-          <div class="m-form m-form--label-align-left- m-form--state-" id="form_pendaftaran" method="POST" action="{{ url('pendaftaran/create') }}">
+          <form class="m-form m-form--label-align-left- m-form--state-" id="form_pendaftaran" method="POST" action="{{ url('rujukan_eksternal/create') }}">
             {{ csrf_field() }} {{ method_field('POST') }}
             <div class="row">
               <div class="col-md-6">
                 <div class="form-group form-inline">
+                  <label class="col-md-4 col-form-label" style="text-align: left;">Pasien</label>
+                  <div class="col-md-8 p-0">
+                    <select id="pasien_id" name="pasien_id" class="form-group input-full required select2" style="width: 100%;">
+
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group form-inline">
                   <label class="col-md-4 col-form-label" style="text-align: left;">RS Tujuan</label>
                   <div class="col-md-8 p-0">
-                    <input type="text" id="faskes_tujuan_rujukan" name="faskes_tujuan_rujukan" class="form-control input-full" value="" placeholder="RS Tujuan">
+                    <input type="text" id="faskes_tujuan" name="faskes_tujuan" class="form-control input-full" value="" placeholder="RS Tujuan">
                   </div>
                 </div>
                 <div class="form-group form-inline">
@@ -42,12 +50,6 @@
                   <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Transfer</label>
                   <div class="col-md-8 p-0">
                     <input type="text" id="tanggal_rujukan" name="tanggal_rujukan" class="form-control input-full tanggal" placeholder="Tanggal Transfer" value="{{ date('d-m-Y') }}">
-                  </div>
-                </div>
-                <div class="form-group form-inline">
-                  <label class="col-md-4 col-form-label" style="text-align: left;">Waktu Transfer</label>
-                  <div class="col-md-8 p-0">
-                    <input type="text" id="waktu_rujukan" name="waktu_rujukan" class="form-control input-full" value="" placeholder="Waktu Transfer">
                   </div>
                 </div>
                 <div class="form-group form-inline">
@@ -226,7 +228,7 @@
               </div>
             </div>
             <div class="dropdown-divider"></div>
-            <center><h3>Monitoring Pasien</h3></center>
+            <center><h3>Monitoring Pasien <button type="button" class="btn btn-default btn-sm">Tambah</button></h3></center>
             <div class="table-responsive">
               <table id="tabel-data-rujukan" class="display table table-striped" width="100%">
                 <thead>
@@ -282,82 +284,11 @@
     }
   });
 
-  $('#option_unit').hide();
-  $('#option_igd').hide();
-  $('.penanggung_jawab_form').hide();
-  identitasOption();
-
-  $('#option_teknik_radiologi').hide();
-
   $('.select2').val(null).trigger('change');
-
-  $('#ktp').on('change', function () {
-    if ($(this).val() != '') {
-      $.ajax({
-        url: "{{ url('pendaftaran/checkKtp?id=') }}" + $(this).val(),
-        type: "get",
-        success: function (response) {
-          if (response.status == true) {
-            $('#ktp_icon').html(response.note);
-          } else {
-            $('#ktp_icon').html(response.note);
-          }
-        },
-        error: function (jqXHR, textStatus, errorThrown) {
-          console.log(textStatus, errorThrown);
-        }
-      });
-    } else {
-      $('#ktp_icon').html('');
-    }
-  });
-
-  $('#sim').on('change', function () {
-    if ($(this).val() != '') {
-      $.ajax({
-        url: "{{ url('pendaftaran/checkSim?id=') }}'" + $(this).val(),
-        type: "get",
-        success: function (response) {
-          if (response.status == true) {
-            $('#sim_icon').html(response.note);
-          } else {
-            $('#sim_icon').html(response.note);
-          }
-        },
-        error: function (jqXHR, textStatus, errorThrown) {
-          console.log(textStatus, errorThrown);
-        }
-      });
-    } else {
-      $('#sim_icon').html('');
-    }
-  });
-
-  $('#passport').on('change', function () {
-    if ($(this).val() != '') {
-      $.ajax({
-        url: "{{ url('pendaftaran/checkPassport?id=') }}" + $(this).val(),
-        type: "get",
-        success: function (response) {
-          if (response.status == true) {
-            $('#passport_icon').html(response.note);
-          } else {
-            $('#passport_icon').html(response.note);
-          }
-        },
-        error: function (jqXHR, textStatus, errorThrown) {
-          console.log(textStatus, errorThrown);
-        }
-      });
-    } else {
-      $('#passport_icon').html('');
-    }
-  });
 
   $('#btn-simpan').on('click', function () {
     swal({
-      title: "Simpan data pendaftaran?",
-      // text: "Simpan data pendaftaran?",
+      title: "Simpan Data?",
       type: "info",
       icon: "info",
       showCancelButton: true,
@@ -379,7 +310,7 @@
         var dataForm = $("#form_pendaftaran").serialize();
         $.ajax({
           headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
-          url: "{{ url('pendaftaran/create') }}",
+          url: "{{ url('rujukan_eksternal/create') }}",
           type: "post",
           data: dataForm,
           success: function (response) {
@@ -399,7 +330,13 @@
                 }
               }).then((Confirm) => {
                 if (Confirm) {
-                  location.replace(`{{ url("pendaftaran") }}/${response.pendaftaranId}`);
+                  // location.replace(`{{ url("pendaftaran") }}/${response.pendaftaranId}`);
+                  $('#overlay').hide();
+                  swal({
+                    title: response.message,
+                    type: 'success',
+                    icon: 'success'
+                  });
                 }
               });
             } else {
@@ -430,142 +367,8 @@
     });
   });
 
-  $('#instalasi_id').on('change', function () {
-    // Search riwayat pasien Oral Screening
-    var alertMessage = '';
-    if ($('#instalasi_id').val() != 1 && $('#instalasi_id').val() != null) {
-      if ($('#pasien_id').val() != null) {
-        $.ajax({
-          url: "{{ url('pendaftaran/getLastRiwayatPasien?id=') }}" + $('#pasien_id').val(),
-          type: "get",
-          success: function (response) {
-            if (response.status == false) {
-              if (response.data == null) {
-                alertMessage =  '<div class="alert alert-warning" role="alert" style="width: 100%;"> ' +
-                                  '<span data-notify="icon" class="fa fa-bell"></span>' +
-                                  '<strong style="padding-left: 40px;">Pasien belum pernah melakukan Oral Screening.</strong>' +
-                                '</div>';
-              } else {
-                alertMessage =  '<div class="alert alert-warning" role="alert" style="width: 100%;"> ' +
-                                  '<span data-notify="icon" class="fa fa-bell"></span>' +
-                                  '<strong style="padding-left: 40px;">Pasien terakhir melakukan Oral Screening pada tanggal : ' + create_tanggal_indo(response.data['datetime']) + '</strong>' +
-                                '</div>';
-              }
-
-              $('#alert_oral_screening').html(alertMessage);
-              $('#oral_screening').attr('checked', 'checked');
-            } else {
-              alertMessage =  '<div class="alert alert-success" role="alert" style="width: 100%;"> ' +
-                                '<span data-notify="icon" class="fas fa-check"></span>' +
-                                '<strong style="padding-left: 40px;">Pasien terakhir melakukan Oral Screening pada tanggal : ' + create_tanggal_indo(response.data['datetime']) + '</strong>' +
-                              '</div>';
-              $('#alert_oral_screening').html(alertMessage);
-              $('#oral_screening').removeAttr('checked');
-            }
-          }
-        });
-      } else {
-        alertMessage = '<div class="m-alert m-alert--icon alert alert-warning" role="alert" style="width: 100%;"> ' +
-          '<div class="m-alert__icon">' +
-          '<i class="la la-warning"></i>' +
-          '</div>' +
-          '<div class="m-alert__text">' +
-          '<strong>Pasien Baru harus melakukan Oral Screening !</strong>' +
-          '</div>' +
-          '</div>';
-        $('#alert_oral_screening').html(alertMessage);
-        $('#oral_screening').attr('checked', 'checked');
-      }
-    } else {
-      alertMessage = '';
-      $('#alert_oral_screening').html(alertMessage);
-      $('#oral_screening').removeAttr('checked');
-    }
-
-    instalasi_option();
-  });
-
-  $('#unit_id').on('change', function () {
-    onUnitChange();
-  });
-
-  function onUnitChange() {
-    switch ($('#unit_id').val()) {
-      case '1':
-        $('#option_teknik_radiologi').show();
-        break;
-      default:
-        $('#option_teknik_radiologi').hide();
-        break;
-    }
-  }
-
   $('#btn-batal').on('click', function () {
     location.reload();
-  });
-
-  function writeInformationPasien() {
-    if ($('#pasien_id').val() != null) {
-      $.ajax({
-        url: "{{ url('master/getDetailPasien?id=') }}" + $('#pasien_id').val(),
-        type: "get",
-        success: function (response) {
-          var informasi1 = '<b>' + response.nama + '</b><br>' +
-            response.alamat + '<br>' +
-            response.agama + '<br>' +
-            'Gol. Darah : ' + response.golongan_darah + '<br>';
-          var informasi2 = create_tanggal_indo(response.tanggal_lahir) + '<br>' +
-            response.kelamin + '<br>' +
-            response.status_pernikahan + '<br>' +
-            response.telp + '<br>' +
-            'Alergi : ' + response.alergi;
-          $('#informasi1').html(informasi1);
-          $('#informasi2').html(informasi2);
-        }
-      });
-    } else {
-      var informasi1 = '<b>' + $('#nama').val() + '</b> (Pasien Baru)<br>' +
-        $('#alamat').val() + '<br>' +
-        $('#agama').val() + '<br>' +
-        'Gol. Darah : ' + $('#golongan_darah').val() + '<br>';
-      var informasi2 = $('#tanggal_lahir').val() + '<br>' +
-        $('#kelamin').val() + '<br>' +
-        $('#status_pernikahan').val() + '<br>' +
-        $('#telp').val() + '<br>' +
-        'Alergi : ' + $('#alergi').val();
-      $('#informasi1').html(informasi1);
-      $('#informasi2').html(informasi2);
-    }
-  }
-
-  function instalasi_option() {
-    switch ($('#instalasi_id').val()) {
-      case '1':
-        $('#option_igd').show();
-        $('#option_unit').hide();
-        break;
-      case '2':
-        $('#option_igd').hide();
-        $('#option_unit').show();
-        break;
-      case '3':
-        $('#unit_id').val('2').trigger('change');
-        $('#option_igd').hide();
-        $('#option_unit').hide();
-        break;
-      case '':
-        $('#option_igd').hide();
-        $('#option_unit').hide();
-        break;
-      default:
-        $('#option_igd').hide();
-        $('#option_unit').hide();
-    }
-  }
-
-  $('#pasien_id').on('change', function () {
-    writeInformationPasien();
-    $('#instalasi_id').trigger('change');
   });
 
   $('#pasien_id').select2({
@@ -625,262 +428,6 @@
 
   function formatRepoSelection(repo) {
     return repo.nama || repo.nama;
-  }
-
-  function identitasOption() {
-    $('#ktp').val('');
-    $('#sim').val('');
-    $('#passport').val('');
-    switch ($('#identitas').val()) {
-      case 'KTP':
-        $('#identitas-ktp').show();
-        $('#identitas-sim').hide();
-        $('#identitas-passport').hide();
-        break;
-      
-      case 'SIM':
-        $('#identitas-ktp').hide();
-        $('#identitas-sim').show();
-        $('#identitas-passport').hide();
-        break;
-      
-      case 'Passport':
-        $('#identitas-ktp').hide();
-        $('#identitas-sim').hide();
-        $('#identitas-passport').show();
-        break;
-
-      default:
-        $('#identitas-ktp').show();
-        $('#identitas-sim').hide();
-        $('#identitas-passport').hide();
-        break;
-    }
-  };
-
-  $('#provinsi_id').select2({
-    ajax: {
-      url: '{{ url("wilayah/provinsi") }}',
-      dataType: 'json',
-      delay: 500,
-      data: function (params) {
-        return {
-          q: params.term, // search term
-          page: 30
-        };
-      },
-      processResults: function (data, params) {
-        params.page = params.page || 1;
-
-        return {
-          results: data.items,
-          pagination: {
-            more: (params.page * 30) < data.total_count
-          }
-        };
-      },
-      cache: true
-    },
-    placeholder: '-- Pilih Provinsi --',
-    minimumInputLength: 3,
-    templateResult: formatRepoWilayahProvinsi,
-    templateSelection: formatRepoSelection
-  });
-
-  function formatRepoWilayahProvinsi(repo) {
-    if (repo.loading) {
-      return repo.text;
-    }
-
-    var $container = $(
-      "<div class='select2-result-repository clearfix'>" +
-      "<div class='select2-result-repository__meta'>" +
-      "<div class='select2-result-repository__title' style='font-weight: bold;'></div>" +
-      "</div>" +
-      "</div>" +
-      "</div>"
-    );
-
-    $container.find(".select2-result-repository__title").text(repo.nama);
-
-    return $container;
-  }
-
-  $('#kota_id').select2({
-    ajax: {
-      url: '{{ url("wilayah/kota") }}',
-      dataType: 'json',
-      delay: 500,
-      data: function (params) {
-        return {
-          q: params.term, // search term
-          provinsi_id: $('#provinsi_id').val(),
-          page: 30
-        };
-      },
-      processResults: function (data, params) {
-        params.page = params.page || 1;
-
-        return {
-          results: data.items,
-          pagination: {
-            more: (params.page * 30) < data.total_count
-          }
-        };
-      },
-      cache: true
-    },
-    placeholder: '-- Pilih Kota --',
-    minimumInputLength: 3,
-    templateResult: formatRepoWilayahKota,
-    templateSelection: formatRepoSelection
-  });
-
-  function formatRepoWilayahKota(repo) {
-    if (repo.loading) {
-      return repo.text;
-    }
-
-    var $container = $(
-      "<div class='select2-result-repository clearfix'>" +
-      "<div class='select2-result-repository__meta'>" +
-      "<div class='select2-result-repository__title' style='font-weight: bold;'></div>" +
-      "<div class='select2-result-repository__address'><i class='icon-map'></i> </div>" +
-      "</div>" +
-      "</div>" +
-      "</div>"
-    );
-
-    $container.find(".select2-result-repository__title").text(repo.nama);
-    $container.find(".select2-result-repository__address").append('PROVINSI : ' + repo.wilayah_provinsi.nama);
-
-    return $container;
-  }
-
-  $('#kecamatan_id').select2({
-    ajax: {
-      url: '{{ url("wilayah/kecamatan") }}',
-      dataType: 'json',
-      delay: 500,
-      data: function (params) {
-        return {
-          q: params.term, // search term
-          provinsi_id: $('#provinsi_id').val(),
-          kota_id: $('#kota_id').val(),
-          page: 30
-        };
-      },
-      processResults: function (data, params) {
-        params.page = params.page || 1;
-
-        return {
-          results: data.items,
-          pagination: {
-            more: (params.page * 30) < data.total_count
-          }
-        };
-      },
-      cache: true
-    },
-    placeholder: '-- Pilih Kecamatan --',
-    minimumInputLength: 3,
-    templateResult: formatRepoWilayahKecamatan,
-    templateSelection: formatRepoSelection
-  });
-
-  function formatRepoWilayahKecamatan(repo) {
-    if (repo.loading) {
-      return repo.text;
-    }
-
-    var $container = $(
-      "<div class='select2-result-repository clearfix'>" +
-      "<div class='select2-result-repository__meta'>" +
-      "<div class='select2-result-repository__title' style='font-weight: bold;'></div>" +
-      // "<div class='select2-result-repository__statistics'>" +
-      "<div class='select2-result-repository__address'><i class='icon-map'></i> </div>" +
-      "<div class='select2-result-repository__birthday'><i class='icon-present'></i> </div>" +
-      // "<div class='select2-result-repository__phone'><i class='icon-note'></i> </div>" +
-      "</div>" +
-      "</div>" +
-      "</div>"
-    );
-
-    $container.find(".select2-result-repository__title").text(repo.nama);
-    $container.find(".select2-result-repository__address").append('PROVINSI : ' + repo.wilayah_kota.wilayah_provinsi.nama);
-    $container.find(".select2-result-repository__birthday").append('KOTA : ' + repo.wilayah_kota.nama);
-    // $container.find(".select2-result-repository__phone").append(repo.nomor_rm);
-
-    return $container;
-  }
-
-  $('#kelurahan_id').select2({
-    ajax: {
-      url: '{{ url("wilayah/kelurahan") }}',
-      dataType: 'json',
-      delay: 500,
-      data: function (params) {
-        return {
-          q: params.term, // search term
-          provinsi_id: $('#provinsi_id').val(),
-          kota_id: $('#kota_id').val(),
-          kecamatan_id: $('#kecamatan_id').val(),
-          page: 30
-        };
-      },
-      processResults: function (data, params) {
-        params.page = params.page || 1;
-
-        return {
-          results: data.items,
-          pagination: {
-            more: (params.page * 30) < data.total_count
-          }
-        };
-      },
-      cache: true
-    },
-    placeholder: '-- Pilih Kelurahan --',
-    minimumInputLength: 3,
-    templateResult: formatRepoWilayahKelurahan,
-    templateSelection: formatRepoSelection
-  });
-
-  function formatRepoWilayahKelurahan(repo) {
-    if (repo.loading) {
-      return repo.text;
-    }
-
-    var $container = $(
-      "<div class='select2-result-repository clearfix'>" +
-      "<div class='select2-result-repository__meta'>" +
-      "<div class='select2-result-repository__title' style='font-weight: bold;'></div>" +
-      "<div class='select2-result-repository__address'><i class='icon-map'></i> </div>" +
-      "<div class='select2-result-repository__birthday'><i class='icon-present'></i> </div>" +
-      "<div class='select2-result-repository__phone'><i class='icon-note'></i> </div>" +
-      "</div>" +
-      "</div>" +
-      "</div>"
-    );
-
-    $container.find(".select2-result-repository__title").text(repo.nama);
-    $container.find(".select2-result-repository__address").append('PROVINSI : ' + repo.wilayah_kecamatan.wilayah_kota.wilayah_provinsi.nama);
-    $container.find(".select2-result-repository__birthday").append('KOTA : ' + repo.wilayah_kecamatan.wilayah_kota.nama);
-    $container.find(".select2-result-repository__phone").append('KECAMATAN : ' + repo.wilayah_kecamatan.nama);
-
-    return $container;
-  }
-
-  function formatRepoSelection(repo) {
-    return repo.nama || repo.nama;
-  }
-
-  function showHidePenangguangJawab(a) {
-    if ($(a).val()=='Pediatric') {
-      $('.penanggung_jawab_form').show();
-    } else {
-      $('.penanggung_jawab_form').hide();
-    }
   }
 </script>
 @endpush

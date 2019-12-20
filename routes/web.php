@@ -1,5 +1,4 @@
 <?php
-// use Auth;
 
 Route::get(
     '/',
@@ -14,9 +13,12 @@ Route::get(
 
 Auth::routes();
 
-Route::get('mukosa', function(){
-    return view('pages.odontogram.form_mukosa');
-});
+Route::get(
+    'mukosa', 
+    function () {
+        return view('pages.odontogram.form_mukosa');
+    }
+);
 
 Route::group(
     ['middleware' => 'auth'],
@@ -102,7 +104,7 @@ Route::group(
         Route::prefix('rujukan_eksternal')->group(
             function () {
                 Route::get('', 'RujukanEksternalController@index');
-                Route::post('create', 'RujukanEksternalController@createRujukan');
+                Route::post('create', 'RujukanEksternalController@create');
                 Route::post('update', 'RujukanEksternalController@update');
                 Route::get('delete', 'RujukanEksternalController@delete');
             }
