@@ -107,6 +107,7 @@ Route::group(
                 Route::post('create', 'RujukanEksternalController@create');
                 Route::post('update', 'RujukanEksternalController@update');
                 Route::get('delete', 'RujukanEksternalController@delete');
+                Route::get('printPdf', 'RujukanEksternalController@printPdf');
             }
         );
 

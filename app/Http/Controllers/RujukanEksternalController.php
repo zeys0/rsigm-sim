@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\LogRujukanEksternal;
 use Auth;
 use DB;
+use Spipu\Html2Pdf\Html2Pdf;
 
 class RujukanEksternalController extends Controller
 {
@@ -61,11 +62,22 @@ class RujukanEksternalController extends Controller
         );
 
         $response = array(
-            "status"    => TRUE,
+            "status"    => true,
             "message"   => "Simpan data sukses.",
             "note"      => ""
         );
 
         return response()->json($response);
+    }
+
+    public function printPdf(Request $request) 
+    {
+        $data['data']       = LogRujukanEksternal::where('id', '=', $request->id)->first();
+        // dd($data['data']->information);
+        $data['dataDetail'] = json_decode($data['data']->information);
+        $content        = view('pages.rujukan.pdf_rujukan_eksternal', $data)->render();
+        $html2pdf       = new Html2Pdf('P', 'A4', 'en');
+        $html2pdf->writeHTML($content);
+        $html2pdf->output();
     }
 }

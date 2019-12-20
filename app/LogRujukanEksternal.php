@@ -23,10 +23,10 @@ class LogRujukanEksternal extends Model
         'datetime',
     ];
 
-    // public function pasien()
-    // {
-    //     return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
-    // }
+    public function pasien()
+    {
+        return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
+    }
 
     // public function dokter()
     // {
