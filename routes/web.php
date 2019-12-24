@@ -14,7 +14,7 @@ Route::get(
 
 Auth::routes();
 
-Route::get('mukosa', function(){
+Route::get('mukosa', function () {
     return view('pages.odontogram.form_mukosa');
 });
 
@@ -49,7 +49,7 @@ Route::group(
 
         Route::prefix('admin')->group(
             function () {
-                Route::resource('datausers', 'UsersController');
+                Route::resource('users', 'UsersController');
             }
         );
 

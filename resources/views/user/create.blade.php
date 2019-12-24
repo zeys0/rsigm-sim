@@ -28,7 +28,7 @@ Register User
             <div class="card full-height">
                 <div class="card-body">
 
-                    <form method="POST" action="{{ url('admin/datausers') }}" accept-charset="UTF-8"
+                    <form method="POST" action="{{ url('admin/users') }}" accept-charset="UTF-8"
                         class="form-horizontal form-bordered" enctype="multipart/form-data">
                         {{ csrf_field() }}
                         <div class="row">
