@@ -35,25 +35,11 @@ class PasienController extends Controller
         $pasien = LogPendaftaran::with('pasien')->with('master_instalasi');
         return DataTables::of($pasien)
             ->addColumn('action', function ($pasien) {
-                $button = '<a href="' . route('pasien.edit', $pasien->pasien->id) . '" class="btn btn-success btn-sm">Sunting</a>';
+                $button = '<a href="' . route('pasien.edit', $pasien->pasien->id) . '" class="btn btn-success btn-sm"><i class="fas fa-pencil-alt"></i></a>';
                 return $button;
             })
-            ->addColumn(
-                'instalasi',
-                function ($pasien) {
-                    $getRiwayatPasienList   = $pasien->riwayat_pasien;
-                    $resultList             = '<b><u>' . $pasien->master_instalasi->nama . '</u></b><br>';
-                    foreach ($getRiwayatPasienList as $riwayatPasienList) {
-                        if ($riwayatPasienList->log_type != 'Pendaftaran') {
-                            $resultList     .= $riwayatPasienList->log_type . '<br>';
-                        }
-                    }
-
-                    return $resultList;
-                }
-            )
             ->addIndexColumn()
-            ->rawColumns(['action', 'instalasi'])
+            ->rawColumns(['action'])
             ->make(true);
     }
 

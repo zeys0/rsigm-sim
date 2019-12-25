@@ -18,13 +18,11 @@ class TindakanController extends Controller
     {
 
         if ($request->ajax()) {
-            $tindakan = MasterTindakan::all()->where('log_type', '=', 'IGD');
+            $tindakan = MasterTindakan::where('log_type', '=', 'IGD')->get();
             return DataTables::of($tindakan)
                 ->addColumn('action', function ($tindakan) {
                     $button = '<a href="' . route('tindakan.edit', $tindakan->id) . '" class="btn btn-success btn-sm">Sunting</a>';
-                    $button .= '&nbsp;&nbsp;&nbsp;<form method="post" action="' . route('tindakan.destroy', $tindakan->id) . '">
-                    &#64;csrf
-                    &#64;method&#40;&#39;delete&#39;&#41;<button type="submit" class="btn btn-sm btn-danger" name="edit">Hapus</button></form>';
+                    $button .= '&nbsp;&nbsp;&nbsp;<button type="button" class="btn btn-sm btn-danger btn-delete" name="edit"  value="test">Hapus</button>';
                     return $button;
                 })
                 ->rawColumns(['action'])

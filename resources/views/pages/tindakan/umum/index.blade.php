@@ -25,7 +25,7 @@
                     <div class="table-responsive">
                         <table class="table table-striped" id="table_tindakan">
                             <thead>
-                                <th>Id</th>
+                                <!-- <th>Id</th> -->
                                 <th>Tindakan</th>
                                 <th>Harga</th>
                                 <th>Aksi</th>
@@ -71,4 +71,40 @@
     });
 
 </script>
+
+<script>
+    // $('.btn-delete').on('click', function () {
+    //     const idData = $(this).val();
+    //     console.log(idData);
+    //     swal({
+    //         title: "Apakah Anda yakin menghapus tindakan ini?",
+    //         type: "info",
+    //         icon: "info",
+    //         showCancelButton: true,
+    //         showLoaderOnConfirm: true,
+    //         buttons: {
+    //             cancel: {
+    //                 visible: true,
+    //                 text: 'Tidak',
+    //                 className: 'btn btn-warning'
+    //             },
+    //             confirm: {
+    //                 text: 'Hapus',
+    //                 className: 'btn btn-success'
+    //             }
+    //         }
+    //     }).then((Confirm) => {
+    //         $.ajax({
+    //             headers: {
+    //                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+    //             },
+    //             url: "{{ route('tindakan.destroy', id) }}",
+    //             type: "post",
+    //             data: dataForm,
+    //         });
+    //     });
+    // });
+
+</script>
+
 @endpush

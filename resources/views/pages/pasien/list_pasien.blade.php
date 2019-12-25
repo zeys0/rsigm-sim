@@ -62,13 +62,14 @@
                             <thead>
                                 <tr>
                                     <th style="text-align: center; vertical-align: middle;">No</th>
-                                    <th style="text-align: center; vertical-align: middle;">No Pendaftaran</th>
+                                    <th style="text-align: center; vertical-align: middle;">No RM</th>
                                     <th style="text-align: center; vertical-align: middle;">Tgl. Daftar</th>
-                                    <th style="text-align: center; vertical-align: middle;">Instalasi</th>
-                                    <th style="text-align: center; vertical-align: middle;">Nomor RM</th>
                                     <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
                                     <th style="text-align: center; vertical-align: middle;">Alamat Lengkap</th>
                                     <th style="text-align: center; vertical-align: middle;">Kelamin</th>
+                                    <th style="text-align: center; vertical-align: middle;">Tanggal Lahir</th>
+                                    <th style="text-align: center; vertical-align: middle;">Golongan Darah</th>
+                                    <th style="text-align: center; vertical-align: middle;">Alergi</th>
                                     <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i>
                                     </th>
                                 </tr>
@@ -121,7 +122,7 @@
                     searchable: false
                 },
                 {
-                    data: 'nomor_pendaftaran',
+                    data: 'pasien.nomor_rm',
                     class: 'text-center',
                     width: '110px'
                 },
@@ -134,15 +135,6 @@
                     }
                 },
                 {
-                    data: 'instalasi',
-                    width: '100px'
-                },
-                {
-                    data: 'pasien.nomor_rm',
-                    class: 'text-center',
-                    width: '100px'
-                },
-                {
                     data: 'pasien.nama'
                 },
                 {
@@ -150,6 +142,15 @@
                 },
                 {
                     data: 'pasien.kelamin'
+                },
+                {
+                    data: 'pasien.tanggal_lahir'
+                },
+                {
+                    data: 'pasien.golongan_darah'
+                },
+                {
+                    data: 'pasien.alergi'
                 },
                 {
                     data: 'action',
@@ -167,14 +168,14 @@
     const flashDataSuccess = $('.flashdata-success').data('flashdata');
     const flashDataFailed = $('.flashdata-failed').data('flashdata');
     if (flashDataSuccess) {
-        Swal({
+        swal({
             title: flashDataSuccess,
             type: 'success',
             icon: 'success'
         });
     }
     if (flashDataFailed) {
-        Swal({
+        swal({
             title: flashDataFailed,
             type: 'error',
             icon: 'error'
