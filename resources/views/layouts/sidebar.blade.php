@@ -21,6 +21,12 @@
                 <a href="{{ url('admin/datausers') }}">
                   <span class="sub-item">Data Users</span>
                 </a>
+                <a href="{{ url('admin/pendidikan') }}">
+                  <span class="sub-item">Pendidikan</span>
+                </a>
+                <a href="{{ url('admin/pekerjaan') }}">
+                  <span class="sub-item">Pekerjaan</span>
+                </a>
               </li>
             </ul>
           </div>
