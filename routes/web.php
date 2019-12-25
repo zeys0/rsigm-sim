@@ -1,5 +1,6 @@
 <?php
 // use Auth;
+use Illuminate\Support\Facades\Route;
 
 Route::get(
     '/',
@@ -14,7 +15,7 @@ Route::get(
 
 Auth::routes();
 
-Route::get('mukosa', function(){
+Route::get('mukosa', function () {
     return view('pages.odontogram.form_mukosa');
 });
 
@@ -50,6 +51,11 @@ Route::group(
         Route::prefix('admin')->group(
             function () {
                 Route::resource('datausers', 'UsersController');
+                Route::resource('pasien', 'PasienController');
+                Route::post('dataPasien', 'PasienController@dataListPasien')->name('pasien.dataPasien');
+                Route::resource('tindakan/gizi', 'TindakanGiziController');
+                Route::resource('tindakan/rawatinap', 'TindakanRawatinapController');
+                Route::resource('tindakan', 'TindakanController');
             }
         );
 
