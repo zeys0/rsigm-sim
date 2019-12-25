@@ -212,18 +212,6 @@ class PendaftaranController extends Controller
         return response()->json($data_detail_pasien);
     }
 
-    public function dataDokterSelectOption(Request $request)
-    {
-        $dataDokterSelectOption = M_peg::select('id', 'nm')
-            ->where('del', '=', false)
-            ->where(DB::raw('UPPER(nm)'), 'like', '%' . strtoupper($request->q) . '%')
-            ->offset(0)
-            ->limit($request->page)
-            ->get();
-
-        return new SelectOptionResponse($dataDokterSelectOption);
-    }
-
     public function getRiwayatPasienOralScreening(Request $request)
     {
         $getRiwayatPasienOralScreening = LogOralScreening::where('pasien_id', '=', $request->id)
@@ -273,6 +261,7 @@ class PendaftaranController extends Controller
         $unitList = MasterUnit::where('deleted_at', '=', null)->get();
         $teknikRadiologiList = MasterTeknikRadiologi::get();
         $form = array();
+        $riwayatPasienList = array();
         foreach ($logPendaftaran->riwayat_pasien as $riwayatPasien) {
             switch ($riwayatPasien->log_type) {
                 case LogType::IGD:
@@ -281,6 +270,7 @@ class PendaftaranController extends Controller
                         $riwayatPasien
                     );
                     $form[] = $response->toView();
+                    $riwayatPasienList[] = $riwayatPasien;
                     break;
 
                 case LogType::ORAL_SCREENING:
@@ -289,6 +279,7 @@ class PendaftaranController extends Controller
                         $riwayatPasien
                     );
                     $form[] = $response->toView();
+                    $riwayatPasienList[] = $riwayatPasien;
                     break;
 
                 case LogType::RADIOLOGI:
@@ -300,6 +291,7 @@ class PendaftaranController extends Controller
                         $radiologiImage
                     );
                     $form[] = $response->toView();
+                    $riwayatPasienList[] = $riwayatPasien;
                     break;
 
                 case LogType::RAWAT_INAP:
@@ -316,6 +308,7 @@ class PendaftaranController extends Controller
                         $tindakanList = MasterTindakan::where('log_type', '=', 'Rawat Inap')->get();
                         $form[] = View::make('pages.rawat_inap.form_rawat_inap', compact('riwayatPasien', 'dataDetail', 'karyawanList', 'tindakanList'));
                     }
+                    $riwayatPasienList[] = $riwayatPasien;
                     break;
 
                 case LogType::SPESIALIS:
@@ -324,13 +317,14 @@ class PendaftaranController extends Controller
                         $riwayatPasien
                     );
                     $form[] = $response->toView();
+                    $riwayatPasienList[] = $riwayatPasien;
                     break;
                 default:
                     // Nothing
             }
         }
 
-        return view('pages.pasien.form_kunjungan_pasien', compact('form', 'unitList', 'logPendaftaran', 'teknikRadiologiList'));
+        return view('pages.pasien.form_kunjungan_pasien', compact('form', 'riwayatPasienList', 'unitList', 'logPendaftaran', 'teknikRadiologiList'));
     }
 
     public function subInstalasi(Request $request)
