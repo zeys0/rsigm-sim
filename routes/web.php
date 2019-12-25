@@ -50,6 +50,10 @@ Route::group(
         Route::prefix('admin')->group(
             function () {
                 Route::resource('datausers', 'UsersController');
+                Route::resource('pendidikan', 'PasienPendidikanController');
+                Route::post('pendidikan/update', 'PasienPendidikanController@update')->name('pendidikan.update');
+                Route::get('pendidikan/destroy/{id}', 'PasienPendidikanController@destroy');
+
             }
         );
 
