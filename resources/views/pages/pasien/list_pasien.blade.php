@@ -167,14 +167,14 @@
     const flashDataSuccess = $('.flashdata-success').data('flashdata');
     const flashDataFailed = $('.flashdata-failed').data('flashdata');
     if (flashDataSuccess) {
-        Swal({
+        swal({
             title: flashDataSuccess,
             type: 'success',
             icon: 'success'
         });
     }
     if (flashDataFailed) {
-        Swal({
+        swal({
             title: flashDataFailed,
             type: 'error',
             icon: 'error'

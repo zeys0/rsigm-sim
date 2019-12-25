@@ -37,7 +37,8 @@
         </div>
     </div>
 </div>
-
+<div class="flashdata-success" data-flashdata="{{Session::get('success')}}"></div>
+<div class="flashdata-error" data-flashdata="{{Session::get('error')}}"></div>
 @endsection
 
 @push('javascript')
@@ -68,7 +69,51 @@
                 },
             ]
         });
+
+        $('#btn-delete').on('click', function () {
+            const idData = $(this).val();
+            console.log(idData);
+            swal({
+                title: 'Apakah Anda yakin menghapusnya?',
+                type: 'info',
+                icon: 'info',
+                showCancelButton: true,
+                showLoaderOnConfirm: true,
+                buttons: {
+                    cancel: {
+                        visible: true,
+                        text: 'Tidak',
+                        className: 'btn btn-warning'
+                    },
+                    confirm: {
+                        text: 'Simpan',
+                        className: 'btn btn-success'
+                    }
+                }
+            });
+        });
     });
 
 </script>
+<script>
+    const flashDataSuccess = $('.flashdata-success').data('flashdata');
+    const flashDataFailed = $('.flashdata-error').data('flashdata');
+    if (flashDataSuccess) {
+        swal({
+            title: flashDataSuccess,
+            type: 'success',
+            icon: 'success'
+        });
+    }
+    if (flashDataFailed) {
+        swal({
+            title: flashDataFailed,
+            type: 'error',
+            icon: 'error'
+        });
+
+    }
+
+</script>
+
 @endpush

@@ -18,13 +18,71 @@ class TindakanController extends Controller
     {
 
         if ($request->ajax()) {
-            $tindakan = MasterTindakan::all()->where('log_type', '=', 'IGD');
+            $tindakan = MasterTindakan::where('type', 'IGD')->where('deleted_at', null)->latest();
             return DataTables::of($tindakan)
                 ->addColumn('action', function ($tindakan) {
-                    $button = '<a href="' . route('tindakan.edit', $tindakan->id) . '" class="btn btn-success btn-sm">Sunting</a>';
-                    $button .= '&nbsp;&nbsp;&nbsp;<form method="post" action="' . route('tindakan.destroy', $tindakan->id) . '">
-                    &#64;csrf
-                    &#64;method&#40;&#39;delete&#39;&#41;<button type="submit" class="btn btn-sm btn-danger" name="edit">Hapus</button></form>';
+                    $button = '<a href="' . route('tindakan.edit', $tindakan['id']) . '" class="btn btn-success btn-sm"><i class="fas fa-pencil-alt"></i></a>';
+                    $button .= '&nbsp;&nbsp;&nbsp;<button type="button" class="btn btn-sm btn-danger btn-delete" name="edit" data-id="' . $tindakan['id'] . '" data-token="' . csrf_token() . '"><i class="fas fa-trash"></i></button>
+                    
+                    <script>
+                        $(\'.btn-delete\').on(\'click\', function () {
+                        var id = $(this).data("id");
+                        var token = $(this).data("token");
+                        swal({
+                            title: \'Apakah Anda yakin menghapusnya?\',
+                            type: \'info\',
+                            icon: \'info\',
+                            showCancelButton: true,
+                            showLoaderOnConfirm: true,
+                            buttons: {
+                                cancel: {
+                                    visible: true,
+                                    text: \'Tidak\',
+                                    className: \'btn btn-warning\'
+                                },
+                                confirm: {
+                                    text: \'Hapus\',
+                                    className: \'btn btn-success\'
+                                }
+                            }
+                        }).then((Confirm) =>{
+                            if(Confirm){
+                                $.ajax({
+                                    headers: { \'X-CSRF-TOKEN\': $(\'meta[name="csrf-token"]\').attr(\'content\') },
+                                    url: "tindakan/" + id,
+                                    type: "DELETE",
+                                    dataType: "JSON",
+                                    data: {
+                                        "id": id,
+                                        "_method": "DELETE",
+                                        "_token": token,
+                                    },
+                                    success: function ()
+                                    {
+                                        swal({
+                                            title: "data berhasil dihapus",
+                                            type: "success",
+                                            icon: "success",
+                                            timer: 3000
+                                        });
+                                        location.reload();
+                                    },
+                                    fail: function ()
+                                    {
+                                        swal({
+                                            title: "data gagal dihapus",
+                                            type: "error",
+                                            icon: "error",
+                                            timer: 3000
+                                        });
+                                        location.reload();
+                                    },
+                                    
+                                });
+                            }
+                        });
+                    });
+                    </script>';
                     return $button;
                 })
                 ->rawColumns(['action'])
@@ -53,15 +111,19 @@ class TindakanController extends Controller
     {
         $logTindakan = new MasterTindakan;
 
-        $logTindakan->log_type = 'IGD';
+        $logTindakan->type = 'IGD';
         $logTindakan->tindakan = $request['tindakan'];
         $logTindakan->master_unit_id = 0;
         $logTindakan->harga = $request['harga'];
         $logTindakan->created_at = now();
         $logTindakan->updated_at = now();
-        $logTindakan->save();
+        $store = $logTindakan->save();
 
-        return redirect(route('tindakan.index'));
+        if ($store) {
+            return redirect()->route('tindakan.index')->with('success', 'Data berhasil ditambahkan');
+        } else {
+            return redirect()->route('tindakan.index')->with('error', 'Data gagal ditambahkan');
+        }
     }
 
     /**
@@ -98,14 +160,18 @@ class TindakanController extends Controller
     {
         $logTindakan = MasterTindakan::find($id);
 
-        $logTindakan->log_type = 'IGD';
+        $logTindakan->type = 'IGD';
         $logTindakan->tindakan = $request['tindakan'];
         $logTindakan->master_unit_id = 0;
         $logTindakan->harga = $request['harga'];
         $logTindakan->updated_at = now();
-        $logTindakan->save();
+        $update = $logTindakan->save();
 
-        return redirect(route('tindakan.index'));
+        if ($update) {
+            return redirect()->route('tindakan.index')->with('success', 'Data berhasil disunting');
+        } else {
+            return redirect()->route('tindakan.index')->with('error', 'Data gagal disunting');
+        }
     }
 
     /**
@@ -117,8 +183,8 @@ class TindakanController extends Controller
     public function destroy($id)
     {
         $tindakan = MasterTindakan::find($id);
-        $tindakan->softDeletes();
+        $tindakan->delete();
 
-        return redirect(route('tindakan.index'));
+        return response()->json(['success' => 'Data berhasil dihapus']);
     }
 }
