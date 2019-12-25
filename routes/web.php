@@ -50,6 +50,7 @@ Route::group(
         Route::prefix('admin')->group(
             function () {
                 Route::resource('users', 'UsersController');
+                Route::resource('karyawan', 'KaryawanController');
             }
         );
 
