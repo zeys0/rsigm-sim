@@ -56,8 +56,8 @@
           </a>
         </li>
         <li class="nav-item">
-          <a href="{{ url('rawatInap')}}">
-            <i class="fas fa-procedures"></i>
+          <a href="{{ url('rujukan_eksternal')}}">
+            <i class="la flaticon-next"></i>
             <p>Rujukan Eksternal</p>
           </a>
         </li>
