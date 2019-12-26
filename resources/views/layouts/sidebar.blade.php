@@ -17,8 +17,31 @@
                     </a>
                     <div class="collapse" id="admin">
                         <ul class="nav nav-collapse">
-                            <li><a href="{{ url('admin/users') }}"><span class="sub-item">Users</span></a></li>
-                            <li><a href="{{ url('admin/karyawan') }}"><span class="sub-item">Karyawan</span></a></li>
+                            <li>
+                                <a href="{{ url('admin/datausers') }}">
+                                    <span class="sub-item">Data Users</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ url('admin/pasien') }}">
+                                    <span class="sub-item">Data Pasien</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ url('admin/tindakan') }}">
+                                    <span class="sub-item">Tindakan Umum</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ url('admin/tindakan/gizi') }}">
+                                    <span class="sub-item">Tindakan Gizi</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ url('admin/tindakan/rawatinap') }}">
+                                    <span class="sub-item">Tindakan Rawat Inap</span>
+                                </a>
+                            </li>
                         </ul>
                     </div>
                 </li>
@@ -59,7 +82,45 @@
                     </a>
                 </li>
             </ul>
-        </div>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a href="{{ url('pendaftaran')}}">
+            <i class="la flaticon-add-user"></i>
+            <p>Pendaftaran</p>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="{{ url('igd')}}">
+            <i class="la flaticon-stopwatch"></i>
+            <p>IGD</p>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="{{ url('oralScreening')}}">
+            <i class="la flaticon-multimedia"></i>
+            <p>Oral Screening</p>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="{{ url('radiologi')}}">
+            <i class="la flaticon-list"></i>
+            <p>Radiologi</p>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="{{ url('rawatInap')}}">
+            <i class="fas fa-procedures"></i>
+            <p>Rawat Inap</p>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="{{ url('rujukan_eksternal')}}">
+            <i class="la flaticon-next"></i>
+            <p>Rujukan Eksternal</p>
+          </a>
+        </li>
+      </ul>
     </div>
 </div>
 <!-- End Sidebar -->

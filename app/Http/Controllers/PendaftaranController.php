@@ -76,7 +76,6 @@ class PendaftaranController extends Controller
     public function dataPendaftaranPasien(Request $request)
     {
         $dataPendaftaranPasien = LogPendaftaran::with('pasien')->with('master_instalasi');
-
         return Datatables::of($dataPendaftaranPasien)
             ->addColumn(
                 'instalasi',
@@ -84,7 +83,7 @@ class PendaftaranController extends Controller
                     $getRiwayatPasienList   = $dataPendaftaranPasien->riwayat_pasien;
                     $resultList             = '<b><u>' . $dataPendaftaranPasien->master_instalasi->nama . '</u></b><br>';
                     foreach ($getRiwayatPasienList as $riwayatPasienList) {
-                        if ($riwayatPasienList->log_type!='Pendaftaran') {
+                        if ($riwayatPasienList->log_type != 'Pendaftaran') {
                             $resultList     .= $riwayatPasienList->log_type . '<br>';
                         }
                     }
@@ -95,7 +94,7 @@ class PendaftaranController extends Controller
             ->addColumn(
                 'action',
                 function ($dataPendaftaranPasien) {
-                    return  '<a href="'.url('pendaftaran/'.$dataPendaftaranPasien->id).'" class="btn btn-xs btn-round btn-success">
+                    return  '<a href="' . url('pendaftaran/' . $dataPendaftaranPasien->id) . '" class="btn btn-xs btn-round btn-success">
                             <i class="la flaticon-search-2"></i>
                         </a>';
                 }
@@ -136,7 +135,7 @@ class PendaftaranController extends Controller
         if ($checkValidasiKtp) {
             $response = array(
                 'status' => false,
-                'message' => 'KTP : '.$request->id.' sudah tersedia.',
+                'message' => 'KTP : ' . $request->id . ' sudah tersedia.',
                 'note' => '<i class="icon-close" style="color: #f4516c;"></i>',
             );
         } else {
@@ -157,7 +156,7 @@ class PendaftaranController extends Controller
         if ($checkValidasiSim) {
             $response = array(
                 'status' => false,
-                'message' => 'SIM : '.$request->id.' sudah tersedia.',
+                'message' => 'SIM : ' . $request->id . ' sudah tersedia.',
                 'note' => '<i class="icon-close" style="color: #f4516c;"></i>',
             );
         } else {
@@ -178,7 +177,7 @@ class PendaftaranController extends Controller
         if ($checkValidasiPassport) {
             $response = array(
                 'status' => false,
-                'message' => 'Passport : '.$request->id.' sudah tersedia.',
+                'message' => 'Passport : ' . $request->id . ' sudah tersedia.',
                 'note' => '<i class="icon-close" style="color: #f4516c;"></i>',
             );
         } else {
@@ -196,7 +195,7 @@ class PendaftaranController extends Controller
     {
         $dataPasienSelectOption = Pasien::select('id', 'nm', 'almt', 'tgl_lhr', 'telp')
             ->where('del', '=', false)
-            ->where(DB::raw('UPPER(nm)'), 'like', '%'.strtoupper($request->q).'%')
+            ->where(DB::raw('UPPER(nm)'), 'like', '%' . strtoupper($request->q) . '%')
             ->offset(0)
             ->limit($request->page)
             ->get();
@@ -207,22 +206,10 @@ class PendaftaranController extends Controller
     public function dataDetailPasien(Request $request)
     {
         $data_detail_pasien = Pasien::where('id', '=', $request->id)
-                                            ->where('del', '=', false)
-                                            ->first();
+            ->where('del', '=', false)
+            ->first();
 
         return response()->json($data_detail_pasien);
-    }
-
-    public function dataDokterSelectOption(Request $request)
-    {
-        $dataDokterSelectOption = M_peg::select('id', 'nm')
-            ->where('del', '=', false)
-            ->where(DB::raw('UPPER(nm)'), 'like', '%'.strtoupper($request->q).'%')
-            ->offset(0)
-            ->limit($request->page)
-            ->get();
-
-        return new SelectOptionResponse($dataDokterSelectOption);
     }
 
     public function getRiwayatPasienOralScreening(Request $request)
@@ -274,6 +261,7 @@ class PendaftaranController extends Controller
         $unitList = MasterUnit::where('deleted_at', '=', null)->get();
         $teknikRadiologiList = MasterTeknikRadiologi::get();
         $form = array();
+        $riwayatPasienList = array();
         foreach ($logPendaftaran->riwayat_pasien as $riwayatPasien) {
             switch ($riwayatPasien->log_type) {
                 case LogType::IGD:
@@ -282,14 +270,16 @@ class PendaftaranController extends Controller
                         $riwayatPasien
                     );
                     $form[] = $response->toView();
+                    $riwayatPasienList[] = $riwayatPasien;
                     break;
-                    
+
                 case LogType::ORAL_SCREENING:
                     $response = new OralScreeningFormResponse(
                         $logOralScreeningRepository->get($riwayatPasien->log_id),
                         $riwayatPasien
                     );
                     $form[] = $response->toView();
+                    $riwayatPasienList[] = $riwayatPasien;
                     break;
 
                 case LogType::RADIOLOGI:
@@ -301,6 +291,7 @@ class PendaftaranController extends Controller
                         $radiologiImage
                     );
                     $form[] = $response->toView();
+                    $riwayatPasienList[] = $riwayatPasien;
                     break;
 
                 case LogType::RAWAT_INAP:
@@ -317,6 +308,7 @@ class PendaftaranController extends Controller
                         $tindakanList = MasterTindakan::where('log_type', '=', 'Rawat Inap')->get();
                         $form[] = View::make('pages.rawat_inap.form_rawat_inap', compact('riwayatPasien', 'dataDetail', 'karyawanList', 'tindakanList'));
                     }
+                    $riwayatPasienList[] = $riwayatPasien;
                     break;
 
                 case LogType::SPESIALIS:
@@ -325,13 +317,14 @@ class PendaftaranController extends Controller
                         $riwayatPasien
                     );
                     $form[] = $response->toView();
+                    $riwayatPasienList[] = $riwayatPasien;
                     break;
                 default:
-                // Nothing
+                    // Nothing
             }
         }
 
-        return view('pages.pasien.form_kunjungan_pasien', compact('form', 'unitList', 'logPendaftaran', 'teknikRadiologiList'));
+        return view('pages.pasien.form_kunjungan_pasien', compact('form', 'riwayatPasienList', 'unitList', 'logPendaftaran', 'teknikRadiologiList'));
     }
 
     public function subInstalasi(Request $request)
