@@ -16,7 +16,6 @@ class PasienPendidikanController extends Controller
      */
     public function index(Request $request)
     {
-      
         if($request->ajax())
         {
             $data = PasienPendidikan::latest()->get();
@@ -24,14 +23,13 @@ class PasienPendidikanController extends Controller
                     ->addIndexColumn()
                     ->addColumn('action', function($data){
                         $button = '<button type="button" name="edit" id="'.$data->id.'" class="edit btn btn-primary btn-sm">Edit</button>';
-                        $button .= '&nbsp;&nbsp;&nbsp;<button type="button" name="edit" id="'.$data->id.'" class="delete btn btn-danger btn-sm">Delete</button>';
+                        $button .= '&nbsp;&nbsp;&nbsp;<button type="button" name="delete" id="'.$data->id.'" class="delete btn btn-danger btn-sm">Delete</button>';                        
                         return $button;
                     })
                     ->rawColumns(['action'])
                     ->make(true);
         }
         return view('pendidikan.index');
-
     }
 
     /**
@@ -57,7 +55,6 @@ class PasienPendidikanController extends Controller
         );
 
         $error = Validator::make($request->all(), $validasi);
-
         if($error->fails())
         {
             return response()->json(['errors' => $error->errors()->all()]);
@@ -66,10 +63,9 @@ class PasienPendidikanController extends Controller
         $form_data = array(
             'pendidikan'        =>  $request->pendidikan
         );
-
         PasienPendidikan::create($form_data);
-
         return response()->json(['success' => 'Data Added successfully.']);
+    
     }
 
     /**
@@ -91,7 +87,7 @@ class PasienPendidikanController extends Controller
      */
     public function edit($id)
     {
-        if(request()->ajax())
+      if(request()->ajax())
         {
             $data = PasienPendidikan::findOrFail($id);
             return response()->json(['result' => $data]);
@@ -105,25 +101,20 @@ class PasienPendidikanController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request)
     {
         $validasi = array(
             'pendidikan'        =>  'required',
         );
-
         $error = Validator::make($request->all(), $validasi);
-
         if($error->fails())
         {
             return response()->json(['errors' => $error->errors()->all()]);
         }
-
         $form_data = array(
             'pendidikan'    =>  $request->pendidikan
         );
-
         PasienPendidikan::whereId($request->hidden_id)->update($form_data);
-
         return response()->json(['success' => 'Data is successfully updated']);
 
     }

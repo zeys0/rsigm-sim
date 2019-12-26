@@ -40,7 +40,7 @@
   <div class="modal-dialog" role="document">
       <div class="modal-content">
           <div class="modal-header">
-              <h5 class="modal-title" id="tambahTaskLabel">Tambah Pendidikan Pasien Baru</h5>
+              <h5 class="modal-title">Tambah Pendidikan Pasien Baru</h5>
               <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                   <span aria-hidden="true">&times;</span>
               </button>
@@ -51,7 +51,7 @@
                   @csrf
                   <div class="form-group">
                       <label for="nama"><b>Pendidikan</b></label>
-                      <input type="text" class="form-control" id="pendidikan" name="pendidikan" placeholder="Pendidikan">
+                      <input type="text" class="form-control" id="pendidikan" name="pendidikan" placeholder="Masukan Jenjang Pendidikan">
                   </div>
                   <div class="modal-footer">
                     <input type="hidden" name="action" id="action" value="Add" />
@@ -112,53 +112,52 @@
      });
 
     $('#btn-tambah').click(function(){
-    $('.modal-title').text('Menambah Pendidikan Baru');
-    $('#action_button').val('Simpan');
-    $('#action').val('Add');
-    $('#form_result').html('');
-
-    $('#modal-pendidikan').modal('show');
+      $('.modal-title').text('Menambah Pendidikan Baru');
+      $('#action_button').val('Simpan');
+      $('#action').val('Add');
+      $('#form-hasil').html('');
+      $('#modal-pendidikan').modal('show');
   });
 
   $('#form-pendidikan').on('submit', function(event){
-    event.preventDefault();
-    var action_url = '';
+      event.preventDefault();
+      var action_url = '';
 
-    if($('#action').val() == 'Add')
-    {
-    action_url = "{{ route('pendidikan.store') }}";
-    }
+      if($('#action').val() == 'Add')
+      {
+      action_url = "{{ route('pendidikan.store') }}";
+      }
 
-    if($('#action').val() == 'Edit')
-    {
-    action_url = "{{ route('pendidikan.update') }}";
-    }
+      if($('#action').val() == 'Edit')
+      {
+      action_url = "{{ route('pendidikan.update') }}";
+      }
 
-    $.ajax({
-    url: action_url,
-    method:"POST",
-    data:$(this).serialize(),
-    dataType:"json",
-    success:function(data)
-    {
-      var html = '';
-      if(data.errors)
+      $.ajax({
+      url: action_url,
+      method:"POST",
+      data:$(this).serialize(),
+      dataType:"json",
+      success:function(data)
       {
-      html = '<div class="alert alert-danger">';
-      for(var count = 0; count < data.errors.length; count++)
-      {
-        html += '<p>' + data.errors[count] + '</p>';
+        var html = '';
+        if(data.errors)
+        {
+        html = '<div class="alert alert-danger">';
+        for(var count = 0; count < data.errors.length; count++)
+        {
+          html += '<p>' + data.errors[count] + '</p>';
+        }
+        html += '</div>';
+        }
+        if(data.success)
+        {
+        html = '<div class="alert alert-success">' + data.success + '</div>';
+        $('#form-pendidikan')[0].reset();
+        $('#tabel-data').DataTable().ajax.reload();
+        }
+        $('#form-hasil').html(html);
       }
-      html += '</div>';
-      }
-      if(data.success)
-      {
-      html = '<div class="alert alert-success">' + data.success + '</div>';
-      $('#form-pendidikan')[0].reset();
-      $('#tabel-data').DataTable().ajax.reload();
-      }
-      $('#form-hasil').html(html);
-    }
     });
   });
 
@@ -166,7 +165,7 @@
     var id = $(this).attr('id');
     $('#form-hasil').html('');
     $.ajax({
-    url :"/pendidikan/"+id+"/edit",
+    url :"/admin/pendidikan/"+id+"/edit",
     dataType:"json",
     success:function(data)
     {
@@ -183,7 +182,7 @@
   var pendidikan_id;
 
   $(document).on('click', '.delete', function(){
-    user_id = $(this).attr('id');
+    pendidikan_id = $(this).attr('id');
     $('#confirmModal').modal('show');
   });
 

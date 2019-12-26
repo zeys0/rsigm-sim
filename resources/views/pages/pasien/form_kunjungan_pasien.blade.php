@@ -62,20 +62,6 @@
             </div>
             <div class="row">
               <div class="col-md-4 col-12">
-                <div class="card" style="width: 100%;">
-                  <ul class="list-group list-group-flush">
-                    @php
-                      $riwayatIndex = 1;
-                    @endphp
-                    @foreach($logPendaftaran->riwayat_pasien as $riwayatPasien)
-                      @if($riwayatPasien->log_type!='Pendaftaran')
-                        <li onclick="getFormFocus('title-{{ $riwayatPasien->id }}');" class="list-group-item">{{ $riwayatIndex++ }}. {{ $riwayatPasien->log_type }}</li>
-                      @endif
-                    @endforeach
-                  </ul>
-                </div>
-              </div>
-              <div class="col-md-4 col-12">
                 <span><strong><i class="icon-notebook"></i>&nbsp;&nbsp;Nomor RM: {{$logPendaftaran->pasien->nomor_rm}}</strong></span><br>
                 <span><i class="icon-user"></i>&nbsp;&nbsp;{{$logPendaftaran->pasien->nama}}</span><br>
                 <span><i class="icon-present"></i>&nbsp;&nbsp;{{ Carbon\Carbon::create(date('Y-m-d', strtotime($logPendaftaran->pasien->tanggal_lahir)))->locale('id')->isoFormat('Do MMMM YYYY') }} ( {{ Carbon\Carbon::parse(date('Y-m-d', strtotime($logPendaftaran->pasien->tanggal_lahir)))->age }} Tahun )</span><br>
@@ -182,9 +168,23 @@
           </div>
 
           <div class="dropdown-divider"></div>
-          @for ($i = 0; $i < count($form); $i++)
-              {!! $form[$i] !!}
-          @endfor
+
+          <ul class="nav nav-pills nav-secondary nav-pills-no-bd mb-1" id="pills-tab" role="tablist">
+            @foreach($riwayatPasienList as $riwayatPasien)
+              <li class="nav-item">
+                <a class="nav-link {{ $loop->iteration == 1 ? 'active' : '' }}" id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill" href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab" aria-controls="pills-home-nobd" aria-selected="true">
+                  {{ $loop->iteration }}. {{ $riwayatPasien->log_type }}
+                </a>
+              </li>
+            @endforeach
+          </ul>
+          <div class="tab-content mb-3" id="pills-tabContent">
+            @for ($i = 0; $i < count($form); $i++)
+              <div class="tab-pane fade {{ $i == 0 ? 'show active' : '' }}" id="pills-kunjungan-{{ $riwayatPasienList[$i]->id }}" role="tabpanel" aria-labelledby="pills-tab-kunjungan-{{ $riwayatPasienList[$i]->id }}">
+                {!! $form[$i] !!}
+              </div>
+            @endfor
+          </div>
         </div>
       </div>
     </div>
