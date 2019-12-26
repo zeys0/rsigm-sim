@@ -19,12 +19,28 @@
         {!! session('info') !!}
     </div>
     @endif
-    <div class="row mt--2">
+    <div class="row mt-2">
         <div class="col-md-12">
             <div class="card full-height">
                 <div class="card-body">
 
-                    <form method="POST" action="{{ url('admin/datausers/' . $user->id) }}" accept-charset="UTF-8"
+                    @if (session()->has('success'))
+                    <div class="alert alert-success">{{ session('success') }}</div>
+                    @endif
+
+                    @if ($errors->any())
+                    <div class="alert alert-danger">
+                        <ul>
+                            @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                    @endif
+
+                    <a class="btn btn-primary my-2" role="button" href="{{ route('users.index') }}">Kembali</a>
+
+                    <form method="POST" action="{{ url('admin/users/' . $user->id) }}" accept-charset="UTF-8"
                         class="form-horizontal form-bordered" enctype="multipart/form-data">
                         {{ method_field('PATCH') }}
                         {{ csrf_field() }}
@@ -36,6 +52,7 @@
                                         <label for="name" class="control-label"><strong>Nama</strong></label>
                                         <input id="name" name="name" class="form-control form-control-sm m-input"
                                             type="text" placeholder="Nama" value="{{ $user->name }}">
+                                        <span class="help-block text-danger">{{ $errors->first('name') }}</span>
                                     </div>
                                 </div>
                                 <div class="col-md-2"></div>
@@ -45,6 +62,7 @@
                                         <input id="username" name="username"
                                             class="form-control form-control-sm m-input" type="text"
                                             placeholder="Username" value="{{ $user->username }}">
+                                        <span class="help-block text-danger">{{ $errors->first('username') }}</span>
                                     </div>
                                 </div>
                                 <div class="col-md-5">
@@ -64,6 +82,7 @@
                                         <label for="email" class="control-label"><strong>E-Mail</strong></label>
                                         <input id="email" name="email" class="form-control form-control-sm m-input"
                                             type="email" placeholder="E-Mail" value="{{ $user->email }}">
+                                        <span class="help-block text-danger">{{ $errors->first('email') }}</span>
                                     </div>
                                 </div>
                                 <div class="col-md-5">
@@ -72,6 +91,7 @@
                                         <input id="password" name="password"
                                             class="form-control form-control-sm m-input" type="password"
                                             placeholder="Password" value="">
+                                        <span class="help-block text-danger">{{ $errors->first('password') }}</span>
                                     </div>
                                 </div>
                                 <div class="col-md-2"></div>
@@ -79,9 +99,11 @@
                                     <div class="form-group">
                                         <label for="password" class="control-label"><strong>Konfirmasi
                                                 Password</strong></label>
-                                        <input id="password" name="password"
+                                        <input id="password" name="password_confirmation"
                                             class="form-control form-control-sm m-input" type="password"
                                             placeholder="Password">
+                                        <span
+                                            class="help-block text-danger">{{ $errors->first('password_confirmation') }}</span>
                                     </div>
                                 </div>
                             </div>
