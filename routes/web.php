@@ -1,5 +1,4 @@
 <?php
-// use Auth;
 
 Route::get(
     '/',
@@ -14,9 +13,12 @@ Route::get(
 
 Auth::routes();
 
-Route::get('mukosa', function(){
-    return view('pages.odontogram.form_mukosa');
-});
+Route::get(
+    'mukosa', 
+    function () {
+        return view('pages.odontogram.form_mukosa');
+    }
+);
 
 Route::group(
     ['middleware' => 'auth'],
@@ -50,10 +52,11 @@ Route::group(
         Route::prefix('admin')->group(
             function () {
                 Route::resource('datausers', 'UsersController');
-                Route::resource('pendidikan', 'PasienPendidikanController');
-                Route::post('pendidikan/update', 'PasienPendidikanController@update')->name('pendidikan.update');
-                Route::get('pendidikan/destroy/{id}', 'PasienPendidikanController@destroy');
-
+                Route::resource('pasien', 'PasienController');
+                Route::post('dataPasien', 'PasienController@dataListPasien')->name('pasien.dataPasien');
+                Route::resource('tindakan/gizi', 'TindakanGiziController');
+                Route::resource('tindakan/rawatinap', 'TindakanRawatinapController');
+                Route::resource('tindakan', 'TindakanController');
             }
         );
 
@@ -106,9 +109,10 @@ Route::group(
         Route::prefix('rujukan_eksternal')->group(
             function () {
                 Route::get('', 'RujukanEksternalController@index');
-                Route::post('create', 'RujukanEksternalController@createRujukan');
+                Route::post('create', 'RujukanEksternalController@create');
                 Route::post('update', 'RujukanEksternalController@update');
                 Route::get('delete', 'RujukanEksternalController@delete');
+                Route::get('printPdf', 'RujukanEksternalController@printPdf');
             }
         );
 
