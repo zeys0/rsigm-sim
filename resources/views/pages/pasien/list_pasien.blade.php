@@ -122,7 +122,7 @@
                     searchable: false
                 },
                 {
-                    data: 'pasien.nomor_rm',
+                    data: 'nomor_rm',
                     class: 'text-center',
                     width: '110px'
                 },
@@ -135,22 +135,22 @@
                     }
                 },
                 {
-                    data: 'pasien.nama'
+                    data: 'nama'
                 },
                 {
-                    data: 'pasien.alamat'
+                    data: 'alamat'
                 },
                 {
-                    data: 'pasien.kelamin'
+                    data: 'kelamin'
                 },
                 {
-                    data: 'pasien.tanggal_lahir'
+                    data: 'tanggal_lahir'
                 },
                 {
-                    data: 'pasien.golongan_darah'
+                    data: 'golongan_darah'
                 },
                 {
-                    data: 'pasien.alergi'
+                    data: 'alergi'
                 },
                 {
                     data: 'action',

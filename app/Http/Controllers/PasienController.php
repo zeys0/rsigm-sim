@@ -5,16 +5,11 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
 use App\Pasien;
-use App\LogPendaftaran;
 use App\MasterInstalasi;
 use App\MasterUnit;
 use App\PasienPekerjaan;
 use App\PasienPendidikan;
 use App\MasterTeknikRadiologi;
-use App\WilayahProvinsi;
-use App\WilayahKota;
-use App\WilayahKecamatan;
-use App\WilayahKelurahan;
 
 
 class PasienController extends Controller
@@ -32,10 +27,10 @@ class PasienController extends Controller
 
     public function dataListPasien(Request $request)
     {
-        $pasien = LogPendaftaran::with('pasien')->with('master_instalasi');
+        $pasien = Pasien::latest();
         return DataTables::of($pasien)
             ->addColumn('action', function ($pasien) {
-                $button = '<a href="' . route('pasien.edit', $pasien->pasien->id) . '" class="btn btn-success btn-sm"><i class="fas fa-pencil-alt"></i></a>';
+                $button = '<a href="' . route('pasien.edit', $pasien->id) . '" class="btn btn-success btn-sm"><i class="fas fa-pencil-alt"></i></a>';
                 return $button;
             })
             ->addIndexColumn()
