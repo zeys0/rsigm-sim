@@ -76,7 +76,7 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a href="{{ url('rawatInap')}}">
+                    <a href="{{ url('rujukanEksternal')}}">
                         <i class="fas fa-procedures"></i>
                         <p>Rujukan Eksternal</p>
                     </a>

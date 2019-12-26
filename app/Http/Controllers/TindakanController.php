@@ -16,83 +16,76 @@ class TindakanController extends Controller
      */
     public function index(Request $request)
     {
-
         if ($request->ajax()) {
-<<<<<<< HEAD
-            $tindakan = MasterTindakan::where('log_type', '=', 'IGD')->get();
-            return DataTables::of($tindakan)
-                ->addColumn('action', function ($tindakan) {
-                    $button = '<a href="' . route('tindakan.edit', $tindakan->id) . '" class="btn btn-success btn-sm">Sunting</a>';
-                    $button .= '&nbsp;&nbsp;&nbsp;<button type="button" class="btn btn-sm btn-danger btn-delete" name="edit"  value="test">Hapus</button>';
-=======
             $tindakan = MasterTindakan::where('type', 'IGD')->where('deleted_at', null)->latest();
             return DataTables::of($tindakan)
-                ->addColumn('action', function ($tindakan) {
-                    $button = '<a href="' . route('tindakan.edit', $tindakan['id']) . '" class="btn btn-success btn-sm"><i class="fas fa-pencil-alt"></i></a>';
-                    $button .= '&nbsp;&nbsp;&nbsp;<button type="button" class="btn btn-sm btn-danger btn-delete" name="edit" data-id="' . $tindakan['id'] . '" data-token="' . csrf_token() . '"><i class="fas fa-trash"></i></button>
-                    
-                    <script>
-                        $(\'.btn-delete\').on(\'click\', function () {
-                        var id = $(this).data("id");
-                        var token = $(this).data("token");
-                        swal({
-                            title: \'Apakah Anda yakin menghapusnya?\',
-                            type: \'info\',
-                            icon: \'info\',
-                            showCancelButton: true,
-                            showLoaderOnConfirm: true,
-                            buttons: {
-                                cancel: {
-                                    visible: true,
-                                    text: \'Tidak\',
-                                    className: \'btn btn-warning\'
-                                },
-                                confirm: {
-                                    text: \'Hapus\',
-                                    className: \'btn btn-success\'
-                                }
-                            }
-                        }).then((Confirm) =>{
-                            if(Confirm){
-                                $.ajax({
-                                    headers: { \'X-CSRF-TOKEN\': $(\'meta[name="csrf-token"]\').attr(\'content\') },
-                                    url: "tindakan/" + id,
-                                    type: "DELETE",
-                                    dataType: "JSON",
-                                    data: {
-                                        "id": id,
-                                        "_method": "DELETE",
-                                        "_token": token,
-                                    },
-                                    success: function ()
-                                    {
+                ->addColumn( 
+                    'action', 
+                    function ($tindakan) {
+                        $button = '<a href="' . route('tindakan.edit', $tindakan['id']) . '" class="btn btn-success btn-sm"><i class="fas fa-pencil-alt"></i></a>';
+                        $button .= '&nbsp;&nbsp;&nbsp;<button type="button" class="btn btn-sm btn-danger btn-delete" name="edit" data-id="' . $tindakan['id'] . '" data-token="' . csrf_token() . '"><i class="fas fa-trash"></i></button>           
+                                    <script>
+                                        $(\'.btn-delete\').on(\'click\', function () {
+                                        var id = $(this).data("id");
+                                        var token = $(this).data("token");
                                         swal({
-                                            title: "data berhasil dihapus",
-                                            type: "success",
-                                            icon: "success",
-                                            timer: 3000
+                                            title: \'Apakah Anda yakin menghapusnya?\',
+                                            type: \'info\',
+                                            icon: \'info\',
+                                            showCancelButton: true,
+                                            showLoaderOnConfirm: true,
+                                            buttons: {
+                                                cancel: {
+                                                    visible: true,
+                                                    text: \'Tidak\',
+                                                    className: \'btn btn-warning\'
+                                                },
+                                                confirm: {
+                                                    text: \'Hapus\',
+                                                    className: \'btn btn-success\'
+                                                }
+                                            }
+                                        }).then((Confirm) =>{
+                                            if(Confirm){
+                                                $.ajax({
+                                                    headers: { \'X-CSRF-TOKEN\': $(\'meta[name="csrf-token"]\').attr(\'content\') },
+                                                    url: "tindakan/" + id,
+                                                    type: "DELETE",
+                                                    dataType: "JSON",
+                                                    data: {
+                                                        "id": id,
+                                                        "_method": "DELETE",
+                                                        "_token": token,
+                                                    },
+                                                    success: function ()
+                                                    {
+                                                        swal({
+                                                            title: "data berhasil dihapus",
+                                                            type: "success",
+                                                            icon: "success",
+                                                            timer: 3000
+                                                        });
+                                                        location.reload();
+                                                    },
+                                                    fail: function ()
+                                                    {
+                                                        swal({
+                                                            title: "data gagal dihapus",
+                                                            type: "error",
+                                                            icon: "error",
+                                                            timer: 3000
+                                                        });
+                                                        location.reload();
+                                                    },
+                                                    
+                                                });
+                                            }
                                         });
-                                        location.reload();
-                                    },
-                                    fail: function ()
-                                    {
-                                        swal({
-                                            title: "data gagal dihapus",
-                                            type: "error",
-                                            icon: "error",
-                                            timer: 3000
-                                        });
-                                        location.reload();
-                                    },
-                                    
-                                });
-                            }
-                        });
-                    });
-                    </script>';
->>>>>>> feature/admin/tindakan
-                    return $button;
-                })
+                                    });
+                                    </script>';
+                        return $button;
+                    }
+                )
                 ->rawColumns(['action'])
                 ->make(true);
         }

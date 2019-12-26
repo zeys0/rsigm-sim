@@ -51,12 +51,12 @@ Route::group(
 
         Route::prefix('admin')->group(
             function () {
-                Route::resource('datausers', 'UsersController');
-                Route::resource('pasien', 'PasienController');
-                Route::post('dataPasien', 'PasienController@dataListPasien')->name('pasien.dataPasien');
-                Route::resource('tindakan/gizi', 'TindakanGiziController');
-                Route::resource('tindakan/rawatinap', 'TindakanRawatinapController');
-                Route::resource('tindakan', 'TindakanController');
+                Route::resource('datausers',            'UsersController');
+                Route::resource('pasien',               'PasienController');
+                Route::post('dataPasien',               'PasienController@dataListPasien')->name('pasien.dataPasien');
+                Route::resource('tindakan/gizi',        'TindakanGiziController');
+                Route::resource('tindakan/rawatinap',   'TindakanRawatinapController');
+                Route::resource('tindakan',             'TindakanController');
             }
         );
 
@@ -106,7 +106,7 @@ Route::group(
             }
         );
 
-        Route::prefix('rujukan_eksternal')->group(
+        Route::prefix('rujukanEksternal')->group(
             function () {
                 Route::get('', 'RujukanEksternalController@index');
                 Route::post('create', 'RujukanEksternalController@create');

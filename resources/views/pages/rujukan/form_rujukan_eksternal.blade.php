@@ -22,7 +22,7 @@
     <div class="col-md-12">
       <div class="card full-height">
         <div class="card-body">
-          <form class="m-form m-form--label-align-left- m-form--state-" id="form_pendaftaran" method="POST" action="{{ url('rujukan_eksternal/create') }}">
+          <form class="m-form m-form--label-align-left- m-form--state-" id="form_pendaftaran" method="POST" action="{{ url('rujukanEksternal/create') }}">
             {{ csrf_field() }} {{ method_field('POST') }}
             <div class="row">
               <div class="col-md-6">
@@ -399,7 +399,7 @@
         var dataForm = $("#form_pendaftaran").serialize();
         $.ajax({
           headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
-          url: "{{ url('rujukan_eksternal/create') }}",
+          url: "{{ url('rujukanEksternal/create') }}",
           type: "post",
           data: dataForm,
           success: function (response) {
