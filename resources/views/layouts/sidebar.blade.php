@@ -84,42 +84,6 @@
             </ul>
           </div>
         </li>
-        <li class="nav-item">
-          <a href="{{ url('pendaftaran')}}">
-            <i class="la flaticon-add-user"></i>
-            <p>Pendaftaran</p>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a href="{{ url('igd')}}">
-            <i class="la flaticon-stopwatch"></i>
-            <p>IGD</p>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a href="{{ url('oralScreening')}}">
-            <i class="la flaticon-multimedia"></i>
-            <p>Oral Screening</p>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a href="{{ url('radiologi')}}">
-            <i class="la flaticon-list"></i>
-            <p>Radiologi</p>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a href="{{ url('rawatInap')}}">
-            <i class="fas fa-procedures"></i>
-            <p>Rawat Inap</p>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a href="{{ url('rujukan_eksternal')}}">
-            <i class="la flaticon-next"></i>
-            <p>Rujukan Eksternal</p>
-          </a>
-        </li>
       </ul>
     </div>
 </div>
