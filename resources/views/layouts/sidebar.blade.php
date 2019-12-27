@@ -23,7 +23,7 @@
                                 </a>
                             </li>
                             <li>
-                                <a href="{{ url('admin/Pendidikan') }}">
+                                <a href="{{ url('admin/pendidikan') }}">
                                     <span class="sub-item">Pendidikan</span>
                                 </a>
                             </li>
