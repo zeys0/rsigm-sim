@@ -114,8 +114,6 @@ class TindakanController extends Controller
         $logTindakan->tindakan = $request['tindakan'];
         $logTindakan->master_unit_id = 0;
         $logTindakan->harga = $request['harga'];
-        $logTindakan->created_at = now();
-        $logTindakan->updated_at = now();
         $store = $logTindakan->save();
 
         if ($store) {
@@ -163,7 +161,6 @@ class TindakanController extends Controller
         $logTindakan->tindakan = $request['tindakan'];
         $logTindakan->master_unit_id = 0;
         $logTindakan->harga = $request['harga'];
-        $logTindakan->updated_at = now();
         $update = $logTindakan->save();
 
         if ($update) {
