@@ -51,6 +51,7 @@ Route::group(
             function () {
                 Route::resource('users', 'UsersController');
                 Route::resource('karyawan', 'KaryawanController');
+                Route::resource('diagnosa', 'DiagnosaController');
             }
         );
 

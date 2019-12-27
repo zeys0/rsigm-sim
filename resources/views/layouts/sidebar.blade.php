@@ -19,6 +19,7 @@
                         <ul class="nav nav-collapse">
                             <li><a href="{{ url('admin/users') }}"><span class="sub-item">Users</span></a></li>
                             <li><a href="{{ url('admin/karyawan') }}"><span class="sub-item">Karyawan</span></a></li>
+                            <li><a href="{{ url('admin/diagnosa') }}"><span class="sub-item">Diagnosa</span></a></li>
                         </ul>
                     </div>
                 </li>
