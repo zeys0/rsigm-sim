@@ -110,6 +110,7 @@ Route::group(
             function () {
                 Route::get('', 'RujukanEksternalController@index');
                 Route::post('create', 'RujukanEksternalController@create');
+                Route::post('store', 'DatatablesController@dataRujukanEksternal');
                 Route::post('update', 'RujukanEksternalController@update');
                 Route::get('delete', 'RujukanEksternalController@delete');
                 Route::get('printPdf', 'RujukanEksternalController@printPdf');
