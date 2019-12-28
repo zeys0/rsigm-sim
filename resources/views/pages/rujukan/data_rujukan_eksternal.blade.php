@@ -45,7 +45,13 @@
   <div class="page-inner py-5">
     <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
       <div>
-        <h2 class="text-white pb-2 fw-bold">Rawat Inap</h2>
+        <h2 class="text-white pb-2 fw-bold">Rujukan Eksternal</h2>
+        <h5 class="text-white op-7 mb-3">Transaksi Pencatatan Rujukan Eksternal Seluruh Pasien RSIGM Sultan Agung</h5>
+      </div>
+      <div class="ml-md-auto py-2 py-md-0">
+        <button type="button" id="btn-tambah" class="btn btn-white btn-border btn-round mr-2" style="border: 2px solid white !important;">
+          <i class="la flaticon-add-user"></i> Tambah
+        </button>
       </div>
     </div>
   </div>
@@ -115,6 +121,10 @@
 <script type="text/javascript">
   $(document).ready(function () {
     refresh_data();
+
+    $('#btn-tambah').on('click', function () {
+        location.replace('{{ url("rujukanEksternal/add") }}');
+      });
   });
 
   function refresh_data() {
