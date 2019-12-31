@@ -28,6 +28,11 @@
                     "name": "dokter_id"
                 },
                 {
+                    "type": "selects.dokter",
+                    "label": "Nama Perawat",
+                    "name": "perawat_id"
+                },
+                {
                     "type": "textarea",
                     "label": "Keluhan Utama",
                     "name": "keluhan_utama"
@@ -49,11 +54,6 @@
         "type": "normal",
         "content": [
             [
-                {
-                    "type": "selects.dokter",
-                    "label": "Nama Dokter",
-                    "name": "dokter_id"
-                },
                 {
                     "type": "textarea",
                     "label": "Subjective",
@@ -96,6 +96,27 @@
                             "value": "Pilihan 2"
                         }
                     ]
+                }
+            ]
+        ]
+    },
+    "5. Resep": {
+        "type": "resep",
+        "content": []
+    },
+    "6. Kontrol": {
+        "type": "normal",
+        "content": [
+            [
+                {
+                    "type": "input",
+                    "label": "Tanggal Kontrol",
+                    "name": "tanggal_kontrol"
+                },
+                {
+                    "type": "textarea",
+                    "label": "Keterangan",
+                    "name": "kontrol_keterangan"
                 }
             ]
         ]
