@@ -1,5 +1,51 @@
 {
-    "Pengkajian Medis": {
+    "1. Informasi Umum": {
+        "type": "normal",
+        "content": [
+            [
+                {
+                    "label": "Spesialis",
+                    "type": "radio",
+                    "name": "poli_spesialis",
+                    "options": [
+                        {
+                            "value": "Poli Orto",
+                            "label": "Poli Orto"
+                        },
+                        {
+                            "value": "Poli Perio",
+                            "label": "Poli Perio"
+                        },
+                        {
+                            "value": "Poli Prosto",
+                            "label": "Poli Prosto"
+                        }
+                    ]
+                },
+                {
+                    "type": "selects.dokter",
+                    "label": "Nama Dokter",
+                    "name": "dokter_id"
+                },
+                {
+                    "type": "textarea",
+                    "label": "Keluhan Utama",
+                    "name": "keluhan_utama"
+                }
+            ]
+        ]
+    },
+    "2. Mukosa Mulut": {
+        "type": "mukosa",
+        "content": [
+        ]
+    },
+    "3. Odontogram Awal": {
+        "type": "odontogram",
+        "content": [
+        ]
+    },
+    "4. Pengkajian Medis": {
         "type": "normal",
         "content": [
             [
