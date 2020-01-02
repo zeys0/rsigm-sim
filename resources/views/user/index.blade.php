@@ -111,7 +111,7 @@
                     {
                         data: null, class: 'text-center', width: '20px',
                         render: function (data) {
-                            var edit_button = '<a href="' + data.edit_url + '" class="btn btn-sm btn-primary" role="button" aria-pressed="true">Edit</a>';
+                            var edit_button = '<a href="' + data.edit_url + '" class="btn btn-sm btn-success" role="button" aria-pressed="true"><i class="fa fa-pencil-alt"></i></a>';
                             return edit_button;
                         }
                     },
