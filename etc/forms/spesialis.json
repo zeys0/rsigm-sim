@@ -111,7 +111,14 @@
                 {
                     "type": "input",
                     "label": "Tanggal Kontrol",
-                    "name": "tanggal_kontrol"
+                    "name": "tanggal_kontrol",
+                    "class": "tanggal"
+                },
+                {
+                    "type": "input",
+                    "label": "Jam Kontrol",
+                    "name": "jam_kontrol",
+                    "class": "jam"
                 },
                 {
                     "type": "textarea",
