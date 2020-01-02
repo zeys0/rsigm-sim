@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Auth;
 use App\LogTindakan;
 use App\LogTindakanKaryawan;
+use App\Models\StatusTransaksi;
 use DB;
 use Datatables;
 
@@ -60,7 +61,7 @@ class IgdService
             json_encode($information),
             $request->dokter_id,
             $request->keluhan_utama,
-            isset($request->finalize) ? StatusTransaksi::DONE : StatusTransaksi::READY,
+            isset($request->finalize) ? StatusTransaksi::DONE : StatusTransaksi::READY
         );
 
         // Simpan Tindakan

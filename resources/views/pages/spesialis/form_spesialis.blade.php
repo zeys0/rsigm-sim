@@ -1,4 +1,4 @@
-@component('components.base_form_kunjungan', ['title' => $data['unit'], 'riwayatPasien' => $riwayatPasien])
+@component('components.base_form_kunjungan', ['title' => 'Spesialis - '.$data['unit'], 'riwayatPasien' => $riwayatPasien])
     <form id="form-{{$riwayatPasien->id}}" method="POST" action="{{ url('spesialis/update') }}"
         enctype="multipart/form-data">
         {{ csrf_field() }} {{ method_field('POST') }}
