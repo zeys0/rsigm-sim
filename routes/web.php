@@ -57,6 +57,17 @@ Route::group(
                 Route::resource('tindakan/gizi',        'TindakanGiziController');
                 Route::resource('tindakan/rawatinap',   'TindakanRawatinapController');
                 Route::resource('tindakan',             'TindakanController');
+
+                Route::prefix('masterObatSupplier')->group(
+                    function () {
+                        Route::get('/', 'MasterObatSupplierController@index');
+                        Route::post('data', 'MasterObatSupplierController@data');
+                        Route::get('detail', 'MasterObatSupplierController@detail');
+                        Route::post('create', 'MasterObatSupplierController@create');
+                        Route::post('update', 'MasterObatSupplierController@update');
+                        Route::post('delete', 'MasterObatSupplierController@delete');
+                    }
+                );
             }
         );
 

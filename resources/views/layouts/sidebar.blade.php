@@ -42,6 +42,11 @@
                                     <span class="sub-item">Tindakan Rawat Inap</span>
                                 </a>
                             </li>
+                            <li>
+                              <a href="{{ url('admin/masterObatSupplier') }}">
+                                  <span class="sub-item">Supplier Obat</span>
+                              </a>
+                          </li>
                         </ul>
                     </div>
                 </li>
