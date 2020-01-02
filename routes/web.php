@@ -53,6 +53,7 @@ Route::group(
             function () {
                 Route::resource('users', 'UsersController');
                 Route::resource('karyawan', 'KaryawanController');
+                Route::post('karyawan/update', 'KaryawanController@update')->name('karyawan.update');
                 Route::resource('diagnosa', 'DiagnosaController');
                 Route::post('diagnosa/update', 'DiagnosaController@update')->name('diagnosa.update');
                 Route::resource('datausers',            'UsersController');

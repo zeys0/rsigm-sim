@@ -5,8 +5,7 @@ namespace App\Http\Controllers;
 use Spatie\Permission\Models\Role;
 use Illuminate\Http\Request;
 use App\Karyawan;
-use Image;
-use DB;
+use Validator;
 use Datatables;
 
 class KaryawanController extends Controller
@@ -22,12 +21,12 @@ class KaryawanController extends Controller
             $data = Karyawan::latest()->get();
             return Datatables::of($data)
                 ->addIndexColumn()
-                ->addColumn('edit_url', function ($data) {
-                    return route('karyawan.edit', $data->id);
+                ->addColumn('action', function ($data) {
+                    $button = '<button type="button" name="edit" id="' . $data->id . '" class="edit btn btn-success btn-sm"><i class="fa fa-pencil-alt"></i></button>';
+                    $button .= '&nbsp;&nbsp;&nbsp;<button type="button" name="delete" id="' . $data->id . '" class="delete btn btn-danger btn-sm"><i class="fa fa-trash"></i></button>';
+                    return $button;
                 })
-                ->addColumn('delete_url', function ($data) {
-                    return route('karyawan.destroy', $data->id);
-                })
+                ->rawColumns(['action'])
                 ->make(true);
         };
 
@@ -41,14 +40,7 @@ class KaryawanController extends Controller
      */
     public function create()
     {
-        $roles_array = Role::all()->pluck('name', 'id');
-        $roles = [];
-        foreach ($roles_array as $key => $value) {
-            $roles[$key] = $value;
-        }
-        $tipe_karyawan = ['Karyawan', 'Dokter'];
-
-        return view('pages.karyawan.create')->with(compact('roles', 'tipe_karyawan'));
+        //
     }
 
     /**
@@ -59,20 +51,21 @@ class KaryawanController extends Controller
      */
     public function store(Request $request)
     {
-        $validasi = $request->validate([
+        $validasi = array(
             'nomor_induk' => 'required|numeric',
             'nama' => 'required',
             'tipe' => 'required',
-        ]);
+        );
+
+        $error = Validator::make($request->all(), $validasi);
+        if ($error->fails()) {
+            return response()->json(['errors' => $error->errors()->all()]);
+        }
 
         $karyawan_data = $request->all();
+        Karyawan::create($karyawan_data);
 
-        //Buat Karyawan
-        $karyawan = Karyawan::create($karyawan_data);
-
-        return redirect()
-            ->back()
-            ->withSuccess('SELAMAT!! Anda berhasil menambah karyawan.');
+        return response()->json(['success' => 'Data berhasil ditambah!']);
     }
 
     /**
@@ -94,10 +87,10 @@ class KaryawanController extends Controller
      */
     public function edit($id)
     {
-        $karyawan = Karyawan::find($id);
-        $tipe_karyawan = ['Karyawan', 'Dokter'];
-
-        return view('pages.karyawan.edit', compact('karyawan', 'tipe_karyawan'));
+        if (request()->ajax()) {
+            $data = Karyawan::findOrFail($id);
+            return response()->json(['result' => $data]);
+        }
     }
 
     /**
@@ -107,22 +100,27 @@ class KaryawanController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request)
     {
-        $validasi = $request->validate([
+        $validasi = array(
             'nomor_induk' => 'required|numeric',
             'nama' => 'required',
             'tipe' => 'required',
-        ]);
+        );
 
-        $karyawan_data = $request->all();
+        $error = Validator::make($request->all(), $validasi);
+        if ($error->fails()) {
+            return response()->json(['errors' => $error->errors()->all()]);
+        }
 
-        $karyawan = Karyawan::findOrFail($id);
-        $karyawan->update($karyawan_data);
+        $karyawan_data = array(
+            'nomor_induk'    =>  $request->nomor_induk,
+            'nama'    =>  $request->nama,
+            'tipe'    =>  $request->tipe,
+        );
 
-        return redirect()
-            ->back()
-            ->withSuccess('SELAMAT!! Data berhasil diperbarui.');
+        Karyawan::whereId($request->hidden_id)->update($karyawan_data);
+        return response()->json(['success' => 'Data berhasil diupdate!']);
     }
 
     /**
@@ -133,8 +131,10 @@ class KaryawanController extends Controller
      */
     public function destroy($id)
     {
-        Karyawan::destroy($id);
+        Karyawan::findOrFail($id)->delete();
 
-        return redirect()->back();
+        return response()->json([
+            'success' => 'Data berhasil dihapus!'
+        ]);
     }
 }
