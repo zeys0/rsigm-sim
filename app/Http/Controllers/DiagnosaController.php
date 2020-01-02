@@ -19,18 +19,16 @@ class DiagnosaController extends Controller
     {
         if ($request->ajax()) {
             $data = MasterDiagnosa::latest()->get();
-            return Datatables::of($data)
+            return DataTables::of($data)
                 ->addIndexColumn()
-                ->addColumn('edit_url', function ($data) {
-                    return route('diagnosa.edit', $data->id);
-                })
-                ->addColumn('delete_url', function ($data) {
-                    return route('diagnosa.destroy', $data->id);
+                ->addColumn('action', function ($data) {
+                    $button = '<button type="button" name="edit" id="' . $data->id . '" class="edit btn btn-success btn-sm"><i class="fa fa-pencil-alt"></i></button>';
+                    $button .= '&nbsp;&nbsp;&nbsp;<button type="button" name="delete" id="' . $data->id . '" class="delete btn btn-danger btn-sm"><i class="fa fa-trash"></i></button>';
+                    return $button;
                 })
                 ->rawColumns(['action'])
                 ->make(true);
         }
-
         return view('pages.diagnosa.index');
     }
 
@@ -58,20 +56,22 @@ class DiagnosaController extends Controller
      */
     public function store(Request $request)
     {
-        $validasi = $request->validate([
-            'log_type' => 'required',
-            'diagnosa' => 'required',
-            'master_unit_id' => 'required',
-        ]);
+        $validasi = array(
+            'diagnosa'    =>  'required',
+        );
 
-        $diagnosa_data = $request->all();
+        $error = Validator::make($request->all(), $validasi);
+        if ($error->fails()) {
+            return response()->json(['errors' => $error->errors()->all()]);
+        }
 
-        //Buat Diagnosa
-        $Diagnosa = MasterDiagnosa::create($diagnosa_data);
-
-        return redirect()
-            ->back()
-            ->withSuccess('SELAMAT!! Anda berhasil menambah Diagnosa.');
+        $form_data = array(
+            'diagnosa' =>  $request->diagnosa,
+            'log_type' =>  'odontogram',
+            'master_unit_id' => 0,
+        );
+        MasterDiagnosa::create($form_data);
+        return response()->json(['success' => 'Data berhasil ditambah!']);
     }
 
     /**
@@ -93,9 +93,10 @@ class DiagnosaController extends Controller
      */
     public function edit($id)
     {
-        $diagnosa = MasterDiagnosa::find($id);
-
-        return view('pages.diagnosa.edit', compact('diagnosa'));
+        if (request()->ajax()) {
+            $data = MasterDiagnosa::findOrFail($id);
+            return response()->json(['result' => $data]);
+        }
     }
 
     /**
@@ -105,22 +106,20 @@ class DiagnosaController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request)
     {
-        $validasi = $request->validate([
-            'log_type' => 'required',
-            'diagnosa' => 'required',
-            'master_unit_id' => 'required',
-        ]);
-
-        $diagnosa_data = $request->all();
-
-        $diagnosa = MasterDiagnosa::findOrFail($id);
-        $diagnosa->update($diagnosa_data);
-
-        return redirect()
-            ->back()
-            ->withSuccess('SELAMAT!! Data berhasil diperbarui.');
+        $validasi = array(
+            'diagnosa'        =>  'required',
+        );
+        $error = Validator::make($request->all(), $validasi);
+        if ($error->fails()) {
+            return response()->json(['errors' => $error->errors()->all()]);
+        }
+        $form_data = array(
+            'diagnosa'    =>  $request->diagnosa
+        );
+        MasterDiagnosa::whereId($request->hidden_id)->update($form_data);
+        return response()->json(['success' => 'Data berhasil diupdate!']);
     }
 
     /**
@@ -131,8 +130,10 @@ class DiagnosaController extends Controller
      */
     public function destroy($id)
     {
-        MasterDiagnosa::find($id)->delete();
+        MasterDiagnosa::findOrFail($id)->delete();
 
-        return redirect()->back();
+        return response()->json([
+            'success' => 'Data berhasil dihapus!'
+        ]);
     }
 }

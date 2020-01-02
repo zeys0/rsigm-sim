@@ -1,81 +1,31 @@
 @extends('layouts.master')
 
-@section('css')
-<!-- code css here -->
-<style>
-    .nav-pills.nav-secondary .nav-link.active {
-        background: #28a745;
-        border: 1px solid #28a745;
-    }
-
-    .form-check,
-    .form-group {
-        padding: 5px;
-    }
-
-    .form-inline label {
-        display: -ms-flexbox;
-        display: flex;
-        -ms-flex-align: center;
-        align-items: flex-start;
-        -ms-flex-pack: center;
-        justify-content: left;
-        margin-bottom: 0;
-        vertical-align: top;
-    }
-
-    @media (min-width: 992px) {
-        .modal-lg {
-            width: 950px !important;
-            max-width: 950px !important;
-        }
-    }
-
-    @media (min-width: 1200px) {
-        .modal-lg {
-            width: 1100px !important;
-            max-width: 1100px !important;
-        }
-    }
-</style>
-@endsection
-
 @section('body')
 <div class="panel-header bg-primary-gradient">
     <div class="page-inner py-5">
         <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
             <div>
-                <h2 class="text-white pb-2 mb-5 fw-bold">Data Diagnosa</h2>
-            </div>
-            <div class="ml-md-auto py-md-0">
-                <button type="button" id="btn-tambah" class="btn btn-white btn-border btn-round mr-2"
-                    style="border: 2px solid white !important;">
-                    <i class="la flaticon-add-user"></i> Tambah Diagnosa
-                </button>
+                <h2 class="text-white pb-2 fw-bold">Daftar Diagnosa- RSIGM Sultan Agung</h2>
+                <h5 class="text-white op-7 mb-3"></h5>
             </div>
         </div>
     </div>
 </div>
 <div class="page-inner mt--5">
-    @if(session('info'))
-    <div class="alert alert-info" role="alert">
-        <button type="button" class="close" data-dismiss="alert" aria-label="Close" onclick="open_modal(this);"><span
-                aria-hidden="true">&times;</span></button>
-        {{ session('info') }}
-    </div>
-    @endif
     <div class="row mt--2">
         <div class="col-md-12">
             <div class="card full-height">
                 <div class="card-body">
+                    <button type="button" name="btn-tambah" id="btn-tambah"
+                        class="btn btn-primary btn-sm float-right mb-2 mr-3">
+                        <i class="fa fa-plus" aria-hidden="true"></i> Tambah Diagnosa
+                    </button>
                     <div class="table-responsive">
                         <table id="tabel-data" class="display table table-striped" width="100%">
                             <thead>
                                 <tr>
                                     <th style="text-align: center; vertical-align: middle;">No</th>
-                                    <th style="text-align: center; vertical-align: middle;">Log type</th>
                                     <th style="text-align: center; vertical-align: middle;">Diagnosa</th>
-                                    <th style="text-align: center; vertical-align: middle;">Unit Id</th>
                                     <th style="text-align: center; vertical-align: middle;">Action</th>
                                     <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i>
                                     </th>
@@ -89,89 +39,194 @@
     </div>
 </div>
 
-<!-- Modal Create -->
-<div class="modal fade" id="modal_Diagnosa" tabindex="-1" role="dialog" aria-labelledby="modal-DiagnosaLabel"
-    aria-hidden="true">
+<div class="modal fade" id="modal-diagnosa" data-backdrop="static" tabindex="-1" role="dialog"
+    aria-labelledby="tambahTaskLabel" aria-hidden="true">
     <div class="modal-dialog" role="document">
-        <span id="form-hasil"></span>
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="modalHeading"><strong>Modal title</strong></h5>
+                <h5 class="modal-title">Tambah Diagnosa Baru</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
             <div class="modal-body">
-                <form method="post" id="diagnosaForm" class="form-horizontal">
-                    <input type="hidden" name="diagnosa_id" id="diagnosa_id">
-                    <input type="hidden" name="log_type" id="log_type" value="odontogram">
-                    <input type="hidden" name="master_unit_id" id="master_unit_id" value="0">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <div class="form-group">
-                                <label for="diagnosa" class="control-label"><strong>Diagnosa</strong></label>
-                                <input id="diagnosa" name="diagnosa" class="form-control form-control-sm m-input"
-                                    type="text" placeholder="Tulis Nama Diagnosa">
-                                <span class="help-block text-danger">{{ $errors->first('diagnosa') }}</span>
-                            </div>
-                        </div>
+                <span id="form-hasil"></span>
+                <form method="post" id="form-diagnosa" class="form-horizontal">
+                    @csrf
+                    <div class="form-group">
+                        <label for="nama"><b>Diagnosa</b></label>
+                        <input type="text" class="form-control" id="diagnosa" name="diagnosa"
+                            placeholder="Masukan Nama Diagnosa">
                     </div>
-                    <hr>
-                    <div class="col-md-12 ">
-                        <button type="submit" class="btn btn-primary btn-md pull-right mx-1" name="btn_simpan"
-                            id="btn_simpan">Simpan</button>
-                        <button type="submit" class="btn btn-danger btn-md pull-right mx-1"
-                            data-dismiss="modal">Batal</button>
+                    <div class="modal-footer">
+                        <input type="hidden" name="action" id="action" value="Add" />
+                        <input type="hidden" name="hidden_id" id="hidden_id" />
+                        <input type="submit" class="btn btn-danger btn-md" data-dismiss="modal" value="Batal">
+                        <input type="submit" name="action_button btn-md" id="action_button" class="btn btn-primary"
+                            value="Tambah" />
                     </div>
                 </form>
             </div>
         </div>
     </div>
 </div>
-@endsection
+
+<div id="confirmModal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Konfirmasi</h2>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h5>Apakah yakin ingin menghapus data?</h5>
+            </div>
+            <div class="modal-footer">
+                <button type="button" name="ok_button" id="ok_button" class="btn btn-danger">Hapus</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Batal</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@endsection('body')
 
 @push('javascript')
 <!-- javascript body here -->
-
-<script type="text/javascript">
+<script>
     $(document).ready(function () {
-        refresh_data();
 
-        $('#btn-tambah').on('click', function () {
-            location.replace('{{ route("diagnosa.create") }}');
+        $('#tabel-data').DataTable({
+            processing: true,
+            serverSide: true,
+            pagination: true,
+            destroy: true,
+            ajax: {
+                url: "{{ route('diagnosa.index') }}",
+            },
+            columns: [
+                {
+                    data: 'DT_RowIndex', name: 'DT_RowIndex', class: 'text-center', orderable: false
+                },
+                {
+                    data: 'diagnosa', name: 'diagnosa'
+                },
+                {
+                    data: 'action', class: 'text-center', name: 'action', orderable: false
+                }
+            ]
+        });
+
+        $('#btn-tambah').click(function () {
+            $('.modal-title').text('Menambah Diagnosa Baru');
+            $('#action_button').val('Tambah');
+            $('#action').val('Add');
+            $('#form-hasil').html('');
+            $('#modal-diagnosa').modal('show');
+        });
+
+        $('#form-diagnosa').on('submit', function (event) {
+            event.preventDefault();
+            var action_url = '';
+
+            if ($('#action').val() == 'Add') {
+                $('#action_button').val('Menambahkan...');
+                action_url = "{{ route('diagnosa.store') }}";
+            }
+
+            if ($('#action').val() == 'Edit') {
+                $('#action_button').val('Menyimpan...');
+                action_url = "{{ route('diagnosa.update') }}";
+            }
+
+            $.ajax({
+                url: action_url,
+                method: "POST",
+                data: $(this).serialize(),
+                dataType: "json",
+                success: function (response) {
+                    var html = '';
+                    if (response.errors) {
+                        html = '<div class="alert alert-danger">';
+                        for (var count = 0; count < response.errors.length; count++) {
+                            html += '<p>' + response.errors[count] + '</p>';
+                        }
+                        html += '</div>';
+                    }
+                    if (response.success) {
+                        $('#modal-diagnosa').modal('hide');
+                        swal(response.success, {
+                            icon: "success",
+                            buttons: {
+                                confirm: {
+                                    className: 'btn btn-success'
+                                }
+                            },
+                        });
+                        $('#form-diagnosa')[0].reset();
+                        $('#tabel-data').DataTable().ajax.reload();
+                    }
+                }
+            });
+        });
+
+        $(document).on('click', '.edit', function () {
+            var id = $(this).attr('id');
+            $('#form-hasil').html('');
+            $.ajax({
+                url: "/admin/diagnosa/" + id + "/edit",
+                dataType: "json",
+                success: function (data) {
+                    $('#diagnosa').val(data.result.diagnosa);
+                    $('#hidden_id').val(id);
+                    $('.modal-title').text('Sunting diagnosa');
+                    $('#action_button').val('Simpan');
+                    $('#action').val('Edit');
+                    $('#modal-diagnosa').modal('show');
+                }
+            })
+        });
+
+        var diagnosa_id;
+
+        $(document).on('click', '.delete', function () {
+            diagnosa_id = $(this).attr('id');
+            $('#confirmModal').modal('show');
+        });
+
+        $('#ok_button').click(function () {
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+            $.ajax({
+                type: "DELETE",
+                url: "{{ route('diagnosa.index') }}" + "/" + diagnosa_id,
+                dataType: "JSON",
+                beforeSend: function () {
+                    $('#ok_button').text('Menghapus...');
+                },
+                success: function (response) {
+                    setTimeout(function () {
+                        $('#confirmModal').modal('hide');
+                        swal(response.success, "klik tombol ok!", {
+                            icon: "success",
+                            buttons: {
+                                confirm: {
+                                    className: 'btn btn-success'
+                                }
+                            },
+                        });
+                        $('#tabel-data').DataTable().ajax.reload();
+                        $('#ok_button').text('Hapus');
+                    }, 2000);
+                }
+            });
         });
     });
 
-    function refresh_data() {
-        tabel = $('#tabel-data').DataTable({
-            destroy: true,
-            paginate: true,
-            info: true,
-            sort: true,
-            processing: true,
-            serverSide: true,
-            order: [[2, 'ASC']],
-            ajax: {
-                url: "{{route('diagnosa.index')}}",
-                type: 'get',
-            },
-            columns:
-                [
-                    { data: 'DT_RowIndex', class: 'text-center', width: '20px', orderable: false, searchable: false },
-                    { data: 'log_type', class: 'text-center', width: '100px' },
-                    { data: 'diagnosa', },
-                    { data: 'master_unit_id', class: 'text-center', width: '80px' },
-                    {
-                        data: null, class: 'text-center', width: '150px',
-                        render: function (data) {
-                            var button = '<form action="' + data.delete_url + '" method="POST"><div class="btn-group" role="group" aria-label="Basic example"><a href="' + data.edit_url + '" class="btn btn-sm btn-primary" role="button" aria-pressed="true">Edit</a><input type="hidden" name="_method" value="delete">{{csrf_field()}}<button type="submit" class="btn btn-sm btn-danger">Delete</button></div>';
-                            return button;
-                        }
-                    },
-                ]
-        });
-
-
-    }
 </script>
+
+
 @endpush
