@@ -8,6 +8,12 @@
                 <h2 class="text-white pb-2 fw-bold">Daftar Diagnosa- RSIGM Sultan Agung</h2>
                 <h5 class="text-white op-7 mb-3"></h5>
             </div>
+            <div class="ml-md-auto py-md-3">
+                <button type="button" id="btn-tambah" class="btn btn-white btn-border btn-round mr-2"
+                    style="border: 2px solid white !important;">
+                    <i class="fa fa-plus"></i> Tambah Diagnosa
+                </button>
+            </div>
         </div>
     </div>
 </div>
@@ -16,10 +22,6 @@
         <div class="col-md-12">
             <div class="card full-height">
                 <div class="card-body">
-                    <button type="button" name="btn-tambah" id="btn-tambah"
-                        class="btn btn-primary btn-sm float-right mb-2 mr-3">
-                        <i class="fa fa-plus" aria-hidden="true"></i> Tambah Diagnosa
-                    </button>
                     <div class="table-responsive">
                         <table id="tabel-data" class="display table table-striped" width="100%">
                             <thead>
@@ -104,17 +106,17 @@
             ajax: {
                 url: "{{ route('diagnosa.index') }}",
             },
-            columns: [
-                {
-                    data: 'DT_RowIndex', name: 'DT_RowIndex', class: 'text-center', orderable: false
-                },
-                {
-                    data: 'diagnosa', name: 'diagnosa'
-                },
-                {
-                    data: 'action', class: 'text-center', name: 'action', orderable: false
-                }
-            ]
+            columns:
+                [
+                    { data: 'DT_RowIndex', class: 'text-center', width: '20px', orderable: false, searchable: false },
+                    { data: 'diagnosa', },
+                    {
+                        data: 'action',
+                        class: 'text-center',
+                        name: 'action',
+                        orderable: false
+                    }
+                ]
         });
 
         $('#btn-tambah').click(function () {
