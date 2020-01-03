@@ -67,14 +67,13 @@
                 <div class="form-group form-inline">
                   <label class="col-md-4 col-form-label" style="text-align: left;">Supplier</label>
                   <div class="col-md-8 p-0">
-                    <input id="kode" name="kode" type="hidden">
+                    <input id="id" name="id" type="hidden">
                     <input type="text" id="nama" name="nama" class="form-control input-full required" placeholder="Supplier" required data-parsley-errors-messages-disabled>
                   </div>
                 </div>
                 <div class="form-group form-inline">
                   <label class="col-md-4 col-form-label" style="text-align: left;">NPWP</label>
                   <div class="col-md-8 p-0">
-                    <input id="kode" name="kode" type="hidden">
                     <input type="text" id="npwp" name="npwp" class="form-control input-full required" placeholder="NPWP" required data-parsley-errors-messages-disabled>
                   </div>
                 </div>
@@ -158,7 +157,7 @@
         $('#btn-simpan').html('Simpan');
         $('#btn-simpan').attr('class', 'btn btn-warning');
         $('#form-detail').attr('action', '{{ url("admin/masterObatSupplier/update") }}')
-        $('#kode').val($(this).data('kode'));
+        $('#id').val($(this).data('id'));
         $('#nama').val($(this).data('nama'));
         $('#npwp').val($(this).data('npwp'));
         $('#alamat').val($(this).data('alamat'));
@@ -194,10 +193,10 @@
             $.ajax({
               type: 		'ajax',
               method: 	'post',
-              url: 		'{{url("hapus_supplier")}}',
+              url: 		'{{ url("admin/masterObatSupplier/delete") }}',
               data: 		{
                       "_token": "{{ csrf_token() }}",
-                      "kode": $(this).data('kode')
+                      "id": $(this).data('id')
                     },
               async: 		true,
               dataType: 	'json',
