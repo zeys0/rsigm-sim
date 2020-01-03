@@ -61,6 +61,7 @@ Route::group(
                 Route::resource('tindakan/gizi',        'TindakanGiziController');
                 Route::resource('tindakan/rawatinap',   'TindakanRawatinapController');
                 Route::resource('tindakan',             'TindakanController');
+                Route::resource('obat-kategori',             'ObatKategoriController');
             }
         );
 
