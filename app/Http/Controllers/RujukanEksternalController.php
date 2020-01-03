@@ -13,7 +13,14 @@ class RujukanEksternalController extends Controller
 
     public function index() 
     {
+        // return view('pages.rujukan.form_rujukan_eksternal');
+        return view('pages.rujukan.data_rujukan_eksternal');
+    }
+
+    public function add() 
+    {
         return view('pages.rujukan.form_rujukan_eksternal');
+        // return view('pages.rujukan.data_rujukan_eksternal');
     }
 
     public function create(Request $request) 

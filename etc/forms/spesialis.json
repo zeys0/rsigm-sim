@@ -1,13 +1,59 @@
 {
-    "Pengkajian Medis": {
+    "1. Informasi Umum": {
         "type": "normal",
         "content": [
             [
+                {
+                    "label": "Spesialis",
+                    "type": "radio",
+                    "name": "poli_spesialis",
+                    "options": [
+                        {
+                            "value": "Poli Orto",
+                            "label": "Poli Orto"
+                        },
+                        {
+                            "value": "Poli Perio",
+                            "label": "Poli Perio"
+                        },
+                        {
+                            "value": "Poli Prosto",
+                            "label": "Poli Prosto"
+                        }
+                    ]
+                },
                 {
                     "type": "selects.dokter",
                     "label": "Nama Dokter",
                     "name": "dokter_id"
                 },
+                {
+                    "type": "selects.dokter",
+                    "label": "Nama Perawat",
+                    "name": "perawat_id"
+                },
+                {
+                    "type": "textarea",
+                    "label": "Keluhan Utama",
+                    "name": "keluhan_utama"
+                }
+            ]
+        ]
+    },
+    "2. Mukosa Mulut": {
+        "type": "mukosa",
+        "content": [
+        ]
+    },
+    "3. Odontogram Awal": {
+        "type": "odontogram",
+        "content": [
+        ]
+    },
+    "4. Pengkajian Medis": {
+        "type": "normal",
+        "content": [
+            [
                 {
                     "type": "textarea",
                     "label": "Subjective",
@@ -50,6 +96,34 @@
                             "value": "Pilihan 2"
                         }
                     ]
+                }
+            ]
+        ]
+    },
+    "5. Resep": {
+        "type": "resep",
+        "content": []
+    },
+    "6. Kontrol": {
+        "type": "normal",
+        "content": [
+            [
+                {
+                    "type": "input",
+                    "label": "Tanggal Kontrol",
+                    "name": "tanggal_kontrol",
+                    "class": "tanggal"
+                },
+                {
+                    "type": "input",
+                    "label": "Jam Kontrol",
+                    "name": "jam_kontrol",
+                    "class": "jam"
+                },
+                {
+                    "type": "textarea",
+                    "label": "Keterangan",
+                    "name": "kontrol_keterangan"
                 }
             ]
         ]
