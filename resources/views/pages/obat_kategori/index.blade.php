@@ -196,7 +196,61 @@
 
         $(document).on('click', '.delete', function () {
             obat_kategori_id = $(this).attr('id');
-            $('#confirmModal').modal('show');
+            swal({
+              title: 'Anda yakin??',
+              text: "Data yang dihapus tidak dapat dikembalikan!!",
+              type: 'warning',
+              buttons:{
+                cancel: {
+                  visible: true,
+                  text : 'Tidak, batal!',
+                  className: 'btn btn-danger'
+                },
+                confirm: {
+                  text : 'Ya, hapus data!',
+                  className : 'btn btn-success'
+                }
+              }
+            }).then((willDelete) => {
+              if (willDelete) {
+                $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+                });
+                $.ajax({
+                    type: "DELETE",
+                    url: "{{ route('obat-kategori.index') }}" + "/" + obat_kategori_id,
+                    dataType: "JSON",
+                    beforeSend: function () {
+                        $('#ok_button').text('Menghapus...');
+                    },
+                    success: function (response) {
+                        setTimeout(function () {
+                            $('#confirmModal').modal('hide');
+                            swal(response.success, "Klik tombol ok!", {
+                                icon: "success",
+                                buttons: {
+                                    confirm: {
+                                        className: 'btn btn-success'
+                                    }
+                                },
+                            });
+                            $('#tabel-data').DataTable().ajax.reload();
+                            $('#ok_button').text('Hapus');
+                        }, 2000);
+                    }
+                });
+              } else {
+                swal("Data batal dihapus!", {
+                  buttons : {
+                    confirm : {
+                      className: 'btn btn-success'
+                    }
+                  }
+                });
+              }
+            });
         });
 
         $('#ok_button').click(function () {
