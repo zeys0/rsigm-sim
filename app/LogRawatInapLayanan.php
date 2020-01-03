@@ -21,7 +21,7 @@ class LogRawatInapLayanan extends Model
 
     public function layanan()
     {
-        return $this->belongsTo('App\DefaultTerapiGigi', 'layanan_id', 'idterapi_gigi');
+        return $this->belongsTo('App\MasterTindakan', 'layanan_id', 'id');
     }
 
     public function tenaga_medis()
