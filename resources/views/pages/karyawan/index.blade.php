@@ -107,17 +107,17 @@
                         <label for="nomor_induk" class="control-label"><strong>Nomor
                                 Induk</strong></label>
                         <input id="nomor_induk" name="nomor_induk" class="form-control form-control-sm m-input"
-                            type="text" placeholder="Nomor Induk">
+                            type="text" placeholder="Nomor Induk" required>
                         <span class="help-block text-danger">{{ $errors->first('nomor_induk') }}</span>
                     </div>
                     <div class="form-group">
                         <label for="nama"><b>Karyawan</b></label>
                         <input type="text" class="form-control" id="nama" name="nama"
-                            placeholder="Masukan Nama Karyawan">
+                            placeholder="Masukan Nama Karyawan" required>
                     </div>
                     <div class="form-group">
                         <label for="tipe" class="control-label"><strong>Karyawan</strong></label>
-                        <select name="tipe" id="tipe" class="form-control">
+                        <select name="tipe" id="tipe" class="form-control" required>
                             <option value="">Pilih Tipe</option>
                             <option id="opsi-karyawan" value="Karyawan">Karyawan</option>
                             <option id="opsi-dokter" value="Dokter">Dokter</option>
@@ -267,36 +267,54 @@
 
         $(document).on('click', '.delete', function () {
             karyawan_id = $(this).attr('id');
-            $('#confirmModal').modal('show');
-        });
-
-        $('#ok_button').click(function () {
-            $.ajaxSetup({
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            swal({
+                title: 'Apakah kamu Yakin?',
+                text: "Anda akan menghapus karyawan!",
+                type: 'warning',
+                buttons: {
+                    cancel: {
+                        visible: true,
+                        text: 'Batal',
+                        className: 'btn btn-danger'
+                    },
+                    confirm: {
+                        text: 'Hapus',
+                        className: 'btn btn-success'
+                    }
                 }
-            });
-            $.ajax({
-                type: "DELETE",
-                url: "{{ route('karyawan.index') }}" + "/" + karyawan_id,
-                dataType: "JSON",
-                beforeSend: function () {
-                    $('#ok_button').addClass('is-loading');
-                },
-                success: function (response) {
-                    setTimeout(function () {
-                        $('#confirmModal').modal('hide');
-                        swal(response.success, "klik tombol ok!", {
-                            icon: "success",
-                            buttons: {
-                                confirm: {
-                                    className: 'btn btn-success'
-                                }
-                            },
-                        });
-                        $('#tabel-data').DataTable().ajax.reload();
-                        $('#ok_button').text('Hapus').removeClass('is-loading');
-                    }, 2000);
+            }).then((willDelete) => {
+                if (willDelete) {
+                    $.ajaxSetup({
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        }
+                    });
+                    $.ajax({
+                        type: "DELETE",
+                        url: "{{ route('karyawan.index') }}" + "/" + karyawan_id,
+                        dataType: "JSON",
+                        success: function (response) {
+                            setTimeout(function () {
+                                swal(response.success, "klik tombol ok!", {
+                                    icon: "success",
+                                    buttons: {
+                                        confirm: {
+                                            className: 'btn btn-success'
+                                        }
+                                    },
+                                });
+                                $('#tabel-data').DataTable().ajax.reload();
+                            }, 2000);
+                        }
+                    });
+                } else {
+                    swal("Karyawan batal dihapus!", {
+                        buttons: {
+                            confirm: {
+                                className: 'btn btn-success'
+                            }
+                        }
+                    });
                 }
             });
         });
