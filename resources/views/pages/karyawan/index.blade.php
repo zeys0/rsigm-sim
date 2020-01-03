@@ -128,8 +128,8 @@
                         <input type="hidden" name="action" id="action" value="Add" />
                         <input type="hidden" name="hidden_id" id="hidden_id" />
                         <input type="submit" class="btn btn-danger btn-md" data-dismiss="modal" value="Batal">
-                        <input type="submit" name="action_button btn-md" id="action_button" class="btn btn-primary"
-                            value="Tambah" />
+                        <button type="submit" name="action_button btn-md" id="action_button" class="btn btn-primary"
+                            value="Tambah">Tambah</button>
                     </div>
                 </form>
             </div>
@@ -180,14 +180,16 @@
                     data: 'action',
                     class: 'text-center',
                     name: 'action',
-                    orderable: false
+                    width: '100px',
+                    orderable: false,
+                    searchable: false
                 }
             ]
         });
 
         $('#btn-tambah').click(function () {
             $('.modal-title').text('Menambah Karyawan Baru');
-            $('#action_button').val('Tambah');
+            $('#action_button').text('Tambah').removeClass('is-loading');
             $('#action').val('Add');
             $('#form-hasil').html('');
             $('#modal-karyawan').modal('show');
@@ -198,12 +200,12 @@
             var action_url = '';
 
             if ($('#action').val() == 'Add') {
-                $('#action_button').val('Menambahkan...');
+                $('#action_button').addClass('is-loading');
                 action_url = "{{ route('karyawan.store') }}";
             }
 
             if ($('#action').val() == 'Edit') {
-                $('#action_button').val('Menyimpan...');
+                $('#action_button').addClass('is-loading');
                 action_url = "{{ route('karyawan.update') }}";
             }
 
@@ -254,7 +256,7 @@
                     }
                     $('#hidden_id').val(id);
                     $('.modal-title').text('Sunting karyawan');
-                    $('#action_button').val('Simpan');
+                    $('#action_button').text('Simpan').removeClass('is-loading');
                     $('#action').val('Edit');
                     $('#modal-karyawan').modal('show');
                 }
@@ -279,7 +281,7 @@
                 url: "{{ route('karyawan.index') }}" + "/" + karyawan_id,
                 dataType: "JSON",
                 beforeSend: function () {
-                    $('#ok_button').text('Menghapus...');
+                    $('#ok_button').addClass('is-loading');
                 },
                 success: function (response) {
                     setTimeout(function () {
@@ -293,7 +295,7 @@
                             },
                         });
                         $('#tabel-data').DataTable().ajax.reload();
-                        $('#ok_button').text('Hapus');
+                        $('#ok_button').text('Hapus').removeClass('is-loading');
                     }, 2000);
                 }
             });
