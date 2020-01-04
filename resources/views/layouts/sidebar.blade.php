@@ -42,6 +42,11 @@
                                     <span class="sub-item">Tindakan Rawat Inap</span>
                                 </a>
                             </li>
+                            <li>
+                              <a href="{{ url('admin/masterObatSupplier') }}">
+                                  <span class="sub-item">Supplier Obat</span>
+                              </a>
+                          </li>
                         </ul>
                     </div>
                 </li>
@@ -77,7 +82,7 @@
                 </li>
                 <li class="nav-item">
                     <a href="{{ url('rujukanEksternal')}}">
-                        <i class="fas fa-procedures"></i>
+                        <i class="la flaticon-next"></i>
                         <p>Rujukan Eksternal</p>
                     </a>
                 </li>

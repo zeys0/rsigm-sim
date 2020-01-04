@@ -298,15 +298,15 @@ class PendaftaranController extends Controller
                     $dataDetail = LogRawatInap::where('id', '=', $riwayatPasien->log_id)->first();
                     $riwayatPasien = $riwayatPasien;
                     if ($dataDetail->kamar_id == '') {
-                        $kamarList = Kamar::get();
-                        $dokterList = Karyawan::where('tipe', '=', 'Dokter')->get();
-                        $karyawanList = Karyawan::get();
-                        $tindakanList = MasterTindakan::where('log_type', '=', 'Rawat Inap')->get();
-                        $form[] = View::make('pages.rawat_inap.form_rawat_inap', compact('riwayatPasien', 'dataDetail', 'kamarList', 'dokterList', 'karyawanList', 'tindakanList'));
+                        $kamarList      = Kamar::get();
+                        $dokterList     = Karyawan::where('tipe', '=', 'Dokter')->get();
+                        $karyawanList   = Karyawan::get();
+                        $tindakanList   = MasterTindakan::where('type', '=', 'Rawat Inap')->get();
+                        $form[]         = View::make('pages.rawat_inap.form_rawat_inap', compact('riwayatPasien', 'dataDetail', 'kamarList', 'dokterList', 'karyawanList', 'tindakanList'));
                     } else {
-                        $karyawanList = Karyawan::get();
-                        $tindakanList = MasterTindakan::where('log_type', '=', 'Rawat Inap')->get();
-                        $form[] = View::make('pages.rawat_inap.form_rawat_inap', compact('riwayatPasien', 'dataDetail', 'karyawanList', 'tindakanList'));
+                        $karyawanList   = Karyawan::get();
+                        $tindakanList   = MasterTindakan::where('type', '=', 'Rawat Inap')->get();
+                        $form[]         = View::make('pages.rawat_inap.form_rawat_inap', compact('riwayatPasien', 'dataDetail', 'karyawanList', 'tindakanList'));
                     }
                     $riwayatPasienList[] = $riwayatPasien;
                     break;
