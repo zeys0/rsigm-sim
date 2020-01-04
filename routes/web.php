@@ -57,6 +57,8 @@ Route::group(
                 Route::resource('tindakan/gizi',        'TindakanGiziController');
                 Route::resource('tindakan/rawatinap',   'TindakanRawatinapController');
                 Route::resource('tindakan',             'TindakanController');
+                Route::resource('obat-satuan',             'MasterObatSatuanController');
+                Route::post('obat-satuan/data',     'MasterObatSatuanController@data')->name('obat-satuan.data');
 
                 Route::prefix('masterObatSupplier')->group(
                     function () {
