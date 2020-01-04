@@ -57,7 +57,8 @@
       </div>
       <div class="modal-body">
         <form id="form-detail" data-parsley-validate method="POST" action="">
-          {{ csrf_field() }} {{ method_field('POST') }}
+          {{ csrf_field() }}
+          <input type="hidden" name="_method" value="POST" id="ajax-method">
           <div class="row">
             <div class="col-md-12">
               <div class="form-group form-inline">
@@ -112,6 +113,7 @@
       $('#form-detail').attr('action', "{{ route('obat-kategori.store') }}")
       $('#form-detail')[0].reset();
       $('#form-detail').parsley().validate();
+      $('#ajax-method').val('POST');
       $('#btn-simpan').attr('disabled', 'disabled');
       $('#modal-detail').modal('show');
       $('#nama_kategori').select();
@@ -124,11 +126,12 @@
       $('#modal-title').html('Edit Data');
       $('#btn-simpan').html('Simpan');
       $('#btn-simpan').attr('class', 'btn btn-warning');
-      $('#form-detail').attr('action', '{{ route("obat-kategori.index") }}' + '/' + $(this).data('id'))
-      $('#id').val($(this).data('id'));
-      $('#nama_kategori').val($(this).data('nama_kategori'));
-      $('#btn-simpan').removeAttr('disabled');
+      $('#form-detail').attr('action', '{{ route("obat-kategori.index") }}' + '/' + $(this).data('id'),);
       $('#form-detail').parsley().validate();
+      $('#ajax-method').val('PUT');
+      $('#id').val($(this).data('id'));
+      $('#nama_kategori').val($(this).data('nama'));
+      $('#btn-simpan').removeAttr('disabled');
       $('#modal-detail').modal('show');
       $('#nama_kategori').select();
       $('#nama_kategori').focus();

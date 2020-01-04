@@ -121,18 +121,33 @@ class ObatKategoriController extends Controller
      */
     public function update(Request $request)
     {
-        $validasi = array(
-            'nama_kategori' => 'required',
+        $this->validate(
+            $request,
+            [
+                'id'        => 'required',
+                'nama_kategori'      => 'required',
+            ]
         );
-        $error = Validator::make($request->all(), $validasi);
-        if ($error->fails()) {
-            return response()->json(['errors' => $error->errors()->all()]);
+        
+        $resultUpdate = MasterObatKategori::where('id', '=', $request->id)
+            ->update(
+                [
+                    'nama_kategori'     => $request->nama_kategori,
+                ]
+            );
+
+        if ($resultUpdate) {
+            $response   = array(
+                'status'    => true,
+                'message'   => 'Update data sukses.'
+            );
+        } else {
+            $response   = array(
+                'status'    => false,
+                'message'   => 'Update data gagal.'
+            );
         }
-        $form_data = array(
-            'nama_kategori' => $request->nama_kategori
-        );
-        MasterObatKategori::whereId($request->hidden_id)->update($form_data);
-        return response()->json(['success' => 'Data berhasil diupdate!']);
+        return response()->json($response);
     }
 
     /**
