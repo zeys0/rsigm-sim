@@ -16,20 +16,7 @@ class ObatKategoriController extends Controller
      */
     public function index(Request $request)
     {
-        if ($request->ajax()) {
-            $data = MasterObatKategori::get();
-            return DataTables::of($data)
-                ->addIndexColumn()
-                ->addColumn('action',
-                    function ($data) {
-                        $button = '<button type="button" name="edit" id="' . $data->id . '" class="edit btn btn-success btn-sm"><i class="fa fa-pencil-alt"></i></button>';
-                        $button .= '&nbsp;&nbsp;&nbsp;<button type="button" name="delete" id="' . $data->id . '" class="delete btn btn-danger btn-sm"><i class="fa fa-trash"></i></button>';
-                        return $button;
-                })
-                ->rawColumns(['action'])
-                ->make(true);
-        }
-        return view('pages.obat_kategori.index');
+        return view('pages.obat.kategori');
     }
 
     public function data(Request $request)
