@@ -63,7 +63,7 @@ class MasterObatSatuanController extends Controller
         $this->validate(
             $request, 
             [
-                'nama_satuan'      => 'required',
+                'nama_satuan'      => 'required|unique:master_obat_satuan',
             ]
         );
 
@@ -123,7 +123,7 @@ class MasterObatSatuanController extends Controller
             $request,
             [
                 'id'        => 'required',
-                'nama_satuan'      => 'required',
+                'nama_satuan'      => 'required|unique:master_obat_satuan',
             ]
         );
         
