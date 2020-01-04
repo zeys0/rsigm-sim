@@ -39,52 +39,47 @@
 </div>
 
 <!-- Modal -->
-<div class="modal fade" id="tindakanModal" tabindex="-1" role="dialog" aria-labelledby="tindakanModalLabel"
+<div class="modal" id="tindakanModal" tabindex="-1" role="dialog" aria-labelledby="tindakanModalLabel"
     aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+    <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">
-            <div class="modal-header">
+            <div class="modal-header" id="header-modal">
                 <h5 class="modal-title" id="tindakanModalLabel">Tambah Tindakan</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
             <div class="modal-body">
-                <form action="" method="post" id="formTindakan">
-                    @csrf
+                <form action="" method="post" id="formTindakan" data-parsley-validate>
+                    {{ csrf_field() }} {{ method_field('POST') }}
                     <input type="text" id="type-submit" hidden>
-                    <input type="hidden" id="hidden_id" name="hidden_id">
-                    <input type="hidden" id="_method" name="_method">
+                    <input type="hidden" id="id" name="id">
                     <div class="form-group row align-items-center">
-                        <div class="col-md-1">
+                        <div class="col-md-4">
                             <label for="tindakan">Tindakan</label>
                         </div>
-                        <div class="col-md-10">
-                            <textarea type="text" name="tindakan" id="tindakan" class="form-control"
+                        <div class="col-md-8">
+                            <textarea type="text" name="tindakan" id="tindakan" class="form-control required"
                                 placeholder="Tindakan"></textarea>
                         </div>
                     </div>
                     <div class="form-group row align-items-center">
-                        <div class="col-md-1">
+                        <div class="col-md-4">
                             <label for="harga">Harga</label>
                         </div>
-                        <div class="col-md-10">
-                            <input type="number" name="harga" id="harga" class="form-control" placeholder="Rp">
+                        <div class="col-md-8">
+                            <input type="number" name="harga" id="harga" class="form-control required" placeholder="Rp">
                         </div>
                     </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                <button type="submit" class="btn btn-primary" id="btn-confirm">Tambahkan tindakan</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" id="btn-simpan">Tambahkan tindakan</button>
                 </form>
             </div>
         </div>
     </div>
 </div>
-
-<!-- Notifikasi -->
-<div class="flashdata-success" data-flashdata="{{Session::get('success')}}"></div>
-<div class="flashdata-error" data-flashdata="{{Session::get('error')}}"></div>
 @endsection
 
 @push('javascript')
@@ -94,7 +89,7 @@
             processing: true,
             serverSide: true,
             ajax: {
-                url: "{{ route('gizi.index') }}",
+                url: "{{ url('admin/tindakan/gizi/data') }}",
             },
             columns: [{
                     data: 'id',
@@ -117,7 +112,14 @@
         });
 
         $('#btn-tambah').on('click', function () {
-            $('#type-submit').val('add');
+            $('#header-modal').css('background-color', '#31CE36');
+            $('#header-modal').css('color', '#fff');
+            $('#btn-simpan').attr('class', 'btn btn-success');
+            $('#btn-simpan').html('Simpan');
+            $('.modal-title').text('Tambah data');
+            $('#formTindakan').attr('action', '{{ url("admin/tindakan/gizi/create") }}');
+            $('#formTindakan')[0].reset();
+            $('#formTindakan').parsley().validate();
             $('#tindakanModal').modal('show');
         });
 
@@ -127,146 +129,106 @@
             let tindakan = $(this).data('tindakan');
             let harga = $(this).data('harga');
 
-            $('.modal-title').text('Sunting tindakan');
-            $('#btn-confirm').text('Sunting tindakan');
+            $('#header-modal').css('background-color', '#FFAD46');
+            $('#header-modal').css('color', '#fff');
+            $('.modal-title').text('Edit data');
+            $('#btn-simpan').html('Simpan');
+            $('#btn-simpan').attr('class', 'btn btn-danger');
+            $('#formTindakan').attr('action', '{{ url("admin/tindakan/gizi/update") }}');
+            $('#formTindakan').parsley().validate();
             $('#type-submit').val('edit');
             $('#tindakan').val(tindakan);
             $('#harga').val(harga);
-            $('#hidden_id').val(id);
-            $('#_method').val('PUT');
+            $('#id').val(id);
             $('#tindakanModal').modal('show');
         });
 
-        $('#formTindakan').on('submit', function (e) {
-            e.preventDefault();
-            var action = '';
-            let id = $('#hidden_id').val();
-
-            if ($('#type-submit').val() == 'add') {
-                $('#btn-confirm').text('Menambahkan...');
-
-                $.ajax({
-                    url: "{{ route('gizi.store') }}",
-                    method: 'POST',
-                    data: $(this).serialize(),
-                    dataType: 'json',
-                    success: function () {
-                        swal({
-                            title: 'Berhasil menambahkan data',
-                            icon: 'success',
-                            timer: 3000
-                        });
-                        location.reload();
-                        $('#tindakanModal').modal('hide');
-                        $('#formTindakan').reset();
+        $('#btn-simpan').on('click', function () {
+            if ($('#formTindakan').parsley().validate() == true) {
+                $('#overlay').show();
+                $('#formTindakan').ajaxForm({
+                    success: function (response) {
+                        if (response.status == true) {
+                            table.ajax.reload();
+                            swal({
+                                title: response.message,
+                                type: 'success',
+                                icon: 'success'
+                            });
+                            $('#formTindakan')[0].reset();
+                            $('#tindakanModal').modal('hide');
+                        } else {
+                            table.ajax.reload();
+                            swal({
+                                title: response.message,
+                                type: 'error',
+                                icon: 'error'
+                            });
+                        }
+                        $('#overlay').hide();
                     },
-                    fail: function () {
+                    error: function () {
                         swal({
-                            title: 'Gagal menambahkan data',
-                            icon: 'error',
-                            timer: 3000
+                            title: $('.modal-title').html(),
+                            type: 'error',
+                            icon: 'error'
                         });
-                        location.reload();
-                        $('#tindakanModal').modal('hide');
-                        $('#formTindakan').reset();
-
-                    },
-
-
-                })
-
+                        $('#overlay').hide();
+                    }
+                }).submit();
             }
-
-            if ($('#type-submit').val() == 'edit') {
-                $('#btn-confirm').text('Menyunting...');
-
-                $.ajax({
-                    url: "gizi/" + id,
-                    method: 'POST',
-                    data: $(this).serialize(),
-                    dataType: 'json',
-                    success: function () {
-                        swal({
-                            title: 'Berhasil menyunting data',
-                            icon: 'success',
-                            timer: 3000
-                        });
-                        location.reload();
-                        $('#tindakanModal').modal('hide');
-                        $('#formTindakan').reset();
-                    },
-                    fail: function () {
-                        swal({
-                            title: 'Gagal menyunting data',
-                            icon: 'error',
-                            timer: 3000
-                        });
-                        location.reload();
-                        $('#tindakanModal').modal('hide');
-                        $('#formTindakan').reset();
-
-                    },
-
-
-                })
-
-            }
-
-
         });
 
         $(document).on('click', '.btn-delete', function () {
             var id = $(this).data("id");
             var token = $(this).data("token");
             swal({
-                title: 'Apakah Anda yakin menghapusnya?',
-                icon: 'info',
+                title: 'Hapus data',
+                text: "Apakah anda yakin akan menghapus data ini ?",
+                icon: 'warning',
+                type: 'warning',
                 showCancelButton: true,
                 showLoaderOnConfirm: true,
                 buttons: {
                     cancel: {
                         visible: true,
-                        text: 'Tidak',
+                        text: 'Batal',
                         className: 'btn btn-warning'
                     },
                     confirm: {
                         text: 'Hapus',
-                        className: 'btn btn-success'
+                        className: 'btn btn-danger'
                     }
                 }
             }).then((Confirm) => {
                 if (Confirm) {
                     $.ajax({
                         headers: {
-
-                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]')
-                                .attr('content')
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
-                        url: "gizi/" + id,
-                        type: "DELETE",
+                        url: "{{ url('admin/tindakan/gizi/delete') }}",
+                        type: "ajax",
+                        method: "post",
                         dataType: "JSON",
                         data: {
                             "id": id,
-                            "_method": "DELETE",
                             "_token": token,
                         },
-                        success: function () {
+                        success: function (response) {
+                            table.ajax.reload();
                             swal({
-                                title: "data berhasil dihapus",
+                                title: response.message,
                                 type: "success",
                                 icon: "success",
-                                timer: 3000
                             });
-                            location.reload();
                         },
-                        fail: function () {
+                        fail: function (response) {
+                            table.ajax.reload();
                             swal({
-                                title: "data gagal dihapus",
+                                title: response.message,
                                 type: "error",
                                 icon: "error",
-                                timer: 3000
                             });
-                            location.reload();
                         },
 
                     });
@@ -274,28 +236,20 @@
             });
         });
 
+        $('#formTindakan').on('keyup', function () {
+            var kosong = 0;
+            $('.required').each(function (i, obj) {
+                if ($(this).val() == '') {
+                    kosong = kosong + 1;
+                }
+            });
+            if (kosong > 0) {
+                $('#btn-simpan').attr('disabled', 'disabled');
+            } else {
+                $('#btn-simpan').removeAttr('disabled');
+            }
+        })
     });
-
-</script>
-
-<script>
-    const flashDataSuccess = $('.flashdata-success').data('flashdata');
-    const flashDataFailed = $('.flashdata-error').data('flashdata');
-    if (flashDataSuccess) {
-        swal({
-            title: flashDataSuccess,
-            type: 'success',
-            icon: 'success'
-        });
-    }
-    if (flashDataFailed) {
-        swal({
-            title: flashDataFailed,
-            type: 'error',
-            icon: 'error'
-        });
-
-    }
 
 </script>
 

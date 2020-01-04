@@ -14,7 +14,12 @@ class TindakanController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index(Request $request)
+    public function index()
+    {
+        return view('pages.tindakan.umum.index');
+    }
+
+    public function data(Request $request)
     {
         if ($request->ajax()) {
             $tindakan = MasterTindakan::where('type', 'IGD')->where('deleted_at', null)->latest();
@@ -27,18 +32,8 @@ class TindakanController extends Controller
                 ->rawColumns(['action'])
                 ->make(true);
         }
-        return view('pages.tindakan.umum.index');
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
-    {
-        return view('pages.tindakan.umum.create');
-    }
 
     /**
      * Store a newly created resource in storage.
@@ -46,45 +41,40 @@ class TindakanController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function create(Request $request)
     {
-        $logTindakan = new MasterTindakan;
+        $this->validate(
+            $request,
+            [
+                'tindakan' => 'required',
+                'harga' => 'required'
+            ]
+        );
 
-        $logTindakan->type = 'IGD';
-        $logTindakan->tindakan = $request['tindakan'];
-        $logTindakan->master_unit_id = 0;
-        $logTindakan->harga = $request['harga'];
-        $store = $logTindakan->save();
+        $store = MasterTindakan::create(
+            [
+                "type" => 'IGD',
+                "tindakan" => $request->tindakan,
+                "harga" => $request->harga,
+            ]
+        );
 
         if ($store) {
-            return redirect()->route('tindakan.index')->with('success', 'Data berhasil ditambahkan');
+            $response = [
+                'status' => true,
+                'message' => 'Tambah data sukses'
+            ];
         } else {
-            return redirect()->route('tindakan.index')->with('error', 'Data gagal ditambahkan');
+            $response = [
+                'status' => false,
+                'message' => 'Tambah data gagal'
+            ];
         }
+
+        return response()->json($response);
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show($id)
-    {
-        //
-    }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($id)
-    {
-        $tindakan = MasterTindakan::find($id);
-        return view('pages.tindakan.umum.edit', compact('tindakan'));
-    }
 
     /**
      * Update the specified resource in storage.
@@ -93,21 +83,38 @@ class TindakanController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request)
     {
-        $logTindakan = MasterTindakan::find($id);
 
-        $logTindakan->type = 'IGD';
-        $logTindakan->tindakan = $request['tindakan'];
-        $logTindakan->master_unit_id = 0;
-        $logTindakan->harga = $request['harga'];
-        $update = $logTindakan->save();
+        $this->validate(
+            $request,
+            [
+                'tindakan' => 'required',
+                'harga' => 'required'
+            ]
+        );
+
+        $update = MasterTindakan::where('id', '=', $request->id)
+            ->update([
+                "type" => 'IGD',
+                "tindakan" => $request->tindakan,
+                "harga" => $request->harga,
+            ]);
+
 
         if ($update) {
-            return redirect()->route('tindakan.index')->with('success', 'Data berhasil disunting');
+            $response = [
+                'status' => true,
+                'message' => 'Update data sukses'
+            ];
         } else {
-            return redirect()->route('tindakan.index')->with('error', 'Data gagal disunting');
+            $response = [
+                'status' => false,
+                'message' => 'Update data gagal'
+            ];
         }
+
+        return response()->json($response);
     }
 
     /**
@@ -116,11 +123,23 @@ class TindakanController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public function delete(Request $request)
     {
-        $tindakan = MasterTindakan::find($id);
-        $tindakan->delete();
+        $tindakan = MasterTindakan::find($request->id);
+        $delete = $tindakan->delete();
 
-        return response()->json(['success' => 'Data berhasil dihapus']);
+        if ($delete) {
+            $response = [
+                'status' => true,
+                'message' => 'Hapus data sukses'
+            ];
+        } else {
+            $response = [
+                'status' => false,
+                'message' => 'Hapus data gagal'
+            ];
+        }
+
+        return response()->json($response);
     }
 }
