@@ -206,7 +206,7 @@
                         headers: {
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
-                        url: "{{ url(admin/tindakan/delete) }}",
+                        url: "{{ url('admin/tindakan/delete') }}",
                         type: "ajax",
                         method: "post",
                         dataType: "JSON",
