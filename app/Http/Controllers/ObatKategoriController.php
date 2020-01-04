@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\MasterObatKategori;
 use Illuminate\Http\Request;
 use DataTables;
-use Validator;
+use DB;
 
 class ObatKategoriController extends Controller
 {
@@ -17,18 +17,42 @@ class ObatKategoriController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            $data = MasterObatKategori::latest()->get();
+            $data = MasterObatKategori::get();
             return DataTables::of($data)
                 ->addIndexColumn()
-                ->addColumn('action', function ($data) {
-                    $button = '<button type="button" name="edit" id="' . $data->id . '" class="edit btn btn-success btn-sm"><i class="fa fa-pencil-alt"></i></button>';
-                    $button .= '&nbsp;&nbsp;&nbsp;<button type="button" name="delete" id="' . $data->id . '" class="delete btn btn-danger btn-sm"><i class="fa fa-trash"></i></button>';
-                    return $button;
+                ->addColumn('action',
+                    function ($data) {
+                        $button = '<button type="button" name="edit" id="' . $data->id . '" class="edit btn btn-success btn-sm"><i class="fa fa-pencil-alt"></i></button>';
+                        $button .= '&nbsp;&nbsp;&nbsp;<button type="button" name="delete" id="' . $data->id . '" class="delete btn btn-danger btn-sm"><i class="fa fa-trash"></i></button>';
+                        return $button;
                 })
                 ->rawColumns(['action'])
                 ->make(true);
         }
         return view('pages.obat_kategori.index');
+    }
+
+    public function data(Request $request)
+    {
+        $dataMasterObatKategori = MasterObatKategori::get();
+        return Datatables::of($dataMasterObatKategori)
+            ->addColumn(
+                'action', 
+                function ($data) {
+                    return '<div class="btn-group">
+                                <button id="btn-ubah" class="btn btn-xs btn-warning" 
+                                    data-id="'      . $data->id               . '" 
+                                    data-nama="'    . $data->nama_kategori    . '"
+                                    ><i class="icon-note"></i></button>
+                                <button id="btn-hapus" class="btn btn-xs btn-danger" 
+                                    data-id="'    . $data->id               . '" 
+                                    data-nama="'    . $data->nama_kategori    . '"
+                                    ><i class="icon-trash"></i></button>
+                            </div>';
+                }
+            )
+            ->addIndexColumn()
+            ->make(true);
     }
 
     /**
@@ -49,21 +73,31 @@ class ObatKategoriController extends Controller
      */
     public function store(Request $request)
     {
-        $validasi = array(
-            'nama_kategori' => 'required',
+        $this->validate(
+            $request, 
+            [
+                'nama_kategori'      => 'required',
+            ]
         );
 
-        $error = Validator::make($request->all(), $validasi);
-        if ($error->fails()) {
-            return response()->json(['errors' => $error->errors()->all()]);
+        $resultCreate = MasterObatKategori::create(
+            [
+                'nama_kategori'     => $request->nama_kategori,
+            ]
+        );
+
+        if ($resultCreate) {
+            $response   = array(
+                'status'    => true,
+                'message'   => 'Simpan data sukses.'
+            );
+        } else {
+            $response   = array(
+                'status'    => false,
+                'message'   => 'Simpan data gagal.'
+            );
         }
-
-        $form_data = array(
-            'nama_kategori' => $request->nama_kategori,
-        );
-        MasterObatKategori::create($form_data);
-        return response()->json(['success' => 'Data berhasil ditambah!']);
-
+        return response()->json($response);
     }
 
     /**
@@ -120,13 +154,39 @@ class ObatKategoriController extends Controller
      * @param  \App\MasterObatKategori  $masterObatKategori
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public function destroy(Request $request)
     {
-        MasterObatKategori::findOrFail($id)->delete();
+        $this->validate(
+            $request,
+            [
+                'id'        => 'required'
+            ]
+        );
 
-        return response()->json([
-            'success' => 'Data berhasil dihapus!'
-        ]);
+        $resultCheck = DB::select(
+            "SELECT * FROM master_obat 
+            WHERE kategori_id=$request->id AND deleted_at IS NULL;"
+        );
 
+        if (count($resultCheck)==0) {
+            $resultDelete = MasterObatKategori::findOrFail($request->id)->delete();
+            if ($resultDelete) {
+                $response   = array(
+                    'status'    => true,
+                    'message'   => 'Hapus data sukses.'
+                );
+            } else {
+                $response   = array(
+                    'status'    => false,
+                    'message'   => 'Hapus data gagal.'
+                );
+            }
+        } else {
+            $response   = array(
+                'status'    => false,
+                'message'   => 'Data yang sudah terelasi dengan Master Obat tidak dapat dihapus.'
+            );
+        }
+        return response()->json($response);
     }
 }
