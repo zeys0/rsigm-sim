@@ -63,7 +63,7 @@ class ObatKategoriController extends Controller
         $this->validate(
             $request, 
             [
-                'nama_kategori'      => 'required',
+                'nama_kategori'      => 'required|unique:master_obat_kategori',
             ]
         );
 
@@ -125,7 +125,7 @@ class ObatKategoriController extends Controller
             $request,
             [
                 'id'        => 'required',
-                'nama_kategori'      => 'required',
+                'nama_kategori'      => 'required|unique:master_obat_kategori',
             ]
         );
         
