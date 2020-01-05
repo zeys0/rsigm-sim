@@ -43,16 +43,6 @@ class ObatKategoriController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
      * Store a newly created resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
@@ -85,31 +75,6 @@ class ObatKategoriController extends Controller
             );
         }
         return response()->json($response);
-    }
-
-    /**
-     * Display the specified resource.
-     *
-     * @param  \App\MasterObatKategori  $masterObatKategori
-     * @return \Illuminate\Http\Response
-     */
-    public function show(MasterObatKategori $masterObatKategori)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  \App\MasterObatKategori  $masterObatKategori
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($id)
-    {
-        if (request()->ajax()) {
-            $data = MasterObatKategori::findOrFail($id);
-            return response()->json(['result' => $data]);
-        }
     }
 
     /**

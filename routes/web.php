@@ -61,7 +61,13 @@ Route::group(
                 Route::resource('tindakan/gizi',        'TindakanGiziController');
                 Route::resource('tindakan/rawatinap',   'TindakanRawatinapController');
                 Route::resource('tindakan',             'TindakanController');
-                Route::resource('obat-kategori',             'ObatKategoriController');
+                Route::resource(
+                    'obat-kategori',
+                    'ObatKategoriController', 
+                    [
+                        'except' => [ 'create', 'show', 'edit' ]
+                    ]
+                );
                 Route::post('obat-kategori/data',             'ObatKategoriController@data')->name('obat-kategori.data');
 
                 Route::prefix('masterObatSupplier')->group(
