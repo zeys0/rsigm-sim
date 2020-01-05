@@ -3,12 +3,14 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class MasterObatKategori extends Model
 {
+    use SoftDeletes;
+    
     protected $connection = 'mysql';
     protected $table = 'master_obat_kategori';
-    protected $softDelete = true;
 
     protected $fillable = [
         'id',
