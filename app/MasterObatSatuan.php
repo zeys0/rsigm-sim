@@ -3,13 +3,11 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
-use SoftDelete;
 
 class MasterObatSatuan extends Model
 {
     protected $connection   = 'mysql';
     protected $table        = 'master_obat_satuan';
-    protected $softDelete   = true;
 
     protected $fillable     = [
         'id',
