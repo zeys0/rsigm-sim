@@ -62,8 +62,16 @@ Route::group(
                         Route::post('delete', 'KaryawanController@delete');
                     }
                 );
-                Route::resource('diagnosa', 'DiagnosaController');
-                Route::post('diagnosa/update', 'DiagnosaController@update')->name('diagnosa.update');
+                Route::prefix('diagnosa')->group(
+                    function () {
+                        Route::get('/', 'DiagnosaController@index');
+                        Route::post('data', 'DiagnosaController@data');
+                        Route::get('detail', 'DiagnosaController@detail');
+                        Route::post('create', 'DiagnosaController@create');
+                        Route::post('update', 'DiagnosaController@update');
+                        Route::post('delete', 'DiagnosaController@delete');
+                    }
+                );
                 Route::resource('datausers',            'UsersController');
                 Route::resource('pasien',               'PasienController');
                 Route::post('dataPasien',               'PasienController@dataListPasien')->name('pasien.dataPasien');
