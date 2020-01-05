@@ -2,139 +2,134 @@
 
 namespace App\Http\Controllers;
 
-use Spatie\Permission\Models\Role;
 use Illuminate\Http\Request;
 use App\Karyawan;
-use Validator;
 use Datatables;
+use DB;
 
 class KaryawanController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+
     public function index(Request $request)
     {
-        if ($request->ajax()) {
-            $data = Karyawan::latest()->get();
-            return Datatables::of($data)
-                ->addIndexColumn()
-                ->addColumn('action', function ($data) {
-                    $button = '<button type="button" name="edit" id="' . $data->id . '" class="edit btn btn-success btn-sm"><i class="fa fa-pencil-alt"></i></button>';
-                    $button .= '&nbsp;&nbsp;&nbsp;<button type="button" name="delete" id="' . $data->id . '" class="delete btn btn-danger btn-sm"><i class="fa fa-trash"></i></button>';
-                    return $button;
-                })
-                ->rawColumns(['action'])
-                ->make(true);
-        };
-
-        return view('pages.karyawan.index');
+        return view('pages.karyawan.data_karyawan');
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
+    public function create(Request $request)
     {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
-    public function store(Request $request)
-    {
-        $validasi = array(
-            'nomor_induk' => 'required|numeric',
-            'nama' => 'required',
-            'tipe' => 'required',
+        $this->validate(
+            $request,
+            [
+                'nomor_induk'       => 'required|unique:karyawan',
+                'nama'              => 'required',
+                'tipe'              => 'required',
+            ]
         );
 
-        $error = Validator::make($request->all(), $validasi);
-        if ($error->fails()) {
-            return response()->json(['errors' => $error->errors()->all()]);
+        $resultCreate = Karyawan::create(
+            [
+                'nomor_induk'   => $request->nomor_induk,
+                'nama'          => $request->nama,
+                'tipe'          => $request->tipe
+            ]
+        );
+
+        if ($resultCreate) {
+            $response   = array(
+                'status'    => true,
+                'message'   => 'Simpan data sukses.'
+            );
+        } else {
+            $response   = array(
+                'status'    => false,
+                'message'   => 'Simpan data gagal.'
+            );
         }
-
-        $karyawan_data = $request->all();
-        Karyawan::create($karyawan_data);
-
-        return response()->json(['success' => 'Data berhasil ditambah!']);
+        return response()->json($response);
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show($id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($id)
-    {
-        if (request()->ajax()) {
-            $data = Karyawan::findOrFail($id);
-            return response()->json(['result' => $data]);
-        }
-    }
-
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function update(Request $request)
     {
-        $validasi = array(
-            'nomor_induk' => 'required|numeric',
-            'nama' => 'required',
-            'tipe' => 'required',
+        $this->validate(
+            $request,
+            [
+                'id'                => 'required',
+                'nomor_induk'       => 'required|unique:karyawan',
+                'nama'              => 'required',
+                'tipe'              => 'required',
+            ]
         );
 
-        $error = Validator::make($request->all(), $validasi);
-        if ($error->fails()) {
-            return response()->json(['errors' => $error->errors()->all()]);
+        $resultUpdate = Karyawan::where('id', '=', $request->id)
+            ->update(
+                [
+                    'nomor_induk'   => $request->nomor_induk,
+                    'nama'          => $request->nama,
+                    'tipe'          => $request->tipe
+                ]
+            );
+
+        if ($resultUpdate) {
+            $response   = array(
+                'status'    => true,
+                'message'   => 'Update data sukses.'
+            );
+        } else {
+            $response   = array(
+                'status'    => false,
+                'message'   => 'Update data gagal.'
+            );
         }
-
-        $karyawan_data = array(
-            'nomor_induk'    =>  $request->nomor_induk,
-            'nama'    =>  $request->nama,
-            'tipe'    =>  $request->tipe,
-        );
-
-        Karyawan::whereId($request->hidden_id)->update($karyawan_data);
-        return response()->json(['success' => 'Data berhasil diupdate!']);
+        return response()->json($response);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy($id)
+    public function delete(Request $request)
     {
-        Karyawan::findOrFail($id)->delete();
+        $this->validate(
+            $request,
+            [
+                'id'        => 'required'
+            ]
+        );
 
-        return response()->json([
-            'success' => 'Data berhasil dihapus!'
-        ]);
+        $resultDelete = Karyawan::where('id', '=', $request->id)->delete();
+
+        if ($resultDelete) {
+            $response   = array(
+                'status'    => true,
+                'message'   => 'Hapus data sukses.'
+            );
+        } else {
+            $response   = array(
+                'status'    => false,
+                'message'   => 'Hapus data gagal.'
+            );
+        }
+        return response()->json($response);
+    }
+
+    public function data(Request $request)
+    {
+        $dataKaryawan = Karyawan::get();
+        return Datatables::of($dataKaryawan)
+            ->addColumn(
+                'action',
+                function ($data) {
+                    return '<div class="btn-group">
+                                <button id="btn-ubah" class="btn btn-xs btn-warning"
+                                    data-id="'      . $data->id      . '"
+                                    data-nama="'    . $data->nama    . '"
+                                    data-tipe="'    . $data->tipe    . '"
+                                    ><i class="icon-note"></i></button>
+                                <button id="btn-hapus" class="btn btn-xs btn-danger"
+                                    data-id="'      . $data->id      . '"
+                                    data-nama="'    . $data->nama    . '"
+                                    data-tipe="'    . $data->tipe    . '"
+                                    ><i class="icon-trash"></i></button>
+                            </div>';
+                }
+            )
+            ->addIndexColumn()
+            ->make(true);
     }
 }

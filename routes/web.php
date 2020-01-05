@@ -52,8 +52,16 @@ Route::group(
         Route::prefix('admin')->group(
             function () {
                 Route::resource('users', 'UsersController');
-                Route::resource('karyawan', 'KaryawanController');
-                Route::post('karyawan/update', 'KaryawanController@update')->name('karyawan.update');
+                Route::prefix('karyawan')->group(
+                    function () {
+                        Route::get('/', 'KaryawanController@index');
+                        Route::post('data', 'KaryawanController@data');
+                        Route::get('detail', 'KaryawanController@detail');
+                        Route::post('create', 'KaryawanController@create');
+                        Route::post('update', 'KaryawanController@update');
+                        Route::post('delete', 'KaryawanController@delete');
+                    }
+                );
                 Route::resource('diagnosa', 'DiagnosaController');
                 Route::post('diagnosa/update', 'DiagnosaController@update')->name('diagnosa.update');
                 Route::resource('datausers',            'UsersController');
