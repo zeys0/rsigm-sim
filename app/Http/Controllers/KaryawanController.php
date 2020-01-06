@@ -54,7 +54,6 @@ class KaryawanController extends Controller
             $request,
             [
                 'id'                => 'required',
-                'nomor_induk'       => 'required|unique:karyawan',
                 'nama'              => 'required',
                 'tipe'              => 'required',
             ]
@@ -63,7 +62,6 @@ class KaryawanController extends Controller
         $resultUpdate = Karyawan::where('id', '=', $request->id)
             ->update(
                 [
-                    'nomor_induk'   => $request->nomor_induk,
                     'nama'          => $request->nama,
                     'tipe'          => $request->tipe
                 ]
@@ -117,14 +115,16 @@ class KaryawanController extends Controller
                 function ($data) {
                     return '<div class="btn-group">
                                 <button id="btn-ubah" class="btn btn-xs btn-warning"
-                                    data-id="'      . $data->id      . '"
-                                    data-nama="'    . $data->nama    . '"
-                                    data-tipe="'    . $data->tipe    . '"
+                                    data-id="'              . $data->id      . '"
+                                    data-nomor_induk="'     . $data->nomor_induk    . '"
+                                    data-nama="'            . $data->nama    . '"
+                                    data-tipe="'            . $data->tipe    . '"
                                     ><i class="icon-note"></i></button>
                                 <button id="btn-hapus" class="btn btn-xs btn-danger"
-                                    data-id="'      . $data->id      . '"
-                                    data-nama="'    . $data->nama    . '"
-                                    data-tipe="'    . $data->tipe    . '"
+                                    data-id="'              . $data->id      . '"
+                                    data-nomor_induk="'     . $data->nomor_induk    . '"
+                                    data-nama="'            . $data->nama    . '"
+                                    data-tipe="'            . $data->tipe    . '"
                                     ><i class="icon-trash"></i></button>
                             </div>';
                 }

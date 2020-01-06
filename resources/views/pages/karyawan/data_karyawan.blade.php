@@ -115,7 +115,7 @@
             sort: true,
             processing: true,
             serverSide: true,
-            order: [],
+            order: [1, 'ASC'],
             ajax: {
                 headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
                 url: "{{ url('admin/karyawan/data') }}",
@@ -141,8 +141,8 @@
             $('#form-detail').parsley().validate();
             $('#btn-simpan').attr('disabled', 'disabled');
             $('#modal-detail').modal('show');
-            $('#nama').select();
-            $('#nama').focus();
+            $('#nomor_induk').select();
+            $('#nomor_induk').focus();
         });
 
         $('#tabel-data').on('click', '#btn-ubah', function () {
@@ -151,16 +151,16 @@
             $('#modal-title').html('Edit Data');
             $('#btn-simpan').html('Simpan');
             $('#btn-simpan').attr('class', 'btn btn-warning');
-            $('#form-detail').attr('action', '{{ url("admin/masterObatSupplier/update") }}')
+            $('#form-detail').attr('action', '{{ url("admin/karyawan/update") }}')
             $('#id').val($(this).data('id'));
-            $('#nomor_induk').val($(this).data('nomor_induk'));
+            $('#nomor_induk').val($(this).data('nomor_induk')).prop("disabled", true);
             $('#nama').val($(this).data('nama'));
             $('#tipe').val($(this).data('tipe'));
             $('#btn-simpan').removeAttr('disabled');
             $('#form-detail').parsley().validate();
             $('#modal-detail').modal('show');
-            $('#nama').select();
-            $('#nama').focus();
+            $('#nomor_induk').select();
+            $('#nomor_induk').focus();
         });
 
         $('#tabel-data').on('click', '#btn-hapus', function () {
