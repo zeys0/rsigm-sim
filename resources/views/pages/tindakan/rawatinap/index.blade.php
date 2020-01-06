@@ -27,7 +27,7 @@
                             <thead>
                                 <th>No</th>
                                 <th>Tindakan</th>
-                                <th>Harga</th>
+                                <th style="text-align: left !important;">Harga</th>
                                 <th>Aksi</th>
                             </thead>
                         </table>
@@ -93,8 +93,11 @@
             },
             columns: [{
                     data: 'DT_RowIndex',
-                    'searchable': false,
-                    'orderable': false
+                    searchable: false,
+                    orderable: false,
+                    width: '40px',
+                    class: 'text-center',
+
                 },
                 {
                     data: 'tindakan',
@@ -103,11 +106,20 @@
                 {
                     data: 'harga',
                     name: 'harga',
+                    orderable: true,
+                    class: 'text-right',
+                    width: '120px',
+                    render: $.fn.dataTable.render.number('.', '.', 0)
+
+
                 },
                 {
                     data: 'action',
                     name: 'action',
-                    orderable: false
+                    orderable: false,
+                    searchable: false,
+                    width: '50px',
+                    class: 'text-center',
                 },
             ]
         });

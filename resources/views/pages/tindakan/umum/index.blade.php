@@ -27,7 +27,7 @@
                             <thead>
                                 <th>No</th>
                                 <th>Tindakan</th>
-                                <th>Harga</th>
+                                <th style="text-align: left !important;">Harga</th>
                                 <th>Aksi</th>
                             </thead>
                         </table>
@@ -93,8 +93,10 @@
             },
             columns: [{
                     data: 'DT_RowIndex',
-                    'searchable': false,
-                    'orderable': false
+                    searchable: false,
+                    orderable: false,
+                    width: '40px',
+                    class: 'text-center',
 
                 },
                 {
@@ -104,13 +106,20 @@
                 {
                     data: 'harga',
                     name: 'harga',
-                    'orderable': true
+                    orderable: true,
+                    class: 'text-right',
+                    width: '120px',
+                    render: $.fn.dataTable.render.number('.', '.', 0)
+
 
                 },
                 {
                     data: 'action',
                     name: 'action',
-                    orderable: false
+                    orderable: false,
+                    searchable: false,
+                    width: '50px',
+                    class: 'text-center',
                 },
             ]
         });
@@ -137,7 +146,7 @@
             $('#header-modal').css('color', '#fff');
             $('.modal-title').text('Edit data');
             $('#btn-simpan').html('Simpan');
-            $('#btn-simpan').attr('class', 'btn btn-danger');
+            $('#btn-simpan').attr('class', 'btn btn-warning');
             $('#formTindakan').attr('action', '{{ url("admin/tindakan/update") }}');
             $('#formTindakan').parsley().validate();
             $('#type-submit').val('edit');
