@@ -91,27 +91,46 @@ class ObatKategoriController extends Controller
             $request,
             [
                 'id'        => 'required',
-                'nama_kategori'      => 'required|unique:master_obat_kategori',
+                'nama_kategori'      => 'required',
             ]
         );
         
-        $resultUpdate = MasterObatKategori::where('id', '=', $request->id)
-            ->update(
-                [
-                    'nama_kategori'     => $request->nama_kategori,
-                ]
-            );
+        $checkNama = MasterObatKategori::where('nama_kategori', '=', $request->nama_kategori)->count();
+        $checkNamaID = MasterObatKategori::where('nama_kategori', '=', $request->nama_kategori)->where('id', '=', $request->id)->count();
 
-        if ($resultUpdate) {
-            $response   = array(
-                'status'    => true,
-                'message'   => 'Update data sukses.'
-            );
-        } else {
+        if ($checkNama == 0) {
+            $resultUpdate = MasterObatKategori::where('id', '=', $request->id)
+                ->update(
+                    [
+                        'nama_kategori'     => $request->nama_kategori,
+                    ]
+                );
+        } else if ($checkNamaID == 1) {
+            $resultUpdate = MasterObatKategori::where('id', '=', $request->id)
+                ->update(
+                    [
+                        'nama_kategori'     => $request->nama_kategori,
+                    ]
+                );
+        }
+        
+        if (!isset($resultUpdate)) {
             $response   = array(
                 'status'    => false,
-                'message'   => 'Update data gagal.'
+                'message'   => 'Update data gagal. Nama kategori telah ada!'
             );
+        } else {
+            if ($resultUpdate) {
+                $response   = array(
+                    'status'    => true,
+                    'message'   => 'Update data sukses.'
+                );
+            } else {
+                $response   = array(
+                    'status'    => false,
+                    'message'   => 'Update data gagal.'
+                );
+            }
         }
         return response()->json($response);
     }
