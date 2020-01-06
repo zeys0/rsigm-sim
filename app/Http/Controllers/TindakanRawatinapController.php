@@ -26,7 +26,7 @@ class TindakanRawatinapController extends Controller
             return DataTables::of($tindakan)
                 ->addColumn('action', function ($tindakan) {
                     $button = '<button class="btn btn-success btn-sm btn-edit" data-id="' . $tindakan->id . '" data-tindakan="' . $tindakan->tindakan . '" data-harga="' . $tindakan->harga . '"><i class="fas fa-pencil-alt"></i></button>';
-                    $button .= '&nbsp;&nbsp;&nbsp;<button type="button" class="btn btn-sm btn-danger btn-delete" name="edit" data-id="' . $tindakan['id'] . '" data-token="' . csrf_token() . '"><i class="fas fa-trash"></i></button>';
+                    $button .= '&nbsp;&nbsp;&nbsp;<button type="button" class="btn btn-sm btn-danger btn-delete" name="edit" data-id="' . $tindakan->id . '" data-token="' . csrf_token() . '"><i class="fas fa-trash"></i></button>';
                     return $button;
                 })
                 ->rawColumns(['action'])

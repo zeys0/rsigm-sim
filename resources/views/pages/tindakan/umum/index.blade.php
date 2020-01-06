@@ -85,7 +85,7 @@
 @push('javascript')
 <script>
     $(document).ready(function () {
-        $('#table_tindakan').DataTable({
+        var tabel = $('#table_tindakan').DataTable({
             processing: true,
             serverSide: true,
             ajax: {
@@ -149,7 +149,7 @@
                 $('#formTindakan').ajaxForm({
                     success: function (response) {
                         if (response.status == true) {
-                            table.ajax.reload();
+                            tabel.ajax.reload();
                             swal({
                                 title: response.message,
                                 type: 'success',
@@ -158,7 +158,7 @@
                             $('#formTindakan')[0].reset();
                             $('#tindakanModal').modal('hide');
                         } else {
-                            table.ajax.reload();
+                            tabel.ajax.reload();
                             swal({
                                 title: response.message,
                                 type: 'error',
