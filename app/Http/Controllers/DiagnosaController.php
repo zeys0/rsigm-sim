@@ -53,27 +53,47 @@ class DiagnosaController extends Controller
             $request,
             [
                 'id'        => 'required',
-                'diagnosa'  => 'required|unique:master_diagnosa',
+                'diagnosa'  => 'required',
             ]
         );
 
-        $resultUpdate = MasterDiagnosa::where('id', '=', $request->id)
-            ->update(
-                [
-                    'diagnosa'  => $request->diagnosa,
-                ]
-            );
+        $checkDiagnosa = MasterDiagnosa::where('diagnosa', '=', $request->diagnosa)->count();
+        $checkId       = MasterDiagnosa::where('id', '=', $request->id)->where('diagnosa', '=', $request->diagnosa)->count();
 
-        if ($resultUpdate) {
-            $response   = array(
-                'status'    => true,
-                'message'   => 'Update data sukses.'
-            );
-        } else {
+        if ($checkId == 1) {
+            $resultUpdate = MasterDiagnosa::where('id', '=', $request->id)
+                ->update(
+                    [
+                        'diagnosa'  => $request->diagnosa,
+                    ]
+                );
+        } else if ($checkDiagnosa == 0) {
+            $resultUpdate = MasterDiagnosa::where('id', '=', $request->id)
+                ->update(
+                    [
+                        'diagnosa'  => $request->diagnosa,
+                    ]
+                );
+        }
+
+
+        if (!isset($resultUpdate)) {
             $response   = array(
                 'status'    => false,
-                'message'   => 'Update data gagal.'
+                'message'   => 'Update data gagal, Diagnosa sudah ada!'
             );
+        } else {
+            if ($resultUpdate) {
+                $response   = array(
+                    'status'    => true,
+                    'message'   => 'Update data sukses.'
+                );
+            } else {
+                $response   = array(
+                    'status'    => false,
+                    'message'   => 'Update data gagal.'
+                );
+            }
         }
         return response()->json($response);
     }
