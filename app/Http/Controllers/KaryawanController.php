@@ -54,29 +54,50 @@ class KaryawanController extends Controller
             $request,
             [
                 'id'                => 'required',
+                'nomor_induk'       => 'required',
                 'nama'              => 'required',
                 'tipe'              => 'required',
             ]
         );
 
-        $resultUpdate = Karyawan::where('id', '=', $request->id)
-            ->update(
-                [
-                    'nama'          => $request->nama,
-                    'tipe'          => $request->tipe
-                ]
-            );
+        $checkNomor = Karyawan::where('nomor_induk', '=', $request->nomor_induk)->count();
+        $checkId    = Karyawan::where('id', '=', $request->id)->where('nomor_induk', '=', $request->nomor_induk)->count();
+        if ($checkNomor == 0) {
+            $resultUpdate = Karyawan::where('id', '=', $request->id)
+                ->update(
+                    [
+                        'nama'          => $request->nama,
+                        'nomor_induk'   => $request->nomor_induk,
+                        'tipe'          => $request->tipe
+                    ]
+                );
+        } else if ($checkId == 1) {
+            $resultUpdate = Karyawan::where('id', '=', $request->id)
+                ->update(
+                    [
+                        'nama'          => $request->nama,
+                        'tipe'          => $request->tipe
+                    ]
+                );
+        }
 
-        if ($resultUpdate) {
-            $response   = array(
-                'status'    => true,
-                'message'   => 'Update data sukses.'
-            );
-        } else {
+        if (!isset($resultUpdate)) {
             $response   = array(
                 'status'    => false,
-                'message'   => 'Update data gagal.'
+                'message'   => 'Update data gagal, Nomor Induk telah digunakan!'
             );
+        } else {
+            if ($resultUpdate) {
+                $response   = array(
+                    'status'    => true,
+                    'message'   => 'Update data sukses.'
+                );
+            } else {
+                $response   = array(
+                    'status'    => false,
+                    'message'   => 'Update data gagal.'
+                );
+            }
         }
         return response()->json($response);
     }

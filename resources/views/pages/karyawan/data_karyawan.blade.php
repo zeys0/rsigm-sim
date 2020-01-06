@@ -9,7 +9,7 @@
     <div class="page-inner py-5">
         <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
             <div>
-                <h2 class="text-white pb-2 fw-bold">Data Supplier</h2>
+                <h2 class="text-white pb-2 fw-bold">Data Karyawan</h2>
             </div>
             <!-- <div class="ml-md-auto py-2 py-md-0">
           <button type="button" id="btn-tambah" class="btn btn-sm btn-white btn-round mr-2" style="font-weight: bold;">Tambah Data</button>
@@ -81,7 +81,7 @@
                             <div class="form-group form-inline">
                                 <label class="col-md-4 col-form-label" style="text-align: left;">Tipe</label>
                                 <div class="col-md-8 p-0">
-                                    <select name="tipe" id="tipe" class="form-control" placeholder="Tipe Karyawan"
+                                    <select name="tipe" id="tipe" class="w-100 form-control" placeholder="Tipe Karyawan"
                                         required data-parsley-errors-messages-disabled>
                                         <option value="" disabled selected>Tipe Karyawan</option>
                                         <option id="opsi-dokter" value="Dokter">Dokter</option>
@@ -153,7 +153,7 @@
             $('#btn-simpan').attr('class', 'btn btn-warning');
             $('#form-detail').attr('action', '{{ url("admin/karyawan/update") }}')
             $('#id').val($(this).data('id'));
-            $('#nomor_induk').val($(this).data('nomor_induk')).prop("disabled", true);
+            $('#nomor_induk').val($(this).data('nomor_induk'));
             $('#nama').val($(this).data('nama'));
             $('#tipe').val($(this).data('tipe'));
             $('#btn-simpan').removeAttr('disabled');
@@ -183,6 +183,7 @@
                 }
             }).then((Delete) => {
                 if (Delete) {
+                    $('#overlay').show();
                     $.ajax({
                         type: 'ajax',
                         method: 'post',
@@ -195,6 +196,7 @@
                         dataType: 'json',
                         success: function (response) {
                             tabel.ajax.reload();
+                            $('#overlay').hide();
                             swal({
                                 title: response.message,
                                 type: 'success',
@@ -203,6 +205,7 @@
                         },
                         error: function () {
                             tabel.ajax.reload();
+                            $('#overlay').hide();
                             swal({
                                 title: response.message,
                                 type: 'error',
