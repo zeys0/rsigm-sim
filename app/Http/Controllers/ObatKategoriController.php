@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\MasterObatKategori;
+use App\MasterObat;
 use Illuminate\Http\Request;
 use DataTables;
 use DB;
@@ -130,12 +131,9 @@ class ObatKategoriController extends Controller
             ]
         );
 
-        $resultCheck = DB::select(
-            "SELECT * FROM master_obat 
-            WHERE kategori_id=$request->id AND deleted_at IS NULL;"
-        );
+        $resultCheck = MasterObat::where('kategori_id', $request->id)->count();
 
-        if (count($resultCheck)==0) {
+        if ($resultCheck==0) {
             $resultDelete = MasterObatKategori::findOrFail($request->id)->delete();
             if ($resultDelete) {
                 $response   = array(
