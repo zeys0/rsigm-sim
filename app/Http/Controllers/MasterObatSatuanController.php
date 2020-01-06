@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\MasterObatSatuan;
+use App\MasterObat;
 use Illuminate\Http\Request;
 use DataTables;
 use DB;
@@ -132,12 +133,9 @@ class MasterObatSatuanController extends Controller
             ]
         );
 
-        $resultCheck = DB::select(
-            "SELECT * FROM master_obat 
-            WHERE satuan_id=$request->id AND deleted_at IS NULL;"
-        );
+        $resultCheck = MasterObat::where('satuan_id', $request->id)->count();
 
-        if (count($resultCheck)==0) {
+        if ($resultCheck==0) {
             $resultDelete = MasterObatSatuan::findOrFail($request->id)->delete();
             if ($resultDelete) {
                 $response   = array(
