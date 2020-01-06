@@ -25,11 +25,21 @@ class TindakanGiziController extends Controller
             $tindakan = MasterTindakan::where('type', 'Gizi')->where('deleted_at', null)->latest();
             return DataTables::of($tindakan)
                 ->addColumn('action', function ($tindakan) {
-                    $button = '<button class="btn btn-success btn-sm btn-edit" data-id="' . $tindakan->id . '" data-tindakan="' . $tindakan->tindakan . '" data-harga="' . $tindakan->harga . '"><i class="fas fa-pencil-alt"></i></button>';
-                    $button .= '&nbsp;&nbsp;&nbsp;<button type="button" class="btn btn-sm btn-danger btn-delete" name="edit" data-id="' . $tindakan->id . '" data-token="' . csrf_token() . '"><i class="fas fa-trash"></i></button>';
+                    $button = '<div class="btn-group">
+                                    <button class="btn btn-warning btn-xs btn-edit"
+                                        data-id="'          . $tindakan->id         . '" 
+                                        data-tindakan="'    . $tindakan->tindakan   . '" 
+                                        data-harga="'       . $tindakan->harga      . '">
+                                    <i class="icon-note"></i></button>
+                                    <button class="btn btn-xs btn-danger btn-delete" 
+                                        data-id="'          . $tindakan->id         . '" 
+                                        data-token="'       . csrf_token()          . '">
+                                    <i class="icon-trash"></i></button>
+                                </div>';
                     return $button;
                 })
                 ->rawColumns(['action'])
+                ->addIndexColumn()
                 ->make(true);
         }
     }

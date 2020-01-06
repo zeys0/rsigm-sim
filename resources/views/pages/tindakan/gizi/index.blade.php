@@ -25,7 +25,7 @@
                     <div class="table-responsive">
                         <table class="table table-striped" id="table_tindakan">
                             <thead>
-                                <th>Id</th>
+                                <th>No</th>
                                 <th>Tindakan</th>
                                 <th>Harga</th>
                                 <th>Aksi</th>
@@ -92,8 +92,9 @@
                 url: "{{ url('admin/tindakan/gizi/data') }}",
             },
             columns: [{
-                    data: 'id',
-                    name: 'id',
+                    data: 'DT_RowIndex',
+                    'searchable': false,
+                    'orderable': false
                 },
                 {
                     data: 'tindakan',
@@ -215,7 +216,7 @@
                             "_token": token,
                         },
                         success: function (response) {
-                            table.ajax.reload();
+                            tabel.ajax.reload();
                             swal({
                                 title: response.message,
                                 type: "success",
@@ -223,7 +224,7 @@
                             });
                         },
                         fail: function (response) {
-                            table.ajax.reload();
+                            tabel.ajax.reload();
                             swal({
                                 title: response.message,
                                 type: "error",
