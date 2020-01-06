@@ -3,16 +3,18 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class MasterTindakan extends Model
 {
+    use SoftDeletes;
     protected $connection   = 'mysql';
     protected $table        = 'master_tindakan';
     protected $softDelete   = true;
 
     protected $fillable     = [
         'id',
-        'log_type',
+        'type',
         'tindakan',
         'master_unit_id',
         'harga',

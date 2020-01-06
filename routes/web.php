@@ -1,5 +1,4 @@
 <?php
-// use Auth;
 
 Route::get(
     '/',
@@ -14,9 +13,12 @@ Route::get(
 
 Auth::routes();
 
-Route::get('mukosa', function () {
-    return view('pages.odontogram.form_mukosa');
-});
+Route::get(
+    'mukosa', 
+    function () {
+        return view('pages.odontogram.form_mukosa');
+    }
+);
 
 Route::group(
     ['middleware' => 'auth'],
@@ -49,7 +51,23 @@ Route::group(
 
         Route::prefix('admin')->group(
             function () {
-                Route::resource('users', 'UsersController');
+                Route::resource('datausers',            'UsersController');
+                Route::resource('pasien',               'PasienController');
+                Route::post('dataPasien',               'PasienController@dataListPasien')->name('pasien.dataPasien');
+                Route::resource('tindakan/gizi',        'TindakanGiziController');
+                Route::resource('tindakan/rawatinap',   'TindakanRawatinapController');
+                Route::resource('tindakan',             'TindakanController');
+
+                Route::prefix('masterObatSupplier')->group(
+                    function () {
+                        Route::get('/', 'MasterObatSupplierController@index');
+                        Route::post('data', 'MasterObatSupplierController@data');
+                        Route::get('detail', 'MasterObatSupplierController@detail');
+                        Route::post('create', 'MasterObatSupplierController@create');
+                        Route::post('update', 'MasterObatSupplierController@update');
+                        Route::post('delete', 'MasterObatSupplierController@delete');
+                    }
+                );
             }
         );
 
@@ -99,19 +117,21 @@ Route::group(
             }
         );
 
-        Route::prefix('rujukan_eksternal')->group(
+        Route::prefix('rujukanEksternal')->group(
             function () {
                 Route::get('', 'RujukanEksternalController@index');
-                Route::post('create', 'RujukanEksternalController@createRujukan');
+                Route::get('add', 'RujukanEksternalController@add');
+                Route::post('create', 'RujukanEksternalController@create');
+                Route::post('store', 'DatatablesController@dataRujukanEksternal');
                 Route::post('update', 'RujukanEksternalController@update');
                 Route::get('delete', 'RujukanEksternalController@delete');
+                Route::get('printPdf', 'RujukanEksternalController@printPdf');
             }
         );
 
         Route::prefix('master')->group(
             function () {
                 Route::get('optionPasien', 'IgdController@dataPasienSelectOption');
-                Route::get('optionDokter', 'IgdController@dataDokterSelectOption');
                 Route::get('getDetailPasien', 'IgdController@dataDetailPasien');
                 Route::get('formPasienDetail', 'IgdController@formDetailPasien');
                 Route::get('showFormPasienDetail', 'PendaftaranController@showFormDetailPasien');

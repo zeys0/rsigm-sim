@@ -44,10 +44,12 @@
                             "name": "wajah_simetris",
                             "options": [
                                 {
-                                    "value": "Simetris"
+                                    "value": "Simetris",
+                                    "label": "Simetris"
                                 },
                                 {
-                                    "value": "Asimetris"
+                                    "value": "Asimetris",
+                                    "label": "Asimetris"
                                 }
                             ]
                         },
@@ -57,10 +59,12 @@
                             "name": "pipi_simetris",
                             "options": [
                                 {
-                                    "value": "Simetris"
+                                    "value": "Simetris",
+                                    "label": "Simetris"
                                 },
                                 {
-                                    "value": "Asimetris"
+                                    "value": "Asimetris",
+                                    "label": "Asimetris"
                                 }
                             ]
                         },
@@ -70,10 +74,12 @@
                             "name": "bibir_simetris",
                             "options": [
                                 {
-                                    "value": "Simetris"
+                                    "value": "Simetris",
+                                    "label": "Simetris"
                                 },
                                 {
-                                    "value": "Asimetris"
+                                    "value": "Asimetris",
+                                    "label": "Asimetris"
                                 }
                             ]
                         },
@@ -83,10 +89,12 @@
                             "name": "limfenodi_teraba",
                             "options": [
                                 {
-                                    "value": "Teraba"
+                                    "value": "Teraba",
+                                    "label": "Teraba"
                                 },
                                 {
-                                    "value": "Tidak Teraba"
+                                    "value": "Tidak Teraba",
+                                    "label": "Tidak Teraba"
                                 }
                             ]
                         }
@@ -103,10 +111,12 @@
                             "name": "mukosa_pipi_sehat",
                             "options": [
                                 {
-                                    "value": "Sehat"
+                                    "value": "Sehat",
+                                    "label": "Sehat"
                                 },
                                 {
-                                    "value": "Ada Kelainan"
+                                    "value": "Ada Kelainan",
+                                    "label": "Ada Kelainan"
                                 }
                             ]
                         },
@@ -143,13 +153,16 @@
                             "name": "oklusi",
                             "options": [
                                 {
-                                    "value": "Normal Bite"
+                                    "value": "Normal Bite",
+                                    "label": "Normal Bite"
                                 },
                                 {
-                                    "value": "Cross Bite"
+                                    "value": "Cross Bite",
+                                    "label": "Cross Bite"
                                 },
                                 {
-                                    "value": "Steep Bite"
+                                    "value": "Steep Bite",
+                                    "label": "Steep Bite"
                                 }
                             ]
                         },
@@ -159,16 +172,20 @@
                             "name": "torus_palatinus",
                             "options": [
                                 {
-                                    "value": "Tidak Ada"
+                                    "value": "Tidak Ada",
+                                    "label": "Tidak Ada"
                                 },
                                 {
-                                    "value": "Kecil Sedang"
+                                    "value": "Kecil Sedang",
+                                    "label": "Kecil Sedang"
                                 },
                                 {
-                                    "value": "Besar"
+                                    "value": "Besar",
+                                    "label": "Besar"
                                 },
                                 {
-                                    "value": "Multiple"
+                                    "value": "Multiple",
+                                    "label": "Multiple"
                                 }
                             ]
                         },
@@ -178,16 +195,20 @@
                             "name": "torus_mandibularis",
                             "options": [
                                 {
-                                    "value": "Tidak Ada"
+                                    "value": "Tidak Ada",
+                                    "label": "Tidak Ada"
                                 },
                                 {
-                                    "value": "Sisi Kiri"
+                                    "value": "Sisi Kiri",
+                                    "label": "Sisi Kiri"
                                 },
                                 {
-                                    "value": "Sisi Kanan"
+                                    "value": "Sisi Kanan",
+                                    "label": "Sisi Kanan"
                                 },
                                 {
-                                    "value": "Kedua Sisi"
+                                    "value": "Kedua Sisi",
+                                    "label": "Kedua Sisi"
                                 }
                             ]
                         },
@@ -197,13 +218,16 @@
                             "name": "palatum",
                             "options": [
                                 {
-                                    "value": "Dalam"
+                                    "value": "Dalam",
+                                    "label": "Dalam"
                                 },
                                 {
-                                    "value": "Sedang"
+                                    "value": "Sedang",
+                                    "label": "Sedang"
                                 },
                                 {
-                                    "value": "Rendah"
+                                    "value": "Rendah",
+                                    "label": "Rendah"
                                 }
                             ]
                         },
@@ -213,12 +237,12 @@
                             "name": "diastema",
                             "options": [
                                 {
-                                
-                                    "value": "Tidak Ada"
+                                    "value": "Tidak Ada",
+                                    "label": "Tidak Ada"
                                 },
                                 {
-                                
-                                    "value": "Ada"
+                                    "value": "Ada",
+                                    "label": "Ada"
                                 }
                             ]
                         },
@@ -233,10 +257,12 @@
                             "name": "gigi_anomali",
                             "options": [
                                 {
-                                    "value": "Tidak Ada"
+                                    "value": "Tidak Ada",
+                                    "label": "Tidak Ada"
                                 },
                                 {
-                                    "value": "Ada"
+                                    "value": "Ada",
+                                    "label": "Ada"
                                 }
                             ]
                         },
@@ -285,7 +311,31 @@
             }
         ]
     },
-    "3. Pemeriksaan Penunjang": {
+    "3. Mukosa Mulut": {
+        "type": "mukosa",
+        "content": [
+            [
+                {
+                    "type": "textarea",
+                    "label": "Tindakan",
+                    "name": "tindakan"
+                }
+            ]
+        ]
+    },
+    "4. Odontogram Awal": {
+        "type": "odontogram",
+        "content": [
+            [
+                {
+                    "type": "textarea",
+                    "label": "Tindakan",
+                    "name": "tindakan"
+                }
+            ]
+        ]
+    },
+    "5. Pemeriksaan Penunjang": {
         "type": "normal",
         "content": [
             [
@@ -295,35 +345,43 @@
                     "options": [
                         {
                             "name": "radiologi_cbct",
-                            "label": "CBCT"
+                            "label": "CBCT",
+                            "value": "CBCT"
                         },
                         {
                             "name": "radiologi_panoramik",
-                            "label": "Panoramik"
+                            "label": "Panoramik",
+                            "value": "Panoramik"
                         },
                         {
                             "name": "radiologi_sefalometri_lateral",
-                            "label": "Sefalometri Lateral"
+                            "label": "Sefalometri Lateral",
+                            "value": "Sefalometri Lateral"
                         },
                         {
                             "name": "radiologi_sefalometri_pa",
-                            "label": "Sefalometri PA"
+                            "label": "Sefalometri PA",
+                            "value": "Sefalometri PA"
                         },
                         {
                             "name": "radiologi_sendi_temporomandibula",
-                            "label": "Sendi Temporomandibula"
+                            "label": "Sendi Temporomandibula",
+                            "value": "Sendi Temporomandibula"
                         },
                         {
                             "name": "radiologi_bitewing",
-                            "label": "Bitewing"
+                            "label": "Bitewing",
+                            "value": "Bitewing"
                         },
                         {
                             "name": "radiologi_periapikal_regio",
-                            "label": "Periapikal, regio"
+                            "label": "Periapikal, regio",
+                            "value": "Periapikal, regio"
                         },
                         {
                             "name": "radiologi_lainnya",
-                            "label": "Lainnya"
+                            "label": "Lainnya",
+                            "value": "Lainnya"
                         }
                     ]
                 },
@@ -343,11 +401,13 @@
                     "options": [
                         {
                             "name": "laboratorium_darah_rutin",
-                            "label": "Darah Rutin"
+                            "label": "Darah Rutin",
+                            "value": "Darah Rutin"
                         },
                         {
                             "name": "laboratorium_lainnya",
-                            "label": "Lainnya"
+                            "label": "Lainnya",
+                            "value": "Lainnya"
                         }
                     ]
                 },
@@ -403,7 +463,7 @@
             ]
         ]
     },
-    "4. Perawat": {
+    "6. Perawat": {
         "type": "normal",
         "content": [
             [
@@ -413,13 +473,16 @@
                     "name": "perawat_skrining_nyeri",
                     "options": [
                         {
-                            "value": "Tidak Nyeri"
+                            "value": "Tidak Nyeri",
+                            "label": "Tidak Nyeri"
                         },
                         {
-                            "value": "Nyeri Kronis"
+                            "value": "Nyeri Kronis",
+                            "label": "Nyeri Kronis"
                         },
                         {
-                            "value": "Nyeri Akut"
+                            "value": "Nyeri Akut",
+                            "label": "Nyeri Akut"
                         }
                     ]
                 },
@@ -449,27 +512,33 @@
                     "options": [
                         {
                             "name": "nyeri_hilang_bila_minum_obat",
-                            "label": "Minum Obat"
+                            "label": "Minum Obat",
+                            "value": "Minum Obat"
                         },
                         {
                             "name": "nyeri_hilang_bila_mendengar_musik",
-                            "label": "Mendengar Musik"
+                            "label": "Mendengar Musik",
+                            "value": "Mendengar Musik"
                         },
                         {
                             "name": "nyeri_hilang_bila_istirahat",
-                            "label": "Istirahat"
+                            "label": "Istirahat",
+                            "value": "Istirahat"
                         },
                         {
                             "name": "nyeri_hilang_bila_berubah_posisi",
-                            "label": "Berubah Posisi / Tidur"
+                            "label": "Berubah Posisi / Tidur",
+                            "value": "Berubah Posisi / Tidur"
                         },
                         {
                             "name": "nyeri_hilang_bila_lain",
-                            "label": "Lain-lain"
+                            "label": "Lain-lain",
+                            "value": "Lain-lain"
                         },
                         {
                             "name": "nyeri_hilang_bila_pemeriksaan",
-                            "label": "Pemeriksaan intensif nyeri:"
+                            "label": "Pemeriksaan intensif nyeri",
+                            "value": "Pemeriksaan intensif nyeri"
                         }
                     ]
                 },
@@ -479,10 +548,12 @@
                     "name": "perkusi",
                     "options": [
                         {
-                            "value": "Sakit"
+                            "value": "Sakit",
+                            "label": "Sakit"
                         },
                         {
-                            "value": "Tidak Sakit"
+                            "value": "Tidak Sakit",
+                            "label": "Tidak Sakit"
                         }
                     ]
                 },
@@ -492,10 +563,12 @@
                     "name": "tes_sensitifitas",
                     "options": [
                         {
-                            "value": "Sakit"
+                            "value": "Sakit",
+                            "label": "Sakit"
                         },
                         {
-                            "value": "Tidak Sakit"
+                            "value": "Tidak Sakit",
+                            "label": "Tidak Sakit"
                         }
                     ]
                 },
@@ -505,10 +578,12 @@
                     "name": "tes_angin_sakit",
                     "options": [
                         {
-                            "value": "Sakit"
+                            "value": "Sakit",
+                            "label": "Sakit"
                         },
                         {
-                            "value": "Tidak Sakit"
+                            "value": "Tidak Sakit",
+                            "label": "Tidak Sakit"
                         }
                     ]
                 },
@@ -518,13 +593,16 @@
                     "name": "status_fungsional",
                     "options": [
                         {
-                            "value": "Mandiri"
+                            "value": "Mandiri",
+                            "label": "Mandiri"
                         },
                         {
-                            "value": "Perlu bantuan, Sebutkan"
+                            "value": "Perlu bantuan, Sebutkan",
+                            "label": "Perlu bantuan, Sebutkan"
                         },
                         {
-                            "value": "Ketergantungan total, dilaporkan kedokter pukul"
+                            "value": "Ketergantungan total, dilaporkan kedokter pukul",
+                            "label": "Ketergantungan total, dilaporkan kedokter pukul"
                         }
                     ]
                 },
@@ -549,10 +627,12 @@
                     "name": "a_bahasa_sehari_hari",
                     "options": [
                         {
-                            "value": "Indonesia"
+                            "value": "Indonesia",
+                            "label": "Indonesia"
                         },
                         {
-                            "value": "Lainnya"
+                            "value": "Lainnya",
+                            "label": "Lainnya"
                         }
                     ]
                 },
@@ -608,27 +688,33 @@
                     "options": [
                         {
                             "name": "d_topik_kebutuhan_edukasi_pasien_pengetahuan",
-                            "label": "Pengetahuan tentang penyakit/diagnosis"
+                            "label": "Pengetahuan tentang penyakit/diagnosis",
+                            "value": "Pengetahuan tentang penyakit/diagnosis"
                         },
                         {
                             "name": "d_topik_kebutuhan_edukasi_pasien_rencana_tindakan_medis",
-                            "label": "Rencana tindakan medis"
+                            "label": "Rencana tindakan medis",
+                            "value": "Rencana tindakan medis"
                         },
                         {
                             "name": "d_topik_kebutuhan_edukasi_pasien_manajemen_nyeri",
-                            "label": "Manajemen nyeri"
+                            "label": "Manajemen nyeri",
+                            "value": "Manajemen nyeri"
                         },
                         {
                             "name": "d_topik_kebutuhan_edukasi_pasien_cara_menyikat_gigi",
-                            "label": "Cara menyikat gigi"
+                            "label": "Cara menyikat gigi",
+                            "value": "Cara menyikat gigi"
                         },
                         {
                             "name": "d_topik_kebutuhan_edukasi_pasien_penggunaan",
-                            "label": "Penggunaan obat"
+                            "label": "Penggunaan obat",
+                            "value": "Penggunaan obat"
                         },
                         {
                             "name": "d_topik_kebutuhan_edukasi_pasien_lainnya",
-                            "label": "Lainnya"
+                            "label": "Lainnya",
+                            "value": "Lainnya"
                         }
                     ]
                 },
@@ -640,7 +726,7 @@
             ]
         ]
     },
-    "5. Psiko-Sosio-Spiritual-Ekonomi": {
+    "7. Psiko-Sosio-Spiritual-Ekonomi": {
         "type": "normal",
         "content": [
             [
@@ -650,35 +736,43 @@
                     "options": [
                         {
                             "name": "status_psikologi_marah",
-                            "label": "Marah"
+                            "label": "Marah",
+                            "value": "Marah"
                         },
                         {
                             "name": "status_psikologi_takut",
-                            "label": "Takut"
+                            "label": "Takut",
+                            "value": "Takut"
                         },
                         {
                             "name": "status_psikologi_cemas",
-                            "label": "Cemas"
+                            "label": "Cemas",
+                            "value": "Cemas"
                         },
                         {
                             "name": "status_psikologi_depresi",
-                            "label": "Depresi"
+                            "label": "Depresi",
+                            "value": "Depresi"
                         },
                         {
                             "name": "status_psikologi_gelisah",
-                            "label": "Gelisah"
+                            "label": "Gelisah",
+                            "value": "Gelisah"
                         },
                         {
                             "name": "status_psikologi_kecenderungan",
-                            "label": "Kecenderungan Bunuh Diri"
+                            "label": "Kecenderungan Bunuh Diri",
+                            "value": "Kecenderungan Bunuh Diri"
                         },
                         {
                             "name": "status_psikologi_tidak_ada_masalah",
-                            "label": "Tidak Ada Masalah"
+                            "label": "Tidak Ada Masalah",
+                            "value": "Tidak Ada Masalah"
                         },
                         {
                             "name": "status_psikologi_lain",
-                            "label": "Lain - lain"
+                            "label": "Lain - lain",
+                            "value": "Lain - lain"
                         }
                     ]
                 },
@@ -835,11 +929,13 @@
                     "options": [
                         {
                             "name": "hambatan_sosial_budaya",
-                            "label": "Budaya"
+                            "label": "Budaya",
+                            "value": "Budaya"
                         },
                         {
                             "name": "hambatan_sosial_kepercayaan",
-                            "label": "Kepercayaan"
+                            "label": "Kepercayaan",
+                            "value": "Kepercayaan"
                         }
                     ]
                 },
@@ -882,7 +978,7 @@
                     ]
                 },
                 {
-                    "label": "a. Perawatan dilakukan oleh dokter berjenis kelamin",
+                    "label": "Perawatan dilakukan oleh dokter berjenis kelamin",
                     "type": "radio",
                     "name": "a_perawatan_dilakukan_oleh_dokter_berjenis_kelamin",
                     "options": [
@@ -897,7 +993,7 @@
                     ]
                 },
                 {
-                    "label": "b. Menolak perawatan hari tertentu",
+                    "label": "Menolak perawatan hari tertentu",
                     "type": "radio",
                     "name": "b_menolak_perawatan_hari_tertentu",
                     "options": [
@@ -922,11 +1018,13 @@
                     "options": [
                         {
                             "name": "menolak_makanan_tertentu_ya",
-                            "label": "Ya"
+                            "label": "Ya",
+                            "value": "Ya"
                         },
                         {
                             "name": "menolak_makanan_tertentu_tidak",
-                            "label": "Tidak (sebutkan)"
+                            "label": "Tidak (sebutkan)",
+                            "value": "Tidak (sebutkan)"
                         }
                     ]
                 },
@@ -962,7 +1060,7 @@
             ]
         ]
     },
-    "6. Pemeriksaan Fisik": {
+    "8. Pemeriksaan Fisik": {
         "type": "normal",
         "content": [
             [
@@ -1156,11 +1254,11 @@
                     "name": "pasien_menggunakan_gigi_palsu",
                     "options": [
                         {
-                            "name": "pasien_menggunakan_gigi_palsu_ada",
+                            "value": "pasien_menggunakan_gigi_palsu_ada",
                             "label": "Ada"
                         },
                         {
-                            "name": "pasien_menggunakan_gigi_palsu_tidak_ada",
+                            "value": "pasien_menggunakan_gigi_palsu_tidak_ada",
                             "label": "Tidak Ada"
                         }
                     ]
@@ -1168,7 +1266,7 @@
             ]
         ]
     },
-    "7. Gizi": {
+    "9. Gizi": {
         "type": "normal",
         "content": [
             [
@@ -1242,27 +1340,33 @@
                     "options": [
                         {
                             "name": "masalah_keperawatan_gangguan",
-                            "label": "Gangguan rasa nyaman"
+                            "label": "Gangguan rasa nyaman",
+                            "value": "Gangguan rasa nyaman"
                         },
                         {
                             "name": "masalah_keperawatan_nyeri",
-                            "label": "Nyeri"
+                            "label": "Nyeri",
+                            "value": "Nyeri"
                         },
                         {
                             "name": "masalah_keperawatan_gangguan_mobilitas",
-                            "label": "Gangguan mobilitas fisik"
+                            "label": "Gangguan mobilitas fisik",
+                            "value": "Gangguan mobilitas fisik"
                         },
                         {
                             "name": "masalah_keperawatan_risiko_jatuh",
-                            "label": "Risiko Jatuh"
+                            "label": "Risiko Jatuh",
+                            "value": "Risiko Jatuh"
                         },
                         {
                             "name": "masalah_keperawatan_gangguan_nutrisi",
-                            "label": "Nutrisi"
+                            "label": "Nutrisi",
+                            "value": "Nutrisi"
                         },
                         {
                             "name": "masalah_keperawatan_risiko_lainnya",
-                            "label": "Lainnya"
+                            "label": "Lainnya",
+                            "value": "Lainnya"
                         }
                     ]
                 },

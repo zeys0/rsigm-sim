@@ -18,10 +18,35 @@
                     <div class="collapse" id="admin">
                         <ul class="nav nav-collapse">
                             <li>
-                                <a href="{{ url('admin/users') }}">
+                                <a href="{{ url('admin/datausers') }}">
                                     <span class="sub-item">Data Users</span>
                                 </a>
                             </li>
+                            <li>
+                                <a href="{{ url('admin/pasien') }}">
+                                    <span class="sub-item">Data Pasien</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ url('admin/tindakan') }}">
+                                    <span class="sub-item">Tindakan Umum</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ url('admin/tindakan/gizi') }}">
+                                    <span class="sub-item">Tindakan Gizi</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ url('admin/tindakan/rawatinap') }}">
+                                    <span class="sub-item">Tindakan Rawat Inap</span>
+                                </a>
+                            </li>
+                            <li>
+                              <a href="{{ url('admin/masterObatSupplier') }}">
+                                  <span class="sub-item">Supplier Obat</span>
+                              </a>
+                          </li>
                         </ul>
                     </div>
                 </li>
@@ -56,13 +81,15 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a href="{{ url('rawatInap')}}">
-                        <i class="fas fa-procedures"></i>
+                    <a href="{{ url('rujukanEksternal')}}">
+                        <i class="la flaticon-next"></i>
                         <p>Rujukan Eksternal</p>
                     </a>
                 </li>
             </ul>
-        </div>
+          </div>
+        </li>
+      </ul>
     </div>
 </div>
 <!-- End Sidebar -->
