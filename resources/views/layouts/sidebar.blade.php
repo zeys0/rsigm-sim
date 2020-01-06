@@ -46,7 +46,12 @@
                               <a href="{{ url('admin/masterObatSupplier') }}">
                                   <span class="sub-item">Supplier Obat</span>
                               </a>
-                          </li>
+                            </li>
+                            <li>
+                              <a href="{{ url('admin/masterObat') }}">
+                                  <span class="sub-item">Obat</span>
+                              </a>
+                            </li>
                         </ul>
                     </div>
                 </li>

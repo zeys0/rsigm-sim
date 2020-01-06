@@ -49,6 +49,10 @@
             display: block;
         }
 
+        .rupiah {
+          text-align: right;
+        }
+
         .star {
             margin: 25% 50%;
             transform-origin: 50% 50%;
