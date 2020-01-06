@@ -92,27 +92,46 @@ class MasterObatSatuanController extends Controller
             $request,
             [
                 'id'        => 'required',
-                'nama_satuan'      => 'required|unique:master_obat_satuan',
+                'nama_satuan'      => 'required',
             ]
         );
         
-        $resultUpdate = MasterObatSatuan::where('id', '=', $request->id)
-            ->update(
-                [
-                    'nama_satuan'     => $request->nama_satuan,
-                ]
-            );
+        $checkNama = MasterObatSatuan::where('nama_satuan', '=', $request->nama_satuan)->count();
+        $checkNamaID = MasterObatSatuan::where('nama_satuan', '=', $request->nama_satuan)->where('id', '=', $request->id)->count();
 
-        if ($resultUpdate) {
-            $response   = array(
-                'status'    => true,
-                'message'   => 'Update data sukses.'
-            );
-        } else {
+        if ($checkNama == 0) {
+            $resultUpdate = MasterObatSatuan::where('id', '=', $request->id)
+                ->update(
+                    [
+                        'nama_satuan'     => $request->nama_satuan,
+                    ]
+                );
+        } else if ($checkNamaID == 1) {
+            $resultUpdate = MasterObatSatuan::where('id', '=', $request->id)
+                ->update(
+                    [
+                        'nama_satuan'     => $request->nama_satuan,
+                    ]
+                );
+        }
+
+        if (!isset($resultUpdate)) {
             $response   = array(
                 'status'    => false,
-                'message'   => 'Update data gagal.'
+                'message'   => 'Update data gagal. Nama satuan telah ada!'
             );
+        } else {
+            if ($resultUpdate) {
+                $response   = array(
+                    'status'    => true,
+                    'message'   => 'Update data sukses.'
+                );
+            } else {
+                $response   = array(
+                    'status'    => false,
+                    'message'   => 'Update data gagal.'
+                );
+            }
         }
         return response()->json($response);
 
