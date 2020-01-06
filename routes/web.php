@@ -51,7 +51,7 @@ Route::group(
         Route::prefix('admin')->group(
             function () {
                 Route::resource('datausers', 'UsersController');
-                Route::resource('pasien', 'PasienController');
+                Route::resource('pasien', 'PasienController')->only(['index', 'edit', 'update']);
                 Route::post('dataPasien', 'PasienController@dataListPasien')->name('pasien.dataPasien');
                 Route::resource('tindakan/gizi', 'TindakanGiziController');
                 Route::resource('tindakan/rawatinap', 'TindakanRawatinapController');
