@@ -7,6 +7,7 @@ use App\MasterObat;
 use Illuminate\Http\Request;
 use DataTables;
 use DB;
+use Validator;
 
 class MasterObatSatuanController extends Controller
 {
@@ -51,12 +52,21 @@ class MasterObatSatuanController extends Controller
      */
     public function store(Request $request)
     {
-        $this->validate(
-            $request, 
-            [
-                'nama_satuan'      => 'required|unique:master_obat_satuan',
-            ]
+        $validasi = array(
+            'nama_satuan'      => 'required|unique:master_obat_satuan',
         );
+
+        $validator = Validator::make($request->all(), $validasi);
+
+        if ($validator->fails()) {
+            return response()
+            ->json(
+                [
+                    'status' => false,
+                    'message'   => 'Simpan data gagal.'
+                ]
+            );
+        }
 
         $resultCreate = MasterObatSatuan::create(
             [
