@@ -157,6 +157,7 @@
         }
       }).then((Delete) => {
         if (Delete) {
+          $('#overlay').show();
           $.ajax({
             type: 		'ajax',
             method: 	'DELETE',
@@ -174,6 +175,7 @@
                 type: 		'success',
                 icon: 		'success'
               });
+              $('#overlay').hide();
             },
             error: function(){
               tabel.ajax.reload();
@@ -182,6 +184,7 @@
                 type: 		'error',
                 icon: 		'error'
               });
+              $('#overlay').hide();
             }
           });
         } else {
