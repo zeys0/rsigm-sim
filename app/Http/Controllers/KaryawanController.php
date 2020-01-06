@@ -54,7 +54,6 @@ class KaryawanController extends Controller
             $request,
             [
                 'id'                => 'required',
-                'nomor_induk'       => 'required',
                 'nama'              => 'required',
                 'tipe'              => 'required',
             ]
@@ -63,7 +62,6 @@ class KaryawanController extends Controller
         $resultUpdate = Karyawan::where('id', '=', $request->id)
             ->update(
                 [
-                    'nomor_induk'   => $request->nomor_induk,
                     'nama'          => $request->nama,
                     'tipe'          => $request->tipe
                 ]
