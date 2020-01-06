@@ -2,139 +2,134 @@
 
 namespace App\Http\Controllers;
 
-use Spatie\Permission\Models\Role;
 use Illuminate\Http\Request;
 use App\Karyawan;
-use Image;
-use DB;
 use Datatables;
+use DB;
 
 class KaryawanController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+
     public function index(Request $request)
     {
-        if ($request->ajax()) {
-            $data = Karyawan::latest()->get();
-            return Datatables::of($data)
-                ->addIndexColumn()
-                ->addColumn('edit_url', function ($data) {
-                    return route('karyawan.edit', $data->id);
-                })
-                ->addColumn('delete_url', function ($data) {
-                    return route('karyawan.destroy', $data->id);
-                })
-                ->make(true);
-        };
-
-        return view('pages.karyawan.index');
+        return view('pages.karyawan.data_karyawan');
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
+    public function create(Request $request)
     {
-        $roles_array = Role::all()->pluck('name', 'id');
-        $roles = [];
-        foreach ($roles_array as $key => $value) {
-            $roles[$key] = $value;
+        $this->validate(
+            $request,
+            [
+                'nomor_induk'       => 'required|unique:karyawan',
+                'nama'              => 'required',
+                'tipe'              => 'required',
+            ]
+        );
+
+        $resultCreate = Karyawan::create(
+            [
+                'nomor_induk'   => $request->nomor_induk,
+                'nama'          => $request->nama,
+                'tipe'          => $request->tipe
+            ]
+        );
+
+        if ($resultCreate) {
+            $response   = array(
+                'status'    => true,
+                'message'   => 'Simpan data sukses.'
+            );
+        } else {
+            $response   = array(
+                'status'    => false,
+                'message'   => 'Simpan data gagal.'
+            );
         }
-        $tipe_karyawan = ['Karyawan', 'Dokter'];
-
-        return view('pages.karyawan.create')->with(compact('roles', 'tipe_karyawan'));
+        return response()->json($response);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
-    public function store(Request $request)
+    public function update(Request $request)
     {
-        $validasi = $request->validate([
-            'nomor_induk' => 'required|numeric',
-            'nama' => 'required',
-            'tipe' => 'required',
-        ]);
+        $this->validate(
+            $request,
+            [
+                'id'                => 'required',
+                'nama'              => 'required',
+                'tipe'              => 'required',
+            ]
+        );
 
-        $karyawan_data = $request->all();
+        $resultUpdate = Karyawan::where('id', '=', $request->id)
+            ->update(
+                [
+                    'nama'          => $request->nama,
+                    'tipe'          => $request->tipe
+                ]
+            );
 
-        //Buat Karyawan
-        $karyawan = Karyawan::create($karyawan_data);
-
-        return redirect()
-            ->back()
-            ->withSuccess('SELAMAT!! Anda berhasil menambah karyawan.');
+        if ($resultUpdate) {
+            $response   = array(
+                'status'    => true,
+                'message'   => 'Update data sukses.'
+            );
+        } else {
+            $response   = array(
+                'status'    => false,
+                'message'   => 'Update data gagal.'
+            );
+        }
+        return response()->json($response);
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show($id)
+    public function delete(Request $request)
     {
-        //
+        $this->validate(
+            $request,
+            [
+                'id'        => 'required'
+            ]
+        );
+
+        $resultDelete = Karyawan::where('id', '=', $request->id)->delete();
+
+        if ($resultDelete) {
+            $response   = array(
+                'status'    => true,
+                'message'   => 'Hapus data sukses.'
+            );
+        } else {
+            $response   = array(
+                'status'    => false,
+                'message'   => 'Hapus data gagal.'
+            );
+        }
+        return response()->json($response);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($id)
+    public function data(Request $request)
     {
-        $karyawan = Karyawan::find($id);
-        $tipe_karyawan = ['Karyawan', 'Dokter'];
-
-        return view('pages.karyawan.edit', compact('karyawan', 'tipe_karyawan'));
-    }
-
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, $id)
-    {
-        $validasi = $request->validate([
-            'nomor_induk' => 'required|numeric',
-            'nama' => 'required',
-            'tipe' => 'required',
-        ]);
-
-        $karyawan_data = $request->all();
-
-        $karyawan = Karyawan::findOrFail($id);
-        $karyawan->update($karyawan_data);
-
-        return redirect()
-            ->back()
-            ->withSuccess('SELAMAT!! Data berhasil diperbarui.');
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy($id)
-    {
-        Karyawan::destroy($id);
-
-        return redirect()->back();
+        $dataKaryawan = Karyawan::get();
+        return Datatables::of($dataKaryawan)
+            ->addColumn(
+                'action',
+                function ($data) {
+                    return '<div class="btn-group">
+                                <button id="btn-ubah" class="btn btn-xs btn-warning"
+                                    data-id="'              . $data->id      . '"
+                                    data-nomor_induk="'     . $data->nomor_induk    . '"
+                                    data-nama="'            . $data->nama    . '"
+                                    data-tipe="'            . $data->tipe    . '"
+                                    ><i class="icon-note"></i></button>
+                                <button id="btn-hapus" class="btn btn-xs btn-danger"
+                                    data-id="'              . $data->id      . '"
+                                    data-nomor_induk="'     . $data->nomor_induk    . '"
+                                    data-nama="'            . $data->nama    . '"
+                                    data-tipe="'            . $data->tipe    . '"
+                                    ><i class="icon-trash"></i></button>
+                            </div>';
+                }
+            )
+            ->addIndexColumn()
+            ->make(true);
     }
 }

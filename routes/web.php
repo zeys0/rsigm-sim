@@ -14,7 +14,7 @@ Route::get(
 Auth::routes();
 
 Route::get(
-    'mukosa', 
+    'mukosa',
     function () {
         return view('pages.odontogram.form_mukosa');
     }
@@ -51,6 +51,27 @@ Route::group(
 
         Route::prefix('admin')->group(
             function () {
+                Route::resource('users', 'UsersController');
+                Route::prefix('karyawan')->group(
+                    function () {
+                        Route::get('/', 'KaryawanController@index');
+                        Route::post('data', 'KaryawanController@data');
+                        Route::get('detail', 'KaryawanController@detail');
+                        Route::post('create', 'KaryawanController@create');
+                        Route::post('update', 'KaryawanController@update');
+                        Route::post('delete', 'KaryawanController@delete');
+                    }
+                );
+                Route::prefix('diagnosa')->group(
+                    function () {
+                        Route::get('/', 'DiagnosaController@index');
+                        Route::post('data', 'DiagnosaController@data');
+                        Route::get('detail', 'DiagnosaController@detail');
+                        Route::post('create', 'DiagnosaController@create');
+                        Route::post('update', 'DiagnosaController@update');
+                        Route::post('delete', 'DiagnosaController@delete');
+                    }
+                );
                 Route::resource('datausers',            'UsersController');
                 Route::resource('pasien',               'PasienController');
                 Route::post('dataPasien',               'PasienController@dataListPasien')->name('pasien.dataPasien');
