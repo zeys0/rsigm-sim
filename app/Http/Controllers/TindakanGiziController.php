@@ -16,7 +16,7 @@ class TindakanGiziController extends Controller
      */
     public function index()
     {
-        return view('pages.tindakan.gizi.index');
+        return view('pages.tindakan.gizi.tindakan_gizi');
     }
 
     public function data(Request $request)

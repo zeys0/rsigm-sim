@@ -5,12 +5,14 @@
     <div class="page-inner py-5">
         <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
             <div>
-                <h2 class="text-white pb-2 fw-bold">Tindakan Umum</h2>
-                <h5 class="text-white op-7 mb-3">Menambahkan tindakan umum</h5>
+                <h2 class="text-white pb-2 fw-bold">Tindakan Gizi</h2>
+                <h5 class="text-white op-7 mb-3">Menambahkan tindakan gizi</h5>
             </div>
 
             <div class="ml-md-auto py-2 py-md-0">
-                <button type="button" class="btn btn-white btn-border btn-round mr-2" id="btn-tambah">Tambah tindakan
+                <button type="button" id="btn-tambah" class="btn btn-white btn-border btn-round mr-2"
+                    style="border: 2px solid white !important; margin-bottom: 10px;">
+                    Tambah Data
                 </button>
             </div>
 
@@ -26,9 +28,9 @@
                         <table class="table table-striped" id="table_tindakan">
                             <thead>
                                 <th>No</th>
-                                <th>Tindakan</th>
-                                <th style="text-align: left !important;">Harga</th>
-                                <th>Aksi</th>
+                                <th style="text-align: center !important;">Tindakan</th>
+                                <th style="text-align: center !important;">Harga</th>
+                                <th style="text-align: center !important;"><i class="icon-grid"></i></th>
                             </thead>
                         </table>
                     </div>
@@ -59,8 +61,8 @@
                             <label for="tindakan">Tindakan</label>
                         </div>
                         <div class="col-md-8">
-                            <textarea type="text" name="tindakan" id="tindakan" class="form-control required"
-                                placeholder="Tindakan"></textarea>
+                            <input type="text" name="tindakan" id="tindakan" class="form-control required"
+                                placeholder="Tindakan">
                         </div>
                     </div>
                     <div class="form-group row align-items-center">
@@ -68,7 +70,10 @@
                             <label for="harga">Harga</label>
                         </div>
                         <div class="col-md-8">
-                            <input type="number" name="harga" id="harga" class="form-control required" placeholder="Rp">
+                            <input type="text" name="harga" id="harga_asli" class="form-control required"
+                                placeholder="Rp" value="0" hidden>
+                            <input type="text" id="harga" class="form-control rupiah required" placeholder="Rp"
+                                value="0" onkeyup="number_format();">
                         </div>
                     </div>
             </div>
@@ -89,7 +94,7 @@
             processing: true,
             serverSide: true,
             ajax: {
-                url: "{{ url('admin/tindakan/data') }}",
+                url: "{{ url('admin/tindakan/gizi/data') }}",
             },
             columns: [{
                     data: 'DT_RowIndex',
@@ -109,7 +114,7 @@
                     orderable: true,
                     class: 'text-right',
                     width: '120px',
-                    render: $.fn.dataTable.render.number('.', '.', 0)
+                    render: $.fn.dataTable.render.number(',', '.', 0)
 
 
                 },
@@ -130,10 +135,12 @@
             $('#btn-simpan').attr('class', 'btn btn-success');
             $('#btn-simpan').html('Simpan');
             $('.modal-title').text('Tambah data');
-            $('#formTindakan').attr('action', '{{ url("admin/tindakan/create") }}');
+            $('#formTindakan').attr('action', '{{ url("admin/tindakan/gizi/create") }}');
             $('#formTindakan')[0].reset();
             $('#formTindakan').parsley().validate();
             $('#tindakanModal').modal('show');
+            $('#tindakan').focus();
+
         });
 
         $(document).on('click', '.btn-edit', function () {
@@ -147,7 +154,7 @@
             $('.modal-title').text('Edit data');
             $('#btn-simpan').html('Simpan');
             $('#btn-simpan').attr('class', 'btn btn-warning');
-            $('#formTindakan').attr('action', '{{ url("admin/tindakan/update") }}');
+            $('#formTindakan').attr('action', '{{ url("admin/tindakan/gizi/update") }}');
             $('#formTindakan').parsley().validate();
             $('#type-submit').val('edit');
             $('#tindakan').val(tindakan);
@@ -214,12 +221,14 @@
                     }
                 }
             }).then((Confirm) => {
+                $('#overlay').show();
+
                 if (Confirm) {
                     $.ajax({
                         headers: {
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
-                        url: "{{ url('admin/tindakan/delete') }}",
+                        url: "{{ url('admin/tindakan/gizi/delete') }}",
                         type: "ajax",
                         method: "post",
                         dataType: "JSON",
@@ -234,6 +243,7 @@
                                 type: "success",
                                 icon: "success",
                             });
+                            $('#overlay').hide();
                         },
                         fail: function (response) {
                             tabel.ajax.reload();
@@ -242,6 +252,8 @@
                                 type: "error",
                                 icon: "error",
                             });
+                            $('#overlay').hide();
+
                         },
 
                     });
@@ -263,6 +275,10 @@
             }
         })
     });
+
+    function number_format() {
+        $('#harga_asli').val(numeral($('#harga').val()).value());
+    };
 
 </script>
 

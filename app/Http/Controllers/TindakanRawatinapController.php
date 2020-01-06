@@ -16,7 +16,7 @@ class TindakanRawatinapController extends Controller
      */
     public function index()
     {
-        return view('pages.tindakan.rawatinap.index');
+        return view('pages.tindakan.rawatinap.tindakan_rawatinap');
     }
 
     public function data(Request $request)

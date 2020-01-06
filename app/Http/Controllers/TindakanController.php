@@ -16,7 +16,7 @@ class TindakanController extends Controller
      */
     public function index()
     {
-        return view('pages.tindakan.umum.index');
+        return view('pages.tindakan.umum.tindakan_umum');
     }
 
     public function data(Request $request)
