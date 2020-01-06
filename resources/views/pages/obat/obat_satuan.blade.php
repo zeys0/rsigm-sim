@@ -45,9 +45,8 @@
   </div>
 </div>
 
-<div class="modal fade" id="modal-detail" data-backdrop="static" tabindex="-1" role="dialog"
-  aria-labelledby="tambahTaskLabel" aria-hidden="true">
-  <div class="modal-dialog" role="document">
+<div class="modal" id="modal-detail">
+  <div class="modal-dialog">
     <div class="modal-content">
       <div id="header-modal" class="modal-header">
         <h4 class="modal-title" id="modal-title">Data Detail</h4>
