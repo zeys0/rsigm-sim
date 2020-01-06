@@ -94,7 +94,7 @@
             sort: true,
             processing: true,
             serverSide: true,
-            order: [],
+            order: [1, 'ASC'],
             ajax: {
                 headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
                 url: "{{ url('admin/diagnosa/data') }}",
