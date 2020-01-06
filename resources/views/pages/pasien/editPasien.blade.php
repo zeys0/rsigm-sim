@@ -120,7 +120,9 @@
                                     <div class="col-md-8 p-0">
                                         <input type="text" id="tanggal_lahir" name="tanggal_lahir"
                                             class="form-control input-full tanggal" placeholder="Tanggal Lahir"
-                                            value="{{ date('d-m-Y', strtotime($pasien->tanggal_lahir )) }}">
+                                            value="{{ date('d-m-Y', strtotime($pasien->tanggal_lahir )) }}"
+                                            onchange="hitung_usia()">
+                                        <p class="mt-1">Usia: <b><span id="usia"></span> tahun</b></p>
                                     </div>
                                 </div>
                                 <div class="form-group form-inline">
@@ -299,6 +301,10 @@
         format: "dd-mm-yyyy",
         autoclose: true
     });
+
+    $(document).ready(function () {
+        hitung_usia();
+    })
 
     $('#provinsi_id').select2({
         ajax: {
@@ -556,6 +562,13 @@
             }
         });
     });
+
+    function hitung_usia(e) {
+        var today = new Date();
+        tglLahir = new Date($('#tanggal_lahir').val());
+        const age = Math.floor((today - tglLahir) / (365.25 * 24 * 60 * 60 * 1000));
+        $('#usia').html(age);
+    }
 
 </script>
 @endpush
