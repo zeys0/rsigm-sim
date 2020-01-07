@@ -8,6 +8,7 @@ class MasterObat extends Model
 {
     protected $connection   = 'mysql';
     protected $table        = 'master_obat';
+    protected $softDelete   = true;
 
     protected $fillable     = [
         'id',
@@ -15,12 +16,13 @@ class MasterObat extends Model
         'satuan_id',
         'supplier_id',
         'nama_obat',
-        'harga_jual',
+        'harga_jual'
     ];
 
-    protected $hidden       = [
-        'created_at',
-        'updated_at',
-        'deleted_at',
-    ];
+    protected $hidden       = [];
+
+    public function master_obat_supplier()
+    {
+        return $this->belongsTo('App\MasterObatSupplier', 'supplier_id', 'id');
+    }
 }

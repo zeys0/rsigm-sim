@@ -6,7 +6,6 @@ use App\MasterObatSatuan;
 use App\MasterObat;
 use Illuminate\Http\Request;
 use DataTables;
-use DB;
 use Validator;
 
 class MasterObatSatuanController extends Controller

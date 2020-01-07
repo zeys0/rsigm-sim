@@ -2,7 +2,7 @@
 <div class="sidebar sidebar-style-2">
     <div class="sidebar-wrapper scrollbar scrollbar-inner">
         <div class="sidebar-content">
-            <ul class="nav nav-primary">
+            <ul id="nav" class="nav nav-primary">
                 <li class="nav-item">
                     <a href="{{ url('/home') }}">
                         <i class="la flaticon-analytics"></i>
@@ -30,6 +30,11 @@
                             <li>
                                 <a href="{{ url('admin/diagnosa') }}">
                                     <span class="sub-item">Diagnosa</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ url('admin/obat-kategori') }}">
+                                    <span class="sub-item">Kategori Obat</span>
                                 </a>
                             </li>
                             <li>
@@ -61,7 +66,12 @@
                               <a href="{{ url('admin/masterObatSupplier') }}">
                                   <span class="sub-item">Supplier Obat</span>
                               </a>
-                          </li>
+                            </li>
+                            <li>
+                              <a href="{{ url('admin/masterObat') }}">
+                                  <span class="sub-item">Obat</span>
+                              </a>
+                            </li>
                         </ul>
                     </div>
                 </li>

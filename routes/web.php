@@ -79,6 +79,14 @@ Route::group(
                 Route::resource('tindakan/rawatinap',   'TindakanRawatinapController');
                 Route::resource('tindakan',             'TindakanController');
                 Route::resource(
+                    'obat-kategori',
+                    'ObatKategoriController', 
+                    [
+                        'except' => [ 'create', 'show', 'edit' ]
+                    ]
+                );
+                Route::post('obat-kategori/data',             'ObatKategoriController@data')->name('obat-kategori.data');
+                Route::resource(
                     'obat-satuan',
                     'MasterObatSatuanController', 
                     [
@@ -86,7 +94,6 @@ Route::group(
                         ]
                 );
                 Route::post('obat-satuan/data',     'MasterObatSatuanController@data')->name('obat-satuan.data');
-
                 Route::prefix('masterObatSupplier')->group(
                     function () {
                         Route::get('/', 'MasterObatSupplierController@index');
@@ -95,6 +102,17 @@ Route::group(
                         Route::post('create', 'MasterObatSupplierController@create');
                         Route::post('update', 'MasterObatSupplierController@update');
                         Route::post('delete', 'MasterObatSupplierController@delete');
+                    }
+                );
+
+                Route::prefix('masterObat')->group(
+                    function () {
+                        Route::get('/', 'MasterObatController@index');
+                        Route::post('data', 'MasterObatController@data');
+                        Route::get('detail', 'MasterObatController@detail');
+                        Route::post('create', 'MasterObatController@create');
+                        Route::post('update', 'MasterObatController@update');
+                        Route::post('delete', 'MasterObatController@delete');
                     }
                 );
             }
