@@ -36,6 +36,7 @@ Route::group(
                 Route::get('kota',          'WilayahController@selectKota');
                 Route::get('kecamatan',     'WilayahController@selectKecamatan');
                 Route::get('kelurahan',     'WilayahController@selectKelurahan');
+                Route::get('get',     'WilayahController@getAlamat');
             }
         );
 

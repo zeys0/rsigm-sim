@@ -68,6 +68,7 @@ class WilayahController extends Controller
     public function getAlamat(Request $request)
     {
         $kelurahan = WilayahKelurahan::find($request->id);
+        // dd($kelurahan);
         $kecamatan = WilayahKecamatan::find($kelurahan->kecamatan_id);
         $kota = WilayahKota::find($kecamatan->kota_id);
         $provinsi = WilayahProvinsi::find($kota->provinsi_id);
@@ -89,5 +90,7 @@ class WilayahController extends Controller
                 'message' => 'Data tidak ditemukan'
             ];
         }
+
+        return response()->json($response);
     }
 }

@@ -298,11 +298,22 @@
 @push('javascript')
 <script>
     $(document).ready(function () {
-        console.log('{{ $pasien->kelurahan_id }}');
-        $('#select2-provinsi_id-container').text('Jawa');
-        $('#select2-kota_id-container').text('Jawa');
-        $('#select2-kecamatan_id-container').text('Jawa');
-        $('#select2-kelurahan_id-container').text('Jawa');
+
+        $.ajax({
+            url: '{{ url("wilayah/get") }}',
+            type: 'GET',
+            dataType: 'json',
+            data: {
+                id: '{{ $pasien->kelurahan_id }}'
+            },
+            success: function (data) {
+                $('#select2-provinsi_id-container').text(data.wilayah.provinsi);
+                $('#select2-kota_id-container').text(data.wilayah.kota);
+                $('#select2-kecamatan_id-container').text(data.wilayah.kecamatan);
+                $('#select2-kelurahan_id-container').text(data.wilayah.kelurahan);
+            }
+        })
+
     });
 
     $('.tanggal').datepicker({
@@ -408,7 +419,8 @@
         );
 
         $container.find(".select2-result-repository__title").text(repo.nama);
-        $container.find(".select2-result-repository__address").append('PROVINSI : ' + repo.wilayah_provinsi.nama);
+        $container.find(".select2-result-repository__address").append('PROVINSI : ' + repo.wilayah_provinsi
+            .nama);
 
         return $container;
     }
@@ -463,7 +475,8 @@
         );
 
         $container.find(".select2-result-repository__title").text(repo.nama);
-        $container.find(".select2-result-repository__address").append('PROVINSI : ' + repo.wilayah_kota.wilayah_provinsi
+        $container.find(".select2-result-repository__address").append('PROVINSI : ' + repo.wilayah_kota
+            .wilayah_provinsi
             .nama);
         $container.find(".select2-result-repository__birthday").append('KOTA : ' + repo.wilayah_kota.nama);
         // $container.find(".select2-result-repository__phone").append(repo.nomor_rm);
@@ -523,9 +536,11 @@
         $container.find(".select2-result-repository__title").text(repo.nama);
         $container.find(".select2-result-repository__address").append('PROVINSI : ' + repo.wilayah_kecamatan
             .wilayah_kota.wilayah_provinsi.nama);
-        $container.find(".select2-result-repository__birthday").append('KOTA : ' + repo.wilayah_kecamatan.wilayah_kota
+        $container.find(".select2-result-repository__birthday").append('KOTA : ' + repo.wilayah_kecamatan
+            .wilayah_kota
             .nama);
-        $container.find(".select2-result-repository__phone").append('KECAMATAN : ' + repo.wilayah_kecamatan.nama);
+        $container.find(".select2-result-repository__phone").append('KECAMATAN : ' + repo.wilayah_kecamatan
+            .nama);
 
         return $container;
     }
