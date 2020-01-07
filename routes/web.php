@@ -14,7 +14,7 @@ Route::get(
 Auth::routes();
 
 Route::get(
-    'mukosa', 
+    'mukosa',
     function () {
         return view('pages.odontogram.form_mukosa');
     }
@@ -51,12 +51,24 @@ Route::group(
 
         Route::prefix('admin')->group(
             function () {
+                Route::resource('users', 'UsersController');
+                Route::resource('karyawan', 'KaryawanController');
+                Route::resource('diagnosa', 'DiagnosaController');
+                Route::post('diagnosa/update', 'DiagnosaController@update')->name('diagnosa.update');
                 Route::resource('datausers',            'UsersController');
                 Route::resource('pasien',               'PasienController');
                 Route::post('dataPasien',               'PasienController@dataListPasien')->name('pasien.dataPasien');
                 Route::resource('tindakan/gizi',        'TindakanGiziController');
                 Route::resource('tindakan/rawatinap',   'TindakanRawatinapController');
                 Route::resource('tindakan',             'TindakanController');
+                Route::resource(
+                    'obat-kategori',
+                    'ObatKategoriController', 
+                    [
+                        'except' => [ 'create', 'show', 'edit' ]
+                    ]
+                );
+                Route::post('obat-kategori/data',             'ObatKategoriController@data')->name('obat-kategori.data');
 
                 Route::prefix('masterObatSupplier')->group(
                     function () {

@@ -18,8 +18,23 @@
                     <div class="collapse" id="admin">
                         <ul class="nav nav-collapse">
                             <li>
-                                <a href="{{ url('admin/datausers') }}">
-                                    <span class="sub-item">Data Users</span>
+                                <a href="{{ url('admin/users') }}">
+                                    <span class="sub-item">Users</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ url('admin/karyawan') }}">
+                                    <span class="sub-item">Karyawan</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ url('admin/diagnosa') }}">
+                                    <span class="sub-item">Diagnosa</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ url('admin/obat-kategori') }}">
+                                    <span class="sub-item">Kategori Obat</span>
                                 </a>
                             </li>
                             <li>
@@ -92,9 +107,9 @@
                     </a>
                 </li>
             </ul>
-          </div>
+        </div>
         </li>
-      </ul>
+        </ul>
     </div>
 </div>
 <!-- End Sidebar -->
