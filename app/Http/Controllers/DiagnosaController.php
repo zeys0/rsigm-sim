@@ -12,7 +12,7 @@ class DiagnosaController extends Controller
 
     public function index(Request $request)
     {
-        return view('pages.diagnosa.index');
+        return view('pages.diagnosa.data_diagnosa');
     }
 
     public function create(Request $request)
