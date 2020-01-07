@@ -2,7 +2,7 @@
 <div class="sidebar sidebar-style-2">
     <div class="sidebar-wrapper scrollbar scrollbar-inner">
         <div class="sidebar-content">
-            <ul class="nav nav-primary">
+            <ul id="nav" class="nav nav-primary">
                 <li class="nav-item">
                     <a href="{{ url('/home') }}">
                         <i class="la flaticon-analytics"></i>

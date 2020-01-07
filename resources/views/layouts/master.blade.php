@@ -237,6 +237,24 @@
             var tanggal = (tanggal).substring(8, 10);
             return tanggal + '-' + bulan + '-' + tahun;
         };
+
+        var current = '{{ url("/") }}' + location.pathname;
+        $('#nav li a').each(function(){
+          var $this = $(this);
+          if($this.attr('href')== current){
+            $this.addClass('active');
+            if(($(this).closest("li").closest("ul").closest("li").closest("ul").closest("li")).attr('class')=='nav-item'){
+              $(this).closest("li").closest("ul").closest("li").closest("ul").closest("li").addClass('active');
+            }
+            $(this).closest("li").closest("ul").closest("li").closest("div").addClass('show');
+
+            if(($(this).closest("li").closest("ul").closest("li")).attr('class')=='nav-item'){
+              $(this).closest("li").closest("ul").closest("li").addClass('active');
+            }
+            $(this).closest("li").closest("ul").closest("div").addClass('show');
+            $(this).closest("li").addClass('active');
+          }
+        });
     </script>
     @stack("javascript")
 </body>
