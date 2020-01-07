@@ -20,7 +20,7 @@ class MasterObatSatuan extends Model
         'deleted_at',
     ];
 
-    public function master_obat()
+    public function masterObat()
     {
         return $this->belongsTo('App\MasterObat', 'id', 'satuan_id');
     }
