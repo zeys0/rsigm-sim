@@ -69,7 +69,14 @@ Route::group(
                     ]
                 );
                 Route::post('obat-kategori/data',             'ObatKategoriController@data')->name('obat-kategori.data');
-
+                Route::resource(
+                    'obat-satuan',
+                    'MasterObatSatuanController', 
+                    [
+                        'except' => [ 'create', 'show', 'edit' ]
+                        ]
+                );
+                Route::post('obat-satuan/data',     'MasterObatSatuanController@data')->name('obat-satuan.data');
                 Route::prefix('masterObatSupplier')->group(
                     function () {
                         Route::get('/', 'MasterObatSupplierController@index');
