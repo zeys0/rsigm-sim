@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\MasterDiagnosa;
 use Datatables;
-use DB;
+use Validator;
 
 class DiagnosaController extends Controller
 {
@@ -17,12 +17,21 @@ class DiagnosaController extends Controller
 
     public function create(Request $request)
     {
-        $this->validate(
-            $request,
-            [
-                'diagnosa'  => 'required|unique:master_diagnosa',
-            ]
+        $validasi = array(
+            'diagnosa'  => 'required|unique:master_diagnosa',
         );
+
+        $validator = Validator::make($request->all(), $validasi);
+
+        if ($validator->fails()) {
+            return response()
+                ->json(
+                    [
+                        'status' => false,
+                        'message'   => 'Simpan data gagal.'
+                    ]
+                );
+        }
 
         $resultCreate = MasterDiagnosa::create(
             [
