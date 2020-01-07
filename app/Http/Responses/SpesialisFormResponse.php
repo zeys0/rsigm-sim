@@ -48,8 +48,19 @@ class SpesialisFormResponse implements Responsable
         $data = $this->getMergedData();
         $form = json_decode(MasterForm::find('Spesialis-1')->fields, true);
         $riwayatPasien = $this->riwayatPasien;
+        if ($dataOdontogram = $this->spesialis->odontogram!=null) {
+            $dataOdontogram = $this->spesialis->odontogram->odontogram_detail;
+        } else {
+            $dataOdontogram = [];
+        }
 
-        return compact('data', 'form', 'riwayatPasien');
+        if ($dataMukosa     = $this->spesialis->mukosa!=null) {
+            $dataMukosa     = $this->spesialis->mukosa->odontogram_detail;
+        } else {
+            $dataMukosa     = [];
+        }
+
+        return compact('data', 'form', 'riwayatPasien', 'dataOdontogram', 'dataMukosa');
     }
 
     protected function getMergedData()

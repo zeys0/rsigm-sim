@@ -35,6 +35,7 @@
     <link rel="stylesheet" href="{{ asset('atlantis/js/plugin/select2/dist/css/select2.css?v=001') }}">
     <link rel="stylesheet" href="{{ asset('atlantis/css/custom.css?v=001') }}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css" />
+    <link rel="stylesheet" href="{{ asset('atlantis/js/plugin/wickedpicker/dist/wickedpicker.min.css') }}">
 
     <style>
         #overlay {
@@ -46,6 +47,10 @@
             width: 100%;
             height: 100%;
             display: block;
+        }
+
+        .rupiah {
+          text-align: right;
         }
 
         .star {
@@ -169,10 +174,6 @@
                             </li>
                         </ul>
                     </nav>
-                    <!-- <div class="copyright ml-auto">
-              2018, made with <i class="fa fa-heart heart text-danger"></i> by <a
-                href="https://www.themekita.com">ThemeKita</a>
-            </div> -->
                 </div>
             </footer>
         </div>
@@ -197,6 +198,7 @@
     <!-- Sweet Alert -->
     <script src="{{ asset('atlantis/js/plugin/sweetalert/sweetalert.min.js') }}"></script>
     <script src="{{ asset('atlantis/js/plugin/parsleyjs/dist/parsley.min.js') }}"></script>
+    <script src="{{ asset('atlantis/js/plugin/wickedpicker/dist/wickedpicker.min.js') }}"></script>
 
     <!-- Atlantis JS -->
     <script src="{{ asset('atlantis/js/atlantis.min.js') }}"></script>
@@ -211,12 +213,48 @@
             autoclose: true
         });
 
+        var options = { 
+          now: "12:35", //hh:mm 24 hour format only, defaults to current time 
+          twentyFour: true, //Display 24 hour format, defaults to false 
+          upArrow: 'wickedpicker__controls__control-up', //The up arrow class selector to use, for custom CSS 
+          downArrow: 'wickedpicker__controls__control-down', //The down arrow class selector to use, for custom CSS 
+          close: 'wickedpicker__close', //The close class selector to use, for custom CSS 
+          hoverState: 'hover-state', //The hover state class to use, for custom CSS 
+          title: 'Setting Jam', //The Wickedpicker's title, 
+          showSeconds: false, //Whether or not to show seconds, 
+          secondsInterval: 1, //Change interval for seconds, defaults to 1 , 
+          minutesInterval: 1, //Change interval for minutes, defaults to 1 
+          beforeShow: null, //A function to be called before the Wickedpicker is shown 
+          show: null, //A function to be called when the Wickedpicker is shown 
+          clearable: false, //Make the picker's input clearable (has clickable "x")
+        };
+
+        $('.jam').wickedpicker(options);
+
         function create_tanggal_indo(tanggal) {
             var tahun = (tanggal).substring(0, 4);
             var bulan = (tanggal).substring(5, 7);
             var tanggal = (tanggal).substring(8, 10);
             return tanggal + '-' + bulan + '-' + tahun;
         };
+
+        var current = '{{ url("/") }}' + location.pathname;
+        $('#nav li a').each(function(){
+          var $this = $(this);
+          if($this.attr('href')== current){
+            $this.addClass('active');
+            if(($(this).closest("li").closest("ul").closest("li").closest("ul").closest("li")).attr('class')=='nav-item'){
+              $(this).closest("li").closest("ul").closest("li").closest("ul").closest("li").addClass('active');
+            }
+            $(this).closest("li").closest("ul").closest("li").closest("div").addClass('show');
+
+            if(($(this).closest("li").closest("ul").closest("li")).attr('class')=='nav-item'){
+              $(this).closest("li").closest("ul").closest("li").addClass('active');
+            }
+            $(this).closest("li").closest("ul").closest("div").addClass('show');
+            $(this).closest("li").addClass('active');
+          }
+        });
     </script>
     @stack("javascript")
 </body>

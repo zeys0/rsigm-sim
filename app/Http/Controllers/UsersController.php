@@ -4,9 +4,11 @@ namespace App\Http\Controllers;
 
 use Spatie\Permission\Models\Role;
 use Illuminate\Http\Request;
+use App\Users;
 use App\User;
 use Image;
 use DB;
+use Datatables;
 
 class UsersController extends Controller
 {
@@ -26,22 +28,36 @@ class UsersController extends Controller
      */
     public function index(Request $request)
     {
-        // if (!auth()->user()->can('user.list')) {
+        // if (!auth()->user()->can('user.create')) {
         //     abort(403, 'Anda Tidak Diijinkan Melakukan Aksi Ini.');
         // }
 
-        $keyword = $request->get('search');
-        $perPage = 15;
-
-        if (!empty($keyword)) {
-            $user = User::where('nama', 'LIKE', "%$keyword%")
-                  ->orWhere('email', 'LIKE', "%$keyword%")
-                  ->latest()->paginate($perPage);
-        } else {
-            $user = User::orderBy('id', 'asc')->paginate($perPage);
+        $roles_array = Role::all()->pluck('name', 'id');
+        $roles = [];
+        foreach ($roles_array as $key => $value) {
+            $roles[$key] = $value;
         }
 
-        return view('user.index', compact('user'));
+        if ($request->ajax()) {
+            $dataUsers = Users::get();
+            return Datatables::of($dataUsers)
+                ->addIndexColumn()
+                ->addColumn(
+                    'action',
+                    function ($data) {
+                        return '<a href="' . route('users.edit', $data->id) . '" role="submit" id="btn-ubah" class="btn btn-xs btn-warning"
+                                    data-id="'              . $data->id      . '"
+                                    data-id_address="'      . $data->id_address    . '"
+                                    data-username="'        . $data->username    . '"
+                                    data-name="'            . $data->name    . '"
+                                    data-email="'           . $data->email    . '"
+                                ><i class="icon-note"></i></a>';
+                    }
+                )
+                ->make(true);
+        };
+
+        return view('user.index');
     }
 
     /**
@@ -141,6 +157,14 @@ class UsersController extends Controller
         //     abort(403, 'Anda Tidak Diijinkan Melakukan Aksi Ini.');
         // }
 
+        $validate = $request->validate([
+            'name' => 'required',
+            'username' => 'required',
+            'email' => 'required|max:100|email',
+            'password' => 'required|min:6|confirmed',
+            'password_confirmation' => 'required',
+        ]);
+
         $user_data = $request->all();
 
         if (!empty($request->input('password'))) {
@@ -153,12 +177,12 @@ class UsersController extends Controller
         $role_id = $request->input('role');
         $user_role = $user->roles->first();
 
-        if ($user_role->id != $role_id) {
-            $user->removeRole($user_role->name);
+        // if ($user_role->id != $role_id) {
+        //     $user->removeRole($user_role->name);
 
-            $role = Role::findOrFail($role_id);
-            $user->assignRole($role->name);
-        }
+        //     $role = Role::findOrFail($role_id);
+        //     $user->assignRole($role->name);
+        // }
 
         $permissions = $request->input('permissions');
 
@@ -167,7 +191,9 @@ class UsersController extends Controller
 
         // alert()->success('Mengupdate Data User', 'Sukses')->autoclose(4500);
 
-        return redirect()->back();
+        return redirect()
+            ->back()
+            ->withSuccess('SELAMAT!! Data berhasil diperbarui.');
     }
 
     /**
@@ -254,8 +280,8 @@ class UsersController extends Controller
         $requestData = $request->all();
 
         $this->validate($request, [
-      'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:4096',
-    ]);
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:4096',
+        ]);
 
         if ($request->hasFile('image')) {
             $photo = $request->image;
@@ -265,12 +291,12 @@ class UsersController extends Controller
             // resize image to fixed size
             $img->resize(585, 585);
 
-            $namafoto = uniqid().'.png';
-            $path = public_path('images/imageuser/'.$namafoto);
+            $namafoto = uniqid() . '.png';
+            $path = public_path('images/imageuser/' . $namafoto);
             $img->save($path);
 
             DB::table('users')->where('id', $id)
-        ->update(['image' => $namafoto]);
+                ->update(['image' => $namafoto]);
         }
 
         alert()->success('Upload Foto User', 'Sukses')->autoclose(4500);

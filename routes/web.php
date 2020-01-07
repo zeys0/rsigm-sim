@@ -1,6 +1,4 @@
 <?php
-// use Auth;
-use Illuminate\Support\Facades\Route;
 
 Route::get(
     '/',
@@ -15,9 +13,12 @@ Route::get(
 
 Auth::routes();
 
-Route::get('mukosa', function () {
-    return view('pages.odontogram.form_mukosa');
-});
+Route::get(
+    'mukosa',
+    function () {
+        return view('pages.odontogram.form_mukosa');
+    }
+);
 
 Route::group(
     ['middleware' => 'auth'],
@@ -51,12 +52,93 @@ Route::group(
 
         Route::prefix('admin')->group(
             function () {
-                Route::resource('datausers', 'UsersController');
-                Route::resource('pasien', 'PasienController')->only(['index', 'edit', 'update']);
-                Route::post('dataPasien', 'PasienController@dataListPasien')->name('pasien.dataPasien');
-                Route::resource('tindakan/gizi', 'TindakanGiziController');
-                Route::resource('tindakan/rawatinap', 'TindakanRawatinapController');
-                Route::resource('tindakan', 'TindakanController');
+                Route::resource('users', 'UsersController');
+                Route::prefix('karyawan')->group(
+                    function () {
+                        Route::get('/', 'KaryawanController@index');
+                        Route::post('data', 'KaryawanController@data');
+                        Route::get('detail', 'KaryawanController@detail');
+                        Route::post('create', 'KaryawanController@create');
+                        Route::post('update', 'KaryawanController@update');
+                        Route::post('delete', 'KaryawanController@delete');
+                    }
+                );
+
+                Route::resource(
+                    'obat-kategori',
+                    'ObatKategoriController', 
+                    [
+                        'except' => [ 'create', 'show', 'edit' ]
+                    ]
+                );
+                Route::post('obat-kategori/data', 'ObatKategoriController@data')->name('obat-kategori.data');
+
+                Route::resource(
+                    'obat-satuan',
+                    'MasterObatSatuanController', 
+                    [
+                        'except' => [ 'create', 'show', 'edit' ]
+                    ]
+                );
+
+                Route::post('obat-satuan/data',     'MasterObatSatuanController@data')->name('obat-satuan.data');
+                Route::prefix('diagnosa')->group(
+                    function () {
+                        Route::get('/', 'DiagnosaController@index');
+                        Route::post('data', 'DiagnosaController@data');
+                        Route::get('detail', 'DiagnosaController@detail');
+                        Route::post('create', 'DiagnosaController@create');
+                        Route::post('update', 'DiagnosaController@update');
+                        Route::post('delete', 'DiagnosaController@delete');
+                    }
+                );
+                Route::resource('datausers',            'UsersController');
+                Route::resource('pasien',               'PasienController');
+                Route::post('dataPasien',               'PasienController@dataListPasien')->name('pasien.dataPasien');
+
+                Route::prefix('tindakan')->group(
+                    function () {
+                        Route::get('/', 'TindakanController@index');
+                        Route::post('update', 'TindakanController@update');
+                        Route::post('create', 'TindakanController@create');
+                        Route::post('delete', 'TindakanController@delete');
+                        Route::get('data', 'TindakanController@data');
+
+                        Route::get('gizi/', 'TindakanGiziController@index');
+                        Route::post('gizi/create', 'TindakanGiziController@create');
+                        Route::post('gizi/update', 'TindakanGiziController@update');
+                        Route::post('gizi/delete', 'TindakanGiziController@delete');
+                        Route::get('gizi/data', 'TindakanGiziController@data');
+
+                        Route::get('rawatinap/', 'TindakanRawatinapController@index');
+                        Route::post('rawatinap/create', 'TindakanRawatinapController@create');
+                        Route::post('rawatinap/update', 'TindakanRawatinapController@update');
+                        Route::post('rawatinap/delete', 'TindakanRawatinapController@delete');
+                        Route::get('rawatinap/data', 'TindakanRawatinapController@data');
+                    }
+                );
+
+                Route::prefix('masterObatSupplier')->group(
+                    function () {
+                        Route::get('/', 'MasterObatSupplierController@index');
+                        Route::post('data', 'MasterObatSupplierController@data');
+                        Route::get('detail', 'MasterObatSupplierController@detail');
+                        Route::post('create', 'MasterObatSupplierController@create');
+                        Route::post('update', 'MasterObatSupplierController@update');
+                        Route::post('delete', 'MasterObatSupplierController@delete');
+                    }
+                );
+
+                Route::prefix('masterObat')->group(
+                    function () {
+                        Route::get('/', 'MasterObatController@index');
+                        Route::post('data', 'MasterObatController@data');
+                        Route::get('detail', 'MasterObatController@detail');
+                        Route::post('create', 'MasterObatController@create');
+                        Route::post('update', 'MasterObatController@update');
+                        Route::post('delete', 'MasterObatController@delete');
+                    }
+                );
             }
         );
 
@@ -106,12 +188,15 @@ Route::group(
             }
         );
 
-        Route::prefix('rujukan_eksternal')->group(
+        Route::prefix('rujukanEksternal')->group(
             function () {
                 Route::get('', 'RujukanEksternalController@index');
-                Route::post('create', 'RujukanEksternalController@createRujukan');
+                Route::get('add', 'RujukanEksternalController@add');
+                Route::post('create', 'RujukanEksternalController@create');
+                Route::post('store', 'DatatablesController@dataRujukanEksternal');
                 Route::post('update', 'RujukanEksternalController@update');
                 Route::get('delete', 'RujukanEksternalController@delete');
+                Route::get('printPdf', 'RujukanEksternalController@printPdf');
             }
         );
 

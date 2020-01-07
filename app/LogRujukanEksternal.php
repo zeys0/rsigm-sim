@@ -1,0 +1,31 @@
+<?php
+
+namespace App;
+
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Model;
+
+class LogRujukanEksternal extends Model
+{
+    protected $connection   = 'mysql';
+    protected $table        = 'log_rujukan_eksternal';
+
+    protected $fillable = [
+        'id',
+        'faskes_tujuan',
+        'datetime',
+        'pasien_id',
+        'user_id',
+        'information'
+    ];
+
+    protected $dates = [
+        'datetime',
+    ];
+
+    public function pasien()
+    {
+        return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
+    }
+}
+
