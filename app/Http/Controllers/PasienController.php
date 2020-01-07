@@ -29,17 +29,11 @@ class PasienController extends Controller
     {
         $pasien = Pasien::latest();
         return DataTables::of($pasien)
-            // ->addColumn('usia', function ($pasien) {
-            //     $lahir = explode("-", $pasien->tangal_lahir);
-            //     $usia = (date("md", date("U", mktime(0, 0, 0, $lahir[2], $lahir[1], $lahir[0]))) > date("md") ? ((date("Y") - $lahir[0]) - 1) : (date("Y") - $lahir[0]));
-            //     return $usia;
-            // })
             ->addColumn('action', function ($pasien) {
-                $button = '<a href="' . route('pasien.edit', $pasien->id) . '" class="btn btn-success btn-xs"><i class="fas fa-pencil-alt"></i></a>';
+                $button = '<a href="' . route('pasien.edit', $pasien->id) . '" class="btn btn-warning btn-xs"><i class="icon-note"></i></a>';
                 return $button;
             })
             ->addIndexColumn()
-            // ->rawColumns(['usia', 'action'])
             ->rawColumns(['action'])
             ->make(true);
     }

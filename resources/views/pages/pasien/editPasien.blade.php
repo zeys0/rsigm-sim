@@ -297,6 +297,14 @@
 
 @push('javascript')
 <script>
+    $(document).ready(function () {
+        console.log('{{ $pasien->kelurahan_id }}');
+        $('#select2-provinsi_id-container').text('Jawa');
+        $('#select2-kota_id-container').text('Jawa');
+        $('#select2-kecamatan_id-container').text('Jawa');
+        $('#select2-kelurahan_id-container').text('Jawa');
+    });
+
     $('.tanggal').datepicker({
         format: "dd-mm-yyyy",
         autoclose: true
