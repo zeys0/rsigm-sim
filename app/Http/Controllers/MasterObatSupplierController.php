@@ -20,10 +20,10 @@ class MasterObatSupplierController extends Controller
             $request, 
             [
                 'nama'      => 'required',
-                'npwp'      => 'required|unique',
+                'npwp'      => 'required',
                 'alamat'    => 'required',
                 'telepon'   => 'required',
-                'email'     => 'required|email|unique'
+                'email'     => 'required|email'
             ]
         );
         

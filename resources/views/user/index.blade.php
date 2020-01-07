@@ -71,7 +71,6 @@
                                     <th style="text-align: center; vertical-align: middle;">Nama</th>
                                     <th style="text-align: center; vertical-align: middle;">Username</th>
                                     <th style="text-align: center; vertical-align: middle;">Email</th>
-                                    <th style="text-align: center; vertical-align: middle;">Action</th>
                                     <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i>
                                     </th>
                                 </tr>
@@ -95,8 +94,12 @@
 
     function refresh_data() {
         tabel = $('#tabel-data').DataTable({
+            paginate: true,
+            info: true,
+            sort: true,
             processing: true,
             serverSide: true,
+            order: [2, 'ASC'],
             ajax: {
                 url: "{{route('users.index')}}",
                 type: 'get',
@@ -108,13 +111,7 @@
                     { data: 'name', },
                     { data: 'username' },
                     { data: 'email' },
-                    {
-                        data: null, class: 'text-center', width: '20px',
-                        render: function (data) {
-                            var edit_button = '<a href="' + data.edit_url + '" class="btn btn-sm btn-primary" role="button" aria-pressed="true">Edit</a>';
-                            return edit_button;
-                        }
-                    },
+                    { data: 'action', class: 'text-center', width: '20px', orderable: false, searchable: false },
                 ]
         });
     }

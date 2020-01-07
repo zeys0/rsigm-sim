@@ -39,12 +39,21 @@ class UsersController extends Controller
         }
 
         if ($request->ajax()) {
-            $data = Users::latest()->get();
-            return Datatables::of($data)
+            $dataUsers = Users::get();
+            return Datatables::of($dataUsers)
                 ->addIndexColumn()
-                ->addColumn('edit_url', function ($data) {
-                    return route('users.edit', $data->id);
-                })
+                ->addColumn(
+                    'action',
+                    function ($data) {
+                        return '<a href="' . route('users.edit', $data->id) . '" role="submit" id="btn-ubah" class="btn btn-xs btn-warning"
+                                    data-id="'              . $data->id      . '"
+                                    data-id_address="'      . $data->id_address    . '"
+                                    data-username="'        . $data->username    . '"
+                                    data-name="'            . $data->name    . '"
+                                    data-email="'           . $data->email    . '"
+                                ><i class="icon-note"></i></a>';
+                    }
+                )
                 ->make(true);
         };
 
