@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use Spatie\Permission\Models\Role;
 use Illuminate\Http\Request;
 use App\MasterDiagnosa;
 use Datatables;
@@ -34,108 +33,148 @@ class DiagnosaController extends Controller
         return view('pages.diagnosa.index');
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
+    public function index(Request $request)
     {
-        $roles_array = Role::all()->pluck('name', 'id');
-        $roles = [];
-        foreach ($roles_array as $key => $value) {
-            $roles[$key] = $value;
-        }
-
-        return view('pages.diagnosa.create')->with(compact('roles'));
+        return view('pages.diagnosa.data_diagnosa');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
-    public function store(Request $request)
+    public function create(Request $request)
     {
         $validasi = array(
-            'diagnosa'    =>  'required',
+            'diagnosa'  => 'required|unique:master_diagnosa',
         );
 
-        $error = Validator::make($request->all(), $validasi);
-        if ($error->fails()) {
-            return response()->json(['errors' => $error->errors()->all()]);
+        $validator = Validator::make($request->all(), $validasi);
+
+        if ($validator->fails()) {
+            return response()
+                ->json(
+                    [
+                        'status' => false,
+                        'message'   => 'Simpan data gagal.'
+                    ]
+                );
         }
 
-        $form_data = array(
-            'diagnosa' =>  $request->diagnosa,
-            'log_type' =>  'odontogram',
-            'master_unit_id' => 0,
+        $resultCreate = MasterDiagnosa::create(
+            [
+                'log_type'          => 'odontogram',
+                'diagnosa'          => $request->diagnosa,
+                'master_unit_id'    => 0
+
+            ]
         );
-        MasterDiagnosa::create($form_data);
-        return response()->json(['success' => 'Data berhasil ditambah!']);
-    }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show($id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($id)
-    {
-        if (request()->ajax()) {
-            $data = MasterDiagnosa::findOrFail($id);
-            return response()->json(['result' => $data]);
+        if ($resultCreate) {
+            $response   = array(
+                'status'    => true,
+                'message'   => 'Simpan data sukses.'
+            );
+        } else {
+            $response   = array(
+                'status'    => false,
+                'message'   => 'Simpan data gagal.'
+            );
         }
+        return response()->json($response);
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function update(Request $request)
     {
-        $validasi = array(
-            'diagnosa'        =>  'required',
+        $this->validate(
+            $request,
+            [
+                'id'        => 'required',
+                'diagnosa'  => 'required',
+            ]
         );
-        $error = Validator::make($request->all(), $validasi);
-        if ($error->fails()) {
-            return response()->json(['errors' => $error->errors()->all()]);
+
+        $checkDiagnosa = MasterDiagnosa::where('diagnosa', '=', $request->diagnosa)->count();
+        $checkId       = MasterDiagnosa::where('id', '=', $request->id)->where('diagnosa', '=', $request->diagnosa)->count();
+
+        if ($checkId == 1) {
+            $resultUpdate = MasterDiagnosa::where('id', '=', $request->id)
+                ->update(
+                    [
+                        'diagnosa'  => $request->diagnosa,
+                    ]
+                );
+        } else if ($checkDiagnosa == 0) {
+            $resultUpdate = MasterDiagnosa::where('id', '=', $request->id)
+                ->update(
+                    [
+                        'diagnosa'  => $request->diagnosa,
+                    ]
+                );
         }
-        $form_data = array(
-            'diagnosa'    =>  $request->diagnosa
-        );
-        MasterDiagnosa::whereId($request->hidden_id)->update($form_data);
-        return response()->json(['success' => 'Data berhasil diupdate!']);
+
+
+        if (!isset($resultUpdate)) {
+            $response   = array(
+                'status'    => false,
+                'message'   => 'Update data gagal, Diagnosa sudah ada!'
+            );
+        } else {
+            if ($resultUpdate) {
+                $response   = array(
+                    'status'    => true,
+                    'message'   => 'Update data sukses.'
+                );
+            } else {
+                $response   = array(
+                    'status'    => false,
+                    'message'   => 'Update data gagal.'
+                );
+            }
+        }
+        return response()->json($response);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy($id)
+    public function delete(Request $request)
     {
-        MasterDiagnosa::findOrFail($id)->delete();
+        $this->validate(
+            $request,
+            [
+                'id'    => 'required'
+            ]
+        );
 
-        return response()->json([
-            'success' => 'Data berhasil dihapus!'
-        ]);
+        $resultDelete = MasterDiagnosa::where('id', '=', $request->id)->delete();
+
+        if ($resultDelete) {
+            $response   = array(
+                'status'    => true,
+                'message'   => 'Hapus data sukses.'
+            );
+        } else {
+            $response   = array(
+                'status'    => false,
+                'message'   => 'Hapus data gagal.'
+            );
+        }
+        return response()->json($response);
+    }
+
+    public function data(Request $request)
+    {
+        $dataDiagnosa = MasterDiagnosa::get();
+        return Datatables::of($dataDiagnosa)
+            ->addColumn(
+                'action',
+                function ($data) {
+                    return '<div class="btn-group">
+                                <button id="btn-ubah" class="btn btn-xs btn-warning"
+                                    data-id="'          . $data->id      . '"
+                                    data-diagnosa="'    . $data->diagnosa    . '"
+                                    ><i class="icon-note"></i></button>
+                                <button id="btn-hapus" class="btn btn-xs btn-danger"
+                                    data-id="'          . $data->id      . '"
+                                    data-diagnosa="'    . $data->diagnosa    . '"
+                                    ><i class="icon-trash"></i></button>
+                            </div>';
+                }
+            )
+            ->addIndexColumn()
+            ->make(true);
     }
 }
