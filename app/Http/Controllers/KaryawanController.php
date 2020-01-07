@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Karyawan;
 use Datatables;
-use DB;
+use Validator;
 
 class KaryawanController extends Controller
 {
@@ -17,14 +17,23 @@ class KaryawanController extends Controller
 
     public function create(Request $request)
     {
-        $this->validate(
-            $request,
-            [
-                'nomor_induk'       => 'required|unique:karyawan',
-                'nama'              => 'required',
-                'tipe'              => 'required',
-            ]
+        $validasi = array(
+            'nomor_induk'       => 'required|unique:karyawan',
+            'nama'              => 'required',
+            'tipe'              => 'required',
         );
+
+        $validator = Validator::make($request->all(), $validasi);
+
+        if ($validator->fails()) {
+            return response()
+                ->json(
+                    [
+                        'status' => false,
+                        'message'   => 'Simpan data gagal.'
+                    ]
+                );
+        }
 
         $resultCreate = Karyawan::create(
             [
