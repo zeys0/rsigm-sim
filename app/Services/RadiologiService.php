@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Repositories\LogRadiologiRepository;
 use Illuminate\Http\Request;
 use App\RadiologiImage;
+use App\Models\StatusTransaksi;
 use Image;
 
 class RadiologiService
@@ -42,11 +43,11 @@ class RadiologiService
             $gImgs = $request->radiologi_image;
 
             foreach ($gImgs as $gImg) {
-                $filename = $radiologiId.'_'.time().'.'.$gImg->getClientOriginalExtension();
+                $filename = $radiologiId . '_' . time() . '.' . $gImg->getClientOriginalExtension();
 
-                Image::make($gImg)->resize(1280, 720)->save('images/radiologi/big/big-'.$filename);
-                Image::make($gImg)->fit(320, 240)->save('images/radiologi/small/small-'.$filename);
-                Image::make($gImg)->save('images/radiologi/full/full-'.$filename);
+                Image::make($gImg)->resize(1280, 720)->save('images/radiologi/big/big-' . $filename);
+                Image::make($gImg)->fit(320, 240)->save('images/radiologi/small/small-' . $filename);
+                Image::make($gImg)->save('images/radiologi/full/full-' . $filename);
 
                 $dcoImg = new RadiologiImage();
                 $dcoImg->image = $filename;
