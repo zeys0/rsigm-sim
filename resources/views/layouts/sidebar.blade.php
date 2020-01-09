@@ -2,7 +2,7 @@
 <div class="sidebar sidebar-style-2">
     <div class="sidebar-wrapper scrollbar scrollbar-inner">
         <div class="sidebar-content">
-            <ul class="nav nav-primary">
+            <ul id="nav" class="nav nav-primary">
                 <li class="nav-item">
                     <a href="{{ url('/home') }}">
                         <i class="la flaticon-analytics"></i>
@@ -18,8 +18,23 @@
                     <div class="collapse" id="admin">
                         <ul class="nav nav-collapse">
                             <li>
-                                <a href="{{ url('admin/datausers') }}">
-                                    <span class="sub-item">Data Users</span>
+                                <a href="{{ url('admin/users') }}">
+                                    <span class="sub-item">Users</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ url('admin/karyawan') }}">
+                                    <span class="sub-item">Karyawan</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ url('admin/diagnosa') }}">
+                                    <span class="sub-item">Diagnosa</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ url('admin/obat-kategori') }}">
+                                    <span class="sub-item">Kategori Obat</span>
                                 </a>
                             </li>
                             <li>
@@ -48,10 +63,20 @@
                                 </a>
                             </li>
                             <li>
+                                <a href="{{ url('admin/obat-satuan') }}">
+                                    <span class="sub-item">Satuan Obat</span>
+                                </a>
+                            </li>
+                            <li>
                               <a href="{{ url('admin/masterObatSupplier') }}">
                                   <span class="sub-item">Supplier Obat</span>
                               </a>
-                          </li>
+                            </li>
+                            <li>
+                              <a href="{{ url('admin/masterObat') }}">
+                                  <span class="sub-item">Obat</span>
+                              </a>
+                            </li>
                         </ul>
                     </div>
                 </li>
@@ -92,9 +117,9 @@
                     </a>
                 </li>
             </ul>
-          </div>
+        </div>
         </li>
-      </ul>
+        </ul>
     </div>
 </div>
 <!-- End Sidebar -->
