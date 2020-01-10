@@ -120,7 +120,9 @@
                                     <div class="col-md-8 p-0">
                                         <input type="text" id="tanggal_lahir" name="tanggal_lahir"
                                             class="form-control input-full tanggal" placeholder="Tanggal Lahir"
-                                            value="{{ date('d-m-Y', strtotime($pasien->tanggal_lahir )) }}">
+                                            value="{{ date('d-m-Y', strtotime($pasien->tanggal_lahir )) }}"
+                                            onchange="hitung_usia()">
+                                        <p class="mt-1">Usia: <b><span id="usia"></span> tahun</b></p>
                                     </div>
                                 </div>
                                 <div class="form-group form-inline">
@@ -295,10 +297,33 @@
 
 @push('javascript')
 <script>
+    $(document).ready(function () {
+
+        $.ajax({
+            url: '{{ url("wilayah/get") }}',
+            type: 'GET',
+            dataType: 'json',
+            data: {
+                id: '{{ $pasien->kelurahan_id }}'
+            },
+            success: function (data) {
+                $('#select2-provinsi_id-container').text(data.wilayah.provinsi);
+                $('#select2-kota_id-container').text(data.wilayah.kota);
+                $('#select2-kecamatan_id-container').text(data.wilayah.kecamatan);
+                $('#select2-kelurahan_id-container').text(data.wilayah.kelurahan);
+            }
+        })
+
+    });
+
     $('.tanggal').datepicker({
         format: "dd-mm-yyyy",
         autoclose: true
     });
+
+    $(document).ready(function () {
+        hitung_usia();
+    })
 
     $('#provinsi_id').select2({
         ajax: {
@@ -394,7 +419,8 @@
         );
 
         $container.find(".select2-result-repository__title").text(repo.nama);
-        $container.find(".select2-result-repository__address").append('PROVINSI : ' + repo.wilayah_provinsi.nama);
+        $container.find(".select2-result-repository__address").append('PROVINSI : ' + repo.wilayah_provinsi
+            .nama);
 
         return $container;
     }
@@ -449,7 +475,8 @@
         );
 
         $container.find(".select2-result-repository__title").text(repo.nama);
-        $container.find(".select2-result-repository__address").append('PROVINSI : ' + repo.wilayah_kota.wilayah_provinsi
+        $container.find(".select2-result-repository__address").append('PROVINSI : ' + repo.wilayah_kota
+            .wilayah_provinsi
             .nama);
         $container.find(".select2-result-repository__birthday").append('KOTA : ' + repo.wilayah_kota.nama);
         // $container.find(".select2-result-repository__phone").append(repo.nomor_rm);
@@ -509,9 +536,11 @@
         $container.find(".select2-result-repository__title").text(repo.nama);
         $container.find(".select2-result-repository__address").append('PROVINSI : ' + repo.wilayah_kecamatan
             .wilayah_kota.wilayah_provinsi.nama);
-        $container.find(".select2-result-repository__birthday").append('KOTA : ' + repo.wilayah_kecamatan.wilayah_kota
+        $container.find(".select2-result-repository__birthday").append('KOTA : ' + repo.wilayah_kecamatan
+            .wilayah_kota
             .nama);
-        $container.find(".select2-result-repository__phone").append('KECAMATAN : ' + repo.wilayah_kecamatan.nama);
+        $container.find(".select2-result-repository__phone").append('KECAMATAN : ' + repo.wilayah_kecamatan
+            .nama);
 
         return $container;
     }
@@ -556,6 +585,13 @@
             }
         });
     });
+
+    function hitung_usia(e) {
+        var today = new Date();
+        tglLahir = new Date($('#tanggal_lahir').val());
+        const age = Math.floor((today - tglLahir) / (365.25 * 24 * 60 * 60 * 1000));
+        $('#usia').html(age);
+    }
 
 </script>
 @endpush
