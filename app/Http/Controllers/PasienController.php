@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
 use App\Pasien;
-use App\LogPendaftaran;
 use App\MasterInstalasi;
 use App\MasterUnit;
 use App\PasienPekerjaan;
@@ -29,7 +28,7 @@ class PasienController extends Controller
 
     public function dataListPasien(Request $request)
     {
-        $pasien = LogPendaftaran::with('pasien')->with('master_instalasi');
+        $pasien = Pasien::latest();
         return DataTables::of($pasien)
             ->addColumn('action', function ($pasien) {
                 $button = "<div class='btn-group'>";
