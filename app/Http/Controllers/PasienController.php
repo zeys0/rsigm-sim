@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
+use App\LogPendaftaran;
 use App\Pasien;
 use App\MasterInstalasi;
 use App\MasterUnit;
@@ -32,8 +33,8 @@ class PasienController extends Controller
         return DataTables::of($pasien)
             ->addColumn('action', function ($pasien) {
                 $button = "<div class='btn-group'>";
-                $button .= '<a href="' . route('pasien.show', $pasien->pasien->id) . '" class="btn btn-success btn-xs"><i class="la flaticon-search-2"></i></a>';
-                $button .= '<a href="' . route('pasien.edit', $pasien->pasien->id) . '" class="btn btn-warning btn-xs"><i class="icon-note"></i></a>';
+                $button .= '<a href="' . route('pasien.show', $pasien->id) . '" class="btn btn-success btn-xs"><i class="la flaticon-search-2"></i></a>';
+                $button .= '<a href="' . route('pasien.edit', $pasien->id) . '" class="btn btn-warning btn-xs"><i class="icon-note"></i></a>';
                 $button .= "</div>";
                 return $button;
             })
