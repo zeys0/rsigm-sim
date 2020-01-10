@@ -101,7 +101,7 @@
                 <div class="form-group form-inline">
                   <label class="col-md-4 col-form-label" style="text-align: left;">Harga Jual</label>
                   <div class="col-md-8 p-0">
-                    <input type="text" id="harga_jual_asli" name="harga_jual" class="form-control input-full required" value="0">
+                    <input type="hidden" id="harga_jual_asli" name="harga_jual" class="form-control input-full required" value="0">
                     <input type="text" id="harga_jual" class="form-control input-full required rupiah" value="0" onkeyup="number_format();" required data-parsley-errors-messages-disabled>
                   </div>
                 </div>
