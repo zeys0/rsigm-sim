@@ -17,7 +17,7 @@ class MasterObatSatuanController extends Controller
      */
     public function index()
     {
-        return view('pages.obat.obat_satuan');
+        return view('pages.obat.data_satuan');
     }
 
     public function data(Request $request)

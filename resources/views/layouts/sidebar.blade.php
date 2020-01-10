@@ -33,11 +33,6 @@
                                 </a>
                             </li>
                             <li>
-                                <a href="{{ url('admin/obat-kategori') }}">
-                                    <span class="sub-item">Kategori Obat</span>
-                                </a>
-                            </li>
-                            <li>
                                 <a href="{{ url('admin/pasien') }}">
                                     <span class="sub-item">Data Pasien</span>
                                 </a>
@@ -55,6 +50,11 @@
                             <li>
                                 <a href="{{ url('admin/tindakan/rawatinap') }}">
                                     <span class="sub-item">Tindakan Rawat Inap</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ url('admin/obat-kategori') }}">
+                                    <span class="sub-item">Kategori Obat</span>
                                 </a>
                             </li>
                             <li>

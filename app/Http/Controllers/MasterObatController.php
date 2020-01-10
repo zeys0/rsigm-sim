@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\MasterObat;
 use App\MasterObatSupplier;
+use App\MasterObatKategori;
+use App\MasterObatSatuan;
 use DataTables;
 use DB;
 
@@ -13,8 +15,8 @@ class MasterObatController extends Controller
     public function index()
     {
         $supplierList   = MasterObatSupplier::get();
-        $satuanList     = DB::select("SELECT * FROM master_obat_satuan WHERE deleted_at IS NULL ORDER BY nama_satuan;");
-        $kategoriList     = DB::select("SELECT * FROM master_obat_kategori WHERE deleted_at IS NULL ORDER BY nama_kategori;");
+        $satuanList     = MasterObatSatuan::get();
+        $kategoriList     = MasterObatKategori::get();
         return view('pages.obat.data_obat', compact('supplierList', 'kategoriList', 'satuanList'));
     }
 
@@ -123,6 +125,8 @@ class MasterObatController extends Controller
     public function data(Request $request)
     {
         $dataMasterObat = MasterObat::with('master_obat_supplier:id,nama_supplier')
+                            ->with('master_obat_satuan:id,nama_satuan')
+                            ->with('master_obat_kategori:id,nama_kategori')
                             ->get();
         return Datatables::of($dataMasterObat)
             ->addColumn(
@@ -130,7 +134,12 @@ class MasterObatController extends Controller
                 function ($data) {
                     return '<div class="btn-group">
                                 <button id="btn-ubah" class="btn btn-xs btn-warning" 
-                                    data-id="'      . $data->id               . '" 
+                                    data-id="'       . $data->id                        . '" 
+                                    data-nama="'     . $data->nama_obat                 . '"
+                                    data-harga="'    . $data->harga_jual                . '"
+                                    data-satuan="'   . $data->master_obat_satuan->id    . '"
+                                    data-kategori="' . $data->master_obat_kategori->id  . '"
+                                    data-supplier="' . $data->master_obat_supplier->id  . '"
                                     ><i class="icon-note"></i></button>
                                 <button id="btn-hapus" class="btn btn-xs btn-danger" 
                                     data-id="'      . $data->id               . '" 
