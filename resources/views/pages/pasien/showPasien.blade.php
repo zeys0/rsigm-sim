@@ -95,9 +95,9 @@
                         <div class="col-md-12">
                             <div class="btn-group">
                                 <a href="{{ route('pasien.index') }}" class="btn btn-warning">Kembali</a>
-                                <a href="{{ route('pasien.cetakLabel', $pasien->id) }}" class="btn btn-info"><i
+                                <a href="{{ route('pasien.cetakLabel', $pasien->id) }}" class="btn btn-info" target="_blank"><i
                                         class="icon-printer"></i>&nbsp;&nbsp;Cetak label</a>
-                                <a href="{{ route('pasien.cetakKartu', $pasien->id) }}" class="btn btn-success"><i
+                                <a href="{{ route('pasien.cetakKartu', $pasien->id) }}" class="btn btn-success" target="_blank"><i
                                         class="icon-printer"></i>&nbsp;&nbsp;Cetak kartu</a>
                             </div>
                         </div>
