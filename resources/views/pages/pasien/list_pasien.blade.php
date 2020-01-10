@@ -63,12 +63,10 @@
                                 <tr>
                                     <th style="text-align: center; vertical-align: middle;">No</th>
                                     <th style="text-align: center; vertical-align: middle;">No RM</th>
-                                    <th style="text-align: center; vertical-align: middle;">Tgl. Daftar</th>
                                     <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
                                     <th style="text-align: center; vertical-align: middle;">Alamat Lengkap</th>
                                     <th style="text-align: center; vertical-align: middle;">Kelamin</th>
-                                    <th style="text-align: center; vertical-align: middle;">Tanggal Lahir</th>
-                                    <th style="text-align: center; vertical-align: middle;">Golongan Darah</th>
+                                    <th style="text-align: center; vertical-align: middle;">Usia</th>
                                     <th style="text-align: center; vertical-align: middle;">Alergi</th>
                                     <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i>
                                     </th>
@@ -97,7 +95,7 @@
     });
 
     function refresh_data() {
-        tabel = $('#tabel-data').DataTable({
+        var tabel = $('#tabel-data').DataTable({
             destroy: true,
             paginate: true,
             info: true,
@@ -122,35 +120,32 @@
                     searchable: false
                 },
                 {
-                    data: 'pasien.nomor_rm',
+                    data: 'nomor_rm',
                     class: 'text-center',
                     width: '110px'
                 },
                 {
-                    data: 'created_at',
+                    data: 'nama'
+                },
+                {
+                    data: 'alamat'
+                },
+                {
+                    data: 'kelamin'
+                },
+                {
+                    data: null,
                     class: 'text-center',
-                    width: '100px',
                     render: function (data, type, row) {
-                        return create_tanggal_indo(data);
+                        var today = new Date();
+                        tglLahir = new Date(row.tanggal_lahir);
+                        var age = Math.floor((today - tglLahir) / (365.25 * 24 * 60 * 60 *
+                            1000));
+                        return age;
                     }
                 },
                 {
-                    data: 'pasien.nama'
-                },
-                {
-                    data: 'pasien.alamat'
-                },
-                {
-                    data: 'pasien.kelamin'
-                },
-                {
-                    data: 'pasien.tanggal_lahir'
-                },
-                {
-                    data: 'pasien.golongan_darah'
-                },
-                {
-                    data: 'pasien.alergi'
+                    data: 'alergi'
                 },
                 {
                     data: 'action',
@@ -164,6 +159,7 @@
     }
 
 </script>
+
 <script>
     const flashDataSuccess = $('.flashdata-success').data('flashdata');
     const flashDataFailed = $('.flashdata-failed').data('flashdata');
