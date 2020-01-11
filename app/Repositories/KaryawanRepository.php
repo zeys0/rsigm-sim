@@ -41,4 +41,30 @@ class KaryawanRepository
         };
         return array_map($optionsMapper, $this->getAllDokter()->toArray());
     }
+
+    public function getAllPerawat()
+    {
+        return Karyawan::where('tipe', '=', 'Perawat')->get();
+    }
+
+    public function getPerawatbyName(string $query, int $limit, int $offset = 0)
+    {
+        return Karyawan::select('id', 'nomor_induk', 'tipe', 'nama')
+            ->where('tipe', '=', 'Perawat')
+            ->where(DB::raw('UPPER(nama)'), 'like', '%'.strtoupper($query).'%')
+            ->offset($offset)
+            ->limit($limit)
+            ->get();
+    }
+
+    public function getAllPerawatAsOptions()
+    {
+        $optionsMapper = function ($perawat) {
+            return [
+                'value' => $perawat['id'], 
+                'label' => $perawat['nama']
+            ];
+        };
+        return array_map($optionsMapper, $this->getAllPerawat()->toArray());
+    }
 }
