@@ -172,7 +172,7 @@
                 @if($logPendaftaran->pasien->alergi=='-') 
                 <span><strong><i class="fas fa-exclamation-triangle" style="color:#ebb134"></i>&nbsp;&nbsp;Pasien Tidak Memiliki Alergi</strong></span>
                 @else 
-                <span><strong><i class="fas fa-exclamation-triangle" style="color:#ebb134"></i>&nbsp;&nbsp;Alergi : {{$logPendaftaran->pasien->alergi}}</strong></span>
+                <span><strong><i class="fas fa-exclamation-triangle" style="color:#ebb134"></i>&nbsp;&nbsp;Alergi : </strong>{{$logPendaftaran->pasien->alergi}}</span>
                 @endif
               </div>
               <div class="col-auto ml-auto">
