@@ -37,6 +37,7 @@ Route::group(
                 Route::get('kota',          'WilayahController@selectKota');
                 Route::get('kecamatan',     'WilayahController@selectKecamatan');
                 Route::get('kelurahan',     'WilayahController@selectKelurahan');
+                Route::get('get',     'WilayahController@getAlamat');
             }
         );
 
@@ -65,18 +66,18 @@ Route::group(
 
                 Route::resource(
                     'obat-kategori',
-                    'ObatKategoriController', 
+                    'ObatKategoriController',
                     [
-                        'except' => [ 'create', 'show', 'edit' ]
+                        'except' => ['create', 'show', 'edit']
                     ]
                 );
                 Route::post('obat-kategori/data', 'ObatKategoriController@data')->name('obat-kategori.data');
 
                 Route::resource(
                     'obat-satuan',
-                    'MasterObatSatuanController', 
+                    'MasterObatSatuanController',
                     [
-                        'except' => [ 'create', 'show', 'edit' ]
+                        'except' => ['create', 'show', 'edit']
                     ]
                 );
 
@@ -94,6 +95,8 @@ Route::group(
                 Route::resource('datausers',            'UsersController');
                 Route::resource('pasien',               'PasienController');
                 Route::post('dataPasien',               'PasienController@dataListPasien')->name('pasien.dataPasien');
+                Route::get('cetaklabel/{id}',               'PasienController@cetakLabel')->name('pasien.cetakLabel');
+                Route::get('cetakkartu/{id}',               'PasienController@cetakKartu')->name('pasien.cetakKartu');
 
                 Route::prefix('tindakan')->group(
                     function () {

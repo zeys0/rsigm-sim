@@ -63,6 +63,11 @@
                                 </a>
                             </li>
                             <li>
+                                <a href="{{ url('admin/obat-kategori') }}">
+                                    <span class="sub-item">Kategori Obat</span>
+                                </a>
+                            </li>
+                            <li>
                                 <a href="{{ url('admin/obat-satuan') }}">
                                     <span class="sub-item">Satuan Obat</span>
                                 </a>

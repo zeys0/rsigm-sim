@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\MasterObatSupplier;
+use App\MasterObat;
 use DataTables;
 use DB;
 
@@ -99,12 +100,9 @@ class MasterObatSupplierController extends Controller
             ]
         );
         
-        $resultCheck = DB::select(
-            "SELECT * FROM master_obat 
-            WHERE supplier_id=$request->id AND deleted_at IS NULL;"
-        );
+        $resultCheck = MasterObat::where('supplier_id', $request->id)->count();
 
-        if (count($resultCheck)==0) {
+        if ($resultCheck==0) {
             $resultDelete = MasterObatSupplier::where('id', '=', $request->id)->delete();
 
             if ($resultDelete) {
