@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Responses\RadiologiFormResponse;
+use App\RadiologiImage;
 use App\Repositories\LogRadiologiRepository;
 use App\Repositories\RiwayatPasienRepository;
 use App\Services\DatatableService;
@@ -21,7 +22,7 @@ class RadiologiController extends Controller
         $data = $logRadiologiRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir);
 
         return $datatableService->logTransaction($data, function ($datum) {
-            return url('/pendaftaran/'.$datum->log_pendaftaran_id);
+            return url('/pendaftaran/' . $datum->log_pendaftaran_id);
         });
     }
 
@@ -56,6 +57,24 @@ class RadiologiController extends Controller
             'note' => '',
         );
 
+        return response()->json($response);
+    }
+
+    public function deleteImage(Request $request)
+    {
+        $resultDelete = RadiologiImage::where('id', '=', $request->id)->delete();
+
+        if ($resultDelete) {
+            $response   = array(
+                'status'    => true,
+                'message'   => 'Hapus data sukses.'
+            );
+        } else {
+            $response   = array(
+                'status'    => false,
+                'message'   => 'Hapus data gagal.'
+            );
+        }
         return response()->json($response);
     }
 }

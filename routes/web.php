@@ -218,6 +218,7 @@ Route::group(
                 Route::post('list', 'RadiologiController@list');
                 Route::get('{id}', 'RadiologiController@show');
                 Route::post('update', 'RadiologiController@update');
+                Route::post('deleteImage', 'RadiologiController@deleteImage');
             }
         );
 

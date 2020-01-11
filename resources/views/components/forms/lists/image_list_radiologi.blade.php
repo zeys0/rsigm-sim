@@ -5,11 +5,76 @@
         <h2>Foto Radiologi Belum Di Upload</h2>
         @else
         @foreach ($radiologiImage as $item)
-        <a href="{{ asset('images/radiologi/big/big-') }}{{ $item->image }}" data-fancybox="images"
-            class="col-6 col-md-3 mb-4">
-            <img src="{{ asset('images/radiologi/small/small-') }}{{ $item->image }}" class="img-fluid" />
-        </a>
+        <div class="col clearfix">
+            <button type="button" data-id="{{ $item->id }}" name="btn-hapus" style="top:0px; right:0px;"
+                class=" btn btn-hapus btn-sm btn-danger position-absolute float-right"></i>X</button>
+            <a href="{{ asset('images/radiologi/big/big-') }}{{ $item->image }}" data-fancybox="images">
+                <img src="{{ asset('images/radiologi/small/small-') }}{{ $item->image }}"
+                    class="img-fluid card-img-top" />
+            </a>
+        </div>
         @endforeach
         @endif
     </div>
 </div>
+
+<script>
+    $(document).ready(function () {
+
+        $('.btn-hapus').click(function () {
+            swal({
+                title: 'Hapus data',
+                text: "Apakah anda yakin akan menghapus data ini ?",
+                type: 'warning',
+                icon: "warning",
+                showLoaderOnConfirm: true,
+                buttons: {
+                    cancel: {
+                        visible: true,
+                        text: 'Batal',
+                        className: 'btn btn-warning'
+                    },
+                    confirm: {
+                        text: 'Hapus',
+                        className: 'btn btn-danger'
+                    }
+                }
+            }).then((Delete) => {
+                if (Delete) {
+                    $('#overlay').show();
+                    $.ajax({
+                        type: 'ajax',
+                        method: 'post',
+                        url: '{{ url("radiologi/deleteImage") }}',
+                        data: {
+                            "_token": "{{ csrf_token() }}",
+                            "id": $(this).data('id')
+                        },
+                        async: true,
+                        dataType: 'json',
+                        success: function (response) {
+                            swal({
+                                title: response.message,
+                                type: 'success',
+                                icon: 'success'
+                            });
+                            $('#overlay').hide();
+                            location.reload();
+                        },
+                        error: function () {
+                            swal({
+                                title: response.message,
+                                type: 'error',
+                                icon: 'error'
+                            });
+                            $('#overlay').hide();
+                            location.reload();
+                        }
+                    });
+                } else {
+                    swal.close();
+                }
+            });
+        });
+    });
+</script>
