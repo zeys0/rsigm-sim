@@ -20,4 +20,9 @@ class MasterObatSupplier extends Model
     ];
 
     protected $hidden       = [];
+
+    public function master_obat()
+    {
+        return $this->belongsTo('App\MasterObat', 'id', 'supplier_id');
+    }
 }

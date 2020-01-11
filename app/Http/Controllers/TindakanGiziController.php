@@ -14,91 +14,36 @@ class TindakanGiziController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index(Request $request)
+    public function index()
+    {
+        return view('pages.tindakan.gizi.tindakan_gizi');
+    }
+
+    public function data(Request $request)
     {
         if ($request->ajax()) {
             $tindakan = MasterTindakan::where('type', 'Gizi')->where('deleted_at', null)->latest();
             return DataTables::of($tindakan)
                 ->addColumn('action', function ($tindakan) {
-                    $button = '<a href="' . route('gizi.edit', $tindakan['id']) . '" class="btn btn-success btn-sm"><i class="fas fa-pencil-alt"></i></a>';
-                    $button .= '&nbsp;&nbsp;&nbsp;<button type="button" class="btn btn-sm btn-danger btn-delete" name="edit" data-id="' . $tindakan['id'] . '" data-token="' . csrf_token() . '"><i class="fas fa-trash"></i></button>
-                    
-                    <script>
-                        $(\'.btn-delete\').on(\'click\', function () {
-                        var id = $(this).data("id");
-                        var token = $(this).data("token");
-                        swal({
-                            title: \'Apakah Anda yakin menghapusnya?\',
-                            type: \'info\',
-                            icon: \'info\',
-                            showCancelButton: true,
-                            showLoaderOnConfirm: true,
-                            buttons: {
-                                cancel: {
-                                    visible: true,
-                                    text: \'Tidak\',
-                                    className: \'btn btn-warning\'
-                                },
-                                confirm: {
-                                    text: \'Hapus\',
-                                    className: \'btn btn-success\'
-                                }
-                            }
-                        }).then((Confirm) =>{
-                            if(Confirm){
-                                $.ajax({
-                                    headers: { \'X-CSRF-TOKEN\': $(\'meta[name="csrf-token"]\').attr(\'content\') },
-                                    url: "gizi/" + id,
-                                    type: "DELETE",
-                                    dataType: "JSON",
-                                    data: {
-                                        "id": id,
-                                        "_method": "DELETE",
-                                        "_token": token,
-                                    },
-                                    success: function ()
-                                    {
-                                        swal({
-                                            title: "data berhasil dihapus",
-                                            type: "success",
-                                            icon: "success",
-                                            timer: 3000
-                                        });
-                                        location.reload();
-                                    },
-                                    fail: function ()
-                                    {
-                                        swal({
-                                            title: "data gagal dihapus",
-                                            type: "error",
-                                            icon: "error",
-                                            timer: 3000
-                                        });
-                                        location.reload();
-                                    },
-                                    
-                                });
-                            }
-                        });
-                    });
-                    </script>';
+                    $button = '<div class="btn-group">
+                                    <button class="btn btn-warning btn-xs btn-edit"
+                                        data-id="'          . $tindakan->id         . '" 
+                                        data-tindakan="'    . $tindakan->tindakan   . '" 
+                                        data-harga="'       . $tindakan->harga      . '">
+                                    <i class="icon-note"></i></button>
+                                    <button class="btn btn-xs btn-danger btn-delete" 
+                                        data-id="'          . $tindakan->id         . '" 
+                                        data-token="'       . csrf_token()          . '">
+                                    <i class="icon-trash"></i></button>
+                                </div>';
                     return $button;
                 })
                 ->rawColumns(['action'])
+                ->addIndexColumn()
                 ->make(true);
         }
-        return view('pages.tindakan.gizi.index');
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
-    {
-        return view('pages.tindakan.gizi.create');
-    }
 
     /**
      * Store a newly created resource in storage.
@@ -106,47 +51,40 @@ class TindakanGiziController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function create(Request $request)
     {
-        $logTindakan = new MasterTindakan;
+        $this->validate(
+            $request,
+            [
+                'tindakan' => 'required',
+                'harga' => 'required'
+            ]
+        );
 
-        $logTindakan->type = 'Gizi';
-        $logTindakan->tindakan = $request['tindakan'];
-        $logTindakan->master_unit_id = 0;
-        $logTindakan->harga = $request['harga'];
-        $logTindakan->created_at = now();
-        $logTindakan->updated_at = now();
-        $store = $logTindakan->save();
+        $store = MasterTindakan::create(
+            [
+                "type" => 'Gizi',
+                "tindakan" => $request->tindakan,
+                "harga" => $request->harga,
+            ]
+        );
 
         if ($store) {
-            return redirect()->route('gizi.index')->with('success', 'Data berhasil ditambahkan');
+            $response = [
+                'status' => true,
+                'message' => 'Tambah data sukses'
+            ];
         } else {
-            return redirect()->route('gizi.index')->with('error', 'Data gagal ditambahkan');
+            $response = [
+                'status' => false,
+                'message' => 'Tambah data gagal'
+            ];
         }
+
+        return response()->json($response);
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show($id)
-    {
-        //
-    }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($id)
-    {
-        $tindakan = MasterTindakan::find($id);
-        return view('pages.tindakan.gizi.edit', compact('tindakan'));
-    }
 
     /**
      * Update the specified resource in storage.
@@ -155,22 +93,38 @@ class TindakanGiziController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request)
     {
-        $logTindakan = MasterTindakan::find($id);
 
-        $logTindakan->type = 'Gizi';
-        $logTindakan->tindakan = $request['tindakan'];
-        $logTindakan->master_unit_id = 0;
-        $logTindakan->harga = $request['harga'];
-        $logTindakan->updated_at = now();
-        $update = $logTindakan->save();
+        $this->validate(
+            $request,
+            [
+                'tindakan' => 'required',
+                'harga' => 'required'
+            ]
+        );
+
+        $update = MasterTindakan::where('id', '=', $request->id)
+            ->update([
+                "type" => 'Gizi',
+                "tindakan" => $request->tindakan,
+                "harga" => $request->harga,
+            ]);
+
 
         if ($update) {
-            return redirect()->route('gizi.index')->with('success', 'Data berhasil disunting');
+            $response = [
+                'status' => true,
+                'message' => 'Update data sukses'
+            ];
         } else {
-            return redirect()->route('gizi.index')->with('error', 'Data gagal disunting');
+            $response = [
+                'status' => false,
+                'message' => 'Update data gagal'
+            ];
         }
+
+        return response()->json($response);
     }
 
     /**
@@ -179,11 +133,23 @@ class TindakanGiziController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public function delete(Request $request)
     {
-        $tindakan = MasterTindakan::find($id);
-        $tindakan->delete();
+        $tindakan = MasterTindakan::find($request->id);
+        $delete = $tindakan->delete();
 
-        return response()->json(['success' => 'Data berhasil dihapus']);
+        if ($delete) {
+            $response = [
+                'status' => true,
+                'message' => 'Hapus data sukses'
+            ];
+        } else {
+            $response = [
+                'status' => false,
+                'message' => 'Hapus data gagal'
+            ];
+        }
+
+        return response()->json($response);
     }
 }

@@ -75,7 +75,6 @@
                 @else
                   <span><i class="fas fa-heart" style="color: red;"></i>&nbsp;&nbsp;Menikah</span>
                 @endif<br>
-                <span><i class="fas fa-exclamation-triangle" style="color:#ebb134"></i>&nbsp;&nbsp;Alergi : {{$logPendaftaran->pasien->alergi}}</span><br>
               </div>
               <div class="col-md-4 col-12">
                 <span><i class="icon-phone"></i>&nbsp;&nbsp;{{$logPendaftaran->pasien->telp}}</span><br>
@@ -167,6 +166,21 @@
             </div>
           </div>
 
+          <div class="alert alert-warning my-3" role="alert">
+            <div class="row">
+              <div class="col-auto mr-auto">
+                @if($logPendaftaran->pasien->alergi=='-') 
+                <span><strong><i class="fas fa-exclamation-triangle" style="color:#ebb134"></i>&nbsp;&nbsp;Pasien Tidak Memiliki Alergi</strong></span>
+                @else 
+                <span><strong><i class="fas fa-exclamation-triangle" style="color:#ebb134"></i>&nbsp;&nbsp;Alergi : {{$logPendaftaran->pasien->alergi}}</strong></span>
+                @endif
+              </div>
+              <div class="col-auto ml-auto">
+                <button type="button" class="btn btn-xs btn-warning" onclick="open_alergi_modal()" ><i class="icon-note"></i></a>
+              </div>
+            </div>
+          </div>
+
           <div class="dropdown-divider"></div>
 
           <ul class="nav nav-pills nav-secondary nav-pills-no-bd mb-1" id="pills-tab" role="tablist">
@@ -213,6 +227,38 @@
   </div>
 </div>
 <!-- Kunjungan Reset Modal -->
+
+<!-- Edit Alergi Modal -->
+<div class="modal fade" id="edit-alergi-modal">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header card-success text-center" style="font-size: 20px;">
+        <div class="modal-title" style="font-size: 20px;">
+          Edit Data Alergi
+        </div>
+      </div>
+      <div class="modal-body">
+        <form id="form-alergi" method="POST" action="{{ route('pasien.updateAlergi')}}" data-parsley-validate>
+          {{ csrf_field() }} {{ method_field('POST') }}
+            <div class="form-group form-inline">
+              <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Alergi Pasien</label>
+              <div class="col-md-7 col-12 p-0">
+                <textarea id="alergi" name="alergi" rows="2" class="form-control input-full"
+                placeholder="Masukkan alergi pasien">{{$logPendaftaran->pasien->alergi}}</textarea>
+                <input type="text" id="id" name="id" class="form-control input-full"
+                placeholder="Alergi" value="{{$logPendaftaran->pasien->id}}" hidden>
+              </div>
+            </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Batal</button>
+        <button id="btn-simpan" type="button" class="btn btn-success">Simpan</button>
+      </form>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Edit Alergi Modal -->
 @endsection
 
 @push('javascript')
@@ -310,6 +356,10 @@
     $('#kunjungan-reset-modal').modal('show');
   };
 
+  function open_alergi_modal() {
+    $('#edit-alergi-modal').modal('show');
+  };
+
   function open_finalize_modal(riwayatId) {
     $('#kunjungan-finalize-modal-' + riwayatId).modal('show');
   };
@@ -321,5 +371,41 @@
   function getFormFocus(targetForm) {
     document.getElementById(targetForm).scrollIntoView();
   }
+
+  $('#btn-simpan').on('click', function () {
+            if ($('#form-alergi').parsley().validate() == true) {
+                $('#overlay').show();
+                $('#form-alergi').ajaxForm({
+                    success: function (response) {
+                        if (response.status == true) {
+                            location.reload();
+                            swal({
+                                title: response.message,
+                                type: 'success',
+                                icon: 'success'
+                            });
+                            $('#form-alergi')[0].reset();
+                            $('#edit-alergi-modal').modal('hide');
+                        } else {
+                            location.reload();
+                            swal({
+                                title: response.message,
+                                type: 'error',
+                                icon: 'error'
+                            });
+                        }
+                        $('#overlay').hide();
+                    },
+                    error: function () {
+                        swal({
+                            title: "Data Gagal Disimpan",
+                            type: 'error',
+                            icon: 'error'
+                        });
+                        $('#overlay').hide();
+                    }
+                }).submit();
+            }
+        });
 </script>
 @endpush

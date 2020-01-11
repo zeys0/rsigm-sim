@@ -35,7 +35,7 @@ class PasienController extends Controller
         $pasien = LogPendaftaran::with('pasien')->with('master_instalasi');
         return DataTables::of($pasien)
             ->addColumn('action', function ($pasien) {
-                $button = '<a href="' . route('pasien.edit', $pasien->pasien->id) . '" class="btn btn-success btn-sm"><i class="fas fa-pencil-alt"></i></a>';
+                $button = '<a href="' . route('pasien.edit', $pasien->pasien->id) . '" class="btn btn-warning btn-xs"><i class="icon-note"></i></a>';
                 return $button;
             })
             ->addIndexColumn()
@@ -145,5 +145,25 @@ class PasienController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+    public function updateAlergi(Request $request)
+    {
+        $pasien = Pasien::where('id', '=', $request->id)
+        ->update([
+            "alergi" => $request->alergi
+        ]);
+
+        if ($pasien) {
+            return response()->json([
+                'status' => true,
+                'message' => 'Data Berhasil Diubah'
+            ]);
+        } else {
+            return response()->json([
+                'status' => false,
+                'message' => 'Data Gagal Diubah'
+            ]);
+        }
     }
 }
