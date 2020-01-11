@@ -66,30 +66,18 @@ Route::group(
 
                 Route::resource(
                     'obat-kategori',
-<<<<<<< HEAD
                     'ObatKategoriController',
                     [
                         'except' => ['create', 'show', 'edit']
-=======
-                    'ObatKategoriController', 
-                    [
-                        'except' => [ 'create', 'show', 'edit' ]
->>>>>>> 8289330b24dad9efc441f4fb1cdbaf2387625930
                     ]
                 );
                 Route::post('obat-kategori/data', 'ObatKategoriController@data')->name('obat-kategori.data');
 
                 Route::resource(
                     'obat-satuan',
-<<<<<<< HEAD
                     'MasterObatSatuanController',
                     [
                         'except' => ['create', 'show', 'edit']
-=======
-                    'MasterObatSatuanController', 
-                    [
-                        'except' => [ 'create', 'show', 'edit' ]
->>>>>>> 8289330b24dad9efc441f4fb1cdbaf2387625930
                     ]
                 );
 
@@ -107,12 +95,8 @@ Route::group(
                 Route::resource('datausers',            'UsersController');
                 Route::resource('pasien',               'PasienController');
                 Route::post('dataPasien',               'PasienController@dataListPasien')->name('pasien.dataPasien');
-<<<<<<< HEAD
                 Route::get('cetaklabel/{id}',               'PasienController@cetakLabel')->name('pasien.cetakLabel');
                 Route::get('cetakkartu/{id}',               'PasienController@cetakKartu')->name('pasien.cetakKartu');
-=======
-                Route::post('updateAlergi',               'PasienController@updateAlergi')->name('pasien.updateAlergi');
->>>>>>> 8289330b24dad9efc441f4fb1cdbaf2387625930
 
                 Route::prefix('tindakan')->group(
                     function () {
