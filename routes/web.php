@@ -225,6 +225,18 @@ Route::group(
 
         Route::prefix('spesialis')->group(
             function () {
+                Route::resource('poli-anak', 'Antrian\PoliAnakController')->only('index');
+                Route::resource('poli-bedah-mulut', 'Antrian\PoliBedahMulutController')->only('index');
+                Route::resource('poli-konservasi', 'Antrian\PoliKonservasiController')->only('index');
+                Route::resource('poli-orto', 'Antrian\PoliOrtoController')->only('index');
+                Route::resource('poli-perio', 'Antrian\PoliPerioController')->only('index');
+                Route::resource('poli-prosto', 'Antrian\PoliProstoController')->only('index');
+                Route::post('poli-anak/list', 'Antrian\PoliAnakController@list');
+                Route::post('poli-bedah-mulut/list', 'Antrian\PoliBedahMulutController@list');
+                Route::post('poli-konservasi/list', 'Antrian\PoliKonservasiController@list');
+                Route::post('poli-orto/list', 'Antrian\PoliOrtoController@list');
+                Route::post('poli-perio/list', 'Antrian\PoliPerioController@list');
+                Route::post('poli-prosto/list', 'Antrian\PoliProstoController@list');
                 Route::get('', 'SpesialisController@index');
                 Route::post('list', 'SpesialisController@list');
                 Route::get('{id}', 'SpesialisController@show');

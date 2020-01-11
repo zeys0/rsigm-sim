@@ -20,7 +20,7 @@ class SpesialisController extends Controller
     {
         $data = $logSpesialisRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir);
         return $datatableService->logTransaction($data, function ($datum) {
-            return url('/pendaftaran/'.$datum->log_pendaftaran_id);
+            return url('/pendaftaran/' . $datum->log_pendaftaran_id);
         });
     }
 
