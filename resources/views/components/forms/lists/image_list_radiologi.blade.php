@@ -5,13 +5,17 @@
         <h2>Foto Radiologi Belum Di Upload</h2>
         @else
         @foreach ($radiologiImage as $item)
-        <div class="col clearfix">
-            <button type="button" data-id="{{ $item->id }}" name="btn-hapus" style="top:0px; right:0px;"
-                class=" btn btn-hapus btn-sm btn-danger position-absolute float-right"></i>X</button>
-            <a href="{{ asset('images/radiologi/big/big-') }}{{ $item->image }}" data-fancybox="images">
-                <img src="{{ asset('images/radiologi/small/small-') }}{{ $item->image }}"
-                    class="img-fluid card-img-top" />
-            </a>
+        <div class="row row-cols-1 row-cols-md-4">
+            <div class="col clearfix">
+                <button type="button" data-id="{{ $item->id }}" name="btn-hapus"
+                    style="top:0px; right:15px; color:red; background-color: transparent !important; border: none;"
+                    class=" btn btn-hapus btn-sm btn-danger position-absolute float-right"><i
+                        class="fas fa-trash"></i></button>
+                <a href="{{ asset('images/radiologi/big/big-') }}{{ $item->image }}" data-fancybox="images">
+                    <img src="{{ asset('images/radiologi/small/small-') }}{{ $item->image }}"
+                        class="img-fluid card-img-top mr-2" style="width:120px !important" />
+                </a>
+            </div>
         </div>
         @endforeach
         @endif
