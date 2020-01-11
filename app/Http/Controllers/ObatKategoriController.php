@@ -6,7 +6,11 @@ use App\MasterObatKategori;
 use App\MasterObat;
 use Illuminate\Http\Request;
 use DataTables;
+<<<<<<< HEAD
 use Validator;
+=======
+use DB;
+>>>>>>> 8289330b24dad9efc441f4fb1cdbaf2387625930
 
 class ObatKategoriController extends Controller
 {
@@ -17,7 +21,11 @@ class ObatKategoriController extends Controller
      */
     public function index(Request $request)
     {
+<<<<<<< HEAD
         return view('pages.obat.data_kategori');
+=======
+        return view('pages.obat.kategori');
+>>>>>>> 8289330b24dad9efc441f4fb1cdbaf2387625930
     }
 
     public function data(Request $request)
@@ -51,6 +59,7 @@ class ObatKategoriController extends Controller
      */
     public function store(Request $request)
     {
+<<<<<<< HEAD
         $validasi = array(
             'nama_kategori'      => 'required|unique:master_obat_kategori',
         );
@@ -67,6 +76,15 @@ class ObatKategoriController extends Controller
             );
         }
 
+=======
+        $this->validate(
+            $request, 
+            [
+                'nama_kategori'      => 'required|unique:master_obat_kategori',
+            ]
+        );
+
+>>>>>>> 8289330b24dad9efc441f4fb1cdbaf2387625930
         $resultCreate = MasterObatKategori::create(
             [
                 'nama_kategori'     => $request->nama_kategori,
