@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Repositories\KaryawanRepository;
 use App\Repositories\LogRadiologiRepository;
+use App\Repositories\MasterDataRepository;
 use Illuminate\Support\ServiceProvider;
 use App\Services\MasterDataService;
 use View;
@@ -20,7 +21,7 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Bootstrap any application services.
      */
-    public function boot(KaryawanRepository $karyawanRepository, LogRadiologiRepository $logRadiologiRepository, MasterDataService $masterDataService)
+    public function boot(KaryawanRepository $karyawanRepository, LogRadiologiRepository $logRadiologiRepository, MasterDataService $masterDataService,MasterDataRepository $masterDataRepository)
     {
         View::composer(
             'components.forms.selects.dokter',
@@ -75,6 +76,27 @@ class AppServiceProvider extends ServiceProvider
             function ($view) use ($masterDataService) {
                 // $view->with('tindakanList', $masterDataService->getTindakan($view->getData()['riwayatPasien']->log_type));
                 $view->with('diagnosaList', $masterDataService->getDiagnosa('odontogram'));
+            }
+        );
+
+        View::composer(
+            'components.forms.selects.perawat', 
+            function ($view) use ($karyawanRepository) {
+                $view->with('perawatList', $karyawanRepository->getAllPerawatAsOptions());
+            }
+        );
+
+        View::composer(
+            'components.forms.selects.tindakan', 
+            function ($view) use ($masterDataRepository) {
+                $view->with('tindakanList', $masterDataRepository->getAllTindakanAsOptions());
+            }
+        );
+
+        View::composer(
+            'components.forms.selects.diagnosa', 
+            function ($view) use ($masterDataRepository) {
+                $view->with('diagnosaList', $masterDataRepository->getAllDiagAsOptions());
             }
         );
     }
