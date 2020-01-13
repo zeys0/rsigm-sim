@@ -72,6 +72,7 @@ Route::group(
                     ]
                 );
                 Route::post('pendidikan/data', 'PasienPendidikanController@data')->name('pendidikan.data');
+                Route::post('pendidikan/update', 'PasienPendidikanController@update')->name('pendidikan.update');
 
                 Route::resource(
                     'obat-kategori',
