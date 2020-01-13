@@ -1,6 +1,7 @@
 <?php
 
 namespace App;
+use App\logRadiologi;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -23,4 +24,10 @@ class RadiologiImage extends Model
     protected $hidden = [
         'deleted_at',
     ];
+
+    public function log_radiologi()
+    {
+        return $this->belongsTo('App\logRadiologi', 'log_radiologi_id', 'id');
+    }
 }
+
