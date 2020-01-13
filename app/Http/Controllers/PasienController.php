@@ -177,4 +177,24 @@ class PasienController extends Controller
         $html2pdf->writeHTML($content);
         $html2pdf->output();
     }
+    
+    public function updateAlergi(Request $request)
+    {
+        $pasien = Pasien::where('id', '=', $request->id)
+        ->update([
+            "alergi" => $request->alergi
+        ]);
+
+        if ($pasien) {
+            return response()->json([
+                'status' => true,
+                'message' => 'Data Berhasil Diubah'
+            ]);
+        } else {
+            return response()->json([
+                'status' => false,
+                'message' => 'Data Gagal Diubah'
+            ]);
+        }
+    }
 }

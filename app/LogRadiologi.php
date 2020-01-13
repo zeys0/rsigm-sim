@@ -42,7 +42,7 @@ class LogRadiologi extends Model
         return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');
     }
 
-    public function teknikRadiologi()
+    public function teknik_radiologi()
     {
         return $this->belongsTo('App\MasterTeknikRadiologi', 'teknik_radiologi_id', 'id');
     }
