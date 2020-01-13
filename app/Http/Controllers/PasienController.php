@@ -32,14 +32,10 @@ class PasienController extends Controller
         $pasien = Pasien::latest();
         return DataTables::of($pasien)
             ->addColumn('action', function ($pasien) {
-<<<<<<< HEAD
                 $button = "<div class='btn-group'>";
                 $button .= '<a href="' . route('pasien.show', $pasien->id) . '" class="btn btn-success btn-xs"><i class="la flaticon-search-2"></i></a>';
                 $button .= '<a href="' . route('pasien.edit', $pasien->id) . '" class="btn btn-warning btn-xs"><i class="icon-note"></i></a>';
                 $button .= "</div>";
-=======
-                $button = '<a href="' . route('pasien.edit', $pasien->pasien->id) . '" class="btn btn-warning btn-xs"><i class="icon-note"></i></a>';
->>>>>>> 8289330b24dad9efc441f4fb1cdbaf2387625930
                 return $button;
             })
             ->addIndexColumn()
@@ -154,7 +150,6 @@ class PasienController extends Controller
         //
     }
 
-<<<<<<< HEAD
     public function cetakLabel(Request $request)
     {
         // QR Menggunakan nomor_pendaftaran dari log_pendaftaran terakhir (latest)
@@ -181,7 +176,8 @@ class PasienController extends Controller
         $html2pdf       = new Html2Pdf('L', 'BUSINESS_CARD_ISO7810', 'en');
         $html2pdf->writeHTML($content);
         $html2pdf->output();
-=======
+    }
+    
     public function updateAlergi(Request $request)
     {
         $pasien = Pasien::where('id', '=', $request->id)
@@ -200,6 +196,5 @@ class PasienController extends Controller
                 'message' => 'Data Gagal Diubah'
             ]);
         }
->>>>>>> 8289330b24dad9efc441f4fb1cdbaf2387625930
     }
 }
