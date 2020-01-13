@@ -226,10 +226,7 @@
                 }
             }).then((Delete) => {
                 if (Delete) {
-<<<<<<< HEAD
                     $('#overlay').show();
-=======
->>>>>>> 8289330b24dad9efc441f4fb1cdbaf2387625930
                     $.ajax({
                         type: 'ajax',
                         method: 'post',
@@ -247,10 +244,7 @@
                                 type: 'success',
                                 icon: 'success'
                             });
-<<<<<<< HEAD
                             $('#overlay').hide();
-=======
->>>>>>> 8289330b24dad9efc441f4fb1cdbaf2387625930
                         },
                         error: function () {
                             tabel.ajax.reload();
@@ -259,10 +253,7 @@
                                 type: 'error',
                                 icon: 'error'
                             });
-<<<<<<< HEAD
                             $('#overlay').hide();
-=======
->>>>>>> 8289330b24dad9efc441f4fb1cdbaf2387625930
                         }
                     });
                 } else {
