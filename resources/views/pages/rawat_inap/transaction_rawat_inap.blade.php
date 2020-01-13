@@ -147,9 +147,11 @@
                 },
                 {
                     data: 'kamar.kamar_type.type',
+                    defaultContent: "<span class='text-danger'>Tipe kamar belum ditentukan</span>"
                 },
                 {
-                    data: 'kamar.nomor'
+                    data: 'kamar.nomor',
+                    defaultContent: "<span class='text-danger'>Kamar belum ditentukan</span>"
                 },
                 {
                     data: 'action',
