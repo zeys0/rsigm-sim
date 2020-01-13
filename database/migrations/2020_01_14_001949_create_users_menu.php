@@ -24,6 +24,7 @@ class CreateUsersMenu extends Migration
                 $table->bigInteger('menu_sort')->default(0);
                 $table->bigInteger('menu_is_main')->default(0);
                 $table->timestamps();
+                $table->softdeletes();
             }
         );
     }

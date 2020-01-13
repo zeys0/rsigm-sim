@@ -19,6 +19,7 @@ class CreateUsersGroups extends Migration
                 $table->bigIncrements('id');
                 $table->string('groups_name', 50)->unique();
                 $table->timestamps();
+                $table->softdeletes();
             }
         );
     }

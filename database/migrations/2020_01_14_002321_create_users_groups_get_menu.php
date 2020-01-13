@@ -19,6 +19,7 @@ class CreateUsersGroupsGetMenu extends Migration
                 $table->unsignedBigInteger('users_groups_id');
                 $table->unsignedBigInteger('users_menu_id');
                 $table->timestamps();
+                $table->softdeletes();
 
                 $table->foreign('users_groups_id')->references('id')->on('users_groups')->onDelete('cascade')->onUpdate('cascade');
                 $table->foreign('users_menu_id')->references('id')->on('users_menu')->onDelete('cascade')->onUpdate('cascade');
