@@ -97,6 +97,7 @@ Route::group(
                 Route::post('dataPasien',               'PasienController@dataListPasien')->name('pasien.dataPasien');
                 Route::get('cetaklabel/{id}',               'PasienController@cetakLabel')->name('pasien.cetakLabel');
                 Route::get('cetakkartu/{id}',               'PasienController@cetakKartu')->name('pasien.cetakKartu');
+                Route::post('updateAlergi',               'PasienController@updateAlergi')->name('pasien.updateAlergi');
 
                 Route::prefix('tindakan')->group(
                     function () {
