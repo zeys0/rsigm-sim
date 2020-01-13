@@ -216,6 +216,7 @@ Route::group(
             function () {
                 Route::get('', 'RadiologiController@index');
                 Route::post('list', 'RadiologiController@list');
+                Route::post('list-antrian', 'RadiologiController@listAntrian');
                 Route::get('{id}', 'RadiologiController@show');
                 Route::post('update', 'RadiologiController@update');
                 Route::post('deleteImage', 'RadiologiController@deleteImage');

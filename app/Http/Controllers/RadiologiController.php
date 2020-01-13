@@ -14,12 +14,29 @@ class RadiologiController extends Controller
 {
     public function index()
     {
-        return view('pages.radiologi.transaction_radiologi');
+        return view('pages.radiologi.antrian_radiologi');
+    }
+
+    public function listAntrian(Request $request, DatatableService $datatableService, LogRadiologiRepository $logRadiologiRepository)
+    {
+        if ($request->status_finalisasi == "All") {
+            $data = $logRadiologiRepository->getByDate();
+        } else {
+            $data = $logRadiologiRepository->getByDateWithStatus($request->status_finalisasi);
+        }
+
+        return $datatableService->logTransaction($data, function ($datum) {
+            return url('/pendaftaran/'.$datum->log_pendaftaran_id);
+        });
     }
 
     public function list(Request $request, DatatableService $datatableService, LogRadiologiRepository $logRadiologiRepository)
     {
-        $data = $logRadiologiRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir);
+        if ($request->status_finalisasi == "All") {
+            $data = $logRadiologiRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir);
+        } else {
+            $data = $logRadiologiRepository->getInRangeWithStatus($request->tanggal_awal, $request->tanggal_akhir, $request->status_finalisasi);
+        }
 
         return $datatableService->logTransaction($data, function ($datum) {
             return url('/pendaftaran/' . $datum->log_pendaftaran_id);
