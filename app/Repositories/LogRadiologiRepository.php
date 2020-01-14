@@ -150,6 +150,8 @@ class LogRadiologiRepository implements LogRepository
      */
     public function getImage(int $radiologiId)
     {
-        return RadiologiImage::where('log_radiologi_id', '=', $radiologiId)->latest()->take(3)->get();
+        return RadiologiImage::where('log_radiologi_id', '=', $radiologiId)
+        ->with('log_radiologi:id,status')
+        ->latest()->take(3)->get();
     }
 }

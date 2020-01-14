@@ -5,129 +5,133 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\PasienPendidikan; 
 use DataTables;
-use Validator;
+use DB; 
 
 class PasienPendidikanController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+    
     public function index(Request $request)
     {
-        if($request->ajax())
-        {
-            $data = PasienPendidikan::latest()->get();
-            return DataTables::of($data)
-                    ->addIndexColumn()
-                    ->addColumn('action', function($data){
-                        $button = '<button type="button" name="edit" id="'.$data->id.'" class="edit btn btn-primary btn-sm">Edit</button>';
-                        $button .= '&nbsp;&nbsp;&nbsp;<button type="button" name="delete" id="'.$data->id.'" class="delete btn btn-danger btn-sm">Delete</button>';                        
-                        return $button;
-                    })
-                    ->rawColumns(['action'])
-                    ->make(true);
-        }
-        return view('pendidikan.index');
+        return view('pages.pendidikan.data_pendidikan');
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
     public function store(Request $request)
     {
-        $validasi = array(
-            'pendidikan'    =>  'required',
-        );
+            $this->validate(
+                $request,
+                [
+                    'pendidikan' =>  'required' 
+                ]
+            );
 
-        $error = Validator::make($request->all(), $validasi);
-        if($error->fails())
-        {
-            return response()->json(['errors' => $error->errors()->all()]);
-        }
-
-        $form_data = array(
-            'pendidikan'        =>  $request->pendidikan
-        );
-        PasienPendidikan::create($form_data);
-        return response()->json(['success' => 'Data Added successfully.']);
-    
+            $resultCreate = PasienPendidikan::create(
+                [
+                    'pendidikan' => $request->pendidikan
+                ]
+            );
+            
+            if ($resultCreate) {
+                $response   = array(
+                    'status'    => true,
+                    'message'   => 'Simpan data sukses.'
+                );
+            } else {
+                $response   = array(
+                    'status'    => false,
+                    'message'   => 'Simpan data gagal.'
+                );
+            }
+            return response()->json($response);
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show($id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($id)
-    {
-      if(request()->ajax())
-        {
-            $data = PasienPendidikan::findOrFail($id);
-            return response()->json(['result' => $data]);
-        }
-    }
-
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function update(Request $request)
     {
-        $validasi = array(
-            'pendidikan'        =>  'required',
+        $this->validate(
+            $request,
+            [
+                'id'        => 'required',
+                'pendidikan'      => 'required',
+            ]
         );
-        $error = Validator::make($request->all(), $validasi);
-        if($error->fails())
-        {
-            return response()->json(['errors' => $error->errors()->all()]);
-        }
-        $form_data = array(
-            'pendidikan'    =>  $request->pendidikan
-        );
-        PasienPendidikan::whereId($request->hidden_id)->update($form_data);
-        return response()->json(['success' => 'Data is successfully updated']);
+        
+        $resultUpdate = PasienPendidikan::where('id', '=', $request->id)
+            ->update(
+                [
+                    'pendidikan'     => $request->pendidikan,
+                ]
+            );
 
+        if ($resultUpdate) {
+            $response   = array(
+                'status'    => true,
+                'message'   => 'Update data sukses.'
+            );
+        } else {
+            $response   = array(
+                'status'    => false,
+                'message'   => 'Update data gagal.'
+            );
+        }
+        return response()->json($response);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy($id)
+    public function destroy(Request $request)
     {
-        $data = PasienPendidikan::findOrFail($id);
-        $data->delete();
+        $this->validate(
+            $request,
+            [
+                'id'        => 'required'
+            ]
+        );
+        
+        $resultCheck = DB::select(
+            "SELECT * FROM pasien 
+            WHERE pendidikan_id=$request->id AND deleted_at IS NULL;"
+        );
+
+        if (count($resultCheck)==0) {
+            $resultDelete = PasienPendidikan::where('id', '=', $request->id)->delete();
+
+            if ($resultDelete) {
+                $response   = array(
+                    'status'    => true,
+                    'message'   => 'Hapus data sukses.'
+                );
+            } else {
+                $response   = array(
+                    'status'    => false,
+                    'message'   => 'Hapus data gagal.'
+                );
+            }
+        } else {
+            $response   = array(
+                'status'    => false,
+                'message'   => 'Data yang sudah terelasi dengan Master Pendidikan tidak dapat dihapus.'
+            );
+        }
+        return response()->json($response);
+    }
+
+    public function data(Request $request)
+    {
+        $dataPasienPendidikan = PasienPendidikan::get();
+        return Datatables::of($dataPasienPendidikan)
+            ->addColumn(
+                'action', 
+                function ($data) {
+                    return '<div class="btn-group">
+                                <button id="btn-ubah" class="btn btn-xs btn-warning" 
+                                    data-id="'      . $data->id               . '" 
+                                    data-pendidikan="'    . $data->pendidikan    . '"
+                                    ><i class="icon-note"></i></button>
+                                <button id="btn-hapus" class="btn btn-xs btn-danger" 
+                                    data-id="'    . $data->id               . '" 
+                                    data-pendidikan="'    . $data->pendidikan   . '"
+                                    ><i class="icon-trash"></i></button>
+                            </div>';
+                }
+            )
+            ->addIndexColumn()
+            ->make(true);
     }
 }
