@@ -11,7 +11,7 @@
                 </li>
                 <li class="nav-item">
                     <a data-toggle="collapse" href="#admin" class="collapsed" aria-expanded="false">
-                        <i class="la flaticon-lock"></i>
+                        <i class="fas fa-user-cog"></i>
                         <p>Admin</p>
                         <span class="caret"></span>
                     </a>
@@ -63,6 +63,11 @@
                                 </a>
                             </li>
                             <li>
+                                <a href="{{ url('admin/obat-kategori') }}">
+                                    <span class="sub-item">Kategori Obat</span>
+                                </a>
+                            </li>
+                            <li>
                                 <a href="{{ url('admin/obat-satuan') }}">
                                     <span class="sub-item">Satuan Obat</span>
                                 </a>
@@ -110,6 +115,47 @@
                         <p>Rawat Inap</p>
                     </a>
                 </li>
+                <li class="nav-item">
+                  <a data-toggle="collapse" href="#spesialis" class="collapsed" aria-expanded="false">
+                      <i class="fas fa-tooth"></i>
+                      <p>Spesialis</p>
+                      <span class="caret"></span>
+                  </a>
+                  <div class="collapse" id="spesialis">
+                    <ul class="nav nav-collapse">
+                      <li>
+                        <a href="#">
+                          <span class="sub-item">Poli Anak</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a href="#">
+                          <span class="sub-item">Poli Bedah Mulut</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a href="#">
+                          <span class="sub-item">Poli Konservasi</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a href="#">
+                          <span class="sub-item">Poli Orto</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a href="#">
+                          <span class="sub-item">Poli Perio</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a href="#">
+                          <span class="sub-item">Poli Prosto</span>
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+              </li>
                 <li class="nav-item">
                     <a href="{{ url('rujukanEksternal')}}">
                         <i class="la flaticon-next"></i>

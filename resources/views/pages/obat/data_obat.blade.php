@@ -32,8 +32,15 @@
                   <tr>
                     <th>No</th>
                     <th>Nama Obat</th>
+<<<<<<< HEAD
+                    <th>Kategori</th>
+                    <th>Satuan</th>
+                    <th>Supplier</th>
+                    <th class="text-center">Harga</th>
+=======
                     <th>Supplier</th>
                     <th>Harga</th>
+>>>>>>> 8289330b24dad9efc441f4fb1cdbaf2387625930
                     <th><i class="icon-grid"></i></th>
                   </tr>
                 </thead>
@@ -99,7 +106,11 @@
                 <div class="form-group form-inline">
                   <label class="col-md-4 col-form-label" style="text-align: left;">Harga Jual</label>
                   <div class="col-md-8 p-0">
+<<<<<<< HEAD
+                    <input type="hidden" id="harga_jual_asli" name="harga_jual" class="form-control input-full required" value="0">
+=======
                     <input type="text" id="harga_jual_asli" name="harga_jual" class="form-control input-full required" value="0">
+>>>>>>> 8289330b24dad9efc441f4fb1cdbaf2387625930
                     <input type="text" id="harga_jual" class="form-control input-full required rupiah" value="0" onkeyup="number_format();" required data-parsley-errors-messages-disabled>
                   </div>
                 </div>
@@ -134,9 +145,17 @@
                     },
         columns:  [
                     { data: 'DT_RowIndex',    width: '40px', class: 'text-center', 	orderable: false, 	searchable: false	},
+<<<<<<< HEAD
+                    { data: 'nama_obat'                           },
+                    { data: 'master_obat_kategori.nama_kategori'  },
+                    { data: 'master_obat_satuan.nama_satuan'      },
+                    { data: 'master_obat_supplier.nama_supplier'  },
+                    { data: 'harga_jual', class: 'text-right', render: $.fn.dataTable.render.number(',', '.', 0) },
+=======
                     { data: 'nama_obat'       },
                     { data: 'master_obat_supplier.nama_supplier'  },
                     { data: 'harga_jual'      },
+>>>>>>> 8289330b24dad9efc441f4fb1cdbaf2387625930
                     { data: 'action',         width: '50px', 	class: 'text-center', 	orderable: false, 	searchable: false 	}
                   ]
       });
@@ -152,8 +171,13 @@
         $('#form-detail').parsley().validate();
         $('#btn-simpan').attr('disabled', 'disabled');
         $('#modal-detail').modal('show');
+<<<<<<< HEAD
+        $('#nama_obat').select();
+        $('#nama_obat').focus();
+=======
         $('#nama').select();
         $('#nama').focus();
+>>>>>>> 8289330b24dad9efc441f4fb1cdbaf2387625930
       });
 
       $('#tabel-data').on('click', '#btn-ubah', function(){
@@ -164,6 +188,19 @@
         $('#btn-simpan').attr('class', 'btn btn-warning');
         $('#form-detail').attr('action', '{{ url("admin/masterObat/update") }}')
         $('#id').val($(this).data('id'));
+<<<<<<< HEAD
+        $('#nama_obat').val($(this).data('nama'));
+        $('#harga_jual').val(numeral($(this).data('harga')).format('0,0'));
+        $('#harga_jual_asli').val($(this).data('harga'));
+        setSelectedIndex($('#satuan_id'), $(this).data('satuan'));
+        setSelectedIndex($('#kategori_id'), $(this).data('kategori'));
+        setSelectedIndex($('#supplier_id'), $(this).data('supplier'));
+        $('#btn-simpan').removeAttr('disabled');
+        $('#form-detail').parsley().validate();
+        $('#modal-detail').modal('show');
+        $('#nama_obat').select();
+        $('#nama_obat').focus();
+=======
         $('#nama').val($(this).data('nama'));
         $('#npwp').val($(this).data('npwp'));
         $('#alamat').val($(this).data('alamat'));
@@ -174,6 +211,7 @@
         $('#modal-detail').modal('show');
         $('#nama').select();
         $('#nama').focus();
+>>>>>>> 8289330b24dad9efc441f4fb1cdbaf2387625930
       });
 
       $('#tabel-data').on('click', '#btn-hapus', function(){
@@ -196,6 +234,10 @@
           }
         }).then((Delete) => {
           if (Delete) {
+<<<<<<< HEAD
+            $('#overlay').show();
+=======
+>>>>>>> 8289330b24dad9efc441f4fb1cdbaf2387625930
             $.ajax({
               type: 		'ajax',
               method: 	'post',
@@ -213,6 +255,10 @@
                   type: 		'success',
                   icon: 		'success'
                 });
+<<<<<<< HEAD
+                $('#overlay').hide();
+=======
+>>>>>>> 8289330b24dad9efc441f4fb1cdbaf2387625930
               },
               error: function(){
                 tabel.ajax.reload();
@@ -221,6 +267,10 @@
                   type: 		'error',
                   icon: 		'error'
                 });
+<<<<<<< HEAD
+                $('#overlay').hide();
+=======
+>>>>>>> 8289330b24dad9efc441f4fb1cdbaf2387625930
               }
             });
           } else {
@@ -282,5 +332,18 @@
     function number_format() {
       $('#harga_jual_asli').val(numeral($('#harga_jual').val()).value()); 
     }
+<<<<<<< HEAD
+
+    function setSelectedIndex(s, v) {
+      s.find('option').each(function(index,element){
+        if (element.value == v) {
+          element.selected = true;
+        }
+      });
+      return;
+    }
+
+=======
+>>>>>>> 8289330b24dad9efc441f4fb1cdbaf2387625930
   </script>
 @endpush

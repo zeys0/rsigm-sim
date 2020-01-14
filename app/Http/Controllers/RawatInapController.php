@@ -22,10 +22,11 @@ class RawatInapController extends Controller
     public function dataRawatInap(Request $request, DatatableService $datatableService)
     {
         $data = LogRawatInap::with('pasien')
-            ->with('pendaftaran:id,nomor_pendaftaran');
+            ->with('pendaftaran:id,nomor_pendaftaran')
+            ->with('kamar.kamar_type');
 
-        return $datatableService->logTransaction($data, function($datum) {
-            return url('/pendaftaran/'.$datum->log_pendaftaran_id);
+        return $datatableService->logTransaction($data, function ($datum) {
+            return url('/pendaftaran/' . $datum->log_pendaftaran_id);
         });
     }
 
@@ -87,7 +88,7 @@ class RawatInapController extends Controller
                 ]
             )->id;
 
-            for ($i=0; $i < count($request->tenaga_medis_id); $i++) { 
+            for ($i = 0; $i < count($request->tenaga_medis_id); $i++) {
                 LogTindakanKaryawan::create(
                     [
                         'log_tindakan_id'   => $LogTindakanId,
