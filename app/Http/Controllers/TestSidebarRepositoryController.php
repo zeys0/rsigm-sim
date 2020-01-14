@@ -10,13 +10,17 @@ use App\UserMenu;
 
 class TestSidebarRepositoryController extends Controller
 {
+
+    /**
+     * Contoh penggunaan sidebar 
+     * 
+     */
+
     public function index(SidebarAuthRepository $sidebar)
     {
-        $data = $sidebar->getUsersMenu(Auth::id())->get();
+        $data = $sidebar->getUsersMenu(Auth::id());
         foreach ($data as $dt) {
-            foreach ($dt->users_groups->users_menu as $menu) {
-                echo $menu['menu_name'];
-            }
+            echo "<a href='$dt->menu_link'><i class='$dt->menu_icon'></i> $dt->menu_name</a><br>";
         }
     }
 }

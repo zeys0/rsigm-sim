@@ -10,27 +10,32 @@ use Illuminate\Support\Facades\DB;
 class SidebarAuthRepository
 {
     /**
-     * Mengambil seluruh data dalam tabel users_menu berdasarkan id
+     * Mengambil seluruh data dalam tabel users_menu
      * 
-     * @param $userId
+     * @param 
      * 
      * return mixed
      */
 
     public function getAllUsersMenu()
     {
-        return Users::with('users_groups.users_menu');
+        $menu = Users::with('users_groups.users_menu')->firstOrFail();
+        $user_menu = $menu->users_groups->users_menu;
+        return $user_menu;
     }
+
+    /**
+     * Mengambil seluruh data dalam tabel users_menu berdasarkan id user
+     * 
+     * @param $$userId
+     * 
+     * return mixed
+     */
 
     public function getUsersMenu($userId)
     {
-        return Users::with('users_groups.users_menu')->where('users.id', '=', $userId);
-    }
-
-
-
-    public function getUsersGroups($userId)
-    {
-        return Users::with('user_group')->where('users.id', '=', $userId);
+        $menu = Users::with('users_groups.users_menu')->where('users.id', '=', $userId)->firstOrFail();
+        $user_menu = $menu->users_groups->users_menu;
+        return $user_menu;
     }
 }
