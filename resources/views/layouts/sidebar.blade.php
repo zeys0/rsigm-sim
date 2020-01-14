@@ -43,6 +43,16 @@
                                 </a>
                             </li>
                             <li>
+                                <a href="{{ url('admin/pendidikan') }}">
+                                    <span class="sub-item">Pendidikan</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ url('admin/pekerjaan') }}">
+                                    <span class="sub-item">Pekerjaan</span>
+                                </a>
+                            </li>
+                            <li>
                                 <a href="{{ url('admin/pasien') }}">
                                     <span class="sub-item">Data Pasien</span>
                                 </a>
