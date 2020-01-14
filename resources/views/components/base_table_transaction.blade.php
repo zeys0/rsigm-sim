@@ -98,6 +98,11 @@
                   <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
                   <th style="text-align: center; vertical-align: middle;">Alamat Lengkap</th>
                   <th style="text-align: center; vertical-align: middle;">Kelamin</th>
+                  @if(@isset($columns))
+                    @foreach($columns as $column)
+                      <th style="text-align: center; vertical-align: middle;">{{ $column }}</th>
+                    @endforeach
+                  @endif
                   <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i></th>
                 </tr>
                 </thead>
@@ -133,7 +138,8 @@
                   method: 'POST',
                   data: {
                       'tanggal_awal': $('#tanggal_awal').val(),
-                      'tanggal_akhir': $('#tanggal_akhir').val()
+                      'tanggal_akhir': $('#tanggal_akhir').val(),
+                      'status_finalisasi': 'Ready'
                   }
               },
               columns:
@@ -149,6 +155,11 @@
                       { data: 'pasien.nama' },
                       { data: 'pasien.alamat' },
                       { data: 'pasien.kelamin' },
+                      @if(@isset($datas))
+                        @foreach($datas as $data)
+                          { data: '{{ $data }}' },
+                        @endforeach
+                      @endif
                       { data: 'action', class: 'text-center', width: '20px', orderable: false, searchable: false }
                   ]
           });
