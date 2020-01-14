@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Repositories\SidebarAuthRepository;
 use App\Repositories\KaryawanRepository;
 use App\Repositories\LogRadiologiRepository;
 use App\Repositories\MasterDataRepository;
@@ -21,7 +22,7 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Bootstrap any application services.
      */
-    public function boot(KaryawanRepository $karyawanRepository, LogRadiologiRepository $logRadiologiRepository, MasterDataService $masterDataService,MasterDataRepository $masterDataRepository)
+    public function boot(SidebarAuthRepository $sidebarAuthRepository,KaryawanRepository $karyawanRepository, LogRadiologiRepository $logRadiologiRepository, MasterDataService $masterDataService,MasterDataRepository $masterDataRepository)
     {
         View::composer(
             'components.forms.selects.dokter',
@@ -80,23 +81,30 @@ class AppServiceProvider extends ServiceProvider
         );
 
         View::composer(
-            'components.forms.selects.perawat', 
+            'components.forms.selects.perawat',
             function ($view) use ($karyawanRepository) {
                 $view->with('perawatList', $karyawanRepository->getAllPerawatAsOptions());
             }
         );
 
         View::composer(
-            'components.forms.selects.tindakan', 
+            'components.forms.selects.tindakan',
             function ($view) use ($masterDataRepository) {
                 $view->with('tindakanList', $masterDataRepository->getAllTindakanAsOptions());
             }
         );
 
         View::composer(
-            'components.forms.selects.diagnosa', 
+            'components.forms.selects.diagnosa',
             function ($view) use ($masterDataRepository) {
                 $view->with('diagnosaList', $masterDataRepository->getAllDiagAsOptions());
+            }
+        );
+
+        view::composer(
+            'component.',
+            function ($view) use ($sidebarAuthRepository) {
+                $view->with('userMenuList', $sidebarAuthRepository->getUsersMenu());
             }
         );
     }
