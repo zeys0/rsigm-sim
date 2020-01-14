@@ -66,6 +66,15 @@ Route::group(
                 );
 
                 Route::resource(
+                    'pendidikan',
+                    'PasienPendidikanController', 
+                    [
+                        'except' => [ 'create', 'show', 'edit' ]
+                    ]
+                );
+                Route::post('pendidikan/data', 'PasienPendidikanController@data')->name('pendidikan.data');
+
+                Route::resource(
                     'obat-kategori',
                     'ObatKategoriController',
                     [
