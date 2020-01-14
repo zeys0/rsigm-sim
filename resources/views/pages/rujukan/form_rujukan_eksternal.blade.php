@@ -419,22 +419,12 @@
                 }
               }).then((Confirm) => {
                 if (Confirm) {
-                  // location.replace(`{{ url("pendaftaran") }}/${response.pendaftaranId}`);
                   $('#overlay').hide();
-                  swal({
-                    title: response.message,
-                    type: 'success',
-                    icon: 'success'
-                  });
+                  location.replace(`{{ url("rujukanEksternal") }}`);
                 }
               });
             } else {
               $('#overlay').hide();
-              swal({
-                title: response.message,
-                type: 'error',
-                icon: 'error'
-              });
             }
           },
           error: function (jqXHR, textStatus, errorThrown) {

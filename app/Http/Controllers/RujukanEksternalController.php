@@ -31,15 +31,17 @@ class RujukanEksternalController extends Controller
         $logRujukanEksternal = LogRujukanEksternal::find($id);
         $information = json_decode($logRujukanEksternal->information);
         // dd($information);
+        $monitoring = $information->monitoring_list;
+        // dd($monitoring);
         $dataPasien = Pasien::find($logRujukanEksternal->pasien_id);
         $dataPerawat = Users::find($logRujukanEksternal->user_id);
-        return view('pages.rujukan.edit_rujukan_eksternal', compact('logRujukanEksternal', 'information', 'dataPasien', 'dataPerawat'));
+        return view('pages.rujukan.edit_rujukan_eksternal', compact('logRujukanEksternal', 'information', 'dataPasien', 'dataPerawat', 'monitoring'));
     }
 
     public function create(Request $request)
     {
+        $monitoring     = array();
         if (isset($request->status_transfer)) {
-            $monitoring     = array();
             for ($i = 0; $i < count($request->status_transfer); $i++) {
                 $monitoring[]   = array(
                     "status_transfer"   => $request->status_transfer[$i],
@@ -92,8 +94,10 @@ class RujukanEksternalController extends Controller
 
     public function update(Request $request)
     {
+        $rujukan = LogRujukanEksternal::find($request->rujukan_id);
+        $lastMonitoring = json_decode($rujukan->information);
+        $monitoring     = $lastMonitoring->monitoring_list;
         if (isset($request->status_transfer)) {
-            $monitoring     = array();
             for ($i = 0; $i < count($request->status_transfer); $i++) {
                 $monitoring[]   = array(
                     "status_transfer"   => $request->status_transfer[$i],
@@ -126,7 +130,6 @@ class RujukanEksternalController extends Controller
             "monitoring_list"               => $monitoring
         );
 
-        $rujukan = LogRujukanEksternal::find($request->rujukan_id);
         if (isset($request->pasien_id)) {
             $rujukan->pasien_id                = $request->pasien_id;
         } else {

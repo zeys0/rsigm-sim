@@ -351,7 +351,20 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-
+                                    @foreach($monitoring as $monitor => $key)
+                                    <tr>
+                                        <td>{{ $key->status_transfer }}</td>
+                                        <td>{{ $key->keadaan_umum }}</td>
+                                        <td>{{ $key->td }}</td>
+                                        <td>{{ $key->nadi }}</td>
+                                        <td>{{ $key->pernapasan }}</td>
+                                        <td>{{ $key->suhu }}</td>
+                                        <td>{{ $key->nyeri }}</td>
+                                        <td>{{ $key->spo2 }}</td>
+                                        <td>{{ $key->keterangan }}</td>
+                                        <td></td>
+                                    </tr>
+                                    @endforeach
                                 </tbody>
                             </table>
                         </div>
@@ -539,22 +552,14 @@
                                 }
                             }).then((Confirm) => {
                                 if (Confirm) {
-                                    // location.replace(`{{ url("pendaftaran") }}/${response.pendaftaranId}`);
                                     $('#overlay').hide();
-                                    swal({
-                                        title: response.message,
-                                        type: 'success',
-                                        icon: 'success'
-                                    });
+                                    location.replace(
+                                        '{{ url("rujukanEksternal") }}');
+
                                 }
                             });
                         } else {
                             $('#overlay').hide();
-                            swal({
-                                title: response.message,
-                                type: 'error',
-                                icon: 'error'
-                            });
                         }
                     },
                     error: function (jqXHR, textStatus, errorThrown) {
