@@ -9,6 +9,7 @@ use App\Repositories\MasterDataRepository;
 use Illuminate\Support\ServiceProvider;
 use App\Services\MasterDataService;
 use View;
+use Auth;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -101,10 +102,10 @@ class AppServiceProvider extends ServiceProvider
             }
         );
 
-        view::composer(
-            'component.',
+        View::composer(
+            'components.admin.sidebar',
             function ($view) use ($sidebarAuthRepository) {
-                $view->with('userMenuList', $sidebarAuthRepository->getUsersMenu());
+                $view->with('userMenuList', $sidebarAuthRepository->getUsersMenu(Auth::id()));
             }
         );
     }
