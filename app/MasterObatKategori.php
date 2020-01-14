@@ -19,12 +19,9 @@ class MasterObatKategori extends Model
         'updated_at',
         'deleted_at',
     ];
-<<<<<<< HEAD
 
     public function masterObat()
     {
         return $this->belongsTo('App\MasterObat', 'id', 'kategori_id');
     }
-=======
->>>>>>> 8289330b24dad9efc441f4fb1cdbaf2387625930
 }
