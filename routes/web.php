@@ -199,6 +199,7 @@ Route::group(
                 Route::post('update', 'RujukanEksternalController@update');
                 Route::get('delete', 'RujukanEksternalController@delete');
                 Route::get('printPdf', 'RujukanEksternalController@printPdf');
+                Route::get('{id}/edit', 'RujukanEksternalController@edit')->name('rujukanEksternal.edit');
             }
         );
 
