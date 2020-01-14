@@ -46,4 +46,9 @@ class Users extends Model
         'remember_token',
         'api_token',
     ];
+
+    public function users_groups()
+    {
+        return $this->hasOne('App\UserGroups', 'id', 'users_groups_id');
+    }
 }

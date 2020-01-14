@@ -31,6 +31,8 @@ Route::group(
             }
         );
 
+        Route::get('testsidebar', 'TestSidebarRepositoryController@index');
+
         Route::prefix('wilayah')->group(
             function () {
                 Route::get('provinsi',      'WilayahController@selectProvinsi');
