@@ -33,11 +33,18 @@ class IgdController extends Controller
 
     public function getLogIgd(Request $request, LogIgdRepository $igdRepository, DatatableService $datatableService)
     {
-        $logIgdList = $igdRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir);
-
-        return $datatableService->logTransaction($logIgdList, function ($datum) {
-            return url('/pendaftaran/'.$datum->log_pendaftaran_id);
-        });
+        if ($request->status_finalisasi == "All")
+        {
+            $logIgdList = $igdRepository->getByDate();
+        }else 
+        {
+            $logIgdList = $igdRepository->getByDateWithStatus($request->status_finalisasi);
+        }
+        return $datatableService->logTransaction(
+            $logIgdList, function ($datum) {
+                return url('/pendaftaran/'.$datum->log_pendaftaran_id);
+            }
+        );
     }
 
     public function update(Request $request, IgdService $igdService)
