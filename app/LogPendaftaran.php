@@ -38,4 +38,29 @@ class LogPendaftaran extends Model
     {
         return $this->hasMany('App\RiwayatPasien', 'log_pendaftaran_id', 'id');
     }
+
+    public function log_radiologi()
+    {
+        return $this->hasMany('App\LogRadiologi', 'log_pendaftaran_id', 'id')->select('status');
+    }
+
+    public function log_spesialis()
+    {
+        return $this->hasMany('App\LogSpesialis', 'log_pendaftaran_id', 'id')->select('status');
+    }
+
+    public function log_igd()
+    {
+        return $this->hasMany('App\LogIgd', 'log_pendaftaran_id', 'id')->select('status');
+    }
+
+    public function log_oralscreening()
+    {
+        return $this->hasMany('App\LogOralScreening', 'log_pendaftaran_id', 'id')->select('status');
+    }
+
+    public function log_rawatinap()
+    {
+        return $this->hasMany('App\LogRawatInap', 'log_pendaftaran_id', 'id')->select('status');
+    }
 }

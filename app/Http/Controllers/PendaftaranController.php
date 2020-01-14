@@ -28,12 +28,14 @@ use App\Http\Responses\OralScreeningFormResponse;
 use Carbon\Carbon;
 use App\Karyawan;
 use App\LogRawatInap;
+use App\LogRadiologi;
 use App\Models\LogType;
 use App\Repositories\LogOralScreeningRepository;
 use App\Repositories\LogSpesialisRepository;
 use App\Services\MasterDataService;
 use Datatables;
 use DB;
+use Illuminate\Support\Facades\Log;
 use View;
 
 class PendaftaranController extends Controller
@@ -82,12 +84,77 @@ class PendaftaranController extends Controller
                 function ($dataPendaftaranPasien) {
                     $getRiwayatPasienList   = $dataPendaftaranPasien->riwayat_pasien;
                     $resultList             = '<b><u>' . $dataPendaftaranPasien->master_instalasi->nama . '</u></b><br>';
+                    //$getStatus            = LogRadiologi::where('log_pendaftaran_id', '=', 'pendaftaran.id')->select('status');
+                    //$dataStatus           = $getRiwayatPasienList->join('log_spesialis', 'riwayat_pasien.pasien_id', '=', 'log_spesialis.pasien_id')->select('log_spesialis.status')->get();
                     foreach ($getRiwayatPasienList as $riwayatPasienList) {
                         if ($riwayatPasienList->log_type != 'Pendaftaran') {
-                            $resultList     .= $riwayatPasienList->log_type . '<br>';
+                            if ($riwayatPasienList->log_type == 'Oral Screening') {                          
+                                $getOralScreening    = $dataPendaftaranPasien->log_oralscreening->all();
+
+                                foreach ($getOralScreening as $screening) {
+                                    if ($screening->status == "Ready") {
+                                        $resultList .= '<i class="fas fa-spinner"></i> '.$riwayatPasienList->log_type.'<br>';
+                                    } else {
+                                        $resultList .= '<i class="fas fa-clipboard-check"></i> '.$riwayatPasienList->log_type.'<br>';        
+                                    }
+                                }
+                                // return $resultList;
+                            }
+
+                            if ($riwayatPasienList->log_type == 'Spesialis'){
+                                $getSpesialis       = $dataPendaftaranPasien->log_spesialis->all();
+
+                                foreach ($getSpesialis as $spesialis) {
+                                    // $resultList         .= $riwayatPasienList->log_type .'<br>'.$spesialis->status.'<br>';
+                                    if ($spesialis->status == "Ready"){
+                                        
+                                        $resultList .= '<i class="fas fa-spinner"></i> '.$riwayatPasienList->log_type.'<br>';   
+                                    } else {
+                                        $resultList .= '<i class="fas fa-clipboard-check"></i> '.$riwayatPasienList->log_type.'<br>';                                 
+                                    }
+                                }
+                                
+                            }
+
+                            if ($riwayatPasienList->log_type == 'Radiologi') {
+                                $getRadiologi       = $dataPendaftaranPasien->log_radiologi->all();
+
+                                foreach ($getRadiologi as $radiologi) {
+                                    if ($radiologi->status == "Ready") {
+                                        $resultList .='<i class="fas fa-spinner"></i> '.$riwayatPasienList->log_type.'<br>';
+                                    } else {
+                                        $resultList .='<i class="fas fa-clipboard-check"></i> '.$riwayatPasienList->log_type.'<br>';
+                                    }
+                                }
+                                
+                            }   
+
+                            if ($riwayatPasienList->log_type == 'Rawat Inap') {
+                                $getRawatInap       = $dataPendaftaranPasien->log_rawatinap->all();
+
+                                foreach ($getRawatInap as $rawatInap) {
+                                    // echo $rawatInap['status'];
+                                if ($rawatInap->status == "Ready") {
+                                    $resultList .='<i class="fas fa-spinner"></i> '.$riwayatPasienList->log_type.'<br>';
+                                } else {
+                                    $resultList .='<i class="fas fa-clipboard-check"></i> '.$riwayatPasienList->log_type.'<br>';
+                                }
+                            }                        
+                            }
+
+                            if ($riwayatPasienList->log_type == 'IGD') {
+                                $getIgd             = $dataPendaftaranPasien->log_igd->all();
+
+                                foreach ($getIgd as $igd) {
+                                    if ($igd->status == "Ready") {
+                                        $resultList .='<i class="fas fa-spinner"></i> '.$riwayatPasienList->log_type.'<br>';
+                                    } else {
+                                        $resultList .='<i class="fas fa-clipboard-check"></i> '.$riwayatPasienList->log_type.'<br>';
+                                    }   
+                                }                                                         
+                            }
                         }
                     }
-
                     return $resultList;
                 }
             )
@@ -339,3 +406,4 @@ class PendaftaranController extends Controller
         return response()->json($response);
     }
 }
+

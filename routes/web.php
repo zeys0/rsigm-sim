@@ -99,6 +99,7 @@ Route::group(
                 Route::post('dataPasien',               'PasienController@dataListPasien')->name('pasien.dataPasien');
                 Route::get('cetaklabel/{id}',               'PasienController@cetakLabel')->name('pasien.cetakLabel');
                 Route::get('cetakkartu/{id}',               'PasienController@cetakKartu')->name('pasien.cetakKartu');
+                Route::post('updateAlergi',               'PasienController@updateAlergi')->name('pasien.updateAlergi');
 
                 Route::prefix('tindakan')->group(
                     function () {
@@ -164,6 +165,8 @@ Route::group(
                 Route::post('update', 'RawatInapController@updateRawatInap');
                 Route::post('insertTindakan', 'RawatInapController@insertTindakanRawatInap');
                 Route::post('store', 'RawatInapController@dataRawatInap');
+                // Route::get('store', 'RawatInapController@dataRawatInap');
+                Route::get('getKamarType', 'RawatInapController@getKamarType')->name('rawatInap.getKamarType');
                 Route::get('dataDetailRawatInap', 'RawatInapController@formRawatInap');
             }
         );
@@ -218,6 +221,7 @@ Route::group(
             function () {
                 Route::get('', 'RadiologiController@index');
                 Route::post('list', 'RadiologiController@list');
+                Route::post('list-antrian', 'RadiologiController@listAntrian');
                 Route::get('{id}', 'RadiologiController@show');
                 Route::post('update', 'RadiologiController@update');
                 Route::post('deleteImage', 'RadiologiController@deleteImage');
