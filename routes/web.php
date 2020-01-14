@@ -1,3 +1,4 @@
+
 <?php
 
 Route::get(
@@ -65,6 +66,16 @@ Route::group(
                         Route::post('delete', 'KaryawanController@delete');
                     }
                 );
+
+                Route::resource(
+                    'pendidikan',
+                    'PasienPendidikanController', 
+                    [
+                        'except' => [ 'create', 'show', 'edit' ]
+                    ]
+                );
+                Route::post('pendidikan/data', 'PasienPendidikanController@data')->name('pendidikan.data');
+                Route::post('pendidikan/update', 'PasienPendidikanController@update')->name('pendidikan.update');
 
                 Route::resource(
                     'obat-kategori',
@@ -170,7 +181,6 @@ Route::group(
                 Route::get('dataDetailRawatInap', 'RawatInapController@formRawatInap');
             }
         );
-
         Route::prefix('pendaftaran')->group(
             function () {
                 Route::get('', 'PendaftaranController@index');

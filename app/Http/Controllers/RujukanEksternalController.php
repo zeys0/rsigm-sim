@@ -25,8 +25,8 @@ class RujukanEksternalController extends Controller
 
     public function create(Request $request) 
     {
+        $monitoring     = array();
         if (isset($request->status_transfer)) {
-            $monitoring     = array();
             for ($i=0; $i < count($request->status_transfer); $i++) { 
                 $monitoring[]   = array(
                     "status_transfer"   => $request->status_transfer[$i],
@@ -41,6 +41,7 @@ class RujukanEksternalController extends Controller
                 );
             }
         }
+        
         $information = array(
             "alasan_rujukan"                => $request->alasan_rujukan,
             "atas_rekomendasi_rujukan"      => $request->atas_rekomendasi_rujukan,

@@ -39,6 +39,7 @@ class User extends Authenticatable
         'api_key',
         'remember_token',
         'api_token',
+        'users_groups_id'
     ];
 
     /**
@@ -49,5 +50,10 @@ class User extends Authenticatable
     public function sendPasswordResetNotification($token)
     {
         $this->notify(new MailResetPasswordNotification($token));
+    }
+
+    public function users_groups()
+    {
+        return $this->belongsTo('App\UserGroups', 'users_groups_id', 'id');
     }
 }
