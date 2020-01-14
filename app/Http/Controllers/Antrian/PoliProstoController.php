@@ -19,9 +19,9 @@ class PoliProstoController extends Controller
         $poli = 'Poli Prosto';
 
         if (isset($request->status_finalisasi)) {
-            $data = $logSpesialisRepository->getInRangeWithStatus($request->tanggal_awal, $request->tanggal_akhir, $poli, $request->status_finalisasi);
+            $data = $logSpesialisRepository->getByDateWithStatus($request->tanggal_awal, $request->tanggal_akhir, $poli, $request->status_finalisasi);
         } else {
-            $data = $logSpesialisRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir, $poli);
+            $data = $logSpesialisRepository->getByDate($request->tanggal_awal, $request->tanggal_akhir, $poli);
         }
         return $datatableService->logTransaction($data, function ($datum) {
             return url('/pendaftaran/' . $datum->log_pendaftaran_id);

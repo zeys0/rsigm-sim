@@ -3,12 +3,16 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class RadiologiImage extends Model
 {
+    use SoftDeletes;
+
     protected $connection = 'mysql';
     protected $table = 'radiologi_image';
     protected $softDelete = true;
+    protected $dates = ['deleted_at'];
 
     protected $fillable = [
         'id',

@@ -1,3 +1,4 @@
+
 <?php
 
 Route::get(
@@ -65,6 +66,15 @@ Route::group(
                 );
 
                 Route::resource(
+                    'pendidikan',
+                    'PasienPendidikanController', 
+                    [
+                        'except' => [ 'create', 'show', 'edit' ]
+                    ]
+                );
+                Route::post('pendidikan/data', 'PasienPendidikanController@data')->name('pendidikan.data');
+
+                Route::resource(
                     'obat-kategori',
                     'ObatKategoriController',
                     [
@@ -97,6 +107,7 @@ Route::group(
                 Route::post('dataPasien',               'PasienController@dataListPasien')->name('pasien.dataPasien');
                 Route::get('cetaklabel/{id}',               'PasienController@cetakLabel')->name('pasien.cetakLabel');
                 Route::get('cetakkartu/{id}',               'PasienController@cetakKartu')->name('pasien.cetakKartu');
+                Route::post('updateAlergi',               'PasienController@updateAlergi')->name('pasien.updateAlergi');
 
                 Route::prefix('tindakan')->group(
                     function () {
@@ -167,7 +178,6 @@ Route::group(
                 Route::get('dataDetailRawatInap', 'RawatInapController@formRawatInap');
             }
         );
-
         Route::prefix('pendaftaran')->group(
             function () {
                 Route::get('', 'PendaftaranController@index');
@@ -218,8 +228,10 @@ Route::group(
             function () {
                 Route::get('', 'RadiologiController@index');
                 Route::post('list', 'RadiologiController@list');
+                Route::post('list-antrian', 'RadiologiController@listAntrian');
                 Route::get('{id}', 'RadiologiController@show');
                 Route::post('update', 'RadiologiController@update');
+                Route::post('deleteImage', 'RadiologiController@deleteImage');
             }
         );
 

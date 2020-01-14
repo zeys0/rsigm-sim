@@ -61,55 +61,37 @@
     @endif
     <div class="row mt--2">
         <div class="col-md-12">
-            <div class="card full-height">
-                <div class="card-body">
-                    <div class="form-group col-md-2 float-left">
-                        <label for="nama" class="form-label" style="text-align: left;">Tanggal Awal</label>
-                        <div class="input-icon">
-                            <input id="tanggal_awal" name="tanggal_awal" type="text" class="form-control tanggal"
-                                autocomplete="off" value="{{ date('d-m-Y') }}">
-                            <span class="input-icon-addon">
-                                <i class="icon-calendar"></i>
-                            </span>
-                        </div>
-                    </div>
-                    <div class="form-group col-md-2 float-left">
-                        <label for="nama" class="form-label" style="text-align: left;">Tanggal Akhir</label>
-                        <div class="input-icon">
-                            <input id="tanggal_akhir" name="tanggal_akhir" type="text" class="form-control tanggal"
-                                autocomplete="off" value="{{ date('d-m-Y') }}">
-                            <span class="input-icon-addon">
-                                <i class="icon-calendar"></i>
-                            </span>
-                        </div>
-                    </div>
-                    <div class="form-group col-md-2 float-left">
-                        <button type="button" id="btn-refresh" class="btn btn-default btn-border btn-round"
-                            style="margin-top: 29px; height: 42px !important;" onclick="refresh_data();">
-                            <i class="icon-refresh"></i> Filter
-                        </button>
-                    </div>
-                    <div class="table-responsive">
-                        <table id="tabel-data" class="display table table-striped" width="100%">
-                            <thead>
-                                <tr>
-                                    <th style="text-align: center; vertical-align: middle;">No</th>
-                                    <th style="text-align: center; vertical-align: middle;">No Pendaftaran</th>
-                                    <th style="text-align: center; vertical-align: middle;">Tgl. Daftar</th>
-                                    <th style="text-align: center; vertical-align: middle;">Nomor RM</th>
-                                    <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
-                                    <th style="text-align: center; vertical-align: middle;">Alamat Lengkap</th>
-                                    <th style="text-align: center; vertical-align: middle;">Kelamin</th>
-                                    <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i>
-                                    </th>
-                                </tr>
-                            </thead>
-                        </table>
-                    </div>
-                </div>
+
+            <div class="form-group col-md-2 float-left">
+                <button type="button" id="btn-refresh" class="btn btn-default btn-border btn-round"
+                    style="margin-top: 29px; height: 42px !important;" onclick="refresh_data();">
+                    <i class="icon-refresh"></i> Filter
+                </button>
+            </div>
+            <div class="table-responsive">
+                <table id="tabel-data" class="display table table-striped" width="100%">
+                    <thead>
+                        <tr>
+                            <th style="text-align: center; vertical-align: middle;">No</th>
+                            <th style="text-align: center; vertical-align: middle;">No Pendaftaran</th>
+                            <th style="text-align: center; vertical-align: middle;">Tgl. Daftar</th>
+                            <th style="text-align: center; vertical-align: middle;">Nomor RM</th>
+                            <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
+                            <th style="text-align: center; vertical-align: middle;">Alamat Lengkap</th>
+                            <th style="text-align: center; vertical-align: middle;">Kelamin</th>
+                            @if(@isset($columns))
+                            @foreach($columns as $column)
+                            <th style="text-align: center; vertical-align: middle;">{{ $column }}</th>
+                            @endforeach
+                            @endif
+                            <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i></th>
+                        </tr>
+                    </thead>
+                </table>
             </div>
         </div>
     </div>
+</div>
 </div>
 @endsection
 
@@ -178,7 +160,12 @@
                 {
                     data: 'pasien.kelamin'
                 },
-                {
+                @if(@isset($datas))
+                @foreach($datas as $data) {
+                    data: '{{ $data }}'
+                },
+                @endforeach
+                @endif {
                     data: 'action',
                     class: 'text-center',
                     width: '20px',

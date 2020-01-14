@@ -1,4 +1,4 @@
-@include('components.base_table_transaction', [
+@include('components.base_table_antrian', [
 'title' => 'Spesialis Poli Perio',
 'url' => '/spesialis/poli-perio/list'
 ])
