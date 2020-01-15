@@ -1,0 +1,29 @@
+<?php
+
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+class UsersGroups extends Model
+{
+    protected $connection   = 'mysql';
+    protected $table        = 'users_groups';
+    protected $softDelete = true;
+
+    protected $fillable = [
+        'id',
+        'groups_name'
+    ];
+
+    protected $hidden = [];
+
+    public function users_groups_get_menu()
+    {
+        return $this->hasMany('App\UsersGroupGetMenu', 'id', 'users_groups_id');
+    }
+
+    public function users()
+    {
+        return $this->hasMany('App\Users', 'id', 'users_groups_id');
+    }
+}
