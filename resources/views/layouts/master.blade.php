@@ -155,7 +155,7 @@
             </nav>
         </div>
 
-        @include("layouts.sidebar")
+        @include('components/admin/sidebar')
 
         <div class="main-panel">
             <div class="content">
