@@ -331,7 +331,7 @@
                         </div>
                         <div class="dropdown-divider"></div>
                         <center>
-                            <h3 class="my-3">Monitoring Pasien <button type="button" id="btn-tambah"
+                            <h3 class="my-5">Monitoring Pasien <button type="button" id="btn-tambah"
                                     class="btn btn-default btn-sm">Tambah</button></h3>
                         </center>
                         <div class="table-responsive">
@@ -596,7 +596,28 @@
     });
 
     $('#btn-batal').on('click', function () {
-        location.reload();
+        swal({
+            title: 'Apakah anda yakin?',
+            text: 'Data yang belum disimpan akan hilang',
+            icon: 'info',
+            showCancelButton: true,
+            showLoaderOnConfirm: true,
+            buttons: {
+                confirm: {
+                    text: 'Ok',
+                    className: 'btn btn-success'
+                },
+                cancel: {
+                    visible: true,
+                    text: 'Batal',
+                    className: 'btn btn-warning'
+                }
+            }
+        }).then((Confirm) => {
+            if (Confirm) {
+                location.replace('{{ url("rujukanEksternal") }}');
+            }
+        })
     });
 
     $('#pasien_id').select2({
