@@ -56,7 +56,7 @@ class RujukanEksternalController extends Controller
                 );
             }
         }
-        
+
         $information = array(
             "alasan_rujukan"                => $request->alasan_rujukan,
             "atas_rekomendasi_rujukan"      => $request->atas_rekomendasi_rujukan,
@@ -164,6 +164,7 @@ class RujukanEksternalController extends Controller
         $data['dataDetail'] = json_decode($data['data']->information);
         $content        = view('pages.rujukan.pdf_rujukan_eksternal', $data)->render();
         $html2pdf       = new Html2Pdf('P', 'A4', 'en');
+        ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output();
     }
