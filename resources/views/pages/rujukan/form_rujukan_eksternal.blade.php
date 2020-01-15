@@ -520,7 +520,7 @@
                   '<td><input type="hidden" name="nyeri[]" value="' + $('#nyeri').val() + '">' + $('#nyeri').val() + '</td>' +  
                   '<td><input type="hidden" name="spo2[]" value="' + $('#spo2').val() + '">' + $('#spo2').val() + '</td>' +  
                   '<td><input type="hidden" name="keterangan[]" value="' + $('#keterangan').val() + '">' + $('#keterangan').val() + '</td>' + 
-                  '<td>Delete</td>' + 
+                  '<td><button class="btn btn-xs btn-danger" onClick="$(this).parents(\'tr\').remove();"><i class="icon-trash"></i></button></td>' + 
                 '</tr>';
     $('#tabel-data-detail').append($addItem);
   }

@@ -331,7 +331,7 @@
                         </div>
                         <div class="dropdown-divider"></div>
                         <center>
-                            <h3>Monitoring Pasien <button type="button" id="btn-tambah"
+                            <h3 class="my-3">Monitoring Pasien <button type="button" id="btn-tambah"
                                     class="btn btn-default btn-sm">Tambah</button></h3>
                         </center>
                         <div class="table-responsive">
@@ -353,16 +353,26 @@
                                 <tbody>
                                     @foreach($monitoring as $monitor => $key)
                                     <tr>
-                                        <td>{{ $key->status_transfer }}</td>
-                                        <td>{{ $key->keadaan_umum }}</td>
-                                        <td>{{ $key->td }}</td>
-                                        <td>{{ $key->nadi }}</td>
-                                        <td>{{ $key->pernapasan }}</td>
-                                        <td>{{ $key->suhu }}</td>
-                                        <td>{{ $key->nyeri }}</td>
-                                        <td>{{ $key->spo2 }}</td>
-                                        <td>{{ $key->keterangan }}</td>
-                                        <td></td>
+                                        <td><input type="hidden" name="status_transfer[]"
+                                                value="{{ $key->status_transfer }}">{{ $key->status_transfer }}</td>
+                                        <td><input type="hidden" name="keadaan_umum[]"
+                                                value="{{ $key->keadaan_umum }}">{{ $key->keadaan_umum }}</td>
+                                        <td><input type="hidden" name="td[]" value="{{ $key->td }}">{{ $key->td }}</td>
+                                        <td><input type="hidden" name="nadi[]" value="{{ $key->nadi }}">{{ $key->nadi }}
+                                        </td>
+                                        <td><input type="hidden" name="pernapasan[]"
+                                                value="{{ $key->pernapasan }}">{{ $key->pernapasan }}</td>
+                                        <td><input type="hidden" name="suhu[]" value="{{ $key->suhu }}">{{ $key->suhu }}
+                                        </td>
+                                        <td><input type="hidden" name="nyeri[]"
+                                                value="{{ $key->nyeri }}">{{ $key->nyeri }}</td>
+                                        <td><input type="hidden" name="spo2[]" value="{{ $key->spo2 }}">{{ $key->spo2 }}
+                                        </td>
+                                        <td><input type="hidden" name="keterangan[]"
+                                                value="{{ $key->keterangan }} ">{{ $key->keterangan }}</td>
+                                        <td><button class="btn btn-xs btn-danger"
+                                                onClick="$(this).parents('tr').remove();"><i
+                                                    class="icon-trash"></i></button></td>
                                     </tr>
                                     @endforeach
                                 </tbody>
@@ -376,8 +386,10 @@
                                             class="btn btn-lg btn-warning">Batal</button>
                                         <button id="btn-simpan" type="button"
                                             class="btn btn-lg btn-success">Simpan</button>
-                                        <button id="btn-cetak" type="button"
-                                            class="btn btn-lg btn-primary">Cetak</button>
+                                        <a id="btn-cetak"
+                                            href="{{ url('rujukanEksternal/printPdf?id=' . $logRujukanEksternal->id) }}"
+                                            class="btn btn-lg btn-primary"><i
+                                                class="icon-printer"></i>&nbsp;&nbsp;Cetak</a>
                                     </div>
                                 </div>
                             </div>
@@ -668,7 +680,7 @@
             '<td><input type="hidden" name="keterangan[]" value="' + $('#keterangan').val() + '">' + $(
                 '#keterangan')
             .val() + '</td>' +
-            '<td>Delete</td>' +
+            '<td><button class="btn btn-xs btn-danger" onClick="$(this).parents(\'tr\').remove();"><i class="icon-trash"></i></button></td>' +
             '</tr>';
         $('#tabel-data-detail').append($addItem);
     }
