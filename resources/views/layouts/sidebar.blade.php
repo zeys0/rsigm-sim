@@ -35,14 +35,16 @@
                             <li>
                                 <a href="{{ url('admin/obat-kategori') }}">
                                     <span class="sub-item">Kategori Obat</span>
-<<<<<<< HEAD
                                 </a>
                             </li>
                             <li>
                                 <a href="{{ url('admin/pendidikan') }}">
                                     <span class="sub-item">Pendidikan</span>
-=======
->>>>>>> 8289330b24dad9efc441f4fb1cdbaf2387625930
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ url('admin/pekerjaan') }}">
+                                    <span class="sub-item">Pekerjaan</span>
                                 </a>
                             </li>
                             <li>
@@ -66,14 +68,11 @@
                                 </a>
                             </li>
                             <li>
-<<<<<<< HEAD
                                 <a href="{{ url('admin/obat-kategori') }}">
                                     <span class="sub-item">Kategori Obat</span>
                                 </a>
                             </li>
                             <li>
-=======
->>>>>>> 8289330b24dad9efc441f4fb1cdbaf2387625930
                                 <a href="{{ url('admin/obat-satuan') }}">
                                     <span class="sub-item">Satuan Obat</span>
                                 </a>

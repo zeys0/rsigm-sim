@@ -56,6 +56,7 @@ class RujukanEksternalController extends Controller
                 );
             }
         }
+        
         $information = array(
             "alasan_rujukan"                => $request->alasan_rujukan,
             "atas_rekomendasi_rujukan"      => $request->atas_rekomendasi_rujukan,
