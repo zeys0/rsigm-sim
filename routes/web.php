@@ -222,6 +222,7 @@ Route::group(
                 Route::post('update', 'RujukanEksternalController@update');
                 Route::get('delete', 'RujukanEksternalController@delete');
                 Route::get('printPdf', 'RujukanEksternalController@printPdf');
+                Route::get('printPDFpengantar', 'RujukanEksternalController@printPDFpengantar');
                 Route::get('{id}/edit', 'RujukanEksternalController@edit')->name('rujukanEksternal.edit');
             }
         );
@@ -229,6 +230,7 @@ Route::group(
         Route::prefix('master')->group(
             function () {
                 Route::get('optionPasien', 'IgdController@dataPasienSelectOption');
+                Route::get('optionDokter', 'IgdController@dataDokterSelectOption');
                 Route::get('getDetailPasien', 'IgdController@dataDetailPasien');
                 Route::get('formPasienDetail', 'IgdController@formDetailPasien');
                 Route::get('showFormPasienDetail', 'PendaftaranController@showFormDetailPasien');
