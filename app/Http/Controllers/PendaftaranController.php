@@ -330,6 +330,7 @@ class PendaftaranController extends Controller
         $logRadiologiData = LogRadiologi::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->count();
         $unitList = MasterUnit::where('deleted_at', '=', null)->get();
 
+        // Validasi rujukan apa saja yang sudah dilakukan
         foreach ($unitList as $unit) {
             if ($unit->unit == 'IGD') {
                 if ($logIgdData != 0) {
@@ -342,8 +343,6 @@ class PendaftaranController extends Controller
                 }
             }
         }
-
-        // Validasi rujukan apa saja yang sudah dilakukan
         foreach ($logSpesialisData as $lsd) {
             $dataRujukan[] = $lsd->unit_id;
         }
