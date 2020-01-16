@@ -49,9 +49,12 @@ class OralScreeningController extends Controller
         ->with('pasien')
         ->with('pendaftaran:id,nomor_pendaftaran');
 
-        return $datatableService->logTransaction($data, function($datum) {
-            return url('/pendaftaran/'.$datum->log_pendaftaran_id);
-        });
+        return $datatableService->logTransaction( 
+            $data, 
+            function ($datum) {
+                return url('/pendaftaran/'.$datum->log_pendaftaran_id);
+            }
+        );
     }
 
     public function update(Request $request, OralScreeningService $oralScreeningService)
@@ -64,7 +67,6 @@ class OralScreeningController extends Controller
         );
 
         return response()->json($response);
-        // return redirect()->back()->with('info', 'Sukses simpan data anda.');
     }
 
     public function updateOdontogram(Request $request)
