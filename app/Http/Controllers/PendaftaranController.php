@@ -325,9 +325,9 @@ class PendaftaranController extends Controller
         MasterDataService $masterDataService
     ) {
         $logPendaftaran = LogPendaftaran::where('id', '=', $id)->firstOrFail();
-        $logSpesialisData = LogSpesialis::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->get();
-        $logIgdData = LogIgd::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->count();
-        $logRadiologiData = LogRadiologi::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->count();
+        $logSpesialisData = LogSpesialis::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->where('status', '=', 'Ready')->get();
+        $logIgdData = LogIgd::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->where('status', '=', 'Ready')->count();
+        $logRadiologiData = LogRadiologi::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->where('status', '=', 'Ready')->count();
         $unitList = MasterUnit::where('deleted_at', '=', null)->get();
 
         // Validasi rujukan apa saja yang sudah dilakukan
@@ -347,9 +347,6 @@ class PendaftaranController extends Controller
             $dataRujukan[] = $lsd->unit_id;
         }
 
-
-
-        // dd($dataRujukan);
         $teknikRadiologiList = MasterTeknikRadiologi::get();
         $form = array();
         $riwayatPasienList = array();
