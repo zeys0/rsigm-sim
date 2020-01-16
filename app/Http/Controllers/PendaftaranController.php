@@ -27,8 +27,10 @@ use App\PasienPekerjaan;
 use App\Http\Responses\OralScreeningFormResponse;
 use Carbon\Carbon;
 use App\Karyawan;
+use App\LogIgd;
 use App\LogRawatInap;
 use App\LogRadiologi;
+use App\LogSpesialis;
 use App\Models\LogType;
 use App\Repositories\LogOralScreeningRepository;
 use App\Repositories\LogSpesialisRepository;
@@ -88,32 +90,31 @@ class PendaftaranController extends Controller
                     //$dataStatus           = $getRiwayatPasienList->join('log_spesialis', 'riwayat_pasien.pasien_id', '=', 'log_spesialis.pasien_id')->select('log_spesialis.status')->get();
                     foreach ($getRiwayatPasienList as $riwayatPasienList) {
                         if ($riwayatPasienList->log_type != 'Pendaftaran') {
-                            if ($riwayatPasienList->log_type == 'Oral Screening') {                          
+                            if ($riwayatPasienList->log_type == 'Oral Screening') {
                                 $getOralScreening    = $dataPendaftaranPasien->log_oralscreening->all();
 
                                 foreach ($getOralScreening as $screening) {
                                     if ($screening->status == "Ready") {
-                                        $resultList .= '<i class="fas fa-spinner"></i> '.$riwayatPasienList->log_type.'<br>';
+                                        $resultList .= '<i class="fas fa-spinner"></i> ' . $riwayatPasienList->log_type . '<br>';
                                     } else {
-                                        $resultList .= '<i class="fas fa-clipboard-check"></i> '.$riwayatPasienList->log_type.'<br>';        
+                                        $resultList .= '<i class="fas fa-clipboard-check"></i> ' . $riwayatPasienList->log_type . '<br>';
                                     }
                                 }
                                 // return $resultList;
                             }
 
-                            if ($riwayatPasienList->log_type == 'Spesialis'){
+                            if ($riwayatPasienList->log_type == 'Spesialis') {
                                 $getSpesialis       = $dataPendaftaranPasien->log_spesialis->all();
 
                                 foreach ($getSpesialis as $spesialis) {
                                     // $resultList         .= $riwayatPasienList->log_type .'<br>'.$spesialis->status.'<br>';
-                                    if ($spesialis->status == "Ready"){
-                                        
-                                        $resultList .= '<i class="fas fa-spinner"></i> '.$riwayatPasienList->log_type.'<br>';   
+                                    if ($spesialis->status == "Ready") {
+
+                                        $resultList .= '<i class="fas fa-spinner"></i> ' . $riwayatPasienList->log_type . '<br>';
                                     } else {
-                                        $resultList .= '<i class="fas fa-clipboard-check"></i> '.$riwayatPasienList->log_type.'<br>';                                 
+                                        $resultList .= '<i class="fas fa-clipboard-check"></i> ' . $riwayatPasienList->log_type . '<br>';
                                     }
                                 }
-                                
                             }
 
                             if ($riwayatPasienList->log_type == 'Radiologi') {
@@ -121,25 +122,24 @@ class PendaftaranController extends Controller
 
                                 foreach ($getRadiologi as $radiologi) {
                                     if ($radiologi->status == "Ready") {
-                                        $resultList .='<i class="fas fa-spinner"></i> '.$riwayatPasienList->log_type.'<br>';
+                                        $resultList .= '<i class="fas fa-spinner"></i> ' . $riwayatPasienList->log_type . '<br>';
                                     } else {
-                                        $resultList .='<i class="fas fa-clipboard-check"></i> '.$riwayatPasienList->log_type.'<br>';
+                                        $resultList .= '<i class="fas fa-clipboard-check"></i> ' . $riwayatPasienList->log_type . '<br>';
                                     }
                                 }
-                                
-                            }   
+                            }
 
                             if ($riwayatPasienList->log_type == 'Rawat Inap') {
                                 $getRawatInap       = $dataPendaftaranPasien->log_rawatinap->all();
 
                                 foreach ($getRawatInap as $rawatInap) {
                                     // echo $rawatInap['status'];
-                                if ($rawatInap->status == "Ready") {
-                                    $resultList .='<i class="fas fa-spinner"></i> '.$riwayatPasienList->log_type.'<br>';
-                                } else {
-                                    $resultList .='<i class="fas fa-clipboard-check"></i> '.$riwayatPasienList->log_type.'<br>';
+                                    if ($rawatInap->status == "Ready") {
+                                        $resultList .= '<i class="fas fa-spinner"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                    } else {
+                                        $resultList .= '<i class="fas fa-clipboard-check"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                    }
                                 }
-                            }                        
                             }
 
                             if ($riwayatPasienList->log_type == 'IGD') {
@@ -147,11 +147,11 @@ class PendaftaranController extends Controller
 
                                 foreach ($getIgd as $igd) {
                                     if ($igd->status == "Ready") {
-                                        $resultList .='<i class="fas fa-spinner"></i> '.$riwayatPasienList->log_type.'<br>';
+                                        $resultList .= '<i class="fas fa-spinner"></i> ' . $riwayatPasienList->log_type . '<br>';
                                     } else {
-                                        $resultList .='<i class="fas fa-clipboard-check"></i> '.$riwayatPasienList->log_type.'<br>';
-                                    }   
-                                }                                                         
+                                        $resultList .= '<i class="fas fa-clipboard-check"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                    }
+                                }
                             }
                         }
                     }
@@ -325,7 +325,32 @@ class PendaftaranController extends Controller
         MasterDataService $masterDataService
     ) {
         $logPendaftaran = LogPendaftaran::where('id', '=', $id)->firstOrFail();
+        $logSpesialisData = LogSpesialis::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->get();
+        $logIgdData = LogIgd::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->count();
+        $logRadiologiData = LogRadiologi::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->count();
         $unitList = MasterUnit::where('deleted_at', '=', null)->get();
+
+        foreach ($unitList as $unit) {
+            if ($unit->unit == 'IGD') {
+                if ($logIgdData != 0) {
+                    $dataRujukan[] = $unit->id;
+                }
+            }
+            if ($unit->unit == 'Radiologi') {
+                if ($logRadiologiData != 0) {
+                    $dataRujukan[] = $unit->id;
+                }
+            }
+        }
+
+        // Validasi rujukan apa saja yang sudah dilakukan
+        foreach ($logSpesialisData as $lsd) {
+            $dataRujukan[] = $lsd->unit_id;
+        }
+
+
+
+        // dd($dataRujukan);
         $teknikRadiologiList = MasterTeknikRadiologi::get();
         $form = array();
         $riwayatPasienList = array();
@@ -391,7 +416,7 @@ class PendaftaranController extends Controller
             }
         }
 
-        return view('pages.pasien.form_kunjungan_pasien', compact('form', 'riwayatPasienList', 'unitList', 'logPendaftaran', 'teknikRadiologiList'));
+        return view('pages.pasien.form_kunjungan_pasien', compact('form', 'riwayatPasienList', 'unitList', 'logPendaftaran', 'teknikRadiologiList', 'dataRujukan'));
     }
 
     public function subInstalasi(Request $request)
@@ -406,4 +431,3 @@ class PendaftaranController extends Controller
         return response()->json($response);
     }
 }
-
