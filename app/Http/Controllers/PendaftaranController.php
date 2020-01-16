@@ -95,9 +95,9 @@ class PendaftaranController extends Controller
 
                                 foreach ($getOralScreening as $screening) {
                                     if ($screening->status == "Ready") {
-                                        $resultList .= '<i class="fas fa-spinner"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
                                     } else {
-                                        $resultList .= '<i class="fas fa-clipboard-check"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
                                     }
                                 }
                                 // return $resultList;
@@ -110,9 +110,9 @@ class PendaftaranController extends Controller
                                     // $resultList         .= $riwayatPasienList->log_type .'<br>'.$spesialis->status.'<br>';
                                     if ($spesialis->status == "Ready") {
 
-                                        $resultList .= '<i class="fas fa-spinner"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
                                     } else {
-                                        $resultList .= '<i class="fas fa-clipboard-check"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
                                     }
                                 }
                             }
@@ -122,9 +122,9 @@ class PendaftaranController extends Controller
 
                                 foreach ($getRadiologi as $radiologi) {
                                     if ($radiologi->status == "Ready") {
-                                        $resultList .= '<i class="fas fa-spinner"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
                                     } else {
-                                        $resultList .= '<i class="fas fa-clipboard-check"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
                                     }
                                 }
                             }
@@ -135,9 +135,9 @@ class PendaftaranController extends Controller
                                 foreach ($getRawatInap as $rawatInap) {
                                     // echo $rawatInap['status'];
                                     if ($rawatInap->status == "Ready") {
-                                        $resultList .= '<i class="fas fa-spinner"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
                                     } else {
-                                        $resultList .= '<i class="fas fa-clipboard-check"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
                                     }
                                 }
                             }
@@ -147,9 +147,9 @@ class PendaftaranController extends Controller
 
                                 foreach ($getIgd as $igd) {
                                     if ($igd->status == "Ready") {
-                                        $resultList .= '<i class="fas fa-spinner"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
                                     } else {
-                                        $resultList .= '<i class="fas fa-clipboard-check"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
                                     }
                                 }
                             }
