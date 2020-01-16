@@ -70,7 +70,7 @@
                       '<input type="text" class="form-control" name="waktu_pemberian_obat[]">' +
                       '</td>'+
                       '<td>' +
-                      '<input type="text" class="form-control harga" name="harga_obat[]" disabled>' +
+                      '<input type="text" class="form-control harga text-right" name="harga_obat[]" disabled>' +
                       '</td>'+
                       '<td style="text-align: center;">'+
                         // '<input type="hidden" name="nomor_obat[]" value="' + nomorObat + '">' +
@@ -91,6 +91,7 @@
   function add_harga(select){
     // console.log($(select));
     var harga =  $(select).find(':selected').data('harga');
+    harga = numeral(harga).format('0,0');
     $(select).closest("tr").find("input.harga").val(harga);
   };
 
