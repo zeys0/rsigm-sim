@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Repositories\KaryawanRepository;
 use App\Repositories\LogRadiologiRepository;
 use App\Repositories\MasterDataRepository;
+use App\Repositories\MasterObatRepository;
 use Illuminate\Support\ServiceProvider;
 use App\Services\MasterDataService;
 use View;
@@ -21,7 +22,7 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Bootstrap any application services.
      */
-    public function boot(KaryawanRepository $karyawanRepository, LogRadiologiRepository $logRadiologiRepository, MasterDataService $masterDataService,MasterDataRepository $masterDataRepository)
+    public function boot(KaryawanRepository $karyawanRepository, LogRadiologiRepository $logRadiologiRepository, MasterDataService $masterDataService,MasterDataRepository $masterDataRepository, MasterObatRepository $masterObatRepository)
     {
         View::composer(
             'components.forms.selects.dokter',
@@ -97,6 +98,13 @@ class AppServiceProvider extends ServiceProvider
             'components.forms.selects.diagnosa', 
             function ($view) use ($masterDataRepository) {
                 $view->with('diagnosaList', $masterDataRepository->getAllDiagAsOptions());
+            }
+        );
+
+        View::composer(
+            'components.forms.selects.obat',
+            function ($view) use ($masterObatRepository) {
+                $view->with('obatList', $masterObatRepository->getAllObatAsOptions());
             }
         );
     }
