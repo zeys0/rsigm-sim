@@ -141,10 +141,10 @@
                                                     class="form-group input-full required select2" style="width: 100%;"
                                                     required data-parsley-errors-messages-disabled>
                                                     @foreach($unitList as $unit)
-                                                    <option value="{{$unit->id}}" @if(in_array($unit['id'],
-                                                        $dataRujukan)) disabled @endif>{{$unit->unit}}
-                                                        @if(in_array($unit['id'],
-                                                        $dataRujukan)) (Unit sudah dirujuk) @endif</option>
+                                                    @if(in_array($unit['id'],
+                                                    $dataRujukan)) @continue @else
+                                                    <option value="{{$unit->id}}">{{$unit->unit}}</option>
+                                                    @endif
                                                     @endforeach
                                                     <!-- Tempatnya di sini -->
                                                 </select>
