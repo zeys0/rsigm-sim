@@ -1,3 +1,4 @@
+
 <?php
 
 Route::get(
@@ -73,6 +74,16 @@ Route::group(
                 );
                 Route::post('pendidikan/data', 'PasienPendidikanController@data')->name('pendidikan.data');
                 Route::post('pendidikan/update', 'PasienPendidikanController@update')->name('pendidikan.update');
+
+                Route::resource(
+                    'pekerjaan',
+                    'PasienPekerjaanController', 
+                    [
+                        'except' => [ 'create', 'show', 'edit' ]
+                    ]
+                );
+                Route::post('pekerjaan/data', 'PasienPekerjaanController@data')->name('pekerjaan.data');
+                Route::post('pekerjaan/update', 'PasienPekerjaanController@update')->name('pekerjaan.update');
 
                 Route::resource(
                     'obat-kategori',
@@ -178,7 +189,6 @@ Route::group(
                 Route::get('dataDetailRawatInap', 'RawatInapController@formRawatInap');
             }
         );
-
         Route::prefix('pendaftaran')->group(
             function () {
                 Route::get('', 'PendaftaranController@index');
@@ -212,6 +222,7 @@ Route::group(
                 Route::post('update', 'RujukanEksternalController@update');
                 Route::get('delete', 'RujukanEksternalController@delete');
                 Route::get('printPdf', 'RujukanEksternalController@printPdf');
+                Route::get('{id}/edit', 'RujukanEksternalController@edit')->name('rujukanEksternal.edit');
             }
         );
 
