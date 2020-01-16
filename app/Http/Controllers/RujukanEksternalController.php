@@ -96,29 +96,25 @@ class RujukanEksternalController extends Controller
     public function update(Request $request)
     {
         $rujukan = LogRujukanEksternal::find($request->rujukan_id);
-        $lastMonitoring = json_decode($rujukan->information);
-        $currentMonitoring     = $lastMonitoring->monitoring_list;
+        // $lastMonitoring = json_decode($rujukan->information);
+        // $currentMonitoring     = $lastMonitoring->monitoring_list;
 
         if (isset($request->status_transfer)) {
-
-            if ($currentMonitoring == null) {
-                $monitoring = array();
-            } else {
-                // $monitoring = $currentMonitoring;
-                for ($i = 0; $i < count($request->status_transfer); $i++) {
-                    $monitoring[]   = array(
-                        "status_transfer"   => $request->status_transfer[$i],
-                        "keadaan_umum"      => $request->keadaan_umum[$i],
-                        "td"                => $request->td[$i],
-                        "nadi"              => $request->nadi[$i],
-                        "pernapasan"        => $request->pernapasan[$i],
-                        "suhu"              => $request->suhu[$i],
-                        "nyeri"             => $request->nyeri[$i],
-                        "spo2"              => $request->spo2[$i],
-                        "keterangan"        => $request->keterangan[$i]
-                    );
-                }
+            for ($i = 0; $i < count($request->status_transfer); $i++) {
+                $monitoring[]   = array(
+                    "status_transfer"   => $request->status_transfer[$i],
+                    "keadaan_umum"      => $request->keadaan_umum[$i],
+                    "td"                => $request->td[$i],
+                    "nadi"              => $request->nadi[$i],
+                    "pernapasan"        => $request->pernapasan[$i],
+                    "suhu"              => $request->suhu[$i],
+                    "nyeri"             => $request->nyeri[$i],
+                    "spo2"              => $request->spo2[$i],
+                    "keterangan"        => $request->keterangan[$i]
+                );
             }
+        } else {
+            $monitoring = array();
         }
 
         $information = array(
