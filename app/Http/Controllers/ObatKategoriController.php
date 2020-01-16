@@ -17,7 +17,7 @@ class ObatKategoriController extends Controller
      */
     public function index(Request $request)
     {
-        return view('pages.obat.kategori');
+        return view('pages.obat.data_kategori');
     }
 
     public function data(Request $request)
