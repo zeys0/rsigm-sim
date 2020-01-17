@@ -23,7 +23,10 @@ $riwayatPasien, 'data' => $data ])
                     <tr>
                         <td>Poli/Unit</td>
                         <td>:</td>
-                        <td>{{ $riwayatPasien->rujukan_ke->riwayat_pasien_asal['log_type'] }}</td>
+                        <td>@if(isset($riwayatPasien->rujukan_ke->riwayat_pasien_asal['log_type']))
+                            {{ $riwayatPasien->rujukan_ke->riwayat_pasien_asal['log_type'] }}
+                            @endif
+                        </td>
                     </tr>
                     <tr>
                         <td>Keterangan</td>
@@ -40,7 +43,10 @@ $riwayatPasien, 'data' => $data ])
                     <tr>
                         <td>Poli/Unit</td>
                         <td>:</td>
-                        <td>{{ $riwayatPasien->rujukan_dari->riwayat_pasien_rujukan['log_type'] }}</td>
+                        <td>@if(isset($riwayatPasien->rujukan_dari->riwayat_pasien_rujukan['log_type']))
+                            {{ $riwayatPasien->rujukan_dari->riwayat_pasien_rujukan['log_type'] }}
+                            @endif
+                        </td>
                     </tr>
                     <tr>
                         <td>Keterangan</td>
