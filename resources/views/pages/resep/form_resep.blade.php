@@ -80,7 +80,6 @@
                         '</button>'+
                       '</td>'+
                     '</tr>';
-    console.log(tambah);
     $('#tabel-data-obat-' + riwayatId).append(tambah);
   }
 
