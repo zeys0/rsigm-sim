@@ -58,16 +58,16 @@
     var tambah 	=   '<tr>' +
                       '<td>{!! $selectObat !!}</td>'+
                       '<td>' +
-                      '<input type="text" class="form-control" name="dosis_obat[]">' +
+                      '<input type="text" autocomplete="off" class="form-control" name="dosis_obat[]">' +
                       '</td>'+
                       '<td>' +
-                      '<input type="text" class="form-control text-right" name="jumlah=dosis_obat[]">' +
+                      '<input type="text" autocomplete="off" class="form-control text-right" name="jumlah=dosis_obat[]">' +
                       '</td>'+
                       '<td>' +
-                      '<input type="text" class="form-control" name="cara_pemberian_obat[]">' +
+                      '<input type="text" autocomplete="off" class="form-control" name="cara_pemberian_obat[]">' +
                       '</td>'+
                       '<td>' +
-                      '<input type="text" class="form-control" name="waktu_pemberian_obat[]">' +
+                      '<input type="text" autocomplete="off" class="form-control" name="waktu_pemberian_obat[]">' +
                       '</td>'+
                       '<td>' +
                       '<input type="text" class="form-control harga text-right" name="harga" disabled>' +
