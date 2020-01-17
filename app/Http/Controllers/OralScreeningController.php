@@ -9,6 +9,8 @@ use App\LogOralScreening;
 use App\MasterInstalasi;
 use App\Services\OralScreeningService;
 use DB;
+use App\RiwayatPasien;
+use Spipu\Html2Pdf\Html2Pdf;
 
 class OralScreeningController extends Controller
 {
@@ -154,5 +156,15 @@ class OralScreeningController extends Controller
         );
 
         return response()->json($result_dokter_select_option);
+    }
+
+    public function testSvgPdf()
+    {   
+        $data['riwayatPasien']       = RiwayatPasien::first();
+        $content        = view('test_odontogram', $data)->render();
+        $html2pdf       = new Html2Pdf('P', 'F4', 'en');
+        ob_end_clean();
+        $html2pdf->writeHTML($content);
+        $html2pdf->output();
     }
 }

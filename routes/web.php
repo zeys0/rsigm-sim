@@ -21,6 +21,8 @@ Route::get(
     }
 );
 
+Route::get('test', 'OralScreeningController@testSvgPdf' );
+
 Route::group(
     ['middleware' => 'auth'],
     function () {
