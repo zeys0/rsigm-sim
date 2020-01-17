@@ -10,11 +10,7 @@
     <div class="page-inner py-5">
         <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
             <div>
-<<<<<<< HEAD
                 <h2 class="text-white pb-2 fw-bold">Data Supplier Obat</h2>
-=======
-                <h2 class="text-white pb-2 fw-bold">Data Supplier</h2>
->>>>>>> 8289330b24dad9efc441f4fb1cdbaf2387625930
             </div>
             <!-- <div class="ml-md-auto py-2 py-md-0">
           <button type="button" id="btn-tambah" class="btn btn-sm btn-white btn-round mr-2" style="font-weight: bold;">Tambah Data</button>
@@ -226,10 +222,7 @@
                 }
             }).then((Delete) => {
                 if (Delete) {
-<<<<<<< HEAD
                     $('#overlay').show();
-=======
->>>>>>> 8289330b24dad9efc441f4fb1cdbaf2387625930
                     $.ajax({
                         type: 'ajax',
                         method: 'post',
@@ -247,10 +240,7 @@
                                 type: 'success',
                                 icon: 'success'
                             });
-<<<<<<< HEAD
                             $('#overlay').hide();
-=======
->>>>>>> 8289330b24dad9efc441f4fb1cdbaf2387625930
                         },
                         error: function () {
                             tabel.ajax.reload();
@@ -259,10 +249,7 @@
                                 type: 'error',
                                 icon: 'error'
                             });
-<<<<<<< HEAD
                             $('#overlay').hide();
-=======
->>>>>>> 8289330b24dad9efc441f4fb1cdbaf2387625930
                         }
                     });
                 } else {

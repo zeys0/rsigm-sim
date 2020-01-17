@@ -11,16 +11,11 @@ use View;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
+    
     public function register()
     {
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(KaryawanRepository $karyawanRepository, LogRadiologiRepository $logRadiologiRepository, MasterDataService $masterDataService,MasterDataRepository $masterDataRepository)
     {
         View::composer(
@@ -58,6 +53,20 @@ class AppServiceProvider extends ServiceProvider
 
         View::composer(
             'pages.tindakan.form_tindakan',
+            function ($view) use ($karyawanRepository) {
+                $view->with('dokterList', $karyawanRepository->getAllDokter());
+            }
+        );
+
+        View::composer(
+            'pages.rujukan.form_rujukan_eksternal',
+            function ($view) use ($karyawanRepository) {
+                $view->with('dokterList', $karyawanRepository->getAllDokter());
+            }
+        );
+
+        View::composer(
+            'pages.rujukan.edit_rujukan_eksternal',
             function ($view) use ($karyawanRepository) {
                 $view->with('dokterList', $karyawanRepository->getAllDokter());
             }

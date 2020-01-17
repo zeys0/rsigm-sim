@@ -21,6 +21,8 @@ Route::get(
     }
 );
 
+Route::get('test', 'OralScreeningController@testSvgPdf' );
+
 Route::group(
     ['middleware' => 'auth'],
     function () {
@@ -67,12 +69,23 @@ Route::group(
 
                 Route::resource(
                     'pendidikan',
-                    'PasienPendidikanController', 
+                    'PasienPendidikanController',
                     [
                         'except' => [ 'create', 'show', 'edit' ]
                     ]
                 );
                 Route::post('pendidikan/data', 'PasienPendidikanController@data')->name('pendidikan.data');
+                Route::post('pendidikan/update', 'PasienPendidikanController@update')->name('pendidikan.update');
+
+                Route::resource(
+                    'pekerjaan',
+                    'PasienPekerjaanController', 
+                    [
+                        'except' => [ 'create', 'show', 'edit' ]
+                    ]
+                );
+                Route::post('pekerjaan/data', 'PasienPekerjaanController@data')->name('pekerjaan.data');
+                Route::post('pekerjaan/update', 'PasienPekerjaanController@update')->name('pekerjaan.update');
 
                 Route::resource(
                     'obat-kategori',
@@ -164,6 +177,7 @@ Route::group(
                 Route::post('updateOdontogram', 'OralScreeningController@updateOdontogram');
                 Route::post('store', 'OralScreeningController@dataOralScreening');
                 Route::get('dataDetailOralScreening', 'OralScreeningController@formOralScreening');
+                Route::post('list-antrian', 'OralScreeningController@listAntrian');
             }
         );
 
@@ -211,12 +225,15 @@ Route::group(
                 Route::post('update', 'RujukanEksternalController@update');
                 Route::get('delete', 'RujukanEksternalController@delete');
                 Route::get('printPdf', 'RujukanEksternalController@printPdf');
+                Route::get('printPDFpengantar', 'RujukanEksternalController@printPDFpengantar');
+                Route::get('{id}/edit', 'RujukanEksternalController@edit')->name('rujukanEksternal.edit');
             }
         );
 
         Route::prefix('master')->group(
             function () {
                 Route::get('optionPasien', 'IgdController@dataPasienSelectOption');
+                Route::get('optionDokter', 'IgdController@dataDokterSelectOption');
                 Route::get('getDetailPasien', 'IgdController@dataDetailPasien');
                 Route::get('formPasienDetail', 'IgdController@formDetailPasien');
                 Route::get('showFormPasienDetail', 'PendaftaranController@showFormDetailPasien');

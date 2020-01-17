@@ -12,7 +12,7 @@
     <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
       <div>
         <h2 class="text-white pb-2 fw-bold">Form Rujukan Eksternal</h2>
-        <h5 class="text-white op-7 mb-3">Transaksi Pencatatan Pendaftaran Seluruh Pasien RSIGM Sultan Agung</h5>
+        <h5 class="text-white op-7 mb-3">Transaksi Pencatatan Rujukan Eksternal Seluruh Pasien RSIGM Sultan Agung</h5>
       </div>
     </div>
   </div>
@@ -41,9 +41,13 @@
                   </div>
                 </div>
                 <div class="form-group form-inline">
-                  <label class="col-md-4 col-form-label" style="text-align: left;">Petugas Penerima</label>
+                  <label class="col-md-4 col-form-label" style="text-align: left;">Dokter Pengirim</label>
                   <div class="col-md-8 p-0">
-                    <input type="text" id="petugas_penerima" name="petugas_penerima" class="form-control input-full" value="" placeholder="Petugas Penerima">
+                    <select id="dokter_id" name="dokter_id" class="form-group input-full select2" style="width: 100%;">
+                      @foreach($dokterList as $dokter)
+                        <option value="{{$dokter->id}}">{{$dokter->nama}}</option>
+                      @endforeach
+                    </select>
                   </div>
                 </div>
                 <div class="form-group form-inline">
@@ -228,7 +232,7 @@
               </div>
             </div>
             <div class="dropdown-divider"></div>
-            <center><h3>Monitoring Pasien <button type="button" id="btn-tambah" class="btn btn-default btn-sm">Tambah</button></h3></center>
+            <center><h3 class="my-5">Monitoring Pasien <button type="button" id="btn-tambah" class="btn btn-default btn-sm">Tambah</button></h3></center>
             <div class="table-responsive">
               <table id="tabel-data-detail" class="display table table-striped" width="100%">
                 <thead>
@@ -256,7 +260,7 @@
                   <div class="btn-group" style="margin-top: 20px;">
                     <button id="btn-batal" type="button" class="btn btn-lg btn-warning">Batal</button>
                     <button id="btn-simpan" type="button" class="btn btn-lg btn-success">Simpan</button>
-                    <button id="btn-cetak" type="button" class="btn btn-lg btn-primary">Cetak</button>
+                    <!-- <button id="btn-cetak" type="button" class="btn btn-lg btn-primary">Cetak</button> -->
                   </div>
                 </div>
               </div>
@@ -397,6 +401,7 @@
       if (Confirm) {
         $('#overlay').show();
         var dataForm = $("#form_pendaftaran").serialize();
+        console.log(dataForm);
         $.ajax({
           headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
           url: "{{ url('rujukanEksternal/create') }}",
@@ -419,22 +424,12 @@
                 }
               }).then((Confirm) => {
                 if (Confirm) {
-                  // location.replace(`{{ url("pendaftaran") }}/${response.pendaftaranId}`);
                   $('#overlay').hide();
-                  swal({
-                    title: response.message,
-                    type: 'success',
-                    icon: 'success'
-                  });
+                  location.replace(`{{ url("rujukanEksternal") }}`);
                 }
               });
             } else {
               $('#overlay').hide();
-              swal({
-                title: response.message,
-                type: 'error',
-                icon: 'error'
-              });
             }
           },
           error: function (jqXHR, textStatus, errorThrown) {
@@ -457,7 +452,28 @@
   });
 
   $('#btn-batal').on('click', function () {
-    location.reload();
+  swal({
+  title: 'Apakah anda yakin?',
+  text: 'Data yang belum disimpan akan hilang',
+  icon: 'info',
+  showCancelButton: true,
+  showLoaderOnConfirm: true,
+  buttons: {
+  confirm: {
+  text: 'Ok',
+  className: 'btn btn-success'
+  },
+  cancel: {
+  visible: true,
+  text: 'Batal',
+  className: 'btn btn-warning'
+  }
+  }
+  }).then((Confirm) => {
+    if(Confirm){
+  location.replace('{{ url("rujukanEksternal") }}');
+    }
+  })
   });
 
   $('#pasien_id').select2({
@@ -530,7 +546,7 @@
                   '<td><input type="hidden" name="nyeri[]" value="' + $('#nyeri').val() + '">' + $('#nyeri').val() + '</td>' +  
                   '<td><input type="hidden" name="spo2[]" value="' + $('#spo2').val() + '">' + $('#spo2').val() + '</td>' +  
                   '<td><input type="hidden" name="keterangan[]" value="' + $('#keterangan').val() + '">' + $('#keterangan').val() + '</td>' + 
-                  '<td>Delete</td>' + 
+                  '<td><button class="btn btn-xs btn-danger" onClick="$(this).parents(\'tr\').remove();"><i class="icon-trash"></i></button></td>' + 
                 '</tr>';
     $('#tabel-data-detail').append($addItem);
   }

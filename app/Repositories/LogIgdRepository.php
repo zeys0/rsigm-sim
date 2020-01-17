@@ -16,6 +16,16 @@ class LogIgdRepository implements LogRepository
      *
      * @return mixed
      */
+    public function getInRangeWithStatus(string $startDate, string $endDate, $status_finalisasi)
+    {
+        return LogIgd::where(
+            DB::raw('LEFT(datetime,10)'), '>=', date('Y-m-d', strtotime($startDate))
+        )
+            ->where(DB::raw('LEFT(datetime,10)'), '<=', date('Y-m-d', strtotime($endDate)))
+            ->where('status', $status_finalisasi)
+            ->with('pasien');
+    }
+    
     public function getInRange(string $startDate, string $endDate)
     {
         return LogIgd::where(
@@ -23,6 +33,21 @@ class LogIgdRepository implements LogRepository
         )
             ->where(DB::raw('LEFT(datetime,10)'), '<=', date('Y-m-d', strtotime($endDate)))
             ->with('pasien');
+    }
+
+    public function getByDate()
+    {
+        return LogIgd::orderBy('log_igd.datetime', 'asc')
+            ->with('pasien')
+            ->with('pendaftaran'); 
+    }
+
+    public function getByDateWithStatus($status_finalisasi)
+    {
+        return LogIgd::where('status', $status_finalisasi)
+            ->with('pendaftaran')
+            ->with('pasien')
+            ->orderBy('log_igd.datetime');
     }
 
     /**
