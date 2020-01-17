@@ -30,6 +30,7 @@ class Users extends Model
         'remember_token',
         'api_token',
         'name',
+        'users_groups_id'
     ];
 
     protected $hidden = [
@@ -46,4 +47,9 @@ class Users extends Model
         'remember_token',
         'api_token',
     ];
+
+    public function users_groups()
+    {
+        return $this->belongsTo('App\UsersGroups', 'users_groups_id', 'id');
+    }
 }

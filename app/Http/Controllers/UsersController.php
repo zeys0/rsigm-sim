@@ -39,20 +39,21 @@ class UsersController extends Controller
         }
 
         if ($request->ajax()) {
-            $dataUsers = Users::get();
+            $dataUsers = Users::with('users_groups')->get();
             return Datatables::of($dataUsers)
                 ->addIndexColumn()
                 ->addColumn(
                     'action',
                     function ($data) {
-                        return '<a href="' . route('users.edit', $data->id) . '" role="submit" id="btn-ubah" class="btn btn-xs btn-warning"
+                        return '<button class="btn btn-xs btn-warning btn-edit"
                                     data-id="'              . $data->id      . '"
                                     data-id_address="'      . $data->id_address    . '"
                                     data-username="'        . $data->username    . '"
                                     data-name="'            . $data->name    . '"
                                     data-email="'           . $data->email    . '"
-                                ><i class="icon-note"></i></a>';
+                                ><i class="icon-note"></i></button>';
                     }
+                    // href="' . route('users.edit', $data->id) . '" role="submit"
                 )
                 ->make(true);
         };
@@ -302,5 +303,23 @@ class UsersController extends Controller
         alert()->success('Upload Foto User', 'Sukses')->autoclose(4500);
 
         return redirect()->back();
+    }
+
+    public function check_user_exist(Request $request)
+    {
+        $check = User::where($request->type, '=', $request->value)->count();
+        if ($check != 0) {
+            $response = [
+                'status' => false,
+                'message' => ucfirst($request->type) . ' tidak tersedia'
+            ];
+        } else {
+            $response = [
+                'status' => true,
+                'message' => ucfirst($request->type) . ' tersedia'
+            ];
+        }
+
+        return response()->json($response);
     }
 }
