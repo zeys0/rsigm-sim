@@ -435,7 +435,7 @@
 <div class="col-md-12">
   <div class="form-group">
     <div class="col-md-12">
-      <input type="file">
+      <!-- <input type="file"> -->
       <div class="table-responsive">
         <table id="tabel-data-{{$riwayatPasien->id}}" class="display table table-striped" width="100%">
           <thead>
