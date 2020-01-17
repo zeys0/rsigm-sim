@@ -69,7 +69,7 @@ Route::group(
 
                 Route::resource(
                     'pendidikan',
-                    'PasienPendidikanController', 
+                    'PasienPendidikanController',
                     [
                         'except' => [ 'create', 'show', 'edit' ]
                     ]
@@ -177,6 +177,7 @@ Route::group(
                 Route::post('updateOdontogram', 'OralScreeningController@updateOdontogram');
                 Route::post('store', 'OralScreeningController@dataOralScreening');
                 Route::get('dataDetailOralScreening', 'OralScreeningController@formOralScreening');
+                Route::post('list-antrian', 'OralScreeningController@listAntrian');
             }
         );
 
