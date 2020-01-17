@@ -3,6 +3,29 @@
 <head>
   <meta charset="utf-8">
   <title>Rujukan Eksternal</title>
+  <style>
+    .icon-uncheck {
+      height: 16px;
+      width: auto;
+      background-image: url(images/uncheck.png);
+      background-size: 16px 16px;
+      background-repeat: no-repeat;
+      padding-left: 20px;
+      display: inline;
+      margin-left: 10px;
+    }
+
+    .icon-check {
+      height: 16px;
+      width: auto;
+      background-image: url(images/check.png);
+      background-size: 16px 16px;
+      background-repeat: no-repeat;
+      padding-left: 20px;
+      display: inline;
+      margin-left: 10px;
+    }
+  </style>
 </head>
 
 <body style="font-size: 14px;">
@@ -39,6 +62,7 @@
               <td style="width: 090px;">No. RM</td>
               <td style="width: 010px;">:</td>
               <td style="width: 190px;">{{ $data->pasien->nomor_rm }}</td>
+              <!-- <img src="images/check.png" style="width: 14px; margin-right: 5px;"> -->
             </tr>
             <tr>
               <td style="width: 090px;">Nama</td>
@@ -48,7 +72,7 @@
             <tr>
               <td style="width: 090px; vertical-align: top;">Alamat</td>
               <td style="width: 010px; vertical-align: top;">:</td>
-              <td style="width: 190px;">{{ $data->pasien->alamat }}</td>
+              <td style="width: 190px; height: 40px;">{{ $data->pasien->alamat }}</td>
             </tr>
             <tr>
               <td style="width: 090px;">Tanggal Lahir</td>

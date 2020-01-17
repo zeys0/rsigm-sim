@@ -329,6 +329,7 @@ class PendaftaranController extends Controller
         $logIgdData = LogIgd::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->where('status', '=', 'Ready')->count();
         $logRadiologiData = LogRadiologi::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->where('status', '=', 'Ready')->count();
         $unitList = MasterUnit::where('deleted_at', '=', null)->get();
+        $dataRujukan = array();
 
         // Validasi rujukan apa saja yang sudah dilakukan
         foreach ($unitList as $unit) {
