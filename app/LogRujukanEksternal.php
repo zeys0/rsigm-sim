@@ -16,6 +16,7 @@ class LogRujukanEksternal extends Model
         'datetime',
         'pasien_id',
         'user_id',
+        'dokter_id', 
         'information'
     ];
 
