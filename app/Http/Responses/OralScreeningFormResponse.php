@@ -59,7 +59,10 @@ class OralScreeningFormResponse implements Responsable
             $dataMukosa     = [];
         }
 
-        return compact('data', 'form', 'riwayatPasien', 'dataOdontogram', 'dataMukosa');
+        $datafinal  = LogOralScreening::with('dokter:id,nama')->where('log_pendaftaran_id', '=', $data['id'])->first();
+        $finalisasi      = json_decode($datafinal);
+
+        return compact('data', 'form', 'riwayatPasien', 'dataOdontogram', 'dataMukosa','finalisasi');
     }
 
     private function oralScreeningFormType(String $pasienType)
