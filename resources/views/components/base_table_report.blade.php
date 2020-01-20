@@ -91,16 +91,18 @@
                   </select>
                 </div>
                 <div class="form-group">
-                  <label for="agama" class="form-label" style="text-align: left;">Dokter</label>
-                  <select id="teknik_radiologi_id" name="teknik_radiologi_id" class="form-control select2">
-                    @foreach ($teknikRadiologiList as $teknikRadiologi)
-                      <option value="{{ $teknikRadiologi->id }}">{{ $teknikRadiologi->nama }}</option>
-                    @endforeach
-                  </select>
+                  <button type="button" id="btn-refresh" class="btn form-control btn-default btn-border btn-round" onclick="refresh_data();">
+                    <i class="fas fa-search"></i> Cari
+                  </button>
                 </div>
                 <div class="form-group">
-                  <button type="button" id="btn-refresh" class="btn btn-default btn-border btn-round" onclick="refresh_data();">
-                    <i class="icon-refresh"></i> Filter
+                  <button type="button" id="btn-refresh" class="btn form-control btn-success btn-border btn-round" onclick="refresh_data();">
+                    <i class="fas fa-file-excel"></i> Export to Excel
+                  </button>
+                </div>
+                <div class="form-group">
+                  <button type="button" id="btn-refresh" class="btn form-control btn-danger btn-border btn-round" onclick="refresh_data();">
+                    <i class="fas fa-file-pdf"></i> Export to Pdf
                   </button>
                 </div>
               </div>
@@ -114,13 +116,13 @@
                       <th style="text-align: center; vertical-align: middle;">Tgl. Daftar</th>
                       <th style="text-align: center; vertical-align: middle;">Nomor RM</th>
                       <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
-                      <th style="text-align: center; vertical-align: middle;">Alamat Lengkap</th>
-                      <th style="text-align: center; vertical-align: middle;">Kelamin</th>
+                      <th style="text-align: center; vertical-align: middle;">Teknik Radiologi</th>
                       @if(@isset($columns))
                         @foreach($columns as $column)
                           <th style="text-align: center; vertical-align: middle;">{{ $column }}</th>
                         @endforeach
                       @endif
+                      <th style="text-align: center; vertical-align: middle;">Status</th>
                       <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i></th>
                     </tr>
                     </thead>

@@ -174,6 +174,12 @@
                   </span>
                   <h4 class="text-section">Laporan-Laporan</h4>
                 </li>
+                <li class="nav-item">
+                  <a href="{{ url('radiologi/report')}}">
+                      <i class="fas fa-file-medical-alt"></i>
+                      <p>Lap. Radiologi</p>
+                  </a>
+              </li>
             </ul>
         </div>
         </li>
