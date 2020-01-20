@@ -141,6 +141,6 @@
   <!-- javascript body here -->
 
   <script type="text/javascript">
- 
+    $('#tabel-data').DataTable();
   </script>
 @endpush
