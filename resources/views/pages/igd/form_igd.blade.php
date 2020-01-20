@@ -4,7 +4,17 @@ $riwayatPasien])
     {{ csrf_field() }} {{ method_field('POST') }}
     <input type="hidden" id="igd_id" name="igd_id" value="{{ $data['id'] }}">
     @include('components.forms.tab', ['form' => $form, 'data' => $data, 'dataTindakan' => $dataTindakan])
+
     @if($data['status'] !== 'Done')
+    @if(!is_object($finalisasi->dokter) || $finalisasi->dokter == null)
+    $finalisasi['data'] = 'belum diisi'
+    @include('components.forms.action', [
+    'riwayatId' => $riwayatPasien->id,
+    'unit' => 'IGD',
+    'pasienName' => $data['pasien']['nama'],
+    'dokterName' => $finalisasi['data'],
+    ])
+    @else
     @include('components.forms.action', [
     'riwayatId' => $riwayatPasien->id,
     'unit' => 'IGD',
@@ -12,8 +22,8 @@ $riwayatPasien])
     'dokterName' => $finalisasi->dokter->nama,
     ])
     @endif
+    @endif
 </form>
-
 <div class="col-md-12 col-12">
     <div class="dropdown-divider"></div>
     <div class="row">

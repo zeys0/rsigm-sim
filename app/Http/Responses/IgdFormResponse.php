@@ -54,10 +54,9 @@ class IgdFormResponse implements Responsable
             $dataOdontogram = [];
         }
 
-        $datafinal  = LogIgd::with('dokter:id,nama')->where('log_pendaftaran_id', '=', $data['id'])->first();
-        $finalisasi      = json_decode($datafinal);
+        $finalisasi  = LogIgd::with('dokter:id,nama')->where('log_pendaftaran_id', '=', $data['log_pendaftaran_id'])->first();
 
-        return compact('data', 'form', 'riwayatPasien', 'dataTindakan', 'dataOdontogram','finalisasi');
+        return compact('data', 'form', 'riwayatPasien', 'dataTindakan', 'dataOdontogram', 'finalisasi');
     }
 
     protected function getMergedData()

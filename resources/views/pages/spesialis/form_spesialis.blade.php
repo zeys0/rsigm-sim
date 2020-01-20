@@ -7,12 +7,22 @@ $riwayatPasien])
 
     @include('components.forms.tab', ['form' => $form, 'data' => $data])
     @if($data['status'] !== 'Done')
+    @if(!is_object($finalisasi->dokter) || $finalisasi->dokter == null)
+    $finalisasi['data'] = 'belum diisi'
+    @include('components.forms.action', [
+    'riwayatId' => $riwayatPasien->id,
+    'unit' => '$data['unit']',
+    'pasienName' => $data['pasien']['nama'],
+    'dokterName' => $finalisasi['data'],
+    ])
+    @else
     @include('components.forms.action', [
     'riwayatId' => $riwayatPasien->id,
     'unit' => $data['unit'],
     'pasienName' => $data['pasien']['nama'],
     'dokterName' => $finalisasi->dokter->nama,
     ])
+    @endif
     @endif
 </form>
 @endcomponent

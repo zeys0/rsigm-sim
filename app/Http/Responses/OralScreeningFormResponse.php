@@ -59,8 +59,7 @@ class OralScreeningFormResponse implements Responsable
             $dataMukosa     = [];
         }
 
-        $datafinal  = LogOralScreening::with('dokter:id,nama')->where('log_pendaftaran_id', '=', $data['id'])->first();
-        $finalisasi      = json_decode($datafinal);
+        $finalisasi  = LogOralScreening::with('dokter:id,nama')->where('log_pendaftaran_id', '=', $data['log_pendaftaran_id'])->first();
 
         return compact('data', 'form', 'riwayatPasien', 'dataOdontogram', 'dataMukosa','finalisasi');
     }
