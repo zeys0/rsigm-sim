@@ -13,6 +13,7 @@ class LogRujukanEksternal extends Model
     protected $fillable = [
         'id',
         'faskes_tujuan',
+        'log_pendaftaran_id',
         'datetime',
         'pasien_id',
         'user_id',
