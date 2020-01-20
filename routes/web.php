@@ -21,7 +21,7 @@ Route::get(
     }
 );
 
-Route::get('test', 'OralScreeningController@testSvgPdf' );
+Route::get('test', 'OralScreeningController@testSvgPdf');
 
 Route::group(
     ['middleware' => 'auth'],
@@ -244,11 +244,13 @@ Route::group(
         Route::prefix('radiologi')->group(
             function () {
                 Route::get('', 'RadiologiController@index');
+                Route::get('report', 'RadiologiController@report');
                 Route::post('list', 'RadiologiController@list');
                 Route::post('list-antrian', 'RadiologiController@listAntrian');
                 Route::get('{id}', 'RadiologiController@show');
                 Route::post('update', 'RadiologiController@update');
                 Route::post('deleteImage', 'RadiologiController@deleteImage');
+                
             }
         );
 

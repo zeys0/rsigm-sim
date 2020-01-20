@@ -62,15 +62,18 @@ class OralScreeningController extends Controller
 
     public function listAntrian(Request $request, DatatableService $datatableService, LogOralScreeningRepository $logOralScreeningRepository)
     {
-        if ($request->status_finalisasi == "All"){
+        if ($request->status_finalisasi=="All" ) {
             $data = $logOralScreeningRepository->getByDate();
         } else {
             $data = $logOralScreeningRepository->getByDateWithStatus($request->status_finalisasi);
         }
 
-        return $datatableService->logTransaction($data, function($datum){
-            return url('/pendaftaran/'.$datum->log_pendaftaran_id);
-        });
+        return $datatableService->logTransaction(
+            $data, 
+            function ($datum) {
+                return url('/pendaftaran/'.$datum->log_pendaftaran_id);
+            }
+        );
     }
 
     public function update(Request $request, OralScreeningService $oralScreeningService)
