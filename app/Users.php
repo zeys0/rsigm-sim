@@ -46,6 +46,9 @@ class Users extends Model
         'api_key',
         'remember_token',
         'api_token',
+        'created_at',
+        'updated_at',
+        'deleted_at'
     ];
 
     public function users_groups()

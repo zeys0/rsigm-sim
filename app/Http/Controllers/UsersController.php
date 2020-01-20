@@ -41,7 +41,7 @@ class UsersController extends Controller
         $rolesid = UsersGroups::all();
 
         if ($request->ajax()) {
-            $dataUsers = Users::with('users_groups')->get();
+            $dataUsers = Users::with('users_groups')->where('deleted_at', '=', null)->orderBy('updated_at', 'asc');
             return Datatables::of($dataUsers)
                 ->addIndexColumn()
                 ->addColumn(
@@ -117,6 +117,8 @@ class UsersController extends Controller
             'email' => 'required|max:100|email',
             'password' => 'required|min:6|confirmed',
             'password_confirmation' => 'required',
+            'created_at' =>  now(),
+            'updated_at' =>  now(),
         ]);
 
         $user = Users::create([
@@ -124,7 +126,9 @@ class UsersController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'users_groups_id' => $request->role,
-            'password' => bcrypt($request->password)
+            'password' => bcrypt($request->password),
+            'created_at' =>  now(),
+            'updated_at' =>  now(),
         ]);
 
         if ($user) {
@@ -221,7 +225,8 @@ class UsersController extends Controller
                 'name' => $request->name,
                 'email' => $request->email,
                 'users_groups_id' => $request->role,
-                'password' => bcrypt($request->password)
+                'password' => bcrypt($request->password),
+                'updated_at' =>  now(),
             ]);
         } else {
             $user = Users::where('id', '=', $request->id)->update([
@@ -229,6 +234,7 @@ class UsersController extends Controller
                 'name' => $request->name,
                 'email' => $request->email,
                 'users_groups_id' => $request->role,
+                'updated_at' =>  now(),
             ]);
         }
 
