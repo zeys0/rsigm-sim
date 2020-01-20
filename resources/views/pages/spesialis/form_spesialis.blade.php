@@ -11,7 +11,7 @@ $riwayatPasien])
     $finalisasi['data'] = 'belum diisi'
     @include('components.forms.action', [
     'riwayatId' => $riwayatPasien->id,
-    'unit' => '$data['unit']',
+    'unit' => $data['unit'],
     'pasienName' => $data['pasien']['nama'],
     'dokterName' => $finalisasi['data'],
     ])
