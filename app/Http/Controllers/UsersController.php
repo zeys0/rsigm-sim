@@ -6,6 +6,7 @@ use Spatie\Permission\Models\Role;
 use Illuminate\Http\Request;
 use App\Users;
 use App\User;
+use App\UsersGroups;
 use Image;
 use DB;
 use Datatables;
@@ -37,6 +38,7 @@ class UsersController extends Controller
         foreach ($roles_array as $key => $value) {
             $roles[$key] = $value;
         }
+        $rolesid = UsersGroups::all();
 
         if ($request->ajax()) {
             $dataUsers = Users::with('users_groups')->get();
@@ -58,7 +60,7 @@ class UsersController extends Controller
                 ->make(true);
         };
 
-        return view('user.index');
+        return view('user.index', compact('rolesid'));
     }
 
     /**
@@ -110,7 +112,19 @@ class UsersController extends Controller
 
         // alert()->success('Menambahkan User Baru', 'Sukses')->autoclose(4500);
 
-        return redirect()->back();
+        if ($user) {
+            $response = [
+                'status' => true,
+                'message' => 'Data berhasil disimpan'
+            ];
+        } else {
+            $response = [
+                'status' => false,
+                'message' => 'Data gagal disimpan'
+            ];
+        }
+
+        return response()->json($response);
     }
 
     /**

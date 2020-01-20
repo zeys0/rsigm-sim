@@ -124,8 +124,9 @@
                             <div class="form-group">
                                 <label for="role">Role</label>
                                 <select name="role" id="role" class="custom-select">
-                                    <option value="Option">Option</option>
-                                    <option value="Option">Option</option>
+                                    @foreach($rolesid as $role)
+                                    <option value="{{ $role->id }}">{{ $role->groups_name }}</option>
+                                    @endforeach
                                 </select>
                             </div>
                             <div class="form-group">
@@ -312,7 +313,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                <button type="button" id="btn-submit" class="btn btn-success">Tambah data</button>
+                <button type="submit" id="btn-submit" class="btn btn-success">Tambah data</button>
             </div>
         </div>
     </div>
@@ -327,7 +328,7 @@
     });
 
     function refresh_data() {
-        tabel = $('#tabel-data').DataTable({
+        var tabel = $('#tabel-data').DataTable({
             paginate: true,
             info: true,
             sort: true,
@@ -420,23 +421,19 @@
     $('#password').keyup(function () {
         if ($('#password_confirmation').val() != $('#password').val()) {
             $('#password_error').html('Password tidak sesuai');
-            errors += 1;
         } else {
             $('#password_error').html('');
             $('#password_confirm_error').html('');
-            errors -= 1;
         }
     })
 
     $('#password_confirmation').keyup(function () {
         if ($('#password_confirmation').val() != $('#password').val()) {
             $('#password_confirm_error').html('Password tidak sesuai');
-            errors += 1;
 
         } else {
             $('#password_error').html('');
             $('#password_confirm_error').html('');
-            errors -= 1;
         }
     })
 
@@ -459,14 +456,12 @@
                         $('#username_error').html(response.message);
                         $('#username_error').removeClass('text-danger');
                         $('#username_error').addClass('text-success');
-                        errors -= 1;
 
 
                     } else {
                         $('#username_error').html(response.message);
                         $('#username_error').removeClass('text-success');
                         $('#username_error').addClass('text-danger');
-                        errors += 1;
 
 
                     }
@@ -494,14 +489,12 @@
                         $('#email_error').html(response.message);
                         $('#email_error').removeClass('text-danger');
                         $('#email_error').addClass('text-success');
-                        errors -= 1;
 
 
                     } else {
                         $('#email_error').html(response.message);
                         $('#email_error').removeClass('text-success');
                         $('#email_error').addClass('text-danger');
-                        errors += 1;
 
 
                     }
@@ -616,7 +609,14 @@
             }
         }).then((confirm) => {
             if (confirm) {
-                $('#btn-submit').submit();
+                $('#overlay').show();
+                $('#formAddUser').ajaxForm({
+                    success: function (response) {
+                        if (response.status == true) {
+                            tabel.ajax.reload()
+                        }
+                    }
+                })
             }
         });
     });
