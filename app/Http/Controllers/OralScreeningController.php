@@ -8,7 +8,10 @@ use App\Pasien;
 use App\LogOralScreening;
 use App\MasterInstalasi;
 use App\Services\OralScreeningService;
+use App\Repositories\LogOralScreeningRepository;
 use DB;
+use App\RiwayatPasien;
+use Spipu\Html2Pdf\Html2Pdf;
 
 class OralScreeningController extends Controller
 {
@@ -16,7 +19,7 @@ class OralScreeningController extends Controller
     {
         $data['app'] = $this->app;
 
-        return view('pages.oral_screening.transaction_oral_screening', $data);
+        return view('pages.oral_screening.antrian_oral_screening', $data);
     }
 
     public function formOralScreening(Request $request)
@@ -57,6 +60,19 @@ class OralScreeningController extends Controller
         );
     }
 
+    public function listAntrian(Request $request, DatatableService $datatableService, LogOralScreeningRepository $logOralScreeningRepository)
+    {
+        if ($request->status_finalisasi == "All"){
+            $data = $logOralScreeningRepository->getByDate();
+        } else {
+            $data = $logOralScreeningRepository->getByDateWithStatus($request->status_finalisasi);
+        }
+
+        return $datatableService->logTransaction($data, function($datum){
+            return url('/pendaftaran/'.$datum->log_pendaftaran_id);
+        });
+    }
+
     public function update(Request $request, OralScreeningService $oralScreeningService)
     {
         $oralScreeningService->update($request);
@@ -79,7 +95,7 @@ class OralScreeningController extends Controller
             $diagnosa   = $request->diagnosa;
             $tindakan   = $request->tindakan;
 
-            for ($i=0; $i < count($element); $i++) { 
+            for ($i=0; $i < count($element); $i++) {
                 $oralScreeningInformation[] = array(
                     'element'   => $element[$i],
                     'sisi'      => $sisi[$i],
@@ -154,5 +170,15 @@ class OralScreeningController extends Controller
         );
 
         return response()->json($result_dokter_select_option);
+    }
+
+    public function testSvgPdf()
+    {   
+        $data['riwayatPasien']       = RiwayatPasien::first();
+        $content        = view('test_odontogram', $data)->render();
+        $html2pdf       = new Html2Pdf('P', 'F4', 'en');
+        ob_end_clean();
+        $html2pdf->writeHTML($content);
+        $html2pdf->output();
     }
 }

@@ -6,6 +6,7 @@ use App\RiwayatPasien;
 use Illuminate\Contracts\Support\Responsable;
 use App\LogSpesialis;
 use App\MasterForm;
+use App\LogOdontogram;
 
 class SpesialisFormResponse implements Responsable
 {
@@ -51,13 +52,24 @@ class SpesialisFormResponse implements Responsable
         if ($dataOdontogram = $this->spesialis->odontogram!=null) {
             $dataOdontogram = $this->spesialis->odontogram->odontogram_detail;
         } else {
-            $dataOdontogram = [];
+            $lastOdontogram = LogOdontogram::where('keterangan', '=', 'Odontogram')->orderBy('id', 'desc')->first();
+            if ($lastOdontogram->count()==0) {
+                $dataOdontogram = [];
+            } else {
+                $dataOdontogram = $lastOdontogram->odontogram_detail;
+            }
         }
 
         if ($dataMukosa     = $this->spesialis->mukosa!=null) {
             $dataMukosa     = $this->spesialis->mukosa->odontogram_detail;
         } else {
             $dataMukosa     = [];
+            $lastMukosa = LogOdontogram::where('keterangan', '=', 'Mukosa')->orderBy('id', 'desc')->first();
+            if ($lastMukosa->count()==0) {
+                $dataMukosa = [];
+            } else {
+                $dataMukosa = $lastMukosa->odontogram_detail;
+            }
         }
 
         $finalisasi  = LogSpesialis::with('dokter:id,nama')->where('log_pendaftaran_id', '=', $data['log_pendaftaran_id'])->first();

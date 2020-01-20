@@ -20,9 +20,8 @@ class CreateLogResep extends Migration
                 $table->string('log_type', 45)->comment('Informasi Type Transaksi');
                 $table->string('log_table', 45)->comment('Informasi Tabel Relasi');
                 $table->bigInteger('log_id')->unsigned()->comment('ID relasi sesuai log_table');
-                $table->bigInteger('tindakan_id')->unsigned(0);
+                $table->bigInteger('dokter_id')->unsigned(0);
                 $table->text('keterangan')->nullable();
-                $table->decimal('harga', 12, 0)->default(0);
                 $table->bigInteger('user_id')->unsigned();
                 $table->timestamps();
                 $table->softdeletes();

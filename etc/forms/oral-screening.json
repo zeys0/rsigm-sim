@@ -20,13 +20,18 @@
                 },
                 {
                     "type": "textarea",
-                    "label": "Anamnesa",
-                    "name": "anamnesa"
+                    "label": "Alloanamnesa",
+                    "name": "alloanamnesa"
                 },
                 {
                     "type": "textarea",
                     "label": "Riwayat Kesehatan",
                     "name": "riwayat_kesehatan"
+                },
+                {
+                    "type": "textarea",
+                    "label": "Riwayat Penggunaan Obat",
+                    "name": "riwayat_penggunaan_obat"
                 }
             ]
         ]
@@ -618,6 +623,31 @@
                     "unit": "WIB"
                 },
                 {
+                    "type": "input",
+                    "label": "P (Provoke)",
+                    "name": "p"
+                },
+                {
+                    "type": "input",
+                    "label": "Q (Quality)",
+                    "name": "q"
+                },
+                {
+                    "type": "input",
+                    "label": "R (Reffered)",
+                    "name": "r"
+                },
+                {
+                    "type": "input",
+                    "label": "S (Severity)",
+                    "name": "s"
+                },
+                {
+                    "type": "input",
+                    "label": "T (Timming)",
+                    "name": "t"
+                },
+                {
                     "type": "column_title",
                     "label": "Kebutuhan Edukasi"
                 },
@@ -1014,17 +1044,16 @@
                 },
                 {
                     "label": "Menolak makanan tertentu",
-                    "type": "checkbox",
+                    "type": "radio",
+                    "name": "menolak_makanan_tertentu",
                     "options": [
                         {
-                            "name": "menolak_makanan_tertentu_ya",
-                            "label": "Ya",
-                            "value": "Ya"
+                            "value": "Ya",
+                            "label": "Ya"
                         },
                         {
-                            "name": "menolak_makanan_tertentu_tidak",
-                            "label": "Tidak (sebutkan)",
-                            "value": "Tidak (sebutkan)"
+                            "value": "Tidak (sebutkan)",
+                            "label": "Tidak (sebutkan)"
                         }
                     ]
                 },

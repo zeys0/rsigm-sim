@@ -972,14 +972,15 @@
                 },
                 {
                     "label": "Menolak makanan tertentu",
-                    "type": "checkbox",
+                    "type": "radio",
+                    "name": "menolak_makanan_tertentu",
                     "options": [
                         {
-                            "name": "menolak_makanan_tertentu_ya",
+                            "value": "Ya",
                             "label": "Ya"
                         },
                         {
-                            "name": "menolak_makanan_tertentu_tidak",
+                            "value": "Tidak (sebutkan)",
                             "label": "Tidak (sebutkan)"
                         }
                     ]

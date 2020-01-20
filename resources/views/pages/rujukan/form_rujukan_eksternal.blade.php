@@ -12,7 +12,7 @@
     <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
       <div>
         <h2 class="text-white pb-2 fw-bold">Form Rujukan Eksternal</h2>
-        <h5 class="text-white op-7 mb-3">Transaksi Pencatatan Pendaftaran Seluruh Pasien RSIGM Sultan Agung</h5>
+        <h5 class="text-white op-7 mb-3">Transaksi Pencatatan Rujukan Eksternal Seluruh Pasien RSIGM Sultan Agung</h5>
       </div>
     </div>
   </div>
@@ -41,9 +41,13 @@
                   </div>
                 </div>
                 <div class="form-group form-inline">
-                  <label class="col-md-4 col-form-label" style="text-align: left;">Petugas Penerima</label>
+                  <label class="col-md-4 col-form-label" style="text-align: left;">Dokter Pengirim</label>
                   <div class="col-md-8 p-0">
-                    <input type="text" id="petugas_penerima" name="petugas_penerima" class="form-control input-full" value="" placeholder="Petugas Penerima">
+                    <select id="dokter_id" name="dokter_id" class="form-group input-full select2" style="width: 100%;">
+                      @foreach($dokterList as $dokter)
+                        <option value="{{$dokter->id}}">{{$dokter->nama}}</option>
+                      @endforeach
+                    </select>
                   </div>
                 </div>
                 <div class="form-group form-inline">
@@ -397,6 +401,7 @@
       if (Confirm) {
         $('#overlay').show();
         var dataForm = $("#form_pendaftaran").serialize();
+        console.log(dataForm);
         $.ajax({
           headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
           url: "{{ url('rujukanEksternal/create') }}",
