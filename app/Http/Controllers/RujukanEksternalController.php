@@ -7,6 +7,8 @@ use App\LogRujukanEksternal;
 use App\Pasien;
 use App\Karyawan;
 use App\Users;
+use App\RiwayatPasien;
+use App\LogPendaftaran;
 use Auth;
 use DB;
 use Spipu\Html2Pdf\Html2Pdf;
@@ -24,6 +26,12 @@ class RujukanEksternalController extends Controller
     {
         return view('pages.rujukan.form_rujukan_eksternal');
         // return view('pages.rujukan.data_rujukan_eksternal');
+    }
+    
+    public function show($id)
+    {
+        $logPendaftaran = LogPendaftaran::where('id', '=', $id)->firstOrFail();
+        return view('pages.rujukan.form_rujukan_eksternal', compact('logPendaftaran'));
     }
 
     public function edit($id)
@@ -80,6 +88,7 @@ class RujukanEksternalController extends Controller
         LogRujukanEksternal::create(
             [
                 "faskes_tujuan"             => $request->faskes_tujuan,
+                "log_pendaftaran_id"        => $request->log_pendaftaran_id,
                 "dokter_id"                 => $request->dokter_id,
                 "datetime"                  => date('Y-m-d H:i:s', strtotime($request->tanggal_rujukan)),
                 "pasien_id"                 => $request->pasien_id,
