@@ -50,12 +50,6 @@
                 <h5 class="text-white op-7 mb-3">Transaksi Pencatatan Rujukan Eksternal Seluruh Pasien RSIGM Sultan
                     Agung</h5>
             </div>
-            <div class="ml-md-auto py-2 py-md-0">
-                <button type="button" id="btn-tambah" class="btn btn-white btn-border btn-round mr-2"
-                    style="border: 2px solid white !important;">
-                    <i class="la flaticon-add-user"></i> Tambah
-                </button>
-            </div>
         </div>
     </div>
 </div>

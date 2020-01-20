@@ -219,7 +219,8 @@ Route::group(
         Route::prefix('rujukanEksternal')->group(
             function () {
                 Route::get('', 'RujukanEksternalController@index');
-                Route::get('add', 'RujukanEksternalController@add');
+                Route::get('add/{id}', 'RujukanEksternalController@show')->name('rujukanEksternal.show');
+                Route::get('add', 'RujukanEksternalController@add')->name('rujukanEksternal.add');
                 Route::post('create', 'RujukanEksternalController@create');
                 Route::post('store', 'DatatablesController@dataRujukanEksternal');
                 Route::post('update', 'RujukanEksternalController@update');
