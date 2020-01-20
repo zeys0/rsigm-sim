@@ -108,8 +108,9 @@
                 <div class="row">
                     <div class="col-md-6">
                         <form action="" method="post" id="formAddUser">
-                            {{ csrf_field() }} {{ method_field('POST') }}
+                            {{ csrf_field() }}
                             <input type="text" name="id" id="id" value="" hidden>
+                            <input type="text" name="_method" id="method" value="" hidden>
                             <div class="form-group">
                                 <label for="nama">Nama</label>
                                 <input type="text" name="name" id="name" class="form-control" value=""
@@ -138,7 +139,7 @@
                             <div class="form-group">
                                 <label for="password">Password</label>
                                 <input type="password" name="Password" id="password" class="form-control" value=""
-                                    placeholder="Password" required>
+                                    placeholder="Password">
                                 <small id="password_error" class="text-danger text-muted mt-2"></small>
                             </div>
                             <div class="form-group">
@@ -147,7 +148,6 @@
                                     class="form-control" value="" placeholder="Konfirmasi Password">
                                 <small id="password_confirm_error" class="text-danger text-muted mt-2"></small>
                             </div>
-                        </form>
                     </div>
                     <div class="col-md-6">
                         <h5><b>Permission user</b></h5>
@@ -314,10 +314,13 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
                 <button type="submit" id="btn-submit" class="btn btn-success">Tambah data</button>
+                </form>
             </div>
         </div>
     </div>
 </div>
+
+<div data-notification="{{ Session::get('success') }}" id="notification"></div>
 
 @push('javascript')
 <!-- javascript body here -->
@@ -325,6 +328,13 @@
 <script type="text/javascript">
     $(document).ready(function () {
         refresh_data();
+        if ($('#notification').data('notification') != null && $('#notification').data('notification') != '') {
+            swal({
+                title: $('#notification').data('notification'),
+                type: 'success',
+                icon: 'success'
+            });
+        }
     });
 
     function refresh_data() {
@@ -372,11 +382,12 @@
         $('#btn-simpan').attr('class', 'btn btn-success');
         $('#btn-simpan').html('Simpan');
         $('.modal-title').text('Tambah data');
-        $('#formAddUser').attr('action', '{{ route("users.store") }}');
+        $('#formAddUser').attr('action', '{{ url("admin/users") }}');
         $('#formAddUser')[0].reset();
-        disabledAllCheckbox();
         $('#email_error').html('');
         $('#username_error').html('');
+        $('#method').val('POST');
+        disabledAllCheckbox();
         $('#modalAddUser').modal('show');
     });
 
@@ -394,6 +405,7 @@
         $('#email').val($(this).data('email'));
         $('#username_error').html('');
         $('#email_error').html('');
+        $('#method').val('PUT');
         $('#modalAddUser').modal('show');
     })
 
@@ -589,7 +601,7 @@
         }
     })
 
-    $('#btn-submit').on('click', function (e) {
+    $('#btn-submit2').on('click', function (e) {
         e.preventDefault();
         swal({
             title: 'Apakah Anda yakin?',
@@ -597,24 +609,42 @@
             showCancelButton: true,
             showLoaderOnConfirm: true,
             buttons: {
-                confirm: {
-                    text: 'Simpan',
-                    className: 'btn btn-success'
-                },
                 cancel: {
                     text: 'Batal',
                     visible: true,
                     className: 'btn btn-danger'
-                }
+                },
+                confirm: {
+                    text: 'Simpan',
+                    className: 'btn btn-success'
+                },
             }
-        }).then((confirm) => {
-            if (confirm) {
+        }).then((Confirm) => {
+            if (Confirm) {
                 $('#overlay').show();
                 $('#formAddUser').ajaxForm({
                     success: function (response) {
                         if (response.status == true) {
-                            tabel.ajax.reload()
+                            tabel.ajax.reload();
+                            swal({
+                                title: response.message,
+                                type: 'success'
+                            })
+                        } else {
+                            tabel.ajax.reload();
+                            swal({
+                                title: response.message,
+                                type: 'failed'
+                            })
                         }
+                        $('#overlay').hide();
+                    },
+                    error: function () {
+                        swal({
+                                title: 'Gagal menyimpan data',
+                                type: 'failed'
+                            }),
+                            $('#overlay').show();
                     }
                 })
             }

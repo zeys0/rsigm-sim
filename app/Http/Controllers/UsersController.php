@@ -96,21 +96,36 @@ class UsersController extends Controller
         //     abort(403, 'Anda Tidak Diijinkan Melakukan Aksi Ini.');
         // }
 
-        $user_details = $request->all();
-        $permissions = $request->input('permissions');
-        //dd($permissions);
-        $user_details['password'] = bcrypt($user_details['password']);
+        // $user_details = $request->all();
+        // $permissions = $request->input('permissions');
+        // //dd($permissions);
+        // $user_details['password'] = bcrypt($user_details['password']);
 
-        //Buat User
-        $user = User::create($user_details);
+        // //Buat User
+        // $user = User::create($user_details);
 
-        $role_id = $request->input('role');
-        $role = Role::findOrFail($role_id);
-        $user->assignRole($role->name);
+        // $role_id = $request->input('role');
+        // $role = Role::findOrFail($role_id);
+        // $user->assignRole($role->name);
 
-        $user->givePermissionTo($permissions);
+        // $user->givePermissionTo($permissions);
 
         // alert()->success('Menambahkan User Baru', 'Sukses')->autoclose(4500);
+        $validate = $request->validate([
+            'name' => 'required',
+            'username' => 'required',
+            'email' => 'required|max:100|email',
+            'password' => 'required|min:6|confirmed',
+            'password_confirmation' => 'required',
+        ]);
+
+        $user = Users::create([
+            'username' => $request->username,
+            'name' => $request->name,
+            'email' => $request->email,
+            'users_groups_id' => $request->role,
+            'password' => bcrypt($request->password)
+        ]);
 
         if ($user) {
             $response = [
@@ -124,7 +139,7 @@ class UsersController extends Controller
             ];
         }
 
-        return response()->json($response);
+        return redirect('admin/users')->with('success', 'Data berhasil ditambahkan');
     }
 
     /**
@@ -166,31 +181,17 @@ class UsersController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request)
     {
         // if (!auth()->user()->can('user.edit')) {
         //     abort(403, 'Anda Tidak Diijinkan Melakukan Aksi Ini.');
         // }
+        // $user_data = $request->all();
+        // $user = User::findOrFail($id);
+        // $user->update($user_data);
 
-        $validate = $request->validate([
-            'name' => 'required',
-            'username' => 'required',
-            'email' => 'required|max:100|email',
-            'password' => 'required|min:6|confirmed',
-            'password_confirmation' => 'required',
-        ]);
-
-        $user_data = $request->all();
-
-        if (!empty($request->input('password'))) {
-            $user_data['password'] = bcrypt($request->input('password'));
-        }
-
-        $user = User::findOrFail($id);
-        $user->update($user_data);
-
-        $role_id = $request->input('role');
-        $user_role = $user->roles->first();
+        // $role_id = $request->input('role');
+        // $user_role = $user->roles->first();
 
         // if ($user_role->id != $role_id) {
         //     $user->removeRole($user_role->name);
@@ -199,16 +200,51 @@ class UsersController extends Controller
         //     $user->assignRole($role->name);
         // }
 
-        $permissions = $request->input('permissions');
+        // $permissions = $request->input('permissions');
 
         //$user->revokePermissionTo($permissions);
-        $user->syncPermissions($permissions);
+        // $user->syncPermissions($permissions);
 
         // alert()->success('Mengupdate Data User', 'Sukses')->autoclose(4500);
 
-        return redirect()
-            ->back()
-            ->withSuccess('SELAMAT!! Data berhasil diperbarui.');
+        $validate = $request->validate([
+            'name' => 'required',
+            'username' => 'required',
+            'email' => 'required|max:100|email',
+            'password' => 'min:6',
+        ]);
+
+
+        if (!empty($request->password)) {
+            $user = Users::where('id', '=', $request->id)->update([
+                'username' => $request->username,
+                'name' => $request->name,
+                'email' => $request->email,
+                'users_groups_id' => $request->role,
+                'password' => bcrypt($request->password)
+            ]);
+        } else {
+            $user = Users::where('id', '=', $request->id)->update([
+                'username' => $request->username,
+                'name' => $request->name,
+                'email' => $request->email,
+                'users_groups_id' => $request->role,
+            ]);
+        }
+
+        if ($user) {
+            $response = [
+                'status' => true,
+                'message' => 'Data berhasil disimpan'
+            ];
+        } else {
+            $response = [
+                'status' => false,
+                'message' => 'Data gagal disimpan'
+            ];
+        }
+
+        return redirect('admin/users')->with('success', 'Data berhasil diubah');
     }
 
     /**
