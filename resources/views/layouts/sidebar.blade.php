@@ -118,7 +118,7 @@
                   <div class="collapse" id="spesialis">
                       <ul class="nav nav-collapse">
                           <li>
-                              <a href="#">
+                              <a href="{{ url('spesialis')}}">
                                   <span class="sub-item">Poli Anak</span>
                               </a>
                           </li>
@@ -155,47 +155,6 @@
                         <i class="fas fa-procedures"></i>
                         <p>Rawat Inap</p>
                     </a>
-                </li>
-                <li class="nav-item">
-                    <a data-toggle="collapse" href="#spesialis" class="collapsed" aria-expanded="false">
-                        <i class="fas fa-tooth"></i>
-                        <p>Spesialis</p>
-                        <span class="caret"></span>
-                    </a>
-                    <div class="collapse" id="spesialis">
-                        <ul class="nav nav-collapse">
-                            <li>
-                                <a href="{{ url('spesialis')}}">
-                                    <span class="sub-item">Poli Anak</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#">
-                                    <span class="sub-item">Poli Bedah Mulut</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#">
-                                    <span class="sub-item">Poli Konservasi</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#">
-                                    <span class="sub-item">Poli Orto</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#">
-                                    <span class="sub-item">Poli Perio</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#">
-                                    <span class="sub-item">Poli Prosto</span>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
                 </li>
                 <li class="nav-item">
                     <a href="{{ url('rujukanEksternal')}}">
