@@ -124,7 +124,7 @@
                     <div class="collapse" id="spesialis">
                         <ul class="nav nav-collapse">
                             <li>
-                                <a href="#">
+                                <a href="{{ url('spesialis')}}">
                                     <span class="sub-item">Poli Anak</span>
                                 </a>
                             </li>
