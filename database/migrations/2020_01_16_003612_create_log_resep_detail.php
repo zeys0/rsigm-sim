@@ -19,6 +19,7 @@ class CreateLogResepDetail extends Migration
                 $table->bigIncrements('id');
                 $table->bigInteger('log_resep_id')->unsigned();
                 $table->bigInteger('obat_id')->unsigned();
+                $table->string('nama_obat', 150)->nullable();
                 $table->string('dosis', 150)->nullable();
                 $table->string('jumlah', 150)->nullable();
                 $table->string('cara_pemberian', 150)->nullable();
@@ -28,7 +29,6 @@ class CreateLogResepDetail extends Migration
                 $table->softdeletes();
 
                 $table->foreign('log_resep_id')->references('id')->on('log_resep')->onDelete('cascade')->onUpdate('cascade');
-                $table->foreign('obat_id')->references('id')->on('master_obat')->onDelete('cascade')->onUpdate('cascade');
             }
         );
     }

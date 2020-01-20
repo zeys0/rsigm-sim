@@ -42,7 +42,7 @@ class RujukanEksternalController extends Controller
 
     public function create(Request $request)
     {
-        
+
         $monitoring     = array();
         if (isset($request->status_transfer)) {
             for ($i = 0; $i < count($request->status_transfer); $i++) {
@@ -100,9 +100,9 @@ class RujukanEksternalController extends Controller
     public function update(Request $request)
     {
         $rujukan = LogRujukanEksternal::find($request->rujukan_id);
-        $lastMonitoring = json_decode($rujukan->information);
-        $currentMonitoring     = $lastMonitoring->monitoring_list;
-        
+        // $lastMonitoring = json_decode($rujukan->information);
+        // $currentMonitoring     = $lastMonitoring->monitoring_list;
+
         if (isset($request->status_transfer)) {
             for ($i = 0; $i < count($request->status_transfer); $i++) {
                 $monitoring[]   = array(

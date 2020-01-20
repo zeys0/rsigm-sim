@@ -68,11 +68,6 @@
                                 </a>
                             </li>
                             <li>
-                                <a href="{{ url('admin/obat-kategori') }}">
-                                    <span class="sub-item">Kategori Obat</span>
-                                </a>
-                            </li>
-                            <li>
                                 <a href="{{ url('admin/obat-satuan') }}">
                                     <span class="sub-item">Satuan Obat</span>
                                 </a>
@@ -129,32 +124,32 @@
                     <div class="collapse" id="spesialis">
                         <ul class="nav nav-collapse">
                             <li>
-                                <a href="{{ route('poli-anak.index') }}">
+                                <a href="#">
                                     <span class="sub-item">Poli Anak</span>
                                 </a>
                             </li>
                             <li>
-                                <a href="{{ route('poli-bedah-mulut.index') }}">
+                                <a href="#">
                                     <span class="sub-item">Poli Bedah Mulut</span>
                                 </a>
                             </li>
                             <li>
-                                <a href="{{ route('poli-konservasi.index') }}">
+                                <a href="#">
                                     <span class="sub-item">Poli Konservasi</span>
                                 </a>
                             </li>
                             <li>
-                                <a href="{{ route('poli-orto.index') }}">
+                                <a href="#">
                                     <span class="sub-item">Poli Orto</span>
                                 </a>
                             </li>
                             <li>
-                                <a href="{{ route('poli-perio.index') }}">
+                                <a href="#">
                                     <span class="sub-item">Poli Perio</span>
                                 </a>
                             </li>
                             <li>
-                                <a href="{{ route('poli-prosto.index') }}">
+                                <a href="#">
                                     <span class="sub-item">Poli Prosto</span>
                                 </a>
                             </li>
