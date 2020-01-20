@@ -387,7 +387,31 @@
             ]
         ]
     },
-    "5. Pemeriksaan Penunjang": {
+    "5. Mukosa Mulut": {
+        "type": "mukosa",
+        "content": [
+            [
+                {
+                    "type": "textarea",
+                    "label": "Tindakan",
+                    "name": "tindakan"
+                }
+            ]
+        ]
+    },
+    "6. Odontogram Awal": {
+        "type": "odontogram",
+        "content": [
+            [
+                {
+                    "type": "textarea",
+                    "label": "Tindakan",
+                    "name": "tindakan"
+                }
+            ]
+        ]
+    },
+    "7. Pemeriksaan Penunjang": {
         "type": "normal",
         "content": [
             [
@@ -466,7 +490,7 @@
             ]
         ]
     },
-    "6.Diagnosis": {
+    "8.Diagnosis": {
         "type": "normal",
         "content": [
             [
@@ -516,6 +540,18 @@
                     "type": "textarea",
                     "label": "Rencana Pulang",
                     "name": "rencana_pulang"
+                }
+            ]
+        ]
+    },
+    "9. Tindakan": {
+        "type": "table",
+        "content": [
+            [
+                {
+                    "type": "textarea",
+                    "label": "Tindakan",
+                    "name": "tindakan"
                 }
             ]
         ]
