@@ -285,10 +285,12 @@
                     "name": "palatum",
                     "options": [
                         {
+                            "name": "palatum_normal",  
                             "value": "palatum_normal",
                             "label": "Normal"
                         },
                         {
+                            "name": "palatum_ada_kelainan",  
                             "value": "palatum_ada_kelainan",
                             "label": "Ada Kelainan"
                         }
@@ -305,10 +307,12 @@
                     "name": "lidah",
                     "options": [
                         {
+                            "name": "lidah_normal",
                             "value": "lidah_normal",
                             "label": "Normal"
                         },
                         {
+                            "name": "lidah_ada_kelainan",
                             "value": "lidah_ada_kelainan",
                             "label": "Ada Kelainan"
                         }
@@ -325,10 +329,12 @@
                     "name": "dasar_mulut",
                     "options": [
                         {
+                            "name": "dasar_mulut_normal",
                             "value": "dasar_mulut_normal",
                             "label": "Normal"
                         },
                         {
+                            "name": "dasar_mulut_ada_kelainan",
                             "value": "dasar_mulut_ada_kelainan",
                             "label": "Ada Kelainan"
                         }
@@ -345,10 +351,12 @@
                     "name": "oklusi",
                     "options": [
                         {
+                            "name": "oklusi_normal",
                             "value": "oklusi_normal",
                             "label": "Normal"
                         },
                         {
+                            "name": "oklusi_ada_kelainan",
                             "value": "oklusi_ada_kelainan",
                             "label": "Ada Kelainan"
                         }
@@ -365,10 +373,12 @@
                     "name": "kelainan_gigi_geligi",
                     "options": [
                         {
+                            "name": "kelainan_gigi_geligi_normal",
                             "value": "kelainan_gigi_geligi_normal",
                             "label": "Normal"
                         },
                         {
+                            "name": "kelainan_gigi_geligi_ada_kelainan",
                             "value": "kelainan_gigi_geligi_ada_kelainan",
                             "label": "Ada Kelainan"
                         }
@@ -387,7 +397,31 @@
             ]
         ]
     },
-    "5. Pemeriksaan Penunjang": {
+    "5. Mukosa Mulut": {
+        "type": "mukosa",
+        "content": [
+            [
+                {
+                    "type": "textarea",
+                    "label": "Tindakan",
+                    "name": "tindakan"
+                }
+            ]
+        ]
+    },
+    "6. Odontogram": {
+        "type": "odontogram",
+        "content": [
+            [
+                {
+                    "type": "textarea",
+                    "label": "Tindakan",
+                    "name": "tindakan"
+                }
+            ]
+        ]
+    },
+    "7. Pemeriksaan Penunjang": {
         "type": "normal",
         "content": [
             [
@@ -466,7 +500,7 @@
             ]
         ]
     },
-    "6.Diagnosis": {
+    "8.Diagnosis": {
         "type": "normal",
         "content": [
             [
@@ -516,6 +550,18 @@
                     "type": "textarea",
                     "label": "Rencana Pulang",
                     "name": "rencana_pulang"
+                }
+            ]
+        ]
+    },
+    "9. Tindakan": {
+        "type": "table",
+        "content": [
+            [
+                {
+                    "type": "textarea",
+                    "label": "Tindakan",
+                    "name": "tindakan"
                 }
             ]
         ]

@@ -51,18 +51,18 @@ class LogRadiologiRepository implements LogRepository
                 strtotime($startDate)
             )
         )
-        ->where(
-            DB::raw('LEFT(`log_radiologi`.`datetime`, 10)'),
-            '<=',
-            date(
-                'Y-m-d',
-                strtotime($endDate)
+            ->where(
+                DB::raw('LEFT(`log_radiologi`.`datetime`, 10)'),
+                '<=',
+                date(
+                    'Y-m-d',
+                    strtotime($endDate)
+                )
             )
-        )
-        ->orderBy('log_radiologi.datetime', 'asc')
-        ->with('pasien')
-        ->with('pendaftaran:id,nomor_pendaftaran')
-        ->with('teknik_radiologi:id,nama');
+            ->orderBy('log_radiologi.datetime', 'asc')
+            ->with('pasien')
+            ->with('pendaftaran:id,nomor_pendaftaran')
+            ->with('teknik_radiologi:id,nama');
     }
 
     public function getInRangeWithStatus($startDate, $endDate, $status_finalisasi)
@@ -75,49 +75,52 @@ class LogRadiologiRepository implements LogRepository
                 strtotime($startDate)
             )
         )
-        ->where(
-            DB::raw('LEFT(`log_radiologi`.`datetime`, 10)'),
-            '<=',
-            date(
-                'Y-m-d',
-                strtotime($endDate)
+            ->where(
+                DB::raw('LEFT(`log_radiologi`.`datetime`, 10)'),
+                '<=',
+                date(
+                    'Y-m-d',
+                    strtotime($endDate)
+                )
             )
-        )
-        ->where('status', $status_finalisasi)
-        ->orderBy('log_radiologi.datetime', 'asc')
-        ->with('pasien')
-        ->with('pendaftaran:id,nomor_pendaftaran')
-        ->with('teknik_radiologi:id,nama');
+            ->where('status', $status_finalisasi)
+            ->orderBy('log_radiologi.datetime', 'asc')
+            ->with('pasien')
+            ->with('pendaftaran:id,nomor_pendaftaran')
+            ->with('teknik_radiologi:id,nama');
     }
 
     public function getByDate()
     {
         return LogRadiologi::orderBy('log_radiologi.datetime', 'asc')
-        ->with('pasien')
-        ->with('pendaftaran:id,nomor_pendaftaran')
-        ->with('teknik_radiologi:id,nama');
+            ->with('pasien')
+            ->with('pendaftaran:id,nomor_pendaftaran')
+            ->with('teknik_radiologi:id,nama');
     }
 
     public function getByDateWithStatus($status_finalisasi)
     {
         return LogRadiologi::where('status', $status_finalisasi)
-        ->orderBy('log_radiologi.datetime', 'asc')
-        ->with('pasien')
-        ->with('pendaftaran:id,nomor_pendaftaran')
-        ->with('teknik_radiologi:id,nama');
+            ->orderBy('log_radiologi.datetime', 'asc')
+            ->with('pasien')
+            ->with('pendaftaran:id,nomor_pendaftaran')
+            ->with('teknik_radiologi:id,nama');
     }
 
     public function create(int $pendaftaranId, int $userId, int $pasienId, ?array $detail)
     {
         return LogRadiologi::create(
-            array_merge([
-                'log_pendaftaran_id' => $pendaftaranId,
-                'datetime' => date('Y-m-d H:i:s'),
-                'user_id' => $userId,
-                'pasien_id' => $pasienId,
-                'information' => json_encode(array()),
-                'status' => StatusTransaksi::READY,
-            ], $detail)
+            array_merge(
+                [
+                    'log_pendaftaran_id' => $pendaftaranId,
+                    'datetime' => date('Y-m-d H:i:s'),
+                    'user_id' => $userId,
+                    'pasien_id' => $pasienId,
+                    'information' => json_encode(array()),
+                    'status' => StatusTransaksi::READY,
+                ], 
+                $detail
+            )
         );
     }
 
@@ -151,7 +154,7 @@ class LogRadiologiRepository implements LogRepository
     public function getImage(int $radiologiId)
     {
         return RadiologiImage::where('log_radiologi_id', '=', $radiologiId)
-        ->with('log_radiologi:id,status')
-        ->latest()->take(3)->get();
+            ->with('log_radiologi:id,status')
+            ->latest()->take(3)->get();
     }
 }
