@@ -7,7 +7,7 @@ $riwayatPasien, 'data' => $data ])
     @include('components.forms.tab', ['form' => $form, 'data' => $data])
     @if($riwayatPasien->log_pendaftaran_id==$data['log_pendaftaran_id'] && $data['status'] !== 'Done')
     @if(!is_object($finalisasi->dokter) || $finalisasi->dokter == null)
-    $finalisasi['data'] = 'belum diisi'
+    <!-- $finalisasi['data'] = 'belum diisi' -->
     @include('components.forms.action', [
     'riwayatId' => $riwayatPasien->id,
     'unit' => 'Oral Screening',
