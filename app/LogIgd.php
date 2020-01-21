@@ -42,4 +42,20 @@ class LogIgd extends Model
     {
         return $this->hasMany('App\LogTindakan', 'log_id', 'id')->where('log_type', 'IGD');
     }
+
+    public function odontogram() 
+    {
+        return $this->belongsTo('App\LogOdontogram', 'id', 'log_id')
+            ->where('log_type', '=', 'IGD')
+            ->where('keterangan', '=', 'Odontogram')
+            ->orderBy('id', 'DESC');
+    }
+
+    public function mukosa() 
+    {
+        return $this->belongsTo('App\LogOdontogram', 'id', 'log_id')
+            ->where('log_type', '=', 'IGD')
+            ->where('keterangan', '=', 'Mukosa')
+            ->orderBy('id', 'DESC');
+    }
 }

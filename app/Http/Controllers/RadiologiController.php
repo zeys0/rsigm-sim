@@ -10,11 +10,19 @@ use App\Services\DatatableService;
 use App\Services\RadiologiService;
 use Illuminate\Http\Request;
 
+use App\MasterTeknikRadiologi;
+
 class RadiologiController extends Controller
 {
     public function index()
     {
         return view('pages.radiologi.antrian_radiologi');
+    }
+
+    public function report()
+    {
+        $teknikRadiologiList = MasterTeknikRadiologi::get();
+        return view('pages.radiologi.report_radiologi', compact('teknikRadiologiList'));
     }
 
     public function listAntrian(Request $request, DatatableService $datatableService, LogRadiologiRepository $logRadiologiRepository)
@@ -25,9 +33,12 @@ class RadiologiController extends Controller
             $data = $logRadiologiRepository->getByDateWithStatus($request->status_finalisasi);
         }
 
-        return $datatableService->logTransaction($data, function ($datum) {
-            return url('/pendaftaran/'.$datum->log_pendaftaran_id);
-        });
+        return $datatableService->logTransaction(
+            $data, 
+            function ($datum) {
+                return url('/pendaftaran/'.$datum->log_pendaftaran_id);
+            }
+        );
     }
 
     public function list(Request $request, DatatableService $datatableService, LogRadiologiRepository $logRadiologiRepository)
@@ -38,13 +49,17 @@ class RadiologiController extends Controller
             $data = $logRadiologiRepository->getInRangeWithStatus($request->tanggal_awal, $request->tanggal_akhir, $request->status_finalisasi);
         }
 
-        return $datatableService->logTransaction($data, function ($datum) {
-            return url('/pendaftaran/' . $datum->log_pendaftaran_id);
-        });
+        return $datatableService->logTransaction(
+            $data, 
+            function ($datum) {
+                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
+            }
+        );
     }
 
     public function show($id, LogRadiologiRepository $logRadiologiRepository, RiwayatPasienRepository $riwayatPasienRepository)
     {
+        dd($id);
         $radiologi = $logRadiologiRepository->get($id);
         $radiologi_image = $logRadiologiRepository->getImage($id);
 
@@ -66,8 +81,7 @@ class RadiologiController extends Controller
     public function update(Request $request, RadiologiService $radiologiService)
     {
         $radiologiService->update($request);
-
-        // return redirect()->back()->with('info', 'Sukses simpan data anda.');
+        
         $response = array(
             'status' => true,
             'message' => 'Update data sukses.',

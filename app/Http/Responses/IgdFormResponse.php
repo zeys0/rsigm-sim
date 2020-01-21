@@ -6,6 +6,8 @@ use App\RiwayatPasien;
 use Illuminate\Contracts\Support\Responsable;
 use App\LogIgd;
 use App\MasterForm;
+use App\LogOdontogram;
+use App\LogOdontogramDetail;
 
 class IgdFormResponse implements Responsable
 {
@@ -51,9 +53,26 @@ class IgdFormResponse implements Responsable
         if ($dataOdontogram = $this->igd->odontogram!=null) {
             $dataOdontogram = $this->igd->odontogram->odontogram_detail;
         } else {
-            $dataOdontogram = [];
+            $lastOdontogram = LogOdontogram::where('keterangan', '=', 'Odontogram')->orderBy('id', 'desc')->first();
+            if ($lastOdontogram->count()==0) {
+                $dataOdontogram = [];
+            } else {
+                $dataOdontogram = $lastOdontogram->odontogram_detail;
+            }
         }
-        return compact('data', 'form', 'riwayatPasien', 'dataTindakan', 'dataOdontogram');
+
+        if ($dataMukosa     = $this->igd->mukosa!=null) {
+            $dataMukosa     = $this->igd->mukosa->odontogram_detail;
+        } else {
+            $dataMukosa     = [];
+            $lastMukosa = LogOdontogram::where('keterangan', '=', 'Mukosa')->orderBy('id', 'desc')->first();
+            if ($lastMukosa->count()==0) {
+                $dataMukosa = [];
+            } else {
+                $dataMukosa = $lastMukosa->odontogram_detail;
+            }
+        }
+        return compact('data', 'form', 'riwayatPasien', 'dataTindakan', 'dataOdontogram', 'dataMukosa');
     }
 
     protected function getMergedData()
