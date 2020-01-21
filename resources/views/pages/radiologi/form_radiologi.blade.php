@@ -6,51 +6,62 @@
 
     @include('components.forms.tab', ['form' => $form, 'data' => $data])
     @if($data['status'] !== 'Done')
-        @include('components.forms.action', [
-            'riwayatId' => $riwayatPasien->id,
-            'unit' => 'Radiologi',
-            'pasienName' => $data['pasien']['nama']
-        ])
+    @if(!is_object($finalisasi->dokter) || $finalisasi->dokter == null)
+    $finalisasi['data'] = 'belum diisi'
+    @include('components.forms.action', [
+    'riwayatId' => $riwayatPasien->id,
+    'unit' => 'Radiologi',
+    'pasienName' => $data['pasien']['nama'],
+    'dokterName' => $finalisasi['data'],
+    ])
+    @else
+    @include('components.forms.action', [
+    'riwayatId' => $riwayatPasien->id,
+    'unit' => 'Radiologi',
+    'pasienName' => $data['pasien']['nama'],
+    'dokterName' => $finalisasi->dokter->nama,
+    ])
+    @endif
     @endif
 </form>
 
 <div class="col-md-12 col-12">
-  <div class="dropdown-divider"></div>
-  <div class="row">
-    <div class="col-md-6 col-12">
-      <b>Rujukan Dari</b>
-      <table>
-        @if ($riwayatPasien->rujukan_ke<>null)
-          <tr>
-            <td>Poli/Unit</td>
-            <td>:</td>
-            <td>{{ $riwayatPasien->rujukan_ke->riwayat_pasien_asal->log_type }}</td>
-          </tr>
-          <tr>
-            <td>Keterangan</td>
-            <td>:</td>
-            <td>{{ $riwayatPasien->rujukan_ke->description }}</td>
-          </tr>
-        @endif
-      </table>
+    <div class="dropdown-divider"></div>
+    <div class="row">
+        <div class="col-md-6 col-12">
+            <b>Rujukan Dari</b>
+            <table>
+                @if ($riwayatPasien->rujukan_ke<>null)
+                    <tr>
+                        <td>Poli/Unit</td>
+                        <td>:</td>
+                        <td>{{ $riwayatPasien->rujukan_ke->riwayat_pasien_asal->log_type }}</td>
+                    </tr>
+                    <tr>
+                        <td>Keterangan</td>
+                        <td>:</td>
+                        <td>{{ $riwayatPasien->rujukan_ke->description }}</td>
+                    </tr>
+                    @endif
+            </table>
+        </div>
+        <div class="col-md-6 col-12">
+            <b>Rujukan Ke</b>
+            <table>
+                @if ($riwayatPasien->rujukan_dari<>null)
+                    <tr>
+                        <td>Poli/Unit</td>
+                        <td>:</td>
+                        <td>{{ $riwayatPasien->rujukan_dari->riwayat_pasien_rujukan->log_type }}</td>
+                    </tr>
+                    <tr>
+                        <td>Keterangan</td>
+                        <td>:</td>
+                        <td>{{ $riwayatPasien->rujukan_dari->description }}</td>
+                    </tr>
+                    @endif
+            </table>
+        </div>
     </div>
-    <div class="col-md-6 col-12">
-      <b>Rujukan Ke</b>
-      <table>
-        @if ($riwayatPasien->rujukan_dari<>null)
-          <tr>
-            <td>Poli/Unit</td>
-            <td>:</td>
-            <td>{{ $riwayatPasien->rujukan_dari->riwayat_pasien_rujukan->log_type }}</td>
-          </tr>
-          <tr>
-            <td>Keterangan</td>
-            <td>:</td>
-            <td>{{ $riwayatPasien->rujukan_dari->description }}</td>
-          </tr>
-        @endif
-      </table>
-    </div>
-  </div>
 </div>
 @endcomponent

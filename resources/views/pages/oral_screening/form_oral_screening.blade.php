@@ -6,11 +6,22 @@ $riwayatPasien, 'data' => $data ])
     <input type="hidden" id="oral_screening_id" name="oral_screening_id" value="{{ $data['id'] }}" />
     @include('components.forms.tab', ['form' => $form, 'data' => $data])
     @if($riwayatPasien->log_pendaftaran_id==$data['log_pendaftaran_id'] && $data['status'] !== 'Done')
+    @if(!is_object($finalisasi->dokter) || $finalisasi->dokter == null)
+    $finalisasi['data'] = 'belum diisi'
     @include('components.forms.action', [
     'riwayatId' => $riwayatPasien->id,
     'unit' => 'Oral Screening',
-    'pasienName' => $data['pasien']['nama']
+    'pasienName' => $data['pasien']['nama'],
+    'dokterName' => $finalisasi['data'],
     ])
+    @else
+    @include('components.forms.action', [
+    'riwayatId' => $riwayatPasien->id,
+    'unit' => 'Oral Screening',
+    'pasienName' => $data['pasien']['nama'],
+    'dokterName' => $finalisasi->dokter->nama,
+    ])
+    @endif
     @endif
 </form>
 <div class="col-md-12 col-12">
