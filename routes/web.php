@@ -71,7 +71,7 @@ Route::group(
                     'pendidikan',
                     'PasienPendidikanController',
                     [
-                        'except' => [ 'create', 'show', 'edit' ]
+                        'except' => ['create', 'show', 'edit']
                     ]
                 );
                 Route::post('pendidikan/data', 'PasienPendidikanController@data')->name('pendidikan.data');
@@ -79,9 +79,9 @@ Route::group(
 
                 Route::resource(
                     'pekerjaan',
-                    'PasienPekerjaanController', 
+                    'PasienPekerjaanController',
                     [
-                        'except' => [ 'create', 'show', 'edit' ]
+                        'except' => ['create', 'show', 'edit']
                     ]
                 );
                 Route::post('pekerjaan/data', 'PasienPekerjaanController@data')->name('pekerjaan.data');
@@ -251,7 +251,6 @@ Route::group(
                 Route::get('{id}', 'RadiologiController@show');
                 Route::post('update', 'RadiologiController@update');
                 Route::post('deleteImage', 'RadiologiController@deleteImage');
-                
             }
         );
 
