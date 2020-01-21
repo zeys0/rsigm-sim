@@ -147,9 +147,9 @@ class PasienController extends Controller
         }
     }
 
-    public function dataRiwayatPasien(Request $request)
+    public function dataRiwayatPasien($id)
     {
-        $dataPendaftaranPasien = LogPendaftaran::with('pasien')->with('master_instalasi');
+        $dataPendaftaranPasien = LogPendaftaran::with('pasien')->with('master_instalasi')->where('pasien_id', $id);
         return Datatables::of($dataPendaftaranPasien)
             ->addColumn(
                 'instalasi',

@@ -57,7 +57,7 @@
             <div class="card full-height">
                 <div class="card-body">
                     <h2>
-                        <b>{{ $pasien->nama }}</b>
+                        <b>{{ $pasien->nama }} </b>
                     </h2>
                     <div class="row">
                         <div class="col-md-4 col-12">
@@ -242,9 +242,6 @@
                                                                 <th style="text-align: center; vertical-align: middle;">Tgl. Daftar</th>
                                                                 <th style="text-align: center; vertical-align: middle;">Instalasi</th>
                                                                 <th style="text-align: center; vertical-align: middle;">Nomor RM</th>
-                                                                <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
-                                                                <th style="text-align: center; vertical-align: middle;">Alamat Lengkap</th>
-                                                                <th style="text-align: center; vertical-align: middle;">Kelamin</th>
                                                                 <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i></th>
                                                             </tr>
                                                         </thead>
@@ -315,7 +312,7 @@
         order:      [[1, 'desc']],
         ajax: {
           headers:    { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
-          url:        "store",
+          url:        "store/{{$pasien->id}}",
           method:     'POST',
         },
         columns: 
@@ -328,9 +325,6 @@
             },
             { data: 'instalasi',  width: '100px'},
             { data: 'pasien.nomor_rm',        class: 'text-center',   width: '100px' },
-            { data: 'pasien.nama'             },
-            { data: 'pasien.alamat'           },
-            { data: 'pasien.kelamin'          },
             { data: 'action',                 class: 'text-center', width: '20px', orderable: false, searchable: false }
           ]
       });

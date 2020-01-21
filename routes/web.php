@@ -121,7 +121,7 @@ Route::group(
                     function () {
                         Route::get('/', 'PasienController@index');
                         Route::get('{id}', 'PasienController@show');
-                        Route::post('store', 'PasienController@dataRiwayatPasien');
+                        Route::post('store/{id}', 'PasienController@dataRiwayatPasien');
                     }
                 );
                 Route::post('dataPasien',               'PasienController@dataListPasien')->name('pasien.dataPasien');
