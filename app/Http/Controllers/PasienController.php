@@ -31,8 +31,8 @@ class PasienController extends Controller
                 'action', 
                 function ($pasien) {
                     $button = "<div class='btn-group'>";
-                    $button .= '<a href="' . route('pasien.show', $pasien->id) . '" class="btn btn-success btn-xs"><i class="la flaticon-search-2"></i></a>';
-                    $button .= '<a href="' . route('pasien.edit', $pasien->id) . '" class="btn btn-warning btn-xs"><i class="icon-note"></i></a>';
+                    $button .= '<a href="' . url('admin/pasien', $pasien->id) . '" class="btn btn-success btn-xs"><i class="la flaticon-search-2"></i></a>';
+                    $button .= '<a href="' . url('admin/pasien', $pasien->id) . '" class="btn btn-warning btn-xs"><i class="icon-note"></i></a>';
                     $button .= "</div>";
                     return $button;
                 }
@@ -145,5 +145,99 @@ class PasienController extends Controller
                 ]
             );
         }
+    }
+
+    public function dataRiwayatPasien($id)
+    {
+        $dataPendaftaranPasien = LogPendaftaran::with('pasien')->with('master_instalasi')->where('pasien_id', $id);
+        return Datatables::of($dataPendaftaranPasien)
+            ->addColumn(
+                'instalasi',
+                function ($dataPendaftaranPasien) {
+                    $getRiwayatPasienList   = $dataPendaftaranPasien->riwayat_pasien;
+                    $resultList             = '<b><u>' . $dataPendaftaranPasien->master_instalasi->nama . '</u></b><br>';
+                    //$getStatus            = LogRadiologi::where('log_pendaftaran_id', '=', 'pendaftaran.id')->select('status');
+                    //$dataStatus           = $getRiwayatPasienList->join('log_spesialis', 'riwayat_pasien.pasien_id', '=', 'log_spesialis.pasien_id')->select('log_spesialis.status')->get();
+                    foreach ($getRiwayatPasienList as $riwayatPasienList) {
+                        if ($riwayatPasienList->log_type != 'Pendaftaran') {
+                            if ($riwayatPasienList->log_type == 'Oral Screening') {
+                                $getOralScreening    = $dataPendaftaranPasien->log_oralscreening->all();
+
+                                foreach ($getOralScreening as $screening) {
+                                    if ($screening->status == "Ready") {
+                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                    } else {
+                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                    }
+                                }
+                                // return $resultList;
+                            }
+
+                            if ($riwayatPasienList->log_type == 'Spesialis') {
+                                $getSpesialis       = $dataPendaftaranPasien->log_spesialis->all();
+
+                                foreach ($getSpesialis as $spesialis) {
+                                    // $resultList         .= $riwayatPasienList->log_type .'<br>'.$spesialis->status.'<br>';
+                                    if ($spesialis->status == "Ready") {
+
+                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                    } else {
+                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                    }
+                                }
+                            }
+
+                            if ($riwayatPasienList->log_type == 'Radiologi') {
+                                $getRadiologi       = $dataPendaftaranPasien->log_radiologi->all();
+
+                                foreach ($getRadiologi as $radiologi) {
+                                    if ($radiologi->status == "Ready") {
+                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                    } else {
+                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                    }
+                                }
+                            }
+
+                            if ($riwayatPasienList->log_type == 'Rawat Inap') {
+                                $getRawatInap       = $dataPendaftaranPasien->log_rawatinap->all();
+
+                                foreach ($getRawatInap as $rawatInap) {
+                                    // echo $rawatInap['status'];
+                                    if ($rawatInap->status == "Ready") {
+                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                    } else {
+                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                    }
+                                }
+                            }
+
+                            if ($riwayatPasienList->log_type == 'IGD') {
+                                $getIgd             = $dataPendaftaranPasien->log_igd->all();
+
+                                foreach ($getIgd as $igd) {
+                                    if ($igd->status == "Ready") {
+                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                    } else {
+                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    return $resultList;
+                }
+            )
+            ->addColumn(
+                'action',
+                function ($dataPendaftaranPasien) {
+                    return  '<a href="' . url('pendaftaran/' . $dataPendaftaranPasien->id) . '" class="btn btn-xs btn-round btn-success">
+                            <i class="la flaticon-search-2"></i>
+                        </a>';
+                }
+            )
+            ->addIndexColumn()
+            ->rawColumns(['action', 'instalasi'])
+            ->make(true);
     }
 }
