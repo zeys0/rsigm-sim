@@ -116,7 +116,14 @@ Route::group(
                     }
                 );
                 Route::resource('datausers',            'UsersController');
-                Route::resource('pasien',               'PasienController');
+                // Route::resoure('pasien', 'PasienController')
+                Route::prefix('pasien')->group(
+                    function () {
+                        Route::get('/', 'PasienController@index');
+                        Route::get('{id}', 'PasienController@show');
+                        Route::post('store', 'PasienController@dataRiwayatPasien');
+                    }
+                );
                 Route::post('dataPasien',               'PasienController@dataListPasien')->name('pasien.dataPasien');
                 Route::get('cetaklabel/{id}',               'PasienController@cetakLabel')->name('pasien.cetakLabel');
                 Route::get('cetakkartu/{id}',               'PasienController@cetakKartu')->name('pasien.cetakKartu');
