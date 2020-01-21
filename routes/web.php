@@ -55,7 +55,7 @@ Route::group(
 
         Route::prefix('admin')->group(
             function () {
-                Route::resource('users', 'UsersController');
+                // Route::resource('users', 'UsersController');
                 Route::prefix('karyawan')->group(
                     function () {
                         Route::get('/', 'KaryawanController@index');
@@ -71,7 +71,7 @@ Route::group(
                     'pendidikan',
                     'PasienPendidikanController',
                     [
-                        'except' => [ 'create', 'show', 'edit' ]
+                        'except' => ['create', 'show', 'edit']
                     ]
                 );
                 Route::post('pendidikan/data', 'PasienPendidikanController@data')->name('pendidikan.data');
@@ -79,9 +79,9 @@ Route::group(
 
                 Route::resource(
                     'pekerjaan',
-                    'PasienPekerjaanController', 
+                    'PasienPekerjaanController',
                     [
-                        'except' => [ 'create', 'show', 'edit' ]
+                        'except' => ['create', 'show', 'edit']
                     ]
                 );
                 Route::post('pekerjaan/data', 'PasienPekerjaanController@data')->name('pekerjaan.data');
@@ -115,7 +115,7 @@ Route::group(
                         Route::post('delete', 'DiagnosaController@delete');
                     }
                 );
-                Route::resource('datausers',            'UsersController');
+                Route::resource('users',            'UsersController');
                 Route::resource('pasien',               'PasienController');
                 Route::post('dataPasien',               'PasienController@dataListPasien')->name('pasien.dataPasien');
                 Route::get('cetaklabel/{id}',               'PasienController@cetakLabel')->name('pasien.cetakLabel');
@@ -169,6 +169,7 @@ Route::group(
         );
 
         Route::get('user/{id}/profil', 'UsersController@profil');
+        Route::post('user/checkUser', 'UsersController@check_user_exist');
 
         Route::prefix('oralScreening')->group(
             function () {
@@ -251,12 +252,23 @@ Route::group(
                 Route::get('{id}', 'RadiologiController@show');
                 Route::post('update', 'RadiologiController@update');
                 Route::post('deleteImage', 'RadiologiController@deleteImage');
-                
             }
         );
 
         Route::prefix('spesialis')->group(
             function () {
+                Route::resource('poli-anak', 'Antrian\PoliAnakController')->only('index');
+                Route::resource('poli-bedah-mulut', 'Antrian\PoliBedahMulutController')->only('index');
+                Route::resource('poli-konservasi', 'Antrian\PoliKonservasiController')->only('index');
+                Route::resource('poli-orto', 'Antrian\PoliOrtoController')->only('index');
+                Route::resource('poli-perio', 'Antrian\PoliPerioController')->only('index');
+                Route::resource('poli-prosto', 'Antrian\PoliProstoController')->only('index');
+                Route::post('poli-anak/list', 'Antrian\PoliAnakController@list');
+                Route::post('poli-bedah-mulut/list', 'Antrian\PoliBedahMulutController@list');
+                Route::post('poli-konservasi/list', 'Antrian\PoliKonservasiController@list');
+                Route::post('poli-orto/list', 'Antrian\PoliOrtoController@list');
+                Route::post('poli-perio/list', 'Antrian\PoliPerioController@list');
+                Route::post('poli-prosto/list', 'Antrian\PoliProstoController@list');
                 Route::get('', 'SpesialisController@index');
                 Route::post('list', 'SpesialisController@list');
                 Route::get('{id}', 'SpesialisController@show');
