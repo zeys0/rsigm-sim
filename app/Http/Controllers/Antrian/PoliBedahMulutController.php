@@ -23,8 +23,11 @@ class PoliBedahMulutController extends Controller
         } else {
             $data = $logSpesialisRepository->getByDate($request->tanggal_awal, $request->tanggal_akhir, $poli);
         }
-        return $datatableService->logTransaction($data, function ($datum) {
-            return url('/pendaftaran/' . $datum->log_pendaftaran_id);
-        });
+        return $datatableService->logTransaction(
+            $data,
+            function ($datum) {
+                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
+            }
+        );
     }
 }

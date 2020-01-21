@@ -72,7 +72,6 @@
                                     <th style="text-align: center; vertical-align: middle;">Tgl. Daftar</th>
                                     <th style="text-align: center; vertical-align: middle;">Nomor RM</th>
                                     <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
-                                    <th style="text-align: center; vertical-align: middle;">Alamat Lengkap</th>
                                     <th style="text-align: center; vertical-align: middle;">Type</th>
                                     <th style="text-align: center; vertical-align: middle;">Kamar</th>
                                     <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i>
@@ -141,9 +140,6 @@
                 },
                 {
                     data: 'pasien.nama'
-                },
-                {
-                    data: 'pasien.alamat'
                 },
                 {
                     data: 'kamar.kamar_type.type',
