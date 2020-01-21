@@ -60,7 +60,7 @@ class PendaftaranController extends Controller
     public function formPendaftaran(Request $request)
     {
         $instalasi = MasterInstalasi::get();
-        $unit = MasterUnit::where('deleted_at', '=', null)->get();
+        $unit = MasterUnit::where('deleted_at', '=', null)->orderBy('unit', 'ASC')->get();
         $teknikRadiologiList = MasterTeknikRadiologi::get();
         $pendidikanList = PasienPendidikan::get();
         $pekerjaanList = PasienPekerjaan::get();
@@ -324,12 +324,12 @@ class PendaftaranController extends Controller
         LogOralScreeningRepository $logOralScreeningRepository,
         MasterDataService $masterDataService
     ) {
-        $logPendaftaran = LogPendaftaran::where('id', '=', $id)->firstOrFail();
-        $logSpesialisData = LogSpesialis::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->where('status', '=', 'Ready')->get();
-        $logIgdData = LogIgd::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->where('status', '=', 'Ready')->count();
-        $logRadiologiData = LogRadiologi::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->where('status', '=', 'Ready')->count();
-        $unitList = MasterUnit::where('deleted_at', '=', null)->get();
-        $dataRujukan = array();
+        $logPendaftaran     = LogPendaftaran::where('id', '=', $id)->firstOrFail();
+        $logSpesialisData   = LogSpesialis::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->where('status', '=', 'Ready')->get();
+        $logIgdData         = LogIgd::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->where('status', '=', 'Ready')->count();
+        $logRadiologiData   = LogRadiologi::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->where('status', '=', 'Ready')->count();
+        $unitList           = MasterUnit::where('deleted_at', '=', null)->get();
+        $dataRujukan        = array();
 
         // Validasi rujukan apa saja yang sudah dilakukan
         foreach ($unitList as $unit) {
