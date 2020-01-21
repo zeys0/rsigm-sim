@@ -55,7 +55,7 @@ Route::group(
 
         Route::prefix('admin')->group(
             function () {
-                Route::resource('users', 'UsersController');
+                // Route::resource('users', 'UsersController');
                 Route::prefix('karyawan')->group(
                     function () {
                         Route::get('/', 'KaryawanController@index');
@@ -71,7 +71,7 @@ Route::group(
                     'pendidikan',
                     'PasienPendidikanController',
                     [
-                        'except' => [ 'create', 'show', 'edit' ]
+                        'except' => ['create', 'show', 'edit']
                     ]
                 );
                 Route::post('pendidikan/data', 'PasienPendidikanController@data')->name('pendidikan.data');
@@ -79,9 +79,9 @@ Route::group(
 
                 Route::resource(
                     'pekerjaan',
-                    'PasienPekerjaanController', 
+                    'PasienPekerjaanController',
                     [
-                        'except' => [ 'create', 'show', 'edit' ]
+                        'except' => ['create', 'show', 'edit']
                     ]
                 );
                 Route::post('pekerjaan/data', 'PasienPekerjaanController@data')->name('pekerjaan.data');
@@ -176,6 +176,7 @@ Route::group(
         );
 
         Route::get('user/{id}/profil', 'UsersController@profil');
+        Route::post('user/checkUser', 'UsersController@check_user_exist');
 
         Route::prefix('oralScreening')->group(
             function () {
@@ -258,7 +259,6 @@ Route::group(
                 Route::get('{id}', 'RadiologiController@show');
                 Route::post('update', 'RadiologiController@update');
                 Route::post('deleteImage', 'RadiologiController@deleteImage');
-                
             }
         );
 
