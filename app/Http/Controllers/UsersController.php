@@ -6,6 +6,7 @@ use Spatie\Permission\Models\Role;
 use Illuminate\Http\Request;
 use App\Users;
 use App\User;
+use App\UsersGroups;
 use Image;
 use DB;
 use Datatables;
@@ -37,27 +38,29 @@ class UsersController extends Controller
         foreach ($roles_array as $key => $value) {
             $roles[$key] = $value;
         }
+        $rolesid = UsersGroups::all();
 
         if ($request->ajax()) {
-            $dataUsers = Users::get();
+            $dataUsers = Users::with('users_groups')->where('deleted_at', '=', null)->orderBy('updated_at', 'asc');
             return Datatables::of($dataUsers)
                 ->addIndexColumn()
                 ->addColumn(
                     'action',
                     function ($data) {
-                        return '<a href="' . route('users.edit', $data->id) . '" role="submit" id="btn-ubah" class="btn btn-xs btn-warning"
+                        return '<button class="btn btn-xs btn-warning btn-edit"
                                     data-id="'              . $data->id      . '"
                                     data-id_address="'      . $data->id_address    . '"
                                     data-username="'        . $data->username    . '"
                                     data-name="'            . $data->name    . '"
                                     data-email="'           . $data->email    . '"
-                                ><i class="icon-note"></i></a>';
+                                ><i class="icon-note"></i></button>';
                     }
+                    // href="' . route('users.edit', $data->id) . '" role="submit"
                 )
                 ->make(true);
         };
 
-        return view('user.index');
+        return view('user.index', compact('rolesid'));
     }
 
     /**
@@ -93,23 +96,54 @@ class UsersController extends Controller
         //     abort(403, 'Anda Tidak Diijinkan Melakukan Aksi Ini.');
         // }
 
-        $user_details = $request->all();
-        $permissions = $request->input('permissions');
-        //dd($permissions);
-        $user_details['password'] = bcrypt($user_details['password']);
+        // $user_details = $request->all();
+        // $permissions = $request->input('permissions');
+        // //dd($permissions);
+        // $user_details['password'] = bcrypt($user_details['password']);
 
-        //Buat User
-        $user = User::create($user_details);
+        // //Buat User
+        // $user = User::create($user_details);
 
-        $role_id = $request->input('role');
-        $role = Role::findOrFail($role_id);
-        $user->assignRole($role->name);
+        // $role_id = $request->input('role');
+        // $role = Role::findOrFail($role_id);
+        // $user->assignRole($role->name);
 
-        $user->givePermissionTo($permissions);
+        // $user->givePermissionTo($permissions);
 
         // alert()->success('Menambahkan User Baru', 'Sukses')->autoclose(4500);
+        $validate = $request->validate([
+            'name' => 'required',
+            'username' => 'required',
+            'email' => 'required|max:100|email',
+            'password' => 'required|min:6|confirmed',
+            'password_confirmation' => 'required',
+            'created_at' =>  now(),
+            'updated_at' =>  now(),
+        ]);
 
-        return redirect()->back();
+        $user = Users::create([
+            'username' => $request->username,
+            'name' => $request->name,
+            'email' => $request->email,
+            'users_groups_id' => $request->role,
+            'password' => bcrypt($request->password),
+            'created_at' =>  now(),
+            'updated_at' =>  now(),
+        ]);
+
+        if ($user) {
+            $response = [
+                'status' => true,
+                'message' => 'Data berhasil disimpan'
+            ];
+        } else {
+            $response = [
+                'status' => false,
+                'message' => 'Data gagal disimpan'
+            ];
+        }
+
+        return redirect('admin/users')->with('success', 'Data berhasil ditambahkan');
     }
 
     /**
@@ -151,31 +185,17 @@ class UsersController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request)
     {
         // if (!auth()->user()->can('user.edit')) {
         //     abort(403, 'Anda Tidak Diijinkan Melakukan Aksi Ini.');
         // }
+        // $user_data = $request->all();
+        // $user = User::findOrFail($id);
+        // $user->update($user_data);
 
-        $validate = $request->validate([
-            'name' => 'required',
-            'username' => 'required',
-            'email' => 'required|max:100|email',
-            'password' => 'required|min:6|confirmed',
-            'password_confirmation' => 'required',
-        ]);
-
-        $user_data = $request->all();
-
-        if (!empty($request->input('password'))) {
-            $user_data['password'] = bcrypt($request->input('password'));
-        }
-
-        $user = User::findOrFail($id);
-        $user->update($user_data);
-
-        $role_id = $request->input('role');
-        $user_role = $user->roles->first();
+        // $role_id = $request->input('role');
+        // $user_role = $user->roles->first();
 
         // if ($user_role->id != $role_id) {
         //     $user->removeRole($user_role->name);
@@ -184,16 +204,53 @@ class UsersController extends Controller
         //     $user->assignRole($role->name);
         // }
 
-        $permissions = $request->input('permissions');
+        // $permissions = $request->input('permissions');
 
         //$user->revokePermissionTo($permissions);
-        $user->syncPermissions($permissions);
+        // $user->syncPermissions($permissions);
 
         // alert()->success('Mengupdate Data User', 'Sukses')->autoclose(4500);
 
-        return redirect()
-            ->back()
-            ->withSuccess('SELAMAT!! Data berhasil diperbarui.');
+        $validate = $request->validate([
+            'name' => 'required',
+            'username' => 'required',
+            'email' => 'required|max:100|email',
+            'password' => 'min:6',
+        ]);
+
+
+        if (!empty($request->password)) {
+            $user = Users::where('id', '=', $request->id)->update([
+                'username' => $request->username,
+                'name' => $request->name,
+                'email' => $request->email,
+                'users_groups_id' => $request->role,
+                'password' => bcrypt($request->password),
+                'updated_at' =>  now(),
+            ]);
+        } else {
+            $user = Users::where('id', '=', $request->id)->update([
+                'username' => $request->username,
+                'name' => $request->name,
+                'email' => $request->email,
+                'users_groups_id' => $request->role,
+                'updated_at' =>  now(),
+            ]);
+        }
+
+        if ($user) {
+            $response = [
+                'status' => true,
+                'message' => 'Data berhasil disimpan'
+            ];
+        } else {
+            $response = [
+                'status' => false,
+                'message' => 'Data gagal disimpan'
+            ];
+        }
+
+        return redirect('admin/users')->with('success', 'Data berhasil diubah');
     }
 
     /**
@@ -302,5 +359,23 @@ class UsersController extends Controller
         alert()->success('Upload Foto User', 'Sukses')->autoclose(4500);
 
         return redirect()->back();
+    }
+
+    public function check_user_exist(Request $request)
+    {
+        $check = User::where($request->type, '=', $request->value)->count();
+        if ($check != 0) {
+            $response = [
+                'status' => false,
+                'message' => ucfirst($request->type) . ' tidak tersedia'
+            ];
+        } else {
+            $response = [
+                'status' => true,
+                'message' => ucfirst($request->type) . ' tersedia'
+            ];
+        }
+
+        return response()->json($response);
     }
 }
