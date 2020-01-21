@@ -63,4 +63,5 @@ class LogPendaftaran extends Model
     {
         return $this->hasMany('App\LogRawatInap', 'log_pendaftaran_id', 'id')->select('status');
     }
+
 }
