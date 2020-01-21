@@ -97,6 +97,7 @@
                                 <tr>
                                     <th style="text-align: center; vertical-align: middle;">No</th>
                                     <th style="text-align: center; vertical-align: middle;">Tgl. Daftar</th>
+                                    <th style="text-align: center; vertical-align: middle;">Nomor Pendaftaran</th>
                                     <th style="text-align: center; vertical-align: middle;">Nomor RM</th>
                                     <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
                                     <th style="text-align: center; vertical-align: middle;">Alamat Lengkap</th>
@@ -120,10 +121,6 @@
 <script type="text/javascript">
     $(document).ready(function () {
         refresh_data();
-
-        $('#btn-tambah').on('click', function () {
-            location.replace('{{ url("rujukanEksternal/add") }}');
-        });
     });
 
     function refresh_data() {
@@ -160,9 +157,18 @@
                     }
                 },
                 {
+                    data: 'pendaftaran.nomor_pendaftaran',
+                    class: 'text-center',
+                    width: '100px',
+                    render: function ( data, type, row, meta ) {
+                        return '<a href="pendaftaran/'+row.log_pendaftaran_id+'" data-toggle="tooltip" data-placement="bottom" title="Info lebih detail">'+row.pendaftaran.nomor_pendaftaran+'</a>';
+                    }
+                },
+                {
                     data: 'pasien.nomor_rm',
                     class: 'text-center',
-                    width: '100px'
+                    width: '100px',
+               
                 },
                 {
                     data: 'pasien.nama'

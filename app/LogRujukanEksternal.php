@@ -29,5 +29,11 @@ class LogRujukanEksternal extends Model
     {
         return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
     }
+
+    public function pendaftaran()
+    {
+        return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');
+    }
+
 }
 

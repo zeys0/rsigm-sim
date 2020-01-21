@@ -24,6 +24,7 @@ class RujukanEksternalController extends Controller
 
     public function add()
     {
+        
         return view('pages.rujukan.form_rujukan_eksternal');
         // return view('pages.rujukan.data_rujukan_eksternal');
     }
