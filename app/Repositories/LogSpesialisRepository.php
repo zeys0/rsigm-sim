@@ -29,7 +29,7 @@ class LogSpesialisRepository implements LogRepository
                     'pasien_id' => $pasienId,
                     'information' => json_encode(array()),
                     'status' => StatusTransaksi::READY,
-                ], 
+                ],
                 $detail
             )
         );
@@ -74,7 +74,7 @@ class LogSpesialisRepository implements LogRepository
      *
      * @return mixed
      */
-    public function getInRange($startDate, $endDate)
+    public function getInRange($startDate, $endDate, $poli)
     {
         return LogSpesialis::where(
             DB::raw('LEFT(`log_spesialis`.`datetime`, 10)'),
@@ -84,15 +84,57 @@ class LogSpesialisRepository implements LogRepository
                 strtotime($startDate)
             )
         )
-        ->where(
+            ->where(
+                DB::raw('LEFT(`log_spesialis`.`datetime`, 10)'),
+                '<=',
+                date(
+                    'Y-m-d',
+                    strtotime($endDate)
+                )
+            )
+            ->where('log_spesialis.information', 'like', '%{"poli_spesialis":"' . $poli . '"%')
+            ->with('pasien')
+            ->with('pendaftaran:id,nomor_pendaftaran')
+            ->orderBy('log_spesialis.datetime', 'asc');
+    }
+
+    public function getInRangeWithStatus($startDate, $endDate, $poli, $status)
+    {
+        return LogSpesialis::where(
             DB::raw('LEFT(`log_spesialis`.`datetime`, 10)'),
-            '<=',
+            '>=',
             date(
                 'Y-m-d',
-                strtotime($endDate)
+                strtotime($startDate)
             )
         )
-        ->with('pasien')
-        ->with('pendaftaran:id,nomor_pendaftaran');
+            ->where(
+                DB::raw('LEFT(`log_spesialis`.`datetime`, 10)'),
+                '<=',
+                date(
+                    'Y-m-d',
+                    strtotime($endDate)
+                )
+            )
+            ->where('log_spesialis.information', 'like', '%{"poli_spesialis":"' . $poli . '"%')
+            ->where('status', $status)
+            ->with('pasien')
+            ->with('pendaftaran:id,nomor_pendaftaran')
+            ->orderBy('log_spesialis.datetime', 'asc');
+    }
+
+    public function getByDate()
+    {
+        return LogSpesialis::orderBy('log_spesialis.datetime', 'asc')
+            ->with('pasien')
+            ->with('pendaftaran:id,nomor_pendaftaran');
+    }
+
+    public function getByDateWithStatus($status_finalisasi)
+    {
+        return LogSpesialis::where('status', $status_finalisasi)
+            ->orderBy('log_spesialis.datetime', 'asc')
+            ->with('pasien')
+            ->with('pendaftaran:id,nomor_pendaftaran');
     }
 }
