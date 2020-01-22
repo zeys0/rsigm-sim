@@ -13,6 +13,7 @@ class LogResepDetail extends Model
         'id',
         'log_resep_id',
         'obat_id',
+        'nama_obat',
         'dosis',
         'jumlah',
         'cara_pemberian',

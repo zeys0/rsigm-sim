@@ -38,7 +38,7 @@
 </div>
 
 <?php 
-  $selectObat   = '<select class="form-control select-obat" name="nama_obat[]" onchange="add_harga(this)">';
+  $selectObat   = '<select class="form-control select-obat" name="id_obat[]" onchange="add_harga(this)">';
     $selectObat .= '<option value="" selected>-- Pilih Obat --</option>';
     foreach ($obatList as $obatList1) {
       $selectObat .= '<option value="' . $obatList1->id . '" data-harga="' . $obatList1->harga_jual . '">' . $obatList1->nama_obat . '</option>';
@@ -54,14 +54,13 @@
   function addIntoTableResep(riwayatId) {
     var rows        = document.getElementById("tabel-data-obat-{{$riwayatPasien->id}}").rows.length;
     var action  =   "hapus_row_obat(this, 'tabel-data-obat-" + riwayatId + "')";
-    var nomorObat = 0;
     var tambah 	=   '<tr>' +
                       '<td>{!! $selectObat !!}</td>'+
                       '<td>' +
                       '<input type="text" autocomplete="off" class="form-control" name="dosis_obat[]">' +
                       '</td>'+
                       '<td>' +
-                      '<input type="text" autocomplete="off" class="form-control text-right" name="jumlah=dosis_obat[]">' +
+                      '<input type="text" autocomplete="off" class="form-control text-right" name="jumlah_obat[]">' +
                       '</td>'+
                       '<td>' +
                       '<input type="text" autocomplete="off" class="form-control" name="cara_pemberian_obat[]">' +
@@ -72,10 +71,10 @@
                       '<td>' +
                       '<input type="text" class="form-control harga text-right" name="harga" disabled>' +
                       '<input type="text" class="form-control harga-asli text-right" name="harga_obat[]" hidden>' +
+                      '<input type="hidden" name="nama[]" class="nama-obat">' +
                       '</td>'+
                       '<td style="text-align: center;">'+
-                        // '<input type="hidden" name="nomor_obat[]" value="' + nomorObat + '">' +
-                        '<button data-gigi="' + nomorObat + '" type="button" class="btn btn-danger btn-xs btn-round" onclick="' + action +';">' +
+                        '<button type="button" class="btn btn-danger btn-xs btn-round" onclick="' + action +';">' +
                           '<i class="icon-trash"></i>'+		
                         '</button>'+
                       '</td>'+
@@ -91,9 +90,11 @@
   function add_harga(select){
     // console.log($(select));
     var hargaAsli =  $(select).find(':selected').data('harga');
+    var namaObat =  $(select).find(':selected').html();
     var harga = numeral(hargaAsli).format('0,0');
     $(select).closest("tr").find("input.harga").val(harga);
     $(select).closest("tr").find("input.harga-asli").val(hargaAsli);
+    $(select).closest("tr").find("input.nama-obat").val(namaObat);
   };
 
 </script>
