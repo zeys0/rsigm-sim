@@ -55,7 +55,7 @@ Route::group(
 
         Route::prefix('admin')->group(
             function () {
-                Route::resource('users', 'UsersController');
+                // Route::resource('users', 'UsersController');
                 Route::prefix('karyawan')->group(
                     function () {
                         Route::get('/', 'KaryawanController@index');
@@ -118,7 +118,14 @@ Route::group(
                     }
                 );
                 Route::resource('datausers',            'UsersController');
-                Route::resource('pasien',               'PasienController');
+                // Route::resoure('pasien', 'PasienController')
+                Route::prefix('pasien')->group(
+                    function () {
+                        Route::get('/', 'PasienController@index');
+                        Route::get('{id}', 'PasienController@show');
+                        Route::post('store/{id}', 'PasienController@dataRiwayatPasien');
+                    }
+                );
                 Route::post('dataPasien',               'PasienController@dataListPasien')->name('pasien.dataPasien');
                 Route::get('cetaklabel/{id}',               'PasienController@cetakLabel')->name('pasien.cetakLabel');
                 Route::get('cetakkartu/{id}',               'PasienController@cetakKartu')->name('pasien.cetakKartu');
@@ -171,6 +178,7 @@ Route::group(
         );
 
         Route::get('user/{id}/profil', 'UsersController@profil');
+        Route::post('user/checkUser', 'UsersController@check_user_exist');
 
         Route::prefix('oralScreening')->group(
             function () {
