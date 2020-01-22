@@ -55,7 +55,7 @@ Route::group(
 
         Route::prefix('admin')->group(
             function () {
-                // Route::resource('users', 'UsersController');
+                Route::resource('users', 'UsersController');
                 Route::prefix('karyawan')->group(
                     function () {
                         Route::get('/', 'KaryawanController@index');
