@@ -103,6 +103,9 @@ class PasienController extends Controller
         // QR Menggunakan nomor_pendaftaran dari log_pendaftaran terakhir (latest)
         $data['data']       = Pasien::find($request->id);
         $nomor_pendaftaran   = LogPendaftaran::where('log_pendaftaran.pasien_id', '=', $request->id)->orderBy('created_at', 'desc')->first();
+        if ($data['data'] == null) {
+            return redirect()->back();
+        }
         if ($nomor_pendaftaran == null) {
             $data['data']->check_nomor_pendaftaran = false;
             $data['data']->nomor_pendaftaran = "Nomor pendaftaran tidak terdaftar";
@@ -121,6 +124,9 @@ class PasienController extends Controller
     public function cetakKartu(Request $request)
     {
         $data['data']       = Pasien::find($request->id);
+        if ($data['data'] == null) {
+            return redirect()->back();
+        }
         $data['dataDetail'] = json_decode($data['data']);
         $content        = view('pages.pasien.cetak_kartu', $data)->render();
         $html2pdf       = new Html2Pdf('L', 'BUSINESS_CARD_ISO7810', 'en');
