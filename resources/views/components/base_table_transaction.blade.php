@@ -176,5 +176,50 @@
         });
     }
 
+<<<<<<< HEAD
+      function refresh_data() {
+          tabel = $('#tabel-data').DataTable({
+              destroy: true,
+              paginate: true,
+              info: true,
+              sort: true,
+              processing: true,
+              serverSide: true,
+              order: [[1, 'desc']],
+              ajax: {
+                  headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+                  url: "{{ $url }}",
+                  method: 'POST',
+                  data: {
+                      'tanggal_awal': $('#tanggal_awal').val(),
+                      'tanggal_akhir': $('#tanggal_akhir').val(),
+                      'status_finalisasi': 'Ready'
+                  }
+              },
+              columns:
+                  [
+                      { data: 'DT_RowIndex', class: 'text-center', width: '20px', orderable: false, searchable: false },
+                      { data: 'pendaftaran.nomor_pendaftaran', class: 'text-center', width: '110px' },
+                      {
+                          data: 'created_at', class: 'text-center', width: '100px', render: function (data, type, row) {
+                              return create_tanggal_indo(data);
+                          }
+                      },
+                      { data: 'pasien.nomor_rm', class: 'text-center', width: '100px' },
+                      { data: 'pasien.nama' }, 
+                      { data: 'pasien.alamat' },
+                      { data: 'pasien.kelamin' },
+                      @if(@isset($datas))
+                        @foreach($datas as $data)
+                          { data: '{{ $data }}' },
+                        @endforeach
+                      @endif
+                      { data: 'action', class: 'text-center', width: '20px', orderable: false, searchable: false }
+                  ]
+          });
+      }
+  </script>
+=======
 </script>
+>>>>>>> 399233781d0766e4ea72ac278e9e36cee2d209aa
 @endpush

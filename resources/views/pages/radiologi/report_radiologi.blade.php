@@ -1,3 +1,6 @@
 @include('components.base_table_report', [
-  'title' => 'Laporan Radiologi'
+  'title'   => 'Laporan Radiologi',
+  'url'     => '/radiologi/list',
+  'columns' => ['Jenis Pemeriksaan', 'Status'],
+  'datas'  => ['teknik_radiologi.nama', 'status']
 ])
