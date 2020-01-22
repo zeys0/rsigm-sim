@@ -200,7 +200,7 @@
                                 </a>
                             </li>
                         </ul>
-                        <div class="tab-content mt-2 mb-3" id="pills-tabContent" style="border: 1px solid #ebedf2; margin-top: -24px !important; padding-top: 30px !important; padding-bottom: 10px !important; box-shadow: 0px 5px 10px 0px rgba(69,65,78,0.1)">
+                        <div class="tab-content mt-2 mb-3" id="pills-tabContent" >
                             <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab">
                                 <div class="row mt--2">
                                     <div class="col-md-12">
@@ -230,13 +230,14 @@
                                         <div class="card full-height">
                                             <div class="card-body">
                                                 <div class="table-responsive">
-                                                    <table id="tabel-data" class="display table table-striped" width="100%">
+                                                    <table id="tabel-data-ondo" class="display table table-striped" width="100%">
                                                         <thead>
                                                             <tr>
                                                                 <th style="text-align: center; vertical-align: middle;">No</th>
-                                                                <th style="text-align: center; vertical-align: middle;">No Pendaftaran</th>
+                                                                <th style="text-align: center; vertical-align: middle;">Log Type</th>
+                                                                <th style="text-align: center; vertical-align: middle;">Log Table</th>
                                                                 <th style="text-align: center; vertical-align: middle;">Tgl. Daftar</th>
-                                                                <th style="text-align: center; vertical-align: middle;">Instalasi</th>
+                                                                <th style="text-align: center; vertical-align: middle;">Keterangan</th>
                                                                 <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i></th>
                                                             </tr>
                                                         </thead>
@@ -319,6 +320,33 @@
               }
             },
             { data: 'instalasi',  width: '100px'},
+            { data: 'action',                 class: 'text-center', width: '20px', orderable: false, searchable: false }
+          ]
+      });
+
+      tabelOrdontogram = $('#tabel-data-ondo').DataTable({
+        destroy:    true,
+        paginate:   true,
+        info:       true,
+        sort:       true,
+        processing: true,
+        serverSide: true,
+        order:      [[1, 'desc']],
+        ajax: {
+          headers:    { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+          url:        "storeondotogram/{{$pasien->id}}",
+          method:     'POST',
+        },
+        columns: 
+          [
+            { data: 'DT_RowIndex',            class: 'text-center',   width: '20px',  orderable: false, searchable: false },
+            { data: 'log_type',      class: 'text-center',   width: '110px'  },
+            { data: 'log_table',      class: 'text-center',   width: '110px'  },
+            { data: 'created_at',             class: 'text-center',   width: '100px', render: function (data, type, row) {
+                return create_tanggal_indo(data);
+              }
+            },
+            { data: 'keterangan',  width: '100px'},
             { data: 'action',                 class: 'text-center', width: '20px', orderable: false, searchable: false }
           ]
       });

@@ -122,6 +122,7 @@ Route::group(
                         Route::get('/', 'PasienController@index');
                         Route::get('{id}', 'PasienController@show');
                         Route::post('store/{id}', 'PasienController@dataRiwayatPasien');
+                        Route::post('storeondotogram/{id}', 'PasienController@dataRiwayatPasienOndotogram');
                     }
                 );
                 Route::post('dataPasien',               'PasienController@dataListPasien')->name('pasien.dataPasien');
