@@ -16,7 +16,7 @@ use Spipu\Html2Pdf\Html2Pdf;
 
 class PasienController extends Controller
 {
-    
+
     public function index()
     {
         $data['app'] = $this->app;
@@ -28,7 +28,7 @@ class PasienController extends Controller
         $pasien = Pasien::latest();
         return DataTables::of($pasien)
             ->addColumn(
-                'action', 
+                'action',
                 function ($pasien) {
                     $button = "<div class='btn-group'>";
                     $button .= '<a href="' . url('admin/pasien', $pasien->id) . '" class="btn btn-success btn-xs"><i class="la flaticon-search-2"></i></a>';
@@ -103,10 +103,20 @@ class PasienController extends Controller
         // QR Menggunakan nomor_pendaftaran dari log_pendaftaran terakhir (latest)
         $data['data']       = Pasien::find($request->id);
         $nomor_pendaftaran   = LogPendaftaran::where('log_pendaftaran.pasien_id', '=', $request->id)->orderBy('created_at', 'desc')->first();
-        $data['data']->nomor_pendaftaran = $nomor_pendaftaran->nomor_pendaftaran;
+        if ($data['data'] == null) {
+            return redirect()->back();
+        }
+        if ($nomor_pendaftaran == null) {
+            $data['data']->check_nomor_pendaftaran = false;
+            $data['data']->nomor_pendaftaran = "Nomor pendaftaran tidak terdaftar";
+        } else {
+            $data['data']->check_nomor_pendaftaran = true;
+            $data['data']->nomor_pendaftaran = $nomor_pendaftaran->nomor_pendaftaran;
+        }
         $data['dataDetail'] = json_decode($data['data']);
         $content        = view('pages.pasien.cetak_label', $data)->render();
         $html2pdf       = new Html2Pdf('L', 'BUSINESS_CARD_ISO7810', 'en');
+        ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output();
     }
@@ -114,21 +124,25 @@ class PasienController extends Controller
     public function cetakKartu(Request $request)
     {
         $data['data']       = Pasien::find($request->id);
+        if ($data['data'] == null) {
+            return redirect()->back();
+        }
         $data['dataDetail'] = json_decode($data['data']);
         $content        = view('pages.pasien.cetak_kartu', $data)->render();
         $html2pdf       = new Html2Pdf('L', 'BUSINESS_CARD_ISO7810', 'en');
+        ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output();
     }
-    
+
     public function updateAlergi(Request $request)
     {
         $pasien = Pasien::where('id', '=', $request->id)
-        ->update(
-            [
-                "alergi" => $request->alergi
-            ]
-        );
+            ->update(
+                [
+                    "alergi" => $request->alergi
+                ]
+            );
 
         if ($pasien) {
             return response()->json(
