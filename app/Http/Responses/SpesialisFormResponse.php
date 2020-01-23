@@ -60,7 +60,13 @@ class SpesialisFormResponse implements Responsable
             $dataMukosa     = [];
         }
 
-        return compact('data', 'form', 'riwayatPasien', 'dataOdontogram', 'dataMukosa');
+        if ($dataResep     = $this->spesialis->resep!=null) {
+            $dataResep     = $this->spesialis->resep->resep_detail;
+        } else {
+            $dataResep     = [];
+        }
+
+        return compact('data', 'form', 'riwayatPasien', 'dataOdontogram', 'dataMukosa', 'dataResep');
     }
 
     protected function getMergedData()

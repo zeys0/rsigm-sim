@@ -86,7 +86,7 @@ class SpesialisService
 
         if (isset($request->id_obat)) {
             $idObat   = $request->id_obat;
-            $namaObat   = $request->nama;
+            $namaObat   = $request->nama_obat;
             $dosisObat   = $request->dosis_obat;
             $jumlahObat   = $request->jumlah_obat;
             $caraPemberianObat   = $request->cara_pemberian_obat;
@@ -107,6 +107,12 @@ class SpesialisService
             ->where('log_id', '=', $logSpesialisId)
             ->where('log_table', '=', 'log_spesialis')
             ->first();
+                
+            if (isset($request->dokter_id)) {
+                $dokterId = $request->dokter_id;
+            } else {
+                $dokterId = LogSpesialis::where('log_pendaftaran_id', '=', $logSpesialisId)->first()->dokter_id;
+            }
             
             if ($logResep == null) {
                 $logResep = LogResep::create(
@@ -118,15 +124,6 @@ class SpesialisService
                         'dokter_id'     => $dokterId
                     ]
                 );
-            }
-                
-    
-            if (isset($request->dokter_id)) {
-                $dokterId = $request->dokter_id;
-            } else if (isset($logResep)) {
-                $dokterId = $logResep->dokter_id;
-            } else {
-                $dokterId = LogSpesialis::where('log_pendaftaran_id', '=', $logSpesialisId)->first()->dokter_id;
             }
 
             for ($i=0; $i < count($idObat); $i++) { 

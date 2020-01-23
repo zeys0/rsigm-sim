@@ -13,17 +13,30 @@
             <th style="text-align: center; width: 70px;">Action</th>
           </thead>
           <tbody>
-            @foreach($dataOdontogram as $dataOdontogram1)
+            @foreach($dataResep as $dataResep1)
               <tr>
                 <td style="text-align: left;">
-                  <input type="hidden" name="posisi_gigi[]" value="{{ $dataOdontogram1->posisi_gigi }}">
-                  {{ $dataOdontogram1->posisi_gigi }}
+                  <input type="hidden" name="nama_obat[]" value="{{ $dataResep1->nama_obat }}">
+                  <input type="hidden" name="id_obat[]" value="{{ $dataResep1->obat_id }}">
+                  {{ $dataResep1->nama_obat }}
                 </td>
                 <td>
-                    <input type="hidden" name="diagnosa_id[]" value="{{ $dataOdontogram1->diagnosa_id }}">
-                    {{ $dataOdontogram1->diagnosa->diagnosa }}</td>
+                    <input type="hidden" name="dosis_obat[]" value="{{ $dataResep1->dosis }}">
+                    {{ $dataResep1->dosis }}</td>
+                </td>
+                <td>
+                    <input type="hidden" name="jumlah_obat[]" value="{{ $dataResep1->jumlah }}">
+                    {{ $dataResep1->jumlah }}</td>
+                </td>
+                <td>
+                    <input type="hidden" name="cara_pemberian_obat[]" value="{{ $dataResep1->cara_pemberian }}">
+                    {{ $dataResep1->cara_pemberian }}</td>
+                </td>
+                <td>
+                    <input type="hidden" name="waktu_pemberian_obat[]" value="{{ $dataResep1->waktu_pemberian }}">
+                    {{ $dataResep1->waktu_pemberian }}</td>
                 <td style="text-align: center;">
-                  <button data-gigi="{{ $dataOdontogram1->posisi_gigi }}" type="button" class="btn btn-danger btn-xs btn-round" onclick="hapus_row_odontogram(this, 'tabel-data-obat-{{$riwayatPasien->id}}');">
+                  <button type="button" class="btn btn-danger btn-xs btn-round" onclick="hapus_row_obat(this, 'tabel-data-obat{{$riwayatPasien->id}}');">
                     <i class="icon-trash"></i>
                   </button>
                 </td>
@@ -71,7 +84,7 @@
                       '<td>' +
                       '<input type="text" class="form-control harga text-right" name="harga" disabled>' +
                       '<input type="text" class="form-control harga-asli text-right" name="harga_obat[]" hidden>' +
-                      '<input type="hidden" name="nama[]" class="nama-obat">' +
+                      '<input type="hidden" name="nama_obat[]" class="nama-obat">' +
                       '</td>'+
                       '<td style="text-align: center;">'+
                         '<button type="button" class="btn btn-danger btn-xs btn-round" onclick="' + action +';">' +
