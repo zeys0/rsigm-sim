@@ -13,8 +13,10 @@ class LogPendaftaranRepository
     /**
      * Membuat log pendaftaran baru
      *
-     * @param mixed $pasienId
-     * @param int $instalasiId
+     * @param mixed $pasienId    get id pasien
+     * @param int   $instalasiId get instalasi id
+     * @param array $information get information
+     * 
      * @return mixed
      */
     public function create($pasienId, int $instalasiId, array $information)

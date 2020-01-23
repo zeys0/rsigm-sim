@@ -85,6 +85,7 @@
                 <div class="form-group">
                   <label for="agama" class="form-label" style="text-align: left;">Jenis Pemeriksaan</label>
                   <select id="teknik_radiologi_id" name="teknik_radiologi_id" class="form-control select2">
+                    <option value="semua" selected>-- Tampil Semua --</option>
                     @foreach ($teknikRadiologiList as $teknikRadiologi)
                       <option value="{{ $teknikRadiologi->id }}">{{ $teknikRadiologi->nama }}</option>
                     @endforeach
@@ -116,13 +117,12 @@
                       <th style="text-align: center; vertical-align: middle;">Tgl. Daftar</th>
                       <th style="text-align: center; vertical-align: middle;">Nomor RM</th>
                       <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
-                      <th style="text-align: center; vertical-align: middle;">Teknik Radiologi</th>
+                      <th style="text-align: center; vertical-align: middle;">Jenis Kelamin</th>
                       @if(@isset($columns))
                         @foreach($columns as $column)
                           <th style="text-align: center; vertical-align: middle;">{{ $column }}</th>
                         @endforeach
                       @endif
-                      <th style="text-align: center; vertical-align: middle;">Status</th>
                       <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i></th>
                     </tr>
                     </thead>
@@ -139,8 +139,51 @@
 
 @push('javascript')
   <!-- javascript body here -->
-
   <script type="text/javascript">
-    $('#tabel-data').DataTable();
-  </script>
+    $(document).ready(function () {
+        refresh_data();
+    });
+
+    function refresh_data() {
+        tabel = $('#tabel-data').DataTable({
+            destroy: true,
+            paginate: true,
+            info: true,
+            sort: true,
+            processing: true,
+            serverSide: true,
+            order: [[1, 'desc']],
+            ajax: {
+                headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+                url: "{{ $url }}",
+                method: 'POST',
+                data: {
+                    'tanggal_awal': $('#tanggal_awal').val(),
+                    'tanggal_akhir': $('#tanggal_akhir').val(),
+                    'jenis_pemeriksaan': $('#teknik_radiologi_id').val(),
+                    'status_finalisasi': 'All'
+                }
+            },
+            columns:
+                [
+                    { data: 'DT_RowIndex', class: 'text-center', width: '20px', orderable: false, searchable: false },
+                    { data: 'pendaftaran.nomor_pendaftaran', class: 'text-center', width: '110px' },
+                    {
+                        data: 'created_at', class: 'text-center', width: '100px', render: function (data, type, row) {
+                            return create_tanggal_indo(data);
+                        }
+                    },
+                    { data: 'pasien.nomor_rm', class: 'text-center', width: '100px' },
+                    { data: 'pasien.nama' },
+                    { data: 'pasien.kelamin' },
+                    @if(@isset($datas))
+                      @foreach($datas as $data)
+                        { data: '{{ $data }}' },
+                      @endforeach
+                    @endif
+                    { data: 'action', class: 'text-center', width: '20px', orderable: false, searchable: false }
+                ]
+        });
+    }
+</script>
 @endpush

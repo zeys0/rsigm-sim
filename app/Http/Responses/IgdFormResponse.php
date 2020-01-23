@@ -72,7 +72,9 @@ class IgdFormResponse implements Responsable
                 $dataMukosa = $lastMukosa->odontogram_detail;
             }
         }
-        return compact('data', 'form', 'riwayatPasien', 'dataTindakan', 'dataOdontogram', 'dataMukosa');
+        $finalisasi  = LogIgd::with('dokter:id,nama')->where('log_pendaftaran_id', '=', $data['log_pendaftaran_id'])->first();
+
+        return compact('data', 'form', 'riwayatPasien', 'dataTindakan', 'dataOdontogram', 'dataMukosa', 'finalisasi');
     }
 
     protected function getMergedData()
