@@ -43,12 +43,11 @@ class RadiologiController extends Controller
 
     public function list(Request $request, DatatableService $datatableService, LogRadiologiRepository $logRadiologiRepository)
     {
-        if ($request->status_finalisasi == "All") {
+        if ($request->status_finalisasi == "All" && $request->jenis_pemeriksaan == "semua") {
             $data = $logRadiologiRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir);
-        } else {
-            $data = $logRadiologiRepository->getInRangeWithStatus($request->tanggal_awal, $request->tanggal_akhir, $request->status_finalisasi);
+        } else if ($request->status_finalisasi == "All") {
+            $data = $logRadiologiRepository->getInRangeWithStatusPemeriksaan($request->tanggal_awal, $request->tanggal_akhir, $request->jenis_pemeriksaan);
         }
-
         return $datatableService->logTransaction(
             $data, 
             function ($datum) {
@@ -59,7 +58,7 @@ class RadiologiController extends Controller
 
     public function show($id, LogRadiologiRepository $logRadiologiRepository, RiwayatPasienRepository $riwayatPasienRepository)
     {
-        dd($id);
+        //dd($id);
         $radiologi = $logRadiologiRepository->get($id);
         $radiologi_image = $logRadiologiRepository->getImage($id);
 
@@ -73,8 +72,8 @@ class RadiologiController extends Controller
     /**
      * Update Baru Upload Gambar.
      *
-     * @param \Illuminate\Http\Request      $request
-     * @param App\Services\RadiologiService $radiologiService
+     * @param \Illuminate\Http\Request      $request          request 
+     * @param App\Services\RadiologiService $radiologiService Get Radiologi Service
      *
      * @return \Illuminate\Http\Response
      */
