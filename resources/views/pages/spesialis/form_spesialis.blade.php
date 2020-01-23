@@ -4,7 +4,7 @@ $riwayatPasien])
     enctype="multipart/form-data">
     {{ csrf_field() }} {{ method_field('POST') }}
     <input type="hidden" id="spesialis_id" name="spesialis_id" value="{{ $data['id'] }}" />
-
+    <input type="hidden" id="pasien_id" name="pasien_id" value="{{ $data['pasien']['id'] }}" />
     @include('components.forms.tab', ['form' => $form, 'data' => $data])
     @if($data['status'] !== 'Done')
     @if(!is_object($finalisasi->dokter) || $finalisasi->dokter == null)
