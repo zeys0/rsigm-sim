@@ -342,10 +342,6 @@
             { data: 'DT_RowIndex',            class: 'text-center',   width: '20px',  orderable: false, searchable: false },
             { data: 'log_type',      class: 'text-center',   width: '110px'  },
             { data: 'log_table',      class: 'text-center',   width: '110px'  },
-            { data: 'created_at',             class: 'text-center',   width: '100px', render: function (data, type, row) {
-                return create_tanggal_indo(data);
-              }
-            },
             { data: 'keterangan',  width: '100px'},
             { data: 'action',                 class: 'text-center', width: '20px', orderable: false, searchable: false }
           ]

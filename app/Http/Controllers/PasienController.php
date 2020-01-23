@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
 use App\LogPendaftaran;
+use App\LogOndotogram;
 use App\Pasien;
 use App\MasterInstalasi;
 use App\MasterUnit;
@@ -249,75 +250,75 @@ class PasienController extends Controller
                 'instalasi',
                 function ($dataPendaftaranPasien) {
                     $getRiwayatPasienList   = $dataPendaftaranPasien->log_odontogram;
-                    $resultList             = '<b><u>' . $dataPendaftaranPasien->log_odontogram->log_type . '</u></b><br>';
-                    //$getStatus            = LogRadiologi::where('log_pendaftaran_id', '=', 'pendaftaran.id')->select('status');
-                    //$dataStatus           = $getRiwayatPasienList->join('log_spesialis', 'riwayat_pasien.pasien_id', '=', 'log_spesialis.pasien_id')->select('log_spesialis.status')->get();
+                    $resultList             = '<b><u>' . $dataPendaftaranPasien->log_odontogram . '</u></b><br>';
                     foreach ($getRiwayatPasienList as $riwayatPasienList) {
-                        if ($riwayatPasienList->log_type != 'Pendaftaran') {
-                            if ($riwayatPasienList->log_type == 'Oral Screening') {
-                                $getOralScreening    = $dataPendaftaranPasien->log_oralscreening->all();
+                        return $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
 
-                                foreach ($getOralScreening as $screening) {
-                                    if ($screening->status == "Ready") {
-                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
-                                    } else {
-                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
-                                    }
-                                }
-                                // return $resultList;
-                            }
+                        // if ($riwayatPasienList->log_type != 'Pendaftaran') {
+                        //     if ($riwayatPasienList->log_type == 'Oral Screening') {
+                        //         $getOralScreening    = $dataPendaftaranPasien->log_oralscreening->all();
 
-                            if ($riwayatPasienList->log_type == 'Spesialis') {
-                                $getSpesialis       = $dataPendaftaranPasien->log_spesialis->all();
+                        //         foreach ($getOralScreening as $screening) {
+                        //             if ($screening->status == "Ready") {
+                        //                 $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                        //             } else {
+                        //                 $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                        //             }
+                        //         }
+                        //         // return $resultList;
+                        //     }
 
-                                foreach ($getSpesialis as $spesialis) {
-                                    // $resultList         .= $riwayatPasienList->log_type .'<br>'.$spesialis->status.'<br>';
-                                    if ($spesialis->status == "Ready") {
+                        //     if ($riwayatPasienList->log_type == 'Spesialis') {
+                        //         $getSpesialis       = $dataPendaftaranPasien->log_spesialis->all();
 
-                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
-                                    } else {
-                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
-                                    }
-                                }
-                            }
+                        //         foreach ($getSpesialis as $spesialis) {
+                        //             // $resultList         .= $riwayatPasienList->log_type .'<br>'.$spesialis->status.'<br>';
+                        //             if ($spesialis->status == "Ready") {
 
-                            if ($riwayatPasienList->log_type == 'Radiologi') {
-                                $getRadiologi       = $dataPendaftaranPasien->log_radiologi->all();
+                        //                 $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                        //             } else {
+                        //                 $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                        //             }
+                        //         }
+                        //     }
 
-                                foreach ($getRadiologi as $radiologi) {
-                                    if ($radiologi->status == "Ready") {
-                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
-                                    } else {
-                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
-                                    }
-                                }
-                            }
+                        //     if ($riwayatPasienList->log_type == 'Radiologi') {
+                        //         $getRadiologi       = $dataPendaftaranPasien->log_radiologi->all();
 
-                            if ($riwayatPasienList->log_type == 'Rawat Inap') {
-                                $getRawatInap       = $dataPendaftaranPasien->log_rawatinap->all();
+                        //         foreach ($getRadiologi as $radiologi) {
+                        //             if ($radiologi->status == "Ready") {
+                        //                 $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                        //             } else {
+                        //                 $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                        //             }
+                        //         }
+                        //     }
 
-                                foreach ($getRawatInap as $rawatInap) {
-                                    // echo $rawatInap['status'];
-                                    if ($rawatInap->status == "Ready") {
-                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
-                                    } else {
-                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
-                                    }
-                                }
-                            }
+                        //     if ($riwayatPasienList->log_type == 'Rawat Inap') {
+                        //         $getRawatInap       = $dataPendaftaranPasien->log_rawatinap->all();
 
-                            if ($riwayatPasienList->log_type == 'IGD') {
-                                $getIgd             = $dataPendaftaranPasien->log_igd->all();
+                        //         foreach ($getRawatInap as $rawatInap) {
+                        //             // echo $rawatInap['status'];
+                        //             if ($rawatInap->status == "Ready") {
+                        //                 $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                        //             } else {
+                        //                 $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                        //             }
+                        //         }
+                        //     }
 
-                                foreach ($getIgd as $igd) {
-                                    if ($igd->status == "Ready") {
-                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
-                                    } else {
-                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
-                                    }
-                                }
-                            }
-                        }
+                        //     if ($riwayatPasienList->log_type == 'IGD') {
+                        //         $getIgd             = $dataPendaftaranPasien->log_igd->all();
+
+                        //         foreach ($getIgd as $igd) {
+                        //             if ($igd->status == "Ready") {
+                        //                 $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                        //             } else {
+                        //                 $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                        //             }
+                        //         }
+                        //     }
+                        // }
                     }
                     return $resultList;
                 }
