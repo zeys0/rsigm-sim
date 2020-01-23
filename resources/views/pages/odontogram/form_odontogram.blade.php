@@ -454,7 +454,7 @@
                     <input type="hidden" name="diagnosa_id[]" value="{{ $dataOdontogram1->diagnosa_id }}">
                     {{ $dataOdontogram1->diagnosa->diagnosa }}</td>
                 <td style="text-align: center;">
-                  <button data-gigi="{{ $dataOdontogram1->posisi_gigi }}" type="button" class="btn btn-danger btn-xs btn-round" onclick="hapus_row_odontogram(this, 'tabel-data-{{$riwayatPasien->id}}');">
+                  <button data-gigi="{{ $dataOdontogram1->posisi_gigi }}" type="button" class="btn btn-danger btn-xs btn-round" onclick="hapus_row_odontogram_id{{$riwayatPasien->id}}(this, 'tabel-data-{{$riwayatPasien->id}}');">
                     <i class="icon-trash"></i>
                   </button>
                 </td>
