@@ -118,7 +118,7 @@ class LogRadiologiRepository implements LogRepository
                     'pasien_id' => $pasienId,
                     'information' => json_encode(array()),
                     'status' => StatusTransaksi::READY,
-                ], 
+                ],
                 $detail
             )
         );

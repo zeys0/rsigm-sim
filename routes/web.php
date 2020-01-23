@@ -68,6 +68,7 @@ Route::group(
                 );
 
                 Route::get('print/excel/lapRadiologi', 'MasterPrintLaporanController@lapRadiologiToExcel');
+                Route::get('print/pdf/lapRadiologi', 'MasterPrintLaporanController@exportPdf');
 
                 Route::resource(
                     'pendidikan',
