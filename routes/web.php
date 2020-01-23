@@ -21,6 +21,8 @@ Route::get(
     }
 );
 
+Route::get('test', 'OralScreeningController@testSvgPdf');
+
 Route::group(
     ['middleware' => 'auth'],
     function () {
@@ -65,11 +67,13 @@ Route::group(
                     }
                 );
 
+                // Route::get('print/excel/lapRadiologi', 'MasterPrintLaporanController@lapRadiologiToExcel');
+
                 Route::resource(
                     'pendidikan',
-                    'PasienPendidikanController', 
+                    'PasienPendidikanController',
                     [
-                        'except' => [ 'create', 'show', 'edit' ]
+                        'except' => ['create', 'show', 'edit']
                     ]
                 );
                 Route::post('pendidikan/data', 'PasienPendidikanController@data')->name('pendidikan.data');
@@ -77,9 +81,9 @@ Route::group(
 
                 Route::resource(
                     'pekerjaan',
-                    'PasienPekerjaanController', 
+                    'PasienPekerjaanController',
                     [
-                        'except' => [ 'create', 'show', 'edit' ]
+                        'except' => ['create', 'show', 'edit']
                     ]
                 );
                 Route::post('pekerjaan/data', 'PasienPekerjaanController@data')->name('pekerjaan.data');
@@ -114,7 +118,14 @@ Route::group(
                     }
                 );
                 Route::resource('datausers',            'UsersController');
-                Route::resource('pasien',               'PasienController');
+                // Route::resoure('pasien', 'PasienController')
+                Route::prefix('pasien')->group(
+                    function () {
+                        Route::get('/', 'PasienController@index');
+                        Route::get('{id}', 'PasienController@show');
+                        Route::post('store/{id}', 'PasienController@dataRiwayatPasien');
+                    }
+                );
                 Route::post('dataPasien',               'PasienController@dataListPasien')->name('pasien.dataPasien');
                 Route::get('cetaklabel/{id}',               'PasienController@cetakLabel')->name('pasien.cetakLabel');
                 Route::get('cetakkartu/{id}',               'PasienController@cetakKartu')->name('pasien.cetakKartu');
@@ -167,6 +178,7 @@ Route::group(
         );
 
         Route::get('user/{id}/profil', 'UsersController@profil');
+        Route::post('user/checkUser', 'UsersController@check_user_exist');
 
         Route::prefix('oralScreening')->group(
             function () {
@@ -175,6 +187,7 @@ Route::group(
                 Route::post('updateOdontogram', 'OralScreeningController@updateOdontogram');
                 Route::post('store', 'OralScreeningController@dataOralScreening');
                 Route::get('dataDetailOralScreening', 'OralScreeningController@formOralScreening');
+                Route::post('list-antrian', 'OralScreeningController@listAntrian');
             }
         );
 
@@ -216,12 +229,14 @@ Route::group(
         Route::prefix('rujukanEksternal')->group(
             function () {
                 Route::get('', 'RujukanEksternalController@index');
-                Route::get('add', 'RujukanEksternalController@add');
+                Route::get('add/{id}', 'RujukanEksternalController@show')->name('rujukanEksternal.show');
+                Route::get('add', 'RujukanEksternalController@add')->name('rujukanEksternal.add');
                 Route::post('create', 'RujukanEksternalController@create');
                 Route::post('store', 'DatatablesController@dataRujukanEksternal');
                 Route::post('update', 'RujukanEksternalController@update');
                 Route::get('delete', 'RujukanEksternalController@delete');
                 Route::get('printPdf', 'RujukanEksternalController@printPdf');
+                Route::get('printPDFpengantar', 'RujukanEksternalController@printPDFpengantar');
                 Route::get('{id}/edit', 'RujukanEksternalController@edit')->name('rujukanEksternal.edit');
             }
         );
@@ -229,6 +244,7 @@ Route::group(
         Route::prefix('master')->group(
             function () {
                 Route::get('optionPasien', 'IgdController@dataPasienSelectOption');
+                Route::get('optionDokter', 'IgdController@dataDokterSelectOption');
                 Route::get('getDetailPasien', 'IgdController@dataDetailPasien');
                 Route::get('formPasienDetail', 'IgdController@formDetailPasien');
                 Route::get('showFormPasienDetail', 'PendaftaranController@showFormDetailPasien');
@@ -239,6 +255,7 @@ Route::group(
         Route::prefix('radiologi')->group(
             function () {
                 Route::get('', 'RadiologiController@index');
+                Route::get('report', 'RadiologiController@report');
                 Route::post('list', 'RadiologiController@list');
                 Route::post('list-antrian', 'RadiologiController@listAntrian');
                 Route::get('{id}', 'RadiologiController@show');
@@ -249,6 +266,18 @@ Route::group(
 
         Route::prefix('spesialis')->group(
             function () {
+                Route::resource('poli-anak', 'Antrian\PoliAnakController')->only('index');
+                Route::resource('poli-bedah-mulut', 'Antrian\PoliBedahMulutController')->only('index');
+                Route::resource('poli-konservasi', 'Antrian\PoliKonservasiController')->only('index');
+                Route::resource('poli-orto', 'Antrian\PoliOrtoController')->only('index');
+                Route::resource('poli-perio', 'Antrian\PoliPerioController')->only('index');
+                Route::resource('poli-prosto', 'Antrian\PoliProstoController')->only('index');
+                Route::post('poli-anak/list', 'Antrian\PoliAnakController@list');
+                Route::post('poli-bedah-mulut/list', 'Antrian\PoliBedahMulutController@list');
+                Route::post('poli-konservasi/list', 'Antrian\PoliKonservasiController@list');
+                Route::post('poli-orto/list', 'Antrian\PoliOrtoController@list');
+                Route::post('poli-perio/list', 'Antrian\PoliPerioController@list');
+                Route::post('poli-prosto/list', 'Antrian\PoliProstoController@list');
                 Route::get('', 'SpesialisController@index');
                 Route::post('list', 'SpesialisController@list');
                 Route::get('{id}', 'SpesialisController@show');

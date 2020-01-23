@@ -3,6 +3,9 @@
     <div class="card" style="margin-top: 30px;">
       <div class="card-header-custom">
         RAWAT INAP
+        <a href="{{ route('rujukanEksternal.show', ['id' =>$riwayatPasien->log_pendaftaran_id]) }}"  data-riwayat_pasien_id="{{$riwayatPasien->id}}" data-log-pendaftaran-id="{{$riwayatPasien->log_pendaftaran_id}}" class="btn btn-white btn-border btn-round btn-sm float-right mr-1">
+          <i class="icon-doc"> Rujukan Eksternal</i>
+        </a>
         <button type="button" data-riwayat_pasien_id="{{$riwayatPasien->id}}" data-log_type="{{$riwayatPasien->log_type}}" class="btn btn-white btn-border btn-round btn-sm float-right" onclick="open_modal(this);">
           <i class="icon-action-redo"> Rujukan</i>
         </button>

@@ -12,9 +12,7 @@ use View;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
+    
     public function register()
     {
     }
@@ -59,6 +57,20 @@ class AppServiceProvider extends ServiceProvider
 
         View::composer(
             'pages.tindakan.form_tindakan',
+            function ($view) use ($karyawanRepository) {
+                $view->with('dokterList', $karyawanRepository->getAllDokter());
+            }
+        );
+
+        View::composer(
+            'pages.rujukan.form_rujukan_eksternal',
+            function ($view) use ($karyawanRepository) {
+                $view->with('dokterList', $karyawanRepository->getAllDokter());
+            }
+        );
+
+        View::composer(
+            'pages.rujukan.edit_rujukan_eksternal',
             function ($view) use ($karyawanRepository) {
                 $view->with('dokterList', $karyawanRepository->getAllDokter());
             }

@@ -16,11 +16,7 @@ use Spipu\Html2Pdf\Html2Pdf;
 
 class PasienController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+
     public function index()
     {
         $data['app'] = $this->app;
@@ -31,45 +27,21 @@ class PasienController extends Controller
     {
         $pasien = Pasien::latest();
         return DataTables::of($pasien)
-            ->addColumn('action', function ($pasien) {
-                $button = "<div class='btn-group'>";
-                $button .= '<a href="' . route('pasien.show', $pasien->id) . '" class="btn btn-success btn-xs"><i class="la flaticon-search-2"></i></a>';
-                $button .= '<a href="' . route('pasien.edit', $pasien->id) . '" class="btn btn-warning btn-xs"><i class="icon-note"></i></a>';
-                $button .= "</div>";
-                return $button;
-            })
+            ->addColumn(
+                'action',
+                function ($pasien) {
+                    $button = "<div class='btn-group'>";
+                    $button .= '<a href="' . url('admin/pasien', $pasien->id) . '" class="btn btn-success btn-xs"><i class="la flaticon-search-2"></i></a>';
+                    $button .= '<a href="' . url('admin/pasien', $pasien->id) . '" class="btn btn-warning btn-xs"><i class="icon-note"></i></a>';
+                    $button .= "</div>";
+                    return $button;
+                }
+            )
             ->addIndexColumn()
             ->rawColumns(['action'])
             ->make(true);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function show($id)
     {
         $pasien = Pasien::find($id);
@@ -78,12 +50,6 @@ class PasienController extends Controller
         return view('pages.pasien.showPasien', compact('pasien', 'pendidikan', 'pekerjaan'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function edit($id)
     {
         $pasien = Pasien::find($id);
@@ -95,13 +61,6 @@ class PasienController extends Controller
         return view('pages.pasien.editPasien', compact('instalasi', 'unit', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'pasien'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function update(Request $request, $id)
     {
         $pasien = Pasien::find($id);
@@ -139,29 +98,25 @@ class PasienController extends Controller
         }
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy($id)
-    {
-        //
-    }
-
     public function cetakLabel(Request $request)
     {
         // QR Menggunakan nomor_pendaftaran dari log_pendaftaran terakhir (latest)
         $data['data']       = Pasien::find($request->id);
         $nomor_pendaftaran   = LogPendaftaran::where('log_pendaftaran.pasien_id', '=', $request->id)->orderBy('created_at', 'desc')->first();
-        // dd($nomor_pendaftaran);
-        // dd($data['data']);
-        $data['data']->nomor_pendaftaran = $nomor_pendaftaran->nomor_pendaftaran;
+        if ($data['data'] == null) {
+            return redirect()->back();
+        }
+        if ($nomor_pendaftaran == null) {
+            $data['data']->check_nomor_pendaftaran = false;
+            $data['data']->nomor_pendaftaran = "Nomor pendaftaran tidak terdaftar";
+        } else {
+            $data['data']->check_nomor_pendaftaran = true;
+            $data['data']->nomor_pendaftaran = $nomor_pendaftaran->nomor_pendaftaran;
+        }
         $data['dataDetail'] = json_decode($data['data']);
-        // dd($data['dataDetail']);
         $content        = view('pages.pasien.cetak_label', $data)->render();
         $html2pdf       = new Html2Pdf('L', 'BUSINESS_CARD_ISO7810', 'en');
+        ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output();
     }
@@ -169,32 +124,134 @@ class PasienController extends Controller
     public function cetakKartu(Request $request)
     {
         $data['data']       = Pasien::find($request->id);
-        // dd($data['data']);
+        if ($data['data'] == null) {
+            return redirect()->back();
+        }
         $data['dataDetail'] = json_decode($data['data']);
-        // dd($data['dataDetail']->nama);
         $content        = view('pages.pasien.cetak_kartu', $data)->render();
         $html2pdf       = new Html2Pdf('L', 'BUSINESS_CARD_ISO7810', 'en');
+        ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output();
     }
-    
+
     public function updateAlergi(Request $request)
     {
         $pasien = Pasien::where('id', '=', $request->id)
-        ->update([
-            "alergi" => $request->alergi
-        ]);
+            ->update(
+                [
+                    "alergi" => $request->alergi
+                ]
+            );
 
         if ($pasien) {
-            return response()->json([
-                'status' => true,
-                'message' => 'Data Berhasil Diubah'
-            ]);
+            return response()->json(
+                [
+                    'status' => true,
+                    'message' => 'Data Berhasil Diubah'
+                ]
+            );
         } else {
-            return response()->json([
-                'status' => false,
-                'message' => 'Data Gagal Diubah'
-            ]);
+            return response()->json(
+                [
+                    'status' => false,
+                    'message' => 'Data Gagal Diubah'
+                ]
+            );
         }
+    }
+
+    public function dataRiwayatPasien($id)
+    {
+        $dataPendaftaranPasien = LogPendaftaran::with('pasien')->with('master_instalasi')->where('pasien_id', $id);
+        return Datatables::of($dataPendaftaranPasien)
+            ->addColumn(
+                'instalasi',
+                function ($dataPendaftaranPasien) {
+                    $getRiwayatPasienList   = $dataPendaftaranPasien->riwayat_pasien;
+                    $resultList             = '<b><u>' . $dataPendaftaranPasien->master_instalasi->nama . '</u></b><br>';
+                    //$getStatus            = LogRadiologi::where('log_pendaftaran_id', '=', 'pendaftaran.id')->select('status');
+                    //$dataStatus           = $getRiwayatPasienList->join('log_spesialis', 'riwayat_pasien.pasien_id', '=', 'log_spesialis.pasien_id')->select('log_spesialis.status')->get();
+                    foreach ($getRiwayatPasienList as $riwayatPasienList) {
+                        if ($riwayatPasienList->log_type != 'Pendaftaran') {
+                            if ($riwayatPasienList->log_type == 'Oral Screening') {
+                                $getOralScreening    = $dataPendaftaranPasien->log_oralscreening->all();
+
+                                foreach ($getOralScreening as $screening) {
+                                    if ($screening->status == "Ready") {
+                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                    } else {
+                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                    }
+                                }
+                                // return $resultList;
+                            }
+
+                            if ($riwayatPasienList->log_type == 'Spesialis') {
+                                $getSpesialis       = $dataPendaftaranPasien->log_spesialis->all();
+
+                                foreach ($getSpesialis as $spesialis) {
+                                    // $resultList         .= $riwayatPasienList->log_type .'<br>'.$spesialis->status.'<br>';
+                                    if ($spesialis->status == "Ready") {
+
+                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                    } else {
+                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                    }
+                                }
+                            }
+
+                            if ($riwayatPasienList->log_type == 'Radiologi') {
+                                $getRadiologi       = $dataPendaftaranPasien->log_radiologi->all();
+
+                                foreach ($getRadiologi as $radiologi) {
+                                    if ($radiologi->status == "Ready") {
+                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                    } else {
+                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                    }
+                                }
+                            }
+
+                            if ($riwayatPasienList->log_type == 'Rawat Inap') {
+                                $getRawatInap       = $dataPendaftaranPasien->log_rawatinap->all();
+
+                                foreach ($getRawatInap as $rawatInap) {
+                                    // echo $rawatInap['status'];
+                                    if ($rawatInap->status == "Ready") {
+                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                    } else {
+                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                    }
+                                }
+                            }
+
+                            if ($riwayatPasienList->log_type == 'IGD') {
+                                $getIgd             = $dataPendaftaranPasien->log_igd->all();
+
+                                foreach ($getIgd as $igd) {
+                                    if ($igd->status == "Ready") {
+                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                    } else {
+                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    return $resultList;
+                }
+            )
+            ->addColumn(
+                'action',
+                function ($dataPendaftaranPasien) {
+                    return  '<a href="' . url('pendaftaran/' . $dataPendaftaranPasien->id) . '" class="btn btn-xs btn-round btn-success">
+                            <i class="la flaticon-search-2"></i>
+                        </a>';
+                }
+            )
+            ->addIndexColumn()
+            ->rawColumns(['action', 'instalasi'])
+            ->make(true);
     }
 }

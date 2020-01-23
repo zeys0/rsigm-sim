@@ -335,7 +335,31 @@
             }
         ]
     },
-    "3. Pemeriksaan Penunjang": {
+    "3. Mukosa Mulut": {
+        "type": "mukosa",
+        "content": [
+            [
+                {
+                    "type": "textarea",
+                    "label": "Tindakan",
+                    "name": "tindakan"
+                }
+            ]
+        ]
+    },
+    "4. Odontogram Awal": {
+        "type": "odontogram",
+        "content": [
+            [
+                {
+                    "type": "textarea",
+                    "label": "Tindakan",
+                    "name": "tindakan"
+                }
+            ]
+        ]
+    },
+    "5. Pemeriksaan Penunjang": {
         "type": "normal",
         "content": [
             [
@@ -453,7 +477,7 @@
             ]
         ]
     },
-    "4. Perawat": {
+    "6. Perawat": {
         "type": "normal",
         "content": [
             [
@@ -690,7 +714,7 @@
             ]
         ]
     },
-    "5. Psiko-Sosio-Spiritual-Ekonomi": {
+    "7. Psiko-Sosio-Spiritual-Ekonomi": {
         "type": "normal",
         "content": [
             [
@@ -972,14 +996,15 @@
                 },
                 {
                     "label": "Menolak makanan tertentu",
-                    "type": "checkbox",
+                    "type": "radio",
+                    "name": "menolak_makanan_tertentu",
                     "options": [
                         {
-                            "name": "menolak_makanan_tertentu_ya",
+                            "value": "Ya",
                             "label": "Ya"
                         },
                         {
-                            "name": "menolak_makanan_tertentu_tidak",
+                            "value": "Tidak (sebutkan)",
                             "label": "Tidak (sebutkan)"
                         }
                     ]
@@ -1016,7 +1041,7 @@
             ]
         ]
     },
-    "6. Pemeriksaan Fisik": {
+    "8. Pemeriksaan Fisik": {
         "type": "normal",
         "content": [
             [
@@ -1222,7 +1247,7 @@
             ]
         ]
     },
-    "7. Gizi": {
+    "9. Gizi": {
         "type": "normal",
         "content": [
             [
