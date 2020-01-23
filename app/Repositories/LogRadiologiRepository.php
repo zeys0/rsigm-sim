@@ -5,14 +5,14 @@ namespace App\Repositories;
 use App\LogRadiologi;
 use App\RadiologiImage;
 use App\Models\StatusTransaksi;
-use DB;
+use Illuminate\Support\Facades\DB;
 
 class LogRadiologiRepository implements LogRepository
 {
     /**
      * Ambil data log Radiologi.
      *
-     * @param int $radiologiId
+     * @param integer $radiologiId Id radiologi
      *
      * @return mixed
      */
@@ -24,7 +24,7 @@ class LogRadiologiRepository implements LogRepository
     /**
      * Ambil seluruh data log Radiologi untuk seorang pasien.
      *
-     * @param int $pasienId
+     * @param int $pasienId Id Pasien
      *
      * @return mixed
      */
@@ -36,8 +36,8 @@ class LogRadiologiRepository implements LogRepository
     /**
      * Mengambil data log radiologi diantara 2 tanggal.
      *
-     * @param string $startDate
-     * @param string $endDate
+     * @param string $startDate Memberikan tanggal mulai data akan diambil
+     * @param string $endDate   Memberikan tanggal akhir data akan diambil
      *
      * @return mixed
      */
@@ -127,10 +127,12 @@ class LogRadiologiRepository implements LogRepository
     /**
      * Update data log Radiologi.
      *
-     * @param int         $logRadiologiId
-     * @param string|null $information
-     * @param int|null    $dokterId
-     * @param string|null $status
+     * @param int         $logRadiologiId Id radiologi
+     * @param string|null $information    Berisi informasi tambahan dari radiologi
+     * @param int|null    $dokterId       Id Dokter
+     * @param string|null $status         Status dari radiologi
+     * 
+     * @return mixed
      */
     public function update(int $logRadiologiId, ?string $information, ?int $dokterId, ?string $status)
     {
@@ -147,7 +149,7 @@ class LogRadiologiRepository implements LogRepository
     /**
      * Ambil data Radiologi Image.
      *
-     * @param int $radiologiId
+     * @param integer $radiologiId Id radiologi
      *
      * @return mixed
      */
