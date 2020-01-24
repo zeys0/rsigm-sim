@@ -36,16 +36,23 @@
             </td>
         </tr>
         <tr>
+            @if($data->check_nomor_pendaftaran == false)
             <td colspan="3">
-                <barcode dimension="1D" type="EAN13" value="{{ str_replace('-', '', $data->nomor_pendaftaran) }}" label="none" style="width:100%; height:6mm; color: #000; font-size: 3mm; label: none"></barcode>
                 <span style="text-align: center">NOREG: {{ $data->nomor_pendaftaran }}</span>
             </td>
+            @else
+            <td colspan="3">
+                <barcode dimension="1D" type="EAN13" value="{{ str_replace('-', '', $data->nomor_pendaftaran) }}"
+                    label="none" style="width:100%; height:6mm; color: #000; font-size: 3mm; label: none"></barcode>
+                <span style="text-align: center">NOREG: {{ $data->nomor_pendaftaran }}</span>
+            </td>
+            @endif
         </tr>
     </table>
 </body>
 
 <script>
-    $(document).ready(function() {
+    $(document).ready(function () {
         var today = new Date();
         var tgl = "{{ $data->tanggal_lahir }}";
         tglLahir = new Date(tgl);
@@ -53,6 +60,7 @@
             1000));
         $('#usia').html(age + ' Tahun');
     })
+
 </script>
 
 </html>

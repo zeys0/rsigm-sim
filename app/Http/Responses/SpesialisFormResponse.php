@@ -71,7 +71,10 @@ class SpesialisFormResponse implements Responsable
                 $dataMukosa = $lastMukosa->odontogram_detail;
             }
         }
-        return compact('data', 'form', 'riwayatPasien', 'dataOdontogram', 'dataMukosa');
+
+        $finalisasi  = LogSpesialis::with('dokter:id,nama')->where('log_pendaftaran_id', '=', $data['log_pendaftaran_id'])->first();
+
+        return compact('data', 'form', 'riwayatPasien', 'dataOdontogram', 'dataMukosa', 'finalisasi');
     }
 
     protected function getMergedData()

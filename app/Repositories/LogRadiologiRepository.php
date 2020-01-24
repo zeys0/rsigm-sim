@@ -107,6 +107,8 @@ class LogRadiologiRepository implements LogRepository
             ->with('teknik_radiologi:id,nama');
     }
 
+
+
     public function create(int $pendaftaranId, int $userId, int $pasienId, ?array $detail)
     {
         return LogRadiologi::create(
@@ -122,6 +124,31 @@ class LogRadiologiRepository implements LogRepository
                 $detail
             )
         );
+    }
+
+    public function getInRangeWithStatusPemeriksaan($startDate, $endDate, $jenis_pemeriksaan)
+    {
+        return LogRadiologi::where(
+            DB::raw('LEFT(`log_radiologi`.`datetime`, 10)'),
+            '>=',
+            date(
+                'Y-m-d',
+                strtotime($startDate)
+            )
+        )
+            ->where(
+                DB::raw('LEFT(`log_radiologi`.`datetime`, 10)'),
+                '<=',
+                date(
+                    'Y-m-d',
+                    strtotime($endDate)
+                )
+            )
+            ->where('teknik_radiologi_id', $jenis_pemeriksaan)
+            ->orderBy('log_radiologi.datetime', 'asc')
+            ->with('pasien')
+            ->with('pendaftaran:id,nomor_pendaftaran')
+            ->with('teknik_radiologi:id,nama');
     }
 
     /**
