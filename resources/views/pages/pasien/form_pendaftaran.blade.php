@@ -161,13 +161,6 @@
                   </div>
                   <div class="col-md-6">
                     <div class="form-group form-inline">
-                      <label class="col-md-4 col-form-label" style="text-align: left;">Alamat</label>
-                      <div class="col-md-8 p-0">
-                        <textarea id="alamat" name="alamat" rows="2" class="form-control input-full"
-                          placeholder="Alamat"></textarea>
-                      </div>
-                    </div>
-                    <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Provinsi</label>
                       <div class="col-md-8 p-0">
                         <select id="provinsi_id" name="provinsi_id" class="form-group input-full required" style="width: 100%;">
@@ -197,6 +190,13 @@
                         <select id="kelurahan_id" name="kelurahan_id" class="form-group input-full required" style="width: 100%;">
                           
                         </select>
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Alamat</label>
+                      <div class="col-md-8 p-0">
+                        <textarea id="alamat" name="alamat" rows="2" class="form-control input-full"
+                          placeholder="Alamat"></textarea>
                       </div>
                     </div>
                     <div class="form-group form-inline">
