@@ -1,62 +1,63 @@
 @extends('layouts.master')
 
 @section('css')
-  <!-- code css here -->
-  <style>
+<!-- code css here -->
+<style>
     .nav-pills.nav-secondary .nav-link.active {
-      background: #28a745;
-      border: 1px solid #28a745;
+        background: #28a745;
+        border: 1px solid #28a745;
     }
 
     .form-check,
     .form-group {
-      padding: 5px;
+        padding: 5px;
     }
 
     .form-inline label {
-      display: -ms-flexbox;
-      display: flex;
-      -ms-flex-align: center;
-      align-items: flex-start;
-      -ms-flex-pack: center;
-      justify-content: left;
-      margin-bottom: 0;
-      vertical-align: top;
+        display: -ms-flexbox;
+        display: flex;
+        -ms-flex-align: center;
+        align-items: flex-start;
+        -ms-flex-pack: center;
+        justify-content: left;
+        margin-bottom: 0;
+        vertical-align: top;
     }
 
     @media (min-width: 992px) {
-      .modal-lg {
-        width: 950px !important;
-        max-width: 950px !important;
-      }
+        .modal-lg {
+            width: 950px !important;
+            max-width: 950px !important;
+        }
     }
 
     @media (min-width: 1200px) {
-      .modal-lg {
-        width: 1100px !important;
-        max-width: 1100px !important;
-      }
+        .modal-lg {
+            width: 1100px !important;
+            max-width: 1100px !important;
+        }
     }
-  </style>
+
+</style>
 @endsection
 
 @section('body')
-  <div class="panel-header bg-primary-gradient">
+<div class="panel-header bg-primary-gradient">
     <div class="page-inner py-5">
-      <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
-        <div>
-          <h2 class="text-white pb-2 fw-bold">{{ $title }}</h2>
+        <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
+            <div>
+                <h2 class="text-white pb-2 fw-bold">{{ $title }}</h2>
+            </div>
         </div>
-      </div>
     </div>
-  </div>
-  <div class="page-inner mt--5">
+</div>
+<div class="page-inner mt--5">
     @if(session('info'))
-      <div class="alert alert-info" role="alert">
+    <div class="alert alert-info" role="alert">
         <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span
-              aria-hidden="true">&times;</span></button>
+                aria-hidden="true">&times;</span></button>
         {{ session('info') }}
-      </div>
+    </div>
     @endif
     <div class="row mt--2">
       <div class="col-md-12">
@@ -130,11 +131,9 @@
                 </div>
               </div>
             </div>
-          </div>
         </div>
-      </div>
     </div>
-  </div>
+</div>
 @endsection
 
 @push('javascript')
