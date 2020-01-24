@@ -20,7 +20,7 @@
                   <input type="hidden" name="id_obat[]" value="{{ $dataResep1->obat_id }}">
                   {{ $dataResep1->nama_obat }}
                   <br>
-                  {{ $dataResep1->harga_jual }}
+                  {{ number_format($dataResep1->master_obat->harga_jual) }} per {{ $dataResep1->master_obat->master_obat_satuan->nama_satuan }}
                 </td>
                 <td>
                     <input type="hidden" name="dosis_obat[]" value="{{ $dataResep1->dosis }}">
@@ -39,15 +39,21 @@
                     {{ $dataResep1->waktu_pemberian }}</td>
                 </td>
                 <td>
-                    <input type="hidden" name="harga_obat[]" value="{{ $dataResep1->harga_jual }}">
-                    {{ $dataResep1->harga_jual }}</td>
+                    <input type="hidden" class="harga-asli" name="harga_obat[]" value="{{ $dataResep1->harga_jual }}">
+                    {{ number_format($dataResep1->harga_jual) }}</td>
                 <td style="text-align: center;">
-                  <button type="button" class="btn btn-danger btn-xs btn-round" onclick="hapus_row_obat(this, 'tabel-data-obat{{$riwayatPasien->id}}');">
+                  <button type="button" class="btn btn-danger btn-xs btn-round" onclick="hapus_row_obat(this, 'tabel-data-obat-{{$riwayatPasien->id}}');">
                     <i class="icon-trash"></i>
                   </button>
                 </td>
               </tr>
             @endforeach
+              <tr>
+                <td colspan="5">
+                  Total: 
+                </td>
+                <td id="subtotal" colspan="2"></td>
+              </tr>
           </tbody>
         </table>
       </div>
@@ -57,7 +63,7 @@
 </div>
 
 <?php 
-  $selectObat   = '<select class="form-control select-obat" name="id_obat[]" onchange="add_harga(this)">';
+  $selectObat   = '<select class="form-control select-obat" name="id_obat[]" onchange="addHarga(this)">';
     $selectObat .= '<option value="" selected>-- Pilih Obat --</option>';
     foreach ($obatList as $obatList1) {
       $selectObat .= '<option value="' . $obatList1->id . '" data-harga="' . $obatList1->harga_jual . '">' . $obatList1->nama_obat . '</option>';
@@ -79,7 +85,7 @@
                       '<input type="text" autocomplete="off" class="form-control" name="dosis_obat[]">' +
                       '</td>'+
                       '<td>' +
-                      '<input type="text" autocomplete="off" class="form-control text-right" name="jumlah_obat[]">' +
+                      '<input type="text" autocomplete="off" class=" jumlah-obat form-control text-right" name="jumlah_obat[]" onkeyup="changeHarga(this)">' +
                       '</td>'+
                       '<td>' +
                       '<input type="text" autocomplete="off" class="form-control" name="cara_pemberian_obat[]">' +
@@ -98,22 +104,51 @@
                         '</button>'+
                       '</td>'+
                     '</tr>';
-    $('#tabel-data-obat-' + riwayatId).append(tambah);
+    $('#tabel-data-obat-' + riwayatId + ' tr:last').before(tambah);
   }
 
   function hapus_row_obat(r, tableNameId) {
     var i           = r.parentNode.parentNode.rowIndex;
     document.getElementById(tableNameId).deleteRow(i);
+    calculateSum();
   };
 
-  function add_harga(select){
-    // console.log($(select));
-    var hargaAsli =  $(select).find(':selected').data('harga');
+  function addHarga(select){
+    var hargaSatuan = $(select).find(':selected').data('harga');
+    var jumlahObat = $(select).closest("tr").find("input.jumlah-obat").val();
     var namaObat =  $(select).find(':selected').html();
-    var harga = numeral(hargaAsli).format('0,0');
-    $(select).closest("tr").find("input.harga").val(harga);
-    $(select).closest("tr").find("input.harga-asli").val(hargaAsli);
+    var hargaTotal = ( hargaSatuan * jumlahObat );
+    var hargaRibuan = numeral(hargaTotal).format('0,0');
+    $(select).closest("tr").find("input.harga").val(hargaRibuan);
+    $(select).closest("tr").find("input.harga-asli").val(hargaTotal);
     $(select).closest("tr").find("input.nama-obat").val(namaObat);
+    calculateSum();
   };
+
+  function changeHarga(select){
+    var hargaSatuan = $(select).closest("tr").find(':selected').data('harga');
+    var jumlahObat = $(select).val();
+    var hargaTotal = ( hargaSatuan * jumlahObat );
+    var hargaRibuan = numeral(hargaTotal).format('0,0');
+    $(select).closest("tr").find("input.harga").val(hargaRibuan);
+    $(select).closest("tr").find("input.harga-asli").val(hargaTotal);
+    calculateSum();
+  }
+
+  function calculateSum() {
+    var sum = 0;
+    $(".harga-asli").each(function() {
+      if(!isNaN(this.value) && this.value.length!=0) {
+        sum += parseFloat(this.value);
+      }
+    });
+    //.toFixed() method will roundoff the final sum to 2 decimal places
+    $("#subtotal").html((sum).toLocaleString());
+    console.log(sum);
+	}
+
+  $(document).ready(function(e){
+    calculateSum();
+  });
 
 </script>

@@ -32,7 +32,7 @@ class LogResepDetail extends Model
         return $this->belongsTo('App\LogResep', 'log_resep_id', 'id');
     }
 
-    public function obat()
+    public function master_obat()
     {
         return $this->belongsTo('App\MasterObat', 'obat_id', 'id');
     }
