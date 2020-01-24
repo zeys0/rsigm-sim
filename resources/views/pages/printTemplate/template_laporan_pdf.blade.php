@@ -42,17 +42,17 @@
                     <tr>
                         <td style="width: 090px;">Laporan</td>
                         <td style="width: 010px;">:</td>
-                        <td style="width: 190px;"></td>
+                        <td style="width: 190px;">{{$data->nama_laporan}}</td>
                     </tr>
                     <tr>
                         <td style="width: 090px;">Per tanggal</td>
                         <td style="width: 010px;">:</td>
-                        <td style="width: 190px;"></td>
+                        <td style="width: 190px;">{{$data->tanggal_awal}}</td>
                     </tr>
                     <tr>
-                        <td style="width: 090px; vertical-align: top;">Sampai</td>
-                        <td style="width: 010px; vertical-align: top;">:</td>
-                        <td style="width: 190px;"></td>
+                        <td style="width: 090px;">Sampai</td>
+                        <td style="width: 010px;">:</td>
+                        <td style="width: 190px;">{{$data->tanggal_akhir}}</td>
                     </tr>
                     <tr>
                     </tr>
@@ -60,6 +60,28 @@
                     </tr>
                 </table>
             </td>
+            <table>
+                <tr>
+                    <th style="text-align: center; vertical-align: middle;">No</th>
+                    <th style="text-align: center; vertical-align: middle;">No Pendaftaran</th>
+                    <th style="text-align: center; vertical-align: middle;">Tgl. Daftar</th>
+                    <th style="text-align: center; vertical-align: middle;">Nomor RM</th>
+                    <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
+                    <th style="text-align: center; vertical-align: middle;">Jenis Kelamin</th>
+                    <th style="text-align: center; vertical-align: middle;">Teknik Radiologi</th>
+                </tr>
+                @foreach($dataDetail as $detail)
+                <tr>
+                    <td></td>
+                    <td>{{ $detail->pendaftaran->nomor_pendaftaran }}</td>
+                    <td>{{ $detail->pendaftaran->datetime }}</td>
+                    <td>{{ $detail->pasien->nomor_rm }}</td>
+                    <td>{{ $detail->pasien->nama }}</td>
+                    <td>{{ $detail->pasien->kelamin }}</td>
+                    <td>{{ $detail->teknik_radiologi->nama }}</td>
+                </tr>
+                @endforeach
+            </table>
         </tr>
     </table>
 </body>

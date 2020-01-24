@@ -23,11 +23,14 @@ class MasterPrintLaporanController extends Controller
      */
     public function lapRadiologiToExcel(Request $request, LogRadiologiRepository $logRadiologiRepository)
     {
-        $data = [];
-        if ($request->nama_laporan == 'Radiologi') {
-            $data = $logRadiologiRepository->getInRangeWithStatus($request->tanggal_awal, $request->tanggal_akhir, $request->status_finalisasi);
-            $filename  = 'Laporan_Radiologi_' . date('YmdHis') . '.xlsx';
+        if ($request->status_finalisasi == "All" && $request->jenis_pemeriksaan == "semua") {
+            $data = $logRadiologiRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir);
+        } else if ($request->status_finalisasi == "All") {
+            $data = $logRadiologiRepository->getInRangeWithStatusPemeriksaan($request->tanggal_awal, $request->tanggal_akhir, $request->jenis_pemeriksaan);
         }
+
+        $filename  = 'Laporan_Radiologi_' . date('YmdHis') . '.xlsx';
+
 
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         header('Content-Disposition: attachment; filename="' . $filename . '"');
@@ -39,15 +42,15 @@ class MasterPrintLaporanController extends Controller
         $sheet->setCellValue('G7', $request->tanggal_akhir);
 
         $number = 1;
-        foreach ($data as $content) {
+        foreach ($data->get() as $content) {
             $row = 10 + $number;
             $sheet->setCellValue('A' . $row, $number);
             $sheet->setCellValue('B' . $row, $content->pendaftaran->nomor_pendaftaran);
-            $sheet->setCellValue('C' . $row, $content->pendaftaran->created_at);
+            $sheet->setCellValue('C' . $row, $content->pendaftaran->datetime);
             $sheet->setCellValue('D' . $row, $content->pasien->nomor_rm);
             $sheet->setCellValue('E' . $row, $content->pasien->nama);
             $sheet->setCellValue('F' . $row, $content->pasien->kelamin);
-            $sheet->setCellValue('G' . $row, $content->pasien->kelamin);
+            $sheet->setCellValue('G' . $row, $content->teknik_radiologi->nama);
             $number++;
         }
         ob_end_clean();
@@ -64,13 +67,19 @@ class MasterPrintLaporanController extends Controller
      * 
      * @return void
      */
-    public function exportPdf(Request $request, LogRadiologiRepository $logRadiologiRepository)
+    public function lapRadiologiToPdf(Request $request, LogRadiologiRepository $logRadiologiRepository)
     {
-        $data = [];
-        if ($request->nama_laporan == 'Radiologi') {
-            $data = $logRadiologiRepository->getInRangeWithStatus($request->tanggal_awal, $request->tanggal_akhir, $request->status_finalisasi);
-            $filename  = 'Laporan_Radiologi_' . date('YmdHis') . '.xlsx';
+        if ($request->status_finalisasi == "All" && $request->jenis_pemeriksaan == "semua") {
+            $data['data'] = $logRadiologiRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir)->get();
+        } else if ($request->status_finalisasi == "All") {
+            $data['data'] = $logRadiologiRepository->getInRangeWithStatusPemeriksaan($request->tanggal_awal, $request->tanggal_akhir, $request->jenis_pemeriksaan)->get();
         }
+
+        $data['data']->nama_laporan = $request->nama_laporan;
+        $data['data']->tanggal_awal =  $request->tanggal_awal;
+        $data['data']->tanggal_akhir =  $request->tanggal_akhir;
+
+        $data['dataDetail'] = json_decode($data['data']);
 
         $content        = view('pages.printTemplate.template_laporan_pdf', $data)->render();
         $html2pdf       = new Html2Pdf('P', 'A4', 'en');
