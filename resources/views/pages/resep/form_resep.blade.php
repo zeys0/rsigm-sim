@@ -19,6 +19,8 @@
                   <input type="hidden" name="nama_obat[]" value="{{ $dataResep1->nama_obat }}">
                   <input type="hidden" name="id_obat[]" value="{{ $dataResep1->obat_id }}">
                   {{ $dataResep1->nama_obat }}
+                  <br>
+                  {{ $dataResep1->harga_jual }}
                 </td>
                 <td>
                     <input type="hidden" name="dosis_obat[]" value="{{ $dataResep1->dosis }}">
@@ -35,6 +37,10 @@
                 <td>
                     <input type="hidden" name="waktu_pemberian_obat[]" value="{{ $dataResep1->waktu_pemberian }}">
                     {{ $dataResep1->waktu_pemberian }}</td>
+                </td>
+                <td>
+                    <input type="hidden" name="harga_obat[]" value="{{ $dataResep1->harga_jual }}">
+                    {{ $dataResep1->harga_jual }}</td>
                 <td style="text-align: center;">
                   <button type="button" class="btn btn-danger btn-xs btn-round" onclick="hapus_row_obat(this, 'tabel-data-obat{{$riwayatPasien->id}}');">
                     <i class="icon-trash"></i>
