@@ -161,9 +161,9 @@
       }
     }
 
-    var resultMukosa  = (nomorMukosa).substr(1,4);
+    var resultMukosa  = ((nomorMukosa).replace('_id{{$riwayatPasien->id}}', '')).substr(1,4);
     if (ketemu==0) {
-      var action  =   "hapus_row_mukosa(this, 'tabel-data-mukosa-" + riwayatId + "')";
+      var action  =   "hapus_row_mukosa_id{{$riwayatPasien->id}}(this, 'tabel-data-mukosa-" + riwayatId + "')";
       var tambah 	=   '<tr>' + 
                         '<td style="text-align: center;">' + 
                           '<input type="hidden" name="mukosa_nomor[]" value="' + resultMukosa + '">' + resultMukosa +
