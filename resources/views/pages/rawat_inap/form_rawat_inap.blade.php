@@ -242,8 +242,8 @@
     //                     '</div>';
     var karyawanList  = '<div class="input-group" style="margin-top: 5px;">' +
                             '<div class="input-group-prepend">' +
-                              '<button class="btn btn-default btn-border" type="button" onclick="' + action + '">' +
-                                '<i class="fas fa-plus"></i>' +
+                              '<button class="btn btn-default btn-border" type="button" onclick="$(this).parent(\'div\').parent(\'div\').remove();">' +
+                                '<i class="fas fa-minus"></i>' +
                               '</button>' +
                             '</div>' +
                             '<select id="tenaga_medis_id-{{$riwayatPasien->id}}[]" name="tenaga_medis_id[]" class="form-group select2" style="width: 250px;">' +
