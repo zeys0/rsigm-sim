@@ -162,12 +162,21 @@ class PendaftaranController extends Controller
                 'action',
                 function ($dataPendaftaranPasien) {
                     return  '<a href="' . url('pendaftaran/' . $dataPendaftaranPasien->id) . '" class="btn btn-xs btn-round btn-success">
-                            <i class="la flaticon-search-2"></i>
+                            <i class="la flaticon-search-2"></i> 
                         </a>';
                 }
             )
+            ->addColumn(
+                'action_modal',
+                function ($dataPendaftaranPasien) {
+                    return  '<a data-id="'.$dataPendaftaranPasien->pasien->id.'" class="btn btn-xs btn-round btn-success" id="btn-trig">
+                    <i class="la flaticon-search-2"></i> 
+                </a>'; 
+                }
+            )
+
             ->addIndexColumn()
-            ->rawColumns(['action', 'instalasi'])
+            ->rawColumns(['action', 'instalasi','action_modal'])
             ->make(true);
     }
 

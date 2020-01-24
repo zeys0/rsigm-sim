@@ -71,7 +71,6 @@
                     <th style="text-align: center; vertical-align: middle;">Instalasi</th>
                     <th style="text-align: center; vertical-align: middle;">Nomor RM</th>
                     <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
-                    <th style="text-align: center; vertical-align: middle;">Alamat Lengkap</th>
                     <th style="text-align: center; vertical-align: middle;">Kelamin</th>
                     <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i></th>
                   </tr>
@@ -80,6 +79,25 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Detail Pasien -->
+  <div class="modal" id="modal-detail">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div id="header-modal" class="modal-header">
+          <h4 class="modal-title" id="modal-title">Data Pasien Detail</h4>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <b id="nama-pasien"></b>
+        </div>
+        <div class="modal-footer">
+        </div> 
       </div>
     </div>
   </div>
@@ -131,11 +149,15 @@
             { data: 'instalasi',  width: '100px'},
             { data: 'pasien.nomor_rm',        class: 'text-center',   width: '100px' },
             { data: 'pasien.nama'             },
-            { data: 'pasien.alamat'           },
-            { data: 'pasien.kelamin'          },
-            { data: 'action',                 class: 'text-center', width: '20px', orderable: false, searchable: false }
+            { data: 'pasien.kelamin'          }, 
+            { data: 'action_modal',                 class: 'text-center', width: '20px', orderable: false, searchable: false }
           ]
       });
+      $('#tabel-data').on ('click', '#btn-trig', function(){
+        $('#header-modal').css('background-color', '#31CE36');
+        $('#header-modal').css('color', '#fff');
+        $('#modal-detail').modal('show');
+    });
     }
   </script>
 @endpush
