@@ -196,7 +196,7 @@
                                     aria-controls="pills-profile"
                                     aria-selected="false"
                                 >
-                                    <i> Odontogram</i>
+                                    <i> Ondotogram</i>
                                 </a>
                             </li>
                         </ul>
@@ -238,7 +238,7 @@
                                                                 <th style="text-align: center; vertical-align: middle;">Log Table</th>
                                                                 <th style="text-align: center; vertical-align: middle;">Tgl. Daftar</th>
                                                                 <th style="text-align: center; vertical-align: middle;">Keterangan</th>
-                                                                <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i></th>
+                                                                <!-- <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i></th> -->
                                                             </tr>
                                                         </thead>
                                                     </table>
@@ -342,8 +342,12 @@
             { data: 'DT_RowIndex',            class: 'text-center',   width: '20px',  orderable: false, searchable: false },
             { data: 'log_type',      class: 'text-center',   width: '110px'  },
             { data: 'log_table',      class: 'text-center',   width: '110px'  },
+            { data: 'created_at',             class: 'text-center',   width: '100px', render: function (data, type, row) {
+                return create_tanggal_indo(data);
+              }
+            },
             { data: 'keterangan',  width: '100px'},
-            { data: 'action',                 class: 'text-center', width: '20px', orderable: false, searchable: false }
+            // { data: 'action',                 class: 'text-center', width: '20px', orderable: false, searchable: false }
           ]
       });
     }
