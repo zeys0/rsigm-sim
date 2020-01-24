@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
 use App\LogPendaftaran;
+use App\LogOdontogram;
 use App\Pasien;
 use App\MasterInstalasi;
 use App\MasterUnit;
@@ -239,6 +240,101 @@ class PasienController extends Controller
                             }
                         }
                     }
+                    return $resultList;
+                }
+            )
+            ->addColumn(
+                'action',
+                function ($dataPendaftaranPasien) {
+                    return  '<a href="' . url('pendaftaran/' . $dataPendaftaranPasien->id) . '" class="btn btn-xs btn-round btn-success">
+                            <i class="la flaticon-search-2"></i>
+                        </a>';
+                }
+            )
+            ->addIndexColumn()
+            ->rawColumns(['action', 'instalasi'])
+            ->make(true);
+    }
+
+    public function dataRiwayatPasienOndotogram($id)
+    {
+        $dataPendaftaranPasien = LogOdontogram::with('odontogram_detail')->where('pasien_id', $id);
+        return Datatables::of($dataPendaftaranPasien)
+            ->addColumn(
+                'instalasi',
+                function ($dataPendaftaranPasien) {
+                    $getRiwayatPasienList   = $dataPendaftaranPasien->odontogram_detail;
+                    $resultList             = '<b><u>' . $dataPendaftaranPasien->odontogram_detail . '</u></b><br>';
+                    foreach ($getRiwayatPasienList as $riwayatPasienList) {
+                        return $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
+
+                        if ($riwayatPasienList->log_type != 'Pendaftaran') {
+                            if ($riwayatPasienList->log_type == 'Oral Screening') {
+                                $getOralScreening    = $dataPendaftaranPasien->log_oralscreening->all();
+
+                                foreach ($getOralScreening as $screening) {
+                                    if ($screening->status == "Ready") {
+                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                    } else {
+                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                    }
+                                }
+                                // return $resultList;
+                            }
+
+                            if ($riwayatPasienList->log_type == 'Spesialis') {
+                                $getSpesialis       = $dataPendaftaranPasien->log_spesialis->all();
+
+                                foreach ($getSpesialis as $spesialis) {
+                                    // $resultList         .= $riwayatPasienList->log_type .'<br>'.$spesialis->status.'<br>';
+                                    if ($spesialis->status == "Ready") {
+
+                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                    } else {
+                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                    }
+                                }
+                            }
+
+                            if ($riwayatPasienList->log_type == 'Radiologi') {
+                                $getRadiologi       = $dataPendaftaranPasien->log_radiologi->all();
+
+                                foreach ($getRadiologi as $radiologi) {
+                                    if ($radiologi->status == "Ready") {
+                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                    } else {
+                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                    }
+                                }
+                            }
+
+                            if ($riwayatPasienList->log_type == 'Rawat Inap') {
+                                $getRawatInap       = $dataPendaftaranPasien->log_rawatinap->all();
+
+                                foreach ($getRawatInap as $rawatInap) {
+                                    // echo $rawatInap['status'];
+                                    if ($rawatInap->status == "Ready") {
+                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                    } else {
+                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                    }
+                                }
+                            }
+
+                            if ($riwayatPasienList->log_type == 'IGD') {
+                                $getIgd             = $dataPendaftaranPasien->log_igd->all();
+
+                                foreach ($getIgd as $igd) {
+                                    if ($igd->status == "Ready") {
+                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                    } else {
+                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    
                     return $resultList;
                 }
             )

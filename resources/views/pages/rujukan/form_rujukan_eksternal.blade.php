@@ -30,7 +30,7 @@
                     </h4>
                 </div>
             </div>
-            <div class="row">
+            <div class="row mb-5">
                 <div class="col-md-6 col-12">
                     <span><strong><i class="icon-notebook"></i>&nbsp;&nbsp;Nomor RM:
                             {{$logPendaftaran->pasien->nomor_rm}}</strong></span><br>

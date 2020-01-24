@@ -24,11 +24,11 @@ class RujukanEksternalController extends Controller
 
     public function add()
     {
-        
+
         return view('pages.rujukan.form_rujukan_eksternal');
         // return view('pages.rujukan.data_rujukan_eksternal');
     }
-    
+
     public function show($id)
     {
         $logPendaftaran = LogPendaftaran::where('id', '=', $id)->firstOrFail();
@@ -39,6 +39,7 @@ class RujukanEksternalController extends Controller
     {
         // $logRujukanEksternal = LogRujukanEksternal::where('log_rujukan_eksternal.id', '=', $id);
         $logRujukanEksternal = LogRujukanEksternal::find($id);
+        $logPendaftaran = LogPendaftaran::with('pasien')->find($logRujukanEksternal->log_pendaftaran_id);
         $information = json_decode($logRujukanEksternal->information);
         // dd($information);
         $monitoring = $information->monitoring_list;
@@ -46,7 +47,8 @@ class RujukanEksternalController extends Controller
         $dataPasien = Pasien::find($logRujukanEksternal->pasien_id);
         $dataDokter = Karyawan::find($logRujukanEksternal->dokter_id);
         $dataPerawat = Users::find($logRujukanEksternal->user_id);
-        return view('pages.rujukan.edit_rujukan_eksternal', compact('logRujukanEksternal', 'information', 'dataPasien', 'dataPerawat', 'monitoring', 'dataDokter'));
+
+        return view('pages.rujukan.edit_rujukan_eksternal', compact('logRujukanEksternal', 'information', 'dataPasien', 'dataPerawat', 'monitoring', 'dataDokter', 'logPendaftaran'));
     }
 
     public function create(Request $request)
@@ -151,12 +153,16 @@ class RujukanEksternalController extends Controller
         if (isset($request->pasien_id)) {
             $rujukan->pasien_id                = $request->pasien_id;
         } else {
-            $rujukan->dokter_id                = $request->dokter_id;
             $rujukan->faskes_tujuan            = $request->faskes_tujuan;
             $rujukan->datetime                 = date('Y-m-d H:i:s', strtotime($request->tanggal_rujukan));
             $rujukan->information              = json_encode($information);
             $rujukan->user_id                  = Auth::user()->id;
         }
+
+        if (isset($request->dokter_id)) {
+            $rujukan->dokter_id                = $request->dokter_id;
+        }
+
         $rujukan->save();
 
         $response = array(
