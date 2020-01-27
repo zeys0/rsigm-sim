@@ -75,6 +75,8 @@ class MasterPrintLaporanController extends Controller
             $data['data'] = $logRadiologiRepository->getInRangeWithStatusPemeriksaan($request->tanggal_awal, $request->tanggal_akhir, $request->jenis_pemeriksaan)->get();
         }
 
+        $filename  = 'Laporan_Radiologi_' . date('YmdHis') . '.pdf';
+
         $data['data']->nama_laporan = $request->nama_laporan;
         $data['data']->tanggal_awal =  $request->tanggal_awal;
         $data['data']->tanggal_akhir =  $request->tanggal_akhir;
@@ -85,6 +87,6 @@ class MasterPrintLaporanController extends Controller
         $html2pdf       = new Html2Pdf('P', 'A4', 'en');
         ob_end_clean();
         $html2pdf->writeHTML($content);
-        $html2pdf->output();
+        $html2pdf->output($filename, 'D');
     }
 }

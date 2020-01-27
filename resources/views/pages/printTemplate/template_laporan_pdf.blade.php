@@ -60,30 +60,58 @@
                     </tr>
                 </table>
             </td>
-            <table>
-                <tr>
-                    <th style="text-align: center; vertical-align: middle;">No</th>
-                    <th style="text-align: center; vertical-align: middle;">No Pendaftaran</th>
-                    <th style="text-align: center; vertical-align: middle;">Tgl. Daftar</th>
-                    <th style="text-align: center; vertical-align: middle;">Nomor RM</th>
-                    <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
-                    <th style="text-align: center; vertical-align: middle;">Jenis Kelamin</th>
-                    <th style="text-align: center; vertical-align: middle;">Teknik Radiologi</th>
-                </tr>
-                @foreach($dataDetail as $detail)
-                <tr>
-                    <td></td>
-                    <td>{{ $detail->pendaftaran->nomor_pendaftaran }}</td>
-                    <td>{{ $detail->pendaftaran->datetime }}</td>
-                    <td>{{ $detail->pasien->nomor_rm }}</td>
-                    <td>{{ $detail->pasien->nama }}</td>
-                    <td>{{ $detail->pasien->kelamin }}</td>
-                    <td>{{ $detail->teknik_radiologi->nama }}</td>
-                </tr>
-                @endforeach
-            </table>
         </tr>
     </table>
+    <table cellpadding="0" cellspacing="0" style=" margin-top: 2em;">
+        <tr style="padding: 2em;">
+            <td
+                style="text-align: center; vertical-align: middle; border: 1px solid black; width:20px; background: #ddd;">
+                No</td>
+            <td
+                style="text-align: center; vertical-align: middle; border: 1px solid black; width:120px; background: #ddd;">
+                No Pendaftaran
+            </td>
+            <td
+                style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;">
+                Tgl. Daftar
+            </td>
+            <td
+                style="text-align: center; vertical-align: middle; border: 1px solid black; width:110px; background: #ddd;">
+                Nomor RM</td>
+            <td
+                style="text-align: center; vertical-align: middle; border: 1px solid black; width:128px; background: #ddd;">
+                Nama Pasien
+            </td>
+            <td
+                style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;">
+                Jenis Kelamin
+            </td>
+            <td
+                style="text-align: center; vertical-align: middle; border: 1px solid black; width:120px; background: #ddd;">
+                Teknik
+                Radiologi
+            </td>
+        </tr>
+        @foreach($data as $detail)
+        <tr>
+            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:20px">
+                {{$loop->iteration}}</td>
+            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:120px">
+                {{ $detail->pendaftaran->nomor_pendaftaran }}</td>
+            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">
+                {{ $detail->pendaftaran->datetime }}</td>
+            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:110px">
+                {{ $detail->pasien->nomor_rm }}</td>
+            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:128px">
+                {{ $detail->pasien->nama }}</td>
+            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">
+                {{ $detail->pasien->kelamin }}</td>
+            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:120px">
+                {{ $detail->teknik_radiologi->nama }}</td>
+        </tr>
+        @endforeach
+    </table>
+
 </body>
 
 </html>

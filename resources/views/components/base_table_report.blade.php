@@ -226,18 +226,24 @@
                 var tanggal_awal = $('#tanggal_awal').val();
                 var tanggal_akhir = $('#tanggal_akhir').val();
                 var jenis_pemeriksaan = $('#teknik_radiologi_id').val();
+                var status_finalisasi = 'All';
+                var nama_laporan = 'Radiologi'
+
                 window.location = '{{ url("admin/print/excel/lapRadiologi?") }}' +
                     'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&jenis_pemeriksaan=' +
-                    jenis_pemeriksaan + '&status_finalisasi=All&nama_laporan=Radiologi';
+                    jenis_pemeriksaan + '&status_finalisasi=' + status_finalisasi + '&nama_laporan=' + nama_laporan;
             }
 
             function exportPdf() {
                 var tanggal_awal = $('#tanggal_awal').val();
                 var tanggal_akhir = $('#tanggal_akhir').val();
                 var jenis_pemeriksaan = $('#teknik_radiologi_id').val();
+                var status_finalisasi = 'All';
+                var nama_laporan = 'Radiologi';
+
                 window.location = '{{ url("admin/print/pdf/lapRadiologi?") }}' +
                     'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&jenis_pemeriksaan=' +
-                    jenis_pemeriksaan + '&status_finalisasi=All&nama_laporan=Radiologi';
+                    jenis_pemeriksaan + '&status_finalisasi=' + status_finalisasi + '&nama_laporan=' + nama_laporan;
             }
 
         </script>
