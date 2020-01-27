@@ -67,7 +67,7 @@
                       </div>
                       <div class="col-md-8 p-0">
                         <div class="input-icon" id="identitas-ktp">
-                          <input type="pokok" id="ktp" name="ktp" class="form-control input-full" placeholder="KTP" value="">
+                          <input type="pokok" id="ktp" name="ktp" class="form-control input-full" placeholder="3322180323220001" value="">
                           <span id="ktp_icon" class="input-icon-addon">
                           </span>
                         </div>
@@ -196,13 +196,13 @@
                       <label class="col-md-4 col-form-label" style="text-align: left;">Alamat</label>
                       <div class="col-md-8 p-0">
                         <textarea id="alamat" name="alamat" rows="2" class="form-control input-full"
-                          placeholder="Alamat"></textarea>
+                          placeholder="Jalan Kenangan No 21"></textarea>
                       </div>
                     </div>
                     <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Telepon</label>
                       <div class="col-md-8 p-0">
-                        <input type="text" id="telp" name="telp" class="form-control input-full" placeholder="Telepon" value="">
+                        <input type="text" id="telp" name="telp" class="form-control input-full" placeholder="08123456789" value="">
                       </div>
                     </div>
                     <div class="form-group form-inline">
