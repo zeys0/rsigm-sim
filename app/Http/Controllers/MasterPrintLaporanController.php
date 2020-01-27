@@ -84,9 +84,9 @@ class MasterPrintLaporanController extends Controller
         $data['dataDetail'] = json_decode($data['data']);
 
         $content        = view('pages.printTemplate.template_laporan_pdf', $data)->render();
-        $html2pdf       = new Html2Pdf('P', 'A4', 'en');
+        $html2pdf       = new Html2Pdf('P', 'F4', 'en');
         ob_end_clean();
         $html2pdf->writeHTML($content);
-        $html2pdf->output($filename, 'D');
+        $html2pdf->output();
     }
 }
