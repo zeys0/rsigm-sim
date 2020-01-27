@@ -202,7 +202,7 @@
                     <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Telepon</label>
                       <div class="col-md-8 p-0">
-                        <input type="text" id="telp" name="telp" class="form-control input-full" placeholder="Telepon" value="">
+                        <input type="text" id="telp" name="telp" class="form-control input-full" placeholder="Contoh : 085XXXXXXXXX" value="">
                       </div>
                     </div>
                     <div class="form-group form-inline">
