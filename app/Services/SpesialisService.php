@@ -68,8 +68,8 @@ class SpesialisService
                     ->where('log_table', '=', 'log_spesialis')
                     ->first();
                     
-                if (isset($request->dokter_id)) {
-                    $dokterId = $request->dokter_id;
+                if (isset($request->spesialis_dokterid)) {
+                    $dokterId = $request->spesialis_dokterid;
                 } else {
                     $dokterId = LogSpesialis::where('log_pendaftaran_id', '=', $logSpesialisId)->first()->dokter_id;
                 }
@@ -106,16 +106,13 @@ class SpesialisService
             DB::commit();
             $response   = array(
                 'status'        => true,
-                'message'       => 'Edit Transaksi Sukses',
-                'kode_trans'    => $request->kode_jual
+                'message'       => 'Simpan Resep Sukses',
             );
         } catch (\Exception $e) {
             DB::rollback();
-            //throw $th;
             $response   = array(
                 'status'        => false,
-                'message'       => 'Simpan Transaksi Gagal.',
-                'note'          => $e->getMessage()
+                'message'       => 'Simpan Resep Gagal.',
             );
         }
         return response()->json($response);
