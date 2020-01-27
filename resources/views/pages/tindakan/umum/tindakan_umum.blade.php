@@ -67,6 +67,15 @@
                     </div>
                     <div class="form-group row align-items-center">
                         <div class="col-md-4">
+                            <label for="kode">Kode Tindakan</label>
+                        </div>
+                        <div class="col-md-8">
+                            <input type="text" name="kode" id="kode" class="form-control required"
+                                placeholder="Kode Tindakan">
+                        </div>
+                    </div>
+                    <div class="form-group row align-items-center">
+                        <div class="col-md-4">
                             <label for="harga">Harga</label>
                         </div>
                         <div class="col-md-8">
@@ -146,6 +155,7 @@
 
             let id = $(this).data('id');
             let tindakan = $(this).data('tindakan');
+            let kode = $(this).data('kode');
             let harga = $(this).data('harga');
 
             $('#header-modal').css('background-color', '#FFAD46');
@@ -158,6 +168,7 @@
             $('#type-submit').val('edit');
             $('#tindakan').val(tindakan);
             $('#harga').val(harga);
+            $('#kode').val(kode);
             $('#id').val(id);
             $('#tindakanModal').modal('show');
         });

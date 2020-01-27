@@ -29,6 +29,7 @@ class TindakanController extends Controller
                                     <button class="btn btn-warning btn-xs btn-edit"
                                         data-id="'          . $tindakan->id         . '" 
                                         data-tindakan="'    . $tindakan->tindakan   . '" 
+                                        data-kode="'        . $tindakan->kode_tindakan   . '" 
                                         data-harga="'       . $tindakan->harga      . '">
                                     <i class="icon-note"></i></button>
                                     <button class="btn btn-xs btn-danger btn-delete" 
@@ -57,30 +58,43 @@ class TindakanController extends Controller
             $request,
             [
                 'tindakan' => 'required',
+                'kode' => 'required',
                 'harga' => 'required'
             ]
         );
 
-        $store = MasterTindakan::create(
-            [
-                "type" => 'IGD',
-                "tindakan" => $request->tindakan,
-                "harga" => $request->harga,
-            ]
-        );
+        $checkKode = MasterTindakan::where('kode_tindakan', '=', $request->kode)->count();
+        $checkKodeID = MasterTindakan::where('kode_tindakan', '=', $request->kode)->where('id', '=', $request->id)->count();
 
-        if ($store) {
-            $response = [
-                'status' => true,
-                'message' => 'Tambah data sukses'
-            ];
-        } else {
-            $response = [
-                'status' => false,
-                'message' => 'Tambah data gagal'
-            ];
+        if ($checkKode == 0 or $checkKodeID == 1) {
+            $resultStore = MasterTindakan::create(
+                [
+                    "type" => 'IGD',
+                    "tindakan" => $request->tindakan,
+                    "kode_tindakan" => $request->kode,
+                    "harga" => $request->harga,
+                ]
+            );
         }
 
+        if (!isset($resultStore)) {
+            $response   = array(
+                'status'    => false,
+                'message'   => 'Tambah data gagal. Kode tindakan telah ada!'
+            );
+        } else {
+            if ($resultStore) {
+                $response   = array(
+                    'status'    => true,
+                    'message'   => 'Tambah data sukses.'
+                );
+            } else {
+                $response   = array(
+                    'status'    => false,
+                    'message'   => 'Tambah data gagal.'
+                );
+            }
+        }
         return response()->json($response);
     }
 
@@ -100,30 +114,41 @@ class TindakanController extends Controller
             $request,
             [
                 'tindakan' => 'required',
+                'kode' => 'required',
                 'harga' => 'required'
             ]
         );
 
-        $update = MasterTindakan::where('id', '=', $request->id)
-            ->update([
-                "type" => 'IGD',
-                "tindakan" => $request->tindakan,
-                "harga" => $request->harga,
-            ]);
+        $checkKode = MasterTindakan::where('kode_tindakan', '=', $request->kode)->count();
+        $checkKodeID = MasterTindakan::where('kode_tindakan', '=', $request->kode)->where('id', '=', $request->id)->count();
 
-
-        if ($update) {
-            $response = [
-                'status' => true,
-                'message' => 'Update data sukses'
-            ];
-        } else {
-            $response = [
-                'status' => false,
-                'message' => 'Update data gagal'
-            ];
+        if ($checkKode == 0 or $checkKodeID == 1) {
+            $resultUpdate = MasterTindakan::where('id', '=', $request->id)
+                ->update(
+                    [
+                        'kode_tindakan'     => $request->kode,
+                    ]
+                );
         }
 
+        if (!isset($resultUpdate)) {
+            $response   = array(
+                'status'    => false,
+                'message'   => 'Update data gagal. Kode tindakan telah ada!'
+            );
+        } else {
+            if ($resultUpdate) {
+                $response   = array(
+                    'status'    => true,
+                    'message'   => 'Update data sukses.'
+                );
+            } else {
+                $response   = array(
+                    'status'    => false,
+                    'message'   => 'Update data gagal.'
+                );
+            }
+        }
         return response()->json($response);
     }
 
