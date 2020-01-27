@@ -38,7 +38,7 @@ class SpesialisService
             $spesialisId,
             json_encode($information),
             $request->dokter_id,
-            isset($request->finalize) ? StatusTransaksi::DONE : StatusTransaksi::READY,
+            isset($request->finalize) ? StatusTransaksi::DONE : StatusTransaksi::READY
         );
 
         $logSpesialisId = $request->spesialis_id;
@@ -63,9 +63,9 @@ class SpesialisService
             );
             
             $logResep = LogResep::where('log_type', '=', 'Spesialis')
-            ->where('log_id', '=', $logSpesialisId)
-            ->where('log_table', '=', 'log_spesialis')
-            ->first();
+                ->where('log_id', '=', $logSpesialisId)
+                ->where('log_table', '=', 'log_spesialis')
+                ->first();
                 
             if (isset($request->dokter_id)) {
                 $dokterId = $request->dokter_id;
