@@ -169,7 +169,20 @@ class PendaftaranController extends Controller
             ->addColumn(
                 'action_modal',
                 function ($dataPendaftaranPasien) {
-                    return  '<a data-id="'.$dataPendaftaranPasien->pasien->id.'" class="btn btn-xs btn-round btn-success" id="btn-trig">
+                    return  '<a class="btn btn-xs btn-round btn-success" id="btn-trig"
+                                    data-id="'.$dataPendaftaranPasien->pasien->id.'" 
+                                    data-norm="'.$dataPendaftaranPasien->pasien->nomor_rm.'"
+                                    data-tgllhr="'.$dataPendaftaranPasien->pasien->tanggal_lahir.'"
+                                    data-nama="'.$dataPendaftaranPasien->pasien->nama.'"
+                                    data-kelamin="'.$dataPendaftaranPasien->pasien->kelamin.'"
+                                    data-nikah="'.$dataPendaftaranPasien->pasien->status_pernikahan.'"
+                                    data-telp="'.$dataPendaftaranPasien->pasien->telp.'"
+                                    data-alamat="'.$dataPendaftaranPasien->pasien->alamat.'"
+                                    data-kelurahan="'.$dataPendaftaranPasien->pasien->wilayah_kelurahan->nama.'"
+                                    data-kecamatan="'.$dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->nama.'"
+                                    data-kota="'.$dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->nama.'"
+                                    data-provinsi="'.$dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi->nama.'"
+                                    >
                     <i class="la flaticon-search-2"></i> 
                 </a>'; 
                 }
@@ -436,4 +449,5 @@ class PendaftaranController extends Controller
 
         return response()->json($response);
     }
+
 }

@@ -93,10 +93,16 @@
             <span aria-hidden="true">×</span>
           </button>
         </div>
-        <div class="modal-body">
-          <b id="nama-pasien"></b>
+        <div class="modal-body" id="modal-body">
+    
         </div>
         <div class="modal-footer">
+          <div class="btn-group">
+            <a href="" class="btn btn-info" target="_blank"><i
+                    class="icon-printer"></i>&nbsp;&nbsp;Cetak label</a>
+            <a href="" class="btn btn-success" target="_blank"><i
+                    class="icon-printer"></i>&nbsp;&nbsp;Cetak kartu</a>
+        </div>
         </div> 
       </div>
     </div>
@@ -147,17 +153,26 @@
               }
             },
             { data: 'instalasi',  width: '100px'},
-            { data: 'pasien.nomor_rm',        class: 'text-center',   width: '100px' },
+            { data: 'pasien.nomor_rm',        class: 'text-center',   width: '120px' },
             { data: 'pasien.nama'             },
             { data: 'pasien.kelamin'          }, 
             { data: 'action_modal',                 class: 'text-center', width: '20px', orderable: false, searchable: false }
           ]
       });
+
       $('#tabel-data').on ('click', '#btn-trig', function(){
         $('#header-modal').css('background-color', '#31CE36');
         $('#header-modal').css('color', '#fff');
         $('#modal-detail').modal('show');
-    });
+        var element = $("#btn-trig").data();
+        var detail = ""
+        console.log(element.nama);
+        console.log(element.norm);
+
+
+      });
+
+
     }
   </script>
 @endpush
