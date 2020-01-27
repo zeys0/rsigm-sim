@@ -5,14 +5,14 @@ namespace App\Repositories;
 use App\LogRadiologi;
 use App\RadiologiImage;
 use App\Models\StatusTransaksi;
-use DB;
+use Illuminate\Support\Facades\DB;
 
 class LogRadiologiRepository implements LogRepository
 {
     /**
      * Ambil data log Radiologi.
      *
-     * @param int $radiologiId get radiologi id
+     * @param integer $radiologiId Id radiologi
      *
      * @return mixed
      */
@@ -24,7 +24,7 @@ class LogRadiologiRepository implements LogRepository
     /**
      * Ambil seluruh data log Radiologi untuk seorang pasien.
      *
-     * @param int $pasienId get pasien id
+     * @param int $pasienId Id Pasien
      *
      * @return mixed
      */
@@ -36,8 +36,8 @@ class LogRadiologiRepository implements LogRepository
     /**
      * Mengambil data log radiologi diantara 2 tanggal.
      *
-     * @param string $startDate Awal tanggal
-     * @param string $endDate   Akhir tanggal
+     * @param string $startDate Memberikan tanggal mulai data akan diambil
+     * @param string $endDate   Memberikan tanggal akhir data akan diambil
      *
      * @return mixed
      */
@@ -120,7 +120,7 @@ class LogRadiologiRepository implements LogRepository
                     'pasien_id' => $pasienId,
                     'information' => json_encode(array()),
                     'status' => StatusTransaksi::READY,
-                ], 
+                ],
                 $detail
             )
         );
@@ -154,10 +154,10 @@ class LogRadiologiRepository implements LogRepository
     /**
      * Update data log Radiologi.
      *
-     * @param int         $logRadiologiId get log radiologi id
-     * @param string|null $information    get information 
-     * @param int|null    $dokterId       get dokter id
-     * @param string|null $status         get status string
+     * @param int         $logRadiologiId Id radiologi
+     * @param string|null $information    Berisi informasi tambahan dari radiologi
+     * @param int|null    $dokterId       Id Dokter
+     * @param string|null $status         Status dari radiologi
      * 
      * @return mixed
      */
@@ -176,7 +176,7 @@ class LogRadiologiRepository implements LogRepository
     /**
      * Ambil data Radiologi Image.
      *
-     * @param int $radiologiId get radiologi id
+     * @param integer $radiologiId Id radiologi
      *
      * @return mixed
      */
