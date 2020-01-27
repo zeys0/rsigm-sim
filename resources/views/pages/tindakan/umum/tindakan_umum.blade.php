@@ -167,7 +167,8 @@
             $('#formTindakan').parsley().validate();
             $('#type-submit').val('edit');
             $('#tindakan').val(tindakan);
-            $('#harga').val(harga);
+            $('#harga').val(numeral($(this).data('harga')).format('0,0'));
+            $('#harga_asli').val(harga);
             $('#kode').val(kode);
             $('#id').val(id);
             $('#tindakanModal').modal('show');

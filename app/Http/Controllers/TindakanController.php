@@ -125,7 +125,10 @@ class TindakanController extends Controller
             $resultUpdate = MasterTindakan::where('id', '=', $request->id)
                 ->update(
                     [
-                        'kode_tindakan'     => $request->kode,
+                        "type" => 'IGD',
+                        "tindakan" => $request->tindakan,
+                        "kode_tindakan" => $request->kode,
+                        "harga" => $request->harga,
                     ]
                 );
         }
