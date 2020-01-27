@@ -115,16 +115,20 @@
                                       <i class="fas fa-plus"></i>
                                     </button>
                                   </div>
-                                  <select id="tenaga_medis_id-{{$riwayatPasien->id}}[]" name="tenaga_medis_id[]" class="form-group select2" style="width: 250px;">
-                                    @foreach($karyawanList as $dokter)
-                                    <option value="{{ $dokter->id }}">{{ $dokter->nama }}</option>
-                                    @endforeach
-                                  </select>
-                                  <select id="sebagai-{{$riwayatPasien->id}}[]" name="sebagai[]" class="form-group select2" style="width: 200px;">
-                                    <option value="Dokter Umum">Dokter Umum</option>
-                                    <option value="Dokter Spesialis">Dokter Spesialis</option>
-                                    <option value="Perawat">Perawat</option>
-                                  </select>
+                                  <div style="margin: 0px 6px;">
+                                    <select id="tenaga_medis_id-{{$riwayatPasien->id}}[]" name="tenaga_medis_id[]" class="form-group select2" style="width: 300px">
+                                      @foreach($karyawanList as $dokter)
+                                      <option value="{{ $dokter->id }}">{{ $dokter->nama }}</option>
+                                      @endforeach
+                                    </select>
+                                  </div>
+                                  <div>
+                                    <select id="sebagai-{{$riwayatPasien->id}}[]" name="sebagai[]" class="form-group select2" style="width: 250px;">
+                                      <option value="Dokter Umum">Dokter Umum</option>
+                                      <option value="Dokter Spesialis">Dokter Spesialis</option>
+                                      <option value="Perawat">Perawat</option>
+                                    </select>
+                                  </div>
                                 </div>
                               </div>
                             </div>
