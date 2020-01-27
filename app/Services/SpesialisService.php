@@ -19,48 +19,7 @@ class SpesialisService
     {
         $this->logSpesialisRepository = $logSpesialisRepository;
     }
-
-        /**
-     * @param int $pendaftaranId
-     * @param int $userId
-     * @param int $pasienId
-     * @param $referensi
-     */
-    public function createSpesialis(int $pendaftaranId, int $userId, int $pasienId, int $dokterId)
-    {
-        $logId = LogSpesialis::create(
-            [
-                'log_pendaftaran_id' => $pendaftaranId,
-                'datetime' => date('Y-m-d H:i:s'),
-                'user_id' => $userId,
-                'pasien_id' => $pasienId,
-                'dokter_id' => $dokterId,
-                'information' => [],
-                'status' => StatusTransaksi::READY,
-            ]
-        )->id;
-
-        $logResepId = LogResep::create(
-            [
-                'log_type'      => 'Spesialis',
-                'log_table'     => 'log_spesialis',
-                'log_id'        => $logId,
-                'user_id'       => Auth::user()->id,
-                'dokter_id'     => $dokterId
-            ]
-        )->id;
-
-        return  $this->riwayatPasienRepository->create(
-            $pendaftaranId,
-            $pasienId,
-            '',
-            LogType::SPESIALIS,
-            'log_spesialis',
-            $logId,
-            ''
-        );
-    }
-
+    
     /**
      * Update data log Spesialis.
      *
