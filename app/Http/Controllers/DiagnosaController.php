@@ -19,6 +19,7 @@ class DiagnosaController extends Controller
     {
         $validasi = array(
             'diagnosa'  => 'required|unique:master_diagnosa',
+            'kode_diagnosa' => 'required|unique:master_diagnosa,kode_diagnosa,NULL,id,deleted_at,NULL',
         );
 
         $validator = Validator::make($request->all(), $validasi);
@@ -35,6 +36,7 @@ class DiagnosaController extends Controller
 
         $resultCreate = MasterDiagnosa::create(
             [
+                'kode_diagnosa'     => $request->kode_diagnosa,
                 'log_type'          => 'odontogram',
                 'diagnosa'          => $request->diagnosa,
                 'master_unit_id'    => 0
@@ -62,6 +64,7 @@ class DiagnosaController extends Controller
             $request,
             [
                 'id'        => 'required',
+                'kode_diagnosa' => 'required',
                 'diagnosa'  => 'required',
             ]
         );
@@ -73,6 +76,7 @@ class DiagnosaController extends Controller
             $resultUpdate = MasterDiagnosa::where('id', '=', $request->id)
                 ->update(
                     [
+                        'kode_diagnosa' => $request->kode_diagnosa,
                         'diagnosa'  => $request->diagnosa,
                     ]
                 );
@@ -80,10 +84,11 @@ class DiagnosaController extends Controller
             $resultUpdate = MasterDiagnosa::where('id', '=', $request->id)
                 ->update(
                     [
+                        'kode_diagnosa' => $request->kode_diagnosa,
                         'diagnosa'  => $request->diagnosa,
                     ]
                 );
-        }
+        } 
 
 
         if (!isset($resultUpdate)) {
@@ -142,10 +147,12 @@ class DiagnosaController extends Controller
                     return '<div class="btn-group">
                                 <button id="btn-ubah" class="btn btn-xs btn-warning"
                                     data-id="'          . $data->id      . '"
+                                    data-kode-diagnosa="'          . $data->kode_diagnosa      . '"
                                     data-diagnosa="'    . $data->diagnosa    . '"
                                     ><i class="icon-note"></i></button>
                                 <button id="btn-hapus" class="btn btn-xs btn-danger"
                                     data-id="'          . $data->id      . '"
+                                    data-kode-diagnosa="'          . $data->kode_diagnosa      . '"
                                     data-diagnosa="'    . $data->diagnosa    . '"
                                     ><i class="icon-trash"></i></button>
                             </div>';
