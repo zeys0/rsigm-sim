@@ -119,12 +119,5 @@ class AppServiceProvider extends ServiceProvider
                 $view->with('obatList', $masterObatRepository->getAllObatAsOptions());
             }
         );
-
-        View::composer(
-            'pages.resep.form_resep',
-            function ($view) use ($masterDataService) {
-                $view->with('obatList', $masterDataService->getObat());
-            }
-        );
     }
 }
