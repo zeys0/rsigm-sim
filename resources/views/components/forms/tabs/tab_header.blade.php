@@ -9,6 +9,7 @@
             href="#area-tab-{{ $loop->index }}-{{ $riwayatPasien->id }}"
             role="tab"
             style="text-align: left; padding-left: 5px;"
+            onclick="setButtonActive(this);"
         >
           {{ $tabName }}
         </a>
