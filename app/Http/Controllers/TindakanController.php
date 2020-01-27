@@ -64,9 +64,8 @@ class TindakanController extends Controller
         );
 
         $checkKode = MasterTindakan::where('kode_tindakan', '=', $request->kode)->count();
-        $checkKodeID = MasterTindakan::where('kode_tindakan', '=', $request->kode)->where('id', '=', $request->id)->count();
 
-        if ($checkKode == 0 or $checkKodeID == 1) {
+        if ($checkKode == 0) {
             $resultStore = MasterTindakan::create(
                 [
                     "type" => 'IGD',
