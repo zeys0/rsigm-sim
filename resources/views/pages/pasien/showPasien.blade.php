@@ -238,7 +238,7 @@
                                                                 <th style="text-align: center; vertical-align: middle;">Log Table</th>
                                                                 <th style="text-align: center; vertical-align: middle;">Tgl. Daftar</th>
                                                                 <th style="text-align: center; vertical-align: middle;">Keterangan</th>
-                                                                <!-- <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i></th> -->
+                                                                <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i></th>
                                                             </tr>
                                                         </thead>
                                                     </table>
@@ -347,7 +347,7 @@
               }
             },
             { data: 'keterangan',  width: '100px'},
-            // { data: 'action',                 class: 'text-center', width: '20px', orderable: false, searchable: false }
+            { data: 'action',                 class: 'text-center', width: '20px', orderable: false, searchable: false }
           ]
       });
     }
