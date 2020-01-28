@@ -67,17 +67,17 @@
                       </div>
                       <div class="col-md-8 p-0">
                         <div class="input-icon" id="identitas-ktp">
-                          <input type="pokok" id="ktp" name="ktp" class="form-control input-full" placeholder="KTP" value="">
+                          <input type="pokok" id="ktp" name="ktp" class="form-control input-full" placeholder="33221803********" value="">
                           <span id="ktp_icon" class="input-icon-addon">
                           </span>
                         </div>
                         <div class="input-icon" id="identitas-sim">
-                          <input type="text" id="sim" name="sim" class="form-control input-full" placeholder="SIM" value="">
+                          <input type="text" id="sim" name="sim" class="form-control input-full" placeholder="970214******" value="">
                           <span id="sim_icon" class="input-icon-addon">
                           </span>
                         </div>
                         <div class="input-icon" id="identitas-passport">
-                          <input type="text" id="passport" name="passport" class="form-control input-full" placeholder="Passport" value="">
+                          <input type="text" id="passport" name="passport" class="form-control input-full" placeholder="A456****" value="">
                           <span id="passport_icon" class="input-icon-addon">
                           </span>
                         </div>
@@ -196,13 +196,13 @@
                       <label class="col-md-4 col-form-label" style="text-align: left;">Alamat</label>
                       <div class="col-md-8 p-0">
                         <textarea id="alamat" name="alamat" rows="2" class="form-control input-full"
-                          placeholder="Alamat"></textarea>
+                          placeholder="Jalan Kaligawe Raya No 4"></textarea>
                       </div>
                     </div>
                     <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Telepon</label>
                       <div class="col-md-8 p-0">
-                        <input type="text" id="telp" name="telp" class="form-control input-full" placeholder="Contoh : 085XXXXXXXXX" value="">
+                        <input type="text" id="telp" name="telp" class="form-control input-full" placeholder="081234******" value="">
                       </div>
                     </div>
                     <div class="form-group form-inline">
