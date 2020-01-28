@@ -38,9 +38,10 @@ class MasterPrintLaporanController extends Controller
             $data->jenis_pemeriksaan = $request->jenis_pemeriksaan;
         }
 
-        $filename  = 'Laporan_Radiologi_' . date('YmdHis') . '.xlsx';
-        $data->request = $request;
-        $this->exportExcel($data, $filename);
+        $filename       = 'Laporan_Radiologi_' . date('YmdHis') . '.xlsx';
+        $template       = 'template_laporan.xls';
+        $data->request  = $request;
+        $this->exportExcel($data, $filename, $template);
     }
 
     /**
@@ -66,6 +67,7 @@ class MasterPrintLaporanController extends Controller
         }
 
         $filename                       = 'Laporan_Radiologi_' . date('YmdHis') . '.pdf';
+        $template                      = 'template_laporan_pdf';
         $data['data']->nama_laporan     = 'Laporan ' . $request->nama_laporan;
         $data['data']->tanggal_awal     = $request->tanggal_awal;
         $data['data']->tanggal_akhir    = $request->tanggal_akhir;
@@ -74,7 +76,11 @@ class MasterPrintLaporanController extends Controller
         $data['data']->totalData        = $data['data']->count();
         $data['dataDetail']             = json_decode($data['data']);
 
-        $this->exportPdf($data, $filename);
+        $this->exportPdf(
+            $data,
+            $filename,
+            $template
+        );
     }
 
     /**
@@ -82,12 +88,13 @@ class MasterPrintLaporanController extends Controller
      * 
      * @param object|array $data     menerima data yang akan ditampilkan
      * @param string       $filename menerima nama file yang akan disave
+     * @param string       $template menerima template dalam format html yang sudah dilayout
      * 
      * @return mixed
      */
-    public function exportPdf($data, $filename)
+    public function exportPdf($data, $filename, $template)
     {
-        $content        = view('pages.printTemplate.template_laporan_pdf', $data)->render();
+        $content        = view('pages.printTemplate.' . $template, $data)->render();
         $html2pdf       = new Html2Pdf('P', 'A4', 'en');
         ob_end_clean();
         $html2pdf->writeHTML($content);
@@ -99,14 +106,15 @@ class MasterPrintLaporanController extends Controller
      * 
      * @param object|array $data     menerima data yang akan ditampilkan
      * @param string       $filename menerima nama file yang akan disave
+     * @param string       $template menerima template dalam format xls
      * 
      * @return mixed
      */
-    public function exportExcel($data, $filename)
+    public function exportExcel($data, $filename, $template)
     {
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         header('Content-Disposition: attachment; filename="' . $filename . '"');
-        $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load(public_path('template/template_laporan.xls'));
+        $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load(public_path('template/' . $template));
 
         $sheet = $spreadsheet->setActiveSheetIndex(0);
         $sheet->setCellValue('A10', 'Laporan ' . $data->request->nama_laporan);
