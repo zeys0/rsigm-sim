@@ -49,10 +49,11 @@
               </tr>
             @endforeach
               <tr>
-                <td colspan="5">
-                  Total: 
-                </td>
-                <td id="subtotal" colspan="2"></td>
+                <th colspan="5" style="text-align: right; padding-right: 23px !important; font-size: 18px;">
+                  Total : 
+                </th>
+                <th id="subtotal" style="text-align: right; padding-right: 23px !important; font-size: 18px;"></th>
+                <th></th>
               </tr>
           </tbody>
         </table>
