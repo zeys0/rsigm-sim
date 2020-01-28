@@ -1,5 +1,5 @@
 @component('components.base_form_kunjungan', ['title' => 'Spesialis - '.$data['unit'], 'riwayatPasien' =>
-$riwayatPasien])
+$riwayatPasien,'data'=>$data])
 <form id="form-{{$riwayatPasien->id}}" method="POST" action="{{ url('spesialis/update') }}"
     enctype="multipart/form-data">
     {{ csrf_field() }} {{ method_field('POST') }}
