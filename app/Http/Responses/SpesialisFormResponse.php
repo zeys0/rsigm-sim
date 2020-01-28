@@ -72,9 +72,15 @@ class SpesialisFormResponse implements Responsable
             }
         }
 
+        if ($dataResep     = $this->spesialis->resep!=null) {
+            $dataResep     = $this->spesialis->resep->resep_detail;
+        } else {
+            $dataResep     = [];
+        }
+
         $finalisasi  = LogSpesialis::with('dokter:id,nama')->where('log_pendaftaran_id', '=', $data['log_pendaftaran_id'])->first();
 
-        return compact('data', 'form', 'riwayatPasien', 'dataOdontogram', 'dataMukosa', 'finalisasi');
+        return compact('data', 'form', 'riwayatPasien', 'dataOdontogram', 'dataMukosa', 'finalisasi', 'dataResep');
     }
 
     protected function getMergedData()
