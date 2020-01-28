@@ -1,4 +1,5 @@
-@component('components.base_form_kunjungan', ['title' => 'ORAL SCREENING', 'riwayatPasien' => $riwayatPasien])
+@component('components.base_form_kunjungan', ['title' => 'ORAL SCREENING', 'riwayatPasien' => $riwayatPasien,
+'data'=>$data])
 <form id="form-oral-screening-{{$riwayatPasien->id}}" method="POST" action="{{ url('oralScreening/update') }}">
   {{ csrf_field() }} {{ method_field('POST') }}
   <input type="hidden" name="log_id" value="{{$riwayatPasien->log_id}}">
@@ -8,7 +9,8 @@
         <div class="col-md-6 col-12">
           <div class="form-group form-inline">
             <label class="col-form-label" style="text-align: left;">Element Gigi</label>
-            <select id="element_gigi-{{$riwayatPasien->id}}" name="element_gigi" class="form-group input-full required select2" style="width: 100%;">
+            <select id="element_gigi-{{$riwayatPasien->id}}" name="element_gigi"
+              class="form-group input-full required select2" style="width: 100%;">
               <option value="11">11</option>
               <option value="12">12</option>
               <option value="13">13</option>
@@ -71,35 +73,39 @@
             </select>
           </div>
           <div class="form-group form-inline">
-              <label class="col-form-label" style="text-align: left;">Sisi Gigi</label>
-              <select id="sisi_gigi-{{$riwayatPasien->id}}" name="sisi_gigi" class="form-group input-full required select2" style="width: 100%;">
-                @foreach($sisiGigi as $sisiGigi)
-                <option value="{{ $sisiGigi->nm }}">{{ $sisiGigi->nm }}</option>
-                @endforeach
-              </select>
-            </div>
+            <label class="col-form-label" style="text-align: left;">Sisi Gigi</label>
+            <select id="sisi_gigi-{{$riwayatPasien->id}}" name="sisi_gigi"
+              class="form-group input-full required select2" style="width: 100%;">
+              @foreach($sisiGigi as $sisiGigi)
+              <option value="{{ $sisiGigi->nm }}">{{ $sisiGigi->nm }}</option>
+              @endforeach
+            </select>
+          </div>
         </div>
         <div class="col-md-6 col-12">
           <div class="form-group form-inline">
             <label class="col-form-label" style="text-align: left;">Diagnosa</label>
-            <select id="diagnosa_gigi-{{$riwayatPasien->id}}" name="diagnosa_gigi" class="form-group input-full required select2" style="width: 100%;">
-                @foreach($diagnosa as $diagnosa)
-                <option value="{{ $diagnosa->nama_diagnosis }}">{{ $diagnosa->nama_diagnosis }}</option>
-                @endforeach
+            <select id="diagnosa_gigi-{{$riwayatPasien->id}}" name="diagnosa_gigi"
+              class="form-group input-full required select2" style="width: 100%;">
+              @foreach($diagnosa as $diagnosa)
+              <option value="{{ $diagnosa->nama_diagnosis }}">{{ $diagnosa->nama_diagnosis }}</option>
+              @endforeach
             </select>
           </div>
           <div class="form-group form-inline">
             <label class="col-form-label" style="text-align: left;">Tindakan</label>
-            <select id="tindakan-{{$riwayatPasien->id}}" name="tindakan" class="form-group input-full required select2" style="width: 100%;">
-                @foreach($tindakan as $tindakan)
-                <option value="{{ $tindakan->nama_terapi }}">{{ $tindakan->nama_terapi }}</option>
-                @endforeach
+            <select id="tindakan-{{$riwayatPasien->id}}" name="tindakan" class="form-group input-full required select2"
+              style="width: 100%;">
+              @foreach($tindakan as $tindakan)
+              <option value="{{ $tindakan->nama_terapi }}">{{ $tindakan->nama_terapi }}</option>
+              @endforeach
             </select>
           </div>
         </div>
       </div>
       <div class="col-12 row">
-        <button type="button" class="btn btn-default" onclick="addItemIntoTable({{$riwayatPasien->id}});" style="margin-left: 5px;">Tambah</button>
+        <button type="button" class="btn btn-default" onclick="addItemIntoTable({{$riwayatPasien->id}});"
+          style="margin-left: 5px;">Tambah</button>
       </div>
       <div class="dropdown-divider"></div>
       <div class="table-responsive">
@@ -116,23 +122,26 @@
           <tbody>
             @if (isset($information))
             @foreach ($information as $information)
-              <tr>
-                <td>
-                  <input type="hidden" name="element[]" class="form-control input-sm" value="{{ $information->element }}">
-                  <input type="hidden" name="sisi[]" class="form-control input-sm" value="{{ $information->sisi }}">
-                  <input type="hidden" name="diagnosa[]" class="form-control input-sm" value="{{ $information->diagnosa }}">
-                  <input type="hidden" name="tindakan[]" class="form-control input-sm" value="{{ $information->tindakan }}">
-                  {{ $information->element }}
-                </td>
-                <td>{{ $information->sisi }}</td>
-                <td>{{ $information->diagnosa }}</td>
-                <td>{{ $information->tindakan }}</td>
-                <td style="text-align: center;">
-                  <button id="btn-hapus" type="button" class="btn btn-danger btn-xs btn-round" onclick="hapus_row_oral_screening(this, 'tabel-data-{{$riwayatPasien->id}}');">
-                    <i class="icon-trash"></i>
-                  </button>
-                </td>
-              </tr>
+            <tr>
+              <td>
+                <input type="hidden" name="element[]" class="form-control input-sm" value="{{ $information->element }}">
+                <input type="hidden" name="sisi[]" class="form-control input-sm" value="{{ $information->sisi }}">
+                <input type="hidden" name="diagnosa[]" class="form-control input-sm"
+                  value="{{ $information->diagnosa }}">
+                <input type="hidden" name="tindakan[]" class="form-control input-sm"
+                  value="{{ $information->tindakan }}">
+                {{ $information->element }}
+              </td>
+              <td>{{ $information->sisi }}</td>
+              <td>{{ $information->diagnosa }}</td>
+              <td>{{ $information->tindakan }}</td>
+              <td style="text-align: center;">
+                <button id="btn-hapus" type="button" class="btn btn-danger btn-xs btn-round"
+                  onclick="hapus_row_oral_screening(this, 'tabel-data-{{$riwayatPasien->id}}');">
+                  <i class="icon-trash"></i>
+                </button>
+              </td>
+            </tr>
             @endforeach
             @endif
           </tbody>
@@ -144,7 +153,8 @@
       <div class="form-group form-inline">
         <div class="btn-group" style="margin-top: 20px;">
           <button type="button" class="btn btn-lg btn-warning">Batal</button>
-          <button type="button" class="btn btn-lg btn-success" onclick="submit_form('form-oral-screening-{{$riwayatPasien->id}}');">Simpan</button>
+          <button type="button" class="btn btn-lg btn-success"
+            onclick="submit_form('form-oral-screening-{{$riwayatPasien->id}}');">Simpan</button>
         </div>
       </div>
     </div>
@@ -154,60 +164,60 @@
 <div class="col-md-12 col-12">
   <div class="dropdown-divider"></div>
   <div class="row">
-  <div class="col-md-6 col-12">
-    <b>Rujukan Dari</b>
-    <table>
-      @if ($riwayatPasien->rujukan_ke<>null)
-        <tr>
-          <td>Dokter yang merujuk</td>
-          <td>:</td>
-          <td>{{ $riwayatPasien->rujukan_ke->dokter_asal->nama }}</td>
-        </tr>
-        <tr>
-          <td>Poli/Unit</td>
-          <td>:</td>
-          <td>{{ $riwayatPasien->rujukan_ke->riwayat_pasien_asal->log_type }}</td>
-        </tr>
-        <tr>
-          <td>Dokter yang dirujuk</td>
-          <td>:</td>
-          <td>{{ $riwayatPasien->rujukan_ke->dokter->nama }}</td>
-        </tr>
-        <tr>
-          <td>Keterangan</td>
-          <td>:</td>
-          <td>{{ $riwayatPasien->rujukan_ke->description }}</td>
-        </tr>
-      @endif
-    </table>
-  </div>
-  <div class="col-md-6 col-12">
-    <b>Rujukan Ke</b>
-    <table>
-      @if ($riwayatPasien->rujukan_dari<>null)
-        <tr>
-          <td>Dokter yang merujuk</td>
-          <td>:</td>
-          <td>{{ $riwayatPasien->rujukan_dari->dokter_asal->nama }}</td>
-        </tr>
-        <tr>
-          <td>Poli/Unit</td>
-          <td>:</td>
-          <td>{{ $riwayatPasien->rujukan_dari->riwayat_pasien_rujukan->log_type }}</td>
-        </tr>
-        <tr>
-          <td>Dokter yang dirujuk</td>
-          <td>:</td>
-          <td>{{ $riwayatPasien->rujukan_dari->dokter->nama }}</td>
-        </tr>
-        <tr>
-          <td>Keterangan</td>
-          <td>:</td>
-          <td>{{ $riwayatPasien->rujukan_dari->description }}</td>
-        </tr>
-      @endif
-    </table>
-  </div>
+    <div class="col-md-6 col-12">
+      <b>Rujukan Dari</b>
+      <table>
+        @if ($riwayatPasien->rujukan_ke<>null)
+          <tr>
+            <td>Dokter yang merujuk</td>
+            <td>:</td>
+            <td>{{ $riwayatPasien->rujukan_ke->dokter_asal->nama }}</td>
+          </tr>
+          <tr>
+            <td>Poli/Unit</td>
+            <td>:</td>
+            <td>{{ $riwayatPasien->rujukan_ke->riwayat_pasien_asal->log_type }}</td>
+          </tr>
+          <tr>
+            <td>Dokter yang dirujuk</td>
+            <td>:</td>
+            <td>{{ $riwayatPasien->rujukan_ke->dokter->nama }}</td>
+          </tr>
+          <tr>
+            <td>Keterangan</td>
+            <td>:</td>
+            <td>{{ $riwayatPasien->rujukan_ke->description }}</td>
+          </tr>
+          @endif
+      </table>
+    </div>
+    <div class="col-md-6 col-12">
+      <b>Rujukan Ke</b>
+      <table>
+        @if ($riwayatPasien->rujukan_dari<>null)
+          <tr>
+            <td>Dokter yang merujuk</td>
+            <td>:</td>
+            <td>{{ $riwayatPasien->rujukan_dari->dokter_asal->nama }}</td>
+          </tr>
+          <tr>
+            <td>Poli/Unit</td>
+            <td>:</td>
+            <td>{{ $riwayatPasien->rujukan_dari->riwayat_pasien_rujukan->log_type }}</td>
+          </tr>
+          <tr>
+            <td>Dokter yang dirujuk</td>
+            <td>:</td>
+            <td>{{ $riwayatPasien->rujukan_dari->dokter->nama }}</td>
+          </tr>
+          <tr>
+            <td>Keterangan</td>
+            <td>:</td>
+            <td>{{ $riwayatPasien->rujukan_dari->description }}</td>
+          </tr>
+          @endif
+      </table>
+    </div>
   </div>
 </div>
 @endcomponent
@@ -215,30 +225,30 @@
 @push('javascript')
 <script>
   function addItemIntoTable(riwayatId) {
-    var action  =   "hapus_row_oral_screening(this, 'tabel-data-" + riwayatId + "')";
-    var tambah 	=   '<tr>' + 
-                      '<td>' + 
-                        '<input type="hidden" name="element[]" class="form-control input-sm" value="'   + $('#element_gigi-' + riwayatId).val()  + '">' + 
-                        '<input type="hidden" name="sisi[]" class="form-control input-sm" value="'      + $('#sisi_gigi-' + riwayatId).val()     + '">' +
-                        '<input type="hidden" name="diagnosa[]" class="form-control input-sm" value="'  + $('#diagnosa_gigi-' + riwayatId).val() + '">' +
-                        '<input type="hidden" name="tindakan[]" class="form-control input-sm" value="'  + $('#tindakan-' + riwayatId).val() + '">' +
-                        $('#element_gigi-' + riwayatId).val() +
-                      '</td>'+
-                      '<td>' + 
-                        $('#sisi_gigi-' + riwayatId).val() + 
-                      '</td>'+
-                      '<td>' + 
-                        $('#diagnosa_gigi-' + riwayatId).val() + 
-                      '</td>'+
-                      '<td>' + 
-                        $('#tindakan-' + riwayatId).val() + 
-                      '</td>'+
-                      '<td style="text-align: center;">'+
-                        '<button id="btn-hapus" type="button" class="btn btn-danger btn-xs btn-round" onclick="' + action +';">' +
-                          '<i class="icon-trash"></i>'+		
-                        '</button>'+ 
-                      '</td>'+
-                    '</tr>';
+    var action = "hapus_row_oral_screening(this, 'tabel-data-" + riwayatId + "')";
+    var tambah = '<tr>' +
+      '<td>' +
+      '<input type="hidden" name="element[]" class="form-control input-sm" value="' + $('#element_gigi-' + riwayatId).val() + '">' +
+      '<input type="hidden" name="sisi[]" class="form-control input-sm" value="' + $('#sisi_gigi-' + riwayatId).val() + '">' +
+      '<input type="hidden" name="diagnosa[]" class="form-control input-sm" value="' + $('#diagnosa_gigi-' + riwayatId).val() + '">' +
+      '<input type="hidden" name="tindakan[]" class="form-control input-sm" value="' + $('#tindakan-' + riwayatId).val() + '">' +
+      $('#element_gigi-' + riwayatId).val() +
+      '</td>' +
+      '<td>' +
+      $('#sisi_gigi-' + riwayatId).val() +
+      '</td>' +
+      '<td>' +
+      $('#diagnosa_gigi-' + riwayatId).val() +
+      '</td>' +
+      '<td>' +
+      $('#tindakan-' + riwayatId).val() +
+      '</td>' +
+      '<td style="text-align: center;">' +
+      '<button id="btn-hapus" type="button" class="btn btn-danger btn-xs btn-round" onclick="' + action + ';">' +
+      '<i class="icon-trash"></i>' +
+      '</button>' +
+      '</td>' +
+      '</tr>';
     $('#tabel-data-' + riwayatId).append(tambah);
   }
 </script>

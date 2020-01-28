@@ -1,5 +1,5 @@
 @component('components.base_form_kunjungan', ['title' => 'IGD - ' . $data['igd_type'], 'riwayatPasien' =>
-$riwayatPasien])
+$riwayatPasien, 'data'=>$data])
 <form id="form-{{$riwayatPasien->id}}" method="POST" action="{{ url('igd/update') }}">
     {{ csrf_field() }} {{ method_field('POST') }}
     <input type="hidden" id="igd_id" name="igd_id" value="{{ $data['id'] }}">
