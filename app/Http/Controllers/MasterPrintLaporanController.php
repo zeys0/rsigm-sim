@@ -67,7 +67,7 @@ class MasterPrintLaporanController extends Controller
         }
 
         $filename                       = 'Laporan_Radiologi_' . date('YmdHis') . '.pdf';
-        $template                      = 'template_laporan_pdf';
+        $template                       = 'template_laporan_pdf';
         $data['data']->nama_laporan     = 'Laporan ' . $request->nama_laporan;
         $data['data']->tanggal_awal     = $request->tanggal_awal;
         $data['data']->tanggal_akhir    = $request->tanggal_akhir;
