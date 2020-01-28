@@ -9,35 +9,35 @@
 <body style="font-size: 14px;">
     <table cellpadding="0" cellspacing="0">
         <tr>
-            <td style="width: 90px; border: 1px solid black;">
-                <img src="assets/img/logo-lengkap.png" style="width: 80px; margin: 5px;">
+            <td style="width: 149px; border: 1px solid black; text-align: center;">
+                <img src="assets/img/logo-lengkap.png" style="width: 90px; margin: 10px;">
             </td>
-            <td style="width: 420px; border: 1px solid black;">
+            <td style="width: 589px; border: 1px solid black;">
                 <table>
                     <tr>
-                        <td style="text-align: center; width: 420px;">KEMENTRIAN RISET, TEKNOLOGI DAN PENDIDIKAN TINGGI
+                        <td style="text-align: center; width: 585px;">KEMENTRIAN RISET, TEKNOLOGI DAN PENDIDIKAN TINGGI
                         </td>
                     </tr>
                     <tr>
-                        <td style="text-align: center; width: 420px; font-weight: bold;">UNIVERSITAS ISLAM SULTAN AGUNG
+                        <td style="text-align: center; width: 585px; font-weight: bold;">UNIVERSITAS ISLAM SULTAN AGUNG
                         </td>
                     </tr>
                     <tr>
-                        <td style="text-align: center; width: 420px; font-weight: bold;">RUMAH SAKIT ISLAM GIGI DAN
+                        <td style="text-align: center; width: 585px; font-weight: bold;">RUMAH SAKIT ISLAM GIGI DAN
                             MULUT</td>
                     </tr>
                     <tr>
-                        <td style="text-align: center; width: 420px;">JL. RAYA KALIGAWE KM.4 SEMARANG</td>
+                        <td style="text-align: center; width: 585px;">JL. RAYA KALIGAWE KM.4 SEMARANG</td>
                     </tr>
                     <tr>
-                        <td style="text-align: center; width: 420px;">TELP (024) 6581803</td>
+                        <td style="text-align: center; width: 585px;">TELP (024) 6581803</td>
                     </tr>
                     <tr>
-                        <td style="text-align: center; width: 420px;">EMAIL : RSIGM@GMAIL.COM</td>
+                        <td style="text-align: center; width: 585px;">EMAIL : RSIGM@GMAIL.COM</td>
                     </tr>
                 </table>
             </td>
-            <td style="width: 195px; border: 1px solid black; padding: 5px;">
+            <!-- <td style="width: 195px; border: 1px solid black; padding: 5px;">
                 <table>
                     <tr>
                         <td style="width: 80px;">Laporan</td>
@@ -59,7 +59,20 @@
                     <tr>
                     </tr>
                 </table>
-            </td>
+            </td> -->
+        </tr>
+    </table>
+    <h3 style="margin: 15px 0px; text-align: center;">{{$data->nama_laporan}}</h3>
+    <table cellpadding="0" cellspacing="0">
+        <tr>
+            <td style="width: 130px;">Jenis Pemeriksaan</td>
+            <td>:</td>
+            <td>{{ ucfirst($data->jenis_pemeriksaan) }}</td>
+        </tr>
+        <tr>
+            <td>Periode</td>
+            <td>:</td>
+            <td>{{ $data->tanggal_awal }} s.d {{ $data->tanggal_akhir }}</td>
         </tr>
     </table>
     <table cellpadding="0" cellspacing="0" style=" margin-top: 2em;">
@@ -110,8 +123,16 @@
                 {{ $detail->teknik_radiologi->nama }}</td>
         </tr>
         @endforeach
+        <tr>
+            <td colspan="2"
+                style="text-align: center; vertical-align: middle; border: 1px solid black; background: #ddd;">Total
+                Data</td>
+            <td style="text-align: center; vertical-align: middle; border: 1px solid black;">{{ $data->totalData }}</td>
+        </tr>
     </table>
-
+    <page_footer>
+        <p>Dicetak oleh {{ $data->printedBy }} pada {{ $data->printDate }}</p>
+    </page_footer>
 </body>
 
 </html>
