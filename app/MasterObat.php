@@ -25,7 +25,7 @@ class MasterObat extends Model
     {
         return $this->belongsTo('App\MasterObatSupplier', 'supplier_id', 'id');
     }
-
+    
     public function master_obat_kategori()
     {
         return $this->belongsTo('App\MasterObatKategori', 'kategori_id', 'id');
