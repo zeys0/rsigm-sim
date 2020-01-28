@@ -40,7 +40,7 @@
                             <thead>
                                 <tr>
                                     <th>No</th>
-                                    <th>Kode Diagnosa</th>
+                                    <th>Kode</th>
                                     <th>Diagnosa</th>
                                     <th><i class="icon-grid"></i></th>
                                 </tr>
@@ -81,7 +81,7 @@
                                 <label
                                     class="col-md-4 col-form-label"
                                     style="text-align: left;"
-                                    >Kode Diagnosa</label
+                                    >Kode</label
                                 >
                                 <div class="col-md-8 p-0">
                                     <input id="id" name="id" type="hidden" />
@@ -90,7 +90,7 @@
                                         id="kode_diagnosa"
                                         name="kode_diagnosa"
                                         class="form-control input-full required"
-                                        placeholder="Kode Diagnosa"
+                                        placeholder="Kode"
                                         required
                                         data-parsley-errors-messages-disabled
                                     />
