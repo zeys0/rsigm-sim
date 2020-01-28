@@ -58,20 +58,20 @@
                     <input type="hidden" id="id" name="id">
                     <div class="form-group row align-items-center">
                         <div class="col-md-4">
+                            <label for="kode">Kode</label>
+                        </div>
+                        <div class="col-md-8">
+                            <input type="text" name="kode" id="kode" class="form-control required"
+                                placeholder="Kode Tindakan">
+                        </div>
+                    </div>
+                    <div class="form-group row align-items-center">
+                        <div class="col-md-4">
                             <label for="tindakan">Tindakan</label>
                         </div>
                         <div class="col-md-8">
                             <input type="text" name="tindakan" id="tindakan" class="form-control required"
                                 placeholder="Tindakan">
-                        </div>
-                    </div>
-                    <div class="form-group row align-items-center">
-                        <div class="col-md-4">
-                            <label for="kode">Kode Tindakan</label>
-                        </div>
-                        <div class="col-md-8">
-                            <input type="text" name="kode" id="kode" class="form-control required"
-                                placeholder="Kode Tindakan">
                         </div>
                     </div>
                     <div class="form-group row align-items-center">
@@ -148,7 +148,7 @@
             $('#formTindakan')[0].reset();
             $('#formTindakan').parsley().validate();
             $('#tindakanModal').modal('show');
-            $('#tindakan').focus();
+            $('#kode').focus();
         });
 
         $(document).on('click', '.btn-edit', function () {
@@ -172,6 +172,7 @@
             $('#kode').val(kode);
             $('#id').val(id);
             $('#tindakanModal').modal('show');
+            $('#kode').focus();
         });
 
         $('#btn-simpan').on('click', function () {
