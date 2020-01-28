@@ -216,6 +216,7 @@ Route::group(
                 Route::get('{id}', 'PendaftaranController@detailKunjunganPasien');
                 Route::get('detail/{id}', 'PendaftaranController@subInstalasi');
                 Route::get('getSubInstalasi', 'PendaftaranController@subInstalasi');
+                Route::get('cetakformulir/{id}', 'PendaftaranController@pdfFormulir');
             }
         );
 

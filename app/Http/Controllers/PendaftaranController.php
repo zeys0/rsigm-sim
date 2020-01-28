@@ -39,6 +39,7 @@ use Datatables;
 use DB;
 use Illuminate\Support\Facades\Log;
 use View;
+use Spipu\Html2Pdf\Html2Pdf;
 
 class PendaftaranController extends Controller
 {
@@ -169,9 +170,12 @@ class PendaftaranController extends Controller
             ->addColumn(
                 'action_modal',
                 function ($dataPendaftaranPasien) {
-                    return  '<a class="btn btn-xs btn-round btn-success" id="btn-trig"
-                                    data-id="'.$dataPendaftaranPasien->pasien->id.'" 
+                    return  '<a class="btn btn-xs btn-round btn-success btn-trig" 
+                                    data-id="'.$dataPendaftaranPasien->pasien->id.'"
+                                    data-iddaftar= "'.$dataPendaftaranPasien->id.'" 
+                                    data-nopendaftaran="'.$dataPendaftaranPasien->nomor_pendaftaran.'" 
                                     data-norm="'.$dataPendaftaranPasien->pasien->nomor_rm.'"
+                                    data-tglpendaftaran="'.$dataPendaftaranPasien->created_at.'"
                                     data-tgllhr="'.$dataPendaftaranPasien->pasien->tanggal_lahir.'"
                                     data-nama="'.$dataPendaftaranPasien->pasien->nama.'"
                                     data-kelamin="'.$dataPendaftaranPasien->pasien->kelamin.'"
@@ -447,7 +451,20 @@ class PendaftaranController extends Controller
             'data' => '',
         );
 
-        return response()->json($response);
+        return response()->json($response); 
+    }
+
+    public function pdfFormulir(Request $request)
+    {
+
+        $data['data']       = LogPendaftaran::where('id', '=', $request->id)->first();
+        //dd($data['data']);
+        $data['dataDetail'] = json_decode($data['data']->information);
+        $content        = view('pages.pasien.pdf_formulir_pendaftaran_pasien', $data)->render();
+        $html2pdf       = new Html2Pdf('P', 'A4', 'en');
+        ob_end_clean();
+        $html2pdf->writeHTML($content);
+        $html2pdf->output();
     }
 
 }
