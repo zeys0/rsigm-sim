@@ -77,6 +77,10 @@
             background-color: #28a745;
             color: white;
         }
+
+        a:not([href]):not([tabindex]) {
+          color: white !important;
+        }
     </style>
     @yield("css")
 </head>
