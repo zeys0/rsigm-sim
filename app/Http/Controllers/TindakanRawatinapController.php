@@ -29,7 +29,7 @@ class TindakanRawatinapController extends Controller
                                     <button class="btn btn-warning btn-xs btn-edit"
                                         data-id="'          . $tindakan->id         . '" 
                                         data-tindakan="'    . $tindakan->tindakan   . '" 
-                                        data-tindakan="'    . $tindakan->kode_tindakan   . '" 
+                                        data-kode="'    . $tindakan->kode_tindakan   . '" 
                                         data-harga="'       . $tindakan->harga      . '">
                                     <i class="icon-note"></i></button>
                                     <button class="btn btn-xs btn-danger btn-delete" 
