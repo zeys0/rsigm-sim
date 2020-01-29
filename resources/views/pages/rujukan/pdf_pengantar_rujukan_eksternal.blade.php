@@ -110,7 +110,7 @@
             <tr>
               <td style="width: 180px;">Dokter Pengirim</td>
               <td style="width: 010px;">:</td>
-              <td style="width: 400px;"></td>
+              <td style="width: 400px;">{{ $data->dokter->nama }}</td>
             </tr>
             <tr>
               <td style="width: 180px;">Waktu Transfer</td>
