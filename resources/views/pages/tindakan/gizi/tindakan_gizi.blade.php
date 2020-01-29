@@ -103,6 +103,7 @@
         var tabel = $('#table_tindakan').DataTable({
             processing: true,
             serverSide: true,
+            order: [[1, 'asc']],
             ajax: {
                 url: "{{ url('admin/tindakan/gizi/data') }}",
             },
