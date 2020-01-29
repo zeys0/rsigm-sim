@@ -10,7 +10,9 @@
             <th style="text-align: left;">Cara Pemberian</th>
             <th style="text-align: left;">Waktu Pemberian</th>
             <th style="text-align: left;">Harga</th>
-            <th style="text-align: center; width: 70px;">Action</th>
+            <th style="text-align: center; width: 40px;">
+              <i class="icon-grid"></i>
+            </th>
           </thead>
           <tbody>
             @foreach($dataResep as $dataResep1)
@@ -20,13 +22,13 @@
                   <input type="hidden" name="id_obat[]" value="{{ $dataResep1->obat_id }}">
                   {{ $dataResep1->nama_obat }}
                   <br>
-                  {{ number_format($dataResep1->master_obat->harga_jual) }} per {{ $dataResep1->master_obat->master_obat_satuan->nama_satuan }}
+                  <span style="font-size: 12px; color: blue; font-style: italic;">{{ number_format($dataResep1->master_obat->harga_jual) }} / {{ $dataResep1->master_obat->master_obat_satuan->nama_satuan }}</span>
                 </td>
                 <td>
                     <input type="hidden" name="dosis_obat[]" value="{{ $dataResep1->dosis }}">
                     {{ $dataResep1->dosis }}</td>
                 </td>
-                <td>
+                <td style="text-align: right;">
                     <input type="hidden" name="jumlah_obat[]" value="{{ $dataResep1->jumlah }}">
                     {{ $dataResep1->jumlah }}</td>
                 </td>
@@ -38,9 +40,9 @@
                     <input type="hidden" name="waktu_pemberian_obat[]" value="{{ $dataResep1->waktu_pemberian }}">
                     {{ $dataResep1->waktu_pemberian }}</td>
                 </td>
-                <td>
+                <td style="text-align: right;">
                     <input type="hidden" class="harga-asli{{ $riwayatPasien->id }}" name="harga_obat[]" value="{{ $dataResep1->harga_jual }}">
-                    {{ number_format($dataResep1->harga_jual) }}</td>
+                    {{ number_format($dataResep1->harga_jual) }}</td style="text-align: right;">
                 <td style="text-align: center;">
                   <button type="button" class="btn btn-danger btn-xs btn-round" onclick="hapus_row_obat{{ $riwayatPasien->id }}(this, 'tabel-data-obat-{{$riwayatPasien->id}}');">
                     <i class="icon-trash"></i>
@@ -52,7 +54,7 @@
                 <th colspan="5" style="text-align: right; padding-right: 23px !important; font-size: 18px;">
                   Total : 
                 </th>
-                <th id="subtotal{{$riwayatPasien->id}}" style="text-align: right; padding-right: 23px !important; font-size: 18px;"></th>
+                <th id="subtotal{{$riwayatPasien->id}}" style="text-align: right; padding-right: 10px !important; font-size: 18px;"></th>
                 <th></th>
               </tr>
           </tbody>
