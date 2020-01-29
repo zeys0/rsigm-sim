@@ -56,6 +56,7 @@ class MasterPrintLaporanController extends Controller
     {
         if ($request->status_finalisasi == "All" && $request->jenis_pemeriksaan == "semua") {
             $data['data'] = $logRadiologiRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir)->get();
+            $data['total'] = $logRadiologiRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir)->get()->groupBy('teknik_radiologi.nama');
         } else if ($request->status_finalisasi == "All") {
             $data['data'] = $logRadiologiRepository->getInRangeWithStatusPemeriksaan($request->tanggal_awal, $request->tanggal_akhir, $request->jenis_pemeriksaan)->get();
         }
@@ -75,6 +76,13 @@ class MasterPrintLaporanController extends Controller
         $data['data']->printDate        = date('d/m/Y H:i:s', strtotime(now()));
         $data['data']->totalData        = $data['data']->count();
         $data['dataDetail']             = json_decode($data['data']);
+
+        // foreach ($data['total'] as $total) {
+        //     dd($total);
+        // }
+
+        // // dd($data['total']);
+        // die;
 
         $this->exportPdf(
             $data,
@@ -98,7 +106,7 @@ class MasterPrintLaporanController extends Controller
         $html2pdf       = new Html2Pdf('P', 'A4', 'en');
         ob_end_clean();
         $html2pdf->writeHTML($content);
-        $html2pdf->output($filename, 'D');
+        $html2pdf->output();
     }
 
     /**
