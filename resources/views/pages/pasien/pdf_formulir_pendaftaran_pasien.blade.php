@@ -104,21 +104,21 @@
           <table>
                 <tr>
                   <td style="width: 225px; text-align: center;">
-                        @if($data->instalasi_id == '1')
+                        @if($data->instalasi_id == '2')
                           <img src="images/check.png" style="width: 15px; margin-right: 5px;"> Rawat Jalan
                         @else 
                         <img src="images/uncheck.png" style="width: 15px; margin-right: 5px;"> Rawat Jalan
                         @endif
                   </td>
                   <td style="width: 225px; text-align: center;">
-                       @if($data->instalasi_id == '2')
+                       @if($data->instalasi_id == '3')
                           <img src="images/check.png" style="width: 15px; margin-right: 5px;"> Rawat Inap
                        @else 
                          <img src="images/uncheck.png" style="width: 15px; margin-right: 5px;"> Rawat Inap
                        @endif
                   </td>
                   <td style="width: 225px; text-align: center;">
-                    @if($data->instalasi_id == '3')
+                    @if($data->instalasi_id == '1')
                         <img src="images/check.png" style="width: 15px; margin-right: 5px;"> IGD
                     @else 
                        <img src="images/uncheck.png" style="width: 15px; margin-right: 5px;"> IGD
