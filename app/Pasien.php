@@ -47,7 +47,7 @@ class Pasien extends Model
         return $this->belongsTo('App\PasienPendidikan', 'pendidikan_id', 'id');
     }
 
-    public function pasien_pekerjaan()
+    public function pasien_pekerjaan() 
     {
         return $this->belongsTo('App\PasienPekerjaan', 'pekerjaan_id', 'id');
     }

@@ -25,7 +25,7 @@
                 <div class="card-body">
                     <div class="row">
                         <div class="col-12">
-                            <h4><strong>Data Pasien</strong> ( Nomor Pendaftaran : {{ $logPendaftaran->id }},
+                            <h4><strong>Data Pasien</strong> ( Nomor Pendaftaran : {{ $logPendaftaran->nomor_pendaftaran }},
                                 Tanggal Pendaftaran : {{ date('Y-m-d', strtotime($logPendaftaran->datetime)) }} )
                             </h4>
                         </div>
