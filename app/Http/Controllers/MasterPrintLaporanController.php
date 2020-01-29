@@ -2,13 +2,16 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use PhpOffice\PhpSpreadsheet\Spreadsheet;
-use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
+use App\MasterTeknikRadiologi;
 use App\Repositories\LogRadiologiRepository;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Style;
+use PhpOffice\PhpSpreadsheet\Style\Border;
+use PhpOffice\PhpSpreadsheet\Style\Borders;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use Spipu\Html2Pdf\Html2Pdf;
-
-
 
 class MasterPrintLaporanController extends Controller
 {
@@ -23,37 +26,22 @@ class MasterPrintLaporanController extends Controller
      */
     public function lapRadiologiToExcel(Request $request, LogRadiologiRepository $logRadiologiRepository)
     {
-        $data = [];
-        if ($request->nama_laporan == 'Radiologi') {
-            $data = $logRadiologiRepository->getInRangeWithStatus($request->tanggal_awal, $request->tanggal_akhir, $request->status_finalisasi);
-            $filename  = 'Laporan_Radiologi_' . date('YmdHis') . '.xlsx';
+        if ($request->status_finalisasi == "All" && $request->jenis_pemeriksaan == "semua") {
+            $data = $logRadiologiRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir);
+        } else if ($request->status_finalisasi == "All") {
+            $data = $logRadiologiRepository->getInRangeWithStatusPemeriksaan($request->tanggal_awal, $request->tanggal_akhir, $request->jenis_pemeriksaan);
         }
 
-        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-        header('Content-Disposition: attachment; filename="' . $filename . '"');
-        $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load(public_path('template/template_laporan.xls'));
-
-        $sheet = $spreadsheet->setActiveSheetIndex(0);
-        $sheet->setCellValue('G3', $request->nama_laporan);
-        $sheet->setCellValue('G5', $request->tanggal_awal);
-        $sheet->setCellValue('G7', $request->tanggal_akhir);
-
-        $number = 1;
-        foreach ($data as $content) {
-            $row = 10 + $number;
-            $sheet->setCellValue('A' . $row, $number);
-            $sheet->setCellValue('B' . $row, $content->pendaftaran->nomor_pendaftaran);
-            $sheet->setCellValue('C' . $row, $content->pendaftaran->created_at);
-            $sheet->setCellValue('D' . $row, $content->pasien->nomor_rm);
-            $sheet->setCellValue('E' . $row, $content->pasien->nama);
-            $sheet->setCellValue('F' . $row, $content->pasien->kelamin);
-            $sheet->setCellValue('G' . $row, $content->pasien->kelamin);
-            $number++;
+        if ($request->jenis_pemeriksaan != 'semua') {
+            $data->jenis_pemeriksaan = MasterTeknikRadiologi::find($request->jenis_pemeriksaan)->nama;
+        } else {
+            $data->jenis_pemeriksaan = $request->jenis_pemeriksaan;
         }
-        ob_end_clean();
-        $writer = new Xlsx($spreadsheet);
-        $writer->save('php://output');
-        exit;
+
+        $filename       = 'Laporan_Radiologi_' . date('YmdHis') . '.xlsx';
+        $template       = 'template_laporan.xls';
+        $data->request  = $request;
+        $this->exportExcel($data, $filename, $template);
     }
 
     /**
@@ -64,18 +52,120 @@ class MasterPrintLaporanController extends Controller
      * 
      * @return void
      */
-    public function exportPdf(Request $request, LogRadiologiRepository $logRadiologiRepository)
+    public function lapRadiologiToPdf(Request $request, LogRadiologiRepository $logRadiologiRepository)
     {
-        $data = [];
-        if ($request->nama_laporan == 'Radiologi') {
-            $data = $logRadiologiRepository->getInRangeWithStatus($request->tanggal_awal, $request->tanggal_akhir, $request->status_finalisasi);
-            $filename  = 'Laporan_Radiologi_' . date('YmdHis') . '.xlsx';
+        if ($request->status_finalisasi == "All" && $request->jenis_pemeriksaan == "semua") {
+            $data['data'] = $logRadiologiRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir)->get();
+        } else if ($request->status_finalisasi == "All") {
+            $data['data'] = $logRadiologiRepository->getInRangeWithStatusPemeriksaan($request->tanggal_awal, $request->tanggal_akhir, $request->jenis_pemeriksaan)->get();
         }
 
-        $content        = view('pages.printTemplate.template_laporan_pdf', $data)->render();
+        if ($request->jenis_pemeriksaan != 'semua') {
+            $data['data']->jenis_pemeriksaan = MasterTeknikRadiologi::find($request->jenis_pemeriksaan)->nama;
+        } else {
+            $data['data']->jenis_pemeriksaan = $request->jenis_pemeriksaan;
+        }
+
+        $filename                       = 'Laporan_Radiologi_' . date('YmdHis') . '.pdf';
+        $template                      = 'template_laporan_pdf';
+        $data['data']->nama_laporan     = 'Laporan ' . $request->nama_laporan;
+        $data['data']->tanggal_awal     = $request->tanggal_awal;
+        $data['data']->tanggal_akhir    = $request->tanggal_akhir;
+        $data['data']->printedBy        = Auth::user()->name;
+        $data['data']->printDate        = date('d/m/Y H:i:s', strtotime(now()));
+        $data['data']->totalData        = $data['data']->count();
+        $data['dataDetail']             = json_decode($data['data']);
+
+        $this->exportPdf(
+            $data,
+            $filename,
+            $template
+        );
+    }
+
+    /**
+     * Master Export ke pdf mengeksport data ke dalam bentuk laporan pdf
+     * 
+     * @param object|array $data     menerima data yang akan ditampilkan
+     * @param string       $filename menerima nama file yang akan disave
+     * @param string       $template menerima template dalam format html yang sudah dilayout
+     * 
+     * @return mixed
+     */
+    public function exportPdf($data, $filename, $template)
+    {
+        $content        = view('pages.printTemplate.' . $template, $data)->render();
         $html2pdf       = new Html2Pdf('P', 'A4', 'en');
         ob_end_clean();
         $html2pdf->writeHTML($content);
-        $html2pdf->output();
+        $html2pdf->output($filename, 'D');
+    }
+
+    /**
+     * Master Export ke excel mengeksport data ke dalam bentuk laporan excel
+     * 
+     * @param object|array $data     menerima data yang akan ditampilkan
+     * @param string       $filename menerima nama file yang akan disave
+     * @param string       $template menerima template dalam format xls
+     * 
+     * @return mixed
+     */
+    public function exportExcel($data, $filename, $template)
+    {
+        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        header('Content-Disposition: attachment; filename="' . $filename . '"');
+        $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load(public_path('template/' . $template));
+
+        $sheet = $spreadsheet->setActiveSheetIndex(0);
+        $sheet->setCellValue('A10', 'Laporan ' . $data->request->nama_laporan);
+        $sheet->setCellValue('C12', $data->request->tanggal_awal . " s.d " . $data->request->tanggal_akhir);
+        $sheet->setCellValue('c11', ucfirst($data->jenis_pemeriksaan));
+
+        $setStyle = [
+            'borders' => [
+                'top' => [
+                    'borderStyle' => Border::BORDER_THIN
+                ],
+                'right' => [
+                    'borderStyle' => Border::BORDER_THIN
+                ],
+                'bottom' => [
+                    'borderStyle' => Border::BORDER_THIN
+                ],
+                'left' => [
+                    'borderStyle' => Border::BORDER_THIN
+                ],
+
+            ],
+            'font' => [
+                'size' => '11px'
+            ]
+        ];
+
+
+        $number = 1;
+        foreach ($data->get() as $content) {
+            $row = 14 + $number;
+            $sheet->setCellValue('A' . $row, $number)->getStyle('A' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('B' . $row, $content->pendaftaran->nomor_pendaftaran)->getStyle('B' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('C' . $row, $content->pendaftaran->datetime)->getStyle('C' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('D' . $row, $content->pasien->nomor_rm)->getStyle('D' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('E' . $row, $content->pasien->nama);
+            $sheet->setCellValue('F' . $row, $content->pasien->kelamin);
+            $sheet->setCellValue('G' . $row, $content->teknik_radiologi->nama);
+            $sheet->getStyle('A' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('B' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('C' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('D' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('E' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('F' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('G' . $row)->applyFromArray($setStyle);
+            $number++;
+        }
+
+        ob_end_clean();
+        $writer = new Xlsx($spreadsheet);
+        $writer->save('php://output');
+        exit;
     }
 }

@@ -34,9 +34,9 @@ class RadiologiController extends Controller
         }
 
         return $datatableService->logTransaction(
-            $data, 
+            $data,
             function ($datum) {
-                return url('/pendaftaran/'.$datum->log_pendaftaran_id);
+                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
             }
         );
     }
@@ -48,8 +48,10 @@ class RadiologiController extends Controller
         } else if ($request->status_finalisasi == "All") {
             $data = $logRadiologiRepository->getInRangeWithStatusPemeriksaan($request->tanggal_awal, $request->tanggal_akhir, $request->jenis_pemeriksaan);
         }
+
+
         return $datatableService->logTransaction(
-            $data, 
+            $data,
             function ($datum) {
                 return url('/pendaftaran/' . $datum->log_pendaftaran_id);
             }
@@ -80,7 +82,7 @@ class RadiologiController extends Controller
     public function update(Request $request, RadiologiService $radiologiService)
     {
         $radiologiService->update($request);
-        
+
         $response = array(
             'status' => true,
             'message' => 'Update data sukses.',
