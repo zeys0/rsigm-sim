@@ -351,7 +351,7 @@
         </td>
         <td style="width: 300px;"></td>
         <td>
-          <p>Halaman [[page_cu]]/ Dari [[page_nb]]</p>
+          <p>Halaman [[page_cu]] Dari [[page_nb]]</p>
         </td>
       </tr>
     </table>
