@@ -40,6 +40,8 @@ use DB;
 use Illuminate\Support\Facades\Log;
 use View;
 use Spipu\Html2Pdf\Html2Pdf;
+use Illuminate\Support\Facades\Auth;
+
 
 class PendaftaranController extends Controller
 {
@@ -454,12 +456,15 @@ class PendaftaranController extends Controller
         return response()->json($response); 
     }
 
-    public function pdfFormulir(Request $request)
+    public function pdfFormulir(Request $request) 
     {
 
-        $data['data']       = LogPendaftaran::where('id', '=', $request->id)->first();
-        //dd($data['data']);
+        $data['data']       = LogPendaftaran::where('id', '=', $request->id)->with('pasien.pasien_pekerjaan')->first();
+        // dd($data['data']);
         $data['dataDetail'] = json_decode($data['data']->information);
+        $data['data']->printedBy        = Auth::user()->name;
+        $data['data']->printDate        = date('d/m/Y H:i:s', strtotime(now()));
+        //dd($data['dataDetail']);
         $content        = view('pages.pasien.pdf_formulir_pendaftaran_pasien', $data)->render();
         $html2pdf       = new Html2Pdf('P', 'A4', 'en');
         ob_end_clean();

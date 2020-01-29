@@ -117,7 +117,7 @@
         </div>
     
         </div>
-        <div class="modal-footer">
+        <div class="modal-footer justify-content-between"> 
         </div> 
       </div>
     </div>
