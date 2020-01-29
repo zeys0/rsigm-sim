@@ -28,6 +28,7 @@
                         <table class="table table-striped" id="table_tindakan">
                             <thead>
                                 <th>No</th>
+                                <th style="text-align: center !important;">Kode</th>
                                 <th style="text-align: center !important;">Tindakan</th>
                                 <th style="text-align: center !important;">Harga</th>
                                 <th style="text-align: center !important;"><i class="icon-grid"></i></th>
@@ -56,6 +57,15 @@
                     {{ csrf_field() }} {{ method_field('POST') }}
                     <input type="text" id="type-submit" hidden>
                     <input type="hidden" id="id" name="id">
+                    <div class="form-group row align-items-center">
+                        <div class="col-md-4">
+                            <label for="kode">Kode</label>
+                        </div>
+                        <div class="col-md-8">
+                            <input type="text" name="kode" id="kode" class="form-control required"
+                                placeholder="Kode Tindakan">
+                        </div>
+                    </div>
                     <div class="form-group row align-items-center">
                         <div class="col-md-4">
                             <label for="tindakan">Tindakan</label>
@@ -105,6 +115,10 @@
 
                 },
                 {
+                    data: 'kode_tindakan',
+                    name: 'kode_tindakan',
+                },
+                {
                     data: 'tindakan',
                     name: 'tindakan',
                 },
@@ -139,7 +153,7 @@
             $('#formTindakan')[0].reset();
             $('#formTindakan').parsley().validate();
             $('#tindakanModal').modal('show');
-            $('#tindakan').focus();
+            $('#kode').focus();
 
         });
 
@@ -147,6 +161,7 @@
 
             let id = $(this).data('id');
             let tindakan = $(this).data('tindakan');
+            let kode = $(this).data('kode');
             let harga = $(this).data('harga');
 
             $('#header-modal').css('background-color', '#FFAD46');
@@ -158,9 +173,12 @@
             $('#formTindakan').parsley().validate();
             $('#type-submit').val('edit');
             $('#tindakan').val(tindakan);
-            $('#harga').val(harga);
+            $('#harga').val(numeral($(this).data('harga')).format('0,0'));
+            $('#harga_asli').val(harga);
+            $('#kode').val(kode);
             $('#id').val(id);
             $('#tindakanModal').modal('show');
+            $('#kode').focus();
         });
 
         $('#btn-simpan').on('click', function () {
