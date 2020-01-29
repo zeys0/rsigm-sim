@@ -77,13 +77,6 @@ class MasterPrintLaporanController extends Controller
         $data['data']->totalData        = $data['data']->count();
         $data['dataDetail']             = json_decode($data['data']);
 
-        // foreach ($data['total'] as $total) {
-        //     dd($total);
-        // }
-
-        // // dd($data['total']);
-        // die;
-
         $this->exportPdf(
             $data,
             $filename,
@@ -106,7 +99,7 @@ class MasterPrintLaporanController extends Controller
         $html2pdf       = new Html2Pdf('P', 'A4', 'en');
         ob_end_clean();
         $html2pdf->writeHTML($content);
-        $html2pdf->output();
+        $html2pdf->output($filename, 'D');
     }
 
     /**
