@@ -23,13 +23,12 @@ deploy_dev:
     - rsigm-sim
   script:
     - echo "Deploy to staging (dev) server"
-
     - sudo ln -sf $(pwd) /var/www/rsigm-sim
     - sudo chgrp -R www-data storage bootstrap/cache
     - sudo chmod -R g+w storage bootstrap/cache
 
   environment:
     name: develop
-    url: http://dev.azuralabs.id:9011
+    url: http://rsigm-sim.dev.azuralabs.id;
   only:
     - develop
