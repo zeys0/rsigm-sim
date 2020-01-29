@@ -46,6 +46,7 @@
             <td>:</td>
             <td>{{ ucfirst($data->jenis_pemeriksaan) }}</td>
         </tr>
+        @if(isset($total))
         @foreach($total as $jenisPemeriksaan => $key)
         <tr>
             <td>{{ $jenisPemeriksaan }}</td>
@@ -53,6 +54,7 @@
             <td>{{ count($key) }} data</td>
         </tr>
         @endforeach
+        @endif
         <tr>
             <td>Periode</td>
             <td>:</td>
