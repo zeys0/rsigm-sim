@@ -10,7 +10,9 @@
             <th style="text-align: left;">Cara Pemberian</th>
             <th style="text-align: left;">Waktu Pemberian</th>
             <th style="text-align: left;">Harga</th>
-            <th style="text-align: center; width: 70px;">Action</th>
+            <th style="text-align: center; width: 40px;">
+              <i class="icon-grid"></i>
+            </th>
           </thead>
           <tbody>
             @foreach($dataResep as $dataResep1)
@@ -20,13 +22,13 @@
                   <input type="hidden" name="id_obat[]" value="{{ $dataResep1->obat_id }}">
                   {{ $dataResep1->nama_obat }}
                   <br>
-                  {{ number_format($dataResep1->master_obat->harga_jual) }} per {{ $dataResep1->master_obat->master_obat_satuan->nama_satuan }}
+                  <span style="font-size: 12px; color: blue; font-style: italic;">{{ number_format($dataResep1->master_obat->harga_jual) }} / {{ $dataResep1->master_obat->master_obat_satuan->nama_satuan }}</span>
                 </td>
                 <td>
                     <input type="hidden" name="dosis_obat[]" value="{{ $dataResep1->dosis }}">
                     {{ $dataResep1->dosis }}</td>
                 </td>
-                <td>
+                <td style="text-align: right;">
                     <input type="hidden" name="jumlah_obat[]" value="{{ $dataResep1->jumlah }}">
                     {{ $dataResep1->jumlah }}</td>
                 </td>
@@ -38,11 +40,11 @@
                     <input type="hidden" name="waktu_pemberian_obat[]" value="{{ $dataResep1->waktu_pemberian }}">
                     {{ $dataResep1->waktu_pemberian }}</td>
                 </td>
-                <td>
-                    <input type="hidden" class="harga-asli" name="harga_obat[]" value="{{ $dataResep1->harga_jual }}">
-                    {{ number_format($dataResep1->harga_jual) }}</td>
+                <td style="text-align: right;">
+                    <input type="hidden" class="harga-asli{{ $riwayatPasien->id }}" name="harga_obat[]" value="{{ $dataResep1->harga_jual }}">
+                    {{ number_format($dataResep1->harga_jual) }}</td style="text-align: right;">
                 <td style="text-align: center;">
-                  <button type="button" class="btn btn-danger btn-xs btn-round" onclick="hapus_row_obat(this, 'tabel-data-obat-{{$riwayatPasien->id}}');">
+                  <button type="button" class="btn btn-danger btn-xs btn-round" onclick="hapus_row_obat{{ $riwayatPasien->id }}(this, 'tabel-data-obat-{{$riwayatPasien->id}}');">
                     <i class="icon-trash"></i>
                   </button>
                 </td>
@@ -52,41 +54,43 @@
                 <th colspan="5" style="text-align: right; padding-right: 23px !important; font-size: 18px;">
                   Total : 
                 </th>
-                <th id="subtotal" style="text-align: right; padding-right: 23px !important; font-size: 18px;"></th>
+                <th id="subtotal{{$riwayatPasien->id}}" style="text-align: right; padding-right: 10px !important; font-size: 18px;"></th>
                 <th></th>
               </tr>
           </tbody>
         </table>
       </div>
-      <button type="button"  id="btn-tambah" class="btn btn-success btn-border btn-round btn-md float-center">Tambah Obat</button>
+      <button type="button"  id="btn-tambah{{$riwayatPasien->id}}" class="btn btn-success btn-border btn-round btn-md float-center">Tambah Obat</button>
     </div>
   </div>
 </div>
 
-<?php 
-  $selectObat   = '<select class="form-control select-obat" name="id_obat[]" onchange="addHarga(this)">';
-    $selectObat .= '<option value="" selected>-- Pilih Obat --</option>';
-    foreach ($obatList as $obatList1) {
-      $selectObat .= '<option value="' . $obatList1->id . '" data-harga="' . $obatList1->harga_jual . '">' . $obatList1->nama_obat . '</option>';
-    } 
-  $selectObat   .= '</select>';
-?>
-
 <script type="text/javascript">
-  $('#btn-tambah').click(function (evt) {
-    addIntoTableResep( {{ $riwayatPasien->id }});
+  $('#btn-tambah{{$riwayatPasien->id}}').click(function (evt) {
+    addIntoTableResep{{ $riwayatPasien->id }}({{ $riwayatPasien->id }});
+    console.log(selectObat{{$riwayatPasien->id}});
   });
 
-  function addIntoTableResep(riwayatId) {
+  var listObat{{$riwayatPasien->id}} = '';
+  @foreach($obatList as $obatList2)
+    listObat{{$riwayatPasien->id}} += '<option value="{{ $obatList2->id }}" data-harga="{{ $obatList2->harga_jual }}">{{ $obatList2->nama_obat }}</option>';
+  @endforeach ;
+
+  var selectObat{{$riwayatPasien->id}} = '<select class="form-control select-obat" name="id_obat[]" onchange="addHarga{{$riwayatPasien->id}}(this)">' +
+    '<option value="" selected>-- Pilih Obat --</option>' +
+    listObat{{ $riwayatPasien->id }} +
+    '</select>';
+
+  function addIntoTableResep{{ $riwayatPasien->id }}(riwayatId) {
     var rows        = document.getElementById("tabel-data-obat-{{$riwayatPasien->id}}").rows.length;
-    var action  =   "hapus_row_obat(this, 'tabel-data-obat-" + riwayatId + "')";
+    var action  =   "hapus_row_obat" + riwayatId + "(this, 'tabel-data-obat-" + riwayatId + "')";
     var tambah 	=   '<tr>' +
-                      '<td>{!! $selectObat !!}</td>'+
+                      '<td>' + selectObat{{ $riwayatPasien->id }} + '</td>'+
                       '<td>' +
                       '<input type="text" autocomplete="off" class="form-control" name="dosis_obat[]">' +
                       '</td>'+
                       '<td>' +
-                      '<input type="text" autocomplete="off" class=" jumlah-obat form-control text-right" name="jumlah_obat[]" onkeyup="changeHarga(this)">' +
+                      '<input type="text" autocomplete="off" class=" jumlah-obat form-control text-right" name="jumlah_obat[]" onkeyup="changeHarga' + riwayatId + '(this)">' +
                       '</td>'+
                       '<td>' +
                       '<input type="text" autocomplete="off" class="form-control" name="cara_pemberian_obat[]">' +
@@ -95,8 +99,8 @@
                       '<input type="text" autocomplete="off" class="form-control" name="waktu_pemberian_obat[]">' +
                       '</td>'+
                       '<td>' +
-                      '<input type="text" class="form-control harga text-right" name="harga" disabled>' +
-                      '<input type="text" class="form-control harga-asli text-right" name="harga_obat[]" hidden>' +
+                      '<input type="text" class="form-control harga' + riwayatId + ' text-right" name="harga" disabled>' +
+                      '<input type="text" class="form-control harga-asli' + riwayatId + ' text-right" name="harga_obat[]" hidden>' +
                       '<input type="hidden" name="nama_obat[]" class="nama-obat">' +
                       '</td>'+
                       '<td style="text-align: center;">'+
@@ -105,51 +109,52 @@
                         '</button>'+
                       '</td>'+
                     '</tr>';
+    console.log(tambah);
     $('#tabel-data-obat-' + riwayatId + ' tr:last').before(tambah);
   }
 
-  function hapus_row_obat(r, tableNameId) {
+  function hapus_row_obat{{ $riwayatPasien->id }}(r, tableNameId) {
     var i           = r.parentNode.parentNode.rowIndex;
     document.getElementById(tableNameId).deleteRow(i);
-    calculateSum();
+    calculateSum{{ $riwayatPasien->id }}();
   };
 
-  function addHarga(select){
+  function addHarga{{ $riwayatPasien->id }}(select){
     var hargaSatuan = $(select).find(':selected').data('harga');
     var jumlahObat = $(select).closest("tr").find("input.jumlah-obat").val();
     var namaObat =  $(select).find(':selected').html();
     var hargaTotal = ( hargaSatuan * jumlahObat );
     var hargaRibuan = numeral(hargaTotal).format('0,0');
-    $(select).closest("tr").find("input.harga").val(hargaRibuan);
-    $(select).closest("tr").find("input.harga-asli").val(hargaTotal);
+    $(select).closest("tr").find("input.harga{{ $riwayatPasien->id }}").val(hargaRibuan);
+    $(select).closest("tr").find("input.harga-asli{{ $riwayatPasien->id }}").val(hargaTotal);
     $(select).closest("tr").find("input.nama-obat").val(namaObat);
-    calculateSum();
+    calculateSum{{ $riwayatPasien->id }}();
   };
 
-  function changeHarga(select){
+  function changeHarga{{ $riwayatPasien->id }}(select){
     var hargaSatuan = $(select).closest("tr").find(':selected').data('harga');
     var jumlahObat = $(select).val();
     var hargaTotal = ( hargaSatuan * jumlahObat );
     var hargaRibuan = numeral(hargaTotal).format('0,0');
-    $(select).closest("tr").find("input.harga").val(hargaRibuan);
-    $(select).closest("tr").find("input.harga-asli").val(hargaTotal);
-    calculateSum();
+    $(select).closest("tr").find("input.harga{{ $riwayatPasien->id }}").val(hargaRibuan);
+    $(select).closest("tr").find("input.harga-asli{{ $riwayatPasien->id }}").val(hargaTotal);
+    calculateSum{{ $riwayatPasien->id }}();
   }
 
-  function calculateSum() {
+  function calculateSum{{ $riwayatPasien->id }}() {
     var sum = 0;
-    $(".harga-asli").each(function() {
+    $(".harga-asli{{ $riwayatPasien->id }}").each(function() {
       if(!isNaN(this.value) && this.value.length!=0) {
         sum += parseFloat(this.value);
       }
     });
     //.toFixed() method will roundoff the final sum to 2 decimal places
-    $("#subtotal").html((sum).toLocaleString());
+    $("#subtotal{{ $riwayatPasien->id }}").html((sum).toLocaleString());
     console.log(sum);
 	}
 
   $(document).ready(function(e){
-    calculateSum();
+    calculateSum{{ $riwayatPasien->id }}();
   });
 
 </script>
