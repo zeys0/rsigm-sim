@@ -4,12 +4,12 @@ namespace App\Http\Controllers;
 
 use App\MasterTeknikRadiologi;
 use App\Repositories\LogRadiologiRepository;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Style;
 use PhpOffice\PhpSpreadsheet\Style\Border;
-use PhpOffice\PhpSpreadsheet\Style\Borders;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use Spipu\Html2Pdf\Html2Pdf;
 
@@ -38,7 +38,7 @@ class MasterPrintLaporanController extends Controller
             $data->jenis_pemeriksaan = $request->jenis_pemeriksaan;
         }
 
-        $filename       = 'Laporan_Radiologi_' . date('YmdHis') . '.xlsx';
+        $filename       = 'Laporan_Radiologi_' . date('YmdHis') . '.xls';
         $template       = 'template_laporan.xls';
         $data->request  = $request;
         $this->exportExcel($data, $filename, $template);
@@ -56,6 +56,7 @@ class MasterPrintLaporanController extends Controller
     {
         if ($request->status_finalisasi == "All" && $request->jenis_pemeriksaan == "semua") {
             $data['data'] = $logRadiologiRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir)->get();
+            $data['total'] = $logRadiologiRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir)->get()->groupBy('teknik_radiologi.nama');
         } else if ($request->status_finalisasi == "All") {
             $data['data'] = $logRadiologiRepository->getInRangeWithStatusPemeriksaan($request->tanggal_awal, $request->tanggal_akhir, $request->jenis_pemeriksaan)->get();
         }
@@ -67,10 +68,10 @@ class MasterPrintLaporanController extends Controller
         }
 
         $filename                       = 'Laporan_Radiologi_' . date('YmdHis') . '.pdf';
-        $template                      = 'template_laporan_pdf';
+        $template                       = 'template_laporan_pdf';
         $data['data']->nama_laporan     = 'Laporan ' . $request->nama_laporan;
-        $data['data']->tanggal_awal     = $request->tanggal_awal;
-        $data['data']->tanggal_akhir    = $request->tanggal_akhir;
+        $data['data']->tanggal_awal     = Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data['data']->tanggal_akhir    = Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY');
         $data['data']->printedBy        = Auth::user()->name;
         $data['data']->printDate        = date('d/m/Y H:i:s', strtotime(now()));
         $data['data']->totalData        = $data['data']->count();
@@ -118,8 +119,9 @@ class MasterPrintLaporanController extends Controller
 
         $sheet = $spreadsheet->setActiveSheetIndex(0);
         $sheet->setCellValue('A10', 'Laporan ' . $data->request->nama_laporan);
-        $sheet->setCellValue('C12', $data->request->tanggal_awal . " s.d " . $data->request->tanggal_akhir);
         $sheet->setCellValue('c11', ucfirst($data->jenis_pemeriksaan));
+        $sheet->setCellValue('C12', Carbon::parse($data->request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY') . " s.d " . Carbon::parse($data->request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY'));
+
 
         $setStyle = [
             'borders' => [
@@ -148,7 +150,7 @@ class MasterPrintLaporanController extends Controller
             $row = 14 + $number;
             $sheet->setCellValue('A' . $row, $number)->getStyle('A' . $row)->getAlignment()->setHorizontal('center');
             $sheet->setCellValue('B' . $row, $content->pendaftaran->nomor_pendaftaran)->getStyle('B' . $row)->getAlignment()->setHorizontal('center');
-            $sheet->setCellValue('C' . $row, $content->pendaftaran->datetime)->getStyle('C' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('C' . $row, Carbon::parse($content->pendaftaran->datetime)->locale('id')->isoFormat('Do MMMM YYYY, H:m'))->getStyle('C' . $row)->getAlignment()->setHorizontal('center');
             $sheet->setCellValue('D' . $row, $content->pasien->nomor_rm)->getStyle('D' . $row)->getAlignment()->setHorizontal('center');
             $sheet->setCellValue('E' . $row, $content->pasien->nama);
             $sheet->setCellValue('F' . $row, $content->pasien->kelamin);

@@ -37,29 +37,6 @@
                     </tr>
                 </table>
             </td>
-            <!-- <td style="width: 195px; border: 1px solid black; padding: 5px;">
-                <table>
-                    <tr>
-                        <td style="width: 80px;">Laporan</td>
-                        <td style="width: 5px;">:</td>
-                        <td style="width: 107px;">{{$data->nama_laporan}}</td>
-                    </tr>
-                    <tr>
-                        <td style="width: 80px;">Per tanggal</td>
-                        <td style="width: 5px;">:</td>
-                        <td style="width: 107px;">{{$data->tanggal_awal}}</td>
-                    </tr>
-                    <tr>
-                        <td style="width: 80px;">Sampai</td style="width: 80px;">
-                        <td style="width: 5px;">:</td>
-                        <td style="width: 107px;">{{$data->tanggal_akhir}}</td>
-                    </tr>
-                    <tr>
-                    </tr>
-                    <tr>
-                    </tr>
-                </table>
-            </td> -->
         </tr>
     </table>
     <h3 style="margin: 15px 0px; text-align: center;">{{$data->nama_laporan}}</h3>
@@ -69,6 +46,15 @@
             <td>:</td>
             <td>{{ ucfirst($data->jenis_pemeriksaan) }}</td>
         </tr>
+        @if(isset($total))
+        @foreach($total as $jenisPemeriksaan => $key)
+        <tr>
+            <td>{{ $jenisPemeriksaan }}</td>
+            <td>:</td>
+            <td>{{ count($key) }} data</td>
+        </tr>
+        @endforeach
+        @endif
         <tr>
             <td>Periode</td>
             <td>:</td>
@@ -112,23 +98,18 @@
             <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:120px">
                 {{ $detail->pendaftaran->nomor_pendaftaran }}</td>
             <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">
-                {{ $detail->pendaftaran->datetime }}</td>
+                {{ \Carbon\Carbon::parse($detail->pendaftaran->datetime)->locale('id')->isoFormat('Do MMMM YYYY, H:m') }}
+            </td>
             <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:110px">
                 {{ $detail->pasien->nomor_rm }}</td>
-            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:128px">
+            <td style="vertical-align: middle; border: 1px solid black; width:128px">
                 {{ $detail->pasien->nama }}</td>
-            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">
+            <td style="vertical-align: middle; border: 1px solid black; width:100px">
                 {{ $detail->pasien->kelamin }}</td>
-            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:120px">
+            <td style="vertical-align: middle; border: 1px solid black; width:120px">
                 {{ $detail->teknik_radiologi->nama }}</td>
         </tr>
         @endforeach
-        <tr>
-            <td colspan="2"
-                style="text-align: center; vertical-align: middle; border: 1px solid black; background: #ddd;">Total
-                Data</td>
-            <td style="text-align: center; vertical-align: middle; border: 1px solid black;">{{ $data->totalData }}</td>
-        </tr>
     </table>
     <page_footer>
         <p>Dicetak oleh {{ $data->printedBy }} pada {{ $data->printDate }}</p>
