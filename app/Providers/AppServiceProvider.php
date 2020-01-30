@@ -12,7 +12,7 @@ use View;
 
 class AppServiceProvider extends ServiceProvider
 {
-    
+
     public function register()
     {
     }
@@ -93,21 +93,21 @@ class AppServiceProvider extends ServiceProvider
         );
 
         View::composer(
-            'components.forms.selects.perawat', 
+            'components.forms.selects.perawat',
             function ($view) use ($karyawanRepository) {
                 $view->with('perawatList', $karyawanRepository->getAllPerawatAsOptions());
             }
         );
 
         View::composer(
-            'components.forms.selects.tindakan', 
+            'components.forms.selects.tindakan',
             function ($view) use ($masterDataRepository) {
                 $view->with('tindakanList', $masterDataRepository->getAllTindakanAsOptions());
             }
         );
 
         View::composer(
-            'components.forms.selects.diagnosa', 
+            'components.forms.selects.diagnosa',
             function ($view) use ($masterDataRepository) {
                 $view->with('diagnosaList', $masterDataRepository->getAllDiagAsOptions());
             }
