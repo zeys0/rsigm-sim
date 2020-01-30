@@ -135,34 +135,6 @@
       </div>
     </div>
   </div>
-
-  <div>
-        @include('components.forms.selects.diagnosa', [
-          'label' => 'Diagnosa',
-          'name' => '',
-          'value' => '',
-          'readonly' => false
-        ])
-  </div>
-  <div>
-        @include('components.forms.selects.perawat', [
-        'label' => 'Perawat',
-        'name' => 'perawat',
-        'value' => '',
-        'readonly' => false
-      ])
-  </div>
-  <div>
-      @include('components.forms.selects.tindakan',[
-      'label' => 'Tindakan',
-      'name' => 'tindakan',
-      'value' => '',
-      'readonly' => false
-      ])
-  </div>
-  <div>
-
-  </div>
 </div>
 @endsection
 
