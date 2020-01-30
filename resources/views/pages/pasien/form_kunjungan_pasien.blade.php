@@ -227,7 +227,8 @@
                             <a class="nav-link {{ $loop->iteration == 1 ? 'active' : '' }}"
                                 id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
                                 href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab"
-                                aria-controls="pills-home-nobd" aria-selected="true">
+                                aria-controls="pills-home-nobd" aria-selected="true" 
+                                onclick="setFormActive(this);">
                                 {{ $loop->iteration }}. {{ $riwayatPasien->log_type }}
                             </a>
                         </li>
@@ -310,6 +311,11 @@
 
 <script type="text/javascript">
     var xxx = 0;
+    function setFormAndButtonActive(){
+        $('#' + window.localStorage.getItem('FormActive')).click();
+        $('#' + window.localStorage.getItem('ButtonActive')).click();
+    }
+    
     $('.select2').select2({
         placeholder: {
             text: 'Select an option',
@@ -454,5 +460,16 @@
         }
     });
 
+    function setFormActive(a){
+        window.localStorage.setItem('FormActive', $(a).attr('id'));
+    };
+
+    function setButtonActive(a){
+        window.localStorage.setItem('ButtonActive', $(a).attr('id'));
+    };
+
+    $(document).ready(function(){
+        setFormAndButtonActive();
+    });
 </script>
 @endpush

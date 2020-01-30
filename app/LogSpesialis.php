@@ -56,4 +56,12 @@ class LogSpesialis extends Model
             ->where('keterangan', '=', 'Mukosa')
             ->orderBy('id', 'DESC');
     }
+
+    public function resep()
+    {
+        return $this->belongsTo('App\LogResep', 'id', 'log_id')
+            ->where('log_type', '=', 'Spesialis')
+            ->where('log_table', '=', 'log_spesialis')
+            ->orderBy('id', 'DESC');
+    }
 }
