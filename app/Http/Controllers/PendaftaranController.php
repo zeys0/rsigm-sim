@@ -92,9 +92,10 @@ class PendaftaranController extends Controller
                     //$getStatus            = LogRadiologi::where('log_pendaftaran_id', '=', 'pendaftaran.id')->select('status');
                     //$dataStatus           = $getRiwayatPasienList->join('log_spesialis', 'riwayat_pasien.pasien_id', '=', 'log_spesialis.pasien_id')->select('log_spesialis.status')->get();
                     foreach ($getRiwayatPasienList as $riwayatPasienList) {
-                        if ($riwayatPasienList->log_type != 'Pendaftaran') {
-                            if ($riwayatPasienList->log_type == 'Oral Screening') {
-                                $getOralScreening    = $dataPendaftaranPasien->log_oralscreening->all();
+
+                        switch ($riwayatPasienList->log_type) {
+                            case "Oral Screening":
+                                $getOralScreening = $dataPendaftaranPasien->log_oralscreening->all();
 
                                 foreach ($getOralScreening as $screening) {
                                     if ($screening->status == "Ready") {
@@ -103,25 +104,20 @@ class PendaftaranController extends Controller
                                         $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
                                     }
                                 }
-                                // return $resultList;
-                            }
-
-                            if ($riwayatPasienList->log_type == 'Spesialis') {
-                                $getSpesialis       = $dataPendaftaranPasien->log_spesialis->all();
+                                break;
+                            case "Spesialis":
+                                $getSpesialis = $dataPendaftaranPasien->log_spesialis->all();
 
                                 foreach ($getSpesialis as $spesialis) {
-                                    // $resultList         .= $riwayatPasienList->log_type .'<br>'.$spesialis->status.'<br>';
                                     if ($spesialis->status == "Ready") {
-
                                         $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
                                     } else {
                                         $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
                                     }
                                 }
-                            }
-
-                            if ($riwayatPasienList->log_type == 'Radiologi') {
-                                $getRadiologi       = $dataPendaftaranPasien->log_radiologi->all();
+                                break;
+                            case "Radiologi":
+                                $getRadiologi = $dataPendaftaranPasien->log_radiologi->all();
 
                                 foreach ($getRadiologi as $radiologi) {
                                     if ($radiologi->status == "Ready") {
@@ -130,23 +126,20 @@ class PendaftaranController extends Controller
                                         $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
                                     }
                                 }
-                            }
-
-                            if ($riwayatPasienList->log_type == 'Rawat Inap') {
-                                $getRawatInap       = $dataPendaftaranPasien->log_rawatinap->all();
+                                break;
+                            case "Rawat Inap":
+                                $getRawatInap = $dataPendaftaranPasien->log_rawatinap->all();
 
                                 foreach ($getRawatInap as $rawatInap) {
-                                    // echo $rawatInap['status'];
                                     if ($rawatInap->status == "Ready") {
                                         $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
                                     } else {
                                         $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
                                     }
                                 }
-                            }
-
-                            if ($riwayatPasienList->log_type == 'IGD') {
-                                $getIgd             = $dataPendaftaranPasien->log_igd->all();
+                                break;
+                            case "IGD":
+                                $getIgd = $dataPendaftaranPasien->log_igd->all();
 
                                 foreach ($getIgd as $igd) {
                                     if ($igd->status == "Ready") {
@@ -155,7 +148,7 @@ class PendaftaranController extends Controller
                                         $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
                                     }
                                 }
-                            }
+                                break;
                         }
                     }
                     return $resultList;
