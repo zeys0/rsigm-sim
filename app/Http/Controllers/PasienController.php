@@ -33,7 +33,7 @@ class PasienController extends Controller
                 function ($pasien) {
                     $button = "<div class='btn-group'>";
                     $button .= '<a href="' . url('admin/pasien', $pasien->id) . '" class="btn btn-success btn-xs"><i class="la flaticon-search-2"></i></a>';
-                    $button .= '<a href="' . url('admin/pasien', $pasien->id) . '" class="btn btn-warning btn-xs"><i class="icon-note"></i></a>';
+                    $button .= '<a href="' . url('admin/pasien/' . $pasien->id . '/edit') . '" class="btn btn-warning btn-xs"><i class="icon-note"></i></a>';
                     $button .= "</div>";
                     return $button;
                 }
@@ -334,7 +334,7 @@ class PasienController extends Controller
                             }
                         }
                     }
-                    
+
                     return $resultList;
                 }
             )
