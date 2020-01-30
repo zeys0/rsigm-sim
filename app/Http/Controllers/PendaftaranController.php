@@ -39,6 +39,9 @@ use Datatables;
 use DB;
 use Illuminate\Support\Facades\Log;
 use View;
+use Spipu\Html2Pdf\Html2Pdf;
+use Illuminate\Support\Facades\Auth;
+
 
 class PendaftaranController extends Controller
 {
@@ -162,12 +165,37 @@ class PendaftaranController extends Controller
                 'action',
                 function ($dataPendaftaranPasien) {
                     return  '<a href="' . url('pendaftaran/' . $dataPendaftaranPasien->id) . '" class="btn btn-xs btn-round btn-success">
-                            <i class="la flaticon-search-2"></i>
+                            <i class="la flaticon-search-2"></i> 
                         </a>';
                 }
             )
+            ->addColumn(
+                'action_modal',
+                function ($dataPendaftaranPasien) {
+                    return  '<a class="btn btn-xs btn-round btn-success btn-trig" 
+                                    data-id="'.$dataPendaftaranPasien->pasien->id.'"
+                                    data-iddaftar= "'.$dataPendaftaranPasien->id.'" 
+                                    data-nopendaftaran="'.$dataPendaftaranPasien->nomor_pendaftaran.'" 
+                                    data-norm="'.$dataPendaftaranPasien->pasien->nomor_rm.'"
+                                    data-tglpendaftaran="'.$dataPendaftaranPasien->created_at.'"
+                                    data-tgllhr="'.$dataPendaftaranPasien->pasien->tanggal_lahir.'"
+                                    data-nama="'.$dataPendaftaranPasien->pasien->nama.'"
+                                    data-kelamin="'.$dataPendaftaranPasien->pasien->kelamin.'"
+                                    data-nikah="'.$dataPendaftaranPasien->pasien->status_pernikahan.'"
+                                    data-telp="'.$dataPendaftaranPasien->pasien->telp.'"
+                                    data-alamat="'.$dataPendaftaranPasien->pasien->alamat.'"
+                                    data-kelurahan="'.$dataPendaftaranPasien->pasien->wilayah_kelurahan->nama.'"
+                                    data-kecamatan="'.$dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->nama.'"
+                                    data-kota="'.$dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->nama.'"
+                                    data-provinsi="'.$dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi->nama.'"
+                                    >
+                    <i class="la flaticon-search-2"></i> 
+                </a>'; 
+                }
+            )
+
             ->addIndexColumn()
-            ->rawColumns(['action', 'instalasi'])
+            ->rawColumns(['action', 'instalasi','action_modal'])
             ->make(true);
     }
 
@@ -425,6 +453,23 @@ class PendaftaranController extends Controller
             'data' => '',
         );
 
-        return response()->json($response);
+        return response()->json($response); 
     }
+
+    public function pdfFormulir(Request $request) 
+    {
+
+        $data['data']       = LogPendaftaran::where('id', '=', $request->id)->with('pasien.pasien_pekerjaan')->first();
+        // dd($data['data']);
+        $data['dataDetail'] = json_decode($data['data']->information);
+        $data['data']->printedBy        = Auth::user()->name;
+        $data['data']->printDate        = date('d/m/Y H:i:s', strtotime(now()));
+        //dd($data['dataDetail']);
+        $content        = view('pages.pasien.pdf_formulir_pendaftaran_pasien', $data)->render();
+        $html2pdf       = new Html2Pdf('P', 'A4', 'en');
+        ob_end_clean();
+        $html2pdf->writeHTML($content);
+        $html2pdf->output();
+    }
+
 }

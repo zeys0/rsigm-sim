@@ -4,7 +4,7 @@
       <div class="card-header-custom">
         RAWAT INAP
         <a href="{{ route('rujukanEksternal.show', ['id' =>$riwayatPasien->log_pendaftaran_id]) }}"  data-riwayat_pasien_id="{{$riwayatPasien->id}}" data-log-pendaftaran-id="{{$riwayatPasien->log_pendaftaran_id}}" class="btn btn-white btn-border btn-round btn-sm float-right mr-1">
-          <i class="icon-doc"> Rujukan Eksternal</i>
+          <i class="fas fa-paper-plane"> Rujukan Eksternal</i>
         </a>
         <button type="button" data-riwayat_pasien_id="{{$riwayatPasien->id}}" data-log_type="{{$riwayatPasien->log_type}}" class="btn btn-white btn-border btn-round btn-sm float-right" onclick="open_modal(this);">
           <i class="icon-action-redo"> Rujukan</i>
@@ -109,22 +109,26 @@
                             <div class="form-group form-inline row">
                               <label class="col-form-label col-md-2 col-12" style="text-align: left;">Tenaga Medis</label>
                               <div class="col-md-10 col-12" id="tenaga_medis-{{$riwayatPasien->id}}">
-                                <div class="input-group">
-                                  <div class="input-group-prepend">
+                                <div class="input-group" style="display: flex;">
+                                  <div class="input-group-prepend" >
                                     <button class="btn btn-default btn-border" type="button" onclick="addKaryawanList('tenaga_medis-{{$riwayatPasien->id}}');" >
                                       <i class="fas fa-plus"></i>
                                     </button>
                                   </div>
-                                  <select id="tenaga_medis_id-{{$riwayatPasien->id}}[]" name="tenaga_medis_id[]" class="form-group select2" style="width: 250px;">
-                                    @foreach($karyawanList as $dokter)
-                                    <option value="{{ $dokter->id }}">{{ $dokter->nama }}</option>
-                                    @endforeach
-                                  </select>
-                                  <select id="sebagai-{{$riwayatPasien->id}}[]" name="sebagai[]" class="form-group select2" style="width: 200px;">
-                                    <option value="Dokter Umum">Dokter Umum</option>
-                                    <option value="Dokter Spesialis">Dokter Spesialis</option>
-                                    <option value="Perawat">Perawat</option>
-                                  </select>
+                                  <div style="flex-grow: 2; flex-basis: 5em">
+                                    <select id="tenaga_medis_id-{{$riwayatPasien->id}}[]" name="tenaga_medis_id[]" class="form-group input-full select2" style="width: 100%;display:block;" >
+                                      @foreach($karyawanList as $dokter)
+                                      <option value="{{ $dokter->id }}">{{ $dokter->nama }}</option>
+                                      @endforeach
+                                    </select>
+                                  </div>
+                                  <div style="flex-grow: 2; flex-basis: 5em">
+                                    <select id="sebagai-{{$riwayatPasien->id}}[]" name="sebagai[]" class="form-group input-full select2" style="width: 100%;display:block;">
+                                      <option value="Dokter Umum">Dokter Umum</option>
+                                      <option value="Dokter Spesialis">Dokter Spesialis</option>
+                                      <option value="Perawat">Perawat</option>
+                                    </select>
+                                  </div>
                                 </div>
                               </div>
                             </div>
@@ -240,22 +244,26 @@
     //                         '<option value="Perawat">Perawat</option>' +
     //                       '</select>' +
     //                     '</div>';
-    var karyawanList  = '<div class="input-group" style="margin-top: 5px;">' +
+    var karyawanList  = '<div class="input-group" style=" display:flex;">' +
                             '<div class="input-group-prepend">' +
                               '<button class="btn btn-default btn-border" type="button" onclick="$(this).parent(\'div\').parent(\'div\').remove();">' +
                                 '<i class="fas fa-minus"></i>' +
                               '</button>' +
                             '</div>' +
-                            '<select id="tenaga_medis_id-{{$riwayatPasien->id}}[]" name="tenaga_medis_id[]" class="form-group select2" style="width: 250px;">' +
-                              '@foreach($karyawanList as $dokter)' +
-                              '<option value="{{ $dokter->id }}">{{ $dokter->nama }}</option>' +
-                              '@endforeach' +
-                            '</select>' +
-                            '<select id="sebagai-{{$riwayatPasien->id}}[]" name="sebagai[]" class="form-group select2" style="width: 200px;">' +
-                              '<option value="Dokter Umum">Dokter Umum</option>' +
-                              '<option value="Dokter Spesialis">Dokter Spesialis</option>' +
-                              '<option value="Perawat">Perawat</option>' +
-                            '</select>' +
+                            '<div style="flex-grow:2;flex-basis: 5em;">' +
+                              '<select id="tenaga_medis_id-{{$riwayatPasien->id}}[]" name="tenaga_medis_id[]" class="form-group input-full select2" style="width: 100%;">' +
+                                '@foreach($karyawanList as $dokter)' +
+                                '<option value="{{ $dokter->id }}">{{ $dokter->nama }}</option>' +
+                                '@endforeach' +
+                              '</select>' +
+                            '</div>'+
+                            '<div style="flex-grow:2;flex-basis: 5em;">'+
+                              '<select id="sebagai-{{$riwayatPasien->id}}[]" name="sebagai[]" class="form-group input-full select2" style="width: 100%;">' +
+                                '<option value="Dokter Umum">Dokter Umum</option>' +
+                                '<option value="Dokter Spesialis">Dokter Spesialis</option>' +
+                                '<option value="Perawat">Perawat</option>' +
+                              '</select>' +
+                            '</div>' +
                           '</div>' +
                         '</div>';
     $('#' + targetAppend).append(karyawanList);

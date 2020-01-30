@@ -77,7 +77,7 @@
             <tr>
               <td style="width: 090px;">Tanggal Lahir</td>
               <td style="width: 010px;">:</td>
-              <td style="width: 190px;">{{ $data->pasien->tanggal_lahir }}</td>
+              <td style="width: 190px;">{{ Carbon\Carbon::create(date('Y-m-d', strtotime($data->pasien->tanggal_lahir)))->locale('id')->isoFormat('Do MMMM YYYY') }}</td>
             </tr>
             <tr>
               <td style="width: 090px;">Jenis Kelamin</td>
@@ -110,7 +110,7 @@
             <tr>
               <td style="width: 180px;">Dokter Pengirim</td>
               <td style="width: 010px;">:</td>
-              <td style="width: 400px;"></td>
+              <td style="width: 400px;">{{ $data->dokter->nama }}</td>
             </tr>
             <tr>
               <td style="width: 180px;">Waktu Transfer</td>

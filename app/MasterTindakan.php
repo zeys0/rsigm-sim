@@ -16,6 +16,7 @@ class MasterTindakan extends Model
         'id',
         'type',
         'tindakan',
+        'kode_tindakan',
         'master_unit_id',
         'harga',
         'created_at',
