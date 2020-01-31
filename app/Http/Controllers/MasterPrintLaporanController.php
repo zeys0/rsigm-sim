@@ -38,8 +38,8 @@ class MasterPrintLaporanController extends Controller
             $data->jenis_pemeriksaan = $request->jenis_pemeriksaan;
         }
 
-        $filename       = 'Laporan_Radiologi_' . date('YmdHis') . '.xls';
-        $template       = 'template_laporan.xls';
+        $template       = 'template_laporan.xlsx';
+        $filename       = 'Laporan_Radiologi_' . date('YmdHis') . '.xlsx';
         $data->request  = $request;
         $this->exportExcel($data, $filename, $template);
     }
