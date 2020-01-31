@@ -206,10 +206,12 @@ class PendaftaranController extends Controller
             $pendaftaranService->validateNewPasien($request);
             $pendaftaranId = $pendaftaranService->createPendaftaran($request);
             DB::commit();
+            $data = LogPendaftaran::with('pasien')->where('id', $pendaftaranId)->first();
             $response = array(
                 'status' => true,
                 'pendaftaranId' => $pendaftaranId,
                 'message' => 'Simpan data sukses.',
+                'data'  => $data, 
             );
         } catch (\Exception $exception) {
             DB::rollback();
@@ -329,7 +331,7 @@ class PendaftaranController extends Controller
                 $response = array(
                     'status' => false,
                     'message' => 'Data ditemukan.',
-                    'data' => $getRiwayatPasienOralScreening,
+                    'data' => $getRiwayatPasienOralScreening, 
                     'selisih' => $diff,
                 );
             }
@@ -351,7 +353,7 @@ class PendaftaranController extends Controller
         LogSpesialisRepository $logSpesialisRepository,
         LogOralScreeningRepository $logOralScreeningRepository,
         MasterDataService $masterDataService
-    ) {
+    ) { 
         $logPendaftaran     = LogPendaftaran::where('id', '=', $id)->firstOrFail();
         $logSpesialisData   = LogSpesialis::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->where('status', '=', 'Ready')->get();
         $logIgdData         = LogIgd::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->where('status', '=', 'Ready')->count();
