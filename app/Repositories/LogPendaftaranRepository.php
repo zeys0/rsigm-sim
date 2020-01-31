@@ -36,7 +36,7 @@ class LogPendaftaranRepository
 
     protected function createNomorPendaftaran()
     {
-        $defaultFormat = date('Ymd-');
+        $defaultFormat = date('ymd-');
         $getLastNomorPendaftaran = DB::table('log_pendaftaran')->select(DB::raw('IFNULL(MAX(nomor_pendaftaran),0) as id_max'))
             ->where('nomor_pendaftaran', 'like', '%'.$defaultFormat.'%')
             ->first();

@@ -230,10 +230,6 @@
                                      "<a href='/pendaftaran/cetakformulir/"+idPendaftaran+"' class='btn btn-warning' target='_blank'>"+
                                            "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Formulir</a>"+
                                 " </div>");
-        
-        console.log(element);
-
-
       });
 
 

@@ -81,11 +81,11 @@ class PasienRepository
 
     protected function createNewNomorRm()
     {
-        $defaultFormat = date('Y-m-');
+        $defaultFormat = date('y-m-');
         $getLastNomorRm = DB::table('pasien')->select(DB::raw('IFNULL(MAX(nomor_rm),0) as id_max'))
             ->where('nomor_rm', 'like', '%'.$defaultFormat.'%')
             ->first();
-        $resultNewNomorRm = $defaultFormat.str_pad(((int) (substr($getLastNomorRm->id_max, -5)) + 1), 5, '0', STR_PAD_LEFT);
+        $resultNewNomorRm = $defaultFormat.str_pad(((int) (substr($getLastNomorRm->id_max, -5)) + 1), 6, '0', STR_PAD_LEFT);
 
         return $resultNewNomorRm;
     }
