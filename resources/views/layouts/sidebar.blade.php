@@ -95,17 +95,17 @@
                     <div class="collapse" id="pendaftaran">
                         <ul class="nav nav-collapse">
                             <li>
-                                <a href="{{ url('admin/users') }}">
+                                <a href="{{ url('pendaftaran/form/1') }}">
                                     <span class="sub-item">IGD</span>
                                 </a>
                             </li>
                             <li>
-                                <a href="{{ url('admin/karyawan') }}">
+                                <a href="{{ url('pendaftaran/form/2') }}">
                                     <span class="sub-item">Rawat Jalan</span>
                                 </a>
                             </li>
                             <li>
-                                <a href="{{ url('admin/pendidikan') }}">
+                                <a href="{{ url('pendaftaran/form/3') }}">
                                     <span class="sub-item">Rawat Inap</span>
                                 </a>
                             </li>

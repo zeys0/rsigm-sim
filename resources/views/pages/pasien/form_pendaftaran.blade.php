@@ -320,7 +320,12 @@
                 <div class="form-group form-inline">
                   <label for="agama" class="col-md-4 col-form-label" style="text-align: left;">Pilihan Instalasi</label>
                   <div class="col-md-8 p-0">
-                    <select id="instalasi_id" name="instalasi_id" class="form-control-sm select2" style="width: 100%">
+                    @if($id == null)
+                    <select id="instalasi_id" name="instalasi_id" class="form-control-sm custom-select" style="width: 100%">
+                    @else 
+                    <input type="hidden" value="{{$id}}" class="form-control" name="instalasi_id">
+                    <select id="instalasi_id" name="" class="form-control-sm custom-select" disabled style="width: 100%">
+                    @endif
                       @foreach ($instalasi as $instalasi)
                       <option value="{{ $instalasi->id }}">{{ $instalasi->nama }}</option>
                       @endforeach
@@ -467,6 +472,10 @@
       allowClear: true
     }
   });
+
+  $(document).ready(function(){
+    $('#instalasi_id').val("{{ $id }}");
+  })
 
   $('#option_unit').hide();
   $('#option_igd').hide();
@@ -683,7 +692,7 @@
     });
   });
 
-  $('#instalasi_id').on('change', function () {
+  $('#instalasi_id').ready(function () {
     // Search riwayat pasien Oral Screening
     var alertMessage = '';
     if ($('#instalasi_id').val() != 1 && $('#instalasi_id').val() != null) {
