@@ -85,12 +85,39 @@
                         </ul>
                     </div>
                 </li>
+                
                 <li class="nav-item">
-                    <a href="{{ url('pendaftaran')}}">
-                        <i class="fas fa-user-plus"></i>
+                    <a data-toggle="collapse" href="#pendaftaran" class="collapsed" aria-expanded="false">
+                        <i class="fas fa-user-cog"></i>
                         <p>Pendaftaran</p>
+                        <span class="caret"></span>
                     </a>
+                    <div class="collapse" id="pendaftaran">
+                        <ul class="nav nav-collapse">
+                            <li>
+                                <a href="{{ url('admin/users') }}">
+                                    <span class="sub-item">IGD</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ url('admin/karyawan') }}">
+                                    <span class="sub-item">Rawat Jalan</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ url('admin/pendidikan') }}">
+                                    <span class="sub-item">Rawat Inap</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
                 </li>
+                <li class="nav-item">
+                  <a href="{{ url('pendaftaran')}}">
+                      <i class="fas fa-file-medical-alt"></i>
+                      <p>Data Kunjungan</p>
+                  </a>
+              </li>
                 <li class="nav-item">
                     <a href="{{ url('igd')}}">
                         <i class="fas fa-medkit"></i>
