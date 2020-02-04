@@ -62,20 +62,20 @@ class PendaftaranController extends Controller
 
     public function formPendaftaran(Request $request, $id = null)
     {
-        $instalasi = MasterInstalasi::get();
-        $unit = MasterUnit::where('deleted_at', '=', null)->orderBy('unit', 'ASC')->get();
-        $teknikRadiologiList = MasterTeknikRadiologi::get();
-        $pendidikanList = PasienPendidikan::get();
-        $pekerjaanList = PasienPekerjaan::get();
+        $instalasi              = MasterInstalasi::get();
+        $unit                   = MasterUnit::where('deleted_at', '=', null)->orderBy('unit', 'ASC')->get();
+        $teknikRadiologiList    = MasterTeknikRadiologi::get();
+        $pendidikanList         = PasienPendidikan::get();
+        $pekerjaanList          = PasienPekerjaan::get();
 
         return view('pages.pasien.form_pendaftaran', compact('instalasi', 'unit', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id'));
     }
 
     public function showFormDetailPasien(Request $request)
     {
-        $data['instalasi'] = MasterInstalasi::get();
-        $data['unit'] = MasterUnit::where('deleted_at', '=', null)->get();
-        $data['pasien'] = Pasien::where('id', '=', $request->id)->first();
+        $data['instalasi']    = MasterInstalasi::get();
+        $data['unit']         = MasterUnit::where('deleted_at', '=', null)->get();
+        $data['pasien']       = Pasien::where('id', '=', $request->id)->first();
 
         return view('pages.pasien.form_pasien_detail', $data);
     }
