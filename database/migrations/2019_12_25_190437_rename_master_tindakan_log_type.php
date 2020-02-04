@@ -13,9 +13,12 @@ class RenameMasterTindakanLogType extends Migration
      */
     public function up()
     {
-        Schema::table('master_tindakan', function (Blueprint $table) {
-            $table->renameColumn('log_type', 'type');
-        });
+        Schema::table(
+            'master_tindakan', 
+            function (Blueprint $table) {
+                $table->renameColumn('log_type', 'type');
+            }
+        );
     }
 
     /**
@@ -25,8 +28,11 @@ class RenameMasterTindakanLogType extends Migration
      */
     public function down()
     {
-        Schema::table('master_tindakan', function (Blueprint $table) {
-            $table->renameColumn('type', 'log_type');
-        });
+        Schema::table(
+            'master_tindakan', 
+            function (Blueprint $table) {
+                $table->renameColumn('type', 'log_type');
+            }
+        );
     }
 }
