@@ -63,7 +63,21 @@ class PendaftaranController extends Controller
     public function formPendaftaran(Request $request, $id = null)
     {
         $instalasi              = MasterInstalasi::get();
-        $unit                   = MasterUnit::where('deleted_at', '=', null)->orderBy('unit', 'ASC')->get();
+        $unit                   = MasterUnit::where('deleted_at', '=', null)
+            ->whereHas(
+                'master_departemen', 
+                function ($master_departemen) use ($id) {
+                    $master_departemen->where('nama', '<>', 'Poli Penunjang');
+                    $master_departemen->whereHas(
+                        'master_instalasi', 
+                        function ($master_instalasi) use ($id) {
+                            $master_instalasi->where('id', '=', $id);
+                        }
+                    );
+                    
+                }
+            )
+            ->orderBy('unit', 'ASC')->get();
         $teknikRadiologiList    = MasterTeknikRadiologi::get();
         $pendidikanList         = PasienPendidikan::get();
         $pekerjaanList          = PasienPekerjaan::get();

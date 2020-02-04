@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class MasterUnitAddFieldDepartementId extends Migration
+class LogPendaftaranAddFieldUnitId extends Migration
 {
     /**
      * Run the migrations.
@@ -14,10 +14,10 @@ class MasterUnitAddFieldDepartementId extends Migration
     public function up()
     {
         Schema::table(
-            'master_unit', 
+            'log_pendaftaran', 
             function (Blueprint $table) {
-                $table->unsignedBigInteger('departemen_id')->default(1)->after('id');
-                $table->foreign('departemen_id')->references('id')->on('master_departemen')->onDelete('cascade')->onUpdate('cascade');
+                $table->unsignedBigInteger('unit_id')->default(1)->after('instalasi_id');
+                $table->foreign('unit_id')->references('id')->on('master_unit')->onDelete('cascade')->onUpdate('cascade');
             }
         );
     }
@@ -30,10 +30,10 @@ class MasterUnitAddFieldDepartementId extends Migration
     public function down()
     {
         Schema::table(
-            'master_unit',
+            'log_pendaftaran',
             function (Blueprint $table) {
-                $table->dropForeign(['departemen_id']);
-                $table->dropColumn('departemen_id');
+                $table->dropForeign(['unit_id']);
+                $table->dropColumn('unit_id');
             }
         );
     }
