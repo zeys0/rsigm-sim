@@ -13,15 +13,18 @@ class CreateMasterTindakan extends Migration
      */
     public function up()
     {
-        Schema::create('master_tindakan', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->string('log_type', 45);
-            $table->string('tindakan', 155);
-            $table->bigInteger('master_unit_id')->default(0);
-            $table->decimal('harga', 12, 0)->default(0);
-            $table->timestamps();
-            $table->softdeletes();
-        });
+        Schema::create(
+            'master_tindakan', 
+            function (Blueprint $table) {
+                $table->bigIncrements('id');
+                $table->string('log_type', 45);
+                $table->string('tindakan', 155);
+                $table->bigInteger('master_unit_id')->default(0);
+                $table->decimal('harga', 12, 0)->default(0);
+                $table->timestamps();
+                $table->softdeletes();
+            }
+        );
     }
 
     /**

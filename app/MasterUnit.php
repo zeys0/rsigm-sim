@@ -16,6 +16,7 @@ class MasterUnit extends Model
 
     protected $fillable = [
         'id',
+        'departemen_id',
         'unit',
         'log_type',
         'log_table',
@@ -28,4 +29,9 @@ class MasterUnit extends Model
     protected $hidden = [
         'deleted_at',
     ];
+
+    public function master_departemen()
+    {
+        return $this->belongsTo('App\MasterDepartemen', 'departemen_id', 'id');
+    }
 }
