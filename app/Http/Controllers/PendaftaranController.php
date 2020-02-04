@@ -60,7 +60,7 @@ class PendaftaranController extends Controller
         return view('pages.pasien.pendaftaran', $data);
     }
 
-    public function formPendaftaran(Request $request)
+    public function formPendaftaran(Request $request, $id = null)
     {
         $instalasi = MasterInstalasi::get();
         $unit = MasterUnit::where('deleted_at', '=', null)->orderBy('unit', 'ASC')->get();
@@ -68,7 +68,7 @@ class PendaftaranController extends Controller
         $pendidikanList = PasienPendidikan::get();
         $pekerjaanList = PasienPekerjaan::get();
 
-        return view('pages.pasien.form_pendaftaran', compact('instalasi', 'unit', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList'));
+        return view('pages.pasien.form_pendaftaran', compact('instalasi', 'unit', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id'));
     }
 
     public function showFormDetailPasien(Request $request)
