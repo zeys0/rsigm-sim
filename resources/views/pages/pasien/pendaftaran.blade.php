@@ -50,13 +50,8 @@
     <div class="page-inner py-5">
       <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
         <div>
-          <h2 class="text-white pb-2 fw-bold">Pendaftaran Pasien</h2>
-          <h5 class="text-white op-7 mb-3">Transaksi Pencatatan Pendaftaran Seluruh Pasien RSIGM Sultan Agung</h5>
-        </div>
-        <div class="ml-md-auto py-2 py-md-0">
-          <button type="button" id="btn-tambah" class="btn btn-white btn-border btn-round mr-2" style="border: 2px solid white !important;">
-            <i class="la flaticon-add-user"></i> Pendaftaran
-          </button>
+          <h2 class="text-white pb-2 fw-bold">Data Kunjungan Pasien</h2>
+          <!-- <h5 class="text-white op-7 mb-3">Transaksi Pencatatan Pendaftaran Seluruh Pasien RSIGM Sultan Agung</h5> -->
         </div>
       </div>
     </div>
@@ -162,13 +157,13 @@
         columns: 
           [
             { data: 'DT_RowIndex',            class: 'text-center',   width: '20px',  orderable: false, searchable: false },
-            { data: 'nomor_pendaftaran',      class: 'text-center',   width: '110px'  },
+            { data: 'nomor_pendaftaran',      class: 'text-center',   width: '120px'  },
             { data: 'created_at',             class: 'text-center',   width: '100px', render: function (data, type, row) {
                 return create_tanggal_indo(data);
               }
             },
-            { data: 'instalasi',  width: '100px'},
-            { data: 'pasien.nomor_rm',        class: 'text-center',   width: '120px' },
+            { data: 'instalasi',              width: '200px'},
+            { data: 'pasien.nomor_rm',        class: 'text-center',   width: '110px' },
             { data: 'pasien.nama'             },
             { data: 'pasien.kelamin'          }, 
             { data: 'action_modal',                 class: 'text-center', width: '20px', orderable: false, searchable: false }
