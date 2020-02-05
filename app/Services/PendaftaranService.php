@@ -72,7 +72,14 @@ class PendaftaranService
         } else {
             $information = array();
         }
-        $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $information);
+
+        if ($request->igd_type) {
+            $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->igd_type, $information);
+        } else if ($request->unit_id) {
+            $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->unit_id, $information);
+        } else if ($request->rawat_inap) {
+            $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->rawat_inap, $information);
+        }
 
         switch ($request->instalasi_id) {
             case PendaftaranService::INSTALASI_IGD:
@@ -209,11 +216,12 @@ class PendaftaranService
      * @param $instalasiId
      * @return mixed
      */
-    public function createLogPendaftaran($pasienId, $instalasiId, $information)
+    public function createLogPendaftaran($pasienId, $instalasiId, $unitId, $information)
     {
         $pendaftaranId = $this->logPendaftaranRepository->create(
             $pasienId,
             $instalasiId, 
+            $unitId, 
             $information
         )->id;
 

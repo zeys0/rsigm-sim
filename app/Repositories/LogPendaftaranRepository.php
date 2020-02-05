@@ -15,11 +15,12 @@ class LogPendaftaranRepository
      *
      * @param mixed $pasienId    get id pasien
      * @param int   $instalasiId get instalasi id
+     * @param int   $unitId get unit id
      * @param array $information get information
      * 
      * @return mixed
      */
-    public function create($pasienId, int $instalasiId, array $information)
+    public function create($pasienId, int $instalasiId, int $unitId, array $information)
     {
         return LogPendaftaran::create(
             [
@@ -29,6 +30,7 @@ class LogPendaftaranRepository
                 'datetime' => date('Y-m-d H:i:s'),
                 'user_id' => Auth::user()->id,
                 'instalasi_id' => $instalasiId,
+                'unit_id' => $unitId,
                 'information' => json_encode($information)
             ]
         );
