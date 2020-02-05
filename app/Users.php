@@ -30,6 +30,7 @@ class Users extends Model
         'remember_token',
         'api_token',
         'name',
+        'users_groups_id'
     ];
 
     protected $hidden = [
@@ -45,10 +46,13 @@ class Users extends Model
         'api_key',
         'remember_token',
         'api_token',
+        'created_at',
+        'updated_at',
+        'deleted_at'
     ];
 
     public function users_groups()
     {
-        return $this->hasOne('App\UserGroups', 'id', 'users_groups_id');
+        return $this->belongsTo('App\UsersGroups', 'users_groups_id', 'id');
     }
 }

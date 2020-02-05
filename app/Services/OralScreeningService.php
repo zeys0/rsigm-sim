@@ -107,7 +107,7 @@ class OralScreeningService
         $this->logOralScreeningRepository->update(
             $request->oral_screening_id,
             json_encode($information),
-            isset($request->finalize) ? StatusTransaksi::DONE : StatusTransaksi::READY,
+            isset($request->finalize) ? StatusTransaksi::DONE : StatusTransaksi::READY
         );
 
         $logOralScreeningId = $request->oral_screening_id;

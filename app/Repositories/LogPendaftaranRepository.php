@@ -13,8 +13,10 @@ class LogPendaftaranRepository
     /**
      * Membuat log pendaftaran baru
      *
-     * @param mixed $pasienId
-     * @param int $instalasiId
+     * @param mixed $pasienId    get id pasien
+     * @param int   $instalasiId get instalasi id
+     * @param array $information get information
+     * 
      * @return mixed
      */
     public function create($pasienId, int $instalasiId, array $information)
@@ -34,7 +36,7 @@ class LogPendaftaranRepository
 
     protected function createNomorPendaftaran()
     {
-        $defaultFormat = date('Ymd-');
+        $defaultFormat = date('ymd-');
         $getLastNomorPendaftaran = DB::table('log_pendaftaran')->select(DB::raw('IFNULL(MAX(nomor_pendaftaran),0) as id_max'))
             ->where('nomor_pendaftaran', 'like', '%'.$defaultFormat.'%')
             ->first();

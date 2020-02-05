@@ -3,6 +3,25 @@
 @section('css')
 <!-- code css here -->
 <style>
+
+    #header-modal{
+      background-color: #31CE36;
+      color: #fff;
+    }
+
+    @media (min-width: 992px) {
+      .modal-lg {
+        width: 600px !important;
+        max-width: 600px !important;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .modal-lg {
+        width: 600px !important;
+        max-width: 600px !important;
+      }
+    }
 </style>
 @endsection
 
@@ -11,13 +30,13 @@
   <div class="page-inner py-5">
     <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
       <div>
-        <h2 class="text-white pb-2 fw-bold">Form Pendaftaran Pasien</h2>
+        <h2 class="text-white pb-2 fw-bold">Form Pendaftaran Pasien</h2> 
         <h5 class="text-white op-7 mb-3">Transaksi Pencatatan Pendaftaran Seluruh Pasien RSIGM Sultan Agung</h5>
       </div>
     </div>
   </div>
 </div>
-<div class="page-inner mt--5">
+<div class="page-inner mt--5"> 
   <div class="row mt--2">
     <div class="col-md-12">
       <div class="card full-height">
@@ -67,17 +86,17 @@
                       </div>
                       <div class="col-md-8 p-0">
                         <div class="input-icon" id="identitas-ktp">
-                          <input type="pokok" id="ktp" name="ktp" class="form-control input-full" placeholder="KTP" value="">
+                          <input type="pokok" id="ktp" name="ktp" class="form-control input-full" placeholder="33221803********" value="">
                           <span id="ktp_icon" class="input-icon-addon">
                           </span>
                         </div>
                         <div class="input-icon" id="identitas-sim">
-                          <input type="text" id="sim" name="sim" class="form-control input-full" placeholder="SIM" value="">
+                          <input type="text" id="sim" name="sim" class="form-control input-full" placeholder="970214******" value="">
                           <span id="sim_icon" class="input-icon-addon">
                           </span>
                         </div>
                         <div class="input-icon" id="identitas-passport">
-                          <input type="text" id="passport" name="passport" class="form-control input-full" placeholder="Passport" value="">
+                          <input type="text" id="passport" name="passport" class="form-control input-full" placeholder="A456****" value="">
                           <span id="passport_icon" class="input-icon-addon">
                           </span>
                         </div>
@@ -161,13 +180,6 @@
                   </div>
                   <div class="col-md-6">
                     <div class="form-group form-inline">
-                      <label class="col-md-4 col-form-label" style="text-align: left;">Alamat</label>
-                      <div class="col-md-8 p-0">
-                        <textarea id="alamat" name="alamat" rows="2" class="form-control input-full"
-                          placeholder="Alamat"></textarea>
-                      </div>
-                    </div>
-                    <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Provinsi</label>
                       <div class="col-md-8 p-0">
                         <select id="provinsi_id" name="provinsi_id" class="form-group input-full required" style="width: 100%;">
@@ -200,9 +212,16 @@
                       </div>
                     </div>
                     <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Alamat</label>
+                      <div class="col-md-8 p-0">
+                        <textarea id="alamat" name="alamat" rows="2" class="form-control input-full"
+                          placeholder="Jalan Kaligawe Raya No 4"></textarea>
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Telepon</label>
                       <div class="col-md-8 p-0">
-                        <input type="text" id="telp" name="telp" class="form-control input-full" placeholder="Telepon" value="">
+                        <input type="text" id="telp" name="telp" class="form-control input-full" placeholder="081234******" value="">
                       </div>
                     </div>
                     <div class="form-group form-inline">
@@ -301,7 +320,12 @@
                 <div class="form-group form-inline">
                   <label for="agama" class="col-md-4 col-form-label" style="text-align: left;">Pilihan Instalasi</label>
                   <div class="col-md-8 p-0">
-                    <select id="instalasi_id" name="instalasi_id" class="form-control-sm select2" style="width: 100%">
+                    @if($id == null)
+                    <select id="instalasi_id" name="instalasi_id" class="form-control-sm custom-select" style="width: 100%">
+                    @else 
+                    <input type="hidden" value="{{$id}}" class="form-control" name="instalasi_id">
+                    <select id="instalasi_id" name="" class="form-control-sm custom-select" disabled style="width: 100%">
+                    @endif
                       @foreach ($instalasi as $instalasi)
                       <option value="{{ $instalasi->id }}">{{ $instalasi->nama }}</option>
                       @endforeach
@@ -388,7 +412,7 @@
                 <div class="form-group form-inline">
                   <div class="btn-group" style="margin-top: 20px;">
                     <button id="btn-batal" type="button" class="btn btn-lg btn-warning">Batal</button>
-                    <button id="btn-simpan" type="button" class="btn btn-lg btn-success">Simpan</button>
+                    <button id="btn-simpan" type="button" class="btn btn-lg btn-success" >Simpan</button>
                   </div>
                 </div>
               </div>
@@ -399,6 +423,38 @@
     </div>
   </div>
 </div>
+ <!-- Modal Detail Pasien -->
+ <div class="modal" id="modal-detail" tabindex="-1" role="dialog" >
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div id="header-modal" class="modal-header">
+        <h4 class="modal-title" id="modal-title">Data Pasien Detail</h4>
+      </div>
+      <div class="modal-body" id="modal-body">
+      <div class="row mb-5">
+          <div class="col-md-6 col-12">
+            <span class="no-rm"></span><br>
+            <span class="tanggal-pendaftaran"></span><br>
+              <span class="nomor-pendaftaran"></span><br>
+              <span class="nama-pasien"></span><br>
+            </div>
+            <div class="col-md-6 col-12">
+              <span class="umur"></span><br>
+              <span class="kelamin"></span><br>
+              <span class="status-nikah"></span>
+              <br>
+              <span class="telp"></span><br>
+              <span class="alamat"> </span><br>
+          </div>
+      </div>
+  
+      </div>
+      <div class="modal-footer text-center"> 
+      </div> 
+    </div>
+  </div>
+</div>
+
 @endsection
 
 @push('javascript')
@@ -416,6 +472,10 @@
       allowClear: true
     }
   });
+
+  $(document).ready(function(){
+    $('#instalasi_id').val("{{ $id }}");
+  })
 
   $('#option_unit').hide();
   $('#option_igd').hide();
@@ -520,29 +580,96 @@
           success: function (response) {
             if (response.status == true) {
               $('#overlay').hide();
-              swal({
-                title: response.message,
-                type: "success",
-                icon: "success",
-                showCancelButton: false,
-                showLoaderOnConfirm: true,
-                buttons: {
-                  confirm: {
-                    text: 'Ok',
-                    className: 'btn btn-info'
+              function getAge( dateString ) {
+                var today = new Date();
+                var birthDate = new Date(dateString);
+                var age = today.getFullYear() - birthDate.getFullYear();
+                var m = today.getMonth() - birthDate.getMonth();
+                  if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+                      age--;
                   }
+                return age;
                 }
-              }).then((Confirm) => {
-                if (Confirm) {
-                  location.replace(`{{ url("pendaftaran") }}/${response.pendaftaranId}`);
+                var no_pendaftaran = response.data.nomor_pendaftaran.slice(7,11);
+                var tahun = response.data.created_at.slice(0,4); 
+                var bulan = response.data.created_at.slice(5,7);
+                var hari = response.data.created_at.slice(8,10);
+                var tgl_pendaftaran = hari+"-"+bulan+"-"+tahun;
+                var alamat = response.data.pasien.alamat;
+
+                var jenis_kelamin = response.data.pasien.kelamin;
+                var icon_jenis_kelamin = "";
+                if (jenis_kelamin == "Laki-laki"){
+                  icon_jenis_kelamin = "<i class='icon-symbol-male'> </i> &nbsp;&nbsp;";
+                }else 
+                {
+                  icon_jenis_kelamin =  "<i class='icon-symbol-female'> </i> &nbsp;&nbsp;";
                 }
+                var kelurahan_id = response.data.pasien.kelurahan_id;
+                var status_menikah = response.data.pasien.status_pernikahan; 
+                var icon_nikah = "";
+                if  (status_menikah == "Belum Menikah"){
+                  icon_nikah = "<i class='flaticon-like-1'> </i> &nbsp;&nbsp;";
+                }else {
+                  icon_nikah = "<i class='fas fa-heart' style='color: red;'> </i> &nbsp;&nbsp;";
+                }
+              
+              $('.nomor-pendaftaran').html("<i class='fas fa-list-ol'></i>  &nbsp;&nbsp;" + no_pendaftaran);
+              $('.tanggal-pendaftaran').html("<i class='icon-calendar'></i> &nbsp;&nbsp;" + tgl_pendaftaran);
+              $('.no-rm').html("<strong> <i class='icon-notebook'></i>&nbsp;&nbsp;" + response.data.pasien.nomor_rm +"</strong>");
+              $('.nama-pasien').html("<i class='icon-user'></i> &nbsp;&nbsp;" + response.data.pasien.nama);
+              $('.umur').html("<i class='icon-present'></i> &nbsp;&nbsp;" + getAge(response.data.pasien.tanggal_lahir)+" tahun");
+              $('.kelamin').html(icon_jenis_kelamin + "" + response.data.pasien.kelamin);
+              $('.status-nikah').html( icon_nikah + "" + response.data.pasien.status_pernikahan);
+              $('.telp').html( "<i class='icon-phone'></i> &nbsp;&nbsp;" + response.data.pasien.telp);
+
+              $.ajax({
+                url: '{{ url("wilayah/get") }}',
+                type: "GET",
+                dataType: "json",
+                data: {
+                    id: kelurahan_id
+                },
+                success: function(data) {
+                    $(".alamat").html(
+                        "<i class='icon-map'></i> &nbsp;&nbsp;" +
+                        alamat +
+                        ", "+ 
+                        data.wilayah.kelurahan +
+                        ", " +
+                        data.wilayah.kecamatan +
+                        ", " +
+                        data.wilayah.kota +
+                        ", " +
+                        data.wilayah.provinsi
+                    );
+                  },
+                  fail: function() {
+                      $(".alamat").html("Alamat belum ditentukan");
+                  }
               });
+              $('.modal-footer').html("<div class='btn-group'> "+
+                                          "<a href='/admin/cetaklabel/" + response.data.pasien.id + "' class='btn btn-info ml-auto' target='_blank'>"+ 
+                                                "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Label</a>"+
+                                          "<a href='/admin/cetakkartu/" + response.data.pasien.id + "' class='btn btn-success' target='_blank'>"+
+                                                "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Kartu</a>"+
+                                          "<a href='/pendaftaran/cetakformulir/" + response.data.id + "' class='btn btn-warning' target='_blank'>"+
+                                                "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Formulir</a>"+
+                                          "<a href='/pendaftaran' class='btn btn-danger mr-auto'>"+
+                                                "<i class='icon-action-undo'></i>&nbsp;&nbsp;Kembali</a>"+
+                                      "</div>");
+              console.log(no_pendaftaran); 
+              console.log(jenis_kelamin);
+              console.log(status_pernikahan);
+              $('#modal-detail').modal({
+                  backdrop: 'static', keyboard: false
+                  }, 'show');
             } else {
               $('#overlay').hide();
               swal({
                 title: response.message,
                 type: 'error',
-                icon: 'error'
+                icon: 'error',
               });
             }
           },
@@ -565,7 +692,7 @@
     });
   });
 
-  $('#instalasi_id').on('change', function () {
+  $('#instalasi_id').ready(function () {
     // Search riwayat pasien Oral Screening
     var alertMessage = '';
     if ($('#instalasi_id').val() != 1 && $('#instalasi_id').val() != null) {

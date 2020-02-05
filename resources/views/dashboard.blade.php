@@ -135,38 +135,10 @@
       </div>
     </div>
   </div>
-
-  <div>
-        @include('components.forms.selects.diagnosa', [
-          'label' => 'Diagnosa',
-          'name' => '',
-          'value' => '',
-          'readonly' => false
-        ])
-  </div>
-  <div>
-        @include('components.forms.selects.perawat', [
-        'label' => 'Perawat',
-        'name' => 'perawat',
-        'value' => '',
-        'readonly' => false
-      ])
-  </div>
-  <div>
-      @include('components.forms.selects.tindakan',[
-      'label' => 'Tindakan',
-      'name' => 'tindakan',
-      'value' => '',
-      'readonly' => false
-      ])
-  </div>
-  <div>
-
-  </div>
 </div>
 @endsection
 
-@push('javascript')
+@push('javascript') 
 <!-- javascript body here -->
 <script src="{{ asset('atlantis/js/plugin/jquery-ui-touch-punch/jquery.ui.touch-punch.min.js') }}"></script>
 <!-- jQuery Scrollbar -->

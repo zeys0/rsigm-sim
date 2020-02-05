@@ -19,9 +19,12 @@ class SpesialisController extends Controller
     public function list(Request $request, DatatableService $datatableService, LogSpesialisRepository $logSpesialisRepository)
     {
         $data = $logSpesialisRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir);
-        return $datatableService->logTransaction($data, function ($datum) {
-            return url('/pendaftaran/'.$datum->log_pendaftaran_id);
-        });
+        return $datatableService->logTransaction(
+            $data, 
+            function ($datum) {
+                return url('/pendaftaran/'.$datum->log_pendaftaran_id);
+            }
+        );
     }
 
     public function show($id, LogSpesialisRepository $logSpesialisRepository, RiwayatPasienRepository $riwayatPasienRepository)
@@ -44,12 +47,6 @@ class SpesialisController extends Controller
      */
     public function update(Request $request, SpesialisService $spesialisService)
     {
-        $spesialisService->update($request);
-        $response = array(
-            'status' => true,
-            'message' => 'Update data sukses.',
-            'note' => ''
-        );
-        return response()->json($response);
+        return $spesialisService->update($request);
     }
 }

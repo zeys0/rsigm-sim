@@ -6,6 +6,7 @@ use App\Repositories\SidebarAuthRepository;
 use App\Repositories\KaryawanRepository;
 use App\Repositories\LogRadiologiRepository;
 use App\Repositories\MasterDataRepository;
+use App\Repositories\MasterObatRepository;
 use Illuminate\Support\ServiceProvider;
 use App\Services\MasterDataService;
 use View;
@@ -13,9 +14,7 @@ use Auth;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
+
     public function register()
     {
     }
@@ -23,7 +22,7 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Bootstrap any application services.
      */
-    public function boot(SidebarAuthRepository $sidebarAuthRepository,KaryawanRepository $karyawanRepository, LogRadiologiRepository $logRadiologiRepository, MasterDataService $masterDataService,MasterDataRepository $masterDataRepository)
+    public function boot(KaryawanRepository $karyawanRepository, LogRadiologiRepository $logRadiologiRepository, MasterDataService $masterDataService,MasterDataRepository $masterDataRepository, MasterObatRepository $masterObatRepository)
     {
         View::composer(
             'components.forms.selects.dokter',
@@ -60,6 +59,20 @@ class AppServiceProvider extends ServiceProvider
 
         View::composer(
             'pages.tindakan.form_tindakan',
+            function ($view) use ($karyawanRepository) {
+                $view->with('dokterList', $karyawanRepository->getAllDokter());
+            }
+        );
+
+        View::composer(
+            'pages.rujukan.form_rujukan_eksternal',
+            function ($view) use ($karyawanRepository) {
+                $view->with('dokterList', $karyawanRepository->getAllDokter());
+            }
+        );
+
+        View::composer(
+            'pages.rujukan.edit_rujukan_eksternal',
             function ($view) use ($karyawanRepository) {
                 $view->with('dokterList', $karyawanRepository->getAllDokter());
             }
@@ -106,6 +119,20 @@ class AppServiceProvider extends ServiceProvider
             'components.admin.sidebar',
             function ($view) use ($sidebarAuthRepository) {
                 $view->with('userMenuList', $sidebarAuthRepository->getUsersMenu(Auth::id()));
+            }
+        );
+        
+        View::composer(
+            'components.forms.selects.obat',
+            function ($view) use ($masterObatRepository) {
+                $view->with('obatList', $masterObatRepository->getAllObatAsOptions());
+            }
+        );
+
+        View::composer(
+            'pages.resep.form_resep',
+            function ($view) use ($masterDataService) {
+                $view->with('obatList', $masterDataService->getObat());
             }
         );
     }

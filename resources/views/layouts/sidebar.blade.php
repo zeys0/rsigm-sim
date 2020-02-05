@@ -5,7 +5,7 @@
             <ul id="nav" class="nav nav-primary">
                 <li class="nav-item">
                     <a href="{{ url('/home') }}">
-                        <i class="la flaticon-analytics"></i>
+                        <i class="fas fa-tachometer-alt"></i>
                         <p>Dashboard</p>
                     </a>
                 </li>
@@ -28,16 +28,6 @@
                                 </a>
                             </li>
                             <li>
-                                <a href="{{ url('admin/diagnosa') }}">
-                                    <span class="sub-item">Diagnosa</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="{{ url('admin/obat-kategori') }}">
-                                    <span class="sub-item">Kategori Obat</span>
-                                </a>
-                            </li>
-                            <li>
                                 <a href="{{ url('admin/pendidikan') }}">
                                     <span class="sub-item">Pendidikan</span>
                                 </a>
@@ -50,6 +40,11 @@
                             <li>
                                 <a href="{{ url('admin/pasien') }}">
                                     <span class="sub-item">Data Pasien</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ url('admin/diagnosa') }}">
+                                    <span class="sub-item">Diagnosa</span>
                                 </a>
                             </li>
                             <li>
@@ -90,34 +85,55 @@
                         </ul>
                     </div>
                 </li>
+                
                 <li class="nav-item">
-                    <a href="{{ url('pendaftaran')}}">
-                        <i class="la flaticon-add-user"></i>
+                    <a data-toggle="collapse" href="#pendaftaran" class="collapsed" aria-expanded="false">
+                        <i class="fas fa-user-cog"></i>
                         <p>Pendaftaran</p>
+                        <span class="caret"></span>
                     </a>
+                    <div class="collapse" id="pendaftaran">
+                        <ul class="nav nav-collapse">
+                            <li>
+                                <a href="{{ url('pendaftaran/form/1') }}">
+                                    <span class="sub-item">IGD</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ url('pendaftaran/form/2') }}">
+                                    <span class="sub-item">Rawat Jalan</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ url('pendaftaran/form/3') }}">
+                                    <span class="sub-item">Rawat Inap</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
                 </li>
                 <li class="nav-item">
+                  <a href="{{ url('pendaftaran')}}">
+                      <i class="fas fa-file-medical-alt"></i>
+                      <p>Data Kunjungan</p>
+                  </a>
+              </li>
+                <li class="nav-item">
                     <a href="{{ url('igd')}}">
-                        <i class="la flaticon-stopwatch"></i>
+                        <i class="fas fa-medkit"></i>
                         <p>IGD</p>
                     </a>
                 </li>
                 <li class="nav-item">
                     <a href="{{ url('oralScreening')}}">
-                        <i class="la flaticon-multimedia"></i>
+                        <i class="fas fa-teeth-open"></i>
                         <p>Oral Screening</p>
                     </a>
                 </li>
                 <li class="nav-item">
                     <a href="{{ url('radiologi')}}">
-                        <i class="la flaticon-list"></i>
+                        <i class="fas fa-teeth"></i>
                         <p>Radiologi</p>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="{{ url('rawatInap')}}">
-                        <i class="fas fa-procedures"></i>
-                        <p>Rawat Inap</p>
                     </a>
                 </li>
                 <li class="nav-item">
@@ -129,32 +145,32 @@
                     <div class="collapse" id="spesialis">
                         <ul class="nav nav-collapse">
                             <li>
-                                <a href="#">
+                                <a href="{{ route('poli-anak.index')}}">
                                     <span class="sub-item">Poli Anak</span>
                                 </a>
                             </li>
                             <li>
-                                <a href="#">
+                                <a href="{{ route('poli-bedah-mulut.index')}}">
                                     <span class="sub-item">Poli Bedah Mulut</span>
                                 </a>
                             </li>
                             <li>
-                                <a href="#">
+                                <a href="{{ route('poli-konservasi.index')}}">
                                     <span class="sub-item">Poli Konservasi</span>
                                 </a>
                             </li>
                             <li>
-                                <a href="#">
+                                <a href="{{ route('poli-orto.index')}}">
                                     <span class="sub-item">Poli Orto</span>
                                 </a>
                             </li>
                             <li>
-                                <a href="#">
+                                <a href="{{ route('poli-perio.index')}}">
                                     <span class="sub-item">Poli Perio</span>
                                 </a>
                             </li>
                             <li>
-                                <a href="#">
+                                <a href="{{ route('poli-prosto.index')}}">
                                     <span class="sub-item">Poli Prosto</span>
                                 </a>
                             </li>
@@ -162,9 +178,27 @@
                     </div>
                 </li>
                 <li class="nav-item">
+                    <a href="{{ url('rawatInap')}}">
+                        <i class="fas fa-procedures"></i>
+                        <p>Rawat Inap</p>
+                    </a>
+                </li>
+                <li class="nav-item">
                     <a href="{{ url('rujukanEksternal')}}">
-                        <i class="la flaticon-next"></i>
+                        <i class="fas fa-paper-plane"></i>
                         <p>Rujukan Eksternal</p>
+                    </a>
+                </li>
+                <li class="nav-section">
+                    <span class="sidebar-mini-icon">
+                        <i class="fa fa-ellipsis-h"></i>
+                    </span>
+                    <h4 class="text-section">Laporan-Laporan</h4>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ url('radiologi/report')}}">
+                        <i class="fas fa-file-medical-alt"></i>
+                        <p>Lap. Radiologi</p>
                     </a>
                 </li>
             </ul>

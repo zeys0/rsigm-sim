@@ -1,16 +1,28 @@
-@component('components.base_form_kunjungan', ['title' => 'Spesialis - '.$data['unit'], 'riwayatPasien' => $riwayatPasien])
-    <form id="form-{{$riwayatPasien->id}}" method="POST" action="{{ url('spesialis/update') }}"
-        enctype="multipart/form-data">
-        {{ csrf_field() }} {{ method_field('POST') }}
-        <input type="hidden" id="spesialis_id" name="spesialis_id" value="{{ $data['id'] }}" />
-
-        @include('components.forms.tab', ['form' => $form, 'data' => $data])
-        @if($data['status'] !== 'Done')
-            @include('components.forms.action', [
-                'riwayatId' => $riwayatPasien->id,
-                'unit' => $data['unit'],
-                'pasienName' => $data['pasien']['nama']
-            ])
-        @endif
-    </form>
+@component('components.base_form_kunjungan', ['title' => 'Spesialis - '.$data['unit'], 'riwayatPasien' =>
+$riwayatPasien,'data'=>$data])
+<form id="form-{{$riwayatPasien->id}}" method="POST" action="{{ url('spesialis/update') }}"
+    enctype="multipart/form-data">
+    {{ csrf_field() }} {{ method_field('POST') }}
+    <input type="hidden" id="spesialis_id" name="spesialis_id" value="{{ $data['id'] }}" />
+    <input type="hidden" id="pasien_id" name="pasien_id" value="{{ $data['pasien']['id'] }}" />
+    @include('components.forms.tab', ['form' => $form, 'data' => $data])
+    @if($data['status'] !== 'Done')
+    @if(!is_object($finalisasi->dokter) || $finalisasi->dokter == null)
+    <!-- $finalisasi['data'] = 'belum diisi' -->
+    @include('components.forms.action', [
+    'riwayatId' => $riwayatPasien->id,
+    'unit' => $data['unit'],
+    'pasienName' => $data['pasien']['nama'],
+    'dokterName' => $finalisasi['data'],
+    ])
+    @else
+    @include('components.forms.action', [
+    'riwayatId' => $riwayatPasien->id,
+    'unit' => $data['unit'],
+    'pasienName' => $data['pasien']['nama'],
+    'dokterName' => $finalisasi->dokter->nama,
+    ])
+    @endif
+    @endif
+</form>
 @endcomponent

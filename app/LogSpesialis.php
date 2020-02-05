@@ -40,4 +40,28 @@ class LogSpesialis extends Model
     {
         return $this->belongsTo('App\MasterUnit', 'unit_id', 'id');
     }
+
+    public function odontogram() 
+    {
+        return $this->belongsTo('App\LogOdontogram', 'id', 'log_id')
+            ->where('log_type', '=', 'Spesialis')
+            ->where('keterangan', '=', 'Odontogram')
+            ->orderBy('id', 'DESC');
+    }
+
+    public function mukosa() 
+    {
+        return $this->belongsTo('App\LogOdontogram', 'id', 'log_id')
+            ->where('log_type', '=', 'Spesialis')
+            ->where('keterangan', '=', 'Mukosa')
+            ->orderBy('id', 'DESC');
+    }
+
+    public function resep()
+    {
+        return $this->belongsTo('App\LogResep', 'id', 'log_id')
+            ->where('log_type', '=', 'Spesialis')
+            ->where('log_table', '=', 'log_spesialis')
+            ->orderBy('id', 'DESC');
+    }
 }

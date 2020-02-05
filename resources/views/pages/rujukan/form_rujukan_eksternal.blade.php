@@ -12,7 +12,7 @@
     <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
       <div>
         <h2 class="text-white pb-2 fw-bold">Form Rujukan Eksternal</h2>
-        <h5 class="text-white op-7 mb-3">Transaksi Pencatatan Pendaftaran Seluruh Pasien RSIGM Sultan Agung</h5>
+        <h5 class="text-white op-7 mb-3">Transaksi Pencatatan Rujukan Eksternal Seluruh Pasien RSIGM Sultan Agung</h5>
       </div>
     </div>
   </div>
@@ -22,17 +22,59 @@
     <div class="col-md-12">
       <div class="card full-height">
         <div class="card-body">
+          <div class="col-12">
+            <div class="row">
+                <div class="col-12">
+                    <h4><strong>Data Pasien</strong> ( Nomor Pendaftaran : {{ $logPendaftaran->nomor_pendaftaran }},
+                        Tanggal Pendaftaran : {{ date('Y-m-d', strtotime($logPendaftaran->datetime)) }} )
+                    </h4>
+                </div>
+            </div>
+            <div class="row mb-5">
+                <div class="col-md-6 col-12">
+                    <span><strong><i class="icon-notebook"></i>&nbsp;&nbsp;Nomor RM:
+                            {{$logPendaftaran->pasien->nomor_rm}}</strong></span><br>
+                    <span><i class="icon-user"></i>&nbsp;&nbsp;{{$logPendaftaran->pasien->nama}}</span><br>
+                    <span><i
+                            class="icon-present"></i>&nbsp;&nbsp;{{ Carbon\Carbon::create(date('Y-m-d', strtotime($logPendaftaran->pasien->tanggal_lahir)))->locale('id')->isoFormat('Do MMMM YYYY') }}
+                        (
+                        {{ Carbon\Carbon::parse(date('Y-m-d', strtotime($logPendaftaran->pasien->tanggal_lahir)))->age }}
+                        Tahun )</span><br>
+                    @if($logPendaftaran->pasien->kelamin=='Laki-laki')
+                    <span><i class="icon-symbol-male"></i>&nbsp;&nbsp;Laki-laki</span>
+                    @else
+                    <span><i class="icon-symbol-female"></i>&nbsp;&nbsp;Perempuan</span>
+                    @endif<br>
+                    @if($logPendaftaran->pasien->status_pernikahan=='Belum Menikah')
+                    <span><i class="flaticon-like-1"></i>&nbsp;&nbsp;Belum Menikah</span>
+                    @else
+                    <span><i class="fas fa-heart" style="color: red;"></i>&nbsp;&nbsp;Menikah</span>
+                    @endif<br>
+                </div>
+                <div class="col-md-6 col-12">
+                    <span><i class="icon-phone"></i>&nbsp;&nbsp;{{$logPendaftaran->pasien->telp}}</span><br>
+                    <span><i class="icon-map"></i>&nbsp;&nbsp;
+                        {{$logPendaftaran->pasien->alamat}},&nbsp;
+                        {{$logPendaftaran->pasien->wilayah_kelurahan->nama}},&nbsp;
+                        {{$logPendaftaran->pasien->wilayah_kelurahan->wilayah_kecamatan->nama}},&nbsp;
+                        {{$logPendaftaran->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->nama}},&nbsp;
+                        {{$logPendaftaran->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi->nama}}
+                    </span><br>
+                </div>
+                <!-- <div class="col-md-4 col-12">
+    <span style="width: 100%; position: absolute; bottom: 0px; right: 0px; text-align: right; font-size: 20px; font-weight: bold;">
+      GrandTotal : Rp. 0
+    </span>
+  </div> -->
+            </div>
+          </div>
           <form class="m-form m-form--label-align-left- m-form--state-" id="form_pendaftaran" method="POST" action="{{ url('rujukanEksternal/create') }}">
             {{ csrf_field() }} {{ method_field('POST') }}
             <div class="row">
               <div class="col-md-6">
                 <div class="form-group form-inline">
-                  <label class="col-md-4 col-form-label" style="text-align: left;">Pasien</label>
-                  <div class="col-md-8 p-0">
-                    <select id="pasien_id" name="pasien_id" class="form-group input-full required select2" style="width: 100%;">
-
-                    </select>
-                  </div>
+                    <input type="hidden" name="log_pendaftaran_id" value="{{$logPendaftaran->id}}">
+                    <input type="hidden" name="pasien_id" value="{{$logPendaftaran->pasien->id}}">
                 </div>
                 <div class="form-group form-inline">
                   <label class="col-md-4 col-form-label" style="text-align: left;">RS Tujuan</label>
@@ -41,9 +83,13 @@
                   </div>
                 </div>
                 <div class="form-group form-inline">
-                  <label class="col-md-4 col-form-label" style="text-align: left;">Petugas Penerima</label>
+                  <label class="col-md-4 col-form-label" style="text-align: left;">Dokter Pengirim</label>
                   <div class="col-md-8 p-0">
-                    <input type="text" id="petugas_penerima" name="petugas_penerima" class="form-control input-full" value="" placeholder="Petugas Penerima">
+                    <select id="dokter_id" name="dokter_id" class="form-group input-full select2" style="width: 100%;">
+                      @foreach($dokterList as $dokter)
+                        <option value="{{$dokter->id}}">{{$dokter->nama}}</option>
+                      @endforeach
+                    </select>
                   </div>
                 </div>
                 <div class="form-group form-inline">
@@ -190,7 +236,7 @@
                 <div class="form-group form-inline">
                   <label class="col-md-4 col-form-label" style="text-align: left;">Riwayat Alergi</label>
                   <div class="col-md-8 p-0">
-                    <textarea id="riwayat_alergi" name="riwayat_alergi" rows="3" class="form-control input-full" placeholder="Riwayat Alergi"></textarea>
+                    <textarea id="riwayat_alergi" name="riwayat_alergi" rows="3" class="form-control input-full" placeholder="Riwayat Alergi" value="">{{ $logPendaftaran->pasien->alergi }}</textarea>
                   </div>
                 </div>
                 <div class="form-group form-inline">
@@ -228,7 +274,7 @@
               </div>
             </div>
             <div class="dropdown-divider"></div>
-            <center><h3>Monitoring Pasien <button type="button" id="btn-tambah" class="btn btn-default btn-sm">Tambah</button></h3></center>
+            <center><h3 class="my-5">Monitoring Pasien <button type="button" id="btn-tambah" class="btn btn-default btn-sm">Tambah</button></h3></center>
             <div class="table-responsive">
               <table id="tabel-data-detail" class="display table table-striped" width="100%">
                 <thead>
@@ -256,7 +302,7 @@
                   <div class="btn-group" style="margin-top: 20px;">
                     <button id="btn-batal" type="button" class="btn btn-lg btn-warning">Batal</button>
                     <button id="btn-simpan" type="button" class="btn btn-lg btn-success">Simpan</button>
-                    <button id="btn-cetak" type="button" class="btn btn-lg btn-primary">Cetak</button>
+                    <!-- <button id="btn-cetak" type="button" class="btn btn-lg btn-primary">Cetak</button> -->
                   </div>
                 </div>
               </div>
@@ -397,6 +443,7 @@
       if (Confirm) {
         $('#overlay').show();
         var dataForm = $("#form_pendaftaran").serialize();
+        console.log(dataForm);
         $.ajax({
           headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
           url: "{{ url('rujukanEksternal/create') }}",
@@ -419,22 +466,12 @@
                 }
               }).then((Confirm) => {
                 if (Confirm) {
-                  // location.replace(`{{ url("pendaftaran") }}/${response.pendaftaranId}`);
                   $('#overlay').hide();
-                  swal({
-                    title: response.message,
-                    type: 'success',
-                    icon: 'success'
-                  });
+                  location.replace(`{{ url("rujukanEksternal") }}`);
                 }
               });
             } else {
               $('#overlay').hide();
-              swal({
-                title: response.message,
-                type: 'error',
-                icon: 'error'
-              });
             }
           },
           error: function (jqXHR, textStatus, errorThrown) {
@@ -457,7 +494,28 @@
   });
 
   $('#btn-batal').on('click', function () {
-    location.reload();
+  swal({
+  title: 'Apakah anda yakin?',
+  text: 'Data yang belum disimpan akan hilang',
+  icon: 'info',
+  showCancelButton: true,
+  showLoaderOnConfirm: true,
+  buttons: {
+  confirm: {
+  text: 'Ok',
+  className: 'btn btn-success'
+  },
+  cancel: {
+  visible: true,
+  text: 'Batal',
+  className: 'btn btn-warning'
+  }
+  }
+  }).then((Confirm) => {
+    if(Confirm){
+  location.replace('{{ url("rujukanEksternal") }}');
+    }
+  })
   });
 
   $('#pasien_id').select2({
@@ -530,7 +588,7 @@
                   '<td><input type="hidden" name="nyeri[]" value="' + $('#nyeri').val() + '">' + $('#nyeri').val() + '</td>' +  
                   '<td><input type="hidden" name="spo2[]" value="' + $('#spo2').val() + '">' + $('#spo2').val() + '</td>' +  
                   '<td><input type="hidden" name="keterangan[]" value="' + $('#keterangan').val() + '">' + $('#keterangan').val() + '</td>' + 
-                  '<td>Delete</td>' + 
+                  '<td><button class="btn btn-xs btn-danger" onClick="$(this).parents(\'tr\').remove();"><i class="icon-trash"></i></button></td>' + 
                 '</tr>';
     $('#tabel-data-detail').append($addItem);
   }

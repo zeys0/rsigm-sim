@@ -3,7 +3,12 @@
 @section('css')
 <!-- code css here -->
   <style>
+    
 
+    #header-modal{
+      background-color: #31CE36;
+      color: #fff;
+    }
     .nav-pills.nav-secondary .nav-link.active {
       background: #28a745;
       border: 1px solid #28a745;
@@ -45,13 +50,8 @@
     <div class="page-inner py-5">
       <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
         <div>
-          <h2 class="text-white pb-2 fw-bold">Pendaftaran Pasien</h2>
-          <h5 class="text-white op-7 mb-3">Transaksi Pencatatan Pendaftaran Seluruh Pasien RSIGM Sultan Agung</h5>
-        </div>
-        <div class="ml-md-auto py-2 py-md-0">
-          <button type="button" id="btn-tambah" class="btn btn-white btn-border btn-round mr-2" style="border: 2px solid white !important;">
-            <i class="la flaticon-add-user"></i> Pendaftaran
-          </button>
+          <h2 class="text-white pb-2 fw-bold">Data Kunjungan Pasien</h2>
+          <!-- <h5 class="text-white op-7 mb-3">Transaksi Pencatatan Pendaftaran Seluruh Pasien RSIGM Sultan Agung</h5> -->
         </div>
       </div>
     </div>
@@ -71,7 +71,6 @@
                     <th style="text-align: center; vertical-align: middle;">Instalasi</th>
                     <th style="text-align: center; vertical-align: middle;">Nomor RM</th>
                     <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
-                    <th style="text-align: center; vertical-align: middle;">Alamat Lengkap</th>
                     <th style="text-align: center; vertical-align: middle;">Kelamin</th>
                     <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i></th>
                   </tr>
@@ -80,6 +79,41 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Detail Pasien -->
+  <div class="modal" id="modal-detail">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div id="header-modal" class="modal-header">
+          <h4 class="modal-title" id="modal-title">Data Pasien Detail</h4>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+        <div class="modal-body" id="modal-body">
+        <div class="row mb-5">
+            <div class="col-md-6 col-12">
+              <span class="no-rm"></span><br>
+              <span class="tanggal-pendaftaran"></span><br>
+                <span class="nomor-pendaftaran"></span><br>
+                <span class="nama-pasien"></span><br>
+              </div>
+              <div class="col-md-6 col-12">
+                <span class="umur"></span><br>
+                <span class="kelamin"></span><br>
+                <span class="status-nikah"></span>
+                <br>
+                <span class="telp"></span><br>
+                <span class="alamat"> </span><br>
+            </div>
+        </div>
+    
+        </div>
+        <div class="modal-footer justify-content-between"> 
+        </div> 
       </div>
     </div>
   </div>
@@ -123,19 +157,77 @@
         columns: 
           [
             { data: 'DT_RowIndex',            class: 'text-center',   width: '20px',  orderable: false, searchable: false },
-            { data: 'nomor_pendaftaran',      class: 'text-center',   width: '110px'  },
+            { data: 'nomor_pendaftaran',      class: 'text-center',   width: '120px'  },
             { data: 'created_at',             class: 'text-center',   width: '100px', render: function (data, type, row) {
                 return create_tanggal_indo(data);
               }
             },
-            { data: 'instalasi',  width: '100px'},
-            { data: 'pasien.nomor_rm',        class: 'text-center',   width: '100px' },
+            { data: 'instalasi',              width: '200px'},
+            { data: 'pasien.nomor_rm',        class: 'text-center',   width: '110px' },
             { data: 'pasien.nama'             },
-            { data: 'pasien.alamat'           },
-            { data: 'pasien.kelamin'          },
-            { data: 'action',                 class: 'text-center', width: '20px', orderable: false, searchable: false }
+            { data: 'pasien.kelamin'          }, 
+            { data: 'action_modal',                 class: 'text-center', width: '20px', orderable: false, searchable: false }
           ]
       });
+
+      $('#tabel-data').on ('click', '.btn-trig', function(){
+        $('#modal-detail').modal('show');
+        var element = $(this).data();
+        function getAge( dateString ) {
+          var today = new Date();
+          var birthDate = new Date(dateString);
+          var age = today.getFullYear() - birthDate.getFullYear();
+          var m = today.getMonth() - birthDate.getMonth();
+          if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+              age--;
+          }
+          return age;
+        }
+        var idPasien = element.id;
+        var idPendaftaran = element.iddaftar;
+        var no_pendaftaran = element.nopendaftaran.slice(9,13);
+        var tahun = element.tglpendaftaran.slice(0,4); 
+        var bulan = element.tglpendaftaran.slice(5,7);
+        var hari = element.tglpendaftaran.slice(8,10);
+        var tgl_pendaftaran = hari+"-"+bulan+"-"+tahun;
+
+        var jenis_kelamin = element.kelamin;
+        var icon_jenis_kelamin = "";
+        if (jenis_kelamin == "Laki-laki"){
+          icon_jenis_kelamin = "<i class='icon-symbol-male'> </i> &nbsp;&nbsp;";
+        }else 
+        {
+          icon_jenis_kelamin =  "<i class='icon-symbol-female'> </i> &nbsp;&nbsp;";
+        }
+
+        var status_menikah = element.nikah; 
+        var icon_nikah = "";
+        if  (status_menikah == "Belum Menikah"){
+          icon_nikah = "<i class='flaticon-like-1'> </i> &nbsp;&nbsp;";
+        }else {
+          icon_nikah = "<i class='fas fa-heart' style='color: red;'> </i> &nbsp;&nbsp;";
+        }
+        
+        $('.nomor-pendaftaran').html("<i class='fas fa-list-ol'></i>  &nbsp;&nbsp;" + no_pendaftaran);
+        $('.tanggal-pendaftaran').html("<i class='icon-calendar'></i> &nbsp;&nbsp;" + tgl_pendaftaran);
+        $('.no-rm').html("<strong> <i class='icon-notebook'></i>&nbsp;&nbsp;" + element.norm+"</strong>");
+        $('.nama-pasien').html("<i class='icon-user'></i> &nbsp;&nbsp;" + element.nama);
+        $('.umur').html("<i class='icon-present'></i> &nbsp;&nbsp;" + getAge(element.tgllhr)+" tahun");
+        $('.kelamin').html(icon_jenis_kelamin +""+ element.kelamin);
+        $('.status-nikah').html( icon_nikah +""+ element.nikah);
+        $('.telp').html( "<i class='icon-phone'></i> &nbsp;&nbsp;" + element.telp);
+        $('.alamat').html( "<i class='icon-map'></i> &nbsp;&nbsp;" + element.alamat+", "+element.kelurahan+", "+element.kecamatan+", "+element.kota+", "+element.provinsi);
+        $('.modal-footer').html("<div class='btn-group'> "+
+                                    "<a href='/admin/cetaklabel/"+idPasien+"' class='btn btn-info' target='_blank'>"+ 
+                                          "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak label</a>"+
+                                     "<a href='/admin/cetakkartu/"+idPasien+"' class='btn btn-success' target='_blank'>"+
+                                           "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak kartu</a>"+
+                                     "<a href='/pendaftaran/cetakformulir/"+idPendaftaran+"' class='btn btn-warning' target='_blank'>"+
+                                           "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Formulir</a>"+
+                                " </div>");
+      });
+
+
     }
   </script>
 @endpush

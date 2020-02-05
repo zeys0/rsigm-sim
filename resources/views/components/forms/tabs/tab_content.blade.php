@@ -35,7 +35,7 @@
           @include('components.forms.tabs.tab_content_resep', [
             'tab' => $tab['content'],
             'tabIndex' => $loop->index,
-            'data' => $dataMukosa
+            'data' => $dataResep
           ])
         @endif
       @endforeach
