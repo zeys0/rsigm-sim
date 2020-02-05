@@ -117,7 +117,8 @@
                 url: "{{ $url }}",
                 method: 'POST',
                 data: {
-                    'status_finalisasi': 'Ready'
+                    'status_finalisasi': 'Ready',
+                    'unit_id': "{{$unit_id}}"
                 }
             },
             columns: [{

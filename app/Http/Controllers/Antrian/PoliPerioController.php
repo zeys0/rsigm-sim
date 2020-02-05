@@ -16,12 +16,10 @@ class PoliPerioController extends Controller
 
     public function list(Request $request, DatatableService $datatableService, LogSpesialisRepository $logSpesialisRepository)
     {
-        $poli = 'Poli Perio';
-
         if (isset($request->status_finalisasi)) {
-            $data = $logSpesialisRepository->getByDateWithStatus($request->tanggal_awal, $request->tanggal_akhir, $poli, $request->status_finalisasi);
+            $data = $logSpesialisRepository->getByDateWithStatus($request->status_finalisasi, $request->unit_id);
         } else {
-            $data = $logSpesialisRepository->getByDate($request->tanggal_awal, $request->tanggal_akhir, $poli);
+            $data = $logSpesialisRepository->getByDate($request->unit_id);
         }
         return $datatableService->logTransaction(
             $data,
