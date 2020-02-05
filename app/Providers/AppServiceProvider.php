@@ -22,7 +22,7 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Bootstrap any application services.
      */
-    public function boot(KaryawanRepository $karyawanRepository, LogRadiologiRepository $logRadiologiRepository, MasterDataService $masterDataService,MasterDataRepository $masterDataRepository, MasterObatRepository $masterObatRepository)
+    public function boot(KaryawanRepository $karyawanRepository, LogRadiologiRepository $logRadiologiRepository, MasterDataService $masterDataService,MasterDataRepository $masterDataRepository, MasterObatRepository $masterObatRepository, SidebarAuthRepository $sidebarAuthRepository)
     {
         View::composer(
             'components.forms.selects.dokter',
