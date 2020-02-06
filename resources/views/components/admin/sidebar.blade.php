@@ -18,13 +18,12 @@
                 )
                 @endcomponent
                 @else
-
                 @component('components.admin.sidebars.subMenu',
                 [
                 'menu_link' => $listSidebar->users_menu->menu_link,
                 'menu_icon' => $listSidebar->users_menu->menu_icon,
                 'menu_name' => $listSidebar->users_menu->menu_name,
-                'childs' => []
+                'childs' => $userSubMenuList[$listSidebar->users_menu->menu_name]
                 ]
                 )
                 @endcomponent

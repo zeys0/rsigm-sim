@@ -126,7 +126,7 @@ class AppServiceProvider extends ServiceProvider
             'components.admin.sidebar',
             function ($view) use ($sidebarAuthRepository) {
                 foreach ($view->getData()['userMenuList'] as $users_menu_id) {
-                    $dataUserMenuId[] = $sidebarAuthRepository->getSubUserMenu(Auth::id(), $users_menu_id->users_menu->id);
+                    $dataUserMenuId[$users_menu_id->users_menu->menu_name] = $sidebarAuthRepository->getSubUserMenu(Auth::id(), $users_menu_id->users_menu->id);
                 }
                 $view->with('userSubMenuList', $dataUserMenuId);
             }
