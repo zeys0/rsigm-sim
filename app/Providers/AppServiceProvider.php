@@ -118,7 +118,7 @@ class AppServiceProvider extends ServiceProvider
         View::composer(
             'components.admin.sidebar',
             function ($view) use ($sidebarAuthRepository) {
-                $view->with('userMenuList', ['main_menu' => $sidebarAuthRepository->getUsersMenu(Auth::id())]);
+                $view->with('userMenuList',  $sidebarAuthRepository->getUsersMenu(Auth::id()));
             }
         );
 

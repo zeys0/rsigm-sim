@@ -3,7 +3,6 @@
 
 @include('components.admin.sidebars.list')
 
-{{ dd($userMenuList) }}
 <div class="sidebar sidebar-style-2">
     <div class="sidebar-wrapper scrollbar scrollbar-inner">
         <div class="sidebar-content">
@@ -25,7 +24,7 @@
                 'menu_link' => $listSidebar->users_menu->menu_link,
                 'menu_icon' => $listSidebar->users_menu->menu_icon,
                 'menu_name' => $listSidebar->users_menu->menu_name,
-                'childs' => ''
+                'childs' => []
                 ]
                 )
                 @endcomponent
