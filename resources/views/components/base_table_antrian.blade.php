@@ -118,7 +118,9 @@
                 method: 'POST',
                 data: {
                     'status_finalisasi': 'Ready',
-                    'unit_id': "{{$unit_id}}"
+                    @if(!empty($unit_id))
+                      'unit_id': "{{$unit_id}}"
+                    @endif
                 }
             },
             columns: [{

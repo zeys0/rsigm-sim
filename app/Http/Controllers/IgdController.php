@@ -33,11 +33,9 @@ class IgdController extends Controller
 
     public function getLogIgd(Request $request, LogIgdRepository $igdRepository, DatatableService $datatableService)
     {
-        if ($request->status_finalisasi == "All")
-        {
+        if ($request->status_finalisasi == "All") {
             $logIgdList = $igdRepository->getByDate();
-        }else 
-        {
+        } else {
             $logIgdList = $igdRepository->getByDateWithStatus($request->status_finalisasi);
         }
         return $datatableService->logTransaction(
