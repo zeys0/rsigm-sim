@@ -43,12 +43,18 @@ class SidebarAuthRepository
                 $usersGroups->where('id', '=', Auth::user()->users_groups_id);
             }
         )
-        ->get()
-        ->sortBy('users_menu.menu_number');
-        // dd($menu->users_menu());
-        // $user_menu = $menu->users_menu;
-        // dd($user_menu);
-        // return $user_menu;
+            ->whereHas(
+                'users_menu', 
+                function ($usersMenu) {
+                    $usersMenu->where('menu_is_main', '=', '0');
+                }
+            )
+            ->get()
+            ->sortBy('users_menu.menu_number');
+            // dd($menu->users_menu());
+            // $user_menu = $menu->users_menu;
+            // dd($user_menu);
+            // return $user_menu;
         return $menu;
     }
 }
