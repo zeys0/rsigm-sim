@@ -44,4 +44,9 @@ class RiwayatPasien extends Model
     {
         return $this->belongsTo('App\Rujukan', 'id', 'riwayat_pasien_rujukan_id');
     }
+
+    public function master_unit()
+    {
+        return $this->belongsTo('App\MasterUnit', 'unit_id', 'id');
+    }
 }
