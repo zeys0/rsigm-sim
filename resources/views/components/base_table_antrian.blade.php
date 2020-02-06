@@ -133,7 +133,7 @@
                 {
                     data: 'pendaftaran.nomor_pendaftaran',
                     class: 'text-center',
-                    width: '110px'
+                    width: '120px'
                 },
                 {
                     data: 'created_at',
