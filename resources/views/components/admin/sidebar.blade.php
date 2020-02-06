@@ -1,27 +1,37 @@
+<!-- Di sini otak-atiknya -->
+
+
 @include('components.admin.sidebars.list')
+
+{{ dd($userMenuList) }}
 <div class="sidebar sidebar-style-2">
-  <div class="sidebar-wrapper scrollbar scrollbar-inner">
-      <div class="sidebar-content">
-        <ul id="nav" class="nav nav-primary">
-          <li class="nav-item">
-          @foreach($userMenuList as $listSidebar)
-            @if(substr($listSidebar->users_menu->menu_link,0,1)=='#')
-              <li class="nav-item">
-                <a href="{{ $listSidebar->users_menu->menu_link }}">
-                    <i class="{{ $listSidebar->users_menu->menu_icon }}"></i>
-                    <p>{{ $listSidebar->users_menu->menu_name }}</p>
-                </a>
-              </li>
-            @else 
-              <a data-toggle="collapse" href="{{ $listSidebar->users_menu->menu_link }}" class="collapsed" aria-expanded="false">
-                <i class="{{ $listSidebar->users_menu->menu_icon }}"></i>
-                <p>{{ $listSidebar->users_menu->menu_name }}</p>
-                <span class="caret"></span>
-              </a>
-            @endif
-          @endforeach
-          </li>
-        </ul>
-      </div>
-  </div>
+    <div class="sidebar-wrapper scrollbar scrollbar-inner">
+        <div class="sidebar-content">
+            <ul id="nav" class="nav nav-primary">
+                @foreach($userMenuList as $listSidebar)
+                @if(substr($listSidebar->users_menu->menu_link,0,1)!='#')
+                @component('components.admin.sidebars.noSubMenu',
+                [
+                'menu_link' => $listSidebar->users_menu->menu_link,
+                'menu_icon' => $listSidebar->users_menu->menu_icon,
+                'menu_name' => $listSidebar->users_menu->menu_name
+                ]
+                )
+                @endcomponent
+                @else
+
+                @component('components.admin.sidebars.subMenu',
+                [
+                'menu_link' => $listSidebar->users_menu->menu_link,
+                'menu_icon' => $listSidebar->users_menu->menu_icon,
+                'menu_name' => $listSidebar->users_menu->menu_name,
+                'childs' => ''
+                ]
+                )
+                @endcomponent
+                @endif
+                @endforeach
+            </ul>
+        </div>
+    </div>
 </div>

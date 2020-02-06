@@ -22,7 +22,7 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Bootstrap any application services.
      */
-    public function boot(KaryawanRepository $karyawanRepository, LogRadiologiRepository $logRadiologiRepository, MasterDataService $masterDataService,MasterDataRepository $masterDataRepository, MasterObatRepository $masterObatRepository, SidebarAuthRepository $sidebarAuthRepository)
+    public function boot(KaryawanRepository $karyawanRepository, LogRadiologiRepository $logRadiologiRepository, MasterDataService $masterDataService, MasterDataRepository $masterDataRepository, MasterObatRepository $masterObatRepository, SidebarAuthRepository $sidebarAuthRepository)
     {
         View::composer(
             'components.forms.selects.dokter',
@@ -118,10 +118,20 @@ class AppServiceProvider extends ServiceProvider
         View::composer(
             'components.admin.sidebar',
             function ($view) use ($sidebarAuthRepository) {
-                $view->with('userMenuList', $sidebarAuthRepository->getUsersMenu(Auth::id()));
+                $view->with('userMenuList', ['main_menu' => $sidebarAuthRepository->getUsersMenu(Auth::id())]);
             }
         );
-        
+
+        View::composer(
+            'components.admin.sidebar',
+            function ($view) use ($sidebarAuthRepository) {
+                foreach ($view->getData()['userMenuList'] as $users_menu_id) {
+                    $dataUserMenuId[] = $sidebarAuthRepository->getSubUserMenu(Auth::id(), $users_menu_id->users_menu->id);
+                }
+                $view->with('userSubMenuList', $dataUserMenuId);
+            }
+        );
+
         View::composer(
             'components.forms.selects.obat',
             function ($view) use ($masterObatRepository) {
