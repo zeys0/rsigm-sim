@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Repositories\SidebarAuthRepository;
 use App\Repositories\KaryawanRepository;
 use App\Repositories\LogRadiologiRepository;
 use App\Repositories\MasterDataRepository;
@@ -9,6 +10,7 @@ use App\Repositories\MasterObatRepository;
 use Illuminate\Support\ServiceProvider;
 use App\Services\MasterDataService;
 use View;
+use Auth;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -20,7 +22,7 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Bootstrap any application services.
      */
-    public function boot(KaryawanRepository $karyawanRepository, LogRadiologiRepository $logRadiologiRepository, MasterDataService $masterDataService,MasterDataRepository $masterDataRepository, MasterObatRepository $masterObatRepository)
+    public function boot(KaryawanRepository $karyawanRepository, LogRadiologiRepository $logRadiologiRepository, MasterDataService $masterDataService, MasterDataRepository $masterDataRepository, MasterObatRepository $masterObatRepository, SidebarAuthRepository $sidebarAuthRepository)
     {
         View::composer(
             'components.forms.selects.dokter',
@@ -110,6 +112,23 @@ class AppServiceProvider extends ServiceProvider
             'components.forms.selects.diagnosa',
             function ($view) use ($masterDataRepository) {
                 $view->with('diagnosaList', $masterDataRepository->getAllDiagAsOptions());
+            }
+        );
+
+        View::composer(
+            'components.admin.sidebar',
+            function ($view) use ($sidebarAuthRepository) {
+                $view->with('userMenuList',  $sidebarAuthRepository->getUsersMenu(Auth::id()));
+            }
+        );
+
+        View::composer(
+            'components.admin.sidebar',
+            function ($view) use ($sidebarAuthRepository) {
+                foreach ($view->getData()['userMenuList'] as $users_menu_id) {
+                    $dataUserMenuId[$users_menu_id->users_menu->menu_name] = $sidebarAuthRepository->getSubUserMenu(Auth::id(), $users_menu_id->users_menu->id);
+                }
+                $view->with('userSubMenuList', $dataUserMenuId);
             }
         );
 
