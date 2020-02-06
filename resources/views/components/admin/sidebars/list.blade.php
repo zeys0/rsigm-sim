@@ -43,5 +43,4 @@
       </li>
     @endif
   @endforeach
-
 @endcomponent

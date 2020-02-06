@@ -19,7 +19,8 @@ class UsersGroups extends Model
 
     public function users_groups_get_menu()
     {
-        return $this->hasMany('App\UsersGroupGetMenu', 'id', 'users_groups_id');
+        return $this->hasMany('App\UsersGroupGetMenu', 'id', 'users_groups_id')
+            ->where(DB::raw('menu_is_main in (id)'));
     }
 
     public function users()
