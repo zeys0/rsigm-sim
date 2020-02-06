@@ -63,26 +63,56 @@ class PendaftaranController extends Controller
     public function formPendaftaran(Request $request, $id = null)
     {
         $instalasi              = MasterInstalasi::get();
-        $unit                   = MasterUnit::where('deleted_at', '=', null)
+        $unitRawatJalan         = MasterUnit::where('deleted_at', '=', null)
             ->whereHas(
                 'master_departemen', 
-                function ($master_departemen) use ($id) {
+                function ($master_departemen) {
                     $master_departemen->where('nama', '<>', 'Poli Penunjang');
                     $master_departemen->whereHas(
                         'master_instalasi', 
-                        function ($master_instalasi) use ($id) {
-                            $master_instalasi->where('id', '=', $id);
+                        function ($master_instalasi) {
+                            $master_instalasi->where('id', '=', 2);
                         }
                     );
                     
                 }
             )
             ->orderBy('unit', 'ASC')->get();
+        $unitIgd         = MasterUnit::where('deleted_at', '=', null)
+            ->whereHas(
+                'master_departemen', 
+                function ($master_departemen) {
+                    $master_departemen->where('nama', '<>', 'Poli Penunjang');
+                    $master_departemen->whereHas(
+                        'master_instalasi', 
+                        function ($master_instalasi) {
+                            $master_instalasi->where('id', '=', 1);
+                        }
+                    );
+                    
+                }
+            )
+            ->orderBy('unit', 'ASC')->get();
+        $unitRawatInap         = MasterUnit::where('deleted_at', '=', null)
+            ->whereHas(
+                'master_departemen', 
+                function ($master_departemen) {
+                    $master_departemen->where('nama', '<>', 'Poli Penunjang');
+                    $master_departemen->whereHas(
+                        'master_instalasi', 
+                        function ($master_instalasi) {
+                            $master_instalasi->where('id', '=', 3);
+                        }
+                    );
+                    
+                }
+            )
+            ->orderBy('unit', 'ASC')->first();
         $teknikRadiologiList    = MasterTeknikRadiologi::get();
         $pendidikanList         = PasienPendidikan::get();
         $pekerjaanList          = PasienPekerjaan::get();
 
-        return view('pages.pasien.form_pendaftaran', compact('instalasi', 'unit', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id'));
+        return view('pages.pasien.form_pendaftaran', compact('instalasi', 'unitIgd', 'unitRawatJalan', 'unitRawatInap', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id'));
     }
 
     public function showFormDetailPasien(Request $request)

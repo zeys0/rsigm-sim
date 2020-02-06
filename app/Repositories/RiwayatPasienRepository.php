@@ -17,11 +17,12 @@ class RiwayatPasienRepository
      * @param $referensi
      * @return array
      */
-    public function create(int $pendaftaranId, int $pasienId, string $nomorRm, string $logType, string $logTable, int $logId, ?string $referensi)
+    public function create(int $pendaftaranId, int $unitId, int $pasienId, string $nomorRm, string $logType, string $logTable, int $logId, ?string $referensi)
     {
         $resultRiwayatPasienCreated = RiwayatPasien::create(
             [
                 'log_pendaftaran_id' => $pendaftaranId,
+                'unit_id' => $unitId,
                 'pasien_id' => $pasienId,
                 'nomor_rm' => $nomorRm,
                 'log_type' => $logType,

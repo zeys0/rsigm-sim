@@ -26,7 +26,7 @@ class IgdService
         $this->logIgdRepository = $logIgdRepository;
     }
 
-    public function createLogIgd(int $pendaftaranId, String $igdType, int $userId, int $pasienId, ?string $keluhan)
+    public function createLogIgd(int $pendaftaranId, String $igdType, int $userId, int $pasienId, ?string $keluhan, ?int $unitId)
     {
         $igd = $this->logIgdRepository->create(
             $pendaftaranId,
@@ -34,13 +34,14 @@ class IgdService
             $pasienId,
             [
                 'keluhan_utama' => $keluhan,
-                'igd_type' => $igdType,
+                'igd_type' => $this->igdType($igdType),
                 'form_type' => $this->igdFormType($igdType),
             ]
         );
 
         return $this->riwayatPasienRepository->create(
             $pendaftaranId,
+            $unitId,
             $pasienId,
             '',
             LogType::IGD,
@@ -181,10 +182,20 @@ class IgdService
     private function igdFormType(String $igdType)
     {
         switch ($igdType) {
-            case 'Dental':
+            case 7:
                 return 'IGD-Dental-2';
-            case 'Umum':
+            case 18:
                 return 'IGD-Umum-1';
+        }
+    }
+
+    private function igdType(String $igdType)
+    {
+        switch ($igdType) {
+            case 7:
+                return 'Dental';
+            case 18:
+                return 'Umum';
         }
     }
 }

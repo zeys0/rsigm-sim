@@ -336,22 +336,24 @@
                 <div class="form-group form-inline" id="option_igd">
                   <label for="agama" class="col-md-4 col-form-label" style="text-align: left;">Pilihan Tipe</label>
                   <div class="col-md-8 p-0">
-                    <select id="igd_type" name="igd_type" class="form-control-sm select2" style="width: 100%">
-                      <option value="Dental">Dental</option>
-                      <option value="Umum">Umum</option>
+                    <select id="igd_type" name="igd_type" class="form-control-sm select2" style="width: 100%" disabled>
+                      @foreach ($unitIgd as $igdUnit)
+                        <option value="{{ $igdUnit->id }}">{{ $igdUnit->unit }}</option>
+                      @endforeach
                     </select>
                   </div>
                 </div>
                 <div class="form-group form-inline" id="option_unit">
                   <label for="agama" class="col-md-4 col-form-label" style="text-align: left;">Pilihan Unit</label>
                   <div class="col-md-8 p-0">
-                    <select id="unit_id" name="unit_id" class="form-control-sm select2" style="width: 100%">
-                      @foreach ($unit as $unit)
-                        <option value="{{ $unit->id }}">{{ $unit->unit }}</option>
+                    <select id="rawat_jalan" name="unit_id" class="form-control-sm select2" style="width: 100%" disabled>
+                      @foreach ($unitRawatJalan as $rawatJalanUnit)
+                        <option value="{{ $rawatJalanUnit->id }}">{{ $rawatJalanUnit->unit }}</option>
                       @endforeach
                     </select>
                   </div>
                 </div>
+                <input type="hidden" value="{{ $unitRawatInap->id }}" name="rawat_inap" id="rawat_inap" disabled>
                 <div class="form-group form-inline" id="option_teknik_radiologi">
                   <label for="agama" class="col-md-4 col-form-label" style="text-align: left;">Jenis Pemeriksaan Radiologi</label>
                   <div class="col-md-8 p-0">
@@ -747,6 +749,10 @@
     instalasi_option();
   });
 
+  $('#instalasi_id').on('change', function () {
+    instalasi_option();
+  });
+
   $('#unit_id').on('change', function () {
     onUnitChange();
   });
@@ -804,20 +810,33 @@
     switch ($('#instalasi_id').val()) {
       case '1':
         $('#option_igd').show();
+        $('#igd_type').prop("disabled", false);
         $('#option_unit').hide();
+        $('#rawat_jalan').prop("disabled", true);
+        $('#rawat_inap').prop("disabled", true);
+
         break;
       case '2':
         $('#option_igd').hide();
+        $('#igd_type').prop("disabled", true);
         $('#option_unit').show();
+        $('#rawat_jalan').prop("disabled", false);
+        $('#rawat_inap').prop("disabled", true);
         break;
       case '3':
         $('#unit_id').val('2').trigger('change');
         $('#option_igd').hide();
         $('#option_unit').hide();
+        $('#igd_type').prop("disabled", true);
+        $('#rawat_jalan').prop("disabled", true);
+        $('#rawat_inap').prop("disabled", false);
         break;
       case '':
         $('#option_igd').hide();
         $('#option_unit').hide();
+        $('#igd_type').prop("disabled", true);
+        $('#rawat_jalan').prop("disabled", true);
+        $('#rawat_inap').prop("disabled", true);
         break;
       default:
         $('#option_igd').hide();
