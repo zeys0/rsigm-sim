@@ -34,4 +34,11 @@ class MasterUnit extends Model
     {
         return $this->belongsTo('App\MasterDepartemen', 'departemen_id', 'id');
     }
+
+    public function masterJenisTarif()
+    {
+        return $this->belongsTo('App\MasterJenisTarif', 'tarif_jenis_id', 'id');
+    }
+
+
 }

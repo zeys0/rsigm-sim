@@ -6,6 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class MasterJenisTarif extends Model
 {
+    protected $table = "master_tarif_jenis"; 
+    protected $connection = 'mysql';
+    protected $softDelete = true;
+
     
     protected $fillable = [
         'id',

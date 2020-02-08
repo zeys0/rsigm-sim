@@ -24,7 +24,7 @@ class MasterTarif extends Model
         'tarif_pembulatan'
     ];
 
-    protected $hidden = [
+    protected $hidden = [ 
         'created_at',
         'updated_at',
         'deleted_at',
