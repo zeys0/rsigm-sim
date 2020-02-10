@@ -7,6 +7,7 @@ use App\Repositories\KaryawanRepository;
 use App\Repositories\LogRadiologiRepository;
 use App\Repositories\MasterDataRepository;
 use App\Repositories\MasterObatRepository;
+use App\Repositories\MasterJenisTarifRepository;
 use Illuminate\Support\ServiceProvider;
 use App\Services\MasterDataService;
 use View;
@@ -22,7 +23,7 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Bootstrap any application services.
      */
-    public function boot(KaryawanRepository $karyawanRepository, LogRadiologiRepository $logRadiologiRepository, MasterDataService $masterDataService, MasterDataRepository $masterDataRepository, MasterObatRepository $masterObatRepository, SidebarAuthRepository $sidebarAuthRepository)
+    public function boot(KaryawanRepository $karyawanRepository, LogRadiologiRepository $logRadiologiRepository, MasterDataService $masterDataService, MasterDataRepository $masterDataRepository, MasterObatRepository $masterObatRepository, MasterJenisTarifRepository $masterJenisTarifRepository, SidebarAuthRepository $sidebarAuthRepository)
     {
         View::composer(
             'components.forms.selects.dokter',
@@ -143,6 +144,13 @@ class AppServiceProvider extends ServiceProvider
             'pages.resep.form_resep',
             function ($view) use ($masterDataService) {
                 $view->with('obatList', $masterDataService->getObat());
+            }
+        );
+
+        View::composer(
+            'pages.tindakan.umum.tindakan_umum',
+            function ($view) use ($masterJenisTarifRepository) {
+                $view->with('jenisTarifList', $masterJenisTarifRepository->getAllJenisTarif());
             }
         );
     }
