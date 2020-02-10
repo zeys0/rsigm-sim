@@ -50,7 +50,7 @@ class SidebarAuthRepository
                 }
             )
             ->get()
-            ->sortBy('users_menu.menu_number');
+            ->sortBy('users_menu.menu_sort');
         // dd($menu->users_menu());
         // $user_menu = $menu->users_menu;
         // dd($user_menu);
@@ -81,7 +81,7 @@ class SidebarAuthRepository
                 }
             )
             ->get()
-            ->sortBy('users_menu.menu_number');
+            ->sortBy('users_menu.menu_sort');
 
         return $menu;
     }
