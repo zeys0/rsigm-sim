@@ -3,16 +3,18 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
 
 class MasterUnit extends Model
 {
+    use SoftDeletes;
     const RADIOLOGI_ID = 1;
     const ORAL_SCREENING_ID = 2;
     const IGD_ID = 7;
 
-    protected $connection = 'mysql';
+    protected $connection = 'mysql'; 
     protected $table = 'master_unit';
-    protected $softDelete = true;
 
     protected $fillable = [
         'id',
