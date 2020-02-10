@@ -63,26 +63,56 @@ class PendaftaranController extends Controller
     public function formPendaftaran(Request $request, $id = null)
     {
         $instalasi              = MasterInstalasi::get();
-        $unit                   = MasterUnit::where('deleted_at', '=', null)
+        $unitRawatJalan         = MasterUnit::where('deleted_at', '=', null)
             ->whereHas(
                 'master_departemen', 
-                function ($master_departemen) use ($id) {
+                function ($master_departemen) {
                     $master_departemen->where('nama', '<>', 'Poli Penunjang');
                     $master_departemen->whereHas(
                         'master_instalasi', 
-                        function ($master_instalasi) use ($id) {
-                            $master_instalasi->where('id', '=', $id);
+                        function ($master_instalasi) {
+                            $master_instalasi->where('id', '=', 2);
                         }
                     );
                     
                 }
             )
             ->orderBy('unit', 'ASC')->get();
+        $unitIgd         = MasterUnit::where('deleted_at', '=', null)
+            ->whereHas(
+                'master_departemen', 
+                function ($master_departemen) {
+                    $master_departemen->where('nama', '<>', 'Poli Penunjang');
+                    $master_departemen->whereHas(
+                        'master_instalasi', 
+                        function ($master_instalasi) {
+                            $master_instalasi->where('id', '=', 1);
+                        }
+                    );
+                    
+                }
+            )
+            ->orderBy('unit', 'ASC')->get();
+        $unitRawatInap         = MasterUnit::where('deleted_at', '=', null)
+            ->whereHas(
+                'master_departemen', 
+                function ($master_departemen) {
+                    $master_departemen->where('nama', '<>', 'Poli Penunjang');
+                    $master_departemen->whereHas(
+                        'master_instalasi', 
+                        function ($master_instalasi) {
+                            $master_instalasi->where('id', '=', 3);
+                        }
+                    );
+                    
+                }
+            )
+            ->orderBy('unit', 'ASC')->first();
         $teknikRadiologiList    = MasterTeknikRadiologi::get();
         $pendidikanList         = PasienPendidikan::get();
         $pekerjaanList          = PasienPekerjaan::get();
 
-        return view('pages.pasien.form_pendaftaran', compact('instalasi', 'unit', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id'));
+        return view('pages.pasien.form_pendaftaran', compact('instalasi', 'unitIgd', 'unitRawatJalan', 'unitRawatInap', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id'));
     }
 
     public function showFormDetailPasien(Request $request)
@@ -113,9 +143,9 @@ class PendaftaranController extends Controller
 
                                 if ($getOralScreening) {
                                     if ($getOralScreening->status == "Ready") {
-                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->master_unit->unit . '<br>';
                                     } else {
-                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->master_unit->unit . '<br>';
                                     }
                                 }
                                 break;
@@ -124,9 +154,9 @@ class PendaftaranController extends Controller
                                 
                                 if ($getSpesialis) {
                                     if ($getSpesialis->status == "Ready") {
-                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->master_unit->unit . '<br>';
                                     } else {
-                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->master_unit->unit . '<br>';
                                     }
                                 }
                                 break;
@@ -135,9 +165,9 @@ class PendaftaranController extends Controller
 
                                 if ($getRadiologi) {
                                     if ($getRadiologi->status == "Ready") {
-                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->master_unit->unit . '<br>';
                                     } else {
-                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->master_unit->unit . '<br>';
                                     }
                                 }
                                 break;
@@ -146,9 +176,9 @@ class PendaftaranController extends Controller
 
                                 if ($getRawatInap) {
                                     if ($getRawatInap->status == "Ready") {
-                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->master_unit->unit . '<br>';
                                     } else {
-                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->master_unit->unit . '<br>';
                                     }
                                 }
                                 break;
@@ -157,9 +187,9 @@ class PendaftaranController extends Controller
 
                                 if ($getIgd) {
                                     if ($getIgd->status == "Ready") {
-                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->master_unit->unit . '<br>';
                                     } else {
-                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->master_unit->unit . '<br>';
                                     }
                                 }
                                 break;

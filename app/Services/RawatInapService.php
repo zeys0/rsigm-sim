@@ -21,7 +21,7 @@ class RawatInapService
      * @param int $userId
      * @param int $pasienId
      */
-    public function createRawatInap(int $pendaftaranId, int $userId, int $pasienId)
+    public function createRawatInap(int $pendaftaranId, int $userId, int $pasienId, int $unitId)
     {
         $logId = LogRawatInap::create(
             [
@@ -36,6 +36,7 @@ class RawatInapService
 
         return $this->riwayatPasienRepository->create(
             $pendaftaranId,
+            $unitId,
             $pasienId,
             '',
             LogType::RAWAT_INAP,

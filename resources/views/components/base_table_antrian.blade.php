@@ -117,7 +117,10 @@
                 url: "{{ $url }}",
                 method: 'POST',
                 data: {
-                    'status_finalisasi': 'Ready'
+                    'status_finalisasi': 'Ready',
+                    @if(!empty($unit_id))
+                      'unit_id': "{{$unit_id}}"
+                    @endif
                 }
             },
             columns: [{
@@ -130,7 +133,7 @@
                 {
                     data: 'pendaftaran.nomor_pendaftaran',
                     class: 'text-center',
-                    width: '110px'
+                    width: '130px'
                 },
                 {
                     data: 'created_at',

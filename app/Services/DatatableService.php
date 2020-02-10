@@ -9,8 +9,8 @@ use Closure;
 class DatatableService
 {
     /**
-     * @param $data
-     * @param Closure $urlClosure
+     * @param  $data
+     * @param  Closure $urlClosure
      * @return mixed
      */
     public function logTransaction($data, Closure $urlClosure)

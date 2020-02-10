@@ -14,6 +14,7 @@ class RiwayatPasien extends Model
     protected $fillable = [
         'id',
         'log_pendaftaran_id',
+        'unit_id',
         'pasien_id',
         'nomor_rm',
         'log_type',
@@ -42,5 +43,10 @@ class RiwayatPasien extends Model
     public function rujukan_ke()
     {
         return $this->belongsTo('App\Rujukan', 'id', 'riwayat_pasien_rujukan_id');
+    }
+
+    public function master_unit()
+    {
+        return $this->belongsTo('App\MasterUnit', 'unit_id', 'id');
     }
 }

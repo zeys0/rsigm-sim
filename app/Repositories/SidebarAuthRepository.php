@@ -36,7 +36,6 @@ class SidebarAuthRepository
 
     public function getUsersMenu($userId)
     {
-        // $menu = Users::with('users_groups.users_menu')->where('users.id', '=', $userId)->firstOrFail();
         $menu = UserGroupsGetMenu::whereHas(
             'users_groups',
             function ($usersGroups) use ($userId) {
@@ -50,11 +49,7 @@ class SidebarAuthRepository
                 }
             )
             ->get()
-            ->sortBy('users_menu.menu_number');
-        // dd($menu->users_menu());
-        // $user_menu = $menu->users_menu;
-        // dd($user_menu);
-        // return $user_menu;
+            ->sortBy('users_menu.menu_sort');
         return $menu;
     }
 
@@ -81,7 +76,7 @@ class SidebarAuthRepository
                 }
             )
             ->get()
-            ->sortBy('users_menu.menu_number');
+            ->sortBy('users_menu.menu_sort');
 
         return $menu;
     }

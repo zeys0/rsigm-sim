@@ -72,21 +72,32 @@ class PendaftaranService
         } else {
             $information = array();
         }
-        $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $information);
+
+        if ($request->igd_type) {
+            $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->igd_type, $information);
+            $unitId = $request->igd_type;
+        } else if ($request->unit_id) {
+            $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->unit_id, $information);
+            $unitId = $request->unit_id;
+        } else if ($request->rawat_inap) {
+            $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->rawat_inap, $information);
+            $unitId = $request->rawat_inap;
+        }
 
         switch ($request->instalasi_id) {
             case PendaftaranService::INSTALASI_IGD:
-                $this->igdService->createLogIgd($pendaftaranId, $request->igd_type, Auth::user()->id, $pasienId, $request->keluhan);
+                $this->igdService->createLogIgd($pendaftaranId, $request->igd_type, Auth::user()->id, $pasienId, $request->keluhan, $unitId);
                 break;
             case PendaftaranService::INSTALASI_RAWAT_INAP:
                 //oralScreeaningGetLastId
                 if ($request->oral_screening == 'on') {
-                    $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $request->tipe_pasien);
+                    $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $request->tipe_pasien, $unitId);
                 } else {
                     $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
                         ->orderBy('id', 'desc')->first();
                     $this->riwayatPasienRepository->create(
                         $pendaftaranId,
+                        $unitId,
                         $pasienId,
                         '',
                         'Oral Screening',
@@ -96,17 +107,18 @@ class PendaftaranService
                     );
                 }
                 
-                $this->rawatInapService->createRawatInap($pendaftaranId, Auth::user()->id, $pasienId);
+                $this->rawatInapService->createRawatInap($pendaftaranId, Auth::user()->id, $pasienId, $unitId);
                 break;
             case PendaftaranService::INSTALASI_RAWAT_JALAN:
                 //oralScreeaningGetLastId
                 if ($request->oral_screening == 'on') {
-                    $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $request->tipe_pasien);
+                    $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $request->tipe_pasien, $unitId);
                 } else {
                     $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
                         ->orderBy('id', 'desc')->first();
                     $this->riwayatPasienRepository->create(
                         $pendaftaranId,
+                        $unitId,
                         $pasienId,
                         '',
                         'Oral Screening',
@@ -193,6 +205,7 @@ class PendaftaranService
         }
         return $this->riwayatPasienRepository->create(
             $pendaftaranId,
+            $unitId,
             $pasienId,
             '',
             $logType,
@@ -209,16 +222,18 @@ class PendaftaranService
      * @param $instalasiId
      * @return mixed
      */
-    public function createLogPendaftaran($pasienId, $instalasiId, $information)
+    public function createLogPendaftaran($pasienId, $instalasiId, $unitId, $information)
     {
         $pendaftaranId = $this->logPendaftaranRepository->create(
             $pasienId,
             $instalasiId, 
+            $unitId, 
             $information
         )->id;
 
         $this->riwayatPasienRepository->create(
             $pendaftaranId,
+            $unitId,
             $pasienId,
             '',
             'Pendaftaran',
