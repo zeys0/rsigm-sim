@@ -29,7 +29,6 @@
                             <thead>
                                 <th>No</th>
                                 <th style="text-align: center !important;">Nama</th>
-                                <th style="text-align: center !important;">Akses menu</th>
                                 <th style="text-align: center !important;"><i class="icon-grid"></i></th>
                             </thead>
                         </table>
@@ -114,9 +113,6 @@
                     width: '40px',
                     class: 'text-center',
 
-                },
-                {
-                    data: 'groups_name',
                 },
                 {
                     data: 'groups_name',
