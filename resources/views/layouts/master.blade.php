@@ -82,8 +82,9 @@
         }
 
         a:not([href]):not([tabindex]) {
-          color: white !important;
+            color: white !important;
         }
+
     </style>
     @yield("css")
 </head>
@@ -245,9 +246,11 @@
             return tanggal + '-' + bulan + '-' + tahun;
         };
 
-        var current = '{{ url("/") }}' + location.pathname;
+        var current = location.pathname;
+        console.log(current);
         $('#nav li a').each(function () {
             var $this = $(this);
+            console.log($this.attr('href'));
             if ($this.attr('href') == current) {
                 $this.addClass('active');
                 if (($(this).closest("li").closest("ul").closest("li").closest("ul").closest("li")).attr(
