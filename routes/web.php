@@ -173,6 +173,14 @@ Route::group(
                         Route::post('delete', 'MasterObatController@delete');
                     }
                 );
+
+                Route::prefix('masterUnit')->group(
+                    function () {
+                        Route::get('/', 'MasterUnitController@index');
+                        Route::post('data', 'MasterUnitController@data');
+                        Route::post('update', 'MasterUnitController@update');
+                    }
+                );
             }
         );
 

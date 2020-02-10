@@ -3,9 +3,11 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class LogTindakan extends Model
 {
+    use SoftDeletes;
     protected $connection   = 'mysql';
     protected $table        = 'log_tindakan';
 
