@@ -70,13 +70,12 @@
                                     value="{{ $userMenu->id }}"> {{$userMenu->menu_name}}
                             </label>
                         </div>
-                        @foreach($dataUsersMenu as $userMenu)
-                        @if($userMenu->menu_is_main == $current_id)
+                        @foreach($dataUsersSubMenu as $userSubMenu)
+                        @if($userSubMenu->menu_is_main == $current_id)
                         <div class="checkbox ml-4">
-                            <label>
-                                <input type="checkbox" name="permissions[]" class="input-icheck submenu-{{$current_id}}"
-                                    value="{{ $userMenu->id }}"> {{$userMenu->menu_name}}
-                            </label>
+                            <input type="checkbox" name="permissions[]" class="input-icheck submenu-{{$current_id}}"
+                                value="{{ $userSubMenu->id }}">
+                            {{$userSubMenu->menu_name}}
                         </div>
                         @endif
                         @endforeach

@@ -410,7 +410,8 @@ class UsersController extends Controller
     public function getUsersGroups(Request $request)
     {
         $dataUser = UsersGroups::where('deleted_at', '=', null)->get();
-        $dataUsersMenu = UsersMenu::where('deleted_at', '=', null)->get();
+        $dataUsersMenu = UsersMenu::where('deleted_at', '=', null)->where('menu_is_main', '=', '0')->get();
+        $dataUsersSubMenu = UsersMenu::where('deleted_at', '=', null)->where('menu_is_main', '!=', '0')->get()->sortBy('menu_sort');
         if ($request->ajax()) {
             return DataTables::of($dataUser)
                 ->addColumn(
@@ -434,7 +435,7 @@ class UsersController extends Controller
                 ->make(true);
         }
 
-        return view('pages.admin.users_groups', compact('dataUsersMenu'));
+        return view('pages.admin.users_groups', compact('dataUsersMenu', 'dataUsersSubMenu'));
     }
 
     /**
