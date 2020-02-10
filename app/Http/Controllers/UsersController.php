@@ -6,13 +6,11 @@ use Spatie\Permission\Models\Role;
 use Illuminate\Http\Request;
 use App\Users;
 use App\User;
-use App\UserGroups;
 use App\UsersGroups;
 use App\UsersMenu;
 use App\UserGroupsGetMenu;
-use CreateUsersGroupsGetMenu;
 use Image;
-use DB;
+use Illuminate\Support\Facades\DB;
 use Datatables;
 
 class UsersController extends Controller
@@ -427,23 +425,27 @@ class UsersController extends Controller
      */
     public function storeUsersGroups(Request $request)
     {
-        $checkData = UsersGroups::where('groups_name', '=', $request->groups_name)->count();
-        if ($checkData >= 1) {
-            return response()->json(
+        DB::beginTransaction();
+        try {
+            $checkData = UsersGroups::where('groups_name', '=', $request->groups_name)->count();
+            if ($checkData >= 1) {
+                return response()->json(
+                    [
+                        'status' => false,
+                        'message' => 'Nama group sudah tersedia'
+                    ]
+                );
+            }
+        } catch (\Exception $e) {
+            DB::rollback();
+            throw $e;
+        }
+        try {
+            $insert = UsersGroups::create(
                 [
-                    'status' => false,
-                    'message' => 'Nama group sudah tersedia'
+                    'groups_name' => $request->groups_name
                 ]
             );
-        }
-
-        $insert = UsersGroups::create(
-            [
-                'groups_name' => $request->groups_name
-            ]
-        );
-
-        if ($insert) {
             for ($i = 0; $i < count($request->permissions); $i++) {
                 UserGroupsGetMenu::create(
                     [
@@ -452,18 +454,20 @@ class UsersController extends Controller
                     ]
                 );
             }
-
             $response = [
                 'status' => true,
                 'message' => 'Berhasil menambahkan data'
             ];
-        } else {
+        } catch (\Exception $e) {
+            DB::rollback();
             $response = [
                 'status' => false,
                 'message' => 'Gagal menambahkan data'
             ];
+            return response()->json($response);
         }
 
+        DB::commit();
         return response()->json($response);
     }
 
@@ -476,43 +480,51 @@ class UsersController extends Controller
      */
     public function updateUsersGroups(Request $request)
     {
-        $checkData = UsersGroups::where('groups_name', '=', $request->groups_name)->whereNotIn('id', ["$request->id"])->count();
-        if ($checkData >= 1) {
-            return response()->json(
-                [
-                    'status' => false,
-                    'message' => 'Nama group sudah tersedia'
-                ]
-            );
-        } else if ($checkData == 0) {
-            $update = UsersGroups::find($request->id);
-            $deleteData = UserGroupsGetMenu::where('users_groups_id', '=', $request->id)->delete();
-            if ($deleteData) {
-                $processUpdate = $update->update(
+        DB::beginTransaction();
+        try {
+            $checkData = UsersGroups::where('groups_name', '=', $request->groups_name)->whereNotIn('id', ["$request->id"])->count();
+            if ($checkData >= 1) {
+                return response()->json(
                     [
-                        'groups_name' => $request->groups_name,
+                        'status' => false,
+                        'message' => 'Nama group sudah tersedia'
                     ]
                 );
-                for ($i = 0; $i < count($request->permissions); $i++) {
-                    UserGroupsGetMenu::create(
-                        [
-                            'users_groups_id' => $request->id,
-                            'users_menu_id' => $request->permissions[$i]
-                        ]
-                    );
-                }
-                $response = [
-                    'status' => true,
-                    'message' => 'Berhasil mengedit data'
-                ];
             }
-        } else {
+        } catch (\Exception $e) {
+            DB::rollback();
+            throw $e;
+        }
+
+        try {
+            $update = UsersGroups::find($request->id);
+            $deleteData = UserGroupsGetMenu::where('users_groups_id', '=', $request->id)->delete();
+            $processUpdate = $update->update(
+                [
+                    'groups_name' => $request->groups_name,
+                ]
+            );
+            for ($i = 0; $i < count($request->permissions); $i++) {
+                UserGroupsGetMenu::create(
+                    [
+                        'users_groups_id' => $request->id,
+                        'users_menu_id' => $request->permissions[$i]
+                    ]
+                );
+            }
+            $response = [
+                'status' => true,
+                'message' => 'Berhasil mengedit data'
+            ];
+        } catch (\Exception $e) {
+            DB::rollback();
             $response = [
                 'status' => false,
                 'message' => 'Gagal megedit data'
             ];
         }
 
+        DB::commit();
         return response()->json($response);
     }
 
@@ -525,26 +537,25 @@ class UsersController extends Controller
      */
     public function deleteUsersGroups(Request $request)
     {
-        $delete = UsersGroups::find($request->id);
-        $confirm = $delete->delete();
-        if ($confirm) {
-            $deleteGroupsName = UserGroupsGetMenu::where('users_groups_id', '=', $request->id)->delete();
-            if ($deleteGroupsName) {
-                return response()->json(
-                    [
-                        'status' => true,
-                        'message' => 'Berhasil menghapus data'
-                    ]
-                );
-            }
-        } else {
-            return response()->json(
-                [
-                    'status' => false,
-                    'message' => 'Gagal menghapus data'
-                ]
-            );
+        DB::beginTransaction();
+        try {
+            $delete = UsersGroups::find($request->id);
+            $delete->delete();
+            UserGroupsGetMenu::where('users_groups_id', '=', $request->id)->delete();
+            $response = [
+                'status' => true,
+                'message' => 'Berhasil menghapus data'
+            ];
+        } catch (\Exception $e) {
+            DB::rollback();
+            $response = [
+                'status' => false,
+                'message' => 'Gagal menghapus data'
+            ];
         }
+
+        DB::commit();
+        return response()->json($response);
     }
 
     /**
