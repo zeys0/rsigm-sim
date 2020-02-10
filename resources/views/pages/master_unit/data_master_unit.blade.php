@@ -105,7 +105,11 @@
             sort: true,
             processing: true,
             serverSide: true,
-            order: [],
+            order: [ 
+              [1, 'asc'],
+              [2, 'asc'],
+              [3, 'asc']
+            ],
             ajax: {
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
