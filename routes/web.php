@@ -57,6 +57,11 @@ Route::group(
 
         Route::prefix('admin')->group(
             function () {
+                Route::get('usersGroups', 'UsersController@getUsersGroups');
+                Route::post('createUsersGroups', 'UsersController@storeUsersGroups');
+                Route::post('deleteUsersGroups', 'UsersController@deleteUsersGroups');
+                Route::post('getGroupsMenu', 'UsersController@getGroupsMenu');
+                Route::post('updateUsersGroups', 'UsersController@updateUsersGroups');
                 Route::resource('users', 'UsersController');
                 Route::prefix('karyawan')->group(
                     function () {

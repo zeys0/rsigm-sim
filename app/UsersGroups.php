@@ -3,9 +3,11 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class UsersGroups extends Model
 {
+    use SoftDeletes;
     protected $connection   = 'mysql';
     protected $table        = 'users_groups';
     protected $softDelete = true;
