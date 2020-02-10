@@ -6,7 +6,11 @@ use Spatie\Permission\Models\Role;
 use Illuminate\Http\Request;
 use App\Users;
 use App\User;
+use App\UserGroups;
 use App\UsersGroups;
+use App\UsersMenu;
+use App\UserGroupsGetMenu;
+use CreateUsersGroupsGetMenu;
 use Image;
 use DB;
 use Datatables;
@@ -375,6 +379,188 @@ class UsersController extends Controller
                 'message' => ucfirst($request->type) . ' tersedia'
             ];
         }
+
+        return response()->json($response);
+    }
+
+    /**
+     * Request data untuk list user dan akses menunya
+     * 
+     * @param Request $request untuk menerima request
+     * 
+     * @return mixed
+     */
+    public function getUsersGroups(Request $request)
+    {
+        $dataUser = UsersGroups::where('deleted_at', '=', null)->get();
+        $dataUsersMenu = UsersMenu::where('deleted_at', '=', null)->get();
+        // dd($dataUser);
+        if ($request->ajax()) {
+            return DataTables::of($dataUser)
+                ->addColumn('action', function ($dataUser) {
+                    $button = '<div class="btn-group">
+                                    <button class="btn btn-warning btn-xs btn-edit"
+                                    data-id="' . $dataUser->id . '"
+                                    data-nama="' . $dataUser->groups_name . '">
+                                    <i class="icon-note"></i></button>
+                                    <button class="btn btn-xs btn-danger btn-delete"
+                                    data-id="' . $dataUser->id . '"
+                                    data-token="' . csrf_token() . '">
+                                    <i class="icon-trash"></i></button>
+                                </div>';
+                    return $button;
+                })
+                ->rawColumns(['action'])
+                ->addIndexColumn()
+                ->make(true);
+        }
+
+        return view('pages.admin.users_groups', compact('dataUsersMenu'));
+    }
+
+    /**
+     * Masukkan data ke dalam data users_groups_get_menu
+     * 
+     * @param Request $request menerima data
+     * 
+     * @return mixed
+     */
+    public function storeUsersGroups(Request $request)
+    {
+        $checkData = UsersGroups::where('groups_name', '=', $request->groups_name)->count();
+        if ($checkData >= 1) {
+            return response()->json(
+                [
+                    'status' => false,
+                    'message' => 'Nama group sudah tersedia'
+                ]
+            );
+        }
+
+        $insert = UsersGroups::create(
+            [
+                'groups_name' => $request->groups_name
+            ]
+        );
+
+        if ($insert) {
+            for ($i = 0; $i < count($request->permissions); $i++) {
+                UserGroupsGetMenu::create(
+                    [
+                        'users_groups_id' => $insert->id,
+                        'users_menu_id' => $request->permissions[$i]
+                    ]
+                );
+            }
+
+            $response = [
+                'status' => true,
+                'message' => 'Berhasil menambahkan data'
+            ];
+        } else {
+            $response = [
+                'status' => false,
+                'message' => 'Gagal menambahkan data'
+            ];
+        }
+
+        return response()->json($response);
+    }
+
+    /**
+     * Update data usersgroups dengan menunya
+     * 
+     * @param Request $request menerima data
+     * 
+     * @return mixed
+     */
+    public function updateUsersGroups(Request $request)
+    {
+        $checkData = UsersGroups::where('groups_name', '=', $request->groups_name)->whereNotIn('id', ["$request->id"])->count();
+        if ($checkData >= 1) {
+            return response()->json(
+                [
+                    'status' => false,
+                    'message' => 'Nama group sudah tersedia'
+                ]
+            );
+        } else if ($checkData == 0) {
+            $update = UsersGroups::find($request->id);
+            $deleteData = UserGroupsGetMenu::where('users_groups_id', '=', $request->id)->delete();
+            if ($deleteData) {
+                $processUpdate = $update->update(
+                    [
+                        'groups_name' => $request->groups_name,
+                    ]
+                );
+                for ($i = 0; $i < count($request->permissions); $i++) {
+                    UserGroupsGetMenu::create(
+                        [
+                            'users_groups_id' => $request->id,
+                            'users_menu_id' => $request->permissions[$i]
+                        ]
+                    );
+                }
+                $response = [
+                    'status' => true,
+                    'message' => 'Berhasil mengedit data'
+                ];
+            }
+        } else {
+            $response = [
+                'status' => false,
+                'message' => 'Gagal megedit data'
+            ];
+        }
+
+        return response()->json($response);
+    }
+
+    /**
+     * Menghapus data user groups
+     * 
+     * @param Request $request menerima data
+     * 
+     * @return mixed
+     */
+    public function deleteUsersGroups(Request $request)
+    {
+        $delete = UsersGroups::find($request->id);
+        $confirm = $delete->delete();
+        if ($confirm) {
+            $deleteGroupsName = UserGroupsGetMenu::where('users_groups_id', '=', $request->id)->delete();
+            if ($deleteGroupsName) {
+                return response()->json(
+                    [
+                        'status' => true,
+                        'message' => 'Berhasil menghapus data'
+                    ]
+                );
+            }
+        } else {
+            return response()->json(
+                [
+                    'status' => false,
+                    'message' => 'Gagal menghapus data'
+                ]
+            );
+        }
+    }
+
+    /**
+     * Mendapatkan list groups menu dari groups id
+     * 
+     * @param Request $request menerima data
+     * 
+     * @return mixed
+     */
+    public function getGroupsMenu(Request $request)
+    {
+        $data = UserGroupsGetMenu::with('users_menu')->where('users_groups_id', '=', $request->id)->get();
+        $response = [
+            'status' => true,
+            'data' => $data
+        ];
 
         return response()->json($response);
     }
