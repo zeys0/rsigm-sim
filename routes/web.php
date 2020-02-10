@@ -280,6 +280,8 @@ Route::group(
 
         Route::prefix('spesialis')->group(
             function () {
+                Route::get('poli-umum', 'Antrian\PoliUmumController@index');
+                Route::post('poli-umum/list', 'Antrian\PoliUmumController@list');
                 Route::resource('poli-anak', 'Antrian\PoliAnakController')->only('index');
                 Route::resource('poli-bedah-mulut', 'Antrian\PoliBedahMulutController')->only('index');
                 Route::resource('poli-konservasi', 'Antrian\PoliKonservasiController')->only('index');
