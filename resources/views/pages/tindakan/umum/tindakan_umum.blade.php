@@ -30,7 +30,7 @@
                                 <th>No</th>
                                 <th style="text-align: center !important;">Kode</th>
                                 <th style="text-align: center !important;">Tindakan</th>
-                                <th style="text-align: center !important;">Harga</th>
+                                <th style="text-align: center !important;">Tarif</th>
                                 <th style="text-align: center !important;"><i class="icon-grid"></i></th>
                             </thead>
                         </table>
