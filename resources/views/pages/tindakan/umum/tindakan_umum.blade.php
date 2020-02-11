@@ -62,19 +62,19 @@
                             <input type="hidden" id="id" name="id" class="ignore">
                             <input type="hidden" id="tarif_id" name="tarif_id" class="ignore">
                             <div class="form-group row align-items-center">
-                                <div class="col-md-3">
+                                <div class="col-md-2">
                                     <label for="kode">Kode</label>
                                 </div>
-                                <div class="col-md-9">
+                                <div class="col-md-10">
                                     <input type="text" name="kode" id="kode" class="form-control ignore required"
                                         placeholder="Kode Tindakan">
                                 </div>
                             </div>
                             <div class="form-group row align-items-center">
-                                <div class="col-md-3">
+                                <div class="col-md-2">
                                     <label for="tindakan">Tindakan</label>
                                 </div>
-                                <div class="col-md-9">
+                                <div class="col-md-10">
                                     <input type="text" name="tindakan" id="tindakan" class="form-control ignore required"
                                         placeholder="Tindakan">
                                 </div>
@@ -195,7 +195,6 @@
                         <div class="table-responsive">
                             <table class="table table-striped" id="table_tarif">
                                 <thead>
-                                    <th>No</th>
                                     <th style="text-align: center !important;">Jenis Tarif</th>
                                     <th style="text-align: center !important;">Fixed Cost</th>
                                     <th style="text-align: center !important;">Variable Cost</th>
@@ -226,18 +225,13 @@
         var tabelTarif = $('#table_tarif').DataTable({
                 processing: true,
                 serverSide: true,
-                order: [[1, 'asc']],
+                ordering: false,
+                searching: false,
+                paging: false,
                 ajax: {
                     url: "{{ url('admin/tindakan/data-tarif') }}",
                 },
-                columns: [{
-                        data: 'DT_RowIndex',
-                        searchable: false,
-                        orderable: false,
-                        width: '40px',
-                        class: 'text-center',
-
-                    },
+                columns: [
                     {
                         data: 'jenis_tarif.nama_tarif_jenis',
                         name: 'jenis_tarif.nama_tarif_jenis',
