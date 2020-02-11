@@ -57,6 +57,11 @@ Route::group(
 
         Route::prefix('admin')->group(
             function () {
+                Route::get('usersGroups', 'UsersController@getUsersGroups');
+                Route::post('createUsersGroups', 'UsersController@storeUsersGroups');
+                Route::post('deleteUsersGroups', 'UsersController@deleteUsersGroups');
+                Route::post('getGroupsMenu', 'UsersController@getGroupsMenu');
+                Route::post('updateUsersGroups', 'UsersController@updateUsersGroups');
                 Route::resource('users', 'UsersController');
                 Route::prefix('karyawan')->group(
                     function () {
@@ -175,6 +180,14 @@ Route::group(
                         Route::post('delete', 'MasterObatController@delete');
                     }
                 );
+
+                Route::prefix('masterUnit')->group(
+                    function () {
+                        Route::get('/', 'MasterUnitController@index');
+                        Route::post('data', 'MasterUnitController@data');
+                        Route::post('update', 'MasterUnitController@update');
+                    }
+                );
             }
         );
 
@@ -269,6 +282,8 @@ Route::group(
 
         Route::prefix('spesialis')->group(
             function () {
+                Route::get('poli-umum', 'Antrian\PoliUmumController@index');
+                Route::post('poli-umum/list', 'Antrian\PoliUmumController@list');
                 Route::resource('poli-anak', 'Antrian\PoliAnakController')->only('index');
                 Route::resource('poli-bedah-mulut', 'Antrian\PoliBedahMulutController')->only('index');
                 Route::resource('poli-konservasi', 'Antrian\PoliKonservasiController')->only('index');

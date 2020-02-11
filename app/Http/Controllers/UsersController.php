@@ -7,9 +7,11 @@ use Illuminate\Http\Request;
 use App\Users;
 use App\User;
 use App\UsersGroups;
+use App\UsersMenu;
+use App\UserGroupsGetMenu;
 use Image;
-use DB;
-use Datatables;
+use Illuminate\Support\Facades\DB;
+use Yajra\DataTables\DataTables;
 
 class UsersController extends Controller
 {
@@ -111,39 +113,43 @@ class UsersController extends Controller
         // $user->givePermissionTo($permissions);
 
         // alert()->success('Menambahkan User Baru', 'Sukses')->autoclose(4500);
-        $validate = $request->validate([
-            'name' => 'required',
-            'username' => 'required',
-            'email' => 'required|max:100|email',
-            'password' => 'required|min:6|confirmed',
-            'password_confirmation' => 'required',
-            'created_at' =>  now(),
-            'updated_at' =>  now(),
-        ]);
-
-        $user = Users::create([
-            'username' => $request->username,
-            'name' => $request->name,
-            'email' => $request->email,
-            'users_groups_id' => $request->role,
-            'password' => bcrypt($request->password),
-            'created_at' =>  now(),
-            'updated_at' =>  now(),
-        ]);
-
-        if ($user) {
-            $response = [
-                'status' => true,
-                'message' => 'Data berhasil disimpan'
-            ];
-        } else {
+        $validate = $request->validate(
+            [
+                'name' => 'required',
+                'username' => 'required',
+                'email' => 'required|max:100|email',
+                'password' => 'required|min:6|confirmed',
+                'password_confirmation' => 'required',
+            ]
+        );
+        DB::beginTransaction();
+        try {
+            $user = Users::create(
+                [
+                    'username' => $request->username,
+                    'name' => $request->name,
+                    'email' => $request->email,
+                    'users_groups_id' => $request->role,
+                    'password' => bcrypt($request->password),
+                ]
+            );
+            if ($user) {
+                $response = [
+                    'status' => true,
+                    'message' => 'Data berhasil disimpan'
+                ];
+            }
+        } catch (\Exception $e) {
+            DB::rollback();
             $response = [
                 'status' => false,
                 'message' => 'Data gagal disimpan'
             ];
+            throw $e;
         }
 
-        return redirect('admin/users')->with('success', 'Data berhasil ditambahkan');
+        DB::commit();
+        return response()->json($response);
     }
 
     /**
@@ -173,7 +179,6 @@ class UsersController extends Controller
             $permission[] = $perm->name;
         }
 
-        //dd($user);
         return view('user.edit')->with(compact('roles', 'permission', 'user'));
     }
 
@@ -211,46 +216,52 @@ class UsersController extends Controller
 
         // alert()->success('Mengupdate Data User', 'Sukses')->autoclose(4500);
 
-        $validate = $request->validate([
-            'name' => 'required',
-            'username' => 'required',
-            'email' => 'required|max:100|email',
-            'password' => 'min:6',
-        ]);
+        $validate = $request->validate(
+            [
+                'name' => 'required',
+                'username' => 'required',
+                'email' => 'required|max:100|email',
+            ]
+        );
 
-
-        if (!empty($request->password)) {
-            $user = Users::where('id', '=', $request->id)->update([
-                'username' => $request->username,
-                'name' => $request->name,
-                'email' => $request->email,
-                'users_groups_id' => $request->role,
-                'password' => bcrypt($request->password),
-                'updated_at' =>  now(),
-            ]);
-        } else {
-            $user = Users::where('id', '=', $request->id)->update([
-                'username' => $request->username,
-                'name' => $request->name,
-                'email' => $request->email,
-                'users_groups_id' => $request->role,
-                'updated_at' =>  now(),
-            ]);
-        }
-
-        if ($user) {
-            $response = [
-                'status' => true,
-                'message' => 'Data berhasil disimpan'
-            ];
-        } else {
+        DB::beginTransaction();
+        try {
+            if (!empty($request->password)) {
+                $user = Users::where('id', '=', $request->id)->update(
+                    [
+                        'username' => $request->username,
+                        'name' => $request->name,
+                        'email' => $request->email,
+                        'users_groups_id' => $request->role,
+                        'password' => bcrypt($request->password),
+                    ]
+                );
+            } else {
+                $user = Users::where('id', '=', $request->id)->update(
+                    [
+                        'username' => $request->username,
+                        'name' => $request->name,
+                        'email' => $request->email,
+                        'users_groups_id' => $request->role,
+                    ]
+                );
+            }
+            if ($user) {
+                $response = [
+                    'status' => true,
+                    'message' => 'Data berhasil disimpan'
+                ];
+            }
+        } catch (\Exception $e) {
+            DB::rollback();
             $response = [
                 'status' => false,
                 'message' => 'Data gagal disimpan'
             ];
         }
 
-        return redirect('admin/users')->with('success', 'Data berhasil diubah');
+        DB::commit();
+        return response()->json($response);
     }
 
     /**
@@ -336,9 +347,12 @@ class UsersController extends Controller
 
         $requestData = $request->all();
 
-        $this->validate($request, [
-            'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:4096',
-        ]);
+        $this->validate(
+            $request,
+            [
+                'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:4096',
+            ]
+        );
 
         if ($request->hasFile('image')) {
             $photo = $request->image;
@@ -361,6 +375,13 @@ class UsersController extends Controller
         return redirect()->back();
     }
 
+    /**
+     * Mengecek apakah user ada
+     * 
+     * @param Request $request menerima data
+     * 
+     * @return mixed
+     */
     public function check_user_exist(Request $request)
     {
         $check = User::where($request->type, '=', $request->value)->count();
@@ -375,6 +396,219 @@ class UsersController extends Controller
                 'message' => ucfirst($request->type) . ' tersedia'
             ];
         }
+
+        return response()->json($response);
+    }
+
+    /**
+     * Request data untuk list user dan akses menunya
+     * 
+     * @param Request $request untuk menerima request
+     * 
+     * @return mixed
+     */
+    public function getUsersGroups(Request $request)
+    {
+        $dataUser = UsersGroups::where('deleted_at', '=', null)->get();
+        $dataUsersMenu = UsersMenu::where('deleted_at', '=', null)->where('menu_is_main', '=', '0')->get();
+        $dataUsersSubMenu = UsersMenu::where('deleted_at', '=', null)->where('menu_is_main', '!=', '0')->get()->sortBy('menu_sort');
+        if ($request->ajax()) {
+            return DataTables::of($dataUser)
+                ->addColumn(
+                    'action',
+                    function ($dataUser) {
+                        $button = '<div class="btn-group">
+                                    <button class="btn btn-warning btn-xs btn-edit"
+                                    data-id="' . $dataUser->id . '"
+                                    data-nama="' . $dataUser->groups_name . '">
+                                    <i class="icon-note"></i></button>
+                                    <button class="btn btn-xs btn-danger btn-delete"
+                                    data-id="' . $dataUser->id . '"
+                                    data-token="' . csrf_token() . '">
+                                    <i class="icon-trash"></i></button>
+                                </div>';
+                        return $button;
+                    }
+                )
+                ->rawColumns(['action'])
+                ->addIndexColumn()
+                ->make(true);
+        }
+
+        return view('pages.admin.users_groups', compact('dataUsersMenu', 'dataUsersSubMenu'));
+    }
+
+    /**
+     * Masukkan data ke dalam data users_groups_get_menu
+     * 
+     * @param Request $request menerima data
+     * 
+     * @return mixed
+     */
+    public function storeUsersGroups(Request $request)
+    {
+        DB::beginTransaction();
+        try {
+            $checkData = UsersGroups::where('groups_name', '=', $request->groups_name)->count();
+            if ($checkData >= 1) {
+                return response()->json(
+                    [
+                        'status' => false,
+                        'message' => 'Nama group sudah tersedia'
+                    ]
+                );
+            }
+        } catch (\Exception $e) {
+            DB::rollback();
+            throw $e;
+        }
+        try {
+            $insert = UsersGroups::create(
+                [
+                    'groups_name' => $request->groups_name
+                ]
+            );
+            for ($i = 0; $i < count($request->permissions); $i++) {
+                UserGroupsGetMenu::create(
+                    [
+                        'users_groups_id' => $insert->id,
+                        'users_menu_id' => $request->permissions[$i]
+                    ]
+                );
+            }
+            $response = [
+                'status' => true,
+                'message' => 'Berhasil menambahkan data'
+            ];
+        } catch (\Exception $e) {
+            DB::rollback();
+            $response = [
+                'status' => false,
+                'message' => 'Gagal menambahkan data'
+            ];
+            return response()->json($response);
+        }
+
+        DB::commit();
+        return response()->json($response);
+    }
+
+    /**
+     * Update data usersgroups dengan menunya
+     * 
+     * @param Request $request menerima data
+     * 
+     * @return mixed
+     */
+    public function updateUsersGroups(Request $request)
+    {
+        DB::beginTransaction();
+        try {
+            $checkData = UsersGroups::where('groups_name', '=', $request->groups_name)->whereNotIn('id', ["$request->id"])->count();
+            if ($checkData >= 1) {
+                return response()->json(
+                    [
+                        'status' => false,
+                        'message' => 'Nama group sudah tersedia'
+                    ]
+                );
+            }
+        } catch (\Exception $e) {
+            DB::rollback();
+            throw $e;
+        }
+
+        try {
+            $update = UsersGroups::find($request->id);
+            $deleteData = UserGroupsGetMenu::where('users_groups_id', '=', $request->id)->delete();
+            $processUpdate = $update->update(
+                [
+                    'groups_name' => $request->groups_name,
+                ]
+            );
+            for ($i = 0; $i < count($request->permissions); $i++) {
+                UserGroupsGetMenu::create(
+                    [
+                        'users_groups_id' => $request->id,
+                        'users_menu_id' => $request->permissions[$i]
+                    ]
+                );
+            }
+            $response = [
+                'status' => true,
+                'message' => 'Berhasil mengedit data'
+            ];
+        } catch (\Exception $e) {
+            DB::rollback();
+            $response = [
+                'status' => false,
+                'message' => 'Gagal megedit data'
+            ];
+        }
+
+        DB::commit();
+        return response()->json($response);
+    }
+
+    /**
+     * Menghapus data user groups
+     * 
+     * @param Request $request menerima data
+     * 
+     * @return mixed
+     */
+    public function deleteUsersGroups(Request $request)
+    {
+        DB::beginTransaction();
+        try {
+            $checkUsers = Users::where('users_groups_id', '=', $request->id)->count();
+            if ($checkUsers != 0) {
+                return response()->json(
+                    [
+                        'status' => false,
+                        'message' => 'Tidak dapat menghapus users groups karena tertaut dengan user.'
+                    ]
+                );
+            }
+        } catch (\Exception $e) {
+            DB::rollback();
+            throw $e;
+        }
+
+        try {
+            $delete = UsersGroups::find($request->id);
+            $delete->delete();
+            UserGroupsGetMenu::where('users_groups_id', '=', $request->id)->delete();
+            $response = [
+                'status' => true,
+                'message' => 'Berhasil menghapus data'
+            ];
+        } catch (\Exception $e) {
+            DB::rollback();
+            $response = [
+                'status' => false,
+                'message' => 'Gagal menghapus data'
+            ];
+        }
+
+        DB::commit();
+        return response()->json($response);
+    }
+
+    /**
+     * Mendapatkan list groups menu dari groups id
+     * 
+     * @param Request $request menerima data
+     * 
+     * @return mixed
+     */
+    public function getGroupsMenu(Request $request)
+    {
+        $data = UserGroupsGetMenu::with('users_menu')->where('users_groups_id', '=', $request->id)->get();
+        $response = [
+            'status' => true,
+            'data' => $data
+        ];
 
         return response()->json($response);
     }
