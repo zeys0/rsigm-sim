@@ -31,7 +31,8 @@ class TindakanController extends Controller
                         $getHargaList   = $tindakan->masterTarif;
                         $resultList = '';
                         foreach ($getHargaList as $harga) {
-                            $resultList .= 'Rp' . number_format($harga->tarif_pembulatan, 2, ",", ".") . '<br>';
+                            // $resultList .= '<b>' . $harga->jenisTarif->nama_tarif_jenis . '</b> - Rp' . number_format($harga->tarif_pembulatan, 0, ",", ".") . '<br>';
+                            $resultList .= '<b style="float:left;">' . $harga->jenisTarif->nama_tarif_jenis . '</b> <span style="float:right;"> Rp' . number_format($harga->tarif_pembulatan, 0, ",", ".") . '</span></br>';
                         }
 
                         return $resultList;
