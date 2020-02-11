@@ -44,7 +44,7 @@
 <!-- Modal -->
 <div class="modal" id="tindakanModal" tabindex="-1" role="dialog" aria-labelledby="tindakanModalLabel"
     aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-dialog modal-lg" role="document" style="width: 1250px !important; max-width: 1250px !important;">
         <div class="modal-content">
             <div class="modal-header" id="header-modal">
                 <h5 class="modal-title" id="tindakanModalLabel">Tambah Tindakan</h5>
@@ -62,28 +62,28 @@
                             <input type="hidden" id="id" name="id" class="ignore">
                             <input type="hidden" id="tarif_id" name="tarif_id" class="ignore">
                             <div class="form-group row align-items-center">
-                                <div class="col-md-4">
+                                <div class="col-md-3">
                                     <label for="kode">Kode</label>
                                 </div>
-                                <div class="col-md-8">
+                                <div class="col-md-9">
                                     <input type="text" name="kode" id="kode" class="form-control ignore required"
                                         placeholder="Kode Tindakan">
                                 </div>
                             </div>
                             <div class="form-group row align-items-center">
-                                <div class="col-md-4">
+                                <div class="col-md-3">
                                     <label for="tindakan">Tindakan</label>
                                 </div>
-                                <div class="col-md-8">
+                                <div class="col-md-9">
                                     <input type="text" name="tindakan" id="tindakan" class="form-control ignore required"
                                         placeholder="Tindakan">
                                 </div>
                             </div>
                             <div class="form-group row align-items-center">
-                                <div class="col-md-4">
+                                <div class="col-md-2">
                                     <label for="jenis_tarif">Jenis Tarif</label>
                                 </div>
-                                <div class="col-md-8">
+                                <div class="col-md-10">
                                     <!-- <input type="text" name="tindakan" id="tindakan" class="form-control required" placeholder="Tindakan"> -->
                                     <select name="jenis_tarif" id="jenis_tarif" class="form-control required">
                                         <option value="pilih" disabled selected hidden>Pilih Jenis Tarif</option>
