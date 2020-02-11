@@ -136,7 +136,9 @@ Route::group(
                         Route::post('update', 'TindakanController@update');
                         Route::post('create', 'TindakanController@create');
                         Route::post('delete', 'TindakanController@delete');
+                        Route::post('hapus', 'TindakanController@hapus');
                         Route::get('data', 'TindakanController@data');
+                        Route::get('data-tarif', 'TindakanController@dataTarif');
 
                         Route::get('gizi/', 'TindakanGiziController@index');
                         Route::post('gizi/create', 'TindakanGiziController@create');
