@@ -44,7 +44,7 @@
 <!-- Modal -->
 <div class="modal" id="tindakanModal" tabindex="-1" role="dialog" aria-labelledby="tindakanModalLabel"
     aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document" style="width: 1250px !important; max-width: 1250px !important;">
+    <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header" id="header-modal">
                 <h5 class="modal-title" id="tindakanModalLabel">Tambah Tindakan</h5>
