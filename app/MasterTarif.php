@@ -15,12 +15,12 @@ class MasterTarif extends Model
         'tindakan_id',
         'tarif_jenis_id',
         'fixed_cost',
-        'variable_cost', 
-        'total_cost', 
-        'laba', 
-        'harga_jual', 
-        'jasa_medis', 
-        'tarif', 
+        'variable_cost',
+        'total_cost',
+        'laba',
+        'harga_jual',
+        'jasa_medis',
+        'tarif',
         'tarif_pembulatan'
     ];
 
@@ -33,5 +33,10 @@ class MasterTarif extends Model
     public function jenisTarif()
     {
         return $this->belongsTo('App\MasterJenisTarif', 'tarif_jenis_id', 'id');
+    }
+
+    public function masterTindakan()
+    {
+        return $this->belongsTo('App\MasterTindakan', 'tindakan_id', 'id');
     }
 }

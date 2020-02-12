@@ -6,11 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class MasterJenisTarif extends Model
 {
-    protected $table = "master_tarif_jenis"; 
+    protected $table = "master_tarif_jenis";
     protected $connection = 'mysql';
     protected $softDelete = true;
 
-    
     protected $fillable = [
         'id',
         'nama_tarif_jenis'
@@ -29,7 +28,7 @@ class MasterJenisTarif extends Model
 
     public function masterUnit()
     {
-        return $this->hasMany('App\MasterUnit', 'id', 'tarif_jenis_id'); 
+        return $this->hasMany('App\MasterUnit', 'id', 'tarif_jenis_id');
     }
 
 }

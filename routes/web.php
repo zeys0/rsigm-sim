@@ -137,23 +137,15 @@ Route::group(
 
                 Route::prefix('tindakan')->group(
                     function () {
-                        Route::get('/', 'TindakanController@index');
+                        Route::get('/', 'TindakanController@umum');
+                        Route::get('gizi/', 'TindakanController@gizi');
+                        Route::get('rawatinap/', 'TindakanController@rawatInap');
                         Route::post('update', 'TindakanController@update');
                         Route::post('create', 'TindakanController@create');
                         Route::post('delete', 'TindakanController@delete');
+                        Route::post('hapus', 'TindakanController@hapus');
                         Route::get('data', 'TindakanController@data');
-
-                        Route::get('gizi/', 'TindakanGiziController@index');
-                        Route::post('gizi/create', 'TindakanGiziController@create');
-                        Route::post('gizi/update', 'TindakanGiziController@update');
-                        Route::post('gizi/delete', 'TindakanGiziController@delete');
-                        Route::get('gizi/data', 'TindakanGiziController@data');
-
-                        Route::get('rawatinap/', 'TindakanRawatinapController@index');
-                        Route::post('rawatinap/create', 'TindakanRawatinapController@create');
-                        Route::post('rawatinap/update', 'TindakanRawatinapController@update');
-                        Route::post('rawatinap/delete', 'TindakanRawatinapController@delete');
-                        Route::get('rawatinap/data', 'TindakanRawatinapController@data');
+                        Route::get('data-tarif', 'TindakanController@dataTarif');
                     }
                 );
 

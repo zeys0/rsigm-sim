@@ -29,4 +29,9 @@ class MasterTindakan extends Model
         'updated_at',
         'deleted_at',
     ];
+
+    public function masterTarif()
+    {
+        return $this->hasMany('App\MasterTarif', 'tindakan_id', 'id');
+    }
 }

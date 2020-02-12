@@ -101,6 +101,13 @@ table.dataTable thead .sorting_asc:before, table.dataTable thead .sorting_desc:a
   }
 }
 
+@media (min-width: 1300px) {
+  .modal-lg {
+    width: 1250px !important;
+    max-width: 1250px !important;
+  }
+}
+
 @media (min-width: 992px) {
   .page-inner {
     padding-right: 1.5rem;
