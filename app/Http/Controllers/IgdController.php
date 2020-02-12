@@ -10,6 +10,7 @@ use App\Services\DatatableService;
 use Illuminate\Http\Request;
 use App\Http\Responses\SelectOptionResponse;
 use App\Http\Responses\IgdFormResponse;
+use App\Karyawan;
 use App\Services\IgdService;
 use App\Pasien;
 use App\LogIgd;
@@ -39,8 +40,9 @@ class IgdController extends Controller
             $logIgdList = $igdRepository->getByDateWithStatus($request->status_finalisasi);
         }
         return $datatableService->logTransaction(
-            $logIgdList, function ($datum) {
-                return url('/pendaftaran/'.$datum->log_pendaftaran_id);
+            $logIgdList,
+            function ($datum) {
+                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
             }
         );
     }
@@ -75,5 +77,28 @@ class IgdController extends Controller
         $dataDokterSelectOption = $karyawanRepository->getDokterByName($request->q, $request->page);
 
         return new SelectOptionResponse($dataDokterSelectOption);
+    }
+
+    public function getLogReport(Request $request, LogIgdRepository $igdRepository, DatatableService $datatableService)
+    {
+        if ($request->status_finalisasi == "All" && $request->dokter_id == 'semua' && $request->pasien_id == 'semua') {
+            $logIgdList = $igdRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir);
+        } else {
+            $logIgdList = $igdRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->dokter_id, $request->pasien_id, $request->status_finalisasi);
+        }
+        return $datatableService->logTransaction(
+            $logIgdList,
+            function ($datum) {
+                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
+            }
+        );
+    }
+
+    public function report()
+    {
+        $dokterList = Karyawan::where('tipe', '=', 'Dokter')->get();
+        $pasienListId = logIgd::distinct()->get('pasien_id');
+        $pasienList = Pasien::whereIn('id', $pasienListId)->get();
+        return view('pages.igd.report_igd', compact('dokterList', 'pasienList'));
     }
 }

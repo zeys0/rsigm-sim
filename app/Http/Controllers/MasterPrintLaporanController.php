@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\MasterTeknikRadiologi;
 use App\Repositories\LogRadiologiRepository;
+use App\Repositories\LogIgdRepository;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -85,6 +86,72 @@ class MasterPrintLaporanController extends Controller
     }
 
     /**
+     * Eksport data IGD ke dalam pdf
+     * 
+     * @param Request          $request          menerima request dari user
+     * @param LogIgdRepository $logIgdRepository menerima request dari database
+     * 
+     * @return mixed
+     */
+    public function lapIgdToPdf(Request $request, LogIgdRepository $logIgdRepository)
+    {
+        if ($request->status_finalisasi == "All" && $request->dokter_id == 'semua' && $request->pasien_id == 'semua') {
+            $data['data'] = $logIgdRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir)->get();
+        } else {
+            $data['data'] = $logIgdRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->dokter_id, $request->pasien_id, $request->status_finalisasi)->get();
+        }
+
+        $filename                       = 'Laporan_IGD_' . date('YmdHis') . '.pdf';
+        $template                       = 'template_laporan_IGD_pdf';
+        $data['data']->nama_laporan     = 'Laporan ' . $request->nama_laporan;
+        $data['data']->tanggal_awal     = Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data['data']->tanggal_akhir    = Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data['data']->printedBy        = Auth::user()->name;
+        $data['data']->printDate        = date('d/m/Y H:i:s', strtotime(now()));
+        $data['data']->totalData        = $data['data']->count();
+        $data['dataDetail']             = json_decode($data['data']);
+
+        // dd($data['dataDetail']);
+        $this->exportPdf(
+            $data,
+            $filename,
+            $template
+        );
+    }
+
+    /**
+     * Eksport data IGD ke excel
+     * 
+     * @param Request          $request          menerima request
+     * @param LogIgdRepository $logIgdRepository mengirim request ke database
+     * 
+     * @return mixed
+     */
+    public function lapIgdToExcel(Request $request, LogIgdRepository $logIgdRepository)
+    {
+        if ($request->status_finalisasi == "All" && $request->dokter_id == 'semua' && $request->pasien_id == 'semua') {
+            $data = $logIgdRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir)->get();
+        } else {
+            $data = $logIgdRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->dokter_id, $request->pasien_id, $request->status_finalisasi)->get();
+        }
+
+        $template           = 'template_laporan_igd.xlsx';
+        $filename           = 'Laporan_IGD_' . date('YmdHis') . '.xlsx';
+        $data->request      = $request;
+        if (isset($data->dokter)) {
+            $data->namaDokter   = $data->dokter->nama;
+        } else {
+            $data->namaDokter   = 'Belum ditentukan / Semua data';
+        }
+
+        // foreach ($data as $content) {
+        //     echo $content->pasien->nama . '<br>';
+        // }
+        // die;
+        $this->exportIgdExcel($data, $filename, $template);
+    }
+
+    /**
      * Master Export ke pdf mengeksport data ke dalam bentuk laporan pdf
      * 
      * @param object|array $data     menerima data yang akan ditampilkan
@@ -155,6 +222,80 @@ class MasterPrintLaporanController extends Controller
             $sheet->setCellValue('E' . $row, $content->pasien->nama);
             $sheet->setCellValue('F' . $row, $content->pasien->kelamin);
             $sheet->setCellValue('G' . $row, $content->teknik_radiologi->nama);
+            $sheet->getStyle('A' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('B' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('C' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('D' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('E' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('F' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('G' . $row)->applyFromArray($setStyle);
+            $number++;
+        }
+
+        ob_end_clean();
+        $writer = new Xlsx($spreadsheet);
+        $writer->save('php://output');
+        exit;
+    }
+
+    /**
+     * Master Export ke excel mengeksport data ke dalam bentuk laporan excel
+     * 
+     * @param object|array $data     menerima data yang akan ditampilkan
+     * @param string       $filename menerima nama file yang akan disave
+     * @param string       $template menerima template dalam format xls
+     * 
+     * @return mixed
+     * 
+     */
+    public function exportIgdExcel($data, $filename, $template)
+    {
+        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        header('Content-Disposition: attachment; filename="' . $filename . '"');
+        $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load(public_path('template/' . $template));
+
+        $sheet = $spreadsheet->setActiveSheetIndex(0);
+        $sheet->setCellValue('A10', 'Laporan ' . $data->request->nama_laporan);
+        $sheet->setCellValue('c11', ucfirst($data->namaDokter));
+        $sheet->setCellValue('C12', Carbon::parse($data->request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY') . " s.d " . Carbon::parse($data->request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY'));
+
+
+        $setStyle = [
+            'borders' => [
+                'top' => [
+                    'borderStyle' => Border::BORDER_THIN
+                ],
+                'right' => [
+                    'borderStyle' => Border::BORDER_THIN
+                ],
+                'bottom' => [
+                    'borderStyle' => Border::BORDER_THIN
+                ],
+                'left' => [
+                    'borderStyle' => Border::BORDER_THIN
+                ],
+
+            ],
+            'font' => [
+                'size' => '11px'
+            ]
+        ];
+
+
+        $number = 1;
+        foreach ($data as $content) {
+            $row = 14 + $number;
+            $sheet->setCellValue('A' . $row, $number)->getStyle('A' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('B' . $row, $content->pendaftaran->nomor_pendaftaran)->getStyle('B' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('C' . $row, Carbon::parse($content->pendaftaran->datetime)->locale('id')->isoFormat('Do MMMM YYYY, H:m'))->getStyle('C' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('D' . $row, $content->pasien->nomor_rm)->getStyle('D' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('E' . $row, $content->pasien->nama);
+            $sheet->setCellValue('F' . $row, $content->pasien->kelamin);
+            if ($content->namaDokter == 'Belum ditentukan') {
+                $sheet->setCellValue('G' . $row, $content->namaDokter);
+            } else {
+                $sheet->setCellValue('G' . $row, $content->dokter->nama);
+            }
             $sheet->getStyle('A' . $row)->applyFromArray($setStyle);
             $sheet->getStyle('B' . $row)->applyFromArray($setStyle);
             $sheet->getStyle('C' . $row)->applyFromArray($setStyle);
