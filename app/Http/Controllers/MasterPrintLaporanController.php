@@ -300,6 +300,7 @@ class MasterPrintLaporanController extends Controller
             $sheet->getStyle('G' . $row)->applyFromArray($setStyle);
             $number++;
         }
+        $spreadsheet->getActiveSheet()->getColumnDimension('G')->setWidth(40);
 
         ob_end_clean();
         $writer = new Xlsx($spreadsheet);
