@@ -16,9 +16,19 @@ class TindakanController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function umum()
     {
         return view('pages.tindakan.umum.tindakan_umum');
+    }
+
+    public function gizi()
+    {
+        return view('pages.tindakan.gizi.tindakan_gizi');
+    }
+
+    public function rawatInap()
+    {
+        return view('pages.tindakan.rawatinap.tindakan_rawatinap');
     }
 
     public function data(Request $request)

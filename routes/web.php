@@ -137,15 +137,15 @@ Route::group(
 
                 Route::prefix('tindakan')->group(
                     function () {
-                        Route::get('/', 'TindakanController@index');
+                        Route::get('/', 'TindakanController@umum');
+                        Route::get('gizi/', 'TindakanController@gizi');
+                        Route::get('rawatinap/', 'TindakanController@rawatInap');
                         Route::post('update', 'TindakanController@update');
                         Route::post('create', 'TindakanController@create');
                         Route::post('delete', 'TindakanController@delete');
                         Route::post('hapus', 'TindakanController@hapus');
                         Route::get('data', 'TindakanController@data');
                         Route::get('data-tarif', 'TindakanController@dataTarif');
-                        Route::get('gizi/', 'TindakanGiziController@index');
-                        Route::get('rawatinap/', 'TindakanRawatinapController@index');
                     }
                 );
 
