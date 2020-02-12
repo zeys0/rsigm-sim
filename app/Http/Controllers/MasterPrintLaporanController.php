@@ -111,7 +111,6 @@ class MasterPrintLaporanController extends Controller
         $data['data']->totalData        = $data['data']->count();
         $data['dataDetail']             = json_decode($data['data']);
 
-        // dd($data['dataDetail']);
         $this->exportPdf(
             $data,
             $filename,
@@ -144,10 +143,6 @@ class MasterPrintLaporanController extends Controller
             $data->namaDokter   = 'Belum ditentukan / Semua data';
         }
 
-        // foreach ($data as $content) {
-        //     echo $content->pasien->nama . '<br>';
-        // }
-        // die;
         $this->exportIgdExcel($data, $filename, $template);
     }
 
