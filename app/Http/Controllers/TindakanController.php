@@ -158,6 +158,7 @@ class TindakanController extends Controller
                 $response   = array(
                     'status'        => true,
                     'message'       => 'Tambah data sukses',
+                    'data'          => $tindakanId
                 );
             } catch (\Exception $e) {
                 DB::rollback();

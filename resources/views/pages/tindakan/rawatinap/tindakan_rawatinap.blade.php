@@ -5,8 +5,8 @@
     <div class="page-inner py-5">
         <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
             <div>
-                <h2 class="text-white pb-2 fw-bold">Tindakan Umum</h2>
-                <h5 class="text-white op-7 mb-3">Menambahkan tindakan umum</h5>
+                <h2 class="text-white pb-2 fw-bold">Tindakan Rawat Inap</h2>
+                <h5 class="text-white op-7 mb-3">Menambahkan tindakan rawat inap</h5>
             </div>
 
             <div class="ml-md-auto py-2 py-md-0">
@@ -346,6 +346,7 @@
             $('.modal-title').text('Tambah data');
             $('#formTindakan').attr('action', '{{ url("admin/tindakan/create") }}');
             $('#formTindakan')[0].reset();
+            $("#table_tarif").find("tr:gt(0)").remove();
             $('#formTindakan').parsley().validate();
             $('#tindakanModal').modal('show');
             $('#kode').focus();
@@ -400,8 +401,10 @@
                                 type: 'success',
                                 icon: 'success'
                             });
+                            if (response.data) {
+                                $('#tindakanModal').modal('hide');
+                            }
                             // $('#formTindakan')[0].reset();
-                            // $('#tindakanModal').modal('hide');
                         } else {
                             tabel.ajax.reload();
                             swal({

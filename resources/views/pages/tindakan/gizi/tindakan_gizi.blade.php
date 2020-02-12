@@ -346,6 +346,7 @@
             $('.modal-title').text('Tambah data');
             $('#formTindakan').attr('action', '{{ url("admin/tindakan/create") }}');
             $('#formTindakan')[0].reset();
+            $("#table_tarif").find("tr:gt(0)").remove();
             $('#formTindakan').parsley().validate();
             $('#tindakanModal').modal('show');
             $('#kode').focus();
@@ -400,8 +401,10 @@
                                 type: 'success',
                                 icon: 'success'
                             });
+                            if (response.data) {
+                                $('#tindakanModal').modal('hide');
+                            }
                             // $('#formTindakan')[0].reset();
-                            // $('#tindakanModal').modal('hide');
                         } else {
                             tabel.ajax.reload();
                             swal({
