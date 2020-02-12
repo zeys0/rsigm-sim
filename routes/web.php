@@ -144,18 +144,8 @@ Route::group(
                         Route::post('hapus', 'TindakanController@hapus');
                         Route::get('data', 'TindakanController@data');
                         Route::get('data-tarif', 'TindakanController@dataTarif');
-
                         Route::get('gizi/', 'TindakanGiziController@index');
-                        Route::post('gizi/create', 'TindakanGiziController@create');
-                        Route::post('gizi/update', 'TindakanGiziController@update');
-                        Route::post('gizi/delete', 'TindakanGiziController@delete');
-                        Route::get('gizi/data', 'TindakanGiziController@data');
-
                         Route::get('rawatinap/', 'TindakanRawatinapController@index');
-                        Route::post('rawatinap/create', 'TindakanRawatinapController@create');
-                        Route::post('rawatinap/update', 'TindakanRawatinapController@update');
-                        Route::post('rawatinap/delete', 'TindakanRawatinapController@delete');
-                        Route::get('rawatinap/data', 'TindakanRawatinapController@data');
                     }
                 );
 

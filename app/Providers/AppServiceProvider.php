@@ -153,5 +153,19 @@ class AppServiceProvider extends ServiceProvider
                 $view->with('jenisTarifList', $masterJenisTarifRepository->getAllJenisTarif());
             }
         );
+
+        View::composer(
+            'pages.tindakan.gizi.tindakan_gizi',
+            function ($view) use ($masterJenisTarifRepository) {
+                $view->with('jenisTarifList', $masterJenisTarifRepository->getAllJenisTarif());
+            }
+        );
+
+        View::composer(
+            'pages.tindakan.rawatinap.tindakan_rawatinap',
+            function ($view) use ($masterJenisTarifRepository) {
+                $view->with('jenisTarifList', $masterJenisTarifRepository->getAllJenisTarif());
+            }
+        );
     }
 }

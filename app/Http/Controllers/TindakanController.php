@@ -24,7 +24,7 @@ class TindakanController extends Controller
     public function data(Request $request)
     {
         if ($request->ajax()) {
-            $tindakan = MasterTindakan::where('type', 'IGD')->where('deleted_at', null)->latest();
+            $tindakan = MasterTindakan::where('type', $request->type)->where('deleted_at', null)->latest();
             return DataTables::of($tindakan)
                 ->addColumn(
                     'list_harga', function ($tindakan) {
@@ -121,7 +121,7 @@ class TindakanController extends Controller
             try {
                 $tindakanId = MasterTindakan::create(
                     [
-                    "type" => 'IGD',
+                    "type" => $request->type,
                     "tindakan" => $request->tindakan,
                     "kode_tindakan" => $request->kode,
                     ]
@@ -197,7 +197,6 @@ class TindakanController extends Controller
                 MasterTindakan::where('id', $request->id)
                     ->update(
                         [
-                        "type" => 'IGD',
                         "tindakan" => $request->tindakan,
                         "kode_tindakan" => $request->kode,
                         ]

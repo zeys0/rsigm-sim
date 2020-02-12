@@ -301,6 +301,9 @@
             order: [[1, 'asc']],
             ajax: {
                 url: "{{ url('admin/tindakan/data') }}",
+                data: {
+                    type: "IGD"
+                }
             },
             columns: [{
                     data: 'DT_RowIndex',
@@ -383,6 +386,9 @@
             if ($('#formTindakan').parsley().validate() == true) {
                 $('#overlay').show();
                 $('#formTindakan').ajaxForm({
+                    data: {
+                        type: "IGD",
+                    },
                     success: function (response) {
                         if (response.status == true) {
                             tabel.ajax.reload();
