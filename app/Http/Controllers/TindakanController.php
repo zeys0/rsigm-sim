@@ -42,7 +42,11 @@ class TindakanController extends Controller
                         $resultList = '';
                         foreach ($getHargaList as $harga) {
                             // $resultList .= '<b>' . $harga->jenisTarif->nama_tarif_jenis . '</b> - Rp' . number_format($harga->tarif_pembulatan, 0, ",", ".") . '<br>';
-                            $resultList .= '<b style="float:left;">' . $harga->jenisTarif->nama_tarif_jenis . '</b> <span style="float:right;"> Rp' . number_format($harga->tarif_pembulatan, 0, ",", ".") . '</span></br>';
+                            // $resultList .= '<b style="float:left;">' . $harga->jenisTarif->nama_tarif_jenis . '</b> <span style="float:right;"> Rp' . number_format($harga->tarif_pembulatan, 0, ",", ".") . '</span></br>';
+                            $resultList .= '<div class="d-flex justify-content-between">
+                            <div class="p-2"><b>' . $harga->jenisTarif->nama_tarif_jenis . '</b></div>
+                            <div class="p-2"> - </div>
+                            <div class="p-2">' . number_format($harga->tarif_pembulatan, 0, ",", ".") . '</div></div>';
                         }
 
                         return $resultList;

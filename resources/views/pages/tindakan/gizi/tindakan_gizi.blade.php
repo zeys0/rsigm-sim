@@ -325,6 +325,7 @@
                     data: 'list_harga',
                     name: 'list_harga',
                     class: 'text-right',
+                    width: '300px',
                 },
                 {
                     data: 'action',
