@@ -316,6 +316,7 @@
                 {
                     data: 'kode_tindakan',
                     name: 'kode_tindakan',
+                    width: '120px'
                 },
                 {
                     data: 'tindakan',
