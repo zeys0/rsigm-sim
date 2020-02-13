@@ -64,59 +64,55 @@
                 {{ $data->nama_laporan }}
             </td>
         </tr>
-        <tr>
-            <td colspan="3">
-                <table cellpadding="0" cellspacing="0" style=" margin-top: 2em;">
-                    <tr style="padding: 2em;">
-                        <td
-                            style="text-align: center; vertical-align: middle; border: 1px solid black; width:20px; background: #ddd;">
-                            No</td>
-                        <td
-                            style="text-align: center; vertical-align: middle; border: 1px solid black; width:120px; background: #ddd;">
-                            No Pendaftaran
-                        </td>
-                        <td
-                            style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;">
-                            Tgl. Daftar
-                        </td>
-                        <td
-                            style="text-align: center; vertical-align: middle; border: 1px solid black; width:110px; background: #ddd;">
-                            Nomor RM</td>
-                        <td
-                            style="text-align: center; vertical-align: middle; border: 1px solid black; width:128px; background: #ddd;">
-                            Nama Pasien
-                        </td>
-                        <td
-                            style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;">
-                            Jenis Kelamin
-                        </td>
-                        <td
-                            style="text-align: center; vertical-align: middle; border: 1px solid black; width:120px; background: #ddd;">
-                            Nama Dokter
-                        </td>
-                    </tr>
-                    @foreach($data as $detail)
-                    <tr>
-                        <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:20px">
-                            {{$loop->iteration}}</td>
-                        <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:120px">
-                            {{ $detail->pendaftaran->nomor_pendaftaran }}</td>
-                        <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">
-                            {{ \Carbon\Carbon::parse($detail->pendaftaran->datetime)->locale('id')->isoFormat('Do MMMM YYYY, H:m') }}
-                        </td>
-                        <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:110px">
-                            {{ $detail->pasien->nomor_rm }}</td>
-                        <td style="vertical-align: middle; border: 1px solid black; width:128px">
-                            {{ $detail->pasien->nama }}</td>
-                        <td style="vertical-align: middle; border: 1px solid black; width:100px">
-                            {{ $detail->pasien->kelamin }}</td>
-                        <td style="vertical-align: middle; border: 1px solid black; width:120px">
-                            {{ $detail->dokter->nama ?? 'Belum ditentukan' }}</td>
-                    </tr>
-                    @endforeach
-                </table>
+    </table>
+    <table cellpadding="0" cellspacing="0" style=" margin-top: 2em;">
+        <tr style="padding: 2em;">
+            <td
+                style="text-align: center; vertical-align: middle; border: 1px solid black; width:20px; background: #ddd;">
+                No</td>
+            <td
+                style="text-align: center; vertical-align: middle; border: 1px solid black; width:120px; background: #ddd;">
+                No Pendaftaran
+            </td>
+            <td
+                style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;">
+                Tgl. Daftar
+            </td>
+            <td
+                style="text-align: center; vertical-align: middle; border: 1px solid black; width:110px; background: #ddd;">
+                Nomor RM</td>
+            <td
+                style="text-align: center; vertical-align: middle; border: 1px solid black; width:128px; background: #ddd;">
+                Nama Pasien
+            </td>
+            <td
+                style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;">
+                Jenis Kelamin
+            </td>
+            <td
+                style="text-align: center; vertical-align: middle; border: 1px solid black; width:120px; background: #ddd;">
+                Nama Dokter
             </td>
         </tr>
+        @foreach($data as $detail)
+        <tr>
+            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:20px">
+                {{$loop->iteration}}</td>
+            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:120px">
+                {{ $detail->pendaftaran->nomor_pendaftaran }}</td>
+            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">
+                {{ \Carbon\Carbon::parse($detail->pendaftaran->datetime)->locale('id')->isoFormat('Do MMMM YYYY, H:m') }}
+            </td>
+            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:110px">
+                {{ $detail->pasien->nomor_rm }}</td>
+            <td style="vertical-align: middle; border: 1px solid black; width:128px">
+                {{ $detail->pasien->nama }}</td>
+            <td style="vertical-align: middle; border: 1px solid black; width:100px">
+                {{ $detail->pasien->kelamin }}</td>
+            <td style="vertical-align: middle; border: 1px solid black; width:120px">
+                {{ $detail->dokter->nama ?? 'Belum ditentukan' }}</td>
+        </tr>
+        @endforeach
     </table>
     <page_footer>
         <p>Dicetak oleh {{ $data->printedBy }} pada {{ $data->printDate }}</p>
