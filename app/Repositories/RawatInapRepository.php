@@ -48,7 +48,7 @@ class RawatInapRepository implements LogRepository
             )
             ->with('pasien')
             ->with('dokter')
-            ->with('kamar')
+            ->with('kamar.kamar_type')
             ->with('pendaftaran:id,nomor_pendaftaran'); 
     }
 
@@ -82,7 +82,7 @@ class RawatInapRepository implements LogRepository
                 ->where('log_rawat_inap.dokter_id', $filter_dokter)
                 ->with('pasien')
                 ->with('dokter')
-                ->with('kamar')
+                ->with('kamar.kamar_type')
                 ->with('pendaftaran:id,nomor_pendaftaran');
         }
 
@@ -105,7 +105,7 @@ class RawatInapRepository implements LogRepository
             ->where($type, $filter)
             ->with('pasien')
             ->with('dokter')
-            ->with('kamar')
+            ->with('kamar.kamar_type')
             ->with('pendaftaran:id,nomor_pendaftaran');
 
 

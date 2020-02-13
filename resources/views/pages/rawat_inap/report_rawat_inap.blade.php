@@ -230,7 +230,7 @@
                 var status_finalisasi = 'All';
                 var nama_laporan = 'oralScreening';
 
-                window.location = '{{ url("admin/print/excel/lapRawatInap?") }}' +
+                window.location = '{{ url("rawatInap/print/excel/lapRawatInap?") }}' +
                 'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&status_finalisasi=' 
                 + status_finalisasi + '&filter_pasien='+ filter_pasien + '&filter_dokter='+ filter_dokter +'&nama_laporan=' + nama_laporan;
             }
@@ -243,7 +243,7 @@
                 var status_finalisasi = 'All';
                 var nama_laporan = 'oralScreening';  
 
-                window.open ('{{ url("admin/print/pdf/lapRawatInap?") }}' + 
+                window.open ('{{ url("rawatInap/print/pdf/lapRawatInap?") }}' + 
                 'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + 
                 '&status_finalisasi=' + status_finalisasi + '&filter_pasien='+ filter_pasien + '&filter_dokter='+ filter_dokter +'&nama_laporan=' + nama_laporan, '_blank');
             }

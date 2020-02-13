@@ -109,8 +109,23 @@ class MasterPrintLaporanController extends Controller
             $filename,
             $template
         );
-
     }
+
+
+    public function lapRawatInapToExcel(Request $request, RawatInapRepository $RawatInapRepository)
+    {
+        if ($request->status_finalisasi == "All" && $request->filter_dokter == "semua"  && $request->filter_pasien == "semua") {
+            $data  = $RawatInapRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir)->get();
+            // $data  = $RawatInapRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir)->get()->groupBy('dokter.nama');
+        } else if ($request->status_finalisasi == "All") {
+            $data  = $RawatInapRepository->getInRangeWithStatusFilter($request->tanggal_awal, $request->tanggal_akhir, $request->filter_dokter, $request->filter_pasien)->get();
+        } 
+        $template       = 'template_laporan_rawat_inap.xlsx';
+        $filename       = 'Laporan_Rawat_Inap_' . date('YmdHis') . '.xlsx';
+        $data->request  = $request;
+        $this->exportExcelRawatInap($data, $filename, $template);
+    }
+
 
     /**
      * Master Export ke pdf mengeksport data ke dalam bentuk laporan pdf
@@ -198,4 +213,76 @@ class MasterPrintLaporanController extends Controller
         $writer->save('php://output');
         exit;
     }
+
+
+
+    public function exportExcelRawatInap($data, $filename, $template)
+    {
+        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        header('Content-Disposition: attachment; filename="' . $filename . '"');
+        $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load(public_path('template/' . $template));
+
+        $sheet = $spreadsheet->setActiveSheetIndex(0);
+        $sheet->setCellValue('A10', 'Laporan Rawat Inap');
+        $sheet->setCellValue('C12', Carbon::parse($data->request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY') . " s.d " . Carbon::parse($data->request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY'));
+
+
+        $setStyle = [
+            'borders' => [
+                'top' => [
+                    'borderStyle' => Border::BORDER_THIN
+                ],
+                'right' => [
+                    'borderStyle' => Border::BORDER_THIN
+                ],
+                'bottom' => [
+                    'borderStyle' => Border::BORDER_THIN
+                ],
+                'left' => [
+                    'borderStyle' => Border::BORDER_THIN
+                ],
+
+            ],
+            'font' => [
+                'size' => '11px'
+            ] 
+        ];
+
+
+        $number = 1;
+        foreach ($data as $content) {
+            $row = 14 + $number;
+            $sheet->setCellValue('A' . $row, $number)->getStyle('A' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('B' . $row, $content->pendaftaran->nomor_pendaftaran)->getStyle('B' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('C' . $row, Carbon::parse($content->pendaftaran->datetime)->locale('id')->isoFormat('Do MMMM YYYY, H:m'))->getStyle('C' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('D' . $row, $content->pasien->nomor_rm)->getStyle('D' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('E' . $row, $content->pasien->nama);
+            $sheet->setCellValue('F' . $row, $content->pasien->kelamin);
+            if ($content->dokter) {
+                $sheet->setCellValue('G' . $row, $content->dokter->nama);
+            } else {
+                $sheet->setCellValue('G' . $row, 'Belum ditentukan');
+            }
+            if ($content->kamar) {
+                $sheet->setCellValue('H' . $row, $content->kamar->nomor. '-' .$content->kamar->kamar_type->type);
+            } else {
+                $sheet->setCellValue('H' . $row, 'Belum ditentukan');
+            }
+            $sheet->getStyle('A' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('B' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('C' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('D' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('E' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('F' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('G' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('H' . $row)->applyFromArray($setStyle);
+            $number++;
+        }
+
+        ob_end_clean();
+        $writer = new Xlsx($spreadsheet);
+        $writer->save('php://output');
+        exit;
+    }
+
 }

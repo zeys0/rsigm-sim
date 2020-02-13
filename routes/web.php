@@ -195,8 +195,8 @@ Route::group(
                 Route::post('list-antrian', 'OralScreeningController@listAntrian');
             }
         );
-
-        Route::prefix('rawatInap')->group(
+ 
+        Route::prefix('rawatInap')->group( 
             function () {
                 Route::get('', 'RawatInapController@index');
                 Route::post('update', 'RawatInapController@updateRawatInap');
