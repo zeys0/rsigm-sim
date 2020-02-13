@@ -10,58 +10,41 @@
     <table cellpadding="0" cellspacing="0">
         <tr>
             <td style="width: 90px; border: 1px solid black;">
-                <img src='assets/img/logo-lengkap.png' style=" width: 80px; margin: 5px;">
+                <img src='assets/img/logo-lengkap.png' style=" width: 90px; margin: 5px;">
             </td>
-            <td style="width: 300px; border: 1px solid black;">
+            <td style="width: 637px; border: 1px solid black;">
                 <table>
                     <tr>
-                        <td style="text-align: center; width: 300px;">KEMENTRIAN RISET, TEKNOLOGI DAN PENDIDIKAN TINGGI
+                        <td style="text-align: center; width: 637px;">KEMENTRIAN RISET, TEKNOLOGI DAN PENDIDIKAN TINGGI
                         </td>
                     </tr>
                     <tr>
-                        <td style="text-align: center; width: 300px; font-weight: bold;">UNIVERSITAS ISLAM SULTAN AGUNG
+                        <td style="text-align: center; width: 637px; font-weight: bold;">UNIVERSITAS ISLAM SULTAN AGUNG
                         </td>
                     </tr>
                     <tr>
-                        <td style="text-align: center; width: 300px; font-weight: bold;">RUMAH SAKIT ISLAM GIGI DAN
+                        <td style="text-align: center; width: 637px; font-weight: bold;">RUMAH SAKIT ISLAM GIGI DAN
                             MULUT</td>
                     </tr>
                     <tr>
-                        <td style="text-align: center; width: 300px;">JL. RAYA KALIGAWE KM.4 SEMARANG</td>
+                        <td style="text-align: center; width: 637px;">JL. RAYA KALIGAWE KM.4 SEMARANG</td>
                     </tr>
                     <tr>
-                        <td style="text-align: center; width: 300px;">TELP (024) 6581803</td>
-                    </tr>
-                    <tr>
-                        <td style="text-align: center; width: 300px;">EMAIL : RSIGM@GMAIL.COM</td>
-                    </tr>
-                </table>
-            </td>
-            <td style="width: 320px; border: 1px solid black; padding: 5px;">
-                <table>
-                    <tr>
-                        <td style="width: 090px;">Laporan</td>
-                        <td style="width: 010px;">:</td>
-                        <td style="width: 190px;">{{ $data->nama_laporan }}</td>
-                        <!-- <img src="images/check.png" style="width: 14px; margin-right: 5px;"> -->
-                    </tr>
-                    <tr>
-                        <td style="width: 090px;">Periode</td>
-                        <td style="width: 010px;">:</td>
-                        <td style="width: 190px;">{{ $data->tanggal_awal }}</td>
-                    </tr>
-                    <tr>
-                        <td style="width: 090px;">Hingga</td>
-                        <td style="width: 010px;">:</td>
-                        <td style="width: 190px;">{{ $data->tanggal_akhir}}</td>
+                        <td style="text-align: center; width: 637px;">TELP (024) 6581803, EMAIL : RSIGM@GMAIL.COM</td>
                     </tr>
                 </table>
             </td>
         </tr>
         <tr>
-            <td colspan="3"
+            <td colspan="2"
                 style="border: 1px solid black; padding: 5px; background-color: black; color: white; font-size: 16px; font-weight: bold; text-align: center;">
                 {{ $data->nama_laporan }}
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2"
+                style="border: 1px solid black; padding: 5px; background-color: black; color: white; font-size: 12px; font-weight: bold; text-align: center;">
+                Periode {{ $data->tanggal_awal }} s.d {{ $data->tanggal_akhir }}
             </td>
         </tr>
     </table>
