@@ -77,9 +77,10 @@ Route::group(
                 Route::get('print/excel/lapRadiologi', 'MasterPrintLaporanController@lapRadiologiToExcel')->name('export.excel');
                 Route::get('print/pdf/lapRadiologi', 'MasterPrintLaporanController@lapRadiologiToPdf')->name('export.pdf');
 
+                
                 Route::resource(
                     'pendidikan',
-                    'PasienPendidikanController',
+                    'PasienPendidikanController', 
                     [
                         'except' => ['create', 'show', 'edit']
                     ]
@@ -198,9 +199,13 @@ Route::group(
         Route::prefix('rawatInap')->group(
             function () {
                 Route::get('', 'RawatInapController@index');
+                Route::get('print/pdf/lapRawatInap', 'MasterPrintLaporanController@lapRawatInapToPdf')->name('export.pdf');
+                Route::get('print/excel/lapRawatInap', 'MasterPrintLaporanController@lapRawatInapToExcel')->name('export.excel');
                 Route::post('update', 'RawatInapController@updateRawatInap');
                 Route::post('insertTindakan', 'RawatInapController@insertTindakanRawatInap');
                 Route::post('store', 'RawatInapController@dataRawatInap');
+                Route::get('report', 'RawatInapController@report');
+                Route::get('list', 'RawatInapController@list'); 
                 // Route::get('store', 'RawatInapController@dataRawatInap');
                 Route::get('getKamarType', 'RawatInapController@getKamarType')->name('rawatInap.getKamarType');
                 Route::get('dataDetailRawatInap', 'RawatInapController@formRawatInap');

@@ -2,13 +2,16 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\LogRawatInap;
-use App\LogTindakan;
-use App\LogTindakanKaryawan;
-use App\Models\StatusTransaksi;
 use DB;
 use Auth;
+use App\LogRawatInap;
+use App\Pasien;
+use App\LogTindakan;
+use App\LogTindakanKaryawan;
+use App\Karyawan;
+use App\Repositories\RawatInapRepository; 
+use Illuminate\Http\Request;
+use App\Models\StatusTransaksi;
 use App\Services\DatatableService;
 
 class RawatInapController extends Controller
@@ -19,15 +22,43 @@ class RawatInapController extends Controller
         return view('pages.rawat_inap.transaction_rawat_inap', $data);
     }
 
+    public function report()
+    {
+        $pasienId   = LogRawatInap::distinct()->get('pasien_id');
+        $dokterId   = LogRawatInap::distinct()->get('dokter_id');
+        $pasienList = Pasien::whereIn('id', $pasienId)->get();
+        $dokterList = Karyawan::whereIn('id', $dokterId)->get();
+        return view('pages.rawat_inap.report_rawat_inap', compact('dokterList', 'pasienList')); 
+    }
+
+    public function list(Request $request, DatatableService $datatableService, RawatInapRepository $RawatInapRepository)
+    {
+        if ($request->status_finalisasi == "All" && $request->filter_dokter == "semua" && $request->filter_pasien == "semua") {
+            $data = $RawatInapRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir);
+        } else if ($request->status_finalisasi == "All") {
+            $data = $RawatInapRepository->getInRangeWithStatusFilter($request->tanggal_awal, $request->tanggal_akhir, $request->filter_dokter, $request->filter_pasien);
+        }
+
+        return $datatableService->logTransaction(
+            $data,
+            function ($datum) {
+                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
+            }
+        );
+    }
+
+
     public function dataRawatInap(Request $request, DatatableService $datatableService)
     {
         $data = LogRawatInap::with('pasien')
             ->with('pendaftaran:id,nomor_pendaftaran')
             ->with('kamar.kamar_type');
 
-        return $datatableService->logTransaction($data, function ($datum) {
-            return url('/pendaftaran/' . $datum->log_pendaftaran_id);
-        });
+        return $datatableService->logTransaction(
+            $data, function ($datum) {
+                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
+            }
+        );
     }
 
     public function updateRawatInap(Request $request)

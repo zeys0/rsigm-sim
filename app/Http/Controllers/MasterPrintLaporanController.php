@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\MasterTeknikRadiologi;
 use App\Repositories\LogRadiologiRepository;
+use App\Repositories\RawatInapRepository;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -84,6 +85,33 @@ class MasterPrintLaporanController extends Controller
         );
     }
 
+    public function lapRawatInapToPdf(Request $request, RawatInapRepository $RawatInapRepository) 
+    {
+        if ($request->status_finalisasi == "All" && $request->filter_dokter == "semua" && $request->filter_pasien == "semua") {
+            $data['data'] = $RawatInapRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir)->get();
+            $data['total'] = $RawatInapRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir)->get()->groupBy('dokter.nama');
+        } else if ($request->status_finalisasi == "All") {
+            $data['data'] = $RawatInapRepository->getInRangeWithStatusFilter($request->tanggal_awal, $request->tanggal_akhir, $request->filter_dokter, $request->filter_pasien)->get();
+        } 
+        
+        $filename                       = 'Laporan_RawatInap_' . date('YmdHis') . '.pdf';
+        $template                       = 'print_laporan_rawat_inap'; 
+        $data['data']->nama_laporan     = 'Laporan Rawat Inap';
+        $data['data']->tanggal_awal     = Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data['data']->tanggal_akhir    = Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data['data']->printedBy        = Auth::user()->name;
+        $data['data']->printDate        = date('d/m/Y H:i:s', strtotime(now()));
+        $data['data']->totalData        = $data['data']->count();
+        $data['dataDetail']             = json_decode($data['data']);
+
+        $this->exportPdf(
+            $data,
+            $filename,
+            $template
+        );
+
+    }
+
     /**
      * Master Export ke pdf mengeksport data ke dalam bentuk laporan pdf
      * 
@@ -99,7 +127,7 @@ class MasterPrintLaporanController extends Controller
         $html2pdf       = new Html2Pdf('P', 'A4', 'en');
         ob_end_clean();
         $html2pdf->writeHTML($content);
-        $html2pdf->output($filename, 'D');
+        $html2pdf->output($filename);
     }
 
     /**
