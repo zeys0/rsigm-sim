@@ -30,10 +30,7 @@
                         <td style="text-align: center; width: 585px;">JL. RAYA KALIGAWE KM.4 SEMARANG</td>
                     </tr>
                     <tr>
-                        <td style="text-align: center; width: 585px;">TELP (024) 6581803</td>
-                    </tr>
-                    <tr>
-                        <td style="text-align: center; width: 585px;">EMAIL : RSIGM@GMAIL.COM</td>
+                        <td style="text-align: center; width: 585px;">TELP (024) 6581803, EMAIL : RSIGM@GMAIL.COM</td>
                     </tr>
                 </table>
             </td>

@@ -233,7 +233,7 @@
                 var status_finalisasi = 'All';
                 var nama_laporan = 'IGD'
 
-                window.location = '{{ url("admin/print/excel/lapIgd?") }}' +
+                window.location = '{{ url("igd/print/excel?") }}' +
                     'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&dokter_id=' +
                     dokter_id + '&status_finalisasi=' + status_finalisasi + '&nama_laporan=' + nama_laporan +
                     '&pasien_id=' + pasien_id;
@@ -247,10 +247,10 @@
                 var status_finalisasi = 'All';
                 var nama_laporan = 'IGD'
 
-                window.location = '{{ url("admin/print/pdf/lapIgd?") }}' +
+                window.open('{{ url("igd/print/pdf?") }}' +
                     'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&dokter_id=' +
                     dokter_id + '&status_finalisasi=' + status_finalisasi + '&nama_laporan=' + nama_laporan +
-                    '&pasien_id=' + pasien_id;
+                    '&pasien_id=' + pasien_id, '_blank');
             }
 
         </script>

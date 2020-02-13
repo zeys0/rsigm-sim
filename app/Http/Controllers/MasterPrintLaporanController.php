@@ -140,7 +140,7 @@ class MasterPrintLaporanController extends Controller
         if (isset($data->dokter)) {
             $data->namaDokter   = $data->dokter->nama;
         } else {
-            $data->namaDokter   = 'Belum ditentukan / Semua data';
+            $data->namaDokter   = 'Belum ditentukan';
         }
 
         $this->exportIgdExcel($data, $filename, $template);
@@ -161,7 +161,7 @@ class MasterPrintLaporanController extends Controller
         $html2pdf       = new Html2Pdf('P', 'A4', 'en');
         ob_end_clean();
         $html2pdf->writeHTML($content);
-        $html2pdf->output($filename, 'D');
+        $html2pdf->output($filename);
     }
 
     /**
@@ -241,7 +241,6 @@ class MasterPrintLaporanController extends Controller
      * @param string       $template menerima template dalam format xls
      * 
      * @return mixed
-     * 
      */
     public function exportIgdExcel($data, $filename, $template)
     {
@@ -251,7 +250,6 @@ class MasterPrintLaporanController extends Controller
 
         $sheet = $spreadsheet->setActiveSheetIndex(0);
         $sheet->setCellValue('A10', 'Laporan ' . $data->request->nama_laporan);
-        $sheet->setCellValue('c11', ucfirst($data->namaDokter));
         $sheet->setCellValue('C12', Carbon::parse($data->request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY') . " s.d " . Carbon::parse($data->request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY'));
 
 
@@ -276,7 +274,6 @@ class MasterPrintLaporanController extends Controller
             ]
         ];
 
-
         $number = 1;
         foreach ($data as $content) {
             $row = 14 + $number;
@@ -286,8 +283,8 @@ class MasterPrintLaporanController extends Controller
             $sheet->setCellValue('D' . $row, $content->pasien->nomor_rm)->getStyle('D' . $row)->getAlignment()->setHorizontal('center');
             $sheet->setCellValue('E' . $row, $content->pasien->nama);
             $sheet->setCellValue('F' . $row, $content->pasien->kelamin);
-            if ($content->namaDokter == 'Belum ditentukan') {
-                $sheet->setCellValue('G' . $row, $content->namaDokter);
+            if ($content->dokter == null) {
+                $sheet->setCellValue('G' . $row, $data->namaDokter);
             } else {
                 $sheet->setCellValue('G' . $row, $content->dokter->nama);
             }
@@ -300,7 +297,6 @@ class MasterPrintLaporanController extends Controller
             $sheet->getStyle('G' . $row)->applyFromArray($setStyle);
             $number++;
         }
-        $spreadsheet->getActiveSheet()->getColumnDimension('G')->setWidth(40);
 
         ob_end_clean();
         $writer = new Xlsx($spreadsheet);
