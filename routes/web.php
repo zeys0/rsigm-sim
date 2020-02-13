@@ -24,7 +24,7 @@ Route::get(
 Route::get('test', 'OralScreeningController@testSvgPdf');
 
 Route::group(
-    ['middleware' => 'auth'],
+    ['middleware' => ['auth', 'aksesmenu']],
     function () {
         Route::get('home', 'HomeController@index');
         Route::get('testForm', 'PendaftaranController@testForm');
