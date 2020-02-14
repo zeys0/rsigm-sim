@@ -18,15 +18,12 @@ class RujukanEksternalController extends Controller
 
     public function index()
     {
-        // return view('pages.rujukan.form_rujukan_eksternal');
         return view('pages.rujukan.data_rujukan_eksternal');
     }
 
     public function add()
     {
-
         return view('pages.rujukan.form_rujukan_eksternal');
-        // return view('pages.rujukan.data_rujukan_eksternal');
     }
 
     public function show($id)
@@ -177,7 +174,6 @@ class RujukanEksternalController extends Controller
     public function printPdf(Request $request)
     {
         $data['data']       = LogRujukanEksternal::where('id', '=', $request->id)->first();
-        // dd($data['data']->information);
         $data['dataDetail'] = json_decode($data['data']->information);
         $content        = view('pages.rujukan.pdf_rujukan_eksternal', $data)->render();
         $html2pdf       = new Html2Pdf('P', 'A4', 'en');
@@ -189,7 +185,6 @@ class RujukanEksternalController extends Controller
     public function printPDFpengantar(Request $request)
     {
         $data['data']       = LogRujukanEksternal::where('id', '=', $request->id)->first();
-        // dd($data['data']->information);
         $data['dataDetail'] = json_decode($data['data']->information);
         $content        = view('pages.rujukan.pdf_pengantar_rujukan_eksternal', $data)->render();
         $html2pdf       = new Html2Pdf('P', 'F4', 'en');
