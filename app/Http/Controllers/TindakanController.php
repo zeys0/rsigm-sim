@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\MasterTindakan;
+use App\MasterTarif;
 use DataTable;
+use DB;
 use Yajra\DataTables\Facades\DataTables;
 
 class TindakanController extends Controller
@@ -14,31 +16,94 @@ class TindakanController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function umum()
     {
         return view('pages.tindakan.umum.tindakan_umum');
+    }
+
+    public function gizi()
+    {
+        return view('pages.tindakan.gizi.tindakan_gizi');
+    }
+
+    public function rawatInap()
+    {
+        return view('pages.tindakan.rawatinap.tindakan_rawatinap');
     }
 
     public function data(Request $request)
     {
         if ($request->ajax()) {
-            $tindakan = MasterTindakan::where('type', 'IGD')->where('deleted_at', null)->latest();
+            $tindakan = MasterTindakan::where('type', $request->type)->where('deleted_at', null)->latest();
             return DataTables::of($tindakan)
-                ->addColumn('action', function ($tindakan) {
-                    $button = '<div class="btn-group">
-                                    <button class="btn btn-warning btn-xs btn-edit"
-                                        data-id="'          . $tindakan->id         . '" 
-                                        data-tindakan="'    . $tindakan->tindakan   . '" 
-                                        data-kode="'        . $tindakan->kode_tindakan   . '" 
-                                        data-harga="'       . $tindakan->harga      . '">
+                ->addColumn(
+                    'list_harga', function ($tindakan) {
+                        $getHargaList   = $tindakan->masterTarif;
+                        $resultList = '';
+                        foreach ($getHargaList as $harga) {
+                            // $resultList .= '<b>' . $harga->jenisTarif->nama_tarif_jenis . '</b> - Rp' . number_format($harga->tarif_pembulatan, 0, ",", ".") . '<br>';
+                            // $resultList .= '<b style="float:left;">' . $harga->jenisTarif->nama_tarif_jenis . '</b> <span style="float:right;"> Rp' . number_format($harga->tarif_pembulatan, 0, ",", ".") . '</span></br>';
+                            $resultList .= '<div class="d-flex justify-content-between" style="border-bottom: solid 1px #dcd6d6;">
+                            <div class="p-1">' . $harga->jenisTarif->nama_tarif_jenis . '</div>
+                            <div class="p-1">' . number_format($harga->tarif_pembulatan, 0, ",", ".") . '</div></div>';
+                        }
+
+                        return $resultList;
+                    }
+                )
+                ->addColumn(
+                    'action', function ($tindakan) {
+                        $button = '<div class="btn-group">
+                                        <button class="btn btn-warning btn-xs btn-edit"
+                                            data-id="'          . $tindakan->id         . '"
+                                            data-tindakan="'    . $tindakan->tindakan   . '"
+                                            data-kode="'        . $tindakan->kode_tindakan   . '"
+                                            data-harga="'       . $tindakan->harga      . '">
+                                        <i class="icon-note"></i></button>
+                                        <button class="btn btn-xs btn-danger btn-delete"
+                                            data-id="'          . $tindakan->id         . '"
+                                            data-token="'       . csrf_token()          . '">
+                                        <i class="icon-trash"></i></button>
+                                    </div>';
+                        return $button;
+                    }
+                )
+                ->rawColumns(['action', 'list_harga'])
+                ->addIndexColumn()
+                ->make(true);
+        }
+    }
+
+    public function dataTarif(Request $request)
+    {
+        if ($request->ajax()) {
+            $tarif = MasterTarif::with('jenisTarif:id,nama_tarif_jenis')
+                ->where('tindakan_id', $request->tindakan_id)->get();
+            // $tarif = MasterTarif::where('tindakan_id', $request->tindakan_id)->latest();
+            return DataTables::of($tarif)
+                ->addColumn(
+                    'action', function ($tarif) {
+                        $button = '<div class="btn-group">
+                                    <button class="btn btn-warning btn-xs btn-ubah"
+                                        data-id="'          . $tarif->id         . '"
+                                        data-tarif-id="'    . $tarif->jenisTarif->id         . '"
+                                        data-fixed="'       . $tarif->fixed_cost   . '"
+                                        data-variable="'    . $tarif->variable_cost   . '"
+                                        data-total="'    . $tarif->total_cost   . '"
+                                        data-laba="'        . $tarif->laba   . '"
+                                        data-harga="'       . $tarif->harga_jual   . '"
+                                        data-medis="'       . $tarif->jasa_medis   . '"
+                                        data-tarif="'       . $tarif->tarif   . '"
+                                        data-tarif-pembulatan="'       . $tarif->tarif_pembulatan   . '">
                                     <i class="icon-note"></i></button>
-                                    <button class="btn btn-xs btn-danger btn-delete" 
-                                        data-id="'          . $tindakan->id         . '" 
+                                    <button class="btn btn-xs btn-danger btn-hapus"
+                                        data-id="'          . $tarif->id         . '"
                                         data-token="'       . csrf_token()          . '">
                                     <i class="icon-trash"></i></button>
                                 </div>';
-                    return $button;
-                })
+                        return $button;
+                    }
+                )
                 ->rawColumns(['action'])
                 ->addIndexColumn()
                 ->make(true);
@@ -59,40 +124,59 @@ class TindakanController extends Controller
             [
                 'tindakan' => 'required',
                 'kode' => 'required',
-                'harga' => 'required'
             ]
         );
 
         $checkKode = MasterTindakan::where('kode_tindakan', '=', $request->kode)->count();
 
         if ($checkKode == 0) {
-            $resultStore = MasterTindakan::create(
-                [
-                    "type" => 'IGD',
+            DB::beginTransaction();
+            try {
+                $tindakanId = MasterTindakan::create(
+                    [
+                    "type" => $request->type,
                     "tindakan" => $request->tindakan,
                     "kode_tindakan" => $request->kode,
-                    "harga" => $request->harga,
-                ]
-            );
+                    ]
+                )->id;
+
+                if ($request->jenis_tarif != "pilih") {
+                    MasterTarif::create(
+                        [
+                            "tindakan_id" => $tindakanId,
+                            "tarif_jenis_id" => $request->jenis_tarif,
+                            "fixed_cost" => $request->fixed,
+                            "variable_cost" => $request->variable,
+                            "total_cost" => $request->total,
+                            "laba" => $request->laba,
+                            "harga_jual" => $request->harga,
+                            "jasa_medis" => $request->medis,
+                            "tarif" => $request->tarif,
+                            "tarif_pembulatan" => $request->pembulatan
+                        ]
+                    );
+                }
+
+                DB::commit();
+                $response   = array(
+                    'status'        => true,
+                    'message'       => 'Tambah data sukses',
+                    'data'          => $tindakanId
+                );
+            } catch (\Exception $e) {
+                DB::rollback();
+                $response   =  array(
+                    'status'        => false,
+                    'message'       => 'Tambah data gagal.',
+                );
+            }
         }
 
-        if (!isset($resultStore)) {
+        if ($checkKode != 0) {
             $response   = array(
                 'status'    => false,
                 'message'   => 'Tambah data gagal. Kode tindakan telah ada!'
             );
-        } else {
-            if ($resultStore) {
-                $response   = array(
-                    'status'    => true,
-                    'message'   => 'Tambah data sukses.'
-                );
-            } else {
-                $response   = array(
-                    'status'    => false,
-                    'message'   => 'Tambah data gagal.'
-                );
-            }
         }
         return response()->json($response);
     }
@@ -122,34 +206,54 @@ class TindakanController extends Controller
         $checkKodeID = MasterTindakan::where('kode_tindakan', '=', $request->kode)->where('id', '=', $request->id)->count();
 
         if ($checkKode == 0 or $checkKodeID == 1) {
-            $resultUpdate = MasterTindakan::where('id', '=', $request->id)
-                ->update(
-                    [
-                        "type" => 'IGD',
+            DB::beginTransaction();
+            try {
+                MasterTindakan::where('id', $request->id)
+                    ->update(
+                        [
                         "tindakan" => $request->tindakan,
                         "kode_tindakan" => $request->kode,
-                        "harga" => $request->harga,
-                    ]
+                        ]
+                    );
+
+                if ($request->jenis_tarif != "pilih") {
+                    MasterTarif::updateOrCreate(
+                        [
+                            "id" => $request->tarif_id
+                        ],
+                        [
+                            "tindakan_id" => $request->id,
+                            "tarif_jenis_id" => $request->jenis_tarif,
+                            "fixed_cost" => $request->fixed,
+                            "variable_cost" => $request->variable,
+                            "total_cost" => $request->total,
+                            "laba" => $request->laba,
+                            "harga_jual" => $request->harga,
+                            "jasa_medis" => $request->medis,
+                            "tarif" => $request->tarif,
+                            "tarif_pembulatan" => $request->pembulatan
+                        ]
+                    );
+                }
+                DB::commit();
+                $response   = array(
+                    'status'        => true,
+                    'message'       => 'Update data sukses',
                 );
+            } catch (\Exception $e) {
+                DB::rollback();
+                $response   =  array(
+                    'status'        => false,
+                    'message'       => 'Update data gagal.',
+                );
+            }
         }
 
-        if (!isset($resultUpdate)) {
+        if ($checkKode != 0 and $checkKodeID != 1) {
             $response   = array(
                 'status'    => false,
                 'message'   => 'Update data gagal. Kode tindakan telah ada!'
             );
-        } else {
-            if ($resultUpdate) {
-                $response   = array(
-                    'status'    => true,
-                    'message'   => 'Update data sukses.'
-                );
-            } else {
-                $response   = array(
-                    'status'    => false,
-                    'message'   => 'Update data gagal.'
-                );
-            }
         }
         return response()->json($response);
     }
@@ -164,6 +268,26 @@ class TindakanController extends Controller
     {
         $tindakan = MasterTindakan::find($request->id);
         $delete = $tindakan->delete();
+
+        if ($delete) {
+            $response = [
+                'status' => true,
+                'message' => 'Hapus data sukses'
+            ];
+        } else {
+            $response = [
+                'status' => false,
+                'message' => 'Hapus data gagal'
+            ];
+        }
+
+        return response()->json($response);
+    }
+
+    public function hapus(Request $request)
+    {
+        $tarif = MasterTarif::find($request->id);
+        $delete = $tarif->delete();
 
         if ($delete) {
             $response = [

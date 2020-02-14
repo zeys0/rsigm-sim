@@ -138,23 +138,15 @@ Route::group(
 
                 Route::prefix('tindakan')->group(
                     function () {
-                        Route::get('/', 'TindakanController@index');
+                        Route::get('/', 'TindakanController@umum');
+                        Route::get('gizi/', 'TindakanController@gizi');
+                        Route::get('rawatinap/', 'TindakanController@rawatInap');
                         Route::post('update', 'TindakanController@update');
                         Route::post('create', 'TindakanController@create');
                         Route::post('delete', 'TindakanController@delete');
+                        Route::post('hapus', 'TindakanController@hapus');
                         Route::get('data', 'TindakanController@data');
-
-                        Route::get('gizi/', 'TindakanGiziController@index');
-                        Route::post('gizi/create', 'TindakanGiziController@create');
-                        Route::post('gizi/update', 'TindakanGiziController@update');
-                        Route::post('gizi/delete', 'TindakanGiziController@delete');
-                        Route::get('gizi/data', 'TindakanGiziController@data');
-
-                        Route::get('rawatinap/', 'TindakanRawatinapController@index');
-                        Route::post('rawatinap/create', 'TindakanRawatinapController@create');
-                        Route::post('rawatinap/update', 'TindakanRawatinapController@update');
-                        Route::post('rawatinap/delete', 'TindakanRawatinapController@delete');
-                        Route::get('rawatinap/data', 'TindakanRawatinapController@data');
+                        Route::get('data-tarif', 'TindakanController@dataTarif');
                     }
                 );
 
@@ -177,6 +169,14 @@ Route::group(
                         Route::post('create', 'MasterObatController@create');
                         Route::post('update', 'MasterObatController@update');
                         Route::post('delete', 'MasterObatController@delete');
+                    }
+                );
+
+                Route::prefix('masterUnit')->group(
+                    function () {
+                        Route::get('/', 'MasterUnitController@index');
+                        Route::post('data', 'MasterUnitController@data');
+                        Route::post('update', 'MasterUnitController@update');
                     }
                 );
             }
@@ -275,6 +275,8 @@ Route::group(
 
         Route::prefix('spesialis')->group(
             function () {
+                Route::get('poli-umum', 'Antrian\PoliUmumController@index');
+                Route::post('poli-umum/list', 'Antrian\PoliUmumController@list');
                 Route::resource('poli-anak', 'Antrian\PoliAnakController')->only('index');
                 Route::resource('poli-bedah-mulut', 'Antrian\PoliBedahMulutController')->only('index');
                 Route::resource('poli-konservasi', 'Antrian\PoliKonservasiController')->only('index');
