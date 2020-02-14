@@ -12,7 +12,7 @@ use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Style;
 use PhpOffice\PhpSpreadsheet\Style\Border;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
-use Spipu\Html2Pdf\Html2Pdf;
+use Spipu\Html2Pdf\Html2Pdf; 
 
 class MasterPrintLaporanController extends Controller
 {
@@ -55,6 +55,9 @@ class MasterPrintLaporanController extends Controller
      */
     public function lapRadiologiToPdf(Request $request, LogRadiologiRepository $logRadiologiRepository)
     {
+        
+
+
         if ($request->status_finalisasi == "All" && $request->jenis_pemeriksaan == "semua") {
             $data['data'] = $logRadiologiRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir)->get();
             $data['total'] = $logRadiologiRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir)->get()->groupBy('teknik_radiologi.nama');
@@ -85,19 +88,42 @@ class MasterPrintLaporanController extends Controller
         );
     }
 
-
-    public function lapPoliAnakToPdf(Request $request, LogSpesialisRepository $logSpesialisRepository) 
+ 
+    public function lapSpesialisToPdf(Request $request, LogSpesialisRepository $logSpesialisRepository) 
     {
+        
+        
         if ($request->status_finalisasi == "All" && $request->filter_dokter == "semua" && $request->filter_pasien == "semua") {
             $data['data'] = $logSpesialisRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir, $request->unit_id)->get();
-            $data['total'] = $logSpesialisRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir)->get()->groupBy('dokter.nama');
+            $data['total'] = $logSpesialisRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir, $request->unit_id)->get()->groupBy('dokter.nama');
         } else if ($request->status_finalisasi == "All") {
-            $data['data'] = $logSpesialisRepository->getInRangeWithStatus($request->tanggal_awal, $request->tanggal_akhir, $request->filter_dokter, $request->filter_pasien)->get();
-        } 
+            $data['data'] = $logSpesialisRepository->getInRangeWithStatus($request->tanggal_awal, $request->tanggal_akhir, $request->filter_dokter, $request->filter_pasien, $request->unit_id)->get();
+        }
+         
+        if ($request->unit_id == "9") {
+            $data['data']->nama_laporan   = "Laporan Poli Prosto";
+            $filename       = 'Laporan_Spesialis_Poli_Prosto_' . date('YmdHis') . '.pdf';
+        } else if ($request->unit_id == "10") {
+            $data['data']->nama_laporan   = "Laporan Poli Konservasi";
+            $filename       = 'Laporan_Spesialis_Poli_Konservasi_' . date('YmdHis') . '.pdf';
+        } else if ($request->unit_id == "11") {
+            $data['data']->nama_laporan   = "Laporan Poli Orto";
+            $filename       = 'Laporan_Spesialis_Poli_Orto_' . date('YmdHis') . '.pdf';
+        } else if ($request->unit_id == "12") {
+            $data['data']->nama_laporan   = "Laporan Poli Perio";
+            $filename       = 'Laporan_Spesialis_Poli_Perio_' . date('YmdHis') . '.pdf';
+        } else if ($request->unit_id == "13") {
+            $data['data']->nama_laporan   = "Laporan Poli Bedah Mulut";
+            $filename       = 'Laporan_Spesialis_Poli_Bedah_Mulut_' . date('YmdHis') . '.pdf';
+        } else if ($request->unit_id == "14") {
+            $data['data']->nama_laporan   = "Laporan Poli Anak";
+            $filename       = 'Laporan_Spesialis_Poli_Anak_' . date('YmdHis') . '.pdf';
+        } else if ($request->unit_id == "15") {
+            $data['data']->nama_laporan   = "Laporan Poli Prosto";
+            $filename       = 'Laporan_Spesialis_Poli_Prosto_' . date('YmdHis') . '.pdf';
+        }
         
-        $filename                       = 'Laporan_RawatInap_' . date('YmdHis') . '.pdf';
-        $template                       = 'print_laporan_rawat_inap'; 
-        $data['data']->nama_laporan     = 'Laporan Poli Anak';
+        $template                       = 'print_laporan_spesialis'; 
         $data['data']->tanggal_awal     = Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY');
         $data['data']->tanggal_akhir    = Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY');
         $data['data']->printedBy        = Auth::user()->name;
@@ -112,6 +138,104 @@ class MasterPrintLaporanController extends Controller
         );
     }
 
+    public function lapSpesialisToExcel(Request $request, LogSpesialisRepository $logSpesialisRepository)
+    {
+        
+        if ($request->status_finalisasi == "All" && $request->filter_dokter == "semua" && $request->filter_pasien == "semua") {
+            $data = $logSpesialisRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir, $request->unit_id)->get();
+        } else if ($request->status_finalisasi == "All") {
+            $data = $logSpesialisRepository->getInRangeWithStatus($request->tanggal_awal, $request->tanggal_akhir, $request->filter_dokter, $request->filter_pasien, $request->unit_id)->get();
+        } 
+        
+        if ($request->unit_id == "9") {
+            $nama_laporan   = "Laporan Poli Prosto";
+            $filename       = 'Laporan_Spesialis_Poli_Prosto_' . date('YmdHis') . '.xlsx';
+        } else if ($request->unit_id == "10") {
+            $nama_laporan   = "Laporan Poli Konservasi";
+            $filename       = 'Laporan_Spesialis_Poli_Konservasi_' . date('YmdHis') . '.xlsx';
+        } else if ($request->unit_id == "11") {
+            $nama_laporan   = "Laporan Poli Orto";
+            $filename       = 'Laporan_Spesialis_Poli_Orto_' . date('YmdHis') . '.xlsx';
+        } else if ($request->unit_id == "12") {
+            $nama_laporan   = "Laporan Poli Perio";
+            $filename       = 'Laporan_Spesialis_Poli_Perio_' . date('YmdHis') . '.xlsx';
+        } else if ($request->unit_id == "13") {
+            $nama_laporan   = "Laporan Poli Bedah Mulut";
+            $filename       = 'Laporan_Spesialis_Poli_Bedah_Mulut_' . date('YmdHis') . '.xlsx';
+        } else if ($request->unit_id == "14") {
+            $nama_laporan   = "Laporan Poli Anak";
+            $filename       = 'Laporan_Spesialis_Poli_Anak_' . date('YmdHis') . '.xlsx';
+        } else if ($request->unit_id == "15") {
+            $nama_laporan   = "Laporan Poli Prosto";
+            $filename       = 'Laporan_Spesialis_Poli_Prosto_' . date('YmdHis') . '.xlsx';
+        }
+        
+        $template       = 'template_laporan_poli_spesialis.xlsx';
+        $data->request  = $request;
+        $this->exportExcelSpesialis($data, $filename, $template, $nama_laporan);
+    }
+
+    public function exportExcelSpesialis($data, $filename, $template, $nama_laporan)
+    {
+        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        header('Content-Disposition: attachment; filename="' . $filename . '"');
+        $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load(public_path('template/' . $template));
+
+        $sheet = $spreadsheet->setActiveSheetIndex(0);
+        $sheet->setCellValue('A10', $nama_laporan);
+        $sheet->setCellValue('C12', Carbon::parse($data->request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY') . " s.d " . Carbon::parse($data->request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY'));
+
+
+        $setStyle = [
+            'borders' => [
+                'top' => [
+                    'borderStyle' => Border::BORDER_THIN
+                ],
+                'right' => [
+                    'borderStyle' => Border::BORDER_THIN
+                ],
+                'bottom' => [
+                    'borderStyle' => Border::BORDER_THIN
+                ],
+                'left' => [
+                    'borderStyle' => Border::BORDER_THIN
+                ],
+
+            ],
+            'font' => [
+                'size' => '11px'
+            ]
+        ];
+
+        $number = 1;
+        foreach ($data as $content) {
+            $row = 14 + $number;
+            $sheet->setCellValue('A' . $row, $number)->getStyle('A' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('B' . $row, $content->pendaftaran->nomor_pendaftaran)->getStyle('B' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('C' . $row, Carbon::parse($content->pendaftaran->datetime)->locale('id')->isoFormat('Do MMMM YYYY, H:m'))->getStyle('C' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('D' . $row, $content->pasien->nomor_rm)->getStyle('D' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('E' . $row, $content->pasien->nama);
+            $sheet->setCellValue('F' . $row, $content->pasien->kelamin);
+            if ($content->dokter) {
+                $sheet->setCellValue('G' . $row, $content->dokter->nama);
+            } else {
+                $sheet->setCellValue('G' . $row, 'Belum ditentukan');
+            }
+            $sheet->getStyle('A' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('B' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('C' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('D' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('E' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('F' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('G' . $row)->applyFromArray($setStyle);
+            $number++;
+        }
+
+        ob_end_clean();
+        $writer = new Xlsx($spreadsheet);
+        $writer->save('php://output');
+        exit;
+    }
 
     /**
      * Master Export ke pdf mengeksport data ke dalam bentuk laporan pdf
@@ -128,7 +252,7 @@ class MasterPrintLaporanController extends Controller
         $html2pdf       = new Html2Pdf('P', 'A4', 'en');
         ob_end_clean();
         $html2pdf->writeHTML($content);
-        $html2pdf->output($filename, 'D');
+        $html2pdf->output($filename);
     }
 
     /**

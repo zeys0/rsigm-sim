@@ -272,27 +272,72 @@ Route::group(
 
         Route::prefix('spesialis')->group(
             function () {
+
+                Route::prefix('poli-anak')->group(
+                    function () {
+                        Route::get('', 'Antrian\PoliAnakController@index');
+                        Route::get('/list', 'Antrian\PoliAnakController@list');
+                        Route::post('/list-antrian', 'Antrian\PoliAnakController@listAntrian'); 
+                        Route::get('/report', 'Antrian\PoliAnakController@report');
+                    }
+                );
+                
+                Route::prefix('poli-prosto')->group(
+                    function () {
+                        Route::get('', 'Antrian\PoliProstoController@index'); 
+                        Route::post('/list-antrian', 'Antrian\PoliProstoController@listAntrian');
+                        Route::get('/list', 'Antrian\PoliProstoController@list');
+                        Route::get('/report', 'Antrian\PoliProstoController@report');
+                    }
+                );
+
+                Route::prefix('poli-konservasi')->group(
+                    function () {
+                        Route::get('', 'Antrian\PoliKonservasiController@index'); 
+                        Route::post('/list-antrian', 'Antrian\PoliKonservasiController@listAntrian');
+                        Route::get('/list', 'Antrian\PoliKonservasiController@list');
+                        Route::get('/report', 'Antrian\PoliKonservasiController@report');
+                    }
+                );
+
+                Route::prefix('poli-perio')->group(
+                    function () {
+                        Route::get('', 'Antrian\PoliPerioController@index'); 
+                        Route::post('/list-antrian', 'Antrian\PoliPerioController@listAntrian');
+                        Route::get('/list', 'Antrian\PoliPerioController@list');
+                        Route::get('/report', 'Antrian\PoliPerioController@report');
+                    }
+                );
+
+                Route::prefix('poli-orto')->group(
+                    function () {
+                        Route::get('', 'Antrian\PoliOrtoController@index'); 
+                        Route::post('/list-antrian', 'Antrian\PoliOrtoController@listAntrian');
+                        Route::get('/list', 'Antrian\PoliOrtoController@list');
+                        Route::get('/report', 'Antrian\PoliOrtoController@report');
+                    }
+                );
+
+                Route::prefix('poli-bedah-mulut')->group(
+                    function () {
+                        Route::get('', 'Antrian\PoliBedahMulutController@index'); 
+                        Route::post('/list-antrian', 'Antrian\PoliBedahMulutController@listAntrian');
+                        Route::get('/list', 'Antrian\PoliBedahMulutController@list');
+                        Route::get('/report', 'Antrian\PoliBedahMulutController@report');
+                    }
+                );
+                
+                
+                
+                Route::get('/print/pdf', 'MasterPrintLaporanController@lapSpesialisToPdf');
+                Route::get('/print/excel', 'MasterPrintLaporanController@lapSpesialisToExcel');
                 Route::get('poli-umum', 'Antrian\PoliUmumController@index');
                 Route::post('poli-umum/list', 'Antrian\PoliUmumController@list');
-                Route::get('poli-anak', 'Antrian\PoliAnakController@index');
-                Route::get('poli-anak/list', 'Antrian\PoliAnakController@list');
-                Route::post('poli-anak/list-antrian', 'Antrian\PoliAnakController@listAntrian');
-                Route::get('poli-anak/report/', 'Antrian\PoliAnakController@report');
-                Route::get('poli-anak/print/pdf/lapPoliAnak', 'Antrian\PoliAnakController@lapPoliAnakToPdf');
-                Route::resource('poli-bedah-mulut', 'Antrian\PoliBedahMulutController')->only('index');
-                Route::resource('poli-konservasi', 'Antrian\PoliKonservasiController')->only('index');
-                Route::resource('poli-orto', 'Antrian\PoliOrtoController')->only('index');
-                Route::resource('poli-perio', 'Antrian\PoliPerioController')->only('index');
-                Route::resource('poli-prosto', 'Antrian\PoliProstoController')->only('index');
-                Route::post('poli-bedah-mulut/list', 'Antrian\PoliBedahMulutController@list');
-                Route::post('poli-konservasi/list', 'Antrian\PoliKonservasiController@list');
-                Route::post('poli-orto/list', 'Antrian\PoliOrtoController@list');
-                Route::post('poli-perio/list', 'Antrian\PoliPerioController@list');
-                Route::post('poli-prosto/list', 'Antrian\PoliProstoController@list');
+
                 Route::get('', 'SpesialisController@index');
                 Route::post('list', 'SpesialisController@list');
                 Route::get('{id}', 'SpesialisController@show');
-                Route::post('update', 'SpesialisController@update');
+                Route::post('update', 'SpesialisController@update'); 
             }
         );
     }

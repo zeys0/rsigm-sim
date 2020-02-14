@@ -90,7 +90,7 @@ class LogSpesialisRepository implements LogRepository
                 date(
                     'Y-m-d',
                     strtotime($endDate)
-                )
+                ) 
             )
             ->where('log_spesialis.unit_id', $unit_id)
             ->with('pasien')
