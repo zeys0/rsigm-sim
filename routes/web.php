@@ -61,12 +61,17 @@ Route::group(
 
         Route::prefix('admin')->group(
             function () {
-                Route::get('usersGroups', 'UsersController@getUsersGroups');
-                Route::post('createUsersGroups', 'UsersController@storeUsersGroups');
-                Route::post('deleteUsersGroups', 'UsersController@deleteUsersGroups');
-                Route::post('getGroupsMenu', 'UsersController@getGroupsMenu');
-                Route::post('updateUsersGroups', 'UsersController@updateUsersGroups');
-                Route::resource('users', 'UsersController');
+
+                Route::prefix('usersGroups')->group(
+                    function () {
+                        Route::get('/', 'UsersController@getUsersGroups');
+                        Route::post('store', 'UsersController@storeUsersGroups');
+                        Route::post('delete', 'UsersController@deleteUsersGroups');
+                        Route::post('getGroupsMenu', 'UsersController@getGroupsMenu');
+                        Route::post('update', 'UsersController@updateUsersGroups');
+                    }
+                );
+
                 Route::prefix('karyawan')->group(
                     function () {
                         Route::get('/', 'KaryawanController@index');
@@ -129,9 +134,18 @@ Route::group(
                     }
                 );
 
-                Route::resource('datausers', 'UsersController');
+                // Route::resource('datausers', 'UsersController');
+                Route::prefix('users')->group(
+                    function () {
+                        Route::get('/', 'UsersController@index');
+                        Route::get('{id}', 'UsersController@show');
+                        Route::get('{id}/edit', 'UsersController@edit');
+                        Route::put('update', 'UsersController@update');
+                        Route::post('store', 'UsersController@store');
+                        Route::delete('delete/{id}', 'UsersController@destroy');
+                    }
+                );
 
-                // Route::resource('pasien', 'PasienController');
                 Route::prefix('pasien')->group(
                     function () {
                         Route::get('/', 'PasienController@index');
