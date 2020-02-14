@@ -31,6 +31,16 @@ Route::group(
             }
         );
 
+        Route::prefix('wilayah')->group(
+            function () {
+                Route::get('provinsi', 'WilayahController@selectProvinsi');
+                Route::get('kota', 'WilayahController@selectKota');
+                Route::get('kecamatan', 'WilayahController@selectKecamatan');
+                Route::get('kelurahan', 'WilayahController@selectKelurahan');
+                Route::get('get', 'WilayahController@getAlamat');
+            }
+        );
+
         Route::group(
             ['middleware' => 'aksesmenu'],
             function () {
@@ -40,16 +50,6 @@ Route::group(
                 Route::prefix('dashboard')->group(
                     function () {
                         Route::get('countData', 'DashboardController@headerCount');
-                    }
-                );
-
-                Route::prefix('wilayah')->group(
-                    function () {
-                        Route::get('provinsi', 'WilayahController@selectProvinsi');
-                        Route::get('kota', 'WilayahController@selectKota');
-                        Route::get('kecamatan', 'WilayahController@selectKecamatan');
-                        Route::get('kelurahan', 'WilayahController@selectKelurahan');
-                        Route::get('get', 'WilayahController@getAlamat');
                     }
                 );
 
@@ -68,11 +68,17 @@ Route::group(
 
                 Route::prefix('admin')->group(
                     function () {
-                        Route::get('usersGroups', 'UsersController@getUsersGroups');
-                        Route::post('createUsersGroups', 'UsersController@storeUsersGroups');
-                        Route::post('deleteUsersGroups', 'UsersController@deleteUsersGroups');
-                        Route::post('getGroupsMenu', 'UsersController@getGroupsMenu');
-                        Route::post('updateUsersGroups', 'UsersController@updateUsersGroups');
+
+                        Route::prefix('usersGroups')->group(
+                            function () {
+                                Route::get('/', 'UsersController@getUsersGroups');
+                                Route::post('create', 'UsersController@storeUsersGroups');
+                                Route::post('update', 'UsersController@updateUsersGroups');
+                                Route::post('delete', 'UsersController@deleteUsersGroups');
+                                Route::post('getGroupsMenu', 'UsersController@getGroupsMenu');
+                            }
+                        );
+
                         Route::resource('users', 'UsersController');
                         Route::prefix('karyawan')->group(
                             function () {
@@ -139,8 +145,6 @@ Route::group(
                         Route::post('pasien/storeondotogram/{id}', 'PasienController@dataRiwayatPasienOndotogram');
 
                         Route::post('dataPasien',               'PasienController@dataListPasien')->name('pasien.dataPasien');
-                        Route::get('cetaklabel/{id}',               'PasienController@cetakLabel')->name('pasien.cetakLabel');
-                        Route::get('cetakkartu/{id}',               'PasienController@cetakKartu')->name('pasien.cetakKartu');
                         Route::post('updateAlergi',               'PasienController@updateAlergi')->name('pasien.updateAlergi');
 
                         Route::prefix('tindakan')->group(
@@ -224,6 +228,8 @@ Route::group(
                         Route::get('checkPassport', 'PendaftaranController@validasiPassport');
                         Route::get('getLastRiwayatPasien', 'PendaftaranController@getRiwayatPasienOralScreening');
                         Route::get('getSubInstalasi', 'PendaftaranController@subInstalasi');
+                        Route::get('cetaklabel/{id}', 'PasienController@cetakLabel');
+                        Route::get('cetakkartu/{id}', 'PasienController@cetakKartu');
                         Route::get('cetakformulir/{id}', 'PendaftaranController@pdfFormulir');
                         Route::get('detail/{id}', 'PendaftaranController@subInstalasi');
                         Route::get('{id}', 'PendaftaranController@detailKunjunganPasien');
