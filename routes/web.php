@@ -326,6 +326,15 @@ Route::group(
                         Route::get('/report', 'Antrian\PoliBedahMulutController@report');
                     }
                 );
+
+                Route::prefix('poli-penyakit-mulut')->group(
+                    function () {
+                        Route::get('', 'Antrian\PoliPenyakitMulutControlle@index'); 
+                        Route::post('/list-antrian', 'Antrian\PoliPenyakitMulutControlle@listAntrian');
+                        Route::get('/list', 'Antrian\PoliPenyakitMulutControlle@list');
+                        Route::get('/report', 'Antrian\PoliPenyakitMulutControlle@report');
+                    }
+                );
                 
                 
                 
