@@ -4,8 +4,11 @@ namespace App\Http\Controllers\Antrian;
 
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\LogSpesialis;
 use App\Services\DatatableService;
 use App\Repositories\LogSpesialisRepository;
+use App\Karyawan;
+use App\Pasien;
 
 class PoliUmumController extends Controller
 {
@@ -41,5 +44,42 @@ class PoliUmumController extends Controller
                 return url('/pendaftaran/' . $datum->log_pendaftaran_id);
             }
         );
+    }
+
+    /**
+     * Fungsi untuk menampilkan data report
+     * 
+     * @param Request                $request                menerima request data
+     * @param LogSpesialisRepository $logSpesialisRepository memproses data database
+     * @param DatatableService       $datatableService       Memproses datatable
+     * 
+     * @return mixed
+     */
+    public function getLogReport(Request $request, LogSpesialisRepository $logSpesialisRepository, DatatableService $datatableService)
+    {
+        if ($request->status_finalisasi == "All" && $request->dokter_id == 'semua' && $request->pasien_id == 'semua') {
+            $logIgdList = $logSpesialisRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir, 3);
+        } else {
+            $logIgdList = $logSpesialisRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->dokter_id, $request->pasien_id, $request->status_finalisasi, 3);
+        }
+        return $datatableService->logTransaction(
+            $logIgdList,
+            function ($datum) {
+                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
+            }
+        );
+    }
+
+    /**
+     * FUngsi view laporan poli-umum
+     *  
+     * @return mixed
+     */
+    public function report()
+    {
+        $dokterList = Karyawan::where('tipe', '=', 'Dokter')->get();
+        $pasienListId = LogSpesialis::distinct()->where('unit_id', '=', 3)->get('pasien_id');
+        $pasienList = Pasien::whereIn('id', $pasienListId)->get();
+        return view('pages.spesialis.poliumum_report', compact('dokterList', 'pasienList'));
     }
 }

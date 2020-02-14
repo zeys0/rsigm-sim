@@ -277,6 +277,10 @@ Route::group(
             function () {
                 Route::get('poli-umum', 'Antrian\PoliUmumController@index');
                 Route::post('poli-umum/list', 'Antrian\PoliUmumController@list');
+                Route::get('poli-umum/report', 'Antrian\PoliUmumController@report');
+                Route::post('poli-umum/listReport', 'Antrian\PoliUmumController@getLogReport');
+                Route::get('poli-umum/print/pdf', 'MasterPrintLaporanController@lapPoliUmumToPdf');
+                Route::get('poli-umum/print/excel', 'MasterPrintLaporanController@lapPoliUmumToExcel');
                 Route::resource('poli-anak', 'Antrian\PoliAnakController')->only('index');
                 Route::resource('poli-bedah-mulut', 'Antrian\PoliBedahMulutController')->only('index');
                 Route::resource('poli-konservasi', 'Antrian\PoliKonservasiController')->only('index');
