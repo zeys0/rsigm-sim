@@ -68,11 +68,19 @@ Route::group(
 
                 Route::prefix('admin')->group(
                     function () {
-                        Route::get('usersGroups', 'UsersController@getUsersGroups');
-                        Route::post('createUsersGroups', 'UsersController@storeUsersGroups');
-                        Route::post('deleteUsersGroups', 'UsersController@deleteUsersGroups');
-                        Route::post('getGroupsMenu', 'UsersController@getGroupsMenu');
-                        Route::post('updateUsersGroups', 'UsersController@updateUsersGroups');
+
+                        Route::prefix('usersGroups')->group(
+                            function () {
+                                Route::get('/', 'UsersController@getUsersGroups');
+                                // Route::post('data', 'DiagnosaController@data');
+                                // Route::get('detail', 'DiagnosaController@detail');
+                                Route::post('create', 'UsersController@storeUsersGroups');
+                                Route::post('update', 'UsersController@updateUsersGroups');
+                                Route::post('delete', 'UsersController@deleteUsersGroups');
+                                Route::post('getGroupsMenu', 'UsersController@getGroupsMenu');
+                            }
+                        );
+
                         Route::resource('users', 'UsersController');
                         Route::prefix('karyawan')->group(
                             function () {
