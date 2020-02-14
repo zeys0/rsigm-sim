@@ -78,44 +78,46 @@ Route::group(
                     }
                 );
 
-                Route::resource(
-                    'pendidikan',
-                    'PasienPendidikanController',
-                    [
-                        'except' => ['create', 'show', 'edit']
-                    ]
-                );
-                Route::post('pendidikan/data', 'PasienPendidikanController@data')->name('pendidikan.data');
-                Route::post('pendidikan/update', 'PasienPendidikanController@update')->name('pendidikan.update');
-
-                Route::resource(
-                    'pekerjaan',
-                    'PasienPekerjaanController',
-                    [
-                        'except' => ['create', 'show', 'edit']
-                    ]
-                );
-                Route::post('pekerjaan/data', 'PasienPekerjaanController@data')->name('pekerjaan.data');
-                Route::post('pekerjaan/update', 'PasienPekerjaanController@update')->name('pekerjaan.update');
-
-                Route::resource(
-                    'obat-kategori',
-                    'ObatKategoriController',
-                    [
-                        'except' => ['create', 'show', 'edit']
-                    ]
-                );
-                Route::post('obat-kategori/data', 'ObatKategoriController@data')->name('obat-kategori.data');
-
-                Route::resource(
-                    'obat-satuan',
-                    'MasterObatSatuanController',
-                    [
-                        'except' => ['create', 'show', 'edit']
-                    ]
+                Route::prefix('pendidikan')->group(
+                    function () {
+                        Route::get('/', 'PasienPendidikanController@index');
+                        Route::post('store', 'PasienPendidikanController@store');
+                        Route::delete('delete/{id}', 'PasienPendidikanController@destroy');
+                        Route::post('data', 'PasienPendidikanController@data')->name('pendidikan.data');
+                        Route::put('update/{id}', 'PasienPendidikanController@update')->name('pendidikan.update');
+                    }
                 );
 
-                Route::post('obat-satuan/data',     'MasterObatSatuanController@data')->name('obat-satuan.data');
+                Route::prefix('pekerjaan')->group(
+                    function () {
+                        Route::get('/', 'PasienPekerjaanController@index');
+                        Route::post('store', 'PasienPekerjaanController@store');
+                        Route::post('data', 'PasienPekerjaanController@data');
+                        Route::put('update/{id}', 'PasienPekerjaanController@update');
+                        Route::delete('delete/{id}', 'PasienPekerjaanController@destroy');
+                    }
+                );
+
+                Route::prefix('obat-kategori')->group(
+                    function () {
+                        Route::get('/', 'ObatKategoriController@index');
+                        Route::post('store', 'ObatKategoriController@store');
+                        Route::post('data', 'ObatKategoriController@data');
+                        Route::put('update/{id}', 'ObatKategoriController@update');
+                        Route::delete('delete/{id}', 'ObatKategoriController@destroy');
+                    }
+                );
+
+                Route::prefix('obat-satuan')->group(
+                    function () {
+                        Route::get('/', 'MasterObatSatuanController@index');
+                        Route::post('store', 'MasterObatSatuanController@store');
+                        Route::post('data', 'MasterObatSatuanController@data');
+                        Route::put('update/{id}', 'MasterObatSatuanController@update');
+                        Route::delete('delete/{id}', 'MasterObatSatuanController@destroy');
+                    }
+                );
+
                 Route::prefix('diagnosa')->group(
                     function () {
                         Route::get('/', 'DiagnosaController@index');
@@ -126,15 +128,24 @@ Route::group(
                         Route::post('delete', 'DiagnosaController@delete');
                     }
                 );
-                Route::resource('datausers',            'UsersController');
-                Route::resource('pasien', 'PasienController');
-                Route::post('pasien/store/{id}', 'PasienController@dataRiwayatPasien');
-                Route::post('pasien/storeondotogram/{id}', 'PasienController@dataRiwayatPasienOndotogram');
 
-                Route::post('dataPasien',               'PasienController@dataListPasien')->name('pasien.dataPasien');
-                Route::get('cetaklabel/{id}',               'PasienController@cetakLabel')->name('pasien.cetakLabel');
-                Route::get('cetakkartu/{id}',               'PasienController@cetakKartu')->name('pasien.cetakKartu');
-                Route::post('updateAlergi',               'PasienController@updateAlergi')->name('pasien.updateAlergi');
+                Route::resource('datausers', 'UsersController');
+
+                // Route::resource('pasien', 'PasienController');
+                Route::prefix('pasien')->group(
+                    function () {
+                        Route::get('/', 'PasienController@index');
+                        Route::get('/{id}', 'PasienController@show');
+                        Route::get('{id}/edit', 'PasienController@edit');
+                        Route::put('update/{id}', 'PasienController@update');
+                        Route::post('store/{id}', 'PasienController@dataRiwayatPasien');
+                        Route::post('storeondotogram/{id}', 'PasienController@dataRiwayatPasienOndotogram');
+                        Route::post('dataPasien', 'PasienController@dataListPasien');
+                        Route::get('cetaklabel/{id}', 'PasienController@cetakLabel');
+                        Route::get('cetakkartu/{id}', 'PasienController@cetakKartu');
+                        Route::post('updateAlergi', 'PasienController@updateAlergi');
+                    }
+                );
 
                 Route::prefix('tindakan')->group(
                     function () {
