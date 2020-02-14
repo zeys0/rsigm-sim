@@ -46,7 +46,7 @@
     <div class="page-inner py-5">
         <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
             <div>
-                <h2 class="text-white pb-2 fw-bold">Lapora Oral Screening</h2>
+                <h2 class="text-white pb-2 fw-bold">Lapora Rawat Inap</h2>
             </div>
         </div>
     </div>
@@ -239,7 +239,7 @@
                 var tanggal_awal  = $('#tanggal_awal').val();
                 var tanggal_akhir = $('#tanggal_akhir').val();
                 var filter_pasien = $('#filter_pasien').val();
-                var filter_dokter = $('#filter_dokter').val();
+                var filter_dokter = $('#filter_dokter').val(); 
                 var status_finalisasi = 'All';
                 var nama_laporan = 'oralScreening';  
 
