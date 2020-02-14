@@ -651,9 +651,9 @@
                   }
               });
               $('.modal-footer').html("<div class='btn-group'> "+
-                                          "<a href='/admin/pendaftaran/cetaklabel/" + response.data.pasien.id + "' class='btn btn-info ml-auto' target='_blank'>"+ 
+                                          "<a href='/pendaftaran/cetaklabel/" + response.data.pasien.id + "' class='btn btn-info ml-auto' target='_blank'>"+ 
                                                 "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Label</a>"+
-                                          "<a href='/admin/pendaftaran/cetakkartu/" + response.data.pasien.id + "' class='btn btn-success' target='_blank'>"+
+                                          "<a href='/pendaftaran/cetakkartu/" + response.data.pasien.id + "' class='btn btn-success' target='_blank'>"+
                                                 "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Kartu</a>"+
                                           "<a href='/pendaftaran/cetakformulir/" + response.data.id + "' class='btn btn-warning' target='_blank'>"+
                                                 "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Formulir</a>"+
