@@ -133,7 +133,7 @@
             $('#header-modal').css('color', '#fff');
             $('#btn-simpan').attr('class', 'btn btn-success');
             $('.modal-title').text('Tambah data');
-            $('#formAuth').attr('action', '{{ url("admin/createUsersGroups") }}');
+            $('#formAuth').attr('action', '{{ url("admin/usersGroups/create") }}');
             $('#tambahModal').modal('show');
         });
 
@@ -152,7 +152,7 @@
             $('#btn-simpan').attr('class', 'btn btn-warning');
             // $('#btn-simpan').removeAttr('class', 'btn btn-warning');
             $('#formAuth').removeAttr('action');
-            $('#formAuth').attr('action', '{{ url("admin/updateUsersGroups") }}');
+            $('#formAuth').attr('action', '{{ url("admin/usersGroups/update") }}');
             $('#id').val(id);
             $('#groups_name').val(groups_name);
             $('#tambahModal').modal('show');
@@ -225,7 +225,7 @@
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr(
                                 'content')
                         },
-                        url: "{{ url('admin/deleteUsersGroups') }}",
+                        url: "{{ url('admin/usersGroups/delete') }}",
                         type: "ajax",
                         method: "post",
                         dataType: "JSON",
@@ -288,7 +288,7 @@
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
-            url: '{{url("admin/getGroupsMenu")}}  ',
+            url: '{{url("admin/usersGroups/getGroupsMenu")}}  ',
             method: 'POST',
             data: {
                 id: id
