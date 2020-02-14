@@ -18,13 +18,25 @@ class AksesMenuMiddleware
     public function handle($request, Closure $next)
     {
         $sersGroupsId   = Auth::user()->users_groups->id;
-        $currentPath   = $request->route()->uri;
+        $currentPath    = "/" . $request->route()->uri;
+        $getAccess      = 0;
+        // $listAksesMenu  = DB::select(
+        //     "SELECT a.* FROM users_menu a INNER JOIN users_groups_get_menu b ON a.id=b.users_menu_id 
+        //     WHERE b.users_groups_id=$sersGroupsId AND a.menu_link LIKE '/$currentPath%';"
+        // );
+
         $listAksesMenu  = DB::select(
             "SELECT a.* FROM users_menu a INNER JOIN users_groups_get_menu b ON a.id=b.users_menu_id 
-            WHERE b.users_groups_id=$sersGroupsId AND a.menu_link LIKE '/$currentPath%';"
+            WHERE b.users_groups_id=$sersGroupsId AND a.deleted_at IS NULL;"
         );
 
-        if (count($listAksesMenu)==0) {
+        foreach ($listAksesMenu as $listAksesMenu) {
+            if (strpos($currentPath, $listAksesMenu->menu_link) !== false) {
+                $getAccess++;
+            }
+        }
+
+        if ($getAccess==0) {
             return abort(404);
         } else {
             return $next($request);
