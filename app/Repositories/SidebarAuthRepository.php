@@ -5,7 +5,7 @@ namespace App\Repositories;
 use App\Users;
 use App\UserMenu;
 use App\UserGroups;
-use App\UserGroupsGetMenu;
+use App\UsersGroupsGetMenu;
 use Illuminate\Support\Facades\DB;
 use Auth;
 
@@ -36,7 +36,7 @@ class SidebarAuthRepository
 
     public function getUsersMenu($userId)
     {
-        $menu = UserGroupsGetMenu::whereHas(
+        $menu = UsersGroupsGetMenu::whereHas(
             'users_groups',
             function ($usersGroups) use ($userId) {
                 $usersGroups->where('id', '=', Auth::user()->users_groups_id);
@@ -63,7 +63,7 @@ class SidebarAuthRepository
      */
     public function getSubUserMenu($userId, $menu_id)
     {
-        $menu = UserGroupsGetMenu::whereHas(
+        $menu = UsersGroupsGetMenu::whereHas(
             'users_groups',
             function ($usersGroups) use ($userId) {
                 $usersGroups->where('id', '=', Auth::user()->users_groups_id);

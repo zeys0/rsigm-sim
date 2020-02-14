@@ -65,7 +65,7 @@ class Kernel extends HttpKernel
         //'login.check' => \App\Http\Middleware\LoginMiddleware::class,
         'role' => \Spatie\Permission\Middlewares\RoleMiddleware::class,
         'permission' => \Spatie\Permission\Middlewares\PermissionMiddleware::class,
-        'login.check' => \App\Http\Middleware\LoginMiddleware::class,
+        'aksesmenu' => \App\Http\Middleware\AksesMenuMiddleware::class,
     ];
 
     /**
