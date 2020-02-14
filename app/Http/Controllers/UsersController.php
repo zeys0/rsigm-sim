@@ -8,7 +8,7 @@ use App\Users;
 use App\User;
 use App\UsersGroups;
 use App\UsersMenu;
-use App\UserGroupsGetMenu;
+use App\UsersGroupsGetMenu;
 use Image;
 use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\DataTables;
@@ -469,7 +469,7 @@ class UsersController extends Controller
                 ]
             );
             for ($i = 0; $i < count($request->permissions); $i++) {
-                UserGroupsGetMenu::create(
+                UsersGroupsGetMenu::create(
                     [
                         'users_groups_id' => $insert->id,
                         'users_menu_id' => $request->permissions[$i]
@@ -520,14 +520,14 @@ class UsersController extends Controller
 
         try {
             $update = UsersGroups::find($request->id);
-            $deleteData = UserGroupsGetMenu::where('users_groups_id', '=', $request->id)->delete();
+            $deleteData = UsersGroupsGetMenu::where('users_groups_id', '=', $request->id)->delete();
             $processUpdate = $update->update(
                 [
                     'groups_name' => $request->groups_name,
                 ]
             );
             for ($i = 0; $i < count($request->permissions); $i++) {
-                UserGroupsGetMenu::create(
+                UsersGroupsGetMenu::create(
                     [
                         'users_groups_id' => $request->id,
                         'users_menu_id' => $request->permissions[$i]
@@ -578,7 +578,7 @@ class UsersController extends Controller
         try {
             $delete = UsersGroups::find($request->id);
             $delete->delete();
-            UserGroupsGetMenu::where('users_groups_id', '=', $request->id)->delete();
+            UsersGroupsGetMenu::where('users_groups_id', '=', $request->id)->delete();
             $response = [
                 'status' => true,
                 'message' => 'Berhasil menghapus data'
@@ -604,7 +604,7 @@ class UsersController extends Controller
      */
     public function getGroupsMenu(Request $request)
     {
-        $data = UserGroupsGetMenu::with('users_menu')->where('users_groups_id', '=', $request->id)->get();
+        $data = UsersGroupsGetMenu::with('users_menu')->where('users_groups_id', '=', $request->id)->get();
         $response = [
             'status' => true,
             'data' => $data

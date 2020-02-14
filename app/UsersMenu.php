@@ -24,7 +24,7 @@ class UsersMenu extends Model
 
     public function users_groups_get_menu()
     {
-        return $this->hasMany('App\UsersGroupGetMenu', 'id', 'users_groups_id');
+        return $this->hasMany('App\UsersGroupsGetMenu', 'id', 'users_groups_id');
     }
 
     public function users()
