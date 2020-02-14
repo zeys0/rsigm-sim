@@ -194,6 +194,19 @@ Route::group(
                     }
                 );
 
+                Route::prefix('igd')->group(
+                    function () {
+                        Route::get('', 'IgdController@index');
+                        Route::get('dataDetailIgd', 'IgdController@show');
+                        Route::post('update', 'IgdController@update');
+                        Route::post('store', 'IgdController@getLogIgd');
+                        Route::post('listReport', 'IgdController@getLogReport');
+                        Route::get('report', 'IgdController@report');
+                        Route::get('print/pdf', 'MasterPrintLaporanController@lapIgdToPdf')->name('exportigd.pdf');
+                        Route::get('print/excel', 'MasterPrintLaporanController@lapIgdToExcel')->name('exportigd.excel');
+                    }
+                );
+
                 Route::prefix('oralScreening')->group(
                     function () {
                         Route::get('', 'OralScreeningController@index');
