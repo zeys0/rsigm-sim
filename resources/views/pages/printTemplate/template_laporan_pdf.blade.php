@@ -9,56 +9,46 @@
 <body style="font-size: 14px;">
     <table cellpadding="0" cellspacing="0">
         <tr>
-            <td style="width: 149px; border: 1px solid black; text-align: center;">
-                <img src="assets/img/logo-lengkap.png" style="width: 90px; margin: 10px;">
+            <td style="width: 90px; border: 1px solid black;">
+                <img src="assets/img/logo-lengkap.png" style="width: 80px; margin: 5px;">
             </td>
-            <td style="width: 589px; border: 1px solid black;">
+            <td style="width: 644px; border: 1px solid black;">
                 <table>
                     <tr>
-                        <td style="text-align: center; width: 585px;">KEMENTRIAN RISET, TEKNOLOGI DAN PENDIDIKAN TINGGI
+                        <td style="text-align: center; width: 644px;">KEMENTRIAN RISET, TEKNOLOGI DAN PENDIDIKAN TINGGI
                         </td>
                     </tr>
                     <tr>
-                        <td style="text-align: center; width: 585px; font-weight: bold;">UNIVERSITAS ISLAM SULTAN AGUNG
+                        <td style="text-align: center; width: 644px; font-weight: bold;">UNIVERSITAS ISLAM SULTAN AGUNG
                         </td>
                     </tr>
                     <tr>
-                        <td style="text-align: center; width: 585px; font-weight: bold;">RUMAH SAKIT ISLAM GIGI DAN
+                        <td style="text-align: center; width: 644px; font-weight: bold;">RUMAH SAKIT ISLAM GIGI DAN
                             MULUT</td>
                     </tr>
                     <tr>
-                        <td style="text-align: center; width: 585px;">JL. RAYA KALIGAWE KM.4 SEMARANG</td>
+                        <td style="text-align: center; width: 644px;">JL. RAYA KALIGAWE KM.4 SEMARANG</td>
                     </tr>
                     <tr>
-                        <td style="text-align: center; width: 585px;">TELP (024) 6581803</td>
+                        <td style="text-align: center; width: 644px;">TELP (024) 6581803</td>
                     </tr>
                     <tr>
-                        <td style="text-align: center; width: 585px;">EMAIL : RSIGM@GMAIL.COM</td>
+                        <td style="text-align: center; width: 644px;">EMAIL : RSIGM@GMAIL.COM</td>
                     </tr>
                 </table>
             </td>
         </tr>
-    </table>
-    <h3 style="margin: 15px 0px; text-align: center;">{{$data->nama_laporan}}</h3>
-    <table cellpadding="0" cellspacing="0">
         <tr>
-            <td style="width: 130px;">Jenis Pemeriksaan</td>
-            <td>:</td>
-            <td>{{ ucfirst($data->jenis_pemeriksaan) }}</td>
+            <td colspan="2"
+                style="border: 1px solid black; padding: 5px; background-color: black; color: white; font-size: 16px; font-weight: bold; text-align: center;margin-bottom:10px">
+                {{ $data->nama_laporan }}
+            </td>
         </tr>
-        @if(isset($total))
-        @foreach($total as $jenisPemeriksaan => $key)
         <tr>
-            <td>{{ $jenisPemeriksaan }}</td>
-            <td>:</td>
-            <td>{{ count($key) }} data</td>
-        </tr>
-        @endforeach
-        @endif
-        <tr>
-            <td>Periode</td>
-            <td>:</td>
-            <td>{{ $data->tanggal_awal }} s.d {{ $data->tanggal_akhir }}</td>
+            <td colspan="2"
+                style="border: 1px solid black; padding: 5px; background-color: black; color: white; font-size: 12px; font-weight: bold; text-align: center;">
+                Periode {{ $data->tanggal_awal }} s.d {{ $data->tanggal_akhir }}
+            </td>
         </tr>
     </table>
     <table cellpadding="0" cellspacing="0" style=" margin-top: 2em;">
@@ -110,6 +100,32 @@
                 {{ $detail->teknik_radiologi->nama }}</td>
         </tr>
         @endforeach
+    </table>
+    @if(isset($total))
+    <table cellpadding="0" cellspacing="0">
+        <tr>
+            <td colspan="2">
+                <table cellpadding="0" cellspacing="0" style=" margin-top: 2em;">
+                    <tr>
+                        <td
+                            style="text-align: center; vertical-align: middle; border: 1px solid black; width:120px; background: #ddd;">
+                            Pemeriksaan</td>
+                        <td
+                            style="text-align: center; vertical-align: middle; border: 1px solid black; width:120px; background: #ddd;">
+                            Total data</td>
+                    </tr>
+                    @foreach($total as $jenisPemeriksaan => $key)
+                    <tr>
+                        <td style="border: 1px solid black; width:20px">
+                            {{ $jenisPemeriksaan }}</td>
+                        <td style="border: 1px solid black; width:20px">
+                            {{ count($key) }} data</td>
+                    </tr>
+                    @endforeach
+                </table>
+            </td>
+        </tr>
+        @endif
     </table>
     <page_footer>
         <p>Dicetak oleh {{ $data->printedBy }} pada {{ $data->printDate }}</p>
