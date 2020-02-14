@@ -229,7 +229,7 @@
                 var status_finalisasi = 'All';
                 var nama_laporan = 'Radiologi'
 
-                window.location = '{{ url("admin/print/excel/lapRadiologi?") }}' +
+                window.location = '{{ url("radiologi/print/excel?") }}' +
                     'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&jenis_pemeriksaan=' +
                     jenis_pemeriksaan + '&status_finalisasi=' + status_finalisasi + '&nama_laporan=' + nama_laporan;
             }
@@ -241,9 +241,10 @@
                 var status_finalisasi = 'All';
                 var nama_laporan = 'Radiologi';
 
-                window.location = '{{ url("admin/print/pdf/lapRadiologi?") }}' +
+                window.open('{{ url("radiologi/print/pdf?") }}' +
                     'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&jenis_pemeriksaan=' +
-                    jenis_pemeriksaan + '&status_finalisasi=' + status_finalisasi + '&nama_laporan=' + nama_laporan;
+                    jenis_pemeriksaan + '&status_finalisasi=' + status_finalisasi + '&nama_laporan=' + nama_laporan,
+                    '_blank');
             }
 
         </script>

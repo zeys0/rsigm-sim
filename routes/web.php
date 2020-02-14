@@ -52,6 +52,10 @@ Route::group(
                 Route::get('dataDetailIgd', 'IgdController@show');
                 Route::post('update', 'IgdController@update');
                 Route::post('store', 'IgdController@getLogIgd');
+                Route::post('listReport', 'IgdController@getLogReport');
+                Route::get('report', 'IgdController@report');
+                Route::get('print/pdf', 'MasterPrintLaporanController@lapIgdToPdf')->name('exportigd.pdf');
+                Route::get('print/excel', 'MasterPrintLaporanController@lapIgdToExcel')->name('exportigd.excel');
             }
         );
 
@@ -73,9 +77,6 @@ Route::group(
                         Route::post('delete', 'KaryawanController@delete');
                     }
                 );
-
-                Route::get('print/excel/lapRadiologi', 'MasterPrintLaporanController@lapRadiologiToExcel')->name('export.excel');
-                Route::get('print/pdf/lapRadiologi', 'MasterPrintLaporanController@lapRadiologiToPdf')->name('export.pdf');
 
                 Route::resource(
                     'pendidikan',
@@ -267,6 +268,8 @@ Route::group(
                 Route::get('{id}', 'RadiologiController@show');
                 Route::post('update', 'RadiologiController@update');
                 Route::post('deleteImage', 'RadiologiController@deleteImage');
+                Route::get('print/excel', 'MasterPrintLaporanController@lapRadiologiToExcel')->name('export.excel');
+                Route::get('print/pdf', 'MasterPrintLaporanController@lapRadiologiToPdf')->name('export.pdf');
             }
         );
 
