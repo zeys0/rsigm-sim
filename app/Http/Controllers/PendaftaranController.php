@@ -60,18 +60,18 @@ class PendaftaranController extends Controller
         return view('pages.pasien.pendaftaran', $data);
     }
 
-    public function formPendaftaran(Request $request, $id = null)
+    public function formPendaftaran(Request $request)
     {
         $instalasi              = MasterInstalasi::get();
         $unitRawatJalan         = MasterUnit::where('deleted_at', '=', null)
             ->whereHas(
                 'master_departemen', 
-                function ($master_departemen) {
+                function ($master_departemen) use ($request) {
                     $master_departemen->where('nama', '<>', 'Poli Penunjang');
                     $master_departemen->whereHas(
                         'master_instalasi', 
-                        function ($master_instalasi) {
-                            $master_instalasi->where('id', '=', 2);
+                        function ($master_instalasi) use ($request) {
+                            $master_instalasi->where('id', '=', $request->id);
                         }
                     );
                     
@@ -81,12 +81,12 @@ class PendaftaranController extends Controller
         $unitIgd         = MasterUnit::where('deleted_at', '=', null)
             ->whereHas(
                 'master_departemen', 
-                function ($master_departemen) {
+                function ($master_departemen) use ($request) {
                     $master_departemen->where('nama', '<>', 'Poli Penunjang');
                     $master_departemen->whereHas(
                         'master_instalasi', 
-                        function ($master_instalasi) {
-                            $master_instalasi->where('id', '=', 1);
+                        function ($master_instalasi) use ($request) {
+                            $master_instalasi->where('id', '=', $request->id);
                         }
                     );
                     
@@ -96,12 +96,12 @@ class PendaftaranController extends Controller
         $unitRawatInap         = MasterUnit::where('deleted_at', '=', null)
             ->whereHas(
                 'master_departemen', 
-                function ($master_departemen) {
+                function ($master_departemen) use ($request) {
                     $master_departemen->where('nama', '<>', 'Poli Penunjang');
                     $master_departemen->whereHas(
                         'master_instalasi', 
-                        function ($master_instalasi) {
-                            $master_instalasi->where('id', '=', 3);
+                        function ($master_instalasi) use ($request) {
+                            $master_instalasi->where('id', '=', $request->id);
                         }
                     );
                     
@@ -111,6 +111,7 @@ class PendaftaranController extends Controller
         $teknikRadiologiList    = MasterTeknikRadiologi::get();
         $pendidikanList         = PasienPendidikan::get();
         $pekerjaanList          = PasienPekerjaan::get();
+        $id                     = $request->id;
 
         return view('pages.pasien.form_pendaftaran', compact('instalasi', 'unitIgd', 'unitRawatJalan', 'unitRawatInap', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id'));
     }
