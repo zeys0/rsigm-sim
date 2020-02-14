@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\MasterTeknikRadiologi;
 use App\Repositories\LogRadiologiRepository;
+use App\Repositories\LogSpesialisRepository;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -83,6 +84,34 @@ class MasterPrintLaporanController extends Controller
             $template
         );
     }
+
+
+    public function lapPoliAnakToPdf(Request $request, LogSpesialisRepository $logSpesialisRepository) 
+    {
+        if ($request->status_finalisasi == "All" && $request->filter_dokter == "semua" && $request->filter_pasien == "semua") {
+            $data['data'] = $logSpesialisRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir, $request->unit_id)->get();
+            $data['total'] = $logSpesialisRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir)->get()->groupBy('dokter.nama');
+        } else if ($request->status_finalisasi == "All") {
+            $data['data'] = $logSpesialisRepository->getInRangeWithStatus($request->tanggal_awal, $request->tanggal_akhir, $request->filter_dokter, $request->filter_pasien)->get();
+        } 
+        
+        $filename                       = 'Laporan_RawatInap_' . date('YmdHis') . '.pdf';
+        $template                       = 'print_laporan_rawat_inap'; 
+        $data['data']->nama_laporan     = 'Laporan Poli Anak';
+        $data['data']->tanggal_awal     = Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data['data']->tanggal_akhir    = Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data['data']->printedBy        = Auth::user()->name;
+        $data['data']->printDate        = date('d/m/Y H:i:s', strtotime(now()));
+        $data['data']->totalData        = $data['data']->count();
+        $data['dataDetail']             = json_decode($data['data']);
+
+        $this->exportPdf(
+            $data,
+            $filename,
+            $template
+        );
+    }
+
 
     /**
      * Master Export ke pdf mengeksport data ke dalam bentuk laporan pdf

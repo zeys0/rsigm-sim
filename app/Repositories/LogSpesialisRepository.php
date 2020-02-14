@@ -74,7 +74,7 @@ class LogSpesialisRepository implements LogRepository
      *
      * @return mixed
      */
-    public function getInRange($startDate, $endDate, $poli)
+    public function getInRange($startDate, $endDate, $unit_id)
     {
         return LogSpesialis::where(
             DB::raw('LEFT(`log_spesialis`.`datetime`, 10)'),
@@ -92,14 +92,48 @@ class LogSpesialisRepository implements LogRepository
                     strtotime($endDate)
                 )
             )
-            ->where('log_spesialis.unit_id', $poli)
+            ->where('log_spesialis.unit_id', $unit_id)
             ->with('pasien')
             ->with('pendaftaran:id,nomor_pendaftaran')
             ->orderBy('log_spesialis.datetime', 'asc');
     }
 
-    public function getInRangeWithStatus($startDate, $endDate, $poli, $status)
+
+    public function getInRangeWithStatus($startDate, $endDate, $filter_dokter, $filter_pasien, $unit_id )
     {
+        if ($filter_dokter == "semua" && $filter_pasien != "semua") {
+            $type = "log_spesialis.pasien_id"; 
+            $filter = $filter_pasien; 
+        } else if ($filter_dokter != "semua" && $filter_pasien == "semua") {
+            $type = "log_spesialis.dokter_id"; 
+            $filter = $filter_dokter;
+        } else {
+
+            return LogSpesialis::where(
+                DB::raw('LEFT(`log_spesialis`.`datetime`, 10)'),
+                '>=',
+                date(
+                    'Y-m-d',
+                    strtotime($startDate)
+                )
+            )
+                ->where(
+                    DB::raw('LEFT(`log_spesialis`.`datetime`, 10)'),
+                    '<=',
+                    date(
+                        'Y-m-d',
+                        strtotime($endDate)
+                    )
+                )
+                ->where('log_spesialis.unit_id', $unit_id)
+                ->where('log_spesialis.dokter_id', $filter_dokter)
+                ->where('log_spesialis.pasien_id', $filter_pasien)
+                ->with('pasien')
+                ->with('pendaftaran:id,nomor_pendaftaran')
+                ->orderBy('log_spesialis.datetime', 'asc');
+            
+        }
+
         return LogSpesialis::where(
             DB::raw('LEFT(`log_spesialis`.`datetime`, 10)'),
             '>=',
@@ -116,8 +150,8 @@ class LogSpesialisRepository implements LogRepository
                     strtotime($endDate)
                 )
             )
-            ->where('log_spesialis.unit_id', $poli)
-            ->where('status', $status)
+            ->where('log_spesialis.unit_id', $unit_id)
+            ->where($type, $filter)
             ->with('pasien')
             ->with('pendaftaran:id,nomor_pendaftaran')
             ->orderBy('log_spesialis.datetime', 'asc');

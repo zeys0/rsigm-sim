@@ -264,7 +264,7 @@ Route::group(
                 Route::get('report', 'RadiologiController@report');
                 Route::post('list', 'RadiologiController@list');
                 Route::post('list-antrian', 'RadiologiController@listAntrian');
-                Route::get('{id}', 'RadiologiController@show');
+                Route::get('{id}', 'RadiologiController@show'); 
                 Route::post('update', 'RadiologiController@update');
                 Route::post('deleteImage', 'RadiologiController@deleteImage');
             }
@@ -274,13 +274,16 @@ Route::group(
             function () {
                 Route::get('poli-umum', 'Antrian\PoliUmumController@index');
                 Route::post('poli-umum/list', 'Antrian\PoliUmumController@list');
-                Route::resource('poli-anak', 'Antrian\PoliAnakController')->only('index');
+                Route::get('poli-anak', 'Antrian\PoliAnakController@index');
+                Route::get('poli-anak/list', 'Antrian\PoliAnakController@list');
+                Route::post('poli-anak/list-antrian', 'Antrian\PoliAnakController@listAntrian');
+                Route::get('poli-anak/report/', 'Antrian\PoliAnakController@report');
+                Route::get('poli-anak/print/pdf/lapPoliAnak', 'Antrian\PoliAnakController@lapPoliAnakToPdf');
                 Route::resource('poli-bedah-mulut', 'Antrian\PoliBedahMulutController')->only('index');
                 Route::resource('poli-konservasi', 'Antrian\PoliKonservasiController')->only('index');
                 Route::resource('poli-orto', 'Antrian\PoliOrtoController')->only('index');
                 Route::resource('poli-perio', 'Antrian\PoliPerioController')->only('index');
                 Route::resource('poli-prosto', 'Antrian\PoliProstoController')->only('index');
-                Route::post('poli-anak/list', 'Antrian\PoliAnakController@list');
                 Route::post('poli-bedah-mulut/list', 'Antrian\PoliBedahMulutController@list');
                 Route::post('poli-konservasi/list', 'Antrian\PoliKonservasiController@list');
                 Route::post('poli-orto/list', 'Antrian\PoliOrtoController@list');
