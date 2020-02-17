@@ -152,6 +152,8 @@
         <script type="text/javascript">
             $(document).ready(function () {
                 refresh_data();
+                $('#dokter_id').select2();
+                $('#pasien_id').select2();
             });
 
             function refresh_data() {

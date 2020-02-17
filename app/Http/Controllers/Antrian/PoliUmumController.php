@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers\Antrian;
 
-use Illuminate\Http\Request;
-use App\Http\Controllers\Controller;
+use App\Karyawan;
 use App\LogSpesialis;
+use App\Pasien;
 use App\Services\DatatableService;
 use App\Repositories\LogSpesialisRepository;
-use App\Karyawan;
-use App\Pasien;
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
 
 class PoliUmumController extends Controller
 {
