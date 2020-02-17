@@ -85,7 +85,7 @@
                         </ul>
                     </div>
                 </li>
-                
+
                 <li class="nav-item">
                     <a data-toggle="collapse" href="#pendaftaran" class="collapsed" aria-expanded="false">
                         <i class="fas fa-user-cog"></i>
@@ -113,11 +113,11 @@
                     </div>
                 </li>
                 <li class="nav-item">
-                  <a href="{{ url('pendaftaran')}}">
-                      <i class="fas fa-file-medical-alt"></i>
-                      <p>Data Kunjungan</p>
-                  </a>
-              </li>
+                    <a href="{{ url('pendaftaran')}}">
+                        <i class="fas fa-file-medical-alt"></i>
+                        <p>Data Kunjungan</p>
+                    </a>
+                </li>
                 <li class="nav-item">
                     <a href="{{ url('igd')}}">
                         <i class="fas fa-medkit"></i>
@@ -145,32 +145,32 @@
                     <div class="collapse" id="spesialis">
                         <ul class="nav nav-collapse">
                             <li>
-                                <a href="{{ route('poli-anak.index')}}">
+                                <a href="{{ url('spesialis/poli-anak')}}">
                                     <span class="sub-item">Poli Anak</span>
                                 </a>
                             </li>
                             <li>
-                                <a href="{{ route('poli-bedah-mulut.index')}}">
+                                <a href="{{ url('spesialis/poli-bedah-mulut')}}">
                                     <span class="sub-item">Poli Bedah Mulut</span>
                                 </a>
                             </li>
                             <li>
-                                <a href="{{ route('poli-konservasi.index')}}">
+                                <a href="{{ url('spesialis/poli-konservasi')}}">
                                     <span class="sub-item">Poli Konservasi</span>
                                 </a>
                             </li>
                             <li>
-                                <a href="{{ route('poli-orto.index')}}">
+                                <a href="{{ url('spesialis/poli-orto')}}">
                                     <span class="sub-item">Poli Orto</span>
                                 </a>
                             </li>
                             <li>
-                                <a href="{{ route('poli-perio.index')}}">
+                                <a href="{{ url('spesialis/poli-perio')}}">
                                     <span class="sub-item">Poli Perio</span>
                                 </a>
                             </li>
                             <li>
-                                <a href="{{ route('poli-prosto.index')}}">
+                                <a href="{{ url('spesialis/poli-prosto')}}">
                                     <span class="sub-item">Poli Prosto</span>
                                 </a>
                             </li>

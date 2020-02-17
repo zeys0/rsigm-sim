@@ -227,8 +227,7 @@
                             <a class="nav-link {{ $loop->iteration == 1 ? 'active' : '' }}"
                                 id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
                                 href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab"
-                                aria-controls="pills-home-nobd" aria-selected="true" 
-                                onclick="setFormActive(this);">
+                                aria-controls="pills-home-nobd" aria-selected="true" onclick="setFormActive(this);">
                                 {{ $loop->iteration }}. {{ $riwayatPasien->log_type }}
                             </a>
                         </li>
@@ -282,7 +281,8 @@
                 </div>
             </div>
             <div class="modal-body">
-                <form id="form-alergi" method="POST" action="{{ route('pasien.updateAlergi')}}" data-parsley-validate>
+                <form id="form-alergi" method="POST" action="{{ url('admin/pasien/updateAlergi')}}"
+                    data-parsley-validate>
                     {{ csrf_field() }} {{ method_field('POST') }}
                     <div class="form-group form-inline">
                         <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Alergi
@@ -311,11 +311,12 @@
 
 <script type="text/javascript">
     var xxx = 0;
-    function setFormAndButtonActive(){
+
+    function setFormAndButtonActive() {
         $('#' + window.localStorage.getItem('FormActive')).click();
         $('#' + window.localStorage.getItem('ButtonActive')).click();
     }
-    
+
     $('.select2').select2({
         placeholder: {
             text: 'Select an option',
@@ -460,16 +461,17 @@
         }
     });
 
-    function setFormActive(a){
+    function setFormActive(a) {
         window.localStorage.setItem('FormActive', $(a).attr('id'));
     };
 
-    function setButtonActive(a){
+    function setButtonActive(a) {
         window.localStorage.setItem('ButtonActive', $(a).attr('id'));
     };
 
-    $(document).ready(function(){
+    $(document).ready(function () {
         setFormAndButtonActive();
     });
+
 </script>
 @endpush

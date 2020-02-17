@@ -75,8 +75,8 @@
                                     <label for="tindakan">Tindakan</label>
                                 </div>
                                 <div class="col-md-10">
-                                    <input type="text" name="tindakan" id="tindakan" class="form-control ignore required"
-                                        placeholder="Tindakan">
+                                    <input type="text" name="tindakan" id="tindakan"
+                                        class="form-control ignore required" placeholder="Tindakan">
                                 </div>
                             </div>
                             <div class="form-group row align-items-center">
@@ -88,7 +88,8 @@
                                     <select name="jenis_tarif" id="jenis_tarif" class="form-control required">
                                         <option value="pilih" disabled selected hidden>Pilih Jenis Tarif</option>
                                         @foreach($jenisTarifList as $jenisTarif)
-                                        <option value="{{ $jenisTarif->id }}">{{ $jenisTarif->nama_tarif_jenis }}</option>';
+                                        <option value="{{ $jenisTarif->id }}">{{ $jenisTarif->nama_tarif_jenis }}
+                                        </option>';
                                         @endforeach
                                     </select>
                                 </div>
@@ -100,10 +101,10 @@
                                             <label for="fixed">Fixed Cost</label>
                                         </div>
                                         <div class="col-md-8">
-                                            <input type="number" name="fixed" id="fixed_asli" class="form-control required"
-                                                placeholder="Rp" value="0" hidden>
-                                            <input type="text" id="fixed" class="form-control rupiah required" placeholder="Rp"
-                                                value="0" onkeyup="number_format();">
+                                            <input type="number" name="fixed" id="fixed_asli"
+                                                class="form-control required" placeholder="Rp" value="0" hidden>
+                                            <input type="text" id="fixed" class="form-control rupiah required"
+                                                placeholder="Rp" value="0" onkeyup="number_format();">
                                         </div>
                                     </div>
                                     <div class="form-group row align-items-center">
@@ -111,10 +112,10 @@
                                             <label for="total">Total Cost</label>
                                         </div>
                                         <div class="col-md-8">
-                                            <input type="number" name="total" id="total_asli" class="form-control required"
-                                                placeholder="Rp" value="0" hidden>
-                                            <input type="text" id="total" class="form-control rupiah required" placeholder="Rp"
-                                                value="0" disabled onkeyup="number_format();">
+                                            <input type="number" name="total" id="total_asli"
+                                                class="form-control required" placeholder="Rp" value="0" hidden>
+                                            <input type="text" id="total" class="form-control rupiah required"
+                                                placeholder="Rp" value="0" disabled onkeyup="number_format();">
                                         </div>
                                     </div>
                                     <div class="form-group row align-items-center">
@@ -122,10 +123,10 @@
                                             <label for="harga">Harga Jual</label>
                                         </div>
                                         <div class="col-md-8">
-                                            <input type="number" name="harga" id="harga_asli" class="form-control required"
-                                                placeholder="Rp" value="0" hidden>
-                                            <input type="text" id="harga" class="form-control rupiah required" placeholder="Rp"
-                                                value="0" disabled onkeyup="number_format();">
+                                            <input type="number" name="harga" id="harga_asli"
+                                                class="form-control required" placeholder="Rp" value="0" hidden>
+                                            <input type="text" id="harga" class="form-control rupiah required"
+                                                placeholder="Rp" value="0" disabled onkeyup="number_format();">
                                         </div>
                                     </div>
                                     <div class="form-group row align-items-center">
@@ -133,10 +134,10 @@
                                             <label for="tarif">Tarif</label>
                                         </div>
                                         <div class="col-md-8">
-                                            <input type="number" name="tarif" id="tarif_asli" class="form-control required"
-                                            placeholder="Rp" value="0" hidden>
-                                            <input type="text" id="tarif" class="form-control rupiah required" placeholder="Rp"
-                                            value="0" disabled onkeyup="number_format();">
+                                            <input type="number" name="tarif" id="tarif_asli"
+                                                class="form-control required" placeholder="Rp" value="0" hidden>
+                                            <input type="text" id="tarif" class="form-control rupiah required"
+                                                placeholder="Rp" value="0" disabled onkeyup="number_format();">
                                         </div>
                                     </div>
                                 </div>
@@ -146,10 +147,10 @@
                                             <label for="variable">Variable Cost</label>
                                         </div>
                                         <div class="col-md-8">
-                                            <input type="number" name="variable" id="variable_asli" class="form-control required"
-                                                placeholder="Rp" value="0" hidden>
-                                            <input type="text" id="variable" class="form-control rupiah required" placeholder="Rp"
-                                                value="0" onkeyup="number_format();">
+                                            <input type="number" name="variable" id="variable_asli"
+                                                class="form-control required" placeholder="Rp" value="0" hidden>
+                                            <input type="text" id="variable" class="form-control rupiah required"
+                                                placeholder="Rp" value="0" onkeyup="number_format();">
                                         </div>
                                     </div>
                                     <div class="form-group row align-items-center">
@@ -157,10 +158,10 @@
                                             <label for="laba">Laba</label>
                                         </div>
                                         <div class="col-md-8">
-                                            <input type="number" name="laba" id="laba_asli" class="form-control required"
-                                                placeholder="Rp" value="0" hidden>
-                                            <input type="text" id="laba" class="form-control rupiah required" placeholder="Rp"
-                                                value="0" onkeyup="number_format();">
+                                            <input type="number" name="laba" id="laba_asli"
+                                                class="form-control required" placeholder="Rp" value="0" hidden>
+                                            <input type="text" id="laba" class="form-control rupiah required"
+                                                placeholder="Rp" value="0" onkeyup="number_format();">
                                         </div>
                                     </div>
                                     <div class="form-group row align-items-center">
@@ -168,10 +169,10 @@
                                             <label for="medis">Jasa Medis</label>
                                         </div>
                                         <div class="col-md-8">
-                                            <input type="number" name="medis" id="medis_asli" class="form-control required"
-                                                placeholder="Rp" value="0" hidden>
-                                            <input type="text" id="medis" class="form-control rupiah required" placeholder="Rp"
-                                                value="0" onkeyup="number_format();">
+                                            <input type="number" name="medis" id="medis_asli"
+                                                class="form-control required" placeholder="Rp" value="0" hidden>
+                                            <input type="text" id="medis" class="form-control rupiah required"
+                                                placeholder="Rp" value="0" onkeyup="number_format();">
                                         </div>
                                     </div>
                                     <div class="form-group row align-items-center">
@@ -179,10 +180,10 @@
                                             <label for="pembulatan">Pembulatan</label>
                                         </div>
                                         <div class="col-md-8">
-                                            <input type="number" name="pembulatan" id="pembulatan_asli" class="form-control required"
-                                                placeholder="Rp" value="0" hidden>
-                                            <input type="text" id="pembulatan" class="form-control rupiah required" placeholder="Rp"
-                                                value="0" onkeyup="number_format();">
+                                            <input type="number" name="pembulatan" id="pembulatan_asli"
+                                                class="form-control required" placeholder="Rp" value="0" hidden>
+                                            <input type="text" id="pembulatan" class="form-control rupiah required"
+                                                placeholder="Rp" value="0" onkeyup="number_format();">
                                         </div>
                                     </div>
                                 </div>
@@ -212,7 +213,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Kembali</button>
             </div>
         </div>
     </div>
@@ -223,82 +224,83 @@
 <script>
     $(document).ready(function () {
         var tabelTarif = $('#table_tarif').DataTable({
-                processing: true,
-                serverSide: true,
-                ordering: false,
-                searching: false,
-                paging: false,
-                ajax: {
-                    url: "{{ url('admin/tindakan/data-tarif') }}",
+            processing: true,
+            serverSide: true,
+            ordering: false,
+            searching: false,
+            paging: false,
+            ajax: {
+                url: "{{ url('admin/tindakan/data-tarif') }}",
+            },
+            columns: [{
+                    data: 'jenis_tarif.nama_tarif_jenis',
+                    name: 'jenis_tarif.nama_tarif_jenis',
                 },
-                columns: [
-                    {
-                        data: 'jenis_tarif.nama_tarif_jenis',
-                        name: 'jenis_tarif.nama_tarif_jenis',
-                    },
-                    {
-                        data: 'fixed_cost',
-                        name: 'fixed_cost',
-                        class: 'text-right',
-                        render: $.fn.dataTable.render.number(',', '.', 0)
-                    },
-                    {
-                        data: 'variable_cost',
-                        name: 'variable_cost',
-                        class: 'text-right',
-                        render: $.fn.dataTable.render.number(',', '.', 0)
-                    },
-                    {
-                        data: 'total_cost',
-                        name: 'total_cost',
-                        class: 'text-right',
-                        render: $.fn.dataTable.render.number(',', '.', 0)
-                    },
-                    {
-                        data: 'laba',
-                        name: 'laba',
-                        class: 'text-right',
-                        render: $.fn.dataTable.render.number(',', '.', 0)
-                    },
-                    {
-                        data: 'harga_jual',
-                        name: 'harga_jual',
-                        class: 'text-right',
-                        render: $.fn.dataTable.render.number(',', '.', 0)
-                    },
-                    {
-                        data: 'jasa_medis',
-                        name: 'jasa_medis',
-                        class: 'text-right',
-                        render: $.fn.dataTable.render.number(',', '.', 0)
-                    },
-                    {
-                        data: 'tarif',
-                        name: 'tarif',
-                        class: 'text-right',
-                        render: $.fn.dataTable.render.number(',', '.', 0)
-                    },
-                    {
-                        data: 'tarif_pembulatan',
-                        name: 'tarif_pembulatan',
-                        class: 'text-right',
-                        render: $.fn.dataTable.render.number(',', '.', 0)
-                    },
-                    {
-                        data: 'action',
-                        name: 'action',
-                        orderable: false,
-                        searchable: false,
-                        width: '50px',
-                        class: 'text-center',
-                    },
-                ]
-            });
+                {
+                    data: 'fixed_cost',
+                    name: 'fixed_cost',
+                    class: 'text-right',
+                    render: $.fn.dataTable.render.number(',', '.', 0)
+                },
+                {
+                    data: 'variable_cost',
+                    name: 'variable_cost',
+                    class: 'text-right',
+                    render: $.fn.dataTable.render.number(',', '.', 0)
+                },
+                {
+                    data: 'total_cost',
+                    name: 'total_cost',
+                    class: 'text-right',
+                    render: $.fn.dataTable.render.number(',', '.', 0)
+                },
+                {
+                    data: 'laba',
+                    name: 'laba',
+                    class: 'text-right',
+                    render: $.fn.dataTable.render.number(',', '.', 0)
+                },
+                {
+                    data: 'harga_jual',
+                    name: 'harga_jual',
+                    class: 'text-right',
+                    render: $.fn.dataTable.render.number(',', '.', 0)
+                },
+                {
+                    data: 'jasa_medis',
+                    name: 'jasa_medis',
+                    class: 'text-right',
+                    render: $.fn.dataTable.render.number(',', '.', 0)
+                },
+                {
+                    data: 'tarif',
+                    name: 'tarif',
+                    class: 'text-right',
+                    render: $.fn.dataTable.render.number(',', '.', 0)
+                },
+                {
+                    data: 'tarif_pembulatan',
+                    name: 'tarif_pembulatan',
+                    class: 'text-right',
+                    render: $.fn.dataTable.render.number(',', '.', 0)
+                },
+                {
+                    data: 'action',
+                    name: 'action',
+                    orderable: false,
+                    searchable: false,
+                    width: '50px',
+                    class: 'text-center',
+                },
+            ]
+        });
 
         var tabel = $('#table_tindakan').DataTable({
             processing: true,
             serverSide: true,
-            order: [[1, 'asc']],
+            order: [
+                [1, 'asc']
+            ],
             ajax: {
                 url: "{{ url('admin/tindakan/data') }}",
                 data: {
@@ -377,7 +379,7 @@
             $('#kode').focus();
 
             // tabelTarif.ajax.data('"tindakan_id":' id).load()
-            tabelTarif.on('preXhr.dt', function ( e, settings, data ) {
+            tabelTarif.on('preXhr.dt', function (e, settings, data) {
                 data.tindakan_id = id;
             });
             // tabelTarif.draw();
@@ -642,7 +644,7 @@
 
     function tarifPembulatan() {
         var tarifTotal = parseInt($('#tarif_asli').val());
-        var pembulatan = parseInt(Math.ceil(tarifTotal/1000)*1000);
+        var pembulatan = parseInt(Math.ceil(tarifTotal / 1000) * 1000);
         $('#pembulatan_asli').val(pembulatan);
         $('#pembulatan').val(numeral(pembulatan).format('0,0'));
     }
@@ -657,12 +659,13 @@
     }
 
     function emptyInput() {
-        $("form#formTindakan :input:not('.ignore')").each(function(){
+        $("form#formTindakan :input:not('.ignore')").each(function () {
             var input = $(this);
             input.val(0);
         });
         $('#jenis_tarif').val('pilih');
     }
+
 </script>
 
 @endpush
