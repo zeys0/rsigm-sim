@@ -62,23 +62,25 @@
                                 <label class="col-md-4 col-form-label" style="text-align: left;">Unit</label>
                                 <div class="col-md-8 p-0">
                                     <input id="id" name="id" type="hidden">
-                                    <input type="text" id="unit" name="unit"
-                                        class="form-control input-full required" required data-parsley-errors-messages-disabled>
+                                    <input type="text" id="unit" name="unit" class="form-control input-full required"
+                                        required data-parsley-errors-messages-disabled>
                                 </div>
                             </div>
                             <div class="form-group form-inline">
                                 <label class="col-md-4 col-form-label" style="text-align: left;">Deskripsi</label>
                                 <div class="col-md-8 p-0">
-                                    <input type="text" id="deskripsi" name="deskripsi" class="form-control input-full required">
+                                    <input type="text" id="deskripsi" name="deskripsi"
+                                        class="form-control input-full required">
                                 </div>
                             </div>
                             <div class="form-group form-inline">
                                 <label class="col-md-4 col-form-label" style="text-align: left;">Jenis Tarif</label>
                                 <div class="col-md-8 p-0">
-                                    <select id="jenis_tarif_id" name="jenis_tarif_id" class="form-control select2 required" style="width: 100%;">
-                                    @foreach($tarifJenis as $tarif)
-                                    <option value="{{ $tarif->id }}">{{ $tarif->nama_tarif_jenis }}</option>
-                                    @endforeach
+                                    <select id="jenis_tarif_id" name="jenis_tarif_id"
+                                        class="form-control select2 required" style="width: 100%;">
+                                        @foreach($tarifJenis as $tarif)
+                                        <option value="{{ $tarif->id }}">{{ $tarif->nama_tarif_jenis }}</option>
+                                        @endforeach
                                     </select>
                                 </div>
                             </div>
@@ -87,7 +89,7 @@
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Kembali</button>
                 <button id="btn-simpan" type="button" class="btn btn-primary">Simpan</button>
             </div>
         </div>
@@ -105,10 +107,10 @@
             sort: true,
             processing: true,
             serverSide: true,
-            order: [ 
-              [1, 'asc'],
-              [2, 'asc'],
-              [3, 'asc']
+            order: [
+                [1, 'asc'],
+                [2, 'asc'],
+                [3, 'asc']
             ],
             ajax: {
                 headers: {
@@ -122,7 +124,7 @@
                     width: '40px',
                     class: 'text-center',
                     orderable: false,
-                    searchable: false 
+                    searchable: false
                 },
                 {
                     data: 'master_departemen.master_instalasi.nama'
@@ -134,7 +136,7 @@
                     data: 'unit'
                 },
                 {
-                    data: 'deskripsi' 
+                    data: 'deskripsi'
                 },
                 {
                     data: 'master_jenis_tarif.nama_tarif_jenis'
@@ -200,7 +202,7 @@
                 }).submit();
             }
         });
-       
+
         $('#form-detail').on('keyup', function () {
             var kosong = 0;
             $('.required').each(function (i, obj) {

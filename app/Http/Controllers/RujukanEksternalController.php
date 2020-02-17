@@ -34,13 +34,10 @@ class RujukanEksternalController extends Controller
 
     public function edit($id)
     {
-        // $logRujukanEksternal = LogRujukanEksternal::where('log_rujukan_eksternal.id', '=', $id);
         $logRujukanEksternal = LogRujukanEksternal::find($id);
         $logPendaftaran = LogPendaftaran::with('pasien')->find($logRujukanEksternal->log_pendaftaran_id);
         $information = json_decode($logRujukanEksternal->information);
-        // dd($information);
         $monitoring = $information->monitoring_list;
-        // dd($monitoring);
         $dataPasien = Pasien::find($logRujukanEksternal->pasien_id);
         $dataDokter = Karyawan::find($logRujukanEksternal->dokter_id);
         $dataPerawat = Users::find($logRujukanEksternal->user_id);
@@ -109,9 +106,6 @@ class RujukanEksternalController extends Controller
     public function update(Request $request)
     {
         $rujukan = LogRujukanEksternal::find($request->rujukan_id);
-        // $lastMonitoring = json_decode($rujukan->information);
-        // $currentMonitoring     = $lastMonitoring->monitoring_list;
-
         if (isset($request->status_transfer)) {
             for ($i = 0; $i < count($request->status_transfer); $i++) {
                 $monitoring[]   = array(

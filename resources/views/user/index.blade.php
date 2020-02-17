@@ -148,7 +148,7 @@
                     </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Kembali</button>
                 <button type="button" id="btn-submit" class="btn btn-success">Tambah data</button>
                 </form>
             </div>
