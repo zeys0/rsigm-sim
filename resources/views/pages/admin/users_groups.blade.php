@@ -288,7 +288,7 @@
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
-            url: '{{url("admin/usersGroups/getGroupsMenu")}} ',
+            url: '{{url("admin/usersGroups/getGroupsMenu")}}  ',
             method: 'POST',
             data: {
                 id: id
