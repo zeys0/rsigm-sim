@@ -43,6 +43,15 @@ Route::group(
         Route::group(
             ['middleware' => 'aksesmenu'],
             function () {
+
+                Route::get('home', 'HomeController@index');
+                Route::get('testForm', 'PendaftaranController@testForm');
+                Route::prefix('dashboard')->group(
+                    function () {
+                        Route::get('countData', 'DashboardController@headerCount');
+                    }
+                );
+
                 Route::prefix('admin')->group(
                     function () {
 
@@ -69,7 +78,12 @@ Route::group(
 
                         Route::prefix('karyawan')->group(
                             function () {
-                                Route::get('countData', 'DashboardController@headerCount');
+                                Route::get('/', 'KaryawanController@index');
+                                Route::post('data', 'KaryawanController@data');
+                                Route::get('detail', 'KaryawanController@detail');
+                                Route::post('create', 'KaryawanController@create');
+                                Route::post('update', 'KaryawanController@update');
+                                Route::post('delete', 'KaryawanController@delete');
                             }
                         );
 
