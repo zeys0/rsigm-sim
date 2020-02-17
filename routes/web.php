@@ -139,14 +139,17 @@ Route::group(
                             }
                         );
 
-                        Route::prefix('oralScreening')->group(
+                        Route::prefix('tindakan')->group(
                             function () {
-                                Route::get('', 'OralScreeningController@index');
-                                Route::post('update', 'OralScreeningController@update');
-                                Route::post('updateOdontogram', 'OralScreeningController@updateOdontogram');
-                                Route::post('store', 'OralScreeningController@dataOralScreening');
-                                Route::get('dataDetailOralScreening', 'OralScreeningController@formOralScreening');
-                                Route::post('list-antrian', 'OralScreeningController@listAntrian');
+                                Route::get('/', 'TindakanController@umum');
+                                Route::get('gizi', 'TindakanController@gizi');
+                                Route::get('rawatinap', 'TindakanController@rawatInap');
+                                Route::post('update', 'TindakanController@update');
+                                Route::post('create', 'TindakanController@create');
+                                Route::post('delete', 'TindakanController@delete');
+                                Route::post('hapus', 'TindakanController@hapus');
+                                Route::get('data', 'TindakanController@data');
+                                Route::get('data-tarif', 'TindakanController@dataTarif');
                             }
                         );
 
