@@ -172,17 +172,6 @@ Route::group(
                             }
                         );
 
-                        Route::prefix('oralScreening')->group(
-                            function () {
-                                Route::get('', 'OralScreeningController@index');
-                                Route::post('update', 'OralScreeningController@update');
-                                Route::post('updateOdontogram', 'OralScreeningController@updateOdontogram');
-                                Route::post('store', 'OralScreeningController@dataOralScreening');
-                                Route::get('dataDetailOralScreening', 'OralScreeningController@formOralScreening');
-                                Route::post('list-antrian', 'OralScreeningController@listAntrian');
-                            }
-                        );
-
                         Route::prefix('obat-kategori')->group(
                             function () {
                                 Route::get('/', 'ObatKategoriController@index');
