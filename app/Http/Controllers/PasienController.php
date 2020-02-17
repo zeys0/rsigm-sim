@@ -93,9 +93,9 @@ class PasienController extends Controller
         $save = $pasien->save();
 
         if ($save) {
-            return redirect()->route('pasien.index')->with('success', 'Data Berhasil disimpan');
+            return redirect()->url('admin/pasien')->with('success', 'Data Berhasil disimpan');
         } else {
-            return redirect()->route('pasien.index')->with('failed', 'Data Gagal disimpan');
+            return redirect()->url('admin/pasien')->with('failed', 'Data Gagal disimpan');
         }
     }
 
@@ -119,7 +119,7 @@ class PasienController extends Controller
         $html2pdf       = new Html2Pdf('L', 'BUSINESS_CARD_ISO7810', 'en');
         ob_end_clean();
         $html2pdf->writeHTML($content);
-        $html2pdf->output(); 
+        $html2pdf->output();
     }
 
     public function cetakKartu(Request $request)

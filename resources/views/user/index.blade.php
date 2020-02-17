@@ -96,7 +96,7 @@
 
 <div class="modal fade" id="modalAddUser" tabindex="-1" role="dialog" aria-labelledby="modalAddUserLabel"
     aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header" id="header-modal">
                 <h5 class="modal-title" id="modalAddUserLabel">Add User</h5>
@@ -148,7 +148,7 @@
                     </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Kembali</button>
                 <button type="button" id="btn-submit" class="btn btn-success">Tambah data</button>
                 </form>
             </div>
@@ -171,7 +171,7 @@
             serverSide: true,
             order: [2, 'ASC'],
             ajax: {
-                url: "{{route('users.index')}}",
+                url: "{{url('admin/users')}}",
                 type: 'get',
             },
             columns: [{
@@ -206,7 +206,7 @@
             $('#btn-simpan').attr('class', 'btn btn-success');
             $('#btn-simpan').html('Simpan');
             $('.modal-title').text('Tambah data');
-            $('#formAddUser').attr('action', '{{ route("users.store") }}');
+            $('#formAddUser').attr('action', '{{ url("admin/users/store") }}');
             $('#formAddUser')[0].reset();
             $('#email_error').html('');
             $('#username_error').html('');
