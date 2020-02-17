@@ -95,16 +95,16 @@ class LogSpesialisRepository implements LogRepository
 
         if ($status_finalisasi == 'All') {
             if ($pasienId == 'semua') {
-                $pasienId = '%%';
+                $pasienId = '';
             }
 
             if ($dokterId == 'semua') {
-                $dokterId == '%%';
+                $dokterId == '';
             }
-            return LogSpesialis::where(DB::raw('LEFT(log_spesialis.datetime,10)'), '>=', date('Y-m-d', strtotime($startDate)))->where(DB::raw('LEFT(log_spesialis.datetime,10)'), '<=', date('Y-m-d', strtotime($endDate)))->where('log_spesialis.dokter_id', 'like', $dokterId)->where('log_spesialis.pasien_id', 'like', $pasienId)->where('log_spesialis.unit_id', $poli)
+            return LogSpesialis::where(DB::raw('LEFT(log_spesialis.datetime,10)'), '>=', date('Y-m-d', strtotime($startDate)))->where(DB::raw('LEFT(log_spesialis.datetime,10)'), '<=', date('Y-m-d', strtotime($endDate)))->where('log_spesialis.dokter_id', 'like', '%' . $dokterId . '%')->where('log_spesialis.pasien_id', 'like', '%' . $pasienId . '%')->where('log_spesialis.unit_id', $poli)
                 ->with('pasien: nomor_rm,nama,kelamin')
                 ->with('pendaftaran: id,nomor_pendaftaran')
-                ->with('dokter:id,nama');
+                ->with('dokter: id, nama');
         }
     }
 

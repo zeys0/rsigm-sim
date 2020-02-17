@@ -25,6 +25,11 @@ class Karyawan extends Model
 
     public function logIgd()
     {
-        return $this->hasMany('App\LogIgd', 'id', 'pasien_id');
+        return $this->hasMany('App\LogIgd', 'id', 'dokter_id');
+    }
+
+    public function logSpesialis()
+    {
+        return $this->hasMany('App\LogSpesialis', 'id', 'dokter_id');
     }
 }

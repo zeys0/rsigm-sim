@@ -32,6 +32,21 @@ class LogIgdRepository implements LogRepository
 
     public function getInRangeWithDokterAndPasien($startDate, $endDate, $dokterId, $pasienId, $status_finalisasi)
     {
+
+        if ($status_finalisasi == 'All') {
+            if ($pasienId == 'semua') {
+                $pasienId = '';
+            }
+
+            if ($dokterId == 'semua') {
+                $dokterId == '';
+            }
+            return LogSpesialis::where(DB::raw('LEFT(log_spesialis.datetime,10)'), '>=', date('Y-m-d', strtotime($startDate)))->where(DB::raw('LEFT(log_spesialis.datetime,10)'), '<=', date('Y-m-d', strtotime($endDate)))->where('log_spesialis.dokter_id', 'like', '%' . $dokterId . '%')->where('log_spesialis.pasien_id', 'like', '%' . $pasienId . '%')->where('log_spesialis.unit_id', $poli)
+                ->with('pasien: nomor_rm,nama,kelamin')
+                ->with('pendaftaran: id,nomor_pendaftaran')
+                ->with('dokter: id, nama');
+        }
+
         if ($dokterId == 'semua' && $pasienId != 'semua') {
             $filterId = $pasienId;
             $type = 'pasien_id';
