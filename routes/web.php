@@ -133,8 +133,6 @@ Route::group(
                                 Route::post('store/{id}', 'PasienController@dataRiwayatPasien');
                                 Route::post('storeondotogram/{id}', 'PasienController@dataRiwayatPasienOndotogram');
                                 Route::post('dataPasien', 'PasienController@dataListPasien');
-                                Route::get('cetaklabel/{id}', 'PasienController@cetakLabel');
-                                Route::get('cetakkartu/{id}', 'PasienController@cetakKartu');
                                 Route::post('updateAlergi', 'PasienController@updateAlergi');
                             }
                         );
@@ -209,6 +207,25 @@ Route::group(
                     function () {
                         Route::get('{id}/profil', 'UsersController@profil');
                         Route::post('checkUser', 'UsersController@check_user_exist');
+                    }
+                );
+
+                Route::prefix('pendaftaran')->group(
+                    function () {
+                        Route::get('/', 'PendaftaranController@index');
+                        Route::get('form', 'PendaftaranController@formPendaftaran');
+                        Route::post('store', 'PendaftaranController@dataPendaftaranPasien');
+                        Route::post('create', 'PendaftaranController@createPendaftaranPasien');
+                        Route::get('checkKtp', 'PendaftaranController@validasiKtp');
+                        Route::get('checkSim', 'PendaftaranController@validasiSim');
+                        Route::get('checkPassport', 'PendaftaranController@validasiPassport');
+                        Route::get('getLastRiwayatPasien', 'PendaftaranController@getRiwayatPasienOralScreening');
+                        Route::get('getSubInstalasi', 'PendaftaranController@subInstalasi');
+                        Route::get('cetakformulir/{id}', 'PendaftaranController@pdfFormulir');
+                        Route::get('cetaklabel/{id}', 'PasienController@cetakLabel');
+                        Route::get('cetakkartu/{id}', 'PasienController@cetakKartu');
+                        Route::get('detail/{id}', 'PendaftaranController@subInstalasi');
+                        Route::get('{id}', 'PendaftaranController@detailKunjunganPasien');
                     }
                 );
 
