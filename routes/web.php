@@ -116,8 +116,6 @@ Route::group(
                                 Route::post('store/{id}', 'PasienController@dataRiwayatPasien');
                                 Route::post('storeondotogram/{id}', 'PasienController@dataRiwayatPasienOndotogram');
                                 Route::post('dataPasien', 'PasienController@dataListPasien');
-                                Route::get('cetaklabel/{id}', 'PasienController@cetakLabel');
-                                Route::get('cetakkartu/{id}', 'PasienController@cetakKartu');
                                 Route::post('updateAlergi', 'PasienController@updateAlergi');
                             }
                         );
@@ -204,6 +202,8 @@ Route::group(
                         Route::get('getLastRiwayatPasien', 'PendaftaranController@getRiwayatPasienOralScreening');
                         Route::get('getSubInstalasi', 'PendaftaranController@subInstalasi');
                         Route::get('cetakformulir/{id}', 'PendaftaranController@pdfFormulir');
+                        Route::get('cetaklabel/{id}', 'PasienController@cetakLabel');
+                        Route::get('cetakkartu/{id}', 'PasienController@cetakKartu');
                         Route::get('detail/{id}', 'PendaftaranController@subInstalasi');
                         Route::get('{id}', 'PendaftaranController@detailKunjunganPasien');
                     }
