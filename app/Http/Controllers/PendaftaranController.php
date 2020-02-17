@@ -65,46 +65,43 @@ class PendaftaranController extends Controller
         $instalasi              = MasterInstalasi::get();
         $unitRawatJalan         = MasterUnit::where('deleted_at', '=', null)
             ->whereHas(
-                'master_departemen', 
+                'master_departemen',
                 function ($master_departemen) use ($request) {
                     $master_departemen->where('nama', '<>', 'Poli Penunjang');
                     $master_departemen->whereHas(
-                        'master_instalasi', 
+                        'master_instalasi',
                         function ($master_instalasi) use ($request) {
                             $master_instalasi->where('id', '=', $request->id);
                         }
                     );
-                    
                 }
             )
             ->orderBy('unit', 'ASC')->get();
         $unitIgd         = MasterUnit::where('deleted_at', '=', null)
             ->whereHas(
-                'master_departemen', 
+                'master_departemen',
                 function ($master_departemen) use ($request) {
                     $master_departemen->where('nama', '<>', 'Poli Penunjang');
                     $master_departemen->whereHas(
-                        'master_instalasi', 
+                        'master_instalasi',
                         function ($master_instalasi) use ($request) {
                             $master_instalasi->where('id', '=', $request->id);
                         }
                     );
-                    
                 }
             )
             ->orderBy('unit', 'ASC')->get();
         $unitRawatInap         = MasterUnit::where('deleted_at', '=', null)
             ->whereHas(
-                'master_departemen', 
+                'master_departemen',
                 function ($master_departemen) use ($request) {
                     $master_departemen->where('nama', '<>', 'Poli Penunjang');
                     $master_departemen->whereHas(
-                        'master_instalasi', 
+                        'master_instalasi',
                         function ($master_instalasi) use ($request) {
                             $master_instalasi->where('id', '=', $request->id);
                         }
                     );
-                    
                 }
             )
             ->orderBy('unit', 'ASC')->first();
@@ -152,7 +149,7 @@ class PendaftaranController extends Controller
                                 break;
                             case "Spesialis":
                                 $getSpesialis = $dataPendaftaranPasien->log_spesialis->first();
-                                
+
                                 if ($getSpesialis) {
                                     if ($getSpesialis->status == "Ready") {
                                         $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->master_unit->unit . '<br>';
@@ -211,29 +208,29 @@ class PendaftaranController extends Controller
                 'action_modal',
                 function ($dataPendaftaranPasien) {
                     return  '<a class="btn btn-xs btn-round btn-success btn-trig" 
-                                    data-id="'.$dataPendaftaranPasien->pasien->id.'"
-                                    data-iddaftar= "'.$dataPendaftaranPasien->id.'" 
-                                    data-nopendaftaran="'.$dataPendaftaranPasien->nomor_pendaftaran.'" 
-                                    data-norm="'.$dataPendaftaranPasien->pasien->nomor_rm.'"
-                                    data-tglpendaftaran="'.$dataPendaftaranPasien->created_at.'"
-                                    data-tgllhr="'.$dataPendaftaranPasien->pasien->tanggal_lahir.'"
-                                    data-nama="'.$dataPendaftaranPasien->pasien->nama.'"
-                                    data-kelamin="'.$dataPendaftaranPasien->pasien->kelamin.'"
-                                    data-nikah="'.$dataPendaftaranPasien->pasien->status_pernikahan.'"
-                                    data-telp="'.$dataPendaftaranPasien->pasien->telp.'"
-                                    data-alamat="'.$dataPendaftaranPasien->pasien->alamat.'"
-                                    data-kelurahan="'.$dataPendaftaranPasien->pasien->wilayah_kelurahan->nama.'"
-                                    data-kecamatan="'.$dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->nama.'"
-                                    data-kota="'.$dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->nama.'"
-                                    data-provinsi="'.$dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi->nama.'"
+                                    data-id="' . $dataPendaftaranPasien->pasien->id . '"
+                                    data-iddaftar= "' . $dataPendaftaranPasien->id . '" 
+                                    data-nopendaftaran="' . $dataPendaftaranPasien->nomor_pendaftaran . '" 
+                                    data-norm="' . $dataPendaftaranPasien->pasien->nomor_rm . '"
+                                    data-tglpendaftaran="' . $dataPendaftaranPasien->created_at . '"
+                                    data-tgllhr="' . $dataPendaftaranPasien->pasien->tanggal_lahir . '"
+                                    data-nama="' . $dataPendaftaranPasien->pasien->nama . '"
+                                    data-kelamin="' . $dataPendaftaranPasien->pasien->kelamin . '"
+                                    data-nikah="' . $dataPendaftaranPasien->pasien->status_pernikahan . '"
+                                    data-telp="' . $dataPendaftaranPasien->pasien->telp . '"
+                                    data-alamat="' . $dataPendaftaranPasien->pasien->alamat . '"
+                                    data-kelurahan="' . $dataPendaftaranPasien->pasien->wilayah_kelurahan->nama . '"
+                                    data-kecamatan="' . $dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->nama . '"
+                                    data-kota="' . $dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->nama . '"
+                                    data-provinsi="' . $dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi->nama . '"
                                     >
                     <i class="la flaticon-search-2"></i> 
-                </a>'; 
+                </a>';
                 }
             )
 
             ->addIndexColumn()
-            ->rawColumns(['action', 'instalasi','action_modal'])
+            ->rawColumns(['action', 'instalasi', 'action_modal'])
             ->make(true);
     }
 
@@ -249,7 +246,7 @@ class PendaftaranController extends Controller
                 'status' => true,
                 'pendaftaranId' => $pendaftaranId,
                 'message' => 'Simpan data sukses.',
-                'data'  => $data, 
+                'data'  => $data,
             );
         } catch (\Exception $exception) {
             DB::rollback();
@@ -369,7 +366,7 @@ class PendaftaranController extends Controller
                 $response = array(
                     'status' => false,
                     'message' => 'Data ditemukan.',
-                    'data' => $getRiwayatPasienOralScreening, 
+                    'data' => $getRiwayatPasienOralScreening,
                     'selisih' => $diff,
                 );
             }
@@ -391,7 +388,7 @@ class PendaftaranController extends Controller
         LogSpesialisRepository $logSpesialisRepository,
         LogOralScreeningRepository $logOralScreeningRepository,
         MasterDataService $masterDataService
-    ) { 
+    ) {
         $logPendaftaran     = LogPendaftaran::where('id', '=', $id)->firstOrFail();
         $logSpesialisData   = LogSpesialis::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->where('status', '=', 'Ready')->get();
         $logIgdData         = LogIgd::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->where('status', '=', 'Ready')->count();
@@ -493,23 +490,20 @@ class PendaftaranController extends Controller
             'data' => '',
         );
 
-        return response()->json($response); 
+        return response()->json($response);
     }
 
-    public function pdfFormulir(Request $request) 
+    public function pdfFormulir(Request $request)
     {
 
         $data['data']       = LogPendaftaran::where('id', '=', $request->id)->with('pasien.pasien_pekerjaan')->first();
-        // dd($data['data']);
         $data['dataDetail'] = json_decode($data['data']->information);
         $data['data']->printedBy        = Auth::user()->name;
         $data['data']->printDate        = date('d/m/Y H:i:s', strtotime(now()));
-        //dd($data['dataDetail']);
         $content        = view('pages.pasien.pdf_formulir_pendaftaran_pasien', $data)->render();
         $html2pdf       = new Html2Pdf('P', 'A4', 'en');
         ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output();
     }
-
 }
