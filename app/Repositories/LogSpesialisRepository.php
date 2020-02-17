@@ -78,6 +78,7 @@ class LogSpesialisRepository implements LogRepository
     {
         return LogSpesialis::where(DB::raw('LEFT(`log_spesialis`.`datetime`, 10)'), '>=', date('Y-m-d', strtotime($startDate)))->where(DB::raw('LEFT(`log_spesialis`.`datetime`, 10)'), '<=', date('Y-m-d', strtotime($endDate)))->where('log_spesialis.unit_id', $poli)
             ->with('pasien')
+            ->with('dokter')
             ->with('pendaftaran:id,nomor_pendaftaran')
             ->orderBy('log_spesialis.datetime', 'asc');
     }
@@ -95,16 +96,23 @@ class LogSpesialisRepository implements LogRepository
 
         if ($status_finalisasi == 'All') {
             if ($pasienId == 'semua') {
-                $pasienId = '';
+                $pasienId = '%%';
+                $typePasien = 'like';
+            } else {
+                $typePasien = '=';
             }
 
             if ($dokterId == 'semua') {
-                $dokterId == '';
+                $dokterId == '%%';
+                $typeDokter = 'like';
+            } else {
+                $typeDokter = '=';
             }
-            return LogSpesialis::where(DB::raw('LEFT(log_spesialis.datetime,10)'), '>=', date('Y-m-d', strtotime($startDate)))->where(DB::raw('LEFT(log_spesialis.datetime,10)'), '<=', date('Y-m-d', strtotime($endDate)))->where('log_spesialis.dokter_id', 'like', '%' . $dokterId . '%')->where('log_spesialis.pasien_id', 'like', '%' . $pasienId . '%')->where('log_spesialis.unit_id', $poli)
-                ->with('pasien: nomor_rm,nama,kelamin')
-                ->with('pendaftaran: id,nomor_pendaftaran')
-                ->with('dokter: id, nama');
+
+            return LogSpesialis::where(DB::raw('LEFT(log_spesialis.datetime,10)'), '>=', date('Y-m-d', strtotime($startDate)))->where(DB::raw('LEFT(log_spesialis.datetime,10)'), '<=', date('Y-m-d', strtotime($endDate)))->where('log_spesialis.unit_id', $poli)->where('log_spesialis.dokter_id', $typeDokter, $dokterId)->where('log_spesialis.pasien_id', $typePasien, $pasienId)
+                ->with('pasien')
+                ->with('pendaftaran')
+                ->with('dokter');
         }
     }
 
