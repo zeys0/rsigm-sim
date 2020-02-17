@@ -103,7 +103,7 @@ class LogSpesialisRepository implements LogRepository
             }
 
             if ($dokterId == 'semua') {
-                $dokterId == '%%';
+                $dokterId = '%%';
                 $typeDokter = 'like';
             } else {
                 $typeDokter = '=';
