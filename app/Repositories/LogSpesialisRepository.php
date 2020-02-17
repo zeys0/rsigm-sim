@@ -76,23 +76,7 @@ class LogSpesialisRepository implements LogRepository
      */
     public function getInRange($startDate, $endDate, $poli)
     {
-        return LogSpesialis::where(
-            DB::raw('LEFT(`log_spesialis`.`datetime`, 10)'),
-            '>=',
-            date(
-                'Y-m-d',
-                strtotime($startDate)
-            )
-        )
-            ->where(
-                DB::raw('LEFT(`log_spesialis`.`datetime`, 10)'),
-                '<=',
-                date(
-                    'Y-m-d',
-                    strtotime($endDate)
-                )
-            )
-            ->where('log_spesialis.unit_id', $poli)
+        return LogSpesialis::where(DB::raw('LEFT(`log_spesialis`.`datetime`, 10)'), '>=', date('Y-m-d', strtotime($startDate)))->where(DB::raw('LEFT(`log_spesialis`.`datetime`, 10)'), '<=', date('Y-m-d', strtotime($endDate)))->where('log_spesialis.unit_id', $poli)
             ->with('pasien')
             ->with('pendaftaran:id,nomor_pendaftaran')
             ->orderBy('log_spesialis.datetime', 'asc');
@@ -108,24 +92,19 @@ class LogSpesialisRepository implements LogRepository
 
     public function getInRangeWithDokterAndPasien($startDate, $endDate, $dokterId, $pasienId, $status_finalisasi, $poli)
     {
-        if ($dokterId == 'semua' && $pasienId != 'semua') {
-            $filterId = $pasienId;
-            $type = 'pasien_id';
-        } else if ($dokterId != 'semua' && $pasienId == 'semua') {
-            $filterId = $dokterId;
-            $type = 'dokter_id';
-        } else {
-            return LogSpesialis::where(DB::raw('LEFT(log_spesialis.datetime,10)'), '>=', date('Y-m-d', strtotime($startDate)))->where(DB::raw('LEFT(log_spesialis.datetime,10)'), '<=', date('Y-m-d', strtotime($endDate)))->where('log_spesialis.dokter_id', $dokterId)->where('log_spesialis.pasien_id', $pasienId)->where('log_spesialis.status', $status_finalisasi)->where('log_spesialis.unit_id', $poli)
-                ->with('pasien: nomor_rm,nama,kelamin')
-                ->with('pendaftaran: id,nomor_pendaftaran')
-                ->with('dokter:nama');
-        }
 
         if ($status_finalisasi == 'All') {
-            return LogSpesialis::where(DB::raw('LEFT(log_spesialis.datetime,10)'), '>=', date('Y-m-d', strtotime($startDate)))->where(DB::raw('LEFT(log_spesialis.datetime,10)'), '<=', date('Y-m-d', strtotime($endDate)))->where('log_spesialis.' . $type, $filterId)->where('log_spesialis.unit_id', $poli)
+            if ($pasienId == 'semua') {
+                $pasienId = '%%';
+            }
+
+            if ($dokterId == 'semua') {
+                $dokterId == '%%';
+            }
+            return LogSpesialis::where(DB::raw('LEFT(log_spesialis.datetime,10)'), '>=', date('Y-m-d', strtotime($startDate)))->where(DB::raw('LEFT(log_spesialis.datetime,10)'), '<=', date('Y-m-d', strtotime($endDate)))->where('log_spesialis.dokter_id', 'like', $dokterId)->where('log_spesialis.pasien_id', 'like', $pasienId)->where('log_spesialis.unit_id', $poli)
                 ->with('pasien: nomor_rm,nama,kelamin')
                 ->with('pendaftaran: id,nomor_pendaftaran')
-                ->with('dokter:nama');
+                ->with('dokter:id,nama');
         }
     }
 

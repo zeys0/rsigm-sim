@@ -86,7 +86,7 @@
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label for="agama" class="form-label" style="text-align: left;">Dokter</label>
+                                <label for="dokter_id" class="form-label" style="text-align: left;">Dokter</label>
                                 <select id="dokter_id" name="dokter_id" class="form-control select2">
                                     <option value="semua" selected>-- Tampil Semua --</option>
                                     @foreach ($dokterList as $dokter)
@@ -95,7 +95,7 @@
                                 </select>
                             </div>
                             <div class="form-group">
-                                <label for="agama" class="form-label" style="text-align: left;">Nama pasien</label>
+                                <label for="pasien_id" class="form-label" style="text-align: left;">Nama pasien</label>
                                 <select id="pasien_id" name="pasien_id" class="form-control select2">
                                     <option value="semua" selected>-- Tampil Semua --</option>
                                     @foreach ($pasienList as $pasien)
