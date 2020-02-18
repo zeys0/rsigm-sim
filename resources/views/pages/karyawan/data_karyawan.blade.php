@@ -95,7 +95,7 @@
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Kembali</button>
                 <button id="btn-simpan" type="button" class="btn btn-primary">Simpan</button>
             </div>
         </div>
@@ -117,16 +117,39 @@
             serverSide: true,
             order: [1, 'ASC'],
             ajax: {
-                headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
                 url: "{{ url('admin/karyawan/data') }}",
                 method: 'POST',
             },
-            columns: [
-                { data: 'DT_RowIndex', width: '40px', class: 'text-center', orderable: false, searchable: false },
-                { data: 'nomor_induk', width: '100px', class: 'text-center' },
-                { data: 'nama' },
-                { data: 'tipe', width: '100px', class: 'text-center' },
-                { data: 'action', width: '50px', class: 'text-center', orderable: false, searchable: false }
+            columns: [{
+                    data: 'DT_RowIndex',
+                    width: '40px',
+                    class: 'text-center',
+                    orderable: false,
+                    searchable: false
+                },
+                {
+                    data: 'nomor_induk',
+                    width: '100px',
+                    class: 'text-center'
+                },
+                {
+                    data: 'nama'
+                },
+                {
+                    data: 'tipe',
+                    width: '100px',
+                    class: 'text-center'
+                },
+                {
+                    data: 'action',
+                    width: '50px',
+                    class: 'text-center',
+                    orderable: false,
+                    searchable: false
+                }
             ]
         });
 
@@ -269,5 +292,6 @@
         })
 
     });
+
 </script>
 @endpush

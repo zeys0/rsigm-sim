@@ -218,9 +218,9 @@
         $('.telp').html( "<i class='icon-phone'></i> &nbsp;&nbsp;" + element.telp);
         $('.alamat').html( "<i class='icon-map'></i> &nbsp;&nbsp;" + element.alamat+", "+element.kelurahan+", "+element.kecamatan+", "+element.kota+", "+element.provinsi);
         $('.modal-footer').html("<div class='btn-group'> "+
-                                    "<a href='/admin/cetaklabel/"+idPasien+"' class='btn btn-info' target='_blank'>"+ 
+                                    "<a href='/pendaftaran/cetaklabel/"+idPasien+"' class='btn btn-info' target='_blank'>"+ 
                                           "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak label</a>"+
-                                     "<a href='/admin/cetakkartu/"+idPasien+"' class='btn btn-success' target='_blank'>"+
+                                     "<a href='/pendaftaran/cetakkartu/"+idPasien+"' class='btn btn-success' target='_blank'>"+
                                            "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak kartu</a>"+
                                      "<a href='/pendaftaran/cetakformulir/"+idPendaftaran+"' class='btn btn-warning' target='_blank'>"+
                                            "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Formulir</a>"+

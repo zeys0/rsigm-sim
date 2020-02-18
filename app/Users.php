@@ -53,6 +53,6 @@ class Users extends Model
 
     public function users_groups()
     {
-        return $this->belongsTo('App\UsersGroups', 'id', 'users_groups_id');
+        return $this->belongsTo('App\UsersGroups', 'users_groups_id', 'id');
     }
 }

@@ -22,7 +22,7 @@
         <div class="col-md-12">
             <div class="card full-height">
                 <div class="card-body">
-                    <form action="{{route('pasien.update', $pasien->id)}}" method="post" id="form_edit">
+                    <form action="{{url('admin/pasien/update/'. $pasien->id)}}" method="post" id="form_edit">
                         @csrf
                         @method('put')
                         <input type="text" value="{{$pasien->id}}" name="id" hidden>
@@ -278,7 +278,7 @@
                             <div class="col-md-6">
                                 <div class="form-group form-inline">
                                     <div class="btn-group" style="margin-top: 20px;">
-                                        <a id="btn-batal" href="{{route('pasien.index')}}"
+                                        <a id="btn-batal" href="{{url('admin/pasien')}}"
                                             class="btn btn-lg btn-warning">Batal</a>
                                         <button id="btn-simpan" type="button"
                                             class="btn btn-lg btn-success">Simpan</button>
@@ -574,11 +574,11 @@
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    url: "{{ route('pasien.update', $pasien->id) }}",
+                    url: "{{ url('admin/pasien/update/'. $pasien->id) }}",
                     type: "post",
                     data: dataForm,
                 });
-                location.replace("{{route('pasien.index')}}");
+                location.replace("{{url('admin/pasien')}}");
             } else {
                 $('#overlay').hide();
                 swal.close();
