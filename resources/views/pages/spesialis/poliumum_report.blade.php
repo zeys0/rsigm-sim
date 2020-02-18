@@ -163,7 +163,7 @@
                         cache: true
                     },
                     placeholder: 'Pilih Dokter',
-                    minimunInputLength: 3,
+                    minimumInputLength: 3,
                 });
                 $('#pasien_id').select2({
                     ajax: {
@@ -185,7 +185,7 @@
                         cache: true
                     },
                     placeholder: 'Pilih Pasien',
-                    minimunInputLength: 3,
+                    minimumInputLength: 3,
                 });
             });
 
