@@ -35,13 +35,12 @@
             max-width: 1100px !important;
         }
     }
+
 </style>
 @endsection @section('body')
 <div class="panel-header bg-primary-gradient">
     <div class="page-inner py-5">
-        <div
-            class="d-flex align-items-left align-items-md-center flex-column flex-md-row"
-        >
+        <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
             <div>
                 <h2 class="text-white pb-2 fw-bold">Data Pasien</h2>
                 <h5 class="text-white op-7 mb-3">
@@ -57,51 +56,31 @@
             <div class="card full-height">
                 <div class="card-body">
                     <div class="table-responsive">
-                        <table
-                            id="tabel-data"
-                            class="display table table-striped"
-                            width="100%"
-                        >
+                        <table id="tabel-data" class="display table table-striped" width="100%">
                             <thead>
                                 <tr>
-                                    <th
-                                        style="text-align: center; vertical-align: middle;"
-                                    >
+                                    <th style="text-align: center; vertical-align: middle;">
                                         No
                                     </th>
-                                    <th
-                                        style="text-align: center; vertical-align: middle;"
-                                    >
+                                    <th style="text-align: center; vertical-align: middle;">
                                         No RM
                                     </th>
-                                    <th
-                                        style="text-align: center; vertical-align: middle;"
-                                    >
+                                    <th style="text-align: center; vertical-align: middle;">
                                         Nama Pasien
                                     </th>
-                                    <th
-                                        style="text-align: center; vertical-align: middle;"
-                                    >
+                                    <th style="text-align: center; vertical-align: middle;">
                                         Alamat Lengkap
                                     </th>
-                                    <th
-                                        style="text-align: center; vertical-align: middle;"
-                                    >
+                                    <th style="text-align: center; vertical-align: middle;">
                                         Kelamin
                                     </th>
-                                    <th
-                                        style="text-align: center; vertical-align: middle;"
-                                    >
+                                    <th style="text-align: center; vertical-align: middle;">
                                         Usia
                                     </th>
-                                    <th
-                                        style="text-align: center; vertical-align: middle;"
-                                    >
+                                    <th style="text-align: center; vertical-align: middle;">
                                         Alergi
                                     </th>
-                                    <th
-                                        style="text-align: center; vertical-align: middle;"
-                                    >
+                                    <th style="text-align: center; vertical-align: middle;">
                                         <i class="icon-grid"></i>
                                     </th>
                                 </tr>
@@ -114,10 +93,7 @@
     </div>
 </div>
 
-<div
-    class="flashdata-success"
-    data-flashdata="{{Session::get('success')}}"
-></div>
+<div class="flashdata-success" data-flashdata="{{Session::get('success')}}"></div>
 <div class="flashdata-failed" data-flashdata="{{Session::get('failed')}}"></div>
 @endsection @push('javascript')
 <!-- javascript body here -->
@@ -125,7 +101,7 @@
 <script type="text/javascript">
     $(".select2").select2();
 
-    $(document).ready(function() {
+    $(document).ready(function () {
         refresh_data();
     });
 
@@ -137,16 +113,17 @@
             sort: true,
             processing: true,
             serverSide: true,
-            order: [[1, "desc"]],
+            order: [
+                [1, "desc"]
+            ],
             ajax: {
                 headers: {
                     "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content")
                 },
-                url: "{{ route('pasien.dataPasien') }}",
+                url: "{{ url('admin/pasien/dataPasien') }}",
                 method: "POST"
             },
-            columns: [
-                {
+            columns: [{
                     data: "DT_RowIndex",
                     class: "text-center",
                     width: "20px",
@@ -170,7 +147,7 @@
                 {
                     data: null,
                     class: "text-center",
-                    render: function(data, type, row) {
+                    render: function (data, type, row) {
                         var today = new Date();
                         tglLahir = new Date(row.tanggal_lahir);
                         var age = Math.floor(
@@ -192,6 +169,7 @@
             ]
         });
     }
+
 </script>
 
 <script>
@@ -211,5 +189,6 @@
             icon: "error"
         });
     }
+
 </script>
 @endpush

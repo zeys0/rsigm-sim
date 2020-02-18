@@ -38,7 +38,7 @@
                     </div>
                     @endif
 
-                    <a class="btn btn-primary my-2" role="button" href="{{ route('users.index') }}">Kembali</a>
+                    <a class="btn btn-primary my-2" role="button" href="{{ url('users/') }}">Kembali</a>
 
                     <form method="POST" action="{{ url('admin/users/' . $user->id) }}" accept-charset="UTF-8"
                         class="form-horizontal form-bordered" enctype="multipart/form-data">

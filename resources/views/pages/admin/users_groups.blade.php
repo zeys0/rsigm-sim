@@ -84,7 +84,7 @@
                     </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Kembali</button>
                 <button type="button" class="btn btn-primary" id="btn-simpan">Tambahkan akses</button>
                 </form>
             </div>
@@ -133,7 +133,7 @@
             $('#header-modal').css('color', '#fff');
             $('#btn-simpan').attr('class', 'btn btn-success');
             $('.modal-title').text('Tambah data');
-            $('#formAuth').attr('action', '{{ url("admin/usersGroups/create") }}');
+            $('#formAuth').attr('action', '{{ url("admin/usersGroups/store") }}');
             $('#tambahModal').modal('show');
         });
 

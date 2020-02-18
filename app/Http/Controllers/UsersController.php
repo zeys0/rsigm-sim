@@ -57,7 +57,6 @@ class UsersController extends Controller
                                     data-email="'           . $data->email    . '"
                                 ><i class="icon-note"></i></button>';
                     }
-                    // href="' . route('users.edit', $data->id) . '" role="submit"
                 )
                 ->make(true);
         };
