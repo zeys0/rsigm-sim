@@ -24,11 +24,7 @@ class RawatInapController extends Controller
 
     public function report()
     {
-        $pasienId   = LogRawatInap::distinct()->get('pasien_id');
-        $dokterId   = LogRawatInap::distinct()->get('dokter_id');
-        $pasienList = Pasien::whereIn('id', $pasienId)->get();
-        $dokterList = Karyawan::whereIn('id', $dokterId)->get();
-        return view('pages.rawat_inap.report_rawat_inap', compact('dokterList', 'pasienList')); 
+        return view('pages.rawat_inap.report_rawat_inap'); 
     }
 
     public function list(Request $request, DatatableService $datatableService, RawatInapRepository $RawatInapRepository)
@@ -36,7 +32,7 @@ class RawatInapController extends Controller
         if ($request->status_finalisasi == "All" && $request->filter_dokter == "semua" && $request->filter_pasien == "semua") {
             $data = $RawatInapRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir);
         } else if ($request->status_finalisasi == "All") {
-            $data = $RawatInapRepository->getInRangeWithStatusFilter($request->tanggal_awal, $request->tanggal_akhir, $request->filter_dokter, $request->filter_pasien);
+            $data = $RawatInapRepository->getInRangeWithStatusFilter($request->tanggal_awal, $request->tanggal_akhir, $request->status_finalisasi, $request->filter_dokter, $request->filter_pasien);
         }
 
         return $datatableService->logTransaction(

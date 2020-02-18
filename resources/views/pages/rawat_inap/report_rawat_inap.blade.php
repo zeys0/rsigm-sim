@@ -89,27 +89,19 @@
                                 <label for="filter" class="form-label" style="text-align: left;">Filter Dokter</label>
                                 <select id="filter_dokter" name="filter_dokter"
                                     class="form-control select2">
-                                    <option value="semua" selected>-- Tampil Semua --</option>
-                                    @foreach($dokterList as $dokter)
-                                    <option value="{{ $dokter->id }}"> {{ $dokter->nama }}</option>
-                                    @endforeach 
                                 </select>
                             </div>
                             <div class="form-group">
                                 <label for="filter" class="form-label" style="text-align: left;">Filter Pasien</label>
                                 <select id="filter_pasien" name="filter_pasien"
                                     class="form-control select2">
-                                    <option value="semua" selected>-- Tampil Semua --</option>
-                                    @foreach($pasienList as $pasien)
-                                    <option value="{{ $pasien->id }}"> {{ $pasien->nama }}</option>
-                                    @endforeach 
                                 </select>
                             </div>
                             <div class="form-group">
                                 <button type="button" id="btn-refresh"
                                     class="btn form-control btn-default btn-border btn-round" onclick="refresh_data();">
                                     <i class="fas fa-search"></i> Cari
-                                </button>
+                                </button> 
                             </div>
                             <div class="form-group">
                                 <button type="button" id="btn-refresh"
