@@ -77,9 +77,6 @@ class PoliUmumController extends Controller
      */
     public function report()
     {
-        $dokterList = Karyawan::where('tipe', '=', 'Dokter')->get();
-        $pasienListId = LogSpesialis::distinct()->where('unit_id', '=', 3)->get('pasien_id');
-        $pasienList = Pasien::whereIn('id', $pasienListId)->get();
-        return view('pages.spesialis.poliumum_report', compact('dokterList', 'pasienList'));
+        return view('pages.spesialis.poliumum_report');
     }
 }
