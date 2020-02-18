@@ -162,4 +162,20 @@ class KaryawanController extends Controller
             ->addIndexColumn()
             ->make(true);
     }
+
+    public function getDokter(Request $request)
+    {
+        $dokter = Karyawan::select('id', 'nama')->where('tipe', '=', 'Dokter')->where('nama', 'like', '%' . $request->q . '%')->get()->toArray();
+        $data[] = [
+            'id' => 'semua',
+            'text' => '-- Tampil semua -- '
+        ];
+        foreach ($dokter as $dataDokter) {
+            $data[] = [
+                'id' => $dataDokter['id'],
+                'text' => $dataDokter['nama'],
+            ];
+        }
+        return response()->json($data);
+    }
 }

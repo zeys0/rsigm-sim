@@ -19,12 +19,7 @@ class PoliPerioController extends Controller
 
     public function report() 
     { 
-        $pasienId   = LogSpesialis::distinct()->where('unit_id', "12")->get('pasien_id');
-        $dokterId   = LogSpesialis::distinct()->where('unit_id', "12")->get('dokter_id');
-        $pasienList = Pasien::whereIn('id', $pasienId)->get();
-        $dokterList = Karyawan::whereIn('id', $dokterId)->get();
-
-        return view('pages.spesialis.report_poli_perio', compact('dokterList', 'pasienList'));
+        return view('pages.spesialis.report_poli_perio');
     }
 
     public function listAntrian(Request $request, DatatableService $datatableService, LogSpesialisRepository $logSpesialisRepository)

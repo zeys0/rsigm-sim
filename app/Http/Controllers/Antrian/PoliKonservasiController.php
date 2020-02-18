@@ -19,12 +19,7 @@ class PoliKonservasiController extends Controller
 
     public function report() 
     { 
-        $pasienId   = LogSpesialis::distinct()->where('unit_id', "10")->get('pasien_id');
-        $dokterId   = LogSpesialis::distinct()->where('unit_id', "10")->get('dokter_id');
-        $pasienList = Pasien::whereIn('id', $pasienId)->get();
-        $dokterList = Karyawan::whereIn('id', $dokterId)->get();
-
-        return view('pages.spesialis.report_poli_konservasi', compact('dokterList', 'pasienList'));
+        return view('pages.spesialis.report_poli_konservasi');
     }
 
     public function listAntrian(Request $request, DatatableService $datatableService, LogSpesialisRepository $logSpesialisRepository)
@@ -44,11 +39,12 @@ class PoliKonservasiController extends Controller
 
     public function list(Request $request, DatatableService $datatableService, LogSpesialisRepository $logSpesialisRepository)
     {
-        if ($request->status_finalisasi == "All" && $request->filter_dokter == "semua" && $request->filter_pasien == "semua" ) {
+        if ($request->status_finalisasi == "All" && $request->dokter_id == 'semua' && $request->pasien_id == 'semua') {
             $data = $logSpesialisRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir, $request->unit_id);
-        } else if ($request->status_finalisasi == "All") {
-            $data = $logSpesialisRepository->getInRangeWithStatus($request->tanggal_awal, $request->tanggal_akhir, $request->filter_dokter, $request->filter_pasien, $request->unit_id);
+        } else {
+            $data = $logSpesialisRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->filter_dokter, $request->filter_pasien, $request->status_finalisasi, $request->unit_id);
         }
+        
         return $datatableService->logTransaction(
             $data,
             function ($datum) {

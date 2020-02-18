@@ -39,6 +39,12 @@ Route::group(
                 Route::get('get', 'WilayahController@getAlamat');
             }
         );
+        
+        Route::get('spesialis/excel', 'MasterPrintLaporanController@lapSpesialisToExcel');
+        Route::get('spesialis/pdf', 'MasterPrintLaporanController@lapSpesialisToPdf');
+        Route::get('karyawan/getDokter', 'KaryawanController@getDokter');
+        Route::get('pasien/getPasien', 'PasienController@getPasien');
+
 
         Route::group(
             ['middleware' => 'aksesmenu'],
@@ -276,10 +282,10 @@ Route::group(
                         Route::get('{id}', 'RadiologiController@show');
                     }
                 );
-
+                
                 Route::prefix('spesialis')->group(
                     function () {
-
+                                                
                         Route::prefix('poli-anak')->group(
                             function () {
                                 Route::get('', 'Antrian\PoliAnakController@index');
@@ -336,14 +342,12 @@ Route::group(
 
                         Route::prefix('poli-penyakit-mulut')->group(
                             function () {
-                                Route::get('', 'Antrian\PoliPenyakitMulutControlle@index');
-                                Route::post('/list-antrian', 'Antrian\PoliPenyakitMulutControlle@listAntrian');
-                                Route::get('/list', 'Antrian\PoliPenyakitMulutControlle@list');
-                                Route::get('/report', 'Antrian\PoliPenyakitMulutControlle@report');
+                                Route::get('', 'Antrian\PoliPenyakitMulutController@index');
+                                Route::post('/list-antrian', 'Antrian\PoliPenyakitMulutController@listAntrian');
+                                Route::get('/list', 'Antrian\PoliPenyakitMulutController@list');
+                                Route::get('/report', 'Antrian\PoliPenyakitMulutController@report');
                             }
                         );
-                        Route::get('/print/pdf', 'MasterPrintLaporanController@lapSpesialisToPdf');
-                        Route::get('/print/excel', 'MasterPrintLaporanController@lapSpesialisToExcel');
                         Route::get('poli-umum', 'Antrian\PoliUmumController@index');
                         Route::post('poli-umum/list', 'Antrian\PoliUmumController@list');
 

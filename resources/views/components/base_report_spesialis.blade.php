@@ -89,20 +89,12 @@
                                 <label for="filter" class="form-label" style="text-align: left;">Filter Dokter</label>
                                 <select id="filter_dokter" name="filter_dokter"
                                     class="form-control select2">
-                                    <option value="semua" selected>-- Tampil Semua --</option>
-                                    @foreach($dokterList as $dokter)
-                                    <option value="{{ $dokter->id }}"> {{ $dokter->nama }}</option>
-                                    @endforeach 
                                 </select>
                             </div>
                             <div class="form-group">
                                 <label for="filter" class="form-label" style="text-align: left;">Filter Pasien</label>
                                 <select id="filter_pasien" name="filter_pasien"
                                     class="form-control select2">
-                                    <option value="semua" selected>-- Tampil Semua --</option>
-                                    @foreach($pasienList as $pasien)
-                                    <option value="{{ $pasien->id }}"> {{ $pasien->nama }}</option>
-                                    @endforeach 
                                 </select>
                             </div>
                             <div class="form-group">
@@ -153,7 +145,53 @@
         <script type="text/javascript">
             $(document).ready(function () {
                 refresh_data();
+                $('#filter_pasien').select2({
+                    minimalInputLength: 3,
+                    ajax: {
+                        url: '{{ url("pasien/getPasien") }}',
+                        dataType: 'json', 
+                        type: 'GET', 
+                        delay: 500, 
+                        data: function (params) {
+                            return {
+                            q: params.term, // search term
+                            page: params.page || 1
+                            };
+                        },
+                        processResults: function (data, params) {
+                            return {
+                            results: data
+                            }
+                        }, 
+                        cache: true
+                    },
+                    placeholder: "Pilih Pasien",
+                    minimumInputLength: 3,
+                });
 
+                $('#filter_dokter').select2({
+                    ajax: {
+                        url: '{{ url("karyawan/getDokter") }}',
+                        dataType: 'json',
+                        type: 'GET', 
+                        delay: 500, 
+                        data: function (params) {
+                            return {
+                            q: params.term, // search term
+                            page: params.page || 1
+
+                            };
+                        },
+                        processResults: function (data, params) {
+                            return {
+                            results: data
+                            }
+                        }, 
+                        cache: true
+                    },
+                    placeholder: "Pilih Dokter",
+                    minimumInputLength: 3,
+                });
         });
 
             function refresh_data() {
@@ -234,7 +272,7 @@
 
                 
 
-                window.location = '{{ url("spesialis/print/excel?") }}' +
+                window.location = '{{ url("spesialis/excel?") }}' +
                 'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + 
                 '&status_finalisasi=' + status_finalisasi + '&filter_pasien='+ filter_pasien + '&filter_dokter='+ filter_dokter +
                 '&unit_id='+ unit_id;
@@ -249,7 +287,7 @@
                 var status_finalisasi = 'All';
                 
 
-                window.open ('{{ url("spesialis/print/pdf?") }}' + 
+                window.open ('{{ url("spesialis/pdf?") }}' + 
                 'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + 
                 '&status_finalisasi=' + status_finalisasi + '&filter_pasien='+ filter_pasien + '&filter_dokter='+ filter_dokter +
                 '&unit_id='+ unit_id + '&_blank');
