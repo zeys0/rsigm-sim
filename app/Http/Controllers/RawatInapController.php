@@ -143,4 +143,54 @@ class RawatInapController extends Controller
 
         return response()->json($response);
     }
+
+    public function dataPasienSelectOption(Request $request)
+    {
+        $data_pasien = Pasien::select('id', 'nama')                 
+            ->where('deleted_at', '=', null) 
+            ->where(DB::raw('UPPER(nama)'), 'like', '%' . strtoupper($request->q) . '%')
+            ->limit($request->page)
+            ->get()
+            ->toArray();
+
+        $data[] = [
+            'id' => 'semua', 
+            'text' => '-- Tampil Semua --'
+        ];
+
+        foreach ($data_pasien as $option) {
+            $data[] = [
+                'id' => $option['id'], 
+                'text' => $option['nama'],
+            ];
+        }
+
+        return response()->json($data);
+    }
+
+    public function dataDokterSelectOption(Request $request)
+    {
+        $data_dokter_select_option = Karyawan::select('id', 'nama')                 
+            ->where('deleted_at', '=', null) 
+            ->where(DB::raw('UPPER(nama)'), 'like', '%' . strtoupper($request->q) . '%')
+            ->where('tipe', 'dokter')
+            ->limit($request->page) 
+            ->get()
+            ->toArray();
+
+        $data[] = [
+            'id' => 'semua', 
+            'text' => '-- Tampil Semua --'
+        ];
+
+        foreach ($data_dokter_select_option as $option) {
+            $data[] = [
+                'id' => $option['id'], 
+                'text' => $option['nama'],
+            ];
+        }
+
+        return response()->json($data);
+    }
+
 }

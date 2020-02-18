@@ -145,6 +145,54 @@
         <script type="text/javascript">
             $(document).ready(function () {
                 refresh_data();
+                $('#filter_pasien').select2({
+                    minimalInputLength: 3,
+                    ajax: {
+                        url: '{{ url("rawatInap/pasien") }}',
+                        dataType: 'json', 
+                        type: 'GET', 
+                        delay: 500, 
+                        data: function (params) {
+                            return {
+                            q: params.term, // search term
+                            page: params.page || 1
+                            };
+                        },
+                        processResults: function (data, params) {
+                            return {
+                            results: data
+                            }
+                        }, 
+                        cache: true
+                    },
+                    placeholder: "Pilih Pasien",
+                    minimumInputLength: 3,
+                });
+
+                $('#filter_dokter').select2({
+                    ajax: {
+                        url: '{{ url("rawatInap/dokter") }}',
+                        dataType: 'json',
+                        type: 'GET', 
+                        delay: 500, 
+                        data: function (params) {
+                            return {
+                            q: params.term, // search term
+                            page: params.page || 1
+
+                            };
+                        },
+                        processResults: function (data, params) {
+                            return {
+                            results: data
+                            }
+                        }, 
+                        cache: true
+                    },
+                    placeholder: "Pilih Dokter",
+                    minimumInputLength: 3,
+                });
+
             });
 
             function refresh_data() {

@@ -220,6 +220,9 @@ Route::group(
                         Route::post('store', 'RawatInapController@dataRawatInap');
                         Route::get('getKamarType', 'RawatInapController@getKamarType');
                         Route::get('dataDetailRawatInap', 'RawatInapController@formRawatInap');
+                        Route::get('dokter', 'RawatInapController@dataDokterSelectOption');
+                        Route::get('pasien', 'RawatInapController@dataPasienSelectOption');
+
                     }
                 );
 

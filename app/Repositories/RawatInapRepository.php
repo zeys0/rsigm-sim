@@ -12,7 +12,8 @@ class RawatInapRepository implements LogRepository
     /**
      * Ambil data log Rawat Inap
      *
-     * @param int $rawatInapId
+     * @param int $rawatInapId 
+     * 
      * @return mixed
      */
     public function get(int $rawatInapId)
@@ -101,6 +102,8 @@ class RawatInapRepository implements LogRepository
      * @param int         $logRadiologiId
      * @param string|null $information
      * @param int|null    $dokterId
+     * 
+     * @return none
      */
     public function update(int $logRadiologiId, ?string $information, ?int $dokterId)
     {
