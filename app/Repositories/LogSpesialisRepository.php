@@ -77,8 +77,8 @@ class LogSpesialisRepository implements LogRepository
     public function getInRange($startDate, $endDate, $poli)
     {
         return LogSpesialis::where(DB::raw('LEFT(`log_spesialis`.`datetime`, 10)'), '>=', date('Y-m-d', strtotime($startDate)))->where(DB::raw('LEFT(`log_spesialis`.`datetime`, 10)'), '<=', date('Y-m-d', strtotime($endDate)))->where('log_spesialis.unit_id', $poli)
-            ->with('pasien')
-            ->with('dokter')
+            ->with('pasien:id,nomor_rm,nama,kelamin')
+            ->with('dokter:id,nama')
             ->with('pendaftaran:id,nomor_pendaftaran')
             ->orderBy('log_spesialis.datetime', 'asc');
     }
@@ -86,7 +86,7 @@ class LogSpesialisRepository implements LogRepository
     public function getInRangeWithStatus($startDate, $endDate, $poli, $status)
     {
         return LogSpesialis::where(DB::raw('LEFT(`log_spesialis`.`datetime`, 10)'), '>=', date('Y-m-d', strtotime($startDate)))->where(DB::raw('LEFT(`log_spesialis`.`datetime`, 10)'), '<=', date('Y-m-d', strtotime($endDate)))->where('log_spesialis.unit_id', $poli)->where('status', $status)
-            ->with('pasien')
+            ->with('pasien:id,nomor_rm,nama,kelamin')
             ->with('pendaftaran:id,nomor_pendaftaran')
             ->orderBy('log_spesialis.datetime', 'asc');
     }
@@ -110,9 +110,9 @@ class LogSpesialisRepository implements LogRepository
             }
 
             return LogSpesialis::where(DB::raw('LEFT(log_spesialis.datetime,10)'), '>=', date('Y-m-d', strtotime($startDate)))->where(DB::raw('LEFT(log_spesialis.datetime,10)'), '<=', date('Y-m-d', strtotime($endDate)))->where('log_spesialis.unit_id', $poli)->where('log_spesialis.dokter_id', $typeDokter, $dokterId)->where('log_spesialis.pasien_id', $typePasien, $pasienId)
-                ->with('pasien')
-                ->with('pendaftaran')
-                ->with('dokter');
+                ->with('pasien:id,nomor_rm,nama,kelamin')
+                ->with('pendaftaran:id,nomor_pendaftaran')
+                ->with('dokter:id,nama');
         }
     }
 
