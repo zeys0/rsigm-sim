@@ -88,19 +88,11 @@
                             <div class="form-group">
                                 <label for="dokter_id" class="form-label" style="text-align: left;">Dokter</label>
                                 <select id="dokter_id" name="dokter_id" class="form-control select2">
-                                    <option value="semua" selected>-- Tampil Semua --</option>
-                                    @foreach ($dokterList as $dokter)
-                                    <option value="{{ $dokter->id }}">{{ $dokter->nama }}</option>
-                                    @endforeach
                                 </select>
                             </div>
                             <div class="form-group">
                                 <label for="pasien_id" class="form-label" style="text-align: left;">Nama pasien</label>
                                 <select id="pasien_id" name="pasien_id" class="form-control select2">
-                                    <option value="semua" selected>-- Tampil Semua --</option>
-                                    @foreach ($pasienList as $pasien)
-                                    <option value="{{ $pasien->id }}">{{ $pasien->nama }}</option>
-                                    @endforeach
                                 </select>
                             </div>
                             <div class="form-group">
@@ -152,8 +144,48 @@
         <script type="text/javascript">
             $(document).ready(function () {
                 refresh_data();
-                $('#pasien_id').select2();
-                $('#dokter_id').select2();
+                $('#dokter_id').select2({
+                    ajax: {
+                        url: "{{ url('karyawan/getDokter') }}",
+                        dataType: 'JSON',
+                        method: 'GET',
+                        delay: 250,
+                        data: function (params) {
+                            return {
+                                q: params.term,
+                            }
+                        },
+                        processResults: function (data) {
+                            return {
+                                results: data
+                            }
+                        },
+                        cache: true
+                    },
+                    placeholder: 'Pilih Dokter',
+                    minimunInputLength: 3,
+                });
+                $('#pasien_id').select2({
+                    ajax: {
+                        url: "{{ url('pasien/getPasien') }}",
+                        dataType: 'JSON',
+                        method: 'GET',
+                        delay: 250,
+                        data: function (params) {
+                            return {
+                                q: params.term,
+                            }
+                        },
+                        processResults: function (data) {
+                            return {
+                                results: data
+                            }
+                        },
+                        cache: true
+                    },
+                    placeholder: 'Pilih Pasien',
+                    minimunInputLength: 3,
+                });
             });
 
             function refresh_data() {

@@ -40,9 +40,21 @@ Route::group(
             }
         );
 
+        Route::get('karyawan/getDokter', 'KaryawanController@getDokter');
+        Route::get('pasien/getPasien', 'PasienController@getPasien');
+
         Route::group(
             ['middleware' => 'aksesmenu'],
             function () {
+
+                Route::get('home', 'HomeController@index');
+                Route::get('testForm', 'PendaftaranController@testForm');
+                Route::prefix('dashboard')->group(
+                    function () {
+                        Route::get('countData', 'DashboardController@headerCount');
+                    }
+                );
+
                 Route::prefix('admin')->group(
                     function () {
 
@@ -69,7 +81,12 @@ Route::group(
 
                         Route::prefix('karyawan')->group(
                             function () {
-                                Route::get('countData', 'DashboardController@headerCount');
+                                Route::get('/', 'KaryawanController@index');
+                                Route::post('data', 'KaryawanController@data');
+                                Route::get('detail', 'KaryawanController@detail');
+                                Route::post('create', 'KaryawanController@create');
+                                Route::post('update', 'KaryawanController@update');
+                                Route::post('delete', 'KaryawanController@delete');
                             }
                         );
 
@@ -102,8 +119,6 @@ Route::group(
                                 Route::post('store/{id}', 'PasienController@dataRiwayatPasien');
                                 Route::post('storeondotogram/{id}', 'PasienController@dataRiwayatPasienOndotogram');
                                 Route::post('dataPasien', 'PasienController@dataListPasien');
-                                Route::get('cetaklabel/{id}', 'PasienController@cetakLabel');
-                                Route::get('cetakkartu/{id}', 'PasienController@cetakKartu');
                                 Route::post('updateAlergi', 'PasienController@updateAlergi');
                             }
                         );
@@ -127,14 +142,17 @@ Route::group(
                             }
                         );
 
-                        Route::prefix('oralScreening')->group(
+                        Route::prefix('tindakan')->group(
                             function () {
-                                Route::get('', 'OralScreeningController@index');
-                                Route::post('update', 'OralScreeningController@update');
-                                Route::post('updateOdontogram', 'OralScreeningController@updateOdontogram');
-                                Route::post('store', 'OralScreeningController@dataOralScreening');
-                                Route::get('dataDetailOralScreening', 'OralScreeningController@formOralScreening');
-                                Route::post('list-antrian', 'OralScreeningController@listAntrian');
+                                Route::get('/', 'TindakanController@umum');
+                                Route::get('gizi', 'TindakanController@gizi');
+                                Route::get('rawatinap', 'TindakanController@rawatInap');
+                                Route::post('update', 'TindakanController@update');
+                                Route::post('create', 'TindakanController@create');
+                                Route::post('delete', 'TindakanController@delete');
+                                Route::post('hapus', 'TindakanController@hapus');
+                                Route::get('data', 'TindakanController@data');
+                                Route::get('data-tarif', 'TindakanController@dataTarif');
                             }
                         );
 
@@ -168,23 +186,6 @@ Route::group(
                                 Route::post('delete', 'MasterObatSupplierController@delete');
                             }
                         );
-
-                        Route::prefix('pendaftaran')->group(
-                            function () {
-                                Route::get('', 'PendaftaranController@index');
-                                Route::get('form', 'PendaftaranController@formPendaftaran');
-                                Route::post('store', 'PendaftaranController@dataPendaftaranPasien');
-                                Route::post('create', 'PendaftaranController@createPendaftaranPasien');
-                                Route::get('checkKtp', 'PendaftaranController@validasiKtp');
-                                Route::get('checkSim', 'PendaftaranController@validasiSim');
-                                Route::get('checkPassport', 'PendaftaranController@validasiPassport');
-                                Route::get('getLastRiwayatPasien', 'PendaftaranController@getRiwayatPasienOralScreening');
-                                Route::get('getSubInstalasi', 'PendaftaranController@subInstalasi');
-                                Route::get('cetakformulir/{id}', 'PendaftaranController@pdfFormulir');
-                                Route::get('detail/{id}', 'PendaftaranController@subInstalasi');
-                                Route::get('{id}', 'PendaftaranController@detailKunjunganPasien');
-                            }
-                        );
                     }
                 );
 
@@ -192,6 +193,25 @@ Route::group(
                     function () {
                         Route::get('{id}/profil', 'UsersController@profil');
                         Route::post('checkUser', 'UsersController@check_user_exist');
+                    }
+                );
+
+                Route::prefix('pendaftaran')->group(
+                    function () {
+                        Route::get('/', 'PendaftaranController@index');
+                        Route::get('form', 'PendaftaranController@formPendaftaran');
+                        Route::post('store', 'PendaftaranController@dataPendaftaranPasien');
+                        Route::post('create', 'PendaftaranController@createPendaftaranPasien');
+                        Route::get('checkKtp', 'PendaftaranController@validasiKtp');
+                        Route::get('checkSim', 'PendaftaranController@validasiSim');
+                        Route::get('checkPassport', 'PendaftaranController@validasiPassport');
+                        Route::get('getLastRiwayatPasien', 'PendaftaranController@getRiwayatPasienOralScreening');
+                        Route::get('getSubInstalasi', 'PendaftaranController@subInstalasi');
+                        Route::get('cetakformulir/{id}', 'PendaftaranController@pdfFormulir');
+                        Route::get('cetaklabel/{id}', 'PasienController@cetakLabel');
+                        Route::get('cetakkartu/{id}', 'PasienController@cetakKartu');
+                        Route::get('detail/{id}', 'PendaftaranController@subInstalasi');
+                        Route::get('{id}', 'PendaftaranController@detailKunjunganPasien');
                     }
                 );
 
