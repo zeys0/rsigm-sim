@@ -165,8 +165,10 @@
                         }, 
                         cache: true
                     },
-                    placeholder: "Pilih Pasien",
                     minimumInputLength: 3,
+                    placeholder: "Pilih Semua",
+                    allowClear: true
+
                 });
 
                 $('#filter_dokter').select2({
@@ -189,8 +191,9 @@
                         }, 
                         cache: true
                     },
-                    placeholder: "Pilih Dokter",
+                    placeholder: "Pilih Semua",
                     minimumInputLength: 3,
+                    allowClear: true
                 });
 
             });
@@ -267,6 +270,12 @@
                 var tanggal_akhir = $('#tanggal_akhir').val();
                 var filter_pasien = $('#filter_pasien').val(); 
                 var filter_dokter = $('#filter_dokter').val();
+                if (filter_dokter == null){
+                    filter_dokter = '';
+                }
+                if (filter_pasien == null ) {
+                    filter_pasien = '';
+                }
                 var status_finalisasi = 'All';
                 var nama_laporan = 'oralScreening';
 
@@ -279,9 +288,16 @@
                 var tanggal_awal  = $('#tanggal_awal').val();
                 var tanggal_akhir = $('#tanggal_akhir').val();
                 var filter_pasien = $('#filter_pasien').val();
-                var filter_dokter = $('#filter_dokter').val(); 
+                var filter_dokter = $('#filter_dokter').val();
+                if (filter_dokter == null){
+                    filter_dokter = '';
+                }
+                if (filter_pasien == null ) {
+                    filter_pasien = '';
+                }
+                
                 var status_finalisasi = 'All';
-                var nama_laporan = 'oralScreening';  
+                var nama_laporan = 'rawatInap';  
 
                 window.open ('{{ url("rawatInap/print/pdf/lapRawatInap?") }}' + 
                 'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + 

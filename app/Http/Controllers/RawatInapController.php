@@ -29,12 +29,9 @@ class RawatInapController extends Controller
 
     public function list(Request $request, DatatableService $datatableService, RawatInapRepository $RawatInapRepository)
     {
-        if ($request->status_finalisasi == "All" && $request->filter_dokter == "semua" && $request->filter_pasien == "semua") {
-            $data = $RawatInapRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir);
-        } else if ($request->status_finalisasi == "All") {
-            $data = $RawatInapRepository->getInRangeWithStatusFilter($request->tanggal_awal, $request->tanggal_akhir, $request->status_finalisasi, $request->filter_dokter, $request->filter_pasien);
-        }
 
+        $data = $RawatInapRepository->getInRangeWithStatusFilter($request->tanggal_awal, $request->tanggal_akhir, $request->status_finalisasi, $request->filter_dokter, $request->filter_pasien);
+        
         return $datatableService->logTransaction(
             $data,
             function ($datum) {
@@ -153,11 +150,6 @@ class RawatInapController extends Controller
             ->get()
             ->toArray();
 
-        $data[] = [
-            'id' => 'semua', 
-            'text' => '-- Tampil Semua --'
-        ];
-
         foreach ($data_pasien as $option) {
             $data[] = [
                 'id' => $option['id'], 
@@ -177,11 +169,6 @@ class RawatInapController extends Controller
             ->limit($request->page) 
             ->get()
             ->toArray();
-
-        $data[] = [
-            'id' => 'semua', 
-            'text' => '-- Tampil Semua --'
-        ];
 
         foreach ($data_dokter_select_option as $option) {
             $data[] = [

@@ -53,28 +53,18 @@ class RawatInapRepository implements LogRepository
             ->with('pendaftaran:id,nomor_pendaftaran'); 
     }
 
-    public function getInRangeWithStatusFilter($startDate, $endDate, $status_finalisasi, $filter_dokter, $filter_pasien)
+    public function getInRangeWithStatusFilter($startDate, $endDate, $status_finalisasi, $dokterId, $pasienId)
     {
         if ($status_finalisasi == 'All') {
-            if ($filter_pasien == 'semua') {
-                $filter_pasien = '%%';
-                $typePasien = 'like';
-            } else {
-                $typePasien = '='; 
-            }
-
-            if ($filter_dokter == 'semua') {
-                $filter_dokter = '%%';
-                $typeDokter = 'like';
-            } else {
-                $typeDokter = '=';
-            }
-
-            return LogRawatInap::where(DB::raw('LEFT(log_rawat_inap.datetime,10)'), '>=', date('Y-m-d', strtotime($startDate)))->where(DB::raw('LEFT(log_rawat_inap.datetime,10)'), '<=', date('Y-m-d', strtotime($endDate)))->where('log_rawat_inap.dokter_id', $typeDokter, $filter_dokter)->where('log_rawat_inap.pasien_id', $typePasien, $filter_pasien)
-                ->with('pasien:id,nama,kelamin,nomor_rm')
-                ->with('pendaftaran')
+            return LogRawatInap::where(DB::raw('LEFT(log_rawat_inap.datetime,10)'), '>=', date('Y-m-d', strtotime($startDate)))
+                ->where(DB::raw('LEFT(log_rawat_inap.datetime,10)'), '<=', date('Y-m-d', strtotime($endDate)))
+                ->where(DB::raw('CONVERT(log_rawat_inap.dokter_id, CHAR(10))'), 'like', '%' . $dokterId . '%')
+                ->where(DB::raw('CONVERT(log_rawat_inap.pasien_id, CHAR(10))'), 'like', '%' . $pasienId . '%')
+                ->with('pasien:id,nomor_rm,nama,kelamin')
+                ->with('pendaftaran:id,nomor_pendaftaran')
                 ->with('dokter:id,nama');
         }
+
 
 
     }

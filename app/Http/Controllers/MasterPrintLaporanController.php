@@ -88,12 +88,8 @@ class MasterPrintLaporanController extends Controller
 
     public function lapRawatInapToPdf(Request $request, RawatInapRepository $RawatInapRepository) 
     {
-        if ($request->status_finalisasi == "All" && $request->filter_dokter == "semua" && $request->filter_pasien == "semua") {
-            $data['data'] = $RawatInapRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir)->get();
-            $data['total'] = $RawatInapRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir)->get()->groupBy('dokter.nama');
-        } else {
-            $data['data'] = $RawatInapRepository->getInRangeWithStatusFilter($request->tanggal_awal, $request->tanggal_akhir, $request->status_finalisasi, $request->filter_dokter, $request->filter_pasien)->get();
-        } 
+
+        $data['data'] = $RawatInapRepository->getInRangeWithStatusFilter($request->tanggal_awal, $request->tanggal_akhir, $request->status_finalisasi, $request->filter_dokter, $request->filter_pasien)->get();
         
         $filename                       = 'Laporan_RawatInap_' . date('YmdHis') . '.pdf';
         $template                       = 'print_laporan_rawat_inap'; 
@@ -115,12 +111,9 @@ class MasterPrintLaporanController extends Controller
 
     public function lapRawatInapToExcel(Request $request, RawatInapRepository $RawatInapRepository)
     {
-        if ($request->status_finalisasi == "All" && $request->filter_dokter == "semua"  && $request->filter_pasien == "semua") {
-            $data  = $RawatInapRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir)->get();
-            // $data  = $RawatInapRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir)->get()->groupBy('dokter.nama');
-        } else if ($request->status_finalisasi == "All") {
-            $data  = $RawatInapRepository->getInRangeWithStatusFilter($request->tanggal_awal, $request->tanggal_akhir, $request->filter_dokter, $request->filter_pasien)->get();
-        } 
+
+        $data = $RawatInapRepository->getInRangeWithStatusFilter($request->tanggal_awal, $request->tanggal_akhir, $request->status_finalisasi, $request->filter_dokter, $request->filter_pasien)->get();
+        
         $template       = 'template_laporan_rawat_inap.xlsx';
         $filename       = 'Laporan_Rawat_Inap_' . date('YmdHis') . '.xlsx';
         $data->request  = $request;
