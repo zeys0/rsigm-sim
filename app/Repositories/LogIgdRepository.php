@@ -34,24 +34,13 @@ class LogIgdRepository implements LogRepository
     {
 
         if ($status_finalisasi == 'All') {
-            if ($pasienId == 'semua') {
-                $pasienId = '%%';
-                $typePasien = 'like';
-            } else {
-                $typePasien = '=';
-            }
-
-            if ($dokterId == 'semua') {
-                $dokterId = '%%';
-                $typeDokter = 'like';
-            } else {
-                $typeDokter = '=';
-            }
-
-            return LogIgd::where(DB::raw('LEFT(log_igd.datetime,10)'), '>=', date('Y-m-d', strtotime($startDate)))->where(DB::raw('LEFT(log_igd.datetime,10)'), '<=', date('Y-m-d', strtotime($endDate)))->where('log_igd.dokter_id', $typeDokter, $dokterId)->where('log_igd.pasien_id', $typePasien, $pasienId)
-                ->with('pasien')
-                ->with('pendaftaran')
-                ->with('dokter');
+            return LogIgd::where(DB::raw('LEFT(log_igd.datetime,10)'), '>=', date('Y-m-d', strtotime($startDate)))
+                ->where(DB::raw('LEFT(log_igd.datetime,10)'), '<=', date('Y-m-d', strtotime($endDate)))
+                ->where(DB::raw('CONVERT(log_igd.dokter_id, CHAR(10))'), 'like', '%' . $dokterId . '%')
+                ->where(DB::raw('CONVERT(log_igd.pasien_id, CHAR(10))'), 'like', '%' . $pasienId . '%')
+                ->with('pasien:id,nomor_rm,nama,kelamin')
+                ->with('pendaftaran:id,nomor_pendaftaran')
+                ->with('dokter:id,nama');
         }
     }
 

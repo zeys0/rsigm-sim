@@ -162,8 +162,9 @@
                         },
                         cache: true
                     },
-                    placeholder: 'Pilih Dokter',
+                    placeholder: '-- Tampil semua --',
                     minimumInputLength: 3,
+                    allowClear: true
                 });
                 $('#pasien_id').select2({
                     ajax: {
@@ -183,8 +184,9 @@
                         },
                         cache: true
                     },
-                    placeholder: 'Pilih Pasien',
+                    placeholder: '-- Tampil semua --',
                     minimumInputLength: 3,
+                    allowClear: true
                 });
             });
 
