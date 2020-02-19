@@ -27,7 +27,7 @@ class LogTindakanAddFieldSkemaTarif extends Migration
                 $table->decimal('harga_jual', 12, 0)->default(0)->after('laba');
                 $table->decimal('jasa_medis', 12, 0)->default(0)->after('harga_jual');
                 $table->decimal('tarif', 12, 0)->default(0)->after('jasa_medis');
-                $table->decimal('tarif_pembulatan', 12, 0)->default(0)->after('tarif_pembulatan');
+                $table->decimal('tarif_pembulatan', 12, 0)->default(0)->after('tarif');
 
                 $table->dropColumn('harga');
 
