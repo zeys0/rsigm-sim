@@ -57,11 +57,7 @@ class PoliUmumController extends Controller
      */
     public function getLogReport(Request $request, LogSpesialisRepository $logSpesialisRepository, DatatableService $datatableService)
     {
-        if ($request->status_finalisasi == "All" && $request->dokter_id == 'semua' && $request->pasien_id == 'semua') {
-            $logPoliUmumList = $logSpesialisRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir, 3);
-        } else {
-            $logPoliUmumList = $logSpesialisRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->dokter_id, $request->pasien_id, $request->status_finalisasi, 3);
-        }
+        $logPoliUmumList = $logSpesialisRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->dokter_id, $request->pasien_id, $request->status_finalisasi, 3);
         return $datatableService->logTransaction(
             $logPoliUmumList,
             function ($datum) {
