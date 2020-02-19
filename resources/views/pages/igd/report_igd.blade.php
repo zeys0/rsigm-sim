@@ -266,6 +266,12 @@
                 var tanggal_akhir = $('#tanggal_akhir').val();
                 var dokter_id = $('#dokter_id').val();
                 var pasien_id = $('#pasien_id').val();
+                if ($('#dokter_id').val() == null) {
+                    var dokter_id = '';
+                }
+                if ($('#pasien_id').val() == null) {
+                    var pasien_id = '';
+                }
                 var status_finalisasi = 'All';
                 var nama_laporan = 'IGD'
 
@@ -280,6 +286,12 @@
                 var tanggal_akhir = $('#tanggal_akhir').val();
                 var dokter_id = $('#dokter_id').val();
                 var pasien_id = $('#pasien_id').val();
+                if ($('#dokter_id').val() == null) {
+                    var dokter_id = '';
+                }
+                if ($('#pasien_id').val() == null) {
+                    var pasien_id = '';
+                }
                 var status_finalisasi = 'All';
                 var nama_laporan = 'IGD'
 

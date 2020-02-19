@@ -96,11 +96,7 @@ class MasterPrintLaporanController extends Controller
      */
     public function lapIgdToPdf(Request $request, LogIgdRepository $logIgdRepository)
     {
-        if ($request->status_finalisasi == "All" && $request->dokter_id == 'semua' && $request->pasien_id == 'semua') {
-            $data['data'] = $logIgdRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir)->get();
-        } else {
-            $data['data'] = $logIgdRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->dokter_id, $request->pasien_id, $request->status_finalisasi)->get();
-        }
+        $data['data'] = $logIgdRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->dokter_id, $request->pasien_id, $request->status_finalisasi)->get();
 
         $filename                       = 'Laporan_IGD_' . date('YmdHis') . '.pdf';
         $template                       = 'template_laporan_IGD_pdf';
@@ -129,11 +125,7 @@ class MasterPrintLaporanController extends Controller
      */
     public function lapIgdToExcel(Request $request, LogIgdRepository $logIgdRepository)
     {
-        if ($request->status_finalisasi == "All" && $request->dokter_id == 'semua' && $request->pasien_id == 'semua') {
-            $data = $logIgdRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir)->get();
-        } else {
-            $data = $logIgdRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->dokter_id, $request->pasien_id, $request->status_finalisasi)->get();
-        }
+        $data = $logIgdRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->dokter_id, $request->pasien_id, $request->status_finalisasi)->get();
 
         $template           = 'template_laporan_igd.xlsx';
         $filename           = 'Laporan_IGD_' . date('YmdHis') . '.xlsx';
@@ -157,11 +149,7 @@ class MasterPrintLaporanController extends Controller
      */
     public function lapPoliUmumToPdf(Request $request, LogSpesialisRepository $logSpesialisRepository)
     {
-        if ($request->status_finalisasi == "All" && $request->dokter_id == 'semua' && $request->pasien_id == 'semua') {
-            $data['data'] = $logSpesialisRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir, $request->unit_id)->get();
-        } else {
-            $data['data'] = $logSpesialisRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->dokter_id, $request->pasien_id, $request->status_finalisasi, $request->unit_id)->get();
-        }
+        $data['data'] = $logSpesialisRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->dokter_id, $request->pasien_id, $request->status_finalisasi, $request->unit_id)->get();
 
         $filename                       = 'Laporan_Spesialis_PoliUmum_' . date('YmdHis') . '.pdf';
         $template                       = 'template_laporan_IGD_pdf';
@@ -190,11 +178,7 @@ class MasterPrintLaporanController extends Controller
      */
     public function lapPoliUmumToExcel(Request $request, LogSpesialisRepository $logSpesialisRepository)
     {
-        if ($request->status_finalisasi == "All" && $request->dokter_id == 'semua' && $request->pasien_id == 'semua') {
-            $data = $logSpesialisRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir, $request->unit_id)->get();
-        } else {
-            $data = $logSpesialisRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->dokter_id, $request->pasien_id, $request->status_finalisasi, $request->unit_id)->get();
-        }
+        $data = $logSpesialisRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->dokter_id, $request->pasien_id, $request->status_finalisasi, $request->unit_id)->get();
 
         $template           = 'template_laporan_igd.xlsx';
         $filename           = 'Laporan_Spesialis_Poli_Umum_' . date('YmdHis') . '.xlsx';
