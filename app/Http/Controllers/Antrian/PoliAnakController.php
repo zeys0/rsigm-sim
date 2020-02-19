@@ -45,11 +45,8 @@ class PoliAnakController extends Controller
 
     public function list(Request $request, DatatableService $datatableService, LogSpesialisRepository $logSpesialisRepository)
     {
-        if ($request->status_finalisasi == "All" && $request->dokter_id == 'semua' && $request->pasien_id == 'semua') {
-            $data = $logSpesialisRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir, $request->unit_id);
-        } else {
-            $data = $logSpesialisRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->filter_dokter, $request->filter_pasien, $request->status_finalisasi, $request->unit_id);
-        }
+
+        $data = $logSpesialisRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->filter_dokter, $request->filter_pasien, $request->status_finalisasi, $request->unit_id);
 
         return $datatableService->logTransaction(
             $data,

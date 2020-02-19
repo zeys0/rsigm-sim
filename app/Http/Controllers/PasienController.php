@@ -362,10 +362,6 @@ class PasienController extends Controller
             $pasien = Pasien::select('id', 'nama')->where('nama', 'like', '%' . $request->q . '%')->get()->toArray();
         }
 
-        $data[] = [
-            'id' => 'semua',
-            'text' => '-- Tampil semua -- '
-        ];
         foreach ($pasien as $dataPasien) {
             $data[] = [
                 'id' => $dataPasien['id'],

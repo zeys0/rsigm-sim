@@ -165,8 +165,9 @@
                         }, 
                         cache: true
                     },
-                    placeholder: "Pilih Pasien",
+                    placeholder: "Pilih Semua",
                     minimumInputLength: 3,
+                    allowClear: true
                 });
 
                 $('#filter_dokter').select2({
@@ -189,8 +190,9 @@
                         }, 
                         cache: true
                     },
-                    placeholder: "Pilih Dokter",
+                    placeholder: "Pilih Semua",
                     minimumInputLength: 3,
+                    allowClear: true
                 });
         });
 
@@ -267,6 +269,12 @@
                 var tanggal_akhir = $('#tanggal_akhir').val();
                 var filter_pasien = $('#filter_pasien').val(); 
                 var filter_dokter = $('#filter_dokter').val();
+                if (filter_dokter == null) {
+                    filter_dokter = '';
+                }
+                if (filter_pasien == null) {
+                    filter_pasien = '';
+                }
                 var unit_id = "{{ $unit_id }}";
                 var status_finalisasi = 'All';
 
@@ -283,6 +291,12 @@
                 var tanggal_akhir = $('#tanggal_akhir').val();
                 var filter_pasien = $('#filter_pasien').val();
                 var filter_dokter = $('#filter_dokter').val(); 
+                if (filter_dokter == null) {
+                    filter_dokter = '';
+                }
+                if (filter_pasien == null) {
+                    filter_pasien = '';
+                }
                 var unit_id = "{{ $unit_id }}";
                 var status_finalisasi = 'All';
                 

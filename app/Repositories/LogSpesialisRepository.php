@@ -97,23 +97,12 @@ class LogSpesialisRepository implements LogRepository
 
     public function getInRangeWithDokterAndPasien($startDate, $endDate, $dokterId, $pasienId, $status_finalisasi, $poli)
     {
-
         if ($status_finalisasi == 'All') {
-            if ($pasienId == 'semua') {
-                $pasienId = '%%';
-                $typePasien = 'like';
-            } else {
-                $typePasien = '=';
-            }
-
-            if ($dokterId == 'semua') {
-                $dokterId = '%%';
-                $typeDokter = 'like';
-            } else {
-                $typeDokter = '=';
-            }
-
-            return LogSpesialis::where(DB::raw('LEFT(log_spesialis.datetime,10)'), '>=', date('Y-m-d', strtotime($startDate)))->where(DB::raw('LEFT(log_spesialis.datetime,10)'), '<=', date('Y-m-d', strtotime($endDate)))->where('log_spesialis.unit_id', $poli)->where('log_spesialis.dokter_id', $typeDokter, $dokterId)->where('log_spesialis.pasien_id', $typePasien, $pasienId)
+            return LogSpesialis::where(DB::raw('LEFT(log_spesialis.datetime,10)'), '>=', date('Y-m-d', strtotime($startDate)))
+                ->where(DB::raw('LEFT(log_spesialis.datetime,10)'), '<=', date('Y-m-d', strtotime($endDate)))
+                ->where('log_spesialis.unit_id', $poli)
+                ->where(DB::raw('CONVERT(log_spesialis.dokter_id, CHAR(10))'), 'like', '%' . $dokterId . '%')
+                ->where(DB::raw('CONVERT(log_spesialis.pasien_id, CHAR(10))'), 'like', '%' . $pasienId . '%')
                 ->with('pasien:id,nomor_rm,nama,kelamin')
                 ->with('pendaftaran:id,nomor_pendaftaran')
                 ->with('dokter:id,nama');

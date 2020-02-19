@@ -92,14 +92,8 @@ class MasterPrintLaporanController extends Controller
  
     public function lapSpesialisToPdf(Request $request, LogSpesialisRepository $logSpesialisRepository) 
     {
-        
-        
-        if ($request->status_finalisasi == "All" && $request->filter_dokter == "semua" && $request->filter_pasien == "semua") {
-            $data['data'] = $logSpesialisRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir, $request->unit_id)->get();
-            $data['total'] = $logSpesialisRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir, $request->unit_id)->get()->groupBy('dokter.nama');
-        } else if ($request->status_finalisasi == "All") {
-            $data['data'] = $logSpesialisRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->filter_dokter, $request->filter_pasien, $request->status_finalisasi, $request->unit_id)->get();
-        }
+
+        $data['data'] = $logSpesialisRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->filter_dokter, $request->filter_pasien, $request->status_finalisasi, $request->unit_id)->get();
          
         if ($request->unit_id == "9") {
             $data['data']->nama_laporan   = "Laporan Poli Prosto";
@@ -142,11 +136,7 @@ class MasterPrintLaporanController extends Controller
     public function lapSpesialisToExcel(Request $request, LogSpesialisRepository $logSpesialisRepository)
     {
         
-        if ($request->status_finalisasi == "All" && $request->filter_dokter == "semua" && $request->filter_pasien == "semua") {
-            $data = $logSpesialisRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir, $request->unit_id)->get();
-        } else if ($request->status_finalisasi == "All") {
-            $data = $logSpesialisRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->filter_dokter, $request->filter_pasien, $request->status_finalisasi, $request->unit_id)->get();
-        } 
+        $data = $logSpesialisRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->filter_dokter, $request->filter_pasien, $request->status_finalisasi, $request->unit_id)->get();
         
         if ($request->unit_id == "9") {
             $nama_laporan   = "Laporan Poli Prosto";

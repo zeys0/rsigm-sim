@@ -39,11 +39,9 @@ class PoliPerioController extends Controller
 
     public function list(Request $request, DatatableService $datatableService, LogSpesialisRepository $logSpesialisRepository)
     {
-        if ($request->status_finalisasi == "All" && $request->filter_dokter == "semua" && $request->filter_pasien == "semua" ) {
-            $data = $logSpesialisRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir, $request->unit_id);
-        } else if ($request->status_finalisasi == "All") {
-            $data = $logSpesialisRepository->getInRangeWithStatus($request->tanggal_awal, $request->tanggal_akhir, $request->filter_dokter, $request->filter_pasien, $request->unit_id);
-        }
+
+        $data = $logSpesialisRepository->getInRangeWithStatus($request->tanggal_awal, $request->tanggal_akhir, $request->filter_dokter, $request->filter_pasien, $request->unit_id);
+
         return $datatableService->logTransaction(
             $data,
             function ($datum) {

@@ -166,10 +166,6 @@ class KaryawanController extends Controller
     public function getDokter(Request $request)
     {
         $dokter = Karyawan::select('id', 'nama')->where('tipe', '=', 'Dokter')->where('nama', 'like', '%' . $request->q . '%')->get()->toArray();
-        $data[] = [
-            'id' => 'semua',
-            'text' => '-- Tampil semua -- '
-        ];
         foreach ($dokter as $dataDokter) {
             $data[] = [
                 'id' => $dataDokter['id'],
