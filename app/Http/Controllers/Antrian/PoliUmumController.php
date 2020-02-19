@@ -67,7 +67,7 @@ class PoliUmumController extends Controller
     }
 
     /**
-     * FUngsi view laporan poli-umum
+     * Fungsi view laporan poli-umum
      *  
      * @return mixed
      */

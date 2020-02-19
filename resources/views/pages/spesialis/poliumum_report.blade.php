@@ -86,12 +86,14 @@
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label for="dokter_id" class="form-label" style="text-align: left;">Dokter</label>
+                                <label for="dokter_id" class="form-label" style="text-align: left;">Filter
+                                    Dokter</label>
                                 <select id="dokter_id" name="dokter_id" class="form-control select2">
                                 </select>
                             </div>
                             <div class="form-group">
-                                <label for="pasien_id" class="form-label" style="text-align: left;">Nama pasien</label>
+                                <label for="pasien_id" class="form-label" style="text-align: left;">Filter
+                                    Pasien</label>
                                 <select id="pasien_id" name="pasien_id" class="form-control select2">
                                 </select>
                             </div>
@@ -162,8 +164,10 @@
                         },
                         cache: true
                     },
-                    placeholder: 'Pilih Dokter',
+                    placeholder: '-- Tampil semua --',
                     minimumInputLength: 3,
+                    allowClear: true,
+
                 });
                 $('#pasien_id').select2({
                     ajax: {
@@ -184,8 +188,9 @@
                         },
                         cache: true
                     },
-                    placeholder: 'Pilih Pasien',
+                    placeholder: '-- Tampil semua --',
                     minimumInputLength: 3,
+                    allowClear: true,
                 });
             });
 
