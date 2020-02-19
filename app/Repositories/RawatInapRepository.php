@@ -60,7 +60,7 @@ class RawatInapRepository implements LogRepository
                 $filter_pasien = '%%';
                 $typePasien = 'like';
             } else {
-                $typePasien = '=';
+                $typePasien = '='; 
             }
 
             if ($filter_dokter == 'semua') {
