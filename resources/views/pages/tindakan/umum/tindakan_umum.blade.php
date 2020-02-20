@@ -66,13 +66,13 @@
                         <div class="form-group row form-inline">
                           <label class="col-md-2 col-12">Kode</label>
                           <div class="col-md-10 col-12">
-                            <input type="text" name="kode" id="kode" class="form-control input-full" placeholder="Kode Tindakan">
+                            <input type="text" name="kode" id="kode" class="form-control input-full ignore" placeholder="Kode Tindakan">
                           </div>
                         </div>
                         <div class="form-group row form-inline">
                           <label class="col-md-2 col-12">Tindakan</label>
                           <div class="col-md-10 col-12">
-                            <input type="text" name="tindakan" id="tindakan" class="form-control input-full" placeholder="Tindakan">
+                            <input type="text" name="tindakan" id="tindakan" class="form-control input-full ignore" placeholder="Tindakan">
                           </div>
                         </div>
                         <div class="form-group row form-inline">
@@ -147,25 +147,29 @@
                           </div>
                         </div>
                       </div>
+                      <div class="col-12">
+                        <button type="button" class="btn btn-primary float-right" id="btn-simpan">Tambahkan tindakan</button>
+                      </div>
                     </div>
-                    <button type="button" class="btn btn-primary float-right" id="btn-simpan">Tambahkan tindakan</button>
                   </form>
-                  <div class="col-12">
-                    <div class="table-responsive">
-                      <table class="table table-striped" id="table_tarif" style="width: 100%;">
-                        <thead>
-                          <th style="text-align: center !important;">Jenis Tarif</th>
-                          <th style="text-align: center !important;">Fixed Cost</th>
-                          <th style="text-align: center !important;">Variable Cost</th>
-                          <th style="text-align: center !important;">Total Cost</th>
-                          <th style="text-align: center !important;">Laba</th>
-                          <th style="text-align: center !important;">Harga Jual</th>
-                          <th style="text-align: center !important;">Jasa Medis</th>
-                          <th style="text-align: center !important;">Tarif</th>
-                          <th style="text-align: center !important;">Pembulatan</th>
-                          <th style="text-align: center !important;"><i class="icon-grid"></i></th>
-                        </thead>
-                      </table>
+                  <div class="row">
+                    <div class="col-12">
+                      <div class="table-responsive">
+                        <table class="table table-striped" id="table_tarif" style="width: 100%;">
+                          <thead>
+                            <th style="text-align: center !important;">Jenis Tarif</th>
+                            <th style="text-align: center !important;">Fixed Cost</th>
+                            <th style="text-align: center !important;">Variable Cost</th>
+                            <th style="text-align: center !important;">Total Cost</th>
+                            <th style="text-align: center !important;">Laba</th>
+                            <th style="text-align: center !important;">Harga Jual</th>
+                            <th style="text-align: center !important;">Jasa Medis</th>
+                            <th style="text-align: center !important;">Tarif</th>
+                            <th style="text-align: center !important;">Pembulatan</th>
+                            <th style="text-align: center !important;"><i class="icon-grid"></i></th>
+                          </thead>
+                        </table>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -304,7 +308,7 @@
             $('#formTindakan')[0].reset();
             $('#header-modal').css('background-color', '#31CE36');
             $('#header-modal').css('color', '#fff');
-            $('#btn-simpan').attr('class', 'btn btn-success');
+            $('#btn-simpan').attr('class', 'btn btn-success float-right');
             $('#btn-simpan').html('Simpan');
             $('.modal-title').text('Tambah data');
             $('#formTindakan').attr('action', '{{ url("admin/tindakan/create") }}');
@@ -317,16 +321,18 @@
 
         $(document).on('click', '.btn-edit', function () {
 
-            let id = $(this).data('id');
-            let tindakan = $(this).data('tindakan');
-            let kode = $(this).data('kode');
-            let harga = $(this).data('harga');
+            let id        = $(this).data('id');
+            let tindakan  = $(this).data('tindakan');
+            let kode      = $(this).data('kode');
+            let harga     = $(this).data('harga');
+
+            console.log(tindakan);
 
             $('#header-modal').css('background-color', '#FFAD46');
             $('#header-modal').css('color', '#fff');
             $('.modal-title').text('Edit data');
             $('#btn-simpan').html('Simpan');
-            $('#btn-simpan').attr('class', 'btn btn-warning');
+            $('#btn-simpan').attr('class', 'btn btn-warning float-right');
             $('#formTindakan').attr('action', '{{ url("admin/tindakan/update") }}');
             $('#formTindakan').parsley().validate();
             $('#type-submit').val('edit');
