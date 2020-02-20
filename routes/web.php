@@ -220,13 +220,13 @@ Route::group(
                         Route::get('', 'RawatInapController@index');
                         Route::post('update', 'RawatInapController@updateRawatInap');
                         Route::post('insertTindakan', 'RawatInapController@insertTindakanRawatInap');
-                        Route::post('store', 'RawatInapController@dataRawatInap');
+                        Route::post('store', 'RawatInapController@dataRawatInap'); 
+                        Route::get('report', 'RawatInapController@report');
+                        Route::get('list', 'RawatInapController@list'); 
                         Route::get('getKamarType', 'RawatInapController@getKamarType');
                         Route::get('dataDetailRawatInap', 'RawatInapController@formRawatInap');
-                        Route::get('report', 'RawatInapController@report');
-                        Route::get('dokter', 'RawatInapController@dataDokterSelectOption');
-                        Route::get('pasien', 'RawatInapController@dataPasienSelectOption');
-                        Route::get('list', 'RawatInapController@list'); 
+                        Route::get('print/pdf/lapRawatInap', 'MasterPrintLaporanController@lapRawatInapToPdf');
+                        Route::get('print/excel/lapRawatInap', 'MasterPrintLaporanController@lapRawatInapToExcel');
 
                     }
                 );
@@ -274,9 +274,7 @@ Route::group(
                 Route::get('', 'RawatInapController@index');
                 Route::post('update', 'RawatInapController@updateRawatInap');
                 Route::post('insertTindakan', 'RawatInapController@insertTindakanRawatInap');
-                Route::post('store', 'RawatInapController@dataRawatInap'); 
-                Route::get('print/pdf/lapRawatInap', 'MasterPrintLaporanController@lapRawatInapToPdf');
-                Route::get('print/excel/lapRawatInap', 'MasterPrintLaporanController@lapRawatInapToExcel');
+                Route::post('store', 'RawatInapController@dataRawatInap');
                 // Route::get('store', 'RawatInapController@dataRawatInap');
                 Route::get('getKamarType', 'RawatInapController@getKamarType')->name('rawatInap.getKamarType');
                 Route::get('dataDetailRawatInap', 'RawatInapController@formRawatInap');
@@ -322,78 +320,6 @@ Route::group(
                         Route::get('{id}/edit', 'RujukanEksternalController@edit')->name('rujukanEksternal.edit');
                     }
                 );
-            }
-        );
-
-        Route::get('user/{id}/profil', 'UsersController@profil');
-        Route::post('user/checkUser', 'UsersController@check_user_exist');
-
-        Route::prefix('oralScreening')->group(
-            function () {
-                Route::get('', 'OralScreeningController@index');
-                Route::post('update', 'OralScreeningController@update');
-                Route::post('updateOdontogram', 'OralScreeningController@updateOdontogram');
-                Route::post('store', 'OralScreeningController@dataOralScreening');
-                Route::get('dataDetailOralScreening', 'OralScreeningController@formOralScreening');
-                Route::post('list-antrian', 'OralScreeningController@listAntrian');
-            }
-        );
- 
-        Route::prefix('rawatInap')->group( 
-            function () {
-                Route::get('', 'RawatInapController@index');
-                Route::post('update', 'RawatInapController@updateRawatInap');
-                Route::post('insertTindakan', 'RawatInapController@insertTindakanRawatInap');
-                Route::get('report', 'RawatInapController@report');
-                Route::get('list', 'RawatInapController@list'); 
-                // Route::get('store', 'RawatInapController@dataRawatInap');
-                Route::get('getKamarType', 'RawatInapController@getKamarType')->name('rawatInap.getKamarType');
-                Route::get('dataDetailRawatInap', 'RawatInapController@formRawatInap');
-                Route::post('store', 'RawatInapController@dataRawatInap'); 
-                Route::get('print/pdf/lapRawatInap', 'MasterPrintLaporanController@lapRawatInapToPdf');
-                Route::get('print/excel/lapRawatInap', 'MasterPrintLaporanController@lapRawatInapToExcel');
-            }
-        );
-        Route::prefix('pendaftaran')->group(
-            function () {
-                Route::get('', 'PendaftaranController@index');
-                Route::get('form/{id?}', 'PendaftaranController@formPendaftaran');
-                Route::post('store', 'PendaftaranController@dataPendaftaranPasien');
-                Route::post('create', 'PendaftaranController@createPendaftaranPasien');
-                Route::get('checkKtp', 'PendaftaranController@validasiKtp');
-                Route::get('checkSim', 'PendaftaranController@validasiSim');
-                Route::get('checkPassport', 'PendaftaranController@validasiPassport');
-                Route::get('getLastRiwayatPasien', 'PendaftaranController@getRiwayatPasienOralScreening');
-                Route::get('{id}', 'PendaftaranController@detailKunjunganPasien');
-                Route::get('detail/{id}', 'PendaftaranController@subInstalasi');
-                Route::get('getSubInstalasi', 'PendaftaranController@subInstalasi');
-                Route::get('cetakformulir/{id}', 'PendaftaranController@pdfFormulir');
-            }
-        );
-
-        Route::prefix('rujukan')->group(
-            function () {
-                Route::get('', 'RujukanController@index');
-                Route::post('create', 'RujukanController@createRujukan');
-                Route::post('update', 'RujukanController@update');
-                Route::get('delete', 'RujukanController@delete');
-            }
-        );
-
-        Route::prefix('rujukanEksternal')->group(
-            function () {
-                Route::get('', 'RujukanEksternalController@index');
-                Route::get('add/{id}', 'RujukanEksternalController@show')->name('rujukanEksternal.show');
-                Route::get('add', 'RujukanEksternalController@add')->name('rujukanEksternal.add');
-                Route::post('create', 'RujukanEksternalController@create');
-                Route::post('store', 'DatatablesController@dataRujukanEksternal');
-                Route::post('update', 'RujukanEksternalController@update');
-                Route::get('delete', 'RujukanEksternalController@delete');
-                Route::get('printPdf', 'RujukanEksternalController@printPdf');
-                Route::get('printPDFpengantar', 'RujukanEksternalController@printPDFpengantar');
-                Route::get('{id}/edit', 'RujukanEksternalController@edit')->name('rujukanEksternal.edit');
-            }
-        );
 
                 Route::prefix('rujukanEksternal')->group(
                     function () {
@@ -430,7 +356,7 @@ Route::group(
                         Route::prefix('poli-anak')->group(
                             function () {
                                 Route::get('', 'Antrian\PoliAnakController@index');
-                                Route::get('/list', 'Antrian\PoliAnakController@list');
+                                Route::post('/list', 'Antrian\PoliAnakController@list');
                                 Route::post('/list-antrian', 'Antrian\PoliAnakController@listAntrian');
                                 Route::get('/report', 'Antrian\PoliAnakController@report');
                             }
@@ -440,7 +366,7 @@ Route::group(
                             function () {
                                 Route::get('', 'Antrian\PoliProstoController@index');
                                 Route::post('/list-antrian', 'Antrian\PoliProstoController@listAntrian');
-                                Route::get('/list', 'Antrian\PoliProstoController@list');
+                                Route::post('/list', 'Antrian\PoliProstoController@list');
                                 Route::get('/report', 'Antrian\PoliProstoController@report');
                             }
                         );
@@ -449,7 +375,7 @@ Route::group(
                             function () {
                                 Route::get('', 'Antrian\PoliKonservasiController@index');
                                 Route::post('/list-antrian', 'Antrian\PoliKonservasiController@listAntrian');
-                                Route::get('/list', 'Antrian\PoliKonservasiController@list');
+                                Route::post('/list', 'Antrian\PoliKonservasiController@list');
                                 Route::get('/report', 'Antrian\PoliKonservasiController@report');
                             }
                         );
@@ -458,7 +384,7 @@ Route::group(
                             function () {
                                 Route::get('', 'Antrian\PoliPerioController@index');
                                 Route::post('/list-antrian', 'Antrian\PoliPerioController@listAntrian');
-                                Route::get('/list', 'Antrian\PoliPerioController@list');
+                                Route::post('/list', 'Antrian\PoliPerioController@list');
                                 Route::get('/report', 'Antrian\PoliPerioController@report');
                             }
                         );
@@ -467,7 +393,7 @@ Route::group(
                             function () {
                                 Route::get('', 'Antrian\PoliOrtoController@index');
                                 Route::post('/list-antrian', 'Antrian\PoliOrtoController@listAntrian');
-                                Route::get('/list', 'Antrian\PoliOrtoController@list');
+                                Route::post('/list', 'Antrian\PoliOrtoController@list');
                                 Route::get('/report', 'Antrian\PoliOrtoController@report');
                             }
                         );
@@ -476,7 +402,7 @@ Route::group(
                             function () {
                                 Route::get('', 'Antrian\PoliBedahMulutController@index');
                                 Route::post('/list-antrian', 'Antrian\PoliBedahMulutController@listAntrian');
-                                Route::get('/list', 'Antrian\PoliBedahMulutController@list');
+                                Route::post('/list', 'Antrian\PoliBedahMulutController@list');
                                 Route::get('/report', 'Antrian\PoliBedahMulutController@report');
                             }
                         );
@@ -485,7 +411,7 @@ Route::group(
                             function () {
                                 Route::get('', 'Antrian\PoliPenyakitMulutControlle@index');
                                 Route::post('/list-antrian', 'Antrian\PoliPenyakitMulutControlle@listAntrian');
-                                Route::get('/list', 'Antrian\PoliPenyakitMulutControlle@list');
+                                Route::post('/list', 'Antrian\PoliPenyakitMulutControlle@list');
                                 Route::get('/report', 'Antrian\PoliPenyakitMulutControlle@report');
                             }
                         );
