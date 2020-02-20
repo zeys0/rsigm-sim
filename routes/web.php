@@ -422,6 +422,7 @@ Route::group(
                 Route::prefix('poli-umum')->group(
                     function () {
                         Route::get('', 'Antrian\PoliUmumController@index');
+                        Route::post('/list-antrian', 'Antrian\PoliUmumController@listAntrian');
                         Route::post('list', 'Antrian\PoliUmumController@list');
                         Route::get('report', 'Antrian\PoliUmumController@report');
                         Route::post('listReport', 'Antrian\PoliUmumController@getLogReport');

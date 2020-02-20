@@ -75,4 +75,19 @@ class PoliUmumController extends Controller
     {
         return view('pages.spesialis.poliumum_report');
     }
+
+    public function listAntrian(Request $request, DatatableService $datatableService, LogSpesialisRepository $logSpesialisRepository)
+    {
+        if (isset($request->status_finalisasi)) {
+            $data = $logSpesialisRepository->getByDateWithStatus($request->status_finalisasi, $request->unit_id);
+        } else {
+            $data = $logSpesialisRepository->getByDate($request->unit_id);
+        }
+        return $datatableService->logTransaction(
+            $data,
+            function ($datum) {
+                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
+            }
+        );
+    }
 }
