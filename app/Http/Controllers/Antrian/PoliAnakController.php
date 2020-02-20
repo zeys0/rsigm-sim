@@ -6,6 +6,9 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Repositories\LogSpesialisRepository;
 use App\Services\DatatableService;
+use App\LogSpesialis;
+use App\Pasien;
+use App\Karyawan;
 
 class PoliAnakController extends Controller
 {
@@ -15,11 +18,17 @@ class PoliAnakController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function index()
-    {
+    { 
         return view('pages.spesialis.polianak_list');
     }
 
-    public function list(Request $request, DatatableService $datatableService, LogSpesialisRepository $logSpesialisRepository)
+    public function report()
+    {
+
+        return view('pages.spesialis.report_poli_anak');
+    }
+
+    public function listAntrian(Request $request, DatatableService $datatableService, LogSpesialisRepository $logSpesialisRepository)
     {
         if (isset($request->status_finalisasi)) {
             $data = $logSpesialisRepository->getByDateWithStatus($request->status_finalisasi, $request->unit_id);
@@ -32,5 +41,19 @@ class PoliAnakController extends Controller
                 return url('/pendaftaran/' . $datum->log_pendaftaran_id);
             }
         );
+    }
+
+    public function list(Request $request, DatatableService $datatableService, LogSpesialisRepository $logSpesialisRepository)
+    {
+
+        $data = $logSpesialisRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $request->status_finalisasi, $request->unit_id);
+
+        return $datatableService->logTransaction(
+            $data,
+            function ($datum) {
+                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
+            }
+        );
+ 
     }
 }
