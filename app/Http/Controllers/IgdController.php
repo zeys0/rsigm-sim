@@ -81,11 +81,8 @@ class IgdController extends Controller
 
     public function getLogReport(Request $request, LogIgdRepository $igdRepository, DatatableService $datatableService)
     {
-        if ($request->status_finalisasi == "All" && $request->dokter_id == 'semua' && $request->pasien_id == 'semua') {
-            $logIgdList = $igdRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir);
-        } else {
-            $logIgdList = $igdRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->dokter_id, $request->pasien_id, $request->status_finalisasi);
-        }
+        $logIgdList = $igdRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->pasien_id, $request->status_finalisasi);
+
         return $datatableService->logTransaction(
             $logIgdList,
             function ($datum) {

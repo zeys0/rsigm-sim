@@ -86,21 +86,8 @@
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label for="agama" class="form-label" style="text-align: left;">Dokter</label>
-                                <select id="dokter_id" name="dokter_id" class="form-control select2">
-                                    <option value="semua" selected>-- Tampil Semua --</option>
-                                    @foreach ($dokterList as $dokter)
-                                    <option value="{{ $dokter->id }}">{{ $dokter->nama }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="agama" class="form-label" style="text-align: left;">Nama pasien</label>
+                                <label for="pasien_id" class="form-label" style="text-align: left;">Nama pasien</label>
                                 <select id="pasien_id" name="pasien_id" class="form-control select2">
-                                    <option value="semua" selected>-- Tampil Semua --</option>
-                                    @foreach ($pasienList as $pasien)
-                                    <option value="{{ $pasien->id }}">{{ $pasien->nama }}</option>
-                                    @endforeach
                                 </select>
                             </div>
                             <div class="form-group">
@@ -152,6 +139,28 @@
         <script type="text/javascript">
             $(document).ready(function () {
                 refresh_data();
+                $('#pasien_id').select2({
+                    ajax: {
+                        url: "{{ url('pasien/getPasien') }}",
+                        dataType: 'JSON',
+                        method: 'GET',
+                        delay: 250,
+                        data: function (params) {
+                            return {
+                                q: params.term,
+                            }
+                        },
+                        processResults: function (data) {
+                            return {
+                                results: data
+                            }
+                        },
+                        cache: true
+                    },
+                    placeholder: '-- Tampil semua --',
+                    minimumInputLength: 3,
+                    allowClear: true
+                });
             });
 
             function refresh_data() {
@@ -228,28 +237,32 @@
             function exportExcel() {
                 var tanggal_awal = $('#tanggal_awal').val();
                 var tanggal_akhir = $('#tanggal_akhir').val();
-                var dokter_id = $('#dokter_id').val();
                 var pasien_id = $('#pasien_id').val();
+                if (pasien_id == null) {
+                    pasien_id = '';
+                }
                 var status_finalisasi = 'All';
                 var nama_laporan = 'IGD'
 
                 window.location = '{{ url("igd/print/excel?") }}' +
-                    'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&dokter_id=' +
-                    dokter_id + '&status_finalisasi=' + status_finalisasi + '&nama_laporan=' + nama_laporan +
+                    'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&status_finalisasi=' +
+                    status_finalisasi + '&nama_laporan=' + nama_laporan +
                     '&pasien_id=' + pasien_id;
             }
 
             function exportPdf() {
                 var tanggal_awal = $('#tanggal_awal').val();
                 var tanggal_akhir = $('#tanggal_akhir').val();
-                var dokter_id = $('#dokter_id').val();
                 var pasien_id = $('#pasien_id').val();
+                if (pasien_id == null) {
+                    pasien_id = '';
+                }
                 var status_finalisasi = 'All';
                 var nama_laporan = 'IGD'
 
                 window.open('{{ url("igd/print/pdf?") }}' +
-                    'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&dokter_id=' +
-                    dokter_id + '&status_finalisasi=' + status_finalisasi + '&nama_laporan=' + nama_laporan +
+                    'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&status_finalisasi=' +
+                    status_finalisasi + '&nama_laporan=' + nama_laporan +
                     '&pasien_id=' + pasien_id, '_blank');
             }
 

@@ -83,7 +83,7 @@
                                     <span class="input-icon-addon">
                                         <i class="icon-calendar"></i>
                                     </span>
-                                </div>
+                                </div> 
                             </div>
                             <div class="form-group">
                                 <label for="agama" class="form-label" style="text-align: left;">Jenis
@@ -160,7 +160,7 @@
                     processing: true,
                     serverSide: true,
                     order: [
-                        [1, 'desc']
+                        [1, 'desc'] 
                     ],
                     ajax: {
                         headers: {

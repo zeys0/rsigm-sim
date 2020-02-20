@@ -3,9 +3,16 @@
 namespace App\Http\Controllers;
 
 use App\MasterTeknikRadiologi;
+use App\Karyawan;
+use App\LogOralScreening;
 use App\Repositories\LogRadiologiRepository;
+<<<<<<< HEAD
 use App\Repositories\RawatInapRepository;
+=======
+use App\Repositories\LogOralScreeningRepository;
+>>>>>>> develop
 use App\Repositories\LogIgdRepository;
+use App\Repositories\LogSpesialisRepository;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -86,6 +93,7 @@ class MasterPrintLaporanController extends Controller
         );
     }
 
+<<<<<<< HEAD
     public function lapRawatInapToPdf(Request $request, RawatInapRepository $RawatInapRepository) 
     {
 
@@ -95,12 +103,27 @@ class MasterPrintLaporanController extends Controller
         $filename                       = 'Laporan_RawatInap_' . date('YmdHis') . '.pdf';
         $template                       = 'print_laporan_rawat_inap'; 
         $data['data']->nama_laporan     = 'Laporan Rawat Inap';
+=======
+    public function lapOralScreeningToPdf(Request $request, LogOralScreeningRepository $logOralScreeningRepository)
+    {
+
+        $data['data']  = $logOralScreeningRepository->getInRangeWithStatusFilter($request->tanggal_awal, $request->tanggal_akhir, $request->status_finalisasi, $request->filter_pasien)->get();
+        $data['total']  = $logOralScreeningRepository->getInRangeWithStatusFilter($request->tanggal_awal, $request->tanggal_akhir, $request->status_finalisasi, $request->filter_pasien)->get()->groupBy('dokter.nama');
+
+        $filename                       = 'Laporan_Oral Screening_' . date('YmdHis') . '.pdf';
+        $template                       = 'print_laporan_oral_screening';
+>>>>>>> develop
         $data['data']->tanggal_awal     = Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY');
         $data['data']->tanggal_akhir    = Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY');
         $data['data']->printedBy        = Auth::user()->name;
         $data['data']->printDate        = date('d/m/Y H:i:s', strtotime(now()));
         $data['data']->totalData        = $data['data']->count();
+<<<<<<< HEAD
         $data['dataDetail']             = json_decode($data['data']);
+=======
+        $data['data']->nama_laporan     = 'Laporan ' . $request->nama_laporan; 
+        $data['dataDetail']             = json_encode($data['data']); 
+>>>>>>> develop
 
         $this->exportPdf(
             $data,
@@ -109,6 +132,7 @@ class MasterPrintLaporanController extends Controller
         );
     }
 
+<<<<<<< HEAD
 
     public function lapRawatInapToExcel(Request $request, RawatInapRepository $RawatInapRepository)
     {
@@ -119,6 +143,17 @@ class MasterPrintLaporanController extends Controller
         $filename       = 'Laporan_Rawat_Inap_' . date('YmdHis') . '.xlsx';
         $data->request  = $request;
         $this->exportExcelRawatInap($data, $filename, $template);
+=======
+    public function lapOralScreeningToExcel(Request $request, LogOralScreeningRepository $logOralScreeningRepository)
+    {
+
+        $data = $logOralScreeningRepository->getInRangeWithStatusFilter($request->tanggal_awal, $request->tanggal_akhir, $request->status_finalisasi, $request->filter_pasien)->get();
+
+        $template       = 'template_laporan_oral_screening.xlsx';
+        $filename       = 'Laporan_Oral_Screening_' . date('YmdHis') . '.xlsx';
+        $data->request  = $request;
+        $this->exportExcelOralScreening($data, $filename, $template);
+>>>>>>> develop
     }
 
 
@@ -132,11 +167,7 @@ class MasterPrintLaporanController extends Controller
      */
     public function lapIgdToPdf(Request $request, LogIgdRepository $logIgdRepository)
     {
-        if ($request->status_finalisasi == "All" && $request->dokter_id == 'semua' && $request->pasien_id == 'semua') {
-            $data['data'] = $logIgdRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir)->get();
-        } else {
-            $data['data'] = $logIgdRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->dokter_id, $request->pasien_id, $request->status_finalisasi)->get();
-        }
+        $data['data'] = $logIgdRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->pasien_id, $request->status_finalisasi)->get();
 
         $filename                       = 'Laporan_IGD_' . date('YmdHis') . '.pdf';
         $template                       = 'template_laporan_IGD_pdf';
@@ -165,11 +196,7 @@ class MasterPrintLaporanController extends Controller
      */
     public function lapIgdToExcel(Request $request, LogIgdRepository $logIgdRepository)
     {
-        if ($request->status_finalisasi == "All" && $request->dokter_id == 'semua' && $request->pasien_id == 'semua') {
-            $data = $logIgdRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir)->get();
-        } else {
-            $data = $logIgdRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->dokter_id, $request->pasien_id, $request->status_finalisasi)->get();
-        }
+        $data = $logIgdRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->pasien_id, $request->status_finalisasi)->get();
 
         $template           = 'template_laporan_igd.xlsx';
         $filename           = 'Laporan_IGD_' . date('YmdHis') . '.xlsx';
@@ -182,6 +209,60 @@ class MasterPrintLaporanController extends Controller
 
         $this->exportIgdExcel($data, $filename, $template);
     }
+
+    /**
+     * Eksport data Spesialis Poli Umum ke dalam pdf
+     * 
+     * @param Request                $request                menerima request dari user
+     * @param LogSpesialisRepository $logSpesialisRepository menerima request dari database
+     * 
+     * @return mixed
+     */
+    public function lapPoliUmumToPdf(Request $request, LogSpesialisRepository $logSpesialisRepository)
+    {
+        $data['data'] = $logSpesialisRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->pasien_id, $request->status_finalisasi, $request->unit_id)->get();
+
+        $filename                       = 'Laporan_Spesialis_PoliUmum_' . date('YmdHis') . '.pdf';
+        $template                       = 'template_laporan_IGD_pdf';
+        $data['data']->nama_laporan     = 'Laporan ' . $request->nama_laporan;
+        $data['data']->tanggal_awal     = Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data['data']->tanggal_akhir    = Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data['data']->printedBy        = Auth::user()->name;
+        $data['data']->printDate        = date('d/m/Y H:i:s', strtotime(now()));
+        $data['data']->totalData        = $data['data']->count();
+        $data['dataDetail']             = json_decode($data['data']);
+
+        $this->exportPdf(
+            $data,
+            $filename,
+            $template
+        );
+    }
+
+    /**
+     * Eksport data Spesialis Poli Umum ke excel
+     * 
+     * @param Request                $request          menerima request
+     * @param LogSpesialisRepository $logIgdRepository mengirim request ke database
+     * 
+     * @return mixed
+     */
+    public function lapPoliUmumToExcel(Request $request, LogSpesialisRepository $logSpesialisRepository)
+    {
+        $data = $logSpesialisRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->pasien_id, $request->status_finalisasi, $request->unit_id)->get();
+
+        $template           = 'template_laporan_igd.xlsx';
+        $filename           = 'Laporan_Spesialis_Poli_Umum_' . date('YmdHis') . '.xlsx';
+        $data->request      = $request;
+        if (isset($data->dokter)) {
+            $data->namaDokter   = $data->dokter->nama;
+        } else {
+            $data->namaDokter   = 'Belum ditentukan';
+        }
+
+        $this->exportIgdExcel($data, $filename, $template);
+    }
+
 
     /**
      * Master Export ke pdf mengeksport data ke dalam bentuk laporan pdf
@@ -270,16 +351,24 @@ class MasterPrintLaporanController extends Controller
         exit;
     }
 
+<<<<<<< HEAD
 
 
     public function exportExcelRawatInap($data, $filename, $template)
+=======
+    public function exportExcelOralScreening($data, $filename, $template)
+>>>>>>> develop
     {
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         header('Content-Disposition: attachment; filename="' . $filename . '"');
         $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load(public_path('template/' . $template));
 
         $sheet = $spreadsheet->setActiveSheetIndex(0);
+<<<<<<< HEAD
         $sheet->setCellValue('A10', 'Laporan Rawat Inap');
+=======
+        $sheet->setCellValue('A10', 'Laporan Oral Screening');
+>>>>>>> develop
         $sheet->setCellValue('C12', Carbon::parse($data->request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY') . " s.d " . Carbon::parse($data->request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY'));
 
 
@@ -301,10 +390,16 @@ class MasterPrintLaporanController extends Controller
             ],
             'font' => [
                 'size' => '11px'
+<<<<<<< HEAD
             ] 
         ];
 
 
+=======
+            ]
+        ];
+
+>>>>>>> develop
         $number = 1;
         foreach ($data as $content) {
             $row = 14 + $number;
@@ -319,11 +414,14 @@ class MasterPrintLaporanController extends Controller
             } else {
                 $sheet->setCellValue('G' . $row, 'Belum ditentukan');
             }
+<<<<<<< HEAD
             if ($content->kamar) {
                 $sheet->setCellValue('H' . $row, $content->kamar->nomor. '-' .$content->kamar->kamar_type->type);
             } else {
                 $sheet->setCellValue('H' . $row, 'Belum ditentukan');
             }
+=======
+>>>>>>> develop
             $sheet->getStyle('A' . $row)->applyFromArray($setStyle);
             $sheet->getStyle('B' . $row)->applyFromArray($setStyle);
             $sheet->getStyle('C' . $row)->applyFromArray($setStyle);
@@ -331,7 +429,10 @@ class MasterPrintLaporanController extends Controller
             $sheet->getStyle('E' . $row)->applyFromArray($setStyle);
             $sheet->getStyle('F' . $row)->applyFromArray($setStyle);
             $sheet->getStyle('G' . $row)->applyFromArray($setStyle);
+<<<<<<< HEAD
             $sheet->getStyle('H' . $row)->applyFromArray($setStyle);
+=======
+>>>>>>> develop
             $number++;
         }
 
@@ -341,6 +442,7 @@ class MasterPrintLaporanController extends Controller
         exit;
     }
 
+<<<<<<< HEAD
         /**
          * Master Export ke excel mengeksport data ke dalam bentuk laporan excel
          * 
@@ -350,6 +452,8 @@ class MasterPrintLaporanController extends Controller
          * 
          * @return mixed
          */
+=======
+>>>>>>> develop
     public function exportIgdExcel($data, $filename, $template)
     {
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
@@ -412,3 +516,5 @@ class MasterPrintLaporanController extends Controller
         exit;
     }
 }
+
+
