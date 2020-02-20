@@ -172,7 +172,6 @@ class KaryawanController extends Controller
                 'text' => $dataDokter['nama'],
             ];
         }
-
         return response()->json($data);
     }
 }
