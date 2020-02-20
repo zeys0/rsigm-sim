@@ -242,11 +242,77 @@ Route::group(
                 Route::prefix('oralScreening')->group(
                     function () {
                         Route::get('', 'OralScreeningController@index');
+                        Route::get('report', 'OralScreeningController@report');
                         Route::post('update', 'OralScreeningController@update');
                         Route::post('updateOdontogram', 'OralScreeningController@updateOdontogram');
                         Route::post('store', 'OralScreeningController@dataOralScreening');
                         Route::get('dataDetailOralScreening', 'OralScreeningController@formOralScreening');
                         Route::post('list-antrian', 'OralScreeningController@listAntrian');
+                        Route::post('list', 'OralScreeningController@list');
+                        Route::get('dokter', 'OralScreeningController@dataDokterSelectOption');
+                        Route::get('pasien', 'OralScreeningController@dataPasienSelectOption');
+                        Route::get('print/pdf/lapOralScreening', 'MasterPrintLaporanController@lapOralScreeningToPdf'); 
+                        Route::get('print/excel/lapOralScreening', 'MasterPrintLaporanController@lapOralScreeningToExcel'); 
+                    }
+                );
+
+            }
+        );
+
+        Route::get('user/{id}/profil', 'UsersController@profil');
+        Route::post('user/checkUser', 'UsersController@check_user_exist');
+
+        
+
+        Route::prefix('rawatInap')->group(
+            function () {
+                Route::get('', 'RawatInapController@index');
+                Route::post('update', 'RawatInapController@updateRawatInap');
+                Route::post('insertTindakan', 'RawatInapController@insertTindakanRawatInap');
+                Route::post('store', 'RawatInapController@dataRawatInap');
+                // Route::get('store', 'RawatInapController@dataRawatInap');
+                Route::get('getKamarType', 'RawatInapController@getKamarType')->name('rawatInap.getKamarType');
+                Route::get('dataDetailRawatInap', 'RawatInapController@formRawatInap');
+            }
+        );
+        Route::prefix('pendaftaran')->group(
+            function () {
+                Route::get('', 'PendaftaranController@index');
+                Route::get('form/{id?}', 'PendaftaranController@formPendaftaran');
+                Route::post('store', 'PendaftaranController@dataPendaftaranPasien');
+                Route::post('create', 'PendaftaranController@createPendaftaranPasien');
+                Route::get('checkKtp', 'PendaftaranController@validasiKtp');
+                Route::get('checkSim', 'PendaftaranController@validasiSim');
+                Route::get('checkPassport', 'PendaftaranController@validasiPassport');
+                Route::get('getLastRiwayatPasien', 'PendaftaranController@getRiwayatPasienOralScreening');
+                Route::get('{id}', 'PendaftaranController@detailKunjunganPasien');
+                Route::get('detail/{id}', 'PendaftaranController@subInstalasi');
+                Route::get('getSubInstalasi', 'PendaftaranController@subInstalasi');
+                Route::get('cetakformulir/{id}', 'PendaftaranController@pdfFormulir');
+            }
+        );
+
+        Route::prefix('rujukan')->group(
+            function () {
+                Route::get('', 'RujukanController@index');
+                Route::post('create', 'RujukanController@createRujukan');
+                Route::post('update', 'RujukanController@update');
+                Route::get('delete', 'RujukanController@delete');
+            }
+        );
+
+                Route::prefix('rujukanEksternal')->group(
+                    function () {
+                        Route::get('', 'RujukanEksternalController@index');
+                        Route::get('add/{id}', 'RujukanEksternalController@show')->name('rujukanEksternal.show');
+                        Route::get('add', 'RujukanEksternalController@add')->name('rujukanEksternal.add');
+                        Route::post('create', 'RujukanEksternalController@create');
+                        Route::post('store', 'DatatablesController@dataRujukanEksternal');
+                        Route::post('update', 'RujukanEksternalController@update');
+                        Route::get('delete', 'RujukanEksternalController@delete');
+                        Route::get('printPdf', 'RujukanEksternalController@printPdf');
+                        Route::get('printPDFpengantar', 'RujukanEksternalController@printPDFpengantar');
+                        Route::get('{id}/edit', 'RujukanEksternalController@edit')->name('rujukanEksternal.edit');
                     }
                 );
 
@@ -279,7 +345,7 @@ Route::group(
                     }
                 );
 
-                Route::prefix('spesialis')->group(
+                Route::prefix('spesialis')->group(  
                     function () {
 
                         Route::prefix('poli-anak')->group(
@@ -367,7 +433,6 @@ Route::group(
                         Route::post('update', 'SpesialisController@update');
                     }
                 );
-            }
-        );
     }
 );
+
