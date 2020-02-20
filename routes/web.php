@@ -417,7 +417,7 @@ Route::group(
 
                 Route::prefix('poli-penyakit-mulut')->group(
                     function () {
-                        Route::get('', 'Antrian\PoliPenyakitMulutControlle@index');
+                        Route::get('', 'Antrian\PoliPenyakitMulutController@index');
                         Route::post('/list-antrian', 'Antrian\PoliPenyakitMulutController@listAntrian');
                         Route::post('/list', 'Antrian\PoliPenyakitMulutController@list');
                         Route::get('/report', 'Antrian\PoliPenyakitMulutController@report');
