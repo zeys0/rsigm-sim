@@ -180,7 +180,7 @@
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
                         url: "{{ $url }}",
-                        method: 'GET',
+                        method: 'POST',
                         data: {
                             'tanggal_awal': $('#tanggal_awal').val(),
                             'tanggal_akhir': $('#tanggal_akhir').val(),
