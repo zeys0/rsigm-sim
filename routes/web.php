@@ -227,9 +227,14 @@ Route::group(
                         Route::get('', 'RawatInapController@index');
                         Route::post('update', 'RawatInapController@updateRawatInap');
                         Route::post('insertTindakan', 'RawatInapController@insertTindakanRawatInap');
-                        Route::post('store', 'RawatInapController@dataRawatInap');
+                        Route::post('store', 'RawatInapController@dataRawatInap'); 
+                        Route::get('report', 'RawatInapController@report');
+                        Route::get('list', 'RawatInapController@list'); 
                         Route::get('getKamarType', 'RawatInapController@getKamarType');
                         Route::get('dataDetailRawatInap', 'RawatInapController@formRawatInap');
+                        Route::get('print/pdf/lapRawatInap', 'MasterPrintLaporanController@lapRawatInapToPdf');
+                        Route::get('print/excel/lapRawatInap', 'MasterPrintLaporanController@lapRawatInapToExcel');
+
                     }
                 );
 
@@ -412,7 +417,7 @@ Route::group(
 
                 Route::prefix('poli-penyakit-mulut')->group(
                     function () {
-                        Route::get('', 'Antrian\PoliPenyakitMulutControlle@index');
+                        Route::get('', 'Antrian\PoliPenyakitMulutController@index');
                         Route::post('/list-antrian', 'Antrian\PoliPenyakitMulutController@listAntrian');
                         Route::post('/list', 'Antrian\PoliPenyakitMulutController@list');
                         Route::get('/report', 'Antrian\PoliPenyakitMulutController@report');

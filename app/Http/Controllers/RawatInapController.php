@@ -2,13 +2,16 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\LogRawatInap;
-use App\LogTindakan;
-use App\LogTindakanKaryawan;
-use App\Models\StatusTransaksi;
 use DB;
 use Auth;
+use App\LogRawatInap;
+use App\Pasien;
+use App\LogTindakan;
+use App\LogTindakanKaryawan;
+use App\Karyawan;
+use App\Repositories\RawatInapRepository; 
+use Illuminate\Http\Request;
+use App\Models\StatusTransaksi;
 use App\Services\DatatableService;
 
 class RawatInapController extends Controller
@@ -19,15 +22,36 @@ class RawatInapController extends Controller
         return view('pages.rawat_inap.transaction_rawat_inap', $data);
     }
 
+    public function report()
+    {
+        return view('pages.rawat_inap.report_rawat_inap'); 
+    }
+
+    public function list(Request $request, DatatableService $datatableService, RawatInapRepository $RawatInapRepository)
+    {
+
+        $data = $RawatInapRepository->getInRangeWithStatusFilter($request->tanggal_awal, $request->tanggal_akhir, $request->status_finalisasi, $request->filter_pasien);
+        
+        return $datatableService->logTransaction(
+            $data,
+            function ($datum) {
+                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
+            }
+        );
+    }
+
+
     public function dataRawatInap(Request $request, DatatableService $datatableService)
     {
         $data = LogRawatInap::with('pasien')
             ->with('pendaftaran:id,nomor_pendaftaran')
             ->with('kamar.kamar_type');
 
-        return $datatableService->logTransaction($data, function ($datum) {
-            return url('/pendaftaran/' . $datum->log_pendaftaran_id);
-        });
+        return $datatableService->logTransaction(
+            $data, function ($datum) {
+                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
+            }
+        );
     }
 
     public function updateRawatInap(Request $request)
@@ -116,4 +140,44 @@ class RawatInapController extends Controller
 
         return response()->json($response);
     }
+
+    public function dataPasienSelectOption(Request $request)
+    {
+        $data_pasien = Pasien::select('id', 'nama')                 
+            ->where('deleted_at', '=', null) 
+            ->where(DB::raw('UPPER(nama)'), 'like', '%' . strtoupper($request->q) . '%')
+            ->limit($request->page)
+            ->get()
+            ->toArray();
+
+        foreach ($data_pasien as $option) {
+            $data[] = [
+                'id' => $option['id'], 
+                'text' => $option['nama'],
+            ];
+        }
+
+        return response()->json($data);
+    }
+
+    public function dataDokterSelectOption(Request $request)
+    {
+        $data_dokter_select_option = Karyawan::select('id', 'nama')                 
+            ->where('deleted_at', '=', null) 
+            ->where(DB::raw('UPPER(nama)'), 'like', '%' . strtoupper($request->q) . '%')
+            ->where('tipe', 'dokter')
+            ->limit($request->page) 
+            ->get()
+            ->toArray();
+
+        foreach ($data_dokter_select_option as $option) {
+            $data[] = [
+                'id' => $option['id'], 
+                'text' => $option['nama'],
+            ];
+        }
+
+        return response()->json($data);
+    }
+
 }
