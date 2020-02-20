@@ -40,6 +40,9 @@ Route::group(
             }
         );
 
+        Route::get('karyawan/getDokter', 'KaryawanController@getDokter');
+        Route::get('pasien/getPasien', 'PasienController@getPasien');
+
         Route::group(
             ['middleware' => 'aksesmenu'],
             function () {
@@ -339,6 +342,17 @@ Route::group(
                                 Route::post('/list-antrian', 'Antrian\PoliPenyakitMulutControlle@listAntrian');
                                 Route::get('/list', 'Antrian\PoliPenyakitMulutControlle@list');
                                 Route::get('/report', 'Antrian\PoliPenyakitMulutControlle@report');
+                            }
+                        );
+
+                        Route::prefix('poli-umum')->group(
+                            function () {
+                                Route::get('', 'Antrian\PoliUmumController@index');
+                                Route::post('list', 'Antrian\PoliUmumController@list');
+                                Route::get('report', 'Antrian\PoliUmumController@report');
+                                Route::post('listReport', 'Antrian\PoliUmumController@getLogReport');
+                                Route::get('print/pdf', 'MasterPrintLaporanController@lapPoliUmumToPdf');
+                                Route::get('print/excel', 'MasterPrintLaporanController@lapPoliUmumToExcel');
                             }
                         );
 
