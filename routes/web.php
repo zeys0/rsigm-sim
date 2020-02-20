@@ -351,7 +351,7 @@ Route::group(
                         Route::prefix('poli-anak')->group(
                             function () {
                                 Route::get('', 'Antrian\PoliAnakController@index');
-                                Route::get('/list', 'Antrian\PoliAnakController@list');
+                                Route::post('/list', 'Antrian\PoliAnakController@list');
                                 Route::post('/list-antrian', 'Antrian\PoliAnakController@listAntrian');
                                 Route::get('/report', 'Antrian\PoliAnakController@report');
                             }
@@ -361,7 +361,7 @@ Route::group(
                             function () {
                                 Route::get('', 'Antrian\PoliProstoController@index');
                                 Route::post('/list-antrian', 'Antrian\PoliProstoController@listAntrian');
-                                Route::get('/list', 'Antrian\PoliProstoController@list');
+                                Route::post('/list', 'Antrian\PoliProstoController@list');
                                 Route::get('/report', 'Antrian\PoliProstoController@report');
                             }
                         );
@@ -370,7 +370,7 @@ Route::group(
                             function () {
                                 Route::get('', 'Antrian\PoliKonservasiController@index');
                                 Route::post('/list-antrian', 'Antrian\PoliKonservasiController@listAntrian');
-                                Route::get('/list', 'Antrian\PoliKonservasiController@list');
+                                Route::post('/list', 'Antrian\PoliKonservasiController@list');
                                 Route::get('/report', 'Antrian\PoliKonservasiController@report');
                             }
                         );
@@ -379,7 +379,7 @@ Route::group(
                             function () {
                                 Route::get('', 'Antrian\PoliPerioController@index');
                                 Route::post('/list-antrian', 'Antrian\PoliPerioController@listAntrian');
-                                Route::get('/list', 'Antrian\PoliPerioController@list');
+                                Route::post('/list', 'Antrian\PoliPerioController@list');
                                 Route::get('/report', 'Antrian\PoliPerioController@report');
                             }
                         );
@@ -388,7 +388,7 @@ Route::group(
                             function () {
                                 Route::get('', 'Antrian\PoliOrtoController@index');
                                 Route::post('/list-antrian', 'Antrian\PoliOrtoController@listAntrian');
-                                Route::get('/list', 'Antrian\PoliOrtoController@list');
+                                Route::post('/list', 'Antrian\PoliOrtoController@list');
                                 Route::get('/report', 'Antrian\PoliOrtoController@report');
                             }
                         );
@@ -397,7 +397,7 @@ Route::group(
                             function () {
                                 Route::get('', 'Antrian\PoliBedahMulutController@index');
                                 Route::post('/list-antrian', 'Antrian\PoliBedahMulutController@listAntrian');
-                                Route::get('/list', 'Antrian\PoliBedahMulutController@list');
+                                Route::post('/list', 'Antrian\PoliBedahMulutController@list');
                                 Route::get('/report', 'Antrian\PoliBedahMulutController@report');
                             }
                         );
@@ -406,7 +406,7 @@ Route::group(
                             function () {
                                 Route::get('', 'Antrian\PoliPenyakitMulutControlle@index');
                                 Route::post('/list-antrian', 'Antrian\PoliPenyakitMulutControlle@listAntrian');
-                                Route::get('/list', 'Antrian\PoliPenyakitMulutControlle@list');
+                                Route::post('/list', 'Antrian\PoliPenyakitMulutControlle@list');
                                 Route::get('/report', 'Antrian\PoliPenyakitMulutControlle@report');
                             }
                         );
