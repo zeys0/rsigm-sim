@@ -91,14 +91,13 @@ class LogSpesialisRepository implements LogRepository
             ->orderBy('log_spesialis.datetime', 'asc');
     }
 
-    public function getInRangeWithDokterAndPasien($startDate, $endDate, $dokterId, $pasienId, $status_finalisasi, $poli)
+    public function getInRangeWithDokterAndPasien($startDate, $endDate, $pasienId, $status_finalisasi, $poli)
     {
 
         if ($status_finalisasi == 'All') {
             return LogSpesialis::where(DB::raw('LEFT(log_spesialis.datetime,10)'), '>=', date('Y-m-d', strtotime($startDate)))
                 ->where(DB::raw('LEFT(log_spesialis.datetime,10)'), '<=', date('Y-m-d', strtotime($endDate)))
                 ->where('log_spesialis.unit_id', $poli)
-                ->where(DB::raw('CONVERT(log_spesialis.dokter_id, CHAR(10))'), 'like', '%' . $dokterId . '%')
                 ->where(DB::raw('CONVERT(log_spesialis.pasien_id, CHAR(10))'), 'like', '%' . $pasienId . '%')
                 ->with('pasien:id,nomor_rm,nama,kelamin')
                 ->with('pendaftaran:id,nomor_pendaftaran')

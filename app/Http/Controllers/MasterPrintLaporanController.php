@@ -149,7 +149,7 @@ class MasterPrintLaporanController extends Controller
      */
     public function lapPoliUmumToPdf(Request $request, LogSpesialisRepository $logSpesialisRepository)
     {
-        $data['data'] = $logSpesialisRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->dokter_id, $request->pasien_id, $request->status_finalisasi, $request->unit_id)->get();
+        $data['data'] = $logSpesialisRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->pasien_id, $request->status_finalisasi, $request->unit_id)->get();
 
         $filename                       = 'Laporan_Spesialis_PoliUmum_' . date('YmdHis') . '.pdf';
         $template                       = 'template_laporan_IGD_pdf';
@@ -178,7 +178,7 @@ class MasterPrintLaporanController extends Controller
      */
     public function lapPoliUmumToExcel(Request $request, LogSpesialisRepository $logSpesialisRepository)
     {
-        $data = $logSpesialisRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->dokter_id, $request->pasien_id, $request->status_finalisasi, $request->unit_id)->get();
+        $data = $logSpesialisRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->pasien_id, $request->status_finalisasi, $request->unit_id)->get();
 
         $template           = 'template_laporan_igd.xlsx';
         $filename           = 'Laporan_Spesialis_Poli_Umum_' . date('YmdHis') . '.xlsx';
