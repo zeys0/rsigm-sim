@@ -275,6 +275,7 @@ Route::group(
                 Route::get('dataDetailRawatInap', 'RawatInapController@formRawatInap');
             }
         );
+        
         Route::prefix('pendaftaran')->group(
             function () {
                 Route::get('', 'PendaftaranController@index');
