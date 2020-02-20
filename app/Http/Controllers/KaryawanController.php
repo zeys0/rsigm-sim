@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Karyawan;
 use Datatables;
 use Validator;
+use App\Karyawan;
+use Illuminate\Http\Request;
 
 class KaryawanController extends Controller
 {

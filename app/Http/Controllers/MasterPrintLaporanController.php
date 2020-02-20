@@ -13,6 +13,7 @@ use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Style;
 use PhpOffice\PhpSpreadsheet\Style\Border;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
+use Spipu\Html2Pdf\Html2Pdf; 
 use Spipu\Html2Pdf\Html2Pdf;
 
 class MasterPrintLaporanController extends Controller
@@ -56,6 +57,8 @@ class MasterPrintLaporanController extends Controller
      */
     public function lapRadiologiToPdf(Request $request, LogRadiologiRepository $logRadiologiRepository)
     {
+        
+
 
         if ($request->status_finalisasi == "All" && $request->jenis_pemeriksaan == "semua") {
             $data['data'] = $logRadiologiRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir)->get();
@@ -87,11 +90,14 @@ class MasterPrintLaporanController extends Controller
         );
     }
 
+ 
+    public function lapSpesialisToPdf(Request $request, LogSpesialisRepository $logSpesialisRepository) 
 
     public function lapSpesialisToPdf(Request $request, LogSpesialisRepository $logSpesialisRepository)
     {
 
         $data['data'] = $logSpesialisRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $request->status_finalisasi, $request->unit_id)->get();
+         
 
         if ($request->unit_id == "9") {
             $data['data']->nama_laporan   = "Laporan Poli Prosto";
@@ -115,6 +121,8 @@ class MasterPrintLaporanController extends Controller
             $data['data']->nama_laporan   = "Laporan Poli Prosto";
             $filename       = 'Laporan_Spesialis_Poli_Prosto_' . date('YmdHis') . '.pdf';
         }
+        
+        $template                       = 'print_laporan_spesialis'; 
 
         $template                       = 'print_laporan_spesialis';
         $data['data']->tanggal_awal     = Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY');
@@ -133,8 +141,10 @@ class MasterPrintLaporanController extends Controller
 
     public function lapSpesialisToExcel(Request $request, LogSpesialisRepository $logSpesialisRepository)
     {
+        
 
         $data = $logSpesialisRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $request->status_finalisasi, $request->unit_id)->get();
+        
 
         if ($request->unit_id == "9") {
             $nama_laporan   = "Laporan Poli Prosto";
@@ -158,6 +168,7 @@ class MasterPrintLaporanController extends Controller
             $nama_laporan   = "Laporan Poli Prosto";
             $filename       = 'Laporan_Spesialis_Poli_Prosto_' . date('YmdHis') . '.xlsx';
         }
+        
 
         $template       = 'template_laporan_poli_spesialis.xlsx';
         $data->request  = $request;

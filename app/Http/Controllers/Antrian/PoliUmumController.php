@@ -2,10 +2,13 @@
 
 namespace App\Http\Controllers\Antrian;
 
-use Illuminate\Http\Request;
-use App\Http\Controllers\Controller;
+use App\Karyawan;
+use App\LogSpesialis;
+use App\Pasien;
 use App\Services\DatatableService;
 use App\Repositories\LogSpesialisRepository;
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
 
 class PoliUmumController extends Controller
 {
@@ -41,5 +44,35 @@ class PoliUmumController extends Controller
                 return url('/pendaftaran/' . $datum->log_pendaftaran_id);
             }
         );
+    }
+
+    /**
+     * Fungsi untuk menampilkan data report
+     * 
+     * @param Request                $request                menerima request data
+     * @param LogSpesialisRepository $logSpesialisRepository memproses data database
+     * @param DatatableService       $datatableService       Memproses datatable
+     * 
+     * @return mixed
+     */
+    public function getLogReport(Request $request, LogSpesialisRepository $logSpesialisRepository, DatatableService $datatableService)
+    {
+        $logPoliUmumList = $logSpesialisRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->pasien_id, $request->status_finalisasi, 3);
+        return $datatableService->logTransaction(
+            $logPoliUmumList,
+            function ($datum) {
+                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
+            }
+        );
+    }
+
+    /**
+     * Fungsi view laporan poli-umum
+     *  
+     * @return mixed
+     */
+    public function report()
+    {
+        return view('pages.spesialis.poliumum_report');
     }
 }

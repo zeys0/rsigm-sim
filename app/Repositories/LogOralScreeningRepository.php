@@ -3,15 +3,18 @@
 namespace App\Repositories;
 
 use App\LogOralScreening;
+use Illuminate\Support\Facades\DB;
 
 class LogOralScreeningRepository
 {
     /**
      * Update data log OralScreening.
      *
-     * @param int         $logOralScreeningId
-     * @param string|null $information
-     * @param string|null $status
+     * @param int         $logOralScreeningId mencari logOralScreeningId
+     * @param string|null $information        informasi 
+     * @param string|null $status             status dari pasien
+     * 
+     * @return none
      */
     public function update(int $logOralScreeningId, ?string $information, ?string $status)
     {
@@ -27,7 +30,8 @@ class LogOralScreeningRepository
     /**
      * Ambil data log OralScreening
      *
-     * @param int $logOralScreeningId
+     * @param int $logOralScreeningId mencari  logOralScreeningId
+     * 
      * @return mixed
      */
     public function get(int $logOralScreeningId)
@@ -49,4 +53,18 @@ class LogOralScreeningRepository
             ->with('pasien')
             ->with('pendaftaran:id,nomor_pendaftaran');
     }
+    
+    public function getInRangeWithStatusFilter($startDate, $endDate, $status_finalisasi, $pasienId)
+    {
+        if ($status_finalisasi == 'All') {
+            return LogOralScreening::where(DB::raw('LEFT(log_oral_screening.datetime,10)'), '>=', date('Y-m-d', strtotime($startDate)))
+                ->where(DB::raw('LEFT(log_oral_screening.datetime,10)'), '<=', date('Y-m-d', strtotime($endDate)))
+                ->where(DB::raw('CONVERT(log_oral_screening.pasien_id, CHAR(10))'), 'like', '%' . $pasienId . '%')
+                ->with('pasien:id,nomor_rm,nama,kelamin')
+                ->with('pendaftaran:id,nomor_pendaftaran')
+                ->with('dokter:id,nama');
+        }
+            
+    }
+
 }
