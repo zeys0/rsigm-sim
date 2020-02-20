@@ -15,7 +15,7 @@
 
     .form-inline label {
         display: -ms-flexbox;
-        display: flex; 
+        display: flex;
         -ms-flex-align: center;
         align-items: flex-start;
         -ms-flex-pack: center;
@@ -87,8 +87,7 @@
                             </div>
                             <div class="form-group">
                                 <label for="filter" class="form-label" style="text-align: left;">Filter Pasien</label>
-                                <select id="filter_pasien" name="filter_pasien"
-                                    class="form-control select2">
+                                <select id="filter_pasien" name="filter_pasien" class="form-control select2">
                                 </select>
                             </div>
                             <div class="form-group">
@@ -133,7 +132,7 @@
             </div>
         </div>
         @endsection
-        
+
         @push('javascript')
         <!-- javascript body here -->
         <script type="text/javascript">
@@ -143,34 +142,34 @@
                     minimalInputLength: 3,
                     ajax: {
                         url: '{{ url("pasien/getPasien") }}',
-                        dataType: 'json', 
-                        type: 'GET', 
-                        delay: 500, 
+                        dataType: 'json',
+                        type: 'GET',
+                        delay: 500,
                         data: function (params) {
                             return {
-                            q: params.term, // search term
-                            page: params.page || 1
+                                q: params.term, // search term
+                                page: params.page || 1
                             };
                         },
                         processResults: function (data, params) {
                             return {
-                            results: data
+                                results: data
                             }
-                        }, 
+                        },
                         cache: true
                     },
                     placeholder: "Pilih Semua",
                     minimumInputLength: 3,
                     allowClear: true
                 });
-        });
+            });
 
             function refresh_data() {
                 tabel = $('#tabel-data').DataTable({
                     destroy: true,
                     paginate: true,
                     info: true,
-                    sort: true, 
+                    sort: true,
                     processing: true,
                     serverSide: true,
                     order: [
@@ -181,13 +180,13 @@
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
                         url: "{{ $url }}",
-                        method: 'GET', 
+                        method: 'GET',
                         data: {
-                            'tanggal_awal' : $('#tanggal_awal').val(),
-                            'tanggal_akhir': $('#tanggal_akhir').val(), 
+                            'tanggal_awal': $('#tanggal_awal').val(),
+                            'tanggal_akhir': $('#tanggal_akhir').val(),
                             'filter_pasien': $('#filter_pasien').val(),
                             'status_finalisasi': 'All',
-                            'unit_id' : "{{ $unit_id }}"
+                            'unit_id': "{{ $unit_id }}"
                         }
                     },
                     columns: [{
@@ -233,42 +232,35 @@
             }
 
             function exportExcel() {
-                var tanggal_awal  = $('#tanggal_awal').val(); 
+                var tanggal_awal = $('#tanggal_awal').val();
                 var tanggal_akhir = $('#tanggal_akhir').val();
-                var filter_pasien = $('#filter_pasien').val(); 
+                var filter_pasien = $('#filter_pasien').val();
                 if (filter_pasien == null) {
                     filter_pasien = '';
                 }
                 var unit_id = "{{ $unit_id }}";
                 var status_finalisasi = 'All';
 
-                
-
                 window.location = '{{ url("spesialis/excel?") }}' +
-                'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + 
-                '&status_finalisasi=' + status_finalisasi + '&filter_pasien='+ filter_pasien + '&filter_dokter='+ filter_dokter +
-                '&unit_id='+ unit_id;
+                    'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir +
+                    '&status_finalisasi=' + status_finalisasi + '&filter_pasien=' + filter_pasien + '&unit_id=' +
+                    unit_id;
             }
 
             function exportPdf() {
-                var tanggal_awal  = $('#tanggal_awal').val();
+                var tanggal_awal = $('#tanggal_awal').val();
                 var tanggal_akhir = $('#tanggal_akhir').val();
                 var filter_pasien = $('#filter_pasien').val();
-                var filter_dokter = $('#filter_dokter').val(); 
-                if (filter_dokter == null) {
-                    filter_dokter = '';
-                }
                 if (filter_pasien == null) {
                     filter_pasien = '';
                 }
                 var unit_id = "{{ $unit_id }}";
                 var status_finalisasi = 'All';
-                
 
-                window.open ('{{ url("spesialis/pdf?") }}' + 
-                'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + 
-                '&status_finalisasi=' + status_finalisasi + '&filter_pasien='+ filter_pasien + 
-                '&unit_id='+ unit_id + '&_blank');
+                window.open('{{ url("spesialis/pdf?") }}' +
+                    'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir +
+                    '&status_finalisasi=' + status_finalisasi + '&filter_pasien=' + filter_pasien +
+                    '&unit_id=' + unit_id + '&_blank');
             }
 
         </script>
