@@ -231,7 +231,7 @@
                           @foreach($pendidikanList as $pendidikan)
                             <option value="{{ $pendidikan->id }}">{{ $pendidikan->pendidikan }}</option>
                           @endforeach
-                        </select>
+                        </select> 
                       </div>
                     </div>
                     <div class="form-group form-inline">

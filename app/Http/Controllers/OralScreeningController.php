@@ -9,17 +9,23 @@ use App\LogOralScreening;
 use App\MasterInstalasi;
 use App\Services\OralScreeningService;
 use App\Repositories\LogOralScreeningRepository;
-use DB;
+use App\Karyawan; 
+use DB; 
 use App\RiwayatPasien;
 use Spipu\Html2Pdf\Html2Pdf;
 
 class OralScreeningController extends Controller
 {
-    public function index()
+    public function index() 
     {
         $data['app'] = $this->app;
 
         return view('pages.oral_screening.antrian_oral_screening', $data);
+    }
+
+    public function report()
+    {
+        return view('pages.oral_screening.report_oral_screening');
     }
 
     public function formOralScreening(Request $request)
@@ -35,19 +41,11 @@ class OralScreeningController extends Controller
     {
         $data = LogOralScreening::where(
             DB::raw('LEFT(`log_oral_screening`.`datetime`, 10)'),
-            '>=',
-            date(
-                'Y-m-d',
-                strtotime($request->tanggal_awal)
-            )
+            '>=', date('Y-m-d', strtotime($request->tanggal_awal))
         )
             ->where(
                 DB::raw('LEFT(`log_oral_screening`.`datetime`, 10)'),
-                '<=',
-                date(
-                    'Y-m-d',
-                    strtotime($request->tanggal_akhir)
-                )
+                '<=', date('Y-m-d', strtotime($request->tanggal_akhir)) 
             )
             ->with('pasien')
             ->with('pendaftaran:id,nomor_pendaftaran');
@@ -67,6 +65,19 @@ class OralScreeningController extends Controller
         } else {
             $data = $logOralScreeningRepository->getByDateWithStatus($request->status_finalisasi);
         }
+
+        return $datatableService->logTransaction(
+            $data,
+            function ($datum) {
+                return url('/pendaftaran/' . $datum->log_pendaftaran_id); 
+            }
+        );
+    }
+
+    public function list(Request $request, DatatableService $datatableService, LogOralScreeningRepository $logOralScreeningRepository)
+    {
+
+        $data = $logOralScreeningRepository->getInRangeWithStatusFilter($request->tanggal_awal, $request->tanggal_akhir, $request->status_finalisasi, $request->filter_pasien);
 
         return $datatableService->logTransaction(
             $data,
@@ -142,37 +153,41 @@ class OralScreeningController extends Controller
 
     public function dataPasienSelectOption(Request $request)
     {
-        $dataPasienSelectOption = Pasien::select('id', 'nama', 'alamat', 'tanggal_lahir', 'telp', 'nomor_rm')
-            ->where('deleted_at', '=', null)
+        $data_pasien = Pasien::select('id', 'nama')                 
+            ->where('deleted_at', '=', null) 
             ->where(DB::raw('UPPER(nama)'), 'like', '%' . strtoupper($request->q) . '%')
-            ->offset(0)
             ->limit($request->page)
-            ->get();
+            ->get()
+            ->toArray();
 
-        $resultPasienSelectOption = array(
-            'total_count' => 0,
-            'incomplete_results' => true,
-            'items' => $dataPasienSelectOption,
-        );
+        foreach ($data_pasien as $option) {
+            $data[] = [
+                'id' => $option['id'], 
+                'text' => $option['nama'],
+            ];
+        }
 
-        return response()->json($resultPasienSelectOption);
+        return response()->json($data);
     }
 
     public function dataDokterSelectOption(Request $request)
     {
-        $data_dokter_select_option = M_peg::select('id', 'nm')
-            ->where('del', '=', false)
-            ->where(DB::raw('UPPER(nm)'), 'like', '%' . strtoupper($request->q) . '%')
-            ->offset(0)
+        $data_dokter_select_option = Karyawan::select('id', 'nama')                 
+            ->where('deleted_at', '=', null) 
+            ->where(DB::raw('UPPER(nama)'), 'like', '%' . strtoupper($request->q) . '%')
+            ->where('tipe', 'dokter')
             ->limit($request->page)
-            ->get();
-        $result_dokter_select_option = array(
-            'total_count' => 0,
-            'incomplete_results' => true,
-            'items' => $data_dokter_select_option,
-        );
+            ->get()
+            ->toArray();
 
-        return response()->json($result_dokter_select_option);
+        foreach ($data_dokter_select_option as $option) {
+            $data[] = [
+                'id' => $option['id'], 
+                'text' => $option['nama'],
+            ];
+        }
+
+        return response()->json($data);
     }
 
     public function testSvgPdf()
