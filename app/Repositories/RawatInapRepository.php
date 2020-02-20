@@ -12,7 +12,8 @@ class RawatInapRepository implements LogRepository
     /**
      * Ambil data log Rawat Inap
      *
-     * @param int $rawatInapId
+     * @param int $rawatInapId 
+     * 
      * @return mixed
      */
     public function get(int $rawatInapId)
@@ -47,20 +48,40 @@ class RawatInapRepository implements LogRepository
                 )
             )
             ->with('pasien')
-            ->with('pendaftaran:id,nomor_pendaftaran');
+            ->with('dokter')
+            ->with('kamar.kamar_type')
+            ->with('pendaftaran:id,nomor_pendaftaran'); 
+    }
+
+    public function getInRangeWithStatusFilter($startDate, $endDate, $status_finalisasi, $pasienId)
+    {
+        if ($status_finalisasi == 'All') {
+            return LogRawatInap::where(DB::raw('LEFT(log_rawat_inap.datetime,10)'), '>=', date('Y-m-d', strtotime($startDate)))
+                ->where(DB::raw('LEFT(log_rawat_inap.datetime,10)'), '<=', date('Y-m-d', strtotime($endDate)))
+                ->where(DB::raw('CONVERT(log_rawat_inap.pasien_id, CHAR(10))'), 'like', '%' . $pasienId . '%')
+                ->with('pasien:id,nomor_rm,nama,kelamin')
+                ->with('pendaftaran:id,nomor_pendaftaran')
+                ->with('dokter:id,nama');
+        }
+
+
+
     }
 
     public function create(int $pendaftaranId, int $userId, int $pasienId, ?array $detail)
     {
         return LogRawatInap::create(
-            array_merge([
+            array_merge(
+                [
                 'log_pendaftaran_id'    => $pendaftaranId,
                 'datetime'              => date('Y-m-d H:i:s'),
                 'user_id'               => $userId,
                 'pasien_id'             => $pasienId,
                 'information'           => json_encode(array()),
                 'status'                => StatusTransaksi::READY,
-            ], $detail)
+                ], 
+                $detail
+            )
         );
     }
 
@@ -70,6 +91,8 @@ class RawatInapRepository implements LogRepository
      * @param int         $logRadiologiId
      * @param string|null $information
      * @param int|null    $dokterId
+     * 
+     * @return none
      */
     public function update(int $logRadiologiId, ?string $information, ?int $dokterId)
     {
