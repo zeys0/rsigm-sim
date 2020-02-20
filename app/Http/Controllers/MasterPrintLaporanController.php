@@ -89,7 +89,8 @@ class MasterPrintLaporanController extends Controller
     public function lapRawatInapToPdf(Request $request, RawatInapRepository $RawatInapRepository) 
     {
 
-        $data['data'] = $RawatInapRepository->getInRangeWithStatusFilter($request->tanggal_awal, $request->tanggal_akhir, $request->status_finalisasi, $request->filter_dokter, $request->filter_pasien)->get();
+        $data['data'] = $RawatInapRepository->getInRangeWithStatusFilter($request->tanggal_awal, $request->tanggal_akhir, $request->status_finalisasi, $request->filter_pasien)->get();
+        $data['total'] = $RawatInapRepository->getInRangeWithStatusFilter($request->tanggal_awal, $request->tanggal_akhir, $request->status_finalisasi, $request->filter_pasien)->get()->groupBy('dokter.nama');
         
         $filename                       = 'Laporan_RawatInap_' . date('YmdHis') . '.pdf';
         $template                       = 'print_laporan_rawat_inap'; 
@@ -112,7 +113,7 @@ class MasterPrintLaporanController extends Controller
     public function lapRawatInapToExcel(Request $request, RawatInapRepository $RawatInapRepository)
     {
 
-        $data = $RawatInapRepository->getInRangeWithStatusFilter($request->tanggal_awal, $request->tanggal_akhir, $request->status_finalisasi, $request->filter_dokter, $request->filter_pasien)->get();
+        $data = $RawatInapRepository->getInRangeWithStatusFilter($request->tanggal_awal, $request->tanggal_akhir, $request->status_finalisasi, $request->filter_pasien)->get();
         
         $template       = 'template_laporan_rawat_inap.xlsx';
         $filename       = 'Laporan_Rawat_Inap_' . date('YmdHis') . '.xlsx';

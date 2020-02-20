@@ -86,12 +86,6 @@
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label for="filter" class="form-label" style="text-align: left;">Filter Dokter</label>
-                                <select id="filter_dokter" name="filter_dokter"
-                                    class="form-control select2">
-                                </select>
-                            </div>
-                            <div class="form-group">
                                 <label for="filter" class="form-label" style="text-align: left;">Filter Pasien</label>
                                 <select id="filter_pasien" name="filter_pasien"
                                     class="form-control select2">
@@ -218,7 +212,6 @@
                         data: {
                             'tanggal_awal' : $('#tanggal_awal').val(),
                             'tanggal_akhir': $('#tanggal_akhir').val(), 
-                            'filter_dokter': $('#filter_dokter').val(),
                             'filter_pasien': $('#filter_pasien').val(),
                             'status_finalisasi': 'All'
                         }
@@ -281,7 +274,7 @@
 
                 window.location = '{{ url("rawatInap/print/excel/lapRawatInap?") }}' +
                 'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&status_finalisasi=' 
-                + status_finalisasi + '&filter_pasien='+ filter_pasien + '&filter_dokter='+ filter_dokter +'&nama_laporan=' + nama_laporan;
+                + status_finalisasi + '&filter_pasien='+ filter_pasien + '&nama_laporan=' + nama_laporan;
             }
 
             function exportPdf() {
@@ -301,7 +294,7 @@
 
                 window.open ('{{ url("rawatInap/print/pdf/lapRawatInap?") }}' + 
                 'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + 
-                '&status_finalisasi=' + status_finalisasi + '&filter_pasien='+ filter_pasien + '&filter_dokter='+ filter_dokter +'&nama_laporan=' + nama_laporan, '_blank');
+                '&status_finalisasi=' + status_finalisasi + '&filter_pasien='+ filter_pasien + '&nama_laporan=' + nama_laporan, '_blank');
             }
 
         </script>
