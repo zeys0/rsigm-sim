@@ -49,17 +49,18 @@ Route::group(
         Route::get('karyawan/getDokter', 'KaryawanController@getDokter');
         Route::get('pasien/getPasien', 'PasienController@getPasien');
 
+        Route::prefix('dashboard')->group(
+            function () {
+                Route::get('countData', 'DashboardController@headerCount');
+            }
+        );
+
         Route::group(
             ['middleware' => 'aksesmenu'],
             function () {
 
                 Route::get('home', 'HomeController@index');
                 Route::get('testForm', 'PendaftaranController@testForm');
-                Route::prefix('dashboard')->group(
-                    function () {
-                        Route::get('countData', 'DashboardController@headerCount');
-                    }
-                );
 
                 Route::prefix('admin')->group(
                     function () {
