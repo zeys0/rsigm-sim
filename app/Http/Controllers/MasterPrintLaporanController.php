@@ -93,7 +93,7 @@ class MasterPrintLaporanController extends Controller
     public function lapSpesialisToPdf(Request $request, LogSpesialisRepository $logSpesialisRepository) 
     {
 
-        $data['data'] = $logSpesialisRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->filter_dokter, $request->filter_pasien, $request->status_finalisasi, $request->unit_id)->get();
+        $data['data'] = $logSpesialisRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $request->status_finalisasi, $request->unit_id)->get();
          
         if ($request->unit_id == "9") {
             $data['data']->nama_laporan   = "Laporan Poli Prosto";
@@ -136,7 +136,7 @@ class MasterPrintLaporanController extends Controller
     public function lapSpesialisToExcel(Request $request, LogSpesialisRepository $logSpesialisRepository)
     {
         
-        $data = $logSpesialisRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->filter_dokter, $request->filter_pasien, $request->status_finalisasi, $request->unit_id)->get();
+        $data = $logSpesialisRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $request->status_finalisasi, $request->unit_id)->get();
         
         if ($request->unit_id == "9") {
             $nama_laporan   = "Laporan Poli Prosto";

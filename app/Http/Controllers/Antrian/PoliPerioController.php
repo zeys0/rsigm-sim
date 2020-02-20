@@ -40,7 +40,7 @@ class PoliPerioController extends Controller
     public function list(Request $request, DatatableService $datatableService, LogSpesialisRepository $logSpesialisRepository)
     {
 
-        $data = $logSpesialisRepository->getInRangeWithStatus($request->tanggal_awal, $request->tanggal_akhir, $request->filter_dokter, $request->filter_pasien, $request->unit_id);
+        $data = $logSpesialisRepository->getInRangeWithStatus($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $request->unit_id);
 
         return $datatableService->logTransaction(
             $data,

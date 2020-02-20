@@ -86,12 +86,6 @@
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label for="filter" class="form-label" style="text-align: left;">Filter Dokter</label>
-                                <select id="filter_dokter" name="filter_dokter"
-                                    class="form-control select2">
-                                </select>
-                            </div>
-                            <div class="form-group">
                                 <label for="filter" class="form-label" style="text-align: left;">Filter Pasien</label>
                                 <select id="filter_pasien" name="filter_pasien"
                                     class="form-control select2">
@@ -169,31 +163,6 @@
                     minimumInputLength: 3,
                     allowClear: true
                 });
-
-                $('#filter_dokter').select2({
-                    ajax: {
-                        url: '{{ url("karyawan/getDokter") }}',
-                        dataType: 'json',
-                        type: 'GET', 
-                        delay: 500, 
-                        data: function (params) {
-                            return {
-                            q: params.term, // search term
-                            page: params.page || 1
-
-                            };
-                        },
-                        processResults: function (data, params) {
-                            return {
-                            results: data
-                            }
-                        }, 
-                        cache: true
-                    },
-                    placeholder: "Pilih Semua",
-                    minimumInputLength: 3,
-                    allowClear: true
-                });
         });
 
             function refresh_data() {
@@ -216,7 +185,6 @@
                         data: {
                             'tanggal_awal' : $('#tanggal_awal').val(),
                             'tanggal_akhir': $('#tanggal_akhir').val(), 
-                            'filter_dokter': $('#filter_dokter').val(),
                             'filter_pasien': $('#filter_pasien').val(),
                             'status_finalisasi': 'All',
                             'unit_id' : "{{ $unit_id }}"
@@ -268,10 +236,6 @@
                 var tanggal_awal  = $('#tanggal_awal').val(); 
                 var tanggal_akhir = $('#tanggal_akhir').val();
                 var filter_pasien = $('#filter_pasien').val(); 
-                var filter_dokter = $('#filter_dokter').val();
-                if (filter_dokter == null) {
-                    filter_dokter = '';
-                }
                 if (filter_pasien == null) {
                     filter_pasien = '';
                 }
@@ -303,7 +267,7 @@
 
                 window.open ('{{ url("spesialis/pdf?") }}' + 
                 'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + 
-                '&status_finalisasi=' + status_finalisasi + '&filter_pasien='+ filter_pasien + '&filter_dokter='+ filter_dokter +
+                '&status_finalisasi=' + status_finalisasi + '&filter_pasien='+ filter_pasien + 
                 '&unit_id='+ unit_id + '&_blank');
             }
 
