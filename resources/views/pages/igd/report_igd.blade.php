@@ -86,11 +86,6 @@
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label for="dokter_id" class="form-label" style="text-align: left;">Dokter</label>
-                                <select id="dokter_id" name="dokter_id" class="form-control select2">
-                                </select>
-                            </div>
-                            <div class="form-group">
                                 <label for="pasien_id" class="form-label" style="text-align: left;">Nama pasien</label>
                                 <select id="pasien_id" name="pasien_id" class="form-control select2">
                                 </select>
@@ -144,28 +139,6 @@
         <script type="text/javascript">
             $(document).ready(function () {
                 refresh_data();
-                $('#dokter_id').select2({
-                    ajax: {
-                        url: "{{ url('karyawan/getDokter') }}",
-                        dataType: 'JSON',
-                        method: 'GET',
-                        delay: 250,
-                        data: function (params) {
-                            return {
-                                q: params.term,
-                            }
-                        },
-                        processResults: function (data) {
-                            return {
-                                results: data
-                            }
-                        },
-                        cache: true
-                    },
-                    placeholder: '-- Tampil semua --',
-                    minimumInputLength: 3,
-                    allowClear: true
-                });
                 $('#pasien_id').select2({
                     ajax: {
                         url: "{{ url('pasien/getPasien') }}",
@@ -264,40 +237,32 @@
             function exportExcel() {
                 var tanggal_awal = $('#tanggal_awal').val();
                 var tanggal_akhir = $('#tanggal_akhir').val();
-                var dokter_id = $('#dokter_id').val();
                 var pasien_id = $('#pasien_id').val();
-                if ($('#dokter_id').val() == null) {
-                    var dokter_id = '';
-                }
-                if ($('#pasien_id').val() == null) {
-                    var pasien_id = '';
+                if (pasien_id == null) {
+                    pasien_id = '';
                 }
                 var status_finalisasi = 'All';
                 var nama_laporan = 'IGD'
 
                 window.location = '{{ url("igd/print/excel?") }}' +
-                    'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&dokter_id=' +
-                    dokter_id + '&status_finalisasi=' + status_finalisasi + '&nama_laporan=' + nama_laporan +
+                    'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&status_finalisasi=' +
+                    status_finalisasi + '&nama_laporan=' + nama_laporan +
                     '&pasien_id=' + pasien_id;
             }
 
             function exportPdf() {
                 var tanggal_awal = $('#tanggal_awal').val();
                 var tanggal_akhir = $('#tanggal_akhir').val();
-                var dokter_id = $('#dokter_id').val();
                 var pasien_id = $('#pasien_id').val();
-                if ($('#dokter_id').val() == null) {
-                    var dokter_id = '';
-                }
-                if ($('#pasien_id').val() == null) {
-                    var pasien_id = '';
+                if (pasien_id == null) {
+                    pasien_id = '';
                 }
                 var status_finalisasi = 'All';
                 var nama_laporan = 'IGD'
 
                 window.open('{{ url("igd/print/pdf?") }}' +
-                    'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&dokter_id=' +
-                    dokter_id + '&status_finalisasi=' + status_finalisasi + '&nama_laporan=' + nama_laporan +
+                    'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&status_finalisasi=' +
+                    status_finalisasi + '&nama_laporan=' + nama_laporan +
                     '&pasien_id=' + pasien_id, '_blank');
             }
 

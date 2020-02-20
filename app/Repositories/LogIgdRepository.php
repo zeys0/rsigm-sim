@@ -30,13 +30,12 @@ class LogIgdRepository implements LogRepository
             ->with('dokter');
     }
 
-    public function getInRangeWithDokterAndPasien($startDate, $endDate, $dokterId, $pasienId, $status_finalisasi)
+    public function getInRangeWithDokterAndPasien($startDate, $endDate, $pasienId, $status_finalisasi)
     {
 
         if ($status_finalisasi == 'All') {
             return LogIgd::where(DB::raw('LEFT(log_igd.datetime,10)'), '>=', date('Y-m-d', strtotime($startDate)))
                 ->where(DB::raw('LEFT(log_igd.datetime,10)'), '<=', date('Y-m-d', strtotime($endDate)))
-                ->where(DB::raw('CONVERT(log_igd.dokter_id, CHAR(10))'), 'like', '%' . $dokterId . '%')
                 ->where(DB::raw('CONVERT(log_igd.pasien_id, CHAR(10))'), 'like', '%' . $pasienId . '%')
                 ->with('pasien:id,nomor_rm,nama,kelamin')
                 ->with('pendaftaran:id,nomor_pendaftaran')

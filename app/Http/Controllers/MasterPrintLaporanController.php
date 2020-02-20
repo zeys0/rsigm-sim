@@ -96,7 +96,7 @@ class MasterPrintLaporanController extends Controller
      */
     public function lapIgdToPdf(Request $request, LogIgdRepository $logIgdRepository)
     {
-        $data['data'] = $logIgdRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->dokter_id, $request->pasien_id, $request->status_finalisasi)->get();
+        $data['data'] = $logIgdRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->pasien_id, $request->status_finalisasi)->get();
 
         $filename                       = 'Laporan_IGD_' . date('YmdHis') . '.pdf';
         $template                       = 'template_laporan_IGD_pdf';
@@ -125,7 +125,7 @@ class MasterPrintLaporanController extends Controller
      */
     public function lapIgdToExcel(Request $request, LogIgdRepository $logIgdRepository)
     {
-        $data = $logIgdRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->dokter_id, $request->pasien_id, $request->status_finalisasi)->get();
+        $data = $logIgdRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->pasien_id, $request->status_finalisasi)->get();
 
         $template           = 'template_laporan_igd.xlsx';
         $filename           = 'Laporan_IGD_' . date('YmdHis') . '.xlsx';
