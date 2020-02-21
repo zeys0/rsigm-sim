@@ -55,7 +55,8 @@
         <tr>
             <td
                 style="text-align: center; vertical-align: middle; border: 1px solid black; width:40px; background: #ddd;">
-                No</td>
+                No
+            </td>
             <td
                 style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;">
                 No Pendaftaran
@@ -66,7 +67,8 @@
             </td>
             <td
                 style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px; background: #ddd;">
-                Nomor RM</td>
+                Nomor RM
+            </td>
             <td
                 style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;">
                 Nama Pasien
@@ -83,9 +85,11 @@
         @foreach($data as $detail)
         <tr>
             <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:40px">
-                {{$loop->iteration}}</td>
+                {{$loop->iteration}}
+            </td>
             <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">
-                {{ $detail->pendaftaran->nomor_pendaftaran }}</td>
+                {{ $detail->pendaftaran->nomor_pendaftaran }}
+            </td>
             <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:120px">
                 {{ \Carbon\Carbon::parse($detail->pendaftaran->datetime)->locale('id')->isoFormat('Do MMMM YYYY, H:m') }}
             </td>
@@ -105,11 +109,6 @@
             </td>
         </tr>
         @endforeach
-
-        <tr>
-            
-        </tr>
-
     </table>
     <table style="margin-bottom: 3em;">
         <tr> 
