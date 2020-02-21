@@ -7,6 +7,7 @@ use App\Repositories\LogRadiologiRepository;
 use App\Repositories\RawatInapRepository;
 use App\Repositories\LogSpesialisRepository;
 use App\Repositories\LogIgdRepository;
+use App\Repositories\LogOralScreeningRepository;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
