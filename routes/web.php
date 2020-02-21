@@ -186,6 +186,17 @@ Route::group(
                     }
                 );
 
+                Route::prefix('masterObat')->group(
+                    function () {
+                        Route::get('/', 'MasterObatController@index');
+                        Route::post('data', 'MasterObatController@data');
+                        Route::get('detail', 'MasterObatController@detail');
+                        Route::post('create', 'MasterObatController@create');
+                        Route::post('update', 'MasterObatController@update');
+                        Route::post('delete', 'MasterObatController@delete');
+                    }
+                );
+
                 Route::prefix('user')->group(
                     function () {
                         Route::get('{id}/profil', 'UsersController@profil');
