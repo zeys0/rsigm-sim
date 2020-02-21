@@ -91,12 +91,12 @@ class MasterPrintLaporanController extends Controller
         );
     }
 
-    public function lapRawatInapToPdf(Request $request, RawatInapRepository $RawatInapRepository) 
+    public function lapRawatInapToPdf(Request $request, RawatInapRepository $RawatInapRepository)
     {
         $data['data'] = $RawatInapRepository->getInRangeWithStatusFilter($request->tanggal_awal, $request->tanggal_akhir, $request->status_finalisasi, $request->filter_dokter, $request->filter_pasien)->get();
-        
+
         $filename                       = 'Laporan_RawatInap_' . date('YmdHis') . '.pdf';
-        $template                       = 'print_laporan_rawat_inap'; 
+        $template                       = 'print_laporan_rawat_inap';
         $data['data']->nama_laporan     = 'Laporan Rawat Inap';
         $data['data']->tanggal_awal     = Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY');
         $data['data']->tanggal_akhir    = Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY');
@@ -138,6 +138,9 @@ class MasterPrintLaporanController extends Controller
         } else if ($request->unit_id == "15") {
             $data['data']->nama_laporan   = "Laporan Poli Prosto";
             $filename       = 'Laporan_Spesialis_Poli_Prosto_' . date('YmdHis') . '.pdf';
+        } else if ($request->unit_id == "3") {
+            $data['data']->nama_laporan   = "Laporan Poli Umum";
+            $filename       = 'Laporan_Spesialis_Poli_Umum_' . date('YmdHis') . '.pdf';
         }
 
         $template                       = 'print_laporan_spesialis';
@@ -162,7 +165,7 @@ class MasterPrintLaporanController extends Controller
     {
 
         $data = $RawatInapRepository->getInRangeWithStatusFilter($request->tanggal_awal, $request->tanggal_akhir, $request->status_finalisasi, $request->filter_dokter, $request->filter_pasien)->get();
-        
+
         $template       = 'template_laporan_rawat_inap.xlsx';
         $filename       = 'Laporan_Rawat_Inap_' . date('YmdHis') . '.xlsx';
         $data->request  = $request;
@@ -278,11 +281,7 @@ class MasterPrintLaporanController extends Controller
      */
     public function lapIgdToPdf(Request $request, LogIgdRepository $logIgdRepository)
     {
-        if ($request->status_finalisasi == "All" && $request->dokter_id == 'semua' && $request->pasien_id == 'semua') {
-            $data['data'] = $logIgdRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir)->get();
-        } else {
-            $data['data'] = $logIgdRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->dokter_id, $request->pasien_id, $request->status_finalisasi)->get();
-        }
+        $data['data'] = $logIgdRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->pasien_id, $request->status_finalisasi)->get();
 
         $filename                       = 'Laporan_IGD_' . date('YmdHis') . '.pdf';
         $template                       = 'template_laporan_IGD_pdf';
@@ -311,11 +310,7 @@ class MasterPrintLaporanController extends Controller
      */
     public function lapIgdToExcel(Request $request, LogIgdRepository $logIgdRepository)
     {
-        if ($request->status_finalisasi == "All" && $request->dokter_id == 'semua' && $request->pasien_id == 'semua') {
-            $data = $logIgdRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir)->get();
-        } else {
-            $data = $logIgdRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->dokter_id, $request->pasien_id, $request->status_finalisasi)->get();
-        }
+        $data = $logIgdRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->pasien_id, $request->status_finalisasi)->get();
 
         $template           = 'template_laporan_igd.xlsx';
         $filename           = 'Laporan_IGD_' . date('YmdHis') . '.xlsx';
@@ -342,8 +337,8 @@ class MasterPrintLaporanController extends Controller
         $data['data']->printedBy        = Auth::user()->name;
         $data['data']->printDate        = date('d/m/Y H:i:s', strtotime(now()));
         $data['data']->totalData        = $data['data']->count();
-        $data['data']->nama_laporan     = 'Laporan ' . $request->nama_laporan; 
-        $data['dataDetail']             = json_encode($data['data']); 
+        $data['data']->nama_laporan     = 'Laporan ' . $request->nama_laporan;
+        $data['dataDetail']             = json_encode($data['data']);
 
         $this->exportPdf(
             $data,
@@ -486,7 +481,7 @@ class MasterPrintLaporanController extends Controller
             ],
             'font' => [
                 'size' => '11px'
-            ] 
+            ]
         ];
 
 
@@ -505,7 +500,7 @@ class MasterPrintLaporanController extends Controller
                 $sheet->setCellValue('G' . $row, 'Belum ditentukan');
             }
             if ($content->kamar) {
-                $sheet->setCellValue('H' . $row, $content->kamar->nomor. '-' .$content->kamar->kamar_type->type);
+                $sheet->setCellValue('H' . $row, $content->kamar->nomor . '-' . $content->kamar->kamar_type->type);
             } else {
                 $sheet->setCellValue('H' . $row, 'Belum ditentukan');
             }
@@ -526,15 +521,15 @@ class MasterPrintLaporanController extends Controller
         exit;
     }
 
-        /**
-         * Master Export ke excel mengeksport data ke dalam bentuk laporan excel
-         * 
-         * @param object|array $data     menerima data yang akan ditampilkan
-         * @param string       $filename menerima nama file yang akan disave
-         * @param string       $template menerima template dalam format xls
-         * 
-         * @return mixed
-         */
+    /**
+     * Master Export ke excel mengeksport data ke dalam bentuk laporan excel
+     * 
+     * @param object|array $data     menerima data yang akan ditampilkan
+     * @param string       $filename menerima nama file yang akan disave
+     * @param string       $template menerima template dalam format xls
+     * 
+     * @return mixed
+     */
     public function exportIgdExcel($data, $filename, $template)
     {
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
@@ -658,5 +653,4 @@ class MasterPrintLaporanController extends Controller
         $writer->save('php://output');
         exit;
     }
-
 }
