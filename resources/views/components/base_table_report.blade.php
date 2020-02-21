@@ -149,6 +149,7 @@
         <script type="text/javascript">
             $(document).ready(function () {
                 refresh_data();
+                $('#teknik_radiologi_id').select2();
             });
 
             function refresh_data() {
@@ -239,7 +240,7 @@
                 var tanggal_akhir = $('#tanggal_akhir').val();
                 var jenis_pemeriksaan = $('#teknik_radiologi_id').val();
                 var status_finalisasi = 'All';
-                var nama_laporan = 'Radiologi';
+                var nama_laporan = 'Radiologi'; 
 
                 window.open('{{ url("radiologi/print/pdf?") }}' +
                     'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&jenis_pemeriksaan=' +

@@ -1,12 +1,18 @@
-<!doctype html>
-<html>
+<page backbottom="7mm" backtop="7mm" >
+    <page_footer>
+        <table>
+        <tr>
+            <td>
+            <p>Dicetak tanggal: {{ $data->printDate }}, Oleh:  {{ $data->printedBy }}</p>
+            </td>
+            <td style="width: 300px;"></td>
+            <td>
+            <p>Halaman [[page_cu]] Dari [[page_nb]]</p>
+            </td>
+        </tr>
+        </table>
+    </page_footer>
 
-<head>
-    <meta charset="utf-8">
-    <title>Laporan</title>
-</head>
-
-<body style="font-size: 14px;">
     <table cellpadding="0" cellspacing="0">
         <tr>
             <td style="width: 90px; border: 1px solid black;">
@@ -30,10 +36,7 @@
                         <td style="text-align: center; width: 644px;">JL. RAYA KALIGAWE KM.4 SEMARANG</td>
                     </tr>
                     <tr>
-                        <td style="text-align: center; width: 644px;">TELP (024) 6581803</td>
-                    </tr>
-                    <tr>
-                        <td style="text-align: center; width: 644px;">EMAIL : RSIGM@GMAIL.COM</td>
+                        <td style="text-align: center; width: 644px;">TELP (024) 6581803, EMAIL : RSIGM@GMAIL.COM</td>
                     </tr>
                 </table>
             </td>
@@ -125,11 +128,6 @@
                 </table>
             </td>
         </tr>
-        @endif
     </table>
-    <page_footer>
-        <p>Dicetak oleh {{ $data->printedBy }} pada {{ $data->printDate }}</p>
-    </page_footer>
-</body>
-
-</html>
+    @endif
+</page>
