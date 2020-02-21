@@ -56,9 +56,9 @@
               <div class="row">
                 <div class="col-12">
                   <form action="" method="post" id="formTindakan" data-parsley-validate>
-                    @csrf
                     <div class="row">
                       <div class="col-6">
+                        <input name="_token" value="{{ csrf_token() }}" type="hidden" class="ignore"> 
                         <input name="_method" value="POST" type="hidden" class="ignore">
                         <input type="text" id="type-submit" hidden>
                         <input type="hidden" id="id" name="id" class="ignore">
