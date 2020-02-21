@@ -289,23 +289,6 @@
 <script>
     function addKaryawanList(targetAppend) {
         var action = "addKaryawanList('tenaga_medis-{{$riwayatPasien->id}}')";
-        // var karyawanList  = '<div class="input-group" style="margin-top: 5px;">' +
-        //                       '<div class="input-group-prepend" style="width: 10%;">' +
-        //                         '<button class="btn btn-default btn-border" type="button" style="width: 100%;" onclick="' + action + '">' +
-        //                           '<i class="fas fa-plus"></i>' +
-        //                         '</button>' +
-        //                       '</div>' +
-        //                       '<select id="tenaga_medis_id-{{$riwayatPasien->id}}[]" name="tenaga_medis_id[]" class="form-group input-full required select2" style="width: 90%;">' +
-        //                         '@foreach($karyawanList as $dokter)' +
-        //                         '<option value="{{ $dokter->id }}">{{ $dokter->nama }}</option>' +
-        //                         '@endforeach' +
-        //                       '</select>' + 
-        //                       '<select id="sebagai-{{$riwayatPasien->id}}[]" name="sebagai[]" class="form-group select2" style="width: 100%;">' +
-        //                         '<option value="Dokter Umum">Dokter Umum</option>' +
-        //                         '<option value="Dokter Spesialis">Dokter Spesialis</option>' +
-        //                         '<option value="Perawat">Perawat</option>' +
-        //                       '</select>' +
-        //                     '</div>';
         var karyawanList = '<div class="input-group" style=" display:flex;">' +
             '<div class="input-group-prepend">' +
             '<button class="btn btn-default btn-border" type="button" onclick="$(this).parent(\'div\').parent(\'div\').remove();">' +
