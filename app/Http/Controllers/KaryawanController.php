@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Karyawan;
 use Datatables;
 use Validator;
+use App\Karyawan;
+use Illuminate\Http\Request;
 
 class KaryawanController extends Controller
 {
@@ -161,5 +161,17 @@ class KaryawanController extends Controller
             )
             ->addIndexColumn()
             ->make(true);
+    }
+
+    public function getDokter(Request $request)
+    {
+        $dokter = Karyawan::select('id', 'nama')->where('tipe', '=', 'Dokter')->where('nama', 'like', '%' . $request->q . '%')->get()->toArray();
+        foreach ($dokter as $dataDokter) {
+            $data[] = [
+                'id' => $dataDokter['id'],
+                'text' => $dataDokter['nama'],
+            ];
+        }
+        return response()->json($data);
     }
 }

@@ -2,17 +2,18 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Yajra\DataTables\Facades\DataTables;
-use App\LogPendaftaran;
 use App\LogOdontogram;
-use App\Pasien;
+use App\LogPendaftaran;
+use App\LogSpesialis;
 use App\MasterInstalasi;
 use App\MasterUnit;
+use App\Pasien;
 use App\PasienPekerjaan;
 use App\PasienPendidikan;
 use App\MasterTeknikRadiologi;
+use Illuminate\Http\Request;
 use Spipu\Html2Pdf\Html2Pdf;
+use Yajra\DataTables\Facades\DataTables;
 
 
 class PasienController extends Controller
@@ -171,8 +172,6 @@ class PasienController extends Controller
                 function ($dataPendaftaranPasien) {
                     $getRiwayatPasienList   = $dataPendaftaranPasien->riwayat_pasien;
                     $resultList             = '<b><u>' . $dataPendaftaranPasien->master_instalasi->nama . '</u></b><br>';
-                    //$getStatus            = LogRadiologi::where('log_pendaftaran_id', '=', 'pendaftaran.id')->select('status');
-                    //$dataStatus           = $getRiwayatPasienList->join('log_spesialis', 'riwayat_pasien.pasien_id', '=', 'log_spesialis.pasien_id')->select('log_spesialis.status')->get();
                     foreach ($getRiwayatPasienList as $riwayatPasienList) {
                         if ($riwayatPasienList->log_type != 'Pendaftaran') {
                             if ($riwayatPasienList->log_type == 'Oral Screening') {
@@ -185,14 +184,12 @@ class PasienController extends Controller
                                         $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
                                     }
                                 }
-                                // return $resultList;
                             }
 
                             if ($riwayatPasienList->log_type == 'Spesialis') {
                                 $getSpesialis       = $dataPendaftaranPasien->log_spesialis->all();
 
                                 foreach ($getSpesialis as $spesialis) {
-                                    // $resultList         .= $riwayatPasienList->log_type .'<br>'.$spesialis->status.'<br>';
                                     if ($spesialis->status == "Ready") {
 
                                         $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
@@ -218,7 +215,6 @@ class PasienController extends Controller
                                 $getRawatInap       = $dataPendaftaranPasien->log_rawatinap->all();
 
                                 foreach ($getRawatInap as $rawatInap) {
-                                    // echo $rawatInap['status'];
                                     if ($rawatInap->status == "Ready") {
                                         $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
                                     } else {
@@ -279,14 +275,12 @@ class PasienController extends Controller
                                         $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
                                     }
                                 }
-                                // return $resultList;
                             }
 
                             if ($riwayatPasienList->log_type == 'Spesialis') {
                                 $getSpesialis       = $dataPendaftaranPasien->log_spesialis->all();
 
                                 foreach ($getSpesialis as $spesialis) {
-                                    // $resultList         .= $riwayatPasienList->log_type .'<br>'.$spesialis->status.'<br>';
                                     if ($spesialis->status == "Ready") {
 
                                         $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
@@ -312,7 +306,6 @@ class PasienController extends Controller
                                 $getRawatInap       = $dataPendaftaranPasien->log_rawatinap->all();
 
                                 foreach ($getRawatInap as $rawatInap) {
-                                    // echo $rawatInap['status'];
                                     if ($rawatInap->status == "Ready") {
                                         $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
                                     } else {
@@ -349,5 +342,22 @@ class PasienController extends Controller
             ->addIndexColumn()
             ->rawColumns(['action', 'instalasi'])
             ->make(true);
+    }
+
+    public function getPasien(Request $request)
+    {
+        if ($request->unit_id) {
+            $pasienListId = LogSpesialis::distinct()->where('unit_id', '=', $request->unit_id)->get('pasien_id');
+            $pasien = Pasien::select('id', 'nama')->whereIn('id', $pasienListId)->where('nama', 'like', '%' . $request->q . '%')->get()->toArray();
+        } else {
+            $pasien = Pasien::select('id', 'nama')->where('nama', 'like', '%' . $request->q . '%')->get()->toArray();
+        }
+        foreach ($pasien as $dataPasien) {
+            $data[] = [
+                'id' => $dataPasien['id'],
+                'text' => $dataPasien['nama'],
+            ];
+        }
+        return response()->json($data);
     }
 }

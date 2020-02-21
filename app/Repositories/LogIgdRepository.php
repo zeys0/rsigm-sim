@@ -30,40 +30,16 @@ class LogIgdRepository implements LogRepository
             ->with('dokter');
     }
 
-    public function getInRangeWithDokterAndPasien($startDate, $endDate, $dokterId, $pasienId, $status_finalisasi)
+    public function getInRangeWithDokterAndPasien($startDate, $endDate, $pasienId, $status_finalisasi)
     {
-        if ($dokterId == 'semua' && $pasienId != 'semua') {
-            $filterId = $pasienId;
-            $type = 'pasien_id';
-        } else if ($dokterId != 'semua' && $pasienId == 'semua') {
-            $filterId = $dokterId;
-            $type = 'dokter_id';
-        } else {
-            return LogIgd::where(
-                DB::raw('LEFT(log_igd.datetime,10)'),
-                '>=',
-                date('Y-m-d', strtotime($startDate))
-            )
-                ->where(DB::raw('LEFT(log_igd.datetime,10)'), '<=', date('Y-m-d', strtotime($endDate)))
-                ->where('log_igd.dokter_id', $dokterId)
-                ->where('log_igd.pasien_id', $pasienId)
-                ->where('log_igd.status', $status_finalisasi)
-                ->with('pasien')
-                ->with('pendaftaran')
-                ->with('dokter');
-        }
 
         if ($status_finalisasi == 'All') {
-            return LogIgd::where(
-                DB::raw('LEFT(log_igd.datetime,10)'),
-                '>=',
-                date('Y-m-d', strtotime($startDate))
-            )
+            return LogIgd::where(DB::raw('LEFT(log_igd.datetime,10)'), '>=', date('Y-m-d', strtotime($startDate)))
                 ->where(DB::raw('LEFT(log_igd.datetime,10)'), '<=', date('Y-m-d', strtotime($endDate)))
-                ->where('log_igd.' . $type, $filterId)
-                ->with('pasien')
-                ->with('pendaftaran')
-                ->with('dokter');
+                ->where(DB::raw('CONVERT(log_igd.pasien_id, CHAR(10))'), 'like', '%' . $pasienId . '%')
+                ->with('pasien:id,nomor_rm,nama,kelamin')
+                ->with('pendaftaran:id,nomor_pendaftaran')
+                ->with('dokter:id,nama');
         }
     }
 

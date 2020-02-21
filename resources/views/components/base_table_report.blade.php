@@ -83,7 +83,7 @@
                                     <span class="input-icon-addon">
                                         <i class="icon-calendar"></i>
                                     </span>
-                                </div>
+                                </div> 
                             </div>
                             <div class="form-group">
                                 <label for="agama" class="form-label" style="text-align: left;">Jenis
@@ -160,7 +160,7 @@
                     processing: true,
                     serverSide: true,
                     order: [
-                        [1, 'desc']
+                        [1, 'desc'] 
                     ],
                     ajax: {
                         headers: {
@@ -227,7 +227,7 @@
                 var tanggal_akhir = $('#tanggal_akhir').val();
                 var jenis_pemeriksaan = $('#teknik_radiologi_id').val();
                 var status_finalisasi = 'All';
-                var nama_laporan = 'Radiologi'
+                var nama_laporan = 'Radiologi'; 
 
                 window.location = '{{ url("radiologi/print/excel?") }}' +
                     'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&jenis_pemeriksaan=' +
