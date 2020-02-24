@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Repositories;
+
+use Illuminate\Support\Facades\DB;
+use App\LogFarmasi;
+use Symfony\Component\HttpFoundation\Request;
+use Illuminate\Support\Facades\Auth;
+
+class LogFarmasiRepository
+{
+    /**
+     * Fungsi untuk membuat log farmasi
+     * 
+     * @param integer $idPendaftaran menerima id pendaftaran dari log pendaftaran
+     * 
+     * @return mixed
+     */
+    public function create($idPendaftaran)
+    {
+        try {
+            DB::beginTransaction();
+            LogFarmasi::create(
+                [
+                    'log_pendaftaran_id' => $idPendaftaran,
+                    'user_id' => Auth::user()->id,
+                ]
+            );
+            DB::commit();
+        } catch (\Exception $e) {
+            DB::rollback();
+            throw new $e;
+        }
+    }
+}

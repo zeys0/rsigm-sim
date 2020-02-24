@@ -60,7 +60,7 @@
         </tr>
         <tr>
             <td colspan="3">
-                <barcode dimension="1D" type="EAN13" value="{{ str_replace('-', '', $data->nomor_rm) }}" label="none"
+                <barcode dimension="1D" type="C128" value="{{ str_replace('-', '', $data->nomor_rm) }}" label="none"
                     style="width:55%; height:6mm; color: #000; font-size: 0; label: none"></barcode>
             </td>
         </tr>

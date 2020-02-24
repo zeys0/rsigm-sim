@@ -2,18 +2,21 @@
 
 namespace App\Services;
 
+use App\LogBilling;
+use App\LogFarmasi;
+use App\LogOralScreening;
 use App\MasterUnit;
 use App\Models\LogType;
-use App\LogOralScreening;
 use App\Repositories\LogPendaftaranRepository;
 use App\Repositories\LogRadiologiRepository;
 use App\Repositories\LogSpesialisRepository;
 use App\Repositories\PasienRepository;
 use App\Repositories\RiwayatPasienRepository;
-use Illuminate\Http\Request;
+use App\User;
 use Auth;
-use Exception;
 use DB;
+use Exception;
+use Illuminate\Http\Request;
 
 class PendaftaranService
 {
@@ -28,6 +31,8 @@ class PendaftaranService
     protected $logPendaftaranRepository;
     protected $logRadiologiRepository;
     protected $logSpesialisRepository;
+    protected $farmasiService;
+    protected $billingService;
 
     public function __construct(
         RiwayatPasienRepository $riwayatPasienRepository,
@@ -37,7 +42,9 @@ class PendaftaranService
         IgdService $igdService,
         OralScreeningService $oralScreeningService,
         PasienRepository $pasienRepository,
-        RawatInapService $rawatInapService
+        RawatInapService $rawatInapService,
+        FarmasiService $farmasiService,
+        BillingService $billingService
     ) {
         $this->riwayatPasienRepository = $riwayatPasienRepository;
         $this->igdService = $igdService;
@@ -47,6 +54,8 @@ class PendaftaranService
         $this->logRadiologiRepository = $logRadiologiRepository;
         $this->logSpesialisRepository = $logSpesialisRepository;
         $this->rawatInapService = $rawatInapService;
+        $this->farmasiService = $farmasiService;
+        $this->billingService = $billingService;
     }
 
     /**
@@ -106,7 +115,7 @@ class PendaftaranService
                         ''
                     );
                 }
-                
+
                 $this->rawatInapService->createRawatInap($pendaftaranId, Auth::user()->id, $pasienId, $unitId);
                 break;
             case PendaftaranService::INSTALASI_RAWAT_JALAN:
@@ -130,8 +139,12 @@ class PendaftaranService
 
                 $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->unit_id, $request);
                 break;
-            default: break;
+            default:
+                break;
         }
+
+        $this->farmasiService->createLogFarmasi($pendaftaranId);
+        $this->billingService->createLogBilling($pendaftaranId, $pasienId);
 
         return $pendaftaranId;
     }
@@ -226,8 +239,8 @@ class PendaftaranService
     {
         $pendaftaranId = $this->logPendaftaranRepository->create(
             $pasienId,
-            $instalasiId, 
-            $unitId, 
+            $instalasiId,
+            $unitId,
             $information
         )->id;
 
