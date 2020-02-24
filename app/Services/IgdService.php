@@ -5,14 +5,15 @@ namespace App\Services;
 use App\Models\LogType;
 use App\Repositories\LogIgdRepository;
 use App\Repositories\RiwayatPasienRepository;
+use App\MasterTarif; 
 use Illuminate\Http\Request;
-use Auth;
+use Illuminate\Support\Facades\Auth;
 use App\LogTindakan;
 use App\LogTindakanKaryawan;
 use App\Models\StatusTransaksi;
 use App\LogOdontogram;
 use App\LogOdontogramDetail;
-use DB;
+use Illuminate\Support\Facades\DB;
 use Datatables;
 
 class IgdService
@@ -69,6 +70,7 @@ class IgdService
 
         // Simpan Tindakan
         if (!empty($request->tindakan_id)) {
+            $masterTarif = MasterTarif::with('masterTindakan', 'jenisTarif')->where('tindakan_id', $request->tindakan_id)->first();
             $LogTindakanId = LogTindakan::create(
                 [
                     'log_type'      => 'IGD',
@@ -76,7 +78,18 @@ class IgdService
                     'log_id'        => $request->igd_id,
                     'tindakan_id'   => $request->tindakan_id,
                     'keterangan'    => $request->keterangan_tindakan,
-                    'harga'         => 0,
+                    'kode_tindakan' => $masterTarif->masterTindakan->kode_tindakan, 
+                    'nama_tindakan' => $masterTarif->masterTindakan->tindakan, 
+                    'tarif_jenis_id' => $masterTarif->tarif_jenis_id,
+                    'nama_tarif_jenis' => $masterTarif->jenisTarif->nama_tarif_jenis,
+                    'fixed_cost' => $masterTarif->fixed_cost,
+                    'variable_cost' => $masterTarif->variable_cost ,
+                    'total_cost' => $masterTarif->total_cost,  
+                    'laba' => $masterTarif->laba, 
+                    'harga_jual' => $masterTarif->harga_jual, 
+                    'jasa_medis' => $masterTarif->jasa_medis,  
+                    'tarif' => $masterTarif->tarif,
+                    'tarif_pembulatan' => $masterTarif->tarif_pembulatan, 
                     'user_id'       => Auth::user()->id
                 ]
             )->id;
