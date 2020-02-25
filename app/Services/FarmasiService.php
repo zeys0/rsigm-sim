@@ -3,17 +3,15 @@
 namespace App\Services;
 
 use App\Repositories\LogFarmasiRepository;
-use App\Repositories\RiwayatPasienRepository;
 
 class FarmasiService
 {
     protected $riwayatPasienRepository;
     protected $LogFarmasiRepository;
 
-    public function __construct(logFarmasiRepository $LogFarmasiRepository, RiwayatPasienRepository $RiwayatPasienRepository)
+    public function __construct(logFarmasiRepository $LogFarmasiRepository)
     {
         $this->LogFarmasiRepository = $LogFarmasiRepository;
-        // $this->riwayatPasienRepository = $riwayatPasienRepository;
     }
 
     /**

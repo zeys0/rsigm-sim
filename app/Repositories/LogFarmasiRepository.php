@@ -23,6 +23,7 @@ class LogFarmasiRepository
             LogFarmasi::create(
                 [
                     'log_pendaftaran_id' => $idPendaftaran,
+                    'log_resep_id' => 0,
                     'user_id' => Auth::user()->id,
                 ]
             );
