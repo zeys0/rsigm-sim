@@ -6,14 +6,15 @@ use App\Models\LogType;
 use App\Repositories\LogIgdRepository;
 use App\Repositories\RiwayatPasienRepository;
 use App\MasterTarif; 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use App\LogTindakan;
 use App\LogTindakanKaryawan;
-use App\Models\StatusTransaksi;
 use App\LogOdontogram;
 use App\LogOdontogramDetail;
+use App\MasterUnit;
+use App\Models\StatusTransaksi;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 use Datatables;
 
 class IgdService
@@ -70,17 +71,32 @@ class IgdService
 
         // Simpan Tindakan
         if (!empty($request->tindakan_id)) {
-            $masterTarif = MasterTarif::with('masterTindakan', 'jenisTarif')->where('tindakan_id', $request->tindakan_id)->first();
+            $tarif_jenis_id = MasterUnit::where('id', '=', '7')->value('tarif_jenis_id');
+            $masterTarif = MasterTarif::with('masterTindakan', 'jenisTarif')
+                ->where('tindakan_id', $request->tindakan_id)
+                ->where('tarif_jenis_id', $tarif_jenis_id)
+                ->first();
+
+            if ($masterTarif == null) {
+                $response = array(
+                    'status' => false,
+                    'message' => 'Jenis Tarif masih kosong, Harap isi tindakan' ,
+                    'note' => ''
+                );
+                return response()->json($response);
+            }
+
+
             $LogTindakanId = LogTindakan::create(
                 [
                     'log_type'      => 'IGD',
                     'log_table'     => 'log_igd',
                     'log_id'        => $request->igd_id,
                     'tindakan_id'   => $request->tindakan_id,
+                    'tarif_jenis_id' => $tarif_jenis_id,
                     'keterangan'    => $request->keterangan_tindakan,
                     'kode_tindakan' => $masterTarif->masterTindakan->kode_tindakan, 
                     'nama_tindakan' => $masterTarif->masterTindakan->tindakan, 
-                    'tarif_jenis_id' => $masterTarif->tarif_jenis_id,
                     'nama_tarif_jenis' => $masterTarif->jenisTarif->nama_tarif_jenis,
                     'fixed_cost' => $masterTarif->fixed_cost,
                     'variable_cost' => $masterTarif->variable_cost ,
@@ -93,6 +109,8 @@ class IgdService
                     'user_id'       => Auth::user()->id
                 ]
             )->id;
+
+
             if (!empty($request->tenaga_medis_id)) {
                 for ($i=0; $i < count($request->tenaga_medis_id); $i++) { 
                     LogTindakanKaryawan::create(
@@ -190,6 +208,13 @@ class IgdService
                 }
             }
         }
+
+        $response = array(
+            'status' => true,
+            'message' => 'Update data sukses.',
+            'note' => ''
+        );
+        return response()->json($response);
     }
 
     private function igdFormType(String $igdType)

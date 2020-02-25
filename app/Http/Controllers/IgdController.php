@@ -17,7 +17,7 @@ use App\LogIgd;
 
 class IgdController extends Controller
 {
-    public function index()
+    public function index() 
     {
         $data['app'] = $this->app;
 
@@ -42,20 +42,14 @@ class IgdController extends Controller
         return $datatableService->logTransaction(
             $logIgdList,
             function ($datum) {
-                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
+                return url('/pendaftaran/' . $datum->log_pendaftaran_id); 
             }
         );
     }
 
     public function update(Request $request, IgdService $igdService)
     {
-        $igdService->update($request);
-        $response = array(
-            'status' => true,
-            'message' => 'Update data sukses.',
-            'note' => ''
-        );
-        return response()->json($response);
+        return $igdService->update($request);
     }
 
     public function dataDetailPasien(Request $request)
@@ -89,7 +83,7 @@ class IgdController extends Controller
                 return url('/pendaftaran/' . $datum->log_pendaftaran_id);
             }
         );
-    }
+    } 
 
     public function report()
     {

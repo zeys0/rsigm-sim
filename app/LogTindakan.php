@@ -17,6 +17,7 @@ class LogTindakan extends Model
         'log_table',
         'log_id',
         'tindakan_id',
+        'tarif_jenis_id',
         'keterangan',
         'user_id',
         'created_at',
