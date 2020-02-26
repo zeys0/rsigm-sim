@@ -3,18 +3,22 @@
 namespace App\Services;
 
 use App\LogBilling;
+use App\Models\LogType;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use App\Repositories\BillingRepository;
+use App\Repositories\RiwayatPasienRepository;
 
 
 class BillingService
 {
     protected $logBillingRepository;
+    protected $riwayatPasienRepository;
 
-    public function __construct(BillingRepository $BillingRepository)
+    public function __construct(BillingRepository $BillingRepository, RiwayatPasienRepository $riwayatPasienRepository)
     {
-        $this->BillingRepository = $BillingRepository;
+        $this->logBillingRepository = $BillingRepository;
+        $this->riwayatPasienRepository = $riwayatPasienRepository;
     }
     /**
      * Fungsi untuk membuat log Billing ketika mendaftar
@@ -24,8 +28,19 @@ class BillingService
      * 
      * @return mixed
      */
-    public function createLogBilling($idPendaftaran, $pasienId)
+    public function createLogBilling($idPendaftaran, $unitId, $pasienId)
     {
-        $billing = $this->BillingRepository->create($idPendaftaran, $pasienId);
+        $billing = $this->logBillingRepository->create($idPendaftaran, $pasienId);
+
+        return $this->riwayatPasienRepository->create(
+            $idPendaftaran,
+            $unitId,
+            $pasienId,
+            '',
+            LogType::BILLING,
+            'log_billing',
+            $billing,
+            ''
+        );
     }
 }

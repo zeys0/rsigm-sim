@@ -23,6 +23,8 @@ class PendaftaranService
     const INSTALASI_IGD = '1';
     const INSTALASI_RAWAT_JALAN = '2';
     const INSTALASI_RAWAT_INAP = '3';
+    const FARMASI = 8;
+    const BILLING = 17;
 
     protected $riwayatPasienRepository;
     protected $igdService;
@@ -143,8 +145,8 @@ class PendaftaranService
                 break;
         }
 
-        $this->farmasiService->createLogFarmasi($pendaftaranId);
-        $this->billingService->createLogBilling($pendaftaranId, $pasienId);
+        $this->farmasiService->createLogFarmasi($pendaftaranId, PendaftaranService::FARMASI, $pasienId);
+        $this->billingService->createLogBilling($pendaftaranId, PendaftaranService::BILLING, $pasienId);
 
         return $pendaftaranId;
     }

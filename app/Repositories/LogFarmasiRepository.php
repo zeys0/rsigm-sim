@@ -20,7 +20,7 @@ class LogFarmasiRepository
     {
         try {
             DB::beginTransaction();
-            LogFarmasi::create(
+            $farmasi = LogFarmasi::create(
                 [
                     'log_pendaftaran_id' => $idPendaftaran,
                     'log_resep_id' => 0,
@@ -28,6 +28,7 @@ class LogFarmasiRepository
                 ]
             );
             DB::commit();
+            return $farmasi->id;
         } catch (\Exception $e) {
             DB::rollback();
             throw new $e;

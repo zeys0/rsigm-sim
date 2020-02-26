@@ -22,7 +22,7 @@ class BillingRepository
     {
         try {
             DB::beginTransaction();
-            LogBilling::create(
+            $billing = LogBilling::create(
                 [
                     'log_pendaftaran_id' => $idPendaftaran,
                     'pasien_id' => $pasienId,
@@ -30,6 +30,7 @@ class BillingRepository
                 ]
             );
             DB::commit();
+            return $billing->id;
         } catch (\Exception $e) {
             DB::rollback();
             throw new $e;
