@@ -17,10 +17,21 @@ class LogTindakan extends Model
         'log_table',
         'log_id',
         'tindakan_id',
+        'tarif_jenis_id',
         'keterangan',
-        'harga',
         'user_id',
-        'created_at'
+        'created_at',
+        'kode_tindakan',
+        'nama_tindakan',
+        'nama_tarif_jenis',
+        'fixed_cost',
+        'variable_cost',
+        'total_cost',
+        'laba',
+        'harga_jual',
+        'jasa_medis',
+        'tarif',
+        'tarif_pembulatan'
     ];
 
     public function layanan()

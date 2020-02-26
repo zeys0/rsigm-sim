@@ -19,7 +19,7 @@ $riwayatPasien, 'data'=>$data])
     'riwayatId' => $riwayatPasien->id,
     'unit' => 'IGD',
     'pasienName' => $data['pasien']['nama'],
-    'dokterName' => $finalisasi->dokter->nama,
+    'dokterName' => $finalisasi->dokter->nama,  
     ])
     @endif
     @endif

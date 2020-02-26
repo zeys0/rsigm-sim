@@ -5,7 +5,8 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 
 class LogIgd extends Model
-{
+{ 
+
     protected $connection = 'mysql';
     protected $table = 'log_igd';
 
@@ -58,4 +59,5 @@ class LogIgd extends Model
             ->where('keterangan', '=', 'Mukosa')
             ->orderBy('id', 'DESC');
     }
+    
 }

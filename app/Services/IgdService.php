@@ -5,14 +5,16 @@ namespace App\Services;
 use App\Models\LogType;
 use App\Repositories\LogIgdRepository;
 use App\Repositories\RiwayatPasienRepository;
-use Illuminate\Http\Request;
-use Auth;
+use App\MasterTarif; 
 use App\LogTindakan;
 use App\LogTindakanKaryawan;
-use App\Models\StatusTransaksi;
 use App\LogOdontogram;
 use App\LogOdontogramDetail;
-use DB;
+use App\MasterUnit;
+use App\Models\StatusTransaksi;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 use Datatables;
 
 class IgdService
@@ -69,27 +71,74 @@ class IgdService
 
         // Simpan Tindakan
         if (!empty($request->tindakan_id)) {
-            $LogTindakanId = LogTindakan::create(
-                [
-                    'log_type'      => 'IGD',
-                    'log_table'     => 'log_igd',
-                    'log_id'        => $request->igd_id,
-                    'tindakan_id'   => $request->tindakan_id,
-                    'keterangan'    => $request->keterangan_tindakan,
-                    'harga'         => 0,
-                    'user_id'       => Auth::user()->id
-                ]
-            )->id;
-            if (!empty($request->tenaga_medis_id)) {
-                for ($i=0; $i < count($request->tenaga_medis_id); $i++) { 
-                    LogTindakanKaryawan::create(
-                        [
-                            'log_tindakan_id'   => $LogTindakanId,
-                            'karyawan_id'       => $request->tenaga_medis_id[$i],
-                            'sebagai'           => 'Perawat'
-                        ]
-                    );
+            $tarif_jenis_id = MasterUnit::where('id', '=', '7')->value('tarif_jenis_id');
+            $masterTarif = MasterTarif::with('masterTindakan', 'jenisTarif')
+                ->where('tindakan_id', $request->tindakan_id)
+                ->where('tarif_jenis_id', $tarif_jenis_id)
+                ->first();
+
+            if ($masterTarif == null) {
+                $response = array(
+                    'status' => false,
+                    'message' => 'Jenis Tarif masih kosong, Harap isi tindakan' ,
+                    'note' => ''
+                );
+                return response()->json($response);
+            }
+
+            DB::beginTransaction();
+            try {
+
+                $LogTindakanId = LogTindakan::create(
+                    [
+                        'log_type'      => 'IGD',
+                        'log_table'     => 'log_igd',
+                        'log_id'        => $request->igd_id,
+                        'tindakan_id'   => $request->tindakan_id,
+                        'tarif_jenis_id' => $tarif_jenis_id,
+                        'keterangan'    => $request->keterangan_tindakan,
+                        'kode_tindakan' => $masterTarif->masterTindakan->kode_tindakan, 
+                        'nama_tindakan' => $masterTarif->masterTindakan->tindakan, 
+                        'nama_tarif_jenis' => $masterTarif->jenisTarif->nama_tarif_jenis,
+                        'fixed_cost' => $masterTarif->fixed_cost,
+                        'variable_cost' => $masterTarif->variable_cost ,
+                        'total_cost' => $masterTarif->total_cost,  
+                        'laba' => $masterTarif->laba, 
+                        'harga_jual' => $masterTarif->harga_jual, 
+                        'jasa_medis' => $masterTarif->jasa_medis,  
+                        'tarif' => $masterTarif->tarif,
+                        'tarif_pembulatan' => $masterTarif->tarif_pembulatan, 
+                        'user_id'       => Auth::user()->id
+                    ]
+                )->id;
+
+                if (!empty($request->tenaga_medis_id)) {
+                    for ($i=0; $i < count($request->tenaga_medis_id); $i++) { 
+                        LogTindakanKaryawan::create(
+                            [
+                                'log_tindakan_id'   => $LogTindakanId,
+                                'karyawan_id'       => $request->tenaga_medis_id[$i],
+                                'sebagai'           => $request->sebagai[$i]
+                            ]
+                        );
+                    }
                 }
+
+                DB::commit();
+                // all good
+                $response = array(
+                    'status' => true,
+                    'message' => 'Update data sukses.',
+                    'note' => '',
+                );
+            } catch (\Exception $e) {
+                DB::rollback();
+                // something went wrong
+                $response = array(
+                    'status' => false,
+                    'message' => 'Update data gagal.',
+                    'note' => $e->getMessage(),
+                );
             }
         }
 
@@ -177,6 +226,13 @@ class IgdService
                 }
             }
         }
+
+        $response = array(
+            'status' => true,
+            'message' => 'Update data sukses.',
+            'note' => ''
+        );
+        return response()->json($response);
     }
 
     private function igdFormType(String $igdType)
@@ -185,7 +241,7 @@ class IgdService
             case 7:
                 return 'IGD-Dental-2';
             case 18:
-                return 'IGD-Umum-1';
+                return 'IGD-Umum-1'; 
         }
     }
 

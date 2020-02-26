@@ -6,9 +6,11 @@ use DB;
 use Auth;
 use App\LogRawatInap;
 use App\Pasien;
-use App\LogTindakan;
-use App\LogTindakanKaryawan;
 use App\Karyawan;
+use App\MasterUnit;
+use App\LogTindakan;
+use App\MasterTarif;
+use App\LogTindakanKaryawan;
 use App\Repositories\RawatInapRepository; 
 use Illuminate\Http\Request;
 use App\Models\StatusTransaksi;
@@ -94,6 +96,23 @@ class RawatInapController extends Controller
 
     public function insertTindakanRawatInap(Request $request)
     {
+        if (!empty($request->tindakan_id)) {
+            $tarif_jenis_id = MasterUnit::where('id', '=', '19')->value('tarif_jenis_id');
+            $masterTarif = MasterTarif::with('masterTindakan', 'jenisTarif')
+                ->where('tindakan_id', $request->tindakan_id)
+                ->where('tarif_jenis_id', $tarif_jenis_id)
+                ->first();
+
+            if ($masterTarif == null) {
+                $response = array(
+                    'status' => false,
+                    'message' => 'Jenis Tarif masih kosong, Harap isi tindakan' ,
+                    'note' => ''
+                );
+                return response()->json($response);
+            }
+        }
+
         DB::beginTransaction();
         try {
             $request->tindakan_id;
@@ -101,14 +120,26 @@ class RawatInapController extends Controller
             $request->keterangan_tindakan;
 
             $LogTindakanId  = LogTindakan::create(
-                [
+                [ 
                     'log_type'          => 'Rawat Inap',
                     'log_table'         => 'log_rawat_inap',
+                    'tindakan_id'   => $request->tindakan_id,
                     'log_id'            => $request->log_id,
-                    'tindakan_id'       => $request->tindakan_id,
-                    'keterangan'        => $request->keterangan_tindakan,
-                    'harga'             => 0,
-                    'user_id'           => Auth::user()->id
+                    'tarif_jenis_id' => $tarif_jenis_id,
+                    'keterangan'    => $request->keterangan_tindakan,
+                    'kode_tindakan' => $masterTarif->masterTindakan->kode_tindakan, 
+                    'nama_tindakan' => $masterTarif->masterTindakan->tindakan, 
+                    'nama_tarif_jenis' => $masterTarif->jenisTarif->nama_tarif_jenis,
+                    'fixed_cost' => $masterTarif->fixed_cost,
+                    'variable_cost' => $masterTarif->variable_cost ,
+                    'total_cost' => $masterTarif->total_cost,  
+                    'laba' => $masterTarif->laba, 
+                    'harga_jual' => $masterTarif->harga_jual, 
+                    'jasa_medis' => $masterTarif->jasa_medis,  
+                    'tarif' => $masterTarif->tarif,
+                    'tarif_pembulatan' => $masterTarif->tarif_pembulatan, 
+                    'user_id'       => Auth::user()->id
+
                 ]
             )->id;
 
