@@ -17,7 +17,7 @@
         'align' => 'left'
         ],[ 
         'name' => 'Harga',
-        'align' => 'left'
+        'align' => 'right'
         ]
         ),
         'data' => $data

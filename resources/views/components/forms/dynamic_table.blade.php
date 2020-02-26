@@ -18,7 +18,7 @@
                   {{ $tenagaMedis->karyawan->nama }}  ({{ $tenagaMedis->sebagai }})<br>
                 @endforeach
               </td>
-              <td>{{ number_format($dataDetail->tarif_pembulatan, 0, ',', '.') }}</td>
+              <td style="text-align: right;">{{ number_format($dataDetail->tarif_pembulatan, 0, ',', '.') }}</td>
             </tr>
             @endforeach
           </tbody>

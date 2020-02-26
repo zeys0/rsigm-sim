@@ -227,7 +227,7 @@
                                                                 {{ $rawatInapTenagaMedis->sebagai }} )<br>
                                                                 @endforeach
                                                             </td>
-                                                            <td>{{ number_format($rawatInapTindakan->tarif_pembulatan, 0, ',', '.') }}</td>
+                                                            <td style="text-align: right;">{{ number_format($rawatInapTindakan->tarif_pembulatan, 0, ',', '.') }}</td>
                                                         </tr>
                                                         @endforeach
                                                     </tbody>
