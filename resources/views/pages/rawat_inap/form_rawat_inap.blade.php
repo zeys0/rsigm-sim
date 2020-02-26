@@ -212,7 +212,7 @@
                                                             <th style="vertical-align: middle;">Tanggal</th>
                                                             <th style="vertical-align: middle;">Layanan / Tindakan</th>
                                                             <th style="vertical-align: middle;">Tenaga Medis</th>
-                                                            <th style="vertical-align: middle;">Keterangan</th>
+                                                            <th style="vertical-align: middle;">Harga</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
@@ -227,7 +227,7 @@
                                                                 {{ $rawatInapTenagaMedis->sebagai }} )<br>
                                                                 @endforeach
                                                             </td>
-                                                            <td>{{ $rawatInapTindakan->keterangan }}</td>
+                                                            <td>{{ number_format($rawatInapTindakan->tarif_pembulatan, 0, ',', '.') }}</td>
                                                         </tr>
                                                         @endforeach
                                                     </tbody>

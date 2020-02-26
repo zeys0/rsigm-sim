@@ -15,10 +15,10 @@
               <td>{{ $dataDetail->layanan->tindakan }}</td>
               <td>
                 @foreach ($dataDetail->tenaga_medis as $tenagaMedis)
-                  {{ $tenagaMedis->karyawan->nama }}<br>
+                  {{ $tenagaMedis->karyawan->nama }}  ({{ $tenagaMedis->sebagai }})<br>
                 @endforeach
               </td>
-              <td>{{ $dataDetail->keterangan }}</td>
+              <td>{{ number_format($dataDetail->tarif_pembulatan, 0, ',', '.') }}</td>
             </tr>
             @endforeach
           </tbody>

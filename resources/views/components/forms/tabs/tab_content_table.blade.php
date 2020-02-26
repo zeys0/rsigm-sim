@@ -15,8 +15,8 @@
         ],[
         'name' => 'Tenaga Medis',
         'align' => 'left'
-        ],[
-        'name' => 'Keterangan',
+        ],[ 
+        'name' => 'Harga',
         'align' => 'left'
         ]
         ),
