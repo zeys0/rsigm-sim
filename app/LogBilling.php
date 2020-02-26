@@ -3,9 +3,11 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class LogBilling extends Model
 {
+    use SoftDeletes;
     protected $connection = 'mysql';
     protected $table = 'log_billing';
     protected $fillable = [
@@ -19,7 +21,17 @@ class LogBilling extends Model
         'pembayaran_debit_nominal',
         'pembayaran_tunai',
         'pembayaran_keterangan',
-        'pemayaran_status',
+        'pembayaran_status',
         'user_id'
     ];
+
+    public function logPendaftaran()
+    {
+        return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');
+    }
+
+    public function pasien()
+    {
+        return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
+    }
 }

@@ -22,8 +22,7 @@ class LogPendaftaran extends Model
         'information'
     ];
 
-    protected $hidden = [
-    ];
+    protected $hidden = [];
 
     public function pasien()
     {
@@ -65,4 +64,13 @@ class LogPendaftaran extends Model
         return $this->hasMany('App\LogRawatInap', 'log_pendaftaran_id', 'id')->select('status');
     }
 
+    public function logFarmasi()
+    {
+        return $this->hasMany('App\LogFarmasi', 'log_pendaftaran_id', 'id');
+    }
+
+    public function logBilling()
+    {
+        return $this->hasMany('App\LogBilling', 'log_pendaftaran_id', 'id');
+    }
 }
