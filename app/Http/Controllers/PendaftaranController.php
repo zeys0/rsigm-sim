@@ -31,6 +31,8 @@ use App\LogIgd;
 use App\LogRawatInap;
 use App\LogRadiologi;
 use App\LogSpesialis;
+use App\LogFarmasi;
+use App\LogBilling;
 use App\Models\LogType;
 use App\Repositories\LogOralScreeningRepository;
 use App\Repositories\LogSpesialisRepository;
@@ -393,6 +395,8 @@ class PendaftaranController extends Controller
         $logSpesialisData   = LogSpesialis::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->where('status', '=', 'Ready')->get();
         $logIgdData         = LogIgd::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->where('status', '=', 'Ready')->count();
         $logRadiologiData   = LogRadiologi::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->where('status', '=', 'Ready')->count();
+        $logFarmasi         = LogFarmasi::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->get();
+        $logBilling         = LogBilling::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->get();
         $unitList           = MasterUnit::where('deleted_at', '=', null)->get();
         $dataRujukan        = array();
 
@@ -473,12 +477,22 @@ class PendaftaranController extends Controller
                     $form[] = $response->toView();
                     $riwayatPasienList[] = $riwayatPasien;
                     break;
+
+                case LogType::FARMASI:
+                    $form[] = View::make('pages.farmasi.form_farmasi', compact('riwayatPasien'));
+                    $riwayatPasienList[] = $riwayatPasien;
+                    break;
+
+                case LogType::BILLING:
+                    $form[] = View::make('pages.billing.form_billing', compact('riwayatPasien'));
+                    $riwayatPasienList[] = $riwayatPasien;
+
                 default:
                     // Nothing
             }
         }
 
-        return view('pages.pasien.form_kunjungan_pasien', compact('form', 'riwayatPasienList', 'unitList', 'logPendaftaran', 'teknikRadiologiList', 'dataRujukan'));
+        return view('pages.pasien.form_kunjungan_pasien', compact('form', 'riwayatPasienList', 'unitList', 'logPendaftaran', 'teknikRadiologiList', 'dataRujukan', 'logFarmasi', 'logBilling'));
     }
 
     public function subInstalasi(Request $request)

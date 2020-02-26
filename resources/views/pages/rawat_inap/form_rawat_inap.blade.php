@@ -2,7 +2,7 @@
     <div class="col-md-12">
         <div class="card" style="margin-top: 30px;">
             <div class="card-header-custom">
-                RAWAT INAP
+                Rawat Inap
                 <a href="{{ url('rujukanEksternal/add/' . $riwayatPasien->log_pendaftaran_id) }}"
                     data-riwayat_pasien_id="{{$riwayatPasien->id}}"
                     data-log-pendaftaran-id="{{$riwayatPasien->log_pendaftaran_id}}"

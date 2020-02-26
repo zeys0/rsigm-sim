@@ -10,4 +10,5 @@ class LogType
     const FARMASI = 'Farmasi';
     const SPESIALIS = 'Spesialis';
     const RAWAT_INAP = 'Rawat Inap';
+    const BILLING = 'Billing';
 }
