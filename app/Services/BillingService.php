@@ -43,4 +43,19 @@ class BillingService
             ''
         );
     }
+
+    /**
+     * Fungsi untuk mendapatkan semua (sum) total cost
+     * 
+     * @param integer $pendaftaranid menerima id pendafataran
+     * 
+     * @return integer
+     */
+    public function getAllTotalCost($pendaftaranid)
+    {
+        $sumCost = LogBilling::select(DB::raw('SUM(total_cost) as total_cost'))
+            ->where('log_pendaftaran_id', '=', $pendaftaranid);
+
+        return $sumCost->total_cost;
+    }
 }
