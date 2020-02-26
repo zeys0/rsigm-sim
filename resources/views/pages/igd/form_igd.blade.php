@@ -18,7 +18,7 @@ $riwayatPasien, 'data'=>$data])
     @include('components.forms.action', [
     'riwayatId' => $riwayatPasien->id,
     'unit' => 'IGD',
-    'pasienName' => $data['pasien']['nama'],
+    'pasienName' => $data['pasien']['nama'], 
     'dokterName' => $finalisasi->dokter->nama,  
     ])
     @endif

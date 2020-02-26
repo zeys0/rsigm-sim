@@ -216,6 +216,9 @@
                                                         </tr>
                                                     </thead>
                                                     <tbody>
+                                                        @php 
+                                                        $total = 0 
+                                                        @endphp
                                                         @foreach ($dataDetail->rawat_inap_layanan as $rawatInapTindakan)
                                                         <tr>
                                                             <td>{{ $rawatInapTindakan->created_at }}</td>
@@ -229,8 +232,15 @@
                                                             </td>
                                                             <td style="text-align: right;">{{ number_format($rawatInapTindakan->tarif_pembulatan, 0, ',', '.') }}</td>
                                                         </tr>
+                                                        @php 
+                                                        $total += $rawatInapTindakan->tarif_pembulatan
+                                                        @endphp 
                                                         @endforeach
                                                     </tbody>
+                                                    <tr>
+                                                        <td colspan="3" style="text-align: right; font-weight: bold; font-size: 18px;">Total :</td>
+                                                        <td style="text-align: right; font-weight: bold; font-size: 18px;"> <strong> Rp. {{ number_format($total, 0 ,',', '.') }} </strong></td>
+                                                    </tr>
                                                 </table>
                                             </div>
                                         </div>
