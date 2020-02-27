@@ -95,11 +95,25 @@
                                     {{$logPendaftaran->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi->nama}}
                                 </span><br>
                             </div>
-                            <!-- <div class="col-md-4 col-12">
-                <span style="width: 100%; position: absolute; bottom: 0px; right: 0px; text-align: right; font-size: 20px; font-weight: bold;">
-                  GrandTotal : Rp. 0
-                </span>
-              </div> -->
+                            <div class="col-md-4 col-12" style="display: none;">
+                              <table style="width: 100%; font-weight: bold;">
+                                <tr>
+                                  <td>Biaya Layanan</td>
+                                  <td>:</td>
+                                  <td style="text-align: right;">0</td>
+                                </tr>
+                                <tr>
+                                  <td>Biaya Farmasi</td>
+                                  <td>:</td>
+                                  <td style="text-align: right;">0</td>
+                                </tr>
+                                <tr>
+                                  <td style="border-top: solid 1px #575962; font-size: 20px;">Total Biaya</td>
+                                  <td style="border-top: solid 1px #575962; font-size: 20px;">:</td>
+                                  <td style="border-top: solid 1px #575962; font-size: 20px; text-align: right;">100,000,000</td>
+                                </tr>
+                              </table>
+                            </div>
                         </div>
                     </div>
 
