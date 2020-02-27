@@ -11,10 +11,11 @@
     <link rel="stylesheet" href="{{ asset('atlantis/css/bootstrap.min.css') }}">
 </head>
 <body>
-  <div class="col-12" style="text-align: center; padding-top: 20px;">
-    <div class="row">
+  <center>
+  <div class="col-md-8 col-12" style="text-align: center; padding-top: 20px;">
+    <div class="row" style="padding: 40px;">
       @foreach($kamar as $kamar)
-        <div class="col-md-6 col-6">
+        <div class="col-md-6 col-6" style="margin-bottom: 25px;">
           <h2>{{ $kamar->type }}</h2>
           <p style="margin-bottom: 0px;">Terdiri dari {{ $kamar->total }} Kamar</p>
           <p style="color: green; ">(Tersedia {{ $kamar->total - $kamar->terisi }} Kamar)</p>
@@ -29,4 +30,5 @@
       @endforeach
     </div>
   </div>
+  </center>
 </body>
