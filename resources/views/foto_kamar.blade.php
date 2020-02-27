@@ -15,10 +15,10 @@
   <div class="col-md-8 col-12" style="text-align: center; padding-top: 20px;">
     <div class="row" style="padding: 40px;">
       @foreach($kamar as $kamar)
-        <div class="col-md-6 col-6" style="margin-bottom: 25px;">
+        <div class="col-md-6 col-12" style="margin-bottom: 25px;">
           <h2>{{ $kamar->type }}</h2>
-          <p style="margin-bottom: 0px;">Terdiri dari {{ $kamar->total }} Kamar</p>
-          <p style="color: green; ">(Tersedia {{ $kamar->total - $kamar->terisi }} Kamar)</p>
+          <p style="margin-bottom: 0px; font-size: 18px;">Terdiri dari {{ $kamar->total }} Kamar</p>
+          <p style="color: green; font-size: 18px;">(Tersedia {{ $kamar->total - $kamar->terisi }} Kamar)</p>
           @if($kamar->type=='Kelas 1 - Khodijah')
             <img src="{{ asset('images/kelas_1.jpeg') }}" style="width: 100%;">
           @elseif($kamar->type=='Kelas 2 - Aisyah')
