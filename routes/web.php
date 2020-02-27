@@ -12,6 +12,7 @@ Route::get(
 );
 
 Route::get('ketersediaan_ruangan', 'ApiPublicController@ketersediaanRuangan');
+Route::get('layanan_rawat_inap', 'ApiPublicController@fotoRuanganRawatInap'); 
 
 Auth::routes();
 
