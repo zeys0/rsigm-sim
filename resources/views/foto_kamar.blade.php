@@ -19,10 +19,12 @@
           <h2>{{ $kamar->type }}</h2>
           <p style="margin-bottom: 0px; font-size: 18px;">Terdiri dari {{ $kamar->total }} Kamar</p>
           <p style="color: green; font-size: 18px;">(Tersedia {{ $kamar->total - $kamar->terisi }} Kamar)</p>
-          @if($kamar->type=='Kelas 1 - Khodijah')
+          @if($kamar->type=='Kelas 1 - Khadijah')
             <img src="{{ asset('images/kelas_1.jpeg') }}" style="width: 100%;">
-          @elseif($kamar->type=='Kelas 2 - Aisyah')
+          @elseif($kamar->type=='Kelas 2 - Asiyah')
             <img src="{{ asset('images/kelas_2.jpeg') }}" style="width: 100%;">
+          @elseif($kamar->type=='Kelas 2 - Maryam')
+            <img src="{{ asset('images/kelas_3.jpeg') }}" style="width: 100%;">
           @else
             <img src="{{ asset('images/kelas_2.png') }}" style="width: 100%;">
           @endif
