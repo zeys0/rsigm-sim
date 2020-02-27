@@ -14,7 +14,7 @@
   <div class="col-12" style="text-align: center; padding-top: 20px;">
     <div class="row">
       @foreach($kamar as $kamar)
-        <div class="col-md-3 col-6">
+        <div class="col-md-2 col-6">
           <h2>{{ $kamar->type }}</h2>
           <p style="margin-bottom: 0px;">Terdiri dari {{ $kamar->total }} Kamar</p>
           <p style="color: green; ">(Tersedia {{ $kamar->total - $kamar->terisi }} Kamar)</p>

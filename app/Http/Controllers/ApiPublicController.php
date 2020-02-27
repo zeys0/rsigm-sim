@@ -28,11 +28,11 @@ class ApiPublicController extends Controller
         // );
         
         $data['kamar']    = DB::select(
-            "SELECT a.`type`,b.nomor,SUM(IF(c.`status`='Ready',1,0)) AS terisi, COUNT(a.`type`) AS total 
+            "SELECT a.`type`,SUM(IF(c.`status`='Ready',1,0)) AS terisi, COUNT(a.`type`) AS total 
             FROM kamar_type a 
             INNER JOIN kamar b ON a.id=b.kamar_type_id
             LEFT JOIN log_rawat_inap c ON b.id=c.kamar_id AND c.`status`='Ready'
-            GROUP BY a.`type`,b.nomor;"
+            GROUP BY a.`type`;"
         );
         // dd($data);
 
