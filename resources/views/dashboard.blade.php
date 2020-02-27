@@ -4,6 +4,11 @@
 <!-- code css here -->
 <!-- CSS Just for demo purpose, don't include it in your project -->
 <link rel="stylesheet" href="{{ asset('atlantis/css/demo.css') }}">
+<style>
+  .card .separator-dashed, .card-light .separator-dashed {
+    margin: 5px 0;
+  }
+</style>
 @endsection
 
 @section('body')
