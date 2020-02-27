@@ -74,7 +74,7 @@
           @foreach($kamar as $kamar1)
             <div class="d-flex">
               <div class="avatar">
-                <img src="{{ asset('atlantis/img/logoproduct.svg') }}" alt="..." class="avatar-img rounded-circle">
+                <img src="{{ asset('images/kamar.png') }}" alt="..." class="avatar-img rounded-circle">
               </div>
               <div class="flex-1 pt-1 ml-2">
                 <h6 class="fw-bold mb-1">Kelas : {{ $kamar1->type }}<br>Nomor Kamar : {{ $kamar1->nomor }}</h6>
