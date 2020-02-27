@@ -68,57 +68,27 @@
     <div class="col-md-4">
       <div class="card">
         <div class="card-header">
-          <div class="card-title">Poli Terpopuler</div>
+          <div class="card-title">Ketersediaan Kamar Rawat Inap</div>
         </div>
         <div class="card-body pb-0">
-          <div class="d-flex">
-            <div class="avatar">
-              <img src="{{ asset('atlantis/img/logoproduct.svg') }}" alt="..." class="avatar-img rounded-circle">
+          @foreach($kamar as $kamar1)
+            <div class="d-flex">
+              <div class="avatar">
+                <img src="{{ asset('atlantis/img/logoproduct.svg') }}" alt="..." class="avatar-img rounded-circle">
+              </div>
+              <div class="flex-1 pt-1 ml-2">
+                <h6 class="fw-bold mb-1">Kelas : {{ $kamar1->type }}<br>Nomor Kamar : {{ $kamar1->nomor }}</h6>
+              </div>
+              <div class="d-flex ml-auto align-items-center">
+                @if($kamar1->status_ketersediaan=='Ready')
+                <h3 class="text-warning fw-bold">Terisi</h3>
+                @else
+                  <h3 class="text-success fw-bold">Tersedia</h3>
+                @endif
+              </div>
             </div>
-            <div class="flex-1 pt-1 ml-2">
-              <h6 class="fw-bold mb-1">IGD</h6>
-            </div>
-            <div class="d-flex ml-auto align-items-center">
-              <h3 class="text-info fw-bold">+17</h3>
-            </div>
-          </div>
-          <div class="separator-dashed"></div>
-          <div class="d-flex">
-            <div class="avatar">
-              <img src="{{ asset('atlantis/img/logoproduct.svg') }}" alt="..." class="avatar-img rounded-circle">
-            </div>
-            <div class="flex-1 pt-1 ml-2">
-              <h6 class="fw-bold mb-1">Oral Screening</h6>
-            </div>
-            <div class="d-flex ml-auto align-items-center">
-              <h3 class="text-info fw-bold">+300</h3>
-            </div>
-          </div>
-          <div class="separator-dashed"></div>
-          <div class="d-flex">
-            <div class="avatar">
-              <img src="{{ asset('atlantis/img/logoproduct3.svg') }}" alt="..." class="avatar-img rounded-circle">
-            </div>
-            <div class="flex-1 pt-1 ml-2">
-              <h6 class="fw-bold mb-1">Radiologi</h6>
-            </div>
-            <div class="d-flex ml-auto align-items-center">
-              <h3 class="text-info fw-bold">+350</h3>
-            </div>
-          </div>
-          <div class="separator-dashed"></div>
-          <div class="d-flex">
-            <div class="avatar">
-              <img src="{{ asset('atlantis/img/logoproduct.svg') }}" alt="..." class="avatar-img rounded-circle">
-            </div>
-            <div class="flex-1 pt-1 ml-2">
-              <h6 class="fw-bold mb-1">Teknik Gigi</h6>
-            </div>
-            <div class="d-flex ml-auto align-items-center">
-              <h3 class="text-info fw-bold">+300</h3>
-            </div>
-          </div>
-          <div class="separator-dashed"></div>
+            <div class="separator-dashed"></div>
+          @endforeach
         </div>
       </div>
     </div>

@@ -11,6 +11,8 @@ Route::get(
     }
 );
 
+Route::get('ketersediaan_ruangan', 'ApiPublicController@ketersediaanRuangan');
+
 Auth::routes();
 
 Route::get('test', 'OralScreeningController@testSvgPdf');
