@@ -47,42 +47,28 @@
                                                         <td>{{ $dataBilling->nama_tindakan }}</td>
                                                         <td>{{ $dataBilling->nama_tarif_jenis }}</td>
                                                         <td>
-                                                            <input type="number" min="0" class="form-control"
-                                                                name="fixedCost[]"
-                                                                value="{{ $dataBilling->fixed_cost }}">
+                                                            <input type="text" min="0" class="form-control rupiah" name="fixedCost[]" value="{{ number_format($dataBilling->fixed_cost) }}">
                                                         </td>
                                                         <td>
-                                                            <input type="number" min="0" class="form-control"
-                                                                name="variabelCost[]"
-                                                                value="{{ $dataBilling->variable_cost }}">
+                                                            <input type="text" min="0" class="form-control rupiah" name="variabelCost[]" value="{{ number_format($dataBilling->variable_cost) }}">
                                                         </td>
                                                         <td>
-                                                            <input type="number" min="0" class="form-control"
-                                                                name="totalCost[]"
-                                                                value="{{ $dataBilling->total_cost }}">
+                                                            <input type="text" min="0" class="form-control rupiah" name="totalCost[]" value="{{ number_format($dataBilling->total_cost) }}">
                                                         </td>
                                                         <td>
-                                                            <input type="number" min="0" class="form-control"
-                                                                name="laba[]" value="{{ $dataBilling->laba }}">
+                                                            <input type="text" min="0" class="form-control rupiah" name="laba[]" value="{{ number_format($dataBilling->laba) }}">
                                                         </td>
                                                         <td>
-                                                            <input type="number" min="0" class="form-control"
-                                                                name="hargaJual[]"
-                                                                value="{{ $dataBilling->harga_jual }}">
+                                                            <input type="text" min="0" class="form-control rupiah" name="hargaJual[]" value="{{ number_format($dataBilling->harga_jual) }}">
                                                         </td>
                                                         <td>
-                                                            <input type="number" min="0" class="form-control"
-                                                                name="jasaMedis[]"
-                                                                value="{{ $dataBilling->jasa_medis }}">
+                                                            <input type="text" min="0" class="form-control rupiah" name="jasaMedis[]" value="{{ number_format($dataBilling->jasa_medis) }}">
                                                         </td>
                                                         <td>
-                                                            <input type="number" min="0" class="form-control"
-                                                                name="tarif[]" value="{{ $dataBilling->tarif }}">
+                                                            <input type="text" min="0" class="form-control rupiah" name="tarif[]" value="{{ number_format($dataBilling->tarif) }}">
                                                         </td>
                                                         <td>
-                                                            <input type="number" min="0" class="form-control"
-                                                                name="tarifPembulatan[]"
-                                                                value="{{ $dataBilling->tarif_pembulatan }}">
+                                                            <input type="text" min="0" class="form-control rupiah" name="tarifPembulatan[]" value="{{ number_format($dataBilling->tarif_pembulatan) }}">
                                                         </td>
                                                     </tr>
                                                     @php
@@ -111,7 +97,7 @@
                                                 <label for="billingGrandTotal" class="col-sm-4 col-form-label">Grand
                                                     Total (Rp)</label>
                                                 <div class="col-sm-8">
-                                                    <input type="number" name="billingGrandtotal" class="form-control"
+                                                    <input type="text" name="billingGrandtotal" class="form-control"
                                                         id="billingGrandTotal" readonly
                                                         value="{{ array_sum($subTotal) }}">
                                                     <!-- <input type="hidden" id="hiddenBillingGrandTotal"
@@ -122,7 +108,7 @@
                                                 <label for="billingSetelahDiskon"
                                                     class="col-sm-4 col-form-label">Setelah Diskon (Rp)</label>
                                                 <div class="col-sm-8">
-                                                    <input type="number" name="billingSetelahDiskon"
+                                                    <input type="text" name="billingSetelahDiskon"
                                                         class="form-control" id="billingSetelahDiskon" readonly
                                                         value="0">
                                                     <!-- <input type="hidden" id="hiddenBillingGrandTotal"
@@ -133,7 +119,7 @@
                                                 <label for="billingDiskon" class="col-sm-4 col-form-label">Diskon
                                                     (%)</label>
                                                 <div class="col-sm-8">
-                                                    <input type="number" name="billingDiskon" class="form-control"
+                                                    <input type="text" name="billingDiskon" class="form-control"
                                                         id="billingDiskon" min="0" value="0">
                                                 </div>
                                             </div>
@@ -141,7 +127,7 @@
                                                 <label for="billingBayar" class="col-sm-4 col-form-label">Total
                                                     Bayar (Rp)</label>
                                                 <div class="col-sm-8">
-                                                    <input type="number" name="billingBayar" class="form-control"
+                                                    <input type="text" name="billingBayar" class="form-control"
                                                         id="billingBayar" min="0" value="0">
                                                 </div>
                                             </div>
@@ -149,7 +135,7 @@
                                                 <label for="billingKembalian" class="col-sm-4 col-form-label">Total
                                                     Kembalian (Rp)</label>
                                                 <div class="col-sm-8">
-                                                    <input type="number" name="billingKembalian" class="form-control"
+                                                    <input type="text" name="billingKembalian" class="form-control"
                                                         readonly id="billingKembalian" min="0" value="0">
                                                 </div>
                                             </div>
