@@ -179,6 +179,15 @@ Route::group(
                             }
                         );
 
+                        Route::prefix('teknikRadiologi')->group(
+                            function () {
+                                Route::get('', 'RadiologiController@teknikRadiologiIndex');
+                                Route::post('store', 'RadiologiController@teknikRadiologiStore');
+                                Route::post('update', 'RadiologiController@teknikRadiologiUpdate');
+                                Route::delete('delete', 'RadiologiController@teknikRadiologiDelete');
+                            }
+                        );
+
                         Route::prefix('masterObatSupplier')->group(
                             function () {
                                 Route::get('/', 'MasterObatSupplierController@index');
