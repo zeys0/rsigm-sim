@@ -32,7 +32,7 @@ class FarmasiService
         $farmasi = $this->LogFarmasiRepository->create($idPendaftaran);
 
         return $this->riwayatPasienRepository->create(
-            $idPendaftaran,
+            $idPendaftaran, 
             $unitId,
             $pasienId,
             '',

@@ -24,7 +24,7 @@
                                 <a class="nav-link active" id="btn-tab-1-xx1" data-toggle="pill" href="#area-tab-1-xx1"
                                     role="tab" style="text-align: left; padding-left: 5px;">
                                     1. Sub menu
-                                </a>
+                                </a> 
                             </li>
                         </ul>
                     </div>

@@ -34,6 +34,7 @@ use App\LogSpesialis;
 use App\LogFarmasi;
 use App\LogBilling;
 use App\Models\LogType;
+use  App\Repositories\LogFarmasiRepository; 
 use App\Repositories\LogOralScreeningRepository;
 use App\Repositories\LogSpesialisRepository;
 use App\Services\MasterDataService;
@@ -388,6 +389,7 @@ class PendaftaranController extends Controller
         LogRadiologiRepository $logRadiologiRepository,
         LogSpesialisRepository $logSpesialisRepository,
         LogOralScreeningRepository $logOralScreeningRepository,
+        LogFarmasiRepository $logFarmasiRepository, 
         MasterDataService $masterDataService
     ) {
         $logPendaftaran     = LogPendaftaran::where('id', '=', $id)->firstOrFail();
@@ -480,7 +482,7 @@ class PendaftaranController extends Controller
                 case LogType::FARMASI:
                     $form[] = View::make('pages.farmasi.form_farmasi', compact('riwayatPasien'));
                     $riwayatPasienList[] = $riwayatPasien;
-                    break;
+                    break; 
 
                 case LogType::BILLING:
                     $form[] = View::make('pages.billing.form_billing', compact('riwayatPasien'));

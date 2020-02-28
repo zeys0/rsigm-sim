@@ -12,6 +12,11 @@ class FarmasiController extends Controller
 {
     public function index() 
     {
-        //
+        // 
+    }
+
+    public function update(Request $request)
+    {
+
     }
 }
