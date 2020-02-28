@@ -487,5 +487,70 @@
         setFormAndButtonActive();
     });
 
+    $('#billingDiskon').on('change', function () {
+        var billingGrandTotal = $('#billingGrandTotal').val();
+        var billingDiskon = $('#billingDiskon').val();
+        var hargaDiskon = (billingDiskon / 100) * billingGrandTotal;
+        var hasilDiskon = billingGrandTotal - hargaDiskon;
+        $('#billingSetelahDiskon').val(hasilDiskon);
+
+        var hargaTotal = $('#billingSetelahDiskon').val();
+        var bayar = $('#billingBayar').val();
+        if (bayar < hargaTotal) {
+            $('#billingKembalian').val(0);
+        } else {
+            var kembalian = hargaTotal - bayar;
+            $('#billingKembalian').val(Math.abs(kembalian));
+        }
+    });
+
+    $('#billingBayar').on('change', function () {
+        var billingGrandTotal = $('#billingGrandTotal').val();
+        var billingDiskon = $('#billingDiskon').val();
+        var hargaDiskon = (billingDiskon / 100) * billingGrandTotal;
+        var hasilDiskon = billingGrandTotal - hargaDiskon;
+        $('#billingSetelahDiskon').val(hasilDiskon);
+
+        var hargaTotal = $('#billingSetelahDiskon').val();
+        var bayar = $('#billingBayar').val();
+        if (bayar < hargaTotal) {
+            $('#billingKembalian').val(0);
+        } else {
+            var kembalian = hargaTotal - bayar;
+            $('#billingKembalian').val(Math.abs(kembalian));
+        }
+    });
+
+    $('#btn-simpan-billing').on('click', function () {
+
+        $('#overlay').show();
+        var form_data = $('#logTindakanForm').serialize();
+        $.ajax({
+            url: "{{ url('pendaftaran/billing/update') }}",
+            type: "POST",
+            data: form_data,
+            success: function (response) {
+                console.log("kliked")
+                if (response.status) {
+                    $('#overlay').hide();
+                    swal({
+                        title: response.message,
+                        type: 'success',
+                        icon: 'success'
+                    });
+                    location.reload();
+                } else {
+                    $('#overlay').hide();
+                    swal({
+                        title: response.message,
+                        type: 'error',
+                        icon: 'error'
+                    });
+                    location.reload();
+                }
+            }
+        })
+    });
+
 </script>
 @endpush

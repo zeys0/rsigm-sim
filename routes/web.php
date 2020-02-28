@@ -229,6 +229,7 @@ Route::group(
                         Route::get('cetakkartu/{id}', 'PasienController@cetakKartu');
                         Route::get('detail/{id}', 'PendaftaranController@subInstalasi');
                         Route::get('{id}', 'PendaftaranController@detailKunjunganPasien');
+                        Route::post('billing/update', 'BillingController@saveBillingData');
                     }
                 );
 
