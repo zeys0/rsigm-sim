@@ -24,7 +24,7 @@
           @elseif($kamar->type=='Kelas 2 - Asiyah')
             <img src="{{ asset('images/kelas_2.jpeg') }}" style="width: 100%;">
           @elseif($kamar->type=='Kelas 2 - Maryam')
-            <img src="{{ asset('images/kelas_3.jpeg') }}" style="width: 100%;">
+            <img src="{{ asset('images/kelas_3.jpg') }}" style="width: 100%;">
           @else
             <img src="{{ asset('images/kelas_2.png') }}" style="width: 100%;">
           @endif
