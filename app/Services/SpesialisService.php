@@ -32,7 +32,6 @@ class SpesialisService
         $spesialisId = $request->spesialis_id;
         $information = array_filter($request->all());
         $log_pendaftaran_id = $request->log_pendaftaran_id;
-         
         unset($information['_token']);
         unset($information['_method']);
         unset($information['spesialis_id']);
@@ -94,6 +93,7 @@ class SpesialisService
                             ['log_resep_id' => $logResep->id]
                         ); 
                 }
+                $logFarmasi = LogFarmasi::where('log_pendaftaran_id', $log_pendaftaran_id)->value('id'); 
                 for ($i=0; $i < count($idObat); $i++) { 
                     if ($idObat[$i]<>null) {
                         LogResepDetail::create(

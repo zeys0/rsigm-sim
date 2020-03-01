@@ -396,10 +396,11 @@ class PendaftaranController extends Controller
         $logSpesialisData   = LogSpesialis::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->where('status', '=', 'Ready')->get();
         $logIgdData         = LogIgd::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->where('status', '=', 'Ready')->count();
         $logRadiologiData   = LogRadiologi::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->where('status', '=', 'Ready')->count();
-        $logFarmasi         = LogFarmasi::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->get();
+        $logFarmasi         = LogFarmasi::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->first();
         $logBilling         = LogBilling::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->get();
         $unitList           = MasterUnit::where('deleted_at', '=', null)->get();
         $dataRujukan        = array();
+        $dataSpesialis      = array();
 
         // Validasi rujukan apa saja yang sudah dilakukan
         foreach ($unitList as $unit) {
@@ -471,6 +472,7 @@ class PendaftaranController extends Controller
                     break;
 
                 case LogType::SPESIALIS:
+                    $dataSpesialis['nama'] = $riwayatPasien->master_unit->unit;
                     $response = new SpesialisFormResponse(
                         $logSpesialisRepository->get($riwayatPasien->log_id),
                         $riwayatPasien
@@ -480,7 +482,8 @@ class PendaftaranController extends Controller
                     break;
 
                 case LogType::FARMASI:
-                    $form[] = View::make('pages.farmasi.form_farmasi', compact('riwayatPasien'));
+
+                    $form[] = View::make('pages.farmasi.form_farmasi', compact('riwayatPasien', 'logFarmasi', 'dataSpesialis'));
                     $riwayatPasienList[] = $riwayatPasien;
                     break; 
 
