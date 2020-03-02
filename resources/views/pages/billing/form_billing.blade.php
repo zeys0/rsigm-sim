@@ -2,7 +2,7 @@
     <div class="col-md-12">
         <div class="card" style="margin-top: 30px;">
             <div class="card-header-custom">
-                Billing {{ CustomHelpers::parse_number('12,0000') }}
+                Billing
             </div>
             <div class="card-body">
                 <div class="row">
