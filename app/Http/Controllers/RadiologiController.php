@@ -9,8 +9,9 @@ use App\Repositories\RiwayatPasienRepository;
 use App\Services\DatatableService;
 use App\Services\RadiologiService;
 use Illuminate\Http\Request;
-
 use App\MasterTeknikRadiologi;
+use Yajra\DataTables\Facades\DataTables;
+use App\LogRadiologi;
 
 class RadiologiController extends Controller
 {
@@ -106,6 +107,133 @@ class RadiologiController extends Controller
                 'message'   => 'Hapus data gagal.'
             );
         }
+        return response()->json($response);
+    }
+
+    public function teknikRadiologiIndex(Request $request)
+    {
+        if ($request->ajax()) {
+            $dataTeknikRadiologi = MasterTeknikRadiologi::where('deleted_at', '=', null)->get();
+            return Datatables::of($dataTeknikRadiologi)
+                ->addColumn(
+                    'action',
+                    function ($dataTeknikRadiologi) {
+                        $button = '<div class="btn-group">
+                                        <button class="btn btn-warning btn-xs btn-edit"
+                                            data-id="'          . $dataTeknikRadiologi->id         . '"
+                                            data-kode="'    . $dataTeknikRadiologi->kode   . '"
+                                            data-nama="'        . $dataTeknikRadiologi->nama   . '"
+                                            data-tarif="'        . $dataTeknikRadiologi->tarif   . '"
+                                            data-tipe="'       . $dataTeknikRadiologi->tipe      . '">
+                                        <i class="icon-note"></i></button>
+                                        <button class="btn btn-xs btn-danger btn-delete"
+                                            data-id="'          . $dataTeknikRadiologi->id         . '"
+                                            data-token="'       . csrf_token()          . '">
+                                        <i class="icon-trash"></i></button>
+                                    </div>';
+                        return $button;
+                    }
+                )
+                ->rawColumns(['action'])
+                ->addIndexColumn()
+                ->make(true);
+        }
+        return view('pages.radiologi.teknikRadiologi');
+    }
+
+    public function teknikRadiologiStore(Request $request)
+    {
+        $checkKode = MasterTeknikRadiologi::where('kode', '=', $request->kode)->count();
+        if ($checkKode == 0) {
+            $storeTeknikRadiologi = MasterTeknikRadiologi::create(
+                [
+                    'kode' => $request->kode,
+                    'nama' => $request->nama,
+                    'tipe' => $request->tipe,
+                    'tarif' => $request->tarif,
+                ]
+            );
+
+            if ($storeTeknikRadiologi) {
+                $response = [
+                    'status' => true,
+                    'message' => 'Data berhasil ditambahkan'
+                ];
+            } else {
+                $response = [
+                    'status' => false,
+                    'message' => 'Data gagal ditambahkan'
+                ];
+            }
+        } else {
+            $response = [
+                'status' => false,
+                'message' => 'Kode sudah tersedia'
+            ];
+        }
+
+        return response()->json($response);
+    }
+
+    public function teknikRadiologiUpdate(Request $request)
+    {
+        $checkKode = MasterTeknikRadiologi::where('kode', '=', $request->kode)->count();
+        if ($checkKode == 0) {
+            $updateTeknikRadiologi = MasterTeknikRadiologi::find($request->id)->update(
+                [
+                    'kode' => $request->kode,
+                    'nama' => $request->nama,
+                    'tipe' => $request->tipe,
+                    'tarif' => $request->tarif,
+                ]
+            );
+
+            if ($updateTeknikRadiologi) {
+                $response = [
+                    'status' => true,
+                    'message' => 'Data berhasil disimpan'
+                ];
+            } else {
+                $response = [
+                    'status' => false,
+                    'message' => 'Data gagal disimpan'
+                ];
+            }
+        } else {
+            $response = [
+                'status' => false,
+                'message' => 'Kode sudah tersedia'
+            ];
+        }
+
+        return response()->json($response);
+    }
+
+    public function teknikRadiologiDelete(Request $request)
+    {
+        $checkLink = LogRadiologi::where('teknik_radiologi_id', '=', $request->id)->count();
+
+        if ($checkLink == 0) {
+            $deleteTeknikRadiologi = MasterTeknikRadiologi::find($request->id)->delete();
+
+            if ($deleteTeknikRadiologi) {
+                $response = [
+                    'status' => true,
+                    'message' => 'Data berhasil dihapus'
+                ];
+            } else {
+                $response = [
+                    'status' => false,
+                    'message' => 'Data gagal dihapus'
+                ];
+            }
+        } else {
+            $response = [
+                'status' => false,
+                'message' => 'Data tidak bisa dihapus. Masih digunakan pada log radiologi'
+            ];
+        }
+
         return response()->json($response);
     }
 }
