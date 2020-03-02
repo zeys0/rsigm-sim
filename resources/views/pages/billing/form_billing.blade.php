@@ -47,28 +47,28 @@
                                                         <td>{{ $dataBilling->nama_tindakan }}</td>
                                                         <td>{{ $dataBilling->nama_tarif_jenis }}</td>
                                                         <td>
-                                                            <input type="text" min="0" class="form-control rupiah" name="fixedCost[]" value="{{ number_format($dataBilling->fixed_cost) }}">
+                                                            <input type="text" min="0" class="form-control input-table rupiah" name="fixedCost[]" value="{{ number_format($dataBilling->fixed_cost) }}">
                                                         </td>
                                                         <td>
-                                                            <input type="text" min="0" class="form-control rupiah" name="variabelCost[]" value="{{ number_format($dataBilling->variable_cost) }}">
+                                                            <input type="text" min="0" class="form-control input-table rupiah" name="variabelCost[]" value="{{ number_format($dataBilling->variable_cost) }}">
                                                         </td>
                                                         <td>
-                                                            <input type="text" min="0" class="form-control rupiah" name="totalCost[]" value="{{ number_format($dataBilling->total_cost) }}">
+                                                            <input type="text" min="0" class="form-control input-table rupiah" name="totalCost[]" value="{{ number_format($dataBilling->total_cost) }}">
                                                         </td>
                                                         <td>
-                                                            <input type="text" min="0" class="form-control rupiah" name="laba[]" value="{{ number_format($dataBilling->laba) }}">
+                                                            <input type="text" min="0" class="form-control input-table rupiah" name="laba[]" value="{{ number_format($dataBilling->laba) }}">
                                                         </td>
                                                         <td>
-                                                            <input type="text" min="0" class="form-control rupiah" name="hargaJual[]" value="{{ number_format($dataBilling->harga_jual) }}">
+                                                            <input type="text" min="0" class="form-control input-table rupiah" name="hargaJual[]" value="{{ number_format($dataBilling->harga_jual) }}">
                                                         </td>
                                                         <td>
-                                                            <input type="text" min="0" class="form-control rupiah" name="jasaMedis[]" value="{{ number_format($dataBilling->jasa_medis) }}">
+                                                            <input type="text" min="0" class="form-control input-table rupiah" name="jasaMedis[]" value="{{ number_format($dataBilling->jasa_medis) }}">
                                                         </td>
                                                         <td>
-                                                            <input type="text" min="0" class="form-control rupiah" name="tarif[]" value="{{ number_format($dataBilling->tarif) }}">
+                                                            <input type="text" min="0" class="form-control input-table rupiah" name="tarif[]" value="{{ number_format($dataBilling->tarif) }}">
                                                         </td>
                                                         <td>
-                                                            <input type="text" min="0" class="form-control rupiah" name="tarifPembulatan[]" value="{{ number_format($dataBilling->tarif_pembulatan) }}">
+                                                            <input type="text" min="0" class="form-control input-table rupiah" name="tarifPembulatan[]" value="{{ number_format($dataBilling->tarif_pembulatan) }}">
                                                         </td>
                                                     </tr>
                                                     @php

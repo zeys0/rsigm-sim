@@ -52,6 +52,12 @@
             display: block;
         }
 
+        .input-table {
+          padding: 8px 2px;
+          background: transparent;
+          border: transparent;
+        }
+
         .rupiah {
             text-align: right;
         }
