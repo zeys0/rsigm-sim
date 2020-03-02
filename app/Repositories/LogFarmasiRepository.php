@@ -3,7 +3,6 @@
 namespace App\Repositories;
 
 use Illuminate\Support\Facades\DB;
-use App\LogResep; 
 use App\LogResepDetail; 
 use App\LogFarmasi;
 use App\LogFarmasiDetail; 
@@ -36,6 +35,14 @@ class LogFarmasiRepository
             DB::rollback();
             throw new $e;
         } 
+    }
+
+    public function getDataObat($id)
+    {
+        $logResep = LogFarmasi::where('log_pendaftaran_id', $id)->value('log_resep_id');
+        $getObat = LogResepDetail::where('log_resep_id', $logResep)->get();
+        dd($getObat);
+        return $getObat;
     }
 
 }

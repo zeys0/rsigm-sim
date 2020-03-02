@@ -479,11 +479,11 @@ class PendaftaranController extends Controller
                     );
                     $form[] = $response->toView();
                     $riwayatPasienList[] = $riwayatPasien;
-                    break;
+                    break; 
 
                 case LogType::FARMASI:
-
-                    $form[] = View::make('pages.farmasi.form_farmasi', compact('riwayatPasien', 'logFarmasi', 'dataSpesialis'));
+                    $dataObat = $logFarmasiRepository->getDataObat($id);
+                    $form[] = View::make('pages.farmasi.form_farmasi', compact('riwayatPasien', 'logFarmasi', 'dataSpesialis', 'dataObat'));
                     $riwayatPasienList[] = $riwayatPasien;
                     break; 
 
@@ -510,6 +510,7 @@ class PendaftaranController extends Controller
 
         return response()->json($response);
     }
+
 
     public function pdfFormulir(Request $request)
     {
