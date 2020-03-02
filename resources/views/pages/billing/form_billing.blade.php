@@ -14,6 +14,7 @@
                                 <div class="card-body">
                                     <form action="" method="post" id="logTindakanForm">
                                         @csrf
+                                        <input type="hidden" name="logPendaftaranId" value="{{ $logPendaftaranId }}">
                                         @foreach($dataLog as $log_id => $log_type)
                                         @php
                                         $subTotal[$log_id] = 0;
@@ -113,111 +114,114 @@
                                         </div>
                                         @endif
                                         @endforeach
+                                        <div class="row">
+                                            <div class="col-md-6"></div>
+                                            <div class="col-md-6">
+                                                <!-- <form action="" method="post" id="billingForm"> -->
+                                                <div class="form-group row">
+                                                    <label for="billingGrandTotal" class="col-sm-4 col-form-label">Grand
+                                                        Total (Rp)</label>
+                                                    <div class="col-sm-8">
+                                                        <input type="text" class="form-control" id="billingGrandTotal"
+                                                            readonly value="{{ array_sum($subTotal) }}">
+                                                        <input type="text" name="billingGrandtotal" class="form-control"
+                                                            id="billingGrandTotalAsli" hidden
+                                                            value="{{ array_sum($subTotal) }}">
+                                                    </div>
+                                                </div>
+                                                <div class="form-group row">
+                                                    <label for="billingSetelahDiskon"
+                                                        class="col-sm-4 col-form-label">Setelah Diskon (Rp)</label>
+                                                    <div class="col-sm-8">
+                                                        <input type="text" class="form-control"
+                                                            id="billingSetelahDiskon" readonly value="0">
+                                                        <input type="text" name="billingSetelahDiskon"
+                                                            class="form-control" id="billingSetelahDiskonAsli" hidden
+                                                            value="0">
+                                                        <!-- <input type="hidden" id="hiddenBillingGrandTotal"
+                                                            value="{{ array_sum($subTotal) }}"> -->
+                                                    </div>
+                                                </div>
+                                                <div class="form-group row">
+                                                    <label for="billingDiskon" class="col-sm-4 col-form-label">Diskon
+                                                        (Rp)</label>
+                                                    <div class="col-sm-8">
+                                                        <input type="text" name="billingDiskon" class="form-control"
+                                                            id="billingDiskon" min="0" value="0">
+                                                    </div>
+                                                </div>
+                                                <div class="form-group row">
+                                                    <label for="billingBayar" class="col-sm-4 col-form-label">Total
+                                                        Bayar (Rp)</label>
+                                                    <div class="col-sm-8">
+                                                        <input type="text" name="billingBayar" class="form-control"
+                                                            id="billingBayar" min="0" value="0">
+                                                    </div>
+                                                </div>
+                                                <div class="form-group row">
+                                                    <label for="billingKembalian" class="col-sm-4 col-form-label">Total
+                                                        Kembalian (Rp)</label>
+                                                    <div class="col-sm-8">
+                                                        <input type="text" name="billingKembalian" class="form-control"
+                                                            readonly id="billingKembalian" min="0" value="0">
+                                                    </div>
+                                                </div>
+                                                <!-- </form> -->
+                                            </div>
                                     </form>
-                                    <div class="row">
-                                        <div class="col-md-6"></div>
-                                        <div class="col-md-6">
-                                            <!-- <form action="" method="post" id="billingForm"> -->
-                                            <div class="form-group row">
-                                                <label for="billingGrandTotal" class="col-sm-4 col-form-label">Grand
-                                                    Total (Rp)</label>
-                                                <div class="col-sm-8">
-                                                    <input type="text" name="billingGrandtotal" class="form-control"
-                                                        id="billingGrandTotal" readonly
-                                                        value="{{ array_sum($subTotal) }}">
-                                                    <!-- <input type="hidden" id="hiddenBillingGrandTotal"
-                                                            value="{{ array_sum($subTotal) }}"> -->
-                                                </div>
-                                            </div>
-                                            <div class="form-group row">
-                                                <label for="billingSetelahDiskon"
-                                                    class="col-sm-4 col-form-label">Setelah Diskon (Rp)</label>
-                                                <div class="col-sm-8">
-                                                    <input type="text" name="billingSetelahDiskon" class="form-control"
-                                                        id="billingSetelahDiskon" readonly value="0">
-                                                    <!-- <input type="hidden" id="hiddenBillingGrandTotal"
-                                                            value="{{ array_sum($subTotal) }}"> -->
-                                                </div>
-                                            </div>
-                                            <div class="form-group row">
-                                                <label for="billingDiskon" class="col-sm-4 col-form-label">Diskon
-                                                    (%)</label>
-                                                <div class="col-sm-8">
-                                                    <input type="text" name="billingDiskon" class="form-control"
-                                                        id="billingDiskon" min="0" value="0">
-                                                </div>
-                                            </div>
-                                            <div class="form-group row">
-                                                <label for="billingBayar" class="col-sm-4 col-form-label">Total
-                                                    Bayar (Rp)</label>
-                                                <div class="col-sm-8">
-                                                    <input type="text" name="billingBayar" class="form-control"
-                                                        id="billingBayar" min="0" value="0">
-                                                </div>
-                                            </div>
-                                            <div class="form-group row">
-                                                <label for="billingKembalian" class="col-sm-4 col-form-label">Total
-                                                    Kembalian (Rp)</label>
-                                                <div class="col-sm-8">
-                                                    <input type="text" name="billingKembalian" class="form-control"
-                                                        readonly id="billingKembalian" min="0" value="0">
-                                                </div>
-                                            </div>
-                                            <!-- </form> -->
-                                        </div>
-                                        <div class="col-md-12 mt-4">
-                                            <button class="ml-1 btn btn-warning btn-lg float-right" type="button"
-                                                id="btn-simpan-billing">Simpan data</button>
-                                            <a href="{{ url('pendaftaran') }}"
-                                                class="mr-1 btn btn-lg btn-danger text-white float-right">Batal</a>
-                                        </div>
+                                    <div class="col-md-12 mt-4">
+                                        <button class="ml-1 btn btn-warning btn-lg float-right" type="button"
+                                            id="btn-simpan-billing">Simpan data</button>
+                                        <a href="{{ url('pendaftaran') }}"
+                                            class="mr-1 btn btn-lg btn-danger text-white float-right">Batal</a>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-12 col-12">
-                        <div class="dropdown-divider"></div>
-                        <div class="row">
-                            <div class="col-md-6 col-12">
-                                <b>Rujukan Dari</b>
-                                <table>
-                                    @if($riwayatPasien->rujukan_ke<>null)
-                                        <tr>
-                                            <td>Poli/Unit</td>
-                                            <td>:</td>
-                                            <td>{{ $riwayatPasien->rujukan_ke->riwayat_pasien_asal->log_type }}</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Keterangan</td>
-                                            <td>:</td>
-                                            <td>{{ $riwayatPasien->rujukan_ke->description }}</td>
-                                        </tr>
-                                        @endif
-                                </table>
-                            </div>
-                            <div class="col-md-6 col-12">
-                                <b>Rujukan Ke</b>
-                                <table>
-                                    @if ($riwayatPasien->rujukan_dari<>null)
-                                        <tr>
-                                            <td>Poli/Unit</td>
-                                            <td>:</td>
-                                            <td>{{ $riwayatPasien->rujukan_dari->riwayat_pasien_rujukan->log_type }}
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>Keterangan</td>
-                                            <td>:</td>
-                                            <td>{{ $riwayatPasien->rujukan_dari->description }}</td>
-                                        </tr>
-                                        @endif
-                                </table>
-                            </div>
+                </div>
+                <div class="col-md-12 col-12">
+                    <div class="dropdown-divider"></div>
+                    <div class="row">
+                        <div class="col-md-6 col-12">
+                            <b>Rujukan Dari</b>
+                            <table>
+                                @if($riwayatPasien->rujukan_ke<>null)
+                                    <tr>
+                                        <td>Poli/Unit</td>
+                                        <td>:</td>
+                                        <td>{{ $riwayatPasien->rujukan_ke->riwayat_pasien_asal->log_type }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Keterangan</td>
+                                        <td>:</td>
+                                        <td>{{ $riwayatPasien->rujukan_ke->description }}</td>
+                                    </tr>
+                                    @endif
+                            </table>
+                        </div>
+                        <div class="col-md-6 col-12">
+                            <b>Rujukan Ke</b>
+                            <table>
+                                @if ($riwayatPasien->rujukan_dari<>null)
+                                    <tr>
+                                        <td>Poli/Unit</td>
+                                        <td>:</td>
+                                        <td>{{ $riwayatPasien->rujukan_dari->riwayat_pasien_rujukan->log_type }}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Keterangan</td>
+                                        <td>:</td>
+                                        <td>{{ $riwayatPasien->rujukan_dari->description }}</td>
+                                    </tr>
+                                    @endif
+                            </table>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+</div>
 </div>
