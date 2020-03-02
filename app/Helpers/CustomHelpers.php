@@ -4,7 +4,7 @@ namespace App\Helpers;
 use Illuminate\Support\Facades\DB;
 
 class CustomHelpers {
-    public static function parse_number($number, $dec_point=null) 
+    public static function parseNumber($number, $dec_point=null) 
     {
         if (empty($dec_point)) {
             $locale = localeconv();
