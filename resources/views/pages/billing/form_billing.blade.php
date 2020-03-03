@@ -109,9 +109,9 @@
                                                     @endif
                                                     @endforeach
                                                     <tr>
-                                                        <td colspan="11" class="text-right"><span
+                                                        <td colspan="10" class="text-right"><span
                                                                 style="font-size: 20px;"><b>Sub Total</b></span></td>
-                                                        <td class="text-right">
+                                                        <td colspan="2" class="text-right">
                                                             <span style="font-size: 20px;"><b>Rp.
                                                                     {{ number_format($subTotal[$log_id]) }}</b>
                                                             </span>
@@ -252,6 +252,25 @@
         $('#billingGrandTotal').val(numeral(billingGrandTotal).format('0,0'));
         $('#billingGrandTotalAsli').val(billingGrandTotal);
     }
+
+    function updateGrandTotal() {
+        var billingGrandTotal = $('#billingGrandTotalAsli').val();
+        var billingDiskon = $('#billingDiskon').val();
+        var hasilDiskon = billingGrandTotal - numeral(billingDiskon).value();
+        $('#billingDiskon').val(numeral(billingDiskon).format('0,0'));
+        $('#billingSetelahDiskon').val(numeral(hasilDiskon).format('0,0'));
+        $('#billingSetelahDiskonAsli').val(hasilDiskon);
+
+        var hargaTotal = $('#billingSetelahDiskonAsli').val();
+        var bayar = $('#billingBayar').val();
+        $('#billingBayar').val(numeral(bayar).format('0,0'));
+        var kembalian = numeral(bayar).value() - hargaTotal;
+        if (kembalian <= 0) {
+            $('#billingKembalian').val(kembalian);
+        } else {
+            $('#billingKembalian').val(numeral(kembalian).format('0,0'));
+        }
+    }
     @foreach($riwayatBilling as $dataBillingJs)
 
     $('#fixedCost-{{$dataBillingJs->id}}').on('keyup', function () {
@@ -268,6 +287,7 @@
         var tarif = numeral($('#tarif-{{$dataBillingJs->id}}').val()).value();
         $('#tarifPembulatan-{{$dataBillingJs->id}}').val(numeral(Math.round(tarif)).format('0,0'));
         checkAllGrandTotal();
+        updateGrandTotal();
     });
 
     $('#variabelCost-{{$dataBillingJs->id}}').on('keyup', function () {
@@ -284,6 +304,7 @@
         var tarif = numeral($('#tarif-{{$dataBillingJs->id}}').val()).value();
         $('#tarifPembulatan-{{$dataBillingJs->id}}').val(numeral(Math.round(tarif)).format('0,0'));
         checkAllGrandTotal();
+        updateGrandTotal();
     });
 
     $('#laba-{{$dataBillingJs->id}}').on('keyup', function () {
@@ -300,6 +321,7 @@
         var tarif = numeral($('#tarif-{{$dataBillingJs->id}}').val()).value();
         $('#tarifPembulatan-{{$dataBillingJs->id}}').val(numeral(Math.round(tarif)).format('0,0'));
         checkAllGrandTotal();
+        updateGrandTotal();
     });
 
     $('#jasaMedis-{{$dataBillingJs->id}}').on('keyup', function () {
@@ -316,6 +338,7 @@
         var tarif = numeral($('#tarif-{{$dataBillingJs->id}}').val()).value();
         $('#tarifPembulatan-{{$dataBillingJs->id}}').val(numeral(Math.round(tarif)).format('0,0'));
         checkAllGrandTotal();
+        updateGrandTotal();
     });
 
 

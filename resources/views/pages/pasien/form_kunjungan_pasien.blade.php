@@ -526,6 +526,25 @@
         }
     });
 
+    $('#billingGrandtotalAsli').on('change', function () {
+        var billingGrandTotal = $('#billingGrandTotalAsli').val();
+        var billingDiskon = $('#billingDiskon').val();
+        var hasilDiskon = billingGrandTotal - numeral(billingDiskon).value();
+        $('#billingDiskon').val(numeral(billingDiskon).format('0,0'));
+        $('#billingSetelahDiskon').val(numeral(hasilDiskon).format('0,0'));
+        $('#billingSetelahDiskonAsli').val(hasilDiskon);
+
+        var hargaTotal = $('#billingSetelahDiskonAsli').val();
+        var bayar = $('#billingBayar').val();
+        $('#billingBayar').val(numeral(bayar).format('0,0'));
+        var kembalian = numeral(bayar).value() - hargaTotal;
+        if (kembalian <= 0) {
+            $('#billingKembalian').val(kembalian);
+        } else {
+            $('#billingKembalian').val(numeral(kembalian).format('0,0'));
+        }
+    });
+
     $(document).ready(function () {
         // numeral.locale('id');
         var grandTotal = $('#billingGrandTotalAsli').val();
