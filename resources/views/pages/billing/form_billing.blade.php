@@ -185,11 +185,19 @@
                                     </form>
                                     <div class="col-md-12 mt-4">
                                         <div class="btn-group float-right">
+                                            @if($logBilling->pembayaran_total == 0 && $logBilling->pembayaran_diskon ==
+                                            0 &&
+                                            $logBilling->pembayaran_bersih == 0)
                                             <a href="{{ url('pendaftaran') }}"
                                                 class="btn btn-lg btn-warning text-white">Batal</a>
                                             <button class="btn btn-success btn-lg" type="button"
                                                 id="btn-simpan-billing">Simpan</button>
+                                            @else
+                                            <a href="" class="btn btn-info btn-lg text-white"><i class='icon-printer'>
+                                                </i>&nbsp;&nbsp;Cetak</a>
+                                            @endif
                                         </div>
+
                                     </div>
                                 </div>
                             </div>
@@ -345,4 +353,11 @@
     @endforeach
 
 </script>
+
+@if($logBilling->pembayaran_total != 0 && $logBilling->pembayaran_diskon != 0 && $logBilling->pembayaran_bersih != 0)
+<script>
+    $('#logTindakanForm :input').prop('disabled', true);
+
+</script>
+@endif
 @endpush
