@@ -43,6 +43,8 @@
                                                     @if($dataBilling->log_id == $log_id)
                                                     <input type="hidden" name="logtindakanid[]"
                                                         value="{{$dataBilling->id}}">
+                                                    <input type="hidden" name="logidpasien[]"
+                                                        value="{{$dataBilling->log_id}}">
                                                     <tr>
                                                         <td>{{ $loop->iteration }}</td>
                                                         <td>{{ $dataBilling->kode_tindakan }}</td>
@@ -98,6 +100,8 @@
                                                     @php
                                                     $subTotal[$log_id] += $dataBilling->tarif_pembulatan;
                                                     @endphp
+                                                    <input type="hidden" name="subTotalPerLog[]"
+                                                        value="{{ $subTotal[$log_id] }}">
                                                     @endif
                                                     @endforeach
                                                     <tr>
@@ -108,6 +112,7 @@
                                                                 style="font-size: 20px;"><b>Rp{{ number_format($subTotal[$log_id],0,',','.') }}</b>
                                                             </span>
                                                         </td>
+
                                                     </tr>
                                                 </tbody>
                                             </table>
@@ -134,10 +139,11 @@
                                                         class="col-sm-4 col-form-label">Setelah Diskon (Rp)</label>
                                                     <div class="col-sm-8">
                                                         <input type="text" class="form-control"
-                                                            id="billingSetelahDiskon" readonly value="0">
+                                                            id="billingSetelahDiskon" readonly
+                                                            value="{{ $logBilling->pembayaran_diskon }}">
                                                         <input type="text" name="billingSetelahDiskon"
                                                             class="form-control" id="billingSetelahDiskonAsli" hidden
-                                                            value="0">
+                                                            value="{{ $logBilling->pembayaran_diskon }}">
                                                         <!-- <input type="hidden" id="hiddenBillingGrandTotal"
                                                             value="{{ array_sum($subTotal) }}"> -->
                                                     </div>
@@ -155,7 +161,8 @@
                                                         Bayar (Rp)</label>
                                                     <div class="col-sm-8">
                                                         <input type="text" name="billingBayar" class="form-control"
-                                                            id="billingBayar" min="0" value="0">
+                                                            id="billingBayar" min="0"
+                                                            value="{{ $logBilling->pembayaran_bersih }}">
                                                     </div>
                                                 </div>
                                                 <div class="form-group row">

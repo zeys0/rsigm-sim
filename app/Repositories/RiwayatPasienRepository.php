@@ -49,14 +49,15 @@ class RiwayatPasienRepository
     /**
      * Fungsi untuk memasukkan total cost ke riwayat pasien
      * 
-     * @param integer $id        menerima id riwayat pasien
-     * @param integer $totalCost menerima total cost
+     * @param integer $logpendaftaranid menerima id riwayat pasien
+     * @param integer $logid            menerima id riwayat pasien
+     * @param integer $totalCost        menerima total cost
      * 
      * @return mixed
      */
-    public function insertTotalCost($id, $totalCost)
+    public static function insertTotalCost($logpendaftaranid, $logid, $totalCost)
     {
-        $cost = RiwayatPasien::find($id);
+        $cost = RiwayatPasien::where('log_pendaftaran_id', '=', $logpendaftaranid)->where('log_id', '=', $logid);
         return $cost->update(
             [
                 'total_cost' => $totalCost

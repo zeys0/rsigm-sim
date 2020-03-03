@@ -535,7 +535,6 @@
             type: "POST",
             data: form_data,
             success: function (response) {
-                console.log("kliked")
                 if (response.status) {
                     $('#overlay').hide();
                     swal({
@@ -559,9 +558,17 @@
 
     $(document).ready(function () {
         var grandTotal = $('#billingGrandTotalAsli').val();
-        $('#billingGrandTotal').val(numeral(grandTotal).format('0,0'));
-        $('#billingSetelahDiskon').val(numeral($('#billingGrandTotalAsli').val()).format('0,0'));
-        $('#billingSetelahDiskonAsli').val($('#billingGrandTotalAsli').val());
+        var hargaSetelahDiskon = $('#billingSetelahDiskonAsli').val();
+        var bayar = $('#billingBayar').val();
+        var diskon = grandTotal - hargaSetelahDiskon;
+        $('#billingDiskon').val(numeral(diskon).format('0,0'));
+        if (numeral(bayar).value() < hargaSetelahDiskon) {
+            $('#billingKembalian').val(0);
+        } else {
+            var kembalian = hargaSetelahDiskon -
+                numeral(bayar).value();
+            $('#billingKembalian').val(numeral(Math.abs(kembalian)).format('0,0'));
+        }
     })
 
 </script>

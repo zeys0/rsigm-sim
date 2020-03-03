@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Services\DatatableService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use App\RiwayatPasien;
+use App\Repositories\RiwayatPasienRepository;
 use Exception;
 use App\LogTindakan;
 use App\LogBilling;
@@ -57,6 +57,7 @@ class BillingController extends Controller
                         'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingBayar)
                     ]
                 );
+                RiwayatPasienRepository::insertTotalCost($request->logPendaftaranId, $request->logidpasien[$i], CustomHelpers::parseNumber($request->subTotalPerLog[$i]));
                 DB::commit();
                 $response = [
                     'status' => true,
