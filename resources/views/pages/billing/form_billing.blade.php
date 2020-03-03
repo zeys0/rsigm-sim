@@ -103,9 +103,9 @@
                                                     <tr>
                                                         <td colspan="11" class="text-right"><span
                                                                 style="font-size: 20px;"><b>Sub Total</b></span></td>
-                                                        <td>
+                                                        <td class="text-right">
                                                             <span
-                                                                style="font-size: 20px;"><b>Rp{{ number_format($subTotal[$log_id],0,',','.') }}</b>
+                                                                style="font-size: 20px;"><b>Rp. {{ number_format($subTotal[$log_id]) }}</b>
                                                             </span>
                                                         </td>
                                                     </tr>
@@ -122,7 +122,7 @@
                                                     <label for="billingGrandTotal" class="col-sm-4 col-form-label">Grand
                                                         Total (Rp)</label>
                                                     <div class="col-sm-8">
-                                                        <input type="text" class="form-control" id="billingGrandTotal"
+                                                        <input type="text" class="form-control rupiah" id="billingGrandTotal"
                                                             readonly value="{{ array_sum($subTotal) }}">
                                                         <input type="text" name="billingGrandtotal" class="form-control"
                                                             id="billingGrandTotalAsli" hidden
@@ -133,7 +133,7 @@
                                                     <label for="billingSetelahDiskon"
                                                         class="col-sm-4 col-form-label">Setelah Diskon (Rp)</label>
                                                     <div class="col-sm-8">
-                                                        <input type="text" class="form-control"
+                                                        <input type="text" class="form-control rupiah"
                                                             id="billingSetelahDiskon" readonly value="0">
                                                         <input type="text" name="billingSetelahDiskon"
                                                             class="form-control" id="billingSetelahDiskonAsli" hidden
@@ -146,7 +146,7 @@
                                                     <label for="billingDiskon" class="col-sm-4 col-form-label">Diskon
                                                         (Rp)</label>
                                                     <div class="col-sm-8">
-                                                        <input type="text" name="billingDiskon" class="form-control"
+                                                        <input type="text" name="billingDiskon" class="form-control rupiah"
                                                             id="billingDiskon" min="0" value="0">
                                                     </div>
                                                 </div>
@@ -154,7 +154,7 @@
                                                     <label for="billingBayar" class="col-sm-4 col-form-label">Total
                                                         Bayar (Rp)</label>
                                                     <div class="col-sm-8">
-                                                        <input type="text" name="billingBayar" class="form-control"
+                                                        <input type="text" name="billingBayar" class="form-control rupiah"
                                                             id="billingBayar" min="0" value="0">
                                                     </div>
                                                 </div>
@@ -162,7 +162,7 @@
                                                     <label for="billingKembalian" class="col-sm-4 col-form-label">Total
                                                         Kembalian (Rp)</label>
                                                     <div class="col-sm-8">
-                                                        <input type="text" name="billingKembalian" class="form-control"
+                                                        <input type="text" name="billingKembalian" class="form-control rupiah"
                                                             readonly id="billingKembalian" min="0" value="0">
                                                     </div>
                                                 </div>
