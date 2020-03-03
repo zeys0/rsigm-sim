@@ -111,9 +111,9 @@
                                                     <tr>
                                                         <td colspan="11" class="text-right"><span
                                                                 style="font-size: 20px;"><b>Sub Total</b></span></td>
-                                                        <td>
-                                                            <span
-                                                                style="font-size: 20px;"><b>Rp{{ number_format($subTotal[$log_id],0,',','.') }}</b>
+                                                        <td class="text-right">
+                                                            <span style="font-size: 20px;"><b>Rp.
+                                                                    {{ number_format($subTotal[$log_id]) }}</b>
                                                             </span>
                                                         </td>
 
