@@ -496,9 +496,10 @@ class PendaftaranController extends Controller
                     break;
 
                 case LogType::BILLING:
+                    // $logIdTersedia
                     $riwayatBilling = LogTindakan::whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->get();
-                    // $riwayatBilling = LogTindakan::where('deleted_at', '=', null)->get();
-                    $form[] = View::make('pages.billing.form_billing', compact('riwayatPasien', 'riwayatBilling', 'dataLog'));
+                    $riwayatBillingLogId = LogTindakan::select('log_id')->whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->pluck('log_id')->toArray();
+                    $form[] = View::make('pages.billing.form_billing', compact('riwayatPasien', 'riwayatBilling', 'dataLog', 'riwayatBillingLogId'));
                     $riwayatPasienList[] = $riwayatPasien;
 
                 default:
