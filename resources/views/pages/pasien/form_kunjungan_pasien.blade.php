@@ -499,11 +499,11 @@
         var hargaTotal = $('#billingSetelahDiskonAsli').val();
         var bayar = $('#billingBayar').val();
         $('#billingBayar').val(numeral(bayar).format('0,0'));
-        if (numeral(bayar).value() < hargaTotal) {
-            $('#billingKembalian').val(0);
+        var kembalian = numeral(bayar).value() - hargaTotal;
+        if (kembalian <= 0) {
+            $('#billingKembalian').val(kembalian);
         } else {
-            var kembalian = hargaTotal - numeral(bayar).value();
-            $('#billingKembalian').val(numeral(Math.abs(kembalian)).format('0,0'));
+            $('#billingKembalian').val(numeral(kembalian).format('0,0'));
         }
     });
 
@@ -518,11 +518,29 @@
         var hargaTotal = $('#billingSetelahDiskonAsli').val();
         var bayar = $('#billingBayar').val();
         $('#billingBayar').val(numeral(bayar).format('0,0'));
-        if (numeral(bayar).value() < hargaTotal) {
-            $('#billingKembalian').val(0);
+        var kembalian = numeral(bayar).value() - hargaTotal;
+        if (kembalian <= 0) {
+            $('#billingKembalian').val(kembalian);
         } else {
-            var kembalian = hargaTotal - numeral(bayar).value();
-            $('#billingKembalian').val(numeral(Math.abs(kembalian)).format('0,0'));
+            $('#billingKembalian').val(numeral(kembalian).format('0,0'));
+        }
+    });
+
+    $(document).ready(function () {
+        // numeral.locale('id');
+        var grandTotal = $('#billingGrandTotalAsli').val();
+        var hargaSetelahDiskon = $('#billingSetelahDiskonAsli').val();
+        var bayar = numeral($('#billingBayar').val()).value();
+        var diskon = grandTotal - hargaSetelahDiskon;
+        $('#billingBayar').val(numeral(bayar).format('0,0'));
+        $('#billingGrandTotal').val(numeral(grandTotal).format('0,0'));
+        $('#billingSetelahDiskon').val(numeral(hargaSetelahDiskon).format('0,0'));
+        $('#billingDiskon').val(numeral(diskon).format('0,0'));
+        var kembalian = numeral(bayar).value() - hargaSetelahDiskon;
+        if (kembalian <= 0) {
+            $('#billingKembalian').val(kembalian);
+        } else {
+            $('#billingKembalian').val(numeral(kembalian).format('0,0'));
         }
     });
 
@@ -555,21 +573,6 @@
             }
         })
     });
-
-    $(document).ready(function () {
-        var grandTotal = $('#billingGrandTotalAsli').val();
-        var hargaSetelahDiskon = $('#billingSetelahDiskonAsli').val();
-        var bayar = $('#billingBayar').val();
-        var diskon = grandTotal - hargaSetelahDiskon;
-        $('#billingDiskon').val(numeral(diskon).format('0,0'));
-        if (numeral(bayar).value() < hargaSetelahDiskon) {
-            $('#billingKembalian').val(0);
-        } else {
-            var kembalian = hargaSetelahDiskon -
-                numeral(bayar).value();
-            $('#billingKembalian').val(numeral(Math.abs(kembalian)).format('0,0'));
-        }
-    })
 
 </script>
 @endpush
