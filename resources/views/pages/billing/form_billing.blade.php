@@ -193,7 +193,8 @@
                                             <button class="btn btn-success btn-lg" type="button"
                                                 id="btn-simpan-billing">Simpan</button>
                                             @else
-                                            <a href="" class="btn btn-info btn-lg text-white"><i class='icon-printer'>
+                                            <a type="button" id="btn-cetak-billing"
+                                                class="btn btn-info btn-lg text-white"><i class='icon-printer'>
                                                 </i>&nbsp;&nbsp;Cetak</a>
                                             @endif
                                         </div>
@@ -357,6 +358,24 @@
 @if($logBilling->pembayaran_total != 0 && $logBilling->pembayaran_diskon != 0 && $logBilling->pembayaran_bersih != 0)
 <script>
     $('#logTindakanForm :input').prop('disabled', true);
+
+</script>
+<script>
+    var dataLogId = $("input[name='logidpasien[]']")
+        .map(function () {
+            return $(this).val();
+        }).get();
+
+    var filterId = dataLogId.filter(function (elem, index, self) {
+        return index === self.indexOf(elem);
+    });
+
+    filterId = filterId.toString();
+    $('#btn-cetak-billing').on('click', function () {
+
+        window.open("{{ url('pendaftaran/billing/cetakPdf?') }}" +
+            "dataLogId=" + filterId + "&id=" + "{{ $logPendaftaranId }}" + "&_blank");
+    });
 
 </script>
 @endif

@@ -75,4 +75,78 @@ class BillingController extends Controller
 
         return response()->json($response);
     }
+
+    /**
+     * Fungsi untuk mencetak data billing
+     * 
+     * @param Request $request menerima data request
+     * 
+     * @return mixed
+     */
+    public function cetakBilling(Request $request)
+    {
+        $dataLogId = explode(",", $request->dataLogId);
+        $riwayatBilling = LogTindakan::whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->get();
+        $riwayatBillingLogId = LogTindakan::select('log_id')->whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->pluck('log_id')->toArray();
+        $logBilling = LogBilling::where('log_pendaftaran_id', '=', $request->id)->with('pasien')->with('logPendaftaran')->first();
+        $data['data'] = LogTindakan::whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->get();
+        $data['data']->riwayatBillingLogId = $riwayatBillingLogId;
+        $data['data']->logBilling = $logBilling;
+        $data['data']->dataLogId = $dataLogId;
+        $totalHarga = 0;
+
+        if ($data['data'] == null) {
+            return redirect()->back();
+        }
+
+        foreach ($data['data'] as $dataTindakan) {
+            $totalHarga += $dataTindakan->tarif_pembulatan;
+        }
+
+        $data['data']->hargaTerbilang = $this->_convertHargaTerbilang($totalHarga);
+        $data['data']->namaKasir = Auth::user()->name;
+        $data['dataDetail'] = json_decode($data['data']);
+
+        $content        = view('pages.billing.cetak_billing_pdf', $data)->render();
+        $html2pdf       = new Html2Pdf('P', 'A4', 'en');
+        ob_end_clean();
+        $html2pdf->writeHTML($content);
+        $html2pdf->output();
+    }
+
+    /**
+     * Fungsi untuk mengubah data angka ke terbilang
+     * 
+     * @param $nilai menerima data angka
+     * 
+     * @return string
+     */
+    private function _convertHargaTerbilang($nilai)
+    {
+        $nilai = abs($nilai);
+        $huruf = array("", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh", "delapan", "sembilan", "sepuluh", "sebelas");
+        $temp = "";
+        if ($nilai < 12) {
+            $temp = " " . $huruf[$nilai];
+        } else if ($nilai < 20) {
+            $temp = $this->_convertHargaTerbilang($nilai - 10) . " belas";
+        } else if ($nilai < 100) {
+            $temp = $this->_convertHargaTerbilang($nilai / 10) . " puluh" . $this->_convertHargaTerbilang($nilai % 10);
+        } else if ($nilai < 200) {
+            $temp = " seratus" . $this->_convertHargaTerbilang($nilai - 100);
+        } else if ($nilai < 1000) {
+            $temp = $this->_convertHargaTerbilang($nilai / 100) . " ratus" . $this->_convertHargaTerbilang($nilai % 100);
+        } else if ($nilai < 2000) {
+            $temp = " seribu" . $this->_convertHargaTerbilang($nilai - 1000);
+        } else if ($nilai < 1000000) {
+            $temp = $this->_convertHargaTerbilang($nilai / 1000) . " ribu" . $this->_convertHargaTerbilang($nilai % 1000);
+        } else if ($nilai < 1000000000) {
+            $temp = $this->_convertHargaTerbilang($nilai / 1000000) . " juta" . $this->_convertHargaTerbilang($nilai % 1000000);
+        } else if ($nilai < 1000000000000) {
+            $temp = $this->_convertHargaTerbilang($nilai / 1000000000) . " milyar" . $this->_convertHargaTerbilang(fmod($nilai, 1000000000));
+        } else if ($nilai < 1000000000000000) {
+            $temp = $this->_convertHargaTerbilang($nilai / 1000000000000) . " trilyun" . $this->_convertHargaTerbilang(fmod($nilai, 1000000000000));
+        }
+        return $temp;
+    }
 }
