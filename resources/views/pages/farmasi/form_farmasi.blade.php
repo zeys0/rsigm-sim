@@ -63,8 +63,8 @@
                                                             value="{{ $farmasi->dosis }}">
                                                         </td>
                                                         <td>
-                                                            <input type="number" min="0" class="form-control"
-                                                            name="jumlah[]" id="jumlah-{{$riwayatPasien->id}}"
+                                                            <input type="number" min="0" class="form-control rupiah"
+                                                            name="jumlah[]" id="jumlah-{{$farmasi->id}}"
                                                             value="{{ $farmasi->jumlah }}">
                                                         </td>
                                                         <td>
@@ -80,12 +80,12 @@
 
                                                         <td>
                                                             <input type="number" class="form-control rupiah"
-                                                            name="harga[]" id="harga-{{$riwayatPasien->id}}"
+                                                            name="harga[]" id="harga-{{$farmasi->id}}"
                                                             value="{{ $satuan }}">
                                                         </td> 
                                                         <td>
-                                                            <input type="number" class="form-control rupiah"
-                                                            name="total[]" id="harga-{{$riwayatPasien->id}}"
+                                                            <input type="text" class="form-control rupiah"
+                                                            name="total[]" id="total-{{$farmasi->id}}" readonly
                                                             value="{{ $farmasi->harga_jual}}">
                                                         </td> 
                                                     </tr>
@@ -202,5 +202,42 @@
             }
         })
     });
+
+    @foreach ($dataObat as $obat)
+
+    $('#jumlah-{{ $obat->id }}').on('change', function() {
+        var harga  = $('#harga-{{ $obat->id }}').val();
+        var jumlah = $('#jumlah-{{ $obat->id }}').val();
+        var total  = (harga * jumlah );
+        var hargaRibuan = numeral(total).format('0,0');
+        $('#total-{{ $obat->id }}').val(hargaRibuan);
+
+        changeTotal();
+
+    });
+
+    $('#harga-{{ $obat->id }}').on('change', function() {
+        var harga  = $('#harga-{{ $obat->id }}').val();
+        var jumlah = $('#jumlah-{{ $obat->id }}').val();
+        var total  = (harga * jumlah );
+        var hargaRibuan = numeral(total).format('0,0');
+        $('#total-{{ $obat->id }}').val(hargaRibuan);
+
+        changeTotal();
+    });
+    @endforeach
+
+    function changeTotal (){
+        var total = 0; 
+        @foreach ($dataObat as $obat)
+        total += numeral($('#total-{{$obat->id}}').val()).value();
+        @endforeach
+        
+        $('#subTotal').val(total);
+        $('#farmasiGrandTotal').val(total);
+    }
+
+
+
 </script>
 @endpush
