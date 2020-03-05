@@ -122,6 +122,9 @@
                                                 </tbody>
                                             </table>
                                         </div>
+                                        @else
+                                        <span style="font-size:18px; font-weight:bold">Belum ada data</span>
+                                        <hr>
                                         @endif
                                         @endforeach
                                         <div class="row">
@@ -300,7 +303,7 @@
             .value() +
             numeral($('#jasaMedis-' + id).val()).value()).format('0,0'));
         var tarif = numeral($('#tarif-' + id).val()).value();
-        $('#tarifPembulatan-' + id + '-{{ $dataBilling->log_id }}').val(numeral(Math.round(tarif))
+        $('#tarifPembulatan-' + id + '-' + log_id).val(numeral(Math.round(tarif))
             .format('0,0'));
         checkAllGrandTotal();
         updateSubTotal(log_id);
@@ -327,7 +330,8 @@
 
 </script>
 
-@if($logBilling->pembayaran_total != 0 && $logBilling->pembayaran_diskon != 0 && $logBilling->pembayaran_bersih != 0)
+@if($logBilling->pembayaran_total != 0 && $logBilling->pembayaran_diskon != 0 && $logBilling->pembayaran_bersih != 0 ||
+empty($riwayatBillingLogId))
 <script>
     $('#logTindakanForm :input').prop('disabled', true);
 
