@@ -64,7 +64,7 @@
                                                         </td>
                                                         <td>
                                                             <input type="number" min="0" class="form-control"
-                                                            name="jumlah[]"
+                                                            name="jumlah[]" id="jumlah-{{$riwayatPasien->id}}"
                                                             value="{{ $farmasi->jumlah }}">
                                                         </td>
                                                         <td>
@@ -80,12 +80,12 @@
 
                                                         <td>
                                                             <input type="number" class="form-control"
-                                                            name="harga[]"
+                                                            name="harga[]" id="harga-{{$riwayatPasien->id}}"
                                                             value="{{ $satuan }}">
                                                         </td> 
                                                         <td>
                                                             <input type="number" class="form-control"
-                                                            name="total[]" readonly
+                                                            name="total[]" id="harga-{{$riwayatPasien->id}}"
                                                             value="{{ $farmasi->harga_jual}}">
                                                         </td> 
                                                     </tr>
