@@ -97,7 +97,7 @@
                                                             <input type="text" min="0"
                                                                 class="form-control input-table rupiah"
                                                                 name="tarifPembulatan[]"
-                                                                id="tarifPembulatan-{{ $dataBilling->id }}"
+                                                                id="tarifPembulatan-{{ $dataBilling->id }}-{{ $dataBilling->log_id }}"
                                                                 value="{{ number_format($dataBilling->tarif_pembulatan) }}">
                                                         </td>
                                                     </tr>
@@ -112,7 +112,8 @@
                                                         <td colspan="10" class="text-right"><span
                                                                 style="font-size: 20px;"><b>Sub Total</b></span></td>
                                                         <td colspan="2" class="text-right">
-                                                            <span style="font-size: 20px;"><b>Rp.
+                                                            <span style="font-size: 20px;"
+                                                                id="subTotal-{{$log_id}}"><b>Rp.
                                                                     {{ number_format($subTotal[$log_id]) }}</b>
                                                             </span>
                                                         </td>
@@ -126,7 +127,6 @@
                                         <div class="row">
                                             <div class="col-md-6"></div>
                                             <div class="col-md-6">
-                                                <!-- <form action="" method="post" id="billingForm"> -->
                                                 <div class="form-group row">
                                                     <label for="billingGrandTotal" class="col-sm-4 col-form-label">Grand
                                                         Total (Rp)</label>
@@ -149,8 +149,6 @@
                                                         <input type="text" name="billingSetelahDiskon"
                                                             class="form-control" id="billingSetelahDiskonAsli" hidden
                                                             value="{{ $logBilling->pembayaran_diskon }}">
-                                                        <!-- <input type="hidden" id="hiddenBillingGrandTotal"
-                                                            value="{{ array_sum($subTotal) }}"> -->
                                                     </div>
                                                 </div>
                                                 <div class="form-group row">
@@ -180,7 +178,6 @@
                                                             min="0" value="0">
                                                     </div>
                                                 </div>
-                                                <!-- </form> -->
                                             </div>
                                     </form>
                                     <div class="col-md-12 mt-4">
@@ -256,7 +253,8 @@
     function checkAllGrandTotal() {
         var billingGrandTotal = 0;
         @foreach($riwayatBilling as $dataBillingJs)
-        billingGrandTotal += numeral($('#tarifPembulatan-{{$dataBillingJs->id}}').val()).value();
+        billingGrandTotal += numeral($('#tarifPembulatan-{{$dataBillingJs->id}}-{{$dataBillingJs->log_id}}').val())
+            .value();
         @endforeach
         $('#billingGrandTotal').val(numeral(billingGrandTotal).format('0,0'));
         $('#billingGrandTotalAsli').val(billingGrandTotal);
@@ -280,77 +278,51 @@
             $('#billingKembalian').val(numeral(kembalian).format('0,0'));
         }
     }
-    @foreach($riwayatBilling as $dataBillingJs)
 
-    $('#fixedCost-{{$dataBillingJs->id}}').on('keyup', function () {
-        $('#totalCost-{{$dataBillingJs->id}}').val(numeral(numeral($('#fixedCost-{{$dataBillingJs->id}}').val())
-            .value() + numeral($('#variabelCost-{{$dataBillingJs->id}}')
+    function updateSubTotal(log_id) {
+        var subTotal = 0;
+        @foreach($riwayatBilling as $dataBillingSubTotal)
+        subTotal += numeral($('#tarifPembulatan-{{$dataBillingSubTotal->id}}-' + log_id).val())
+            .value();
+        @endforeach
+        $('#subTotal-' + log_id).html('<b>Rp' + numeral(subTotal).format('0,0') + '</b>');
+    }
+
+    function updateTarif(id, log_id) {
+        $('#totalCost-' + id).val(numeral(numeral($('#fixedCost-' + id).val())
+            .value() + numeral($('#variabelCost-' + id)
                 .val())
             .value()).format('0,0'));
-        $('#hargaJual-{{$dataBillingJs->id}}').val(numeral(numeral($('#totalCost-{{$dataBillingJs->id}}').val())
+        $('#hargaJual-' + id).val(numeral(numeral($('#totalCost-' + id).val())
             .value() +
-            numeral($('#laba-{{$dataBillingJs->id}}').val()).value()).format('0,0'));
-        $('#tarif-{{$dataBillingJs->id}}').val(numeral(numeral($('#hargaJual-{{$dataBillingJs->id}}').val())
+            numeral($('#laba-' + id).val()).value()).format('0,0'));
+        $('#tarif-' + id).val(numeral(numeral($('#hargaJual-' + id).val())
             .value() +
-            numeral($('#jasaMedis-{{$dataBillingJs->id}}').val()).value()).format('0,0'));
-        var tarif = numeral($('#tarif-{{$dataBillingJs->id}}').val()).value();
-        $('#tarifPembulatan-{{$dataBillingJs->id}}').val(numeral(Math.round(tarif)).format('0,0'));
+            numeral($('#jasaMedis-' + id).val()).value()).format('0,0'));
+        var tarif = numeral($('#tarif-' + id).val()).value();
+        $('#tarifPembulatan-' + id + '-{{ $dataBilling->log_id }}').val(numeral(Math.round(tarif))
+            .format('0,0'));
         checkAllGrandTotal();
+        updateSubTotal(log_id);
         updateGrandTotal();
+    }
+
+    @foreach($riwayatBilling as $dataBillingJs)
+    $('#fixedCost-{{$dataBillingJs->id}}').on('keyup', function () {
+        updateTarif("{{ $dataBillingJs->id }}", "{{ $dataBillingJs->log_id }}");
     });
 
     $('#variabelCost-{{$dataBillingJs->id}}').on('keyup', function () {
-        $('#totalCost-{{$dataBillingJs->id}}').val(numeral(numeral($('#fixedCost-{{$dataBillingJs->id}}').val())
-            .value() + numeral($('#variabelCost-{{$dataBillingJs->id}}')
-                .val())
-            .value()).format('0,0'));
-        $('#hargaJual-{{$dataBillingJs->id}}').val(numeral(numeral($('#totalCost-{{$dataBillingJs->id}}').val())
-            .value() +
-            numeral($('#laba-{{$dataBillingJs->id}}').val()).value()).format('0,0'));
-        $('#tarif-{{$dataBillingJs->id}}').val(numeral(numeral($('#hargaJual-{{$dataBillingJs->id}}').val())
-            .value() +
-            numeral($('#jasaMedis-{{$dataBillingJs->id}}').val()).value()).format('0,0'));
-        var tarif = numeral($('#tarif-{{$dataBillingJs->id}}').val()).value();
-        $('#tarifPembulatan-{{$dataBillingJs->id}}').val(numeral(Math.round(tarif)).format('0,0'));
-        checkAllGrandTotal();
-        updateGrandTotal();
+        updateTarif("{{ $dataBillingJs->id }}", "{{ $dataBillingJs->log_id }}");
     });
 
     $('#laba-{{$dataBillingJs->id}}').on('keyup', function () {
-        $('#totalCost-{{$dataBillingJs->id}}').val(numeral(numeral($('#fixedCost-{{$dataBillingJs->id}}').val())
-            .value() + numeral($('#variabelCost-{{$dataBillingJs->id}}')
-                .val())
-            .value()).format('0,0'));
-        $('#hargaJual-{{$dataBillingJs->id}}').val(numeral(numeral($('#totalCost-{{$dataBillingJs->id}}').val())
-            .value() +
-            numeral($('#laba-{{$dataBillingJs->id}}').val()).value()).format('0,0'));
-        $('#tarif-{{$dataBillingJs->id}}').val(numeral(numeral($('#hargaJual-{{$dataBillingJs->id}}').val())
-            .value() +
-            numeral($('#jasaMedis-{{$dataBillingJs->id}}').val()).value()).format('0,0'));
-        var tarif = numeral($('#tarif-{{$dataBillingJs->id}}').val()).value();
-        $('#tarifPembulatan-{{$dataBillingJs->id}}').val(numeral(Math.round(tarif)).format('0,0'));
-        checkAllGrandTotal();
-        updateGrandTotal();
+        updateTarif("{{ $dataBillingJs->id }}", "{{ $dataBillingJs->log_id }}");
     });
 
     $('#jasaMedis-{{$dataBillingJs->id}}').on('keyup', function () {
-        $('#totalCost-{{$dataBillingJs->id}}').val(numeral(numeral($('#fixedCost-{{$dataBillingJs->id}}').val())
-            .value() + numeral($('#variabelCost-{{$dataBillingJs->id}}')
-                .val())
-            .value()).format('0,0'));
-        $('#hargaJual-{{$dataBillingJs->id}}').val(numeral(numeral($('#totalCost-{{$dataBillingJs->id}}').val())
-            .value() +
-            numeral($('#laba-{{$dataBillingJs->id}}').val()).value()).format('0,0'));
-        $('#tarif-{{$dataBillingJs->id}}').val(numeral(numeral($('#hargaJual-{{$dataBillingJs->id}}').val())
-            .value() +
-            numeral($('#jasaMedis-{{$dataBillingJs->id}}').val()).value()).format('0,0'));
-        var tarif = numeral($('#tarif-{{$dataBillingJs->id}}').val()).value();
-        $('#tarifPembulatan-{{$dataBillingJs->id}}').val(numeral(Math.round(tarif)).format('0,0'));
-        checkAllGrandTotal();
-        updateGrandTotal();
+        updateTarif("{{ $dataBillingJs->id }}", "{{ $dataBillingJs->log_id }}");
     });
-
-
     @endforeach
 
 </script>

@@ -125,7 +125,8 @@
         <tr>
             <td style="width: 628px; text-align: right;">Kembali</td>
             <td style="width: 100px; text-align: right; font-weight: bold;">
-                {{ number_format($data->logBilling->pembayaran_bersih - $subTotal) }}</td>
+                {{ number_format($data->logBilling->pembayaran_bersih - $subTotal) }}
+            </td>
         </tr>
     </table>
     <table cellpadding="0" cellspacing="0" style="margin-top: 50px;">
