@@ -1,6 +1,6 @@
 <div class="row">
     <div class="col-md-12">
-        <div class="card" style="margin-top: 30px;">
+        <div class="card mt-5">
             <div class="card-header-custom">
                 Billing
             </div>
