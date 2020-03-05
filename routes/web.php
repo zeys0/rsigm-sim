@@ -182,6 +182,15 @@ Route::group(
                             }
                         );
 
+                        Route::prefix('teknikRadiologi')->group(
+                            function () {
+                                Route::get('', 'RadiologiController@teknikRadiologiIndex');
+                                Route::post('store', 'RadiologiController@teknikRadiologiStore');
+                                Route::post('update', 'RadiologiController@teknikRadiologiUpdate');
+                                Route::delete('delete', 'RadiologiController@teknikRadiologiDelete');
+                            }
+                        );
+
                         Route::prefix('masterObatSupplier')->group(
                             function () {
                                 Route::get('/', 'MasterObatSupplierController@index');
@@ -229,6 +238,8 @@ Route::group(
                         Route::get('cetakkartu/{id}', 'PasienController@cetakKartu');
                         Route::get('detail/{id}', 'PendaftaranController@subInstalasi');
                         Route::get('{id}', 'PendaftaranController@detailKunjunganPasien');
+                        Route::post('billing/update', 'BillingController@saveBillingData');
+                        Route::post('farmasi/simpan', 'FarmasiController@simpanDataObat');
                     }
                 );
 

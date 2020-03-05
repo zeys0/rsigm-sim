@@ -23,29 +23,40 @@
                             <div class="tab-pane fade show active" id="area-tab-1-xx1" role="tabpanel"
                                 style="min-height: 300px;">
                                 <div class="card-body">
-                                    <form id="form-farmasi" method="POST" action="">
+                                    <form id="farmasi-form" method="POST" action="">
                                         {{ csrf_field() }} {{ method_field('POST') }}
                                         <span style="font-size: 20px;">{{$dataSpesialis['nama']}}<b></b></span>
                                         <hr class="mb-3" style="margin-top: -1px;">
                                         <div class="table-responsive mb-3">
-                                            <table class="table table-striped table-bordered">
-                                                <thead>
+                                            <table class="table table-striped table-bordered" id="tabel-data-farmasi-{{$riwayatPasien->id}}">
+                                                <thead style="text-align: center;">
                                                     <th>No</th>
                                                     <th>Nama Obat</th>
                                                     <th>Dosis</th>
                                                     <th>Jumlah</th>
-                                                    <th>Cara Pemmberian</th>
+                                                    <th>Cara Pemberian</th>
                                                     <th>Waktu Pemberian</th>
-                                                    <th>Harga Jual</th> 
+                                                    <th>Harga Jual</th>
+                                                    <th>Total</th> 
                                                 </thead>
                                                 <tbody>
-                                                    @foreach($logFarmasi->logFarmasiDetail as $farmasi) 
+                                                    @php
+                                                    $total = array() ;
+                                                    $TotalObat = 0; 
+                                                    @endphp
+                                                    @foreach($dataObat as $farmasi) 
                                                     <tr>
+                                                        @php
+                                                        $satuan = $farmasi->harga_jual / $farmasi->jumlah;
+                                                        $total[]  = $farmasi->harga_jual;
+                                                        $TotalObat ++ ; 
+                                                        @endphp 
                                                         <input type="hidden" name="id[]" value="{{ $farmasi->id}}">
-                                                        <input type="hidden" name="log_farmasi_id[]" value="{{ $farmasi->log_farmasi_id}}">
-                                                        <input type="hidden" name="obat[]" value="{{ $farmasi->obat_id}}">
+                                                        <input type="hidden" name="log_farmasi_id" value="{{ $logFarmasi->id}}">
+                                                        <input type="hidden" name="obat_id[]" value="{{ $farmasi->obat_id}}">
+                                                        
                                                         <td>{{ $loop->iteration }}</td>
-                                                        <td>{{$farmasi->nama_obat}}</td>
+                                                        <td>{{ $farmasi->nama_obat }}</td>
                                                         <td>
                                                             <input type="number" min="0" class="form-control"
                                                             name="dosis[]"
@@ -61,25 +72,55 @@
                                                             name="cara_pemberian[]"
                                                             value="{{ $farmasi->cara_pemberian }}">
                                                         </td>
-                                                        <td> 
+                                                        <td>  
                                                             <input type="text" class="form-control"
                                                             name="waktu_pemberian[]"
                                                             value="{{ $farmasi->waktu_pemberian }}">
                                                         </td>
+
                                                         <td>
                                                             <input type="number" class="form-control"
-                                                            name="harga_jual[]"
-                                                            value="{{ $farmasi->harga_jual }}">
+                                                            name="harga[]"
+                                                            value="{{ $satuan }}">
+                                                        </td> 
+                                                        <td>
+                                                            <input type="number" class="form-control"
+                                                            name="total[]" readonly
+                                                            value="{{ $farmasi->harga_jual}}">
                                                         </td> 
                                                     </tr>
                                                     @endforeach
                                                 </tbody>
+                                                        <tr>
+                                                            <input type="hidden" name="totalObat" value="{{ $TotalObat }}">
+                                                            <td colspan="7" style="text-align: right; font-weight: bold; font-size: 18px;">Total :</td>
+                                                            <td style="text-align: right; font-weight: bold; font-size: 18px;" id="subTotal"> <strong> Rp. {{ number_format(array_sum($total), 0 ,',', '.') }} </strong></td>
+                                                        </tr>
                                             </table>
-
                                         </div>
                                     </form>
+                                    <div class="row">
+                                        <div class="col-md-6"></div>
+                                        <div class="col-md-6">
+                                            <div class="form-group row">
+                                                <label for="billingGrandTotal" class="col-sm-4 col-form-label">Grand
+                                                    Total (Rp)</label>
+                                                <div class="col-sm-8">
+                                                    <input type="text" name="billingGrandtotal" class="form-control"
+                                                        id="billingGrandTotal" readonly
+                                                        value="{{ array_sum($total) }}">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12 mt-4">
+                                                <button class="ml-1 btn btn-warning btn-lg float-right" type="button"
+                                                id="btn-simpan-farmasi">Simpan data</button>
+                                                <a href="{{ url('pendaftaran') }}"
+                                                class="mr-1 btn btn-lg btn-danger text-white float-right">Batal</a>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
-                            </div>
+                            </div> 
                         </div>
                     </div>
                     <div class="col-md-12 col-12">
@@ -127,3 +168,39 @@
         </div>
     </div>
 </div>
+
+@push('javascript')
+
+<script>
+
+    $('#btn-simpan-farmasi').on('click', function () {
+
+        $('#overlay').show();
+        var form_data = $('#farmasi-form').serialize();
+        $.ajax({
+            url: "{{ url('pendaftaran/farmasi/simpan') }}",
+            type: "POST",
+            data: form_data,
+            success: function (response) {
+                if (response.status) {
+                    $('#overlay').hide();
+                    swal({
+                        title: response.message,
+                        type: 'success',
+                        icon: 'success'
+                    });
+                    location.reload();
+                } else {
+                    $('#overlay').hide();
+                    swal({
+                        title: response.message,
+                        type: 'error',
+                        icon: 'error'
+                    });
+                    location.reload();
+                }
+            }
+        })
+    });
+</script>
+@endpush

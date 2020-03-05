@@ -37,12 +37,10 @@ class LogFarmasiRepository
         } 
     }
 
-    public function getDataObat($id)
+    public function getDataObat($log_farmasi_id)
     {
-        $logResep = LogFarmasi::where('log_pendaftaran_id', $id)->value('log_resep_id');
-        $getObat = LogResepDetail::where('log_resep_id', $logResep)->get();
-        dd($getObat);
-        return $getObat;
+        $getFarmasiObat = LogFarmasiDetail::where('log_farmasi_id', $log_farmasi_id)->get();
+        return $getFarmasiObat;
     }
 
-}
+} 

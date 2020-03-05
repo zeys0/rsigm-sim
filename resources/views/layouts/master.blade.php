@@ -52,6 +52,12 @@
             display: block;
         }
 
+        .input-table {
+          padding: 8px 2px;
+          background: transparent;
+          border: transparent;
+        }
+
         .rupiah {
             text-align: right;
         }
@@ -211,9 +217,10 @@
     <!-- Atlantis JS -->
     <script src="{{ asset('atlantis/js/atlantis.min.js') }}"></script>
     <script>
-        $('.rupiah').on('keyup', function () {
-            var awal = numeral($(this).val()).value();
-            $(this).val(numeral(awal).format());
+        $('.rupiah').on('keyup',function(){
+          var awal 	  = numeral($(this).val()).value();
+          $(this).val(numeral(awal).format());
+          $('#' + $(this).attr('id') + '_asli').val(awal);
         });
 
         $('.tanggal').datepicker({

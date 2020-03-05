@@ -177,6 +177,9 @@ return [
         // App\Providers\BroadcastServiceProvider::class,
         App\Providers\EventServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
+
+        //CustomHelpers
+        App\Providers\CustomHelpersServiceProvider::class,
     ],
 
     /*
@@ -230,5 +233,7 @@ return [
         'Datatables' => Yajra\DataTables\Facades\DataTables::class,
         'DebugBar' => Barryvdh\Debugbar\Facade::class,
         'Image' => Intervention\Image\Facades\Image::class,
+
+        'CustomHelpers' => App\Helpers\CustomHelpers::class,
     ],
 ];

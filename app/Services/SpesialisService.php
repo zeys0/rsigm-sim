@@ -65,7 +65,6 @@ class SpesialisService
                     "
                 );
                 
-                $logFarmasi = null ;
                 $logResep = LogResep::where('log_type', '=', 'Spesialis')
                     ->where('log_id', '=', $logSpesialisId)
                     ->where('log_table', '=', 'log_spesialis')
@@ -93,12 +92,26 @@ class SpesialisService
                             ['log_resep_id' => $logResep->id]
                         ); 
                 }
-                
+
+                $logFarmasi = LogFarmasi::where('log_pendaftaran_id', $log_pendaftaran_id)->value('id');
                 for ($i=0; $i < count($idObat); $i++) { 
                     if ($idObat[$i]<>null) {
                         LogResepDetail::create(
                             [
                                 'log_resep_id'     => $logResep->id,
+                                'obat_id'          => $idObat[$i],
+                                'dosis'            => $dosisObat[$i],
+                                'jumlah'           => $jumlahObat[$i],
+                                'cara_pemberian'   => $caraPemberianObat[$i],
+                                'waktu_pemberian'  => $waktuPemberianObat[$i],
+                                'harga_jual'       => $hargaJualObat[$i],
+                                'nama_obat'        => $namaObat[$i]
+                            ]
+                        );
+
+                        LogFarmasiDetail::create(
+                            [
+                                'log_farmasi_id'   => $logFarmasi,
                                 'obat_id'          => $idObat[$i],
                                 'dosis'            => $dosisObat[$i],
                                 'jumlah'           => $jumlahObat[$i],
