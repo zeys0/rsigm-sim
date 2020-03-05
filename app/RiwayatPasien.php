@@ -1,6 +1,7 @@
 <?php
 
 namespace App;
+
 use DB;
 
 use Illuminate\Database\Eloquent\Model;
@@ -22,6 +23,7 @@ class RiwayatPasien extends Model
         'log_id',
         'nomor_referensi',
         'datetime',
+        'total_cost'
     ];
 
     protected $hidden = [
