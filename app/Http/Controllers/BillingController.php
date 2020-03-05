@@ -145,9 +145,8 @@ class BillingController extends Controller
         foreach ($data['data'] as $dataTindakan) {
             $totalHarga += $dataTindakan->tarif_pembulatan;
         }
-        
+
         $terbilang = new Terbilang;
-        // $data['data']->hargaTerbilang = Terbilang::make($totalHarga);
         $data['data']->hargaTerbilang = $terbilang->make($totalHarga);
         $data['data']->namaKasir = Auth::user()->name;
         $data['dataDetail'] = json_decode($data['data']);
