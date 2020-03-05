@@ -31,7 +31,7 @@ class PoliPerioController extends Controller
         }
         return $datatableService->logTransaction(
             $data,
-            function ($datum) {
+            function ($datum) { 
                 return url('/pendaftaran/' . $datum->log_pendaftaran_id);
             }
         );
