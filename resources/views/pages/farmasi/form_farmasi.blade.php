@@ -58,7 +58,7 @@
                                                         <td>{{ $loop->iteration }}</td>
                                                         <td>{{ $farmasi->nama_obat }}</td>
                                                         <td>
-                                                            <input type="number" min="0" class="form-control"
+                                                            <input type="text" min="0" class="form-control"
                                                             name="dosis[]"
                                                             value="{{ $farmasi->dosis }}">
                                                         </td>
@@ -79,12 +79,12 @@
                                                         </td>
 
                                                         <td>
-                                                            <input type="number" class="form-control"
+                                                            <input type="number" class="form-control rupiah"
                                                             name="harga[]" id="harga-{{$riwayatPasien->id}}"
                                                             value="{{ $satuan }}">
                                                         </td> 
                                                         <td>
-                                                            <input type="number" class="form-control"
+                                                            <input type="number" class="form-control rupiah"
                                                             name="total[]" id="harga-{{$riwayatPasien->id}}"
                                                             value="{{ $farmasi->harga_jual}}">
                                                         </td> 
