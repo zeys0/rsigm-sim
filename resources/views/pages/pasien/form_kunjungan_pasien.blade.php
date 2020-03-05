@@ -565,32 +565,54 @@
 
     $('#btn-simpan-billing').on('click', function () {
 
-        $('#overlay').show();
-        var form_data = $('#logTindakanForm').serialize();
-        $.ajax({
-            url: "{{ url('pendaftaran/billing/update') }}",
-            type: "POST",
-            data: form_data,
-            success: function (response) {
-                if (response.status) {
-                    $('#overlay').hide();
-                    swal({
-                        title: response.message,
-                        type: 'success',
-                        icon: 'success'
-                    });
-                    location.reload();
-                } else {
-                    $('#overlay').hide();
-                    swal({
-                        title: response.message,
-                        type: 'error',
-                        icon: 'error'
-                    });
-                    location.reload();
+        swal({
+            title: "Apakah Anda yakin menyimpan data?",
+            text: "Data yang sudah tersimpan sudah tidak bisa diedit lagi",
+            icon: "warning",
+            type: "warning",
+            showCancelButton: true,
+            showLoaderOnConfirm: true,
+            buttons: {
+                cancel: {
+                    visible: true,
+                    text: 'Batal',
+                    className: 'btn btn-warning'
+                },
+                confirm: {
+                    text: 'Simpan',
+                    className: 'btn btn-success'
                 }
             }
-        })
+        }).then((Confirm) => {
+            if (Confirm) {
+                $('#overlay').show();
+                var form_data = $('#logTindakanForm').serialize();
+                $.ajax({
+                    url: "{{ url('pendaftaran/billing/update') }}",
+                    type: "POST",
+                    data: form_data,
+                    success: function (response) {
+                        if (response.status) {
+                            $('#overlay').hide();
+                            swal({
+                                title: response.message,
+                                type: 'success',
+                                icon: 'success'
+                            });
+                            location.reload();
+                        } else {
+                            $('#overlay').hide();
+                            swal({
+                                title: response.message,
+                                type: 'error',
+                                icon: 'error'
+                            });
+                            location.reload();
+                        }
+                    }
+                })
+            }
+        });
     });
 
 </script>
