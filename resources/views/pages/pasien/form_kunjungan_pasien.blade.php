@@ -550,7 +550,7 @@
         var grandTotal = $('#billingGrandTotalAsli').val();
         var hargaSetelahDiskon = $('#billingSetelahDiskonAsli').val();
         var bayar = numeral($('#billingBayar').val()).value();
-        var diskon = grandTotal - hargaSetelahDiskon;
+        var diskon = 0;
         $('#billingBayar').val(numeral(bayar).format('0,0'));
         $('#billingGrandTotal').val(numeral(grandTotal).format('0,0'));
         $('#billingSetelahDiskon').val(numeral(hargaSetelahDiskon).format('0,0'));
