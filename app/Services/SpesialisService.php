@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Helpers\CustomHelpers;
 use App\Models\StatusTransaksi;
 use App\LogSpesialis;
 use App\LogResep;
@@ -104,7 +105,7 @@ class SpesialisService
                                 'jumlah'           => $jumlahObat[$i],
                                 'cara_pemberian'   => $caraPemberianObat[$i],
                                 'waktu_pemberian'  => $waktuPemberianObat[$i],
-                                'harga_jual'       => $hargaJualObat[$i],
+                                'harga_jual'       => CustomHelpers::parseNumber($hargaJualObat[$i]),
                                 'nama_obat'        => $namaObat[$i]
                             ]
                         );
@@ -117,7 +118,7 @@ class SpesialisService
                                 'jumlah'           => $jumlahObat[$i],
                                 'cara_pemberian'   => $caraPemberianObat[$i],
                                 'waktu_pemberian'  => $waktuPemberianObat[$i],
-                                'harga_jual'       => $hargaJualObat[$i],
+                                'harga_jual'       => CustomHelpers::parseNumber($hargaJualObat[$i]),
                                 'nama_obat'        => $namaObat[$i]
                             ]
                         );

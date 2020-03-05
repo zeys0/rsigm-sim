@@ -6,9 +6,8 @@ use App\LogFarmasi;
 use App\LogFarmasiDetail;
 use App\Services\DatatableService;
 use Illuminate\Http\Request;
+use App\Helpers\CustomHelpers;
 use DB; 
-use App\RiwayatPasien;
-use Spipu\Html2Pdf\Html2Pdf;
 
 class FarmasiController extends Controller
 {
@@ -26,18 +25,18 @@ class FarmasiController extends Controller
             try {
                 DB::beginTransaction();
                 LogFarmasiDetail::where('log_farmasi_id', $log_farmasi_id)
-                ->where('obat_id', $request->obat_id[$i])    
-                ->update(
-                    [
-                        'log_farmasi_id' => $log_farmasi_id,
-                        'obat_id' => $request->obat_id[$i],   
-                        'dosis' => $request->dosis[$i],
-                        'jumlah' => $request->jumlah[$i],
-                        'harga_jual' => $request->total[$i],
-                        'cara_pemberian' => $request->cara_pemberian[$i], 
-                        'waktu_pemberian' => $request->waktu_pemberian[$i]
-                    ]
-                );
+                    ->where('obat_id', $request->obat_id[$i])    
+                    ->update(
+                        [
+                            'log_farmasi_id' => $log_farmasi_id,
+                            'obat_id' => $request->obat_id[$i],   
+                            'dosis' => $request->dosis[$i],
+                            'jumlah' => $request->jumlah[$i],
+                            'harga_jual' => CustomHelpers::parseNumber($request->total[$i]),
+                            'cara_pemberian' => $request->cara_pemberian[$i], 
+                            'waktu_pemberian' => $request->waktu_pemberian[$i]
+                        ]
+                    );
                 DB::commit();
                 $response = [
                     'status' => true,

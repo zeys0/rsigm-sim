@@ -106,9 +106,9 @@
                                                 <label for="billingGrandTotal" class="col-sm-4 col-form-label">Grand
                                                     Total (Rp)</label>
                                                 <div class="col-sm-8">
-                                                    <input type="text" name="billingGrandtotal" class="form-control"
-                                                        id="billingGrandTotal" readonly
-                                                        value="{{ array_sum($total) }}">
+                                                    <input type="number" name="billingGrandtotal" class="form-control rupiah"
+                                                        id="farmasiGrandTotal" readonly
+                                                        value="{{ array_sum($total)}}">
                                                 </div>
                                             </div>
                                             <div class="col-md-12 mt-4">
