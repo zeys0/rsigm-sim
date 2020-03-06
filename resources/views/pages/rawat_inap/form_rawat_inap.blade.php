@@ -217,7 +217,7 @@
                                                     </thead>
                                                     <tbody>
                                                         @php 
-                                                        $total = 0 
+                                                        $total = 0 ;
                                                         @endphp
                                                         @foreach ($dataDetail->rawat_inap_layanan as $rawatInapTindakan)
                                                         <tr>
@@ -230,15 +230,15 @@
                                                                 {{ $rawatInapTenagaMedis->sebagai }} )<br>
                                                                 @endforeach
                                                             </td>
-                                                            <td style="text-align: right;">{{ number_format($rawatInapTindakan->tarif_pembulatan, 0, ',', '.') }}</td>
+                                                            <td style="text-align: right;">{{ number_format($rawatInapTindakan->tarif_pembulatan) }}</td>
                                                         </tr>
                                                         @php 
                                                         $total += $rawatInapTindakan->tarif_pembulatan
                                                         @endphp 
                                                         @endforeach
                                                         <tr>
-                                                            <td colspan="7" style="text-align: right; font-weight: bold; font-size: 18px;">Total :</td>
-                                                            <td style="text-align: right; font-weight: bold; font-size: 18px;"> <strong> Rp. {{ number_format(array_sum($total), 0 ,',', '.') }} </strong></td>
+                                                            <td colspan="3" style="text-align: right; font-weight: bold; font-size: 18px;">Total :</td>
+                                                            <td style="text-align: right; font-weight: bold; font-size: 18px;"> <strong> Rp. {{ number_format($total) }} </strong></td>
                                                         </tr>
                                                     </tbody>
                                                 </table>

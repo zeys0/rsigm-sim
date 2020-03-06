@@ -428,6 +428,7 @@ class PendaftaranController extends Controller
         foreach ($logPendaftaran->riwayat_pasien as $riwayatPasien) {
             switch ($riwayatPasien->log_type) {
                 case LogType::IGD:
+                    $dataSpesialis['nama'] = null;
                     $response = new IgdFormResponse(
                         $logIgdRepository->get($riwayatPasien->log_id),
                         $riwayatPasien
@@ -439,6 +440,7 @@ class PendaftaranController extends Controller
                     break;
 
                 case LogType::ORAL_SCREENING:
+                    $dataSpesialis['nama'] = null;
                     $response = new OralScreeningFormResponse(
                         $logOralScreeningRepository->get($riwayatPasien->log_id),
                         $riwayatPasien
@@ -450,6 +452,7 @@ class PendaftaranController extends Controller
                     break;
 
                 case LogType::RADIOLOGI:
+                    $dataSpesialis['nama'] = null;
                     $radiologiImage = $logRadiologiRepository->getImage($riwayatPasien->log_id);
                     $log = $logRadiologiRepository->get($riwayatPasien->log_id);
                     $response = new RadiologiFormResponse(
@@ -464,6 +467,7 @@ class PendaftaranController extends Controller
                     break;
 
                 case LogType::RAWAT_INAP:
+                    $dataSpesialis['nama'] = null;
                     $dataDetail = LogRawatInap::where('id', '=', $riwayatPasien->log_id)->first();
                     $riwayatPasien = $riwayatPasien;
                     $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type;
