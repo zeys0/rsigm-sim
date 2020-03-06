@@ -237,13 +237,8 @@
                                                         @endphp 
                                                         @endforeach
                                                         <tr>
-<<<<<<< HEAD
                                                             <td colspan="3" style="text-align: right; font-weight: bold; font-size: 18px;">Total :</td>
                                                             <td style="text-align: right; font-weight: bold; font-size: 18px;"> <strong> Rp. {{ $total }} </strong></td>
-=======
-                                                            <td colspan="7" style="text-align: right; font-weight: bold; font-size: 18px;">Total :</td>
-                                                            <td style="text-align: right; font-weight: bold; font-size: 18px;"> <strong> Rp. {{ number_format(array_sum($total), 0 ,',', '.') }} </strong></td>
->>>>>>> develop
                                                         </tr>
                                                     </tbody>
                                                 </table>
