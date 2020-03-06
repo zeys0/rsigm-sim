@@ -146,8 +146,10 @@ class BillingController extends Controller
             $totalHarga += $dataTindakan->tarif_pembulatan;
         }
 
+        $hargaSetelahDiskon = $totalHarga - ($totalHarga - $logBilling->pembayaran_diskon);
+
         $terbilang = new Terbilang;
-        $data['data']->hargaTerbilang = $terbilang->make($totalHarga);
+        $data['data']->hargaTerbilang = $terbilang->make($hargaSetelahDiskon);
         $data['data']->namaKasir = Auth::user()->name;
         $data['dataDetail'] = json_decode($data['data']);
 

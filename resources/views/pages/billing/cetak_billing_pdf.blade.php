@@ -4,6 +4,12 @@
 <head>
     <meta charset="utf-8">
     <title>Rujukan Eksternal</title>
+    <style>
+        table {
+            border-collapse: collapse;
+        }
+
+    </style>
 </head>
 
 <body style="font-size: 14px;">
@@ -114,8 +120,19 @@
             <td style="width: 100px; text-align: right; font-weight: bold;">{{ number_format($subTotal) }}</td>
         </tr>
         <tr>
+            <td style="width: 636px; text-align: right;">Diskon</td>
+            <td style="width: 100px; text-align: right; font-weight: bold;">
+                {{ number_format($subTotal - $data->logBilling->pembayaran_diskon) }}</td>
+        </tr>
+        <tr>
+            <td style="width: 636px; text-align: right;">Harga setelah diskon</td>
+            <td style="width: 100px; text-align: right; font-weight: bold;">
+                {{ number_format($subTotal - ($subTotal - $data->logBilling->pembayaran_diskon)) }}</td>
+        </tr>
+        <tr>
             <td style="width: 628px; text-align: right;">Pembulatan</td>
-            <td style="width: 100px; text-align: right; font-weight: bold;">{{ number_format(ceil($subTotal)) }}</td>
+            <td style="width: 100px; text-align: right; font-weight: bold;">
+                {{ number_format(ceil($subTotal - ($subTotal - $data->logBilling->pembayaran_diskon))) }}</td>
         </tr>
         <tr>
             <td style="width: 628px; text-align: right;">Bayar</td>
@@ -125,7 +142,7 @@
         <tr>
             <td style="width: 628px; text-align: right;">Kembali</td>
             <td style="width: 100px; text-align: right; font-weight: bold;">
-                {{ number_format($data->logBilling->pembayaran_bersih - $subTotal) }}
+                {{ number_format($data->logBilling->pembayaran_bersih - ($subTotal - ($subTotal - $data->logBilling->pembayaran_diskon))) }}
             </td>
         </tr>
     </table>
