@@ -518,7 +518,7 @@
         var hargaTotal = $('#billingSetelahDiskonAsli').val();
         var bayar = $('#billingBayar').val();
         $('#billingBayar').val(numeral(bayar).format('0,0'));
-        var kembalian = numeral(bayar).value() - hargaTotal;
+        var kembalian = hargaSetelahDiskon - numeral(bayar).value();
         if (kembalian <= 0) {
             $('#billingKembalian').val(kembalian);
         } else {
@@ -537,7 +537,7 @@
         var hargaTotal = $('#billingSetelahDiskonAsli').val();
         var bayar = $('#billingBayar').val();
         $('#billingBayar').val(numeral(bayar).format('0,0'));
-        var kembalian = numeral(bayar).value() - hargaTotal;
+        var kembalian = hargaSetelahDiskon - numeral(bayar).value();
         if (kembalian <= 0) {
             $('#billingKembalian').val(kembalian);
         } else {
@@ -555,7 +555,7 @@
         $('#billingGrandTotal').val(numeral(grandTotal).format('0,0'));
         $('#billingSetelahDiskon').val(numeral(hargaSetelahDiskon).format('0,0'));
         $('#billingDiskon').val(numeral(diskon).format('0,0'));
-        var kembalian = numeral(bayar).value() - hargaSetelahDiskon;
+        var kembalian = hargaSetelahDiskon - numeral(bayar).value();
         if (kembalian <= 0) {
             $('#billingKembalian').val(kembalian);
         } else {
