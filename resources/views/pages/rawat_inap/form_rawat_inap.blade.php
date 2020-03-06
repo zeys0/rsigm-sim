@@ -230,7 +230,7 @@
                                                                 {{ $rawatInapTenagaMedis->sebagai }} )<br>
                                                                 @endforeach
                                                             </td>
-                                                            <td style="text-align: right;">{{ number_format($rawatInapTindakan->tarif_pembulatan, 0, ',', '.') }}</td>
+                                                            <td style="text-align: right;">{{ number_format($rawatInapTindakan->tarif_pembulatan) }}</td>
                                                         </tr>
                                                         @php 
                                                         $total += $rawatInapTindakan->tarif_pembulatan
@@ -238,7 +238,7 @@
                                                         @endforeach
                                                         <tr>
                                                             <td colspan="3" style="text-align: right; font-weight: bold; font-size: 18px;">Total :</td>
-                                                            <td style="text-align: right; font-weight: bold; font-size: 18px;"> <strong> Rp. {{ $total }} </strong></td>
+                                                            <td style="text-align: right; font-weight: bold; font-size: 18px;"> <strong> Rp. {{ number_format($total) }} </strong></td>
                                                         </tr>
                                                     </tbody>
                                                 </table>
