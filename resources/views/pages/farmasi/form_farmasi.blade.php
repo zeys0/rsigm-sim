@@ -83,7 +83,7 @@
                                                         <tr>
                                                             <input type="hidden" name="totalObat" value="{{ $TotalObat }}">
                                                             <td colspan="7" style="text-align: right; font-weight: bold; font-size: 18px;">Total :</td>
-                                                            <td style="text-align: right; font-weight: bold; font-size: 18px;" id="subTotal"> <strong> Rp. {{ number_format(array_sum($total)) }} </strong></td>
+                                                            <td style="text-align: right; font-weight: bold; font-size: 18px;" id="subTotal"> <strong> {{ number_format(array_sum($total)) }} </strong></td>
                                                         </tr>
                                             </table>
                                         </div>
