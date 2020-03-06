@@ -95,7 +95,7 @@
                                                 <label for="billingGrandTotal" class="col-sm-4 col-form-label">Grand
                                                     Total (Rp)</label>
                                                 <div class="col-sm-8">
-                                                    <input type="text" name="billingGrandtotal" class="form-control rupiah"
+                                                    <input type="text" name="billingGrandtotal" min ="0" class="form-control rupiah"
                                                         id="farmasiGrandTotal" readonly
                                                         value="{{ number_format(array_sum($total)) }}">
                                                 </div>
@@ -224,6 +224,8 @@
         total += numeral($('#total-{{$obat->id}}').val()).value();
         @endforeach
         
+        total = numeral(total).format('0,0');
+
         $('#subTotal').val(total);
         $('#farmasiGrandTotal').val(total);
     }
