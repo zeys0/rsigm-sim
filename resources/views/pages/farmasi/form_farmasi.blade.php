@@ -61,11 +61,11 @@
                                                             <input type="text" min="0" class="form-control"
                                                             name="dosis[]"
                                                             value="{{ $farmasi->dosis }}">
-                                                        </td>
+                                                        </td> 
                                                         <td>
-                                                            <input type="number" min="0" class="form-control rupiah"
-                                                            name="jumlah[]" id="jumlah-{{$farmasi->id}}"
-                                                            value="{{ $farmasi->jumlah }}">
+                                                            <input type="text" min="0" class="form-control rupiah"
+                                                            name="jumlah[]" id="jumlah-{{$farmasi->id}}" 
+                                                            value="{{ number_format($farmasi->jumlah) }}">
                                                         </td>
                                                         <td>
                                                             <input type="text" class="form-control"
@@ -79,14 +79,14 @@
                                                         </td>
 
                                                         <td>
-                                                            <input type="number" class="form-control rupiah"
+                                                            <input type="text" min= "0" class="form-control rupiah"
                                                             name="harga[]" id="harga-{{$farmasi->id}}"
-                                                            value="{{ $satuan }}">
+                                                            value="{{ number_format($satuan) }}">
                                                         </td> 
                                                         <td>
                                                             <input type="text" class="form-control rupiah"
                                                             name="total[]" id="total-{{$farmasi->id}}" readonly
-                                                            value="{{ $farmasi->harga_jual}}">
+                                                            value="{{ number_format($farmasi->harga_jual)}}">
                                                         </td> 
                                                     </tr>
                                                     @endforeach
@@ -94,7 +94,7 @@
                                                         <tr>
                                                             <input type="hidden" name="totalObat" value="{{ $TotalObat }}">
                                                             <td colspan="7" style="text-align: right; font-weight: bold; font-size: 18px;">Total :</td>
-                                                            <td style="text-align: right; font-weight: bold; font-size: 18px;" id="subTotal"> <strong> Rp. {{ number_format(array_sum($total), 0 ,',', '.') }} </strong></td>
+                                                            <td style="text-align: right; font-weight: bold; font-size: 18px;" id="subTotal"> <strong> Rp. {{ number_format(array_sum($total)) }} </strong></td>
                                                         </tr>
                                             </table>
                                         </div>
@@ -106,16 +106,16 @@
                                                 <label for="billingGrandTotal" class="col-sm-4 col-form-label">Grand
                                                     Total (Rp)</label>
                                                 <div class="col-sm-8">
-                                                    <input type="number" name="billingGrandtotal" class="form-control rupiah"
+                                                    <input type="text" name="billingGrandtotal" class="form-control rupiah"
                                                         id="farmasiGrandTotal" readonly
-                                                        value="{{ array_sum($total)}}">
+                                                        value="{{ number_format(array_sum($total)) }}">
                                                 </div>
                                             </div>
                                             <div class="col-md-12 mt-4">
-                                                <button class="ml-1 btn btn-warning btn-lg float-right" type="button"
+                                                <button class="ml-1 btn btn-success btn-lg float-right" type="button"
                                                 id="btn-simpan-farmasi">Simpan data</button>
                                                 <a href="{{ url('pendaftaran') }}"
-                                                class="mr-1 btn btn-lg btn-danger text-white float-right">Batal</a>
+                                                class="mr-1 btn btn-lg btn-warning text-white float-right">Batal</a>
                                             </div>
                                         </div>
                                     </div>
@@ -125,7 +125,7 @@
                     </div>
                     <div class="col-md-12 col-12">
                         <div class="dropdown-divider"></div>
-                        <div class="row">
+                        <div class="row"> 
                             <div class="col-md-6 col-12">
                                 <b>Rujukan Dari</b>
                                 <table> 
@@ -206,8 +206,8 @@
     @foreach ($dataObat as $obat)
 
     $('#jumlah-{{ $obat->id }}').on('change', function() {
-        var harga  = $('#harga-{{ $obat->id }}').val();
-        var jumlah = $('#jumlah-{{ $obat->id }}').val();
+        var harga  = numeral($('#harga-{{ $obat->id }}').val()).value();
+        var jumlah = numeral($('#jumlah-{{ $obat->id }}').val()).value();
         var total  = (harga * jumlah );
         var hargaRibuan = numeral(total).format('0,0');
         $('#total-{{ $obat->id }}').val(hargaRibuan);
@@ -217,10 +217,12 @@
     });
 
     $('#harga-{{ $obat->id }}').on('change', function() {
-        var harga  = $('#harga-{{ $obat->id }}').val();
-        var jumlah = $('#jumlah-{{ $obat->id }}').val();
+        var harga  = numeral($('#harga-{{ $obat->id }}').val()).value();
+        var jumlah = numeral($('#jumlah-{{ $obat->id }}').val()).value();
+        console.log(harga);
         var total  = (harga * jumlah );
         var hargaRibuan = numeral(total).format('0,0');
+        console.log(hargaRibuan);
         $('#total-{{ $obat->id }}').val(hargaRibuan);
 
         changeTotal();

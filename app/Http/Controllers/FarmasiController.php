@@ -31,7 +31,7 @@ class FarmasiController extends Controller
                             'log_farmasi_id' => $log_farmasi_id,
                             'obat_id' => $request->obat_id[$i],   
                             'dosis' => $request->dosis[$i],
-                            'jumlah' => $request->jumlah[$i],
+                            'jumlah' => CustomHelpers::parseNumber($request->jumlah[$i]),
                             'harga_jual' => CustomHelpers::parseNumber($request->total[$i]),
                             'cara_pemberian' => $request->cara_pemberian[$i], 
                             'waktu_pemberian' => $request->waktu_pemberian[$i]
