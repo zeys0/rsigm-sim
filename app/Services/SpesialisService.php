@@ -108,7 +108,7 @@ class SpesialisService
                                 'harga_jual'       => CustomHelpers::parseNumber($hargaJualObat[$i]),
                                 'nama_obat'        => $namaObat[$i]
                             ]
-                        );
+                        ); 
 
                         LogFarmasiDetail::create(
                             [

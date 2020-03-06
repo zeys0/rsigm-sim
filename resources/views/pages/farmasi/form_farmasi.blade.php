@@ -14,8 +14,10 @@
                                 <div class="card-body">
                                     <form id="farmasi-form" method="POST" action="">
                                         {{ csrf_field() }} {{ method_field('POST') }}
+                                        @if(isset($dataSpesialis))
                                         <span style="font-size: 20px;">{{$dataSpesialis['nama']}}<b></b></span>
                                         <hr class="mb-3" style="margin-top: -1px;">
+                                        @endif
                                         <div class="table-responsive mb-3">
                                             <table class="table table-striped table-bordered" id="tabel-data-farmasi-{{$riwayatPasien->id}}">
                                                 <thead style="text-align: center;">
@@ -77,7 +79,7 @@
                                                             name="total[]" id="total-{{$farmasi->id}}" readonly
                                                             value="{{ number_format($farmasi->harga_jual)}}">
                                                         </td> 
-                                                    </tr>
+                                                    </tr> 
                                                     @endforeach
                                                 </tbody>
                                                         <tr>
