@@ -118,11 +118,11 @@
     document.getElementById(tableNameId).deleteRow(i);
     calculateSum{{ $riwayatPasien->id }}();
   };
-
+ 
   function addHarga{{ $riwayatPasien->id }}(select){
     var hargaSatuan = $(select).find(':selected').data('harga');
     var jumlahObat = $(select).closest("tr").find("input.jumlah-obat").val();
-    var namaObat =  $(select).find(':selected').html();
+    var namaObat =  $(select).find(':selected').html(); 
     var hargaTotal = ( hargaSatuan * jumlahObat );
     var hargaRibuan = numeral(hargaTotal).format('0,0');
     $(select).closest("tr").find("input.harga{{ $riwayatPasien->id }}").val(hargaRibuan);

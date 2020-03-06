@@ -42,7 +42,7 @@ class LogSpesialisRepository implements LogRepository
      * @param string|null $information
      * @param int|null    $dokterId
      * @param string|null $status
-     * 
+     *  
      * @return none
      */
     public function update(int $logSpesialisId, ?string $information, ?int $dokterId, ?string $status = StatusTransaksi::READY)

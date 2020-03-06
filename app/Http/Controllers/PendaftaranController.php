@@ -35,6 +35,7 @@ use App\LogFarmasi;
 use App\LogBilling;
 use App\LogTindakan;
 use App\Models\LogType;
+use  App\Repositories\LogFarmasiRepository; 
 use App\Repositories\LogOralScreeningRepository;
 use App\Repositories\LogSpesialisRepository;
 use App\Services\MasterDataService;
@@ -389,18 +390,20 @@ class PendaftaranController extends Controller
         LogRadiologiRepository $logRadiologiRepository,
         LogSpesialisRepository $logSpesialisRepository,
         LogOralScreeningRepository $logOralScreeningRepository,
+        LogFarmasiRepository $logFarmasiRepository, 
         MasterDataService $masterDataService
     ) {
         $logPendaftaran     = LogPendaftaran::where('id', '=', $id)->firstOrFail();
         $logSpesialisData   = LogSpesialis::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->where('status', '=', 'Ready')->get();
         $logIgdData         = LogIgd::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->where('status', '=', 'Ready')->count();
         $logRadiologiData   = LogRadiologi::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->where('status', '=', 'Ready')->count();
-        $logFarmasi         = LogFarmasi::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->get();
+        $logFarmasi         = LogFarmasi::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->first();
         $logBilling         = LogBilling::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->get();
         $unitList           = MasterUnit::where('deleted_at', '=', null)->get();
         $dataRujukan        = array();
-        $dataLog        = array();
-        $dataLogId        = array();
+        $dataSpesialis      = array();
+        $dataLog            = array();
+        $dataLogId          = array(); 
 
         // Validasi rujukan apa saja yang sudah dilakukan
         foreach ($unitList as $unit) {
@@ -480,6 +483,7 @@ class PendaftaranController extends Controller
                     break;
 
                 case LogType::SPESIALIS:
+                    $dataSpesialis['nama'] = $riwayatPasien->master_unit->unit;
                     $response = new SpesialisFormResponse(
                         $logSpesialisRepository->get($riwayatPasien->log_id),
                         $riwayatPasien
@@ -488,12 +492,13 @@ class PendaftaranController extends Controller
                     $dataLogId[] = $riwayatPasien->log_id;
                     $form[] = $response->toView();
                     $riwayatPasienList[] = $riwayatPasien;
-                    break;
+                    break; 
 
                 case LogType::FARMASI:
-                    $form[] = View::make('pages.farmasi.form_farmasi', compact('riwayatPasien'));
+                    $dataObat   = $logFarmasiRepository->getDataObat($logFarmasi->id);
+                    $form[] = View::make('pages.farmasi.form_farmasi', compact('riwayatPasien', 'logFarmasi', 'dataSpesialis', 'dataObat'));
                     $riwayatPasienList[] = $riwayatPasien;
-                    break;
+                    break; 
 
                 case LogType::BILLING:
                     // $logIdTersedia
@@ -523,6 +528,7 @@ class PendaftaranController extends Controller
 
         return response()->json($response);
     }
+
 
     public function pdfFormulir(Request $request)
     {
