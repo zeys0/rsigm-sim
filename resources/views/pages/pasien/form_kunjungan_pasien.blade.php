@@ -496,10 +496,11 @@
         $('#billingSetelahDiskon').val(numeral(hasilDiskon).format('0,0'));
         $('#billingSetelahDiskonAsli').val(hasilDiskon);
 
+        var hargaSetelahDiskon = $('#billingSetelahDiskonAsli').val();
         var hargaTotal = $('#billingSetelahDiskonAsli').val();
         var bayar = $('#billingBayar').val();
         $('#billingBayar').val(numeral(bayar).format('0,0'));
-        var kembalian = numeral(bayar).value() - hargaTotal;
+        var kembalian = numeral(bayar).value() - (hasilDiskon);
         if (kembalian <= 0) {
             $('#billingKembalian').val(kembalian);
         } else {
@@ -514,11 +515,12 @@
         $('#billingDiskon').val(numeral(billingDiskon).format('0,0'));
         $('#billingSetelahDiskon').val(numeral(hasilDiskon).format('0,0'));
         $('#billingSetelahDiskonAsli').val(hasilDiskon);
+        var hargaSetelahDiskon = $('#billingSetelahDiskonAsli').val();
 
         var hargaTotal = $('#billingSetelahDiskonAsli').val();
         var bayar = $('#billingBayar').val();
         $('#billingBayar').val(numeral(bayar).format('0,0'));
-        var kembalian = hargaSetelahDiskon - numeral(bayar).value();
+        var kembalian = numeral(bayar).value() - (hasilDiskon);
         if (kembalian <= 0) {
             $('#billingKembalian').val(kembalian);
         } else {
@@ -533,11 +535,12 @@
         $('#billingDiskon').val(numeral(billingDiskon).format('0,0'));
         $('#billingSetelahDiskon').val(numeral(hasilDiskon).format('0,0'));
         $('#billingSetelahDiskonAsli').val(hasilDiskon);
+        var hargaSetelahDiskon = $('#billingSetelahDiskonAsli').val();
 
         var hargaTotal = $('#billingSetelahDiskonAsli').val();
         var bayar = $('#billingBayar').val();
         $('#billingBayar').val(numeral(bayar).format('0,0'));
-        var kembalian = hargaSetelahDiskon - numeral(bayar).value();
+        var kembalian = numeral(bayar).value() - (hasilDiskon);
         if (kembalian <= 0) {
             $('#billingKembalian').val(kembalian);
         } else {
@@ -561,7 +564,7 @@
         $('#billingGrandTotal').val(numeral(grandTotal).format('0,0'));
         $('#billingSetelahDiskon').val(numeral(hargaSetelahDiskon).format('0,0'));
         $('#billingDiskon').val(numeral(diskon).format('0,0'));
-        var kembalian = hargaSetelahDiskon - numeral(bayar).value();
+        var kembalian = numeral(bayar).value() - (grandTotal - diskon);
         if (kembalian <= 0) {
             $('#billingKembalian').val(kembalian);
         } else {
