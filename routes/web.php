@@ -12,7 +12,7 @@ Route::get(
 );
 
 Route::get('ketersediaan_ruangan', 'ApiPublicController@ketersediaanRuangan');
-Route::get('layanan_rawat_inap', 'ApiPublicController@fotoRuanganRawatInap'); 
+Route::get('layanan_rawat_inap', 'ApiPublicController@fotoRuanganRawatInap');
 
 Auth::routes();
 
@@ -240,6 +240,7 @@ Route::group(
                         Route::get('{id}', 'PendaftaranController@detailKunjunganPasien');
                         Route::post('billing/update', 'BillingController@saveBillingData');
                         Route::post('farmasi/simpan', 'FarmasiController@simpanDataObat');
+                        Route::get('billing/cetakPdf', 'BillingController@cetakBilling');
                     }
                 );
 

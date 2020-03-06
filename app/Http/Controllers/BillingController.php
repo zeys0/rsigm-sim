@@ -12,6 +12,7 @@ use App\LogBilling;
 use Spipu\Html2Pdf\Html2Pdf;
 use Illuminate\Support\Facades\Auth;
 use App\Helpers\CustomHelpers;
+use Riskihajar\Terbilang\Terbilang;
 
 class BillingController extends Controller
 {
@@ -74,5 +75,45 @@ class BillingController extends Controller
         }
 
         return response()->json($response);
+    }
+
+    /**
+     * Fungsi untuk mencetak data billing
+     * 
+     * @param Request $request menerima data request
+     * 
+     * @return mixed
+     */
+    public function cetakBilling(Request $request)
+    {
+        $dataLogId = explode(",", $request->dataLogId);
+        $riwayatBilling = LogTindakan::whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->get();
+        $riwayatBillingLogId = LogTindakan::select('log_id')->whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->pluck('log_id')->toArray();
+        $logBilling = LogBilling::where('log_pendaftaran_id', '=', $request->id)->with('pasien')->with('logPendaftaran')->first();
+        $data['data'] = LogTindakan::whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->get();
+        $data['data']->riwayatBillingLogId = $riwayatBillingLogId;
+        $data['data']->logBilling = $logBilling;
+        $data['data']->dataLogId = $dataLogId;
+        $totalHarga = 0;
+
+        if ($data['data'] == null) {
+            return redirect()->back();
+        }
+
+        foreach ($data['data'] as $dataTindakan) {
+            $totalHarga += $dataTindakan->tarif_pembulatan;
+        }
+        
+        $terbilang = new Terbilang;
+        // $data['data']->hargaTerbilang = Terbilang::make($totalHarga);
+        $data['data']->hargaTerbilang = $terbilang->make($totalHarga);
+        $data['data']->namaKasir = Auth::user()->name;
+        $data['dataDetail'] = json_decode($data['data']);
+
+        $content        = view('pages.billing.cetak_billing_pdf', $data)->render();
+        $html2pdf       = new Html2Pdf('P', 'A4', 'en');
+        ob_end_clean();
+        $html2pdf->writeHTML($content);
+        $html2pdf->output();
     }
 }

@@ -486,10 +486,7 @@
                                 <div class="form-group form-inline penanggung_jawab_form">
                                     <label class="col-md-4 label-control" style="text-align: left;">Alamat</label>
                                     <div class="col-md-8 p-0">
-                                        <textarea id="penanggung_jawab_alamat" name="penanggung_jawab_alamat" rows="3"
-                                            class="form-control input-full" placeholder="Alamat"
-                                            style="height: 88px !important;">
-                    </textarea>
+                                        <textarea id="penanggung_jawab_alamat" name="penanggung_jawab_alamat" rows="3" class="form-control input-full" placeholder="Alamat" style="height: 88px !important;"></textarea>
                                     </div>
                                 </div>
                             </div>
