@@ -548,9 +548,15 @@
     $(document).ready(function () {
         // numeral.locale('id');
         var grandTotal = $('#billingGrandTotalAsli').val();
-        var hargaSetelahDiskon = $('#billingSetelahDiskonAsli').val();
+        var hargaSetelahDiskonAsli = $('#billingSetelahDiskonAsli').val();
         var bayar = numeral($('#billingBayar').val()).value();
-        var diskon = 0;
+        if (hargaSetelahDiskonAsli == 0) {
+            var diskon = 0;
+            var hargaSetelahDiskon = grandTotal - diskon;
+        } else {
+            var diskon = grandTotal - hargaSetelahDiskonAsli;
+            var hargaSetelahDiskon = $('#billingSetelahDiskonAsli').val();
+        }
         $('#billingBayar').val(numeral(bayar).format('0,0'));
         $('#billingGrandTotal').val(numeral(grandTotal).format('0,0'));
         $('#billingSetelahDiskon').val(numeral(hargaSetelahDiskon).format('0,0'));
