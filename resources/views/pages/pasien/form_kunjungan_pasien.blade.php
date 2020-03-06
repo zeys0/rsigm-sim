@@ -496,10 +496,11 @@
         $('#billingSetelahDiskon').val(numeral(hasilDiskon).format('0,0'));
         $('#billingSetelahDiskonAsli').val(hasilDiskon);
 
+        var hargaSetelahDiskon = $('#billingSetelahDiskonAsli').val();
         var hargaTotal = $('#billingSetelahDiskonAsli').val();
         var bayar = $('#billingBayar').val();
         $('#billingBayar').val(numeral(bayar).format('0,0'));
-        var kembalian = numeral(bayar).value() - hargaTotal;
+        var kembalian = numeral(bayar).value() - (hasilDiskon);
         if (kembalian <= 0) {
             $('#billingKembalian').val(kembalian);
         } else {
@@ -514,11 +515,12 @@
         $('#billingDiskon').val(numeral(billingDiskon).format('0,0'));
         $('#billingSetelahDiskon').val(numeral(hasilDiskon).format('0,0'));
         $('#billingSetelahDiskonAsli').val(hasilDiskon);
+        var hargaSetelahDiskon = $('#billingSetelahDiskonAsli').val();
 
         var hargaTotal = $('#billingSetelahDiskonAsli').val();
         var bayar = $('#billingBayar').val();
         $('#billingBayar').val(numeral(bayar).format('0,0'));
-        var kembalian = numeral(bayar).value() - hargaTotal;
+        var kembalian = numeral(bayar).value() - (hasilDiskon);
         if (kembalian <= 0) {
             $('#billingKembalian').val(kembalian);
         } else {
@@ -533,11 +535,12 @@
         $('#billingDiskon').val(numeral(billingDiskon).format('0,0'));
         $('#billingSetelahDiskon').val(numeral(hasilDiskon).format('0,0'));
         $('#billingSetelahDiskonAsli').val(hasilDiskon);
+        var hargaSetelahDiskon = $('#billingSetelahDiskonAsli').val();
 
         var hargaTotal = $('#billingSetelahDiskonAsli').val();
         var bayar = $('#billingBayar').val();
         $('#billingBayar').val(numeral(bayar).format('0,0'));
-        var kembalian = numeral(bayar).value() - hargaTotal;
+        var kembalian = numeral(bayar).value() - (hasilDiskon);
         if (kembalian <= 0) {
             $('#billingKembalian').val(kembalian);
         } else {
@@ -548,14 +551,20 @@
     $(document).ready(function () {
         // numeral.locale('id');
         var grandTotal = $('#billingGrandTotalAsli').val();
-        var hargaSetelahDiskon = $('#billingSetelahDiskonAsli').val();
+        var hargaSetelahDiskonAsli = $('#billingSetelahDiskonAsli').val();
         var bayar = numeral($('#billingBayar').val()).value();
-        var diskon = 0;
+        if (hargaSetelahDiskonAsli == 0) {
+            var diskon = 0;
+            var hargaSetelahDiskon = grandTotal - diskon;
+        } else {
+            var diskon = grandTotal - hargaSetelahDiskonAsli;
+            var hargaSetelahDiskon = $('#billingSetelahDiskonAsli').val();
+        }
         $('#billingBayar').val(numeral(bayar).format('0,0'));
         $('#billingGrandTotal').val(numeral(grandTotal).format('0,0'));
         $('#billingSetelahDiskon').val(numeral(hargaSetelahDiskon).format('0,0'));
         $('#billingDiskon').val(numeral(diskon).format('0,0'));
-        var kembalian = numeral(bayar).value() - hargaSetelahDiskon;
+        var kembalian = numeral(bayar).value() - (grandTotal - diskon);
         if (kembalian <= 0) {
             $('#billingKembalian').val(kembalian);
         } else {
@@ -565,32 +574,54 @@
 
     $('#btn-simpan-billing').on('click', function () {
 
-        $('#overlay').show();
-        var form_data = $('#logTindakanForm').serialize();
-        $.ajax({
-            url: "{{ url('pendaftaran/billing/update') }}",
-            type: "POST",
-            data: form_data,
-            success: function (response) {
-                if (response.status) {
-                    $('#overlay').hide();
-                    swal({
-                        title: response.message,
-                        type: 'success',
-                        icon: 'success'
-                    });
-                    location.reload();
-                } else {
-                    $('#overlay').hide();
-                    swal({
-                        title: response.message,
-                        type: 'error',
-                        icon: 'error'
-                    });
-                    location.reload();
+        swal({
+            title: "Apakah Anda yakin menyimpan data?",
+            text: "Data yang sudah tersimpan sudah tidak bisa diedit lagi",
+            icon: "warning",
+            type: "warning",
+            showCancelButton: true,
+            showLoaderOnConfirm: true,
+            buttons: {
+                cancel: {
+                    visible: true,
+                    text: 'Batal',
+                    className: 'btn btn-warning'
+                },
+                confirm: {
+                    text: 'Simpan',
+                    className: 'btn btn-success'
                 }
             }
-        })
+        }).then((Confirm) => {
+            if (Confirm) {
+                $('#overlay').show();
+                var form_data = $('#logTindakanForm').serialize();
+                $.ajax({
+                    url: "{{ url('pendaftaran/billing/update') }}",
+                    type: "POST",
+                    data: form_data,
+                    success: function (response) {
+                        if (response.status) {
+                            $('#overlay').hide();
+                            swal({
+                                title: response.message,
+                                type: 'success',
+                                icon: 'success'
+                            });
+                            location.reload();
+                        } else {
+                            $('#overlay').hide();
+                            swal({
+                                title: response.message,
+                                type: 'error',
+                                icon: 'error'
+                            });
+                            location.reload();
+                        }
+                    }
+                })
+            }
+        });
     });
 
 </script>

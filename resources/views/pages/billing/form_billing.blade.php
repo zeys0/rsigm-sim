@@ -12,6 +12,13 @@
                             <div class="tab-pane fade show active" id="area-tab-1-xx1" role="tabpanel"
                                 style="min-height: 300px;">
                                 <div class="card-body">
+                                    @if(empty($riwayatBillingLogId))
+                                    <span style="font-size:18px; font-weight:bold">Belum ada data</span>
+                                    <hr>
+                                    @php
+                                    $subTotal[0] = 0;
+                                    @endphp
+                                    @else
                                     <form action="" method="post" id="logTindakanForm">
                                         @csrf
                                         <input type="hidden" name="logPendaftaranId" value="{{ $logPendaftaranId }}">
@@ -122,11 +129,9 @@
                                                 </tbody>
                                             </table>
                                         </div>
-                                        @else
-                                        <span style="font-size:18px; font-weight:bold">Belum ada data</span>
-                                        <hr>
                                         @endif
                                         @endforeach
+                                        @endif
                                         <div class="row">
                                             <div class="col-md-6"></div>
                                             <div class="col-md-6">
@@ -143,6 +148,15 @@
                                                     </div>
                                                 </div>
                                                 <div class="form-group row">
+                                                    <label for="billingDiskon" class="col-sm-4 col-form-label">Diskon
+                                                        (Rp)</label>
+                                                    <div class="col-sm-8">
+                                                        <input type="text" name="billingDiskon"
+                                                            class="form-control rupiah" id="billingDiskon" min="0"
+                                                            value="0" @if(empty($riwayatBillingLogId)) disabled @endif>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group row">
                                                     <label for="billingSetelahDiskon"
                                                         class="col-sm-4 col-form-label">Setelah Diskon (Rp)</label>
                                                     <div class="col-sm-8">
@@ -155,21 +169,13 @@
                                                     </div>
                                                 </div>
                                                 <div class="form-group row">
-                                                    <label for="billingDiskon" class="col-sm-4 col-form-label">Diskon
-                                                        (Rp)</label>
-                                                    <div class="col-sm-8">
-                                                        <input type="text" name="billingDiskon"
-                                                            class="form-control rupiah" id="billingDiskon" min="0"
-                                                            value="0">
-                                                    </div>
-                                                </div>
-                                                <div class="form-group row">
                                                     <label for="billingBayar" class="col-sm-4 col-form-label">Total
                                                         Bayar (Rp)</label>
                                                     <div class="col-sm-8">
                                                         <input type="text" name="billingBayar"
                                                             class="form-control rupiah" id="billingBayar" min="0"
-                                                            value="{{ $logBilling->pembayaran_bersih }}">
+                                                            value="{{ $logBilling->pembayaran_bersih }}"
+                                                            @if(empty($riwayatBillingLogId)) disabled @endif>
                                                     </div>
                                                 </div>
                                                 <div class="form-group row">
@@ -190,15 +196,14 @@
                                             $logBilling->pembayaran_bersih == 0)
                                             <a href="{{ url('pendaftaran') }}"
                                                 class="btn btn-lg btn-warning text-white">Batal</a>
-                                            <button class="btn btn-success btn-lg" type="button"
-                                                id="btn-simpan-billing">Simpan</button>
+                                            <button class="btn btn-success btn-lg" type="button" id="btn-simpan-billing"
+                                                @if(empty($riwayatBillingLogId)) disabled @endif>Simpan</button>
                                             @else
                                             <a type="button" id="btn-cetak-billing"
                                                 class="btn btn-info btn-lg text-white"><i class='icon-printer'>
                                                 </i>&nbsp;&nbsp;Cetak</a>
                                             @endif
                                         </div>
-
                                     </div>
                                 </div>
                             </div>

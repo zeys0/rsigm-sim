@@ -3,7 +3,13 @@
 
 <head>
     <meta charset="utf-8">
-    <title>Rujukan Eksternal</title>
+    <title>Cetak Billing</title>
+    <style>
+        table {
+            border-collapse: collapse;
+        }
+
+    </style>
 </head>
 
 <body style="font-size: 14px;">
@@ -73,11 +79,11 @@
             <td></td>
         </tr>
         <tr style="padding: 20px 0px 0px 0px;">
-            <td colspan="2">No Pendaftaran : {{ $data->logBilling->log_pendaftaran_id }}</td>
-            <td>Nama Dokter</td>
+            <td colspan="2">No Pendaftaran : {{ $data->logBilling->logPendaftaran->nomor_pendaftaran }}</td>
+            <td>Nama Dokter : </td>
         </tr>
     </table>
-    <table style="margin-top: 20px;">
+    <table style="margin-bottom: 10px;">
         <tr>
             <td>Tanggal :
                 {{ Carbon\Carbon::create(date('Y-m-d', strtotime($data->logBilling->updated_at)))->locale('id')->isoFormat('Do MMMM YYYY') }}
@@ -86,63 +92,69 @@
     </table>
     <table cellpadding="0" cellspacing="0" border="1">
         <tr>
-            <td style="width: 20px;text-align: center; font-weight: bold;">No</td>
-            <td style="width: 608px;text-align: center; font-weight: bold;">Nama Tindakan</td>
-            <td style="width: 100px;text-align: center; font-weight: bold;">Harga</td>
+            <td style="width: 20px;text-align: center; font-weight: bold; padding: 4px;">No</td>
+            <td style="width: 580px;text-align: left; font-weight: bold; padding: 4px;">Nama Tindakan</td>
+            <td style="width: 90px;text-align: right; font-weight: bold; padding: 4px;">Harga</td>
         </tr>
         @php
         $subTotal = 0;
         @endphp
         @foreach($data as $dataTindakan)
         <tr>
-            <td style="text-align: center;">{{ $loop->iteration }}</td>
-            <td>{{ $dataTindakan->nama_tindakan }}</td>
-            <td style="text-align: right;">{{ number_format($dataTindakan->tarif_pembulatan) }}</td>
+            <td style="text-align: center; padding: 5px;">{{ $loop->iteration }}</td>
+            <td style="padding: 5px;">{{ $dataTindakan->nama_tindakan }}</td>
+            <td style="text-align: right; padding: 5px;">{{ number_format($dataTindakan->tarif_pembulatan) }}</td>
         </tr>
         @php
         $subTotal += $dataTindakan->tarif_pembulatan;
         @endphp
         @endforeach
         <tr>
-            <td colspan="2" style="text-align: right; font-weight: bold;">Sub total </td>
-            <td style="text-align: right; font-weight: bold;">{{ number_format($subTotal) }}</td>
+            <td colspan="2" style="text-align: center; font-weight: bold; padding: 5px;">SubTotal </td>
+            <td style="text-align: right; font-weight: bold; padding: 5px;">{{ number_format($subTotal) }}</td>
         </tr>
     </table>
-    <table cellpadding="0" cellspacing="0" style="margin-top: 50px;">
+    <table cellpadding="0" cellspacing="0">
         <tr>
-            <td style="width: 636px; text-align: right;">Total</td>
-            <td style="width: 100px; text-align: right; font-weight: bold;">{{ number_format($subTotal) }}</td>
+            <td rowspan="6" style="width: 450px; vertical-align: top;">
+              Terbilang : <br>
+              <b>{{ ucwords($data->hargaTerbilang) }} Rupiah</b>
+              <br>
+              <br>
+              Kasir
+              <br>
+              <br>
+              <br>
+              <b>{{ $data->namaKasir }}</b>
+            </td>
+            <td style="width: 150px; text-align: right; padding: 4px;">Total</td>
+            <td style="width: 6px; text-align: right; padding: 4px;">:</td>
+            <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">{{ number_format($subTotal) }}</td>
         </tr>
         <tr>
-            <td style="width: 628px; text-align: right;">Pembulatan</td>
-            <td style="width: 100px; text-align: right; font-weight: bold;">{{ number_format(ceil($subTotal)) }}</td>
+            <td style="width: 150px; text-align: right; padding: 4px;">Diskon</td>
+            <td style="width: 6px; text-align: right; padding: 4px;">:</td>
+            <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
+                {{ number_format($subTotal - $data->logBilling->pembayaran_diskon) }}</td>
         </tr>
         <tr>
-            <td style="width: 628px; text-align: right;">Bayar</td>
-            <td style="width: 100px; text-align: right; font-weight: bold;">
+            <td style="width: 150px; text-align: right; padding: 4px;">Grand Total</td>
+            <td style="width: 6px; text-align: right; padding: 4px;">:</td>
+            <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
+                {{ number_format($subTotal - ($subTotal - $data->logBilling->pembayaran_diskon)) }}</td>
+        </tr>
+        <tr>
+            <td style="width: 150px; text-align: right; padding: 4px;">Bayar</td>
+            <td style="width: 6px; text-align: right; padding: 4px;">:</td>
+            <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
                 {{ number_format($data->logBilling->pembayaran_bersih) }}</td>
         </tr>
         <tr>
-            <td style="width: 628px; text-align: right;">Kembali</td>
-            <td style="width: 100px; text-align: right; font-weight: bold;">
-                {{ number_format($data->logBilling->pembayaran_bersih - $subTotal) }}
+            <td style="width: 150px; text-align: right; padding: 4px;">Kembali</td>
+            <td style="width: 6px; text-align: right; padding: 4px;">:</td>
+            <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
+                {{ number_format($data->logBilling->pembayaran_bersih - ($subTotal - ($subTotal - $data->logBilling->pembayaran_diskon))) }}
             </td>
-        </tr>
-    </table>
-    <table cellpadding="0" cellspacing="0" style="margin-top: 50px;">
-        <tr>
-            <td style="width: 600px">Terbilang</td>
-            <td>Kasir</td>
-        </tr>
-        <tr>
-            <td style="font-weight: bold;">{{ ucwords($data->hargaTerbilang) }} Rupiah</td>
-            <td rowspan="3" style="font-weight: bold;padding-top: 50px;">{{ $data->namaKasir }}</td>
-        </tr>
-        <tr>
-            <td colspan="2"></td>
-        </tr>
-        <tr>
-            <td colspan="2"></td>
         </tr>
     </table>
 </body>

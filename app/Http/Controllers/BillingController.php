@@ -9,7 +9,12 @@ use App\Repositories\RiwayatPasienRepository;
 use Exception;
 use App\LogTindakan;
 use App\LogBilling;
+use App\LogRawatInap;
+use App\LogSpesialis;
+use App\LogIgd;
+use App\LogOralScreening;
 use Spipu\Html2Pdf\Html2Pdf;
+use App\RiwayatPasien;
 use Illuminate\Support\Facades\Auth;
 use App\Helpers\CustomHelpers;
 use Riskihajar\Terbilang\Terbilang;
@@ -30,27 +35,28 @@ class BillingController extends Controller
      */
     public function saveBillingData(Request $request)
     {
-        for ($i = 0; $i < count($request->logtindakanid); $i++) {
 
-            try {
-                DB::beginTransaction();
+
+        try {
+            DB::beginTransaction();
+            for ($i = 0; $i < count($request->logtindakanid); $i++) {
                 $totalCost = CustomHelpers::parseNumber($request->fixedCost[$i]) + CustomHelpers::parseNumber($request->variabelCost[$i]);
                 $hargaJual = $totalCost + CustomHelpers::parseNumber($request->laba[$i]);
                 $tarif = $hargaJual + CustomHelpers::parseNumber($request->jasaMedis[$i]);
-                LogTindakan::find($request->logtindakanid[$i])
-                    ->update(
-                        [
-                            'fixed_cost' => CustomHelpers::parseNumber($request->fixedCost[$i]),
-                            'variabel_cost' => CustomHelpers::parseNumber($request->variabelCost[$i]),
-                            'total_cost' => CustomHelpers::parseNumber($totalCost),
-                            'laba' => CustomHelpers::parseNumber($request->laba[$i]),
-                            'harga_jual' => CustomHelpers::parseNumber($hargaJual),
-                            'jasa_medis' => CustomHelpers::parseNumber($request->jasaMedis[$i]),
-                            'tarif' => CustomHelpers::parseNumber($tarif),
-                            'tarif_pembulatan' => ceil($tarif),
-                            'user_id' => Auth::user()->id
-                        ]
-                    );
+                $logTindakan = LogTindakan::find($request->logtindakanid[$i]);
+                $logTindakan->update(
+                    [
+                        'fixed_cost' => CustomHelpers::parseNumber($request->fixedCost[$i]),
+                        'variabel_cost' => CustomHelpers::parseNumber($request->variabelCost[$i]),
+                        'total_cost' => CustomHelpers::parseNumber($totalCost),
+                        'laba' => CustomHelpers::parseNumber($request->laba[$i]),
+                        'harga_jual' => CustomHelpers::parseNumber($hargaJual),
+                        'jasa_medis' => CustomHelpers::parseNumber($request->jasaMedis[$i]),
+                        'tarif' => CustomHelpers::parseNumber($tarif),
+                        'tarif_pembulatan' => ceil($tarif),
+                        'user_id' => Auth::user()->id
+                    ]
+                );
                 LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
                     [
                         'pembayaran_total' => CustomHelpers::parseNumber($request->billingGrandtotal),
@@ -59,20 +65,56 @@ class BillingController extends Controller
                     ]
                 );
                 RiwayatPasienRepository::insertTotalCost($request->logPendaftaranId, $request->logidpasien[$i], CustomHelpers::parseNumber($request->subTotalPerLog[$i]));
-                DB::commit();
-                $response = [
-                    'status' => true,
-                    'message' => 'Berhasil mengedit data'
-                ];
-            } catch (\Exception $e) {
-                DB::rollback();
-                $response = [
-                    'status' => false,
-                    'message' => 'Gagal mengedit data'
-                ];
-                throw $e;
             }
+
+            $logType = RiwayatPasien::select('log_type')->where('log_pendaftaran_id', '=', $request->logPendaftaranId)->get();
+            foreach ($logType as $tipe_log) {
+                switch ($tipe_log->log_type) {
+                    case "Rawat Inap":
+                        LogRawatInap::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                            [
+                                'status' => 'Done'
+                            ]
+                        );
+                        break;
+                    case "Spesialis":
+                        LogSpesialis::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                            [
+                                'status' => 'Done'
+                            ]
+                        );
+                        break;
+                    case "IGD":
+                        LogIgd::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                            [
+                                'status' => 'Done'
+                            ]
+                        );
+                        break;
+                    case "Oral Screening":
+                        LogOralScreening::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                            [
+                                'status' => 'Done'
+                            ]
+                        );
+                        break;
+                    default:
+                }
+            }
+            DB::commit();
+            $response = [
+                'status' => true,
+                'message' => 'Berhasil mengedit data'
+            ];
+        } catch (\Exception $e) {
+            DB::rollback();
+            $response = [
+                'status' => false,
+                'message' => 'Gagal mengedit data'
+            ];
+            throw $e;
         }
+
 
         return response()->json($response);
     }
@@ -103,10 +145,11 @@ class BillingController extends Controller
         foreach ($data['data'] as $dataTindakan) {
             $totalHarga += $dataTindakan->tarif_pembulatan;
         }
-        
+
+        $hargaSetelahDiskon = $totalHarga - ($totalHarga - $logBilling->pembayaran_diskon);
+
         $terbilang = new Terbilang;
-        // $data['data']->hargaTerbilang = Terbilang::make($totalHarga);
-        $data['data']->hargaTerbilang = $terbilang->make($totalHarga);
+        $data['data']->hargaTerbilang = $terbilang->make($hargaSetelahDiskon);
         $data['data']->namaKasir = Auth::user()->name;
         $data['dataDetail'] = json_decode($data['data']);
 
