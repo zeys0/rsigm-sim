@@ -2,10 +2,13 @@
 
 namespace App\Services;
 
+use App\Helpers\CustomHelpers;
 use App\Models\StatusTransaksi;
 use App\LogSpesialis;
 use App\LogResep;
+use App\LogFarmasi; 
 use App\LogResepDetail;
+use App\LogFarmasiDetail;
 use App\Repositories\LogSpesialisRepository;
 use Illuminate\Http\Request;
 use Auth;
@@ -29,7 +32,7 @@ class SpesialisService
     {
         $spesialisId = $request->spesialis_id;
         $information = array_filter($request->all());
-
+        $log_pendaftaran_id = $request->log_pendaftaran_id;
         unset($information['_token']);
         unset($information['_method']);
         unset($information['spesialis_id']);
@@ -53,7 +56,7 @@ class SpesialisService
                 $waktuPemberianObat   = $request->waktu_pemberian_obat;
                 $hargaJualObat   = $request->harga_obat;
 
-                DB::delete(
+                DB::delete( 
                     "DELETE FROM log_resep_detail 
                     WHERE log_resep_id IN (
                         SELECT id FROM log_resep 
@@ -66,12 +69,12 @@ class SpesialisService
                 $logResep = LogResep::where('log_type', '=', 'Spesialis')
                     ->where('log_id', '=', $logSpesialisId)
                     ->where('log_table', '=', 'log_spesialis')
-                    ->first();
+                    ->first('id');
                     
                 if (isset($request->spesialis_dokterid)) {
                     $dokterId = $request->spesialis_dokterid;
                 } else {
-                    $dokterId = LogSpesialis::where('log_pendaftaran_id', '=', $logSpesialisId)->first()->dokter_id;
+                    $dokterId = LogSpesialis::where('log_pendaftaran_id', '=', $log_pendaftaran_id)->first()->dokter_id;
                 }
                 
                 if ($logResep == null) {
@@ -84,8 +87,14 @@ class SpesialisService
                             'dokter_id'     => $dokterId
                         ]
                     );
+
+                    $logFarmasi = LogFarmasi::where('log_pendaftaran_id', $log_pendaftaran_id)
+                        ->update(
+                            ['log_resep_id' => $logResep->id]
+                        ); 
                 }
 
+                $logFarmasi = LogFarmasi::where('log_pendaftaran_id', $log_pendaftaran_id)->value('id');
                 for ($i=0; $i < count($idObat); $i++) { 
                     if ($idObat[$i]<>null) {
                         LogResepDetail::create(
@@ -93,10 +102,23 @@ class SpesialisService
                                 'log_resep_id'     => $logResep->id,
                                 'obat_id'          => $idObat[$i],
                                 'dosis'            => $dosisObat[$i],
-                                'jumlah'           => $jumlahObat[$i],
+                                'jumlah'           => CustomHelpers::parseNumber($jumlahObat[$i]),
                                 'cara_pemberian'   => $caraPemberianObat[$i],
                                 'waktu_pemberian'  => $waktuPemberianObat[$i],
-                                'harga_jual'       => $hargaJualObat[$i],
+                                'harga_jual'       => CustomHelpers::parseNumber($hargaJualObat[$i]),
+                                'nama_obat'        => $namaObat[$i]
+                            ]
+                        );
+
+                        LogFarmasiDetail::create(
+                            [
+                                'log_farmasi_id'   => $logFarmasi,
+                                'obat_id'          => $idObat[$i],
+                                'dosis'            => $dosisObat[$i],
+                                'jumlah'           => CustomHelpers::parseNumber($jumlahObat[$i]),
+                                'cara_pemberian'   => $caraPemberianObat[$i],
+                                'waktu_pemberian'  => $waktuPemberianObat[$i],
+                                'harga_jual'       => CustomHelpers::parseNumber($hargaJualObat[$i]),
                                 'nama_obat'        => $namaObat[$i]
                             ]
                         );
@@ -112,7 +134,7 @@ class SpesialisService
             DB::rollback();
             $response   = array(
                 'status'        => false,
-                'message'       => 'Simpan Resep Gagal.',
+                'message'       => $e,
             );
         }
         return response()->json($response);

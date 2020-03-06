@@ -236,11 +236,11 @@
                                                         $total += $rawatInapTindakan->tarif_pembulatan
                                                         @endphp 
                                                         @endforeach
+                                                        <tr>
+                                                            <td colspan="7" style="text-align: right; font-weight: bold; font-size: 18px;">Total :</td>
+                                                            <td style="text-align: right; font-weight: bold; font-size: 18px;"> <strong> Rp. {{ number_format(array_sum($total), 0 ,',', '.') }} </strong></td>
+                                                        </tr>
                                                     </tbody>
-                                                    <tr>
-                                                        <td colspan="3" style="text-align: right; font-weight: bold; font-size: 18px;">Total :</td>
-                                                        <td style="text-align: right; font-weight: bold; font-size: 18px;"> <strong> Rp. {{ number_format($total, 0 ,',', '.') }} </strong></td>
-                                                    </tr>
                                                 </table>
                                             </div>
                                         </div>

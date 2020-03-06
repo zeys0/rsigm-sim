@@ -239,6 +239,7 @@ Route::group(
                         Route::get('detail/{id}', 'PendaftaranController@subInstalasi');
                         Route::get('{id}', 'PendaftaranController@detailKunjunganPasien');
                         Route::post('billing/update', 'BillingController@saveBillingData');
+                        Route::post('farmasi/simpan', 'FarmasiController@simpanDataObat');
                         Route::get('billing/cetakPdf', 'BillingController@cetakBilling');
                     }
                 );

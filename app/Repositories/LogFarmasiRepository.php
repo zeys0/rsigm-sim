@@ -3,7 +3,9 @@
 namespace App\Repositories;
 
 use Illuminate\Support\Facades\DB;
+use App\LogResepDetail; 
 use App\LogFarmasi;
+use App\LogFarmasiDetail; 
 use Symfony\Component\HttpFoundation\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -18,7 +20,7 @@ class LogFarmasiRepository
      */
     public function create($idPendaftaran)
     {
-        try {
+        try { 
             DB::beginTransaction();
             $farmasi = LogFarmasi::create(
                 [
@@ -32,6 +34,13 @@ class LogFarmasiRepository
         } catch (\Exception $e) {
             DB::rollback();
             throw new $e;
-        }
+        } 
     }
-}
+
+    public function getDataObat($log_farmasi_id)
+    {
+        $getFarmasiObat = LogFarmasiDetail::where('log_farmasi_id', $log_farmasi_id)->get();
+        return $getFarmasiObat;
+    }
+
+} 

@@ -28,7 +28,7 @@
                     <button type="button" data-riwayat_pasien_id="{{$riwayatPasien->id}}"
                         data-log_type="{{$riwayatPasien->log_type}}"
                         class="btn btn-white btn-border btn-round btn-sm float-right mr-1" onclick="open_modal(this);">
-                        <i class="icon-action-redo"> Pemeriksaan Penunjang</i>
+                        <i class="fas fa-share"> Pemeriksaan Penunjang</i>
                     </button>
                     @endif
                     @endif
