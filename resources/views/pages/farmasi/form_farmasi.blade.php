@@ -79,11 +79,7 @@
                                                             name="total[]" id="total-{{$farmasi->id}}" readonly
                                                             value="{{ number_format($farmasi->harga_jual)}}">
                                                         </td> 
-<<<<<<< HEAD
                                                     </tr> 
-=======
-                                                    </tr>
->>>>>>> develop
                                                     @endforeach
                                                 </tbody>
                                                         <tr>

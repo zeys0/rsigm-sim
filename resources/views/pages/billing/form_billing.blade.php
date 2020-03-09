@@ -124,13 +124,88 @@
                                                                     {{ number_format($subTotal[$log_id]) }}</b>
                                                             </span>
                                                         </td>
-
                                                     </tr>
                                                 </tbody>
                                             </table>
                                         </div>
                                         @endif
                                         @endforeach
+                                        @endif
+                                        @if(isset($riwayatFarmasi))
+                                        <span style="font-size: 20px;">Farmasi<b></b></span>
+                                        <hr class="mb-3" style="margin-top: -1px;">
+                                        <div class="table-responsive mb-3">
+                                            <table class="table table-striped table-bordered" id="tabel-data-farmasi-{{$riwayatPasien->id}}">
+                                                <thead style="text-align: center;">
+                                                    <th>No</th>
+                                                    <th>Nama Obat</th>
+                                                    <th>Dosis</th>
+                                                    <th>Jumlah</th>
+                                                    <th>Cara Pemberian</th>
+                                                    <th>Waktu Pemberian</th>
+                                                    <th>Harga Jual</th>
+                                                    <th>Total</th> 
+                                                </thead>
+                                                <tbody>
+                                                    @php
+                                                    $totalFarmasi = array() ;
+                                                    @endphp
+                                                    @foreach($riwayatFarmasi as $farmasi) 
+                                                    <tr>
+                                                        @php
+                                                        $satuan = $farmasi->harga_jual / $farmasi->jumlah;
+                                                        $totalFarmasi[]  = $farmasi->harga_jual;
+                                                        @endphp 
+
+                                                        <td>{{ $loop->iteration }}</td>
+                                                        <td>{{ $farmasi->nama_obat }}</td>
+                                                        <td>
+                                                            <input type="text" min="0" class="form-control"
+                                                            name="dosis[]" readonly
+                                                            value="{{ $farmasi->dosis }}">
+                                                        </td> 
+                                                        <td>
+                                                            <input type="text" min="0" class="form-control rupiah"
+                                                            name="jumlah[]" id="jumlah-{{$farmasi->id}}" readonly
+                                                            value="{{ number_format($farmasi->jumlah) }}">
+                                                        </td>
+                                                        <td>
+                                                            <input type="text" class="form-control"
+                                                            name="cara_pemberian[]" readonly
+                                                            value="{{ $farmasi->cara_pemberian }}">
+                                                        </td>
+                                                        <td>  
+                                                            <input type="text" class="form-control"
+                                                            name="waktu_pemberian[]" readonly
+                                                            value="{{ $farmasi->waktu_pemberian }}">
+                                                        </td>
+
+                                                        <td>
+                                                            <input type="text" min= "0" class="form-control rupiah"
+                                                            name="harga[]" id="harga-{{$farmasi->id}}" readonly
+                                                            value="{{ number_format($satuan) }}">
+                                                        </td> 
+                                                        <td>
+                                                            <input type="text" class="form-control rupiah"
+                                                            name="total[]" id="total-{{$farmasi->id}}" readonly
+                                                            value="{{ number_format($farmasi->harga_jual)}}">
+                                                        </td> 
+                                                    </tr> 
+                                                    @endforeach
+                                                </tbody>
+                                                        <tr>
+                                                        <td colspan="6" class="text-right"><span
+                                                                style="font-size: 20px;"><b>Sub Total</b></span></td>
+                                                        <td class="text-right" colspan="2">
+                                                            <span style="font-size: 20px;"
+                                                                id="subTotalFarmasi-{{$farmasi->id}}"><b>Rp.
+                                                                    {{ number_format(array_sum($totalFarmasi)) }}</b>
+                                                            </span>
+                                                        </td>
+                                                        </tr>
+                                            </table>
+                                        </div>
+                                        @else
                                         @endif
                                         <div class="row">
                                             <div class="col-md-6"></div>
@@ -141,10 +216,10 @@
                                                     <div class="col-sm-8">
                                                         <input type="text" class="form-control rupiah"
                                                             id="billingGrandTotal" readonly
-                                                            value="{{ array_sum($subTotal) }}">
+                                                            value="{{ array_sum($subTotal) + array_sum($totalFarmasi) }}">
                                                         <input type="text" name="billingGrandtotal" class="form-control"
                                                             id="billingGrandTotalAsli" hidden
-                                                            value="{{ array_sum($subTotal) }}">
+                                                            value="{{ array_sum($subTotal) + array_sum($totalFarmasi) }}">
                                                     </div>
                                                 </div>
                                                 <div class="form-group row">
@@ -260,10 +335,13 @@
 <script>
     function checkAllGrandTotal() {
         var billingGrandTotal = 0;
+        // var billingFarmasi = 0; 
         @foreach($riwayatBilling as $dataBillingJs)
-        billingGrandTotal += numeral($('#tarifPembulatan-{{$dataBillingJs->id}}-{{$dataBillingJs->log_id}}').val())
-            .value();
+        billingGrandTotal += numeral($('#tarifPembulatan-{{$dataBillingJs->id}}-{{$dataBillingJs->log_id}}').val()).value();
         @endforeach
+        // billingFarmasi =  numeral($('#subTotalFarmasi-{{$farmasi->id}}').val()).value();
+        // console.log(billingGrandTotal);
+        // billingGrandTotal = billingGrandTotal + billingFarmasi; 
         $('#billingGrandTotal').val(numeral(billingGrandTotal).format('0,0'));
         $('#billingGrandTotalAsli').val(billingGrandTotal);
     }
