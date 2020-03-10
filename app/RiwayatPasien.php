@@ -23,7 +23,8 @@ class RiwayatPasien extends Model
         'log_id',
         'nomor_referensi',
         'datetime',
-        'total_cost'
+        'total_cost',
+        'sort_riwayat_pasien'
     ];
 
     protected $hidden = [
