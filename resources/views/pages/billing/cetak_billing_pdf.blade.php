@@ -129,13 +129,13 @@
         @endphp
         @foreach($data->riwayatFarmasi as $dataFarmasi)
         <tr>
-            <td>{{ $loop->iteration }}</td>
-            <td>{{ $dataFarmasi->nama_obat }}</td>
-            <td>{{ $dataFarmasi->dosis }}</td>
-            <td style="text-align:right">{{ $dataFarmasi->jumlah }}</td>
-            <td>{{ $dataFarmasi->cara_pemberian }}</td>
-            <td>{{ $dataFarmasi->waktu_pemberian }}</td>
-            <td style="text-align:right">{{ number_format($dataFarmasi->harga_jual) }}</td>
+            <td style="padding:5px; text-align: center;">{{ $loop->iteration }}</td>
+            <td style="padding:5px">{{ $dataFarmasi->nama_obat }}</td>
+            <td style="padding:5px">{{ $dataFarmasi->dosis }}</td>
+            <td style="text-align:right; padding: 5px;">{{ $dataFarmasi->jumlah }}</td>
+            <td style="padding:5px">{{ $dataFarmasi->cara_pemberian }}</td>
+            <td style="padding:5px">{{ $dataFarmasi->waktu_pemberian }}</td>
+            <td style="text-align:right; padding: 5px;">{{ number_format($dataFarmasi->harga_jual) }}</td>
         </tr>
         @php
         $subTotalFarmasi += $dataFarmasi->harga_jual;
