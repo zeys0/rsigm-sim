@@ -32,6 +32,7 @@ class OralScreeningService
      */
     public function createOralScreening(int $pendaftaranId, int $userId, int $pasienId, String $tipePasien, ?int $unitId)
     {
+        // FIX UnitId untuk OralScreening = 2
         $logId = LogOralScreening::create(
             [
                 'log_pendaftaran_id'    => $pendaftaranId,
@@ -86,7 +87,7 @@ class OralScreeningService
         
         return  $this->riwayatPasienRepository->create(
             $pendaftaranId,
-            $unitId,
+            2,
             $pasienId,
             '',
             LogType::ORAL_SCREENING,
