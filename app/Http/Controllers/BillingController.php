@@ -12,20 +12,17 @@ use App\LogBilling;
 use App\LogRawatInap;
 use App\LogSpesialis;
 use App\LogIgd;
+use App\LogFarmasi;
 use App\LogOralScreening;
 use Spipu\Html2Pdf\Html2Pdf;
 use App\RiwayatPasien;
 use Illuminate\Support\Facades\Auth;
 use App\Helpers\CustomHelpers;
 use Riskihajar\Terbilang\Terbilang;
+use App\Repositories\LogFarmasiRepository;
 
 class BillingController extends Controller
 {
-    public function index()
-    {
-        //
-    }
-
     /**
      * Fungsi untuk menyimpan data billing dan mengupdate total cost
      * 
@@ -129,27 +126,32 @@ class BillingController extends Controller
     public function cetakBilling(Request $request)
     {
         $dataLogId = explode(",", $request->dataLogId);
-        $riwayatBilling = LogTindakan::whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->get();
-        $riwayatBillingLogId = LogTindakan::select('log_id')->whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->pluck('log_id')->toArray();
-        $logBilling = LogBilling::where('log_pendaftaran_id', '=', $request->id)->with('pasien')->with('logPendaftaran')->first();
+        $logFarmasiId = LogFarmasi::where('log_pendaftaran_id', '=', $request->id)->where('deleted_at', '=', null)->first();
+        $riwayatFarmasi = new LogFarmasiRepository();
         $data['data'] = LogTindakan::whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->get();
-        $data['data']->riwayatBillingLogId = $riwayatBillingLogId;
-        $data['data']->logBilling = $logBilling;
+        $data['data']->riwayatBillingLogId = LogTindakan::select('log_id')->whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->pluck('log_id')->toArray();
+        $data['data']->riwayatFarmasi = $riwayatFarmasi->getDataObat($logFarmasiId->id);
+        $data['data']->logBilling = LogBilling::where('log_pendaftaran_id', '=', $request->id)->with('pasien')->with('logPendaftaran')->first();
         $data['data']->dataLogId = $dataLogId;
-        $totalHarga = 0;
+        $totalHargaTindakan = 0;
+        $totalHargaFarmasi = 0;
 
         if ($data['data'] == null) {
             return redirect()->back();
         }
 
         foreach ($data['data'] as $dataTindakan) {
-            $totalHarga += $dataTindakan->tarif_pembulatan;
+            $totalHargaTindakan += $dataTindakan->tarif_pembulatan;
         }
 
-        $hargaSetelahDiskon = $totalHarga - ($totalHarga - $logBilling->pembayaran_diskon);
+        foreach ($data['data']->riwayatFarmasi as $dataFarmasi) {
+            $totalHargaFarmasi += $dataFarmasi->harga_jual;
+        }
+
+        $hargaSetelahDiskon = $totalHargaTindakan - ($totalHargaTindakan - $data['data']->logBilling->pembayaran_diskon);
 
         $terbilang = new Terbilang;
-        $data['data']->hargaTerbilang = $terbilang->make($hargaSetelahDiskon);
+        $data['data']->hargaTerbilang = $terbilang->make($hargaSetelahDiskon + $totalHargaFarmasi);
         $data['data']->namaKasir = Auth::user()->name;
         $data['dataDetail'] = json_decode($data['data']);
 
