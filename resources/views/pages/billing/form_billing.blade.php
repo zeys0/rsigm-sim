@@ -271,11 +271,11 @@
                                         <div class="btn-group float-right">
                                             @if($logBilling->pembayaran_total == 0 && $logBilling->pembayaran_diskon ==
                                             0 &&
-                                            $logBilling->pembayaran_bersih == 0)
+                                            $logBilling->pembayaran_bersih == 0 )
                                             <a href="{{ url('pendaftaran') }}"
                                                 class="btn btn-lg btn-warning text-white">Batal</a>
-                                            <button class="btn btn-success btn-lg" type="button" id="btn-simpan-billing"
-                                                @if(empty($riwayatBillingLogId)) disabled @endif>Simpan</button>
+                                            <button class="btn btn-success btn-lg" type="button"
+                                                id="btn-simpan-billing">Simpan</button>
                                             @else
                                             <a type="button" id="btn-cetak-billing"
                                                 class="btn btn-info btn-lg text-white"><i class='icon-printer'>
@@ -498,12 +498,17 @@
 
 </script>
 
-@if($logBilling->pembayaran_total != 0 && $logBilling->pembayaran_diskon != 0 && $logBilling->pembayaran_bersih != 0 ||
-empty($riwayatBillingLogId))
+@if(empty($riwayatBillingLogId) && count($riwayatFarmasi) == 0 )
 <script>
     $('#logTindakanForm :input').prop('disabled', true);
 
 </script>
+@else
+<script>
+    $('#logTindakanForm :input').prop('disabled', false);
+
+</script>
+@endif
 <script>
     var dataLogId = $("input[name='logidpasien[]']")
         .map(function () {
@@ -522,5 +527,4 @@ empty($riwayatBillingLogId))
     });
 
 </script>
-@endif
 @endpush
