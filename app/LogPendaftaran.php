@@ -36,7 +36,7 @@ class LogPendaftaran extends Model
 
     public function riwayat_pasien()
     {
-        return $this->hasMany('App\RiwayatPasien', 'log_pendaftaran_id', 'id');
+        return $this->hasMany('App\RiwayatPasien', 'log_pendaftaran_id', 'id')->orderBy('sort_riwayat_pasien', 'asc');
     }
 
     public function log_radiologi()
