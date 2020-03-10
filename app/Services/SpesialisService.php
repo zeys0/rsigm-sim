@@ -134,7 +134,7 @@ class SpesialisService
             DB::rollback();
             $response   = array(
                 'status'        => false,
-                'message'       => $e,
+                'message'       => 'Gagal Menyimpan Resep',
             );
         }
         return response()->json($response);

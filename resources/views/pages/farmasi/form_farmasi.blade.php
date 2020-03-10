@@ -12,7 +12,7 @@
                             <div class="tab-pane fade show active" id="area-tab-1-xx1" role="tabpanel"
                                 style="min-height: 300px;">
                                 <div class="card-body">
-                                    @if(empty($dataObat))
+                                    @if(count($dataObat)== 0)
                                     <span style="font-size:18px; font-weight:bold">Belum ada data</span>
                                     <hr>
                                     @else 
