@@ -12,6 +12,10 @@
                             <div class="tab-pane fade show active" id="area-tab-1-xx1" role="tabpanel"
                                 style="min-height: 300px;">
                                 <div class="card-body">
+                                    @if(count($dataObat)== 0)
+                                    <span style="font-size:18px; font-weight:bold">Belum ada data</span>
+                                    <hr>
+                                    @else 
                                     <form id="farmasi-form" method="POST" action="">
                                         {{ csrf_field() }} {{ method_field('POST') }}
                                         @if(isset($dataSpesialis))
@@ -79,11 +83,7 @@
                                                             name="total[]" id="total-{{$farmasi->id}}" readonly
                                                             value="{{ number_format($farmasi->harga_jual)}}">
                                                         </td> 
-<<<<<<< HEAD
                                                     </tr> 
-=======
-                                                    </tr>
->>>>>>> develop
                                                     @endforeach
                                                 </tbody>
                                                         <tr>
@@ -114,6 +114,7 @@
                                             </div>
                                         </div>
                                     </div>
+                                    @endif
                                 </div>
                             </div> 
                         </div>
