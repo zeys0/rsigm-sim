@@ -201,6 +201,17 @@ class PendaftaranService
                 $logType = LogType::RADIOLOGI;
                 $logTable = 'log_radiologi';
                 break;
+            case MasterUnit::RAWAT_INAP:
+                $log = $this->logRadiologiRepository->create(
+                    $pendaftaranId,
+                    $userId,
+                    $pasienId,
+                    MasterUnit::RAWAT_INAP
+                );
+                $logId = $log->id;
+                $logType = LogType::RAWAT_INAP;
+                $logTable = 'log_rawat_inap';
+                break;
             default:
                 $log = $this->logSpesialisRepository->create(
                     $pendaftaranId,

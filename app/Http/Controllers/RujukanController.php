@@ -8,6 +8,7 @@ use App\Repositories\RujukanRepository;
 use App\Services\IgdService;
 use App\Services\OralScreeningService;
 use App\Services\PendaftaranService;
+use App\Services\RawatInapService;
 use Auth;
 use DB;
 
@@ -19,7 +20,8 @@ class RujukanController extends Controller
         IgdService $igdService,
         OralScreeningService $oralScreeningService,
         PendaftaranService $pendaftaranService,
-        RujukanRepository $rujukanRepository
+        RujukanRepository $rujukanRepository,
+        RawatInapService $rawatInapService
     ) {
         DB::beginTransaction();
         try {
@@ -50,6 +52,16 @@ class RujukanController extends Controller
                         MasterUnit::RADIOLOGI_ID,
                         $request
                     );
+                    break;
+                case MasterUnit::RAWAT_INAP:
+                    $riwayatPasien = $rawatInapService->createRawatInap(
+                        $request->log_pendaftaran_id,
+                        Auth::user()->id,
+                        $request->pasien_id,
+                        MasterUnit::RAWAT_INAP,
+                        $request
+                    );
+
                     break;
                 default:
                     $riwayatPasien = $pendaftaranService->createUnitLog(
