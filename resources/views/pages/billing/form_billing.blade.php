@@ -137,13 +137,13 @@
                                             <div class="table-responsive mb-3">
                                                 <table class="table table-striped table-bordered" id="tabel-data-farmasi-{{$riwayatPasien->id}}">
                                                     <thead style="text-align: center;">
-                                                        <th>No</th>
-                                                        <th>Nama Obat</th>
-                                                        <th>Dosis</th> 
-                                                        <th>Jumlah</th>
-                                                        <th>Cara Pemberian</th>
-                                                        <th>Waktu Pemberian</th>
-                                                        <th>Harga Jual</th>
+                                                        <th style="width: 50px;">No</th>
+                                                        <th style="width: 150px;">Nama Obat</th>
+                                                        <th style="width: 125px;">Dosis</th> 
+                                                        <th style="width: 75px;">Jumlah</th>
+                                                        <th style="width: 125px;">Cara Pemberian</th>
+                                                        <th style="width: 125px;">Waktu Pemberian</th>
+                                                        <th style="width: 100px;">Harga Jual</th>
                                                         <th>Total</th> 
                                                     </thead>
                                                     <tbody>
@@ -160,33 +160,33 @@
                                                             <td>{{ $loop->iteration }}</td>
                                                             <td>{{ $farmasi->nama_obat }}</td>
                                                             <td>
-                                                                <input type="text" min="0" class="form-control"
+                                                                <input type="text" min="0" class="form-control input-table"
                                                                 name="dosis[]" readonly
                                                                 value="{{ $farmasi->dosis }}">
                                                             </td> 
                                                             <td>
-                                                                <input type="text" min="0" class="form-control rupiah"
+                                                                <input type="text" min="0" class="form-control input-table rupiah"
                                                                 name="jumlah[]" id="jumlah-{{$farmasi->id}}" readonly
                                                                 value="{{ number_format($farmasi->jumlah) }}">
                                                             </td>
                                                             <td>
-                                                                <input type="text" class="form-control"
+                                                                <input type="text" class="form-control input-table"
                                                                 name="cara_pemberian[]" readonly
                                                                 value="{{ $farmasi->cara_pemberian }}">
                                                             </td>
                                                             <td>  
-                                                                <input type="text" class="form-control"
+                                                                <input type="text" class="form-control input-table"
                                                                 name="waktu_pemberian[]" readonly
                                                                 value="{{ $farmasi->waktu_pemberian }}">
                                                             </td>
     
                                                             <td>
-                                                                <input type="text" min= "0" class="form-control rupiah"
+                                                                <input type="text" min= "0" class="form-control rupiah input-table"
                                                                 name="harga[]" id="harga-{{$farmasi->id}}" readonly
                                                                 value="{{ number_format($satuan) }}">
                                                             </td> 
                                                             <td>
-                                                                <input type="text" class="form-control rupiah"
+                                                                <input type="text" class="form-control rupiah input-table"
                                                                 name="total[]" id="total-{{$farmasi->id}}" readonly
                                                                 value="{{ number_format($farmasi->harga_jual)}}">
                                                             </td> 
@@ -194,9 +194,9 @@
                                                         @endforeach
                                                     </tbody>
                                                             <tr>
-                                                            <td colspan="6" class="text-right"><span
+                                                            <td colspan="7" class="text-right"><span
                                                                     style="font-size: 20px;"><b>Sub Total</b></span></td>
-                                                            <td class="text-right" colspan="2">
+                                                            <td class="text-right" colspan="1">
                                                                 <span style="font-size: 20px;"
                                                                     id="subTotalFarmasi-{{$farmasi->id}}"><b>Rp.
                                                                         {{ number_format(array_sum($totalFarmasi)) }}</b>
