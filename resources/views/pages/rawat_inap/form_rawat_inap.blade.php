@@ -21,13 +21,13 @@
                         <ul class="nav flex-column nav-pills nav-secondary" id="pills-tab" role="tablist"
                             aria-orientation="vertical">
                             <li class="nav-item" style="background-color: white;">
-                                <a class="nav-link active" id="btn-tab-1-xx1" data-toggle="pill" href="#area-tab-1-xx1"
+                                <a class="nav-link active" id="btn-tab-1-{{$riwayatPasien->id}}" data-toggle="pill" href="#area-tab-1-{{$riwayatPasien->id}}"
                                     role="tab" style="text-align: left; padding-left: 5px;">
                                     1. Informasi
                                 </a>
                             </li>
                             <li class="nav-item" style="background-color: white;">
-                                <a class="nav-link" id="btn-tab-2-xx2" data-toggle="pill" href="#area-tab-1-xx2"
+                                <a class="nav-link" id="btn-tab-2-{{$riwayatPasien->id}}" data-toggle="pill" href="#area-tab-2-{{$riwayatPasien->id}}"
                                     role="tab" style="text-align: left; padding-left: 5px;">
                                     2. Tindakan
                                 </a>
@@ -38,7 +38,7 @@
                     <div class="col-md-10 col-12">
                         <div class="tab-content" id="pills-tabContent"
                             style="border: 1px solid #ebedf2; margin-top: 0px !important; padding-top: 10px !important; padding-bottom: 10px !important; box-shadow: 0px 5px 10px 0px rgba(69,65,78,0.1)">
-                            <div class="tab-pane fade show active" id="area-tab-1-xx1" role="tabpanel"
+                            <div class="tab-pane fade show active" id="area-tab-1-{{$riwayatPasien->id}}" role="tabpanel"
                                 style="min-height: 300px;">
                                 <div class="card-body">
                                     <form id="form-rawat-inap-{{$riwayatPasien->id}}" method="POST"
@@ -119,7 +119,7 @@
                                     </form>
                                 </div>
                             </div>
-                            <div class="tab-pane fade" id="area-tab-1-xx2" role="tabpanel" style="min-height: 300px;">
+                            <div class="tab-pane fade" id="area-tab-2-{{$riwayatPasien->id}}" role="tabpanel" style="min-height: 300px;">
                                 <div class="card-body">
                                     <div class="row">
                                         <div class="col-12">

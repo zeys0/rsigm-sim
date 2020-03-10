@@ -243,7 +243,7 @@
                                 id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
                                 href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab"
                                 aria-controls="pills-home-nobd" aria-selected="true" onclick="setFormActive(this);">
-                                {{ $loop->iteration }}. {{ $riwayatPasien->log_type }}
+                                {{ $loop->iteration }}. {{ $riwayatPasien->master_unit->unit }}
                             </a>
                         </li>
                         @endforeach

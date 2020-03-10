@@ -54,8 +54,16 @@
 
         .input-table {
           padding: 8px 2px;
-          background: transparent;
-          border: transparent;
+          background: transparent !important;
+          border: transparent !important;
+          opacity: 1 !important;
+        }
+
+        .input-table:disabled{
+          padding: 8px 2px;
+          background: transparent !important;
+          border: transparent !important;
+          opacity: 1 !important;
         }
 
         .rupiah {
