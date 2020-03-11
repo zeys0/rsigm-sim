@@ -114,34 +114,71 @@
             <td style="text-align: right; font-weight: bold; padding: 5px;">{{ number_format($subTotal) }}</td>
         </tr>
     </table>
-    <table cellpadding="0" cellspacing="0">
+    <table cellpadding="0" cellspacing="0" border="1" style="margin-top:20px">
+        <tr>
+            <td style="width: 20px;text-align: center; font-weight: bold; padding: 4px;">No</td>
+            <td style="width: 120px;text-align: left; font-weight: bold; padding: 4px;">Nama Obat</td>
+            <td style="width: 90px;text-align: center; font-weight: bold; padding: 4px;">Dosis</td>
+            <td style="width: 50px;text-align: center; font-weight: bold; padding: 4px;">Jumlah</td>
+            <td style="width: 122px;text-align: center; font-weight: bold; padding: 4px;">Cara Pemberian</td>
+            <td style="width: 122px;text-align: center; font-weight: bold; padding: 4px;">Waktu Pemberian</td>
+            <td style="width: 90px;text-align: right; font-weight: bold; padding: 4px;">Harga</td>
+        </tr>
+        @php
+        $subTotalFarmasi = 0;
+        @endphp
+        @foreach($data->riwayatFarmasi as $dataFarmasi)
+        <tr>
+            <td style="padding:5px; text-align: center;">{{ $loop->iteration }}</td>
+            <td style="padding:5px">{{ $dataFarmasi->nama_obat }}</td>
+            <td style="padding:5px">{{ $dataFarmasi->dosis }}</td>
+            <td style="text-align:right; padding: 5px;">{{ $dataFarmasi->jumlah }}</td>
+            <td style="padding:5px">{{ $dataFarmasi->cara_pemberian }}</td>
+            <td style="padding:5px">{{ $dataFarmasi->waktu_pemberian }}</td>
+            <td style="text-align:right; padding: 5px;">{{ number_format($dataFarmasi->harga_jual) }}</td>
+        </tr>
+        @php
+        $subTotalFarmasi += $dataFarmasi->harga_jual;
+        @endphp
+        @endforeach
+        <tr>
+            <td colspan="6" style="text-align: center; font-weight: bold; padding: 5px;">SubTotal </td>
+            <td style="text-align: right; font-weight: bold; padding: 5px;">{{ number_format($subTotalFarmasi) }}</td>
+        </tr>
+    </table>
+    @php
+    $totalBiaya = $subTotalFarmasi + $subTotal;
+    @endphp
+    <table cellpadding="0" cellspacing="0" style="margin-top: 20px;">
         <tr>
             <td rowspan="6" style="width: 450px; vertical-align: top;">
-              Terbilang : <br>
-              <b>{{ ucwords($data->hargaTerbilang) }} Rupiah</b>
-              <br>
-              <br>
-              Kasir
-              <br>
-              <br>
-              <br>
-              <b>{{ $data->namaKasir }}</b>
+                Terbilang : <br>
+                <b>{{ ucwords($data->hargaTerbilang) }} Rupiah</b>
+                <br>
+                <br>
+                Kasir
+                <br>
+                <br>
+                <br>
+                <b>{{ $data->namaKasir }}</b>
             </td>
             <td style="width: 150px; text-align: right; padding: 4px;">Total</td>
             <td style="width: 6px; text-align: right; padding: 4px;">:</td>
-            <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">{{ number_format($subTotal) }}</td>
+            <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
+                {{ number_format($totalBiaya) }}
+            </td>
         </tr>
         <tr>
             <td style="width: 150px; text-align: right; padding: 4px;">Diskon</td>
             <td style="width: 6px; text-align: right; padding: 4px;">:</td>
             <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
-                {{ number_format($subTotal - $data->logBilling->pembayaran_diskon) }}</td>
+                {{ number_format($totalBiaya - $data->logBilling->pembayaran_diskon) }}</td>
         </tr>
         <tr>
             <td style="width: 150px; text-align: right; padding: 4px;">Grand Total</td>
             <td style="width: 6px; text-align: right; padding: 4px;">:</td>
             <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
-                {{ number_format($subTotal - ($subTotal - $data->logBilling->pembayaran_diskon)) }}</td>
+                {{ number_format($totalBiaya - ($totalBiaya - $data->logBilling->pembayaran_diskon)) }}</td>
         </tr>
         <tr>
             <td style="width: 150px; text-align: right; padding: 4px;">Bayar</td>
@@ -153,7 +190,7 @@
             <td style="width: 150px; text-align: right; padding: 4px;">Kembali</td>
             <td style="width: 6px; text-align: right; padding: 4px;">:</td>
             <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
-                {{ number_format($data->logBilling->pembayaran_bersih - ($subTotal - ($subTotal - $data->logBilling->pembayaran_diskon))) }}
+                {{ number_format($data->logBilling->pembayaran_bersih - ($totalBiaya - ($totalBiaya - $data->logBilling->pembayaran_diskon))) }}
             </td>
         </tr>
     </table>
