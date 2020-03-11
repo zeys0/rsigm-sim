@@ -95,6 +95,14 @@ class SpesialisService
                 }
 
                 $logFarmasi = LogFarmasi::where('log_pendaftaran_id', $log_pendaftaran_id)->value('id');
+                DB::delete( 
+                    "DELETE FROM log_farmasi_detail 
+                    WHERE log_farmasi_id IN (
+                        SELECT id FROM log_farmasi 
+                        WHERE id = '$logFarmasi'
+                    );
+                    "
+                );
                 for ($i=0; $i < count($idObat); $i++) { 
                     if ($idObat[$i]<>null) {
                         LogResepDetail::create(
