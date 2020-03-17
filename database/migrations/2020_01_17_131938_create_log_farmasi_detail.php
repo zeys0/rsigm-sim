@@ -28,7 +28,7 @@ class CreateLogFarmasiDetail extends Migration
                 $table->timestamps();
                 $table->softdeletes();
 
-                $table->foreign('log_farmasi_id')->references('id')->on('log_farmasi')->onDelete('cascade')->onUpdate('cascade');
+                // $table->foreign('log_farmasi_id')->references('id')->on('log_farmasi')->onDelete('cascade')->onUpdate('cascade');
             }
         );
     }
