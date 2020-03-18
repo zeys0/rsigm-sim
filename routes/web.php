@@ -337,7 +337,6 @@ Route::group(
                 Route::get('report', 'RadiologiController@report');
                 Route::post('list', 'RadiologiController@list');
                 Route::post('list-antrian', 'RadiologiController@listAntrian');
-                Route::get('{id}', 'RadiologiController@show');
                 Route::post('update', 'RadiologiController@update');
                 Route::post('deleteImage', 'RadiologiController@deleteImage');
                 Route::get('print/excel', 'MasterPrintLaporanController@lapRadiologiToExcel');
