@@ -291,11 +291,6 @@ Route::group(
             }
         );
 
-        Route::get('user/{id}/profil', 'UsersController@profil');
-        Route::post('user/checkUser', 'UsersController@check_user_exist');
-
-
-
         Route::prefix('rawatInap')->group(
             function () {
                 Route::get('', 'RawatInapController@index');

@@ -327,7 +327,6 @@ class UsersController extends Controller
 
         alert()->success('Mengupdate Data User', 'Sukses')->autoclose(4500);
 
-        return redirect()->back();
     }
 
     /**

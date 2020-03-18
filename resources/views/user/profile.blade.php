@@ -20,7 +20,7 @@
     </div>
     @endif
     <div class="row">
-        <div class="col-md-8">
+        <div class="col-md-12 col-12">
             <div class="card card-with-nav">
                 <div class="card-header">
                     <div class="row row-nav-line">
@@ -32,9 +32,7 @@
                 </div>
                 <form method="POST" action="{{ url('/user/' . $user->id . '/profil') }}" accept-charset="UTF-8"
                     class="form-horizontal form-bordered" enctype="multipart/form-data">
-                    {{ method_field('PATCH') }}
                     {{ csrf_field() }}
-
                     <div class="card-body">
                         <div class="row mt-3">
                             <div class="col-md-6">
@@ -54,16 +52,14 @@
                         </div>
                         <div class="row mt-3">
                             <div class="col-md-8">
-                                <div class="form-group form-group-default">
-                                    <label>Role</label>
-                                    <select name="role" id="role" class="form-control"
+  
+                                    <select name="role" id="role" class="form-control" hidden
                                         value="{{ $user->role['name'] }}">
                                         <option value="">Pilih Role</option>
                                         @foreach ($roles as $key => $value)
                                         <option value="{{ $key }}">{{ $value }}</option>
                                         @endforeach
                                     </select>
-                                </div>
                             </div>
                             <div class="col-md-6">
                                 <label for="password">Password</label>
@@ -81,33 +77,7 @@
                             <button class="btn btn-success">Simpan</button>
                         </div>
                     </div>
-
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card card-profile">
-                <div class="card-header"
-                    style="background-image: url('@if(is_null($user->image)){{ asset('images/!logged-user.jpg') }}@else{{ asset('images/imageuser/'. $user->image) }}@endif')">
-                    <div class="profile-picture">
-                        <div class="avatar avatar-xl">
-                            <img src="@if(is_null($user->image)){{ asset('images/!logged-user.jpg') }}@else{{ asset('images/imageuser/'. $user->image) }}@endif"
-                                class="avatar-img rounded-circle">
-                        </div>
-                    </div>
-                </div>
-                <div class="card-body">
-                    <div class="user-profile text-center">
-                        <div class="name">{{ $user->name}}</div>
-                        <div class="job">{{ $user->email }}</div>
-                        <div class="desc"></div>
-                        <div class="view-profile">
-                            <a href="#" class="btn btn-secondary btn-block">Upload Foto</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="card-footer">
-                </div>
-            </div>
+            </div>        
         </div>
     </div>
 
@@ -338,7 +308,6 @@
                         </div>
                     </div>
                     </form>
-
                 </div>
             </div>
         </div>
