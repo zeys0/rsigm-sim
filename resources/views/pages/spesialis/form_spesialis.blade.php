@@ -6,7 +6,7 @@ $riwayatPasien,'data'=>$data])
     <input type="hidden" id="spesialis_id" name="spesialis_id" value="{{ $data['id'] }}" />
     <input type="hidden" id="pasien_id" name="pasien_id" value="{{ $data['pasien']['id'] }}" />
     <input type="hidden" id="log_pendaftaran_id" name="log_pendaftaran_id" value="{{ $data['log_pendaftaran_id'] }}" />
-    @include('components.forms.tab', ['form' => $form, 'data' => $data])
+    @include('components.forms.tab', ['form' => $form, 'data' => $data, 'dataTindakan' => $dataTindakan])
     @if($data['status'] !== 'Done')
     @if(!is_object($finalisasi->dokter) || $finalisasi->dokter == null)
     <!-- $finalisasi['data'] = 'belum diisi' -->
