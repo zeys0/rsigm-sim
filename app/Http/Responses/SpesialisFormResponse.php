@@ -47,7 +47,7 @@ class SpesialisFormResponse implements Responsable
     protected function getData()
     {
         $data = $this->getMergedData();
-        $form = json_decode(MasterForm::find('Spesialis-1')->fields, true);
+        $form = json_decode(MasterForm::find('Spesialis-2')->fields, true);
         $riwayatPasien = $this->riwayatPasien;
         if ($dataOdontogram = $this->spesialis->odontogram!=null) {
             $dataOdontogram = $this->spesialis->odontogram->odontogram_detail;
