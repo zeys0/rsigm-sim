@@ -17,7 +17,7 @@ class LogPendaftaranAddFieldUnitId extends Migration
             'log_pendaftaran', 
             function (Blueprint $table) {
                 $table->unsignedBigInteger('unit_id')->default(1)->after('instalasi_id');
-                $table->foreign('unit_id')->references('id')->on('master_unit')->onDelete('cascade')->onUpdate('cascade');
+                // $table->foreign('unit_id')->references('id')->on('master_unit')->onDelete('cascade')->onUpdate('cascade');
             }
         );
     }

@@ -30,8 +30,8 @@ class CreateMasterTarif extends Migration
                 $table->timestamps();
                 $table->softdeletes();
 
-                $table->foreign('tindakan_id')->references('id')->on('master_tindakan')->onDelete('cascade')->onUpdate('cascade');
-                $table->foreign('tarif_jenis_id')->references('id')->on('master_tarif_jenis')->onDelete('cascade')->onUpdate('cascade');
+                // $table->foreign('tindakan_id')->references('id')->on('master_tindakan')->onDelete('cascade')->onUpdate('cascade');
+                // $table->foreign('tarif_jenis_id')->references('id')->on('master_tarif_jenis')->onDelete('cascade')->onUpdate('cascade');
             }
         );  
     }

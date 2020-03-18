@@ -17,9 +17,9 @@ class LogRawatInapAddFieldKamarId extends Migration
             'log_rawat_inap',
             function (Blueprint $table) {
                 $table->bigInteger('log_pendaftaran_id')->after('id')->unsigned();
-                $table->foreign('log_pendaftaran_id')->references('id')->on('log_pendaftaran');
+                // $table->foreign('log_pendaftaran_id')->references('id')->on('log_pendaftaran');
                 $table->bigInteger('kamar_id')->after('pasien_id')->unsigned();
-                $table->dropForeign(['riwayat_id']);
+                // $table->dropForeign(['riwayat_id']);
                 $table->dropColumn('riwayat_id');
             }
         );
@@ -35,7 +35,7 @@ class LogRawatInapAddFieldKamarId extends Migration
         Schema::connection('mysql')->table(
             'log_rawat_inap',
             function (Blueprint $table) {
-                $table->dropForeign(['log_pendaftaran_id']);
+                // $table->dropForeign(['log_pendaftaran_id']);
                 $table->dropColumn('log_pendaftaran_id');
                 $table->bigInteger('kamar_id')->after('id')->unsigned();
             }
