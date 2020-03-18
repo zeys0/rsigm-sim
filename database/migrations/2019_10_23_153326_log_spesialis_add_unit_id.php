@@ -17,7 +17,7 @@ class LogSpesialisAddUnitId extends Migration
             'log_spesialis',
             function (Blueprint $table) {
                 $table->bigInteger('unit_id')->after('id')->unsigned();
-                $table->foreign('unit_id')->references('id')->on('master_unit');
+                // $table->foreign('unit_id')->references('id')->on('master_unit');
             }
         );
     }
@@ -32,7 +32,7 @@ class LogSpesialisAddUnitId extends Migration
         Schema::connection('mysql')->table(
             'log_spesialis',
             function (Blueprint $table) {
-                $table->dropForeign(['unit_id']);
+                // $table->dropForeign(['unit_id']);
                 $table->dropColumn('unit_id');
             }
         );

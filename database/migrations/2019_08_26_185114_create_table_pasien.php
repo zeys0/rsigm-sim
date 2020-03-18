@@ -14,7 +14,8 @@ class CreateTablePasien extends Migration
     public function up()
     {
         Schema::connection('mysql')->create(
-            'pasien', function (Blueprint $table) {
+            'pasien', 
+            function (Blueprint $table) {
                 $table->bigIncrements('id');
                 $table->char('nomor_rm', 50);
                 $table->string('nama', 200);

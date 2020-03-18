@@ -69,7 +69,7 @@
                                 <label for="nama" class="form-label" style="text-align: left;">Tanggal Awal</label>
                                 <div class="input-icon">
                                     <input id="tanggal_awal" name="tanggal_awal" type="text"
-                                        class="form-control tanggal" autocomplete="off" value="{{ date('d-m-Y') }}">
+                                        class="form-control tanggal" autocomplete="off" value="01{{ date('-m-Y') }}">
                                     <span class="input-icon-addon">
                                         <i class="icon-calendar"></i>
                                     </span>

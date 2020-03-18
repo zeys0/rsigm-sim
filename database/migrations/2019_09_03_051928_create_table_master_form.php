@@ -17,7 +17,6 @@ class CreateTableMasterForm extends Migration
             'master_form',
             function (Blueprint $table) {
                 $table->string('id', 45);
-                // $table->json('fields')->nullable();
                 $table->text('fields')->nullable();
                 $table->timestamps();
                 $table->softDeletes();

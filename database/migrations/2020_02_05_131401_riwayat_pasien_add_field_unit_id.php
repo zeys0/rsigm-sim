@@ -17,7 +17,7 @@ class RiwayatPasienAddFieldUnitId extends Migration
             'riwayat_pasien', 
             function (Blueprint $table) {
                 $table->unsignedBigInteger('unit_id')->default(1)->after('log_pendaftaran_id');
-                $table->foreign('unit_id')->references('id')->on('master_unit')->onDelete('cascade')->onUpdate('cascade');
+                // $table->foreign('unit_id')->references('id')->on('master_unit')->onDelete('cascade')->onUpdate('cascade');
             }
         );
     }

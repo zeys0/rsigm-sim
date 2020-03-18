@@ -23,16 +23,15 @@ class CreateTableLogRadiologi extends Migration
                 $table->bigInteger('dokter_id')->unsigned()->nullable();
                 $table->bigInteger('pasien_id')->unsigned();
                 $table->bigInteger('radiologi_teknik_id')->unsigned();
-                // $table->json('information');
                 $table->text('information')->nullable();
                 $table->string('status');
                 $table->timestamps();
                 $table->softDeletes();
 
-                $table->foreign('riwayat_id')->references('id')->on('riwayat_pasien');
-                $table->foreign('dokter_id')->references('id')->on('karyawan');
-                $table->foreign('pasien_id')->references('id')->on('pasien');
-                $table->foreign('radiologi_teknik_id')->references('id')->on('master_radiologi_teknik');
+                // $table->foreign('riwayat_id')->references('id')->on('riwayat_pasien');
+                // $table->foreign('dokter_id')->references('id')->on('karyawan');
+                // $table->foreign('pasien_id')->references('id')->on('pasien');
+                // $table->foreign('radiologi_teknik_id')->references('id')->on('master_radiologi_teknik');
             }
         );
     }

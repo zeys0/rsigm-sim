@@ -17,7 +17,7 @@ class MasterUnitAddFieldDepartemenId extends Migration
             'master_unit', 
             function (Blueprint $table) {
                 $table->unsignedBigInteger('departemen_id')->default(1)->after('id');
-                $table->foreign('departemen_id')->references('id')->on('master_departemen')->onDelete('cascade')->onUpdate('cascade');
+                // $table->foreign('departemen_id')->references('id')->on('master_departemen')->onDelete('cascade')->onUpdate('cascade');
             }
         );
     }
