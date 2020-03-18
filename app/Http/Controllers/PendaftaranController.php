@@ -13,6 +13,7 @@ use App\Http\Responses\SpesialisFormResponse;
 use App\Repositories\LogIgdRepository;
 use App\Services\PendaftaranService;
 use App\Services\IgdService;
+use App\Services\RadiologiService;
 use App\Pasien;
 use App\LogPendaftaran;
 use App\MasterInstalasi;
