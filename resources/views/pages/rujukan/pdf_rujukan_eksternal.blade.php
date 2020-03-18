@@ -8,75 +8,81 @@
 <body style="font-size: 14px;">
     <table cellpadding="0" cellspacing="0">
       <tr>
-        <td style="width: 90px; border: 1px solid black;">
-          <img src="assets/img/logo-lengkap.png" style="width: 80px; margin: 5px;">
+        <td style="width: 90px; ">
+            <img src="assets/img/logo.png" style="width: 90px; margin: 10px;">
         </td>
-        <td style="width: 300px; border: 1px solid black;">
-          <table>
-            <tr>
-              <td style="text-align: center; width: 300px;">KEMENTRIAN RISET, TEKNOLOGI DAN PENDIDIKAN TINGGI</td>
-            </tr>
-            <tr>
-              <td style="text-align: center; width: 300px; font-weight: bold;">UNIVERSITAS ISLAM SULTAN AGUNG</td>
-            </tr>
-            <tr>
-              <td style="text-align: center; width: 300px; font-weight: bold;">RUMAH SAKIT ISLAM GIGI DAN MULUT</td>
-            </tr>
-            <tr>
-              <td style="text-align: center; width: 300px;">JL. RAYA KALIGAWE KM.4 SEMARANG</td>
-            </tr>
-            <tr>
-              <td style="text-align: center; width: 300px;">TELP (024) 6581803</td>
-            </tr>
-            <tr>
-              <td style="text-align: center; width: 300px;">EMAIL : RSIGM@GMAIL.COM</td>
-            </tr>
-          </table>
+        <td style="width: 630px; "> 
+            <table>
+                <tr>
+                    <td style="text-align: center; width: 630px; color:#af5088; font-weight: bold; font-size: 20px;">RUMAH SAKIT ISLAM GIGI DAN MULUT SULTAN AGUNG
+                    </td>
+                </tr>
+                <tr>
+                    <td style="text-align: center; width: 630px; font-weight: bold; color:#059555; font-size: 16px; ">UNIVERSITAS ISLAM SULTAN AGUNG (UNISSULA)
+                    </td>
+                </tr>
+                <tr>
+                    <td style="text-align: center; width: 630px; font-size: 14px;">JL. Raya Kaligawe Km.4 50112 Telp. (024) 6581803</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center; width: 630px; font-size: 12px;"> <u style="color: blue;">email : rsigm@unissula.ac.id </u>  web : rsigm.unissula.ac.id</td>
+                </tr>
+            </table>
         </td>
-        <td style="width: 320px; border: 1px solid black; padding: 5px;">
-          <table>
-            <tr>
-              <td style="width: 090px;">No. RM</td>
-              <td style="width: 010px;">:</td>
-              <td style="width: 190px;">{{ $data->pasien->nomor_rm }}</td>
-            </tr>
-            <tr>
-              <td style="width: 090px;">Nama</td>
-              <td style="width: 010px;">:</td>
-              <td style="width: 190px;">{{ $data->pasien->nama }}</td>
-            </tr>
-            <tr>
-              <td style="width: 090px; vertical-align: top;">Alamat</td>
-              <td style="width: 010px; vertical-align: top;">:</td>
-              <td style="width: 190px;">{{ $data->pasien->alamat }}</td>
-            </tr>
-            <tr>
-              <td style="width: 090px;">Tanggal Lahir</td>
-              <td style="width: 010px;">:</td>
-              <td style="width: 190px;">{{ Carbon\Carbon::create(date('Y-m-d', strtotime($data->pasien->tanggal_lahir)))->locale('id')->isoFormat('Do MMMM YYYY') }}</td>
-            </tr>
-            <tr>
-              <td style="width: 090px;">Jenis Kelamin</td>
-              <td style="width: 010px;">:</td>
-              <td style="width: 190px;">{{ $data->pasien->kelamin }}</td>
-            </tr>
-          </table>
-        </td>
+      </tr> 
+      <tr> 
+        <td colspan="2" style="border-radius: 10px; border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; width: 720px; margin: 10px;"> <b style="margin-left: 10px;">a leading islamic dental education and service</b> </td>
       </tr>
       <tr>
-        <td colspan="3" style="border: 1px solid black; padding: 5px;">
+        <td colspan="2" style=" padding: 5px;">
           Perhatian : <br>
           ~ Harap semua penulisan dilakukan dengan keterbacaan yang jelas, benar dan lengkap.<br>
           ~ Berilah tanda centang pada kotak yang disediakan.<br>
         </td>
       </tr>
       <tr>
-        <td colspan="3" style="border: 1px solid black; padding: 5px; background-color: black; color: white; font-size: 16px; font-weight: bold; text-align: center;">
+        <td colspan="2" style=" padding: 5px; background-color: #009b4d; color: white; font-size: 16px; font-weight: bold; text-align: center;">
+          DATA PASIEN
+        </td>
+      </tr>
+      <tr>
+        <td style="padding: 5px;" colspan="2">
+          <table>
+            <tr>
+              <td style="width: 180px;">No. RM</td>
+              <td style="width: 010px;">:</td>
+              <td style="width: 400px;">{{ $data->pasien->nomor_rm }}</td>
+            </tr>
+            <tr>
+              <td style="width: 180px;">Nama</td>
+              <td style="width: 010px;">:</td>
+              <td style="width: 400px;">{{ $data->pasien->nama }}</td>
+            </tr>
+            <tr>
+              <td style="width: 180px; vertical-align: top;">Alamat</td>
+              <td style="width: 010px; vertical-align: top;">:</td>
+              <td style="width: 400px;">{{ $data->pasien->alamat }}</td>
+            </tr>
+            <tr>
+              <td style="width: 180px;">Tanggal Lahir</td>
+              <td style="width: 010px;">:</td>
+              <td style="width: 400px;">{{ Carbon\Carbon::create(date('Y-m-d', strtotime($data->pasien->tanggal_lahir)))->locale('id')->isoFormat('Do MMMM YYYY') }}</td>
+            </tr>
+            <tr>
+              <td style="width: 180px;">Jenis Kelamin</td>
+              <td style="width: 010px;">:</td>
+              <td style="width: 400px;">{{ $data->pasien->kelamin }}</td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="2" style=" padding: 5px; background-color: #009b4d; color: white; font-size: 16px; font-weight: bold; text-align: center;">
           RUJUKAN PASIEN KELUAR RUMAH SAKIT
         </td>
       </tr>
       <tr>
-        <td colspan="3" style="border: 1px solid black; padding: 5px;">
+        <td colspan="2" style=" padding: 5px;">
           <table>
             <tr>
               <td style="width: 180px;">RS Tujuan</td>
@@ -142,12 +148,12 @@
         </td>
       </tr>
       <tr>
-        <td colspan="3" style="border: 1px solid black; padding: 5px; background-color: black; color: white; font-size: 16px; font-weight: bold; text-align: center;">
+        <td colspan="2" style=" padding: 5px; background-color: #009b4d; color: white; font-size: 16px; font-weight: bold; text-align: center;">
           RINGKASAN KONDISI PASIEN
         </td>
       </tr>
       <tr>
-        <td colspan="3" style="border: 1px solid black; padding: 5px;">
+        <td colspan="2" style=" padding: 5px;">
           <table>
             <tr>
               <td style="width: 180px;">Tindakan</td>
@@ -168,12 +174,12 @@
         </td>
       </tr>
       <tr>
-        <td colspan="3" style="border: 1px solid black; padding: 5px; background-color: black; color: white; font-size: 16px; font-weight: bold; text-align: center;">
+        <td colspan="2" style=" padding: 5px; background-color: #009b4d; color: white; font-size: 16px; font-weight: bold; text-align: center;">
           MONITORING PASIEN
         </td>
       </tr>
       <tr>
-        <td colspan="3" style="border: 1px solid black; padding: 5px;">
+        <td colspan="2" style=" padding: 5px;">
           <table cellpadding="0" cellspacing="0">
             <tr>
               <td style="width: 110px; text-align: center; border: solid 1px black; padding: 3px;">Status Transfer</td>
@@ -203,7 +209,7 @@
         </td>
       </tr>
       <tr>
-        <td colspan="3" style="border: 1px solid black; padding: 5px;">
+        <td colspan="2" style=" padding: 5px;">
           <table>
             <tr>
               <td style="width: 180px;">Catatan Tambahan</td>
@@ -214,12 +220,12 @@
         </td>
       </tr>
       <tr>
-        <td colspan="3" style="border: 1px solid black; padding: 5px; background-color: black; color: white; font-size: 16px; font-weight: bold; text-align: center;">
+        <td colspan="2" style="padding: 5px; background-color: #009b4d; color: white; font-size: 16px; font-weight: bold; text-align: center;">
           SERAH TERIMA PASIEN
         </td>
       </tr>
       <tr>
-        <td colspan="3" style="border: 1px solid black; padding: 5px;">
+        <td colspan="2" style=" padding: 5px;">
           <table>
             <tr>
               <td style="width: 180px;">Waktu Serah Terima</td>
@@ -230,7 +236,7 @@
         </td>
       </tr>
       <tr>
-        <td colspan="3" style="border: 1px solid black; padding: 5px;">
+        <td colspan="2" style=" padding: 5px;">
           <table>
             <tr>
               <td style="width: 240px; text-align: center;">Petugas Yang Menyerahkan</td>
