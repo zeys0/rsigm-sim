@@ -27,7 +27,7 @@ class PasienController extends Controller
 
     public function dataListPasien(Request $request)
     {
-        $pasien = Pasien::latest();
+        $pasien = Pasien::where('deleted_at', '=', null)->orderBy('id', 'desc')->get();
         return DataTables::of($pasien)
             ->addColumn(
                 'action',
