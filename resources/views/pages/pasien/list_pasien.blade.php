@@ -116,57 +116,23 @@
             order: [
                 [1, "desc"]
             ],
-            ajax: {
-                headers: {
-                    "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content")
-                },
-                url: "{{ url('admin/pasien/dataPasien') }}",
-                method: "POST"
-            },
-            columns: [{
-                    data: "DT_RowIndex",
-                    class: "text-center",
-                    width: "20px",
-                    orderable: false,
-                    searchable: false
-                },
-                {
-                    data: "nomor_rm",
-                    class: "text-center",
-                    width: "110px"
-                },
-                {
-                    data: "nama"
-                },
-                {
-                    data: "alamat"
-                },
-                {
-                    data: "kelamin"
-                },
-                {
-                    data: null,
-                    class: "text-center",
-                    render: function (data, type, row) {
-                        var today = new Date();
-                        tglLahir = new Date(row.tanggal_lahir);
-                        var age = Math.floor(
-                            (today - tglLahir) / (365.25 * 24 * 60 * 60 * 1000)
-                        );
-                        return age;
-                    }
-                },
-                {
-                    data: "alergi"
-                },
-                {
-                    data: "action",
-                    class: "text-center",
-                    width: "20px",
-                    orderable: false,
-                    searchable: false
-                }
-            ]
+            ajax:     {
+                        headers: {
+                            "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content")
+                        },
+                        url: "{{ url('admin/pasien/dataPasien') }}",
+                        method: "POST"
+                      },
+            columns:  [
+                        {data: "DT_RowIndex", class: "text-center", width: "20px",  orderable: false, searchable: false },
+                        {data: "nomor_rm",    class: "text-center", width: "110px"  },
+                        {data: "nama"         },
+                        {data: "alamat"       },
+                        {data: "kelamin"      },
+                        {data: "usia",        class: "text-center"  },
+                        {data: "alergi"       },
+                        {data: "action",      class: "text-center", width: "20px",  orderable: false, searchable: false }
+                      ]
         });
     }
 
