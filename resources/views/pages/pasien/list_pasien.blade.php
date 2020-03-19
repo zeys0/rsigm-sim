@@ -116,49 +116,23 @@
             order: [
                 [1, "desc"]
             ],
-            ajax: {
-                headers: {
-                    "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content")
-                },
-                url: "{{ url('admin/pasien/dataPasien') }}",
-                method: "POST"
-            },
-            columns: [{
-                    data: "DT_RowIndex",
-                    class: "text-center",
-                    width: "20px",
-                    orderable: false,
-                    searchable: false
-                },
-                {
-                    data: "nomor_rm",
-                    class: "text-center",
-                    width: "110px"
-                },
-                {
-                    data: "nama"
-                },
-                {
-                    data: "alamat"
-                },
-                {
-                    data: "kelamin"
-                },
-                {
-                    data: "usia",
-                    class: "text-center",
-                },
-                {
-                    data: "alergi"
-                },
-                {
-                    data: "action",
-                    class: "text-center",
-                    width: "20px",
-                    orderable: false,
-                    searchable: false
-                }
-            ]
+            ajax:     {
+                        headers: {
+                            "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content")
+                        },
+                        url: "{{ url('admin/pasien/dataPasien') }}",
+                        method: "POST"
+                      },
+            columns:  [
+                        {data: "DT_RowIndex", class: "text-center", width: "20px",  orderable: false, searchable: false },
+                        {data: "nomor_rm",    class: "text-center", width: "110px"  },
+                        {data: "nama"         },
+                        {data: "alamat"       },
+                        {data: "kelamin"      },
+                        {data: "usia",        class: "text-center"  },
+                        {data: "alergi"       },
+                        {data: "action",      class: "text-center", width: "20px",  orderable: false, searchable: false }
+                      ]
         });
     }
 
