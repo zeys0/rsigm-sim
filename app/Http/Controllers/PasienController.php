@@ -11,7 +11,6 @@ use App\Pasien;
 use App\PasienPekerjaan;
 use App\PasienPendidikan;
 use App\MasterTeknikRadiologi;
-use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Spipu\Html2Pdf\Html2Pdf;
 use Yajra\DataTables\Facades\DataTables;
@@ -28,7 +27,7 @@ class PasienController extends Controller
 
     public function dataListPasien(Request $request)
     {
-        $pasien = Pasien::where('deleted_at', '=', null)->orderBy('id', 'desc')->get();
+        $pasien = Pasien::latest();
         return DataTables::of($pasien)
             ->addColumn(
                 'action',
@@ -40,14 +39,8 @@ class PasienController extends Controller
                     return $button;
                 }
             )
-            ->addColumn(
-                'usia',
-                function ($pasien) {
-                    return Carbon::parse($pasien->tanggal_lahir)->age;
-                }
-            )
             ->addIndexColumn()
-            ->rawColumns(['action', 'usia'])
+            ->rawColumns(['action'])
             ->make(true);
     }
 

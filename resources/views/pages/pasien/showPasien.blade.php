@@ -93,9 +93,9 @@
                         <div class="col-md-12">
                             <div class="btn-group">
                                 <a href="{{ url('admin/pasien') }}" class="btn btn-warning">Kembali</a>
-                                <a href="{{ url('pendaftaran/cetaklabel/'. $pasien->id) }}" class="btn btn-info"
+                                <a href="{{ url('admin/pasien/cetaklabel/'. $pasien->id) }}" class="btn btn-info"
                                     target="_blank"><i class="icon-printer"></i>&nbsp;&nbsp;Cetak label</a>
-                                <a href="{{ url('pendaftaran/cetakkartu/'. $pasien->id) }}" class="btn btn-success"
+                                <a href="{{ url('admin/pasien/cetakkartu/'. $pasien->id) }}" class="btn btn-success"
                                     target="_blank"><i class="icon-printer"></i>&nbsp;&nbsp;Cetak kartu</a>
                             </div>
                         </div>

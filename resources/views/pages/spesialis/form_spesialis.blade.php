@@ -13,7 +13,6 @@ $riwayatPasien,'data'=>$data])
     @include('components.forms.action', [
     'riwayatId' => $riwayatPasien->id,
     'unit' => $data['unit'],
-    'logtype' => $data['log_type'],
     'pasienName' => $data['pasien']['nama'],
     'dokterName' => $finalisasi['data'],
     ])
@@ -21,7 +20,6 @@ $riwayatPasien,'data'=>$data])
     @include('components.forms.action', [
     'riwayatId' => $riwayatPasien->id,
     'unit' => $data['unit'],
-    'logtype' => $data['log_type'],
     'pasienName' => $data['pasien']['nama'],
     'dokterName' => $finalisasi->dokter->nama,
     ])

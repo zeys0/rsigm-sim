@@ -11,7 +11,6 @@ $riwayatPasien, 'data' => $data ])
     @include('components.forms.action', [
     'riwayatId' => $riwayatPasien->id,
     'unit' => 'Oral Screening',
-    'logtype' => 'oral screening',
     'pasienName' => $data['pasien']['nama'],
     'dokterName' => $finalisasi['data'],
     ])
@@ -19,7 +18,6 @@ $riwayatPasien, 'data' => $data ])
     @include('components.forms.action', [
     'riwayatId' => $riwayatPasien->id,
     'unit' => 'Oral Screening',
-    'logtype' => 'oral screening',
     'pasienName' => $data['pasien']['nama'],
     'dokterName' => $finalisasi->dokter->nama,
     ])
