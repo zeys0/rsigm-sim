@@ -102,7 +102,7 @@
                                     style="text-align: left;"
                                     >Diagnosa</label
                                 >
-                                <div class="col-md-8 p-0">
+                                <div class="col-md-8 p-0"> 
                                     <input
                                         type="text"
                                         id="diagnosa"
@@ -205,7 +205,7 @@
                 '{{ url("admin/diagnosa/update") }}'
             );
             $("#id").val($(this).data("id"));
-            $("#kode_diagnosa").val($(this).data("kode_diagnosa"));
+            $("#kode_diagnosa").val($(this).data("kode-diagnosa"));
             $("#diagnosa").val($(this).data("diagnosa"));
             $("#btn-simpan").removeAttr("disabled");
             $("#form-detail")
