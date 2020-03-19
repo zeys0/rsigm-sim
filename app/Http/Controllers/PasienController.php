@@ -11,6 +11,7 @@ use App\Pasien;
 use App\PasienPekerjaan;
 use App\PasienPendidikan;
 use App\MasterTeknikRadiologi;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Spipu\Html2Pdf\Html2Pdf;
 use Yajra\DataTables\Facades\DataTables;
@@ -39,8 +40,14 @@ class PasienController extends Controller
                     return $button;
                 }
             )
+            ->addColumn(
+                'usia',
+                function ($pasien) {
+                    return Carbon::parse($pasien->tanggal_lahir)->age;
+                }
+            )
             ->addIndexColumn()
-            ->rawColumns(['action'])
+            ->rawColumns(['action', 'usia'])
             ->make(true);
     }
 

@@ -145,16 +145,8 @@
                     data: "kelamin"
                 },
                 {
-                    data: null,
+                    data: "usia",
                     class: "text-center",
-                    render: function (data, type, row) {
-                        var today = new Date();
-                        tglLahir = new Date(row.tanggal_lahir);
-                        var age = Math.floor(
-                            (today - tglLahir) / (365.25 * 24 * 60 * 60 * 1000)
-                        );
-                        return age;
-                    }
                 },
                 {
                     data: "alergi"
