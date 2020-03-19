@@ -29,7 +29,7 @@ class DiagnosaController extends Controller
                 ->json(
                     [
                         'status' => false,
-                        'message'   => 'Simpan data gagal.'
+                        'message'   => 'Diagnosa atau Kode diagnosa Sudah digunakan.'
                     ]
                 );
         }
