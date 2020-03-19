@@ -120,11 +120,11 @@ class RadiologiController extends Controller
                     function ($dataTeknikRadiologi) {
                         $button = '<div class="btn-group">
                                         <button class="btn btn-warning btn-xs btn-edit"
-                                            data-id="'          . $dataTeknikRadiologi->id         . '"
-                                            data-kode="'    . $dataTeknikRadiologi->kode   . '"
-                                            data-nama="'        . $dataTeknikRadiologi->nama   . '"
-                                            data-tarif="'        . $dataTeknikRadiologi->tarif   . '"
-                                            data-tipe="'       . $dataTeknikRadiologi->tipe      . '">
+                                            data-id="'          . $dataTeknikRadiologi->id      . '"
+                                            data-kode="'        . $dataTeknikRadiologi->kode    . '"
+                                            data-nama="'        . $dataTeknikRadiologi->nama    . '"
+                                            data-tarif="'       . $dataTeknikRadiologi->tarif   . '"
+                                            data-tipe="'        . $dataTeknikRadiologi->tipe    . '">
                                         <i class="icon-note"></i></button>
                                         <button class="btn btn-xs btn-danger btn-delete"
                                             data-id="'          . $dataTeknikRadiologi->id         . '"
