@@ -316,17 +316,33 @@ class UsersController extends Controller
      */
     public function updateProfile(Request $request, $id)
     {
-        $user_data = $request->all();
+        $password = $request->input('password');
 
         if (!empty($request->input('password'))) {
-            $user_data['password'] = bcrypt($request->input('password'));
+            $password = bcrypt($request->input('password'));
         }
 
         $user = User::findOrFail($id);
-        $user->update($user_data);
+        $user->update(
+            [
+                'name' => $request->name,
+                'email' => $request->email, 
+                'password' => $password, 
+            ]
+        );
 
-        alert()->success('Mengupdate Data User', 'Sukses')->autoclose(4500);
-
+        if ($user) {
+            $response   = array(
+                'status'    => true,
+                'message'   => 'Simpan data sukses.'
+            );
+        } else {
+            $response   = array(
+                'status'    => false,
+                'message'   => 'Simpan data gagal.'
+            );
+        }
+        return response()->json($response);
     }
 
     /**
