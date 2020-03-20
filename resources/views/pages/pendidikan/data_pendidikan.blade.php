@@ -258,7 +258,7 @@
             } else {
                 $('#btn-simpan').removeAttr('disabled');
             }
-        })
+        });
     });
 
 </script>

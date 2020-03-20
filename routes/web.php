@@ -215,13 +215,6 @@ Route::group(
                     }
                 );
 
-                Route::prefix('user')->group(
-                    function () {
-                        Route::get('{id}/profil', 'UsersController@profil');
-                        Route::post('checkUser', 'UsersController@check_user_exist');
-                    }
-                );
-
                 Route::prefix('pendaftaran')->group(
                     function () {
                         Route::get('/', 'PendaftaranController@index');
@@ -288,13 +281,16 @@ Route::group(
                         Route::get('print/excel/lapOralScreening', 'MasterPrintLaporanController@lapOralScreeningToExcel');
                     }
                 );
-            }
+            } 
         );
 
-        Route::get('user/{id}/profil', 'UsersController@profil');
-        Route::post('user/checkUser', 'UsersController@check_user_exist');
-
-
+        Route::prefix('user')->group(
+            function () {
+                Route::get('{id}/profil', 'UsersController@profil');
+                Route::post('{id}/profil', 'UsersController@updateProfile');
+                Route::post('checkUser', 'UsersController@check_user_exist');
+            }
+        );
 
         Route::prefix('rawatInap')->group(
             function () {
