@@ -34,10 +34,11 @@ class TindakanController extends Controller
     public function data(Request $request)
     {
         if ($request->ajax()) {
-            $tindakan = MasterTindakan::where('type', $request->type)->where('deleted_at', null)->latest();
+            $tindakan = MasterTindakan::where('type', $request->type)->where('deleted_at', null)->orderBy('id', 'desc')->get();
             return DataTables::of($tindakan)
                 ->addColumn(
-                    'list_harga', function ($tindakan) {
+                    'list_harga',
+                    function ($tindakan) {
                         $getHargaList   = $tindakan->masterTarif;
                         $resultList = '';
                         foreach ($getHargaList as $harga) {
@@ -52,7 +53,8 @@ class TindakanController extends Controller
                     }
                 )
                 ->addColumn(
-                    'action', function ($tindakan) {
+                    'action',
+                    function ($tindakan) {
                         $button = '<div class="btn-group">
                                         <button class="btn btn-warning btn-xs btn-edit"
                                             data-id="'          . $tindakan->id         . '"
@@ -82,7 +84,8 @@ class TindakanController extends Controller
             // $tarif = MasterTarif::where('tindakan_id', $request->tindakan_id)->latest();
             return DataTables::of($tarif)
                 ->addColumn(
-                    'action', function ($tarif) {
+                    'action',
+                    function ($tarif) {
                         $button = '<div class="btn-group">
                                     <button class="btn btn-warning btn-xs btn-ubah"
                                         data-id="'          . $tarif->id         . '"
@@ -127,16 +130,16 @@ class TindakanController extends Controller
             ]
         );
 
-        $checkKode = MasterTindakan::where('kode_tindakan', '=', $request->kode)->count();
+        $checkKode = MasterTindakan::where('kode_tindakan', '=', $request->kode)->where('deleted_at', '=', null)->count();
 
         if ($checkKode == 0) {
             DB::beginTransaction();
             try {
                 $tindakanId = MasterTindakan::create(
                     [
-                    "type" => $request->type,
-                    "tindakan" => $request->tindakan,
-                    "kode_tindakan" => $request->kode,
+                        "type" => $request->type,
+                        "tindakan" => $request->tindakan,
+                        "kode_tindakan" => $request->kode,
                     ]
                 )->id;
 
@@ -211,8 +214,8 @@ class TindakanController extends Controller
                 MasterTindakan::where('id', $request->id)
                     ->update(
                         [
-                        "tindakan" => $request->tindakan,
-                        "kode_tindakan" => $request->kode,
+                            "tindakan" => $request->tindakan,
+                            "kode_tindakan" => $request->kode,
                         ]
                     );
 
