@@ -54,7 +54,7 @@
             </div>
             <div class="modal-body">
                 <div class="row">
-                    <div class="col">
+                    <div class="col-12">
                         <form action="" method="post" id="formTindakan" data-parsley-validate>
                             <input name="_token" value="{{ csrf_token() }}" type="hidden" class="ignore">
                             <input name="_method" value="POST" type="hidden" class="ignore">
@@ -192,9 +192,9 @@
                             <button type="button" class="btn btn-primary" id="btn-simpan">Tambahkan tindakan</button>
                         </form>
                     </div>
-                    <div class="col-7">
+                    <div class="col-12">
                         <div class="table-responsive">
-                            <table class="table table-striped" id="table_tarif">
+                            <table class="table table-striped" id="table_tarif" style="width: 100%;">
                                 <thead>
                                     <th style="text-align: center !important;">Jenis Tarif</th>
                                     <th style="text-align: center !important;">Fixed Cost</th>

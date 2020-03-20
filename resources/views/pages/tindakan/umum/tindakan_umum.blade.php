@@ -53,127 +53,164 @@
                 </button>
             </div>
             <div class="modal-body">
-              <div class="row">
-                <div class="col-12">
-                  <form action="" method="post" id="formTindakan" data-parsley-validate>
-                    <div class="row">
-                      <div class="col-6">
-                        <input name="_token" value="{{ csrf_token() }}" type="hidden" class="ignore"> 
-                        <input name="_method" value="POST" type="hidden" class="ignore">
-                        <input type="text" id="type-submit" hidden>
-                        <input type="hidden" id="id" name="id" class="ignore">
-                        <input type="hidden" id="tarif_id" name="tarif_id" class="ignore">
-                        <div class="form-group row form-inline">
-                          <label class="col-md-2 col-12">Kode</label>
-                          <div class="col-md-10 col-12">
-                            <input type="text" name="kode" id="kode" class="form-control input-full ignore" placeholder="Kode Tindakan">
-                          </div>
-                        </div>
-                        <div class="form-group row form-inline">
-                          <label class="col-md-2 col-12">Tindakan</label>
-                          <div class="col-md-10 col-12">
-                            <input type="text" name="tindakan" id="tindakan" class="form-control input-full ignore" placeholder="Tindakan">
-                          </div>
-                        </div>
-                        <div class="form-group row form-inline">
-                          <label class="col-md-2 col-12">Jenis Tarif</label>
-                          <div class="col-md-10 col-12">
-                            <select name="jenis_tarif" id="jenis_tarif" class="form-control input-full">
-                              <option value="pilih" disabled selected hidden>Pilih Jenis Tarif</option>
-                              @foreach($jenisTarifList as $jenisTarif)
-                                <option value="{{ $jenisTarif->id }}">{{ $jenisTarif->nama_tarif_jenis }}</option>
-                              @endforeach
-                            </select>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="col-3">
-                        <div class="form-group row form-inline">
-                          <label class="col-md-5 col-12">Fixed Cost</label>
-                          <div class="col-md-7 col-12">
-                            <input type="number" name="fixed" id="fixed_asli" class="form-control input-full" placeholder="Rp" value="0" hidden>
-                            <input type="text" id="fixed" class="form-control rupiah input-full" placeholder="Rp" value="0" onkeyup="number_format();">
-                          </div>
-                        </div>
-                        <div class="form-group row form-inline">
-                          <label class="col-md-5 col-12">Total Cost</label>
-                          <div class="col-md-7 col-12">
-                            <input type="number" name="total" id="total_asli" class="form-control input-full" placeholder="Rp" value="0" hidden>
-                            <input type="text" id="total" class="form-control rupiah input-full" placeholder="Rp" value="0" disabled onkeyup="number_format();">
-                          </div>
-                        </div>
-                        <div class="form-group row form-inline">
-                          <label class="col-md-5 col-12">Harga Jual</label>
-                          <div class="col-md-7 col-12">
-                            <input type="number" name="harga" id="harga_asli" class="form-control input-full" placeholder="Rp" value="0" hidden>
-                            <input type="text" id="harga" class="form-control rupiah input-full" placeholder="Rp" value="0" disabled onkeyup="number_format();">
-                          </div>
-                        </div>
-                        <div class="form-group row form-inline">
-                          <label class="col-md-5 col-12">Tarif</label>
-                          <div class="col-md-7 col-12">
-                            <input type="number" name="tarif" id="tarif_asli" class="form-control input-full" placeholder="Rp" value="0" hidden>
-                            <input type="text" id="tarif" class="form-control rupiah input-full" placeholder="Rp" value="0" disabled onkeyup="number_format();">
-                          </div>
-                        </div>
-                      </div>
-                      <div class="col-3">
-                        <div class="form-group row form-inline">
-                          <label class="col-md-5 col-12">Variable Cost</label>
-                          <div class="col-md-7 col-12">
-                            <input type="number" name="variable" id="variable_asli" class="form-control input-full" placeholder="Rp" value="0" hidden>
-                            <input type="text" id="variable" class="form-control rupiah input-full" placeholder="Rp" value="0" onkeyup="number_format();">
-                          </div>
-                        </div>
-                        <div class="form-group row form-inline">
-                          <label class="col-md-5 col-12">Laba</label>
-                          <div class="col-md-7 col-12">
-                            <input type="number" name="laba" id="laba_asli" class="form-control input-full" placeholder="Rp" value="0" hidden>
-                            <input type="text" id="laba" class="form-control rupiah input-full" placeholder="Rp" value="0" onkeyup="number_format();">
-                          </div>
-                        </div>
-                        <div class="form-group row form-inline">
-                          <label class="col-md-5 col-12">Jasa Medis</label>
-                          <div class="col-md-7 col-12">
-                            <input type="number" name="medis" id="medis_asli" class="form-control input-full" placeholder="Rp" value="0" hidden>
-                            <input type="text" id="medis" class="form-control rupiah input-full" placeholder="Rp" value="0" onkeyup="number_format();">
-                          </div>
-                        </div>
-                        <div class="form-group row form-inline">
-                          <label class="col-md-5 col-12">Pembulatan</label>
-                          <div class="col-md-7 col-12">
-                            <input type="number" name="pembulatan" id="pembulatan_asli" class="form-control input-full" placeholder="Rp" value="0" hidden>
-                            <input type="text" id="pembulatan" class="form-control rupiah input-full" placeholder="Rp" value="0" onkeyup="number_format();">
-                          </div>
-                        </div>
-                      </div>
-                      <div class="col-12">
-                        <button type="button" class="btn btn-primary float-right" id="btn-simpan">Tambahkan tindakan</button>
-                      </div>
-                    </div>
-                  </form>
-                  <div class="row">
+                <div class="row">
                     <div class="col-12">
-                      <div class="table-responsive">
-                        <table class="table table-striped" id="table_tarif" style="width: 100%;">
-                          <thead>
-                            <th style="text-align: center !important;">Jenis Tarif</th>
-                            <th style="text-align: center !important;">Fixed Cost</th>
-                            <th style="text-align: center !important;">Variable Cost</th>
-                            <th style="text-align: center !important;">Total Cost</th>
-                            <th style="text-align: center !important;">Laba</th>
-                            <th style="text-align: center !important;">Harga Jual</th>
-                            <th style="text-align: center !important;">Jasa Medis</th>
-                            <th style="text-align: center !important;">Tarif</th>
-                            <th style="text-align: center !important;">Pembulatan</th>
-                            <th style="text-align: center !important;"><i class="icon-grid"></i></th>
-                          </thead>
-                        </table>
-                      </div>
+                        <form action="" method="post" id="formTindakan" data-parsley-validate>
+                            <input name="_token" value="{{ csrf_token() }}" type="hidden" class="ignore">
+                            <input name="_method" value="POST" type="hidden" class="ignore">
+                            <input type="text" id="type-submit" hidden>
+                            <input type="hidden" id="id" name="id" class="ignore">
+                            <input type="hidden" id="tarif_id" name="tarif_id" class="ignore">
+                            <div class="form-group row align-items-center">
+                                <div class="col-md-2">
+                                    <label for="kode">Kode</label>
+                                </div>
+                                <div class="col-md-10">
+                                    <input type="text" name="kode" id="kode" class="form-control ignore required"
+                                        placeholder="Kode Tindakan">
+                                </div>
+                            </div>
+                            <div class="form-group row align-items-center">
+                                <div class="col-md-2">
+                                    <label for="tindakan">Tindakan</label>
+                                </div>
+                                <div class="col-md-10">
+                                    <input type="text" name="tindakan" id="tindakan"
+                                        class="form-control ignore required" placeholder="Tindakan">
+                                </div>
+                            </div>
+                            <div class="form-group row align-items-center">
+                                <div class="col-md-2">
+                                    <label for="jenis_tarif">Jenis Tarif</label>
+                                </div>
+                                <div class="col-md-10">
+                                    <!-- <input type="text" name="tindakan" id="tindakan" class="form-control required" placeholder="Tindakan"> -->
+                                    <select name="jenis_tarif" id="jenis_tarif" class="form-control required">
+                                        <option value="pilih" disabled selected hidden>Pilih Jenis Tarif</option>
+                                        @foreach($jenisTarifList as $jenisTarif)
+                                        <option value="{{ $jenisTarif->id }}">{{ $jenisTarif->nama_tarif_jenis }}
+                                        </option>';
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col">
+                                    <div class="form-group row align-items-center">
+                                        <div class="col-md-4">
+                                            <label for="fixed">Fixed Cost</label>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <input type="number" name="fixed" id="fixed_asli"
+                                                class="form-control required" placeholder="Rp" value="0" hidden>
+                                            <input type="text" id="fixed" class="form-control rupiah required"
+                                                placeholder="Rp" value="0" onkeyup="number_format();">
+                                        </div>
+                                    </div>
+                                    <div class="form-group row align-items-center">
+                                        <div class="col-md-4">
+                                            <label for="total">Total Cost</label>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <input type="number" name="total" id="total_asli"
+                                                class="form-control required" placeholder="Rp" value="0" hidden>
+                                            <input type="text" id="total" class="form-control rupiah required"
+                                                placeholder="Rp" value="0" disabled onkeyup="number_format();">
+                                        </div>
+                                    </div>
+                                    <div class="form-group row align-items-center">
+                                        <div class="col-md-4">
+                                            <label for="harga">Harga Jual</label>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <input type="number" name="harga" id="harga_asli"
+                                                class="form-control required" placeholder="Rp" value="0" hidden>
+                                            <input type="text" id="harga" class="form-control rupiah required"
+                                                placeholder="Rp" value="0" disabled onkeyup="number_format();">
+                                        </div>
+                                    </div>
+                                    <div class="form-group row align-items-center">
+                                        <div class="col-md-4">
+                                            <label for="tarif">Tarif</label>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <input type="number" name="tarif" id="tarif_asli"
+                                                class="form-control required" placeholder="Rp" value="0" hidden>
+                                            <input type="text" id="tarif" class="form-control rupiah required"
+                                                placeholder="Rp" value="0" disabled onkeyup="number_format();">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col">
+                                    <div class="form-group row align-items-center">
+                                        <div class="col-md-4">
+                                            <label for="variable">Variable Cost</label>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <input type="number" name="variable" id="variable_asli"
+                                                class="form-control required" placeholder="Rp" value="0" hidden>
+                                            <input type="text" id="variable" class="form-control rupiah required"
+                                                placeholder="Rp" value="0" onkeyup="number_format();">
+                                        </div>
+                                    </div>
+                                    <div class="form-group row align-items-center">
+                                        <div class="col-md-4">
+                                            <label for="laba">Laba</label>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <input type="number" name="laba" id="laba_asli"
+                                                class="form-control required" placeholder="Rp" value="0" hidden>
+                                            <input type="text" id="laba" class="form-control rupiah required"
+                                                placeholder="Rp" value="0" onkeyup="number_format();">
+                                        </div>
+                                    </div>
+                                    <div class="form-group row align-items-center">
+                                        <div class="col-md-4">
+                                            <label for="medis">Jasa Medis</label>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <input type="number" name="medis" id="medis_asli"
+                                                class="form-control required" placeholder="Rp" value="0" hidden>
+                                            <input type="text" id="medis" class="form-control rupiah required"
+                                                placeholder="Rp" value="0" onkeyup="number_format();">
+                                        </div>
+                                    </div>
+                                    <div class="form-group row align-items-center">
+                                        <div class="col-md-4">
+                                            <label for="pembulatan">Pembulatan</label>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <input type="number" name="pembulatan" id="pembulatan_asli"
+                                                class="form-control required" placeholder="Rp" value="0" hidden>
+                                            <input type="text" id="pembulatan" class="form-control rupiah required"
+                                                placeholder="Rp" value="0" onkeyup="number_format();">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <br>
+                            <button type="button" class="btn btn-primary" id="btn-simpan">Tambahkan tindakan</button>
+                        </form>
                     </div>
-                  </div>
+                    <div class="col-12">
+                        <div class="table-responsive">
+                            <table class="table table-striped" id="table_tarif" style="width: 100%;">
+                                <thead>
+                                    <th style="text-align: center !important;">Jenis Tarif</th>
+                                    <th style="text-align: center !important;">Fixed Cost</th>
+                                    <th style="text-align: center !important;">Variable Cost</th>
+                                    <th style="text-align: center !important;">Total Cost</th>
+                                    <th style="text-align: center !important;">Laba</th>
+                                    <th style="text-align: center !important;">Harga Jual</th>
+                                    <th style="text-align: center !important;">Jasa Medis</th>
+                                    <th style="text-align: center !important;">Tarif</th>
+                                    <th style="text-align: center !important;">Pembulatan</th>
+                                    <th style="text-align: center !important;"><i class="icon-grid"></i></th>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
                 </div>
-              </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal">Kembali</button>
@@ -321,10 +358,10 @@
 
         $(document).on('click', '.btn-edit', function () {
 
-            let id        = $(this).data('id');
-            let tindakan  = $(this).data('tindakan');
-            let kode      = $(this).data('kode');
-            let harga     = $(this).data('harga');
+            let id = $(this).data('id');
+            let tindakan = $(this).data('tindakan');
+            let kode = $(this).data('kode');
+            let harga = $(this).data('harga');
 
             console.log(tindakan);
 
