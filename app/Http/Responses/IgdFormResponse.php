@@ -53,8 +53,10 @@ class IgdFormResponse implements Responsable
         if ($dataOdontogram = $this->igd->odontogram!=null) {
             $dataOdontogram = $this->igd->odontogram->odontogram_detail;
         } else {
-            $lastOdontogram = LogOdontogram::where('keterangan', '=', 'Odontogram')->orderBy('id', 'desc')->first();
-            if ($lastOdontogram->count()==0) {
+            $lastOdontogram = LogOdontogram::where('keterangan', '=', 'Odontogram')
+                ->where('pasien_id', '=', $this->igd->pasien_id)
+                ->orderBy('id', 'desc')->first();
+            if ($lastOdontogram==null) {
                 $dataOdontogram = [];
             } else {
                 $dataOdontogram = $lastOdontogram->odontogram_detail;
@@ -65,12 +67,6 @@ class IgdFormResponse implements Responsable
             $dataMukosa     = $this->igd->mukosa->odontogram_detail;
         } else {
             $dataMukosa     = [];
-            $lastMukosa = LogOdontogram::where('keterangan', '=', 'Mukosa')->orderBy('id', 'desc')->first();
-            if ($lastMukosa->count()==0) {
-                $dataMukosa = [];
-            } else {
-                $dataMukosa = $lastMukosa->odontogram_detail;
-            }
         }
         $finalisasi  = LogIgd::with('dokter:id,nama')->where('log_pendaftaran_id', '=', $data['log_pendaftaran_id'])->first();
 
