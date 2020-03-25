@@ -3,18 +3,28 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+
 use App\Http\Requests\PendaftaranRequest;
 use App\Http\Responses\IgdFormResponse;
 use App\Http\Responses\RadiologiFormResponse;
-use App\MasterTeknikRadiologi;
-use App\Repositories\LogRadiologiRepository;
 use App\Http\Responses\SelectOptionResponse;
 use App\Http\Responses\SpesialisFormResponse;
+use App\Http\Responses\OralScreeningFormResponse;
+
+use App\Repositories\LogRadiologiRepository;
 use App\Repositories\LogIgdRepository;
+use App\Repositories\LogFarmasiRepository;
+use App\Repositories\LogOralScreeningRepository;
+use App\Repositories\LogSpesialisRepository;
+
 use App\Services\PendaftaranService;
 use App\Services\IgdService;
 use App\Services\RadiologiService;
+use App\Services\MasterDataService;
+
 use App\Pasien;
+use App\MasterTeknikRadiologi;
 use App\LogPendaftaran;
 use App\MasterInstalasi;
 use App\MasterUnit;
@@ -25,8 +35,6 @@ use App\Kamar;
 use App\DefaultTerapiGigi;
 use App\PasienPendidikan;
 use App\PasienPekerjaan;
-use App\Http\Responses\OralScreeningFormResponse;
-use Carbon\Carbon;
 use App\Karyawan;
 use App\LogIgd;
 use App\LogRawatInap;
@@ -36,16 +44,14 @@ use App\LogFarmasi;
 use App\LogBilling;
 use App\LogTindakan;
 use App\Models\LogType;
-use App\Repositories\LogFarmasiRepository;
-use App\Repositories\LogOralScreeningRepository;
-use App\Repositories\LogSpesialisRepository;
-use App\Services\MasterDataService;
+
 use Datatables;
 use DB;
-use Illuminate\Support\Facades\Log;
+use Carbon\Carbon;
 use View;
+use Auth;
 use Spipu\Html2Pdf\Html2Pdf;
-use Illuminate\Support\Facades\Auth;
+
 
 
 class PendaftaranController extends Controller
@@ -61,7 +67,6 @@ class PendaftaranController extends Controller
     public function index()
     {
         $data['app'] = $this->app;
-
         return view('pages.pasien.pendaftaran', $data);
     }
 
