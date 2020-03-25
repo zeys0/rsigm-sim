@@ -132,7 +132,6 @@
 
     $(document).ready(function () {
         refresh_data();
-
         $('#btn-tambah').on('click', function () {
             location.replace('{{ url("pendaftaran/form") }}');
         });
@@ -196,7 +195,7 @@
                     data: 'pasien.kelamin'
                 },
                 {
-                    data: 'action_modal',
+                    data: 'action',
                     class: 'text-center',
                     width: '20px',
                     orderable: false,
@@ -264,9 +263,6 @@
                 "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Formulir</a>" +
                 " </div>");
         });
-
-
     }
-
 </script>
 @endpush

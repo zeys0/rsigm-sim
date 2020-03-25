@@ -141,65 +141,11 @@ class PendaftaranController extends Controller
                 function ($dataPendaftaranPasien) {
                     $getRiwayatPasienList   = $dataPendaftaranPasien->riwayat_pasien;
                     $resultList             = '<b><u>' . $dataPendaftaranPasien->master_instalasi->nama . '</u></b><br>';
-                    //$getStatus            = LogRadiologi::where('log_pendaftaran_id', '=', 'pendaftaran.id')->select('status');
-                    //$dataStatus           = $getRiwayatPasienList->join('log_spesialis', 'riwayat_pasien.pasien_id', '=', 'log_spesialis.pasien_id')->select('log_spesialis.status')->get();
-
                     foreach ($getRiwayatPasienList as $riwayatPasienList) {
-                        switch ($riwayatPasienList->log_type) {
-                            case 'Oral Screening':
-                                $getOralScreening = $dataPendaftaranPasien->log_oralscreening->first();
-                                if ($getOralScreening) {
-                                    if ($getOralScreening->status == "Ready") {
-                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> Oral Screening<br>';
-                                    } else {
-                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> Oral Screening<br>';
-                                    }
-                                }
-                                break;
-                            case 'Spesialis':
-                                $getSpesialis = $dataPendaftaranPasien->log_spesialis->first();
-
-                                if ($getSpesialis) {
-                                    if ($getSpesialis->status == "Ready") {
-                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->master_unit->unit . '<br>';
-                                    } else {
-                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->master_unit->unit . '<br>';
-                                    }
-                                }
-                                break;
-                            case 'Radiologi':
-                                $getRadiologi = $dataPendaftaranPasien->log_radiologi->first();
-
-                                if ($getRadiologi) {
-                                    if ($getRadiologi->status == "Ready") {
-                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->master_unit->unit . $getRadiologi->id . '<br>';
-                                    } else {
-                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->master_unit->unit . $getRadiologi->id . '<br>';
-                                    }
-                                }
-                                break;
-                            case 'Rawat Inap':
-                                $getRawatInap = $dataPendaftaranPasien->log_rawatinap->first();
-
-                                if ($getRawatInap) {
-                                    if ($getRawatInap->status == "Ready") {
-                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->master_unit->unit . '<br>';
-                                    } else {
-                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->master_unit->unit . '<br>';
-                                    }
-                                }
-                                break;
-                            case 'IGD':
-                                $getIgd = $dataPendaftaranPasien->log_igd->first();
-
-                                if ($getIgd) {
-                                    if ($getIgd->status == "Ready") {
-                                        $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->master_unit->unit . '<br>';
-                                    } else {
-                                        $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->master_unit->unit . '<br>';
-                                    }
-                                }
-                                break;
+                        if ($riwayatPasienList->log_status=='Ready') {
+                            $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                        } else {
+                            $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
                         }
                     }
                     return $resultList;
@@ -207,14 +153,6 @@ class PendaftaranController extends Controller
             )
             ->addColumn(
                 'action',
-                function ($dataPendaftaranPasien) {
-                    return  '<a href="' . url('pendaftaran/' . $dataPendaftaranPasien->id) . '" class="btn btn-xs btn-round btn-success">
-                            <i class="la flaticon-search-2"></i> 
-                        </a>';
-                }
-            )
-            ->addColumn(
-                'action_modal',
                 function ($dataPendaftaranPasien) {
                     return  '<a class="btn btn-xs btn-round btn-success btn-trig" 
                                     data-id="' . $dataPendaftaranPasien->pasien->id . '"
@@ -239,7 +177,7 @@ class PendaftaranController extends Controller
             )
 
             ->addIndexColumn()
-            ->rawColumns(['action', 'instalasi', 'action_modal'])
+            ->rawColumns(['action', 'instalasi'])
             ->make(true);
     }
 
