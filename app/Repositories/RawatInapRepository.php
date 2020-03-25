@@ -3,9 +3,12 @@
 namespace App\Repositories;
 
 use App\LogRawatInap;
+use App\LogTindakan;
+use App\LogTindakanKaryawan;
+use Illuminate\Support\Facades\Auth;
 use App\Models\StatusTransaksi;
 use Debugbar;
-use DB;
+use Illuminate\Support\Facades\DB;
 
 class RawatInapRepository implements LogRepository
 {
@@ -63,9 +66,6 @@ class RawatInapRepository implements LogRepository
                 ->with('pendaftaran:id,nomor_pendaftaran')
                 ->with('dokter:id,nama');
         }
-
-
-
     }
 
     public function create(int $pendaftaranId, int $userId, int $pasienId, ?array $detail)
@@ -104,4 +104,64 @@ class RawatInapRepository implements LogRepository
                 ]
             );
     }
+
+    public function insertTindakan($dataTindakan ,$masterTarif, $tarif_jenis_id)
+    {
+        DB::beginTransaction();
+        try {
+
+            $LogTindakanId  = LogTindakan::create(
+                [ 
+                    'log_type'          => 'Rawat Inap',
+                    'log_table'         => 'log_rawat_inap',
+                    'tindakan_id'   => $dataTindakan['tindakan_id'],
+                    'log_id'            => $dataTindakan['log_id'],
+                    'tarif_jenis_id' => $tarif_jenis_id,
+                    'keterangan'    => $dataTindakan['keterangan_tindakan'],
+                    'kode_tindakan' => $masterTarif->masterTindakan->kode_tindakan, 
+                    'nama_tindakan' => $masterTarif->masterTindakan->tindakan, 
+                    'nama_tarif_jenis' => $masterTarif->jenisTarif->nama_tarif_jenis,
+                    'fixed_cost' => $masterTarif->fixed_cost,
+                    'variable_cost' => $masterTarif->variable_cost ,
+                    'total_cost' => $masterTarif->total_cost,  
+                    'laba' => $masterTarif->laba, 
+                    'harga_jual' => $masterTarif->harga_jual, 
+                    'jasa_medis' => $masterTarif->jasa_medis,  
+                    'tarif' => $masterTarif->tarif,
+                    'tarif_pembulatan' => $masterTarif->tarif_pembulatan, 
+                    'user_id'       => Auth::user()->id
+
+                ]
+            )->id;
+
+        
+            for ($i = 0; $i < count($dataTindakan['tenaga_medis_id']); $i++) {
+                $tes =  LogTindakanKaryawan::create(
+                    [
+                        'log_tindakan_id'   => $LogTindakanId,
+                        'karyawan_id'       => $dataTindakan['tenaga_medis_id'][$i],
+                        'sebagai'           => $dataTindakan['sebagai'][$i]
+                    ]
+                )->id;
+            }
+            DB::commit();
+            $response = array(
+                'status' => true,
+                'message' => 'Update data sukses.',
+                'note' => '',
+            );
+        } catch (\Exception $e) {
+            DB::rollback();
+            // something went wrong
+            $response = array(
+                'status' => false,
+                'message' => 'Update data gagal.',
+                'note' => $e->getMessage(),
+            );
+        }
+
+        return $response;
+    }
+
+
 }

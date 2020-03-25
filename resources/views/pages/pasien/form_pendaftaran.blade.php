@@ -471,7 +471,7 @@
                                 <div class="form-group form-inline penanggung_jawab_form">
                                     <label class="col-md-4 col-form-label" style="text-align: left;">Umur</label>
                                     <div class="col-md-8 p-0">
-                                        <input type="number" id="penanggung_jawab_umur" name="penanggung_jawab_umur"
+                                        <input tyoption_igdpe="number" id="penanggung_jawab_umur" name="penanggung_jawab_umur"
                                             class="form-control input-full" value="0" placeholder="Umur">
                                     </div>
                                 </div>
@@ -808,6 +808,12 @@
 
     $('#instalasi_id').ready(function () {
         // Search riwayat pasien Oral Screening
+        alertOralScreening();
+        instalasi_option();
+    });
+
+
+    function alertOralScreening() {
         var alertMessage = '';
         if ($('#instalasi_id').val() != 1 && $('#instalasi_id').val() != null) {
             if ($('#pasien_id').val() != null) {
@@ -820,15 +826,16 @@
                                 alertMessage =
                                     '<div class="alert alert-warning" role="alert" style="width: 100%;"> ' +
                                     '<span data-notify="icon" class="fa fa-bell"></span>' +
-                                    '<strong style="padding-left: 40px;">Pasien belum pernah melakukan Oral Screening.</strong>' +
+                                    '<strong style="padding-left: 40px;">Pasien belum melakukan Oral Screening.</strong>' +
                                     '</div>';
                             } else {
                                 alertMessage =
-                                    '<div class="alert alert-warning" role="alert" style="width: 100%;"> ' +
-                                    '<span data-notify="icon" class="fa fa-bell"></span>' +
-                                    '<strong style="padding-left: 40px;">Pasien terakhir melakukan Oral Screening pada tanggal : ' +
-                                    create_tanggal_indo(response.data['datetime']) + '</strong>' +
-                                    '</div>';
+                                '<div class="alert alert-success" role="alert" style="width: 100%;"> ' +
+                                '<span data-notify="icon" class="fa fa-bell"></span>' +
+                                '<strong style="padding-left: 40px;">Pasien terakhir melakukan Oral Screening'+ 
+                                    '<p style="padding-left:40px;">tanggal : ' +
+                                create_tanggal_indo(response.data['datetime']) + '</strong>' +
+                                '</div>';
                             }
 
                             $('#alert_oral_screening').html(alertMessage);
@@ -837,7 +844,8 @@
                             alertMessage =
                                 '<div class="alert alert-success" role="alert" style="width: 100%;"> ' +
                                 '<span data-notify="icon" class="fas fa-check"></span>' +
-                                '<strong style="padding-left: 40px;">Pasien terakhir melakukan Oral Screening pada tanggal : ' +
+                                '<strong style="padding-left: 40px;">Pasien terakhir melakukan Oral Screening'+ 
+                                    '<p style="padding-left:40px;">tanggal : ' +
                                 create_tanggal_indo(response.data['datetime']) + '</strong>' +
                                 '</div>';
                             $('#alert_oral_screening').html(alertMessage);
@@ -858,18 +866,8 @@
                 $('#alert_oral_screening').html(alertMessage);
                 $('#oral_screening').attr('checked', 'checked');
             }
-        } else {
-            alertMessage = '';
-            $('#alert_oral_screening').html(alertMessage);
-            $('#oral_screening').removeAttr('checked');
-        }
-
-        instalasi_option();
-    });
-
-    $('#instalasi_id').on('change', function () {
-        instalasi_option();
-    });
+        } 
+    }
 
     $('#unit_id').on('change', function () {
         onUnitChange();
@@ -964,8 +962,19 @@
 
     $('#pasien_id').on('change', function () {
         writeInformationPasien();
-        $('#instalasi_id').trigger('change');
+        alertOralScreening();
+        
     });
+
+    $('#pills-home-tab').click(function(){
+        $('#pasien_id').empty();
+        alertOralScreening();
+    });
+
+    $('#pills-profile-tab').click(function(){
+        $('#informasi1').empty(); 
+        $('#informasi2').empty();
+    })
 
     $('#pasien_id').select2({
         ajax: {
