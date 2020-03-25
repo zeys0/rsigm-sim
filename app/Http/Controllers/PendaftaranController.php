@@ -142,10 +142,12 @@ class PendaftaranController extends Controller
                     $getRiwayatPasienList   = $dataPendaftaranPasien->riwayat_pasien;
                     $resultList             = '<b><u>' . $dataPendaftaranPasien->master_instalasi->nama . '</u></b><br>';
                     foreach ($getRiwayatPasienList as $riwayatPasienList) {
-                        if ($riwayatPasienList->log_status=='Ready') {
-                            $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
-                        } else {
-                            $resultList .= '<i class="far fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                        if ($riwayatPasienList->log_type<>'Pendaftaran'){
+                            if ($riwayatPasienList->log_status=='Ready') {
+                                $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                            } else {
+                                $resultList .= '<i class="fas fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->log_type . '<br>';
+                            }
                         }
                     }
                     return $resultList;

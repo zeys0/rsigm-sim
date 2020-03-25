@@ -38,6 +38,13 @@ class RadiologiService
             isset($request->finalize) ? StatusTransaksi::DONE : StatusTransaksi::READY,
         );
 
+        if (isset($request->finalize)) {
+            DB::update(
+                "UPDATE riwayat_pasien SET log_status='Done' 
+                WHERE log_type='Radiologi' AND log_table='log_radiologi' AND log_id=$radiologiId;"
+            );
+        }
+
         //Upload Image Multiple
         if ($request->hasFile('radiologi_image')) {
             $gImgs = $request->radiologi_image;
