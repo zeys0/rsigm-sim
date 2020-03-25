@@ -114,6 +114,13 @@ class OralScreeningService
 
         $logOralScreeningId = $request->oral_screening_id;
 
+        if (isset($request->finalize)) {
+            DB::update(
+                "UPDATE riwayat_pasien SET log_status='Done' 
+                WHERE log_type='Oral Screening' AND log_table='log_oral_screening' AND log_id=$logOralScreeningId;"
+            );
+        }
+
         if (isset($request->diagnosa_id)) {
             $posisiGigi     = $request->posisi_gigi;
             $diagnosaId     = $request->diagnosa_id;
