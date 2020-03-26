@@ -52,8 +52,10 @@ class SpesialisFormResponse implements Responsable
         if ($dataOdontogram = $this->spesialis->odontogram!=null) {
             $dataOdontogram = $this->spesialis->odontogram->odontogram_detail;
         } else {
-            $lastOdontogram = LogOdontogram::where('keterangan', '=', 'Odontogram')->orderBy('id', 'desc')->first();
-            if ($lastOdontogram->count()==0) {
+            $lastOdontogram = LogOdontogram::where('keterangan', '=', 'Odontogram')
+                ->where('pasien_id', '=', $this->spesialis->pasien_id)    
+                ->orderBy('id', 'desc')->first();
+            if ($lastOdontogram==null) {
                 $dataOdontogram = [];
             } else {
                 $dataOdontogram = $lastOdontogram->odontogram_detail;
@@ -64,7 +66,9 @@ class SpesialisFormResponse implements Responsable
             $dataMukosa     = $this->spesialis->mukosa->odontogram_detail;
         } else {
             $dataMukosa     = [];
-            $lastMukosa = LogOdontogram::where('keterangan', '=', 'Mukosa')->orderBy('id', 'desc')->first();
+            $lastMukosa = LogOdontogram::where('keterangan', '=', 'Mukosa')
+                ->where('pasien_id', '=', $this->spesialis->pasien_id)
+                ->orderBy('id', 'desc')->first();
             if ($lastMukosa->count()==0) {
                 $dataMukosa = [];
             } else {

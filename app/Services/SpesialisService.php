@@ -45,7 +45,12 @@ class SpesialisService
                 isset($request->finalize) ? StatusTransaksi::DONE : StatusTransaksi::READY
             );
 
-            $logSpesialisId = $request->spesialis_id;
+            if (isset($request->finalize)) {
+                DB::update(
+                    "UPDATE riwayat_pasien SET log_status='Done' 
+                    WHERE log_type='Spesialis' AND log_table='log_spesialis' AND log_id=$spesialisId;"
+                );
+            }
 
             if (isset($request->id_obat)) {
                 $idObat   = $request->id_obat;
@@ -61,13 +66,13 @@ class SpesialisService
                     WHERE log_resep_id IN (
                         SELECT id FROM log_resep 
                         WHERE log_type='Spesialis' 
-                        AND log_id=$logSpesialisId
+                        AND log_id=$spesialisId
                     );
                     "
                 );
                 
                 $logResep = LogResep::where('log_type', '=', 'Spesialis')
-                    ->where('log_id', '=', $logSpesialisId)
+                    ->where('log_id', '=', $spesialisId)
                     ->where('log_table', '=', 'log_spesialis')
                     ->first('id');
                     
@@ -82,7 +87,7 @@ class SpesialisService
                         [
                             'log_type'      => 'Spesialis',
                             'log_table'     => 'log_spesialis',
-                            'log_id'        => $logSpesialisId,
+                            'log_id'        => $spesialisId,
                             'user_id'       => Auth::user()->id,
                             'dokter_id'     => $dokterId
                         ]

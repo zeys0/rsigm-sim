@@ -74,6 +74,13 @@ class RawatInapController extends Controller
                         'status'      => isset($request->finalize) ? StatusTransaksi::DONE : StatusTransaksi::READY,
                     ]
                 );
+
+            if (isset($request->finalize)) {
+                DB::update(
+                    "UPDATE riwayat_pasien SET log_status='Done' 
+                    WHERE log_type='Rawat Inap' AND log_table='log_rawat_inap' AND log_id=$request->log_id;"
+                );
+            }
             DB::commit();
             // all good
             $response = array(

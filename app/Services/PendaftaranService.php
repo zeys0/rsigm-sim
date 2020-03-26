@@ -20,11 +20,13 @@ use Illuminate\Http\Request;
 
 class PendaftaranService
 {
-    const INSTALASI_IGD = '1';
-    const INSTALASI_RAWAT_JALAN = '2';
-    const INSTALASI_RAWAT_INAP = '3';
-    const FARMASI = 8;
-    const BILLING = 17;
+    const INSTALASI_IGD         = 1;
+    const INSTALASI_RAWAT_JALAN = 2;
+    const INSTALASI_RAWAT_INAP  = 3;
+    const FARMASI               = 8;
+    const BILLING               = 17;
+
+    const UNIT_ID_ORALSCREENING = 2;
 
     protected $riwayatPasienRepository;
     protected $igdService;
@@ -48,16 +50,16 @@ class PendaftaranService
         FarmasiService $farmasiService,
         BillingService $billingService
     ) {
-        $this->riwayatPasienRepository = $riwayatPasienRepository;
-        $this->igdService = $igdService;
-        $this->oralScreeningService = $oralScreeningService;
-        $this->pasienRepository = $pasienRepository;
+        $this->riwayatPasienRepository  = $riwayatPasienRepository;
+        $this->igdService               = $igdService;
+        $this->oralScreeningService     = $oralScreeningService;
+        $this->pasienRepository         = $pasienRepository;
         $this->logPendaftaranRepository = $logPendaftaranRepository;
-        $this->logRadiologiRepository = $logRadiologiRepository;
-        $this->logSpesialisRepository = $logSpesialisRepository;
-        $this->rawatInapService = $rawatInapService;
-        $this->farmasiService = $farmasiService;
-        $this->billingService = $billingService;
+        $this->logRadiologiRepository   = $logRadiologiRepository;
+        $this->logSpesialisRepository   = $logSpesialisRepository;
+        $this->rawatInapService         = $rawatInapService;
+        $this->farmasiService           = $farmasiService;
+        $this->billingService           = $billingService;
     }
 
     /**
@@ -99,6 +101,7 @@ class PendaftaranService
             case PendaftaranService::INSTALASI_IGD:
                 $this->igdService->createLogIgd($pendaftaranId, $request->igd_type, Auth::user()->id, $pasienId, $request->keluhan, $unitId);
                 break;
+
             case PendaftaranService::INSTALASI_RAWAT_INAP:
                 //oralScreeaningGetLastId
                 if ($request->oral_screening == 'on') {
@@ -108,7 +111,7 @@ class PendaftaranService
                         ->orderBy('id', 'desc')->first();
                     $this->riwayatPasienRepository->create(
                         $pendaftaranId,
-                        $unitId,
+                        pendaftaranService::UNIT_ID_ORALSCREENING,
                         $pasienId,
                         '',
                         'Oral Screening',
@@ -129,7 +132,7 @@ class PendaftaranService
                         ->orderBy('id', 'desc')->first();
                     $this->riwayatPasienRepository->create(
                         $pendaftaranId,
-                        $unitId,
+                        pendaftaranService::UNIT_ID_ORALSCREENING,
                         $pasienId,
                         '',
                         'Oral Screening',

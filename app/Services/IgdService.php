@@ -72,7 +72,7 @@ class IgdService
         // Simpan Tindakan
         if (!empty($request->tindakan_id)) {
             $tarif_jenis_id = MasterUnit::where('id', '=', '7')->value('tarif_jenis_id');
-            $masterTarif = MasterTarif::with('masterTindakan', 'jenisTarif')
+            $masterTarif    = MasterTarif::with('masterTindakan', 'jenisTarif')
                 ->where('tindakan_id', $request->tindakan_id)
                 ->where('tarif_jenis_id', $tarif_jenis_id)
                 ->first();
