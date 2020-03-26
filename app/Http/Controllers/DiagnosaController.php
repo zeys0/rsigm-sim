@@ -82,12 +82,12 @@ class DiagnosaController extends Controller
                 );
             $response = [
                 'status' => true,
-                'message' => 'Berhasil memperbaharui data'
+                'message' => 'Update data sukses'
             ];
         } else {
             $response = [
                 'status' => false,
-                'message' => 'Gagal memperbaharui data, kode atau nama diagnosa sudah ada'
+                'message' => 'Update data gagal, kode diagnosa atau nama diagnosa sudah digunakan'
             ];
         }
 
