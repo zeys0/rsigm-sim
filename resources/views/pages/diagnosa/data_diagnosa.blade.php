@@ -3,9 +3,7 @@
 @endsection @section('body')
 <div class="panel-header bg-primary-gradient">
     <div class="page-inner py-5">
-        <div
-            class="d-flex align-items-left align-items-md-center flex-column flex-md-row"
-        >
+        <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
             <div>
                 <h2 class="text-white pb-2 fw-bold">Data Diagnosa</h2>
             </div>
@@ -13,12 +11,8 @@
           <button type="button" id="btn-tambah" class="btn btn-sm btn-white btn-round mr-2" style="font-weight: bold;">Tambah Data</button>
         </div> -->
             <div class="ml-md-auto py-2 py-md-0">
-                <button
-                    type="button"
-                    id="btn-tambah"
-                    class="btn btn-white btn-border btn-round mr-2"
-                    style="border: 2px solid white !important; margin-bottom: 10px;"
-                >
+                <button type="button" id="btn-tambah" class="btn btn-white btn-border btn-round mr-2"
+                    style="border: 2px solid white !important; margin-bottom: 10px;">
                     Tambah Data
                 </button>
             </div>
@@ -32,11 +26,7 @@
             <div class="card full-height">
                 <div class="card-body">
                     <div class="table-responsive">
-                        <table
-                            id="tabel-data"
-                            class="display table table-striped"
-                            width="100%"
-                        >
+                        <table id="tabel-data" class="display table table-striped" width="100%">
                             <thead>
                                 <tr>
                                     <th>No</th>
@@ -58,60 +48,30 @@
         <div class="modal-content">
             <div id="header-modal" class="modal-header">
                 <h4 class="modal-title" id="modal-title">Data Detail</h4>
-                <button
-                    type="button"
-                    class="close"
-                    data-dismiss="modal"
-                    aria-label="Close"
-                >
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">×</span>
                 </button>
             </div>
             <div class="modal-body">
-                <form
-                    id="form-detail"
-                    data-parsley-validate
-                    method="POST"
-                    action=""
-                >
+                <form id="form-detail" data-parsley-validate method="POST" action="">
                     {{ csrf_field() }} {{ method_field("POST") }}
                     <div class="row">
                         <div class="col-md-12">
                             <div class="form-group form-inline">
-                                <label
-                                    class="col-md-4 col-form-label"
-                                    style="text-align: left;"
-                                    >Kode</label
-                                >
+                                <label class="col-md-4 col-form-label" style="text-align: left;">Kode</label>
                                 <div class="col-md-8 p-0">
                                     <input id="id" name="id" type="hidden" />
-                                    <input
-                                        type="text"
-                                        id="kode_diagnosa"
-                                        name="kode_diagnosa"
-                                        class="form-control input-full required"
-                                        placeholder="Kode"
-                                        required
-                                        data-parsley-errors-messages-disabled
-                                    />
+                                    <input type="text" id="kode_diagnosa" name="kode_diagnosa"
+                                        class="form-control input-full required" placeholder="Kode" required
+                                        data-parsley-errors-messages-disabled />
                                 </div>
                             </div>
                             <div class="form-group form-inline">
-                                <label
-                                    class="col-md-4 col-form-label"
-                                    style="text-align: left;"
-                                    >Diagnosa</label
-                                >
-                                <div class="col-md-8 p-0"> 
-                                    <input
-                                        type="text"
-                                        id="diagnosa"
-                                        name="diagnosa"
-                                        class="form-control input-full required"
-                                        placeholder="Diagnosa"
-                                        required
-                                        data-parsley-errors-messages-disabled
-                                    />
+                                <label class="col-md-4 col-form-label" style="text-align: left;">Diagnosa</label>
+                                <div class="col-md-8 p-0">
+                                    <input type="text" id="diagnosa" name="diagnosa"
+                                        class="form-control input-full required" placeholder="Diagnosa" required
+                                        data-parsley-errors-messages-disabled />
                                 </div>
                             </div>
                         </div>
@@ -119,11 +79,7 @@
                 </form>
             </div>
             <div class="modal-footer">
-                <button
-                    type="button"
-                    class="btn btn-default pull-left"
-                    data-dismiss="modal"
-                >
+                <button type="button" class="btn btn-default pull-left" data-dismiss="modal">
                     Close
                 </button>
                 <button id="btn-simpan" type="button" class="btn btn-primary">
@@ -137,7 +93,7 @@
 @endsection('body') @push('javascript')
 <!-- javascript body here -->
 <script>
-    $(document).ready(function() {
+    $(document).ready(function () {
         var tabel = $("#tabel-data").DataTable({
             paginate: true,
             info: true,
@@ -152,16 +108,20 @@
                 url: "{{ url('admin/diagnosa/data') }}",
                 method: "POST"
             },
-            columns: [
-                {
+            columns: [{
                     data: "DT_RowIndex",
                     width: "40px",
                     class: "text-center",
                     orderable: false,
                     searchable: false
                 },
-                { data: "kode_diagnosa" },
-                { data: "diagnosa" },
+                {
+                    data: "kode_diagnosa",
+                    width: "100px"
+                },
+                {
+                    data: "diagnosa"
+                },
                 {
                     data: "action",
                     width: "50px",
@@ -172,7 +132,7 @@
             ]
         });
 
-        $("#btn-tambah").click(function() {
+        $("#btn-tambah").click(function () {
             $("#header-modal").css("background-color", "#31CE36");
             $("#header-modal").css("color", "#fff");
             $("#modal-title").html("Tambah Data");
@@ -194,7 +154,7 @@
             // $("#diagnosa").focus();
         });
 
-        $("#tabel-data").on("click", "#btn-ubah", function() {
+        $("#tabel-data").on("click", "#btn-ubah", function () {
             $("#header-modal").css("background-color", "#FFAD46");
             $("#header-modal").css("color", "#fff");
             $("#modal-title").html("Edit Data");
@@ -216,7 +176,7 @@
             $("#kode_diagnosa").focus();
         });
 
-        $("#tabel-data").on("click", "#btn-hapus", function() {
+        $("#tabel-data").on("click", "#btn-hapus", function () {
             swal({
                 title: "Hapus data",
                 text: "Apakah anda yakin akan menghapus data ini ?",
@@ -247,7 +207,7 @@
                         },
                         async: true,
                         dataType: "json",
-                        success: function(response) {
+                        success: function (response) {
                             tabel.ajax.reload();
                             swal({
                                 title: response.message,
@@ -256,7 +216,7 @@
                             });
                             $("#overlay").hide();
                         },
-                        error: function() {
+                        error: function () {
                             tabel.ajax.reload();
                             swal({
                                 title: response.message,
@@ -272,16 +232,16 @@
             });
         });
 
-        $("#btn-simpan").on("click", function() {
+        $("#btn-simpan").on("click", function () {
             if (
                 $("#form-detail")
-                    .parsley()
-                    .validate() == true
+                .parsley()
+                .validate() == true
             ) {
                 $("#overlay").show();
                 $("#form-detail")
                     .ajaxForm({
-                        success: function(response) {
+                        success: function (response) {
                             if (response.status == true) {
                                 tabel.ajax.reload();
                                 swal({
@@ -300,7 +260,7 @@
                             }
                             $("#overlay").hide();
                         },
-                        error: function() {
+                        error: function () {
                             swal({
                                 title: $(".modal-title").html(),
                                 type: "error",
@@ -313,9 +273,9 @@
             }
         });
 
-        $("#form-detail").on("keyup", function() {
+        $("#form-detail").on("keyup", function () {
             var kosong = 0;
-            $(".required").each(function(i, obj) {
+            $(".required").each(function (i, obj) {
                 if ($(this).val() == "") {
                     kosong = kosong + 1;
                 }
@@ -327,6 +287,7 @@
             }
         });
     });
+
 </script>
 
 @endpush
