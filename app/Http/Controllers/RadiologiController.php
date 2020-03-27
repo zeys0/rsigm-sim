@@ -177,7 +177,8 @@ class RadiologiController extends Controller
 
     public function teknikRadiologiUpdate(Request $request)
     {
-        $checkKode = MasterTeknikRadiologi::where('kode', '=', $request->kode)->count();
+        $checkKode = MasterTeknikRadiologi::where('kode', '=', $request->kode)
+            ->where('id', '<>', $request->id)->count();
         if ($checkKode == 0) {
             $updateTeknikRadiologi = MasterTeknikRadiologi::find($request->id)->update(
                 [
