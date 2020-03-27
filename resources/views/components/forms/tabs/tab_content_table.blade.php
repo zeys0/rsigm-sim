@@ -1,9 +1,7 @@
 <div class="tab-pane fade {{ $tabIndex == 0 ? 'show active' : '' }}"
     id="area-tab-{{ $tabIndex }}-{{ $riwayatPasien->id }}" role="tabpanel" style="min-height: 300px;">
     <div class="row">
-        @if($riwayatPasien->master_unit->tarif_jenis_id==null)
-          {{dd($riwayatPasien->log_type)}}
-        @endif
+        
         @include('pages.tindakan.form_tindakan', 
           [
             'log_type' => $riwayatPasien->log_type, 

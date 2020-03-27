@@ -22,12 +22,19 @@ class MasterDataService
         return DB::select("SELECT * FROM default_terapi_gigi");
     }
 
-    public function getTindakan(String $logType, int $masterTaridId)
+    public function getTindakan($logType, $masterTaridId)
     {
         // return DB::select("SELECT * FROM master_tindakan WHERE type='$logType' AND deleted_at IS NULL ORDER BY tindakan DESC");
         // return DB::select("SELECT * FROM master_tindakan WHERE deleted_at IS NULL ORDER BY tindakan DESC");
-        return DB::select("SELECT a.* FROM master_tindakan a INNER JOIN master_tarif b ON a.id=b.tindakan_id WHERE b.tarif_jenis_id=$masterTaridId");
-        // return DB::select("SELECT * FROM master_tindakan");
+        // return DB::select("SELECT a.* FROM master_tindakan a INNER JOIN master_tarif b ON a.id=b.tindakan_id WHERE b.tarif_jenis_id=$masterTaridId");
+        // dd($masterTaridId);
+        if ($masterTaridId=='1') {
+            return DB::select("SELECT a.* FROM master_tindakan a INNER JOIN master_tarif b ON a.id=b.tindakan_id WHERE b.tarif_jenis_id=1 AND a.deleted_at IS NULL ORDER BY a.tindakan;");
+        } elseif ($masterTaridId=='2') {
+            return DB::select("SELECT a.* FROM master_tindakan a INNER JOIN master_tarif b ON a.id=b.tindakan_id WHERE b.tarif_jenis_id=2 AND a.deleted_at IS NULL ORDER BY a.tindakan;");
+        } else {
+            return DB::select("SELECT * FROM master_tindakan WHERE deleted_at IS NULL ORDER BY tindakan DESC");
+        }
     }
 
     public function getDiagnosa($logType)
