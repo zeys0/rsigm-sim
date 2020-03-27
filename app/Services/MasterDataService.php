@@ -24,7 +24,8 @@ class MasterDataService
 
     public function getTindakan($logType)
     {
-        return DB::select("SELECT * FROM master_tindakan WHERE type='$logType' AND deleted_at IS NULL ORDER BY tindakan DESC");
+        // return DB::select("SELECT * FROM master_tindakan WHERE type='$logType' AND deleted_at IS NULL ORDER BY tindakan DESC");
+        return DB::select("SELECT * FROM master_tindakan WHERE deleted_at IS NULL ORDER BY tindakan DESC");
     }
 
     public function getDiagnosa($logType)

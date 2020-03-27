@@ -54,6 +54,7 @@ class AppServiceProvider extends ServiceProvider
         View::composer(
             'pages.tindakan.form_tindakan',
             function ($view) use ($masterDataService) {
+                // dd($view->getData()['riwayatPasien']->log_type);
                 $view->with('tindakanList', $masterDataService->getTindakan($view->getData()['riwayatPasien']->log_type));
             }
         );

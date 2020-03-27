@@ -43,7 +43,7 @@ class LogSpesialis extends Model
 
     public function tindakan() 
     {
-        return $this->hasMany('App\LogTindakan', 'log_id', 'id')->where('log_type', 'Spesialist');
+        return $this->hasMany('App\LogTindakan', 'log_id', 'id')->where('log_type', 'Spesialis');
     }
 
     public function odontogram() 

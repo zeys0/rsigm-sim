@@ -9,6 +9,9 @@ use App\LogResep;
 use App\LogFarmasi; 
 use App\LogResepDetail;
 use App\LogFarmasiDetail;
+use App\MasterTarif;
+use App\LogTindakan;
+use App\LogTindakanKaryawan;
 use App\Repositories\LogSpesialisRepository;
 use Illuminate\Http\Request;
 use Auth;
@@ -48,86 +51,65 @@ class SpesialisService
             $logSpesialisId = $request->spesialis_id;
 
             // Simpan Tindakan
-            // if (!empty($request->tindakan_id)) {
-            //     $tarif_jenis_id = MasterUnit::where('id', '=', '7')->value('tarif_jenis_id');
-            //     $masterTarif = MasterTarif::with('masterTindakan', 'jenisTarif')
-            //         ->where('tindakan_id', $request->tindakan_id)
-            //         ->where('tarif_jenis_id', $tarif_jenis_id)
-            //         ->first();
+            if (!empty($request->tindakan_id)) {
+                // $tarif_jenis_id = MasterUnit::where('id', '=', '7')->value('tarif_jenis_id');
+                $masterTarif = MasterTarif::where('tindakan_id', $request->tindakan_id)
+                    ->where('tarif_jenis_id', 2)
+                    ->first();
 
-            //     if ($masterTarif == null) {
-            //         $response = array(
-            //             'status' => false,
-            //             'message' => 'Jenis Tarif masih kosong, Harap isi tindakan' ,
-            //             'note' => ''
-            //         );
-            //         return response()->json($response);
-            //     }
+                if ($masterTarif == null) {
+                    $response = array(
+                        'status' => false,
+                        'message' => 'Jenis Tarif masih kosong, Harap isi tarif sesuai Jenis Tindakan' ,
+                        'note' => ''
+                    );
+                    // return response()->json($response);
+                } else {
+                    $LogTindakanId = LogTindakan::create(
+                        [
+                            'log_type'          => 'Spesialis',
+                            'log_table'         => 'log_spesialist',
+                            'log_id'            => $request->spesialis_id,
+                            'tindakan_id'       => $request->tindakan_id,
+                            'tarif_jenis_id'    => 2,
+                            'keterangan'        => $request->keterangan_tindakan,
+                            'kode_tindakan'     => $masterTarif->masterTindakan->kode_tindakan, 
+                            'nama_tindakan'     => $masterTarif->masterTindakan->tindakan, 
+                            'nama_tarif_jenis'  => $masterTarif->jenisTarif->nama_tarif_jenis,
+                            'fixed_cost'        => $masterTarif->fixed_cost,
+                            'variable_cost'     => $masterTarif->variable_cost ,
+                            'total_cost'        => $masterTarif->total_cost,  
+                            'laba'              => $masterTarif->laba, 
+                            'harga_jual'        => $masterTarif->harga_jual, 
+                            'jasa_medis'        => $masterTarif->jasa_medis,  
+                            'tarif'             => $masterTarif->tarif,
+                            'tarif_pembulatan'  => $masterTarif->tarif_pembulatan, 
+                            'user_id'           => Auth::user()->id
+                        ]
+                    )->id;
 
-            //     DB::beginTransaction();
-            //     try {
-
-            //         $LogTindakanId = LogTindakan::create(
-            //             [
-            //                 'log_type'      => 'IGD',
-            //                 'log_table'     => 'log_igd',
-            //                 'log_id'        => $request->igd_id,
-            //                 'tindakan_id'   => $request->tindakan_id,
-            //                 'tarif_jenis_id' => $tarif_jenis_id,
-            //                 'keterangan'    => $request->keterangan_tindakan,
-            //                 'kode_tindakan' => $masterTarif->masterTindakan->kode_tindakan, 
-            //                 'nama_tindakan' => $masterTarif->masterTindakan->tindakan, 
-            //                 'nama_tarif_jenis' => $masterTarif->jenisTarif->nama_tarif_jenis,
-            //                 'fixed_cost' => $masterTarif->fixed_cost,
-            //                 'variable_cost' => $masterTarif->variable_cost ,
-            //                 'total_cost' => $masterTarif->total_cost,  
-            //                 'laba' => $masterTarif->laba, 
-            //                 'harga_jual' => $masterTarif->harga_jual, 
-            //                 'jasa_medis' => $masterTarif->jasa_medis,  
-            //                 'tarif' => $masterTarif->tarif,
-            //                 'tarif_pembulatan' => $masterTarif->tarif_pembulatan, 
-            //                 'user_id'       => Auth::user()->id
-            //             ]
-            //         )->id;
-
-            //         if (!empty($request->tenaga_medis_id)) {
-            //             for ($i=0; $i < count($request->tenaga_medis_id); $i++) { 
-            //                 LogTindakanKaryawan::create(
-            //                     [
-            //                         'log_tindakan_id'   => $LogTindakanId,
-            //                         'karyawan_id'       => $request->tenaga_medis_id[$i],
-            //                         'sebagai'           => $request->sebagai[$i]
-            //                     ]
-            //                 );
-            //             }
-            //         }
-
-            //         DB::commit();
-            //         // all good
-            //         $response = array(
-            //             'status' => true,
-            //             'message' => 'Update data sukses.',
-            //             'note' => '',
-            //         );
-            //     } catch (\Exception $e) {
-            //         DB::rollback();
-            //         // something went wrong
-            //         $response = array(
-            //             'status' => false,
-            //             'message' => 'Update data gagal.',
-            //             'note' => $e->getMessage(),
-            //         );
-            //     }
-            // }
+                    if (!empty($request->tenaga_medis_id)) {
+                        for ($i=0; $i < count($request->tenaga_medis_id); $i++) { 
+                            LogTindakanKaryawan::create(
+                                [
+                                    'log_tindakan_id'   => $LogTindakanId,
+                                    'karyawan_id'       => $request->tenaga_medis_id[$i],
+                                    'sebagai'           => $request->sebagai[$i]
+                                ]
+                            );
+                        }
+                    }
+                }
+            }
 
             if (isset($request->id_obat)) {
-                $idObat   = $request->id_obat;
-                $namaObat   = $request->nama_obat;
-                $dosisObat   = $request->dosis_obat;
-                $jumlahObat   = $request->jumlah_obat;
-                $caraPemberianObat   = $request->cara_pemberian_obat;
-                $waktuPemberianObat   = $request->waktu_pemberian_obat;
-                $hargaJualObat   = $request->harga_obat;
+                $idObat             = $request->id_obat;
+                $namaObat           = $request->nama_obat;
+                $dosisObat          = $request->dosis_obat;
+                $jumlahObat         = $request->jumlah_obat;
+                $caraPemberianObat  = $request->cara_pemberian_obat;
+                $waktuPemberianObat = $request->waktu_pemberian_obat;
+                $hargaJualObat      = $request->harga_obat;
 
                 DB::delete( 
                     "DELETE FROM log_resep_detail 
@@ -206,16 +188,17 @@ class SpesialisService
                     }
                 }
             }
+
             DB::commit();
             $response   = array(
                 'status'        => true,
-                'message'       => 'Simpan Resep Sukses',
+                'message'       => 'Simpan Data Sukses',
             );
         } catch (\Exception $e) {
             DB::rollback();
             $response   = array(
                 'status'        => false,
-                'message'       => 'Gagal Menyimpan Resep',
+                'message'       => 'Simpan Data Gagal',
             );
         }
         return response()->json($response);
