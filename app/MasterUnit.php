@@ -23,6 +23,7 @@ class MasterUnit extends Model
         'unit',
         'log_type',
         'log_table',
+        'tarif_jenis_id',
         'deskripsi',
         'created_at',
         'updated_at',
