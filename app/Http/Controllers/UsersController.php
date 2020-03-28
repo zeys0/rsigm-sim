@@ -49,13 +49,21 @@ class UsersController extends Controller
                 ->addColumn(
                     'action',
                     function ($data) {
-                        return '<button class="btn btn-xs btn-warning btn-edit"
-                                    data-id="'              . $data->id      . '"
-                                    data-id_address="'      . $data->id_address    . '"
-                                    data-username="'        . $data->username    . '"
-                                    data-name="'            . $data->name    . '"
-                                    data-email="'           . $data->email    . '"
-                                ><i class="icon-note"></i></button>';
+                        return '<div class="btn-group">
+                                    <button class="btn btn-xs btn-warning btn-edit"
+                                        data-id="'              . $data->id         . '"
+                                        data-id_address="'      . $data->id_address . '"
+                                        data-username="'        . $data->username   . '"
+                                        data-name="'            . $data->name       . '"
+                                        data-email="'           . $data->email      . '">
+                                        <i class="icon-note"></i>
+                                    </button>
+                                    <button id="btn-hapus" class="btn btn-xs btn-danger btn-hapus" 
+                                        data-id="'              . $data->id         . '"
+                                        data-token="' . csrf_token() . '">
+                                        <i class="icon-trash"></i>
+                                    </button>
+                                </div>';
                     }
                 )
                 ->make(true);
@@ -232,7 +240,7 @@ class UsersController extends Controller
                         'name' => $request->name,
                         'email' => $request->email,
                         'users_groups_id' => $request->role,
-                        'password' => bcrypt($request->password),
+                        // 'password' => bcrypt($request->password),
                     ]
                 );
             } else {
@@ -275,11 +283,22 @@ class UsersController extends Controller
         // if (!auth()->user()->can('user.delete')) {
         //     abort(403, 'Anda Tidak Diijinkan Melakukan Aksi Ini.');
         // }
-        User::destroy($id);
+        $delete = User::destroy($id);
+        if ($delete) {
+            $response = [
+                'status' => true,
+                'message' => 'Hapus data sukses.',
+            ];
+        } else {
+            $response = [
+                'status' => false,
+                'message' => 'Hapus data gagal.',
+            ];
+        }
 
         // alert()->success('Menghapus Data User', 'Sukses')->autoclose(4500);
 
-        return redirect()->back();
+        return response()->json($response);
     }
 
     /**
@@ -326,8 +345,8 @@ class UsersController extends Controller
         $user->update(
             [
                 'name' => $request->name,
-                'email' => $request->email, 
-                'password' => $password, 
+                'email' => $request->email,
+                'password' => $password,
             ]
         );
 
