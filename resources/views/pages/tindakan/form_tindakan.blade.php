@@ -5,8 +5,8 @@
           <div class="col-md-9 col-12">
               <select id="tindakan_id-{{ $RiwayatId }}" name="tindakan_id"
                   class="form-group input-full required select2" style="width: 100%;">
-                  @foreach($tindakanList as $tindakanList)
-                  <option value="{{ $tindakanList->id }}">{{ $tindakanList->tindakan }}</option>
+                  @foreach($tindakanList as $tindakanList1)
+                  <option value="{{ $tindakanList1->id }}">{{ $tindakanList1->tindakan }}</option>
                   @endforeach
               </select>
           </div>

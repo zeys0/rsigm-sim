@@ -212,6 +212,17 @@ Route::group(
                                 Route::post('delete', 'MasterObatController@delete');
                             }
                         );
+
+                        Route::prefix('kelompokMahasiswa')->group(
+                            function () {
+                                Route::get('/', 'KelompokMahasiswaController@index');
+                                Route::post('create', 'KelompokMahasiswaController@create');
+                                Route::post('update', 'KelompokMahasiswaController@update');
+                                Route::post('delete', 'KelompokMahasiswaController@delete');
+                                Route::post('data', 'KelompokMahasiswaController@data');
+                                Route::get('dataDetail', 'KelompokMahasiswaController@dataDetail');
+                            }
+                        );
                     }
                 );
 

@@ -47,8 +47,9 @@ class SpesialisFormResponse implements Responsable
     protected function getData()
     {
         $data = $this->getMergedData();
-        $form = json_decode(MasterForm::find('Spesialis-1')->fields, true);
+        $form = json_decode(MasterForm::find('Spesialis-2')->fields, true);
         $riwayatPasien = $this->riwayatPasien;
+        $dataTindakan   = $this->spesialis->tindakan;
         if ($dataOdontogram = $this->spesialis->odontogram!=null) {
             $dataOdontogram = $this->spesialis->odontogram->odontogram_detail;
         } else {
@@ -84,7 +85,7 @@ class SpesialisFormResponse implements Responsable
 
         $finalisasi  = LogSpesialis::with('dokter:id,nama')->where('log_pendaftaran_id', '=', $data['log_pendaftaran_id'])->first();
 
-        return compact('data', 'form', 'riwayatPasien', 'dataOdontogram', 'dataMukosa', 'finalisasi', 'dataResep');
+        return compact('data', 'form', 'riwayatPasien', 'dataTindakan', 'dataOdontogram', 'dataMukosa', 'finalisasi', 'dataResep');
     }
 
     protected function getMergedData()
