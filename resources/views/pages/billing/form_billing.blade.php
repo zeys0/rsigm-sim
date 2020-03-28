@@ -180,7 +180,7 @@
                                                             <input type="hidden" class="form-control read input-table " 
                                                                 name="waktu_pemberian[]" 
                                                                 value="{{ $farmasi->waktu_pemberian }}">
-                                                                {{ $farmasi->cara_pemberian }}
+                                                                {{ $farmasi->waktu_pemberian }}
                                                         </td>
 
                                                         <td style="text-align: right;">
@@ -188,7 +188,7 @@
                                                                 class="form-control rupiah input-table" name="harga[]" 
                                                                 id="harga-{{$farmasi->id}}"
                                                                 value="{{ number_format($satuan) }}">
-                                                                {{ $farmasi->cara_pemberian }}
+                                                                {{ number_format($satuan) }}
                                                         </td>
                                                         <td style="text-align: right;">
                                                             <input type="hidden" class="form-control rupiah input-table"
