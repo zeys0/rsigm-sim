@@ -138,7 +138,7 @@
                                         <div class="table-responsive mb-3">
                                             <table class="table table-striped table-bordered"
                                                 id="tabel-data-farmasi-{{$riwayatPasien->id}}">
-                                                <thead style="text-align: center;">
+                                                <thead>
                                                     <th style="width: 50px;">No</th>
                                                     <th style="width: 150px;">Nama Obat</th>
                                                     <th style="width: 125px;">Dosis</th>
@@ -159,36 +159,42 @@
                                                         <td>{{ $loop->iteration }}</td>
                                                         <td>{{ $farmasi->nama_obat }}</td>
                                                         <td>
-                                                            <input type="text" min="0" class="form-control input-table"
-                                                                name="dosis[]" readonly value="{{ $farmasi->dosis }}">
+                                                            <input type="hidden" min="0" class="form-control input-table"
+                                                                name="dosis[]" value="{{ $farmasi->dosis }}">
+                                                                {{ $farmasi->dosis }}
                                                         </td>
-                                                        <td>
-                                                            <input type="text" min="0"
-                                                                class="form-control input-table rupiah" name="jumlah[]"
-                                                                id="jumlah-{{$farmasi->id}}" readonly
+                                                        <td style="text-align: right;">
+                                                            <input type="hidden" min="0"
+                                                                class="form-control input-table rupiah" name="jumlah[]" 
+                                                                id="jumlah-{{$farmasi->id}}" 
                                                                 value="{{ number_format($farmasi->jumlah) }}">
+                                                                {{ number_format($farmasi->jumlah) }} 
                                                         </td>
                                                         <td>
-                                                            <input type="text" class="form-control input-table"
-                                                                name="cara_pemberian[]" readonly
+                                                            <input type="hidden" class="form-control input-table" 
+                                                                name="cara_pemberian[]" 
                                                                 value="{{ $farmasi->cara_pemberian }}">
+                                                                {{ $farmasi->cara_pemberian }}
                                                         </td>
                                                         <td>
-                                                            <input type="text" class="form-control input-table"
-                                                                name="waktu_pemberian[]" readonly
+                                                            <input type="hidden" class="form-control read input-table " 
+                                                                name="waktu_pemberian[]" 
                                                                 value="{{ $farmasi->waktu_pemberian }}">
+                                                                {{ $farmasi->cara_pemberian }}
                                                         </td>
 
-                                                        <td>
-                                                            <input type="text" min="0"
-                                                                class="form-control rupiah input-table" name="harga[]"
-                                                                id="harga-{{$farmasi->id}}" readonly
+                                                        <td style="text-align: right;">
+                                                            <input type="hidden" min="0"
+                                                                class="form-control rupiah input-table" name="harga[]" 
+                                                                id="harga-{{$farmasi->id}}"
                                                                 value="{{ number_format($satuan) }}">
+                                                                {{ $farmasi->cara_pemberian }}
                                                         </td>
-                                                        <td>
-                                                            <input type="text" class="form-control rupiah input-table"
-                                                                name="total[]" id="total-{{$farmasi->id}}" readonly
+                                                        <td style="text-align: right;">
+                                                            <input type="hidden" class="form-control rupiah input-table"
+                                                                name="total[]" id="total-{{$farmasi->id}}" 
                                                                 value="{{ number_format($farmasi->harga_jual)}}">
+                                                                {{ number_format($farmasi->harga_jual) }}
                                                         </td>
                                                     </tr>
                                                     @endforeach
