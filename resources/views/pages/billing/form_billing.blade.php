@@ -56,7 +56,8 @@
                                                         <td>{{ $loop->iteration }}</td>
                                                         <td>{{ $dataBilling->kode_tindakan }}</td>
                                                         <td>{{ $dataBilling->nama_tindakan }}</td>
-                                                        <td style="display: none;">{{ $dataBilling->nama_tarif_jenis }}</td>
+                                                        <td style="display: none;">{{ $dataBilling->nama_tarif_jenis }}
+                                                        </td>
                                                         <td style="display: none;">
                                                             <input type="text" min="0"
                                                                 class="form-control input-table rupiah"
@@ -106,7 +107,7 @@
                                                                 name="tarifPembulatan[]"
                                                                 id="tarifPembulatan-{{ $dataBilling->id }}-{{ $dataBilling->log_id }}"
                                                                 value="{{ number_format($dataBilling->tarif_pembulatan) }}">
-                                                                {{ number_format($dataBilling->tarif_pembulatan) }}
+                                                            {{ number_format($dataBilling->tarif_pembulatan) }}
                                                         </td>
                                                     </tr>
                                                     @php
@@ -365,7 +366,7 @@
         $('#billingBayar').val(numeral(bayar).format('0,0'));
         var kembalian = numeral(bayar).value() - hargaTotal;
         if (kembalian < 0) {
-            $('#billingKembalian').val(kembalian);
+            $('#billingKembalian').val(numeral(kembalian).format('0,0'));
             $('#btn-simpan-billing').prop('disabled', true);
         } else {
             $('#billingKembalian').val(numeral(kembalian).format('0,0'));
@@ -414,7 +415,7 @@
         $('#billingBayar').val(numeral(bayar).format('0,0'));
         var kembalian = numeral(bayar).value() - (hasilDiskon);
         if (kembalian < 0) {
-            $('#billingKembalian').val(kembalian);
+            $('#billingKembalian').val(numeral(kembalian).format('0,0'));
             $('#btn-simpan-billing').prop('disabled', true);
         } else {
             $('#billingKembalian').val(numeral(kembalian).format('0,0'));

@@ -506,7 +506,7 @@
         $('#billingDiskon').val(numeral(diskon).format('0,0'));
         var kembalian = numeral(bayar).value() - (grandTotal - diskon);
         if (kembalian < 0) {
-            $('#billingKembalian').val(kembalian);
+            $('#billingKembalian').val(numeral(kembalian).format('0,0'));
             $('#btn-simpan-billing').prop('disabled', true);
         } else {
             $('#billingKembalian').val(numeral(kembalian).format('0,0'));
