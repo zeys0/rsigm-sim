@@ -233,26 +233,14 @@ class UsersController extends Controller
 
         DB::beginTransaction();
         try {
-            if (!empty($request->password)) {
-                $user = Users::where('id', '=', $request->id)->update(
-                    [
-                        'username' => $request->username,
-                        'name' => $request->name,
-                        'email' => $request->email,
-                        'users_groups_id' => $request->role,
-                        // 'password' => bcrypt($request->password),
-                    ]
-                );
-            } else {
-                $user = Users::where('id', '=', $request->id)->update(
-                    [
-                        'username' => $request->username,
-                        'name' => $request->name,
-                        'email' => $request->email,
-                        'users_groups_id' => $request->role,
-                    ]
-                );
-            }
+            $user = Users::where('id', '=', $request->id)->update(
+                [
+                    'username' => $request->username,
+                    'name' => $request->name,
+                    'email' => $request->email,
+                    'users_groups_id' => $request->role,
+                ]
+            );
             if ($user) {
                 $response = [
                     'status' => true,
@@ -417,7 +405,12 @@ class UsersController extends Controller
      */
     public function check_user_exist(Request $request)
     {
-        $check = User::where($request->type, '=', $request->value)->count();
+        if ($request->id != null || $request->id != '') {
+            $check = User::whereNotIn('id', [$request->id])->where($request->type, '=', $request->value)->count();
+        } else {
+            $check = User::where($request->type, '=', $request->value)->count();
+        }
+
         if ($check != 0) {
             $response = [
                 'status' => false,

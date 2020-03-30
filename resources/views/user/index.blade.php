@@ -331,21 +331,11 @@
 
         // Form script
 
-        $('#password').keyup(function () {
-            if ($('#password_confirmation').val() != $('#password').val()) {
-                $('#password_error').html('Password tidak sesuai');
-            } else {
-                $('#password_error').html('');
-                $('#password_confirm_error').html('');
-            }
-        })
-
         $('#password_confirmation').keyup(function () {
             if ($('#password_confirmation').val() != $('#password').val()) {
                 $('#password_confirm_error').html('Password tidak sesuai');
 
             } else {
-                $('#password_error').html('');
                 $('#password_confirm_error').html('');
             }
         })
@@ -362,7 +352,8 @@
                     },
                     data: {
                         type: 'username',
-                        value: $(this).val()
+                        value: $(this).val(),
+                        id: $('#id').val(),
                     },
                     success: function (response) {
                         if (response.status) {
@@ -380,35 +371,39 @@
         });
 
         $('#email').keyup(function () {
+            var emailReg = /^([\w-\.]+@([\w-]+\.)+[\w-]{2,4})?$/;
+
             if ($(this).val() == null || $(this).val() == '') {
                 $('#email_error').html('');
             } else {
-                $.ajax({
-                    url: "{{ url('user/checkUser') }}",
-                    type: 'POST',
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                    data: {
-                        type: 'email',
-                        value: $(this).val()
-                    },
-                    success: function (response) {
-                        if (response.status) {
-                            $('#email_error').html(response.message);
-                            $('#email_error').removeClass('text-danger');
-                            $('#email_error').addClass('text-success');
-
-
-                        } else {
-                            $('#email_error').html(response.message);
-                            $('#email_error').removeClass('text-success');
-                            $('#email_error').addClass('text-danger');
-
-
+                if (!emailReg.test($('#email').val())) {
+                    $('#email_error').html('Gunakan email yang valid');
+                    $('#email_error').removeClass('text-success');
+                    $('#email_error').addClass('text-danger');
+                } else {
+                    $.ajax({
+                        url: "{{ url('user/checkUser') }}",
+                        type: 'POST',
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        data: {
+                            type: 'email',
+                            value: $(this).val()
+                        },
+                        success: function (response) {
+                            if (response.status) {
+                                $('#email_error').html(response.message);
+                                $('#email_error').removeClass('text-danger');
+                                $('#email_error').addClass('text-success');
+                            } else {
+                                $('#email_error').html(response.message);
+                                $('#email_error').removeClass('text-success');
+                                $('#email_error').addClass('text-danger');
+                            }
                         }
-                    }
-                })
+                    })
+                }
             }
         });
 
