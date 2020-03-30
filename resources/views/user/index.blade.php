@@ -340,7 +340,7 @@
             }
         })
 
-        $('#username').keyup(function () {
+        $('#username').on('change', function () {
             if ($(this).val() == null || $(this).val() == '') {
                 $('#username_error').html('');
             } else {
@@ -370,7 +370,7 @@
             }
         });
 
-        $('#email').keyup(function () {
+        $('#email').on('change', function () {
             var emailReg = /^([\w-\.]+@([\w-]+\.)+[\w-]{2,4})?$/;
 
             if ($(this).val() == null || $(this).val() == '') {
