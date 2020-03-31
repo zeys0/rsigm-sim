@@ -233,7 +233,7 @@ class UsersController extends Controller
 
         try {
             DB::beginTransaction();
-            $user = Users::where('id', '=', $request->id)->update(
+            Users::where('id', '=', $request->id)->update(
                 [
                     'username' => $request->username,
                     'name' => $request->name,
