@@ -231,8 +231,8 @@ class UsersController extends Controller
             ]
         );
 
-        DB::beginTransaction();
         try {
+            DB::beginTransaction();
             $user = Users::where('id', '=', $request->id)->update(
                 [
                     'username' => $request->username,
@@ -241,12 +241,11 @@ class UsersController extends Controller
                     'users_groups_id' => $request->role,
                 ]
             );
-            if ($user) {
-                $response = [
-                    'status' => true,
-                    'message' => 'Data berhasil disimpan'
-                ];
-            }
+            DB::commit();
+            $response = [
+                'status' => true,
+                'message' => 'Data berhasil disimpan'
+            ];
         } catch (\Exception $e) {
             DB::rollback();
             $response = [
@@ -255,7 +254,6 @@ class UsersController extends Controller
             ];
         }
 
-        DB::commit();
         return response()->json($response);
     }
 
