@@ -116,6 +116,7 @@
           <table class="table table-bordered table-striped">
             <thead class="text-center">
               <th style="width: 25px">No</th>
+              <th>Kode</th>
               <th>Diagnosa</th>
               <th style="width: 100px">Jumlah</th>
             </thead>
@@ -123,6 +124,7 @@
                 @foreach ($listPenyakit as $penyakit)
                   <tr class="p-1">
                     <td class="text-center">{{ $loop->iteration }}</td>
+                    <td>{{ $penyakit->kode }}</td>
                     <td>{{ $penyakit->diagnosa }}</td>
                     <td class="text-center">{{ $penyakit->jumlah }}</td>
                   </tr>

@@ -18,9 +18,9 @@ class HomeController extends Controller
         );
 
         $data['listPenyakit'] = DB::select(
-            "SELECT count(a.diagnosa_id) as jumlah, c.diagnosa as diagnosa FROM log_odontogram_detail a
+            "SELECT count(a.diagnosa_id) as jumlah, c.diagnosa as diagnosa, c.kode_diagnosa as kode FROM log_odontogram_detail a
             INNER JOIN log_odontogram b ON a.log_odontogram_id = b.id
-            RIGHT JOIN master_diagnosa c ON a.diagnosa_id = c.id WHERE b.keterangan = 'Odontogram' GROUP BY diagnosa ORDER BY jumlah DESC;"
+            RIGHT JOIN master_diagnosa c ON a.diagnosa_id = c.id WHERE b.keterangan = 'Odontogram' GROUP BY diagnosa, kode ORDER BY jumlah DESC;"
         );
         return view('dashboard', $data);
     }
