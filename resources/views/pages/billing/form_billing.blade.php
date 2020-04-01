@@ -48,10 +48,8 @@
                                                 <tbody>
                                                     @foreach($riwayatBilling as $dataBilling)
                                                     @if($dataBilling->log_id == $log_id)
-                                                    <input type="hidden" name="logtindakanid[]"
-                                                        value="{{$dataBilling->id}}">
-                                                    <input type="hidden" name="logidpasien[]"
-                                                        value="{{$dataBilling->log_id}}">
+                                                    <input type="hidden" name="logtindakanid[]" value="{{$dataBilling->id}}">
+                                                    <input type="hidden" name="logidpasien[]" value="{{$dataBilling->log_id}}">
                                                     <tr>
                                                         <td>{{ $loop->iteration }}</td>
                                                         <td>{{ $dataBilling->kode_tindakan }}</td>

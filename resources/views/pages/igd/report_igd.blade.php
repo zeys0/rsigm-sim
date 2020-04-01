@@ -188,25 +188,14 @@
                             'status_finalisasi': 'All'
                         }
                     },
-                    columns: [{
-                            data: 'DT_RowIndex',
-                            class: 'text-center',
-                            width: '20px',
-                            orderable: false,
-                            searchable: false
-                        },
-                        {
-                            data: 'pendaftaran.nomor_pendaftaran',
-                            class: 'text-center',
-                            width: '110px'
-                        },
-                        {
-                            data: 'created_at',
-                            class: 'text-center',
-                            width: '100px',
-                            render: function (data, type, row) {
-                                return create_tanggal_indo(data);
-                            }
+                    columns: [
+                      { data: 'DT_RowIndex', class: 'text-center', width: '20px', orderable: false, searchable: false },
+                      { data: 'pendaftaran.nomor_pendaftaran', class: 'text-center', width: '110px' },
+                      { data: 'created_at', class: 'text-center', width: '100px', render: function (data, type, row) {
+                          // TODO: ganti dengan proses addColumn pada backend, jangan pakai frontend
+                          // Karena jika dilakukan search data, tidak valid  
+                        return create_tanggal_indo(data);
+                        }
                         },
                         {
                             data: 'pasien.nomor_rm',
