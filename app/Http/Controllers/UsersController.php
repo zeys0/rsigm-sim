@@ -31,10 +31,6 @@ class UsersController extends Controller
      */
     public function index(Request $request)
     {
-        // if (!auth()->user()->can('user.create')) {
-        //     abort(403, 'Anda Tidak Diijinkan Melakukan Aksi Ini.');
-        // }
-
         $roles_array = Role::all()->pluck('name', 'id');
         $roles = [];
         foreach ($roles_array as $key => $value) {
@@ -43,7 +39,7 @@ class UsersController extends Controller
         $rolesid = UsersGroups::all();
 
         if ($request->ajax()) {
-            $dataUsers = Users::with('users_groups')->where('deleted_at', '=', null)->orderBy('updated_at', 'asc');
+            $dataUsers = Users::with('users_groups')->where('deleted_at', '=', null)->orderBy('name', 'asc');
             return Datatables::of($dataUsers)
                 ->addIndexColumn()
                 ->addColumn(
@@ -199,30 +195,6 @@ class UsersController extends Controller
      */
     public function update(Request $request)
     {
-        // if (!auth()->user()->can('user.edit')) {
-        //     abort(403, 'Anda Tidak Diijinkan Melakukan Aksi Ini.');
-        // }
-        // $user_data = $request->all();
-        // $user = User::findOrFail($id);
-        // $user->update($user_data);
-
-        // $role_id = $request->input('role');
-        // $user_role = $user->roles->first();
-
-        // if ($user_role->id != $role_id) {
-        //     $user->removeRole($user_role->name);
-
-        //     $role = Role::findOrFail($role_id);
-        //     $user->assignRole($role->name);
-        // }
-
-        // $permissions = $request->input('permissions');
-
-        //$user->revokePermissionTo($permissions);
-        // $user->syncPermissions($permissions);
-
-        // alert()->success('Mengupdate Data User', 'Sukses')->autoclose(4500);
-
         $validate = $request->validate(
             [
                 'name' => 'required',
@@ -266,9 +238,6 @@ class UsersController extends Controller
      */
     public function destroy($id)
     {
-        // if (!auth()->user()->can('user.delete')) {
-        //     abort(403, 'Anda Tidak Diijinkan Melakukan Aksi Ini.');
-        // }
         $delete = User::destroy($id);
         if ($delete) {
             $response = [
@@ -281,8 +250,6 @@ class UsersController extends Controller
                 'message' => 'Hapus data gagal.',
             ];
         }
-
-        // alert()->success('Menghapus Data User', 'Sukses')->autoclose(4500);
 
         return response()->json($response);
     }
@@ -360,10 +327,6 @@ class UsersController extends Controller
      */
     public function storefotoUpload(Request $request, $id)
     {
-        // if (!auth()->user()->can('user.edit')) {
-        //     abort(403, 'Anda Tidak Diijinkan Melakukan Aksi Ini.');
-        // }
-
         $requestData = $request->all();
 
         $this->validate(
