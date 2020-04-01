@@ -116,41 +116,13 @@
             ajax: {
                 url: "{{ url('admin/teknikRadiologi') }}",
             },
-            columns: [{
-                    data: 'DT_RowIndex',
-                    searchable: false,
-                    orderable: false,
-                    width: '40px',
-                    class: 'text-center',
-
-                },
-                {
-                    data: 'kode',
-                    name: 'kode',
-                    width: '120px'
-                },
-                {
-                    data: 'nama',
-                    name: 'nama',
-                },
-                {
-                    data: 'tipe',
-                },
-                {
-                    data: 'tarif',
-                    name: 'tarif',
-                    class: 'text-right',
-                    render: $.fn.dataTable.render.number(',', '.', 0),
-                    width: '300px',
-                },
-                {
-                    data: 'action',
-                    name: 'action',
-                    orderable: false,
-                    searchable: false,
-                    width: '50px',
-                    class: 'text-center',
-                },
+            columns: [
+              { data: 'DT_RowIndex', class: 'text-center',                width: '40px', searchable: false, orderable: false,  },
+              { data: 'kode',   name: 'kode',                             width: '120px' },
+              { data: 'nama',   name: 'nama', },
+              { data: 'tipe', },
+              { data: 'tarif',  name: 'tarif', class: 'text-right',       width: '300px', render: $.fn.dataTable.render.number(',', '.', 0),  },
+              { data: 'action', name: 'action',class: 'text-center',      width: '50px', orderable: false, searchable: false,   },
             ]
         });
 

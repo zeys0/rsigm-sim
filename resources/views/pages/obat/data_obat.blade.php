@@ -139,43 +139,18 @@
             serverSide: true,
             order: [],
             ajax: {
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
+                headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
                 url: "{{ url('admin/masterObat/data') }}",
                 method: 'POST',
             },
-            columns: [{
-                    data: 'DT_RowIndex',
-                    width: '40px',
-                    class: 'text-center',
-                    orderable: false,
-                    searchable: false
-                },
-                {
-                    data: 'nama_obat'
-                },
-                {
-                    data: 'master_obat_kategori.nama_kategori'
-                },
-                {
-                    data: 'master_obat_satuan.nama_satuan'
-                },
-                {
-                    data: 'master_obat_supplier.nama_supplier'
-                },
-                {
-                    data: 'harga_jual',
-                    class: 'text-right',
-                    render: $.fn.dataTable.render.number(',', '.', 0)
-                },
-                {
-                    data: 'action',
-                    width: '50px',
-                    class: 'text-center',
-                    orderable: false,
-                    searchable: false
-                }
+            columns: [
+              { data: 'DT_RowIndex',          width: '40px', class: 'text-center', orderable: false, searchable: false },
+              { data: 'nama_obat' },
+              { data: 'master_obat_kategori.nama_kategori' },
+              { data: 'master_obat_satuan.nama_satuan' },
+              { data: 'master_obat_supplier.nama_supplier' },
+              { data: 'harga_jual',                          class: 'text-right', render: $.fn.dataTable.render.number(',', '.', 0) },
+              { data: 'action',               width: '50px', class: 'text-center', orderable: false, searchable: false }
             ]
         });
 
