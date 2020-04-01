@@ -101,24 +101,10 @@
                 url: "{{ url('admin/obat-kategori/data') }}",
                 method: 'POST',
             },
-            columns: [{
-                    data: 'DT_RowIndex',
-                    width: '40px',
-                    class: 'text-center',
-                    orderable: false,
-                    searchable: false
-                },
-                {
-                    data: 'nama_kategori',
-                },
-                {
-                    data: 'action',
-                    width: '50px',
-                    class: 'text-center',
-                    name: 'action',
-                    orderable: false,
-                    searchable: false
-                }
+            columns: [
+              { data: 'DT_RowIndex',   width: '40px',  class: 'text-center',                 orderable: false, searchable: false },
+              { data: 'nama_kategori', },
+              { data: 'action',        width: '50px',  class: 'text-center', name: 'action', orderable: false, searchable: false }
             ]
         });
 

@@ -102,33 +102,15 @@
             serverSide: true,
             order: [1, "ASC"],
             ajax: {
-                headers: {
-                    "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content")
-                },
+                headers: { "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content") },
                 url: "{{ url('admin/diagnosa/data') }}",
                 method: "POST"
             },
-            columns: [{
-                    data: "DT_RowIndex",
-                    width: "40px",
-                    class: "text-center",
-                    orderable: false,
-                    searchable: false
-                },
-                {
-                    data: "kode_diagnosa",
-                    width: "100px"
-                },
-                {
-                    data: "diagnosa"
-                },
-                {
-                    data: "action",
-                    width: "50px",
-                    class: "text-center",
-                    orderable: false,
-                    searchable: false
-                }
+            columns: [
+                { data: "DT_RowIndex",   width: "40px", class: "text-center", orderable: false, searchable: false },
+                { data: "kode_diagnosa", width: "100px" },
+                { data: "diagnosa" },
+                { data: "action",        width: "50px", class: "text-center", orderable: false, searchable: false }
             ]
         });
 

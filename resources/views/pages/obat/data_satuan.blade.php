@@ -95,30 +95,14 @@
             serverSide: true,
             order: [],
             ajax: {
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
+                headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
                 url: "{{ url('admin/obat-satuan/data') }}",
                 method: 'POST',
             },
-            columns: [{
-                    data: 'DT_RowIndex',
-                    width: '40px',
-                    class: 'text-center',
-                    orderable: false,
-                    searchable: false
-                },
-                {
-                    data: 'nama_satuan',
-                },
-                {
-                    data: 'action',
-                    width: '50px',
-                    class: 'text-center',
-                    name: 'action',
-                    orderable: false,
-                    searchable: false
-                }
+            columns: [
+              { data: 'DT_RowIndex', width: '40px', class: 'text-center',                 orderable: false, searchable: false },
+              { data: 'nama_satuan', },
+              { data: 'action',      width: '50px', class: 'text-center', name: 'action', orderable: false, searchable: false }
             ]
         });
 

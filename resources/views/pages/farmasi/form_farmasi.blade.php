@@ -72,7 +72,6 @@
                                                             name="waktu_pemberian[]"
                                                             value="{{ $farmasi->waktu_pemberian }}">
                                                         </td>
-
                                                         <td>
                                                             <input type="text" min= "0" class="form-control rupiah"
                                                             name="harga[]" id="harga-{{$farmasi->id}}"

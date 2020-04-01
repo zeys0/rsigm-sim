@@ -135,35 +135,14 @@
                 url: "{{ url('admin/masterObatSupplier/data') }}",
                 method: 'POST',
             },
-            columns: [{
-                    data: 'DT_RowIndex',
-                    width: '40px',
-                    class: 'text-center',
-                    orderable: false,
-                    searchable: false
-                },
-                {
-                    data: 'nama_supplier'
-                },
-                {
-                    data: 'npwp_supplier'
-                },
-                {
-                    data: 'alamat_supplier'
-                },
-                {
-                    data: 'telepon_supplier'
-                },
-                {
-                    data: 'email_supplier'
-                },
-                {
-                    data: 'action',
-                    width: '50px',
-                    class: 'text-center',
-                    orderable: false,
-                    searchable: false
-                }
+            columns: [
+              { data: 'DT_RowIndex', width: '40px', class: 'text-center', orderable: false, searchable: false },
+              { data: 'nama_supplier' },
+              { data: 'npwp_supplier' },
+              { data: 'alamat_supplier' },
+              { data: 'telepon_supplier' },
+              { data: 'email_supplier' },
+              { data: 'action',      width: '50px', class: 'text-center', orderable: false, searchable: false }
             ]
         });
 

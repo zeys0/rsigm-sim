@@ -174,29 +174,12 @@
                 url: "{{url('admin/users')}}",
                 type: 'get',
             },
-            columns: [{
-                    data: 'DT_RowIndex',
-                    class: 'text-center',
-                    width: '20px',
-                    orderable: false,
-                    searchable: false
-                },
-                {
-                    data: 'name',
-                },
-                {
-                    data: 'email'
-                },
-                {
-                    data: 'users_groups.groups_name'
-                },
-                {
-                    data: 'action',
-                    class: 'text-center',
-                    width: '20px',
-                    orderable: false,
-                    searchable: false
-                },
+            columns: [
+                { data: 'DT_RowIndex',          class: 'text-center', width: '20px', orderable: false, searchable: false },
+                { data: 'name', },
+                { data: 'email' },
+                { data: 'users_groups.groups_name' },
+                { data: 'action',                class: 'text-center', width: '20px', orderable: false, searchable: false },
             ]
         });
 

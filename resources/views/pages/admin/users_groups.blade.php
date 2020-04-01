@@ -99,31 +99,12 @@
         var tabel = $('#tableData').DataTable({
             processing: true,
             serverSide: true,
-            order: [
-                [1, 'asc']
-            ],
-            ajax: {
-                url: "{{ url('admin/usersGroups') }}",
-            },
-            columns: [{
-                    data: 'DT_RowIndex',
-                    searchable: false,
-                    orderable: false,
-                    width: '40px',
-                    class: 'text-center',
-
-                },
-                {
-                    data: 'groups_name',
-                },
-                {
-                    data: 'action',
-                    name: 'action',
-                    orderable: false,
-                    searchable: false,
-                    width: '50px',
-                    class: 'text-center',
-                },
+            order: [ [1, 'asc'] ],
+            ajax: { url: "{{ url('admin/usersGroups') }}", },
+            columns: [
+                { data: 'DT_RowIndex',                                       searchable: false, orderable: false, width: '40px', class: 'text-center', },
+                { data: 'groups_name', },
+                { data: 'action',          name: 'action', orderable: false, searchable: false, width: '50px', class: 'text-center', },
             ]
         });
 
@@ -221,10 +202,7 @@
 
                 if (Confirm) {
                     $.ajax({
-                        headers: {
-                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr(
-                                'content')
-                        },
+                        headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
                         url: "{{ url('admin/usersGroups/delete') }}",
                         type: "ajax",
                         method: "post",

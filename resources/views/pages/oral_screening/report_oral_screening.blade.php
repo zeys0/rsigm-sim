@@ -204,9 +204,7 @@
                         [1, 'desc']
                     ],
                     ajax: {
-                        headers: {
-                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                        },
+                        headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
                         url: "{{ url('/oralScreening/list') }}",
                         method: 'POST', 
                         data: {
@@ -216,44 +214,17 @@
                             'status_finalisasi': 'All'
                         }
                     },
-                    columns: [{
-                            data: 'DT_RowIndex',
-                            class: 'text-center',
-                            width: '20px',
-                            orderable: false,
-                            searchable: false
-                        },
-                        {
-                            data: 'pendaftaran.nomor_pendaftaran',
-                            class: 'text-center',
-                            width: '110px'
-                        },
-                        {
-                            data: 'created_at',
-                            class: 'text-center',
-                            width: '100px',
-                            render: function (data, type, row) {
+                    columns: [
+                      { data: 'DT_RowIndex',                   class: 'text-center', width: '20px', orderable: false, searchable: false },
+                      { data: 'pendaftaran.nomor_pendaftaran', class: 'text-center', width: '110px' },
+                      { data: 'created_at',                    class: 'text-center', width: '100px', render: function (data, type, row) {
                                 return create_tanggal_indo(data);
                             }
-                        },
-                        {
-                            data: 'pasien.nomor_rm',
-                            class: 'text-center',
-                            width: '100px'
-                        },
-                        {
-                            data: 'pasien.nama'
-                        },
-                        {
-                            data: 'pasien.kelamin'
-                        },
-                        {
-                            data: 'action',
-                            class: 'text-center',
-                            width: '20px',
-                            orderable: false,
-                            searchable: false
-                        }
+                      },
+                      { data: 'pasien.nomor_rm',               class: 'text-center', width: '100px' },
+                      { data: 'pasien.nama' },
+                      { data: 'pasien.kelamin' },
+                      { data: 'action',                        class: 'text-center', width: '20px', orderable: false, searchable: false }
                     ]
                 });
             }

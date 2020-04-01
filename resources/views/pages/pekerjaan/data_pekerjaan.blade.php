@@ -101,23 +101,10 @@
                 url: "{{ url('admin/pekerjaan/data') }}",
                 method: 'POST',
             },
-            columns: [{
-                    data: 'DT_RowIndex',
-                    width: '40px',
-                    class: 'text-center',
-                    orderable: false,
-                    searchable: false
-                },
-                {
-                    data: 'pekerjaan'
-                },
-                {
-                    data: 'action',
-                    width: '50px',
-                    class: 'text-center',
-                    orderable: false,
-                    searchable: false
-                }
+            columns: [
+              { data: 'DT_RowIndex', width: '40px', class: 'text-center', orderable: false, searchable: false },
+              { data: 'pekerjaan' },
+              { data: 'action',      width: '50px', class: 'text-center', orderable: false, searchable: false }
             ]
         });
 

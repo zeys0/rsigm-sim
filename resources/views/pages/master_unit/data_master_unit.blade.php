@@ -113,41 +113,18 @@
                 [3, 'asc']
             ],
             ajax: {
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
+                headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
                 url: "{{ url('admin/masterUnit/data') }}",
                 method: 'POST',
             },
-            columns: [{
-                    data: 'DT_RowIndex',
-                    width: '40px',
-                    class: 'text-center',
-                    orderable: false,
-                    searchable: false
-                },
-                {
-                    data: 'master_departemen.master_instalasi.nama'
-                },
-                {
-                    data: 'master_departemen.nama'
-                },
-                {
-                    data: 'unit'
-                },
-                {
-                    data: 'deskripsi'
-                },
-                {
-                    data: 'master_jenis_tarif.nama_tarif_jenis'
-                },
-                {
-                    data: 'action',
-                    width: '50px',
-                    class: 'text-center',
-                    orderable: false,
-                    searchable: false
-                }
+            columns: [
+                { data: 'DT_RowIndex', width: '40px', class: 'text-center', orderable: false, searchable: false },
+                { data: 'master_departemen.master_instalasi.nama' },
+                { data: 'master_departemen.nama' },
+                { data: 'unit' },
+                { data: 'deskripsi' },
+                { data: 'master_jenis_tarif.nama_tarif_jenis' },
+                { data: 'action',      width: '50px', class: 'text-center', orderable: false, searchable: false }
             ]
         });
 
