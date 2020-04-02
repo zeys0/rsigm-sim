@@ -116,7 +116,7 @@ class RawatInapRepository implements LogRepository
                     'log_table'         => 'log_rawat_inap',
                     'tindakan_id'       => $dataTindakan['tindakan_id'],
                     'log_id'            => $dataTindakan['log_id'],
-                    'pasien_id'         => $request->pasien_id,
+                    'pasien_id'         => $dataTindakan['pasien_id'],
                     'tarif_jenis_id'    => $tarif_jenis_id,
                     'keterangan'        => $dataTindakan['keterangan_tindakan'],
                     'kode_tindakan'     => $masterTarif->masterTindakan->kode_tindakan, 

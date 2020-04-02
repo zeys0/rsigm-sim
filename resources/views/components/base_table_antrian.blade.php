@@ -115,7 +115,7 @@
                 data: {
                     'status_finalisasi': 'Ready',
                     @if(!empty($unit_id))
-                      'unit_id': "{{$unit_id}}
+                      'unit_id': "{{$unit_id}}"
                     @endif
                 }
             },
