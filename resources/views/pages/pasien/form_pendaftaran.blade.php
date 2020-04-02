@@ -156,13 +156,11 @@
                                             </div>
                                         </div>
                                         <div class="form-group form-inline">
-                                            <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal
-                                                Lahir</label>
-                                            <div class="col-md-8 p-0">
-                                                <input type="text" id="tanggal_lahir" name="tanggal_lahir"
-                                                    class="form-control input-full tanggal" placeholder="Tanggal Lahir"
-                                                    value="{{ date('d-m-Y') }}">
-                                            </div>
+                                          <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Lahir</label>
+                                          <div class="col-md-8 p-0">
+                                            <input type="text" id="tanggal_lahir" name="tanggal_lahir" class="form-control input-full tanggal" placeholder="Tanggal Lahir" value="{{ date('d-m-Y') }}" onchange="getUmur(this);">
+                                            <span id="informasi_umur"></span>
+                                          </div>
                                         </div>
                                         <div class="form-group form-inline">
                                             <label class="col-md-4 col-form-label" style="text-align: left;">Golongan
@@ -854,15 +852,14 @@
                     }
                 });
             } else {
-                alertMessage =
-                    '<div class="m-alert m-alert--icon alert alert-warning" role="alert" style="width: 100%;"> ' +
-                    '<div class="m-alert__icon">' +
-                    '<i class="la la-warning"></i>' +
-                    '</div>' +
-                    '<div class="m-alert__text">' +
-                    '<strong>Pasien Baru harus melakukan Oral Screening !</strong>' +
-                    '</div>' +
-                    '</div>';
+                alertMessage =  '<div class="m-alert m-alert--icon alert alert-warning" role="alert" style="width: 100%;"> ' +
+                                '<div class="m-alert__icon">' +
+                                '<i class="la la-warning"></i>' +
+                                '</div>' +
+                                '<div class="m-alert__text">' +
+                                '<strong>Pasien Baru harus melakukan Oral Screening !</strong>' +
+                                '</div>' +
+                                '</div>';
                 $('#alert_oral_screening').html(alertMessage);
                 $('#oral_screening').attr('checked', 'checked');
             }
@@ -870,18 +867,18 @@
     }
 
     $('#unit_id').on('change', function () {
-        onUnitChange();
+      onUnitChange();
     });
 
     function onUnitChange() {
-        switch ($('#unit_id').val()) {
-            case '1':
-                $('#option_teknik_radiologi').show();
-                break;
-            default:
-                $('#option_teknik_radiologi').hide();
-                break;
-        }
+      switch ($('#unit_id').val()) {
+        case '1':
+          $('#option_teknik_radiologi').show();
+          break;
+        default:
+          $('#option_teknik_radiologi').hide();
+          break;
+      }
     }
 
     $('#btn-batal').on('click', function () {
@@ -923,47 +920,45 @@
     }
 
     function instalasi_option() {
-        switch ($('#instalasi_id').val()) {
-            case '1':
-                $('#option_igd').show();
-                $('#igd_type').prop("disabled", false);
-                $('#option_unit').hide();
-                $('#rawat_jalan').prop("disabled", true);
-                $('#rawat_inap').prop("disabled", true);
-
-                break;
-            case '2':
-                $('#option_igd').hide();
-                $('#igd_type').prop("disabled", true);
-                $('#option_unit').show();
-                $('#rawat_jalan').prop("disabled", false);
-                $('#rawat_inap').prop("disabled", true);
-                break;
-            case '3':
-                $('#unit_id').val('2').trigger('change');
-                $('#option_igd').hide();
-                $('#option_unit').hide();
-                $('#igd_type').prop("disabled", true);
-                $('#rawat_jalan').prop("disabled", true);
-                $('#rawat_inap').prop("disabled", false);
-                break;
-            case '':
-                $('#option_igd').hide();
-                $('#option_unit').hide();
-                $('#igd_type').prop("disabled", true);
-                $('#rawat_jalan').prop("disabled", true);
-                $('#rawat_inap').prop("disabled", true);
-                break;
-            default:
-                $('#option_igd').hide();
-                $('#option_unit').hide();
-        }
+      switch ($('#instalasi_id').val()) {
+        case '1':
+          $('#option_igd').show();
+          $('#igd_type').prop("disabled", false);
+          $('#option_unit').hide();
+          $('#rawat_jalan').prop("disabled", true);
+          $('#rawat_inap').prop("disabled", true);
+          break;
+        case '2':
+          $('#option_igd').hide();
+          $('#igd_type').prop("disabled", true);
+          $('#option_unit').show();
+          $('#rawat_jalan').prop("disabled", false);
+          $('#rawat_inap').prop("disabled", true);
+          break;
+        case '3':
+          $('#unit_id').val('2').trigger('change');
+          $('#option_igd').hide();
+          $('#option_unit').hide();
+          $('#igd_type').prop("disabled", true);
+          $('#rawat_jalan').prop("disabled", true);
+          $('#rawat_inap').prop("disabled", false);
+          break;
+        case '':
+          $('#option_igd').hide();
+          $('#option_unit').hide();
+          $('#igd_type').prop("disabled", true);
+          $('#rawat_jalan').prop("disabled", true);
+          $('#rawat_inap').prop("disabled", true);
+          break;
+        default:
+          $('#option_igd').hide();
+          $('#option_unit').hide();
+      }
     }
 
     $('#pasien_id').on('change', function () {
-        writeInformationPasien();
-        alertOralScreening();
-        
+      writeInformationPasien();
+      alertOralScreening();
     });
 
     $('#pills-home-tab').click(function(){
@@ -1218,8 +1213,7 @@
         $container.find(".select2-result-repository__address").append('PROVINSI : ' + repo.wilayah_kota.wilayah_provinsi
             .nama);
         $container.find(".select2-result-repository__birthday").append('KOTA : ' + repo.wilayah_kota.nama);
-        // $container.find(".select2-result-repository__phone").append(repo.nomor_rm);
-
+        
         return $container;
     }
 
@@ -1294,32 +1288,16 @@
         }
     }
 
-    $(document).on('click', '#btn-simpan-billing', function () {
-
-        var form_data = $('#logTindakanForm').serialize();
-        console.log('click btn');
-        $.ajax({
-            url: "{{ url('pendaftaran/billing/update') }}",
-            type: "POST",
-            data: form_data,
-            success: function (response) {
-                console.log("kliked")
-                if (response.status) {
-                    swal({
-                        title: response.message,
-                        type: 'success',
-                        icon: 'success'
-                    });
-                } else {
-                    swal({
-                        title: response.message,
-                        type: 'error',
-                        icon: 'error'
-                    })
-                }
-            }
-        })
-    });
-
+    function getUmur(dateString) {
+        var today = new Date();
+        var birthDate = new Date(dateString);
+        var age = today.getFullYear() - birthDate.getFullYear();
+        var m = today.getMonth() - birthDate.getMonth();
+        if (m < 0 || (m === 0 && today.getDate() < birthDate
+                .getDate())) {
+            age--;
+        }
+        $('#informasi_umur').html(age);
+    }
 </script>
 @endpush
