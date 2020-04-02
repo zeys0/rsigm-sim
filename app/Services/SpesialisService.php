@@ -75,6 +75,7 @@ class SpesialisService
                             'log_type'          => 'Spesialis',
                             'log_table'         => 'log_spesialist',
                             'log_id'            => $request->spesialis_id,
+                            'pasien_id'         => $request->pasien_id,
                             'tindakan_id'       => $request->tindakan_id,
                             'tarif_jenis_id'    => 2,
                             'keterangan'        => $request->keterangan_tindakan,

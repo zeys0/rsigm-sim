@@ -111,9 +111,6 @@
                       <th style="text-align: center; vertical-align: middle;">Kode</th>
                       <th style="text-align: center; vertical-align: middle;">Tindakan</th>
                       <th style="text-align: center; vertical-align: middle;">Biaya</th>
-                      <th style="text-align: center; vertical-align: middle;">
-                        <i class="icon-grid"></i>
-                      </th>
                     </tr>
                   </thead>
                 </table>
@@ -164,8 +161,7 @@
         { data: 'tanggal' },
         { data: 'layanan.kode_tindakan' },
         { data: 'layanan.tindakan' },
-        { data: 'tarif_pembulatan' },
-        { data: 'tanggal',                        class: 'text-center', width: '20px', orderable: false, searchable: false }
+        { data: 'tarif',                class: 'text-right' }
       ]
     });
   }

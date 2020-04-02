@@ -91,24 +91,25 @@ class IgdService
 
                 $LogTindakanId = LogTindakan::create(
                     [
-                        'log_type'      => 'IGD',
-                        'log_table'     => 'log_igd',
-                        'log_id'        => $request->igd_id,
-                        'tindakan_id'   => $request->tindakan_id,
-                        'tarif_jenis_id' => $tarif_jenis_id,
-                        'keterangan'    => $request->keterangan_tindakan,
-                        'kode_tindakan' => $masterTarif->masterTindakan->kode_tindakan, 
-                        'nama_tindakan' => $masterTarif->masterTindakan->tindakan, 
-                        'nama_tarif_jenis' => $masterTarif->jenisTarif->nama_tarif_jenis,
-                        'fixed_cost' => $masterTarif->fixed_cost,
-                        'variable_cost' => $masterTarif->variable_cost ,
-                        'total_cost' => $masterTarif->total_cost,  
-                        'laba' => $masterTarif->laba, 
-                        'harga_jual' => $masterTarif->harga_jual, 
-                        'jasa_medis' => $masterTarif->jasa_medis,  
-                        'tarif' => $masterTarif->tarif,
-                        'tarif_pembulatan' => $masterTarif->tarif_pembulatan, 
-                        'user_id'       => Auth::user()->id
+                        'log_type'          => 'IGD',
+                        'log_table'         => 'log_igd',
+                        'log_id'            => $request->igd_id,
+                        'pasien_id'         => $request->pasien_id,
+                        'tindakan_id'       => $request->tindakan_id,
+                        'tarif_jenis_id'    => $tarif_jenis_id,
+                        'keterangan'        => $request->keterangan_tindakan,
+                        'kode_tindakan'     => $masterTarif->masterTindakan->kode_tindakan, 
+                        'nama_tindakan'     => $masterTarif->masterTindakan->tindakan, 
+                        'nama_tarif_jenis'  => $masterTarif->jenisTarif->nama_tarif_jenis,
+                        'fixed_cost'        => $masterTarif->fixed_cost,
+                        'variable_cost'     => $masterTarif->variable_cost ,
+                        'total_cost'        => $masterTarif->total_cost,  
+                        'laba'              => $masterTarif->laba, 
+                        'harga_jual'        => $masterTarif->harga_jual, 
+                        'jasa_medis'        => $masterTarif->jasa_medis,  
+                        'tarif'             => $masterTarif->tarif,
+                        'tarif_pembulatan'  => $masterTarif->tarif_pembulatan, 
+                        'user_id'           => Auth::user()->id
                     ]
                 )->id;
 

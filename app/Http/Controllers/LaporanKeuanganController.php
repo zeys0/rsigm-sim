@@ -33,9 +33,22 @@ class LaporanKeuanganController extends Controller
             //             </div>';
             // })
             ->addColumn(
+                'dokter', 
+                function ($dataPendapatan) {
+                    dd($dataPendapatan->tindakan_karyawan->karyawan);
+                    return $dataPendapatan->tindakan_karyawan->karyawan->nama;
+                }
+            )
+            ->addColumn(
                 'tanggal', 
                 function ($dataPendapatan) {
                     return date('Y-m-d', strtotime($dataPendapatan->created_at));
+                }
+            )
+            ->addColumn(
+                'tarif', 
+                function ($dataPendapatan) {
+                    return number_format($dataPendapatan->tarif_pembulatan);
                 }
             )
             // ->rawColumns(['action'])

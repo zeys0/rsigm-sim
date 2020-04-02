@@ -16,6 +16,7 @@ class LogTindakan extends Model
         'log_type',
         'log_table',
         'log_id',
+        'pasien_id',
         'tindakan_id',
         'tarif_jenis_id',
         'keterangan',
@@ -34,6 +35,11 @@ class LogTindakan extends Model
         'tarif_pembulatan'
     ];
 
+    public function tindakan_karyawan()
+    {
+        return $this->hasMany('App\LogTindakanKaryawan', 'log_tindakan_id', 'id');
+    }
+
     public function layanan()
     {
         return $this->belongsTo('App\MasterTindakan', 'tindakan_id', 'id');
@@ -42,10 +48,5 @@ class LogTindakan extends Model
     public function tenaga_medis()
     {
         return $this->hasMany('App\LogTindakanKaryawan', 'log_tindakan_id', 'id');
-    }
-
-    public function karyawan()
-    {
-        return $this->belongsTo('App\Karyawan', 'user_id', 'id');
     }
 }
