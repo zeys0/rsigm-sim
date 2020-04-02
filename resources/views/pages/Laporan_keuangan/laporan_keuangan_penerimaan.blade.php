@@ -156,11 +156,11 @@
       columns: [
         { data: 'DT_RowIndex',                    class: 'text-center', width: '20px', orderable: false, searchable: false },
         { data: 'tanggal',                        class: 'text-center', width: '110px' },
-        { data: 'tanggal',                class: 'text-center', width: '100px' },
-        { data: 'tanggal' },
-        { data: 'tanggal' },
+        { data: 'pasien.nomor_rm',                class: 'text-center', width: '100px' },
+        { data: 'pasien.nama' },
+        { data: 'dokter'                },
         { data: 'layanan.kode_tindakan' },
-        { data: 'layanan.tindakan' },
+        { data: 'layanan.tindakan'      },
         { data: 'tarif',                class: 'text-right' }
       ]
     });

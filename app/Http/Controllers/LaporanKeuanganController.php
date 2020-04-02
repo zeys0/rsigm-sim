@@ -21,28 +21,28 @@ class LaporanKeuanganController extends Controller
         $dataPendapatan = LogTindakan::where(DB::raw('LEFT(created_at, 10)'), '>=', date('Y-m-d', strtotime($request->tanggal_awal)))
             ->where(DB::raw('LEFT(created_at, 10)'), '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))
             ->with('layanan')
+            ->with('pasien:id,nama,nomor_rm')
+            ->with('tindakan_karyawan')
             ->get();
         
         return Datatables::of($dataPendapatan)
             ->with('total_sum', $dataPendapatan->sum('tarif_pembualatan'))
-            // ->addColumn('action', function ($data) {
-            //     return '<div class="btn-group">
-            //                 <button type="button" id="btn-lihat" class="btn btn-sm btn-secondary" 
-            //                 data-id="'    .   $data->id_jual   . '" 
-            //                 ><i class="fas fa-search-plus"></i></button>
-            //             </div>';
-            // })
-            ->addColumn(
-                'dokter', 
-                function ($dataPendapatan) {
-                    dd($dataPendapatan->tindakan_karyawan->karyawan);
-                    return $dataPendapatan->tindakan_karyawan->karyawan->nama;
-                }
-            )
             ->addColumn(
                 'tanggal', 
                 function ($dataPendapatan) {
                     return date('Y-m-d', strtotime($dataPendapatan->created_at));
+                }
+            )
+            ->addColumn(
+                'dokter', 
+                function ($dataPendapatan) {
+                    $columnDokter = '';
+                    foreach ($dataPendapatan->tindakan_karyawan as $listDokter) {
+                        if (substr($listDokter->sebagai, 0, 6)=='Dokter') {
+                            $columnDokter .= $listDokter->karyawan->nama . '<br>';
+                        }
+                    }
+                    return $columnDokter;
                 }
             )
             ->addColumn(
@@ -51,7 +51,7 @@ class LaporanKeuanganController extends Controller
                     return number_format($dataPendapatan->tarif_pembulatan);
                 }
             )
-            // ->rawColumns(['action'])
+            ->rawColumns(['dokter'])
             ->addIndexColumn()
             ->make(true);
     }

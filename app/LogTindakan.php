@@ -39,7 +39,7 @@ class LogTindakan extends Model
     {
         return $this->hasMany('App\LogTindakanKaryawan', 'log_tindakan_id', 'id');
     }
-
+    
     public function layanan()
     {
         return $this->belongsTo('App\MasterTindakan', 'tindakan_id', 'id');
@@ -48,5 +48,10 @@ class LogTindakan extends Model
     public function tenaga_medis()
     {
         return $this->hasMany('App\LogTindakanKaryawan', 'log_tindakan_id', 'id');
+    }
+
+    public function pasien()
+    {
+        return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
     }
 }
