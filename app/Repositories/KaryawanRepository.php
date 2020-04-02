@@ -44,7 +44,7 @@ class KaryawanRepository
 
     public function getAllPerawat()
     {
-        return Karyawan::where('tipe', '=', 'Karyawan')->get();
+        return Karyawan::where('tipe', '=', 'Perawat')->get();
     }
 
     public function getPerawatbyName(string $query, int $limit, int $offset = 0)
