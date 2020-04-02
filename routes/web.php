@@ -126,6 +126,7 @@ Route::group(
                                 Route::post('storeondotogram/{id}', 'PasienController@dataRiwayatPasienOndotogram');
                                 Route::post('dataPasien', 'PasienController@dataListPasien');
                                 Route::post('updateAlergi', 'PasienController@updateAlergi');
+                                Route::get('getPasien', 'PasienController@getPasien');
                             }
                         );
 
@@ -260,6 +261,7 @@ Route::group(
                         Route::get('dataDetailRawatInap', 'RawatInapController@formRawatInap');
                         Route::get('print/pdf/lapRawatInap', 'MasterPrintLaporanController@lapRawatInapToPdf');
                         Route::get('print/excel/lapRawatInap', 'MasterPrintLaporanController@lapRawatInapToExcel');
+                        Route::get('pasien', 'RawatInapController@dataPasienSelectOption');
                     }
                 );
 
