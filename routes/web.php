@@ -292,7 +292,7 @@ Route::group(
                         Route::get('print/excel/lapOralScreening', 'MasterPrintLaporanController@lapOralScreeningToExcel');
                     }
                 );
-            } 
+            }
         );
 
         Route::prefix('user')->group(
@@ -439,6 +439,7 @@ Route::group(
                 Route::post('list', 'SpesialisController@list');
                 Route::get('{id}', 'SpesialisController@show');
                 Route::post('update', 'SpesialisController@update');
+                Route::post('getInformation', 'SpesialisController@getSpesialisInformation');
             }
         );
     }
