@@ -54,7 +54,13 @@
         </td>
       </tr>
       <tr>
-        <td colspan="2"><hr></td>
+        <td colspan="2">
+          <table style="margin-bottom: 10px;">
+            <tr> 
+                <td colspan="2" style="border-radius: 10px; border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; width: 720px; margin: 5px;"> <b style="margin-left: 10px;">a leading islamic dental education and service</b> </td>
+            </tr>
+          </table>
+        </td>
       </tr>
       <tr>
         <td colspan="2" style="border: 0px solid black; padding: 5px; color:black; font-size: 16px; font-weight: bold; text-align: center;">
