@@ -132,6 +132,16 @@
               </td>
             </tr>
             <tr>
+              <td style="width: 200px;">TANGGAL LAHIR</td>
+              <td style="width: 010px;">:</td>
+              <td style="width: 400px;">{{ Carbon\Carbon::create(date('Y-m-d', strtotime($data->pasien->tanggal_lahir)))->locale('id')->isoFormat('Do MMMM YYYY') }} </td>
+            </tr>
+            <tr>
+              <td style="width: 200px;">UMUR</td>
+              <td style="width: 010px;">:</td>
+              <td style="width: 400px;">{{ Carbon\Carbon::parse($data->pasien->tanggal_lahir)->age }} </td>
+            </tr>
+            <tr>
               <td style="width: 200px;">JENIS KELAMIN</td>
               <td style="width: 010px;">:</td>
               <td style="width: 400px;">
@@ -150,7 +160,7 @@
               </td>
             </tr>
             <tr>
-              <td style="width: 200px;">PEKERJAAN </td>
+              <td style="width: 200px;">PEKERJAAN </td> 
               <td style="width: 010px;">:</td>
               <td style="width: 400px;">
                 @if($data->pasien->pasien_pekerjaa === null)
@@ -235,7 +245,7 @@
               <td style="width: 010px;">:</td>
               <td style="width: 400px;">
                 @if(!empty($dataDetail))
-                  ORANG LAIN
+                  {{ $dataDetail->penangung_jawab_hubungan }}
                 @else 
                   DIRI SENDIRI
                 @endif
@@ -248,7 +258,7 @@
                 @if(!empty($dataDetail->penanggung_jawab_nama))
                   {{ strtoupper($dataDetail->penanggung_jawab_nama) }}
                 @else
-                  -
+                  {{ strtoupper($data->pasien->nama )}}
                 @endif
               </td>
             </tr>
