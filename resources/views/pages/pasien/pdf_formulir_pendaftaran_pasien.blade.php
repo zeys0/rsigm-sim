@@ -54,7 +54,13 @@
         </td>
       </tr>
       <tr>
-        <td colspan="2"><hr></td>
+        <td colspan="2">
+          <table style="margin-bottom: 10px;">
+            <tr> 
+                <td colspan="2" style="border-radius: 10px; border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; width: 720px; margin: 5px;"> <b style="margin-left: 10px;">a leading islamic dental education and service</b> </td>
+            </tr>
+          </table>
+        </td>
       </tr>
       <tr>
         <td colspan="2" style="border: 0px solid black; padding: 5px; color:black; font-size: 16px; font-weight: bold; text-align: center;">
@@ -132,6 +138,16 @@
               </td>
             </tr>
             <tr>
+              <td style="width: 200px;">TANGGAL LAHIR</td>
+              <td style="width: 010px;">:</td>
+              <td style="width: 400px;">{{ Carbon\Carbon::create(date('Y-m-d', strtotime($data->pasien->tanggal_lahir)))->locale('id')->isoFormat('Do MMMM YYYY') }} </td>
+            </tr>
+            <tr>
+              <td style="width: 200px;">UMUR</td>
+              <td style="width: 010px;">:</td>
+              <td style="width: 400px;">{{ Carbon\Carbon::parse($data->pasien->tanggal_lahir)->age }} </td>
+            </tr>
+            <tr>
               <td style="width: 200px;">JENIS KELAMIN</td>
               <td style="width: 010px;">:</td>
               <td style="width: 400px;">
@@ -150,7 +166,7 @@
               </td>
             </tr>
             <tr>
-              <td style="width: 200px;">PEKERJAAN </td>
+              <td style="width: 200px;">PEKERJAAN </td> 
               <td style="width: 010px;">:</td>
               <td style="width: 400px;">
                 @if($data->pasien->pasien_pekerjaa === null)
@@ -235,7 +251,7 @@
               <td style="width: 010px;">:</td>
               <td style="width: 400px;">
                 @if(!empty($dataDetail))
-                  ORANG LAIN
+                  {{ $dataDetail->penangung_jawab_hubungan }}
                 @else 
                   DIRI SENDIRI
                 @endif
@@ -248,7 +264,7 @@
                 @if(!empty($dataDetail->penanggung_jawab_nama))
                   {{ strtoupper($dataDetail->penanggung_jawab_nama) }}
                 @else
-                  -
+                  {{ strtoupper($data->pasien->nama )}}
                 @endif
               </td>
             </tr>
