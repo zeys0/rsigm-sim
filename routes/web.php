@@ -51,6 +51,7 @@ Route::group(
         Route::prefix('dashboard')->group(
             function () {
                 Route::get('countData', 'DashboardController@headerCount');
+                Route::post('countPengunjung', 'DashboardController@pengunjungHarian');
             }
         );
 
