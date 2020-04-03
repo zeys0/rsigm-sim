@@ -359,9 +359,15 @@
               </div>
               <div class="col-md-6 col-12">
                 <div class="form-group form-inline penanggung_jawab_form">
-                  <label class="col-md-4 col-form-label" style="text-align: left;">Penanggung Jawab</label>
+                  <label class="col-md-4 col-form-label" style="text-align: left;">Nama Penanggung Jawab</label>
                   <div class="col-md-8 p-0">
                     <input type="text" id="penanggung_jawab_nama" name="penanggung_jawab_nama" class="form-control input-full" value="" placeholder="Penanggung Jawab">
+                  </div>
+                </div>
+                <div class="form-group form-inline penanggung_jawab_form">
+                  <label class="col-md-4 col-form-label" style="text-align: left;">Hubungan Dengan Pasien</label>
+                  <div class="col-md-8 p-0">
+                    <input type="text" id="penanggung_jawab_hubungan" name="penanggung_jawab_hubungan" class="form-control input-full" value="" placeholder="Hubungan Dengan Pasien">
                   </div>
                 </div>
                 <div class="form-group form-inline penanggung_jawab_form">
@@ -677,6 +683,7 @@
                             $('#overlay').hide();
                             swal({
                                 title: response.message,
+                                text: response.note,
                                 type: 'error',
                                 icon: 'error',
                             });
