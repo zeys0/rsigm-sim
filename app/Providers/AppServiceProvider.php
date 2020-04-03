@@ -66,6 +66,13 @@ class AppServiceProvider extends ServiceProvider
         );
 
         View::composer(
+            'pages.tindakan.form_tindakan',
+            function ($view) use ($karyawanRepository) {
+                $view->with('tenagaMedisList', $karyawanRepository->getTenagaMedis());
+            }
+        );
+
+        View::composer(
             'pages.rujukan.form_rujukan_eksternal',
             function ($view) use ($karyawanRepository) {
                 $view->with('dokterList', $karyawanRepository->getAllDokter());
