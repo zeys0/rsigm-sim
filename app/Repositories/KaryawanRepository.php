@@ -75,7 +75,8 @@ class KaryawanRepository
      * 
      * @return mixed
      */
-    public function getTenagaMedis(){
+    public function getTenagaMedis()
+    {
         return Karyawan::where('deleted_at', '=', null)->get();
     }
 }
