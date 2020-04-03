@@ -78,7 +78,7 @@ class PendaftaranService
                 'penanggung_jawab_nama'         => $request->penanggung_jawab_nama,
                 'penanggung_jawab_ktp'          => $request->penanggung_jawab_ktp,
                 'penanggung_jawab_umur'         => $request->penanggung_jawab_umur,
-                // 'penangung_jawab_hubungan'      => $request->penanggung_jawab_hubungan,
+                'penangung_jawab_hubungan'      => $request->penanggung_jawab_hubungan,
                 'penanggung_jawab_alamat'       => $request->penanggung_jawab_alamat,
                 'penanggung_jawab_pekerjaan'    => $request->penanggung_jawab_pekerjaan
             );
@@ -167,11 +167,16 @@ class PendaftaranService
         }
 
         if (empty($request->ktp) && empty($request->sim) && empty($request->passport)) {
-            throw new \Exception('Setidaknya harus memiliki satu Tanda Pengenal (KTP/SIM/Passport).');
-        }
-
-        if ($this->pasienRepository->isPasienIdentityRegistered($request->ktp, $request->sim, $request->passport)) {
-            throw new \Exception('Pasien sudah terdaftar');
+            // dd($request->tipe_pasien);
+            if ($request->tipe_pasien=='Pediatric') {
+                // Tetap bisa registrasi tanpa tanda pengenal
+            } else {
+                throw new \Exception('Setidaknya harus memiliki satu Tanda Pengenal (KTP/SIM/Passport).');
+            }
+        } else {
+            if ($this->pasienRepository->isPasienIdentityRegistered($request->ktp, $request->sim, $request->passport)) {
+                throw new \Exception('Pasien sudah terdaftar');
+            }
         }
     }
 

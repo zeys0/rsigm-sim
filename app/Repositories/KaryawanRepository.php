@@ -20,7 +20,7 @@ class KaryawanRepository
     {
         return Karyawan::select('id', 'nomor_induk', 'tipe', 'nama')
             ->where('tipe', '=', 'Dokter')
-            ->where(DB::raw('UPPER(nama)'), 'like', '%'.strtoupper($query).'%')
+            ->where(DB::raw('UPPER(nama)'), 'like', '%' . strtoupper($query) . '%')
             ->offset($offset)
             ->limit($limit)
             ->get();
@@ -51,7 +51,7 @@ class KaryawanRepository
     {
         return Karyawan::select('id', 'nomor_induk', 'tipe', 'nama')
             ->where('tipe', '=', 'Perawat')
-            ->where(DB::raw('UPPER(nama)'), 'like', '%'.strtoupper($query).'%')
+            ->where(DB::raw('UPPER(nama)'), 'like', '%' . strtoupper($query) . '%')
             ->offset($offset)
             ->limit($limit)
             ->get();
@@ -61,7 +61,7 @@ class KaryawanRepository
     {
         $optionsMapper = function ($perawat) {
             return [
-                'value' => $perawat['id'], 
+                'value' => $perawat['id'],
                 'label' => $perawat['nama']
             ];
         };
