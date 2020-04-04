@@ -203,7 +203,7 @@ class IgdService
                 $logMukosaId = LogOdontogram::create(
                     [
                         'log_type'      => 'IGD',
-                        'log_table'     => 'log_spesialis',
+                        'log_table'     => 'log_igd',
                         'log_id'        => $request->igd_id,
                         'keterangan'    => 'Mukosa',                      //Odontogram atau Mukosa
                         'user_id'       => Auth::user()->id,
