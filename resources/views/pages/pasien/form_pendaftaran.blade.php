@@ -1195,14 +1195,19 @@
 
     function getUmur(dateString) {
         var today = new Date();
-        var birthDate = new Date($(dateString).val());
+        var birthDate = $(dateString).val();
+        var tahun = birthDate.slice(6,10);
+        var hari  = birthDate.slice(0,2);
+        var bulan = birthDate.slice(3,5);
+        birthDate = tahun +"-"+ bulan +"-"+ hari;
+        birthDate = new Date(birthDate);
         var age = today.getFullYear() - birthDate.getFullYear();
         var m = today.getMonth() - birthDate.getMonth();
         if (m < 0 || (m === 0 && today.getDate() < birthDate
                 .getDate())) {
             age--;
         }
-        $('#informasi_umur').html('Umur : ' + age + ' Tahun.');
+        $('#informasi_umur').html('Umur : ' + age + ' Tahun.'); 
     }
 </script>
 @endpush

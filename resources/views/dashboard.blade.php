@@ -236,7 +236,6 @@
         ].map(k => new Date(
             86400000*k+Date.parse(firstDate)
         ).toISOString().slice(0,10));
-        console.log(dates);
         let res = []; 
         let temp; 
         for(let i=0,j=0; i<dates.length; i++) {
@@ -289,7 +288,8 @@
           scales: {
             yAxes: [{
               ticks: {
-                beginAtZero:true
+                beginAtZero:true,
+                stepSize: 10
               }
             }]
           },
