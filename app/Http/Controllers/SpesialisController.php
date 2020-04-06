@@ -50,18 +50,4 @@ class SpesialisController extends Controller
     {
         return $spesialisService->update($request);
     }
-
-    /**
-     * Mengambil informasi spesialis
-     * 
-     * @param $request request menerima request
-     * 
-     * @return json
-     */
-    public function getSpesialisInformation(Request $request)
-    {
-        $data = LogSpesialis::where('log_pendaftaran_id', '=', $request->log_pendaftaran_id)->first();
-        $information = json_decode($data->information);
-        return response()->json($information);
-    }
 }

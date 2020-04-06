@@ -29,24 +29,3 @@ $riwayatPasien,'data'=>$data])
     @endif
 </form>
 @endcomponent
-
-@push('javascript')
-<script>
-  $(document).ready(function () {
-    $.ajax({
-        url: '{{ url("spesialis/getInformation") }}',
-        type: 'POST',
-        dataType: 'json',
-        data: {
-            log_pendaftaran_id: "{{ $data['log_pendaftaran_id'] }}",
-            _token : "{{ csrf_token() }}"
-        },
-        success: function (data) {
-            $('#spesialis_dokterid').val(data.spesialis_dokterid).trigger('change');
-            $('#perawat_id').val(data.perawat_id).trigger('change');
-        }
-    });
-  });
-
-</script>
-@endpush

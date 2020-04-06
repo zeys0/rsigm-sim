@@ -74,23 +74,3 @@ $riwayatPasien, 'data' => $data ])
     </div>
 </div>
 @endcomponent
-
-@push('javascript')
-<script>
-  $(document).ready(function () {
-    $.ajax({
-        url: '{{ url("oralScreening/getInformation") }}',
-        type: 'POST',
-        dataType: 'json',
-        data: {
-            log_pendaftaran_id: "{{ $data['log_pendaftaran_id'] }}",
-            _token : "{{ csrf_token() }}"
-        },
-        success: function (data) {
-            $('#oral-dokter_id').val(data.oral_dokter_id).trigger('change');
-        }
-    });
-  });
-
-</script>
-@endpush
