@@ -42,54 +42,53 @@
 @endsection
 
 @section('body')
-<div class="panel-header bg-primary-gradient">
-    <div class="page-inner py-5">
-        <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
-            <div>
-                <h2 class="text-white pb-2 fw-bold">Data Users</h2>
-            </div>
-
-            <div class="ml-md-auto py-2 py-md-0">
-                <button type="button" id="btn-tambah" class="btn btn-white btn-border btn-round mr-2"
-                    style="border: 2px solid white !important; margin-bottom: 10px;">
-                    Tambah Data
-                </button>
+    <div class="panel-header bg-primary-gradient">
+        <div class="page-inner py-5">
+            <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
+                <div>
+                    <h2 class="text-white pb-2 fw-bold">Data Users</h2>
+                </div>
+                <div class="ml-md-auto py-2 py-md-0">
+                    <button type="button" id="btn-tambah" class="btn btn-white btn-border btn-round mr-2"
+                        style="border: 2px solid white !important; margin-bottom: 10px;">
+                        Tambah Data
+                    </button>
+                </div>
             </div>
         </div>
     </div>
-</div>
-<div class="page-inner mt--5">
-    @if(session('info'))
-    <div class="alert alert-info" role="alert">
-        <button type="button" class="close" data-dismiss="alert" aria-label="Close" onclick="open_modal(this);"><span
-                aria-hidden="true">&times;</span></button>
-        {{ session('info') }}
-    </div>
-    @endif
-    <div class="row mt--2">
-        <div class="col-md-12">
-            <div class="card full-height">
-                <div class="card-body">
-                    <div class="table-responsive">
-                        <table id="tabel-data" class="display table table-striped" width="100%">
-                            <thead>
-                                <tr>
-                                    <th style="text-align: center; vertical-align: middle;">No</th>
-                                    <!-- <th style="text-align: center; vertical-align: middle;">ID Anggota</th> -->
-                                    <th style="text-align: center; vertical-align: middle;">Nama</th>
-                                    <th style="text-align: center; vertical-align: middle;">Email</th>
-                                    <th style="text-align: center; vertical-align: middle;">Role</th>
-                                    <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i>
-                                    </th>
-                                </tr>
-                            </thead>
-                        </table>
+    <div class="page-inner mt--5">
+        @if(session('info'))
+            <div class="alert alert-info" role="alert">
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close" onclick="open_modal(this);"><span
+                        aria-hidden="true">&times;</span></button>
+                {{ session('info') }}
+            </div>
+        @endif
+        <div class="row mt--2">
+            <div class="col-md-12">
+                <div class="card full-height">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table id="tabel-data" class="display table table-striped" width="100%">
+                                <thead>
+                                    <tr>
+                                        <th style="text-align: center; vertical-align: middle;">No</th>
+                                        <!-- <th style="text-align: center; vertical-align: middle;">ID Anggota</th> -->
+                                        <th style="text-align: center; vertical-align: middle;">Nama</th>
+                                        <th style="text-align: center; vertical-align: middle;">Email</th>
+                                        <th style="text-align: center; vertical-align: middle;">Role</th>
+                                        <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i>
+                                        </th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 @endsection
 
 <!-- Tambah user modal -->
@@ -124,7 +123,7 @@
                         <label for="role">Role</label>
                         <select name="role" id="role" class="custom-select">
                             @foreach($rolesid as $role)
-                            <option value="{{ $role->id }}">{{ $role->groups_name }}</option>
+                                <option value="{{ $role->id }}">{{ $role->groups_name }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -169,34 +168,17 @@
             sort: true,
             processing: true,
             serverSide: true,
-            order: [2, 'ASC'],
+            order: [1, 'ASC'],
             ajax: {
                 url: "{{url('admin/users')}}",
                 type: 'get',
             },
-            columns: [{
-                    data: 'DT_RowIndex',
-                    class: 'text-center',
-                    width: '20px',
-                    orderable: false,
-                    searchable: false
-                },
-                {
-                    data: 'name',
-                },
-                {
-                    data: 'email'
-                },
-                {
-                    data: 'users_groups.groups_name'
-                },
-                {
-                    data: 'action',
-                    class: 'text-center',
-                    width: '20px',
-                    orderable: false,
-                    searchable: false
-                },
+            columns: [
+                { data: 'DT_RowIndex', class: 'text-center', width: '20px', orderable: false, searchable: false },
+                { data: 'name' },
+                { data: 'email' },
+                { data: 'users_groups.groups_name' },
+                { data: 'action', class: 'text-center', width: '20px', orderable: false, searchable: false },
             ]
         });
 
