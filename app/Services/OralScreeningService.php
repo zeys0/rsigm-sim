@@ -132,7 +132,6 @@ class OralScreeningService
                     WHERE log_type='Oral Screening' 
                     AND log_id=$logOralScreeningId
                     AND keterangan='Odontogram'
-
                 );
                 "
             );
@@ -166,7 +165,6 @@ class OralScreeningService
                     WHERE log_type='Oral Screening' 
                     AND log_id=$logOralScreeningId
                     AND keterangan='Mukosa'
-
                 );
                 "
             );

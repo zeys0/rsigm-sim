@@ -170,7 +170,6 @@ class SpesialisService
                         WHERE log_type='Spesialis' 
                         AND log_id=$request->spesialis_id
                         AND keterangan='Mukosa'
-
                     );
                     "
                 );
