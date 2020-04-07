@@ -10,6 +10,8 @@ use App\LogFarmasi;
 use App\LogResepDetail;
 use App\LogFarmasiDetail;
 use App\MasterTarif;
+use App\LogOdontogram;
+use App\LogOdontogramDetail;
 use App\LogTindakan;
 use App\LogTindakanKaryawan;
 use App\Repositories\LogSpesialisRepository;
@@ -103,6 +105,102 @@ class SpesialisService
                                 ]
                             );
                         }
+                    }
+                }
+            }
+
+            //Simpan data odontogram
+            if (isset($request->diagnosa_id)) {
+                $posisiGigi     = $request->posisi_gigi;
+                $diagnosaId     = $request->diagnosa_id;
+    
+                DB::delete(
+                    "DELETE FROM log_odontogram_detail 
+                    WHERE log_odontogram_id IN (
+                        SELECT id FROM log_odontogram 
+                        WHERE log_type='Spesialis' 
+                        AND log_id=$request->spesialis_id
+                    );
+                    "
+                );
+    
+                $logOdontogram = LogOdontogram::where('log_type', '=', 'Spesialis')
+                    ->where('log_id', '=', $request->spesialis_id)
+                    ->where('keterangan', '=', 'Odontogram')
+                    ->first();
+    
+                if ($logOdontogram==null) {
+                    $logOdontogramId = LogOdontogram::create(
+                        [
+                            'log_type'      => 'Spesialis',
+                            'log_table'     => 'log_spesialis',
+                            'log_id'        => $request->spesialis_id,
+                            'keterangan'    => 'Odontogram',                      
+                            'user_id'       => Auth::user()->id,
+                            'pasien_id'     => $request->pasien_id
+                        ]
+                    )->id;
+                } else {
+                    $logOdontogramId = $logOdontogram->id;
+                }
+    
+                for ($i=0; $i < count($diagnosaId); $i++) { 
+                    if ($diagnosaId[$i]<>null) {
+                        LogOdontogramDetail::create(
+                            [
+                                'log_odontogram_id'     => $logOdontogramId,
+                                'posisi_gigi'           => $posisiGigi[$i],
+                                'diagnosa_id'           => $diagnosaId[$i]
+                            ]
+                        );
+                    }
+                }
+            }
+
+            // Simpan data mukosa
+            if (isset($request->keterangan_mukosa)) { 
+                $mukosaNomor        = $request->mukosa_nomor;
+                $keteranganMukosa   = $request->keterangan_mukosa;
+
+                DB::delete(
+                    "DELETE FROM log_odontogram_detail 
+                    WHERE log_odontogram_id IN (
+                        SELECT id FROM log_odontogram 
+                        WHERE log_type='Spesialis' 
+                        AND log_id=$request->spesialis_id
+                    );
+                    "
+                );
+    
+                $logMukosa = LogOdontogram::where('log_type', '=', 'Spesialis')
+                    ->where('log_id', '=', $request->spesialis_id)
+                    ->where('keterangan', '=', 'Mukosa')
+                    ->first();
+                
+                if ($logMukosa==null) {
+                    $logMukosaId = LogOdontogram::create(
+                        [
+                            'log_type'      => 'Spesialis',
+                            'log_table'     => 'log_spesialis',
+                            'log_id'        => $request->spesialis_id,
+                            'keterangan'    => 'Mukosa',                      
+                            'user_id'       => Auth::user()->id,
+                            'pasien_id'     => $request->pasien_id
+                        ]
+                    )->id;
+                } else {
+                    $logMukosaId = $logMukosa->id;
+                }
+                
+                for ($i=0; $i < count($keteranganMukosa); $i++) { 
+                    if ($keteranganMukosa[$i]<>null) {
+                        LogOdontogramDetail::create(
+                            [
+                                'log_odontogram_id'             => $logMukosaId,
+                                'posisi_gigi'                   => $mukosaNomor[$i],
+                                'keterangan_odontogram_detail'  => $keteranganMukosa[$i]
+                            ]
+                        );
                     }
                 }
             }

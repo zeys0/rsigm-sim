@@ -293,7 +293,6 @@ Route::group(
                         Route::get('pasien', 'OralScreeningController@dataPasienSelectOption');
                         Route::get('print/pdf/lapOralScreening', 'MasterPrintLaporanController@lapOralScreeningToPdf');
                         Route::get('print/excel/lapOralScreening', 'MasterPrintLaporanController@lapOralScreeningToExcel');
-                        Route::post('getInformation', 'OralScreeningController@getOralScreeningInformation');
                     }
                 );
             }
@@ -443,7 +442,6 @@ Route::group(
                 Route::post('list', 'SpesialisController@list');
                 Route::get('{id}', 'SpesialisController@show');
                 Route::post('update', 'SpesialisController@update');
-                Route::post('getInformation', 'SpesialisController@getSpesialisInformation');
             }
         );
     }

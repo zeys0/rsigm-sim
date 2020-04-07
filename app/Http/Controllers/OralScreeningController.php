@@ -199,19 +199,4 @@ class OralScreeningController extends Controller
         $html2pdf->writeHTML($content);
         $html2pdf->output();
     }
-
-    /**
-     * Mengambil informasi oral Screening
-     * 
-     * @param $request request menerima request
-     * 
-     * @return json
-     */
-    public function getOralScreeningInformation(Request $request)
-    {
-        $data = LogOralScreening::where('log_pendaftaran_id', '=', $request->log_pendaftaran_id)->first();
-        $data->information = str_replace('oral-', 'oral_', $data->information);
-        $information = json_decode($data->information);
-        return response()->json($information);
-    }
 }
