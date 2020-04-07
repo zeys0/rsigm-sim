@@ -69,7 +69,7 @@
                                 <label for="nama" class="form-label" style="text-align: left;">Tanggal Awal</label>
                                 <div class="input-icon">
                                     <input id="tanggal_awal" name="tanggal_awal" type="text"
-                                        class="form-control tanggal" autocomplete="off" value="{{ date('d-m-Y') }}">
+                                        class="form-control tanggal" autocomplete="off" value="01{{ date('-m-Y') }}">
                                     <span class="input-icon-addon">
                                         <i class="icon-calendar"></i>
                                     </span>
@@ -189,44 +189,17 @@
                             'unit_id': "{{ $unit_id }}"
                         }
                     },
-                    columns: [{
-                            data: 'DT_RowIndex',
-                            class: 'text-center',
-                            width: '20px',
-                            orderable: false,
-                            searchable: false
-                        },
-                        {
-                            data: 'pendaftaran.nomor_pendaftaran',
-                            class: 'text-center',
-                            width: '110px'
-                        },
-                        {
-                            data: 'created_at',
-                            class: 'text-center',
-                            width: '100px',
-                            render: function (data, type, row) {
+                    columns: [
+                        { data: 'DT_RowIndex',                   class: 'text-center', width: '20px', orderable: false, searchable: false },
+                        { data: 'pendaftaran.nomor_pendaftaran', class: 'text-center', width: '110px' },
+                        { data: 'created_at',                    class: 'text-center', width: '100px', render: function (data, type, row) {
                                 return create_tanggal_indo(data);
                             }
                         },
-                        {
-                            data: 'pasien.nomor_rm',
-                            class: 'text-center',
-                            width: '100px'
-                        },
-                        {
-                            data: 'pasien.nama'
-                        },
-                        {
-                            data: 'pasien.kelamin'
-                        },
-                        {
-                            data: 'action',
-                            class: 'text-center',
-                            width: '20px',
-                            orderable: false,
-                            searchable: false
-                        }
+                        { data: 'pasien.nomor_rm',               class: 'text-center', width: '100px' },
+                        { data: 'pasien.nama' },
+                        { data: 'pasien.kelamin' },
+                        { data: 'action',                        class: 'text-center', width: '20px', orderable: false, searchable: false }
                     ]
                 });
             }

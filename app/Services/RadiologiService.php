@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\RadiologiImage;
 use App\Models\StatusTransaksi;
 use Image;
+use DB;
 
 class RadiologiService
 {
@@ -37,6 +38,13 @@ class RadiologiService
             $request->dokter_id,
             isset($request->finalize) ? StatusTransaksi::DONE : StatusTransaksi::READY,
         );
+
+        if (isset($request->finalize)) {
+            DB::update(
+                "UPDATE riwayat_pasien SET log_status='Done' 
+                WHERE log_type='Radiologi' AND log_table='log_radiologi' AND log_id=$radiologiId;"
+            );
+        }
 
         //Upload Image Multiple
         if ($request->hasFile('radiologi_image')) {

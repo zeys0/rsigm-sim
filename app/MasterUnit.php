@@ -12,6 +12,7 @@ class MasterUnit extends Model
     const RADIOLOGI_ID = 1;
     const ORAL_SCREENING_ID = 2;
     const IGD_ID = 7;
+    const RAWAT_INAP = 19;
 
     protected $connection = 'mysql'; 
     protected $table = 'master_unit';
@@ -22,10 +23,11 @@ class MasterUnit extends Model
         'unit',
         'log_type',
         'log_table',
+        'tarif_jenis_id',
         'deskripsi',
         'created_at',
         'updated_at',
-        'deleted_at',
+        'deleted_at'
     ];
 
     protected $hidden = [

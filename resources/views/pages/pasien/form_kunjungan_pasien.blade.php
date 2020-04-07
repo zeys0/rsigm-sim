@@ -243,7 +243,7 @@
                                 id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
                                 href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab"
                                 aria-controls="pills-home-nobd" aria-selected="true" onclick="setFormActive(this);">
-                                {{ $loop->iteration }}. {{ $riwayatPasien->log_type }}
+                                {{ $loop->iteration }}. {{ $riwayatPasien->master_unit->unit }}
                             </a>
                         </li>
                         @endforeach
@@ -288,35 +288,29 @@
 
 <!-- Edit Alergi Modal -->
 <div class="modal fade" id="edit-alergi-modal">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header card-success text-center" style="font-size: 20px;">
-                <div class="modal-title" style="font-size: 20px;">
-                    Edit Data Alergi
-                </div>
-            </div>
-            <div class="modal-body">
-                <form id="form-alergi" method="POST" action="{{ url('admin/pasien/updateAlergi')}}"
-                    data-parsley-validate>
-                    {{ csrf_field() }} {{ method_field('POST') }}
-                    <div class="form-group form-inline">
-                        <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Alergi
-                            Pasien</label>
-                        <div class="col-md-7 col-12 p-0">
-                            <textarea id="alergi" name="alergi" rows="2" class="form-control input-full"
-                                placeholder="Masukkan alergi pasien">{{$logPendaftaran->pasien->alergi}}</textarea>
-                            <input type="text" id="id" name="id" class="form-control input-full" placeholder="Alergi"
-                                value="{{$logPendaftaran->pasien->id}}" hidden>
-                        </div>
-                    </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Batal</button>
-                <button id="btn-simpan" type="button" class="btn btn-success">Simpan</button>
-                </form>
-            </div>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <form id="form-alergi" method="POST" action="{{ url('admin/pasien/updateAlergi')}}" data-parsley-validate>
+        {{ csrf_field() }} {{ method_field('POST') }}
+        <div class="modal-header card-success text-center" style="font-size: 20px;">
+          <div class="modal-title" style="font-size: 20px;">Edit Data Alergi</div>
         </div>
+        <div class="modal-body">
+          <div class="form-group form-inline">
+            <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Alergi Pasien</label>
+            <div class="col-md-7 col-12 p-0">
+              <textarea id="alergi" name="alergi" rows="2" class="form-control input-full" placeholder="Masukkan alergi pasien">{{$logPendaftaran->pasien->alergi}}</textarea>
+              <input type="text" id="id" name="id" class="form-control input-full" placeholder="Alergi" value="{{$logPendaftaran->pasien->id}}" hidden>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Batal</button>
+          <button id="btn-simpan" type="button" class="btn btn-success">Simpan</button>
+        </div>
+      </form>
     </div>
+  </div>
 </div>
 <!-- Edit Alergi Modal -->
 @endsection
@@ -352,32 +346,34 @@
     $('.select2').val(null).trigger('change');
 
     function open_modal(a) {
-        $('#form-rujukan')[0].reset();
-        $('#dokter_asal_id').val(null).trigger('change');
-        $('#unit_id').val(null).trigger('change');
-        $('#teknik_radiologi_id').val(null).trigger('change');
-        $('#dokter_id').val(null).trigger('change');
-        $('.modal-title').html('Rujukan Dari : ' + $(a).data('log_type'));
-        $('#rujukan_riwayat_pasien_asal_id').val($(a).data('riwayat_pasien_id'));
-        $('#modal-rujukan').modal('show');
+      $('#form-rujukan')[0].reset();
+      $('#dokter_asal_id').val(null).trigger('change');
+      $('#unit_id').val(null).trigger('change');
+      $('#teknik_radiologi_id').val(null).trigger('change');
+      $('#dokter_id').val(null).trigger('change');
+      $('.modal-title').html('Rujukan Dari : ' + $(a).data('log_type'));
+      $('#rujukan_riwayat_pasien_asal_id').val($(a).data('riwayat_pasien_id'));
+      $('#modal-rujukan').modal('show');
     };
 
     function simpan_rujukan() {
+      if ($('#form-rujukan').parsley().validate()==true){
         $('#overlay').show();
         $('#form-rujukan').ajaxForm({
-            success: function (response) {
-                if (response.status == true) {
-                    location.reload();
-                }
-            },
-            error: function () {
-                swal({
-                    title: 'Transaksi Error',
-                    type: 'error',
-                    icon: 'error'
-                });
+          success: function (response) {
+            if (response.status == true) {
+              location.reload();
             }
+          },
+          error: function () {
+            swal({
+              title: 'Transaksi Error',
+              type: 'error',
+              icon: 'error'
+            });
+          }
         }).submit();
+      }
     };
 
     function submit_form(formNameId, data) {
@@ -488,66 +484,6 @@
         setFormAndButtonActive();
     });
 
-    $('#billingDiskon').on('keyup', function () {
-        var billingGrandTotal = $('#billingGrandTotalAsli').val();
-        var billingDiskon = $('#billingDiskon').val();
-        var hasilDiskon = billingGrandTotal - numeral(billingDiskon).value();
-        $('#billingDiskon').val(numeral(billingDiskon).format('0,0'));
-        $('#billingSetelahDiskon').val(numeral(hasilDiskon).format('0,0'));
-        $('#billingSetelahDiskonAsli').val(hasilDiskon);
-
-        var hargaSetelahDiskon = $('#billingSetelahDiskonAsli').val();
-        var hargaTotal = $('#billingSetelahDiskonAsli').val();
-        var bayar = $('#billingBayar').val();
-        $('#billingBayar').val(numeral(bayar).format('0,0'));
-        var kembalian = numeral(bayar).value() - (hasilDiskon);
-        if (kembalian <= 0) {
-            $('#billingKembalian').val(kembalian);
-        } else {
-            $('#billingKembalian').val(numeral(kembalian).format('0,0'));
-        }
-    });
-
-    $('#billingBayar').on('keyup', function () {
-        var billingGrandTotal = $('#billingGrandTotalAsli').val();
-        var billingDiskon = $('#billingDiskon').val();
-        var hasilDiskon = billingGrandTotal - numeral(billingDiskon).value();
-        $('#billingDiskon').val(numeral(billingDiskon).format('0,0'));
-        $('#billingSetelahDiskon').val(numeral(hasilDiskon).format('0,0'));
-        $('#billingSetelahDiskonAsli').val(hasilDiskon);
-        var hargaSetelahDiskon = $('#billingSetelahDiskonAsli').val();
-
-        var hargaTotal = $('#billingSetelahDiskonAsli').val();
-        var bayar = $('#billingBayar').val();
-        $('#billingBayar').val(numeral(bayar).format('0,0'));
-        var kembalian = numeral(bayar).value() - (hasilDiskon);
-        if (kembalian <= 0) {
-            $('#billingKembalian').val(kembalian);
-        } else {
-            $('#billingKembalian').val(numeral(kembalian).format('0,0'));
-        }
-    });
-
-    $('#billingGrandtotalAsli').on('change', function () {
-        var billingGrandTotal = $('#billingGrandTotalAsli').val();
-        var billingDiskon = $('#billingDiskon').val();
-        var hasilDiskon = billingGrandTotal - numeral(billingDiskon).value();
-        $('#billingDiskon').val(numeral(billingDiskon).format('0,0'));
-        $('#billingSetelahDiskon').val(numeral(hasilDiskon).format('0,0'));
-        $('#billingSetelahDiskonAsli').val(hasilDiskon);
-        var hargaSetelahDiskon = $('#billingSetelahDiskonAsli').val();
-
-        var hargaTotal = $('#billingSetelahDiskonAsli').val();
-        var bayar = $('#billingBayar').val();
-        $('#billingBayar').val(numeral(bayar).format('0,0'));
-        var kembalian = numeral(bayar).value() - (hasilDiskon);
-        if (kembalian <= 0) {
-            $('#billingKembalian').val(kembalian);
-        } else {
-            $('#billingKembalian').val(numeral(kembalian).format('0,0'));
-        }
-    });
-
     $(document).ready(function () {
         // numeral.locale('id');
         var grandTotal = $('#billingGrandTotalAsli').val();
@@ -565,63 +501,13 @@
         $('#billingSetelahDiskon').val(numeral(hargaSetelahDiskon).format('0,0'));
         $('#billingDiskon').val(numeral(diskon).format('0,0'));
         var kembalian = numeral(bayar).value() - (grandTotal - diskon);
-        if (kembalian <= 0) {
-            $('#billingKembalian').val(kembalian);
+        if (kembalian < 0) {
+            $('#billingKembalian').val(numeral(kembalian).format('0,0'));
+            $('#btn-simpan-billing').prop('disabled', true);
         } else {
             $('#billingKembalian').val(numeral(kembalian).format('0,0'));
+            $('#btn-simpan-billing').prop('disabled', false);
         }
-    });
-
-    $('#btn-simpan-billing').on('click', function () {
-
-        swal({
-            title: "Apakah Anda yakin menyimpan data?",
-            text: "Data yang sudah tersimpan sudah tidak bisa diedit lagi",
-            icon: "warning",
-            type: "warning",
-            showCancelButton: true,
-            showLoaderOnConfirm: true,
-            buttons: {
-                cancel: {
-                    visible: true,
-                    text: 'Batal',
-                    className: 'btn btn-warning'
-                },
-                confirm: {
-                    text: 'Simpan',
-                    className: 'btn btn-success'
-                }
-            }
-        }).then((Confirm) => {
-            if (Confirm) {
-                $('#overlay').show();
-                var form_data = $('#logTindakanForm').serialize();
-                $.ajax({
-                    url: "{{ url('pendaftaran/billing/update') }}",
-                    type: "POST",
-                    data: form_data,
-                    success: function (response) {
-                        if (response.status) {
-                            $('#overlay').hide();
-                            swal({
-                                title: response.message,
-                                type: 'success',
-                                icon: 'success'
-                            });
-                            location.reload();
-                        } else {
-                            $('#overlay').hide();
-                            swal({
-                                title: response.message,
-                                type: 'error',
-                                icon: 'error'
-                            });
-                            location.reload();
-                        }
-                    }
-                })
-            }
-        });
     });
 
 </script>

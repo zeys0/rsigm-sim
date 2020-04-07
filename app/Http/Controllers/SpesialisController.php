@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Responses\SpesialisFormResponse;
+use App\LogSpesialis;
 use App\Repositories\RiwayatPasienRepository;
 use App\Repositories\LogSpesialisRepository;
 use App\Services\DatatableService;
@@ -20,9 +21,9 @@ class SpesialisController extends Controller
     {
         $data = $logSpesialisRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir);
         return $datatableService->logTransaction(
-            $data, 
+            $data,
             function ($datum) {
-                return url('/pendaftaran/'.$datum->log_pendaftaran_id);
+                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
             }
         );
     }

@@ -23,7 +23,7 @@ class CreateMasterDepartemen extends Migration
                 $table->timestamps();
                 $table->softdeletes();
 
-                $table->foreign('instalasi_id')->references('id')->on('master_instalasi')->onDelete('cascade')->onUpdate('cascade');
+                // $table->foreign('instalasi_id')->references('id')->on('master_instalasi')->onDelete('cascade')->onUpdate('cascade');
             }
         );  
     }

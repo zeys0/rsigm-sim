@@ -28,7 +28,7 @@ class CreateLogResepDetail extends Migration
                 $table->timestamps();
                 $table->softdeletes();
 
-                $table->foreign('log_resep_id')->references('id')->on('log_resep')->onDelete('cascade')->onUpdate('cascade');
+                // $table->foreign('log_resep_id')->references('id')->on('log_resep')->onDelete('cascade')->onUpdate('cascade');
             }
         );
     }

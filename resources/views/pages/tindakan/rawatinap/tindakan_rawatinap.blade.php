@@ -54,7 +54,7 @@
             </div>
             <div class="modal-body">
                 <div class="row">
-                    <div class="col">
+                    <div class="col-12">
                         <form action="" method="post" id="formTindakan" data-parsley-validate>
                             <input name="_token" value="{{ csrf_token() }}" type="hidden" class="ignore">
                             <input name="_method" value="POST" type="hidden" class="ignore">
@@ -192,9 +192,9 @@
                             <button type="button" class="btn btn-primary" id="btn-simpan">Tambahkan tindakan</button>
                         </form>
                     </div>
-                    <div class="col-7">
+                    <div class="col-12">
                         <div class="table-responsive">
-                            <table class="table table-striped" id="table_tarif">
+                            <table class="table table-striped" id="table_tarif" style="width: 100%;">
                                 <thead>
                                     <th style="text-align: center !important;">Jenis Tarif</th>
                                     <th style="text-align: center !important;">Fixed Cost</th>
@@ -229,69 +229,18 @@
             ordering: false,
             searching: false,
             paging: false,
-            ajax: {
-                url: "{{ url('admin/tindakan/data-tarif') }}",
-            },
-            columns: [{
-                    data: 'jenis_tarif.nama_tarif_jenis',
-                    name: 'jenis_tarif.nama_tarif_jenis',
-                },
-                {
-                    data: 'fixed_cost',
-                    name: 'fixed_cost',
-                    class: 'text-right',
-                    render: $.fn.dataTable.render.number(',', '.', 0)
-                },
-                {
-                    data: 'variable_cost',
-                    name: 'variable_cost',
-                    class: 'text-right',
-                    render: $.fn.dataTable.render.number(',', '.', 0)
-                },
-                {
-                    data: 'total_cost',
-                    name: 'total_cost',
-                    class: 'text-right',
-                    render: $.fn.dataTable.render.number(',', '.', 0)
-                },
-                {
-                    data: 'laba',
-                    name: 'laba',
-                    class: 'text-right',
-                    render: $.fn.dataTable.render.number(',', '.', 0)
-                },
-                {
-                    data: 'harga_jual',
-                    name: 'harga_jual',
-                    class: 'text-right',
-                    render: $.fn.dataTable.render.number(',', '.', 0)
-                },
-                {
-                    data: 'jasa_medis',
-                    name: 'jasa_medis',
-                    class: 'text-right',
-                    render: $.fn.dataTable.render.number(',', '.', 0)
-                },
-                {
-                    data: 'tarif',
-                    name: 'tarif',
-                    class: 'text-right',
-                    render: $.fn.dataTable.render.number(',', '.', 0)
-                },
-                {
-                    data: 'tarif_pembulatan',
-                    name: 'tarif_pembulatan',
-                    class: 'text-right',
-                    render: $.fn.dataTable.render.number(',', '.', 0)
-                },
-                {
-                    data: 'action',
-                    name: 'action',
-                    orderable: false,
-                    searchable: false,
-                    width: '50px',
-                    class: 'text-center',
-                },
+            ajax: { url: "{{ url('admin/tindakan/data-tarif') }}", },
+            columns: [
+              { data: 'jenis_tarif.nama_tarif_jenis', name: 'jenis_tarif.nama_tarif_jenis', },
+              { data: 'fixed_cost',                   name: 'fixed_cost',                   class: 'text-right', render: $.fn.dataTable.render.number(',', '.', 0) },
+              { data: 'variable_cost',                name: 'variable_cost',                class: 'text-right', render: $.fn.dataTable.render.number(',', '.', 0) },
+              { data: 'total_cost',                   name: 'total_cost',                   class: 'text-right', render: $.fn.dataTable.render.number(',', '.', 0) },
+              { data: 'laba',                         name: 'laba',                         class: 'text-right', render: $.fn.dataTable.render.number(',', '.', 0) },
+              { data: 'harga_jual',                   name: 'harga_jual',                   class: 'text-right', render: $.fn.dataTable.render.number(',', '.', 0) },
+              { data: 'jasa_medis',                   name: 'jasa_medis',                   class: 'text-right', render: $.fn.dataTable.render.number(',', '.', 0) },
+              { data: 'tarif',                        name: 'tarif',                        class: 'text-right', render: $.fn.dataTable.render.number(',', '.', 0) },
+              { data: 'tarif_pembulatan',             name: 'tarif_pembulatan',             class: 'text-right', render: $.fn.dataTable.render.number(',', '.', 0) },
+              { data: 'action',                       name: 'action',                       class: 'text-center', width: '50px',  orderable: false, searchable: false,  },
             ]
         });
 
@@ -307,37 +256,12 @@
                     type: "Rawat Inap"
                 }
             },
-            columns: [{
-                    data: 'DT_RowIndex',
-                    searchable: false,
-                    orderable: false,
-                    width: '40px',
-                    class: 'text-center',
-
-                },
-                {
-                    data: 'kode_tindakan',
-                    name: 'kode_tindakan',
-                    width: '120px'
-                },
-                {
-                    data: 'tindakan',
-                    name: 'tindakan',
-                },
-                {
-                    data: 'list_harga',
-                    name: 'list_harga',
-                    class: 'text-right',
-                    width: '300px',
-                },
-                {
-                    data: 'action',
-                    name: 'action',
-                    orderable: false,
-                    searchable: false,
-                    width: '50px',
-                    class: 'text-center',
-                },
+            columns: [
+              { data: 'DT_RowIndex',                          class: 'text-center', width: '40px',  searchable: false, orderable: false,  },
+              { data: 'kode_tindakan', name: 'kode_tindakan',                       width: '120px' },
+              { data: 'tindakan',      name: 'tindakan', },
+              { data: 'list_harga',    name: 'list_harga',    class: 'text-right',  width: '300px', },
+              { data: 'action',        name: 'action',        class: 'text-center', width: '50px',  orderable: false, searchable: false,  },
             ]
         });
 

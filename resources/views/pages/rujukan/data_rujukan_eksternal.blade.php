@@ -135,57 +135,25 @@
                 [1, 'desc']
             ],
             ajax: {
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
+                headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
                 url: "rujukanEksternal/store",
                 method: 'POST'
             },
-            columns: [{
-                    data: 'DT_RowIndex',
-                    class: 'text-center',
-                    width: '20px',
-                    orderable: false,
-                    searchable: false
-                },
-                {
-                    data: 'created_at',
-                    class: 'text-center',
-                    width: '100px',
-                    render: function (data, type, row) {
+            columns: [
+              { data: 'DT_RowIndex',                   class: 'text-center', width: '20px', orderable: false, searchable: false },
+              { data: 'created_at',                    class: 'text-center', width: '100px', render: function (data, type, row) {
                         return create_tanggal_indo(data);
                     }
-                },
-                {
-                    data: 'pendaftaran.nomor_pendaftaran',
-                    class: 'text-center',
-                    width: '100px',
-                    render: function ( data, type, row, meta ) {
+              },
+              { data: 'pendaftaran.nomor_pendaftaran', class: 'text-center', width: '100px', render: function ( data, type, row, meta ) {
                         return '<a href="pendaftaran/'+row.log_pendaftaran_id+'" data-toggle="tooltip" data-placement="bottom" title="Info lebih detail">'+row.pendaftaran.nomor_pendaftaran+'</a>';
                     }
-                },
-                {
-                    data: 'pasien.nomor_rm',
-                    class: 'text-center',
-                    width: '100px',
-               
-                },
-                {
-                    data: 'pasien.nama'
-                },
-                {
-                    data: 'pasien.alamat'
-                },
-                {
-                    data: 'faskes_tujuan'
-                },
-                {
-                    data: 'action',
-                    class: 'text-center',
-                    width: '20px',
-                    orderable: false,
-                    searchable: false
-                }
+              },
+              { data: 'pasien.nomor_rm',              class: 'text-center', width: '100px', },
+              { data: 'pasien.nama' },
+              { data: 'pasien.alamat' },
+              { data: 'faskes_tujuan' },
+              { data: 'action',                       class: 'text-center', width: '20px', orderable: false, searchable: false }
             ]
         });
     }

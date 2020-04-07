@@ -50,4 +50,24 @@ class DashboardController extends Controller
 
         return response()->json($result);
     }
+
+    public function pengunjungHarian(Request $request)
+    {
+        $tanggalAwal = date("Y-m-d", strtotime($request->tanggal_awal));
+        $tanggalAkhir = date("Y-m-d", strtotime($request->tanggal_akhir));
+        $kunjungan = DB::select(
+            "SELECT COUNT(*) as jumlah, LEFT(created_at,10) AS tanggal FROM log_pendaftaran 
+            WHERE created_at BETWEEN '$tanggalAwal' AND '$tanggalAkhir' 
+            GROUP BY LEFT(created_at,10)  
+            ORDER BY LEFT(created_at,10);"
+        );
+
+        $result = array(
+            'tanggalAwal'  => $tanggalAwal, 
+            'tanggalAkhir' => $tanggalAkhir, 
+            'kunjungan'    => $kunjungan
+        );
+        return response()->json($result);
+    }
+
 }

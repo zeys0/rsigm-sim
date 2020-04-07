@@ -133,13 +133,13 @@
                             required>
                         <small id="email_error" class="text-danger text-muted mt-2"></small>
                     </div>
-                    <div class="form-group">
+                    <div class="form-group" id="formPassword">
                         <label for="password">Password</label>
                         <input type="password" name="password" id="password" class="form-control" value=""
                             placeholder="Password">
                         <small id="password_error" class="text-danger text-muted mt-2"></small>
                     </div>
-                    <div class="form-group">
+                    <div class="form-group" id="formPasswordConfirm">
                         <label for="password_confirmation">Konfirmasi Password</label>
                         <input type="password" name="password_confirmation" id="password_confirmation"
                             class="form-control" value="" placeholder="Konfirmasi Password">
@@ -193,6 +193,8 @@
             $('#email_error').html('');
             $('#username_error').html('');
             $('#method').val('POST');
+            $('#formPassword').show();
+            $('#formPasswordConfirm').show();
             $('#modalAddUser').modal('show');
         });
 
@@ -201,6 +203,7 @@
             $('#formAddUser').attr('action', '{{ url("admin/users/update") }}');
             $('#header-modal').css('background-color', '#FFAD46');
             $('#header-modal').css('color', '#fff');
+            $('.modal-title').html('Edit data');
             $('#btn-submit').html('Simpan');
             $('#btn-submit').attr('class', 'btn btn-warning');
             $('#id').val($(this).data('id'));
@@ -210,7 +213,64 @@
             $('#username_error').html('');
             $('#email_error').html('');
             $('#method').val('PUT');
+            $('#formPassword').hide();
+            $('#formPasswordConfirm').hide();
             $('#modalAddUser').modal('show');
+        });
+
+        $(document).on('click', '.btn-hapus', function () {
+            swal({
+                title: 'Hapus data',
+                text: "Apakah anda yakin akan menghapus data ini ?",
+                type: 'warning',
+                icon: "warning",
+                showLoaderOnConfirm: true,
+                buttons: {
+                    cancel: {
+                        visible: true,
+                        text: 'Batal',
+                        className: 'btn btn-warning'
+                    },
+                    confirm: {
+                        text: 'Hapus',
+                        className: 'btn btn-danger'
+                    }
+                }
+            }).then((Delete) => {
+                if (Delete) {
+                    $.ajax({
+                        type: 'ajax',
+                        method: 'delete',
+                        url: '{{ url("admin/users/delete") }}' + '/' + $(this)
+                            .data(
+                                'id'),
+                        data: {
+                            "_token": "{{ csrf_token() }}",
+                            "id": $(this).data('id')
+                        },
+                        async: true,
+                        dataType: 'json',
+                        success: function (response) {
+                            tabel.ajax.reload();
+                            swal({
+                                title: response.message,
+                                type: 'success',
+                                icon: 'success'
+                            });
+                        },
+                        error: function (response) {
+                            tabel.ajax.reload();
+                            swal({
+                                title: response.message,
+                                type: 'error',
+                                icon: 'error'
+                            });
+                        }
+                    });
+                } else {
+                    swal.close();
+                }
+            });
         });
 
         $('#btn-submit').on('click', function () {
@@ -253,26 +313,16 @@
 
         // Form script
 
-        $('#password').keyup(function () {
-            if ($('#password_confirmation').val() != $('#password').val()) {
-                $('#password_error').html('Password tidak sesuai');
-            } else {
-                $('#password_error').html('');
-                $('#password_confirm_error').html('');
-            }
-        })
-
         $('#password_confirmation').keyup(function () {
             if ($('#password_confirmation').val() != $('#password').val()) {
                 $('#password_confirm_error').html('Password tidak sesuai');
 
             } else {
-                $('#password_error').html('');
                 $('#password_confirm_error').html('');
             }
         })
 
-        $('#username').keyup(function () {
+        $('#username').on('change', function () {
             if ($(this).val() == null || $(this).val() == '') {
                 $('#username_error').html('');
             } else {
@@ -284,7 +334,8 @@
                     },
                     data: {
                         type: 'username',
-                        value: $(this).val()
+                        value: $(this).val(),
+                        id: $('#id').val(),
                     },
                     success: function (response) {
                         if (response.status) {
@@ -301,36 +352,40 @@
             }
         });
 
-        $('#email').keyup(function () {
+        $('#email').on('change', function () {
+            var emailReg = /^([\w-\.]+@([\w-]+\.)+[\w-]{2,4})?$/;
+
             if ($(this).val() == null || $(this).val() == '') {
                 $('#email_error').html('');
             } else {
-                $.ajax({
-                    url: "{{ url('user/checkUser') }}",
-                    type: 'POST',
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                    data: {
-                        type: 'email',
-                        value: $(this).val()
-                    },
-                    success: function (response) {
-                        if (response.status) {
-                            $('#email_error').html(response.message);
-                            $('#email_error').removeClass('text-danger');
-                            $('#email_error').addClass('text-success');
-
-
-                        } else {
-                            $('#email_error').html(response.message);
-                            $('#email_error').removeClass('text-success');
-                            $('#email_error').addClass('text-danger');
-
-
+                if (!emailReg.test($('#email').val())) {
+                    $('#email_error').html('Gunakan email yang valid');
+                    $('#email_error').removeClass('text-success');
+                    $('#email_error').addClass('text-danger');
+                } else {
+                    $.ajax({
+                        url: "{{ url('user/checkUser') }}",
+                        type: 'POST',
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        data: {
+                            type: 'email',
+                            value: $(this).val()
+                        },
+                        success: function (response) {
+                            if (response.status) {
+                                $('#email_error').html(response.message);
+                                $('#email_error').removeClass('text-danger');
+                                $('#email_error').addClass('text-success');
+                            } else {
+                                $('#email_error').html(response.message);
+                                $('#email_error').removeClass('text-success');
+                                $('#email_error').addClass('text-danger');
+                            }
                         }
-                    }
-                })
+                    })
+                }
             }
         });
 

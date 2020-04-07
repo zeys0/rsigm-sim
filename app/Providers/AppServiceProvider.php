@@ -54,7 +54,7 @@ class AppServiceProvider extends ServiceProvider
         View::composer(
             'pages.tindakan.form_tindakan',
             function ($view) use ($masterDataService) {
-                $view->with('tindakanList', $masterDataService->getTindakan($view->getData()['riwayatPasien']->log_type));
+                $view->with('tindakanList', $masterDataService->getTindakan($view->getData()['log_type'], $view->getData()['master_tarif_id']));
             }
         );
 
@@ -62,6 +62,13 @@ class AppServiceProvider extends ServiceProvider
             'pages.tindakan.form_tindakan',
             function ($view) use ($karyawanRepository) {
                 $view->with('dokterList', $karyawanRepository->getAllDokter());
+            }
+        );
+
+        View::composer(
+            'pages.tindakan.form_tindakan',
+            function ($view) use ($karyawanRepository) {
+                $view->with('tenagaMedisList', $karyawanRepository->getTenagaMedis());
             }
         );
 
@@ -82,15 +89,13 @@ class AppServiceProvider extends ServiceProvider
         View::composer(
             'pages.odontogram.form_odontogram',
             function ($view) use ($masterDataService) {
-                // $view->with('tindakanList', $masterDataService->getTindakan($view->getData()['riwayatPasien']->log_type));
-                $view->with('tindakanList', $masterDataService->getTindakan('IGD'));
+                $view->with('tindakanList', $masterDataService->getTindakan('IGD', 1));
             }
         );
 
         View::composer(
             'pages.odontogram.form_odontogram',
             function ($view) use ($masterDataService) {
-                // $view->with('tindakanList', $masterDataService->getTindakan($view->getData()['riwayatPasien']->log_type));
                 $view->with('diagnosaList', $masterDataService->getDiagnosa('odontogram'));
             }
         );
@@ -102,12 +107,12 @@ class AppServiceProvider extends ServiceProvider
             }
         );
 
-        View::composer(
-            'components.forms.selects.tindakan',
-            function ($view) use ($masterDataRepository) {
-                $view->with('tindakanList', $masterDataRepository->getAllTindakanAsOptions());
-            }
-        );
+        // View::composer(
+        //     'components.forms.selects.tindakan',
+        //     function ($view) use ($masterDataRepository) {
+        //         $view->with('tindakanList', $masterDataRepository->getAllTindakanAsOptions());
+        //     }
+        // );
 
         View::composer(
             'components.forms.selects.diagnosa',

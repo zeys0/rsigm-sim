@@ -72,7 +72,7 @@ class IgdService
         // Simpan Tindakan
         if (!empty($request->tindakan_id)) {
             $tarif_jenis_id = MasterUnit::where('id', '=', '7')->value('tarif_jenis_id');
-            $masterTarif = MasterTarif::with('masterTindakan', 'jenisTarif')
+            $masterTarif    = MasterTarif::with('masterTindakan', 'jenisTarif')
                 ->where('tindakan_id', $request->tindakan_id)
                 ->where('tarif_jenis_id', $tarif_jenis_id)
                 ->first();
@@ -203,7 +203,7 @@ class IgdService
                 $logMukosaId = LogOdontogram::create(
                     [
                         'log_type'      => 'IGD',
-                        'log_table'     => 'log_spesialis',
+                        'log_table'     => 'log_igd',
                         'log_id'        => $request->igd_id,
                         'keterangan'    => 'Mukosa',                      //Odontogram atau Mukosa
                         'user_id'       => Auth::user()->id,

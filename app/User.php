@@ -56,4 +56,9 @@ class User extends Authenticatable
     {
         return $this->belongsTo('App\UsersGroups', 'users_groups_id', 'id');
     }
+
+    public function kelompok_mahasisw()
+    {
+        return $this->belongsTo('App\KelompokMahasiswa', 'kelompok_mahasiswa_id', 'id');
+    }
 }

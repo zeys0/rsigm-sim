@@ -18,7 +18,7 @@ class DiagnosaController extends Controller
     public function create(Request $request)
     {
         $validasi = array(
-            'diagnosa'  => 'required|unique:master_diagnosa',
+            'diagnosa'  => 'required|unique:master_diagnosa,diagnosa,NULL,id,deleted_at,NULL',
             'kode_diagnosa' => 'required|unique:master_diagnosa,kode_diagnosa,NULL,id,deleted_at,NULL',
         );
 
@@ -29,7 +29,7 @@ class DiagnosaController extends Controller
                 ->json(
                     [
                         'status' => false,
-                        'message'   => 'Simpan data gagal.'
+                        'message'   => 'Diagnosa atau Kode diagnosa Sudah digunakan.'
                     ]
                 );
         }
@@ -69,46 +69,28 @@ class DiagnosaController extends Controller
             ]
         );
 
-        $checkDiagnosa = MasterDiagnosa::where('diagnosa', '=', $request->diagnosa)->count();
-        $checkId       = MasterDiagnosa::where('id', '=', $request->id)->where('diagnosa', '=', $request->diagnosa)->count();
+        $checkDiagnosa = MasterDiagnosa::whereNotIn('id', [$request->id])->where('diagnosa', '=', $request->diagnosa)->where('deleted_at', '=', null)->count();
+        $checkKodeDiagnosa = MasterDiagnosa::whereNotIn('id', [$request->id])->where('kode_diagnosa', '=', $request->kode_diagnosa)->where('deleted_at', '=', null)->count();
 
-        if ($checkId == 1) {
-            $resultUpdate = MasterDiagnosa::where('id', '=', $request->id)
+        if ($checkKodeDiagnosa == 0 && $checkDiagnosa == 0) {
+            MasterDiagnosa::where('id', '=', $request->id)
                 ->update(
                     [
                         'kode_diagnosa' => $request->kode_diagnosa,
                         'diagnosa'  => $request->diagnosa,
                     ]
                 );
-        } else if ($checkDiagnosa == 0) {
-            $resultUpdate = MasterDiagnosa::where('id', '=', $request->id)
-                ->update(
-                    [
-                        'kode_diagnosa' => $request->kode_diagnosa,
-                        'diagnosa'  => $request->diagnosa,
-                    ]
-                );
-        } 
-
-
-        if (!isset($resultUpdate)) {
-            $response   = array(
-                'status'    => false,
-                'message'   => 'Update data gagal, Diagnosa sudah ada!'
-            );
+            $response = [
+                'status' => true,
+                'message' => 'Update data sukses'
+            ];
         } else {
-            if ($resultUpdate) {
-                $response   = array(
-                    'status'    => true,
-                    'message'   => 'Update data sukses.'
-                );
-            } else {
-                $response   = array(
-                    'status'    => false,
-                    'message'   => 'Update data gagal.'
-                );
-            }
+            $response = [
+                'status' => false,
+                'message' => 'Update data gagal, kode diagnosa atau nama diagnosa sudah digunakan'
+            ];
         }
+
         return response()->json($response);
     }
 

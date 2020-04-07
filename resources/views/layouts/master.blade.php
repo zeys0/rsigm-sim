@@ -39,6 +39,7 @@
     <link rel="stylesheet" href="{{ asset('atlantis/css/custom.css?v=001') }}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css" />
     <link rel="stylesheet" href="{{ asset('atlantis/js/plugin/wickedpicker/dist/wickedpicker.min.css') }}">
+    <script src="{{ asset('atlantis/js/core/jquery.3.2.1.min.js') }}"></script>
 
     <style>
         #overlay {
@@ -54,8 +55,16 @@
 
         .input-table {
           padding: 8px 2px;
-          background: transparent;
-          border: transparent;
+          background: transparent !important;
+          border: transparent !important;
+          opacity: 1 !important;
+        }
+
+        .input-table:disabled{
+          padding: 8px 2px;
+          background: transparent !important;
+          border: transparent !important;
+          opacity: 1 !important;
         }
 
         .rupiah {

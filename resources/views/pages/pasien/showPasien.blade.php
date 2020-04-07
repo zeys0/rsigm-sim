@@ -93,9 +93,9 @@
                         <div class="col-md-12">
                             <div class="btn-group">
                                 <a href="{{ url('admin/pasien') }}" class="btn btn-warning">Kembali</a>
-                                <a href="{{ url('admin/pasien/cetaklabel/'. $pasien->id) }}" class="btn btn-info"
+                                <a href="{{ url('pendaftaran/cetaklabel/'. $pasien->id) }}" class="btn btn-info"
                                     target="_blank"><i class="icon-printer"></i>&nbsp;&nbsp;Cetak label</a>
-                                <a href="{{ url('admin/pasien/cetakkartu/'. $pasien->id) }}" class="btn btn-success"
+                                <a href="{{ url('pendaftaran/cetakkartu/'. $pasien->id) }}" class="btn btn-success"
                                     target="_blank"><i class="icon-printer"></i>&nbsp;&nbsp;Cetak kartu</a>
                             </div>
                         </div>
@@ -248,43 +248,19 @@
                 [1, 'desc']
             ],
             ajax: {
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
+                headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
                 url: "store/{{$pasien->id}}",
                 method: 'POST',
             },
-            columns: [{
-                    data: 'DT_RowIndex',
-                    class: 'text-center',
-                    width: '20px',
-                    orderable: false,
-                    searchable: false
-                },
-                {
-                    data: 'nomor_pendaftaran',
-                    class: 'text-center',
-                    width: '110px'
-                },
-                {
-                    data: 'created_at',
-                    class: 'text-center',
-                    width: '100px',
-                    render: function (data, type, row) {
+            columns: [
+              { data: 'DT_RowIndex',       class: 'text-center', width: '20px', orderable: false, searchable: false },
+              { data: 'nomor_pendaftaran', class: 'text-center', width: '110px' },
+              { data: 'created_at',        class: 'text-center', width: '100px', render: function (data, type, row) {
                         return create_tanggal_indo(data);
                     }
-                },
-                {
-                    data: 'instalasi',
-                    width: '100px'
-                },
-                {
-                    data: 'action',
-                    class: 'text-center',
-                    width: '20px',
-                    orderable: false,
-                    searchable: false
-                }
+              },
+              { data: 'instalasi',                              width: '100px' },
+              { data: 'action',           class: 'text-center', width: '20px', orderable: false, searchable: false }
             ]
         });
 

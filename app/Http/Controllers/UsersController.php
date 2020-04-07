@@ -31,10 +31,6 @@ class UsersController extends Controller
      */
     public function index(Request $request)
     {
-        // if (!auth()->user()->can('user.create')) {
-        //     abort(403, 'Anda Tidak Diijinkan Melakukan Aksi Ini.');
-        // }
-
         $roles_array = Role::all()->pluck('name', 'id');
         $roles = [];
         foreach ($roles_array as $key => $value) {
@@ -49,13 +45,21 @@ class UsersController extends Controller
                 ->addColumn(
                     'action',
                     function ($data) {
-                        return '<button class="btn btn-xs btn-warning btn-edit"
-                                    data-id="'              . $data->id      . '"
-                                    data-id_address="'      . $data->id_address    . '"
-                                    data-username="'        . $data->username    . '"
-                                    data-name="'            . $data->name    . '"
-                                    data-email="'           . $data->email    . '"
-                                ><i class="icon-note"></i></button>';
+                        return '<div class="btn-group">
+                                    <button class="btn btn-xs btn-warning btn-edit"
+                                        data-id="'              . $data->id         . '"
+                                        data-id_address="'      . $data->id_address . '"
+                                        data-username="'        . $data->username   . '"
+                                        data-name="'            . $data->name       . '"
+                                        data-email="'           . $data->email      . '">
+                                        <i class="icon-note"></i>
+                                    </button>
+                                    <button id="btn-hapus" class="btn btn-xs btn-danger btn-hapus" 
+                                        data-id="'              . $data->id         . '"
+                                        data-token="' . csrf_token() . '">
+                                        <i class="icon-trash"></i>
+                                    </button>
+                                </div>';
                     }
                 )
                 ->make(true);
@@ -191,30 +195,6 @@ class UsersController extends Controller
      */
     public function update(Request $request)
     {
-        // if (!auth()->user()->can('user.edit')) {
-        //     abort(403, 'Anda Tidak Diijinkan Melakukan Aksi Ini.');
-        // }
-        // $user_data = $request->all();
-        // $user = User::findOrFail($id);
-        // $user->update($user_data);
-
-        // $role_id = $request->input('role');
-        // $user_role = $user->roles->first();
-
-        // if ($user_role->id != $role_id) {
-        //     $user->removeRole($user_role->name);
-
-        //     $role = Role::findOrFail($role_id);
-        //     $user->assignRole($role->name);
-        // }
-
-        // $permissions = $request->input('permissions');
-
-        //$user->revokePermissionTo($permissions);
-        // $user->syncPermissions($permissions);
-
-        // alert()->success('Mengupdate Data User', 'Sukses')->autoclose(4500);
-
         $validate = $request->validate(
             [
                 'name' => 'required',
@@ -223,34 +203,21 @@ class UsersController extends Controller
             ]
         );
 
-        DB::beginTransaction();
         try {
-            if (!empty($request->password)) {
-                $user = Users::where('id', '=', $request->id)->update(
-                    [
-                        'username' => $request->username,
-                        'name' => $request->name,
-                        'email' => $request->email,
-                        'users_groups_id' => $request->role,
-                        'password' => bcrypt($request->password),
-                    ]
-                );
-            } else {
-                $user = Users::where('id', '=', $request->id)->update(
-                    [
-                        'username' => $request->username,
-                        'name' => $request->name,
-                        'email' => $request->email,
-                        'users_groups_id' => $request->role,
-                    ]
-                );
-            }
-            if ($user) {
-                $response = [
-                    'status' => true,
-                    'message' => 'Data berhasil disimpan'
-                ];
-            }
+            DB::beginTransaction();
+            Users::where('id', '=', $request->id)->update(
+                [
+                    'username' => $request->username,
+                    'name' => $request->name,
+                    'email' => $request->email,
+                    'users_groups_id' => $request->role,
+                ]
+            );
+            DB::commit();
+            $response = [
+                'status' => true,
+                'message' => 'Data berhasil disimpan'
+            ];
         } catch (\Exception $e) {
             DB::rollback();
             $response = [
@@ -259,7 +226,6 @@ class UsersController extends Controller
             ];
         }
 
-        DB::commit();
         return response()->json($response);
     }
 
@@ -272,14 +238,20 @@ class UsersController extends Controller
      */
     public function destroy($id)
     {
-        // if (!auth()->user()->can('user.delete')) {
-        //     abort(403, 'Anda Tidak Diijinkan Melakukan Aksi Ini.');
-        // }
-        User::destroy($id);
+        $delete = User::destroy($id);
+        if ($delete) {
+            $response = [
+                'status' => true,
+                'message' => 'Hapus data sukses.',
+            ];
+        } else {
+            $response = [
+                'status' => false,
+                'message' => 'Hapus data gagal.',
+            ];
+        }
 
-        // alert()->success('Menghapus Data User', 'Sukses')->autoclose(4500);
-
-        return redirect()->back();
+        return response()->json($response);
     }
 
     /**
@@ -316,18 +288,33 @@ class UsersController extends Controller
      */
     public function updateProfile(Request $request, $id)
     {
-        $user_data = $request->all();
+        $password = $request->input('password');
 
         if (!empty($request->input('password'))) {
-            $user_data['password'] = bcrypt($request->input('password'));
+            $password = bcrypt($request->input('password'));
         }
 
         $user = User::findOrFail($id);
-        $user->update($user_data);
+        $user->update(
+            [
+                'name' => $request->name,
+                'email' => $request->email,
+                'password' => $password,
+            ]
+        );
 
-        alert()->success('Mengupdate Data User', 'Sukses')->autoclose(4500);
-
-        return redirect()->back();
+        if ($user) {
+            $response   = array(
+                'status'    => true,
+                'message'   => 'Simpan data sukses.'
+            );
+        } else {
+            $response   = array(
+                'status'    => false,
+                'message'   => 'Simpan data gagal.'
+            );
+        }
+        return response()->json($response);
     }
 
     /**
@@ -340,10 +327,6 @@ class UsersController extends Controller
      */
     public function storefotoUpload(Request $request, $id)
     {
-        // if (!auth()->user()->can('user.edit')) {
-        //     abort(403, 'Anda Tidak Diijinkan Melakukan Aksi Ini.');
-        // }
-
         $requestData = $request->all();
 
         $this->validate(
@@ -383,7 +366,12 @@ class UsersController extends Controller
      */
     public function check_user_exist(Request $request)
     {
-        $check = User::where($request->type, '=', $request->value)->count();
+        if ($request->id != null || $request->id != '') {
+            $check = User::whereNotIn('id', [$request->id])->where($request->type, '=', $request->value)->count();
+        } else {
+            $check = User::where($request->type, '=', $request->value)->count();
+        }
+
         if ($check != 0) {
             $response = [
                 'status' => false,

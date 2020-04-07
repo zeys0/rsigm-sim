@@ -11,6 +11,7 @@ use App\Pasien;
 use App\PasienPekerjaan;
 use App\PasienPendidikan;
 use App\MasterTeknikRadiologi;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Spipu\Html2Pdf\Html2Pdf;
 use Yajra\DataTables\Facades\DataTables;
@@ -27,7 +28,7 @@ class PasienController extends Controller
 
     public function dataListPasien(Request $request)
     {
-        $pasien = Pasien::latest();
+        $pasien = Pasien::where('deleted_at', '=', null)->orderBy('id', 'desc')->get();
         return DataTables::of($pasien)
             ->addColumn(
                 'action',
@@ -39,8 +40,14 @@ class PasienController extends Controller
                     return $button;
                 }
             )
+            ->addColumn(
+                'usia',
+                function ($pasien) {
+                    return Carbon::parse($pasien->tanggal_lahir)->age;
+                }
+            )
             ->addIndexColumn()
-            ->rawColumns(['action'])
+            ->rawColumns(['action', 'usia'])
             ->make(true);
     }
 
@@ -346,6 +353,7 @@ class PasienController extends Controller
 
     public function getPasien(Request $request)
     {
+        $data = [];
         if ($request->unit_id) {
             $pasienListId = LogSpesialis::distinct()->where('unit_id', '=', $request->unit_id)->get('pasien_id');
             $pasien = Pasien::select('id', 'nama')->whereIn('id', $pasienListId)->where('nama', 'like', '%' . $request->q . '%')->get()->toArray();

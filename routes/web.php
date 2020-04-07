@@ -51,6 +51,7 @@ Route::group(
         Route::prefix('dashboard')->group(
             function () {
                 Route::get('countData', 'DashboardController@headerCount');
+                Route::post('countPengunjung', 'DashboardController@pengunjungHarian');
             }
         );
 
@@ -126,6 +127,7 @@ Route::group(
                                 Route::post('storeondotogram/{id}', 'PasienController@dataRiwayatPasienOndotogram');
                                 Route::post('dataPasien', 'PasienController@dataListPasien');
                                 Route::post('updateAlergi', 'PasienController@updateAlergi');
+                                Route::get('getPasien', 'PasienController@getPasien');
                             }
                         );
 
@@ -212,13 +214,17 @@ Route::group(
                                 Route::post('delete', 'MasterObatController@delete');
                             }
                         );
-                    }
-                );
 
-                Route::prefix('user')->group(
-                    function () {
-                        Route::get('{id}/profil', 'UsersController@profil');
-                        Route::post('checkUser', 'UsersController@check_user_exist');
+                        Route::prefix('kelompokMahasiswa')->group(
+                            function () {
+                                Route::get('/', 'KelompokMahasiswaController@index');
+                                Route::post('create', 'KelompokMahasiswaController@create');
+                                Route::post('update', 'KelompokMahasiswaController@update');
+                                Route::post('delete', 'KelompokMahasiswaController@delete');
+                                Route::post('data', 'KelompokMahasiswaController@data');
+                                Route::get('dataDetail', 'KelompokMahasiswaController@dataDetail');
+                            }
+                        );
                     }
                 );
 
@@ -256,6 +262,7 @@ Route::group(
                         Route::get('dataDetailRawatInap', 'RawatInapController@formRawatInap');
                         Route::get('print/pdf/lapRawatInap', 'MasterPrintLaporanController@lapRawatInapToPdf');
                         Route::get('print/excel/lapRawatInap', 'MasterPrintLaporanController@lapRawatInapToExcel');
+                        Route::get('pasien', 'RawatInapController@dataPasienSelectOption');
                     }
                 );
 
@@ -291,10 +298,13 @@ Route::group(
             }
         );
 
-        Route::get('user/{id}/profil', 'UsersController@profil');
-        Route::post('user/checkUser', 'UsersController@check_user_exist');
-
-
+        Route::prefix('user')->group(
+            function () {
+                Route::get('{id}/profil', 'UsersController@profil');
+                Route::post('{id}/profil', 'UsersController@updateProfile');
+                Route::post('checkUser', 'UsersController@check_user_exist');
+            }
+        );
 
         Route::prefix('rawatInap')->group(
             function () {
@@ -337,7 +347,6 @@ Route::group(
                 Route::get('report', 'RadiologiController@report');
                 Route::post('list', 'RadiologiController@list');
                 Route::post('list-antrian', 'RadiologiController@listAntrian');
-                Route::get('{id}', 'RadiologiController@show');
                 Route::post('update', 'RadiologiController@update');
                 Route::post('deleteImage', 'RadiologiController@deleteImage');
                 Route::get('print/excel', 'MasterPrintLaporanController@lapRadiologiToExcel');

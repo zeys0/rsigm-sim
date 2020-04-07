@@ -12,9 +12,13 @@
     </div>
 </div>
 
-@include('components.kunjungan_finalize_modal', [
-'riwayatId' => $riwayatId,
-'unit' => $unit,
-'pasienName' => $pasienName,
-'dokterName' => $dokterName,
-])
+
+@include(
+  'components.kunjungan_finalize_modal', 
+  [
+    'riwayatId'   => $riwayatId,
+    'unit'        => $unit,
+    'pasienName'  => $pasienName,
+    'dokterName'  => $dokterName
+  ]
+)

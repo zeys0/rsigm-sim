@@ -20,11 +20,13 @@ use Illuminate\Http\Request;
 
 class PendaftaranService
 {
-    const INSTALASI_IGD = '1';
-    const INSTALASI_RAWAT_JALAN = '2';
-    const INSTALASI_RAWAT_INAP = '3';
-    const FARMASI = 8;
-    const BILLING = 17;
+    const INSTALASI_IGD         = 1;
+    const INSTALASI_RAWAT_JALAN = 2;
+    const INSTALASI_RAWAT_INAP  = 3;
+    const FARMASI               = 8;
+    const BILLING               = 17;
+
+    const UNIT_ID_ORALSCREENING = 2;
 
     protected $riwayatPasienRepository;
     protected $igdService;
@@ -48,16 +50,16 @@ class PendaftaranService
         FarmasiService $farmasiService,
         BillingService $billingService
     ) {
-        $this->riwayatPasienRepository = $riwayatPasienRepository;
-        $this->igdService = $igdService;
-        $this->oralScreeningService = $oralScreeningService;
-        $this->pasienRepository = $pasienRepository;
+        $this->riwayatPasienRepository  = $riwayatPasienRepository;
+        $this->igdService               = $igdService;
+        $this->oralScreeningService     = $oralScreeningService;
+        $this->pasienRepository         = $pasienRepository;
         $this->logPendaftaranRepository = $logPendaftaranRepository;
-        $this->logRadiologiRepository = $logRadiologiRepository;
-        $this->logSpesialisRepository = $logSpesialisRepository;
-        $this->rawatInapService = $rawatInapService;
-        $this->farmasiService = $farmasiService;
-        $this->billingService = $billingService;
+        $this->logRadiologiRepository   = $logRadiologiRepository;
+        $this->logSpesialisRepository   = $logSpesialisRepository;
+        $this->rawatInapService         = $rawatInapService;
+        $this->farmasiService           = $farmasiService;
+        $this->billingService           = $billingService;
     }
 
     /**
@@ -76,7 +78,7 @@ class PendaftaranService
                 'penanggung_jawab_nama'         => $request->penanggung_jawab_nama,
                 'penanggung_jawab_ktp'          => $request->penanggung_jawab_ktp,
                 'penanggung_jawab_umur'         => $request->penanggung_jawab_umur,
-                // 'penangung_jawab_hubungan'      => $request->penanggung_jawab_hubungan,
+                'penangung_jawab_hubungan'      => $request->penanggung_jawab_hubungan,
                 'penanggung_jawab_alamat'       => $request->penanggung_jawab_alamat,
                 'penanggung_jawab_pekerjaan'    => $request->penanggung_jawab_pekerjaan
             );
@@ -99,6 +101,7 @@ class PendaftaranService
             case PendaftaranService::INSTALASI_IGD:
                 $this->igdService->createLogIgd($pendaftaranId, $request->igd_type, Auth::user()->id, $pasienId, $request->keluhan, $unitId);
                 break;
+
             case PendaftaranService::INSTALASI_RAWAT_INAP:
                 //oralScreeaningGetLastId
                 if ($request->oral_screening == 'on') {
@@ -108,7 +111,7 @@ class PendaftaranService
                         ->orderBy('id', 'desc')->first();
                     $this->riwayatPasienRepository->create(
                         $pendaftaranId,
-                        $unitId,
+                        pendaftaranService::UNIT_ID_ORALSCREENING,
                         $pasienId,
                         '',
                         'Oral Screening',
@@ -129,7 +132,7 @@ class PendaftaranService
                         ->orderBy('id', 'desc')->first();
                     $this->riwayatPasienRepository->create(
                         $pendaftaranId,
-                        $unitId,
+                        pendaftaranService::UNIT_ID_ORALSCREENING,
                         $pasienId,
                         '',
                         'Oral Screening',
@@ -164,11 +167,16 @@ class PendaftaranService
         }
 
         if (empty($request->ktp) && empty($request->sim) && empty($request->passport)) {
-            throw new \Exception('Setidaknya harus memiliki satu Tanda Pengenal (KTP/SIM/Passport).');
-        }
-
-        if ($this->pasienRepository->isPasienIdentityRegistered($request->ktp, $request->sim, $request->passport)) {
-            throw new \Exception('Pasien sudah terdaftar');
+            // dd($request->tipe_pasien);
+            if ($request->tipe_pasien=='Pediatric') {
+                // Tetap bisa registrasi tanpa tanda pengenal
+            } else {
+                throw new \Exception('Setidaknya harus memiliki satu Tanda Pengenal (KTP/SIM/Passport).');
+            }
+        } else {
+            if ($this->pasienRepository->isPasienIdentityRegistered($request->ktp, $request->sim, $request->passport)) {
+                throw new \Exception('Pasien sudah terdaftar');
+            }
         }
     }
 
@@ -200,6 +208,17 @@ class PendaftaranService
                 $logId = $log->id;
                 $logType = LogType::RADIOLOGI;
                 $logTable = 'log_radiologi';
+                break;
+            case MasterUnit::RAWAT_INAP:
+                $log = $this->logRadiologiRepository->create(
+                    $pendaftaranId,
+                    $userId,
+                    $pasienId,
+                    MasterUnit::RAWAT_INAP
+                );
+                $logId = $log->id;
+                $logType = LogType::RAWAT_INAP;
+                $logTable = 'log_rawat_inap';
                 break;
             default:
                 $log = $this->logSpesialisRepository->create(

@@ -74,6 +74,13 @@ class RawatInapController extends Controller
                         'status'      => isset($request->finalize) ? StatusTransaksi::DONE : StatusTransaksi::READY,
                     ]
                 );
+
+            if (isset($request->finalize)) {
+                DB::update(
+                    "UPDATE riwayat_pasien SET log_status='Done' 
+                    WHERE log_type='Rawat Inap' AND log_table='log_rawat_inap' AND log_id=$request->log_id;"
+                );
+            }
             DB::commit();
             // all good
             $response = array(
@@ -94,82 +101,28 @@ class RawatInapController extends Controller
         return response()->json($response);
     }
 
-    public function insertTindakanRawatInap(Request $request)
+    public function insertTindakanRawatInap(Request $request, RawatInapRepository $rawatInapRepository)
     {
         if (!empty($request->tindakan_id)) {
             $tarif_jenis_id = MasterUnit::where('id', '=', '19')->value('tarif_jenis_id');
             $masterTarif = MasterTarif::with('masterTindakan', 'jenisTarif')
                 ->where('tindakan_id', $request->tindakan_id)
                 ->where('tarif_jenis_id', $tarif_jenis_id)
-                ->first();
+                ->first(); 
 
             if ($masterTarif == null) {
                 $response = array(
                     'status' => false,
-                    'message' => 'Jenis Tarif masih kosong, Harap isi tindakan' ,
+                    'message' => 'Jenis Tarif masih kosong, Harap isi tindakan',
                     'note' => ''
                 );
                 return response()->json($response);
             }
+            $dataTindakan = $request->all();
+            $response = $rawatInapRepository->insertTindakan($dataTindakan, $masterTarif, $tarif_jenis_id);
+            return response()->json($response);
         }
-
-        DB::beginTransaction();
-        try {
-            $request->tindakan_id;
-            $request->tenaga_medis_id;
-            $request->keterangan_tindakan;
-
-            $LogTindakanId  = LogTindakan::create(
-                [ 
-                    'log_type'          => 'Rawat Inap',
-                    'log_table'         => 'log_rawat_inap',
-                    'tindakan_id'   => $request->tindakan_id,
-                    'log_id'            => $request->log_id,
-                    'tarif_jenis_id' => $tarif_jenis_id,
-                    'keterangan'    => $request->keterangan_tindakan,
-                    'kode_tindakan' => $masterTarif->masterTindakan->kode_tindakan, 
-                    'nama_tindakan' => $masterTarif->masterTindakan->tindakan, 
-                    'nama_tarif_jenis' => $masterTarif->jenisTarif->nama_tarif_jenis,
-                    'fixed_cost' => $masterTarif->fixed_cost,
-                    'variable_cost' => $masterTarif->variable_cost ,
-                    'total_cost' => $masterTarif->total_cost,  
-                    'laba' => $masterTarif->laba, 
-                    'harga_jual' => $masterTarif->harga_jual, 
-                    'jasa_medis' => $masterTarif->jasa_medis,  
-                    'tarif' => $masterTarif->tarif,
-                    'tarif_pembulatan' => $masterTarif->tarif_pembulatan, 
-                    'user_id'       => Auth::user()->id
-
-                ]
-            )->id;
-
-            for ($i = 0; $i < count($request->tenaga_medis_id); $i++) {
-                LogTindakanKaryawan::create(
-                    [
-                        'log_tindakan_id'   => $LogTindakanId,
-                        'karyawan_id'       => $request->tenaga_medis_id[$i],
-                        'sebagai'           => $request->sebagai[$i]
-                    ]
-                );
-            }
-            DB::commit();
-            // all good
-            $response = array(
-                'status' => true,
-                'message' => 'Update data sukses.',
-                'note' => '',
-            );
-        } catch (\Exception $e) {
-            DB::rollback();
-            // something went wrong
-            $response = array(
-                'status' => false,
-                'message' => 'Update data gagal.',
-                'note' => $e->getMessage(),
-            );
-        }
-
-        return response()->json($response);
+        
     }
 
     public function dataPasienSelectOption(Request $request)
