@@ -120,6 +120,7 @@ class SpesialisService
                         SELECT id FROM log_odontogram 
                         WHERE log_type='Spesialis' 
                         AND log_id=$request->spesialis_id
+                        AND keterangan='Odontogram'
                     );
                     "
                 );
@@ -168,6 +169,8 @@ class SpesialisService
                         SELECT id FROM log_odontogram 
                         WHERE log_type='Spesialis' 
                         AND log_id=$request->spesialis_id
+                        AND keterangan='Mukosa'
+
                     );
                     "
                 );

@@ -131,6 +131,8 @@ class OralScreeningService
                     SELECT id FROM log_odontogram 
                     WHERE log_type='Oral Screening' 
                     AND log_id=$logOralScreeningId
+                    AND keterangan='Odontogram'
+
                 );
                 "
             );
@@ -163,6 +165,8 @@ class OralScreeningService
                     SELECT id FROM log_odontogram 
                     WHERE log_type='Oral Screening' 
                     AND log_id=$logOralScreeningId
+                    AND keterangan='Mukosa'
+
                 );
                 "
             );
