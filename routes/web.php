@@ -127,6 +127,7 @@ Route::group(
                                 Route::post('storeondotogram/{id}', 'PasienController@dataRiwayatPasienOndotogram');
                                 Route::post('dataPasien', 'PasienController@dataListPasien');
                                 Route::post('updateAlergi', 'PasienController@updateAlergi');
+                                Route::get('getPasien', 'PasienController@getPasien');
                             }
                         );
 
@@ -261,6 +262,7 @@ Route::group(
                         Route::get('dataDetailRawatInap', 'RawatInapController@formRawatInap');
                         Route::get('print/pdf/lapRawatInap', 'MasterPrintLaporanController@lapRawatInapToPdf');
                         Route::get('print/excel/lapRawatInap', 'MasterPrintLaporanController@lapRawatInapToExcel');
+                        Route::get('pasien', 'RawatInapController@dataPasienSelectOption');
                     }
                 );
 
@@ -291,9 +293,10 @@ Route::group(
                         Route::get('pasien', 'OralScreeningController@dataPasienSelectOption');
                         Route::get('print/pdf/lapOralScreening', 'MasterPrintLaporanController@lapOralScreeningToPdf');
                         Route::get('print/excel/lapOralScreening', 'MasterPrintLaporanController@lapOralScreeningToExcel');
+                        Route::post('getInformation', 'OralScreeningController@getOralScreeningInformation');
                     }
                 );
-            } 
+            }
         );
 
         Route::prefix('user')->group(
@@ -440,6 +443,7 @@ Route::group(
                 Route::post('list', 'SpesialisController@list');
                 Route::get('{id}', 'SpesialisController@show');
                 Route::post('update', 'SpesialisController@update');
+                Route::post('getInformation', 'SpesialisController@getSpesialisInformation');
             }
         );
     }

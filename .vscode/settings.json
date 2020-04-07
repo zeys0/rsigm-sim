@@ -10,12 +10,12 @@
     "html"
   ],
   "eslint.enable": true,
-  "editor.tabSize": 2,
+  "editor.tabSize": 4,
   "[php]": {
     "editor.tabSize": 4
   },
   "[html]": {
-    "editor.tabSize": 2
+    "editor.tabSize": 4
   },
   "files.associations": {
       "*.blade.php": "html"

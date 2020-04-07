@@ -67,4 +67,16 @@ class KaryawanRepository
         };
         return array_map($optionsMapper, $this->getAllPerawat()->toArray());
     }
+
+    /**
+     * Get semua tenaga medis
+     * 
+     * @param none
+     * 
+     * @return mixed
+     */
+    public function getTenagaMedis()
+    {
+        return Karyawan::where('deleted_at', '=', null)->get();
+    }
 }
