@@ -295,7 +295,21 @@ Route::group(
                         Route::get('print/excel/lapOralScreening', 'MasterPrintLaporanController@lapOralScreeningToExcel');
                     }
                 );
-            }
+
+                Route::prefix('laporanKeuangan')->group(
+                    function () {
+
+                        Route::prefix('penerimaan')->group(
+                            function () {
+                                Route::get('/', 'LaporanKeuanganController@penerimaan');
+                                Route::post('data', 'LaporanKeuanganController@penerimaanData');
+                                Route::get('dataPdf', 'LaporanKeuanganController@pendapatanDataPdf');
+                                Route::get('dataExcel', 'LaporanKeuanganController@pendapatanDataExcel');
+                            }
+                        );
+                    }
+                );
+            } 
         );
 
         Route::prefix('user')->group(

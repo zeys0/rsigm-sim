@@ -133,8 +133,8 @@
                                                 <div class="row">
                                                     <div class="col-12">
                                                         <div class="form-group form-inline row">
-                                                            <label class="col-form-label col-md-2 col-12"
-                                                                style="text-align: left;">Layanan / Tindakan</label>
+                                                            <input type="hidden" name="pasien_id" value="{{$riwayatPasien->pasien_id}}">
+                                                            <label class="col-form-label col-md-2 col-12" style="text-align: left;">Layanan / Tindakan</label>
                                                             <div class="col-md-10 col-12">
                                                                 <select id="tindakan_id-{{$riwayatPasien->id}}"
                                                                     name="tindakan_id"

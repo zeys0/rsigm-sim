@@ -424,7 +424,7 @@ class PendaftaranController extends Controller
                     if ($dataDetail->kamar_id == '') {
                         $kamarList      = Kamar::get();
                         $dokterList     = Karyawan::where('tipe', '=', 'Dokter')->get();
-                        $karyawanList   = Karyawan::get();
+                        $karyawanList   = Karyawan::get('tipe', '<>', 'Dokter')->get();
                         $tindakanList   = MasterTindakan::where('type', '=', 'Rawat Inap')->get();
                         $form[]         = View::make('pages.rawat_inap.form_rawat_inap', compact('riwayatPasien', 'dataDetail', 'kamarList', 'dokterList', 'karyawanList', 'tindakanList'));
                     } else {
