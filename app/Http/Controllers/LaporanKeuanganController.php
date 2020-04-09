@@ -7,6 +7,12 @@ use Datatables;
 use Carbon\Carbon;
 use DB;
 
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Style;
+use PhpOffice\PhpSpreadsheet\Style\Border;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
+use Spipu\Html2Pdf\Html2Pdf;
+
 use App\LogTindakan;
 
 class LaporanKeuanganController extends Controller
@@ -54,5 +60,64 @@ class LaporanKeuanganController extends Controller
             ->rawColumns(['dokter'])
             ->addIndexColumn()
             ->make(true);
+    }
+
+    public function pendapatanDataExcel(Request $request)
+    {
+        $dataPendapatan = LogTindakan::where(DB::raw('LEFT(created_at, 10)'), '>=', date('Y-m-d', strtotime($request->tanggal_awal)))
+            ->where(DB::raw('LEFT(created_at, 10)'), '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))
+            ->get();
+
+        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        header('Content-Disposition: attachment; filename="laporan_keuangan_penerimaan_' . date('YmdHis') . '.xlsx"');
+        $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load(public_path('template/template_laporan_keuangan_penerimaan.xlsx'));
+
+        $sheet = $spreadsheet->setActiveSheetIndex(0);
+        $sheet->setCellValue('A9', 'Periode : ' . Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY') . " s.d " . Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY'));
+
+        $number         = 1;
+        $total_biaya    = 0;
+        foreach ($dataPendapatan as $content) {
+            $row = 10 + $number;
+            $sheet->setCellValue('A' . $row, $number);
+            $sheet->setCellValue('B' . $row, Carbon::parse($content->created_at)->locale('id')->isoFormat('Do MMMM YYYY'));
+            if ($content->pasien <> null) {
+                $sheet->setCellValue('C' . $row, $content->pasien->nomor_rm);
+                $sheet->setCellValue('D' . $row, $content->pasien->nama);
+            }
+            $namaDokter     = '';
+            foreach ($content->tindakan_karyawan as $listDokter) {
+                if (substr($listDokter->sebagai, 0, 6)=='Dokter') {
+                    $namaDokter .= $listDokter->karyawan->nama .' \n';
+                }
+            }
+            $sheet->setCellValue('E' . $row, $namaDokter);
+            $sheet->getStyle('E' . $row)->getAlignment()->setWrapText(true);
+            $sheet->setCellValue('F' . $row, $content->kode_tindakan);
+            $sheet->setCellValue('G' . $row, $content->nama_tindakan);
+            $sheet->setCellValue('H' . $row, $content->tarif_pembulatan);
+            $number++;
+            $total_biaya    = $total_biaya + $content->tarif_pembulatan;
+        }
+        $row = 10 + $number;
+        $sheet->mergeCells('A'.$row.':G'.$row);
+        $sheet->setCellValue('A'. $row, 'GrandTotal');
+        $sheet->getStyle('A'. $row)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
+        $sheet->setCellValue('H'. $row, $total_biaya);
+        $sheet->getStyle('A'.$row.':H'.$row)->getFont()->setBold(true);
+        
+        $styleArray = [
+            'borders' => [
+                'allBorders' => [
+                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN
+                ],
+            ]
+        ];
+        $sheet->getStyle('A11:H' . $row)->applyFromArray($styleArray);
+
+        ob_end_clean();
+        $writer = new Xlsx($spreadsheet);
+        $writer->save('php://output');
+        exit;
     }
 }
