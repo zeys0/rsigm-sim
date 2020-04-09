@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\RadiologiImage;
 use App\Models\StatusTransaksi;
 use Image;
+use DB;
 
 class RadiologiService
 {

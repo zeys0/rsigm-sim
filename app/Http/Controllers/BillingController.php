@@ -98,6 +98,11 @@ class BillingController extends Controller
                         default:
                     }
                 }
+                RiwayatPasien::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                    [
+                        'log_status' => 'Done'
+                    ]
+                );
                 DB::commit();
                 $response = [
                     'status' => true,
@@ -155,6 +160,11 @@ class BillingController extends Controller
                         default:
                     }
                 }
+                RiwayatPasien::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                    [
+                        'log_status' => 'Done'
+                    ]
+                );
                 DB::commit();
                 $response = [
                     'status' => true,

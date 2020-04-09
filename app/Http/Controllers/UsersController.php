@@ -39,7 +39,7 @@ class UsersController extends Controller
         $rolesid = UsersGroups::all();
 
         if ($request->ajax()) {
-            $dataUsers = Users::with('users_groups')->where('deleted_at', '=', null)->orderBy('name', 'asc');
+            $dataUsers = Users::with('users_groups')->where('deleted_at', '=', null)->get();
             return Datatables::of($dataUsers)
                 ->addIndexColumn()
                 ->addColumn(

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\LogFarmasi;
 use App\LogFarmasiDetail;
+use App\RiwayatPasien;
 use App\Services\DatatableService;
 use Illuminate\Http\Request;
 use App\Helpers\CustomHelpers;
@@ -21,7 +22,6 @@ class FarmasiController extends Controller
         $log_farmasi_id = $request->log_farmasi_id;
         
         for ($i = 0; $i < $request->totalObat; $i++) {
-            
             try {
                 DB::beginTransaction();
                 LogFarmasiDetail::where('log_farmasi_id', $log_farmasi_id)
@@ -37,6 +37,13 @@ class FarmasiController extends Controller
                             'waktu_pemberian' => $request->waktu_pemberian[$i]
                         ]
                     );
+                RiwayatPasien::where('id', $request->riwayatPasienId)
+                    ->update(
+                        [
+                            'log_status' => 'Done'
+                        ]
+                    );
+                
                 DB::commit();
                 $response = [
                     'status' => true,

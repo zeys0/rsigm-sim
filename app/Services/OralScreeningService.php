@@ -131,6 +131,7 @@ class OralScreeningService
                     SELECT id FROM log_odontogram 
                     WHERE log_type='Oral Screening' 
                     AND log_id=$logOralScreeningId
+                    AND keterangan='Odontogram'
                 );
                 "
             );
@@ -157,16 +158,42 @@ class OralScreeningService
             $mukosaNomor        = $request->mukosa_nomor;
             $keteranganMukosa   = $request->keterangan_mukosa;
 
+            DB::delete(
+                "DELETE FROM log_odontogram_detail 
+                WHERE log_odontogram_id IN (
+                    SELECT id FROM log_odontogram 
+                    WHERE log_type='Oral Screening' 
+                    AND log_id=$logOralScreeningId
+                    AND keterangan='Mukosa'
+                );
+                "
+            );
+
             $logMukosa = LogOdontogram::where('log_type', '=', 'Oral Screening')
                 ->where('log_id', '=', $logOralScreeningId)
                 ->where('keterangan', '=', 'Mukosa')
                 ->first();
+
+            if ($logMukosa==null) {
+                $logMukosaId = LogOdontogram::create(
+                    [
+                        'log_type'      => 'Oral Screening',
+                        'log_table'     => 'log_oral_screening',
+                        'log_id'        => $request->oral_screening_id,
+                        'keterangan'    => 'Mukosa',                      
+                        'user_id'       => Auth::user()->id,
+                        'pasien_id'     => $request->pasien_id
+                    ]
+                )->id;
+            } else {
+                $logMukosaId = $logMukosa->id;
+            }
             
             for ($i=0; $i < count($keteranganMukosa); $i++) { 
                 if ($keteranganMukosa[$i]<>null) {
                     LogOdontogramDetail::create(
                         [
-                            'log_odontogram_id'             => $logMukosa->id,
+                            'log_odontogram_id'             => $logMukosaId,
                             'posisi_gigi'                   => $mukosaNomor[$i],
                             'keterangan_odontogram_detail'  => $keteranganMukosa[$i]
                         ]

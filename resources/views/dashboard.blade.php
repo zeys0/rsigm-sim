@@ -100,7 +100,9 @@
     <div class="col-md-8">
       <div class="card">
         <div class="card-header">
-          <div class="card-title">Statistik IMUT</div>
+          <div class="card-title"> <span id="headerPengunjung">Pengunjung Harian</span> 
+            <button class="btn btn-success btn-sm pull-right" id="modal-detail" data-toggle="modal" data-target="#kunjunganModal"><i class="icon-calendar"></i></button>
+          </div>
         </div>
         <div class="card-body">
           <div class="chart-container">
@@ -137,8 +139,54 @@
   </div>
 </div>
 
-
-
+<!--Modal Kunjungan per Hari-->
+<div class="modal" id="kunjunganModal">
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content ">
+          <div id="header-modal" class="modal-header">
+              <h4 class="modal-title" id="modal-title">Periode Kunjungan</h4>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">×</span>
+              </button>
+          </div>
+          <div class="modal-body">
+              <form id="form-detail" data-parsley-validate method="POST" action="">
+                  {{ csrf_field() }}
+                <div class="row">
+                    <div class="col-md-12">
+                      <div class="form-group">
+                        <label class="col-12 col-form-label" style="text-align: left;">Tanggal Awal</label>
+                        <div class="col-12 p-0 input-group">
+                          <input id="tanggal_awal" name="tanggal_awal" type="text" class="form-control tanggal" autocomplete="off" value="01{{ date('-m-Y') }}">
+                          <div class="input-group-prepend">
+                            <span class="input-group-text">
+                            <i class="icon-calendar"></i>
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="form-group">
+                        <label class="col-12 col-form-label" style="text-align: left;">Tanggal Akhir</label>
+                        <div class="col-12 p-0 input-group">
+                            <input id="tanggal_akhir" name="tanggal_akhir" type="text" class="form-control tanggal" autocomplete="off" value="{{ date('d-m-Y') }}">
+                            <div class="input-group-prepend">
+                              <span class="input-group-text">
+                              <i class="icon-calendar"></i>
+                              </span>
+                            </div>
+                        </div>
+                      </div>
+                    </div>
+                </div>
+              </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Batal</button>
+            <button id="btn-filter" type="button" class="btn btn-primary">Filter</button>
+          </div>
+      </div>
+  </div>
+</div>
 @endsection
 
 @push('javascript') 
@@ -155,51 +203,122 @@
 <!-- Atlantis DEMO methods, don't include it in your project! -->
 <script src="{{ asset('atlantis/js/setting-demo.js') }}"></script>
 <script>
-  var multipleLineChart = document.getElementById('multipleLineChart').getContext('2d');
 
-  var myMultipleLineChart = new Chart(multipleLineChart, {
-    type: 'line',
-    data: {
-      labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-      datasets: [{
-        label: "Active Users",
-        borderColor: "#1d7af3",
-        pointBorderColor: "#FFF",
-        pointBackgroundColor: "#1d7af3",
-        pointBorderWidth: 2,
-        pointHoverRadius: 4,
-        pointHoverBorderWidth: 1,
-        pointRadius: 4,
-        backgroundColor: 'transparent',
-        fill: true,
-        borderWidth: 2,
-        data: [542, 480, 430, 550, 530, 453, 380, 434, 568, 610, 700, 900]
-      }]
-    },
-    options : {
-      responsive: true, 
-      maintainAspectRatio: false,
-      legend: {
-        position: 'bottom',
-        labels : {
-          padding: 10,
-          fontColor: '#1d7af3',
-        }
-      },
-      tooltips: {
-        bodySpacing: 4,
-        mode:"nearest",
-        intersect: 0,
-        position:"nearest",
-        xPadding:10,
-        yPadding:10,
-        caretPadding:10
-      },
-      layout:{
-        padding:{left:15,right:15,top:15,bottom:15}
-      }
-    }
+  var myMultipleLineChart;  
+  $(document).ready(function () {
+    refreshData();
+    $('#headerPengunjung').html('Pengunjung Harian Periode : '+$('#tanggal_awal').val()+' s/d '+ $('#tanggal_akhir').val());
   });
+
+  $('#btn-filter').click(function(){
+    myMultipleLineChart.destroy();
+    refreshData();
+    $('#kunjunganModal').modal('hide');
+    $('#headerPengunjung').html("Pengunjung Harian Periode : "+$('#tanggal_awal').val()+" s/d "+ $('#tanggal_akhir').val());
+  });
+
+  function refreshData(){
+    $.ajax({
+      url: "{{ url('dashboard/countPengunjung') }}", 
+      headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+      type: "POST",
+      data: {
+        'tanggal_awal': $('#tanggal_awal').val(),
+        'tanggal_akhir': $('#tanggal_akhir').val(),
+      }, 
+      success: function (response) {
+        var tanggal = new Array();
+        var jumlah  = new Array();
+        var firstDate = response.tanggalAwal;
+        var lastDate = response.tanggalAkhir;
+        var dates = [ ...Array(
+        Date.parse(lastDate)/86400000 - Date.parse(firstDate)/86400000 + 1).keys()    
+        ].map(k => new Date(
+            86400000*k+Date.parse(firstDate)
+        ).toISOString().slice(0,10));
+        let res = []; 
+        let temp; 
+        for(let i=0,j=0; i<dates.length; i++) {
+          if(response.kunjungan[j] === undefined) { 
+            temp = 0 
+          } else { 
+            temp = response.kunjungan[j] 
+          }
+          res[i] = {
+            tanggal: dates[i], 
+            jumlah: dates[i] === temp.tanggal ? response.kunjungan[j++].jumlah : 0
+          }; 
+        }; 
+        res.forEach(function(a){
+          tanggal.push(a.tanggal);
+          jumlah.push(a.jumlah);
+        });
+        var tanggalTampil = new Array();
+        tanggal.forEach(function(a){
+          var tahun = a.slice(0,4);
+          var hari  = a.slice(-2);
+          var bulan = a.slice(5,7); 
+          var ar = hari +"-"+ bulan +"-"+ tahun;
+          tanggalTampil.push(ar);
+          
+        });
+
+      var multipleLineChart = document.getElementById('multipleLineChart').getContext('2d');
+      myMultipleLineChart = new Chart(multipleLineChart, {
+        type: 'line',
+        data: {
+          labels: tanggalTampil,
+          datasets: [{
+            label: "Pengunjung",
+            borderColor: "#1d7af3",
+            pointBorderColor: "#FFF",
+            pointBackgroundColor: "#1d7af3",
+            pointBorderWidth: 2,
+            pointHoverRadius: 4,
+            pointHoverBorderWidth: 1,
+            pointRadius: 4,
+            backgroundColor: 'transparent',
+            fill: true,
+            borderWidth: 2,
+            data: jumlah
+          }]
+        },
+        options : {
+          responsive: true, 
+          scales: {
+            yAxes: [{
+              ticks: {
+                beginAtZero:true,
+                stepSize: 10
+              }
+            }]
+          },
+          maintainAspectRatio: false,
+          legend: {
+            position: 'bottom',
+            display: false,
+            labels : {
+              padding: 10,
+              fontColor: '#1d7af3',
+            }
+          },
+          tooltips: {
+            bodySpacing: 4,
+            mode:"nearest",
+            intersect: 0,
+            position:"nearest",
+            xPadding:10,
+            yPadding:10,
+            caretPadding:10
+          },
+          layout:{
+            padding:{left:15,right:15,top:15,bottom:15}
+          }
+        }
+      });
+      }
+    });
+  };
 
   $.ajax({
     url: "{{ url('dashboard/countData') }}",
@@ -221,7 +340,6 @@
           fillColor: 'rgba(23, 125, 255, 0.14)'
         }
       );
-
       $('#countLayanan').html(response.countLayanan);
       var data7layanan   = [];
       for (var i = response.last7Layanan.length - 1; i >= 0; i--) {
