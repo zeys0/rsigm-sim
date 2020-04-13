@@ -185,11 +185,9 @@
         }
         
         var status_finalisasi = 'All';
-        var nama_laporan = 'rawatInap';  
 
-        window.open ('{{ url("laporanKeuangan/dataExcel?") }}' + 
-        'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + 
-        '&status_finalisasi=' + status_finalisasi + '&filter_pasien='+ filter_pasien + '&nama_laporan=' + nama_laporan, '_blank');
+        window.open ('{{ url("laporanKeuangan/penerimaan/dataPdf?") }}' +  
+        'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&status_finalisasi=' + status_finalisasi + '&filter_pasien='+ filter_pasien);
     }
 </script>
 @endpush
