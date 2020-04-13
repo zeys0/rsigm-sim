@@ -91,7 +91,11 @@ class LaporanKeuanganController extends Controller
             $namaDokter     = '';
             foreach ($content->tindakan_karyawan as $listDokter) {
                 if (substr($listDokter->sebagai, 0, 6)=='Dokter') {
-                    $namaDokter .= $listDokter->karyawan->nama . PHP_EOL;
+                    if ($namaDokter=='') {
+                        $namaDokter .= $listDokter->karyawan->nama;
+                    } else {
+                        $namaDokter .= PHP_EOL . $listDokter->karyawan->nama;
+                    }
                 }
             }
             $sheet->setCellValue('E' . $row, $namaDokter);

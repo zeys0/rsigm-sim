@@ -101,18 +101,18 @@
             <div class="col-md-9 col-12">
               <div class="table-responsive">
                 <table id="tabel-data" class="display table table-striped" width="100%">
-                  <thead>
-                    <tr>
-                      <th style="text-align: center; vertical-align: middle;">No</th>
-                      <th style="text-align: center; vertical-align: middle;">Tanggal</th>
-                      <th style="text-align: center; vertical-align: middle;">No.RM</th>
-                      <th style="text-align: center; vertical-align: middle;">Pasien</th>
-                      <th style="text-align: center; vertical-align: middle;">Dokter</th>
-                      <th style="text-align: center; vertical-align: middle;">Kode</th>
-                      <th style="text-align: center; vertical-align: middle;">Tindakan</th>
-                      <th style="text-align: center; vertical-align: middle;">Biaya</th>
-                    </tr>
-                  </thead>
+                    <thead>
+                        <tr>
+                            <th style="text-align: center; vertical-align: middle;">No</th>
+                            <th style="text-align: center; vertical-align: middle;">Tanggal</th>
+                            <th style="text-align: center; vertical-align: middle;">No.RM</th>
+                            <th style="text-align: center; vertical-align: middle;">Pasien</th>
+                            <th style="text-align: center; vertical-align: middle;">Dokter</th>
+                            <th style="text-align: center; vertical-align: middle;">Kode</th>
+                            <th style="text-align: center; vertical-align: middle;">Tindakan</th>
+                            <th style="text-align: center; vertical-align: middle;">Biaya</th>
+                        </tr>
+                    </thead>
                 </table>
               </div>
             </div>
