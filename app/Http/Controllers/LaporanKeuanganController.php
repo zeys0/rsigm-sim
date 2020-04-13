@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Datatables;
 use Carbon\Carbon;
 use DB;
@@ -74,9 +75,11 @@ class LaporanKeuanganController extends Controller
 
         $sheet = $spreadsheet->setActiveSheetIndex(0);
         $sheet->setCellValue('A9', 'Periode : ' . Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY') . " s.d " . Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY'));
-
         $number         = 1;
         $total_biaya    = 0;
+        foreach ($spreadsheet->getActiveSheet()->getRowDimensions() as $rd) { 
+            $rd->setRowHeight(-1); 
+        }
         foreach ($dataPendapatan as $content) {
             $row = 10 + $number;
             $sheet->setCellValue('A' . $row, $number);
@@ -88,7 +91,7 @@ class LaporanKeuanganController extends Controller
             $namaDokter     = '';
             foreach ($content->tindakan_karyawan as $listDokter) {
                 if (substr($listDokter->sebagai, 0, 6)=='Dokter') {
-                    $namaDokter .= $listDokter->karyawan->nama .' \n';
+                    $namaDokter .= $listDokter->karyawan->nama . PHP_EOL;
                 }
             }
             $sheet->setCellValue('E' . $row, $namaDokter);
@@ -119,5 +122,23 @@ class LaporanKeuanganController extends Controller
         $writer = new Xlsx($spreadsheet);
         $writer->save('php://output');
         exit;
+    }
+
+    public function pendapatanDataPdf(Request $request) 
+    {
+        $data['data'] = LogTindakan::where(DB::raw('LEFT(created_at, 10)'), '>=', date('Y-m-d', strtotime($request->tanggal_awal)))
+        ->where(DB::raw('LEFT(created_at, 10)'), '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))
+        ->get();
+        $data['data']->tanggal_awal     = Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data['data']->tanggal_akhir    = Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data['data']->printedBy        = Auth::user()->name;
+        $data['data']->printDate        = date('d/m/Y H:i:s', strtotime(now()));
+        $filename = "laporan_keuangan_penerimaan".date('ymdHis').".pdf";
+        $content        = view('pages.printTemplate.print_laporan_penerimaan', $data)->render();
+        $html2pdf       = new Html2Pdf('L', 'A4', 'en');
+        ob_end_clean();
+        $html2pdf->writeHTML($content);
+        $html2pdf->output($filename); 
+
     }
 }
