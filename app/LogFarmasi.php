@@ -22,7 +22,7 @@ class LogFarmasi extends Model
         return $this->hasMany('App\LogFarmasiDetail', 'log_farmasi_id', 'id');
     }
 
-    public function logPendaftaran()
+    public function pendaftaran()
     {
         return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');
     }

@@ -331,6 +331,13 @@ Route::group(
             }
         );
 
+        Route::prefix('farmasi')->group(
+            function () {
+                Route::get('', 'FarmasiController@index');
+                Route::post('list-antrian', 'FarmasiController@listAntrian');
+            }
+        );
+
         Route::prefix('rujukan')->group(
             function () {
                 Route::get('', 'RujukanController@index');
