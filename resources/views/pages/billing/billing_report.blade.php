@@ -180,7 +180,7 @@
                         headers: {
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
-                        url: "{{ url('admin/billing/getReportData') }}",
+                        url: "{{ url('billing/getReportData') }}",
                         method: 'POST',
                         data: {
                             'tanggal_awal': $('#tanggal_awal').val(),
@@ -211,7 +211,7 @@
                     filter_pasien = '';
                 }
 
-                window.location = '{{ url("admin/billing/print/excel?") }}' + 'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&filter_pasien=' + filter_pasien;
+                window.location = '{{ url("billing/print/excel?") }}' + 'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&filter_pasien=' + filter_pasien;
             }
 
             function exportPdf() {
@@ -222,7 +222,7 @@
                     filter_pasien = '';
                 }
 
-                window.open('{{ url("admin/billing/print/pdf?") }}' + 'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&filter_pasien=' + filter_pasien + '&_blank');
+                window.open('{{ url("billing/print/pdf?") }}' + 'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&filter_pasien=' + filter_pasien + '&_blank');
             }
 
         </script>

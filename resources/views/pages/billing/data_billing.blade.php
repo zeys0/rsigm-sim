@@ -105,7 +105,7 @@
             order: [ [1, 'desc'] ],
             ajax: {
                 headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
-                url: "{{ url('admin/billing/listdata') }}",
+                url: "{{ url('billing/listdata') }}",
                 method: 'GET',
                 data: {}
             },
