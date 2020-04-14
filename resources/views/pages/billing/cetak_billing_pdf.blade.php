@@ -84,7 +84,11 @@
                     <tr>
                         <td style="width: 110px;">Nama Dokter</td>
                         <td style="width: 10px;">:</td>
-                        <td style="width: 250px;"></td>
+                        @if($data->namaDokter != null)
+                            <td style="width: 250px;">{{ $data->namaDokter }}</td>
+                        @else
+                            <td style="width: 250px;">Belum ditentukan</td>
+                        @endif
                     </tr>
                     <tr>
                         <td style="width: 110px;">Tanggal</td>

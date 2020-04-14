@@ -22,6 +22,7 @@ use Riskihajar\Terbilang\Terbilang;
 use App\Repositories\LogFarmasiRepository;
 use Yajra\DataTables\DataTables;
 use App\Repositories\BillingRepository;
+use App\Karyawan;
 
 class BillingController extends Controller
 {
@@ -201,6 +202,8 @@ class BillingController extends Controller
         $data['data']->dataLogId = $dataLogId;
         $totalHargaTindakan = 0;
         $totalHargaFarmasi = 0;
+        $dokterid = [];
+        $dokterName = [];
 
         if ($data['data'] == null) {
             return redirect()->back();
@@ -208,10 +211,27 @@ class BillingController extends Controller
 
         foreach ($data['data'] as $dataTindakan) {
             $totalHargaTindakan += $dataTindakan->tarif_pembulatan;
+            switch ($dataTindakan->log_type) {
+                case 'IGD':
+                    $dokterid[] = LogIgd::where('log_pendaftaran_id', '=', $request->id)->pluck('dokter_id');
+                    break;
+                case 'Spesialis':
+                    $dokterid[] = LogSpesialis::where('log_pendaftaran_id', '=', $request->id)->pluck('dokter_id');
+                    break;
+                case 'Rawat Inap':
+                    $dokterid[] = LogRawatInap::where('log_pendaftaran_id', '=', $request->id)->pluck('dokter_id');
+                    break;
+                default:
+                    $dokterid[] = 'Belum ditentukan';
+            }
         }
 
         foreach ($data['data']->riwayatFarmasi as $dataFarmasi) {
             $totalHargaFarmasi += $dataFarmasi->harga_jual;
+        }
+        
+        foreach ($dokterid as $idDokter) {
+            $dokterName[] = Karyawan::where('id', '=', $idDokter)->pluck('nama');
         }
 
         $hargaSetelahDiskon = $totalHargaTindakan - ($totalHargaTindakan - $data['data']->logBilling->pembayaran_diskon);
@@ -219,6 +239,7 @@ class BillingController extends Controller
         $terbilang = new Terbilang;
         $data['data']->hargaTerbilang = $terbilang->make($hargaSetelahDiskon + $totalHargaFarmasi);
         $data['data']->namaKasir = Auth::user()->name;
+        $data['data']->namaDokter =  str_replace(['[','"',']'], '', implode(',', $dokterName));
         $data['dataDetail'] = json_decode($data['data']);
 
         $content        = view('pages.billing.cetak_billing_pdf', $data)->render();
