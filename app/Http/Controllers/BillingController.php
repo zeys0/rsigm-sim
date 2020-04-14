@@ -20,6 +20,8 @@ use Illuminate\Support\Facades\Auth;
 use App\Helpers\CustomHelpers;
 use Riskihajar\Terbilang\Terbilang;
 use App\Repositories\LogFarmasiRepository;
+use Yajra\DataTables\DataTables;
+use App\Repositories\BillingRepository;
 
 class BillingController extends Controller
 {
@@ -224,5 +226,66 @@ class BillingController extends Controller
         ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output();
+    }
+
+    /**
+     * Menampilkan data billing
+     * 
+     * @return mixed
+     */
+    public function index()
+    {
+        return view('pages.billing.data_billing');
+    }
+
+    /**
+     * Get data billing
+     * 
+     * @param Request           $request           menerima data request
+     * @param DatatableService  $datatableService  men-generate datatable
+     * @param BillingRepository $billingRepository men-generate data
+     * 
+     * @return datatable
+     */
+    public function getDataBilling(Request $request, DatatableService $datatableService, BillingRepository $billingRepository)
+    {
+        $listDataBilling = $billingRepository->getListBilling()->get();
+
+        return $datatableService->logTransaction(
+            $listDataBilling,
+            function ($datum) {
+                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
+            }
+        );
+    }
+
+    /**
+     * Menampilkan data report
+     * 
+     * @return mixed
+     */
+    public function report()
+    {
+        return view('pages.billing.billing_report');
+    }
+
+    /**
+     * Mendapatkan data report
+     * 
+     * @param Request           $request           menerima data request
+     * @param DatatableService  $datatableService  men-generate datatable
+     * @param BillingRepository $billingRepository repository billing
+     * 
+     * @return mixed
+     */
+    public function getListReportData(Request $request, DatatableService $datatableService, BillingRepository $billingRepository)
+    {
+        $listReportData = $billingRepository->getListDataReport($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien)->get();
+        return $datatableService->logTransaction(
+            $listReportData,
+            function ($datum) {
+                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
+            }
+        );
     }
 }
