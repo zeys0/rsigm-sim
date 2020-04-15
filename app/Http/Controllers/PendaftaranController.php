@@ -441,7 +441,7 @@ class PendaftaranController extends Controller
                         $logSpesialisRepository->get($riwayatPasien->log_id),
                         $riwayatPasien
                     );
-                    $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type;
+                    $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type . ' - ' . MasterUnit::where('id', '=', $riwayatPasien->unit_id)->first()->unit;
                     $dataLogId[] = $riwayatPasien->log_id;
                     $form[] = $response->toView();
                     $riwayatPasienList[] = $riwayatPasien;
