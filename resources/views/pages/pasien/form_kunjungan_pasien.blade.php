@@ -238,7 +238,7 @@
 
                     <ul class="nav nav-pills nav-secondary nav-pills-no-bd mb-1" id="pills-tab" role="tablist">
                         @php 
-                            $reloadForm = false;
+                            $reloadFarmasi;
                         @endphp
                         @foreach($riwayatPasienList as $riwayatPasien)
                             @if(strpos(str_replace(url('/'), '', url()->previous()), '/billing') !== false)
@@ -255,7 +255,7 @@
                                         $tabBilingId = $riwayatPasien->id;
                                     @endphp
                                 @endif
-                            @elseif(strpos(str_replace(url('/'), '', url()->previous()), '/farmasi') !== false && $reloadForm === false)
+                            @elseif(strpos(str_replace(url('/'), '', url()->previous()), '/farmasi') !== false || \Auth::user()->users_groups->groups_name == "Super Admin" )
                                 @if($riwayatPasien->master_unit->unit == 'Farmasi')
                                     <li class="nav-item">
                                         <a class="nav-link {{ $loop->iteration == 1 ? 'active' : '' }}"
@@ -289,7 +289,7 @@
                                         {!! $form[$i] !!}
                                     </div>request
                                 @endif
-                            @elseif(strpos(str_replace(url('/'), '', url()->previous()), '/farmasi') !== false )
+                            @elseif(strpos(str_replace(url('/'), '', url()->previous()), '/farmasi') !== false || \Auth::user()->users_groups->groups_name == "Super Admin"   )
                                 @if($tabFarmasiId == $riwayatPasienList[$i]->id)
                                     <div class="tab-pane fade {{ $i == 0 ? 'show active' : '' }}" id="pills-kunjungan-{{ $riwayatPasienList[$i]->id }}" role="tabpanel" aria-labelledby="pills-tab-kunjungan-{{ $riwayatPasienList[$i]->id }}">
                                         {!! $form[$i] !!}

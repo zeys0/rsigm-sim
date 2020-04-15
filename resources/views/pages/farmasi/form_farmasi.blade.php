@@ -171,13 +171,10 @@
             }
         }).then((Confirm)=>{
             if(Confirm) {
-                @php 
-                    $reloadForm = true; 
-                @endphp 
                 $('#overlay').show();
                 var form_data = $('#farmasi-form').serialize();
                 $.ajax({
-                    url: "{{ url('pendaftaran/farmasi/simpan') }}",
+                    url: "{{ url('farmasi/simpan') }}",
                     type: "POST",
                     data: form_data,
                     success: function (response) {
@@ -189,6 +186,9 @@
                                 icon: 'success'
                             });
                             location.reload();
+                            @php 
+                                $reloadFormFarmasi = true;
+                            @endphp
                         } else {
                             $('#overlay').hide();
                             swal({
