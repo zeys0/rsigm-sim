@@ -171,6 +171,9 @@
             }
         }).then((Confirm)=>{
             if(Confirm) {
+                @php 
+                    $reloadForm = true; 
+                @endphp 
                 $('#overlay').show();
                 var form_data = $('#farmasi-form').serialize();
                 $.ajax({
