@@ -232,13 +232,13 @@
                                             </div>
                                             <div class="col-md-12 mt-4">
                                                 <div class="btn-group float-right">
+                                                    <button type="button" class="btn btn-warning btn-lg text-white" onclick="window.history.back();">Batal</button>
                                                     @if($logBilling->pembayaran_total==0 && $logBilling->pembayaran_diskon==0 && $logBilling->pembayaran_bersih==0 )
-                                                        <a href="{{ url('pendaftaran') }}" class="btn btn-lg btn-warning text-white">Batal</a>
                                                         <button class="btn btn-success btn-lg" type="button" @if(empty($riwayatBillingLogId) && count($riwayatFarmasi)== 0 ) id="btn-simpan-billing-nol" @else id="btn-simpan-billing" @endif>Simpan</button>
                                                     @else
-                                                            <a type="button" id="btn-cetak-billing" class="btn btn-info btn-lg text-white">
-                                                                <i class='icon-printer'></i>&nbsp;&nbsp;Cetak
-                                                            </a>
+                                                        <a type="button" id="btn-cetak-billing" class="btn btn-info btn-lg text-white">
+                                                            <i class='icon-printer'></i>&nbsp;&nbsp;Cetak
+                                                        </a>
                                                     @endif
                                                 </div>
                                             </div>
