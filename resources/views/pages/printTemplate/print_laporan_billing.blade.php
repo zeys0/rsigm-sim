@@ -68,24 +68,32 @@
             <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:150px; background: #ddd;">Pembayaran Bersih
             </td>
         </tr>
+        @php 
+            $grandTotal = 0;
+        @endphp
         @foreach($data as $detail)
-        <tr>
-            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:40px">{{$loop->iteration}}</td>
-            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">{{ $detail->logPendaftaran->nomor_pendaftaran }}</td>
-            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:120px">{{ \Carbon\Carbon::parse($detail->logPendaftaran->datetime)->locale('id')->isoFormat('Do MMMM YYYY, H:m') }}
-            </td>
-            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px">{{ $detail->pasien->nomor_rm }}</td>
-            <td style="vertical-align: middle; border: 1px solid black; width:100px">{{ $detail->pasien->nama }}</td>
-            <td style="vertical-align: middle; border: 1px solid black; width:100px">{{ $detail->pasien->kelamin }}
-            </td>
-            <td style="vertical-align: middle; border: 1px solid black; width:150px; text-align:right">
-                Rp{{ number_format($detail->pembayaran_bersih) }}
-            </td>
-        </tr>
+            
+            <tr>
+                <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:40px">{{$loop->iteration}}</td>
+                <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">{{ $detail->logPendaftaran->nomor_pendaftaran }}</td>
+                <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:120px">{{ \Carbon\Carbon::parse($detail->logPendaftaran->datetime)->locale('id')->isoFormat('Do MMMM YYYY, H:m') }}
+                </td>
+                <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px">{{ $detail->pasien->nomor_rm }}</td>
+                <td style="vertical-align: middle; border: 1px solid black; width:100px">{{ $detail->pasien->nama }}</td>
+                <td style="vertical-align: middle; border: 1px solid black; width:100px">{{ $detail->pasien->kelamin }}
+                </td>
+                <td style="vertical-align: middle; border: 1px solid black; width:150px; text-align:right">
+                    {{ number_format($detail->pembayaran_bersih) }}
+                </td>
+            </tr>
+            @php 
+                $grandTotal += $detail->pembayaran_bersih;
+            @endphp
         @endforeach
     
         <tr>
-            
+            <td colspan="6" style="text-align: right; vertical-align: middle; border: 1px solid black;"><b>Grand Total</b></td>
+            <td style="text-align: right; vertical-align: middle; border: 1px solid black">{{ number_format($grandTotal) }}</td>
         </tr>
     
     </table>

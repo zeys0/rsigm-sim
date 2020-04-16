@@ -739,6 +739,7 @@ class MasterPrintLaporanController extends Controller
         ];
 
         $number = 1;
+        $grandTotal = 0;
         foreach ($data as $content) {
             $row = 14 + $number;
             $sheet->setCellValue('A' . $row, $number)->getStyle('A' . $row)->getAlignment()->setHorizontal('center');
@@ -747,7 +748,7 @@ class MasterPrintLaporanController extends Controller
             $sheet->setCellValue('D' . $row, $content->pasien->nomor_rm)->getStyle('D' . $row)->getAlignment()->setHorizontal('center');
             $sheet->setCellValue('E' . $row, $content->pasien->nama);
             $sheet->setCellValue('F' . $row, $content->pasien->kelamin);
-            $sheet->setCellValue('G' . $row, 'Rp' . number_format($content->pembayaran_bersih))->getStyle('G' . $row)->getAlignment()->setHorizontal('right');
+            $sheet->setCellValue('G' . $row, number_format($content->pembayaran_bersih))->getStyle('G' . $row)->getAlignment()->setHorizontal('right');
             $sheet->getStyle('A' . $row)->applyFromArray($setStyle);
             $sheet->getStyle('B' . $row)->applyFromArray($setStyle);
             $sheet->getStyle('C' . $row)->applyFromArray($setStyle);
@@ -756,7 +757,13 @@ class MasterPrintLaporanController extends Controller
             $sheet->getStyle('F' . $row)->applyFromArray($setStyle);
             $sheet->getStyle('G' . $row)->applyFromArray($setStyle);
             $number++;
+            $grandTotal += $content->pembayaran_bersih;
         }
+        $lastRow = 14 + $number;
+        $sheet->setCellValue('F' . $lastRow, 'Grand Total');
+        $sheet->setCellValue('G' . $lastRow, number_format($grandTotal))->getStyle('G' . $lastRow)->getAlignment()->setHorizontal('right');
+        $sheet->getStyle('F' . $lastRow)->applyFromArray($setStyle);
+        $sheet->getStyle('G' . $lastRow)->applyFromArray($setStyle);
 
         ob_end_clean();
         $writer = new Xlsx($spreadsheet);
