@@ -78,7 +78,14 @@ class BillingRepository
      */
     public function getLogPendaftaranIdFromBilling()
     {
-        return LogBilling::where('deleted_at', '=', null)->get('log_pendaftaran_id');
+        //FIXME: kenapa disini tidak difilter langsung disini tidak difilter langsung dimana set
+        return LogBilling::whereHas(
+            'riwayat_pasien', 
+            function ($query) {
+                $query->where('log_status', '=', 'Ready');
+            }
+        )->get();
+        // return LogBilling::where('deleted_at', '=', null)->get('log_pendaftaran_id');
     }
 
     /**

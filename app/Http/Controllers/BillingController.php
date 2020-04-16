@@ -272,6 +272,7 @@ class BillingController extends Controller
     {
         $listDataDone = [];
         $logPendaftaranId = $billingRepository->getLogPendaftaranIdFromBilling();
+        dd($logPendaftaranId);
         foreach ($logPendaftaranId as $idPendaftaran) {
             if ($billingRepository->getRiwayatPasien($idPendaftaran->log_pendaftaran_id) == $billingRepository->getRiwayatPasienDone($idPendaftaran->log_pendaftaran_id)) {
                 if ($billingRepository->checkBillingDone($idPendaftaran->log_pendaftaran_id) == 'Ready') {
