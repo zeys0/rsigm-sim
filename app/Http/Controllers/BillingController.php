@@ -254,7 +254,7 @@ class BillingController extends Controller
      * 
      * @return mixed
      */
-    public function index()
+    public function index(BillingRepository $billingRepository)
     {
         return view('pages.billing.data_billing');
     }
@@ -270,7 +270,17 @@ class BillingController extends Controller
      */
     public function getDataBilling(Request $request, DatatableService $datatableService, BillingRepository $billingRepository)
     {
-        $listDataBilling = $billingRepository->getListBilling()->get();
+        $listDataDone = [];
+        $logPendaftaranId = $billingRepository->getLogPendaftaranIdFromBilling();
+        foreach ($logPendaftaranId as $idPendaftaran) {
+            if ($billingRepository->getRiwayatPasien($idPendaftaran->log_pendaftaran_id) == $billingRepository->getRiwayatPasienDone($idPendaftaran->log_pendaftaran_id)) {
+                if ($billingRepository->checkBillingDone($idPendaftaran->log_pendaftaran_id) == 'Ready') {
+                    $listDataDone[] = $idPendaftaran->log_pendaftaran_id;
+                }
+            }
+        }
+
+        $listDataBilling = $billingRepository->getListBilling($listDataDone)->get();
 
         return $datatableService->logTransaction(
             $listDataBilling,

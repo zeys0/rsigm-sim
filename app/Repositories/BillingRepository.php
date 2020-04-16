@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use Illuminate\Support\Facades\DB;
 use App\LogBilling;
+use App\RiwayatPasien;
 use Symfony\Component\HttpFoundation\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -58,12 +59,71 @@ class BillingRepository
     /**
      * Generate data billing
      * 
+     * @param integer $logPendaftaranId Data id dari log pendaftaran
+     * 
      * @return mixed
      */
-    public function getListBilling()
+    public function getListBilling($logPendaftaranId)
     {
         return LogBilling::where('deleted_at', '=', null)
+            ->whereIn('log_pendaftaran_id', $logPendaftaranId)
             ->with('pasien:id,nomor_rm,nama,kelamin')
             ->with('logPendaftaran:id,datetime,nomor_pendaftaran');
+    }
+
+    /**
+     * Fungsi untuk mendapatkan log pendaftaran id
+     * 
+     * @return mixed
+     */
+    public function getLogPendaftaranIdFromBilling()
+    {
+        return LogBilling::where('deleted_at', '=', null)->get('log_pendaftaran_id');
+    }
+
+    /**
+     * Fungsi untuk mendapatkan riwayat pasien berdasarkan log pendaftaran id
+     * 
+     * @param $logPendaftaranId data log pendaftaran id
+     * 
+     * @return boolean
+     */
+    public function getRiwayatPasien($logPendaftaranId)
+    {
+        return RiwayatPasien::where('deleted_at', '=', null)
+            ->where('log_pendaftaran_id', '=', $logPendaftaranId)
+            ->whereNotIn('log_type', ['Billing'])
+            ->count();
+    }
+
+    /**
+     * Fungsi untuk mendapatkan riwayat pasien berdasarkan log pendaftaran id yang done
+     * 
+     * @param $logPendaftaranId data log pendaftaran id
+     * 
+     * @return boolean
+     */
+    public function getRiwayatPasienDone($logPendaftaranId)
+    {
+        return RiwayatPasien::where('deleted_at', '=', null)
+            ->where('log_pendaftaran_id', '=', $logPendaftaranId)
+            ->where('log_status', '=', 'Done')
+            ->whereNotIn('log_type', ['Billing'])
+            ->count();
+    }
+
+    /**
+     * Fungsi untuk cek apakah data billing sudah done
+     * 
+     * @param $logPendaftaranId data log pendaftaran id
+     * 
+     * @return boolean
+     */
+    public function checkBillingDone($logPendaftaranId)
+    {
+        return RiwayatPasien::where('deleted_at', '=', null)
+            ->where('log_pendaftaran_id', '=', $logPendaftaranId)
+            ->where('log_type', '=', 'Billing')
+            ->first()->log_status;
     }
 }
