@@ -8,13 +8,26 @@ use App\RiwayatPasien;
 use App\Services\DatatableService;
 use Illuminate\Http\Request;
 use App\Helpers\CustomHelpers;
+use App\Repositories\LogFarmasiRepository;
 use DB; 
 
 class FarmasiController extends Controller
 {
     public function index() 
     {
-        // 
+        $data['app'] = $this->app;
+        return view('pages.farmasi.farmasi_list', $data);
+    }
+
+    public function listAntrian(Request $request, DatatableService $datatableService, LogFarmasiRepository $LogFarmasiRepository) 
+    {
+        $data = $LogFarmasiRepository->getByDate();
+        return $datatableService->logTransaction(
+            $data,
+            function ($datum) {
+                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
+            }
+        );
     }
 
     public function simpanDataObat(Request $request)
