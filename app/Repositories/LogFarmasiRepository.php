@@ -43,4 +43,12 @@ class LogFarmasiRepository
         return $getFarmasiObat;
     }
 
+    public function getByDate()
+    {
+        return LogFarmasi::with('pendaftaran:id,nomor_pendaftaran')
+            ->with('pendaftaran.pasien')
+            ->where('log_resep_id', '>', '0')
+            ->orderBy('log_farmasi.created_at', 'asc');
+    }
+
 } 

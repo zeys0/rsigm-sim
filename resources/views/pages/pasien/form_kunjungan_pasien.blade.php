@@ -236,6 +236,9 @@
                     <div class="dropdown-divider"></div>
 
                     <ul class="nav nav-pills nav-secondary nav-pills-no-bd mb-1" id="pills-tab" role="tablist">
+                        @php 
+                            $reloadFarmasi;
+                        @endphp
                         @foreach($riwayatPasienList as $riwayatPasien)
                             @if(strpos(str_replace(url('/'), '', url()->previous()), '/billing') !== false)
                                 @if($riwayatPasien->master_unit->unit == 'Billing')
