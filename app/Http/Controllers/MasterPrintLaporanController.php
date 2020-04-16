@@ -16,6 +16,7 @@ use PhpOffice\PhpSpreadsheet\Style;
 use PhpOffice\PhpSpreadsheet\Style\Border;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use Spipu\Html2Pdf\Html2Pdf;
+use App\Repositories\BillingRepository;
 
 class MasterPrintLaporanController extends Controller
 {
@@ -650,6 +651,119 @@ class MasterPrintLaporanController extends Controller
             $sheet->getStyle('G' . $row)->applyFromArray($setStyle);
             $number++;
         }
+
+        ob_end_clean();
+        $writer = new Xlsx($spreadsheet);
+        $writer->save('php://output');
+        exit;
+    }
+
+    /**
+     * Mencetak laporan billing dalam pdf
+     * 
+     * @param Request           $request           menerima request
+     * @param BillingRepository $billingRepository men-generate data
+     * 
+     * @return mixed
+     */
+    public function lapBillingPdf(Request $request, BillingRepository $billingRepository)
+    {
+        $data['data'] = $billingRepository->getListDataReport($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien)->get();
+        $data['data']->nama_laporan   = "Laporan Billing";
+        $filename       = 'Laporan_Billing_' . date('YmdHis') . '.pdf';
+
+        $template                       = 'print_laporan_billing';
+        $data['data']->tanggal_awal     = Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data['data']->tanggal_akhir    = Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data['data']->printedBy        = Auth::user()->name;
+        $data['data']->printDate        = date('d/m/Y H:i:s', strtotime(now()));
+        $data['data']->totalData        = $data['data']->count();
+        $data['dataDetail']             = json_decode($data['data']);
+
+        $this->exportPdf(
+            $data,
+            $filename,
+            $template
+        );
+    }
+
+    /**
+     * Mencetak laporan billing ke excel
+     * 
+     * @param Request           $request           menerima request
+     * @param BillingRepository $billingRepository men-generate data
+     * 
+     * @return mixed
+     */
+    public function lapBillingExcel(Request $request, BillingRepository $billingRepository)
+    {
+        $data = $billingRepository->getListDataReport($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien)->get();
+        $nama_laporan   = "Laporan Billing";
+        $filename       = 'Laporan_Billing_' . date('YmdHis') . '.xlsx';
+
+        $template       = 'template_laporan_billing.xlsx';
+        $data->request  = $request;
+        $this->exportExcelBilling($data, $filename, $template, $nama_laporan);
+    }
+
+    public function exportExcelBilling($data, $filename, $template, $nama_laporan)
+    {
+        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        header('Content-Disposition: attachment; filename="' . $filename . '"');
+        $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load(public_path('template/' . $template));
+
+        $sheet = $spreadsheet->setActiveSheetIndex(0);
+        $sheet->setCellValue('A10', $nama_laporan);
+        $sheet->setCellValue('C12', Carbon::parse($data->request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY') . " s.d " . Carbon::parse($data->request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY'));
+
+
+        $setStyle = [
+            'borders' => [
+                'top' => [
+                    'borderStyle' => Border::BORDER_THIN
+                ],
+                'right' => [
+                    'borderStyle' => Border::BORDER_THIN
+                ],
+                'bottom' => [
+                    'borderStyle' => Border::BORDER_THIN
+                ],
+                'left' => [
+                    'borderStyle' => Border::BORDER_THIN
+                ],
+
+            ],
+            'font' => [
+                'size' => '11px'
+            ]
+        ];
+
+        $number = 1;
+        $grandTotal = 0;
+        foreach ($data as $content) {
+            $row = 14 + $number;
+            $sheet->setCellValue('A' . $row, $number)->getStyle('A' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('B' . $row, $content->logPendaftaran->nomor_pendaftaran)->getStyle('B' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('C' . $row, Carbon::parse($content->logPendaftaran->datetime)->locale('id')->isoFormat('Do MMMM YYYY, H:m'))->getStyle('C' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('D' . $row, $content->pasien->nomor_rm)->getStyle('D' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('E' . $row, $content->pasien->nama);
+            $sheet->setCellValue('F' . $row, $content->pasien->kelamin);
+            $sheet->setCellValue('G' . $row, number_format($content->pembayaran_bersih))->getStyle('G' . $row)->getAlignment()->setHorizontal('right');
+            $sheet->getStyle('A' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('B' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('C' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('D' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('E' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('F' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('G' . $row)->applyFromArray($setStyle);
+            $number++;
+            $grandTotal += $content->pembayaran_bersih;
+        }
+        $lastRow = 14 + $number;
+        $sheet->setCellValue('F' . $lastRow, 'Grand Total');
+        $sheet->setCellValue('G' . $lastRow, number_format($grandTotal))->getStyle('G' . $lastRow)->getAlignment()->setHorizontal('right');
+        $sheet->getStyle('F' . $lastRow)->applyFromArray($setStyle);
+        $sheet->getStyle('G' . $lastRow)->applyFromArray($setStyle);
 
         ob_end_clean();
         $writer = new Xlsx($spreadsheet);

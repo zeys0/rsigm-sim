@@ -194,7 +194,7 @@
                                                 $totalFarmasi = array("0");
                                             @endphp
                                         @endif
-                                        <div class="row">
+                                        <div class="row" id="sesi_pembayaran">
                                             <div class="col-md-6"></div>
                                             <div class="col-md-6">
                                                 <div class="form-group row">
@@ -230,15 +230,15 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="col-md-12 mt-4">
+                                            <div class="col-md-12 mt-4" id="btn-form-tindakan">
                                                 <div class="btn-group float-right">
+                                                    <button type="button" class="btn btn-warning btn-lg text-white" onclick="window.history.back();">Batal</button>
                                                     @if($logBilling->pembayaran_total==0 && $logBilling->pembayaran_diskon==0 && $logBilling->pembayaran_bersih==0 )
-                                                        <a href="{{ url('pendaftaran') }}" class="btn btn-lg btn-warning text-white">Batal</a>
                                                         <button class="btn btn-success btn-lg" type="button" @if(empty($riwayatBillingLogId) && count($riwayatFarmasi)== 0 ) id="btn-simpan-billing-nol" @else id="btn-simpan-billing" @endif>Simpan</button>
                                                     @else
-                                                            <a type="button" id="btn-cetak-billing" class="btn btn-info btn-lg text-white">
-                                                                <i class='icon-printer'></i>&nbsp;&nbsp;Cetak
-                                                            </a>
+                                                        <a type="button" id="btn-cetak-billing" class="btn btn-info btn-lg text-white">
+                                                            <i class='icon-printer'></i>&nbsp;&nbsp;Cetak
+                                                        </a>
                                                     @endif
                                                 </div>
                                             </div>
@@ -439,7 +439,11 @@
                                     type: 'success',
                                     icon: 'success'
                                 });
-                                location.reload();
+                                $( "#btn-form-tindakan" ).load(window.location.href + " #btn-form-tindakan" );
+                                $('#logTindakanForm :input').prop('disabled', true);
+                                $('#billingBayar').prop('disabled', true);
+                                $('#billingDiskon').prop('disabled', true);
+                                // location.reload();
                             } else {
                                 $('#overlay').hide();
                                 swal({
@@ -447,7 +451,6 @@
                                     type: 'error',
                                     icon: 'error'
                                 });
-                                location.reload();
                             }
                         }
                     })

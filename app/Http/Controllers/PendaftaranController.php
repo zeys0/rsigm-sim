@@ -424,7 +424,7 @@ class PendaftaranController extends Controller
                     if ($dataDetail->kamar_id == '') {
                         $kamarList      = Kamar::get();
                         $dokterList     = Karyawan::where('tipe', '=', 'Dokter')->get();
-                        $karyawanList   = Karyawan::get('tipe', '<>', 'Dokter')->get();
+                        $karyawanList   = Karyawan::where('tipe', '<>', 'Dokter')->get();
                         $tindakanList   = MasterTindakan::where('type', '=', 'Rawat Inap')->get();
                         $form[]         = View::make('pages.rawat_inap.form_rawat_inap', compact('riwayatPasien', 'dataDetail', 'kamarList', 'dokterList', 'karyawanList', 'tindakanList'));
                     } else {
@@ -441,7 +441,7 @@ class PendaftaranController extends Controller
                         $logSpesialisRepository->get($riwayatPasien->log_id),
                         $riwayatPasien
                     );
-                    $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type;
+                    $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type . ' - ' . MasterUnit::where('id', '=', $riwayatPasien->unit_id)->first()->unit;
                     $dataLogId[] = $riwayatPasien->log_id;
                     $form[] = $response->toView();
                     $riwayatPasienList[] = $riwayatPasien;
@@ -457,8 +457,8 @@ class PendaftaranController extends Controller
 
                 case LogType::BILLING:
                     // $logIdTersedia
-                    $riwayatBilling = LogTindakan::whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->get();
-                    $riwayatBillingLogId = LogTindakan::select('log_id')->whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->pluck('log_id')->toArray();
+                    $riwayatBilling = LogTindakan::whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->where('pasien_id', '=', $riwayatPasien->pasien_id)->get();
+                    $riwayatBillingLogId = LogTindakan::select('log_id')->whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->where('pasien_id', '=', $riwayatPasien->pasien_id)->pluck('log_id')->toArray();
                     $logPendaftaranId = $id;
                     $riwayatFarmasi   = $logFarmasiRepository->getDataObat($logFarmasi->id);
                     $logBilling = LogBilling::where('log_pendaftaran_id', '=', $id)->first();
