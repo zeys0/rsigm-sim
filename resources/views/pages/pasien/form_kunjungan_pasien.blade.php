@@ -59,41 +59,56 @@
                     <div class="col-12">
                         <div class="row">
                             <div class="col-12">
-                                <h4><strong>Data Pasien</strong> ( Nomor Pendaftaran : {{ $logPendaftaran->id }},
+                                <h4>
+                                    <strong>Data Pasien</strong> ( Nomor Pendaftaran : {{ $logPendaftaran->id }},
                                     Tanggal Pendaftaran : {{ date('Y-m-d', strtotime($logPendaftaran->datetime)) }} )
                                 </h4>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-4 col-12">
-                                <span><strong><i class="icon-notebook"></i>&nbsp;&nbsp;Nomor RM:
-                                        {{$logPendaftaran->pasien->nomor_rm}}</strong></span><br>
-                                <span><i class="icon-user"></i>&nbsp;&nbsp;{{$logPendaftaran->pasien->nama}}</span><br>
-                                <span><i
-                                        class="icon-present"></i>&nbsp;&nbsp;{{ Carbon\Carbon::create(date('Y-m-d', strtotime($logPendaftaran->pasien->tanggal_lahir)))->locale('id')->isoFormat('Do MMMM YYYY') }}
-                                    (
+                                <span>
+                                    <strong>
+                                        <i class="icon-notebook"></i>&nbsp;&nbsp;Nomor RM:
+                                        {{$logPendaftaran->pasien->nomor_rm}}
+                                    </strong>
+                                </span>
+                                <br>
+                                <span>
+                                    <i class="icon-user"></i>&nbsp;&nbsp;{{$logPendaftaran->pasien->nama}}</span><br>
+                                <span>
+                                    <i class="icon-present"></i>&nbsp;&nbsp;{{ Carbon\Carbon::create(date('Y-m-d', strtotime($logPendaftaran->pasien->tanggal_lahir)))->locale('id')->isoFormat('Do MMMM YYYY') }}(
                                     {{ Carbon\Carbon::parse(date('Y-m-d', strtotime($logPendaftaran->pasien->tanggal_lahir)))->age }}
-                                    Tahun )</span><br>
+                                    Tahun )
+                                </span>
+                                <br>
                                 @if($logPendaftaran->pasien->kelamin=='Laki-laki')
-                                <span><i class="icon-symbol-male"></i>&nbsp;&nbsp;Laki-laki</span>
+                                    <span><i class="icon-symbol-male"></i>&nbsp;&nbsp;Laki-laki</span>
                                 @else
-                                <span><i class="icon-symbol-female"></i>&nbsp;&nbsp;Perempuan</span>
-                                @endif<br>
+                                    <span><i class="icon-symbol-female"></i>&nbsp;&nbsp;Perempuan</span>
+                                @endif
+                                <br>
                                 @if($logPendaftaran->pasien->status_pernikahan=='Belum Menikah')
-                                <span><i class="flaticon-like-1"></i>&nbsp;&nbsp;Belum Menikah</span>
+                                    <span><i class="flaticon-like-1"></i>&nbsp;&nbsp;Belum Menikah</span>
                                 @else
-                                <span><i class="fas fa-heart" style="color: red;"></i>&nbsp;&nbsp;Menikah</span>
-                                @endif<br>
+                                    <span><i class="fas fa-heart" style="color: red;"></i>&nbsp;&nbsp;Menikah</span>
+                                @endif
+                                <br>
                             </div>
                             <div class="col-md-4 col-12">
-                                <span><i class="icon-phone"></i>&nbsp;&nbsp;{{$logPendaftaran->pasien->telp}}</span><br>
-                                <span><i class="icon-map"></i>&nbsp;&nbsp;
+                                <span>
+                                    <i class="icon-phone"></i>&nbsp;&nbsp;{{$logPendaftaran->pasien->telp}}
+                                </span>
+                                <br>
+                                <span>
+                                    <i class="icon-map"></i>&nbsp;&nbsp;
                                     {{$logPendaftaran->pasien->alamat}},&nbsp;
                                     {{$logPendaftaran->pasien->wilayah_kelurahan->nama}},&nbsp;
                                     {{$logPendaftaran->pasien->wilayah_kelurahan->wilayah_kecamatan->nama}},&nbsp;
                                     {{$logPendaftaran->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->nama}},&nbsp;
                                     {{$logPendaftaran->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi->nama}}
-                                </span><br>
+                                </span>
+                                <br>
                             </div>
                             <div class="col-md-4 col-12" style="display: none;">
                                 <table style="width: 100%; font-weight: bold;">
@@ -110,8 +125,7 @@
                                     <tr>
                                         <td style="border-top: solid 1px #575962; font-size: 20px;">Total Biaya</td>
                                         <td style="border-top: solid 1px #575962; font-size: 20px;">:</td>
-                                        <td style="border-top: solid 1px #575962; font-size: 20px; text-align: right;">
-                                            100,000,000</td>
+                                        <td style="border-top: solid 1px #575962; font-size: 20px; text-align: right;">100,000,000</td>
                                     </tr>
                                 </table>
                             </div>
@@ -127,85 +141,65 @@
                                     </div>
                                 </div>
                                 <div id="modal-body" class="modal-body">
-                                    <form id="form-rujukan" method="POST" action="{{ url('rujukan/create') }}"
-                                        data-parsley-validate>
+                                    <form id="form-rujukan" method="POST" action="{{ url('rujukan/create') }}" data-parsley-validate>
                                         {{ csrf_field() }} {{ method_field('POST') }}
-                                        <input type="hidden" id="rujukan_log_pendaftaran_id" name="log_pendaftaran_id"
-                                            value="{{ $logPendaftaran->id }}">
-                                        <input type="hidden" id="rujukan_riwayat_pasien_asal_id"
-                                            name="riwayat_pasien_asal_id" value="{{ $logPendaftaran->id }}">
-                                        <input type="hidden" id="rujukan_pasien_id" name="pasien_id"
-                                            value="{{ $logPendaftaran->pasien->id }}">
+                                        <input type="hidden" id="rujukan_log_pendaftaran_id" name="log_pendaftaran_id" value="{{ $logPendaftaran->id }}">
+                                        <input type="hidden" id="rujukan_riwayat_pasien_asal_id" name="riwayat_pasien_asal_id" value="{{ $logPendaftaran->id }}">
+                                        <input type="hidden" id="rujukan_pasien_id" name="pasien_id" value="{{ $logPendaftaran->pasien->id }}">
                                         <div class="form-group form-inline" style="display: none;">
-                                            <label class="col-md-5 col-12 col-form-label p-0"
-                                                style="text-align: left;">Dokter yang Merujuk</label>
+                                            <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Dokter yang Merujuk</label>
                                             <div class="col-md-7 col-12 p-0">
-                                                <select id="dokter_asal_id" name="dokter_asal_id"
-                                                    class="form-group input-full select2" style="width: 100%;">
+                                                <select id="dokter_asal_id" name="dokter_asal_id" class="form-group input-full select2" style="width: 100%;">
                                                     @foreach($dokterList as $dokter)
-                                                    <option value="{{$dokter->id}}">{{$dokter->nama}}</option>
+                                                        <option value="{{$dokter->id}}">{{$dokter->nama}}</option>
                                                     @endforeach
                                                 </select>
                                             </div>
                                         </div>
                                         <div class="form-group form-inline">
-                                            <label class="col-md-5 col-12 col-form-label p-0"
-                                                style="text-align: left;">Rujukan Ke</label>
+                                            <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Rujukan Ke</label>
                                             <div class="col-md-7 col-12 p-0">
-                                                <select id="unit_id" name="unit_id"
-                                                    class="form-group input-full required select2" style="width: 100%;"
-                                                    required data-parsley-errors-messages-disabled>
+                                                <select id="unit_id" name="unit_id" class="form-group input-full required select2" style="width: 100%;" required data-parsley-errors-messages-disabled>
                                                     @foreach($unitList as $unit)
-                                                    @if(in_array($unit['id'],
-                                                    $dataRujukan)) @continue @else
-                                                    <option value="{{$unit->id}}">{{$unit->unit}}</option>
-                                                    @endif
+                                                        @if(in_array($unit['id'], $dataRujukan))
+                                                            @continue
+                                                        @else
+                                                            <option value="{{$unit->id}}">{{$unit->unit}}</option>
+                                                        @endif
                                                     @endforeach
-                                                    <!-- Tempatnya di sini -->
                                                 </select>
                                             </div>
                                         </div>
-                                        <div class="form-group form-inline" id="option_teknik_radiologi"
-                                            style="display: none;">
-                                            <label for="agama" class="col-md-5 col-12 col-form-label p-0"
-                                                style="text-align: left;">Jenis Pemeriksaan Radiologi</label>
+                                        <div class="form-group form-inline" id="option_teknik_radiologi" style="display: none;">
+                                            <label for="agama" class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Jenis Pemeriksaan Radiologi</label>
                                             <div class="col-md-7 col-12 p-0">
-                                                <select id="teknik_radiologi_id" name="teknik_radiologi_id"
-                                                    class="form-control-sm select2" style="width: 100%">
+                                                <select id="teknik_radiologi_id" name="teknik_radiologi_id" class="form-control-sm select2" style="width: 100%">
                                                     @foreach ($teknikRadiologiList as $teknikRadiologi)
-                                                    <option value="{{ $teknikRadiologi->id }}">
-                                                        {{ $teknikRadiologi->nama }}</option>
+                                                        <option value="{{ $teknikRadiologi->id }}">{{ $teknikRadiologi->nama }}</option>
                                                     @endforeach
                                                 </select>
                                             </div>
                                         </div>
                                         <div class="form-group form-inline" style="display: none;">
-                                            <label class="col-md-5 col-12 col-form-label p-0"
-                                                style="text-align: left;">Dokter yang Dirujuk</label>
+                                            <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Dokter yang Dirujuk</label>
                                             <div class="col-md-7 col-12 p-0">
-                                                <select id="dokter_id" name="dokter_id"
-                                                    class="form-group input-full select2" style="width: 100%;">
+                                                <select id="dokter_id" name="dokter_id" class="form-group input-full select2" style="width: 100%;">
                                                     @foreach($dokterList as $dokter)
-                                                    <option value="{{$dokter->id}}">{{$dokter->nama}}</option>
+                                                        <option value="{{$dokter->id}}">{{$dokter->nama}}</option>
                                                     @endforeach
                                                 </select>
                                             </div>
                                         </div>
                                         <div class="form-group form-inline">
-                                            <label class="col-md-5 col-12 col-form-label p-0"
-                                                style="text-align: left;">Keterangan</label>
+                                            <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Keterangan</label>
                                             <div class="col-md-7 col-12 p-0">
-                                                <textarea id="description" name="description"
-                                                    class="form-control input-full" placeholder="Keterangan" rows="3"
-                                                    required data-parsley-errors-messages-disabled></textarea>
+                                                <textarea id="description" name="description" class="form-control input-full" placeholder="Keterangan" rows="3" required data-parsley-errors-messages-disabled></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group form-inline float-right">
                                             <div class="btn-group">
-                                                <button type="button" class="btn btn-warning"
-                                                    data-dismiss="modal">Batal</button>
-                                                <button id="btn-tambah-kunjungan" type="button" class="btn btn-success"
-                                                    onclick="simpan_rujukan();">Simpan</button>
+                                                <button type="button" class="btn btn-warning" data-dismiss="modal">Batal</button>
+                                                <button id="btn-tambah-kunjungan" type="button" class="btn btn-success" onclick="simpan_rujukan();">Simpan</button>
                                             </div>
                                         </div>
                                     </form>
@@ -218,13 +212,18 @@
                         <div class="row">
                             <div class="col-auto mr-auto">
                                 @if($logPendaftaran->pasien->alergi=='-')
-                                <span><strong><i class="fas fa-exclamation-triangle"
-                                            style="color:#ebb134"></i>&nbsp;&nbsp;Pasien Tidak Memiliki
-                                        Alergi</strong></span>
+                                    <span>
+                                        <strong>
+                                            <i class="fas fa-exclamation-triangle" style="color:#ebb134"></i>&nbsp;&nbsp;Pasien Tidak Memiliki Alergi
+                                        </strong>
+                                    </span>
                                 @else
-                                <span><strong><i class="fas fa-exclamation-triangle"
-                                            style="color:#ebb134"></i>&nbsp;&nbsp;Alergi :
-                                    </strong>{{$logPendaftaran->pasien->alergi}}</span>
+                                    <span>
+                                        <strong>
+                                            <i class="fas fa-exclamation-triangle" style="color:#ebb134"></i>&nbsp;&nbsp;Alergi :
+                                        </strong>
+                                        {{$logPendaftaran->pasien->alergi}}
+                                    </span>
                                 @endif
                             </div>
                             <div class="col-auto ml-auto">
@@ -244,7 +243,7 @@
                             @if(strpos(str_replace(url('/'), '', url()->previous()), '/billing') !== false)
                                 @if($riwayatPasien->master_unit->unit == 'Billing')
                                     <li class="nav-item">
-                                        <a class="nav-link {{ $loop->iteration == 1 ? 'active' : '' }}"
+                                        <a class="nav-link active"
                                             id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
                                             href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab"
                                             aria-controls="pills-home-nobd" aria-selected="true" onclick="setFormActive(this);">
@@ -253,20 +252,6 @@
                                     </li>
                                     @php
                                         $tabBilingId = $riwayatPasien->id;
-                                    @endphp
-                                @endif
-                            @elseif(strpos(str_replace(url('/'), '', url()->previous()), '/farmasi') !== false || \Auth::user()->users_groups->groups_name == "Farmasi" )
-                                @if($riwayatPasien->master_unit->unit == 'Farmasi')
-                                    <li class="nav-item">
-                                        <a class="nav-link {{ $loop->iteration == 1 ? 'active' : '' }}"
-                                            id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
-                                            href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab"
-                                            aria-controls="pills-home-nobd" aria-selected="true" onclick="setFormActive(this);">
-                                            {{ $riwayatPasien->master_unit->unit }}
-                                        </a>
-                                    </li>
-                                    @php
-                                        $tabFarmasiId = $riwayatPasien->id;
                                     @endphp
                                 @endif
                             @else
@@ -285,13 +270,7 @@
                         @for ($i = 0; $i < count($form); $i++)
                             @if(strpos(str_replace(url('/'), '', url()->previous()), '/billing') !== false)
                                 @if($tabBilingId == $riwayatPasienList[$i]->id)
-                                    <div class="tab-pane fade {{ $i == 0 ? 'show active' : '' }}" id="pills-kunjungan-{{ $riwayatPasienList[$i]->id }}" role="tabpanel" aria-labelledby="pills-tab-kunjungan-{{ $riwayatPasienList[$i]->id }}">
-                                        {!! $form[$i] !!}
-                                    </div>request
-                                @endif
-                            @elseif(strpos(str_replace(url('/'), '', url()->previous()), '/farmasi') !== false || \Auth::user()->users_groups->groups_name == "Farmasi"   )
-                                @if($tabFarmasiId == $riwayatPasienList[$i]->id)
-                                    <div class="tab-pane fade {{ $i == 0 ? 'show active' : '' }}" id="pills-kunjungan-{{ $riwayatPasienList[$i]->id }}" role="tabpanel" aria-labelledby="pills-tab-kunjungan-{{ $riwayatPasienList[$i]->id }}">
+                                    <div class="tab-pane fade show active" id="pills-kunjungan-{{ $riwayatPasienList[$i]->id }}" role="tabpanel" aria-labelledby="pills-tab-kunjungan-{{ $riwayatPasienList[$i]->id }}">
                                         {!! $form[$i] !!}
                                     </div>
                                 @endif
@@ -306,7 +285,6 @@
             </div>
         </div>
     </div>
-</div>
 </div>
 
 <!-- Kunjungan Reset Modal -->

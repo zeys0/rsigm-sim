@@ -228,6 +228,17 @@ Route::group(
                     }
                 );
 
+                Route::prefix('billing')->group(
+                    function () {
+                        Route::get('/', 'BillingController@index');
+                        Route::get('listdata', 'BillingController@getDataBilling');
+                        Route::get('laporan', 'BillingController@report');
+                        Route::post('getReportData', 'BillingController@getListReportData');
+                        Route::get('print/pdf', 'MasterPrintLaporanController@lapBillingPdf');
+                        Route::get('print/excel', 'MasterPrintLaporanController@lapBillingExcel');
+                    }
+                );
+
                 Route::prefix('pendaftaran')->group(
                     function () {
                         Route::get('/', 'PendaftaranController@index');

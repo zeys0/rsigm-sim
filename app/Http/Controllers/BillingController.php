@@ -20,6 +20,9 @@ use Illuminate\Support\Facades\Auth;
 use App\Helpers\CustomHelpers;
 use Riskihajar\Terbilang\Terbilang;
 use App\Repositories\LogFarmasiRepository;
+use Yajra\DataTables\DataTables;
+use App\Repositories\BillingRepository;
+use App\Karyawan;
 
 class BillingController extends Controller
 {
@@ -199,6 +202,8 @@ class BillingController extends Controller
         $data['data']->dataLogId = $dataLogId;
         $totalHargaTindakan = 0;
         $totalHargaFarmasi = 0;
+        $dokterid = [];
+        $dokterName = [];
 
         if ($data['data'] == null) {
             return redirect()->back();
@@ -206,10 +211,27 @@ class BillingController extends Controller
 
         foreach ($data['data'] as $dataTindakan) {
             $totalHargaTindakan += $dataTindakan->tarif_pembulatan;
+            switch ($dataTindakan->log_type) {
+                case 'IGD':
+                    $dokterid[] = LogIgd::where('log_pendaftaran_id', '=', $request->id)->pluck('dokter_id');
+                    break;
+                case 'Spesialis':
+                    $dokterid[] = LogSpesialis::where('log_pendaftaran_id', '=', $request->id)->pluck('dokter_id');
+                    break;
+                case 'Rawat Inap':
+                    $dokterid[] = LogRawatInap::where('log_pendaftaran_id', '=', $request->id)->pluck('dokter_id');
+                    break;
+                default:
+                    $dokterid[] = 'Belum ditentukan';
+            }
         }
 
         foreach ($data['data']->riwayatFarmasi as $dataFarmasi) {
             $totalHargaFarmasi += $dataFarmasi->harga_jual;
+        }
+        
+        foreach ($dokterid as $idDokter) {
+            $dokterName[] = Karyawan::where('id', '=', $idDokter)->pluck('nama');
         }
 
         $hargaSetelahDiskon = $totalHargaTindakan - ($totalHargaTindakan - $data['data']->logBilling->pembayaran_diskon);
@@ -217,6 +239,7 @@ class BillingController extends Controller
         $terbilang = new Terbilang;
         $data['data']->hargaTerbilang = $terbilang->make($hargaSetelahDiskon + $totalHargaFarmasi);
         $data['data']->namaKasir = Auth::user()->name;
+        $data['data']->namaDokter =  str_replace(['[','"',']'], '', implode(',', $dokterName));
         $data['dataDetail'] = json_decode($data['data']);
 
         $content        = view('pages.billing.cetak_billing_pdf', $data)->render();
@@ -224,5 +247,66 @@ class BillingController extends Controller
         ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output();
+    }
+
+    /**
+     * Menampilkan data billing
+     * 
+     * @return mixed
+     */
+    public function index()
+    {
+        return view('pages.billing.data_billing');
+    }
+
+    /**
+     * Get data billing
+     * 
+     * @param Request           $request           menerima data request
+     * @param DatatableService  $datatableService  men-generate datatable
+     * @param BillingRepository $billingRepository men-generate data
+     * 
+     * @return datatable
+     */
+    public function getDataBilling(Request $request, DatatableService $datatableService, BillingRepository $billingRepository)
+    {
+        $listDataBilling = $billingRepository->getListBilling()->get();
+
+        return $datatableService->logTransaction(
+            $listDataBilling,
+            function ($datum) {
+                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
+            }
+        );
+    }
+
+    /**
+     * Menampilkan data report
+     * 
+     * @return mixed
+     */
+    public function report()
+    {
+        return view('pages.billing.billing_report');
+    }
+
+    /**
+     * Mendapatkan data report
+     * 
+     * @param Request           $request           menerima data request
+     * @param DatatableService  $datatableService  men-generate datatable
+     * @param BillingRepository $billingRepository repository billing
+     * 
+     * @return mixed
+     */
+    public function getListReportData(Request $request, DatatableService $datatableService, BillingRepository $billingRepository)
+    {
+        $listReportData = $billingRepository->getListDataReport($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien)->get();
+        return $datatableService->logTransaction(
+            $listReportData,
+            function ($datum) {
+                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
+            }
+        );
     }
 }
