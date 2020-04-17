@@ -78,38 +78,7 @@ class BillingRepository
      */
     public function getLogPendaftaranIdFromBilling()
     {
-        return LogBilling::where('deleted_at', '=', null)->get('log_pendaftaran_id');
-    }
-
-    /**
-     * Fungsi untuk mendapatkan riwayat pasien berdasarkan log pendaftaran id
-     * 
-     * @param $logPendaftaranId data log pendaftaran id
-     * 
-     * @return boolean
-     */
-    public function getRiwayatPasien($logPendaftaranId)
-    {
-        return RiwayatPasien::where('deleted_at', '=', null)
-            ->where('log_pendaftaran_id', '=', $logPendaftaranId)
-            ->whereNotIn('log_type', ['Billing'])
-            ->count();
-    }
-
-    /**
-     * Fungsi untuk mendapatkan riwayat pasien berdasarkan log pendaftaran id yang done
-     * 
-     * @param $logPendaftaranId data log pendaftaran id
-     * 
-     * @return boolean
-     */
-    public function getRiwayatPasienDone($logPendaftaranId)
-    {
-        return RiwayatPasien::where('deleted_at', '=', null)
-            ->where('log_pendaftaran_id', '=', $logPendaftaranId)
-            ->where('log_status', '=', 'Done')
-            ->whereNotIn('log_type', ['Billing'])
-            ->count();
+        return DB::select("SELECT log_pendaftaran_id FROM log_billing WHERE log_pendaftaran_id IN (SELECT log_pendaftaran_id FROM riwayat_pasien WHERE log_status = 'Ready' and log_type = 'Billing')");
     }
 
     /**
@@ -119,11 +88,9 @@ class BillingRepository
      * 
      * @return boolean
      */
-    public function checkBillingDone($logPendaftaranId)
+    public function getReadyBillingId($logPendaftaranId)
     {
-        return RiwayatPasien::where('deleted_at', '=', null)
-            ->where('log_pendaftaran_id', '=', $logPendaftaranId)
-            ->where('log_type', '=', 'Billing')
-            ->first()->log_status;
+        return DB::select("SELECT log_pendaftaran_id FROM riwayat_pasien a WHERE a.log_type = 'Billing' and a.log_status = 'Ready' and a.log_pendaftaran_id = $logPendaftaranId and NOT EXISTS (SELECT * FROM riwayat_pasien WHERE log_pendaftaran_id = $logPendaftaranId and log_type NOT IN ('Billing') and log_status = 'Ready')");
     }
+
 }
