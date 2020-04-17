@@ -254,7 +254,7 @@ class BillingController extends Controller
      * 
      * @return mixed
      */
-    public function index(BillingRepository $billingRepository)
+    public function index()
     {
         return view('pages.billing.data_billing');
         
