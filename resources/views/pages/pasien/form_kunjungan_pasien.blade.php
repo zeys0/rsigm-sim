@@ -236,12 +236,23 @@
                     <div class="dropdown-divider"></div>
 
                     <ul class="nav nav-pills nav-secondary nav-pills-no-bd mb-1" id="pills-tab" role="tablist">
-                        @php 
-                            $reloadFarmasi;
-                        @endphp
                         @foreach($riwayatPasienList as $riwayatPasien)
                             @if(strpos(str_replace(url('/'), '', url()->previous()), '/billing') !== false)
                                 @if($riwayatPasien->master_unit->unit == 'Billing')
+                                    <li class="nav-item">
+                                        <a class="nav-link active"
+                                            id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
+                                            href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab"
+                                            aria-controls="pills-home-nobd" aria-selected="true" onclick="setFormActive(this);">
+                                            {{ $riwayatPasien->master_unit->unit }}
+                                        </a>
+                                    </li>
+                                    @php
+                                        $tabBilingId = $riwayatPasien->id;
+                                    @endphp
+                                @endif
+                            @elseif(strpos(str_replace(url('/'), '', url()->previous()), '/farmasi') !== false)
+                                @if($riwayatPasien->master_unit->unit == 'Farmasi')
                                     <li class="nav-item">
                                         <a class="nav-link active"
                                             id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
@@ -269,6 +280,12 @@
                     <div class="tab-content mb-3" id="pills-tabContent">
                         @for ($i = 0; $i < count($form); $i++)
                             @if(strpos(str_replace(url('/'), '', url()->previous()), '/billing') !== false)
+                                @if($tabBilingId == $riwayatPasienList[$i]->id)
+                                    <div class="tab-pane fade show active" id="pills-kunjungan-{{ $riwayatPasienList[$i]->id }}" role="tabpanel" aria-labelledby="pills-tab-kunjungan-{{ $riwayatPasienList[$i]->id }}">
+                                        {!! $form[$i] !!}
+                                    </div>
+                                @endif
+                            @elseif(strpos(str_replace(url('/'), '', url()->previous()), '/farmasi') !== false)
                                 @if($tabBilingId == $riwayatPasienList[$i]->id)
                                     <div class="tab-pane fade show active" id="pills-kunjungan-{{ $riwayatPasienList[$i]->id }}" role="tabpanel" aria-labelledby="pills-tab-kunjungan-{{ $riwayatPasienList[$i]->id }}">
                                         {!! $form[$i] !!}

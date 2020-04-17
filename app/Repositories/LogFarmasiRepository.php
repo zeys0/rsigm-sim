@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\DB;
 use App\LogResepDetail; 
 use App\LogFarmasi;
 use App\LogFarmasiDetail; 
+use App\RiwayatPasien;
 use Symfony\Component\HttpFoundation\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -42,13 +43,23 @@ class LogFarmasiRepository
         $getFarmasiObat = LogFarmasiDetail::where('log_farmasi_id', $log_farmasi_id)->get();
         return $getFarmasiObat;
     }
-
-    public function getByDate()
+    public function getDataAntrian($logPendaftaranId)
     {
-        return LogFarmasi::with('pendaftaran:id,nomor_pendaftaran')
-            ->with('pendaftaran.pasien')
-            ->where('log_resep_id', '>', '0')
-            ->orderBy('log_farmasi.created_at', 'asc');
+        return LogFarmasi::where('log_farmasi.deleted_at', '=', null)
+            ->with('pendaftaran:id,datetime,nomor_pendaftaran')
+            ->with('pendaftaran.pasien:id,kelamin,nomor_rm,nama')
+            ->whereIn('log_pendaftaran_id', $logPendaftaranId);
+
+    }
+
+    public function getLogIdPendaftaran()
+    {
+        return DB::select("SELECT log_pendaftaran_id FROM log_farmasi WHERE log_resep_id > 0 AND log_pendaftaran_id IN (SELECT log_pendaftaran_id FROM riwayat_pasien WHERE log_status = 'Ready' and log_type = 'Farmasi')");
+    }
+
+    public function getReadyFarmasiId($logPendaftaranId) 
+    {
+        return DB::select("SELECT log_pendaftaran_id FROM riwayat_pasien a WHERE a.log_type = 'Farmasi' and a.log_status = 'Ready' and a.log_pendaftaran_id = $logPendaftaranId and EXISTS (SELECT * FROM riwayat_pasien WHERE log_pendaftaran_id = $logPendaftaranId and (log_type NOT IN ('Farmasi') OR ('Billing') ) and log_status = 'Done')");
     }
 
 } 
