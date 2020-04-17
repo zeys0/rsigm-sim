@@ -257,20 +257,28 @@ class BillingController extends Controller
     public function index()
     {
         return view('pages.billing.data_billing');
+        
     }
 
     /**
      * Get data billing
      * 
-     * @param Request           $request           menerima data request
      * @param DatatableService  $datatableService  men-generate datatable
      * @param BillingRepository $billingRepository men-generate data
      * 
      * @return datatable
      */
-    public function getDataBilling(Request $request, DatatableService $datatableService, BillingRepository $billingRepository)
+    public function getDataBilling(DatatableService $datatableService, BillingRepository $billingRepository)
     {
-        $listDataBilling = $billingRepository->getListBilling()->get();
+        $listDataDone = [];
+        $logPendaftaranId = $billingRepository->getLogPendaftaranIdFromBilling();
+        for ($indexId = 0; $indexId < count($logPendaftaranId); $indexId++) {
+            $billingId = $billingRepository->getReadyBillingId($logPendaftaranId[$indexId]->log_pendaftaran_id);
+            if (!empty($billingId)) {
+                $listDataDone[$indexId] = $billingId[0]->log_pendaftaran_id;
+            }
+        }
+        $listDataBilling = $billingRepository->getListBilling($listDataDone)->get();
 
         return $datatableService->logTransaction(
             $listDataBilling,

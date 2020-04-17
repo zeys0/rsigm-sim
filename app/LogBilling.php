@@ -36,4 +36,9 @@ class LogBilling extends Model
     {
         return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
     }
+
+    public function riwayat_pasien()
+    {
+        return $this->belongsTo('App\RiwayatPasien', 'id', 'log_id')->where('log_table', '=', 'log_billing');
+    }
 }
