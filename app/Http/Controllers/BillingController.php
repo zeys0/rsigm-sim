@@ -263,7 +263,6 @@ class BillingController extends Controller
     /**
      * Get data billing
      * 
-     * @param Request           $request           menerima data request
      * @param DatatableService  $datatableService  men-generate datatable
      * @param BillingRepository $billingRepository men-generate data
      * 
@@ -273,7 +272,7 @@ class BillingController extends Controller
     {
         $listDataDone = [];
         $logPendaftaranId = $billingRepository->getLogPendaftaranIdFromBilling();
-        for ( $indexId = 0; $indexId < count($logPendaftaranId); $indexId++) {
+        for ($indexId = 0; $indexId < count($logPendaftaranId); $indexId++) {
             $billingId = $billingRepository->getReadyBillingId($logPendaftaranId[$indexId]->log_pendaftaran_id);
             if (!empty($billingId)) {
                 $listDataDone[$indexId] = $billingId[0]->log_pendaftaran_id;
