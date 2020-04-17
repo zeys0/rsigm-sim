@@ -21,13 +21,23 @@ class FarmasiController extends Controller
 
     public function listAntrian(Request $request, DatatableService $datatableService, LogFarmasiRepository $LogFarmasiRepository) 
     {
-        $data = $LogFarmasiRepository->getByDate();
+        $listDataDone = [];
+        $logPendaftaranId = $LogFarmasiRepository->getLogIdPendaftaran();
+        for ($indexId = 0; $indexId < count($logPendaftaranId); $indexId++) {
+            $farmasiId = $LogFarmasiRepository->getReadyFarmasiId($logPendaftaranId[$indexId]->log_pendaftaran_id);
+            if (!empty($farmasiId)) {
+                $listDataDone[$indexId] = $farmasiId[0]->log_pendaftaran_id;
+            }
+        }
+        $listDataFarmasi = $LogFarmasiRepository->getDataAntrian($listDataDone);
+
         return $datatableService->logTransaction(
-            $data,
+            $listDataFarmasi,
             function ($datum) {
                 return url('/pendaftaran/' . $datum->log_pendaftaran_id);
             }
         );
+
     }
 
     public function simpanDataObat(Request $request)
