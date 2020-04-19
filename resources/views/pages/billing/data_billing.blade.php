@@ -48,6 +48,11 @@
             <div>
                 <h2 class="text-white pb-2 fw-bold">Billing</h2>
             </div>
+            <div class="ml-md-auto py-2 py-md-0">
+                <button type="button" id="btn-tambah" class="btn btn-white btn-border btn-round mr-2" style="border: 2px solid white !important; margin-bottom: 10px; font-weight: bold;">
+                    Import data dari Klinik Integrasi
+                </button>
+            </div>
         </div>
     </div>
 </div>
@@ -84,6 +89,58 @@
         </div>
     </div>
 </div>
+
+<div class="modal" id="modal-detail">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div id="header-modal" class="modal-header">
+                <h4 class="modal-title" id="modal-title">Import Data dari Klinik Integrasi</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="form-detail" data-parsley-validate method="POST" action="">
+                    {{ csrf_field() }} {{ method_field('POST') }}
+                    <div class="row" style="border-bottom: 1px solid #e9ecef;">
+                        <div class="col-md-6 col-sm-6 col-12">
+                            <div class="form-group form-inline">
+                                <label class="col-md-4 col-form-label" style="text-align: left;">Nomor Pendaftaran</label>
+                                <div class="col-md-8 p-0">
+                                    <div class="input-group">
+                                        <input type="text" id="nomor_pendaftaran" class="form-control" placeholder="Nomor Pendaftaran" value="20-03-028569">
+                                        <div class="input-group-prepend">
+                                            <button type="button" id="btn-cari" class="btn btn-border btn-info" type="button">Cari Data</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 col-sm-6 col-12">
+                            <!-- <div class="form-group form-inline">
+                                <label class="col-md-4 col-form-label" style="text-align: left;">Nomor Pendaftaran</label>
+                                <div class="col-md-8 p-0">
+                                    <div class="input-group">
+                                        <input type="text" id="nomor_pendaftaran" class="form-control" placeholder="Nomor Pendaftaran">
+                                        <div class="input-group-prepend">
+                                            <button type="button" class="btn btn-border btn-info" type="button">Cari Data</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div> -->
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Kembali</button>
+                <button id="btn-simpan" type="button" class="btn btn-primary">Simpan</button>
+            </div>
+        </div>
+    </div>
+</div>
 @endsection
 
 @push('javascript')
@@ -92,6 +149,50 @@
 <script type="text/javascript">
     $(document).ready(function () {
         refresh_data();
+
+        $('#btn-tambah').on('click', function(){
+            $('#modal-detail').modal('show');
+        });
+
+        $('#btn-cari').on('click', function(){
+            // $.ajax({
+            //     type: 'ajax',
+            //     method: 'get',
+            //     url: 'http://103.28.220.98:8084/?no_pasien=' + $('#nomor_pendaftaran').val(),
+            //     // async: true,
+            //     // dataType: 'json',
+            //     success: function (response) {
+
+            //     },
+            //     error: function () {
+            //     }
+            // });
+
+            // var x = document.forms["myForm"]["ip_address"].value;
+            var Url = "http://103.28.220.98:8084/?no_pasien=20-03-028568";
+            var xhr = new XMLHttpRequest();
+            xhr.open('GET', Url, true);
+            xhr.send();
+            xhr.onreadystatechange = processRequest;
+            function processRequest(e) {
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    alert(xhr.responseText);
+                    // var response1 = JSON.parse(xhr.responseText);
+                    // document.getElementById("statusCode").innerHTML = response1.name + ", " + response1.statusCode;
+                    // document.getElementById("statusCode").innerHTML = response1.statusCode;
+                    // document.getElementById("statusMessage").innerHTML = response1.statusMessage;
+                    // document.getElementById("ipAddress").innerHTML = response1.ipAddress;
+                    // document.getElementById("countryCode").innerHTML = response1.countryCode;
+                    // document.getElementById("countryName").innerHTML = response1.countryName;
+                    // document.getElementById("regionName").innerHTML = response1.regionName;
+                    // document.getElementById("cityName").innerHTML = response1.cityName;
+                    // document.getElementById("zipCode").innerHTML = response1.zipCode;
+                    // document.getElementById("latitude").innerHTML = response1.latitude;
+                    // document.getElementById("longitude").innerHTML = response1.longitude;
+                    // document.getElementById("timeZone").innerHTML = response1.timeZone;
+                }
+            }
+        });
     });
 
     function refresh_data() {
@@ -123,6 +224,5 @@
             ]
         });
     }
-
 </script>
 @endpush
