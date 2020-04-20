@@ -236,6 +236,8 @@ Route::group(
                         Route::post('getReportData', 'BillingController@getListReportData');
                         Route::get('print/pdf', 'MasterPrintLaporanController@lapBillingPdf');
                         Route::get('print/excel', 'MasterPrintLaporanController@lapBillingExcel');
+
+                        Route::get('importFormKlinikIntegrasi', 'BillingController@getDataFormKlinikIntegrasi');
                     }
                 );
 
