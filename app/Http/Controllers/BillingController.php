@@ -14,6 +14,7 @@ use App\LogSpesialis;
 use App\LogIgd;
 use App\LogFarmasi;
 use App\LogOralScreening;
+use App\Pasien;
 use Spipu\Html2Pdf\Html2Pdf;
 use App\RiwayatPasien;
 use Illuminate\Support\Facades\Auth;
@@ -320,9 +321,17 @@ class BillingController extends Controller
 
     public function getDataFormKlinikIntegrasi(Request $request)
     {
-        $profile    = $this->http_request("http://103.28.220.98:8084/?no_pasien=" . $request->no_pasien);
-        $profile    = json_decode($profile, TRUE);
-        return $profile;
+        
+        $profile        = $this->http_request("http://103.28.220.98:8084/?no_pasien=" . $request->no_pasien);
+        $profileResult  = json_decode($profile, TRUE);
+        // dd($profileResult);
+
+        $checkPasien    = Pasien::where('id', '=', $profileResult['data']['idpasien'])->get();
+        return response()->json(array(
+            'pasien_chack'      => $checkPasien,
+            'mahasiswa_check'   => '',
+            'api_result'        => $profileResult
+        ));
     }
 
     public function http_request($url){
