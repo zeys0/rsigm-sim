@@ -93,8 +93,8 @@
 <div class="modal" id="modal-detail">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
-            <div id="header-modal" class="modal-header">
-                <h4 class="modal-title" id="modal-title">Import Data dari Klinik Integrasi</h4>
+            <div id="header-modal" class="modal-header bg-success">
+                <h4 class="modal-title" id="modal-title"><b>Import Data dari Klinik Integrasi</b></h4>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">×</span>
                 </button>
