@@ -14,6 +14,7 @@ use App\LogSpesialis;
 use App\LogIgd;
 use App\LogFarmasi;
 use App\LogOralScreening;
+use App\Pasien;
 use Spipu\Html2Pdf\Html2Pdf;
 use App\RiwayatPasien;
 use Illuminate\Support\Facades\Auth;
@@ -316,5 +317,49 @@ class BillingController extends Controller
                 return url('/pendaftaran/' . $datum->log_pendaftaran_id);
             }
         );
+    }
+
+    public function getDataFormKlinikIntegrasi(Request $request)
+    {
+        
+        $rekamMedis        = $this->http_request("http://103.28.220.98:8084/?no_pasien=" . $request->no_pasien);
+        $rekamMedisResult  = json_decode($rekamMedis, TRUE);
+
+        if ($rekamMedisResult['error']==false) {
+            $checkPasien    = Pasien::where('id', '=', $rekamMedisResult['data']['idpasien'])->get();
+        } else {
+            $checkPasien    = '';
+        }
+        
+        $response       = array(
+            'pasien_chack'      => $checkPasien,
+            'mahasiswa_check'   => '',
+            'api_result'        => $rekamMedisResult
+        );
+
+        return response()->json($response);
+    }
+
+    public function http_request($url){
+        // persiapkan curl
+        $ch = curl_init(); 
+    
+        // set url 
+        curl_setopt($ch, CURLOPT_URL, $url);
+        
+        // set user agent    
+        curl_setopt($ch,CURLOPT_USERAGENT,'Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.13) Gecko/20080311 Firefox/2.0.0.13');
+    
+        // return the transfer as a string 
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1); 
+    
+        // $output contains the output string 
+        $output = curl_exec($ch); 
+    
+        // tutup curl 
+        curl_close($ch);      
+    
+        // mengembalikan hasil curl
+        return $output;
     }
 }
