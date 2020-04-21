@@ -322,16 +322,22 @@ class BillingController extends Controller
     public function getDataFormKlinikIntegrasi(Request $request)
     {
         
-        $profile        = $this->http_request("http://103.28.220.98:8084/?no_pasien=" . $request->no_pasien);
-        $profileResult  = json_decode($profile, TRUE);
-        // dd($profileResult);
+        $rekamMedis        = $this->http_request("http://103.28.220.98:8084/?no_pasien=" . $request->no_pasien);
+        $rekamMedisResult  = json_decode($rekamMedis, TRUE);
 
-        $checkPasien    = Pasien::where('id', '=', $profileResult['data']['idpasien'])->get();
-        return response()->json(array(
+        if ($rekamMedisResult['error']==false) {
+            $checkPasien    = Pasien::where('id', '=', $rekamMedisResult['data']['idpasien'])->get();
+        } else {
+            $checkPasien    = '';
+        }
+        
+        $response       = array(
             'pasien_chack'      => $checkPasien,
             'mahasiswa_check'   => '',
-            'api_result'        => $profileResult
-        ));
+            'api_result'        => $rekamMedisResult
+        );
+
+        return response()->json($response);
     }
 
     public function http_request($url){

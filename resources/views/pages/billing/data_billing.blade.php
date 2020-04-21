@@ -229,18 +229,16 @@
                     <div class="row">
                         <div class="col-12">
                             <div class="table-responsive">
-                                <table id="tabel-odontogram" class="table table-bordered table-striped">
+                                <table id="tabel-odontogram" class="table">
                                     <thead>
-                                        <tr>
-                                            <th>No</th>
-                                            <th>Tanggal</th>
-                                            <th>ID Odontogram</th>
-                                            <th>Element</th>
-                                            <th>Sisi</th>
-                                            <th>Diagnosa</th>
-                                            <th>Terapi</th>
-                                            <th>Keterangan</th>
-                                        </tr>
+                                        <th>No</th>
+                                        <th>Tanggal</th>
+                                        <th>ID Odontogram</th>
+                                        <th>Element</th>
+                                        <th>Sisi</th>
+                                        <th>Diagnosa</th>
+                                        <th>Terapi</th>
+                                        <th>Keterangan</th>
                                     </thead>
                                     <tbody>
 
@@ -264,8 +262,6 @@
 <!-- javascript body here -->
 
 <script type="text/javascript">
-    let tabel       = document.getElementById("tabel-odontogram");
-
     $(document).ready(function () {
         refresh_data();
 
@@ -284,63 +280,91 @@
                 async: true,
                 dataType: 'json',
                 success: function (response) {
-                    $('#id_pasien').val(response.api_result.data.idpasien);
-                    $('#nomor_rm').val(response.api_result.data.no_pasien);
-                    $('#nama_pasien').val(response.api_result.data.nama);
-                    $('#ktp').val(response.api_result.data.identitas_nomor);
-                    $('#jenis_kelamin').val(response.api_result.data.jenis_kelamin);
-                    $('#status_pernikahan').val('Belum Menikah');
-                    if (response.api_result.data.status_pernikahan==1) {
-                        $('#status_pernikahan').val('Sudah Menikah');
-                    }
-                    $('#tanggal_lahir').val(create_tanggal_indo(response.api_result.data.tanggal_lahir));
-                    $('#golongan_darah').val(response.api_result.data.goldarah);
-                    $('#agama').val(response.api_result.data.agama);
-                    $('#provinsi').val(response.api_result.data.provinsi);
-                    $('#kota').val(response.api_result.data.kota);
-                    $('#kecamatan').val(response.api_result.data.kecamatan);
-                    // $('#kelurahan').val(response.api_result.data.kelurahan);
-                    $('#alamat').val(response.api_result.data.alamat);
-                    $('#telepon').val(response.api_result.data.telp);
-                    $('#pendidikan_terakhir').val(response.api_result.data.pendidikan);
-                    $('#pekerjaan').val(response.api_result.data.pekerjaan);
-                    $('#alergi').val('~');
-
-                    for (let countOdontogram = 0; countOdontogram < response.api_result.data.rekam_medis.length; countOdontogram++) {
-                        let keterangan  = '';
-                        let total_biaya = 0;
-                        for (let countBiaya = 0; countBiaya < response.api_result.data.rekam_medis[countOdontogram].biaya.length; countBiaya++) {
-                            keterangan  = keterangan + 
-                                            '<div style="display: flex;">' + 
-                                                '<span style="width: 70%;">' + 
-                                                    response.api_result.data.rekam_medis[countOdontogram].biaya[countBiaya].kategori_biaya + 
-                                                '</span>' + 
-                                                '<span style="text-align: right; width: 30%;">' + 
-                                                    numeral(response.api_result.data.rekam_medis[countOdontogram].biaya[countBiaya].harga_akhir).format() + 
-                                                '</span>' + 
-                                            '</div>';
-                            total_biaya = total_biaya + parseFloat(response.api_result.data.rekam_medis[countOdontogram].biaya[countBiaya].harga_akhir);
+                    if (response.api_result.error==false) {
+                        $('#id_pasien').val(response.api_result.data.idpasien);
+                        $('#nomor_rm').val(response.api_result.data.no_pasien);
+                        $('#nama_pasien').val(response.api_result.data.nama);
+                        $('#ktp').val(response.api_result.data.identitas_nomor);
+                        $('#jenis_kelamin').val(response.api_result.data.jenis_kelamin);
+                        $('#status_pernikahan').val('Belum Menikah');
+                        if (response.api_result.data.status_pernikahan==1) {
+                            $('#status_pernikahan').val('Sudah Menikah');
                         }
-                        // Footer Biaya Detail
-                        keterangan  = keterangan + 
-                                            '<div style="display: flex; border-top: solid 1px #c5c2c2;">' + 
-                                                '<span style="width: 70%; font-weight: bold;">GrandTotal</span>' + 
-                                                '<span style="text-align: right; width: 30%; font-weight: bold;">' + 
-                                                    numeral(total_biaya).format() + 
-                                                '</span>' + 
-                                            '</div>';
+                        $('#tanggal_lahir').val(create_tanggal_indo(response.api_result.data.tanggal_lahir));
+                        $('#golongan_darah').val(response.api_result.data.goldarah);
+                        $('#agama').val(response.api_result.data.agama);
+                        $('#provinsi').val(response.api_result.data.provinsi);
+                        $('#kota').val(response.api_result.data.kota);
+                        // $('#kecamatan').val(response.api_result.data.kecamatan);
+                        // $('#kelurahan').val(response.api_result.data.kelurahan);
+                        $('#alamat').val(response.api_result.data.alamat);
+                        $('#telepon').val(response.api_result.data.telp);
+                        $('#pendidikan_terakhir').val(response.api_result.data.pendidikan);
+                        $('#pekerjaan').val(response.api_result.data.pekerjaan);
+                        $('#alergi').val('~');
+                        tabel_kosong();
 
-                        let addTableRow     =   '<tr>' +
-                                                    '<td>' + (countOdontogram + 1) + '</td>' + 
-                                                    '<td>' + create_tanggal_indo(response.api_result.data.rekam_medis[countOdontogram].created) + '</td>' + 
-                                                    '<td>' + response.api_result.data.rekam_medis[countOdontogram].idodontogram + '</td>' + 
-                                                    '<td>' + response.api_result.data.rekam_medis[countOdontogram].elemen_gigi + '</td>' + 
-                                                    '<td>' + response.api_result.data.rekam_medis[countOdontogram].sisi_gigi + '</td>' + 
-                                                    '<td>' + response.api_result.data.rekam_medis[countOdontogram].kode_diagnosis + '</td>' + 
-                                                    '<td>' + response.api_result.data.rekam_medis[countOdontogram].kode_terapi + '</td>' + 
-                                                    '<td>' + keterangan + '</td>' + 
-                                                '<tr>';
-                        $('#tabel-odontogram').append(addTableRow);
+                        for (let countOdontogram = 0; countOdontogram < response.api_result.data.rekam_medis.length; countOdontogram++) {
+                            let keterangan  = '';
+                            let total_biaya = 0;
+                            for (let countBiaya = 0; countBiaya < response.api_result.data.rekam_medis[countOdontogram].biaya.length; countBiaya++) {
+                                keterangan  = keterangan + 
+                                                '<div style="display: flex;">' + 
+                                                    '<span style="width: 70%;">' + 
+                                                        response.api_result.data.rekam_medis[countOdontogram].biaya[countBiaya].kategori_biaya + 
+                                                    '</span>' + 
+                                                    '<span style="text-align: right; width: 30%;">' + 
+                                                        numeral(response.api_result.data.rekam_medis[countOdontogram].biaya[countBiaya].harga_akhir).format() + 
+                                                    '</span>' + 
+                                                '</div>';
+                                total_biaya = total_biaya + parseFloat(response.api_result.data.rekam_medis[countOdontogram].biaya[countBiaya].harga_akhir);
+                            }
+                            // Footer Biaya Detail
+                            keterangan  = keterangan + 
+                                                '<div style="display: flex; border-top: solid 1px #c5c2c2;">' + 
+                                                    '<span style="width: 70%; font-weight: bold;">GrandTotal</span>' + 
+                                                    '<span style="text-align: right; width: 30%; font-weight: bold;">' + 
+                                                        numeral(total_biaya).format() + 
+                                                    '</span>' + 
+                                                '</div>';
+
+                            let addTableRow     =   '<tr>' +
+                                                        '<td>' + (countOdontogram + 1) + '</td>' + 
+                                                        '<td>' + create_tanggal_indo(response.api_result.data.rekam_medis[countOdontogram].created) + '</td>' + 
+                                                        '<td>' + response.api_result.data.rekam_medis[countOdontogram].idodontogram + '</td>' + 
+                                                        '<td>' + response.api_result.data.rekam_medis[countOdontogram].elemen_gigi + '</td>' + 
+                                                        '<td>' + response.api_result.data.rekam_medis[countOdontogram].sisi_gigi + '</td>' + 
+                                                        '<td>' + response.api_result.data.rekam_medis[countOdontogram].kode_diagnosis + '</td>' + 
+                                                        '<td>' + response.api_result.data.rekam_medis[countOdontogram].kode_terapi + '</td>' + 
+                                                        '<td>' + keterangan + '</td>' + 
+                                                    '<tr>';
+                            $('#tabel-odontogram').append(addTableRow);
+                        }
+                    } else {
+                        $('#id_pasien').val('');
+                        $('#nomor_rm').val('');
+                        $('#nama_pasien').val('');
+                        $('#ktp').val('');
+                        $('#jenis_kelamin').val('');
+                        $('#status_pernikahan').val('');
+                        $('#tanggal_lahir').val('');
+                        $('#golongan_darah').val('');
+                        $('#agama').val('');
+                        $('#provinsi').val('');
+                        $('#kota').val('');
+                        // $('#kecamatan').val('');
+                        // $('#kelurahan').val('');
+                        $('#alamat').val('');
+                        $('#telepon').val('');
+                        $('#pendidikan_terakhir').val('');
+                        $('#pekerjaan').val('');
+                        $('#alergi').val('');
+                        tabel_kosong();
+                        swal({
+                            title: response.api_result.message,
+                            type: 'error',
+                            icon: 'error'
+                        });
                     }
                 },
                 error: function () {
@@ -381,13 +405,13 @@
     }
 
     function tabel_kosong(){
-      var rows 	= tabel.rows.length;
-      if (rows>1){
-        for (i = 1; i < rows-1; i++) {
-          tabel.deleteRow(1);
+        let tabel   = document.getElementById("tabel-odontogram");
+        let rows    = tabel.rows.length;
+        if (rows>1){
+            for (i = 1; i < rows-1; i++) {
+                tabel.deleteRow(1);
+            }
         }
-      }
-      hitung();
     }
 </script>
 @endpush
