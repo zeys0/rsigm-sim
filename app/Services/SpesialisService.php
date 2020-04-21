@@ -51,6 +51,13 @@ class SpesialisService
             );
 
             if (isset($request->finalize)) {
+                if (empty($request->nama_obat)) {
+                    DB::update(
+                        "UPDATE riwayat_pasien SET log_status='Done' 
+                        WHERE log_type='Farmasi' AND log_table='log_farmasi' AND log_pendaftaran_id=$log_pendaftaran_id;"
+                    );
+                }
+
                 DB::update(
                     "UPDATE riwayat_pasien SET log_status='Done' 
                     WHERE log_type='Spesialis' AND log_table='log_spesialis' AND log_id=$spesialisId;"
