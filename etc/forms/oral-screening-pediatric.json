@@ -4,11 +4,6 @@
         "content": [
             [
                 {
-                    "type": "input",
-                    "label": "Unit",
-                    "name": "unit_id"
-                },
-                {
                     "type": "selects.dokter",
                     "label": "Nama Dokter",
                     "name": "dokter_id"
