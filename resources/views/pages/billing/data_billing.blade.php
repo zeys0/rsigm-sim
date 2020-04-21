@@ -108,7 +108,7 @@
                                 <label class="col-md-4 col-form-label" style="text-align: left;">Nomor Pendaftaran</label>
                                 <div class="col-md-8 p-0">
                                     <div class="input-group">
-                                        <input type="text" id="nomor_pendaftaran" class="form-control" placeholder="Nomor Pendaftaran" value="20-03-028569">
+                                        <input type="text" id="nomor_pendaftaran" class="form-control" placeholder="Nomor Pendaftaran" value="">
                                         <div class="input-group-prepend">
                                             <button type="button" id="btn-cari" class="btn btn-info" type="button" style="border-top-right-radius: 4px; border-bottom-right-radius: 4px;">Cari Data</button>
                                         </div>
