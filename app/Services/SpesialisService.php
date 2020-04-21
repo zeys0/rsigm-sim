@@ -66,7 +66,6 @@ class SpesialisService
 
             // Simpan Tindakan
             if (!empty($request->tindakan_id)) {
-                // $tarif_jenis_id = MasterUnit::where('id', '=', '7')->value('tarif_jenis_id');
                 $masterTarif = MasterTarif::where('tindakan_id', $request->tindakan_id)
                     ->where('tarif_jenis_id', 2)
                     ->first();
@@ -77,7 +76,6 @@ class SpesialisService
                         'message' => 'Jenis Tarif masih kosong, Harap isi tarif sesuai Jenis Tindakan' ,
                         'note' => ''
                     );
-                    // return response()->json($response);
                 } else {
                     $LogTindakanId = LogTindakan::create(
                         [
