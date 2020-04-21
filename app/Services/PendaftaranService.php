@@ -109,7 +109,7 @@ class PendaftaranService
                 } else {
                     $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
                         ->orderBy('id', 'desc')->first();
-                    $this->riwayatPasienRepository->create(
+                    $newRiwayatPasien = $this->riwayatPasienRepository->create(
                         $pendaftaranId,
                         pendaftaranService::UNIT_ID_ORALSCREENING,
                         $pasienId,
@@ -119,6 +119,8 @@ class PendaftaranService
                         $oralScreeaningGetLastId->id,
                         ''
                     );
+                    $riwayatId = $newRiwayatPasien->id;
+                    DB::update("UPDATE riwayat_pasien SET log_status='Done' WHERE id=$riwayatId;");
                 }
 
                 $this->rawatInapService->createRawatInap($pendaftaranId, Auth::user()->id, $pasienId, $unitId);
@@ -130,7 +132,7 @@ class PendaftaranService
                 } else {
                     $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
                         ->orderBy('id', 'desc')->first();
-                    $this->riwayatPasienRepository->create(
+                    $newRiwayatPasien = $this->riwayatPasienRepository->create(
                         $pendaftaranId,
                         pendaftaranService::UNIT_ID_ORALSCREENING,
                         $pasienId,
@@ -140,6 +142,8 @@ class PendaftaranService
                         $oralScreeaningGetLastId->id,
                         ''
                     );
+                    $riwayatId = $newRiwayatPasien->id;
+                    DB::update("UPDATE riwayat_pasien SET log_status='Done' WHERE id=$riwayatId;");
                 }
 
                 $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->unit_id, $request);
