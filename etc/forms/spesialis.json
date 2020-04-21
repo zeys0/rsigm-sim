@@ -160,7 +160,7 @@
                     "type": "input",
                     "label": "Jam Kontrol",
                     "name": "jam_kontrol",
-                    "class": "jam"
+                    "class": ""
                 },
                 {
                     "type": "textarea",
