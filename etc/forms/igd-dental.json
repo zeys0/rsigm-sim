@@ -281,7 +281,7 @@
                 },
                 {
                     "label": "Palatum:",
-                    "type": "checkbox",
+                    "type": "radio",
                     "name": "palatum",
                     "options": [
                         {
@@ -303,7 +303,7 @@
                 },
                 {
                     "label": "Lidah:",
-                    "type": "checkbox",
+                    "type": "radio",
                     "name": "lidah",
                     "options": [
                         {
@@ -325,7 +325,7 @@
                 },
                 {
                     "label": "Dasar Mulut:",
-                    "type": "checkbox",
+                    "type": "radio",
                     "name": "dasar_mulut",
                     "options": [
                         {
@@ -347,7 +347,7 @@
                 },
                 {
                     "label": "Oklusi:",
-                    "type": "checkbox",
+                    "type": "radio",
                     "name": "oklusi",
                     "options": [
                         {
@@ -369,7 +369,7 @@
                 },
                 {
                     "label": "Kelainan Gigi geligi:",
-                    "type": "checkbox",
+                    "type": "radio",
                     "name": "kelainan_gigi_geligi",
                     "options": [
                         {
