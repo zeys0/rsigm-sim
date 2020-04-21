@@ -21,6 +21,7 @@ class RiwayatPasien extends Model
         'log_type',
         'log_table',
         'log_id',
+        'log_status',
         'nomor_referensi',
         'datetime',
         'total_cost',
