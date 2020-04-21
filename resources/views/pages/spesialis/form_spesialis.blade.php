@@ -8,7 +8,6 @@ $riwayatPasien,'data'=>$data])
         @include('components.forms.tab', ['form' => $form, 'data' => $data, 'dataTindakan' => $dataTindakan])
         @if($data['status'] !== 'Done')
             @if(!is_object($finalisasi->dokter) || $finalisasi->dokter == null)
-                <!-- $finalisasi['data'] = 'belum diisi' -->
                 @include('components.forms.action',
                     [
                         'riwayatId' => $riwayatPasien->id,

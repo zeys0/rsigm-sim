@@ -51,6 +51,13 @@ class SpesialisService
             );
 
             if (isset($request->finalize)) {
+                if (empty($request->nama_obat)) {
+                    DB::update(
+                        "UPDATE riwayat_pasien SET log_status='Done' 
+                        WHERE log_type='Farmasi' AND log_table='log_farmasi' AND log_pendaftaran_id=$log_pendaftaran_id;"
+                    );
+                }
+
                 DB::update(
                     "UPDATE riwayat_pasien SET log_status='Done' 
                     WHERE log_type='Spesialis' AND log_table='log_spesialis' AND log_id=$spesialisId;"
@@ -59,7 +66,6 @@ class SpesialisService
 
             // Simpan Tindakan
             if (!empty($request->tindakan_id)) {
-                // $tarif_jenis_id = MasterUnit::where('id', '=', '7')->value('tarif_jenis_id');
                 $masterTarif = MasterTarif::where('tindakan_id', $request->tindakan_id)
                     ->where('tarif_jenis_id', 2)
                     ->first();
@@ -70,7 +76,6 @@ class SpesialisService
                         'message' => 'Jenis Tarif masih kosong, Harap isi tarif sesuai Jenis Tindakan' ,
                         'note' => ''
                     );
-                    // return response()->json($response);
                 } else {
                     $LogTindakanId = LogTindakan::create(
                         [
