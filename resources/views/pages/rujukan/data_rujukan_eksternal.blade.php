@@ -42,77 +42,77 @@
 @endsection
 
 @section('body')
-<div class="panel-header bg-primary-gradient">
-    <div class="page-inner py-5">
-        <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
-            <div>
-                <h2 class="text-white pb-2 fw-bold">Rujukan Eksternal</h2>
-                <h5 class="text-white op-7 mb-3">Transaksi Pencatatan Rujukan Eksternal Seluruh Pasien RSIGM Sultan
-                    Agung</h5>
+    <div class="panel-header bg-primary-gradient">
+        <div class="page-inner py-5">
+            <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
+                <div>
+                    <h2 class="text-white pb-2 fw-bold">Rujukan Eksternal</h2>
+                    <h5 class="text-white op-7 mb-3">Transaksi Pencatatan Rujukan Eksternal Seluruh Pasien RSIGM Sultan
+                        Agung</h5>
+                </div>
             </div>
         </div>
     </div>
-</div>
-<div class="page-inner mt--5">
-    @if(session('info'))
-    <div class="alert alert-info" role="alert">
-        <button type="button" class="close" data-dismiss="alert" aria-label="Close" onclick="open_modal(this);"><span
-                aria-hidden="true">&times;</span></button>
-        {{ session('info') }}
-    </div>
-    @endif
-    <div class="row mt--2">
-        <div class="col-md-12">
-            <div class="card full-height">
-                <div class="card-body">
-                    <div class="form-group col-md-2 float-left">
-                        <label for="nama" class="form-label" style="text-align: left;">Tanggal Awal</label>
-                        <div class="input-icon">
-                            <input id="tanggal_awal" name="tanggal_awal" type="text" class="form-control tanggal"
-                                autocomplete="off" value="{{ date('d-m-Y') }}">
-                            <span class="input-icon-addon">
-                                <i class="icon-calendar"></i>
-                            </span>
+    <div class="page-inner mt--5">
+        @if(session('info'))
+            <div class="alert alert-info" role="alert">
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close" onclick="open_modal(this);"><span
+                        aria-hidden="true">&times;</span></button>
+                {{ session('info') }}
+            </div>
+        @endif
+        <div class="row mt--2">
+            <div class="col-md-12">
+                <div class="card full-height">
+                    <div class="card-body">
+                        <div class="form-group col-md-2 float-left">
+                            <label for="nama" class="form-label" style="text-align: left;">Tanggal Awal</label>
+                            <div class="input-icon">
+                                <input id="tanggal_awal" name="tanggal_awal" type="text" class="form-control tanggal"
+                                    autocomplete="off" value="{{ date('d-m-Y') }}">
+                                <span class="input-icon-addon">
+                                    <i class="icon-calendar"></i>
+                                </span>
+                            </div>
                         </div>
-                    </div>
-                    <div class="form-group col-md-2 float-left">
-                        <label for="nama" class="form-label" style="text-align: left;">Tanggal Akhir</label>
-                        <div class="input-icon">
-                            <input id="tanggal_akhir" name="tanggal_akhir" type="text" class="form-control tanggal"
-                                autocomplete="off" value="{{ date('d-m-Y') }}">
-                            <span class="input-icon-addon">
-                                <i class="icon-calendar"></i>
-                            </span>
+                        <div class="form-group col-md-2 float-left">
+                            <label for="nama" class="form-label" style="text-align: left;">Tanggal Akhir</label>
+                            <div class="input-icon">
+                                <input id="tanggal_akhir" name="tanggal_akhir" type="text" class="form-control tanggal"
+                                    autocomplete="off" value="{{ date('d-m-Y') }}">
+                                <span class="input-icon-addon">
+                                    <i class="icon-calendar"></i>
+                                </span>
+                            </div>
                         </div>
-                    </div>
-                    <div class="form-group col-md-2 float-left">
-                        <button type="button" id="btn-refresh" class="btn btn-default btn-border btn-round"
-                            style="margin-top: 29px; height: 42px !important;" onclick="refresh_data();">
-                            <i class="icon-refresh"></i> Filter
-                        </button>
-                    </div>
-                    <div class="table-responsive">
-                        <table id="tabel-data" class="display table table-striped" width="100%">
-                            <thead>
-                                <tr>
-                                    <th style="text-align: center; vertical-align: middle;">No</th>
-                                    <th style="text-align: center; vertical-align: middle;">Tgl. Daftar</th>
-                                    <th style="text-align: center; vertical-align: middle;">Nomor Pendaftaran</th>
-                                    <th style="text-align: center; vertical-align: middle;">Nomor RM</th>
-                                    <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
-                                    <th style="text-align: center; vertical-align: middle;">Alamat Lengkap</th>
-                                    <th style="text-align: center; vertical-align: middle;">Faskes Tujuan</th>
-                                    <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i>
-                                    </th>
-                                </tr>
-                            </thead>
-                        </table>
+                        <div class="form-group col-md-2 float-left">
+                            <button type="button" id="btn-refresh" class="btn btn-default btn-border btn-round"
+                                style="margin-top: 29px; height: 42px !important;" onclick="refresh_data();">
+                                <i class="icon-refresh"></i> Filter
+                            </button>
+                        </div>
+                        <div class="table-responsive">
+                            <table id="tabel-data" class="display table table-striped" width="100%">
+                                <thead>
+                                    <tr>
+                                        <th style="text-align: center; vertical-align: middle;">No</th>
+                                        <th style="text-align: center; vertical-align: middle;">Tgl. Daftar</th>
+                                        <th style="text-align: center; vertical-align: middle;">Nomor Pendaftaran</th>
+                                        <th style="text-align: center; vertical-align: middle;">Nomor RM</th>
+                                        <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
+                                        <th style="text-align: center; vertical-align: middle;">Alamat Lengkap</th>
+                                        <th style="text-align: center; vertical-align: middle;">Faskes Tujuan</th>
+                                        <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i>
+                                        </th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 @endsection
 
 @push('javascript')
@@ -137,11 +137,15 @@
             ajax: {
                 headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
                 url: "rujukanEksternal/store",
-                method: 'POST'
+                method: 'POST',
+                data: {
+                    tanggal_awal: $('#tanggal_awal').val(),
+                    tanggal_akhir: $('#tanggal_akhir').val(),
+                }
             },
             columns: [
-              { data: 'DT_RowIndex',                   class: 'text-center', width: '20px', orderable: false, searchable: false },
-              { data: 'created_at',                    class: 'text-center', width: '100px', render: function (data, type, row) {
+              { data: 'DT_RowIndex', class: 'text-center', width: '20px', orderable: false, searchable: false },
+              { data: 'created_at', class: 'text-center', width: '100px', render: function (data, type, row) {
                         return create_tanggal_indo(data);
                     }
               },
@@ -149,11 +153,11 @@
                         return '<a href="pendaftaran/'+row.log_pendaftaran_id+'" data-toggle="tooltip" data-placement="bottom" title="Info lebih detail">'+row.pendaftaran.nomor_pendaftaran+'</a>';
                     }
               },
-              { data: 'pasien.nomor_rm',              class: 'text-center', width: '100px', },
+              { data: 'pasien.nomor_rm', class: 'text-center', width: '100px', },
               { data: 'pasien.nama' },
               { data: 'pasien.alamat' },
               { data: 'faskes_tujuan' },
-              { data: 'action',                       class: 'text-center', width: '20px', orderable: false, searchable: false }
+              { data: 'action', class: 'text-center', width: '20px', orderable: false, searchable: false }
             ]
         });
     }
