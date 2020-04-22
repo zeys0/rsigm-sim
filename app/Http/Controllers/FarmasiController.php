@@ -6,10 +6,16 @@ use App\LogFarmasi;
 use App\LogFarmasiDetail;
 use App\RiwayatPasien;
 use App\Services\DatatableService;
+use App\Repositories\LogFarmasiRepository;
+
 use Illuminate\Http\Request;
 use App\Helpers\CustomHelpers;
-use App\Repositories\LogFarmasiRepository;
+
 use DB; 
+use Spipu\Html2Pdf\Html2Pdf;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 class FarmasiController extends Controller
 {
@@ -17,6 +23,108 @@ class FarmasiController extends Controller
     {
         $data['app'] = $this->app;
         return view('pages.farmasi.farmasi_list', $data);
+    }
+
+    public function report()
+    {
+        return view('pages.farmasi.report_farmasi');
+    }
+    
+    public function list(Request $request, DatatableService $datatableService, LogFarmasiRepository $logFarmasiRepository)
+    {
+        $data = $logFarmasiRepository->getInRangeWithPasien($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $request->status_finalisasi);
+
+        return $datatableService->logTransaction(
+            $data,
+            function ($datum) {
+                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
+            }
+        );
+    }
+    
+    public function laporanPdf(Request $request, LogFarmasiRepository $logFarmasiRepository)
+    {
+        $data['data'] = $logFarmasiRepository->getInRangeWithPasien($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $request->status_finalisasi)->get();
+        $data['data']->tanggal_awal     = Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data['data']->tanggal_akhir    = Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data['data']->printedBy        = Auth::user()->name;
+        $data['data']->printDate        = date('d/m/Y H:i:s', strtotime(now()));
+        $filename = "laporan_farmasi".date('ymdHis').".pdf";
+        $content        = view('pages.printTemplate.print_laporan_farmasi', $data)->render();
+        $html2pdf       = new Html2Pdf('P', 'A4', 'en');
+        ob_end_clean();
+        $html2pdf->writeHTML($content);
+        $html2pdf->output($filename); 
+
+
+    }
+    
+    public function laporanExcell(Request $request, LogFarmasiRepository $logFarmasiRepository)
+    {
+        $data = $logFarmasiRepository->getInRangeWithPasien($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $request->status_finalisasi)->get();
+        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        header('Content-Disposition: attachment; filename="laporan_farmasi_' . date('YmdHis') . '.xlsx"');
+        $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load(public_path('template/template_laporan_farmasi.xlsx'));
+        $sheet = $spreadsheet->setActiveSheetIndex(0);
+        $sheet->setCellValue('A9', 'Periode : ' . Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY') . " s.d " . Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY'));
+        $number         = 1;
+        $total_biaya    = 0;
+        foreach ($spreadsheet->getActiveSheet()->getRowDimensions() as $rd) { 
+            $rd->setRowHeight(-1); 
+        }
+        foreach ($data as $content) {
+            $row = 10 + $number;
+            $sheet->setCellValue('A' . $row, $number);
+            $sheet->getStyle('A' . $row)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
+            $sheet->setCellValue('B' . $row, Carbon::parse($content->created_at)->locale('id')->isoFormat('DD-MM-YYYY'));
+            $sheet->getStyle('B' . $row)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
+            $sheet->setCellValue('C' . $row, $content->pendaftaran->pasien->nomor_rm);
+            $sheet->getStyle('C' . $row)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
+            $sheet->setCellValue('D' . $row, $content->pendaftaran->pasien->nama);
+            $sheet->getStyle('D' . $row)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
+            $namaObat = ''; 
+            $jumlahObat = '';
+            $HargaObat = '';
+            foreach ($content->logFarmasiDetail as $obat) {
+                if ($namaObat == '') {
+                    $namaObat .= $obat->nama_obat; 
+                    $jumlahObat .=$obat->jumlah;
+                    $HargaObat .= $obat->harga_jual;
+                } else {
+                    $namaObat .= PHP_EOL.   $obat->nama_obat; 
+                    $jumlahObat .= PHP_EOL. $obat->jumlah;
+                    $HargaObat .= PHP_EOL.  $obat->harga_jual;
+                }
+                $total_biaya    = $total_biaya + $obat->harga_jual;
+            }
+            $sheet->setCellValue('E' . $row, $namaObat);
+            $sheet->getStyle('E' . $row)->getAlignment()->setWrapText(true);
+            $sheet->setCellValue('F' . $row, $jumlahObat);
+            $sheet->getStyle('F' . $row)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT)->setWrapText(true);
+            $sheet->setCellValue('G' . $row, $HargaObat);
+            $sheet->getStyle('G' . $row)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT)->setWrapText(true);
+            $number++;
+        }
+        $row = 10 + $number;
+        $sheet->mergeCells('A'.$row.':F'.$row);
+        $sheet->setCellValue('A'. $row, 'GrandTotal');
+        $sheet->getStyle('A'. $row)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
+        $sheet->setCellValue('G'. $row, $total_biaya);
+        $sheet->getStyle('A'.$row.':G'.$row)->getFont()->setBold(true);
+        
+        $styleArray = [
+            'borders' => [
+                'allBorders' => [
+                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN
+                ],
+            ]
+        ];
+        $sheet->getStyle('A11:G' . $row)->applyFromArray($styleArray);
+
+        ob_end_clean();
+        $writer = new Xlsx($spreadsheet);
+        $writer->save('php://output');
+        exit;
     }
 
     public function listAntrian(Request $request, DatatableService $datatableService, LogFarmasiRepository $LogFarmasiRepository) 
