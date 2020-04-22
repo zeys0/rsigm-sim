@@ -83,9 +83,13 @@ class PasienController extends Controller
         $pasien->pendidikan_id = $request->pendidikan_id;
         $pasien->pekerjaan_id = $request->pekerjaan_id;
         $pasien->nomor_rm = $pasien->nomor_rm;
-        $pasien->ktp = $pasien->ktp;
-        $pasien->sim = $pasien->sim;
-        $pasien->passport = $pasien->passport;
+        if ($request->ktp) {
+            $pasien->ktp = $request->ktp;
+        } else if ($request->sim) {
+            $pasien->sim = $request->sim;
+        } else if ($request->passport) {
+            $pasien->passport = $request->passport;
+        }
         $pasien->kelurahan_id = $kelurahan_id;
         $pasien->nama = $request->nama;
         $pasien->alamat = $request->alamat;
@@ -101,9 +105,9 @@ class PasienController extends Controller
         $save = $pasien->save();
 
         if ($save) {
-            return redirect()->url('admin/pasien')->with('success', 'Data Berhasil disimpan');
+            return redirect('admin/pasien')->with('success', 'Data Berhasil disimpan');
         } else {
-            return redirect()->url('admin/pasien')->with('failed', 'Data Gagal disimpan');
+            return redirect('admin/pasien')->with('failed', 'Data Gagal disimpan');
         }
     }
 
