@@ -5,14 +5,18 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Datatables;
 use App\LogRujukanEksternal;
+use DB;
 
 class DatatablesController extends Controller
 {
     public function dataRujukanEksternal(Request $request)
     {
-        $logRujukanEksternal = LogRujukanEksternal::orderBy('datetime', 'asc')
-            ->with('pasien')
-            ->with('pendaftaran:id,nomor_pendaftaran');
+        if ($request->tanggal_awal || $request->tanggal_akhir) {
+            $logRujukanEksternal = LogRujukanEksternal::where(DB::raw('LEFT(`log_rujukan_eksternal`.`datetime`, 10)'), '>=', date('Y-m-d', strtotime($request->tanggal_awal)))->where(DB::raw('LEFT(`log_rujukan_eksternal`.`datetime`, 10)'), '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))->orderBy('datetime', 'asc')->with('pasien')->with('pendaftaran:id,nomor_pendaftaran')->get();
+        } else {
+            $logRujukanEksternal = LogRujukanEksternal::orderBy('datetime', 'asc')->with('pasien')->with('pendaftaran:id,nomor_pendaftaran')->get();
+        }
+
         return DataTables::of($logRujukanEksternal)
             ->addColumn(
                 'action',
