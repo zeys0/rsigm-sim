@@ -4,11 +4,6 @@
         "content": [
             [
                 {
-                    "type": "input",
-                    "label": "Unit",
-                    "name": "unit_id"
-                },
-                {
                     "type": "selects.dokter",
                     "label": "Nama Dokter",
                     "name": "dokter_id"
@@ -932,11 +927,11 @@
                     "options": [
                         {
                             "value": "b_menolak_perawatan_hari_tertentu_ya",
-                            "label": "Ya"
+                            "label": "Ya (sebutkan hari)"
                         },
                         {
                             "value": "b_menolak_perawatan_hari_tertentu_tidak",
-                            "label": "Tidak (sebutkan hari)"
+                            "label": "Tidak"
                         }
                     ]
                 },
@@ -951,12 +946,12 @@
                     "name": "menolak_makanan_tertentu",
                     "options": [
                         {
-                            "value": "Ya",
-                            "label": "Ya"
+                            "value": "Ya (sebutkan)",
+                            "label": "Ya (sebutkan)"
                         },
                         {
-                            "value": "Tidak (sebutkan)",
-                            "label": "Tidak (sebutkan)"
+                            "value": "Tidak",
+                            "label": "Tidak"
                         }
                     ]
                 },
