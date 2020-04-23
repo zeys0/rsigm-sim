@@ -8,267 +8,278 @@
 
 @section('body')
 <div class="panel-header bg-primary-gradient">
-  <div class="page-inner py-5">
-    <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
-      <div>
-          <h2 class="text-white pb-2 fw-bold">Edit Pasien</h2>
-          <h5 class="text-white op-7 mb-3">Halaman untuk mengubah data diri pasien</h5>
-      </div>
+    <div class="page-inner py-5">
+        <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
+            <div>
+                <h2 class="text-white pb-2 fw-bold">Edit Pasien</h2>
+                <h5 class="text-white op-7 mb-3">Halaman untuk mengubah data diri pasien</h5>
+            </div>
+        </div>
     </div>
-  </div>
 </div>
 <div class="page-inner mt--5">
-  <div class="row mt--2">
-    <div class="col-md-12">
-      <div class="card full-height">
-        <div class="card-body">
-          <form action="{{url('admin/pasien/update/'. $pasien->id)}}" method="post" id="form_edit">
-              @csrf
-              @method('put')
-              <input type="text" value="{{$pasien->id}}" name="id" hidden>
-              <div class="row">
-                  <div class="col-md-6">
-                      <div class="form-group form-inline">
-                          <label class="col-md-4 col-form-label" style="text-align: left;">Nomor RM</label>
-                          <div class="col-md-8 p-0">
-                              <input type="text" id="nomor_rm" name="nomor_rm" class="form-control-plaintext"
-                                  value="{{$pasien->nomor_rm}}" readonly="readonly" placeholder="Nomor RM">
-                          </div>
-                      </div>
-                      <div class="form-group form-inline">
-                          <label class="col-md-4 col-form-label" style="text-align: left;">Nama Pasien</label>
-                          <div class="col-md-8 p-0">
-                              <input type="text" id="nama" name="nama" class="form-control input-full"
-                                  value="{{$pasien->nama}}" placeholder="Nama Pasien">
-                          </div>
-                      </div>
-                      @if($pasien->ktp != null)
-                      <div class="form-group form-inline">
-                          <label class="col-md-4 col-form-label" style="text-align: left;">KTP</label>
-                          <div class="col-md-8 p-0">
-                              <input type="text" id="identitas" name="identitas"
-                                  class="form-control-plaintext" value="{{$pasien->ktp}}" readonly="readonly"
-                                  placeholder="Nomor KTP">
-                          </div>
-                      </div>
-                      @endif
-                      @if($pasien->sim != null)
-                      <div class="form-group form-inline">
-                          <label class="col-md-4 col-form-label" style="text-align: left;">SIM</label>
-                          <div class="col-md-8 p-0">
-                              <input type="text" id="identitas" name="identitas"
-                                  class="form-control-plaintext" value="{{$pasien->sim}}" readonly="readonly"
-                                  placeholder="Nomor SIM">
-                          </div>
-                      </div>
-                      @endif
-                      @if($pasien->passport != null)
-                      <div class="form-group form-inline">
-                          <label class="col-md-4 col-form-label" style="text-align: left;">Passport</label>
-                          <div class="col-md-8 p-0">
-                              <input type="text" id="identitas" name="identitas"
-                                  class="form-control-plaintext" value="{{$pasien->passport}}"
-                                  readonly="readonly" placeholder="Nomor Passport">
-                          </div>
-                      </div>
-                      @endif
-                      <div class="form-group form-inline">
-                          <label class="col-md-4 col-form-label" style="text-align: left;">Jenis
-                              Kelamin</label>
-                          <div class="col-md-8 p-0">
-                              <div class="form-check" style="justify-content: left;">
-                                  <label class="form-radio-label">
-                                      <input class="form-radio-input" type="radio" id="kelamin" name="kelamin"
-                                          value="Laki-laki" @if($pasien->kelamin == 'Laki-laki')
-                                      checked="checked" @endif>
-                                      <span class="form-radio-sign"> &nbsp;&nbsp;Laki-laki</span>
-                                  </label>
-                                  <label class="form-radio-label">
-                                      <input class="form-radio-input" type="radio" id="kelamin" name="kelamin"
-                                          value="Perempuan" @if($pasien->kelamin == 'Perempuan')
-                                      checked="checked" @endif>
-                                      <span class="form-radio-sign"> &nbsp;&nbsp;Perempuan</span>
-                                  </label>
-                              </div>
-                          </div>
-                      </div>
-                      <div class="form-group form-inline">
-                          <label class="col-md-4 col-form-label" style="text-align: left;">Status
-                              Pernikahan</label>
-                          <div class="col-md-8 p-0">
-                              <div class="form-check" style="justify-content: left;">
-                                  <label class="form-radio-label">
-                                      <input class="form-radio-input" type="radio" id="status_pernikahan"
-                                          name="status_pernikahan" value="Belum Menikah"
-                                          @if($pasien->status_pernikahan == 'Belum Menikah') checked="checked"
-                                      @endif>
-                                      <span class="form-radio-sign"> &nbsp;&nbsp;Belum Menikah</span>
-                                  </label>
-                                  <label class="form-radio-label">
-                                      <input class="form-radio-input" type="radio" id="status_pernikahan"
-                                          name="status_pernikahan" value="Sudah Menikah"
-                                          @if($pasien->status_pernikahan == 'Sudah Menikah') checked="checked"
-                                      @endif>
-                                      <span class="form-radio-sign"> &nbsp;&nbsp;Sudah Menikah</span>
-                                  </label>
-                              </div>
-                          </div>
-                      </div>
-                      <div class="form-group form-inline">
-                          <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Lahir</label>
-                          <div class="col-md-8 p-0">
-                              <input type="text" id="tanggal_lahir" name="tanggal_lahir"class="form-control input-full tanggal" placeholder="Tanggal Lahir"value="{{ date('d-m-Y', strtotime($pasien->tanggal_lahir )) }}"onchange="hitung_usia()">
-                              <p class="mt-1">Usia: <b><span id="usia"></span> tahun</b></p>
-                          </div>
-                      </div>
-                      <div class="form-group form-inline">
-                          <label class="col-md-4 col-form-label" style="text-align: left;">Golongan
-                              Darah</label>
-                          <div class="col-md-8 p-0">
-                              <div class="form-check" style="justify-content: left;">
-                                  <label class="form-radio-label">
-                                      <input class="form-radio-input" type="radio" id="golongan_darah"
-                                          name="golongan_darah" value="A" @if($pasien->golongan_darah == 'A')
-                                      checked="checked" @endif>
-                                      <span class="form-radio-sign"> &nbsp;&nbsp;A</span>
-                                  </label>
-                                  <label class="form-radio-label">
-                                      <input class="form-radio-input" type="radio" id="golongan_darah"
-                                          name="golongan_darah" value="B" @if($pasien->golongan_darah == 'B')
-                                      checked="checked" @endif>
-                                      <span class="form-radio-sign"> &nbsp;&nbsp;B</span>
-                                  </label>
-                                  <label class="form-radio-label">
-                                      <input class="form-radio-input" type="radio" id="golongan_darah"
-                                          name="golongan_darah" value="AB" @if($pasien->golongan_darah ==
-                                      'AB')
-                                      checked="checked" @endif>
-                                      <span class="form-radio-sign"> &nbsp;&nbsp;AB</span>
-                                  </label>
-                                  <label class="form-radio-label">
-                                      <input class="form-radio-input" type="radio" id="golongan_darah"
-                                          name="golongan_darah" value="O" @if($pasien->golongan_darah == 'O')
-                                      checked="checked" @endif>
-                                      <span class="form-radio-sign"> &nbsp;&nbsp;O</span>
-                                  </label>
-                                  <label class="form-radio-label">
-                                      <input class="form-radio-input" type="radio" id="golongan_darah"
-                                          name="golongan_darah" value="Tidak Tahu" @if($pasien->golongan_darah
-                                      == 'Tidak Tahu')
-                                      checked="checked" @endif>
-                                      <span class="form-radio-sign"> &nbsp;&nbsp;Tidak Tahu</span>
-                                  </label>
-                              </div>
-                          </div>
-                      </div>
-                      <div class="form-group form-inline">
-                          <label class="col-md-4 col-form-label" style="text-align: left;">Agama</label>
-                          <div class="col-md-8 p-0">
-                              <select id="agama" name="agama"
-                                  class="form-group input-full required select2 custom-select"
-                                  style="width: 100%;">
-                                  <option value="Islam" @if($pasien->agama == 'Islam') selected @endif>Islam
-                                  </option>
-                                  <option value="Kristen" @if($pasien->agama == 'Kristen') selected
-                                      @endif>Kristen</option>
-                                  <option value="Khatolik" @if($pasien->agama == 'Khatolik') selected
-                                      @endif>Khatolik</option>
-                                  <option value="Hindu" @if($pasien->agama == 'Hindu') selected @endif>Hindu
-                                  </option>
-                                  <option value="Budha" @if($pasien->agama == 'Budha') selected @endif>Budha
-                                  </option>
-                              </select>
-                          </div>
-                      </div>
-                  </div>
-                  <div class="col-md-6">
-                      <div class="form-group form-inline">
-                          <label class="col-md-4 col-form-label" style="text-align: left;">Provinsi</label>
-                          <div class="col-md-8 p-0">
-                              <select id="provinsi_id" name="provinsi_id" class="form-group input-full required" style="width: 100%;"> </select>
-                          </div>
-                      </div>
-                      <div class="form-group form-inline">
-                          <label class="col-md-4 col-form-label" style="text-align: left;">Kota</label>
-                          <div class="col-md-8 p-0">
-                              <select id="kota_id" name="kota_id" class="form-group input-full required" style="width: 100%;"> </select>
-                          </div>
-                      </div>
-                      <div class="form-group form-inline">
-                          <label class="col-md-4 col-form-label" style="text-align: left;">Kecamatan</label>
-                          <div class="col-md-8 p-0">
-                              <select id="kecamatan_id" name="kecamatan_id" class="form-group input-full required" style="width: 100%;"> </select>
-                          </div>
-                      </div>
-                      <div class="form-group form-inline">
-                          <label class="col-md-4 col-form-label" style="text-align: left;">Kelurahan</label>
-                          <div class="col-md-8 p-0">
-                              <select id="kelurahan_id" name="kelurahan_id" class="form-group input-full required" style="width: 100%;"> </select>
-                          </div>
-                      </div>
-                      <div class="form-group form-inline">
-                          <label class="col-md-4 col-form-label" style="text-align: left;">Alamat</label>
-                          <div class="col-md-8 p-0">
-                              <textarea id="alamat" name="alamat" rows="2" class="form-control input-full"
-                                  placeholder="Alamat">{{$pasien->alamat}}</textarea>
-                          </div>
-                      </div>
-                      <div class="form-group form-inline">
-                          <label class="col-md-4 col-form-label" style="text-align: left;">Telepon</label>
-                          <div class="col-md-8 p-0">
-                              <input type="text" id="telp" name="telp" class="form-control input-full" placeholder="Telepon" value="{{$pasien->telp}}">
-                          </div>
-                      </div>
-                      <div class="form-group form-inline">
-                          <label class="col-md-4 col-form-label" style="text-align: left;">Pendidikan Terakhir</label>
-                          <div class="col-md-8 p-0">
-                              <select id="pendidikan_id" name="pendidikan_id"
-                                  class="form-group input-full required select2 custom-select"
-                                  style="width: 100%;">
-                                  @foreach($pendidikanList as $pendidikan)
-                                  <option value="{{ $pendidikan->id }}" @if($pendidikan->id == $pasien->pendidikan_id) selected="selected"
-                                      @endif>{{ $pendidikan->pendidikan }}</option>
-                                  @endforeach
-                              </select>
-                          </div>
-                      </div>
-                      <div class="form-group form-inline">
-                          <label class="col-md-4 col-form-label" style="text-align: left;">Pekerjaan</label>
-                          <div class="col-md-8 p-0">
-                              <select id="pekerjaan_id" name="pekerjaan_id" class="form-group input-full required select2 custom-select" style="width: 100%;">
-                                  @foreach($pekerjaanList as $pekerjaan)
-                                  <option value="{{ $pekerjaan->id }}" @if($pekerjaan->id == $pasien->pekerjaan_id) selected="selected"
-                                      @endif>{{ $pekerjaan->pekerjaan }}</option>
-                                  @endforeach
-                              </select>
-                          </div>
-                      </div>
-                      <div class="form-group form-inline">
-                          <label class="col-md-4 col-form-label" style="text-align: left;">Alergi</label>
-                          <div class="col-md-8 p-0">
-                              <textarea id="alergi" name="alergi" rows="2" class="form-control input-full"
-                                  placeholder="Alergi">{{$pasien->alergi}}</textarea>
-                          </div>
-                      </div>
-                  </div>
-              </div>
-              <div class="row">
-                  <div class="col-md-6">
-                      <div class="form-group form-inline">
-                          <div class="btn-group" style="margin-top: 20px;">
-                              <a id="btn-batal" href="{{url('admin/pasien')}}"
-                                  class="btn btn-lg btn-warning">Batal</a>
-                              <button id="btn-simpan" type="button"
-                                  class="btn btn-lg btn-success">Simpan</button>
-                          </div>
-                      </div>
-                  </div>
-              </div>
-          </form>
+    <div class="row mt--2">
+        <div class="col-md-12">
+            <div class="card full-height">
+                <div class="card-body">
+                    <form action="{{url('admin/pasien/update/'. $pasien->id)}}" method="post" id="form_edit">
+                        @csrf
+                        @method('put')
+                        <input type="text" value="{{$pasien->id}}" name="id" hidden>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group form-inline">
+                                    <label class="col-md-4 col-form-label" style="text-align: left;">Nomor RM</label>
+                                    <div class="col-md-8 p-0">
+                                        <input type="text" id="nomor_rm" name="nomor_rm" class="form-control input-full"
+                                            value="{{$pasien->nomor_rm}}" readonly="readonly" placeholder="Nomor RM">
+                                    </div>
+                                </div>
+                                <div class="form-group form-inline">
+                                    <label class="col-md-4 col-form-label" style="text-align: left;">Nama Pasien</label>
+                                    <div class="col-md-8 p-0">
+                                        <input type="text" id="nama" name="nama" class="form-control input-full"
+                                            value="{{$pasien->nama}}" placeholder="Nama Pasien">
+                                    </div>
+                                </div>
+                                @if($pasien->ktp != null)
+                                <div class="form-group form-inline">
+                                    <label class="col-md-4 col-form-label" style="text-align: left;">KTP</label>
+                                    <div class="col-md-8 p-0">
+                                        <input type="text" id="identitas" name="ktp" class="form-control input-full"
+                                            value="{{$pasien->ktp}}" placeholder="Nomor KTP">
+                                    </div>
+                                </div>
+                                @endif
+                                @if($pasien->sim != null)
+                                <div class="form-group form-inline">
+                                    <label class="col-md-4 col-form-label" style="text-align: left;">SIM</label>
+                                    <div class="col-md-8 p-0">
+                                        <input type="text" id="identitas" name="sim" class="form-control input-full"
+                                            value="{{$pasien->sim}}" placeholder="Nomor SIM">
+                                    </div>
+                                </div>
+                                @endif
+                                @if($pasien->passport != null)
+                                <div class="form-group form-inline">
+                                    <label class="col-md-4 col-form-label" style="text-align: left;">Passport</label>
+                                    <div class="col-md-8 p-0">
+                                        <input type="text" id="identitas" name="passport" class="form-control input-full"
+                                            value="{{$pasien->passport}}" placeholder="Nomor Passport">
+                                    </div>
+                                </div>
+                                @endif
+                                <div class="form-group form-inline">
+                                    <label class="col-md-4 col-form-label" style="text-align: left;">Jenis
+                                        Kelamin</label>
+                                    <div class="col-md-8 p-0">
+                                        <div class="form-check" style="justify-content: left;">
+                                            <label class="form-radio-label">
+                                                <input class="form-radio-input" type="radio" id="kelamin" name="kelamin"
+                                                    value="Laki-laki" @if($pasien->kelamin == 'Laki-laki')
+                                                checked="checked" @endif>
+                                                <span class="form-radio-sign"> &nbsp;&nbsp;Laki-laki</span>
+                                            </label>
+                                            <label class="form-radio-label">
+                                                <input class="form-radio-input" type="radio" id="kelamin" name="kelamin"
+                                                    value="Perempuan" @if($pasien->kelamin == 'Perempuan')
+                                                checked="checked" @endif>
+                                                <span class="form-radio-sign"> &nbsp;&nbsp;Perempuan</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group form-inline">
+                                    <label class="col-md-4 col-form-label" style="text-align: left;">Status
+                                        Pernikahan</label>
+                                    <div class="col-md-8 p-0">
+                                        <div class="form-check" style="justify-content: left;">
+                                            <label class="form-radio-label">
+                                                <input class="form-radio-input" type="radio" id="status_pernikahan"
+                                                    name="status_pernikahan" value="Belum Menikah"
+                                                    @if($pasien->status_pernikahan == 'Belum Menikah') checked="checked"
+                                                @endif>
+                                                <span class="form-radio-sign"> &nbsp;&nbsp;Belum Menikah</span>
+                                            </label>
+                                            <label class="form-radio-label">
+                                                <input class="form-radio-input" type="radio" id="status_pernikahan"
+                                                    name="status_pernikahan" value="Sudah Menikah"
+                                                    @if($pasien->status_pernikahan == 'Sudah Menikah') checked="checked"
+                                                @endif>
+                                                <span class="form-radio-sign"> &nbsp;&nbsp;Sudah Menikah</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group form-inline">
+                                    <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal
+                                        Lahir</label>
+                                    <div class="col-md-8 p-0">
+                                        <input type="text" id="tanggal_lahir" name="tanggal_lahir"
+                                            class="form-control input-full tanggal" placeholder="Tanggal Lahir"
+                                            value="{{ date('d-m-Y', strtotime($pasien->tanggal_lahir )) }}"
+                                            onchange="hitung_usia()">
+                                        <p class="mt-1">Usia: <b><span id="usia"></span> tahun</b></p>
+                                    </div>
+                                </div>
+                                <div class="form-group form-inline">
+                                    <label class="col-md-4 col-form-label" style="text-align: left;">Golongan
+                                        Darah</label>
+                                    <div class="col-md-8 p-0">
+                                        <div class="form-check" style="justify-content: left;">
+                                            <label class="form-radio-label">
+                                                <input class="form-radio-input" type="radio" id="golongan_darah"
+                                                    name="golongan_darah" value="A" @if($pasien->golongan_darah == 'A')
+                                                checked="checked" @endif>
+                                                <span class="form-radio-sign"> &nbsp;&nbsp;A</span>
+                                            </label>
+                                            <label class="form-radio-label">
+                                                <input class="form-radio-input" type="radio" id="golongan_darah"
+                                                    name="golongan_darah" value="B" @if($pasien->golongan_darah == 'B')
+                                                checked="checked" @endif>
+                                                <span class="form-radio-sign"> &nbsp;&nbsp;B</span>
+                                            </label>
+                                            <label class="form-radio-label">
+                                                <input class="form-radio-input" type="radio" id="golongan_darah"
+                                                    name="golongan_darah" value="AB" @if($pasien->golongan_darah ==
+                                                'AB')
+                                                checked="checked" @endif>
+                                                <span class="form-radio-sign"> &nbsp;&nbsp;AB</span>
+                                            </label>
+                                            <label class="form-radio-label">
+                                                <input class="form-radio-input" type="radio" id="golongan_darah"
+                                                    name="golongan_darah" value="O" @if($pasien->golongan_darah == 'O')
+                                                checked="checked" @endif>
+                                                <span class="form-radio-sign"> &nbsp;&nbsp;O</span>
+                                            </label>
+                                            <label class="form-radio-label">
+                                                <input class="form-radio-input" type="radio" id="golongan_darah"
+                                                    name="golongan_darah" value="Tidak Tahu" @if($pasien->golongan_darah
+                                                == 'Tidak Tahu')
+                                                checked="checked" @endif>
+                                                <span class="form-radio-sign"> &nbsp;&nbsp;Tidak Tahu</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group form-inline">
+                                    <label class="col-md-4 col-form-label" style="text-align: left;">Agama</label>
+                                    <div class="col-md-8 p-0">
+                                        <select id="agama" name="agama"
+                                            class="form-group input-full required select2 custom-select"
+                                            style="width: 100%;">
+                                            <option value="Islam" @if($pasien->agama == 'Islam') selected @endif>Islam
+                                            </option>
+                                            <option value="Kristen" @if($pasien->agama == 'Kristen') selected
+                                                @endif>Kristen</option>
+                                            <option value="Khatolik" @if($pasien->agama == 'Khatolik') selected
+                                                @endif>Khatolik</option>
+                                            <option value="Hindu" @if($pasien->agama == 'Hindu') selected @endif>Hindu
+                                            </option>
+                                            <option value="Budha" @if($pasien->agama == 'Budha') selected @endif>Budha
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group form-inline">
+                                    <label class="col-md-4 col-form-label" style="text-align: left;">Provinsi</label>
+                                    <div class="col-md-8 p-0">
+                                        <select id="provinsi_id" name="provinsi_id"
+                                            class="form-group input-full required" style="width: 100%;"> </select>
+                                    </div>
+                                </div>
+                                <div class="form-group form-inline">
+                                    <label class="col-md-4 col-form-label" style="text-align: left;">Kota</label>
+                                    <div class="col-md-8 p-0">
+                                        <select id="kota_id" name="kota_id" class="form-group input-full required"
+                                            style="width: 100%;"> </select>
+                                    </div>
+                                </div>
+                                <div class="form-group form-inline">
+                                    <label class="col-md-4 col-form-label" style="text-align: left;">Kecamatan</label>
+                                    <div class="col-md-8 p-0">
+                                        <select id="kecamatan_id" name="kecamatan_id"
+                                            class="form-group input-full required" style="width: 100%;"> </select>
+                                    </div>
+                                </div>
+                                <div class="form-group form-inline">
+                                    <label class="col-md-4 col-form-label" style="text-align: left;">Kelurahan</label>
+                                    <div class="col-md-8 p-0">
+                                        <select id="kelurahan_id" name="kelurahan_id"
+                                            class="form-group input-full required" style="width: 100%;"> </select>
+                                    </div>
+                                </div>
+                                <div class="form-group form-inline">
+                                    <label class="col-md-4 col-form-label" style="text-align: left;">Alamat</label>
+                                    <div class="col-md-8 p-0">
+                                        <textarea id="alamat" name="alamat" rows="2" class="form-control input-full"
+                                            placeholder="Alamat">{{$pasien->alamat}}</textarea>
+                                    </div>
+                                </div>
+                                <div class="form-group form-inline">
+                                    <label class="col-md-4 col-form-label" style="text-align: left;">Telepon</label>
+                                    <div class="col-md-8 p-0">
+                                        <input type="text" id="telp" name="telp" class="form-control input-full"
+                                            placeholder="Telepon" value="{{$pasien->telp}}">
+                                    </div>
+                                </div>
+                                <div class="form-group form-inline">
+                                    <label class="col-md-4 col-form-label" style="text-align: left;">Pendidikan
+                                        Terakhir</label>
+                                    <div class="col-md-8 p-0">
+                                        <select id="pendidikan_id" name="pendidikan_id"
+                                            class="form-group input-full required select2 custom-select"
+                                            style="width: 100%;">
+                                            @foreach($pendidikanList as $pendidikan)
+                                            <option value="{{ $pendidikan->id }}" @if($pendidikan->id ==
+                                                $pasien->pendidikan_id) selected="selected"
+                                                @endif>{{ $pendidikan->pendidikan }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group form-inline">
+                                    <label class="col-md-4 col-form-label" style="text-align: left;">Pekerjaan</label>
+                                    <div class="col-md-8 p-0">
+                                        <select id="pekerjaan_id" name="pekerjaan_id"
+                                            class="form-group input-full required select2 custom-select"
+                                            style="width: 100%;">
+                                            @foreach($pekerjaanList as $pekerjaan)
+                                            <option value="{{ $pekerjaan->id }}" @if($pekerjaan->id ==
+                                                $pasien->pekerjaan_id) selected="selected"
+                                                @endif>{{ $pekerjaan->pekerjaan }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group form-inline">
+                                    <label class="col-md-4 col-form-label" style="text-align: left;">Alergi</label>
+                                    <div class="col-md-8 p-0">
+                                        <textarea id="alergi" name="alergi" rows="2" class="form-control input-full"
+                                            placeholder="Alergi">{{$pasien->alergi}}</textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group form-inline">
+                                    <div class="btn-group" style="margin-top: 20px;">
+                                        <a id="btn-batal" href="{{url('admin/pasien')}}"
+                                            class="btn btn-lg btn-warning">Batal</a>
+                                        <button id="btn-simpan" type="button"
+                                            class="btn btn-lg btn-success">Simpan</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
         </div>
-      </div>
     </div>
-  </div>
 </div>
 
 @endsection

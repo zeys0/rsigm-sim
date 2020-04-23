@@ -96,8 +96,6 @@
 <div class="flashdata-success" data-flashdata="{{Session::get('success')}}"></div>
 <div class="flashdata-failed" data-flashdata="{{Session::get('failed')}}"></div>
 @endsection @push('javascript')
-<!-- javascript body here -->
-
 <script type="text/javascript">
     $(".select2").select2();
 
