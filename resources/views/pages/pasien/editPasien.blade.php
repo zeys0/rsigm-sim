@@ -31,7 +31,7 @@
                                 <div class="form-group form-inline">
                                     <label class="col-md-4 col-form-label" style="text-align: left;">Nomor RM</label>
                                     <div class="col-md-8 p-0">
-                                        <input type="text" id="nomor_rm" name="nomor_rm" class="form-control-plaintext"
+                                        <input type="text" id="nomor_rm" name="nomor_rm" class="form-control input-full"
                                             value="{{$pasien->nomor_rm}}" readonly="readonly" placeholder="Nomor RM">
                                     </div>
                                 </div>
@@ -46,7 +46,7 @@
                                 <div class="form-group form-inline">
                                     <label class="col-md-4 col-form-label" style="text-align: left;">KTP</label>
                                     <div class="col-md-8 p-0">
-                                        <input type="text" id="identitas" name="ktp" class="form-control-plaintext"
+                                        <input type="text" id="identitas" name="ktp" class="form-control input-full"
                                             value="{{$pasien->ktp}}" placeholder="Nomor KTP">
                                     </div>
                                 </div>
@@ -55,7 +55,7 @@
                                 <div class="form-group form-inline">
                                     <label class="col-md-4 col-form-label" style="text-align: left;">SIM</label>
                                     <div class="col-md-8 p-0">
-                                        <input type="text" id="identitas" name="sim" class="form-control-plaintext"
+                                        <input type="text" id="identitas" name="sim" class="form-control input-full"
                                             value="{{$pasien->sim}}" placeholder="Nomor SIM">
                                     </div>
                                 </div>
@@ -64,7 +64,7 @@
                                 <div class="form-group form-inline">
                                     <label class="col-md-4 col-form-label" style="text-align: left;">Passport</label>
                                     <div class="col-md-8 p-0">
-                                        <input type="text" id="identitas" name="passport" class="form-control-plaintext"
+                                        <input type="text" id="identitas" name="passport" class="form-control input-full"
                                             value="{{$pasien->passport}}" placeholder="Nomor Passport">
                                     </div>
                                 </div>
