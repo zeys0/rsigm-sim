@@ -348,6 +348,10 @@ Route::group(
                 Route::get('', 'FarmasiController@index');
                 Route::post('list-antrian', 'FarmasiController@listAntrian');
                 Route::post('simpan', 'FarmasiController@simpanDataObat');
+                Route::get('laporan', 'FarmasiController@report');
+                Route::get('list', 'FarmasiController@list');
+                Route::get('laporan/print/pdf', 'FarmasiController@laporanPdf');
+                Route::get('laporan/print/excell', 'FarmasiController@laporanExcell');
             }
         );
 

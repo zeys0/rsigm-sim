@@ -1,15 +1,14 @@
 <page backbottom="7mm" >
     <page_footer>
         <table>
-        <tr>
-            <td>
-            <p>Dicetak tanggal: {{ $data->printDate }}, Oleh:  {{ $data->printedBy }}</p>
-            </td>
-            <td style="width: 300px;"></td>
-            <td>
-            <p>Halaman [[page_cu]] Dari [[page_nb]]</p>
-            </td>
-        </tr>
+            <tr>
+                <td>
+                    <p>Dicetak tanggal: {{ $data->printDate }}, Oleh:  {{ $data->printedBy }} 11111 Halaman [[page_cu]] Dari [[page_nb]]</p>
+                </td>
+                <td>
+                    <p>Halaman [[page_cu]] Dari [[page_nb]]</p>
+                </td>
+            </tr>
         </table>
     </page_footer>
     <table cellpadding="0" cellspacing="0">

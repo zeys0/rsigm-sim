@@ -12,7 +12,7 @@ use App\Karyawan;
 
 class PoliAnakController extends Controller
 {
-    /**
+    /** 
      * Display a listing of the resource.
      *
      * @return \Illuminate\Http\Response
@@ -24,7 +24,6 @@ class PoliAnakController extends Controller
 
     public function report()
     {
-
         return view('pages.spesialis.report_poli_anak');
     }
 

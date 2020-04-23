@@ -131,110 +131,112 @@
                 </div>
             </div>
         </div>
-        @endsection
+    </div>
+</div>>
+@endsection
 
-        @push('javascript')
-        <!-- javascript body here -->
-        <script type="text/javascript">
-            $(document).ready(function () {
-                refresh_data();
-                $('#filter_pasien').select2({
-                    minimalInputLength: 3,
-                    ajax: {
-                        url: '{{ url("pasien/getPasien") }}',
-                        dataType: 'json',
-                        type: 'GET',
-                        delay: 500,
-                        data: function (params) {
-                            return {
-                                q: params.term, // search term
-                                page: params.page || 1
-                            };
-                        },
-                        processResults: function (data, params) {
-                            return {
-                                results: data
-                            }
-                        },
-                        cache: true
-                    },
-                    placeholder: "Pilih Semua",
-                    minimumInputLength: 3,
-                    allowClear: true
-                });
-            });
+@push('javascript')
+<!-- javascript body here -->
+<script type="text/javascript">
+    $(document).ready(function () {
+        refresh_data();
+        $('#filter_pasien').select2({
+            minimalInputLength: 3,
+            ajax: {
+                url: '{{ url("pasien/getPasien") }}',
+                dataType: 'json',
+                type: 'GET',
+                delay: 500,
+                data: function (params) {
+                    return {
+                        q: params.term, // search term
+                        page: params.page || 1
+                    };
+                },
+                processResults: function (data, params) {
+                    return {
+                        results: data
+                    }
+                },
+                cache: true
+            },
+            placeholder: "Pilih Semua",
+            minimumInputLength: 3,
+            allowClear: true
+        });
+    });
 
-            function refresh_data() {
-                tabel = $('#tabel-data').DataTable({
-                    destroy: true,
-                    paginate: true,
-                    info: true,
-                    sort: true,
-                    processing: true,
-                    serverSide: true,
-                    order: [
-                        [1, 'desc']
-                    ],
-                    ajax: {
-                        headers: {
-                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                        },
-                        url: "{{ $url }}",
-                        method: 'POST',
-                        data: {
-                            'tanggal_awal': $('#tanggal_awal').val(),
-                            'tanggal_akhir': $('#tanggal_akhir').val(),
-                            'filter_pasien': $('#filter_pasien').val(),
-                            'status_finalisasi': 'All',
-                            'unit_id': "{{ $unit_id }}"
-                        }
-                    },
-                    columns: [
-                        { data: 'DT_RowIndex',                   class: 'text-center', width: '20px', orderable: false, searchable: false },
-                        { data: 'pendaftaran.nomor_pendaftaran', class: 'text-center', width: '110px' },
-                        { data: 'created_at',                    class: 'text-center', width: '100px', render: function (data, type, row) {
-                                return create_tanggal_indo(data);
-                            }
-                        },
-                        { data: 'pasien.nomor_rm',               class: 'text-center', width: '100px' },
-                        { data: 'pasien.nama' },
-                        { data: 'pasien.kelamin' },
-                        { data: 'action',                        class: 'text-center', width: '20px', orderable: false, searchable: false }
-                    ]
-                });
-            }
-
-            function exportExcel() {
-                var tanggal_awal = $('#tanggal_awal').val();
-                var tanggal_akhir = $('#tanggal_akhir').val();
-                var filter_pasien = $('#filter_pasien').val();
-                if (filter_pasien == null) {
-                    filter_pasien = '';
+    function refresh_data() {
+        tabel = $('#tabel-data').DataTable({
+            destroy: true,
+            paginate: true,
+            info: true,
+            sort: true,
+            processing: true,
+            serverSide: true,
+            order: [
+                [1, 'desc']
+            ],
+            ajax: {
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                url: "{{ $url }}",
+                method: 'POST',
+                data: {
+                    'tanggal_awal': $('#tanggal_awal').val(),
+                    'tanggal_akhir': $('#tanggal_akhir').val(),
+                    'filter_pasien': $('#filter_pasien').val(),
+                    'status_finalisasi': 'All',
+                    'unit_id': "{{ $unit_id }}"
                 }
-                var unit_id = "{{ $unit_id }}";
-                var status_finalisasi = 'All';
+            },
+            columns: [
+                { data: 'DT_RowIndex',                   class: 'text-center', width: '20px', orderable: false, searchable: false },
+                { data: 'pendaftaran.nomor_pendaftaran', class: 'text-center', width: '110px' },
+                { data: 'created_at',                    class: 'text-center', width: '100px', render: function (data, type, row) {
+                        return create_tanggal_indo(data);
+                    }
+                },
+                { data: 'pasien.nomor_rm',               class: 'text-center', width: '100px' },
+                { data: 'pasien.nama' },
+                { data: 'pasien.kelamin' },
+                { data: 'action',                        class: 'text-center', width: '20px', orderable: false, searchable: false }
+            ]
+        });
+    }
 
-                window.location = '{{ url("spesialis/excel?") }}' +
-                    'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir +
-                    '&status_finalisasi=' + status_finalisasi + '&filter_pasien=' + filter_pasien + '&unit_id=' +
-                    unit_id;
-            }
+    function exportExcel() {
+        var tanggal_awal = $('#tanggal_awal').val();
+        var tanggal_akhir = $('#tanggal_akhir').val();
+        var filter_pasien = $('#filter_pasien').val();
+        if (filter_pasien == null) {
+            filter_pasien = '';
+        }
+        var unit_id = "{{ $unit_id }}";
+        var status_finalisasi = 'All';
 
-            function exportPdf() {
-                var tanggal_awal = $('#tanggal_awal').val();
-                var tanggal_akhir = $('#tanggal_akhir').val();
-                var filter_pasien = $('#filter_pasien').val();
-                if (filter_pasien == null) {
-                    filter_pasien = '';
-                }
-                var unit_id = "{{ $unit_id }}";
-                var status_finalisasi = 'All';
+        window.location = '{{ url("spesialis/excel?") }}' +
+            'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir +
+            '&status_finalisasi=' + status_finalisasi + '&filter_pasien=' + filter_pasien + '&unit_id=' +
+            unit_id;
+    }
 
-                window.open('{{ url("spesialis/pdf?") }}' +
-                    'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir +
-                    '&status_finalisasi=' + status_finalisasi + '&filter_pasien=' + filter_pasien +
-                    '&unit_id=' + unit_id + '&_blank');
-            }
+    function exportPdf() {
+        var tanggal_awal = $('#tanggal_awal').val();
+        var tanggal_akhir = $('#tanggal_akhir').val();
+        var filter_pasien = $('#filter_pasien').val();
+        if (filter_pasien == null) {
+            filter_pasien = '';
+        }
+        var unit_id = "{{ $unit_id }}";
+        var status_finalisasi = 'All';
 
-        </script>
-        @endpush
+        window.open('{{ url("spesialis/pdf?") }}' +
+            'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir +
+            '&status_finalisasi=' + status_finalisasi + '&filter_pasien=' + filter_pasien +
+            '&unit_id=' + unit_id + '&_blank');
+    }
+
+</script>
+@endpush
