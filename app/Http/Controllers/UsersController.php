@@ -10,6 +10,7 @@ use App\UsersGroups;
 use App\UsersMenu;
 use App\UsersGroupsGetMenu;
 use Image;
+use Auth;
 use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\DataTables;
 
@@ -404,7 +405,34 @@ class UsersController extends Controller
                 ->addColumn(
                     'action',
                     function ($dataUser) {
-                        $button = '<div class="btn-group">
+                        if ($dataUser->id == '1' || $dataUser->id == '2') {
+                            if (Auth::user()->users_groups_id == 1) {
+                                $button = '<div class="btn-group">
+                                    <button class="btn btn-warning btn-xs btn-edit"
+                                    data-id="' . $dataUser->id . '"
+                                    data-nama="' . $dataUser->groups_name . '">
+                                    <i class="icon-note"></i></button>
+                                    <button class="btn btn-xs btn-danger btn-delete"
+                                    data-id="' . $dataUser->id . '"
+                                    data-token="' . csrf_token() . '" disabled>
+                                    <i class="icon-trash"></i></button>
+                                </div>';
+                            } else {
+                                $button = '<div class="btn-group">
+                                    <button class="btn btn-warning btn-xs btn-edit"
+                                    data-id="' . $dataUser->id . '"
+                                    data-nama="' . $dataUser->groups_name . '" disabled>
+                                    <i class="icon-note"></i></button>
+                                    <button class="btn btn-xs btn-danger btn-delete"
+                                    data-id="' . $dataUser->id . '"
+                                    data-token="' . csrf_token() . '" disabled>
+                                    <i class="icon-trash"></i></button>
+                                </div>';
+                            }
+                            
+                            return $button;
+                        } else {
+                            $button = '<div class="btn-group">
                                     <button class="btn btn-warning btn-xs btn-edit"
                                     data-id="' . $dataUser->id . '"
                                     data-nama="' . $dataUser->groups_name . '">
@@ -414,7 +442,8 @@ class UsersController extends Controller
                                     data-token="' . csrf_token() . '">
                                     <i class="icon-trash"></i></button>
                                 </div>';
-                        return $button;
+                            return $button;
+                        }
                     }
                 )
                 ->rawColumns(['action'])
