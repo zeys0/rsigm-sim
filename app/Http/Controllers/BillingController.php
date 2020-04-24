@@ -5,8 +5,8 @@ namespace App\Http\Controllers;
 use App\Services\DatatableService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use App\Repositories\RiwayatPasienRepository;
 use Exception;
+
 use App\LogTindakan;
 use App\LogBilling;
 use App\LogRawatInap;
@@ -15,15 +15,21 @@ use App\LogIgd;
 use App\LogFarmasi;
 use App\LogOralScreening;
 use App\Pasien;
-use Spipu\Html2Pdf\Html2Pdf;
-use App\RiwayatPasien;
-use Illuminate\Support\Facades\Auth;
-use App\Helpers\CustomHelpers;
-use Riskihajar\Terbilang\Terbilang;
-use App\Repositories\LogFarmasiRepository;
-use Yajra\DataTables\DataTables;
-use App\Repositories\BillingRepository;
 use App\Karyawan;
+use App\RiwayatPasien;
+use App\User;
+
+use App\Repositories\RiwayatPasienRepository;
+use App\Repositories\LogFarmasiRepository;
+use App\Repositories\BillingRepository;
+use App\Helpers\CustomHelpers;
+
+use Spipu\Html2Pdf\Html2Pdf;
+use Illuminate\Support\Facades\Auth;
+use Riskihajar\Terbilang\Terbilang;
+use Yajra\DataTables\DataTables;
+
+
 
 class BillingController extends Controller
 {
@@ -325,46 +331,66 @@ class BillingController extends Controller
         $rekamMedis        = $this->http_request("http://103.28.220.98:8084/?no_pasien=" . $request->no_pasien);
         $rekamMedisResult  = json_decode($rekamMedis, true);
 
-        $checkPasien    = Pasien::where('nomor_rm', '=', $rekamMedisResult['data']['no_pasien'])->first();
-        if ($checkPasien==null) {
-            switch ($rekamMedisResult['data']['status_pernikahan']) {
-                case 1:
-                    $status_nikah = 'Belum Menikah';
-                    break;
-                case 2:
-                    $status_nikah = 'Sudah Menikah';
-                    break;
-                default:
-                    $status_nikah = 'Belum Menikah';
-                    break;
-            }
+        // check ketersediaan data pasien
+            $checkPasien    = Pasien::where('nomor_rm', '=', $rekamMedisResult['data']['no_pasien'])->first();
+            if ($checkPasien==null) {
+                switch ($rekamMedisResult['data']['status_pernikahan']) {
+                    case 1:
+                        $status_nikah = 'Belum Menikah';
+                        break;
+                    case 2:
+                        $status_nikah = 'Sudah Menikah';
+                        break;
+                    default:
+                        $status_nikah = 'Belum Menikah';
+                        break;
+                }
 
-            Pasien::create(
-                [
-                    'nama'              => $rekamMedisResult['data']['nama'],
-                    'nomor_rm'          => $rekamMedisResult['data']['no_pasien'],
-                    'alamat'            => $rekamMedisResult['data']['alamat'],
-                    'agama'             => $rekamMedisResult['data']['agama'],
-                    'golongan_darah'    => $rekamMedisResult['data']['goldarah'],
-                    'tanggal_lahir'     => date('Y-m-d', strtotime($rekamMedisResult['data']['tanggal_lahir'])),
-                    'kelamin'           => $rekamMedisResult['data']['jenis_kelamin'],
-                    'status_pernikahan' => $status_nikah,
-                    'pekerjaan'         => $rekamMedisResult['data']['pekerjaan'],
-                    'telp'              => $rekamMedisResult['data']['telp'],
-                    'ktp'               => (($rekamMedisResult['data']['identitas']=='ktp') ? $rekamMedisResult['data']['identitas_nomor'] : ''),
-                    'sim'               => (($rekamMedisResult['data']['identitas']=='sim') ? $rekamMedisResult['data']['identitas_nomor'] : ''),
-                    'passport'          => (($rekamMedisResult['data']['identitas']=='passport') ? $rekamMedisResult['data']['identitas_nomor'] : ''),
-                    'alergi'            => '~',
-                    // 'kelurahan_id'      => $request->kelurahan_id,
-                    'pekerjaan_id'      => 1,
-                    'pendidikan_id'     => 1
-                ]
-            );
-        }
+                Pasien::create(
+                    [
+                        'nama'              => $rekamMedisResult['data']['nama'],
+                        'nomor_rm'          => $rekamMedisResult['data']['no_pasien'],
+                        'alamat'            => $rekamMedisResult['data']['alamat'],
+                        'agama'             => $rekamMedisResult['data']['agama'],
+                        'golongan_darah'    => $rekamMedisResult['data']['goldarah'],
+                        'tanggal_lahir'     => date('Y-m-d', strtotime($rekamMedisResult['data']['tanggal_lahir'])),
+                        'kelamin'           => $rekamMedisResult['data']['jenis_kelamin'],
+                        'status_pernikahan' => $status_nikah,
+                        'pekerjaan'         => $rekamMedisResult['data']['pekerjaan'],
+                        'telp'              => $rekamMedisResult['data']['telp'],
+                        'ktp'               => (($rekamMedisResult['data']['identitas']=='ktp') ? $rekamMedisResult['data']['identitas_nomor'] : ''),
+                        'sim'               => (($rekamMedisResult['data']['identitas']=='sim') ? $rekamMedisResult['data']['identitas_nomor'] : ''),
+                        'passport'          => (($rekamMedisResult['data']['identitas']=='passport') ? $rekamMedisResult['data']['identitas_nomor'] : ''),
+                        'alergi'            => '~',
+                        // 'kelurahan_id'      => $request->kelurahan_id,
+                        'pekerjaan_id'      => 1,
+                        'pendidikan_id'     => 1
+                    ]
+                );
+            }
+        // check ketersediaan data pasien
+
+        // check ketersediaan data mahasiswa
+            foreach ($rekamMedisResult['data']['rekam_medis'] as $rekamMedis) {
+                // dd($rekamMedis['petugas']);
+                $checkMahasiswa = User::where('username', '=', $rekamMedis['petugas']['username'])->first();
+                if ($checkMahasiswa==null) {
+                    user::create(
+                        [
+                            'username'          => $rekamMedis['petugas']['username'],
+                            'name'              => $rekamMedis['petugas']['display_name'],
+                            'email'             => $rekamMedis['petugas']['email'],
+                            'password'          => bcrypt($rekamMedis['petugas']['username']),
+                            'users_groups_id'   => 2
+                        ]
+                    );
+                }
+            }
+        // check ketersediaan data mahasiswa
         
         $response       = array(
-            'pasien_chack'      => $checkPasien,
-            'mahasiswa_check'   => '',
+            'pasien_check'      => $checkPasien,
+            'mahasiswa_check'   => $checkMahasiswa,
             'api_result'        => $rekamMedisResult
         );
 
