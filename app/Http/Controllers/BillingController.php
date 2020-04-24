@@ -323,12 +323,43 @@ class BillingController extends Controller
     {
         
         $rekamMedis        = $this->http_request("http://103.28.220.98:8084/?no_pasien=" . $request->no_pasien);
-        $rekamMedisResult  = json_decode($rekamMedis, TRUE);
+        $rekamMedisResult  = json_decode($rekamMedis, true);
 
-        if ($rekamMedisResult['error']==false) {
-            $checkPasien    = Pasien::where('id', '=', $rekamMedisResult['data']['idpasien'])->get();
-        } else {
-            $checkPasien    = '';
+        $checkPasien    = Pasien::where('nomor_rm', '=', $rekamMedisResult['data']['no_pasien'])->first();
+        if ($checkPasien==null) {
+            switch ($rekamMedisResult['data']['status_pernikahan']) {
+                case 1:
+                    $status_nikah = 'Belum Menikah';
+                    break;
+                case 2:
+                    $status_nikah = 'Sudah Menikah';
+                    break;
+                default:
+                    $status_nikah = 'Belum Menikah';
+                    break;
+            }
+
+            Pasien::create(
+                [
+                    'nama'              => $rekamMedisResult['data']['nama'],
+                    'nomor_rm'          => $rekamMedisResult['data']['no_pasien'],
+                    'alamat'            => $rekamMedisResult['data']['alamat'],
+                    'agama'             => $rekamMedisResult['data']['agama'],
+                    'golongan_darah'    => $rekamMedisResult['data']['goldarah'],
+                    'tanggal_lahir'     => date('Y-m-d', strtotime($rekamMedisResult['data']['tanggal_lahir'])),
+                    'kelamin'           => $rekamMedisResult['data']['jenis_kelamin'],
+                    'status_pernikahan' => $status_nikah,
+                    'pekerjaan'         => $rekamMedisResult['data']['pekerjaan'],
+                    'telp'              => $rekamMedisResult['data']['telp'],
+                    'ktp'               => (($rekamMedisResult['data']['identitas']=='ktp') ? $rekamMedisResult['data']['identitas_nomor'] : ''),
+                    'sim'               => (($rekamMedisResult['data']['identitas']=='sim') ? $rekamMedisResult['data']['identitas_nomor'] : ''),
+                    'passport'          => (($rekamMedisResult['data']['identitas']=='passport') ? $rekamMedisResult['data']['identitas_nomor'] : ''),
+                    'alergi'            => '~',
+                    // 'kelurahan_id'      => $request->kelurahan_id,
+                    'pekerjaan_id'      => 1,
+                    'pendidikan_id'     => 1
+                ]
+            );
         }
         
         $response       = array(
