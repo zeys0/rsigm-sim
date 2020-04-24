@@ -116,7 +116,7 @@
                     </div>
                     <div>
                         <div>SIM RSIGM Sultan Agung - © 2019</div>
-                        <div>Version 0.2.6</div>
+                        <div>Version 0.3.0</div>
                         <div>Tampilan Terbaik Gunakan 
                         <a style="color:#536c79;text-decoration: underline;" href="https://www.google.com/chrome/browser/desktop/" target="blank">Google Chrome</a> 
                         Terbaru
