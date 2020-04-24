@@ -117,7 +117,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="row" style="display: none;">
                         <div class="col-md-6 col-sm-6 col-12">
                             <div class="form-group form-inline">
                                 <label class="col-md-4 col-form-label" style="text-align: left;">Nomor RM</label>
@@ -227,6 +227,23 @@
                         </div>
                     </div>
                     <div class="row">
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <span style="width: 100%; font-weight: bold; font-size: 18px;">Informasi Mahasiswa</span>
+                            <div id="data_mahasiswa"></div>
+                        </div>
+                        <div class="col-md-8 col-sm-6 col-12">
+                            <span style="width: 100%; font-weight: bold; font-size: 18px;">Informasi Pasien</span>
+                            <div class="row">
+                                <div class="col-md-6 col-12">
+                                    <div id="data_pasien1"></div>
+                                </div>
+                                <div class="col-md-6 col-12">
+                                    <div id="data_pasien2"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
                         <div class="col-12">
                             <div class="table-responsive">
                                 <table id="tabel-odontogram" class="table">
@@ -234,11 +251,10 @@
                                         <th>No</th>
                                         <th>Tanggal</th>
                                         <th>ID Odontogram</th>
-                                        <th>Element</th>
-                                        <th>Sisi</th>
-                                        <th>Diagnosa</th>
-                                        <th>Terapi</th>
+                                        <th class="text-center">Diagnosa</th>
+                                        <th class="text-center">Terapi</th>
                                         <th>Keterangan</th>
+                                        <th class="text-center">Action</th>
                                     </thead>
                                     <tbody>
 
@@ -250,8 +266,8 @@
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Kembali</button>
-                <button id="btn-simpan" type="button" class="btn btn-primary">Simpan</button>
+                <button type="button" class="btn btn-warning pull-left" data-dismiss="modal">Batal</button>
+                <!-- <button id="btn-simpan" type="button" class="btn btn-primary">Simpan</button> -->
             </div>
         </div>
     </div>
@@ -281,27 +297,91 @@
                 dataType: 'json',
                 success: function (response) {
                     if (response.api_result.error==false) {
-                        $('#id_pasien').val(response.api_result.data.idpasien);
-                        $('#nomor_rm').val(response.api_result.data.no_pasien);
-                        $('#nama_pasien').val(response.api_result.data.nama);
-                        $('#ktp').val(response.api_result.data.identitas_nomor);
-                        $('#jenis_kelamin').val(response.api_result.data.jenis_kelamin);
-                        $('#status_pernikahan').val('Belum Menikah');
-                        if (response.api_result.data.status_pernikahan==1) {
-                            $('#status_pernikahan').val('Sudah Menikah');
+                        let status_nikah = 'Belum Menikah';
+                        if (response.api_result.data.status_pernikahan==2) {
+                            status_nikah = 'Sudah Menikah';
                         }
-                        $('#tanggal_lahir').val(create_tanggal_indo(response.api_result.data.tanggal_lahir));
-                        $('#golongan_darah').val(response.api_result.data.goldarah);
-                        $('#agama').val(response.api_result.data.agama);
-                        $('#provinsi').val(response.api_result.data.provinsi);
-                        $('#kota').val(response.api_result.data.kota);
-                        // $('#kecamatan').val(response.api_result.data.kecamatan);
-                        // $('#kelurahan').val(response.api_result.data.kelurahan);
-                        $('#alamat').val(response.api_result.data.alamat);
-                        $('#telepon').val(response.api_result.data.telp);
-                        $('#pendidikan_terakhir').val(response.api_result.data.pendidikan);
-                        $('#pekerjaan').val(response.api_result.data.pekerjaan);
-                        $('#alergi').val('~');
+                        let info_pasien1 =  '<table>' +
+                                                '<tr>' +
+                                                    '<td>Nomor RM</td>' +
+                                                    '<td>:</td>' +
+                                                    '<td>' + response.api_result.data.no_pasien + '</td>' +
+                                                '</tr>' + 
+                                                '<tr>' +
+                                                    '<td>Nama Pasien</td>' +
+                                                    '<td>:</td>' +
+                                                    '<td>' + response.api_result.data.nama + '</td>' +
+                                                '</tr>' + 
+                                                '<tr>' +
+                                                    '<td>Identitas</td>' +
+                                                    '<td>:</td>' +
+                                                    '<td>' + response.api_result.data.identitas_nomor + ' (' + response.api_result.data.identitas + ')</td>' +
+                                                '</tr>' + 
+                                                '<tr>' +
+                                                    '<td>Jenis Kelamin</td>' +
+                                                    '<td>:</td>' +
+                                                    '<td>' + response.api_result.data.jenis_kelamin + '</td>' +
+                                                '</tr>' + 
+                                                '<tr>' +
+                                                    '<td>Golongan Darah</td>' +
+                                                    '<td>:</td>' +
+                                                    '<td>' + response.api_result.data.goldarah + '</td>' +
+                                                '</tr>' + 
+                                                '<tr>' +
+                                                    '<td>Tempat Lahir</td>' +
+                                                    '<td>:</td>' +
+                                                    '<td>' + response.api_result.data.tempat_lahir + '</td>' +
+                                                '</tr>' + 
+                                                '<tr>' +
+                                                    '<td>Tanggal Lahir</td>' +
+                                                    '<td>:</td>' +
+                                                    '<td>' + response.api_result.data.tanggal_lahir + '</td>' +
+                                                '</tr>' + 
+                                                '<tr>' +
+                                                    '<td>Agama</td>' +
+                                                    '<td>:</td>' +
+                                                    '<td>' + response.api_result.data.agama + '</td>' +
+                                                '</tr>' + 
+                                            '</table>';
+                        let info_pasien2 =  '<table>' +
+                                                '<tr>' +
+                                                    '<td>Status Pernikahan</td>' +
+                                                    '<td>:</td>' +
+                                                    '<td>' + status_nikah + '</td>' +
+                                                '</tr>' + 
+                                                '<tr>' +
+                                                    '<td>Provinsi</td>' +
+                                                    '<td>:</td>' +
+                                                    '<td>' + response.api_result.data.provinsi + '</td>' +
+                                                '</tr>' + 
+                                                '<tr>' +
+                                                    '<td>Kota</td>' +
+                                                    '<td>:</td>' +
+                                                    '<td>' + response.api_result.data.kota + '</td>' +
+                                                '</tr>' + 
+                                                '<tr>' +
+                                                    '<td>Alamat</td>' +
+                                                    '<td>:</td>' +
+                                                    '<td>' + response.api_result.data.alamat + '</td>' +
+                                                '</tr>' + 
+                                                '<tr>' +
+                                                    '<td>Telepon</td>' +
+                                                    '<td>:</td>' +
+                                                    '<td>' + response.api_result.data.telp + '</td>' +
+                                                '</tr>' + 
+                                                '<tr>' +
+                                                    '<td>Pendidikan</td>' +
+                                                    '<td>:</td>' +
+                                                    '<td>' + response.api_result.data.pendidikan + '</td>' +
+                                                '</tr>' + 
+                                                '<tr>' +
+                                                    '<td>Pekerjaan</td>' +
+                                                    '<td>:</td>' +
+                                                    '<td>' + response.api_result.data.pekerjaan + '</td>' +
+                                                '</tr>' + 
+                                            '</table>';
+                        $('#data_pasien1').html(info_pasien1);
+                        $('#data_pasien2').html(info_pasien2);
                         tabel_kosong();
 
                         for (let countOdontogram = 0; countOdontogram < response.api_result.data.rekam_medis.length; countOdontogram++) {
@@ -328,37 +408,49 @@
                                                     '</span>' + 
                                                 '</div>';
 
+                            let ok1     = '~';
+                            if (response.api_result.data.rekam_medis[countOdontogram].approval_diagnosis=="0") {
+                                ok1     = '<span class="fas fa-check-square"> OK1<span>';
+                            }
+
+                            let ok2     = '~';
+                            if (response.api_result.data.rekam_medis[countOdontogram].approval_terapi=="0") {
+                                ok2     = '<span class="fas fa-check-square"> OK2<span>';
+                            }
+
                             let addTableRow     =   '<tr>' +
                                                         '<td>' + (countOdontogram + 1) + '</td>' + 
                                                         '<td>' + create_tanggal_indo(response.api_result.data.rekam_medis[countOdontogram].created) + '</td>' + 
                                                         '<td>' + response.api_result.data.rekam_medis[countOdontogram].idodontogram + '</td>' + 
-                                                        '<td>' + response.api_result.data.rekam_medis[countOdontogram].elemen_gigi + '</td>' + 
-                                                        '<td>' + response.api_result.data.rekam_medis[countOdontogram].sisi_gigi + '</td>' + 
-                                                        '<td>' + response.api_result.data.rekam_medis[countOdontogram].kode_diagnosis + '</td>' + 
-                                                        '<td>' + response.api_result.data.rekam_medis[countOdontogram].kode_terapi + '</td>' + 
+                                                        '<td class="text-center">' + ok1 + '</td>' + 
+                                                        '<td class="text-center">' + ok2 + '</td>' + 
                                                         '<td>' + keterangan + '</td>' + 
+                                                        '<td class="text-center" style="width: 110px;"><button type="button" class="btn btn-success btn-sm">Bayar</button></td>' + 
                                                     '<tr>';
                             $('#tabel-odontogram').append(addTableRow);
+
+                            let info_mahasiswa = '<table>' +
+                                                    '<tr>' +
+                                                        '<td>Nomor</td>' +
+                                                        '<td>:</td>' +
+                                                        '<td>' + response.api_result.data.rekam_medis[countOdontogram].petugas.username  + '</td>' +
+                                                    '</tr>' + 
+                                                    '<tr>' +
+                                                        '<td>Nama</td>' +
+                                                        '<td>:</td>' +
+                                                        '<td>' + response.api_result.data.rekam_medis[countOdontogram].petugas.display_name  + '</td>' +
+                                                    '</tr>' + 
+                                                    '<tr>' +
+                                                        '<td>Email</td>' +
+                                                        '<td>:</td>' +
+                                                        '<td>' + response.api_result.data.rekam_medis[countOdontogram].petugas.email  + '</td>' +
+                                                    '</tr>' + 
+                                                '</table>';
+                            $('#data_mahasiswa').html(info_mahasiswa);
                         }
                     } else {
-                        $('#id_pasien').val('');
-                        $('#nomor_rm').val('');
-                        $('#nama_pasien').val('');
-                        $('#ktp').val('');
-                        $('#jenis_kelamin').val('');
-                        $('#status_pernikahan').val('');
-                        $('#tanggal_lahir').val('');
-                        $('#golongan_darah').val('');
-                        $('#agama').val('');
-                        $('#provinsi').val('');
-                        $('#kota').val('');
-                        // $('#kecamatan').val('');
-                        // $('#kelurahan').val('');
-                        $('#alamat').val('');
-                        $('#telepon').val('');
-                        $('#pendidikan_terakhir').val('');
-                        $('#pekerjaan').val('');
-                        $('#alergi').val('');
+                        $('#data_mahasiswa').html(info_mahasiswa);
+                        $('#data_pasien').html(info_mahasiswa);
                         tabel_kosong();
                         swal({
                             title: response.api_result.message,

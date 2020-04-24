@@ -390,7 +390,7 @@ class BillingController extends Controller
         
         $response       = array(
             'pasien_check'      => $checkPasien,
-            'mahasiswa_check'   => $checkMahasiswa,
+            'mahasiswa_check'   => !empty($checkMahasiswa) ? $checkMahasiswa : '',
             'api_result'        => $rekamMedisResult
         );
 
