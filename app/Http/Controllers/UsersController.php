@@ -412,7 +412,7 @@ class UsersController extends Controller
                                     <i class="icon-note"></i></button>
                                     <button class="btn btn-xs btn-danger btn-delete"
                                     data-id="' . $dataUser->id . '"
-                                    data-token="' . csrf_token() . '">
+                                    data-token="' . csrf_token() . '" disabled>
                                     <i class="icon-trash"></i></button>
                                 </div>';
                             return $button;
