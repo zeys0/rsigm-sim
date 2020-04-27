@@ -255,10 +255,23 @@ class BillingController extends Controller
      * 
      * @return mixed
      */
-    public function index()
+    public function index(BillingRepository $billingRepository)
     {
+        // $listDataDone = [];
+        // $logPendaftaranId = $billingRepository->getLogPendaftaranIdFromBilling('Ready');
+        // for ($indexId = 0; $indexId < count($logPendaftaranId); $indexId++) {
+        //     $billingId = $billingRepository->getReadyBillingId($logPendaftaranId[$indexId]->log_pendaftaran_id);
+        //     if (!empty($billingId)) {
+        //         $listDataDone[$indexId] = $billingId[0]->log_pendaftaran_id;
+        //     }
+        // }
+        // $listDataBilling = $billingRepository->getListBilling($listDataDone)->get();
+
+        // foreach ($listDataBilling as $list){
+        //     $total =  DB::select("SELECT SUM(tarif_pembulatan) as total FROM log_tindakan WHERE pasien_id = $list->pasien_id and deleted_at IS NULL and log_id IN (SELECT log_id FROM riwayat_pasien WHERE log_pendaftaran_id = $list->log_pendaftaran_id and log_type NOT IN ('Farmasi', 'Billing'))");
+        //     echo $total[0]->total ?: 'jdhgv';
+        // } die;
         return view('pages.billing.data_billing');
-        
     }
 
     /**
@@ -281,12 +294,25 @@ class BillingController extends Controller
         }
         $listDataBilling = $billingRepository->getListBilling($listDataDone)->get();
 
-        return $datatableService->logTransaction(
-            $listDataBilling,
-            function ($datum) {
-                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
-            }
-        );
+        return Datatables::of($listDataBilling)
+            ->addColumn(
+                'action',
+                function ($listDataBilling) {
+                    return  '<a href="'.url("pendaftaran/" . $listDataBilling->id).'" class="btn btn-xs btn-round btn-success">
+                            <i class="la flaticon-search-2"></i>
+                        </a>';
+                }
+            )
+            ->addColumn(
+                'grandTotal',
+                function ($listDataBilling) {
+                    $tarif =  DB::select("SELECT SUM(tarif_pembulatan) as total FROM log_tindakan WHERE pasien_id = $listDataBilling->pasien_id and deleted_at IS NULL and log_id IN (SELECT log_id FROM riwayat_pasien WHERE log_pendaftaran_id = $listDataBilling->log_pendaftaran_id and log_type NOT IN ('Farmasi', 'Billing'))");
+                    $total = $tarif[0]->total ? $tarif[0]->total : '0';
+                    return 'Rp' . number_format($total);
+                }
+            )
+            ->addIndexColumn()
+            ->make(true);
     }
 
     /**

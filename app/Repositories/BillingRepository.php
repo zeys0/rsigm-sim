@@ -69,7 +69,8 @@ class BillingRepository
         return LogBilling::where('deleted_at', '=', null)
             ->whereIn('log_pendaftaran_id', $logPendaftaranId)
             ->with('pasien:id,nomor_rm,nama,kelamin')
-            ->with('logPendaftaran:id,datetime,nomor_pendaftaran');
+            ->with('logPendaftaran:id,datetime,nomor_pendaftaran')
+            ->with('riwayat_pasien:log_id');
     }
 
     /**
@@ -85,7 +86,7 @@ class BillingRepository
     }
 
     /**
-     * Fungsi untuk cek apakah data billing sudah done
+     * Fungsi untuk cek apakah data billing sudah done semua termasuk instalasi lainnya
      * 
      * @param $logPendaftaranId data log pendaftaran id
      * 

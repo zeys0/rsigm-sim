@@ -78,6 +78,7 @@
                                     <th style="text-align: center; vertical-align: middle;">Nomor RM</th>
                                     <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
                                     <th style="text-align: center; vertical-align: middle;">Kelamin</th>
+                                    <th style="text-align: center; vertical-align: middle;">Total</th>
                                     <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i>
                                     </th>
                                 </tr>
@@ -399,6 +400,7 @@
                 { data: 'pasien.nomor_rm', class: 'text-center',  width: '100px' },
                 { data: 'pasien.nama' },
                 { data: 'pasien.kelamin'},
+                { data: 'grandTotal'},
                 { data: 'action', class: 'text-center',  width: '20px', orderable: false, searchable: false }
             ]
         });
