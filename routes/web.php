@@ -225,6 +225,17 @@ Route::group(
                                 Route::get('dataDetail', 'KelompokMahasiswaController@dataDetail');
                             }
                         );
+
+                        Route::prefix('masterMahasiswa')->group(
+                            function () {
+                                Route::get('/', 'MahasiswaController@index');
+                                // Route::post('create', 'MahasiswaController@create');
+                                // Route::post('update', 'MahasiswaController@update');
+                                // Route::post('delete', 'MahasiswaController@delete');
+                                Route::post('data', 'MahasiswaController@data');
+                                // Route::get('dataDetail', 'MahasiswaController@dataDetail');
+                            }
+                        );
                     }
                 );
 
