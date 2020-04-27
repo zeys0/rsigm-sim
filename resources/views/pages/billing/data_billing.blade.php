@@ -108,7 +108,9 @@
                                 <label class="col-md-4 col-form-label" style="text-align: left;">Nomor Pendaftaran</label>
                                 <div class="col-md-8 p-0">
                                     <div class="input-group">
-                                        <input type="text" id="nomor_pendaftaran" class="form-control" placeholder="Nomor Pendaftaran" value="20-03-028569">
+                                        <select id="nomor_pendaftaran" name="nomor_pendaftaran" class="form-group input-full required select2" style="width: 100%;">
+                                        </select>
+                                        <!-- <input type="text" id="nomor_pendaftaran" class="form-control" placeholder="Nomor Pendaftaran" value="20-03-028569"> -->
                                         <div class="input-group-prepend">
                                             <button type="button" id="btn-cari" class="btn btn-info" type="button" style="border-top-right-radius: 4px; border-bottom-right-radius: 4px;">Cari Data</button>
                                         </div>
@@ -246,15 +248,15 @@
                     <div class="row">
                         <div class="col-12">
                             <div class="table-responsive">
-                                <table id="tabel-odontogram" class="table">
+                                <table id="getElementsByTagName" class="table" style="margin-top: 15px;">
                                     <thead>
-                                        <th>No</th>
-                                        <th>Tanggal</th>
-                                        <th>ID Odontogram</th>
-                                        <th class="text-center">Diagnosa</th>
-                                        <th class="text-center">Terapi</th>
-                                        <th>Keterangan</th>
-                                        <th class="text-center">Action</th>
+                                        <th style="border-top: 2px solid #dee2e6;">No</th>
+                                        <th style="border-top: 2px solid #dee2e6;">Tanggal</th>
+                                        <th style="border-top: 2px solid #dee2e6;">ID Odontogram</th>
+                                        <th class="text-center" style="border-top: 2px solid #dee2e6;">Diagnosa</th>
+                                        <th class="text-center" style="border-top: 2px solid #dee2e6;">Terapi</th>
+                                        <th style="border-top: 2px solid #dee2e6;">Keterangan</th>
+                                        <th class="text-center" style="border-top: 2px solid #dee2e6;">Action</th>
                                     </thead>
                                     <tbody>
 
@@ -387,9 +389,11 @@
                         for (let countOdontogram = 0; countOdontogram < response.api_result.data.rekam_medis.length; countOdontogram++) {
                             let keterangan  = '';
                             let total_biaya = 0;
+                            let status_bayar= '';
                             for (let countBiaya = 0; countBiaya < response.api_result.data.rekam_medis[countOdontogram].biaya.length; countBiaya++) {
                                 keterangan  = keterangan + 
                                                 '<div style="display: flex;">' + 
+                                                    '<input name="id_tindakan" type="hidden" value="' + response.api_result.data.rekam_medis[countOdontogram].biaya[countBiaya].nama_biaya + '"/>' +
                                                     '<span style="width: 70%;">' + 
                                                         response.api_result.data.rekam_medis[countOdontogram].biaya[countBiaya].kategori_biaya + 
                                                     '</span>' + 
@@ -398,6 +402,7 @@
                                                     '</span>' + 
                                                 '</div>';
                                 total_biaya = total_biaya + parseFloat(response.api_result.data.rekam_medis[countOdontogram].biaya[countBiaya].harga_akhir);
+                                status_bayar= response.api_result.data.rekam_medis[countOdontogram].biaya[countBiaya].status;
                             }
                             // Footer Biaya Detail
                             keterangan  = keterangan + 
@@ -409,25 +414,33 @@
                                                 '</div>';
 
                             let ok1     = '~';
-                            if (response.api_result.data.rekam_medis[countOdontogram].approval_diagnosis=="0") {
-                                ok1     = '<span class="fas fa-check-square"> OK1<span>';
+                            if (response.api_result.data.rekam_medis[countOdontogram].approval_diagnosis!="0") {
+                                ok1     = '<span class="fas fa-check-square" style="color: green;"> OK1<span>';
                             }
 
                             let ok2     = '~';
-                            if (response.api_result.data.rekam_medis[countOdontogram].approval_terapi=="0") {
-                                ok2     = '<span class="fas fa-check-square"> OK2<span>';
+                            if (response.api_result.data.rekam_medis[countOdontogram].approval_terapi!="0") {
+                                ok2     = '<span class="fas fa-check-square" style="color: green;"> OK2<span>';
                             }
 
-                            let addTableRow     =   '<tr>' +
-                                                        '<td>' + (countOdontogram + 1) + '</td>' + 
-                                                        '<td>' + create_tanggal_indo(response.api_result.data.rekam_medis[countOdontogram].created) + '</td>' + 
-                                                        '<td>' + response.api_result.data.rekam_medis[countOdontogram].idodontogram + '</td>' + 
-                                                        '<td class="text-center">' + ok1 + '</td>' + 
-                                                        '<td class="text-center">' + ok2 + '</td>' + 
-                                                        '<td>' + keterangan + '</td>' + 
-                                                        '<td class="text-center" style="width: 110px;"><button type="button" class="btn btn-success btn-sm">Bayar</button></td>' + 
-                                                    '<tr>';
-                            $('#tabel-odontogram').append(addTableRow);
+                            let button  = '<button type="button" class="btn btn-info btn-sm" onclick="pushBilling(this);">Bayar</button>';
+                            if (status_bayar=='LUNAS') {
+                                button  = '<span class="btn btn-success btn-border btn-sm">LUNAS</span>';
+                            }
+
+                            // Jika status LUNAS jangan tampilkan
+                            if (status_bayar!='LUNAS') {
+                                let addTableRow     =   '<tr>' +
+                                                            '<td>' + (countOdontogram + 1) + '</td>' + 
+                                                            '<td>' + create_tanggal_indo(response.api_result.data.rekam_medis[countOdontogram].created) + '</td>' + 
+                                                            '<td>' + response.api_result.data.rekam_medis[countOdontogram].idodontogram + '</td>' + 
+                                                            '<td class="text-center">' + ok1 + '</td>' + 
+                                                            '<td class="text-center">' + ok2 + '</td>' + 
+                                                            '<td>' + keterangan + '</td>' + 
+                                                            '<td class="text-center" style="width: 110px;">' + button + '</td>' + 
+                                                        '</tr>';
+                                $('#tabel-odontogram').append(addTableRow);
+                            }
 
                             let info_mahasiswa = '<table>' +
                                                     '<tr>' +
@@ -504,6 +517,72 @@
                 tabel.deleteRow(1);
             }
         }
+    }
+
+    function pushBilling(data) {
+        // alert(data);
+
+        var dataInput = document.getElementById('tabel-odontogram').getElementsByTagName('input');
+        console.log(dataInput);
+    }
+
+    $('#nomor_pendaftaran').select2({
+        ajax: {
+            url: '{{ url("/billing/getDataPasien") }}',
+            dataType: 'json',
+            delay: 500,
+            data: function (params) {
+                return {
+                    q       : params.term, // search term
+                    page    : 20
+                };
+            },
+            processResults: function (data, params) {
+                params.page = params.page || 1;
+
+                return {
+                    results: data.items,
+                    pagination: {
+                        more: (params.page * 30) < data.total_count
+                    }
+                };
+            },
+            cache: true
+        },
+        placeholder: '-- Pilih Nama Pasien --',
+        minimumInputLength: 3,
+        templateResult: formatRepo,
+        templateSelection: formatRepoSelection
+    });
+
+    function formatRepo(repo) {
+        if (repo.loading) {
+            return repo.text;
+        }
+
+        var $container = $(
+            "<div class='select2-result-repository clearfix'>" +
+            "<div class='select2-result-repository__meta'>" +
+            "<div class='select2-result-repository__title' style='font-weight: bold;'></div>" +
+            "<div class='select2-result-repository__statistics'>" +
+            "<div class='select2-result-repository__address'><i class='icon-map'></i> </div>" +
+            "<div class='select2-result-repository__birthday'><i class='icon-present'></i> </div>" +
+            "<div class='select2-result-repository__phone'><i class='icon-note'></i> </div>" +
+            "</div>" +
+            "</div>" +
+            "</div>"
+        );
+
+        $container.find(".select2-result-repository__title").text(repo.nama);
+        $container.find(".select2-result-repository__address").append(repo.alamat);
+        $container.find(".select2-result-repository__birthday").append(create_tanggal_indo(repo.tanggal_lahir));
+        $container.find(".select2-result-repository__phone").append(repo.id);
+
+        return $container;
+    }
+
+    function formatRepoSelection(repo) {
+        return repo.id || repo.text;
     }
 </script>
 @endpush

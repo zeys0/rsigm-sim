@@ -19,6 +19,8 @@ use App\Karyawan;
 use App\RiwayatPasien;
 use App\User;
 
+use App\Services\BillingService;
+
 use App\Repositories\RiwayatPasienRepository;
 use App\Repositories\LogFarmasiRepository;
 use App\Repositories\BillingRepository;
@@ -33,6 +35,7 @@ use Yajra\DataTables\DataTables;
 
 class BillingController extends Controller
 {
+
     /**
      * Fungsi untuk menyimpan data billing dan mengupdate total cost
      * 
@@ -418,5 +421,27 @@ class BillingController extends Controller
     
         // mengembalikan hasil curl
         return $output;
+    }
+
+    public function getDataPasien(Request $request)
+    {
+        
+        $dataPasien        = $this->http_request("http://103.28.220.98:8084/pasien?q=" . $request->q . "&page=" . $request->page);
+        $dataPasienResult  = json_decode(str_replace('nama', 'text', (str_replace('no_pasien', 'id', $dataPasien))), true);
+
+        return response()->json(
+            array(
+                'total_count' => 0,
+                'incomplete_results' => true,
+                'items' => $dataPasienResult['data'],
+            )
+        );
+
+        return $dataPasienResult;
+    }
+
+    public function createBillingKlinikIntegrasi(Request $request)
+    {
+        $this->billingService->createLogBilling($pendaftaranId, 17, $pasienId);
     }
 }
