@@ -355,7 +355,7 @@ class BillingController extends Controller
                         'nomor_rm'          => $rekamMedisResult['data']['no_pasien'],
                         'alamat'            => $rekamMedisResult['data']['alamat'],
                         'agama'             => $rekamMedisResult['data']['agama'],
-                        'golongan_darah'    => $rekamMedisResult['data']['goldarah'],
+                        'golongan_darah'    => ($rekamMedisResult['data']['goldarah']==null ? 'Tidak Tahu' : $rekamMedisResult['data']['goldarah']),
                         'tanggal_lahir'     => date('Y-m-d', strtotime($rekamMedisResult['data']['tanggal_lahir'])),
                         'kelamin'           => $rekamMedisResult['data']['jenis_kelamin'],
                         'status_pernikahan' => $status_nikah,
@@ -376,7 +376,9 @@ class BillingController extends Controller
         // check ketersediaan data mahasiswa
             foreach ($rekamMedisResult['data']['rekam_medis'] as $rekamMedis) {
                 // dd($rekamMedis['petugas']);
-                $checkMahasiswa = User::where('username', '=', $rekamMedis['petugas']['username'])->first();
+                $checkMahasiswa = User::where('username', '=', $rekamMedis['petugas']['username'])
+                    ->orWhere('email', '=', $rekamMedis['petugas']['email'])
+                    ->first();
                 if ($checkMahasiswa==null) {
                     user::create(
                         [

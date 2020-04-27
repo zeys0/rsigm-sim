@@ -248,7 +248,7 @@
                     <div class="row">
                         <div class="col-12">
                             <div class="table-responsive">
-                                <table id="getElementsByTagName" class="table" style="margin-top: 15px;">
+                                <table id="tabel-odontogram" class="table" style="margin-top: 15px;">
                                     <thead>
                                         <th style="border-top: 2px solid #dee2e6;">No</th>
                                         <th style="border-top: 2px solid #dee2e6;">Tanggal</th>
@@ -393,7 +393,6 @@
                             for (let countBiaya = 0; countBiaya < response.api_result.data.rekam_medis[countOdontogram].biaya.length; countBiaya++) {
                                 keterangan  = keterangan + 
                                                 '<div style="display: flex;">' + 
-                                                    '<input name="id_tindakan" type="hidden" value="' + response.api_result.data.rekam_medis[countOdontogram].biaya[countBiaya].nama_biaya + '"/>' +
                                                     '<span style="width: 70%;">' + 
                                                         response.api_result.data.rekam_medis[countOdontogram].biaya[countBiaya].kategori_biaya + 
                                                     '</span>' + 
@@ -573,7 +572,7 @@
             "</div>"
         );
 
-        $container.find(".select2-result-repository__title").text(repo.nama);
+        $container.find(".select2-result-repository__title").text(repo.text);
         $container.find(".select2-result-repository__address").append(repo.alamat);
         $container.find(".select2-result-repository__birthday").append(create_tanggal_indo(repo.tanggal_lahir));
         $container.find(".select2-result-repository__phone").append(repo.id);
@@ -582,7 +581,7 @@
     }
 
     function formatRepoSelection(repo) {
-        return repo.id || repo.text;
+        return repo.text || repo.text;
     }
 </script>
 @endpush
