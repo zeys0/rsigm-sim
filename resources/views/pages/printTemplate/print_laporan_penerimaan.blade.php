@@ -5,7 +5,7 @@
     }
 </style>
 
-<page backbottom="7mm" backtop="45mm">
+<page backbottom="7mm" backtop="50mm">
     <page_header >
         <table cellpadding="0" cellspacing="0">
             <tr>
@@ -34,6 +34,11 @@
             </tr>
         </table>
         <table cellpadding="0" cellspacing="0" style=" margin-top: 5px;">
+            <tr>
+                <td style="padding: 5px; font-size: 14px; font-weight: bold; width: 1060px; text-align: center;">
+                    Laporan Penerimaan
+                </td>
+            </tr>
             <tr>
                 <td style="padding: 5px; font-size: 12px; font-weight: bold; width: 1060px;">
                     Periode {{ $data->tanggal_awal }} s.d {{ $data->tanggal_akhir }}

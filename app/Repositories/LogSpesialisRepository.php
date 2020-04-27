@@ -3,8 +3,13 @@
 namespace App\Repositories;
 
 use DB;
+use App\MasterUnit;
+use App\LogTindakan;
+use App\MasterTarif; 
 use App\LogSpesialis;
+use App\LogTindakanKaryawan;
 use App\Models\StatusTransaksi;
+use Illuminate\Support\Facades\Auth;
 
 class LogSpesialisRepository implements LogRepository
 {
@@ -123,4 +128,55 @@ class LogSpesialisRepository implements LogRepository
             ->where('log_spesialis.status', $status_finalisasi)->where('log_spesialis.unit_id', $poli)
             ->orderBy('log_spesialis.datetime', 'asc');
     }
+
+    public function simpanTindakan($request)
+    {
+        DB::beginTransaction();
+        try {
+            $jenisTarif  = MasterUnit::where('id', $request->unit_id)->value('tarif_jenis_id');
+            $masterTarif = MasterTarif::where('tindakan_id', $request->tindakan_id)
+                ->where('tarif_jenis_id', $jenisTarif)
+                ->first();
+            $LogTindakanId = LogTindakan::create(
+                [
+                    'log_type'          => 'Spesialis',
+                    'log_table'         => 'log_spesialist',
+                    'log_id'            => $request->spesialis_id,
+                    'pasien_id'         => $request->pasien_id,
+                    'tindakan_id'       => $request->tindakan_id,
+                    'tarif_jenis_id'    => $jenisTarif,
+                    'keterangan'        => $request->keterangan_tindakan,
+                    'kode_tindakan'     => $masterTarif->masterTindakan->kode_tindakan, 
+                    'nama_tindakan'     => $masterTarif->masterTindakan->tindakan, 
+                    'nama_tarif_jenis'  => $masterTarif->jenisTarif->nama_tarif_jenis,
+                    'fixed_cost'        => $masterTarif->fixed_cost,
+                    'variable_cost'     => $masterTarif->variable_cost ,
+                    'total_cost'        => $masterTarif->total_cost,  
+                    'laba'              => $masterTarif->laba, 
+                    'harga_jual'        => $masterTarif->harga_jual, 
+                    'jasa_medis'        => $masterTarif->jasa_medis,  
+                    'tarif'             => $masterTarif->tarif,
+                    'tarif_pembulatan'  => $masterTarif->tarif_pembulatan, 
+                    'user_id'           => Auth::user()->id
+                ]
+            )->id;
+
+            if (!empty($request->tenaga_medis_id)) {
+                for ($i=0; $i < count($request->tenaga_medis_id); $i++) { 
+                    LogTindakanKaryawan::create(
+                        [
+                            'log_tindakan_id'   => $LogTindakanId,
+                            'karyawan_id'       => $request->tenaga_medis_id[$i],
+                            'sebagai'           => $request->sebagai[$i]
+                        ]
+                    );
+                }
+            }
+            DB::commit();
+        } catch (\Exception $e) {
+            DB::rollback();
+        }
+        
+    }
+
 }
