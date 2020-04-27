@@ -272,7 +272,7 @@ class BillingController extends Controller
     public function getDataBilling(DatatableService $datatableService, BillingRepository $billingRepository)
     {
         $listDataDone = [];
-        $logPendaftaranId = $billingRepository->getLogPendaftaranIdFromBilling();
+        $logPendaftaranId = $billingRepository->getLogPendaftaranIdFromBilling('Ready');
         for ($indexId = 0; $indexId < count($logPendaftaranId); $indexId++) {
             $billingId = $billingRepository->getReadyBillingId($logPendaftaranId[$indexId]->log_pendaftaran_id);
             if (!empty($billingId)) {
@@ -310,7 +310,16 @@ class BillingController extends Controller
      */
     public function getListReportData(Request $request, DatatableService $datatableService, BillingRepository $billingRepository)
     {
-        $listReportData = $billingRepository->getListDataReport($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien)->get();
+        $listDataDone = [];
+        $logPendaftaranId = $billingRepository->getLogPendaftaranIdFromBilling('Done');
+        for ($indexId = 0; $indexId < count($logPendaftaranId); $indexId++) {
+            $billingId = $billingRepository->getDoneBillingId($logPendaftaranId[$indexId]->log_pendaftaran_id);
+            if (!empty($billingId)) {
+                $listDataDone[$indexId] = $billingId[0]->log_pendaftaran_id;
+            }
+        }
+
+        $listReportData = $billingRepository->getListDataReport($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $listDataDone)->get();
         return $datatableService->logTransaction(
             $listReportData,
             function ($datum) {
