@@ -1,5 +1,6 @@
 <div class="col-12">
     <input type="hidden" name="log_id" value="{{$riwayatPasien->log_id}}">
+    <input type="hidden" name="unit_id" value="{{$riwayatPasien->unit_id}}">
     <div class="form-group form-inline">
         <label class="col-form-label col-md-3 col-12" style="text-align: left;">Layanan / Tindakan</label>
         <div class="col-md-9 col-12">
@@ -10,7 +11,7 @@
                 @endforeach
             </select>
         </div>
-    </div>
+    </div> 
     <div class="form-group form-inline">
         <label class="col-form-label col-md-3 col-12" style="text-align: left;">Tenaga Medis</label>
         <div class="col-md-9 col-12" id="tenaga_medis-{{ $RiwayatId }}">
