@@ -269,7 +269,6 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-warning pull-left" data-dismiss="modal">Batal</button>
-                <!-- <button id="btn-simpan" type="button" class="btn btn-primary">Simpan</button> -->
             </div>
         </div>
     </div>
@@ -390,19 +389,32 @@
                             let keterangan  = '';
                             let total_biaya = 0;
                             let status_bayar= '';
+
+                            let dataPostDetail  = [];
                             for (let countBiaya = 0; countBiaya < response.api_result.data.rekam_medis[countOdontogram].biaya.length; countBiaya++) {
                                 keterangan  = keterangan + 
                                                 '<div style="display: flex;">' + 
                                                     '<span style="width: 70%;">' + 
-                                                        response.api_result.data.rekam_medis[countOdontogram].biaya[countBiaya].kategori_biaya + 
+                                                        response.api_result.data.rekam_medis[countOdontogram].biaya[countBiaya].nama_biaya + 
                                                     '</span>' + 
                                                     '<span style="text-align: right; width: 30%;">' + 
                                                         numeral(response.api_result.data.rekam_medis[countOdontogram].biaya[countBiaya].harga_akhir).format() + 
                                                     '</span>' + 
                                                 '</div>';
+                                dataPostDetail.push({
+                                    'nama_tindakan' : response.api_result.data.rekam_medis[countOdontogram].biaya[countBiaya].nama_biaya,
+                                    'harga_akhir'   : response.api_result.data.rekam_medis[countOdontogram].biaya[countBiaya].harga_akhir
+                                });
                                 total_biaya = total_biaya + parseFloat(response.api_result.data.rekam_medis[countOdontogram].biaya[countBiaya].harga_akhir);
                                 status_bayar= response.api_result.data.rekam_medis[countOdontogram].biaya[countBiaya].status;
                             }
+
+                            let dataPost    = {
+                                'idodontogram'  : response.api_result.data.rekam_medis[countOdontogram].idodontogram,
+                                'idpasien'      : response.api_result.data.rekam_medis[countOdontogram].idpasien,
+                                'idmahasiswa'   : response.api_result.data.rekam_medis[countOdontogram].operator_id,
+                                'dataDetail'    : dataPostDetail
+                            };
                             // Footer Biaya Detail
                             keterangan  = keterangan + 
                                                 '<div style="display: flex; border-top: solid 1px #c5c2c2;">' + 
@@ -421,8 +433,11 @@
                             if (response.api_result.data.rekam_medis[countOdontogram].approval_terapi!="0") {
                                 ok2     = '<span class="fas fa-check-square" style="color: green;"> OK2<span>';
                             }
-
-                            let button  = '<button type="button" class="btn btn-info btn-sm" onclick="pushBilling(this);">Bayar</button>';
+                            let url_target  = "{{url('/billing/createBilling')}}";
+                            let button      = '<form method="POST" action="' + url_target + '">{{ csrf_field() }} {{ method_field("POST") }}' +
+                                                '<textarea type="hidden" name="data">' + JSON.stringify(dataPost) + '</textarea>' +
+                                                '<button type="submit" class="btn btn-info btn-sm">Bayar</button>'
+                                              '</form>';
                             if (status_bayar=='LUNAS') {
                                 button  = '<span class="btn btn-success btn-border btn-sm">LUNAS</span>';
                             }
@@ -459,6 +474,7 @@
                                                     '</tr>' + 
                                                 '</table>';
                             $('#data_mahasiswa').html(info_mahasiswa);
+                            console.log(dataPost);
                         }
                     } else {
                         $('#data_mahasiswa').html(info_mahasiswa);
@@ -518,11 +534,60 @@
         }
     }
 
-    function pushBilling(data) {
-        // alert(data);
-
-        var dataInput = document.getElementById('tabel-odontogram').getElementsByTagName('input');
-        console.log(dataInput);
+    function pushBilling(a) {
+        swal({
+            title: 'Hapus data',
+            text: "Apakah anda yakin akan menghapus data ini ?",
+            type: 'warning',
+            icon: "warning",
+            showLoaderOnConfirm: true,
+            buttons: {
+                cancel: {
+                    visible: true,
+                    text: 'Batal',
+                    className: 'btn btn-warning'
+                },
+                confirm: {
+                    text: 'Hapus',
+                    className: 'btn btn-danger'
+                }
+            }
+        }).then((Delete) => {
+            if (Delete) {
+                $('#overlay').show();
+                $.ajax({
+                    type: 'ajax',
+                    method: 'post',
+                    url: '{{ url("/billing/createBilling") }}',
+                    data: {
+                        "_token": "{{ csrf_token() }}",
+                        "data": $(a).data('key')
+                    },
+                    async: true,
+                    dataType: 'json',
+                    success: function (response) {
+                        tabel.ajax.reload();
+                        swal({
+                            title: response.message,
+                            type: 'success',
+                            icon: 'success'
+                        });
+                        $('#overlay').hide();
+                    },
+                    error: function () {
+                        tabel.ajax.reload();
+                        swal({
+                            title: response.message,
+                            type: 'error',
+                            icon: 'error'
+                        });
+                        $('#overlay').hide();
+                    }
+                });
+            } else {
+                swal.close();
+            }
+        });
     }
 
     $('#nomor_pendaftaran').select2({

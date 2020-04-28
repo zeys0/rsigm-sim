@@ -446,4 +446,153 @@ class BillingController extends Controller
     {
         $this->billingService->createLogBilling($pendaftaranId, 17, $pasienId);
     }
+
+    public function createFormKlinikIntegrasi(Request $request)
+    {
+        // dd(json_decode($request->data));
+        // if ($request->logtindakanid) {
+        //     try {
+        //         DB::beginTransaction();
+        //         for ($i = 0; $i < count($request->logtindakanid); $i++) {
+        //             $totalCost = CustomHelpers::parseNumber($request->fixedCost[$i]) + CustomHelpers::parseNumber($request->variabelCost[$i]);
+        //             $hargaJual = $totalCost + CustomHelpers::parseNumber($request->laba[$i]);
+        //             $tarif = $hargaJual + CustomHelpers::parseNumber($request->jasaMedis[$i]);
+        //             $logTindakan = LogTindakan::find($request->logtindakanid[$i]);
+        //             $logTindakan->update(
+        //                 [
+        //                     'fixed_cost' => CustomHelpers::parseNumber($request->fixedCost[$i]),
+        //                     'variabel_cost' => CustomHelpers::parseNumber($request->variabelCost[$i]),
+        //                     'total_cost' => CustomHelpers::parseNumber($totalCost),
+        //                     'laba' => CustomHelpers::parseNumber($request->laba[$i]),
+        //                     'harga_jual' => CustomHelpers::parseNumber($hargaJual),
+        //                     'jasa_medis' => CustomHelpers::parseNumber($request->jasaMedis[$i]),
+        //                     'tarif' => CustomHelpers::parseNumber($tarif),
+        //                     'tarif_pembulatan' => ceil($tarif),
+        //                     'user_id' => Auth::user()->id
+        //                 ]
+        //             );
+        //             LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+        //                 [
+        //                     'pembayaran_total' => CustomHelpers::parseNumber($request->billingGrandtotal),
+        //                     'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
+        //                     'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingBayar)
+        //                 ]
+        //             );
+        //             RiwayatPasienRepository::insertTotalCost($request->logPendaftaranId, $request->logidpasien[$i], CustomHelpers::parseNumber($request->subTotalPerLog[$i]));
+        //         }
+
+        //         $logType = RiwayatPasien::select('log_type')->where('log_pendaftaran_id', '=', $request->logPendaftaranId)->get();
+        //         foreach ($logType as $tipe_log) {
+        //             switch ($tipe_log->log_type) {
+        //                 case "Rawat Inap":
+        //                     LogRawatInap::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+        //                         [
+        //                             'status' => 'Done'
+        //                         ]
+        //                     );
+        //                     break;
+        //                 case "Spesialis":
+        //                     LogSpesialis::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+        //                         [
+        //                             'status' => 'Done'
+        //                         ]
+        //                     );
+        //                     break;
+        //                 case "IGD":
+        //                     LogIgd::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+        //                         [
+        //                             'status' => 'Done'
+        //                         ]
+        //                     );
+        //                     break;
+        //                 case "Oral Screening":
+        //                     LogOralScreening::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+        //                         [
+        //                             'status' => 'Done'
+        //                         ]
+        //                     );
+        //                     break;
+        //                 default:
+        //             }
+        //         }
+        //         RiwayatPasien::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+        //             [
+        //                 'log_status' => 'Done'
+        //             ]
+        //         );
+        //         DB::commit();
+        //         $response = [
+        //             'status' => true,
+        //             'message' => 'Berhasil mengedit data'
+        //         ];
+        //     } catch (\Exception $e) {
+        //         DB::rollback();
+        //         $response = [
+        //             'status' => false,
+        //             'message' => 'Gagal mengedit data'
+        //         ];
+        //         throw $e;
+        //     }
+        // } else {
+        //     try {
+        //         DB::beginTransaction();
+        //         LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+        //             [
+        //                 'pembayaran_total' => CustomHelpers::parseNumber($request->billingGrandtotal),
+        //                 'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
+        //                 'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingBayar)
+        //             ]
+        //         );
+        //         $logType = RiwayatPasien::select('log_type')->where('log_pendaftaran_id', '=', $request->logPendaftaranId)->get();
+        //         foreach ($logType as $tipe_log) {
+        //             switch ($tipe_log->log_type) {
+        //                 case "Rawat Inap":
+        //                     LogRawatInap::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+        //                         [
+        //                             'status' => 'Done'
+        //                         ]
+        //                     );
+        //                     break;
+        //                 case "Spesialis":
+        //                     LogSpesialis::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+        //                         [
+        //                             'status' => 'Done'
+        //                         ]
+        //                     );
+        //                     break;
+        //                 case "IGD":
+        //                     LogIgd::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+        //                         [
+        //                             'status' => 'Done'
+        //                         ]
+        //                     );
+        //                     break;
+        //                 case "Oral Screening":
+        //                     LogOralScreening::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+        //                         [
+        //                             'status' => 'Done'
+        //                         ]
+        //                     );
+        //                     break;
+        //                 default:
+        //             }
+        //         }
+        //         RiwayatPasien::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+        //             [
+        //                 'log_status' => 'Done'
+        //             ]
+        //         );
+        //         DB::commit();
+        //         $response = [
+        //             'status' => true,
+        //             'message' => 'Berhasil mengedit data'
+        //         ];
+        //     } catch (Exception $e) {
+        //         DB::rollback();
+        //         throw $e->getMessage();
+        //     }
+        // }
+        dd(json_decode($request->data));
+        return response()->json($request->data);
+    }
 }

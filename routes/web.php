@@ -239,6 +239,7 @@ Route::group(
 
                         Route::get('importFormKlinikIntegrasi', 'BillingController@getDataFormKlinikIntegrasi');
                         Route::get('getDataPasien', 'BillingController@getDataPasien');
+                        Route::post('createBilling', 'BillingController@createFormKlinikIntegrasi');
                     }
                 );
 
