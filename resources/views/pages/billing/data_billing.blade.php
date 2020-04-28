@@ -105,16 +105,10 @@
                     <div class="row" style="border-bottom: 1px solid #e9ecef; padding-bottom: 5px; margin-bottom: 5px;">
                         <div class="col-md-6 col-sm-6 col-12">
                             <div class="form-group form-inline">
-                                <label class="col-md-4 col-form-label" style="text-align: left;">Nomor Pendaftaran</label>
+                                <label class="col-md-4 col-form-label p-0" style="text-align: left;">Nomor RM/Nama Pasien</label>
                                 <div class="col-md-8 p-0">
-                                    <div class="input-group">
-                                        <select id="nomor_pendaftaran" name="nomor_pendaftaran" class="form-group input-full required select2" style="width: 100%;">
-                                        </select>
-                                        <!-- <input type="text" id="nomor_pendaftaran" class="form-control" placeholder="Nomor Pendaftaran" value="20-03-028569"> -->
-                                        <div class="input-group-prepend">
-                                            <button type="button" id="btn-cari" class="btn btn-info" type="button" style="border-top-right-radius: 4px; border-bottom-right-radius: 4px;">Cari Data</button>
-                                        </div>
-                                    </div>
+                                    <select id="nomor_pendaftaran" name="nomor_pendaftaran" class="form-group input-full required select2" style="width: 100%;">
+                                    </select>
                                 </div>
                             </div>
                         </div>
@@ -286,7 +280,8 @@
             $('#modal-detail').modal('show');
         });
 
-        $('#btn-cari').on('click', function(){
+        $('#nomor_pendaftaran').on('change', function(){
+            $('#overlay').show();
             $.ajax({
                 type: 'ajax',
                 method: 'get',
@@ -390,7 +385,6 @@
                             let total_biaya = 0;
                             let status_bayar= '';
 
-                            let dataPostDetail  = [];
                             for (let countBiaya = 0; countBiaya < response.api_result.data.rekam_medis[countOdontogram].biaya.length; countBiaya++) {
                                 keterangan  = keterangan + 
                                                 '<div style="display: flex;">' + 
@@ -401,20 +395,10 @@
                                                         numeral(response.api_result.data.rekam_medis[countOdontogram].biaya[countBiaya].harga_akhir).format() + 
                                                     '</span>' + 
                                                 '</div>';
-                                dataPostDetail.push({
-                                    'nama_tindakan' : response.api_result.data.rekam_medis[countOdontogram].biaya[countBiaya].nama_biaya,
-                                    'harga_akhir'   : response.api_result.data.rekam_medis[countOdontogram].biaya[countBiaya].harga_akhir
-                                });
                                 total_biaya = total_biaya + parseFloat(response.api_result.data.rekam_medis[countOdontogram].biaya[countBiaya].harga_akhir);
                                 status_bayar= response.api_result.data.rekam_medis[countOdontogram].biaya[countBiaya].status;
                             }
 
-                            let dataPost    = {
-                                'idodontogram'  : response.api_result.data.rekam_medis[countOdontogram].idodontogram,
-                                'idpasien'      : response.api_result.data.rekam_medis[countOdontogram].idpasien,
-                                'idmahasiswa'   : response.api_result.data.rekam_medis[countOdontogram].operator_id,
-                                'dataDetail'    : dataPostDetail
-                            };
                             // Footer Biaya Detail
                             keterangan  = keterangan + 
                                                 '<div style="display: flex; border-top: solid 1px #c5c2c2;">' + 
@@ -435,15 +419,12 @@
                             }
                             let url_target  = "{{url('/billing/createBilling')}}";
                             let button      = '<form method="POST" action="' + url_target + '">{{ csrf_field() }} {{ method_field("POST") }}' +
-                                                '<textarea type="hidden" name="data">' + JSON.stringify(dataPost) + '</textarea>' +
+                                                '<textarea type="hidden" name="data" style="display: none;">' + JSON.stringify(response.api_result.data.rekam_medis[countOdontogram].biaya) + '</textarea>' +
                                                 '<button type="submit" class="btn btn-info btn-sm">Bayar</button>'
                                               '</form>';
-                            if (status_bayar=='LUNAS') {
-                                button  = '<span class="btn btn-success btn-border btn-sm">LUNAS</span>';
-                            }
 
-                            // Jika status LUNAS jangan tampilkan
-                            if (status_bayar!='LUNAS') {
+                            // Jika status LUNAS jangan tampilkan dan total_biaya lebih dari 0
+                            if (status_bayar!='LUNAS' && total_biaya>0) {
                                 let addTableRow     =   '<tr>' +
                                                             '<td>' + (countOdontogram + 1) + '</td>' + 
                                                             '<td>' + create_tanggal_indo(response.api_result.data.rekam_medis[countOdontogram].created) + '</td>' + 
@@ -451,7 +432,7 @@
                                                             '<td class="text-center">' + ok1 + '</td>' + 
                                                             '<td class="text-center">' + ok2 + '</td>' + 
                                                             '<td>' + keterangan + '</td>' + 
-                                                            '<td class="text-center" style="width: 110px;">' + button + '</td>' + 
+                                                            '<td class="text-center" style="width: 110px; vertical-align: middle !important;">' + button + '</td>' + 
                                                         '</tr>';
                                 $('#tabel-odontogram').append(addTableRow);
                             }
@@ -474,12 +455,13 @@
                                                     '</tr>' + 
                                                 '</table>';
                             $('#data_mahasiswa').html(info_mahasiswa);
-                            console.log(dataPost);
                         }
+                        $('#overlay').hide();
                     } else {
                         $('#data_mahasiswa').html(info_mahasiswa);
                         $('#data_pasien').html(info_mahasiswa);
                         tabel_kosong();
+                        $('#overlay').hide();
                         swal({
                             title: response.api_result.message,
                             type: 'error',
@@ -488,7 +470,7 @@
                     }
                 },
                 error: function () {
-
+                    $('#overlay').hide();
                 }
             });
         });
@@ -613,7 +595,7 @@
             },
             cache: true
         },
-        placeholder: '-- Pilih Nama Pasien --',
+        placeholder: '-- Nomor RM / Nama Pasien --',
         minimumInputLength: 3,
         templateResult: formatRepo,
         templateSelection: formatRepoSelection
