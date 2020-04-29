@@ -58,6 +58,9 @@ class BillingController extends Controller
                             'user_id' => Auth::user()->id
                         ]
                     );
+
+                    // FIXME:: Seharusnya untuk update ke log_billing tidak masuk ke looping
+                    // Karena untuk log_billing itu bersifat tunggal (headernya)
                     LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
                         [
                             'pembayaran_total' => CustomHelpers::parseNumber($request->billingGrandtotal),
@@ -67,6 +70,8 @@ class BillingController extends Controller
                     );
                     RiwayatPasienRepository::insertTotalCost($request->logPendaftaranId, $request->logidpasien[$i], CustomHelpers::parseNumber($request->subTotalPerLog[$i]));
                 }
+
+                // FIXME: harusnya sintax diatas ada diluar looping (disini), dan update ke PasienRepository masih gagal
 
                 $logType = RiwayatPasien::select('log_type')->where('log_pendaftaran_id', '=', $request->logPendaftaranId)->get();
                 foreach ($logType as $tipe_log) {
