@@ -292,9 +292,20 @@ class BillingController extends Controller
             ->addColumn(
                 'grandTotal',
                 function ($listDataBilling) {
-                    $tarif =  DB::select("SELECT SUM(tarif_pembulatan) as total FROM log_tindakan WHERE pasien_id = $listDataBilling->pasien_id and deleted_at IS NULL and log_id IN (SELECT log_id FROM riwayat_pasien WHERE log_pendaftaran_id = $listDataBilling->log_pendaftaran_id and log_type NOT IN ('Farmasi', 'Billing'))");
+                    $tarif =  DB::select(
+                        "SELECT SUM(tarif_pembulatan) as total 
+                        FROM log_tindakan 
+                        WHERE pasien_id = $listDataBilling->pasien_id and deleted_at IS NULL and 
+                            log_id IN (
+                                SELECT log_id 
+                                FROM riwayat_pasien 
+                                WHERE log_pendaftaran_id = $listDataBilling->log_pendaftaran_id and 
+                                    log_type NOT IN ('Farmasi', 'Billing')
+                            )
+                        "
+                    );
                     $total = $tarif[0]->total ? $tarif[0]->total : '0';
-                    return 'Rp' . number_format($total);
+                    return number_format($total);
                 }
             )
             ->addIndexColumn()
