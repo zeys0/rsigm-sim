@@ -33,21 +33,6 @@ Route::group(
             }
         );
 
-        Route::prefix('admin')->group( 
-            function () {
-                Route::prefix('mahasiswa')->group(
-                    function () {
-                        Route::get('/', 'MahasiswaController@index');
-                        Route::post('create', 'MahasiswaController@create');
-                        Route::post('update', 'MahasiswaController@update');
-                        Route::post('delete', 'MahasiswaController@destroy');
-                        Route::post('data', 'MahasiswaController@data');
-                        Route::get('dataDetail', 'MahasiswaController@dataDetail');
-                    }
-                );
-            }
-        );
-
         Route::prefix('wilayah')->group(
             function () {
                 Route::get('provinsi', 'WilayahController@selectProvinsi');
@@ -88,6 +73,17 @@ Route::group(
                                 Route::put('update', 'UsersController@update');
                                 Route::post('store', 'UsersController@store');
                                 Route::delete('delete/{id}', 'UsersController@destroy');
+                            }
+                        );
+
+                        Route::prefix('mahasiswa')->group(
+                            function () {
+                                Route::get('/', 'MahasiswaController@index');
+                                Route::post('create', 'MahasiswaController@create');
+                                Route::post('update', 'MahasiswaController@update');
+                                Route::post('delete', 'MahasiswaController@destroy');
+                                Route::post('data', 'MahasiswaController@data');
+                                Route::get('dataDetail', 'MahasiswaController@dataDetail');
                             }
                         );
 
