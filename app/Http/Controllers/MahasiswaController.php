@@ -5,6 +5,7 @@ use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\Facades\DataTables;
+use Illuminate\Support\Facades\Validator;
 
 class MahasiswaController extends Controller
 {
@@ -44,23 +45,24 @@ class MahasiswaController extends Controller
 
     public function update(Request $request)
     {
-        $this->validate(
-            $request,
+        $check = array(
             [
-                'id'                  => 'required',
-                'nama_mahasiswa'      => 'required',
-                'nomor_mahasiswa'     => 'required',
-                'email_mahasiswa'     => 'required',
+                'nama_mahasiswa'      => 'required', 
+                'nomor_mahasiswa'     => 'required|unique:users,username',
+                'email_mahasiswa'      => 'required|unique:users,email',
             ]
         );
 
-        $checkNIM = DB::select("SELECT * FROM users WHERE username = $request->nomor_mahasiswa AND deleted_at IS NULL");
-        if (count($checkNIM)>0) {
-            $response   = array(
-                'status'    => false,
-                'message'   => 'NIM sudah terdaftar, mohon masukan NIM berbeda.'
+        $validator = Validator::make($request->all(), $check);
+
+        if ($validator->fails()) {
+            return response()
+            ->json(
+                [
+                    'status' => false,
+                    'message'   => 'Email atau NIM sudah terdaftar!'
+                ]
             );
-            return response()->json($response);
         }
 
         $resultUpdate = User::where('id', '=', $request->id)
@@ -88,22 +90,24 @@ class MahasiswaController extends Controller
 
     public function create(Request $request)
     {
-        $this->validate(
-            $request,
+        $check = array(
             [
-                'nama_mahasiswa'      => 'required',
-                'nomor_mahasiswa'     => 'required',
-                'email_mahasiswa'      => 'required',
+                'nama_mahasiswa'      => 'required', 
+                'nomor_mahasiswa'     => 'required|unique:users,username',
+                'email_mahasiswa'      => 'required|unique:users,email',
             ]
         );
 
-        $checkNIM = DB::select("SELECT * FROM users WHERE username = $request->nomor_mahasiswa AND deleted_at IS NULL");
-        if (count($checkNIM)>0) {
-            $response   = array(
-                'status'    => false,
-                'message'   => 'NIM sudah terdaftar, mohon masukan NIM berbeda.'
+        $validator = Validator::make($request->all(), $check);
+
+        if ($validator->fails()) {
+            return response()
+            ->json(
+                [
+                    'status' => false,
+                    'message'   => 'Email atau NIM sudah terdaftar!'
+                ]
             );
-            return response()->json($response);
         }
 
         $resultUpdate = User::create(
