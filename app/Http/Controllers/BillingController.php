@@ -230,7 +230,7 @@ class BillingController extends Controller
         foreach ($data['data']->riwayatFarmasi as $dataFarmasi) {
             $totalHargaFarmasi += $dataFarmasi->harga_jual;
         }
-        
+
         foreach ($dokterid as $idDokter) {
             $dokterName[] = Karyawan::where('id', '=', $idDokter)->pluck('nama');
         }
@@ -240,7 +240,7 @@ class BillingController extends Controller
         $terbilang = new Terbilang;
         $data['data']->hargaTerbilang = $terbilang->make($hargaSetelahDiskon + $totalHargaFarmasi);
         $data['data']->namaKasir = Auth::user()->name;
-        $data['data']->namaDokter =  str_replace(['[','"',']'], '', implode(',', $dokterName));
+        $data['data']->namaDokter =  str_replace(['[', '"', ']'], '', implode(',', $dokterName));
         $data['dataDetail'] = json_decode($data['data']);
 
         $content        = view('pages.billing.cetak_billing_pdf', $data)->render();
@@ -257,20 +257,6 @@ class BillingController extends Controller
      */
     public function index(BillingRepository $billingRepository)
     {
-        // $listDataDone = [];
-        // $logPendaftaranId = $billingRepository->getLogPendaftaranIdFromBilling('Ready');
-        // for ($indexId = 0; $indexId < count($logPendaftaranId); $indexId++) {
-        //     $billingId = $billingRepository->getReadyBillingId($logPendaftaranId[$indexId]->log_pendaftaran_id);
-        //     if (!empty($billingId)) {
-        //         $listDataDone[$indexId] = $billingId[0]->log_pendaftaran_id;
-        //     }
-        // }
-        // $listDataBilling = $billingRepository->getListBilling($listDataDone)->get();
-
-        // foreach ($listDataBilling as $list){
-        //     $total =  DB::select("SELECT SUM(tarif_pembulatan) as total FROM log_tindakan WHERE pasien_id = $list->pasien_id and deleted_at IS NULL and log_id IN (SELECT log_id FROM riwayat_pasien WHERE log_pendaftaran_id = $list->log_pendaftaran_id and log_type NOT IN ('Farmasi', 'Billing'))");
-        //     echo $total[0]->total ?: 'jdhgv';
-        // } die;
         return view('pages.billing.data_billing');
     }
 
@@ -298,7 +284,7 @@ class BillingController extends Controller
             ->addColumn(
                 'action',
                 function ($listDataBilling) {
-                    return  '<a href="'.url("pendaftaran/" . $listDataBilling->id).'" class="btn btn-xs btn-round btn-success">
+                    return  '<a href="' . url("pendaftaran/" . $listDataBilling->log_pendaftaran_id) . '" class="btn btn-xs btn-round btn-success">
                             <i class="la flaticon-search-2"></i>
                         </a>';
                 }
@@ -356,16 +342,16 @@ class BillingController extends Controller
 
     public function getDataFormKlinikIntegrasi(Request $request)
     {
-        
+
         $rekamMedis        = $this->http_request("http://103.28.220.98:8084/?no_pasien=" . $request->no_pasien);
         $rekamMedisResult  = json_decode($rekamMedis, TRUE);
 
-        if ($rekamMedisResult['error']==false) {
+        if ($rekamMedisResult['error'] == false) {
             $checkPasien    = Pasien::where('id', '=', $rekamMedisResult['data']['idpasien'])->get();
         } else {
             $checkPasien    = '';
         }
-        
+
         $response       = array(
             'pasien_chack'      => $checkPasien,
             'mahasiswa_check'   => '',
@@ -375,25 +361,26 @@ class BillingController extends Controller
         return response()->json($response);
     }
 
-    public function http_request($url){
+    public function http_request($url)
+    {
         // persiapkan curl
-        $ch = curl_init(); 
-    
+        $ch = curl_init();
+
         // set url 
         curl_setopt($ch, CURLOPT_URL, $url);
-        
+
         // set user agent    
-        curl_setopt($ch,CURLOPT_USERAGENT,'Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.13) Gecko/20080311 Firefox/2.0.0.13');
-    
+        curl_setopt($ch, CURLOPT_USERAGENT, 'Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.13) Gecko/20080311 Firefox/2.0.0.13');
+
         // return the transfer as a string 
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1); 
-    
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+
         // $output contains the output string 
-        $output = curl_exec($ch); 
-    
+        $output = curl_exec($ch);
+
         // tutup curl 
-        curl_close($ch);      
-    
+        curl_close($ch);
+
         // mengembalikan hasil curl
         return $output;
     }
