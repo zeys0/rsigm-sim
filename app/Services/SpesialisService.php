@@ -4,16 +4,17 @@ namespace App\Services;
 
 use App\Helpers\CustomHelpers;
 use App\Models\StatusTransaksi;
-use App\LogSpesialis;
 use App\LogResep;
+use App\MasterUnit; 
+use App\MasterTarif;
+use App\LogTindakanKaryawan;
+use App\LogTindakan;
 use App\LogFarmasi; 
+use App\LogSpesialis;
+use App\LogOdontogram;
 use App\LogResepDetail;
 use App\LogFarmasiDetail;
-use App\MasterTarif;
-use App\LogOdontogram;
 use App\LogOdontogramDetail;
-use App\LogTindakan;
-use App\LogTindakanKaryawan;
 use App\Repositories\LogSpesialisRepository;
 use App\RiwayatPasien;
 use Illuminate\Http\Request;
@@ -36,6 +37,7 @@ class SpesialisService
      */
     public function update(Request $request)
     {
+        
         $spesialisId = $request->spesialis_id;
         $information = array_filter($request->all());
         $log_pendaftaran_id = $request->log_pendaftaran_id;
@@ -66,16 +68,11 @@ class SpesialisService
             }
 
             // Simpan Tindakan
-            if (!empty($request->tindakan_id)) {
-                $masterTarif = MasterTarif::where('tindakan_id', $request->tindakan_id)
-                    ->where('tarif_jenis_id', 2)
-                    ->first();
-
-                if ($masterTarif == null) {
-                    $response = array(
-                        'status' => false,
-                        'message' => 'Jenis Tarif masih kosong, Harap isi tarif sesuai Jenis Tindakan' ,
-                        'note' => ''
+            if (isset($request->tindakan_id)) {
+                if (empty($request->tenaga_medis_id) || empty($request->sebagai)) {
+                    $response   = array(
+                        'status'        => false,
+                        'message'       => 'Mohon, masukan nama atau status tenaga medis',
                     );
                 } else {
                     $LogTindakanId = LogTindakan::create(
@@ -125,6 +122,8 @@ class SpesialisService
                             ]
                         );
                 }
+                $logSpesialisRepository = new LogSpesialisRepository;
+                $logSpesialisRepository->simpanTindakan($request); 
             }
 
             //Simpan data odontogram
@@ -321,7 +320,7 @@ class SpesialisService
             DB::rollback();
             $response   = array(
                 'status'        => false,
-                'message'       => 'Simpan Data Gagal',
+                'message'       => $e,
             );
         }
         return response()->json($response);
