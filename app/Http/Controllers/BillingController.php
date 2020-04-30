@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\DB;
 use Exception;
 
 use App\LogTindakan;
+use App\LogTindakanKaryawan;
 use App\LogBilling;
 use App\LogRawatInap;
 use App\LogSpesialis;
@@ -25,6 +26,7 @@ use App\Repositories\RiwayatPasienRepository;
 use App\Repositories\LogFarmasiRepository;
 use App\Repositories\BillingRepository;
 use App\Repositories\LogPendaftaranRepository;
+use App\Repositories\LogSpesialisRepository;
 
 use App\Helpers\CustomHelpers;
 
@@ -451,112 +453,109 @@ class BillingController extends Controller
 
     public function createFormKlinikIntegrasi(Request $request)
     {
-        // $dataKlinikIntegrasi    = (json_decode($request->data));
+        $dataKlinikIntegrasi    = (json_decode($request->data));
+        $pasienId               = Pasien::where('nomor_rm', '=', $request->no_pasien)->first();
 
-        // $pasienId               = Pasien::where('nomor_rm', '=', $dataKlinikIntegrasi[0]->no_pasien)->first();
+        $this->LogPendaftaranRepository = new LogPendaftaranRepository;
+        $this->RiwayatPasienRepository  = new RiwayatPasienRepository;
+        $this->BillingRepository        = new BillingRepository;
+        $this->LogSpesialisRepository   = new LogSpesialisRepository;
 
-        // $pendaftaranId = LogPendaftaranRepository::create(
-        //     $pasienId->id,
-        //     $instalasiId,
-        //     $unitId,
-        //     $information
-        // )->id;
+        //Create Pendaftaran & Riwayat Pasien
+            $pendaftaranId = $this->LogPendaftaranRepository->create(
+                $pasienId->id,
+                2,                  // Masuk ke Instalasi Rawat Jalan => 2
+                17,                 // Billing
+                array()              // Array kosong
+            )->id;
 
-        // $this->riwayatPasienRepository->create(
-        //     $pendaftaranId,
-        //     $unitId,
-        //     $pasienId,
-        //     '',
-        //     'Pendaftaran',
-        //     'log_pendaftaran',
-        //     $pendaftaranId,
-        //     ''
-        // );
+            $this->RiwayatPasienRepository->create(
+                $pendaftaranId,
+                17,
+                $pasienId->id,
+                '',
+                'Pendaftaran',
+                'log_pendaftaran',
+                $pendaftaranId,
+                ''
+            );
+        //Create Pendaftaran & Riwayat Pasien
 
-        // try {
-        //     DB::beginTransaction();
-        //     for ($i = 0; $i < count($request->logtindakanid); $i++) {
-        //         $totalCost = CustomHelpers::parseNumber($request->fixedCost[$i]) + CustomHelpers::parseNumber($request->variabelCost[$i]);
-        //         $hargaJual = $totalCost + CustomHelpers::parseNumber($request->laba[$i]);
-        //         $tarif = $hargaJual + CustomHelpers::parseNumber($request->jasaMedis[$i]);
-        //         $logTindakan = LogTindakan::find($request->logtindakanid[$i]);
-        //         $logTindakan->update(
-        //             [
-        //                 'fixed_cost' => CustomHelpers::parseNumber($request->fixedCost[$i]),
-        //                 'variabel_cost' => CustomHelpers::parseNumber($request->variabelCost[$i]),
-        //                 'total_cost' => CustomHelpers::parseNumber($totalCost),
-        //                 'laba' => CustomHelpers::parseNumber($request->laba[$i]),
-        //                 'harga_jual' => CustomHelpers::parseNumber($hargaJual),
-        //                 'jasa_medis' => CustomHelpers::parseNumber($request->jasaMedis[$i]),
-        //                 'tarif' => CustomHelpers::parseNumber($tarif),
-        //                 'tarif_pembulatan' => ceil($tarif),
-        //                 'user_id' => Auth::user()->id
-        //             ]
-        //         );
-        //         LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-        //             [
-        //                 'pembayaran_total' => CustomHelpers::parseNumber($request->billingGrandtotal),
-        //                 'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
-        //                 'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingBayar)
-        //             ]
-        //         );
-        //         RiwayatPasienRepository::insertTotalCost($request->logPendaftaranId, $request->logidpasien[$i], CustomHelpers::parseNumber($request->subTotalPerLog[$i]));
-        //     }
+        //Create Poli Umum & Tindakan beserta Tarifnya
+            $spesialistId = $this->LogSpesialisRepository->create(
+                $pendaftaranId,
+                Auth::user()->id,
+                $pasienId->id,
+                [
+                    'unit_id' => 3
+                ]
+            )->id;
 
-        //     $logType = RiwayatPasien::select('log_type')->where('log_pendaftaran_id', '=', $request->logPendaftaranId)->get();
-        //     foreach ($logType as $tipe_log) {
-        //         switch ($tipe_log->log_type) {
-        //             case "Rawat Inap":
-        //                 LogRawatInap::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-        //                     [
-        //                         'status' => 'Done'
-        //                     ]
-        //                 );
-        //                 break;
-        //             case "Spesialis":
-        //                 LogSpesialis::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-        //                     [
-        //                         'status' => 'Done'
-        //                     ]
-        //                 );
-        //                 break;
-        //             case "IGD":
-        //                 LogIgd::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-        //                     [
-        //                         'status' => 'Done'
-        //                     ]
-        //                 );
-        //                 break;
-        //             case "Oral Screening":
-        //                 LogOralScreening::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-        //                     [
-        //                         'status' => 'Done'
-        //                     ]
-        //                 );
-        //                 break;
-        //             default:
-        //         }
-        //     }
-        //     RiwayatPasien::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-        //         [
-        //             'log_status' => 'Done'
-        //         ]
-        //     );
-        //     DB::commit();
-        //     $response = [
-        //         'status' => true,
-        //         'message' => 'Berhasil mengedit data'
-        //     ];
-        // } catch (\Exception $e) {
-        //     DB::rollback();
-        //     $response = [
-        //         'status' => false,
-        //         'message' => 'Gagal mengedit data'
-        //     ];
-        //     throw $e;
-        // }
+            foreach ($dataKlinikIntegrasi as $dataTindakan) {
+                // Simpan Tindakan
+                $LogTindakanId = LogTindakan::create(
+                    [
+                        'log_type'          => 'Spesialis',
+                        'log_table'         => 'log_spesialist',
+                        'log_id'            => $spesialistId,
+                        'pasien_id'         => $pasienId->id,
+                        'tindakan_id'       => 0,
+                        'tarif_jenis_id'    => 3,
+                        'keterangan'        => '-',
+                        'kode_tindakan'     => 0, 
+                        'nama_tindakan'     => $dataTindakan->nama_biaya, 
+                        'nama_tarif_jenis'  => 'Tarif DGM',
+                        'fixed_cost'        => $dataTindakan->harga_akhir,
+                        'variable_cost'     => 0,
+                        'total_cost'        => $dataTindakan->harga_akhir, 
+                        'laba'              => 0, 
+                        'harga_jual'        => $dataTindakan->harga_akhir,
+                        'jasa_medis'        => 0,  
+                        'tarif'             => $dataTindakan->harga_akhir,
+                        'tarif_pembulatan'  => $dataTindakan->harga_akhir, 
+                        'user_id'           => Auth::user()->id
+                    ]
+                )->id;
+                
+                $mahasiswaID            = User::where('username', '=', $dataTindakan->operator_id)->first();
+                LogTindakanKaryawan::create(
+                    [
+                        'log_tindakan_id'   => $LogTindakanId,
+                        'karyawan_id'       => $mahasiswaID->id,
+                        'sebagai'           => 'Dokter Umum'
+                    ]
+                );
+            }
 
-        dd(json_decode($request->data));
-        return response()->json($request->data);
+            $this->RiwayatPasienRepository->create(
+                $pendaftaranId,
+                17,
+                $pasienId->id,
+                '',
+                'Spesialis',
+                'log_spesialis',
+                $spesialistId,
+                ''
+            );
+
+        //Create Poli Umum & Tindakan beserta Tarifnya
+
+        //Create Billing & Riawayat Pasien
+            $billingId = $this->BillingRepository->create(
+                $pendaftaranId, 
+                $pasienId->id
+            );
+
+            $this->RiwayatPasienRepository->create(
+                $pendaftaranId,
+                17,
+                $pasienId->id,
+                '',
+                'Billing',
+                'log_billing',
+                $billingId,
+                ''
+            );
+        //Create Billing & Riawayat Pasien
     }
 }

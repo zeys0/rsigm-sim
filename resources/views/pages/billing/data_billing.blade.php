@@ -419,6 +419,7 @@
                             }
                             let url_target  = "{{url('/billing/createBilling')}}";
                             let button      = '<form method="POST" action="' + url_target + '">{{ csrf_field() }} {{ method_field("POST") }}' +
+                                                '<input type="hidden" name="no_pasien" value="' + response.api_result.data.no_pasien + '"/>' +
                                                 '<textarea type="hidden" name="data" style="display: none;">' + JSON.stringify(response.api_result.data.rekam_medis[countOdontogram].biaya) + '</textarea>' +
                                                 '<button type="submit" class="btn btn-info btn-sm">Bayar</button>'
                                               '</form>';
