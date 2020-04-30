@@ -4,7 +4,8 @@
       [
         'log_type'        => $riwayatPasien->log_type, 
         'RiwayatId'       => $riwayatPasien->id,
-        'master_tarif_id' => $riwayatPasien->master_unit->tarif_jenis_id
+        'master_tarif_id' => $riwayatPasien->master_unit->tarif_jenis_id,
+        'status'          => $status
       ]
     )
     @include('components.forms.dynamic_table', 

@@ -130,6 +130,7 @@
                                                 action="{{ url('rawatInap/insertTindakan') }}">
                                                 {{ csrf_field() }} {{ method_field('POST') }}
                                                 <input type="hidden" name="log_id" value="{{$riwayatPasien->log_id}}">
+                                                <input type="hidden" name="log_pendaftaran_id" value="{{$riwayatPasien->log_pendaftaran_id}}">
                                                 <div class="row">
                                                     <div class="col-12">
                                                         <div class="form-group form-inline row">

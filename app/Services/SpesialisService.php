@@ -15,6 +15,7 @@ use App\LogOdontogramDetail;
 use App\LogTindakan;
 use App\LogTindakanKaryawan;
 use App\Repositories\LogSpesialisRepository;
+use App\RiwayatPasien;
 use Illuminate\Http\Request;
 use Auth;
 use DB;
@@ -112,6 +113,17 @@ class SpesialisService
                             );
                         }
                     }
+
+
+                    // simpan data total cost
+                    $total_cost = LogTindakan::where('log_type', '=', 'Spesialis')->where('log_id', '=', $spesialisId)->sum('tarif_pembulatan');
+                    RiwayatPasien::where('log_pendaftaran_id', '=', $log_pendaftaran_id)
+                        ->where('log_id', '=', $spesialisId)
+                        ->update(
+                            [
+                                'total_cost' => $total_cost
+                            ]
+                        );
                 }
             }
 

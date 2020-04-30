@@ -60,7 +60,7 @@
 </div>
 <div class="col-12">
     <button type="button" class="btn btn-success float-right" onclick="submit_form('form-{{ $RiwayatId }}');"
-        style="margin-right: 20px;">Simpan Tindakan</button>
+        style="margin-right: 20px;" @if($status == 'Done') disabled="disabled" @endif>Simpan Tindakan</button>
 </div>
 <div class="col-12">
     <div class="dropdown-divider"></div> 
