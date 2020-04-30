@@ -16,7 +16,7 @@ class MahasiswaController extends Controller
 
     public function data(Request $request)
     {
-        $dataMahasiswa = User::where('users_groups_id', '2')->get();
+        $dataMahasiswa = User::where('users_groups_id', '2')->get(['id','name','username','email']);
         return Datatables::of($dataMahasiswa)
             ->addColumn(
                 'action', 
