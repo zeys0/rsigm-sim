@@ -123,38 +123,42 @@
             <td style="text-align: right; font-weight: bold; padding: 5px;">{{ number_format($subTotal) }}</td>
         </tr>
     </table>
-    <table cellpadding="0" cellspacing="0" border="1" style="margin-top:20px">
-        <tr>
-            <td style="width: 20px;text-align: center; font-weight: bold; padding: 4px;">No</td>
-            <td style="width: 130px;text-align: left; font-weight: bold; padding: 4px;">Nama Obat</td>
-            <td style="width: 50px;text-align: center; font-weight: bold; padding: 4px;">Dosis</td>
-            <td style="width: 50px;text-align: center; font-weight: bold; padding: 4px;">Jumlah</td>
-            <td style="width: 137px;text-align: center; font-weight: bold; padding: 4px;">Cara Pemberian</td>
-            <td style="width: 137px;text-align: center; font-weight: bold; padding: 4px;">Waktu Pemberian</td>
-            <td style="width: 90px;text-align: right; font-weight: bold; padding: 4px;">Harga</td>
-        </tr>
-        @php
-        $subTotalFarmasi = 0;
-        @endphp
-        @foreach($data->riwayatFarmasi as $dataFarmasi)
-        <tr>
-            <td style="padding:5px; text-align: center;">{{ $loop->iteration }}</td>
-            <td style="padding:5px;width: 126px">{{ $dataFarmasi->nama_obat }}</td>
-            <td style="padding:5px;">{{ $dataFarmasi->dosis }}</td>
-            <td style="text-align:right; padding: 5px;">{{ $dataFarmasi->jumlah }}</td>
-            <td style="padding:5px">{{ $dataFarmasi->cara_pemberian }}</td>
-            <td style="padding:5px">{{ $dataFarmasi->waktu_pemberian }}</td>
-            <td style="text-align:right; padding: 5px;">{{ number_format($dataFarmasi->harga_jual) }}</td>
-        </tr>
-        @php
-        $subTotalFarmasi += $dataFarmasi->harga_jual;
-        @endphp
-        @endforeach
-        <tr>
-            <td colspan="6" style="text-align: center; font-weight: bold; padding: 5px;">SubTotal </td>
-            <td style="text-align: right; font-weight: bold; padding: 5px;">{{ number_format($subTotalFarmasi) }}</td>
-        </tr>
-    </table>
+    @php
+    $subTotalFarmasi = 0;
+    @endphp
+
+    @if(!empty($data->riwayatFarmasi))
+        <table cellpadding="0" cellspacing="0" border="1" style="margin-top:20px">
+            <tr>
+                <td style="width: 20px;text-align: center; font-weight: bold; padding: 4px;">No</td>
+                <td style="width: 130px;text-align: left; font-weight: bold; padding: 4px;">Nama Obat</td>
+                <td style="width: 50px;text-align: center; font-weight: bold; padding: 4px;">Dosis</td>
+                <td style="width: 50px;text-align: center; font-weight: bold; padding: 4px;">Jumlah</td>
+                <td style="width: 137px;text-align: center; font-weight: bold; padding: 4px;">Cara Pemberian</td>
+                <td style="width: 137px;text-align: center; font-weight: bold; padding: 4px;">Waktu Pemberian</td>
+                <td style="width: 90px;text-align: right; font-weight: bold; padding: 4px;">Harga</td>
+            </tr>
+            @foreach($data->riwayatFarmasi as $dataFarmasi)
+            <tr>
+                <td style="padding:5px; text-align: center;">{{ $loop->iteration }}</td>
+                <td style="padding:5px;width: 126px">{{ $dataFarmasi->nama_obat }}</td>
+                <td style="padding:5px;">{{ $dataFarmasi->dosis }}</td>
+                <td style="text-align:right; padding: 5px;">{{ $dataFarmasi->jumlah }}</td>
+                <td style="padding:5px">{{ $dataFarmasi->cara_pemberian }}</td>
+                <td style="padding:5px">{{ $dataFarmasi->waktu_pemberian }}</td>
+                <td style="text-align:right; padding: 5px;">{{ number_format($dataFarmasi->harga_jual) }}</td>
+            </tr>
+            @php
+            $subTotalFarmasi += $dataFarmasi->harga_jual;
+            @endphp
+            @endforeach
+            <tr>
+                <td colspan="6" style="text-align: center; font-weight: bold; padding: 5px;">SubTotal </td>
+                <td style="text-align: right; font-weight: bold; padding: 5px;">{{ number_format($subTotalFarmasi) }}</td>
+            </tr>
+        </table>
+    @endif
+
     @php
     $totalBiaya = $subTotalFarmasi + $subTotal;
     @endphp

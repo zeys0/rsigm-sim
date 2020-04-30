@@ -211,7 +211,9 @@ class BillingController extends Controller
         $riwayatFarmasi = new LogFarmasiRepository();
         $data['data'] = LogTindakan::whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->get();
         $data['data']->riwayatBillingLogId = LogTindakan::select('log_id')->whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->pluck('log_id')->toArray();
-        $data['data']->riwayatFarmasi = $riwayatFarmasi->getDataObat($logFarmasiId->id);
+        if ($logFarmasiId<>null) {
+            $data['data']->riwayatFarmasi = $riwayatFarmasi->getDataObat($logFarmasiId->id);
+        }
         $data['data']->logBilling = LogBilling::where('log_pendaftaran_id', '=', $request->id)->with('pasien')->with('logPendaftaran')->first();
         $data['data']->dataLogId = $dataLogId;
         $totalHargaTindakan = 0;
@@ -239,9 +241,11 @@ class BillingController extends Controller
                     $dokterid[] = 'Belum ditentukan';
             }
         }
-
-        foreach ($data['data']->riwayatFarmasi as $dataFarmasi) {
-            $totalHargaFarmasi += $dataFarmasi->harga_jual;
+        
+        if ($logFarmasiId<>null) {
+            foreach ($data['data']->riwayatFarmasi as $dataFarmasi) {
+                $totalHargaFarmasi += $dataFarmasi->harga_jual;
+            }
         }
         
         foreach ($dokterid as $idDokter) {
