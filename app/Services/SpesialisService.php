@@ -320,7 +320,7 @@ class SpesialisService
             DB::rollback();
             $response   = array(
                 'status'        => false,
-                'message'       => $e,
+                'message'       => 'Simpan Data Gagal',
             );
         }
         return response()->json($response);
