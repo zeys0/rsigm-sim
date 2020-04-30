@@ -529,7 +529,7 @@ class BillingController extends Controller
 
             $this->RiwayatPasienRepository->create(
                 $pendaftaranId,
-                17,
+                3,
                 $pasienId->id,
                 '',
                 'Spesialis',
@@ -557,5 +557,7 @@ class BillingController extends Controller
                 ''
             );
         //Create Billing & Riawayat Pasien
+
+        return redirect(url('pendaftaran/' . $pendaftaranId));
     }
 }
