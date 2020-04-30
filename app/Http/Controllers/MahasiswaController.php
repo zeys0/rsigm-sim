@@ -45,17 +45,15 @@ class MahasiswaController extends Controller
 
     public function update(Request $request)
     {
-        $check = array(
-            [
-                'nama_mahasiswa'      => 'required', 
-                'nomor_mahasiswa'     => 'required|unique:users,username',
-                'email_mahasiswa'      => 'required|unique:users,email',
-            ]
-        );
+        $validator =  [
+            'nama_mahasiswa'      => 'required', 
+            'nomor_mahasiswa'     => 'required',
+            'email_mahasiswa'      => 'required',
+        ];
 
-        $validator = Validator::make($request->all(), $check);
+        $validasi = Validator::make($request->all(), $validator);
 
-        if ($validator->fails()) {
+        if ($validasi->fails()) {
             return response()
             ->json(
                 [
@@ -90,17 +88,15 @@ class MahasiswaController extends Controller
 
     public function create(Request $request)
     {
-        $check = array(
-            [
-                'nama_mahasiswa'      => 'required', 
-                'nomor_mahasiswa'     => 'required|unique:users,username',
-                'email_mahasiswa'      => 'required|unique:users,email',
-            ]
-        );
+        $validator =  [
+            'nama_mahasiswa'      => 'required', 
+            'nomor_mahasiswa'     => 'required|unique:users,username,NULL,id,deleted_at,NULL',
+            'email_mahasiswa'      => 'required|unique:users,email,NULL,id,deleted_at,NULL',
+        ];
 
-        $validator = Validator::make($request->all(), $check);
+        $validasi = Validator::make($request->all(), $validator);
 
-        if ($validator->fails()) {
+        if ($validasi->fails()) {
             return response()
             ->json(
                 [
