@@ -460,7 +460,12 @@ class PendaftaranController extends Controller
                     $riwayatBilling = LogTindakan::whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->where('pasien_id', '=', $riwayatPasien->pasien_id)->get();
                     $riwayatBillingLogId = LogTindakan::select('log_id')->whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->where('pasien_id', '=', $riwayatPasien->pasien_id)->pluck('log_id')->toArray();
                     $logPendaftaranId = $id;
-                    $riwayatFarmasi   = $logFarmasiRepository->getDataObat($logFarmasi->id);
+                    if (!empty($logfarmasi)) {
+                        $riwayatFarmasi   = $logFarmasiRepository->getDataObat($logFarmasi->id);
+                    } else {
+                        // Untuk pembentukan agar variable tidak kosong
+                        $riwayatFarmasi   = $logFarmasiRepository->getDataObat(0);
+                    }
                     $logBilling = LogBilling::where('log_pendaftaran_id', '=', $id)->first();
                     $form[] = View::make('pages.billing.form_billing', compact('riwayatPasien', 'riwayatBilling', 'dataLog', 'riwayatBillingLogId', 'logPendaftaranId', 'logBilling', 'riwayatFarmasi'));
                     $riwayatPasienList[] = $riwayatPasien;

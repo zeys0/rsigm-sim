@@ -70,7 +70,7 @@ class SpesialisFormResponse implements Responsable
             $lastMukosa = LogOdontogram::where('keterangan', '=', 'Mukosa')
                 ->where('pasien_id', '=', $this->spesialis->pasien_id)
                 ->orderBy('id', 'desc')->first();
-            if ($lastMukosa->count()==0) {
+            if ($lastMukosa==null) {
                 $dataMukosa = [];
             } else {
                 $dataMukosa = $lastMukosa->odontogram_detail;
