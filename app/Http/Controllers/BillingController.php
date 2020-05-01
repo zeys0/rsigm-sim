@@ -60,15 +60,15 @@ class BillingController extends Controller
                     $logTindakan = LogTindakan::find($request->logtindakanid[$i]);
                     $logTindakan->update(
                         [
-                            'fixed_cost' => CustomHelpers::parseNumber($request->fixedCost[$i]),
-                            'variabel_cost' => CustomHelpers::parseNumber($request->variabelCost[$i]),
-                            'total_cost' => CustomHelpers::parseNumber($totalCost),
-                            'laba' => CustomHelpers::parseNumber($request->laba[$i]),
-                            'harga_jual' => CustomHelpers::parseNumber($hargaJual),
-                            'jasa_medis' => CustomHelpers::parseNumber($request->jasaMedis[$i]),
-                            'tarif' => CustomHelpers::parseNumber($tarif),
-                            'tarif_pembulatan' => ceil($tarif),
-                            'user_id' => Auth::user()->id
+                            'fixed_cost'        => CustomHelpers::parseNumber($request->fixedCost[$i]),
+                            'variabel_cost'     => CustomHelpers::parseNumber($request->variabelCost[$i]),
+                            'total_cost'        => CustomHelpers::parseNumber($totalCost),
+                            'laba'              => CustomHelpers::parseNumber($request->laba[$i]),
+                            'harga_jual'        => CustomHelpers::parseNumber($hargaJual),
+                            'jasa_medis'        => CustomHelpers::parseNumber($request->jasaMedis[$i]),
+                            'tarif'             => CustomHelpers::parseNumber($tarif),
+                            'tarif_pembulatan'  => ceil($tarif),
+                            'user_id'           => Auth::user()->id
                         ]
                     );
 
@@ -77,7 +77,7 @@ class BillingController extends Controller
 
                 LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
                     [
-                        'pembayaran_total' => CustomHelpers::parseNumber($request->billingGrandtotal),
+                        'pembayaran_total'  => CustomHelpers::parseNumber($request->billingGrandtotal),
                         'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
                         'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingBayar)
                     ]
@@ -124,14 +124,14 @@ class BillingController extends Controller
                 );
                 DB::commit();
                 $response = [
-                    'status' => true,
-                    'message' => 'Berhasil mengedit data'
+                    'status'    => true,
+                    'message'   => 'Berhasil mengedit data'
                 ];
             } catch (\Exception $e) {
                 DB::rollback();
                 $response = [
-                    'status' => false,
-                    'message' => 'Gagal mengedit data'
+                    'status'    => false,
+                    'message'   => 'Gagal mengedit data'
                 ];
                 throw $e;
             }
@@ -140,7 +140,7 @@ class BillingController extends Controller
                 DB::beginTransaction();
                 LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
                     [
-                        'pembayaran_total' => CustomHelpers::parseNumber($request->billingGrandtotal),
+                        'pembayaran_total'  => CustomHelpers::parseNumber($request->billingGrandtotal),
                         'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
                         'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingBayar)
                     ]
@@ -311,7 +311,12 @@ class BillingController extends Controller
             ->addColumn(
                 'grandTotal',
                 function ($listDataBilling) {
-                    return number_format($listDataBilling->get_total_billing->sum('total_cost'));
+                    if ($listDataBilling->get_total_billing==null) {
+                        return 0;
+                    } else {
+                        dd($listDataBilling);
+                        return number_format($listDataBilling->get_total_billing->sum('total_cost'));
+                    }
                 }
             )
             ->addIndexColumn()
