@@ -5,6 +5,7 @@ namespace App\Repositories;
 use App\LogRawatInap;
 use App\LogTindakan;
 use App\LogTindakanKaryawan;
+use App\RiwayatPasien;
 use Illuminate\Support\Facades\Auth;
 use App\Models\StatusTransaksi;
 use Debugbar;
@@ -134,6 +135,16 @@ class RawatInapRepository implements LogRepository
 
                 ]
             )->id;
+
+            // simpan data total cost
+            $total_cost = LogTindakan::where('log_type', '=', 'Rawat Inap')->where('log_id', '=', $dataTindakan['log_id'])->sum('tarif_pembulatan');
+            RiwayatPasien::where('log_pendaftaran_id', '=', $dataTindakan['log_pendaftaran_id'])
+                ->where('log_id', '=', $dataTindakan['log_id'])
+                ->update(
+                    [
+                        'total_cost' => $total_cost
+                    ]
+                );
 
         
             for ($i = 0; $i < count($dataTindakan['tenaga_medis_id']); $i++) {

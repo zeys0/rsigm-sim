@@ -5,12 +5,13 @@ namespace App\Services;
 use App\Models\LogType;
 use App\Repositories\LogIgdRepository;
 use App\Repositories\RiwayatPasienRepository;
-use App\MasterTarif; 
+use App\MasterTarif;
 use App\LogTindakan;
 use App\LogTindakanKaryawan;
 use App\LogOdontogram;
 use App\LogOdontogramDetail;
 use App\MasterUnit;
+use App\RiwayatPasien;
 use App\Models\StatusTransaksi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -60,34 +61,40 @@ class IgdService
         unset($information['_method']);
         unset($information['igd_id']);
         unset($information['keluhan_utama']);
-        
-        $this->logIgdRepository->update(
-            $request->igd_id,
-            json_encode($information),
-            $request->dokter_id,
-            $request->keluhan_utama,
-            isset($request->finalize) ? StatusTransaksi::DONE : StatusTransaksi::READY
-        );
+        DB::beginTransaction();
+        try {
+            $this->logIgdRepository->update(
+                $request->igd_id,
+                json_encode($information),
+                $request->dokter_id,
+                $request->keluhan_utama,
+                isset($request->finalize) ? StatusTransaksi::DONE : StatusTransaksi::READY
+            );
 
-        // Simpan Tindakan
-        if (!empty($request->tindakan_id)) {
-            $tarif_jenis_id = MasterUnit::where('id', '=', '7')->value('tarif_jenis_id');
-            $masterTarif    = MasterTarif::with('masterTindakan', 'jenisTarif')
-                ->where('tindakan_id', $request->tindakan_id)
-                ->where('tarif_jenis_id', $tarif_jenis_id)
-                ->first();
-
-            if ($masterTarif == null) {
-                $response = array(
-                    'status' => false,
-                    'message' => 'Jenis Tarif masih kosong, Harap isi tindakan' ,
-                    'note' => ''
+            if (isset($request->finalize)) {
+                DB::update(
+                    "UPDATE riwayat_pasien SET log_status='Done' 
+                    WHERE log_type='IGD' AND log_table='log_igd' AND log_id=$request->igd_id;"
                 );
-                return response()->json($response);
             }
 
-            DB::beginTransaction();
-            try {
+            // Simpan Tindakan
+            if (!empty($request->tindakan_id)) {
+                $tarif_jenis_id = MasterUnit::where('id', '=', '7')->value('tarif_jenis_id');
+                $masterTarif    = MasterTarif::with('masterTindakan', 'jenisTarif')
+                    ->where('tindakan_id', $request->tindakan_id)
+                    ->where('tarif_jenis_id', $tarif_jenis_id)
+                    ->first();
+
+                if ($masterTarif == null) {
+                    $response = array(
+                        'status' => false,
+                        'message' => 'Jenis Tarif masih kosong, Harap isi tindakan',
+                        'note' => ''
+                    );
+                    return response()->json($response);
+                }
+
 
                 $LogTindakanId = LogTindakan::create(
                     [
@@ -98,23 +105,32 @@ class IgdService
                         'tindakan_id'       => $request->tindakan_id,
                         'tarif_jenis_id'    => $tarif_jenis_id,
                         'keterangan'        => $request->keterangan_tindakan,
-                        'kode_tindakan'     => $masterTarif->masterTindakan->kode_tindakan, 
-                        'nama_tindakan'     => $masterTarif->masterTindakan->tindakan, 
+                        'kode_tindakan'     => $masterTarif->masterTindakan->kode_tindakan,
+                        'nama_tindakan'     => $masterTarif->masterTindakan->tindakan,
                         'nama_tarif_jenis'  => $masterTarif->jenisTarif->nama_tarif_jenis,
                         'fixed_cost'        => $masterTarif->fixed_cost,
-                        'variable_cost'     => $masterTarif->variable_cost ,
-                        'total_cost'        => $masterTarif->total_cost,  
-                        'laba'              => $masterTarif->laba, 
-                        'harga_jual'        => $masterTarif->harga_jual, 
-                        'jasa_medis'        => $masterTarif->jasa_medis,  
+                        'variable_cost'     => $masterTarif->variable_cost,
+                        'total_cost'        => $masterTarif->total_cost,
+                        'laba'              => $masterTarif->laba,
+                        'harga_jual'        => $masterTarif->harga_jual,
+                        'jasa_medis'        => $masterTarif->jasa_medis,
                         'tarif'             => $masterTarif->tarif,
-                        'tarif_pembulatan'  => $masterTarif->tarif_pembulatan, 
+                        'tarif_pembulatan'  => $masterTarif->tarif_pembulatan,
                         'user_id'           => Auth::user()->id
                     ]
                 )->id;
 
+                $total_cost = LogTindakan::where('log_type', '=', 'IGD')->where('log_id', '=', $request->igd_id)->sum('tarif_pembulatan');
+                RiwayatPasien::where('log_pendaftaran_id', '=', $request->log_pendaftaran_id)
+                    ->where('log_id', '=', $request->igd_id)
+                    ->update(
+                        [
+                            'total_cost' => $total_cost
+                        ]
+                    );
+
                 if (!empty($request->tenaga_medis_id)) {
-                    for ($i=0; $i < count($request->tenaga_medis_id); $i++) { 
+                    for ($i = 0; $i < count($request->tenaga_medis_id); $i++) {
                         LogTindakanKaryawan::create(
                             [
                                 'log_tindakan_id'   => $LogTindakanId,
@@ -124,115 +140,106 @@ class IgdService
                         );
                     }
                 }
-
-                DB::commit();
-                // all good
-                $response = array(
-                    'status' => true,
-                    'message' => 'Update data sukses.',
-                    'note' => '',
-                );
-            } catch (\Exception $e) {
-                DB::rollback();
-                // something went wrong
-                $response = array(
-                    'status' => false,
-                    'message' => 'Update data gagal.',
-                    'note' => $e->getMessage(),
-                );
             }
-        }
+            //Simpan Odontogram & Mukosa Mulut
+            if (isset($request->diagnosa_id)) {
+                $posisiGigi     = $request->posisi_gigi;
+                $diagnosaId     = $request->diagnosa_id;
 
-        //Simpan Odontogram & Mukosa Mulut
-        if (isset($request->diagnosa_id)) {
-            $posisiGigi     = $request->posisi_gigi;
-            $diagnosaId     = $request->diagnosa_id;
-
-            DB::delete(
-                "DELETE FROM log_odontogram_detail 
+                DB::delete(
+                    "DELETE FROM log_odontogram_detail 
                 WHERE log_odontogram_id IN (
                     SELECT id FROM log_odontogram 
                     WHERE log_type='IGD' 
                     AND log_id=$request->igd_id
                 );
                 "
+                );
+
+                $logOdontogram = LogOdontogram::where('log_type', '=', 'IGD')
+                    ->where('log_id', '=', $request->igd_id)
+                    ->where('keterangan', '=', 'Odontogram')
+                    ->first();
+
+                if ($logOdontogram == null) {
+                    $logOdontogramId = LogOdontogram::create(
+                        [
+                            'log_type'      => 'IGD',
+                            'log_table'     => 'log_igd',
+                            'log_id'        => $request->igd_id,
+                            'keterangan'    => 'Odontogram',                      //Odontogram atau Mukosa
+                            'user_id'       => Auth::user()->id,
+                            'pasien_id'     => $request->pasien_id
+                        ]
+                    )->id;
+                } else {
+                    $logOdontogramId = $logOdontogram->id;
+                }
+
+                for ($i = 0; $i < count($diagnosaId); $i++) {
+                    if ($diagnosaId[$i] <> null) {
+                        LogOdontogramDetail::create(
+                            [
+                                'log_odontogram_id'     => $logOdontogramId,
+                                'posisi_gigi'           => $posisiGigi[$i],
+                                'diagnosa_id'           => $diagnosaId[$i]
+                            ]
+                        );
+                    }
+                }
+            }
+
+            if (isset($request->keterangan_mukosa)) {
+                $mukosaNomor        = $request->mukosa_nomor;
+                $keteranganMukosa   = $request->keterangan_mukosa;
+
+                $logMukosa = LogOdontogram::where('log_type', '=', 'IGD')
+                    ->where('log_id', '=', $request->igd_id)
+                    ->where('keterangan', '=', 'Mukosa')
+                    ->first();
+
+                if ($logMukosa == null) {
+                    $logMukosaId = LogOdontogram::create(
+                        [
+                            'log_type'      => 'IGD',
+                            'log_table'     => 'log_igd',
+                            'log_id'        => $request->igd_id,
+                            'keterangan'    => 'Mukosa',                      //Odontogram atau Mukosa
+                            'user_id'       => Auth::user()->id,
+                            'pasien_id'     => $request->pasien_id
+                        ]
+                    )->id;
+                } else {
+                    $logMukosaId = $logMukosa->id;
+                }
+
+                for ($i = 0; $i < count($keteranganMukosa); $i++) {
+                    if ($keteranganMukosa[$i] <> null) {
+                        LogOdontogramDetail::create(
+                            [
+                                'log_odontogram_id'             => $logMukosaId,
+                                'posisi_gigi'                   => $mukosaNomor[$i],
+                                'keterangan_odontogram_detail'  => $keteranganMukosa[$i]
+                            ]
+                        );
+                    }
+                }
+            }
+            DB::commit();
+            $response = array(
+                'status' => true,
+                'message' => 'Update data sukses.',
+                'note' => '',
             );
-
-            $logOdontogram = LogOdontogram::where('log_type', '=', 'IGD')
-                ->where('log_id', '=', $request->igd_id)
-                ->where('keterangan', '=', 'Odontogram')
-                ->first();
-
-            if ($logOdontogram==null) {
-                $logOdontogramId = LogOdontogram::create(
-                    [
-                        'log_type'      => 'IGD',
-                        'log_table'     => 'log_igd',
-                        'log_id'        => $request->igd_id,
-                        'keterangan'    => 'Odontogram',                      //Odontogram atau Mukosa
-                        'user_id'       => Auth::user()->id,
-                        'pasien_id'     => $request->pasien_id
-                    ]
-                )->id;
-            } else {
-                $logOdontogramId = $logOdontogram->id;
-            }
-
-            for ($i=0; $i < count($diagnosaId); $i++) { 
-                if ($diagnosaId[$i]<>null) {
-                    LogOdontogramDetail::create(
-                        [
-                            'log_odontogram_id'     => $logOdontogramId,
-                            'posisi_gigi'           => $posisiGigi[$i],
-                            'diagnosa_id'           => $diagnosaId[$i]
-                        ]
-                    );
-                }
-            }
+        } catch (\Exception $e) {
+            DB::rollback();
+            $response = array(
+                'status' => false,
+                'message' => 'Update data gagal.',
+                'note' => $e->getMessage(),
+            );
         }
 
-        if (isset($request->keterangan_mukosa)) { 
-            $mukosaNomor        = $request->mukosa_nomor;
-            $keteranganMukosa   = $request->keterangan_mukosa;
-
-            $logMukosa = LogOdontogram::where('log_type', '=', 'IGD')
-                ->where('log_id', '=', $request->igd_id)
-                ->where('keterangan', '=', 'Mukosa')
-                ->first();
-            
-            if ($logMukosa==null) {
-                $logMukosaId = LogOdontogram::create(
-                    [
-                        'log_type'      => 'IGD',
-                        'log_table'     => 'log_igd',
-                        'log_id'        => $request->igd_id,
-                        'keterangan'    => 'Mukosa',                      //Odontogram atau Mukosa
-                        'user_id'       => Auth::user()->id,
-                        'pasien_id'     => $request->pasien_id
-                    ]
-                )->id;
-            } else {
-                $logMukosaId = $logMukosa->id;
-            }
-            
-            for ($i=0; $i < count($keteranganMukosa); $i++) { 
-                if ($keteranganMukosa[$i]<>null) {
-                    LogOdontogramDetail::create(
-                        [
-                            'log_odontogram_id'             => $logMukosaId,
-                            'posisi_gigi'                   => $mukosaNomor[$i],
-                            'keterangan_odontogram_detail'  => $keteranganMukosa[$i]
-                        ]
-                    );
-                }
-            }
-        }
-
-        $response = array(
-            'status' => true,
-            'message' => 'Update data sukses.',
-            'note' => ''
-        );
         return response()->json($response);
     }
 
@@ -242,7 +249,7 @@ class IgdService
             case 7:
                 return 'IGD-Dental-2';
             case 18:
-                return 'IGD-Umum-1'; 
+                return 'IGD-Umum-1';
         }
     }
 

@@ -8,6 +8,7 @@ use App\LogTindakan;
 use App\MasterTarif; 
 use App\LogSpesialis;
 use App\LogTindakanKaryawan;
+use App\RiwayatPasien;
 use App\Models\StatusTransaksi;
 use Illuminate\Support\Facades\Auth;
 
@@ -160,6 +161,16 @@ class LogSpesialisRepository implements LogRepository
                     'user_id'           => Auth::user()->id
                 ]
             )->id;
+
+            // simpan data total cost
+            $total_cost = LogTindakan::where('log_type', '=', 'Spesialis')->where('log_id', '=', $request->spesialis_id)->sum('tarif_pembulatan');
+            RiwayatPasien::where('log_pendaftaran_id', '=', $request->log_pendaftaran_id)
+                ->where('log_id', '=', $request->spesialis_id)
+                ->update(
+                    [
+                        'total_cost' => $total_cost
+                    ]
+                );
 
             if (!empty($request->tenaga_medis_id)) {
                 for ($i=0; $i < count($request->tenaga_medis_id); $i++) { 

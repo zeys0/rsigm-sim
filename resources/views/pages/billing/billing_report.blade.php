@@ -163,6 +163,7 @@
                     minimumInputLength: 3,
                     allowClear: true
                 });
+                
             });
 
             function refresh_data() {

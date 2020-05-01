@@ -60,26 +60,28 @@ class BillingController extends Controller
                     $logTindakan = LogTindakan::find($request->logtindakanid[$i]);
                     $logTindakan->update(
                         [
-                            'fixed_cost' => CustomHelpers::parseNumber($request->fixedCost[$i]),
-                            'variabel_cost' => CustomHelpers::parseNumber($request->variabelCost[$i]),
-                            'total_cost' => CustomHelpers::parseNumber($totalCost),
-                            'laba' => CustomHelpers::parseNumber($request->laba[$i]),
-                            'harga_jual' => CustomHelpers::parseNumber($hargaJual),
-                            'jasa_medis' => CustomHelpers::parseNumber($request->jasaMedis[$i]),
-                            'tarif' => CustomHelpers::parseNumber($tarif),
-                            'tarif_pembulatan' => ceil($tarif),
-                            'user_id' => Auth::user()->id
+                            'fixed_cost'        => CustomHelpers::parseNumber($request->fixedCost[$i]),
+                            'variabel_cost'     => CustomHelpers::parseNumber($request->variabelCost[$i]),
+                            'total_cost'        => CustomHelpers::parseNumber($totalCost),
+                            'laba'              => CustomHelpers::parseNumber($request->laba[$i]),
+                            'harga_jual'        => CustomHelpers::parseNumber($hargaJual),
+                            'jasa_medis'        => CustomHelpers::parseNumber($request->jasaMedis[$i]),
+                            'tarif'             => CustomHelpers::parseNumber($tarif),
+                            'tarif_pembulatan'  => ceil($tarif),
+                            'user_id'           => Auth::user()->id
                         ]
                     );
-                    LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-                        [
-                            'pembayaran_total' => CustomHelpers::parseNumber($request->billingGrandtotal),
-                            'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
-                            'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingBayar)
-                        ]
-                    );
+
                     RiwayatPasienRepository::insertTotalCost($request->logPendaftaranId, $request->logidpasien[$i], CustomHelpers::parseNumber($request->subTotalPerLog[$i]));
                 }
+
+                LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                    [
+                        'pembayaran_total'  => CustomHelpers::parseNumber($request->billingGrandtotal),
+                        'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
+                        'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingBayar)
+                    ]
+                );
 
                 $logType = RiwayatPasien::select('log_type')->where('log_pendaftaran_id', '=', $request->logPendaftaranId)->get();
                 foreach ($logType as $tipe_log) {
@@ -122,14 +124,14 @@ class BillingController extends Controller
                 );
                 DB::commit();
                 $response = [
-                    'status' => true,
-                    'message' => 'Berhasil mengedit data'
+                    'status'    => true,
+                    'message'   => 'Berhasil mengedit data'
                 ];
             } catch (\Exception $e) {
                 DB::rollback();
                 $response = [
-                    'status' => false,
-                    'message' => 'Gagal mengedit data'
+                    'status'    => false,
+                    'message'   => 'Gagal mengedit data'
                 ];
                 throw $e;
             }
@@ -138,7 +140,7 @@ class BillingController extends Controller
                 DB::beginTransaction();
                 LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
                     [
-                        'pembayaran_total' => CustomHelpers::parseNumber($request->billingGrandtotal),
+                        'pembayaran_total'  => CustomHelpers::parseNumber($request->billingGrandtotal),
                         'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
                         'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingBayar)
                     ]
@@ -247,7 +249,7 @@ class BillingController extends Controller
                 $totalHargaFarmasi += $dataFarmasi->harga_jual;
             }
         }
-        
+
         foreach ($dokterid as $idDokter) {
             $dokterName[] = Karyawan::where('id', '=', $idDokter)->pluck('nama');
         }
@@ -257,7 +259,7 @@ class BillingController extends Controller
         $terbilang = new Terbilang;
         $data['data']->hargaTerbilang = $terbilang->make($hargaSetelahDiskon + $totalHargaFarmasi);
         $data['data']->namaKasir = Auth::user()->name;
-        $data['data']->namaDokter =  str_replace(['[','"',']'], '', implode(',', $dokterName));
+        $data['data']->namaDokter =  str_replace(['[', '"', ']'], '', implode(',', $dokterName));
         $data['dataDetail'] = json_decode($data['data']);
 
         $content        = view('pages.billing.cetak_billing_pdf', $data)->render();
@@ -272,10 +274,9 @@ class BillingController extends Controller
      * 
      * @return mixed
      */
-    public function index()
+    public function index(BillingRepository $billingRepository)
     {
         return view('pages.billing.data_billing');
-        
     }
 
     /**
@@ -289,7 +290,7 @@ class BillingController extends Controller
     public function getDataBilling(DatatableService $datatableService, BillingRepository $billingRepository)
     {
         $listDataDone = [];
-        $logPendaftaranId = $billingRepository->getLogPendaftaranIdFromBilling();
+        $logPendaftaranId = $billingRepository->getLogPendaftaranIdFromBilling('Ready');
         for ($indexId = 0; $indexId < count($logPendaftaranId); $indexId++) {
             $billingId = $billingRepository->getReadyBillingId($logPendaftaranId[$indexId]->log_pendaftaran_id);
             if (!empty($billingId)) {
@@ -298,12 +299,27 @@ class BillingController extends Controller
         }
         $listDataBilling = $billingRepository->getListBilling($listDataDone)->get();
 
-        return $datatableService->logTransaction(
-            $listDataBilling,
-            function ($datum) {
-                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
-            }
-        );
+        return Datatables::of($listDataBilling)
+            ->addColumn(
+                'action',
+                function ($listDataBilling) {
+                    return  '<a href="' . url("pendaftaran/" . $listDataBilling->log_pendaftaran_id) . '" class="btn btn-xs btn-round btn-success">
+                            <i class="la flaticon-search-2"></i>
+                        </a>';
+                }
+            )
+            ->addColumn(
+                'grandTotal',
+                function ($listDataBilling) {
+                    if ($listDataBilling->get_total_billing==null) {
+                        return 0;
+                    } else {
+                        return number_format($listDataBilling->get_total_billing->sum('total_cost'));
+                    }
+                }
+            )
+            ->addIndexColumn()
+            ->make(true);
     }
 
     /**
@@ -327,7 +343,16 @@ class BillingController extends Controller
      */
     public function getListReportData(Request $request, DatatableService $datatableService, BillingRepository $billingRepository)
     {
-        $listReportData = $billingRepository->getListDataReport($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien)->get();
+        $listDataDone = [];
+        $logPendaftaranId = $billingRepository->getLogPendaftaranIdFromBilling('Done');
+        for ($indexId = 0; $indexId < count($logPendaftaranId); $indexId++) {
+            $billingId = $billingRepository->getDoneBillingId($logPendaftaranId[$indexId]->log_pendaftaran_id);
+            if (!empty($billingId)) {
+                $listDataDone[$indexId] = $billingId[0]->log_pendaftaran_id;
+            }
+        }
+
+        $listReportData = $billingRepository->getListDataReport($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $listDataDone)->get();
         return $datatableService->logTransaction(
             $listReportData,
             function ($datum) {
@@ -338,7 +363,7 @@ class BillingController extends Controller
 
     public function getDataFormKlinikIntegrasi(Request $request)
     {
-        
+
         $rekamMedis        = $this->http_request("http://103.28.220.98:8084/?no_pasien=" . $request->no_pasien);
         $rekamMedisResult  = json_decode($rekamMedis, true);
 
@@ -413,23 +438,23 @@ class BillingController extends Controller
     public function http_request($url) 
     {
         // persiapkan curl
-        $ch = curl_init(); 
-    
+        $ch = curl_init();
+
         // set url 
         curl_setopt($ch, CURLOPT_URL, $url);
-        
+
         // set user agent    
         curl_setopt($ch, CURLOPT_USERAGENT, 'Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.13) Gecko/20080311 Firefox/2.0.0.13');
     
         // return the transfer as a string 
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1); 
-    
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+
         // $output contains the output string 
-        $output = curl_exec($ch); 
-    
+        $output = curl_exec($ch);
+
         // tutup curl 
-        curl_close($ch);      
-    
+        curl_close($ch);
+
         // mengembalikan hasil curl
         return $output;
     }

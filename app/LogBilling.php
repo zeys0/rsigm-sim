@@ -41,4 +41,15 @@ class LogBilling extends Model
     {
         return $this->belongsTo('App\RiwayatPasien', 'id', 'log_id')->where('log_table', '=', 'log_billing');
     }
+
+    public function get_total_billing()
+    {
+        if ($this->riwayat_pasien->total_cost==0) {
+            return $this->hasMany('App\RiwayatPasien', 'log_pendaftaran_id', 'log_pendaftaran_id')
+                ->where('log_table', '<>', 'log_billing');
+        } else {
+            return $this->hasMany('App\RiwayatPasien', 'log_pendaftaran_id', 'log_pendaftaran_id')
+                ->where('log_table', '=', 'log_billing');
+        }
+    }
 }

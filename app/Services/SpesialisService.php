@@ -16,6 +16,7 @@ use App\LogResepDetail;
 use App\LogFarmasiDetail;
 use App\LogOdontogramDetail;
 use App\Repositories\LogSpesialisRepository;
+use App\RiwayatPasien;
 use Illuminate\Http\Request;
 use Auth;
 use DB;
@@ -273,7 +274,7 @@ class SpesialisService
             DB::rollback();
             $response   = array(
                 'status'        => false,
-                'message'       => $e,
+                'message'       => 'Simpan Data Gagal',
             );
         }
         return response()->json($response);
