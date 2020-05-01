@@ -314,7 +314,6 @@ class BillingController extends Controller
                     if ($listDataBilling->get_total_billing==null) {
                         return 0;
                     } else {
-                        dd($listDataBilling);
                         return number_format($listDataBilling->get_total_billing->sum('total_cost'));
                     }
                 }
