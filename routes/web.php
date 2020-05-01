@@ -76,6 +76,17 @@ Route::group(
                             }
                         );
 
+                        Route::prefix('mahasiswa')->group(
+                            function () {
+                                Route::get('/', 'MahasiswaController@index');
+                                Route::post('create', 'MahasiswaController@create');
+                                Route::post('update', 'MahasiswaController@update');
+                                Route::post('delete', 'MahasiswaController@destroy');
+                                Route::post('data', 'MahasiswaController@data');
+                                Route::get('dataDetail', 'MahasiswaController@dataDetail');
+                            }
+                        );
+
                         Route::prefix('usersGroups')->group(
                             function () {
                                 Route::get('/', 'UsersController@getUsersGroups');
@@ -238,6 +249,8 @@ Route::group(
                         Route::get('print/excel', 'MasterPrintLaporanController@lapBillingExcel');
 
                         Route::get('importFormKlinikIntegrasi', 'BillingController@getDataFormKlinikIntegrasi');
+                        Route::get('getDataPasien', 'BillingController@getDataPasien');
+                        Route::post('createBilling', 'BillingController@createFormKlinikIntegrasi');
                     }
                 );
 
