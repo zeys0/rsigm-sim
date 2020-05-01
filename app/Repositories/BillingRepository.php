@@ -40,9 +40,10 @@ class BillingRepository
     /**
      * Men-generate data report
      * 
-     * @param String $startDate  menerima data tanggal awal
-     * @param String $endDate    menerima data tanggal akhir
-     * @param String $pasienId   menerima data pasien
+     * @param String $startDate    menerima data tanggal awal
+     * @param String $endDate      menerima data tanggal akhir
+     * @param String $pasienId     menerima data pasien
+     * @param Array  $listDataDone menerima data yang sudah bisa di eksport
      * 
      * @return mixed
      */

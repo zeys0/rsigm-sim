@@ -668,7 +668,16 @@ class MasterPrintLaporanController extends Controller
      */
     public function lapBillingPdf(Request $request, BillingRepository $billingRepository)
     {
-        $data['data'] = $billingRepository->getListDataReport($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien)->get();
+        $listDataDone = [];
+        $logPendaftaranId = $billingRepository->getLogPendaftaranIdFromBilling('Done');
+        for ($indexId = 0; $indexId < count($logPendaftaranId); $indexId++) {
+            $billingId = $billingRepository->getDoneBillingId($logPendaftaranId[$indexId]->log_pendaftaran_id);
+            if (!empty($billingId)) {
+                $listDataDone[$indexId] = $billingId[0]->log_pendaftaran_id;
+            }
+        }
+
+        $data['data'] = $billingRepository->getListDataReport($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $listDataDone)->get();
         $data['data']->nama_laporan   = "Laporan Billing";
         $filename       = 'Laporan_Billing_' . date('YmdHis') . '.pdf';
 
@@ -697,7 +706,16 @@ class MasterPrintLaporanController extends Controller
      */
     public function lapBillingExcel(Request $request, BillingRepository $billingRepository)
     {
-        $data = $billingRepository->getListDataReport($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien)->get();
+        $listDataDone = [];
+        $logPendaftaranId = $billingRepository->getLogPendaftaranIdFromBilling('Done');
+        for ($indexId = 0; $indexId < count($logPendaftaranId); $indexId++) {
+            $billingId = $billingRepository->getDoneBillingId($logPendaftaranId[$indexId]->log_pendaftaran_id);
+            if (!empty($billingId)) {
+                $listDataDone[$indexId] = $billingId[0]->log_pendaftaran_id;
+            }
+        }
+
+        $data = $billingRepository->getListDataReport($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $listDataDone)->get();
         $nama_laporan   = "Laporan Billing";
         $filename       = 'Laporan_Billing_' . date('YmdHis') . '.xlsx';
 
