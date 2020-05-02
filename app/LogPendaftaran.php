@@ -19,7 +19,8 @@ class LogPendaftaran extends Model
         'user_id',
         'instalasi_id',
         'unit_id',
-        'information'
+        'information',
+        'referensi_id'  // Digunakan untuk identifikasi ID Transaksi pada Klinik Integrasi (API)
     ];
 
     protected $hidden = [];

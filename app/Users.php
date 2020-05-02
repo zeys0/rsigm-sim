@@ -32,7 +32,8 @@ class Users extends Model
         'remember_token',
         'api_token',
         'name',
-        'users_groups_id'
+        'users_groups_id',
+        'deposit'
     ];
 
     protected $hidden = [
