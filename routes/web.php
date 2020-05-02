@@ -501,6 +501,8 @@ Route::group(
             Route::get('profil', 'DokterGigiMudaController@profil');
             Route::get('riwayat-transaksi', 'DokterGigiMudaController@riwayatTransaksi');
             Route::get('datapasien', 'DokterGigiMudaController@dataPasien');
+            Route::post('getDataPasien', 'DokterGigiMudaController@getDataPasien');
+            Route::post('profil/update', 'DokterGigiMudaController@updateProfil');
         });
     }
 );

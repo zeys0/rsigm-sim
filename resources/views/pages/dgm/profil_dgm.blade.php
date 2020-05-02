@@ -16,15 +16,16 @@
         <div class="col-md-6">
             <div class="card full-height">
                 <div class="card-body">
-                    <form action="" method="post">
-                        <input type="hidden" name="id_mhs" id="id_mhs">
+                    <form action="" method="post" id="profilForm">
+                        @csrf
+                        <input type="hidden" name="id_mhs" id="id_mhs" value="{{ $data->id }}">
                         <div class="form-group row d-flex align-items-center">
                             <label class="col-4" for="no_mhs">No. Mahasiswa</label>
-                            <input type="text" name="no_mhs" id="no_mhs" class="form-control col-8" required placeholder="No. Mahasiswa">
+                            <input type="text" name="no_mhs" id="no_mhs" class="form-control col-8" required placeholder="No. Mahasiswa" value="{{ $data->username }}">
                         </div>
                         <div class="form-group row d-flex align-items-center">
                             <label class="col-4" for="nama_mhs">Nama Mahasiswa</label>
-                            <input type="text" name="nama_mhs" id="nama_mhs" class="form-control col-8" required placeholder="Nama Mahasiswa">
+                            <input type="text" name="nama_mhs" id="nama_mhs" class="form-control col-8" required placeholder="Nama Mahasiswa" value="{{ $data->name }}">
                         </div>
                         <div class="form-group row d-flex align-items-center">
                             <label class="col-4" for="alamat_mhs">Alamat</label>
@@ -36,15 +37,15 @@
                         </div>
                         <div class="form-group row d-flex align-items-center">
                             <label class="col-4" for="email_mhs">Email</label>
-                            <input type="text" name="email_mhs" id="email_mhs" class="form-control col-8" required placeholder="Email">
-                        </div>
-                        <div class="form-group row mt-2">
-                            <div class="col-12">
-                                <button class="btn btn-md btn-success ml-1 float-right" id="btn-simpan">Simpan</button>
-                                <button class="btn btn-md btn-danger mr-1 float-right" id="btn-batal">Batal</button>
-                            </div>
+                            <input type="text" name="email_mhs" id="email_mhs" class="form-control col-8" required placeholder="Email" value="{{ $data->email }}">
                         </div>
                     </form>
+                    <div class="form-group row mt-2">
+                        <div class="col-12">
+                            <button class="btn btn-md btn-success ml-1 float-right" id="btn-simpan">Simpan</button>
+                            <button class="btn btn-md btn-danger mr-1 float-right" id="btn-batal"  onclick="window.history.back(); return false;">Batal</button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -55,6 +56,36 @@
 
 @push('javascript')
 <script>
+    $('#btn-simpan').on('click', function() {
+        var data = $('#profilForm').serialize();
+        $.ajax({
+            url: "{{ url('dgm/profil/update') }}",
+            data: data,
+            method: 'POST',
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function(response) {
+                if(response.status) {
+                    swal({
+                        title: response.message,
+                        icon: 'success',
+                        type: 'success'
+                    }).then((Confirm) => {
+                        window.location.reload();
+                    });
+                } else {
+                    swal({
+                        title: response.message,
+                        icon: 'error',
+                        type: 'error'
+                    }).then((Confirm) => {
+                        window.location.reload();
+                    });
+                }
+            }
+        });
+    });
 </script>
 
 @endpush

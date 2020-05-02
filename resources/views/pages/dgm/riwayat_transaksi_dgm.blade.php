@@ -25,6 +25,7 @@
                                 <th style="text-align: center !important;">Total</th>
                                 <th style="text-align: center !important;">Saldo</th>
                             </thead>
+                            <tbody></tbody>
                         </table>
                     </div>
                 </div>
@@ -37,6 +38,33 @@
 
 @push('javascript')
 <script>
+    $(document).on('ready', function() {
+        $('#table_riwayat_transaksi').DataTable({
+            destroy: true,
+            paginate: true,
+            info: true,
+            sort: true,
+            processing: true,
+            serverSide: true,
+            order: [
+                [1, 'desc']
+            ],
+            ajax: {
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                url: "{{ url('dgm/getHistoryTransaction') }}",
+                method: 'POST',
+            },
+            columns: [
+                { data: 'DT_RowIndex', class: 'text-center', orderable: false, searchable: false },
+                { data: 'tanggal' },
+                { data: 'keterangan' },
+                { data: 'total', class: 'text-right' },
+                { data: 'saldo', class: 'text-right' },
+            ]
+        });
+    });
 </script>
 
 @endpush

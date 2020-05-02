@@ -35,7 +35,7 @@
         </div>
     </div>
     <div class="row">
-        <div class="col-md-6">
+        <div class="col-md-12">
             <div class="card full-height">
                 <div class="card-header">
                     <h3>Grafik Pengeluaran Bulanan Semester X</h3>
@@ -45,7 +45,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-6">
+        <div class="col-md-12">
             <div class="card full-height">
                 <div class="card-header">
                     <h3>5 Pasien Terakhir</h3>
@@ -61,7 +61,18 @@
                                 <th>Pasien</th>
                                 <th>Status</th>
                             </thead>
-                            <tbody></tbody>
+                            <tbody>
+                                @foreach($dataPasien as $pasien)
+                                    <tr>
+                                        <td>{{ $loop->iteration }}</td>
+                                        <td>{{ $pasien->pendaftaran->nomor_pendaftaran }}</td>
+                                        <td>{{ $pasien->pendaftaran->datetime }}</td>
+                                        <td>{{ $pasien->pasien->nomor_rm }}</td>
+                                        <td>{{ $pasien->pasien->nama }}</td>
+                                        <td>{{ $pasien->log_status }}</td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
                         </table>
                     </div>
                 </div>
@@ -72,7 +83,63 @@
 @endsection
 
 @push('javascript')
+<script src="{{ asset('atlantis/js/plugin/chart.js/chart.min.js') }}"></script>
 <script>
+    var chart = $('#grafik-bulanan-dgm-bulanan');
+    var bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agus', 'Sept', 'Okt', 'Nov', 'Des'];
+    var config = {
+        type: 'line',
+        data: {
+            labels: bulan,
+            datasets: [{
+                label: 'Pengeluaran',
+                borderColor: "#1d7af3",
+                pointBorderColor: "#FFF",
+                pointBackgroundColor: "#1d7af3",
+                pointBorderWidth: 2,
+                pointHoverRadius: 4,
+                pointHoverBorderWidth: 1,
+                pointRadius: 4,
+                backgroundColor: 'transparent',
+                fill: true,
+                borderWidth: 2,
+                data: [14,51,63,72,41,35,15,15,73,25,75,24]
+            }]
+        },
+        options : {
+            responsive: true, 
+            scales: {
+                yAxes: [{
+                ticks: {
+                    beginAtZero:true,
+                    stepSize: 10
+                }
+                }]
+            },
+            maintainAspectRatio: false,
+            legend: {
+                position: 'bottom',
+                display: false,
+                labels : {
+                padding: 10,
+                fontColor: '#1d7af3',
+                }
+            },
+            tooltips: {
+                bodySpacing: 4,
+                mode:"nearest",
+                intersect: 0,
+                position:"nearest",
+                xPadding:10,
+                yPadding:10,
+                caretPadding:10
+            },
+            layout:{
+                padding:{left:15,right:15,top:15,bottom:15}
+            }
+        }
+    }
+    var finalChart = new Chart(chart, config);
 </script>
 
 @endpush
