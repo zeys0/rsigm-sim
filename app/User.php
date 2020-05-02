@@ -39,7 +39,8 @@ class User extends Authenticatable
         'api_key',
         'remember_token',
         'api_token',
-        'users_groups_id'
+        'users_groups_id',
+        'deposit'
     ];
 
     /**
