@@ -60,8 +60,8 @@
                 { data: 'DT_RowIndex', class: 'text-center', orderable: false, searchable: false },
                 { data: 'tanggal' },
                 { data: 'keterangan' },
-                { data: 'total', class: 'text-right' },
-                { data: 'saldo', class: 'text-right' },
+                { data: 'deposit_out', class: 'text-right' },
+                { data: 'deposit_in', class: 'text-right' },
             ]
         });
     });

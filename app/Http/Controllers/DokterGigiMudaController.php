@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 use App\RiwayatPasien;
 use App\LogTindakan;
 use App\User;
+use App\LogDeposit;
+use Carbon\Carbon;
 use Yajra\DataTables\DataTables;
 
 class DokterGigiMudaController extends Controller
@@ -146,34 +148,15 @@ class DokterGigiMudaController extends Controller
     public function getHistoryTransaction(Request $request)
     {
         if ($request->ajax()) {
-            $dataTransaksi = LogTindakan::where('deleted_at', '=', null)->with(['pasien', 'tenaga_medis'])->get();
+            $dataTransaksi = LogDeposit::where('mahasiswa_id', '=', Auth()->user()->username)->where('deleted_at', '=', null)->get();
             return DataTables::of($dataTransaksi)
                 ->addColumn(
                     'tanggal',
-                    function () {
-                        return '';
-                    }
-                )
-                ->addColumn(
-                    'keterangan',
-                    function () {
-                        return '';
-                    }
-                )
-                ->addColumn(
-                    'total',
-                    function () {
-                        return '';
-                    }
-                )
-                ->addColumn(
-                    'saldo',
-                    function () {
-                        return '';
+                    function ($dataTransaksi) {
+                        return Carbon::parse($dataTransaksi->tanggal)->format('dd-mm-yyyy');
                     }
                 )
                 ->addIndexColumn()
-                ->rawColumns(['tanggal', 'keterangan', 'total', 'saldo'])
                 ->make(true);
         }
     }
