@@ -38,7 +38,7 @@
 
 @push('javascript')
 <script>
-    $(document).on('ready', function() {
+    $(document).ready( function() {
         $('#table_riwayat_transaksi').DataTable({
             destroy: true,
             paginate: true,

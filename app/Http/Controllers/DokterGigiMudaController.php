@@ -18,7 +18,7 @@ class DokterGigiMudaController extends Controller
     public function index()
     {
         $dataPasien = RiwayatPasien::where('deleted_at', '=', null)->where('log_type', '=', 'Billing')->with(['pasien', 'pendaftaran'])->orderBy('id', 'desc')->limit(5)->get();
-        return view('pages.dgm.index_dgm', compact('dataPasien'));
+        return view('pages.mahasiswa.index_dgm', compact('dataPasien'));
     }
 
     /**
@@ -29,7 +29,7 @@ class DokterGigiMudaController extends Controller
     public function profil()
     {
         $data = User::where('id', '=', Auth()->user()->id)->first();
-        return view('pages.dgm.profil_dgm', compact('data'));
+        return view('pages.mahasiswa.profil_dgm', compact('data'));
     }
 
     /**
@@ -39,7 +39,7 @@ class DokterGigiMudaController extends Controller
      */
     public function riwayatTransaksi()
     {
-        return view('pages.dgm.riwayat_transaksi_dgm');
+        return view('pages.mahasiswa.riwayat_transaksi_dgm');
     }
 
     /**
@@ -49,7 +49,7 @@ class DokterGigiMudaController extends Controller
      */
     public function dataPasien()
     {
-        return view('pages.dgm.data_pasien_dgm');
+        return view('pages.mahasiswa.data_pasien_dgm');
     }
 
     /**
@@ -132,6 +132,48 @@ class DokterGigiMudaController extends Controller
                 )
                 ->addIndexColumn()
                 ->rawColumns(['action', 'nomor_pendaftaran', 'datetime', 'diagnosa'])
+                ->make(true);
+        }
+    }
+
+    /**
+     * Halaman riwayat transaksi
+     * 
+     * @param $request menerima data
+     * 
+     * @return datatable
+     */
+    public function getHistoryTransaction(Request $request)
+    {
+        if ($request->ajax()) {
+            $dataTransaksi = LogTindakan::where('deleted_at', '=', null)->with(['pasien', 'tenaga_medis'])->get();
+            return DataTables::of($dataTransaksi)
+                ->addColumn(
+                    'tanggal',
+                    function () {
+                        return '';
+                    }
+                )
+                ->addColumn(
+                    'keterangan',
+                    function () {
+                        return '';
+                    }
+                )
+                ->addColumn(
+                    'total',
+                    function () {
+                        return '';
+                    }
+                )
+                ->addColumn(
+                    'saldo',
+                    function () {
+                        return '';
+                    }
+                )
+                ->addIndexColumn()
+                ->rawColumns(['tanggal', 'keterangan', 'total', 'saldo'])
                 ->make(true);
         }
     }

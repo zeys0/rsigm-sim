@@ -503,6 +503,7 @@ Route::group(
             Route::get('datapasien', 'DokterGigiMudaController@dataPasien');
             Route::post('getDataPasien', 'DokterGigiMudaController@getDataPasien');
             Route::post('profil/update', 'DokterGigiMudaController@updateProfil');
+            Route::post('getHistoryTransaction', 'DokterGigiMudaController@getHistoryTransaction');
         });
     }
 );
