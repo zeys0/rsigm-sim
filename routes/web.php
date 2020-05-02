@@ -334,7 +334,7 @@ Route::group(
                         );
                     }
                 );
-            } 
+            }
         );
 
         Route::prefix('user')->group(
@@ -495,5 +495,12 @@ Route::group(
                 Route::post('update', 'SpesialisController@update');
             }
         );
+
+        Route::group(['prefix' => 'dgm'], function () {
+            Route::get('/', 'DokterGigiMudaController@index');
+            Route::get('profil', 'DokterGigiMudaController@profil');
+            Route::get('riwayat-transaksi', 'DokterGigiMudaController@riwayatTransaksi');
+            Route::get('datapasien', 'DokterGigiMudaController@dataPasien');
+        });
     }
 );
