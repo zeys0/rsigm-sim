@@ -19,7 +19,7 @@
                     <h3>Saldo</h3>
                 </div>
                 <div class="card-body">
-                    <h3>Rp</h3>
+                    <h3>Rp{{ number_format(Auth()->user()->deposit) }}</h3>
                 </div>
             </div>
         </div>
@@ -29,7 +29,7 @@
                     <h3>Pengeluaran Bulan Ini</h3>
                 </div>
                 <div class="card-body">
-                    <h3>Rp</h3>
+                    <h3>Rp{{ $dataPengeluaran }}</h3>
                 </div>
             </div>
         </div>
@@ -38,7 +38,7 @@
         <div class="col-md-12">
             <div class="card full-height">
                 <div class="card-header">
-                    <h3>Grafik Pengeluaran Bulanan Semester X</h3>
+                    <h3>Grafik Pengeluaran Bulanan Semester {{ $semester }}</h3>
                 </div>
                 <div class="card-body">
                     <canvas id="grafik-bulanan-dgm-bulanan"></canvas>
@@ -85,8 +85,13 @@
 @push('javascript')
 <script src="{{ asset('atlantis/js/plugin/chart.js/chart.min.js') }}"></script>
 <script>
+    @if($semester == 'Genap')
+        var bulan = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni'];
+    @elseif ($semester == 'Ganjil')
+        var bulan = ['Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    @endif
+
     var chart = $('#grafik-bulanan-dgm-bulanan');
-    var bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agus', 'Sept', 'Okt', 'Nov', 'Des'];
     var config = {
         type: 'line',
         data: {
@@ -103,7 +108,7 @@
                 backgroundColor: 'transparent',
                 fill: true,
                 borderWidth: 2,
-                data: [14,51,63,72,41,35,15,15,73,25,75,24]
+                data: [{{ implode(",", $riwayatPengeluaran) }}]
             }]
         },
         options : {
