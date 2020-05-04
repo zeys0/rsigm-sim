@@ -35,9 +35,7 @@ class DokterGigiMudaController extends Controller
             }
         }
 
-         $pendaftaran = RiwayatPasien::where('log_type', '=', 'Spesialis')->where('log_id', '=', 25)->where('pasien_id', '=', 45)->with('pendaftaran')->first()->pendaftaran->nomor_pendaftaran;
-
-        return view('pages.mahasiswa.index_dgm', compact('dataPasien', 'dataPengeluaran', 'month', 'semester', 'riwayatPengeluaran', 'pendaftaran'));
+        return view('pages.mahasiswa.index_dgm', compact('dataPasien', 'dataPengeluaran', 'month', 'semester', 'riwayatPengeluaran'));
     }
 
     /**
