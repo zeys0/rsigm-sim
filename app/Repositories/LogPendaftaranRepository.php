@@ -36,6 +36,35 @@ class LogPendaftaranRepository
         );
     }
 
+    /**
+     * Update referensi_id
+     * 
+     * @param $id           id pendaftaran
+     * @param $referensi_id id odontogram
+     * 
+     * @return mixed
+     */
+    public function updateReferensiId($id, $referensi_id)
+    {
+        return LogPendaftaran::where('id', '=', $id)->update(
+            [
+                'referensi_id' => $referensi_id
+            ]
+        );
+    }
+
+    /**
+     * Check referensi id jika tersedia
+     * 
+     * @param $referensi_id
+     * 
+     * @return boolean
+     */
+    public function checkReferensiId($referensi_id)
+    {
+        return LogPendaftaran::where('referensi_id', '=', $referensi_id)->count() == 0 ? true : false;
+    }
+
     protected function createNomorPendaftaran()
     {
         $defaultFormat = date('ymd-');

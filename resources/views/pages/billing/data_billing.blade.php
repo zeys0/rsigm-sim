@@ -633,5 +633,15 @@
     function formatRepoSelection(repo) {
         return repo.text || repo.text;
     }
+
+    $(document).ready(function() {
+        @if(session('error'))
+        swal({
+            title: "{{ session('error') }}",
+            icon: 'error',
+            type: 'error',
+        });
+        @endif
+    })
 </script>
 @endpush
