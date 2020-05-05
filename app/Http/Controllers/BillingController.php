@@ -500,6 +500,7 @@ class BillingController extends Controller
             $pasienId               = Pasien::where('nomor_rm', '=', $request->no_pasien)->first();
 
             try {
+                DB::beginTransaction();
                 //Create Pendaftaran & Riwayat Pasien
                 $pendaftaranId = $this->LogPendaftaranRepository->create(
                     $pasienId->id,
@@ -597,10 +598,12 @@ class BillingController extends Controller
                     ''
                 );
                 //Create Billing & Riawayat Pasien
+                DB::commit();
             } catch (\Exception $e) {
+                DB::rollback();
                 $response = [
                     'status' => false,
-                    'message' => 'Data gagal diimport'
+                    'message' => 'Data gagal diimport. Ada data yang belum lengkap'
                 ];
                 return redirect('billing')->with('error', $response['message']);
             }
