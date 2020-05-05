@@ -186,9 +186,6 @@
                                 icon: 'success'
                             });
                             location.reload();
-                            @php 
-                                $reloadFormFarmasi = true;
-                            @endphp
                         } else {
                             $('#overlay').hide();
                             swal({

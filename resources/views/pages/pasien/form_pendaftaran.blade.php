@@ -444,7 +444,7 @@
 </div>
 
 @endsection
-
+s
 @push('javascript')
 <!-- javascript body here -->
 
@@ -902,7 +902,7 @@
         placeholder: '-- Pilih Nama Pasien --',
         minimumInputLength: 3,
         templateResult: formatRepo,
-        templateSelection: formatRepoSelection
+        templateSelection: formatRepoSelection 
     });
 
     function formatRepo(repo) {

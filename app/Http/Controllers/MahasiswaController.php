@@ -1,11 +1,16 @@
 <?php
 
 namespace App\Http\Controllers;
-use App\User;
+
+use App\Http\Responses\SelectOptionResponse;
+use App\Users;
+use App\LogDeposit;
 use Illuminate\Http\Request;
+use App\Helpers\CustomHelpers;
 use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Auth;
 
 class MahasiswaController extends Controller
 {
@@ -16,7 +21,7 @@ class MahasiswaController extends Controller
 
     public function data(Request $request)
     {
-        $dataMahasiswa = User::where('users_groups_id', '2')->get(['id','name','username','email']);
+        $dataMahasiswa = Users::where('users_groups_id', '2')->get(['id','name','username','email']);
         return Datatables::of($dataMahasiswa)
             ->addColumn(
                 'action', 
@@ -63,7 +68,7 @@ class MahasiswaController extends Controller
             );
         }
 
-        $resultUpdate = User::where('id', '=', $request->id)
+        $resultUpdate = Users::where('id', '=', $request->id)
         ->update(
             [
                 'name'      => $request->nama_mahasiswa,
@@ -106,7 +111,7 @@ class MahasiswaController extends Controller
             );
         }
 
-        $resultUpdate = User::create(
+        $resultUpdate = Users::create(
             [
                 'name'      => $request->nama_mahasiswa,
                 'email'     => $request->email_mahasiswa,
@@ -140,7 +145,7 @@ class MahasiswaController extends Controller
             ]
         );
 
-        $resultDelete = user::where('id', $request->id)->delete();
+        $resultDelete = users::where('id', $request->id)->delete();
         if ($resultDelete) {
             $response   = array(
                 'status'    => true,
@@ -153,5 +158,81 @@ class MahasiswaController extends Controller
             );
         }
         return response()->json($response);
+    }
+
+    public function topUpMahasiswa()
+    {
+        return view('pages.mahasiswa.top_up_dgm');
+    }
+
+    public function getMahasiswa(Request $request)
+    {
+        $mahasiswaOption = Users::select('id', 'name', 'username', 'email', 'deposit')
+            ->where('deleted_at', '=', null)
+            ->where('users_groups_id', '2')
+            ->where(DB::raw('UPPER(name)'), 'like', '%'.strtoupper($request->q).'%')
+            ->orWhere(DB::raw('username'), 'like', '%'.$request->q.'%')
+            ->offset(0)
+            ->limit($request->page)
+            ->get();
+        return new SelectOptionResponse($mahasiswaOption);
+    }
+
+    public function insertSaldo(Request $request)
+    {
+
+        $validator =  [
+            'saldo'      => 'required', 
+            'nama_mahasiswa' => 'required',
+        ];
+
+        $validasi = Validator::make($request->all(), $validator);
+
+        if ($validasi->fails()) {
+            return response()
+            ->json(
+                [
+                    'status' => false,
+                    'message'   => 'Masukan Jumlah Saldo atau Mahasiswa'
+                ]
+            );
+        }
+
+        DB::beginTransaction();
+        try{
+
+            logDeposit::create(
+                [
+                    'mahasiswa_id' => $request->id, 
+                    'tanggal'      => date('Y-m-d: H:i:s'),
+                    'log_type'     => null, 
+                    'log_tabel'    => null, 
+                    'log_id'       => null, 
+                    'keterangan'   => "Top Up Deposit", 
+                    'deposit_in'   => CustomHelpers::parseNumber($request->saldo), 
+                    'deposit_out'  => CustomHelpers::parseNumber(0),
+                    'user_id'      => Auth::user()->id
+                ]
+            );
+
+            Users::where('id', $request->id)->increment('deposit', CustomHelpers::parseNumber($request->saldo));
+
+
+            DB::commit();
+            $response = [
+                'status' => true,
+                'message' => 'Top Up berhasil'
+            ];
+        }catch (\Exception $e) {
+            DB::rollback();
+            $response = [
+                'status' => false,
+                'message' => 'Gagal mengedit data'
+            ];
+            throw $e;
+        }
+
+        return response()->json($response);
+
     }
 }
