@@ -47,6 +47,7 @@ Route::group(
         Route::get('spesialis/pdf', 'MasterPrintLaporanController@lapSpesialisToPdf');
         Route::get('karyawan/getDokter', 'KaryawanController@getDokter');
         Route::get('pasien/getPasien', 'PasienController@getPasien');
+        Route::get('getMahasiswa', 'MahasiswaController@getMahasiswa');
 
         Route::prefix('dashboard')->group(
             function () {
@@ -84,9 +85,6 @@ Route::group(
                                 Route::post('delete', 'MahasiswaController@destroy');
                                 Route::post('data', 'MahasiswaController@data');
                                 Route::get('dataDetail', 'MahasiswaController@dataDetail');
-                                Route::get('getMahasiswa', 'MahasiswaController@getMahasiswa');
-                                Route::get('top-up', 'MahasiswaController@topUpMahasiswa');
-                                Route::post('deposit', 'MahasiswaController@insertSaldo');
                             }
                         );
 
@@ -254,6 +252,9 @@ Route::group(
                         Route::get('importFormKlinikIntegrasi', 'BillingController@getDataFormKlinikIntegrasi');
                         Route::get('getDataPasien', 'BillingController@getDataPasien');
                         Route::post('createBilling', 'BillingController@createFormKlinikIntegrasi');
+
+                        Route::get('top-up', 'MahasiswaController@topUpMahasiswa');
+                        Route::post('deposit', 'MahasiswaController@insertSaldo');
                     }
                 );
 

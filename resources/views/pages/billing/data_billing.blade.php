@@ -49,6 +49,9 @@
                 <h2 class="text-white pb-2 fw-bold">Billing</h2>
             </div>
             <div class="ml-md-auto py-2 py-md-0">
+                <button type="button" id="btn-topup" class="btn btn-white btn-border btn-round mr-2" style="border: 2px solid white !important; margin-bottom: 10px; font-weight: bold;">
+                    Top-Up Deposit DGM
+                </button>
                 <button type="button" id="btn-tambah" class="btn btn-white btn-border btn-round mr-2" style="border: 2px solid white !important; margin-bottom: 10px; font-weight: bold;">
                     Import data dari Klinik Integrasi
                 </button>
@@ -279,6 +282,10 @@
 
         $('#btn-tambah').on('click', function(){
             $('#modal-detail').modal('show');
+        });
+
+        $('#btn-topup').on('click', function(){
+            location.replace('{{ url("/billing/top-up") }}');
         });
 
         $('#nomor_pendaftaran').on('change', function(){

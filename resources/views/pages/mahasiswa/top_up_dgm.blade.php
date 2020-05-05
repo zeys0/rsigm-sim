@@ -93,7 +93,7 @@
     $('#nama_mahasiswa').select2({
         placeholder: "Pilih Nama Mahasiswa" ,
         ajax: {
-            url: '{{ url("admin/mahasiswa/getMahasiswa") }}',
+            url: '{{ url("/getMahasiswa") }}',
             dataType: 'json',
             delay: 500,
             data: function (params) {
@@ -175,7 +175,7 @@
                 $('#overlay').show();
                 var form_data = $('#saldo-form').serialize();
                 $.ajax({
-                    url: "{{ url('admin/mahasiswa/deposit') }}",
+                    url: "{{ url('billing/deposit') }}",
                     method: "POST",
                     data: form_data,
                     success: function (response) {
