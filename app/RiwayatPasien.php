@@ -53,4 +53,9 @@ class RiwayatPasien extends Model
     {
         return $this->belongsTo('App\MasterUnit', 'unit_id', 'id');
     }
+
+    public function pendaftaran()
+    {
+        return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');
+    }
 }
