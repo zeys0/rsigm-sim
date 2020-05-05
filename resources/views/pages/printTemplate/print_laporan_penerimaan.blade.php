@@ -87,7 +87,7 @@
                 @endforeach
             </td>
             <td style="vertical-align: middle; border: 1px solid black; width:40px; text-align: center;">{{ $detail->kode_tindakan }} </td>
-            <td style="vertical-align: middle; border: 1px solid black; width:170px"> {{ ($detail->layanan->tindakan) }} </td>
+            <td style="vertical-align: middle; border: 1px solid black; width:170px"> {{ ($detail->nama_tindakan) }} </td>
             <td style="vertical-align: middle; border: 1px solid black; width:100px; text-align: right; ">{{ number_format($detail->tarif_pembulatan) }}</td>
             @php
                 $total = $total + $detail->tarif_pembulatan;

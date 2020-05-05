@@ -27,7 +27,6 @@ class LaporanKeuanganController extends Controller
     {
         $dataPendapatan = LogTindakan::where(DB::raw('LEFT(created_at, 10)'), '>=', date('Y-m-d', strtotime($request->tanggal_awal)))
             ->where(DB::raw('LEFT(created_at, 10)'), '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))
-            ->with('layanan')
             ->with('pasien:id,nama,nomor_rm')
             ->with('tindakan_karyawan')
             ->get();
@@ -144,5 +143,10 @@ class LaporanKeuanganController extends Controller
         $html2pdf->writeHTML($content);
         $html2pdf->output($filename); 
 
+    }
+
+    public function jasaMedis() 
+    {
+        return view('pages.laporan_keuangan.laporan_keuangan_jasa_medis');
     }
 }

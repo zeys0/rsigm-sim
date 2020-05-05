@@ -159,8 +159,8 @@
                     { data: 'pasien.nomor_rm',                class: 'text-center', width: '100px' },
                     { data: 'pasien.nama' },
                     { data: 'dokter'                },
-                    { data: 'layanan.kode_tindakan' },
-                    { data: 'layanan.tindakan'      },
+                    { data: 'kode_tindakan' },
+                    { data: 'nama_tindakan'      },
                     { data: 'tarif',                class: 'text-right' }
                 ]
             });
