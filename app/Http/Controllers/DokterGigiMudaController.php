@@ -131,8 +131,8 @@ class DokterGigiMudaController extends Controller
                             ->where('pasien_id', '=', $dataPasien->pasien_id)
                             ->with('pendaftaran')->first();
                         return '<a href="' . url('pendaftaran/' . $logpendaftaranid['pendaftaran']['id']) . '" class="btn btn-xs btn-round btn-success">
-                            <i class="la flaticon-search-2"></i>
-                        </a>';
+                                    <i class="la flaticon-search-2"></i>
+                                </a>';
                     }
                 )
                 ->addColumn(
