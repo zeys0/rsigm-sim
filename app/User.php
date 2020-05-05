@@ -24,7 +24,7 @@ class User extends Authenticatable
      */
     protected $dates = ['deleted_at'];
 
-    protected $fillable = ['name', 'email', 'password', 'username', 'users_groups_id'];
+    protected $fillable = ['name', 'email', 'password', 'username', 'users_groups_id', 'deposit'];
 
     protected $hidden = [
         'password',

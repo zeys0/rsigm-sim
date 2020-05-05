@@ -84,6 +84,9 @@ Route::group(
                                 Route::post('delete', 'MahasiswaController@destroy');
                                 Route::post('data', 'MahasiswaController@data');
                                 Route::get('dataDetail', 'MahasiswaController@dataDetail');
+                                Route::get('getMahasiswa', 'MahasiswaController@getMahasiswa');
+                                Route::get('top-up', 'MahasiswaController@topUpMahasiswa');
+                                Route::post('deposit', 'MahasiswaController@insertSaldo');
                             }
                         );
 

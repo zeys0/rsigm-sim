@@ -10,7 +10,7 @@
     <div class="page-inner py-5">
         <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
             <div>
-                <h2 class="text-white pb-2 fw-bold">Top Up DGM</h2>
+                <h2 class="text-white pb-2 fw-bold">Top Up Saldo DGM</h2>
             </div>
         </div>
     </div>
@@ -20,7 +20,60 @@
     <div class="row mt--2">
         <div class="col-md-12">
             <div class="card full-height">
-                <div class="card-body">
+                <div class="card-body">  
+                    <form id="saldo-form" data-parsley-validate>
+                        <div class="row ">
+                            {{ csrf_field() }}
+                            <div class="col-md-12">
+                                <div class="form-group form-inline">
+                                    <label class="col-md-4 col-form-label" style="text-align: left;">Nama Mahasiswa</label>
+                                    <div class="col-md-8 p-0">
+                                        <input id="id" name="id" type="hidden">
+                                            <select name="nama_mahasiswa" id="nama_mahasiswa" class="form-group input-full select2" style="width: 100%;"></select>
+                                    </div> 
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group form-inline">
+                                    <label class="col-md-4 col-form-label" style="text-align: left;">Nomor Mahasiswa</label>
+                                    <div class="col-md-8 p-0">
+                                        <input type="text" disabled value="" id="nomor_mahasiswa" style="width: 100%;" class="form-control input-full">
+                                    </div> 
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group form-inline">
+                                    <label class="col-md-4 col-form-label" style="text-align: left;">Email Mahasiswa</label>
+                                    <div class="col-md-8 p-0">
+                                        <input type="text" disabled value="" id="email_mahaiswa" style="width: 100%;" class="form-control input-full">
+                                    </div> 
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group form-inline">
+                                    <label class="col-md-4 col-form-label" style="text-align: left;">Saldo</label>
+                                    <div class="col-md-8 p-0">
+                                        <input type="text" disabled id="saldo_mahasiswa" style="width: 100%;" class="form-control input-full rupiah">
+                                    </div> 
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group form-inline">
+                                    <label class="col-md-4 col-form-label" style="text-align: left;">Nilai Top-Up </label>
+                                    <div class="col-md-8 p-0">
+                                        <input type="input" value="0" name="saldo" id="saldo" style="width: 100%;" class="form-control rupiah" required
+                                        data-parsley-errors-messages-disabled>
+                                    </div> 
+                                </div>
+                            </div>
+                            <div class="col-md-12 pt-5"> 
+                                <div class="button-group text-right">
+                                    <button class="btn btn-warning">Batal</button>
+                                    <button id="btn-simpan" type="button" class="btn btn-success">Simpan</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form> 
                 </div>
             </div>
         </div>
@@ -32,166 +85,122 @@
 
 @push('javascript')
 <script type="text/javascript">
-    $(document).ready(function () {
-        var tabel = $('#tabel-data').DataTable({
-            paginate: true,
-            info: true,
-            sort: true,
-            processing: true,
-            serverSide: true,
-            order: [],
-            ajax: {
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                url: "{{ url('admin/pendidikan/data') }}",
-                method: 'POST',
+    var hasil;
+    $(document).ready(function(){
+        $('#saldo-form').parsley().validate();
+    });
+     
+    $('#nama_mahasiswa').select2({
+        placeholder: "Pilih Nama Mahasiswa" ,
+        ajax: {
+            url: '{{ url("admin/mahasiswa/getMahasiswa") }}',
+            dataType: 'json',
+            delay: 500,
+            data: function (params) {
+                return {
+                    q: params.term, // search term
+                    page: 30
+                };
             },
-            columns: [
-				{ data: 'DT_RowIndex', width: '40px', class: 'text-center', orderable: false, searchable: false },
-				{ data: 'pendidikan' },
-				{ data: 'action',      width: '50px', class: 'text-center', orderable: false, searchable: false }
-            ]
-        });
+            processResults: function (data, params) {
+                params.page = params.page || 1;
 
-        $('#btn-tambah').click(function () {
-            $('#header-modal').css('background-color', '#31CE36');
-            $('#header-modal').css('color', '#fff');
-            $('#modal-title').html('Tambah Data');
-            $('#btn-simpan').html('Simpan');
-            $('#btn-simpan').attr('class', 'btn btn-success');
-            $('#form-detail').attr('action', '{{ url("admin/pendidikan/store") }}')
-            $('#form-detail')[0].reset();
-            $('#ajax-method').val('POST')
-            $('#form-detail').parsley().validate();
-            $('#btn-simpan').attr('disabled', 'disabled');
-            $('#modal-detail').modal('show');
-            $('#nama').select();
-            $('#nama').focus();
-        });
+                return {
+                    results: data.items,
+                };
+            },
+            cache: true
+        },
+        minimumInputLength: 3,
+        templateResult: formatRepo,
+        templateSelection: formatRepoSelection 
+    });
+    function formatRepo(repo) {
+        if (repo.loading) {
+            return repo.text;
+        }
+        
+        var $container = $(
+            "<div class='select2-result-repository clearfix'>" +
+            "<div class='select2-result-repository__meta'>" +
+            "<div class='select2-result-repository__title' style='font-weight: bold;'></div>" +
+            "<div class='select2-result-repository__statistics'>" +
+            "<div class='select2-result-repository__number'>NIM: </div>" +
+            "<div class='select2-result-repository__money'><i class='fas fa-money-bill'></i> </div>" +
+            "</div>" +
+            "</div>" +
+            "</div>"
+        );
+        $container.find(".select2-result-repository__title").text(repo.name);
+        $container.find(".select2-result-repository__number").append(repo.username);
+        $container.find(".select2-result-repository__money").append('Rp. '+numeral(repo.deposit).format('0,0'));
+        return $container;
+    }
 
-        $('#tabel-data').on('click', '#btn-ubah', function () {
-            $('#header-modal').css('background-color', '#FFAD46');
-            $('#header-modal').css('color', '#fff');
-            $('#modal-title').html('Edit Data');
-            $('#btn-simpan').html('Simpan');
-            $('#btn-simpan').attr('class', 'btn btn-warning');
-            $('#form-detail').attr('action', '{{ url("admin/pendidikan/update") }}' + '/' + $(this)
-                .data(
-                    'id'), );
-            $('#ajax-method').val('PUT');
-            $('#id').val($(this).data('id'));
-            $('#pendidikan').val($(this).data('pendidikan'));
-            $('#btn-simpan').removeAttr('disabled');
-            $('#form-detail').parsley().validate();
-            $('#modal-detail').modal('show');
-            $('#nama').select();
-            $('#nama').focus();
-        });
+    function formatRepoSelection(repo) {
+        hasil = repo;
+        return repo.name || repo.name;
+    }
 
-        $('#tabel-data').on('click', '#btn-hapus', function () {
-            swal({
-                title: 'Hapus data',
-                text: "Apakah anda yakin akan menghapus data ini ?",
-                type: 'warning',
-                icon: "warning",
-                showLoaderOnConfirm: true,
-                buttons: {
-                    cancel: {
-                        visible: true,
-                        text: 'Batal',
-                        className: 'btn btn-warning'
-                    },
-                    confirm: {
-                        text: 'Hapus',
-                        className: 'btn btn-danger'
-                    }
+    $('#nama_mahasiswa').change( function ()
+    {
+        $('#email_mahaiswa').val(hasil.email);
+        $('#id').val(hasil.id);
+        $('#nomor_mahasiswa').val(hasil.username);
+        $('#saldo_mahasiswa').val(numeral(hasil.deposit).format('0,0')); 
+    });
+
+    $('#btn-simpan').click(function() 
+    {
+        swal({
+            title: "Apakah Anda yakin menyimpan data?",
+            text: "Data yang sudah tersimpan sudah tidak bisa diedit lagi",
+            icon: "warning",
+            type: "warning",
+            showCancelButton: true,
+            showLoaderOnConfirm: true,
+            buttons: {
+                cancel: {
+                    visible: true,
+                    text: 'Batal',
+                    className: 'btn btn-warning'
+                },
+                confirm: {
+                    text: 'Simpan',
+                    className: 'btn btn-success'
                 }
-            }).then((Delete) => {
-                if (Delete) {
-                    $.ajax({
-                        type: 'ajax',
-                        method: 'delete',
-                        url: '{{ url("admin/pendidikan/delete") }}' + '/' + $(this)
-                            .data(
-                                'id'),
-                        data: {
-                            "_token": "{{ csrf_token() }}",
-                            "id": $(this).data('id')
-                        },
-                        async: true,
-                        dataType: 'json',
-                        success: function (response) {
-                            tabel.ajax.reload();
-                            swal({
-                                title: response.message,
-                                type: 'success',
-                                icon: 'success'
-                            });
-                        },
-                        error: function (response) {
-                            tabel.ajax.reload();
-                            swal({
-                                title: response.message,
-                                type: 'error',
-                                icon: 'error'
-                            });
-                        }
-                    });
-                } else {
-                    swal.close();
-                }
-            });
-        });
-
-        $('#btn-simpan').on('click', function () {
-            if ($('#form-detail').parsley().validate() == true) {
+            }
+        }).then((Confirm)=>{
+            if(Confirm) {
                 $('#overlay').show();
-                $('#form-detail').ajaxForm({
+                var form_data = $('#saldo-form').serialize();
+                $.ajax({
+                    url: "{{ url('admin/mahasiswa/deposit') }}",
+                    method: "POST",
+                    data: form_data,
                     success: function (response) {
-                        if (response.status == true) {
-                            tabel.ajax.reload();
+                        if (response.status) {
+                            $('#overlay').hide();
                             swal({
                                 title: response.message,
                                 type: 'success',
                                 icon: 'success'
                             });
-                            $('#form-detail')[0].reset();
-                            $('#modal-detail').modal('hide');
+                            location.reload();
                         } else {
+                            $('#overlay').hide();
                             swal({
                                 title: response.message,
                                 type: 'error',
-                                icon: 'error'
+                                icon: 'error' 
                             });
+                            location.reload();
                         }
-                        $('#overlay').hide();
-                    },
-                    error: function () {
-                        swal({
-                            title: $('.modal-title').html(),
-                            type: 'error',
-                            icon: 'error'
-                        });
-                        $('#overlay').hide();
                     }
-                }).submit();
+                })
             }
-        });
 
-        $('#form-detail').on('keyup', function () {
-            var kosong = 0;
-            $('.required').each(function (i, obj) {
-                if ($(this).val() == '') {
-                    kosong = kosong + 1;
-                }
-            });
-            if (kosong > 0) {
-                $('#btn-simpan').attr('disabled', 'disabled');
-            } else {
-                $('#btn-simpan').removeAttr('disabled');
-            }
-        });
+        })
     });
 
 </script>
