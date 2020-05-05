@@ -258,4 +258,33 @@ class LaporanKeuanganController extends Controller
         $writer->save('php://output');
         exit;
     }
+
+    public function jasaMedisDataPdf(Request $request) 
+    {
+        $data['tanggal_awal']   = Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data['tanggal_akhir']  = Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data['printedBy']      = Auth::user()->name;
+        $data['printDate']      = date('d/m/Y H:i:s', strtotime(now()));
+        
+        $tanggal_awal   = date('Y-m-d', strtotime($request->tanggal_awal));
+        $tanggal_akhir  = date('Y-m-d', strtotime($request->tanggal_akhir));
+        $data['data']   =  DB::select(
+            "SELECT a.karyawan_id, b.nama, c.*, d.nomor_rm, d.nama AS nama_pasien
+            FROM log_tindakan_karyawan a
+                INNER JOIN karyawan b ON a.karyawan_id=b.id 
+                INNER JOIN log_tindakan c ON a.log_tindakan_id=c.id 
+                INNER JOIN pasien d ON c.pasien_id=d.id
+            WHERE a.sebagai LIKE 'Dokter%' AND LEFT(c.created_at,10)>='$tanggal_awal' AND
+                LEFT(c.created_at,10)<='$tanggal_akhir'
+            ORDER BY b.nama,c.id;"
+        );
+        
+        $filename       = "laporan_keuangan_jasa_medis".date('ymdHis').".pdf";
+        $content        = view('pages.printTemplate.print_laporan_jasa_medis', $data)->render();
+        $html2pdf       = new Html2Pdf('P', 'A4', 'en');
+        ob_end_clean();
+        $html2pdf->writeHTML($content);
+        $html2pdf->output($filename); 
+
+    }
 }
