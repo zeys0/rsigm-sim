@@ -105,12 +105,12 @@
                                             <tr>
                                                 <th style="text-align: center; vertical-align: middle;">No</th>
                                                 <th style="text-align: center; vertical-align: middle;">Dokter</th>
+                                                <th style="text-align: center; vertical-align: middle;">Tanggal</th>
                                                 <th style="text-align: center; vertical-align: middle;">No.RM</th>
                                                 <th style="text-align: center; vertical-align: middle;">Pasien</th>
-                                                <th style="text-align: center; vertical-align: middle;">Dokter</th>
                                                 <th style="text-align: center; vertical-align: middle;">Kode</th>
                                                 <th style="text-align: center; vertical-align: middle;">Tindakan</th>
-                                                <th style="text-align: center; vertical-align: middle;">Biaya</th>
+                                                <th style="text-align: center; vertical-align: middle;">Jasa Medis</th>
                                             </tr>
                                         </thead>
                                     </table>
@@ -146,7 +146,7 @@
                     headers:  {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    url:      "{{ url('/laporanKeuangan/penerimaan/data') }}",
+                    url:      "{{ url('/laporanKeuangan/jasaMedis/data') }}",
                     method:   'POST', 
                     data:     {
                         'tanggal_awal' : $('#tanggal_awal').val(),
@@ -154,14 +154,14 @@
                     }
                 },
                 columns: [
-                    { data: 'DT_RowIndex',                    class: 'text-center', width: '20px', orderable: false, searchable: false },
-                    { data: 'tanggal',                        class: 'text-center', width: '110px' },
-                    { data: 'pasien.nomor_rm',                class: 'text-center', width: '100px' },
-                    { data: 'pasien.nama' },
-                    { data: 'dokter'                },
-                    { data: 'layanan.kode_tindakan' },
-                    { data: 'layanan.tindakan'      },
-                    { data: 'tarif',                class: 'text-right' }
+                    { data: 'DT_RowIndex',          class: 'text-center', width: '20px', orderable: false, searchable: false },
+                    { data: 'nama'                },
+                    { data: 'tanggal',              class: 'text-center', width: '110px' },
+                    { data: 'nomor_rm',      class: 'text-center', width: '100px' },
+                    { data: 'nama_pasien'           },
+                    { data: 'kode_tindakan'         },
+                    { data: 'nama_tindakan'         },
+                    { data: 'jasa_medis',           class: 'text-right' }
                 ]
             });
         }
@@ -169,7 +169,7 @@
         function exportExcel() {
             var tanggal_awal  = $('#tanggal_awal').val(); 
             var tanggal_akhir = $('#tanggal_akhir').val();
-            window.location = '{{ url("laporanKeuangan/penerimaan/dataExcel?") }}' + 'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir;
+            window.location = '{{ url("laporanKeuangan/jasaMedis/dataExcel?") }}' + 'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir;
         }
 
         function exportPdf() {
@@ -186,7 +186,7 @@
             
             var status_finalisasi = 'All';
 
-            window.open ('{{ url("laporanKeuangan/penerimaan/dataPdf?") }}' +  
+            window.open ('{{ url("laporanKeuangan/jasaMedis/dataPdf?") }}' +  
             'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&status_finalisasi=' + status_finalisasi + '&filter_pasien='+ filter_pasien);
         }
     </script>

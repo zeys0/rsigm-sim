@@ -332,6 +332,15 @@ Route::group(
                                 Route::get('dataExcel', 'LaporanKeuanganController@pendapatanDataExcel');
                             }
                         );
+
+                        Route::prefix('jasaMedis')->group(
+                            function () {
+                                Route::get('/', 'LaporanKeuanganController@jasaMedis');
+                                Route::post('data', 'LaporanKeuanganController@jasaMedisData');
+                                Route::get('dataPdf', 'LaporanKeuanganController@jasaMedisDataPdf');
+                                Route::get('dataExcel', 'LaporanKeuanganController@jasaMedisDataExcel');
+                            }
+                        );
                     }
                 );
             } 

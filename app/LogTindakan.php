@@ -54,4 +54,10 @@ class LogTindakan extends Model
     {
         return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
     }
+
+    public function dokter()
+    {
+        return $this->hasMany('App\LogTindakanKaryawan', 'log_tindakan_id', 'id')
+            ->where('sebagai', 'LIKE', 'Dokter%');
+    }
 }
