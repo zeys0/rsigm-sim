@@ -113,6 +113,11 @@
                                                 <th style="text-align: center; vertical-align: middle;">Jasa Medis</th>
                                             </tr>
                                         </thead>
+                                        <tbody></tbody>
+                                        <tfoot>
+                                            <th colspan="7" style="text-align: center; vertical-align: middle; background-color: #d6d6d6;">GrandTotal</th>
+                                            <th style="text-align: right; vertical-align: middle; background-color: #d6d6d6;">0</th>
+                                        </tfoot>
                                     </table>
                                 </div>
                             </div>
@@ -162,7 +167,11 @@
                     { data: 'kode_tindakan'         },
                     { data: 'nama_tindakan'         },
                     { data: 'jasa_medis',           class: 'text-right' }
-                ]
+                ],
+                fnInitComplete: function(oSettings, json) {
+                    var api = this.api();
+                    $(api.column(7).footer()).html(numeral(json.total_sum).format());
+                }
             });
         }
 

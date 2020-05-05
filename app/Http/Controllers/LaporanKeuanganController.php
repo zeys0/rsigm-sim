@@ -169,9 +169,19 @@ class LaporanKeuanganController extends Controller
             WHERE a.sebagai LIKE 'Dokter%' AND LEFT(c.created_at,10)>='$tanggal_awal' AND
                 LEFT(c.created_at,10)<='$tanggal_akhir';"
         );
+
+        $dataJasaMedisSum  = DB::select(
+            "SELECT sum(c.jasa_medis) AS total_jasa_medis
+            FROM log_tindakan_karyawan a
+                INNER JOIN karyawan b ON a.karyawan_id=b.id 
+                INNER JOIN log_tindakan c ON a.log_tindakan_id=c.id 
+                INNER JOIN pasien d ON c.pasien_id=d.id
+            WHERE a.sebagai LIKE 'Dokter%' AND LEFT(c.created_at,10)>='$tanggal_awal' AND
+                LEFT(c.created_at,10)<='$tanggal_akhir';"
+        );
         
         return Datatables::of($dataJasaMedis)
-            // ->with('total_sum', $dataJasaMedis->sum('tarif_pembualatan'))
+            ->with('total_sum', (count($dataJasaMedisSum)==0 ? 0 : $dataJasaMedisSum[0]->total_jasa_medis))
             ->addColumn(
                 'tanggal', 
                 function ($dataJasaMedis) {
