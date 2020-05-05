@@ -24,7 +24,7 @@ class DokterGigiMudaController extends Controller
         $semester           = $month >= 6 ? 'Ganjil' : 'Genap';
         $dataPasien         = RiwayatPasien::where('deleted_at', '=', null)->where('log_type', '=', 'Billing')->with(['pasien', 'pendaftaran'])->orderBy('id', 'desc')->limit(5)->get();
         $dataPengeluaran    = LogDeposit::where('mahasiswa_id', '=', Auth()->user()->username)->whereMonth('created_at', $month)->whereYear('created_at', $year)->sum('deposit_out');
-        
+
         if ($semester == 'Genap') {
             for ($indexBulan = 1; $indexBulan <= 6; $indexBulan++) {
                 $riwayatPengeluaran[] = LogDeposit::where('mahasiswa_id', '=', Auth()->user()->username)->whereMonth('created_at', $indexBulan)->whereYear('created_at', $year)->sum('deposit_out');
@@ -126,7 +126,13 @@ class DokterGigiMudaController extends Controller
                 ->addColumn(
                     'action',
                     function ($dataPasien) {
-                        return '';
+                        $logpendaftaranid = RiwayatPasien::where('log_type', '=', $dataPasien->log_type)
+                            ->where('log_id', '=', $dataPasien->log_id)
+                            ->where('pasien_id', '=', $dataPasien->pasien_id)
+                            ->with('pendaftaran')->first();
+                        return '<a href="' . url('pendaftaran/' . $logpendaftaranid['pendaftaran']['id']) . '" class="btn btn-xs btn-round btn-success">
+                            <i class="la flaticon-search-2"></i>
+                        </a>';
                     }
                 )
                 ->addColumn(
@@ -135,18 +141,18 @@ class DokterGigiMudaController extends Controller
                         $nomor_pendaftaran = RiwayatPasien::where('log_type', '=', $dataPasien->log_type)
                             ->where('log_id', '=', $dataPasien->log_id)
                             ->where('pasien_id', '=', $dataPasien->pasien_id)
-                            ->with('pendaftaran')->first(); 
+                            ->with('pendaftaran')->first();
                         return $nomor_pendaftaran['pendaftaran']['nomor_pendaftaran'];
                     }
                 )
                 ->addColumn(
                     'datetime',
                     function ($dataPasien) {
-                        $nomor_pendaftaran = RiwayatPasien::where('log_type', '=', $dataPasien->log_type)
+                        $datetime = RiwayatPasien::where('log_type', '=', $dataPasien->log_type)
                             ->where('log_id', '=', $dataPasien->log_id)
                             ->where('pasien_id', '=', $dataPasien->pasien_id)
-                            ->with('pendaftaran')->first(); 
-                        return $nomor_pendaftaran['pendaftaran']['datetime'];
+                            ->with('pendaftaran')->first();
+                        return $datetime['pendaftaran']['datetime'];
                     }
                 )
                 ->addIndexColumn()
