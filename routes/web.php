@@ -342,6 +342,7 @@ Route::group(
                                 Route::get('/', 'LaporanKeuanganController@jasaMedis');
                                 Route::post('data', 'LaporanKeuanganController@jasaMedisData');
                                 Route::get('dataPdf', 'LaporanKeuanganController@jasaMedisDataPdf');
+                                Route::get('dataPdf_v2', 'LaporanKeuanganController@jasaMedisDataPdf_v2');
                                 Route::get('dataExcel', 'LaporanKeuanganController@jasaMedisDataExcel');
                             }
                         );
