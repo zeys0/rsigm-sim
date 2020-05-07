@@ -506,8 +506,9 @@ class BillingController extends Controller
                     $pasienId->id,
                     2,                  // Masuk ke Instalasi Rawat Jalan => 2
                     17,                 // Billing
-                    array()              // Array kosong
+                    array()             // Array kosong
                 )->id;
+                //TODO: perbaikan di LogPendaftaranRepository penambahan satu parameter untuk referensi_id
                 $this->LogPendaftaranRepository->updateReferensiId($pendaftaranId, $dataKlinikIntegrasi[1]->idodontogram);
 
                 $this->RiwayatPasienRepository->create(
