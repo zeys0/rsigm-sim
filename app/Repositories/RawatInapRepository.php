@@ -156,6 +156,13 @@ class RawatInapRepository implements LogRepository
                     ]
                 )->id;
             }
+
+            RiwayatPasien::where('log_pendaftaran_id', '=', $dataTindakan['log_pendaftaran_id'])->where('log_type', '=', 'Rawat Inap')->where('log_id', '=', $dataTindakan['log_id'])->update(
+                [
+                    'log_status' => 'Done'
+                ]
+            );
+
             DB::commit();
             $response = array(
                 'status' => true,
