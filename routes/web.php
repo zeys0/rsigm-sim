@@ -4,7 +4,7 @@ Route::get(
     '/',
     function () {
         if (Auth::check()) {
-            return redirect('home');
+            return redirect(Auth::user()->users_groups->users_groups_menu_default->users_menu->menu_link);
         } else {
             return view('auth.login');
         }

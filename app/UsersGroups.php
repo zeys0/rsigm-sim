@@ -27,7 +27,19 @@ class UsersGroups extends Model
 
     public function users_groups_get_menu_all()
     {
-        return $this->hasMany('App\UsersGroupsGetMenu', 'users_groups_id', 'id');
+        return $this->hasMany('App\UsersGroupsGetMenu', 'id', 'users_groups_id');
+    }
+
+    public function users_groups_menu_default() 
+    {
+        return $this->belongsTo('App\UsersGroupsGetMenu', 'id', 'users_groups_id')
+            ->whereHas(
+                'users_menu', 
+                function ($query) {
+                    $query->where('menu_is_main', '=', 0);
+                    $query->where('menu_sort', '=', 0);
+                }
+            );
     }
 
     public function users()
