@@ -34,6 +34,7 @@
                                     <th>Nama Mahasiswa</th>
                                     <th>No Mahasiswa</th> 
                                     <th>Email Mahasiswa</th>
+                                    <th>Saldo</th>
                                     <th><i class="icon-grid"></i></th>
                                 </tr>
                             </thead>
@@ -114,6 +115,7 @@
             { data: 'name' },
             { data: 'username'},
             { data: 'email'},
+            { data: 'deposit', class:"text-right"},
             { data: 'action',                 width: '50px',  class: 'text-center', }
             ]
         });
