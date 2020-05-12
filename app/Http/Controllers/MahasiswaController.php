@@ -14,44 +14,65 @@ use Illuminate\Support\Facades\Auth;
 
 class MahasiswaController extends Controller
 {
+    /**
+     * Halaman index data mahasiswa
+     * 
+     * @return view
+     */
     public function index()
     {
-        return view('pages.mahasiswa.data_mahasiswa'); 
+        return view('pages.mahasiswa.data_mahasiswa');
     }
 
+    /**
+     * FUngsi untuk get data mahasiswa
+     * 
+     * @param $request menerima data request
+     * 
+     * @return datatables
+     */
     public function data(Request $request)
     {
-        $dataMahasiswa = Users::where('users_groups_id', '2')->get(['id','name','username','email']);
-        return Datatables::of($dataMahasiswa)
-            ->addColumn(
-                'action', 
-                function ($data) {
-                    return '<div class="btn-group">
+        if ($request->ajax()) {
+            $dataMahasiswa = Users::where('users_groups_id', '2')->get(['id', 'name', 'username', 'email', 'deposit']);
+            return Datatables::of($dataMahasiswa)
+                ->addColumn(
+                    'action',
+                    function ($data) {
+                        return '<div class="btn-group">
                                 <button id="btn-ubah" class="btn btn-xs btn-warning" 
-                                    data-id="'                  .$data->id                       . '" 
-                                    data-nama-mahasiswa="'      .$data->name                     . '" 
-                                    data-nomor-mahasiswa="'     .$data->username                        . '"
-                                    data-email-mahasiswa="'     .$data->email                     . '"
+                                    data-id="'                  . $data->id                       . '" 
+                                    data-nama-mahasiswa="'      . $data->name                     . '" 
+                                    data-nomor-mahasiswa="'     . $data->username                        . '"
+                                    data-email-mahasiswa="'     . $data->email                     . '"
                                     ><i class="icon-note"></i>
                                 </button>
                                 <button id="btn-hapus" class="btn btn-xs btn-danger" 
-                                    data-id=            "'      .$data->id                           . '" 
-                                    data-nama-mahasiswa="'      .$data->name                         . '" 
-                                    data-nomor-mahasiswa="'     .$data->username                            . '"
-                                    data-email-mahasiswa="'     .$data->email                         . '"
+                                    data-id=            "'      . $data->id                           . '" 
+                                    data-nama-mahasiswa="'      . $data->name                         . '" 
+                                    data-nomor-mahasiswa="'     . $data->username                            . '"
+                                    data-email-mahasiswa="'     . $data->email                         . '"
                                     ><i class="icon-trash"></i>
                                 </button>
                             </div>';
-                }
-            )
-            ->addIndexColumn()
-            ->make(true);
+                    }
+                )
+                ->addColumn(
+                    'deposit',
+                    function ($data) {
+                        return number_format($data->deposit);
+                    }
+                )
+                ->addIndexColumn()
+                ->rawColumns(['action', 'deposit'])
+                ->make(true);
+        }
     }
 
     public function update(Request $request)
     {
         $validator =  [
-            'nama_mahasiswa'      => 'required', 
+            'nama_mahasiswa'      => 'required',
             'nomor_mahasiswa'     => 'required',
             'email_mahasiswa'      => 'required',
         ];
@@ -60,22 +81,22 @@ class MahasiswaController extends Controller
 
         if ($validasi->fails()) {
             return response()
-            ->json(
-                [
-                    'status' => false,
-                    'message'   => 'Email atau NIM sudah terdaftar!'
-                ]
-            );
+                ->json(
+                    [
+                        'status' => false,
+                        'message'   => 'Email atau NIM sudah terdaftar!'
+                    ]
+                );
         }
 
         $resultUpdate = Users::where('id', '=', $request->id)
-        ->update(
-            [
-                'name'      => $request->nama_mahasiswa,
-                'email'     => $request->email_mahasiswa,
-                'username'  => $request->nomor_mahasiswa
-            ]
-        );
+            ->update(
+                [
+                    'name'      => $request->nama_mahasiswa,
+                    'email'     => $request->email_mahasiswa,
+                    'username'  => $request->nomor_mahasiswa
+                ]
+            );
 
         if ($resultUpdate) {
             $response   = array(
@@ -94,7 +115,7 @@ class MahasiswaController extends Controller
     public function create(Request $request)
     {
         $validator =  [
-            'nama_mahasiswa'      => 'required', 
+            'nama_mahasiswa'      => 'required',
             'nomor_mahasiswa'     => 'required|unique:users,username,NULL,id,deleted_at,NULL',
             'email_mahasiswa'      => 'required|unique:users,email,NULL,id,deleted_at,NULL',
         ];
@@ -103,19 +124,19 @@ class MahasiswaController extends Controller
 
         if ($validasi->fails()) {
             return response()
-            ->json(
-                [
-                    'status' => false,
-                    'message'   => 'Email atau NIM sudah terdaftar!'
-                ]
-            );
+                ->json(
+                    [
+                        'status' => false,
+                        'message'   => 'Email atau NIM sudah terdaftar!'
+                    ]
+                );
         }
 
         $resultUpdate = Users::create(
             [
                 'name'      => $request->nama_mahasiswa,
                 'email'     => $request->email_mahasiswa,
-                'username'  => $request->nomor_mahasiswa, 
+                'username'  => $request->nomor_mahasiswa,
                 'users_groups_id' => '2',
                 'password'  => bcrypt($request->nomor_mahasiswa),
             ]
@@ -132,8 +153,7 @@ class MahasiswaController extends Controller
                 'message'   => 'Tambah data gagal.'
             );
         }
-        return response()->json($response); 
-
+        return response()->json($response);
     }
 
     public function destroy(Request $request)
@@ -170,8 +190,8 @@ class MahasiswaController extends Controller
         $mahasiswaOption = Users::select('id', 'name', 'username', 'email', 'deposit')
             ->where('deleted_at', '=', null)
             ->where('users_groups_id', '2')
-            ->where(DB::raw('UPPER(name)'), 'like', '%'.strtoupper($request->q).'%')
-            ->orWhere(DB::raw('username'), 'like', '%'.$request->q.'%')
+            ->where(DB::raw('UPPER(name)'), 'like', '%' . strtoupper($request->q) . '%')
+            ->orWhere(DB::raw('username'), 'like', '%' . $request->q . '%')
             ->offset(0)
             ->limit($request->page)
             ->get();
@@ -182,7 +202,7 @@ class MahasiswaController extends Controller
     {
 
         $validator =  [
-            'saldo'      => 'required', 
+            'saldo'      => 'required',
             'nama_mahasiswa' => 'required',
         ];
 
@@ -190,26 +210,26 @@ class MahasiswaController extends Controller
 
         if ($validasi->fails()) {
             return response()
-            ->json(
-                [
-                    'status' => false,
-                    'message'   => 'Masukan Jumlah Saldo atau Mahasiswa'
-                ]
-            );
+                ->json(
+                    [
+                        'status' => false,
+                        'message'   => 'Masukan Jumlah Saldo atau Mahasiswa'
+                    ]
+                );
         }
 
         DB::beginTransaction();
-        try{
+        try {
 
             logDeposit::create(
                 [
-                    'mahasiswa_id' => $request->id, 
+                    'mahasiswa_id' => $request->id,
                     'tanggal'      => date('Y-m-d: H:i:s'),
-                    'log_type'     => null, 
-                    'log_tabel'    => null, 
-                    'log_id'       => null, 
-                    'keterangan'   => "Top Up Deposit", 
-                    'deposit_in'   => CustomHelpers::parseNumber($request->saldo), 
+                    'log_type'     => null,
+                    'log_tabel'    => null,
+                    'log_id'       => null,
+                    'keterangan'   => "Top Up Deposit",
+                    'deposit_in'   => CustomHelpers::parseNumber($request->saldo),
                     'deposit_out'  => CustomHelpers::parseNumber(0),
                     'user_id'      => Auth::user()->id
                 ]
@@ -223,7 +243,7 @@ class MahasiswaController extends Controller
                 'status' => true,
                 'message' => 'Top Up berhasil'
             ];
-        }catch (\Exception $e) {
+        } catch (\Exception $e) {
             DB::rollback();
             $response = [
                 'status' => false,
@@ -233,6 +253,5 @@ class MahasiswaController extends Controller
         }
 
         return response()->json($response);
-
     }
 }
