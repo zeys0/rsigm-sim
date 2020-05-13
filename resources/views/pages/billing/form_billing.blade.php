@@ -343,6 +343,7 @@
                 subTotal += numeral($('#tarifPembulatan-{{$dataBillingSubTotal->id}}-' + log_id).val()).value();
             @endforeach
             $('#subTotal-' + log_id).html('<b>Rp' + numeral(subTotal).format('0,0') + '</b>');
+            $('#subTotalAsli-' + log_id).val(subTotal);
         }
 
         function updateTarif(id, log_id) {
