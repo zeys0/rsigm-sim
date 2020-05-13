@@ -67,7 +67,7 @@ class BillingController extends Controller
                             'harga_jual'        => CustomHelpers::parseNumber($hargaJual),
                             'jasa_medis'        => CustomHelpers::parseNumber($request->jasaMedis[$i]),
                             'tarif'             => CustomHelpers::parseNumber($tarif),
-                            'tarif_pembulatan'  => ceil($tarif),
+                            'tarif_pembulatan'  => ceil($tarif / 1000) * 1000,
                             'user_id'           => Auth::user()->id
                         ]
                     );
@@ -83,45 +83,45 @@ class BillingController extends Controller
                     ]
                 );
 
-                $logType = RiwayatPasien::select('log_type')->where('log_pendaftaran_id', '=', $request->logPendaftaranId)->get();
-                foreach ($logType as $tipe_log) {
-                    switch ($tipe_log->log_type) {
-                        case "Rawat Inap":
-                            LogRawatInap::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-                                [
-                                    'status' => 'Done'
-                                ]
-                            );
-                            break;
-                        case "Spesialis":
-                            LogSpesialis::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-                                [
-                                    'status' => 'Done'
-                                ]
-                            );
-                            break;
-                        case "IGD":
-                            LogIgd::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-                                [
-                                    'status' => 'Done'
-                                ]
-                            );
-                            break;
-                        case "Oral Screening":
-                            LogOralScreening::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-                                [
-                                    'status' => 'Done'
-                                ]
-                            );
-                            break;
-                        default:
-                    }
-                }
-                RiwayatPasien::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-                    [
-                        'log_status' => 'Done'
-                    ]
-                );
+                // $logType = RiwayatPasien::select('log_type')->where('log_pendaftaran_id', '=', $request->logPendaftaranId)->get();
+                // foreach ($logType as $tipe_log) {
+                //     switch ($tipe_log->log_type) {
+                //         case "Rawat Inap":
+                //             LogRawatInap::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                //                 [
+                //                     'status' => 'Done'
+                //                 ]
+                //             );
+                //             break;
+                //         case "Spesialis":
+                //             LogSpesialis::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                //                 [
+                //                     'status' => 'Done'
+                //                 ]
+                //             );
+                //             break;
+                //         case "IGD":
+                //             LogIgd::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                //                 [
+                //                     'status' => 'Done'
+                //                 ]
+                //             );
+                //             break;
+                //         case "Oral Screening":
+                //             LogOralScreening::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                //                 [
+                //                     'status' => 'Done'
+                //                 ]
+                //             );
+                //             break;
+                //         default:
+                //     }
+                // }
+                // RiwayatPasien::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                //     [
+                //         'log_status' => 'Done'
+                //     ]
+                // );
                 DB::commit();
                 $response = [
                     'status'    => true,

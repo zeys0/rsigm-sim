@@ -33,14 +33,16 @@
                                                                 <th>No</th>
                                                                 <th>Kode</th>
                                                                 <th>Nama Tindakan</th>
-                                                                <th style="display: none;">Jenis Tarif</th>
-                                                                <th style="display: none;">Fixed Cost</th>
-                                                                <th style="display: none;">Variabel Cost</th>
-                                                                <th style="display: none;">Total Cost</th>
-                                                                <th style="display: none;">Laba</th>
-                                                                <th style="display: none;">Harga Jual</th>
-                                                                <th style="display: none;">Jasa Medis</th>
-                                                                <th style="display: none;">Tarif</th>
+                                                                @if(\Request::is('laporan_billing_admin/*'))
+                                                                    <th>Jenis Tarif</th>
+                                                                    <th>Fixed Cost</th>
+                                                                    <th>Variabel Cost</th>
+                                                                    <th>Total Cost</th>
+                                                                    <th>Laba</th>
+                                                                    <th>Harga Jual</th>
+                                                                    <th>Jasa Medis</th>
+                                                                    <th>Tarif</th>
+                                                                @endif
                                                                 <th>Tarif</th>
                                                             </thead>
                                                             <tbody>
@@ -52,59 +54,64 @@
                                                                             <td>{{ $loop->iteration }}</td>
                                                                             <td>{{ $dataBilling->kode_tindakan }}</td>
                                                                             <td>{{ $dataBilling->nama_tindakan }}</td>
-                                                                            <td style="display: none;">{{ $dataBilling->nama_tarif_jenis }}
-                                                                            </td>
-                                                                            <td style="display: none;">
-                                                                                <input type="text" min="0"
-                                                                                    class="form-control input-table rupiah"
-                                                                                    name="fixedCost[]" id="fixedCost-{{ $dataBilling->id }}"
-                                                                                    value="{{ number_format($dataBilling->fixed_cost) }}">
-                                                                            </td>
-                                                                            <td style="display: none;">
-                                                                                <input type="text" min="0"
-                                                                                    class="form-control input-table rupiah"
-                                                                                    name="variabelCost[]"
-                                                                                    id="variabelCost-{{ $dataBilling->id }}"
-                                                                                    value="{{ number_format($dataBilling->variable_cost) }}">
-                                                                            </td>
-                                                                            <td style="display: none;">
-                                                                                <input type="text" min="0"
-                                                                                    class="form-control input-table rupiah"
-                                                                                    name="totalCost[]" id="totalCost-{{ $dataBilling->id }}"
-                                                                                    value="{{ number_format($dataBilling->total_cost) }}">
-                                                                            </td>
-                                                                            <td style="display: none;">
-                                                                                <input type="text" min="0"
-                                                                                    class="form-control input-table rupiah" name="laba[]"
-                                                                                    id="laba-{{ $dataBilling->id }}"
-                                                                                    value="{{ number_format($dataBilling->laba) }}">
-                                                                            </td>
-                                                                            <td style="display: none;">
-                                                                                <input type="text" min="0"
-                                                                                    class="form-control input-table rupiah"
-                                                                                    name="hargaJual[]" id="hargaJual-{{ $dataBilling->id }}"
-                                                                                    value="{{ number_format($dataBilling->harga_jual) }}">
-                                                                            </td>
-                                                                            <td style="display: none;">
-                                                                                <input type="text" min="0"
-                                                                                    class="form-control input-table rupiah"
-                                                                                    name="jasaMedis[]" id="jasaMedis-{{ $dataBilling->id }}"
-                                                                                    value="{{ number_format($dataBilling->jasa_medis) }}">
-                                                                            </td>
-                                                                            <td style="display: none;">
-                                                                                <input type="text" min="0"
-                                                                                    class="form-control input-table rupiah"
-                                                                                    id="tarif-{{ $dataBilling->id }}" name="tarif[]"
-                                                                                    value="{{ number_format($dataBilling->tarif) }}">
-                                                                            </td>
-                                                                            <td style="text-align: right;">
-                                                                                <input type="hidden" min="0"
+                                                                            @if(\Request::is('laporan_billing_admin/*'))
+                                                                                <td>{{ $dataBilling->nama_tarif_jenis }}
+                                                                                </td>
+                                                                                <td>
+                                                                                    <input type="text" min="0"
+                                                                                        class="form-control input-table rupiah"
+                                                                                        name="fixedCost[]" id="fixedCost-{{ $dataBilling->id }}"
+                                                                                        value="{{ number_format($dataBilling->fixed_cost) }}">
+                                                                                </td>
+                                                                                <td>
+                                                                                    <input type="text" min="0"
+                                                                                        class="form-control input-table rupiah"
+                                                                                        name="variabelCost[]"
+                                                                                        id="variabelCost-{{ $dataBilling->id }}"
+                                                                                        value="{{ number_format($dataBilling->variable_cost) }}">
+                                                                                </td>
+                                                                                <td>
+                                                                                    <input type="text" min="0"
+                                                                                        class="form-control input-table rupiah"
+                                                                                        name="totalCost[]" id="totalCost-{{ $dataBilling->id }}"
+                                                                                        value="{{ number_format($dataBilling->total_cost) }}">
+                                                                                </td>
+                                                                                <td>
+                                                                                    <input type="text" min="0"
+                                                                                        class="form-control input-table rupiah" name="laba[]"
+                                                                                        id="laba-{{ $dataBilling->id }}"
+                                                                                        value="{{ number_format($dataBilling->laba) }}">
+                                                                                </td>
+                                                                                <td>
+                                                                                    <input type="text" min="0"
+                                                                                        class="form-control input-table rupiah"
+                                                                                        name="hargaJual[]" id="hargaJual-{{ $dataBilling->id }}"
+                                                                                        value="{{ number_format($dataBilling->harga_jual) }}">
+                                                                                </td>
+                                                                                <td>
+                                                                                    <input type="text" min="0"
+                                                                                        class="form-control input-table rupiah"
+                                                                                        name="jasaMedis[]" id="jasaMedis-{{ $dataBilling->id }}"
+                                                                                        value="{{ number_format($dataBilling->jasa_medis) }}">
+                                                                                </td>
+                                                                                <td>
+                                                                                    <input type="text" min="0"
+                                                                                        class="form-control input-table rupiah"
+                                                                                        id="tarif-{{ $dataBilling->id }}" name="tarif[]"
+                                                                                        value="{{ number_format($dataBilling->tarif) }}">
+                                                                                </td>
+                                                                                <td style="text-align: right;">
+                                                                                    <input type="text" min="0" readonly
                                                                                     class="form-control input-table rupiah"
                                                                                     name="tarifPembulatan[]"
                                                                                     id="tarifPembulatan-{{ $dataBilling->id }}-{{ $dataBilling->log_id }}"
                                                                                     value="{{ number_format($dataBilling->tarif_pembulatan) }}">
+                                                                                </td>
+                                                                            @else
+                                                                            <td style="text-align: right;">
                                                                                 {{ number_format($dataBilling->tarif_pembulatan) }}
                                                                             </td>
+                                                                            @endif
                                                                         </tr>
                                                                         @php
                                                                             $subTotal[$log_id] += $dataBilling->tarif_pembulatan;
@@ -114,7 +121,7 @@
                                                                 @endforeach
                                                                 <tr>
                                                                     <td colspan="3" class="text-right"><span style="font-size: 20px;"><b>Sub Total</b></span></td>
-                                                                    <td colspan="2" class="text-right">
+                                                                    <td @if(\Request::is('laporan_billing_admin/*')) colspan="9" @else colspan="2" @endif class="text-right">
                                                                         <span style="font-size: 20px;"
                                                                             id="subTotal-{{$log_id}}"><b>Rp. {{ number_format($subTotal[$log_id]) }}</b>
                                                                         </span>
@@ -200,6 +207,7 @@
                                             <div class="col-md-6"></div>
                                             <div class="col-md-6">
                                                 <div class="form-group row">
+                                                    <input type="hidden" id="grandTotalFarmasi" value="{{ array_sum($totalFarmasi) }}">
                                                     <label for="billingGrandTotal" class="col-sm-4 col-form-label">Grand Total (Rp)</label>
                                                     <div class="col-sm-8">
                                                         <input type="text" class="form-control rupiah" id="billingGrandTotal" readonly value="{{ array_sum($subTotal) + array_sum($totalFarmasi) }}">
@@ -300,11 +308,12 @@
     <script>
         function checkAllGrandTotal() {
             var billingGrandTotal = 0;
+            var grandTotalFarmasi = $('#grandTotalFarmasi').val();
             @foreach ($riwayatBilling as $dataBillingJs)
                 billingGrandTotal += numeral($('#tarifPembulatan-{{$dataBillingJs->id}}-{{$dataBillingJs->log_id}}').val()).value();
             @endforeach
-            $('#billingGrandTotal').val(numeral(billingGrandTotal).format('0,0'));
-            $('#billingGrandTotalAsli').val(billingGrandTotal);
+            $('#billingGrandTotal').val(numeral(parseInt(billingGrandTotal) + parseInt(grandTotalFarmasi)).format('0,0'));
+            $('#billingGrandTotalAsli').val(parseInt(billingGrandTotal) + parseInt(grandTotalFarmasi));
         }
 
         function updateGrandTotal() {
@@ -341,7 +350,7 @@
             $('#hargaJual-' + id).val(numeral(numeral($('#totalCost-' + id).val()).value() + numeral($('#laba-' + id).val()).value()).format('0,0'));
             $('#tarif-' + id).val(numeral(numeral($('#hargaJual-' + id).val()).value() + numeral($('#jasaMedis-' + id).val()).value()).format('0,0'));
             var tarif = numeral($('#tarif-' + id).val()).value();
-            $('#tarifPembulatan-' + id + '-' + log_id).val(numeral(Math.round(tarif)).format('0,0'));
+            $('#tarifPembulatan-' + id + '-' + log_id).val(numeral(Math.ceil(tarif / 1000) * 1000).format('0,0'));
             checkAllGrandTotal();
             updateSubTotal(log_id);
             updateGrandTotal();

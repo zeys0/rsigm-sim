@@ -62,6 +62,7 @@ Route::group(
 
                 Route::get('home', 'HomeController@index');
                 Route::get('testForm', 'PendaftaranController@testForm');
+                Route::get('laporan_billing_admin/{id}', 'PendaftaranController@detailKunjunganPasien');
 
                 Route::prefix('admin')->group(
                     function () {
