@@ -18,19 +18,32 @@ use Yajra\DataTables\Facades\DataTables;
 
 class MahasiswaController extends Controller
 {
+    /**
+     * Halaman index data mahasiswa
+     * 
+     * @return view
+     */
     public function index()
     {
         return view('pages.mahasiswa.data_mahasiswa');
     }
 
+    /**
+     * FUngsi untuk get data mahasiswa
+     * 
+     * @param $request menerima data request
+     * 
+     * @return datatables
+     */
     public function data(Request $request)
     {
-        $dataMahasiswa = Users::where('users_groups_id', '2')->get(['id', 'name', 'username', 'email']);
-        return Datatables::of($dataMahasiswa)
-            ->addColumn(
-                'action',
-                function ($data) {
-                    return '<div class="btn-group">
+        if ($request->ajax()) {
+            $dataMahasiswa = Users::where('users_groups_id', '2')->get(['id', 'name', 'username', 'email', 'deposit']);
+            return Datatables::of($dataMahasiswa)
+                ->addColumn(
+                    'action',
+                    function ($data) {
+                        return '<div class="btn-group">
                                 <button id="btn-ubah" class="btn btn-xs btn-warning" 
                                     data-id="'                  . $data->id                       . '" 
                                     data-nama-mahasiswa="'      . $data->name                     . '" 
@@ -46,10 +59,18 @@ class MahasiswaController extends Controller
                                     ><i class="icon-trash"></i>
                                 </button>
                             </div>';
-                }
-            )
-            ->addIndexColumn()
-            ->make(true);
+                    }
+                )
+                ->addColumn(
+                    'deposit',
+                    function ($data) {
+                        return number_format($data->deposit);
+                    }
+                )
+                ->addIndexColumn()
+                ->rawColumns(['action', 'deposit'])
+                ->make(true);
+        }
     }
 
     public function update(Request $request)
