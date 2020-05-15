@@ -2,15 +2,19 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Responses\SelectOptionResponse;
-use App\Users;
-use App\LogDeposit;
 use Illuminate\Http\Request;
-use App\Helpers\CustomHelpers;
 use Illuminate\Support\Facades\DB;
-use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
+
+use App\Http\Responses\SelectOptionResponse;
+
+use App\Users;
+use App\LogDeposit;
+
+use App\Helpers\CustomHelpers;
+
+use Yajra\DataTables\Facades\DataTables;
 
 class MahasiswaController extends Controller
 {
@@ -224,7 +228,7 @@ class MahasiswaController extends Controller
             logDeposit::create(
                 [
                     'mahasiswa_id' => $request->id,
-                    'tanggal'      => date('Y-m-d: H:i:s'),
+                    'tanggal'      => date('Y-m-d H:i:s'),
                     'log_type'     => null,
                     'log_tabel'    => null,
                     'log_id'       => null,
