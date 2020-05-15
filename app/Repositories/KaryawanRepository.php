@@ -18,9 +18,9 @@ class KaryawanRepository
      */
     public function getDokterByName(string $query, int $limit, int $offset = 0)
     {
-        return Karyawan::select('id', 'nomor_induk', 'tipe', 'nama')
+        return Karyawan::select('id', 'username', 'tipe', 'name')
             ->where('tipe', '=', 'Dokter')
-            ->where(DB::raw('UPPER(nama)'), 'like', '%' . strtoupper($query) . '%')
+            ->where(DB::raw('UPPER(name)'), 'like', '%' . strtoupper($query) . '%')
             ->offset($offset)
             ->limit($limit)
             ->get();
@@ -36,7 +36,7 @@ class KaryawanRepository
         $optionsMapper = function ($dokter) {
             return [
                 'value' => $dokter['id'],
-                'label' => $dokter['nama'],
+                'label' => $dokter['name'],
             ];
         };
         return array_map($optionsMapper, $this->getAllDokter()->toArray());
@@ -49,9 +49,9 @@ class KaryawanRepository
 
     public function getPerawatbyName(string $query, int $limit, int $offset = 0)
     {
-        return Karyawan::select('id', 'nomor_induk', 'tipe', 'nama')
+        return Karyawan::select('id', 'username', 'tipe', 'name')
             ->where('tipe', '=', 'Perawat')
-            ->where(DB::raw('UPPER(nama)'), 'like', '%' . strtoupper($query) . '%')
+            ->where(DB::raw('UPPER(name)'), 'like', '%' . strtoupper($query) . '%')
             ->offset($offset)
             ->limit($limit)
             ->get();
@@ -62,7 +62,7 @@ class KaryawanRepository
         $optionsMapper = function ($perawat) {
             return [
                 'value' => $perawat['id'],
-                'label' => $perawat['nama']
+                'label' => $perawat['name']
             ];
         };
         return array_map($optionsMapper, $this->getAllPerawat()->toArray());

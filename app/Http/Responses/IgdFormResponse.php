@@ -68,7 +68,7 @@ class IgdFormResponse implements Responsable
         } else {
             $dataMukosa     = [];
         }
-        $finalisasi  = LogIgd::with('dokter:id,nama')->where('log_pendaftaran_id', '=', $data['log_pendaftaran_id'])->first();
+        $finalisasi  = LogIgd::with('dokter:id,name')->where('log_pendaftaran_id', '=', $data['log_pendaftaran_id'])->first();
 
         return compact('data', 'form', 'riwayatPasien', 'dataTindakan', 'dataOdontogram', 'dataMukosa', 'finalisasi');
     }

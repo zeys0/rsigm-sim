@@ -36,7 +36,7 @@
                                     <th>No</th>
                                     <th>No Induk</th>
                                     <th>Nama</th>
-                                    <th>tipe</th>
+                                    <th>Tipe</th>
                                     <th><i class="icon-grid"></i></th>
                                 </tr>
                             </thead>
@@ -122,11 +122,11 @@
                 method: 'POST',
             },
             columns: [
-			  { data: 'DT_RowIndex', width: '40px',  class: 'text-center', orderable: false, searchable: false },
-              { data: 'nomor_induk', width: '100px', class: 'text-center' },
-              { data: 'nama' },
-              { data: 'tipe',        width: '100px', class: 'text-center' },
-              { data: 'action',      width: '50px',  class: 'text-center', orderable: false, searchable: false }
+			  { data: 'DT_RowIndex',width: '40px',  class: 'text-center', orderable: false, searchable: false },
+              { data: 'username',   width: '100px', class: 'text-center' },
+              { data: 'name'        },
+              { data: 'tipe',       width: '100px'  },
+              { data: 'action',     width: '50px',  class: 'text-center', orderable: false, searchable: false }
             ]
         });
 

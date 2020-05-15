@@ -53,7 +53,7 @@ class RadiologiFormResponse implements Responsable
         $riwayatPasien = $this->riwayatPasien;
         $radiologiImage = $this->radiologiImage;
 
-        $finalisasi  = LogRadiologi::with('dokter:id,nama')->where('log_pendaftaran_id', '=', $data['log_pendaftaran_id'])->first();
+        $finalisasi  = LogRadiologi::with('dokter:id,name')->where('log_pendaftaran_id', '=', $data['log_pendaftaran_id'])->first();
 
         return compact('data', 'form', 'riwayatPasien', 'radiologiImage', 'finalisasi');
     }

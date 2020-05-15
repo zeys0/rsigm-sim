@@ -172,9 +172,9 @@ class OralScreeningController extends Controller
 
     public function dataDokterSelectOption(Request $request)
     {
-        $data_dokter_select_option = Karyawan::select('id', 'nama')                 
+        $data_dokter_select_option = Karyawan::select('id', 'name')                 
             ->where('deleted_at', '=', null) 
-            ->where(DB::raw('UPPER(nama)'), 'like', '%' . strtoupper($request->q) . '%')
+            ->where(DB::raw('UPPER(name)'), 'like', '%' . strtoupper($request->q) . '%')
             ->where('tipe', 'dokter')
             ->limit($request->page)
             ->get()
@@ -183,7 +183,7 @@ class OralScreeningController extends Controller
         foreach ($data_dokter_select_option as $option) {
             $data[] = [
                 'id' => $option['id'], 
-                'text' => $option['nama'],
+                'text' => $option['name'],
             ];
         }
 

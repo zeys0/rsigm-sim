@@ -374,6 +374,8 @@ class PendaftaranController extends Controller
         $teknikRadiologiList = MasterTeknikRadiologi::get();
         $form = array();
         $riwayatPasienList = array();
+
+        
         foreach ($logPendaftaran->riwayat_pasien as $riwayatPasien) {
             switch ($riwayatPasien->log_type) {
                 case LogType::IGD:
@@ -386,6 +388,7 @@ class PendaftaranController extends Controller
                     $dataLogId[] = $riwayatPasien->log_id;
                     $form[] = $response->toView();
                     $riwayatPasienList[] = $riwayatPasien;
+                    
                     break;
 
                 case LogType::ORAL_SCREENING:
@@ -398,6 +401,7 @@ class PendaftaranController extends Controller
                     $dataLogId[] = $riwayatPasien->log_id;
                     $form[] = $response->toView();
                     $riwayatPasienList[] = $riwayatPasien;
+                    
                     break;
 
                 case LogType::RADIOLOGI:

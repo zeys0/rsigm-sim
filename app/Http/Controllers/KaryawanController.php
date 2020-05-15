@@ -6,6 +6,7 @@ use Datatables;
 use Validator;
 use App\Karyawan;
 use Illuminate\Http\Request;
+use DB;
 
 class KaryawanController extends Controller
 {
@@ -18,9 +19,9 @@ class KaryawanController extends Controller
     public function create(Request $request)
     {
         $validasi = array(
-            'nomor_induk'       => 'required|unique:karyawan',
+            'nomor_induk'       => 'required|unique:users,email',
             'nama'              => 'required',
-            'tipe'              => 'required',
+            'tipe'              => 'required'
         );
 
         $validator = Validator::make($request->all(), $validasi);
@@ -37,9 +38,11 @@ class KaryawanController extends Controller
 
         $resultCreate = Karyawan::create(
             [
-                'nomor_induk'   => $request->nomor_induk,
-                'nama'          => $request->nama,
-                'tipe'          => $request->tipe
+                'email'     => $request->nomor_induk,
+                'username'  => $request->nomor_induk,
+                'password'  => bcrypt($request->nomor_induk),
+                'name'      => $request->nama,
+                'tipe'      => $request->tipe
             ]
         );
 
@@ -65,37 +68,27 @@ class KaryawanController extends Controller
                 'id'                => 'required',
                 'nomor_induk'       => 'required',
                 'nama'              => 'required',
-                'tipe'              => 'required',
+                'tipe'              => 'required'
             ]
         );
 
-        $checkNomor = Karyawan::where('nomor_induk', '=', $request->nomor_induk)->count();
-        $checkId    = Karyawan::where('id', '=', $request->id)->where('nomor_induk', '=', $request->nomor_induk)->count();
-        if ($checkNomor == 0) {
+        
+        $checkAvailable = DB::select(
+            "SELECT * 
+            FROM users 
+            WHERE username='$request->nomor_induk' AND id<>$request->id AND deleted_at=null;"
+        );
+        if (count($checkAvailable) == 0) {
             $resultUpdate = Karyawan::where('id', '=', $request->id)
                 ->update(
                     [
-                        'nama'          => $request->nama,
-                        'nomor_induk'   => $request->nomor_induk,
-                        'tipe'          => $request->tipe
+                        'name'      => $request->nama,
+                        'email'     => $request->nomor_induk,
+                        'username'  => $request->nomor_induk,
+                        'tipe'      => $request->tipe
                     ]
                 );
-        } else if ($checkId == 1) {
-            $resultUpdate = Karyawan::where('id', '=', $request->id)
-                ->update(
-                    [
-                        'nama'          => $request->nama,
-                        'tipe'          => $request->tipe
-                    ]
-                );
-        }
-
-        if (!isset($resultUpdate)) {
-            $response   = array(
-                'status'    => false,
-                'message'   => 'Update data gagal, Nomor Induk telah digunakan!'
-            );
-        } else {
+            
             if ($resultUpdate) {
                 $response   = array(
                     'status'    => true,
@@ -107,7 +100,13 @@ class KaryawanController extends Controller
                     'message'   => 'Update data gagal.'
                 );
             }
+        } else {
+            $response   = array(
+                'status'    => false,
+                'message'   => 'Update data gagal, Nomor Induk telah digunakan!'
+            );
         }
+
         return response()->json($response);
     }
 
@@ -138,7 +137,7 @@ class KaryawanController extends Controller
 
     public function data(Request $request)
     {
-        $dataKaryawan = Karyawan::get();
+        $dataKaryawan = Karyawan::where('users_groups_id', '<>', 2)->get();
         return Datatables::of($dataKaryawan)
             ->addColumn(
                 'action',
@@ -146,14 +145,14 @@ class KaryawanController extends Controller
                     return '<div class="btn-group">
                                 <button id="btn-ubah" class="btn btn-xs btn-warning"
                                     data-id="'              . $data->id      . '"
-                                    data-nomor_induk="'     . $data->nomor_induk    . '"
-                                    data-nama="'            . $data->nama    . '"
+                                    data-nomor_induk="'     . $data->username. '"
+                                    data-nama="'            . $data->name    . '"
                                     data-tipe="'            . $data->tipe    . '"
                                     ><i class="icon-note"></i></button>
                                 <button id="btn-hapus" class="btn btn-xs btn-danger"
                                     data-id="'              . $data->id      . '"
-                                    data-nomor_induk="'     . $data->nomor_induk    . '"
-                                    data-nama="'            . $data->nama    . '"
+                                    data-nomor_induk="'     . $data->username. '"
+                                    data-nama="'            . $data->name    . '"
                                     data-tipe="'            . $data->tipe    . '"
                                     ><i class="icon-trash"></i></button>
                             </div>';
@@ -165,11 +164,15 @@ class KaryawanController extends Controller
 
     public function getDokter(Request $request)
     {
-        $dokter = Karyawan::select('id', 'nama')->where('tipe', '=', 'Dokter')->where('nama', 'like', '%' . $request->q . '%')->get()->toArray();
+        $dokter = Karyawan::select('id', 'name')
+            ->where('tipe', '=', 'Dokter')
+            ->where('name', 'like', '%' . $request->q . '%')
+            ->get()
+            ->toArray();
         foreach ($dokter as $dataDokter) {
             $data[] = [
                 'id' => $dataDokter['id'],
-                'text' => $dataDokter['nama'],
+                'text' => $dataDokter['name'],
             ];
         }
         return response()->json($data);
