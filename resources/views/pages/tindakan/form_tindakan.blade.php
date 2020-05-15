@@ -31,7 +31,7 @@
                     style="width: 100%;display:block;" required>
                     @foreach($tenagaMedisList as $medis)
                     <option value="{{ $medis->id }}">
-                        {{ $medis->nama }}</option> 
+                        {{ $medis->name }}</option> 
                     @endforeach
                 </select>
             </div>

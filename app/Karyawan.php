@@ -15,7 +15,7 @@ class Karyawan extends Model
         'id',
         'username',
         'tipe',
-        'nama',
+        'name',
         'password',
         'email'
     ];
