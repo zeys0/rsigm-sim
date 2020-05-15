@@ -97,11 +97,6 @@
                                         <i class="fas fa-file-pdf"></i> Export to Pdf
                                     </button>
                                 </div>
-                                <div class="form-group">
-                                    <button type="button" id="btn-pdf2" class="btn form-control btn-danger btn-border btn-round" onclick="exportPdf2();">
-                                        <i class="fas fa-file-pdf"></i> Export to Pdf v2
-                                    </button>
-                                </div>
                             </div>
                             <div class="col-md-9 col-12">
                                 <div class="table-responsive">
@@ -165,7 +160,7 @@
                 },
                 columns: [
                     { data: 'DT_RowIndex',          class: 'text-center', width: '20px', orderable: false, searchable: false },
-                    { data: 'nama'                },
+                    { data: 'name'                },
                     { data: 'tanggal',              class: 'text-center', width: '110px' },
                     { data: 'nomor_rm',      class: 'text-center', width: '100px' },
                     { data: 'nama_pasien'           },
@@ -201,24 +196,6 @@
             var status_finalisasi = 'All';
 
             window.open ('{{ url("laporanKeuangan/jasaMedis/dataPdf?") }}' +  
-            'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&status_finalisasi=' + status_finalisasi + '&filter_pasien='+ filter_pasien);
-        }
-
-        function exportPdf2() {
-            var tanggal_awal  = $('#tanggal_awal').val();
-            var tanggal_akhir = $('#tanggal_akhir').val();
-            var filter_pasien = $('#filter_pasien').val();
-            var filter_dokter = $('#filter_dokter').val();
-            if (filter_dokter == null){
-                filter_dokter = '';
-            }
-            if (filter_pasien == null ) {
-                filter_pasien = '';
-            }
-            
-            var status_finalisasi = 'All';
-
-            window.open ('{{ url("laporanKeuangan/jasaMedis/dataPdf_v2?") }}' +  
             'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&status_finalisasi=' + status_finalisasi + '&filter_pasien='+ filter_pasien);
         }
     </script>

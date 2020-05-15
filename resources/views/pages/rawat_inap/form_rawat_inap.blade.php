@@ -230,7 +230,7 @@
                                                             <td>
                                                                 @foreach ($rawatInapTindakan->tenaga_medis as
                                                                 $rawatInapTenagaMedis)
-                                                                {{ $rawatInapTenagaMedis->karyawan->nama }} (
+                                                                {{ $rawatInapTenagaMedis->karyawan->name }} (
                                                                 {{ $rawatInapTenagaMedis->sebagai }} )<br>
                                                                 @endforeach
                                                             </td>
