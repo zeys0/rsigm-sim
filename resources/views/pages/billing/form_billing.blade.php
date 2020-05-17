@@ -33,7 +33,7 @@
                                                                 <th>No</th>
                                                                 <th>Kode</th>
                                                                 <th>Nama Tindakan</th>
-                                                                @if(\Request::is('laporan_billing_admin/*'))
+                                                                @if(\Request::is('billingAdmin/*'))
                                                                     <th>Jenis Tarif</th>
                                                                     <th>Fixed Cost</th>
                                                                     <th>Variabel Cost</th>
@@ -54,7 +54,7 @@
                                                                             <td>{{ $loop->iteration }}</td>
                                                                             <td>{{ $dataBilling->kode_tindakan }}</td>
                                                                             <td>{{ $dataBilling->nama_tindakan }}</td>
-                                                                            @if(\Request::is('laporan_billing_admin/*'))
+                                                                            @if(\Request::is('billingAdmin/*'))
                                                                                 <td>{{ $dataBilling->nama_tarif_jenis }}
                                                                                 </td>
                                                                                 <td>
@@ -121,7 +121,7 @@
                                                                 @endforeach
                                                                 <tr>
                                                                     <td colspan="3" class="text-right"><span style="font-size: 20px;"><b>Sub Total</b></span></td>
-                                                                    <td @if(\Request::is('laporan_billing_admin/*')) colspan="9" @else colspan="2" @endif class="text-right">
+                                                                    <td @if(\Request::is('billingAdmin/*')) colspan="9" @else colspan="2" @endif class="text-right">
                                                                         <span style="font-size: 20px;"
                                                                             id="subTotal-{{$log_id}}"><b>Rp. {{ number_format($subTotal[$log_id]) }}</b>
                                                                         </span>
@@ -246,7 +246,7 @@
                                                     @if($logBilling->pembayaran_total==0 && $logBilling->pembayaran_diskon==0 && $logBilling->pembayaran_bersih==0 )
                                                         <button class="btn btn-success btn-lg" type="button" @if(empty($riwayatBillingLogId) && count($riwayatFarmasi)== 0 ) id="btn-simpan-billing-nol" @else id="btn-simpan-billing" @endif>Simpan</button>
                                                     @else
-                                                        <a type="button" id="btn-cetak-billing" class="btn btn-info btn-lg text-white">
+                                                        <a type="button" id="btn-cetak-billing" class="btn btn-info btn-lg text-white" onclick="cetakBilling()">
                                                             <i class='icon-printer'></i>&nbsp;&nbsp;Cetak
                                                         </a>
                                                     @endif
@@ -450,12 +450,13 @@
                                     title: response.message,
                                     type: 'success',
                                     icon: 'success'
+                                }).then((Confirm) => {
+                                    $( "#btn-form-tindakan" ).load(window.location.href + " #btn-form-tindakan" );
+                                    $('#logTindakanForm :input').prop('disabled', true);
+                                    $('#billingBayar').prop('disabled', true);
+                                    $('#billingDiskon').prop('disabled', true);
+                                    // location.reload();
                                 });
-                                $( "#btn-form-tindakan" ).load(window.location.href + " #btn-form-tindakan" );
-                                $('#logTindakanForm :input').prop('disabled', true);
-                                $('#billingBayar').prop('disabled', true);
-                                $('#billingDiskon').prop('disabled', true);
-                                // location.reload();
                             } else {
                                 $('#overlay').hide();
                                 swal({
@@ -482,18 +483,21 @@
     @endif
 
     <script>
-        var dataLogId = $("input[name='logidpasien[]']").map(function () {
-            return $(this).val();
-        }).get();
-
-        var filterId = dataLogId.filter(function (elem, index, self) {
-            return index === self.indexOf(elem);
-        });
-
-        filterId = filterId.toString();
+        function cetakBilling() {
+            var dataLogId = $("input[name='logidpasien[]']").map(function () {
+                return $(this).val();
+            }).get();
+    
+            var filterId = dataLogId.filter(function (elem, index, self) {
+                return index === self.indexOf(elem);
+            });
+    
+            filterId = filterId.toString();
+            
             $('#btn-cetak-billing').on('click', function () {
-            window.open("{{ url('pendaftaran/billing/cetakPdf?') }}" + "dataLogId=" + filterId + "&id=" + "{{ $logPendaftaranId }}" + "&_blank");
-        });
+                window.open("{{ url('pendaftaran/billing/cetakPdf?') }}" + "dataLogId=" + filterId + "&id=" + "{{ $logPendaftaranId }}" + "&_blank");
+            });
+        }
     </script>
 
     @if($logBilling->pembayaran_total==0 && $logBilling->pembayaran_diskon==0 && $logBilling->pembayaran_bersih==0 )
