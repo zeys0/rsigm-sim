@@ -313,7 +313,7 @@ class BillingController extends Controller
                 'action',
                 function ($listDataBilling) use ($request) {
                     if (isset($request->is_admin)) {
-                    return '<a href="' . url("/billing_admin/" . $listDataBilling->log_pendaftaran_id) . '" class="btn btn-xs btn-round btn-success">
+                    return '<a href="' . url("/billingAdmin/" . $listDataBilling->log_pendaftaran_id) . '" class="btn btn-xs btn-round btn-success">
                                 <i class="la flaticon-search-2"></i>
                             </a>';
                     } else {

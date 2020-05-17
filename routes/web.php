@@ -62,8 +62,6 @@ Route::group(
 
                 Route::get('home', 'HomeController@index');
                 Route::get('testForm', 'PendaftaranController@testForm');
-                Route::get('laporan_billing_admin', 'BillingController@billingAdmin');
-                Route::get('laporan_billing_admin/{id}', 'PendaftaranController@detailKunjunganPasien');
 
                 Route::prefix('admin')->group(
                     function () {
@@ -260,7 +258,7 @@ Route::group(
                     }
                 );
 
-                Route::prefix('billing_admin')->group(
+                Route::prefix('billingAdmin')->group(
                     function () {
                         Route::get('/', 'BillingController@billingAdmin');
                         Route::get('/{id}', 'PendaftaranController@detailKunjunganPasien');
