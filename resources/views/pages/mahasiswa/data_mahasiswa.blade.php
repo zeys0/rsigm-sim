@@ -115,7 +115,7 @@
             { data: 'name' },
             { data: 'username'},
             { data: 'email'},
-            { data: 'deposit', class:"text-right"},
+            { data: 'deposit_format',           class:"text-right"},
             { data: 'action',                 width: '50px',  class: 'text-center', }
             ]
         });
