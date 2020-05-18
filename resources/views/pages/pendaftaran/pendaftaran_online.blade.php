@@ -39,6 +39,16 @@
                                     <div id="informasi_pasien" style="font-size: 16px; width: 100%;">
                                     </div>
                                 </div>
+                                <div class="form-group form-inline" id="master_unit" style="display: none;">
+                                    <label class="col-md-4 col-form-label pl-0" style="text-align: left;">Poli / Unit</label>
+                                    <div class="col-md-8 p-0">
+                                        <select id="unit_id" name="unit_id" class="form-control select2" style="width: 100%;">
+                                            @foreach($unit as $unitList)
+                                                <option value="{{ $unitList->id }}">{{ $unitList->unit }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
                                 <div class="form-group form-inline">
                                     <button type="button" id="btn-daftar-lama" class="btn btn-success" style="width: 100%; display: none;">Lanjut >></button>
                                 </div>
@@ -89,15 +99,18 @@
                         if (response.data.log_pendaftaran_today.length==0) {
                             $('#btn-daftar-lama').show();
                             $('#btn-daftar-baru').hide();
+                            $('#master_unit').show();
                         } else {
                             $('#btn-daftar-lama').hide();
                             $('#btn-daftar-baru').hide();
+                            $('#master_unit').hide();
                         }
                     } else {
                         var informasi   = '<b>Belum pernah terdaftar.</b>';
                         $('#informasi_pasien').html(informasi);
                         $('#btn-daftar-baru').show();
                         $('#btn-daftar-lama').hide();
+                        $('#master_unit').hide();
                     }
                 },
                 error: function () {

@@ -510,7 +510,10 @@ class PendaftaranController extends Controller
 
     public function pendaftaranOnline(Request $request)
     {
-        $data['app'] = $this->app;
+        $data['app']    = $this->app;
+        $data['unit']   = MasterUnit::where('deleted_at', '=', null)
+            ->whereNotIn('unit', ['Farmasi', 'Billing', 'Lab Dental', 'Lab Klinik', 'Oral Screening'])
+            ->orderBy('unit', 'ASC')->get();
         return view('pages.pendaftaran.pendaftaran_online', $data);
     }
 
