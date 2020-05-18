@@ -11,6 +11,17 @@ Route::get(
     }
 );
 
+Route::prefix('pendaftaranOnline')->group(
+    function () {
+        Route::get('/', 'PendaftaranController@pendaftaranOnline');
+        Route::get('cari', 'PendaftaranController@dataDetailPasienByNikSimPassport');
+        Route::get('{id}/edit', 'UsersController@edit');
+        Route::put('update', 'UsersController@update');
+        Route::post('store', 'UsersController@store');
+        Route::delete('delete/{id}', 'UsersController@destroy');
+    }
+);
+
 Route::get('ketersediaan_ruangan', 'ApiPublicController@ketersediaanRuangan');
 Route::get('layanan_rawat_inap', 'ApiPublicController@fotoRuanganRawatInap');
 

@@ -3,6 +3,7 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use DB;
 
 class Pasien extends Model
 {
@@ -39,7 +40,13 @@ class Pasien extends Model
 
     public function logPendaftaran()
     {
-        return $this->hasMany('App\LogPendaftaran', 'id', 'pasien_id');
+        return $this->hasMany('App\LogPendaftaran', 'pasien_id', 'id');
+    }
+
+    public function logPendaftaranToday()
+    {
+        return $this->hasMany('App\LogPendaftaran', 'pasien_id', 'id')
+            ->where(DB::raw('LEFT(datetime, 10)'), '=', date('Y-m-d'));
     }
 
     public function pasien_pendidikan()
