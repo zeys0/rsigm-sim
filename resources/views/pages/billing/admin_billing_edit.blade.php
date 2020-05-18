@@ -70,7 +70,7 @@
                                     <th style="text-align: center; vertical-align: middle;">No</th>
                                     <th style="text-align: center; vertical-align: middle;">No Pendaftaran</th>
                                     <th style="text-align: center; vertical-align: middle;">Tgl. Daftar</th>
-                                    <th style="text-align: center; vertical-align: middle;">Nomor RM</th>
+                                    <th style="text-align: center; vertical-align: middle;width: 160px">Nomor RM</th>
                                     <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
                                     <th style="text-align: center; vertical-align: middle;">Kelamin</th>
                                     <th style="text-align: center; vertical-align: middle;">Total</th>
@@ -108,13 +108,10 @@
             columns: [
                 { data: 'DT_RowIndex', class: 'text-center',  width: '20px', orderable: false, searchable: false },
                 { data: 'log_pendaftaran.nomor_pendaftaran', class: 'text-center',  width: '130px' },
-                { data: 'log_pendaftaran.datetime', class: 'text-center',  width: '100px', render: function (data, type, row) {
-                        return create_tanggal_indo(data);
-                    }
-                },
-                { data: 'pasien.nomor_rm', class: 'text-center',  width: '100px' },
-                { data: 'pasien.nama' },
-                { data: 'pasien.kelamin'},
+                { data: 'pendaftaran_datetime', class: 'text-center',  width: '100px'},
+                { data: 'pasien_nomorrm', class: 'text-center',  width: '100px' },
+                { data: 'pasien_nama' },
+                { data: 'pasien_kelamin'},
                 { data: 'grandTotal', class: 'text-right'},
                 { data: 'action', class: 'text-center',  width: '20px', orderable: false, searchable: false }
             ]
