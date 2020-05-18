@@ -323,16 +323,6 @@ class BillingController extends Controller
                     }
                 }
             )
-            ->addColumn(
-                'grandTotal',
-                function ($listDataBilling) {
-                    if ($listDataBilling->get_total_billing==null) {
-                        return 0;
-                    } else {
-                        return number_format($listDataBilling->get_total_billing->sum('total_cost'));
-                    }
-                }
-            )
             ->addIndexColumn()
             ->make(true);
     }

@@ -27,7 +27,7 @@ class LogBilling extends Model
         'pembayaran_status',
         'user_id',
     ];
-    protected $appends = ['pendaftaran_datetime', 'pasien_nomorrm', 'pasien_nama', 'pasien_kelamin'];
+    protected $appends = ['pendaftaran_datetime', 'pasien_nomorrm', 'pasien_nama', 'pasien_kelamin', 'grand_total'];
 
     public function logPendaftaran()
     {
@@ -73,6 +73,15 @@ class LogBilling extends Model
     public function getPasienKelaminAttribute()
     {
         return $this->pasien->kelamin;
+    }
+
+    public function getGrandTotalAttribute()
+    {
+        if ($this->get_total_billing == null) {
+            return 0;
+        } else {
+            return number_format($this->get_total_billing->sum('total_cost'));
+        }
     }
 
 }
