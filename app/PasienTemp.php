@@ -5,10 +5,10 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use DB;
 
-class PasienTmp extends Model
+class PasienTemp extends Model
 {
     protected $connection   = 'mysql';
-    protected $table        = 'pasien_tmp';
+    protected $table        = 'pasien_temp';
 
     protected $fillable = [
         'id',

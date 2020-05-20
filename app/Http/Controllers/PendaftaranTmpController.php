@@ -14,7 +14,7 @@ use Spipu\Html2Pdf\Html2Pdf;
 
 use App\MasterUnit;
 use App\Pasien;
-use App\PasienTmp;
+use App\PasienTemp;
 use App\PasienPendidikan;
 use App\PasienPekerjaan;
 
@@ -37,7 +37,7 @@ class PendaftaranTmpController extends Controller
         if (!empty($request->pasien_id)) {
 
         } else {
-            $pasienTmp  = PasienTmp::create(
+            $PasienTemp  = PasienTemp::create(
                 [
                     'nama'              => $request->nama,
                     'alamat'            => $request->alamat,
