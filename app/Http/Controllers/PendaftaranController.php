@@ -508,66 +508,13 @@ class PendaftaranController extends Controller
         $html2pdf->output();
     }
 
-    public function pendaftaranOnline2(Request $request)
+    public function pendaftaranOnline(Request $request)
     {
         $data['app']    = $this->app;
         $data['unit']   = MasterUnit::where('deleted_at', '=', null)
             ->whereNotIn('unit', ['Farmasi', 'Billing', 'Lab Dental', 'Lab Klinik', 'Oral Screening'])
             ->orderBy('unit', 'ASC')->get();
         return view('pages.pendaftaran.pendaftaran_online', $data);
-    }
-
-    public function pendaftaranOnline(Request $request)
-    {
-        $instalasi              = MasterInstalasi::get();
-        $unitRawatJalan         = MasterUnit::where('deleted_at', '=', null)
-            ->whereHas(
-                'master_departemen',
-                function ($master_departemen) use ($request) {
-                    $master_departemen->where('nama', '<>', 'Poli Penunjang');
-                    $master_departemen->whereHas(
-                        'master_instalasi',
-                        function ($master_instalasi) use ($request) {
-                            $master_instalasi->where('id', '=', $request->id);
-                        }
-                    );
-                }
-            )
-            ->orderBy('unit', 'ASC')->get();
-        $unitIgd         = MasterUnit::where('deleted_at', '=', null)
-            ->whereHas(
-                'master_departemen',
-                function ($master_departemen) use ($request) {
-                    $master_departemen->where('nama', '<>', 'Poli Penunjang');
-                    $master_departemen->whereHas(
-                        'master_instalasi',
-                        function ($master_instalasi) use ($request) {
-                            $master_instalasi->where('id', '=', $request->id);
-                        }
-                    );
-                }
-            )
-            ->orderBy('unit', 'ASC')->get();
-        $unitRawatInap         = MasterUnit::where('deleted_at', '=', null)
-            ->whereHas(
-                'master_departemen',
-                function ($master_departemen) use ($request) {
-                    $master_departemen->where('nama', '<>', 'Poli Penunjang');
-                    $master_departemen->whereHas(
-                        'master_instalasi',
-                        function ($master_instalasi) use ($request) {
-                            $master_instalasi->where('id', '=', $request->id);
-                        }
-                    );
-                }
-            )
-            ->orderBy('unit', 'ASC')->first();
-        $teknikRadiologiList    = MasterTeknikRadiologi::get();
-        $pendidikanList         = PasienPendidikan::get();
-        $pekerjaanList          = PasienPekerjaan::get();
-        $id                     = $request->id;
-
-        return view('pages.pendaftaran.pendaftaran_online', compact('instalasi', 'unitIgd', 'unitRawatJalan', 'unitRawatInap', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id'));
     }
 
     public function dataDetailPasienByNikSimPassport(Request $request)
