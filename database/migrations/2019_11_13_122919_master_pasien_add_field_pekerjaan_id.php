@@ -18,8 +18,6 @@ class MasterPasienAddFieldPekerjaanId extends Migration
             function (Blueprint $table) {
                 $table->bigInteger('pendidikan_id')->after('id');
                 $table->bigInteger('pekerjaan_id')->after('pendidikan_id');
-                // $table->foreign('pekerjaan_id')->references('id')->on('pasien_pekerjaan');
-                // $table->foreign('pendidikan_id')->references('id')->on('pasien_pendidikan');
             }
         );
     }
