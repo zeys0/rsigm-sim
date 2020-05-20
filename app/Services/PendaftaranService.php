@@ -266,7 +266,8 @@ class PendaftaranService
             $pasienId,
             $instalasiId,
             $unitId,
-            $information
+            $information,
+            ''
         )->id;
 
         $this->riwayatPasienRepository->create(
