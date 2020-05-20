@@ -13,7 +13,7 @@ class CreatePasienTemp extends Migration
      */
     public function up()
     {
-        Schema::connection('mysql')->create(
+        Schema::create(
             'pasien_temp', 
             function (Blueprint $table) {
                 $table->bigIncrements('id');

@@ -13,7 +13,7 @@ class CreateLogPendaftaranTemp extends Migration
      */
     public function up()
     {
-        Schema::connection('mysql')->create(
+        Schema::create(
             'log_pendaftaran_temp',
             function (Blueprint $table) {
                 $table->bigIncrements('id');

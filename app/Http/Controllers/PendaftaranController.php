@@ -507,42 +507,4 @@ class PendaftaranController extends Controller
         $html2pdf->writeHTML($content); 
         $html2pdf->output();
     }
-
-    public function pendaftaranOnline(Request $request)
-    {
-        $data['app']    = $this->app;
-        $data['unit']   = MasterUnit::where('deleted_at', '=', null)
-            ->whereNotIn('unit', ['Farmasi', 'Billing', 'Lab Dental', 'Lab Klinik', 'Oral Screening'])
-            ->orderBy('unit', 'ASC')->get();
-        return view('pages.pendaftaran.pendaftaran_online', $data);
-    }
-
-    public function dataDetailPasienByNikSimPassport(Request $request)
-    {
-        $data_detail_pasien = Pasien::where('deleted_at', '=', null)
-            ->where( 
-                function ($query) use ($request) {
-                    $query->where('ktp', '=', $request->id);
-                    $query->orWhere('sim', '=', $request->id);
-                    $query->orWhere('passport', '=', $request->id);
-                }
-            )
-            ->with('logPendaftaranToday')
-            ->first();
-        
-        if (!empty($data_detail_pasien)) {
-            $response   = array(
-                'status'    => true,
-                'message'   => 'Data ditemukan.',
-                'data'      => $data_detail_pasien
-            );
-        } else {
-            $response   = array(
-                'status'    => false,
-                'message'   => 'Data tidak ditemukan.',
-                'data'      => ''
-            );
-        }
-        return response()->json($response);
-    }
 }

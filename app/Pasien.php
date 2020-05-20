@@ -7,9 +7,9 @@ use DB;
 
 class Pasien extends Model
 {
-    protected $connection = 'mysql';
-    protected $table = 'pasien';
-    protected $softDelete = true;
+    protected $connection   = 'mysql';
+    protected $table        = 'pasien';
+    protected $softDelete   = true;
 
     protected $fillable = [
         'id',
@@ -46,6 +46,12 @@ class Pasien extends Model
     public function logPendaftaranToday()
     {
         return $this->hasMany('App\LogPendaftaran', 'pasien_id', 'id')
+            ->where(DB::raw('LEFT(datetime, 10)'), '=', date('Y-m-d'));
+    }
+
+    public function logPendaftaranTmpToday()
+    {
+        return $this->hasMany('App\LogPendaftaranTmp', 'pasien_id', 'id')
             ->where(DB::raw('LEFT(datetime, 10)'), '=', date('Y-m-d'));
     }
 

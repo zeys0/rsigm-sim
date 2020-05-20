@@ -13,12 +13,22 @@ Route::get(
 
 Route::prefix('pendaftaranOnline')->group(
     function () {
-        Route::get('/', 'PendaftaranController@pendaftaranOnline');
-        Route::get('cari', 'PendaftaranController@dataDetailPasienByNikSimPassport');
-        Route::post('create', 'PendaftaranController@createPendaftaranOnline');
+        Route::get('/', 'PendaftaranTmpController@index');
+        Route::get('cari', 'PendaftaranTmpController@dataDetailPasienByNikSimPassport');
+        Route::post('create', 'PendaftaranTmpController@create');
         Route::put('update', 'UsersController@update');
         Route::post('store', 'UsersController@store');
         Route::delete('delete/{id}', 'UsersController@destroy');
+    }
+);
+
+Route::prefix('wilayah')->group(
+    function () {
+        Route::get('provinsi', 'WilayahController@selectProvinsi');
+        Route::get('kota', 'WilayahController@selectKota');
+        Route::get('kecamatan', 'WilayahController@selectKecamatan');
+        Route::get('kelurahan', 'WilayahController@selectKelurahan');
+        Route::get('get', 'WilayahController@getAlamat');
     }
 );
 
@@ -41,16 +51,6 @@ Route::group(
                 Route::get('formPasienDetail', 'IgdController@formDetailPasien');
                 Route::get('showFormPasienDetail', 'PendaftaranController@showFormDetailPasien');
                 Route::post('storeRiwayat', 'RiwayatPasienController@dataRiwayatPasien');
-            }
-        );
-
-        Route::prefix('wilayah')->group(
-            function () {
-                Route::get('provinsi', 'WilayahController@selectProvinsi');
-                Route::get('kota', 'WilayahController@selectKota');
-                Route::get('kecamatan', 'WilayahController@selectKecamatan');
-                Route::get('kelurahan', 'WilayahController@selectKelurahan');
-                Route::get('get', 'WilayahController@getAlamat');
             }
         );
 
