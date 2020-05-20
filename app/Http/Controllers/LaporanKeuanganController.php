@@ -204,7 +204,7 @@ class LaporanKeuanganController extends Controller
     {
         $drawing = new Drawing;
         $drawing->setName('Logo');
-        $drawing->setPath(public_path('images/header2.png'));
+        $drawing->setPath(public_path('images/header.png'));
         $drawing->setWidthAndHeight(850, 400);
         $drawing->setCoordinates('A1');  
         $drawing->setWorksheet($spreadsheet->getActiveSheet($index)->mergeCells('A1:F9')); 
@@ -386,12 +386,14 @@ class LaporanKeuanganController extends Controller
                 $row = $row+7;
                 $subTotal  = $data->jasa_medis;
                 $grandTotal = $grandTotal + $subTotal;
+                $nomor++;
                 
             } else {
 
                 $grandTotal = $grandTotal + $data->jasa_medis;
 
                 if ($data->pendaftaran_id <> $noPendaftaran ) {
+                    $nomor = 1;
                     $spreadsheet->getActiveSheet()->getStyle('A'.($row-1).':F'.($row+1))->applyFromArray($borderArray);
                     $spreadsheet->getActiveSheet()->getStyle('A'.($row+1))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
                     $spreadsheet->getActiveSheet()->getStyle('E'.($row+1))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
@@ -427,22 +429,22 @@ class LaporanKeuanganController extends Controller
                     $spreadsheet->getActiveSheet()->setCellValue('A'.($row+7), $nomor);
                     $spreadsheet->getActiveSheet()->setCellValue('B'.($row+7), $data->nama_tindakan)->mergeCells('B'.($row+7).':D'.($row+7));
                     $spreadsheet->getActiveSheet()->setCellValue('E'.($row+7), number_format($data->jasa_medis))->mergeCells('E'.($row+7).':F'.($row+7));
-                    
                     $noPendaftaran = $data->pendaftaran_id;
                     $subTotal = $data->jasa_medis;
                     $row =$row+7; 
+                    $nomor++;
                 } else {
                     $subTotal = $data->jasa_medis;
                     $spreadsheet->getActiveSheet()->getStyle('E'.($row+1))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
                     $spreadsheet->getActiveSheet()->getStyle('A'.($row+1).':F'.($row+1))->getFont()->setSize(10);
-
+                    
                     $spreadsheet->getActiveSheet()->setCellValue('A'.($row+1), $nomor);
                     $spreadsheet->getActiveSheet()->setCellValue('B'.($row+1), $data->nama_tindakan)->mergeCells('B'.($row+1).':D'.($row+1));
                     $spreadsheet->getActiveSheet()->setCellValue('E'.($row+1), number_format($data->jasa_medis))->mergeCells('E'.($row+1).':F'.($row+1));
                     $row = $row +1 ;
+                    $nomor++;
                     
                 }
-                $nomor++;
             }
         }
 
