@@ -33,16 +33,16 @@ class RiwayatPasienRepository
         
         $resultRiwayatPasienCreated = RiwayatPasien::create(
             [
-                'log_pendaftaran_id' => $pendaftaranId,
-                'unit_id' => $unitId,
-                'pasien_id' => $pasienId,
-                'nomor_rm' => $nomorRm,
-                'log_type' => $logType,
-                'log_table' => $logTable,
-                'log_id' => $logId,
-                'nomor_referensi' => $referensi,
-                'datetime' => date('Y-m-d H:i:s'),
-                'sort_riwayat_pasien' => $sort
+                'log_pendaftaran_id'    => $pendaftaranId,
+                'unit_id'               => $unitId,
+                'pasien_id'             => $pasienId,
+                'nomor_rm'              => $nomorRm,
+                'log_type'              => $logType,
+                'log_table'             => $logTable,
+                'log_id'                => $logId,
+                'nomor_referensi'       => $referensi,
+                'datetime'              => date('Y-m-d H:i:s'),
+                'sort_riwayat_pasien'   => $sort
             ]
         );
 
