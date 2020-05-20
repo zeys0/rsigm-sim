@@ -3,18 +3,21 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Karyawan extends Model
 {
-    protected $connection = 'mysql';
-    protected $table = 'karyawan';
-    protected $softDelete = true;
+    use SoftDeletes;
+    protected $connection   = 'mysql';
+    protected $table        = 'users';
 
     protected $fillable = [
         'id',
-        'nomor_induk',
+        'username',
         'tipe',
-        'nama',
+        'name',
+        'password',
+        'email'
     ];
 
     protected $hidden = [

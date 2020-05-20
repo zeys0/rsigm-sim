@@ -62,13 +62,13 @@
             columns: [
                 { data: 'DT_RowIndex', class: 'text-center', orderable: false, searchable: false },
                 { data: 'nomor_pendaftaran', class: 'text-center', defaultContent: '' },
-                { data: 'datetime', defaultContent: '' },
-                { data: 'pasien.nomor_rm', class: 'text-center', defaultContent: 'Belum disetting' },
-                { data: 'pasien.nama', defaultContent: 'Belum disetting' },
+                { data: 'tanggal', defaultContent: '' },
+                { data: 'nomor_rm', class: 'text-center', defaultContent: 'Belum disetting' },
+                { data: 'nama_pasien', defaultContent: 'Belum disetting' },
                 { data: 'tenaga_medis.karyawan_id', defaultContent: '' },
                 { data: 'log_type', defaultContent: '' },
                 { data: 'nama_tindakan' },
-                { data: 'status', defaultContent: '' },
+                { data: 'log_status', defaultContent: 'Belum disetting' },
                 { data: 'action' },
             ]
         });

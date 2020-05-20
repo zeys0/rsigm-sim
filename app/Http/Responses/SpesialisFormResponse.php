@@ -83,7 +83,7 @@ class SpesialisFormResponse implements Responsable
             $dataResep     = [];
         }
 
-        $finalisasi  = LogSpesialis::with('dokter:id,nama')->where('log_pendaftaran_id', '=', $data['log_pendaftaran_id'])->first();
+        $finalisasi  = LogSpesialis::with('dokter:id,name')->where('log_pendaftaran_id', '=', $data['log_pendaftaran_id'])->first();
 
         return compact('data', 'form', 'riwayatPasien', 'dataTindakan', 'dataOdontogram', 'dataMukosa', 'finalisasi', 'dataResep');
     }

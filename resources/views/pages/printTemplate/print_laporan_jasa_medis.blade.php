@@ -15,7 +15,7 @@
 @foreach ($data as $data)
     @if ($dokter=='')
         @php 
-            $dokter         = $data->nama;
+            $dokter         = $data->name;
             $pendaftaran    = $data->pendaftaran_id;
             $nomor          = 1;
             $subTotal       = 0;
@@ -113,7 +113,7 @@
                     <td style="border: 1px solid black;">{{ $data->nama_tindakan }}</td>
                     <td style="text-align: right; border: 1px solid black;">{{ number_format($data->jasa_medis) }}</td>
                 </tr> 
-    @elseif ($dokter<>$data->nama)
+    @elseif ($dokter<>$data->name)
                 <tr>
                     <td colspan="2" style="text-align: center; border: 1px solid black; background: #ddd; font-weight: bold;">GrandTotal</td>
                     <td style="text-align: right; border: 1px solid black; background: #ddd; font-weight: bold;">{{ number_format($subTotal) }}</td>
@@ -147,7 +147,7 @@
             </table>
         </page>
         @php 
-            $dokter         = $data->nama;
+            $dokter         = $data->name;
             $pendaftaran    = $data->pendaftaran_id;
             $nomor          = 1;
             $subTotal       = 0;

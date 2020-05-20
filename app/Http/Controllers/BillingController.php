@@ -259,7 +259,7 @@ class BillingController extends Controller
         }
 
         foreach ($dokterid as $idDokter) {
-            $dokterName[] = Karyawan::where('id', '=', $idDokter)->pluck('nama');
+            $dokterName[] = Karyawan::where('id', '=', $idDokter)->pluck('name');
         }
 
         $hargaSetelahDiskon = $totalHargaTindakan - ($totalHargaTindakan - $data['data']->logBilling->pembayaran_diskon);

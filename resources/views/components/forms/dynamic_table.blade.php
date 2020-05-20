@@ -18,7 +18,7 @@
               <td>{{ $dataDetail->nama_tindakan }}</td>
               <td>
                 @foreach ($dataDetail->tenaga_medis as $tenagaMedis)
-                  {{ $tenagaMedis->karyawan->nama }}  ({{ $tenagaMedis->sebagai }})<br>
+                  {{ $tenagaMedis->karyawan->name }}  ({{ $tenagaMedis->sebagai }})<br>
                 @endforeach
               </td>
               <td style="text-align: right;">{{ number_format($dataDetail->tarif_pembulatan, 0, ',', '.') }}</td>

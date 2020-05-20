@@ -19,11 +19,11 @@
                     <div class="table-responsive">
                         <table class="table table-striped" id="table_riwayat_transaksi">
                             <thead>
-                                <th>No</th>
-                                <th style="text-align: center !important;">Tanggal</th>
+                                <th style="text-align: center; vertical-align: middle; width: 40px;">No</th>
+                                <th style="text-align: center !important; width: 150px;">Tanggal</th>
                                 <th style="text-align: center !important;">Keterangan</th>
-                                <th style="text-align: center !important;">Total</th>
-                                <th style="text-align: center !important;">Saldo</th>
+                                <th style="text-align: center !important; width: 150px;">Total</th>
+                                <th style="text-align: center !important; width: 150px;">Saldo</th>
                             </thead>
                             <tbody></tbody>
                         </table>
@@ -58,10 +58,10 @@
             },
             columns: [
                 { data: 'DT_RowIndex', class: 'text-center', orderable: false, searchable: false },
-                { data: 'tanggal' },
+                { data: 'tanggal'},
                 { data: 'keterangan' },
-                { data: 'deposit_out', class: 'text-right' },
-                { data: 'deposit_in', class: 'text-right' },
+                { data: 'total', class: 'text-right' },
+                { data: 'saldo', class: 'text-right' },
             ]
         });
     });

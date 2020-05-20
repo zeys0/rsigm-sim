@@ -62,16 +62,22 @@
                                 <th>Status</th>
                             </thead>
                             <tbody>
-                                @foreach($dataPasien as $pasien)
+                                @if($dataPasien)
+                                    @foreach($dataPasien as $pasien)
+                                        <tr>
+                                            <td>{{ $loop->iteration }}</td>
+                                            <td>{{ $pasien->nomor_pendaftaran }}</td>
+                                            <td>{{ $pasien->datetime }}</td>
+                                            <td>{{ $pasien->nomor_rm }}</td>
+                                            <td>{{ $pasien->nama_pasien }}</td>
+                                            <td>{{ $pasien->log_status }}</td>
+                                        </tr>
+                                    @endforeach
+                                @else
                                     <tr>
-                                        <td>{{ $loop->iteration }}</td>
-                                        <td>{{ $pasien->pendaftaran->nomor_pendaftaran }}</td>
-                                        <td>{{ $pasien->pendaftaran->datetime }}</td>
-                                        <td>{{ $pasien->pasien->nomor_rm }}</td>
-                                        <td>{{ $pasien->pasien->nama }}</td>
-                                        <td>{{ $pasien->log_status }}</td>
+                                        <td colspan="6" style="text-align: center;">Belum ada data</td>
                                     </tr>
-                                @endforeach
+                                @endif
                             </tbody>
                         </table>
                     </div>
