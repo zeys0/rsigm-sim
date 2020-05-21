@@ -61,12 +61,6 @@ class MahasiswaController extends Controller
                             </div>';
                     }
                 )
-                ->addColumn(
-                    'deposit',
-                    function ($data) {
-                        return number_format($data->deposit);
-                    }
-                )
                 ->addIndexColumn()
                 ->rawColumns(['action', 'deposit'])
                 ->make(true);

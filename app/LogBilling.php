@@ -4,6 +4,7 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Carbon\Carbon;
 
 class LogBilling extends Model
 {
@@ -26,6 +27,7 @@ class LogBilling extends Model
         'pembayaran_status',
         'user_id',
     ];
+    protected $appends = ['pendaftaran_datetime', 'pasien_nomorrm', 'pasien_nama', 'pasien_kelamin', 'grand_total'];
 
     public function logPendaftaran()
     {
@@ -52,4 +54,34 @@ class LogBilling extends Model
                 ->where('log_table', '=', 'log_billing');
         }
     }
+
+    public function getPendaftaranDatetimeAttribute()
+    {
+        return Carbon::parse($this->logPendaftaran->datetime)->format('d-m-Y');
+    }
+
+    public function getPasienNomorrmAttribute()
+    {
+        return $this->pasien->nomor_rm;
+    }
+
+    public function getPasienNamaAttribute()
+    {
+        return $this->pasien->nama;
+    }
+
+    public function getPasienKelaminAttribute()
+    {
+        return $this->pasien->kelamin;
+    }
+
+    public function getGrandTotalAttribute()
+    {
+        if ($this->get_total_billing == null) {
+            return 0;
+        } else {
+            return number_format($this->get_total_billing->sum('total_cost'));
+        }
+    }
+
 }

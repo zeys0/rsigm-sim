@@ -510,7 +510,7 @@
                 { data: 'pasien.nomor_rm', class: 'text-center',  width: '100px' },
                 { data: 'pasien.nama' },
                 { data: 'pasien.kelamin'},
-                { data: 'grandTotal', class: 'text-right'},
+                { data: 'grand_total', class: 'text-right'},
                 { data: 'action', class: 'text-center',  width: '20px', orderable: false, searchable: false }
             ]
         });

@@ -13,25 +13,27 @@ class LogPendaftaranRepository
     /**
      * Membuat log pendaftaran baru
      *
-     * @param mixed $pasienId    get id pasien
-     * @param int   $instalasiId get instalasi id
-     * @param int   $unitId get unit id
-     * @param array $information get information
+     * @param mixed $pasienId     get id pasien
+     * @param int   $instalasiId  get instalasi id
+     * @param int   $unitId       get unit id
+     * @param array $information  get information
+     * @param int   $referensi_id get idodontogram
      * 
      * @return mixed
      */
-    public function create($pasienId, int $instalasiId, int $unitId, array $information, int $userId)
+    public function create($pasienId, int $instalasiId, int $unitId, array $information, int $referensi_id = null)
     {
         return LogPendaftaran::create(
             [
                 'nomor_pendaftaran' => $this->createNomorPendaftaran(),
-                'pasien_id'         => (int)$pasienId,
-                'nomor_rm'          => '',
-                'datetime'          => date('Y-m-d H:i:s'),
-                'user_id'           => $userId,
-                'instalasi_id'      => $instalasiId,
-                'unit_id'           => $unitId,
-                'information'       => json_encode($information)
+                'pasien_id' => (int)$pasienId,
+                'nomor_rm' => '',
+                'datetime' => date('Y-m-d H:i:s'),
+                'user_id' => Auth::user()->id,
+                'instalasi_id' => $instalasiId,
+                'unit_id' => $unitId,
+                'information' => json_encode($information),
+                'referensi_id' => $referensi_id
             ]
         );
     }

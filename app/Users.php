@@ -12,6 +12,8 @@ class Users extends Model
     protected $table = 'users';
     public $timestamps = false;
 
+    protected $appends = ['deposit_format'];
+
     protected $fillable = [
         'id',
         'ip_address',
@@ -57,5 +59,10 @@ class Users extends Model
     public function users_groups()
     {
         return $this->belongsTo('App\UsersGroups', 'users_groups_id', 'id');
+    }
+
+    public function getDepositFormatAttribute()
+    {
+        return number_format($this->deposit);
     }
 }

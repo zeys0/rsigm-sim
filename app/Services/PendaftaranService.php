@@ -269,7 +269,7 @@ class PendaftaranService
             $instalasiId,
             $unitId,
             $information,
-            $userId
+            ''
         )->id;
 
         $this->riwayatPasienRepository->create(

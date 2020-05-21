@@ -53,75 +53,83 @@ class BillingController extends Controller
         if ($request->logtindakanid) {
             try {
                 DB::beginTransaction();
-                for ($i = 0; $i < count($request->logtindakanid); $i++) {
-                    $totalCost = CustomHelpers::parseNumber($request->fixedCost[$i]) + CustomHelpers::parseNumber($request->variabelCost[$i]);
-                    $hargaJual = $totalCost + CustomHelpers::parseNumber($request->laba[$i]);
-                    $tarif = $hargaJual + CustomHelpers::parseNumber($request->jasaMedis[$i]);
-                    $logTindakan = LogTindakan::find($request->logtindakanid[$i]);
-                    $logTindakan->update(
+                $subTotalPerLog = 0;
+                if (isset($request->fixedCost)) {
+                    for ($i = 0; $i < count($request->logtindakanid); $i++) {
+                        $totalCost = CustomHelpers::parseNumber($request->fixedCost[$i]) + CustomHelpers::parseNumber($request->variabelCost[$i]);
+                        $hargaJual = $totalCost + CustomHelpers::parseNumber($request->laba[$i]);
+                        $tarif = $hargaJual + CustomHelpers::parseNumber($request->jasaMedis[$i]);
+
+                        LogTindakan::where('id', '=', $request->logtindakanid[$i])
+                            ->update(
+                                [
+                                    'fixed_cost'        => CustomHelpers::parseNumber($request->fixedCost[$i]),
+                                    'variable_cost'     => CustomHelpers::parseNumber($request->variabelCost[$i]),
+                                    'total_cost'        => CustomHelpers::parseNumber($totalCost),
+                                    'laba'              => CustomHelpers::parseNumber($request->laba[$i]),
+                                    'harga_jual'        => CustomHelpers::parseNumber($hargaJual),
+                                    'jasa_medis'        => CustomHelpers::parseNumber($request->jasaMedis[$i]),
+                                    'tarif'             => CustomHelpers::parseNumber($tarif),
+                                    'tarif_pembulatan'  => ceil($tarif / 1000) * 1000,
+                                    'user_id'           => Auth::user()->id
+                                ]
+                            );
+                        $subTotalPerLog += ceil($tarif / 1000) * 1000; 
+                        RiwayatPasienRepository::insertTotalCost($request->logPendaftaranId, $request->logidpasien[$i], CustomHelpers::parseNumber($subTotalPerLog));
+                    } 
+                } else {
+                    for ($i = 0; $i < count($request->logtindakanid); $i++) {
+                        RiwayatPasienRepository::insertTotalCost($request->logPendaftaranId, $request->logidpasien[$i], CustomHelpers::parseNumber($request->subTotalPerLog[$i]));
+                    }
+
+                    LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
                         [
-                            'fixed_cost'        => CustomHelpers::parseNumber($request->fixedCost[$i]),
-                            'variabel_cost'     => CustomHelpers::parseNumber($request->variabelCost[$i]),
-                            'total_cost'        => CustomHelpers::parseNumber($totalCost),
-                            'laba'              => CustomHelpers::parseNumber($request->laba[$i]),
-                            'harga_jual'        => CustomHelpers::parseNumber($hargaJual),
-                            'jasa_medis'        => CustomHelpers::parseNumber($request->jasaMedis[$i]),
-                            'tarif'             => CustomHelpers::parseNumber($tarif),
-                            'tarif_pembulatan'  => ceil($tarif),
-                            'user_id'           => Auth::user()->id
+                            'pembayaran_total'  => CustomHelpers::parseNumber($request->billingGrandtotal),
+                            'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
+                            'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingBayar)
                         ]
                     );
 
-                    RiwayatPasienRepository::insertTotalCost($request->logPendaftaranId, $request->logidpasien[$i], CustomHelpers::parseNumber($request->subTotalPerLog[$i]));
-                }
-
-                LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-                    [
-                        'pembayaran_total'  => CustomHelpers::parseNumber($request->billingGrandtotal),
-                        'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
-                        'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingBayar)
-                    ]
-                );
-
-                $logType = RiwayatPasien::select('log_type')->where('log_pendaftaran_id', '=', $request->logPendaftaranId)->get();
-                foreach ($logType as $tipe_log) {
-                    switch ($tipe_log->log_type) {
-                        case "Rawat Inap":
-                            LogRawatInap::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-                                [
-                                    'status' => 'Done'
-                                ]
-                            );
-                            break;
-                        case "Spesialis":
-                            LogSpesialis::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-                                [
-                                    'status' => 'Done'
-                                ]
-                            );
-                            break;
-                        case "IGD":
-                            LogIgd::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-                                [
-                                    'status' => 'Done'
-                                ]
-                            );
-                            break;
-                        case "Oral Screening":
-                            LogOralScreening::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-                                [
-                                    'status' => 'Done'
-                                ]
-                            );
-                            break;
-                        default:
+                    $logType = RiwayatPasien::select('log_type')->where('log_pendaftaran_id', '=', $request->logPendaftaranId)->get();
+                    foreach ($logType as $tipe_log) {
+                        switch ($tipe_log->log_type) {
+                            case "Rawat Inap":
+                                LogRawatInap::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                                    [
+                                        'status' => 'Done'
+                                    ]
+                                );
+                                break;
+                            case "Spesialis":
+                                LogSpesialis::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                                    [
+                                        'status' => 'Done'
+                                    ]
+                                );
+                                break;
+                            case "IGD":
+                                LogIgd::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                                    [
+                                        'status' => 'Done'
+                                    ]
+                                );
+                                break;
+                            case "Oral Screening":
+                                LogOralScreening::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                                    [
+                                        'status' => 'Done'
+                                    ]
+                                );
+                                break;
+                            default:
+                        }
                     }
+                    RiwayatPasien::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                        [
+                            'log_status' => 'Done'
+                        ]
+                    );
                 }
-                RiwayatPasien::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-                    [
-                        'log_status' => 'Done'
-                    ]
-                );
                 DB::commit();
                 $response = [
                     'status'    => true,
@@ -284,10 +292,11 @@ class BillingController extends Controller
      * 
      * @param DatatableService  $datatableService  men-generate datatable
      * @param BillingRepository $billingRepository men-generate data
+     * @param Request           $request           menerima data
      * 
      * @return datatable
      */
-    public function getDataBilling(DatatableService $datatableService, BillingRepository $billingRepository)
+    public function getDataBilling(DatatableService $datatableService, BillingRepository $billingRepository, Request $request)
     {
         $listDataDone = [];
         $logPendaftaranId = $billingRepository->getLogPendaftaranIdFromBilling('Ready');
@@ -302,24 +311,30 @@ class BillingController extends Controller
         return Datatables::of($listDataBilling)
             ->addColumn(
                 'action',
-                function ($listDataBilling) {
-                    return  '<a href="' . url("pendaftaran/" . $listDataBilling->log_pendaftaran_id) . '" class="btn btn-xs btn-round btn-success">
-                            <i class="la flaticon-search-2"></i>
-                        </a>';
-                }
-            )
-            ->addColumn(
-                'grandTotal',
-                function ($listDataBilling) {
-                    if ($listDataBilling->get_total_billing==null) {
-                        return 0;
+                function ($listDataBilling) use ($request) {
+                    if (isset($request->is_admin)) {
+                    return '<a href="' . url("billingAdmin/" . $listDataBilling->log_pendaftaran_id) . '" class="btn btn-xs btn-round btn-success">
+                                <i class="la flaticon-search-2"></i>
+                            </a>';
                     } else {
-                        return number_format($listDataBilling->get_total_billing->sum('total_cost'));
+                    return '<a href="' . url("pendaftaran/" . $listDataBilling->log_pendaftaran_id) . '" class="btn btn-xs btn-round btn-success">
+                                <i class="la flaticon-search-2"></i>
+                            </a>';
                     }
                 }
             )
             ->addIndexColumn()
             ->make(true);
+    }
+
+    /**
+     * Halaman billing admin
+     * 
+     * @return datatable
+     */
+    public function billingAdmin()
+    {
+        return view('pages.billing.admin_billing_edit');
     }
 
     /**
@@ -506,10 +521,9 @@ class BillingController extends Controller
                     $pasienId->id,
                     2,                  // Masuk ke Instalasi Rawat Jalan => 2
                     17,                 // Billing
-                    array()             // Array kosong
+                    array(),             // Array kosong
+                    $dataKlinikIntegrasi[1]->idodontogram // referensi id
                 )->id;
-                //TODO: perbaikan di LogPendaftaranRepository penambahan satu parameter untuk referensi_id
-                $this->LogPendaftaranRepository->updateReferensiId($pendaftaranId, $dataKlinikIntegrasi[1]->idodontogram);
 
                 $this->RiwayatPasienRepository->create(
                     $pendaftaranId,

@@ -269,6 +269,13 @@ Route::group(
                     }
                 );
 
+                Route::prefix('billingAdmin')->group(
+                    function () {
+                        Route::get('/', 'BillingController@billingAdmin');
+                        Route::get('/{id}', 'PendaftaranController@detailKunjunganPasien');
+                    }
+                );
+
                 Route::prefix('pendaftaran')->group(
                     function () {
                         Route::get('/', 'PendaftaranController@index');
