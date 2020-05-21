@@ -17,6 +17,7 @@ use App\Pasien;
 use App\PasienTemp;
 use App\PasienPendidikan;
 use App\PasienPekerjaan;
+use App\LogPendaftaranTemp;
 
 class PendaftaranTmpController extends Controller
 {
@@ -35,7 +36,23 @@ class PendaftaranTmpController extends Controller
     public function create(Request $request) 
     {
         if (!empty($request->pasien_id)) {
+            $pendaftaranTemp = LogPendaftaranTemp::create(
+                [
+                    'nomor_pendaftaran' => $this->createNomorPendaftaran(),
+                    'pasien_id'         => $request->pasien_id,
+                    'nomor_rm'          => ($request->nomor_rm=='null' ? '' : $request->nomor_rm),
+                    'datetime'          => date('Y-m-d H:i:s'),
+                    'user_id'           => $request->pasien_id,
+                    'unit_id'           => $request->unit_id
+                ]
+            );
 
+            $response = array(
+                'status'    => true,
+                'message'   => 'Pendaftaran sukses.',
+                'data'      => $pendaftaranTemp,
+                'note'      => ''
+            );
         } else {
             $PasienTemp  = PasienTemp::create(
                 [
@@ -46,9 +63,8 @@ class PendaftaranTmpController extends Controller
                     'tanggal_lahir'     => date('Y-m-d', strtotime($request->tanggal_lahir)),
                     'kelamin'           => $request->kelamin,
                     'status_pernikahan' => $request->status_pernikahan,
-                    'pekerjaan'         => $request->pekerjaan,
                     'telp'              => $request->telp,
-                    'ktp'               => ((!empty($request->ktp)) ? $request->ktp : ''),
+                    'ktp'               => ((!empty($request->id)) ? $request->id : ''),
                     'sim'               => ((!empty($request->sim)) ? $request->sim : ''),
                     'passport'          => ((!empty($request->passport)) ? $request->passport : ''),
                     'alergi'            => $request->alergi,
@@ -57,7 +73,27 @@ class PendaftaranTmpController extends Controller
                     'pendidikan_id'     => $request->pendidikan_id
                 ]
             );
+
+            $pendaftaranTemp = LogPendaftaranTemp::create(
+                [
+                    'nomor_pendaftaran' => $this->createNomorPendaftaran(),
+                    'pasien_id'         => $PasienTemp->id,
+                    'nomor_rm'          => '',
+                    'datetime'          => date('Y-m-d H:i:s'),
+                    'user_id'           => $PasienTemp->id,
+                    'unit_id'           => $request->unit_id
+                ]
+            );
+
+            $response = array(
+                'status'    => true,
+                'message'   => 'Pendaftaran sukses.',
+                'data'      => $pendaftaranTemp,
+                'note'      => ''
+            );
         }
+
+        return response()->json($response);
     }
 
     public function dataDetailPasienByNikSimPassport(Request $request)
@@ -80,7 +116,7 @@ class PendaftaranTmpController extends Controller
                 'data'      => $data_detail_pasien
             );
         } else {
-            $data_detail_pasien_temp = Pasien::where('deleted_at', '=', null)
+            $data_detail_pasien_temp = PasienTemp::where('deleted_at', '=', null)
                 ->where( 
                     function ($query) use ($request) {
                         $query->where('ktp', '=', $request->id);
@@ -105,5 +141,16 @@ class PendaftaranTmpController extends Controller
             }
         }
         return response()->json($response);
+    }
+
+    protected function createNomorPendaftaran()
+    {
+        $defaultFormat = date('ymd-');
+        $getLastNomorPendaftaran = DB::table('log_pendaftaran_temp')->select(DB::raw('IFNULL(MAX(nomor_pendaftaran),0) as id_max'))
+            ->where('nomor_pendaftaran', 'like', '%'.$defaultFormat.'%')
+            ->first();
+        $resultNewNomorPendaftaran = $defaultFormat.str_pad(((int) (substr($getLastNomorPendaftaran->id_max, -4)) + 1), 4, '0', STR_PAD_LEFT);
+
+        return $resultNewNomorPendaftaran;
     }
 }

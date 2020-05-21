@@ -232,6 +232,7 @@
                     $('#overlay').hide();
                     if (response.status==true) {
                         var informasi       = '<input type="hidden" id="pasien_id" name="pasien_id" value="' + response.data.id + '"/>' + 
+                                            '<input type="hidden" id="nomor_rm" name="nomor_rm" value="' + response.data.nomor_rm + '"/>' + 
                                             '<b>' + response.data.nama + '</b><br>' +
                                             'Jenis Kelamin : ' + response.data.kelamin + '<br>' +
                                             'Tanggal Lahir : ' + create_tanggal_indo(response.data.tanggal_lahir) + '<br>' +
@@ -239,7 +240,7 @@
                         var log_daftar      = '';
                         for (let i = 0; i < response.data.log_pendaftaran_today.length; i++) {
                             var log_daftar  = log_daftar + 
-                                            '<div style="border: solid 1px #7d7777; text-align: center; padding: 5px; margin: 5px 0px;">' +
+                                            '<div style="border: solid 1px #7d7777; text-align: center; padding: 5px; margin: 5px 0px; border-radius: 5px;">' +
                                                 'Nomor Pendaftaran<br>' +
                                                 '<b>' + response.data.log_pendaftaran_today[i].nomor_pendaftaran + '</b>' +
                                                 '<a href="#" class="btn btn-primary mb-2" style="width: 100%;">Cetak</a>' +
@@ -551,11 +552,17 @@
                     type: "post",
                     data: dataForm,
                     success: function (response) {
-                        if (response.status == true) {
-                            $('#overlay').hide();
+                        $('#overlay').hide();
+                        if (response.status == true) {      
+                            swal({
+                                title: response.message,
+                                text: response.note,
+                                type: 'success',
+                                icon: 'success',
+                            });
 
+                            $('#btn-cari').trigger('click');
                         } else {
-                            $('#overlay').hide();
                             swal({
                                 title: response.message,
                                 text: response.note,

@@ -45,14 +45,9 @@ class Pasien extends Model
 
     public function logPendaftaranToday()
     {
-        return $this->hasMany('App\LogPendaftaran', 'pasien_id', 'id')
-            ->where(DB::raw('LEFT(datetime, 10)'), '=', date('Y-m-d'));
-    }
-
-    public function logPendaftaranTmpToday()
-    {
-        return $this->hasMany('App\LogPendaftaranTmp', 'pasien_id', 'id')
-            ->where(DB::raw('LEFT(datetime, 10)'), '=', date('Y-m-d'));
+        return $this->hasMany('App\LogPendaftaranTemp', 'pasien_id', 'id')
+            ->where(DB::raw('LEFT(datetime, 10)'), '=', date('Y-m-d'))
+            ->where('nomor_rm', '<>', '');
     }
 
     public function pasien_pendidikan()
