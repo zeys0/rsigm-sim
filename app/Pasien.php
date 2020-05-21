@@ -3,12 +3,13 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use DB;
 
 class Pasien extends Model
 {
-    protected $connection = 'mysql';
-    protected $table = 'pasien';
-    protected $softDelete = true;
+    protected $connection   = 'mysql';
+    protected $table        = 'pasien';
+    protected $softDelete   = true;
 
     protected $fillable = [
         'id',
@@ -39,7 +40,14 @@ class Pasien extends Model
 
     public function logPendaftaran()
     {
-        return $this->hasMany('App\LogPendaftaran', 'id', 'pasien_id');
+        return $this->hasMany('App\LogPendaftaran', 'pasien_id', 'id');
+    }
+
+    public function logPendaftaranToday()
+    {
+        return $this->hasMany('App\LogPendaftaranTemp', 'pasien_id', 'id')
+            ->where(DB::raw('LEFT(datetime, 10)'), '=', date('Y-m-d'))
+            ->where('nomor_rm', '<>', '');
     }
 
     public function pasien_pendidikan()

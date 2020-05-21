@@ -63,13 +63,14 @@ class PendaftaranService
     }
 
     /**
-     * @param Request $request
+     * @param  Request $request
      * @return mixed
      * @throws Exception
      */
     public function createPendaftaran(Request $request)
     {
-        $pasienId = $request->pasien_id;
+        $pasienId   = $request->pasien_id;
+        
         if (empty($pasienId)) {
             $pasienId = $this->pasienRepository->create($request)->id;
         }
@@ -85,15 +86,16 @@ class PendaftaranService
         } else {
             $information = array();
         }
-
+        // Jika pendaftaran online, maka tidak memakai auth, jadi userId adalah pasien_id
+        $userId     = (Auth::check() ? Auth::user()->id : $request->pasien_id);
         if ($request->igd_type) {
-            $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->igd_type, $information);
+            $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->igd_type, $information, $userId);
             $unitId = $request->igd_type;
         } else if ($request->unit_id) {
-            $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->unit_id, $information);
+            $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->unit_id, $information, $userId);
             $unitId = $request->unit_id;
         } else if ($request->rawat_inap) {
-            $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->rawat_inap, $information);
+            $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->rawat_inap, $information, $userId);
             $unitId = $request->rawat_inap;
         }
 
@@ -161,7 +163,7 @@ class PendaftaranService
     /**
      * PEngecekan jika identitas pasien sudah terdaftar atau belum
      *
-     * @param Request $request
+     * @param  Request $request
      * @throws Exception
      */
     public function validateNewPasien(Request $request)
@@ -187,12 +189,12 @@ class PendaftaranService
     /**
      * Membuat log unit untuk rawat jalan
      *
-     * @param int $pendaftaranId
-     * @param int $userId
-     * @param int $pasienId
-     * @param int $unitId
-     * @param Request $request
-     * @throws Exception
+     * @param  int     $pendaftaranId
+     * @param  int     $userId
+     * @param  int     $pasienId
+     * @param  int     $unitId
+     * @param  Request $request
+     * @throws  Exception
      */
     public function createUnitLog(int $pendaftaranId, int $userId, int $pasienId, int $unitId, Request $request)
     {
@@ -260,7 +262,7 @@ class PendaftaranService
      * @param $instalasiId
      * @return mixed
      */
-    public function createLogPendaftaran($pasienId, $instalasiId, $unitId, $information)
+    public static function createLogPendaftaran($pasienId, $instalasiId, $unitId, $information, $userId)
     {
         $pendaftaranId = $this->logPendaftaranRepository->create(
             $pasienId,

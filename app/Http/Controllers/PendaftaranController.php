@@ -192,10 +192,10 @@ class PendaftaranController extends Controller
             DB::commit();
             $data = LogPendaftaran::with('pasien')->where('id', $pendaftaranId)->first();
             $response = array(
-                'status' => true,
+                'status'        => true,
                 'pendaftaranId' => $pendaftaranId,
-                'message' => 'Simpan data sukses.',
-                'data'  => $data,
+                'message'       => 'Simpan data sukses.',
+                'data'          => $data,
             );
         } catch (\Exception $exception) {
             DB::rollback();
@@ -287,7 +287,7 @@ class PendaftaranController extends Controller
     public function dataDetailPasien(Request $request)
     {
         $data_detail_pasien = Pasien::where('id', '=', $request->id)
-            ->where('del', '=', false)
+            ->where('deleted_at', '=', null)
             ->first();
 
         return response()->json($data_detail_pasien);
@@ -493,7 +493,6 @@ class PendaftaranController extends Controller
 
         return response()->json($response);
     }
-
 
     public function pdfFormulir(Request $request)
     {

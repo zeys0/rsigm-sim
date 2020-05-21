@@ -1,0 +1,156 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+
+use Datatables;
+use DB;
+use View;
+use Auth;
+use Carbon\Carbon;
+use Spipu\Html2Pdf\Html2Pdf;
+
+use App\MasterUnit;
+use App\Pasien;
+use App\PasienTemp;
+use App\PasienPendidikan;
+use App\PasienPekerjaan;
+use App\LogPendaftaranTemp;
+
+class PendaftaranTmpController extends Controller
+{
+
+    public function index(Request $request)
+    {
+        $data['app']            = $this->app;
+        $data['unit']           = MasterUnit::where('deleted_at', '=', null)
+            ->whereNotIn('unit', ['Farmasi', 'Billing', 'Lab Dental', 'Lab Klinik', 'Oral Screening'])
+            ->orderBy('unit', 'ASC')->get();
+        $data['pendidikanList'] = PasienPendidikan::get();
+        $data['pekerjaanList']  = PasienPekerjaan::get();
+        return view('pages.pendaftaran.pendaftaran_online', $data);
+    }
+
+    public function create(Request $request) 
+    {
+        if (!empty($request->pasien_id)) {
+            $pendaftaranTemp = LogPendaftaranTemp::create(
+                [
+                    'nomor_pendaftaran' => $this->createNomorPendaftaran(),
+                    'pasien_id'         => $request->pasien_id,
+                    'nomor_rm'          => ($request->nomor_rm=='null' ? '' : $request->nomor_rm),
+                    'datetime'          => date('Y-m-d H:i:s'),
+                    'user_id'           => $request->pasien_id,
+                    'unit_id'           => $request->unit_id
+                ]
+            );
+
+            $response = array(
+                'status'    => true,
+                'message'   => 'Pendaftaran sukses.',
+                'data'      => $pendaftaranTemp,
+                'note'      => ''
+            );
+        } else {
+            $PasienTemp  = PasienTemp::create(
+                [
+                    'nama'              => $request->nama,
+                    'alamat'            => $request->alamat,
+                    'agama'             => $request->agama,
+                    'golongan_darah'    => $request->golongan_darah,
+                    'tanggal_lahir'     => date('Y-m-d', strtotime($request->tanggal_lahir)),
+                    'kelamin'           => $request->kelamin,
+                    'status_pernikahan' => $request->status_pernikahan,
+                    'telp'              => $request->telp,
+                    'ktp'               => ((!empty($request->id)) ? $request->id : ''),
+                    'sim'               => ((!empty($request->sim)) ? $request->sim : ''),
+                    'passport'          => ((!empty($request->passport)) ? $request->passport : ''),
+                    'alergi'            => $request->alergi,
+                    'kelurahan_id'      => $request->kelurahan_id,
+                    'pekerjaan_id'      => $request->pekerjaan_id,
+                    'pendidikan_id'     => $request->pendidikan_id
+                ]
+            );
+
+            $pendaftaranTemp = LogPendaftaranTemp::create(
+                [
+                    'nomor_pendaftaran' => $this->createNomorPendaftaran(),
+                    'pasien_id'         => $PasienTemp->id,
+                    'nomor_rm'          => '',
+                    'datetime'          => date('Y-m-d H:i:s'),
+                    'user_id'           => $PasienTemp->id,
+                    'unit_id'           => $request->unit_id
+                ]
+            );
+
+            $response = array(
+                'status'    => true,
+                'message'   => 'Pendaftaran sukses.',
+                'data'      => $pendaftaranTemp,
+                'note'      => ''
+            );
+        }
+
+        return response()->json($response);
+    }
+
+    public function dataDetailPasienByNikSimPassport(Request $request)
+    {
+        $data_detail_pasien = Pasien::where('deleted_at', '=', null)
+            ->where( 
+                function ($query) use ($request) {
+                    $query->where('ktp', '=', $request->id);
+                    $query->orWhere('sim', '=', $request->id);
+                    $query->orWhere('passport', '=', $request->id);
+                }
+            )
+            ->with('logPendaftaranToday')
+            ->first();
+        
+        if (!empty($data_detail_pasien)) {
+            $response   = array(
+                'status'    => true,
+                'message'   => 'Data ditemukan.',
+                'data'      => $data_detail_pasien
+            );
+        } else {
+            $data_detail_pasien_temp = PasienTemp::where('deleted_at', '=', null)
+                ->where( 
+                    function ($query) use ($request) {
+                        $query->where('ktp', '=', $request->id);
+                        $query->orWhere('sim', '=', $request->id);
+                        $query->orWhere('passport', '=', $request->id);
+                    }
+                )
+                ->with('logPendaftaranToday')
+                ->first();
+            if (!empty($data_detail_pasien_temp)) {
+                $response   = array(
+                    'status'    => true,
+                    'message'   => 'Data ditemukan.',
+                    'data'      => $data_detail_pasien_temp
+                );
+            } else {
+                $response   = array(
+                    'status'    => false,
+                    'message'   => 'Data tidak ditemukan.',
+                    'data'      => ''
+                );
+            }
+        }
+        return response()->json($response);
+    }
+
+    protected function createNomorPendaftaran()
+    {
+        $defaultFormat = date('ymd-');
+        $getLastNomorPendaftaran = DB::table('log_pendaftaran_temp')->select(DB::raw('IFNULL(MAX(nomor_pendaftaran),0) as id_max'))
+            ->where('nomor_pendaftaran', 'like', '%'.$defaultFormat.'%')
+            ->first();
+        $resultNewNomorPendaftaran = $defaultFormat.str_pad(((int) (substr($getLastNomorPendaftaran->id_max, -4)) + 1), 4, '0', STR_PAD_LEFT);
+
+        return $resultNewNomorPendaftaran;
+    }
+}

@@ -11,6 +11,27 @@ Route::get(
     }
 );
 
+Route::prefix('pendaftaranOnline')->group(
+    function () {
+        Route::get('/', 'PendaftaranTmpController@index');
+        Route::get('cari', 'PendaftaranTmpController@dataDetailPasienByNikSimPassport');
+        Route::post('create', 'PendaftaranTmpController@create');
+        Route::put('update', 'UsersController@update');
+        Route::post('store', 'UsersController@store');
+        Route::delete('delete/{id}', 'UsersController@destroy');
+    }
+);
+
+Route::prefix('wilayah')->group(
+    function () {
+        Route::get('provinsi', 'WilayahController@selectProvinsi');
+        Route::get('kota', 'WilayahController@selectKota');
+        Route::get('kecamatan', 'WilayahController@selectKecamatan');
+        Route::get('kelurahan', 'WilayahController@selectKelurahan');
+        Route::get('get', 'WilayahController@getAlamat');
+    }
+);
+
 Route::get('ketersediaan_ruangan', 'ApiPublicController@ketersediaanRuangan');
 Route::get('layanan_rawat_inap', 'ApiPublicController@fotoRuanganRawatInap');
 
@@ -30,16 +51,6 @@ Route::group(
                 Route::get('formPasienDetail', 'IgdController@formDetailPasien');
                 Route::get('showFormPasienDetail', 'PendaftaranController@showFormDetailPasien');
                 Route::post('storeRiwayat', 'RiwayatPasienController@dataRiwayatPasien');
-            }
-        );
-
-        Route::prefix('wilayah')->group(
-            function () {
-                Route::get('provinsi', 'WilayahController@selectProvinsi');
-                Route::get('kota', 'WilayahController@selectKota');
-                Route::get('kecamatan', 'WilayahController@selectKecamatan');
-                Route::get('kelurahan', 'WilayahController@selectKelurahan');
-                Route::get('get', 'WilayahController@getAlamat');
             }
         );
 
@@ -517,14 +528,17 @@ Route::group(
             }
         );
 
-        Route::group(['prefix' => 'dgm'], function () {
-            Route::get('/', 'DokterGigiMudaController@index');
-            Route::get('profil', 'DokterGigiMudaController@profil');
-            Route::get('riwayat-transaksi', 'DokterGigiMudaController@riwayatTransaksi');
-            Route::get('datapasien', 'DokterGigiMudaController@dataPasien');
-            Route::post('getDataPasien', 'DokterGigiMudaController@getDataPasien');
-            Route::post('profil/update', 'DokterGigiMudaController@updateProfil');
-            Route::post('getHistoryTransaction', 'DokterGigiMudaController@getHistoryTransaction');
-        });
+        Route::group(
+            ['prefix' => 'dgm'], 
+            function () {
+                Route::get('/', 'DokterGigiMudaController@index');
+                Route::get('profil', 'DokterGigiMudaController@profil');
+                Route::get('riwayat-transaksi', 'DokterGigiMudaController@riwayatTransaksi');
+                Route::get('datapasien', 'DokterGigiMudaController@dataPasien');
+                Route::post('getDataPasien', 'DokterGigiMudaController@getDataPasien');
+                Route::post('profil/update', 'DokterGigiMudaController@updateProfil');
+                Route::post('getHistoryTransaction', 'DokterGigiMudaController@getHistoryTransaction');
+            }
+        );
     }
 );
