@@ -294,6 +294,8 @@ Route::group(
                         Route::get('{id}', 'PendaftaranController@detailKunjunganPasien');
                         Route::post('billing/update', 'BillingController@saveBillingData');
                         Route::get('billing/cetakPdf', 'BillingController@cetakBilling');
+                        Route::post('getDataPendaftaranOnline', 'PendaftaranTmpController@getDataPendaftaranOnline');
+                        Route::post('importData', 'PendaftaranTmpController@importDataToPendaftaran');
                     }
                 );
 

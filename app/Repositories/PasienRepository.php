@@ -89,4 +89,29 @@ class PasienRepository
 
         return $resultNewNomorRm;
     }
+
+    public function importData($request)
+    {
+        return Pasien::create(
+            [
+                'nama' => $request->nama,
+                'nomor_rm' => $this->createNewNomorRm(),
+                'alamat' => $request->alamat,
+                'agama' => $request->agama,
+                'golongan_darah' => $request->golongan_darah,
+                'tanggal_lahir' => date('Y-m-d', strtotime($request->tanggal_lahir)),
+                'kelamin' => $request->kelamin,
+                'status_pernikahan' => $request->status_pernikahan,
+                'pekerjaan' => '',
+                'telp' => $request->telp,
+                'ktp' => ((!empty($request->ktp)) ? $request->ktp : ''),
+                'sim' => ((!empty($request->sim)) ? $request->sim : ''),
+                'passport' => ((!empty($request->passport)) ? $request->passport : ''),
+                'alergi' => $request->alergi,
+                'kelurahan_id' => $request->kelurahan_id,
+                'pekerjaan_id' => $request->pekerjaan_id,
+                'pendidikan_id' => $request->pendidikan_id
+            ]
+        )->id;
+    }
 }
