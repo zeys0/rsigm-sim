@@ -43,7 +43,7 @@ class LogPendaftaranTemp extends Model
 
     public function getPasienNameAttribute()
     {   
-        if (isset($this->pasien->nomor_rm)) {
+        if ($this->nomor_rm != '') {
             return $this->pasien->nama;
         } else {
             return $this->pasienTemp->nama;
@@ -52,7 +52,7 @@ class LogPendaftaranTemp extends Model
 
     public function getPasienKtpAttribute()
     {
-        if (isset($this->pasien->nomor_rm)) {
+        if ($this->nomor_rm != '') {
             return $this->pasien->ktp;
         } else {
             return $this->pasienTemp->ktp;

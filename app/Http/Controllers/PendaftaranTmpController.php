@@ -181,7 +181,7 @@ class PendaftaranTmpController extends Controller
                 $dataPasienPendaftaranOnline = PasienTemp::where('id', '=', $dataPendaftaranOnline->pasien_id)->first();
                 $pasienId = $pasienRepository->importData($dataPasienPendaftaranOnline);
                 if ($pasienId) {
-                    $createPendaftaran = $pendaftaranService->importData($dataPendaftaranOnline, $pasienId);
+                    $createPendaftaran = $pendaftaranService->importData($dataPendaftaranOnline, $pasienId, true);
                 }
             } else {
                 $createPendaftaran = $pendaftaranService->importData($dataPendaftaranOnline, $dataPendaftaranOnline->pasien_id);
@@ -190,7 +190,7 @@ class PendaftaranTmpController extends Controller
             if ($createPendaftaran) {
                 $response = [
                     'status' => true,
-                    'message' => 'Import data sukses'
+                    'message' => $createPendaftaran
                 ];
             } else {
                 $response = [
