@@ -190,7 +190,7 @@ class PendaftaranTmpController extends Controller
             if ($createPendaftaran) {
                 $response = [
                     'status' => true,
-                    'message' => $createPendaftaran
+                    'message' => 'Import data sukses'
                 ];
             } else {
                 $response = [
