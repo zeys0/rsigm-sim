@@ -18,6 +18,8 @@ use App\PasienTemp;
 use App\PasienPendidikan;
 use App\PasienPekerjaan;
 use App\LogPendaftaranTemp;
+use App\Repositories\PasienRepository;
+use App\Services\PendaftaranService;
 
 class PendaftaranTmpController extends Controller
 {
@@ -152,5 +154,58 @@ class PendaftaranTmpController extends Controller
         $resultNewNomorPendaftaran = $defaultFormat.str_pad(((int) (substr($getLastNomorPendaftaran->id_max, -4)) + 1), 4, '0', STR_PAD_LEFT);
 
         return $resultNewNomorPendaftaran;
+    }
+
+    public function getDataPendaftaranOnline(Request $request)
+    {
+        if ($request->ajax()) {
+            $dataPendaftaranOnline = LogPendaftaranTemp::where('deleted_at', '=', null)->get();
+            return Datatables::of($dataPendaftaranOnline)
+                ->addColumn(
+                    'action',
+                    function ($dataPendaftaranOnline) {
+                        return '<button class="btn btn-xs btn-round btn-success btn-import-data" data-id="'. $dataPendaftaranOnline->id .'">Import</buton>';
+                    }
+                )
+                ->addIndexColumn()
+                ->make(true);
+        }
+    }
+
+    public function importDataToPendaftaran(Request $request, PasienRepository $pasienRepository, PendaftaranService $pendaftaranService)
+    {
+        try{
+            DB::beginTransaction();
+            $dataPendaftaranOnline = LogPendaftaranTemp::where('id', '=', $request->id)->first();
+            if (empty($dataPendaftaranOnline->nomor_rm) || $dataPendaftaranOnline->nomor_rm == '') {
+                $dataPasienPendaftaranOnline = PasienTemp::where('id', '=', $dataPendaftaranOnline->pasien_id)->first();
+                $pasienId = $pasienRepository->importData($dataPasienPendaftaranOnline);
+                if ($pasienId) {
+                    $createPendaftaran = $pendaftaranService->importData($dataPendaftaranOnline, $pasienId);
+                }
+            } else {
+                $createPendaftaran = $pendaftaranService->importData($dataPendaftaranOnline, $dataPendaftaranOnline->pasien_id);
+            }
+            DB::commit();
+            if ($createPendaftaran) {
+                $response = [
+                    'status' => true,
+                    'message' => 'Import data sukses'
+                ];
+            } else {
+                $response = [
+                    'status' => false,
+                    'message' => 'Import data gagal'
+                ];
+            }
+        } catch (\Exception $e) {
+            DB::rollback();
+            $response = [
+                'status' => false,
+                'message' => $e->getMessage()
+            ];
+        }
+        
+        return response()->json($response);
     }
 }

@@ -24,14 +24,38 @@ class LogPendaftaranTemp extends Model
     ];
 
     protected $hidden = [];
+    protected $appends = ['pasien_name', 'pasien_ktp'];
 
     public function pasien()
     {
         return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
     }
 
+    public function pasienTemp()
+    {
+        return $this->belongsTo('App\PasienTemp', 'pasien_id', 'id');
+    }
+
     public function master_instalasi()
     {
         return $this->belongsTo('App\MasterInstalasi', 'instalasi_id', 'id');
+    }
+
+    public function getPasienNameAttribute()
+    {   
+        if (isset($this->pasien->nomor_rm)) {
+            return $this->pasien->nama;
+        } else {
+            return $this->pasienTemp->nama;
+        }
+    }
+
+    public function getPasienKtpAttribute()
+    {
+        if (isset($this->pasien->nomor_rm)) {
+            return $this->pasien->ktp;
+        } else {
+            return $this->pasienTemp->ktp;
+        }
     }
 }

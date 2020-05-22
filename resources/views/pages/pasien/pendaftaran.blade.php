@@ -54,6 +54,11 @@
                 <h2 class="text-white pb-2 fw-bold">Data Kunjungan Pasien</h2>
                 <!-- <h5 class="text-white op-7 mb-3">Transaksi Pencatatan Pendaftaran Seluruh Pasien RSIGM Sultan Agung</h5> -->
             </div>
+            <div class="ml-md-auto py-2 py-md-0">
+                <button type="button" id="btn-pendaftaran-online" class="btn btn-white btn-border btn-round mr-2" style="border: 2px solid white !important; margin-bottom: 10px; font-weight: bold;">
+                    Pendaftaran Online
+                </button>
+            </div>
         </div>
     </div>
 </div>
@@ -119,6 +124,36 @@
         </div>
     </div>
 </div>
+
+<div class="modal" id="modal-data-pendaftaran">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div id="header-modal" class="modal-header">
+                <h4 class="modal-title" id="modal-title">Pendaftaran Online</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <div class="table-responsive">
+                    <table class="table display table-striped" id="data-pendaftaran-online" width="100%">
+                        <thead>
+                            <tr>
+                                <th style="text-align: center; vertical-align: middle;">No</th>
+                                <th style="text-align: center; vertical-align: middle;">No. Pendaftaran</th>
+                                <th style="text-align: center; vertical-align: middle;">NIK</th>
+                                <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
+                                <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer justify-content-between">
+            </div>
+        </div>
+    </div>
+</div>
 @endsection
 
 @push('javascript')
@@ -140,6 +175,34 @@
             view_pasien_detail($(this).data('kode'));
         });
     });
+
+    function data_pendaftaran_online() {
+        tabel = $('#data-pendaftaran-online').DataTable({
+            destroy: true,
+            paginate: true,
+            info: true,
+            sort: true,
+            processing: true,
+            serverSide: true,
+            order: [
+                [1, 'desc']
+            ],
+            ajax: {
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                url: "{{url('pendaftaran/getDataPendaftaranOnline')}}",
+                method: 'POST',
+            },
+            columns: [
+                { data: 'DT_RowIndex', class: 'text-center', width: '20px', orderable: false, searchable: false },
+                { data: 'nomor_pendaftaran', class: 'text-center', width: '120px' },
+                { data: 'pasien_ktp' },
+                { data: 'pasien_name' },
+                { data: 'action', class: 'text-center', width: '20px', orderable: false, searchable: false }
+            ]
+        });
+    }
 
     function refresh_data() {
         tabel = $('#tabel-data').DataTable({
@@ -234,5 +297,46 @@
                 " </div>");
         });
     }
+
+    $('#btn-pendaftaran-online').on('click', function() {
+        data_pendaftaran_online();
+        $('#modal-data-pendaftaran').modal('show');
+    });
+
+    $(document).on('click', '.btn-import-data', function(){
+        $('#overlay').show();
+        var id = $(this).data('id');
+        $.ajax({
+            url: "{{ url('pendaftaran/importData') }}",
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            data: {
+                id: id
+            },
+            method: 'POST',
+            success: function(response) {
+                if (response.status) {
+                    $('#overlay').hide();
+                    swal({
+                        title: response.message,
+                        type: 'success',
+                        icon: 'success'
+                    }).then((Confirm) => {
+                        location.reload();
+                    });
+                } else {
+                    $('#overlay').hide();
+                    swal({
+                        title: response.message,
+                        type: 'error',
+                        icon: 'error' 
+                    }).then((Confirm) => {
+                        location.reload();
+                    });
+                }
+            }
+        });
+    })
 </script>
 @endpush

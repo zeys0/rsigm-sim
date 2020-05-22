@@ -6,6 +6,7 @@ use App\LogBilling;
 use App\LogFarmasi;
 use App\LogOralScreening;
 use App\MasterUnit;
+use App\LogPendaftaran;
 use App\Models\LogType;
 use App\Repositories\LogPendaftaranRepository;
 use App\Repositories\LogRadiologiRepository;
@@ -158,6 +159,66 @@ class PendaftaranService
         $this->billingService->createLogBilling($pendaftaranId, PendaftaranService::BILLING, $pasienId);
 
         return $pendaftaranId;
+    }
+
+    /**
+     * @param  Request $request
+     * @return mixed
+     * @throws Exception
+     */
+    public function importData($request, $pasienId)
+    {
+
+        try{
+            DB::beginTransaction();
+            $instalasiType = MasterUnit::where('id', '=', $request->unit_id)->first()->log_table;
+            switch($instalasiType){
+                case 'log_igd':
+                    $instalasiId = 1;
+                    $pendaftaranId = $this->importDataLogPendaftaran($request, $instalasiId, $pasienId);
+                    $unitId = $request->unit_id;
+                    $this->igdService->createLogIgd($pendaftaranId, $request->unit_id, Auth::user()->id, $pasienId, '', $unitId);
+                    break;
+                case 'log_spesialis':
+                    $instalasiId = 2;
+                    $pendaftaranId = $this->importDataLogPendaftaran($request, $instalasiId, $pasienId);
+                    $unitId = $request->unit_id;
+                    $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->unit_id, $request);
+                    break;
+                default:
+                    $instalasiId = 3;
+                    $pendaftaranId = $this->importDataLogPendaftaran($request, $instalasiId, $pasienId);
+                    $unitId = $request->unit_id;
+                    $this->rawatInapService->createRawatInap($pendaftaranId, Auth::user()->id, $pasienId, $unitId);
+            }
+    
+            $this->farmasiService->createLogFarmasi($pendaftaranId, PendaftaranService::FARMASI, $pasienId);
+            $this->billingService->createLogBilling($pendaftaranId, PendaftaranService::BILLING, $pasienId);
+            DB::commit();
+        } catch (\Exception $e) {
+            DB::rollback();
+            return $e->getMessage();
+        }
+
+        return $pendaftaranId;
+    }
+
+    public function importDataLogPendaftaran($data, $instalasiId, $pasienId)
+    {
+        return LogPendaftaran::create(
+            [
+                'id' => $data->id,
+                'nomor_pendaftaran' => $data->nomor_pendaftaran,
+                'pasien_id' => $pasienId,
+                'nomor_rm' => $data->nomor_rm,
+                'datetime' => $data->datetime,
+                'user_id' => Auth::user()->id,
+                'instalasi_id' => $instalasiId,
+                'unit_id' => $data->unit_id,
+                'information' => '[]',
+                'referensi_id' => null,
+            ]
+        )->id;
     }
 
     /**
