@@ -292,7 +292,7 @@ class PendaftaranService
      * @return mixed
      * @throws Exception
      */
-    public function importData($request, $pasienId, $firstRegister = false)
+    public function importData($request, $pasienId)
     {
         try{
             DB::beginTransaction();
@@ -317,18 +317,9 @@ class PendaftaranService
                     $unitId = $request->unit_id;
                     $this->rawatInapService->createRawatInap($pendaftaranId, Auth::user()->id, $pasienId, $unitId);
                     break;
-                case 'log_radiologi':
-                    $instalasiId = 2;
-                    $pendaftaranId = $this->importDataLogPendaftaran($request, $instalasiId, $pasienId);
-                    $unitId = $request->unit_id;
-                    $this->logRadiologiRepository->create($pendaftaranId, Auth::user()->id, $pasienId, array());
-                    break;
+                default:
             }
             
-            if ($firstRegister == true) {
-                $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, '', $unitId);
-            }
-
             $this->farmasiService->createLogFarmasi($pendaftaranId, PendaftaranService::FARMASI, $pasienId);
             $this->billingService->createLogBilling($pendaftaranId, PendaftaranService::BILLING, $pasienId);
             DB::commit();

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\LogPendaftaran;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
@@ -164,7 +165,7 @@ class PendaftaranTmpController extends Controller
                 ->addColumn(
                     'action',
                     function ($dataPendaftaranOnline) {
-                        return '<button class="btn btn-xs btn-round btn-success btn-import-data" data-id="'. $dataPendaftaranOnline->id .'">Import</buton>';
+                        return '<button class="btn btn-xs btn-round btn-success btn-import-data" data-id="'. $dataPendaftaranOnline->id .'">Tambahkan</buton>';
                     }
                 )
                 ->addIndexColumn()
@@ -177,11 +178,20 @@ class PendaftaranTmpController extends Controller
         try{
             DB::beginTransaction();
             $dataPendaftaranOnline = LogPendaftaranTemp::where('id', '=', $request->id)->first();
+
+            if (LogPendaftaran::where('nomor_pendaftaran', '=', $dataPendaftaranOnline->nomor_pendaftaran)->count() != 0) {
+                $response = [
+                    'status' => false,
+                    'message' => 'Data sudah tersedia'
+                ];
+                return response()->json($response);
+            }
+
             if (empty($dataPendaftaranOnline->nomor_rm) || $dataPendaftaranOnline->nomor_rm == '') {
                 $dataPasienPendaftaranOnline = PasienTemp::where('id', '=', $dataPendaftaranOnline->pasien_id)->first();
                 $pasienId = $pasienRepository->importData($dataPasienPendaftaranOnline);
                 if ($pasienId) {
-                    $createPendaftaran = $pendaftaranService->importData($dataPendaftaranOnline, $pasienId, true);
+                    $createPendaftaran = $pendaftaranService->importData($dataPendaftaranOnline, $pasienId);
                 }
             } else {
                 $createPendaftaran = $pendaftaranService->importData($dataPendaftaranOnline, $dataPendaftaranOnline->pasien_id);

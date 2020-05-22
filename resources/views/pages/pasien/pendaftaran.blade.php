@@ -56,7 +56,7 @@
             </div>
             <div class="ml-md-auto py-2 py-md-0">
                 <button type="button" id="btn-pendaftaran-online" class="btn btn-white btn-border btn-round mr-2" style="border: 2px solid white !important; margin-bottom: 10px; font-weight: bold;">
-                    Pendaftaran Online
+                    Data Pendaftaran Online
                 </button>
             </div>
         </div>
@@ -197,7 +197,7 @@
             columns: [
                 { data: 'DT_RowIndex', class: 'text-center', width: '20px', orderable: false, searchable: false },
                 { data: 'nomor_pendaftaran', class: 'text-center', width: '120px' },
-                { data: 'pasien_ktp' },
+                { data: 'pasien_ktp', defaultContent:'Belum terdaftar' },
                 { data: 'pasien_name' },
                 { data: 'action', class: 'text-center', width: '20px', orderable: false, searchable: false }
             ]
@@ -223,17 +223,17 @@
                 method: 'POST',
             },
             columns: [
-							{ data: 'DT_RowIndex',        class: 'text-center', width: '20px', orderable: false, searchable: false },
-              { data: 'nomor_pendaftaran',  class: 'text-center', width: '120px' },
-              { data: 'created_at',         class: 'text-center', width: '100px', render: function (data, type, row) {
+                { data: 'DT_RowIndex',        class: 'text-center', width: '20px', orderable: false, searchable: false },
+                { data: 'nomor_pendaftaran',  class: 'text-center', width: '120px' },
+                { data: 'created_at',         class: 'text-center', width: '100px', render: function (data, type, row) {
                         return create_tanggal_indo(data);
                     }
-              },
-              { data: 'instalasi',          width: '200px',         orderable: false, searchable: false },
-              { data: 'pasien.nomor_rm',    class: 'text-center', width: '110px' },
-              { data: 'pasien.nama'         },
-              { data: 'pasien.kelamin'      },
-              { data: 'action',             class: 'text-center', width: '20px', orderable: false, searchable: false }
+                },
+                { data: 'instalasi',          width: '200px',         orderable: false, searchable: false },
+                { data: 'pasien.nomor_rm',    class: 'text-center', width: '110px' },
+                { data: 'pasien.nama'         },
+                { data: 'pasien.kelamin'      },
+                { data: 'action',             class: 'text-center', width: '20px', orderable: false, searchable: false }
             ]
         });
 
