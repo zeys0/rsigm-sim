@@ -318,6 +318,7 @@ class PendaftaranService
                     $this->rawatInapService->createRawatInap($pendaftaranId, Auth::user()->id, $pasienId, $unitId);
                     break;
                 case 'log_radiologi':
+                    $instalasiId = 2;
                     $pendaftaranId = $this->importDataLogPendaftaran($request, $instalasiId, $pasienId);
                     $unitId = $request->unit_id;
                     $this->logRadiologiRepository->create($pendaftaranId, Auth::user()->id, $pasienId, array());
