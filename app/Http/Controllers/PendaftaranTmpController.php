@@ -18,6 +18,7 @@ use App\PasienTemp;
 use App\PasienPendidikan;
 use App\PasienPekerjaan;
 use App\LogPendaftaranTemp;
+use Tymon\JWTAuth\Contracts\Providers\Auth as ProvidersAuth;
 
 class PendaftaranTmpController extends Controller
 {
@@ -152,5 +153,23 @@ class PendaftaranTmpController extends Controller
         $resultNewNomorPendaftaran = $defaultFormat.str_pad(((int) (substr($getLastNomorPendaftaran->id_max, -4)) + 1), 4, '0', STR_PAD_LEFT);
 
         return $resultNewNomorPendaftaran;
+    }
+
+    public function cetak(Request $request)
+    {
+        $data['data'] = Pasien::where('ktp', $request->identitas)->get();
+        dd($data);
+
+        $filename                       = 'Formulis_Pendaftaran_Online_'.date('YmdHis').'.pdf';
+        $data['data']->tanggal_awal     = Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data['data']->tanggal_akhir    = Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data['data']->printDate        = date('d/m/Y H:i:s', strtotime(now()));
+        $data['data']->totalData        = $data['data']->count();
+
+        $content        = view('pages.printTemplate.print_pendaftaran_online', $data)->render();
+        $html2pdf       = new Html2Pdf('P', 'A4', 'en');
+        ob_end_clean();
+        $html2pdf->writeHTML($content);
+        $html2pdf->output($filename);
     }
 }

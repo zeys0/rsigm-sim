@@ -229,6 +229,7 @@
                 async: true,
                 dataType: 'json',
                 success: function (response) {
+                    let nik =  $('#nik_pasien').val(); 
                     $('#overlay').hide();
                     if (response.status==true) {
                         var informasi       = '<input type="hidden" id="pasien_id" name="pasien_id" value="' + response.data.id + '"/>' + 
@@ -243,7 +244,7 @@
                                             '<div style="border: solid 1px #7d7777; text-align: center; padding: 5px; margin: 5px 0px; border-radius: 5px;">' +
                                                 'Nomor Pendaftaran<br>' +
                                                 '<b>' + response.data.log_pendaftaran_today[i].nomor_pendaftaran + '</b>' +
-                                                '<a href="#" class="btn btn-primary mb-2" style="width: 100%;">Cetak</a>' +
+                                                '<a href="/pendaftaranOnline/cetak?identitas='+nik+'" class="btn btn-primary mb-2" style="width: 100%;">Cetak</a>' +
                                             '</div>';
                         }
                         $('#informasi_pasien').html(informasi + log_daftar);
@@ -265,7 +266,7 @@
                         $('.form-pasien-baru').show();
                         $('#btn-daftar-baru').show();
                         $('#btn-daftar-lama').hide();
-                        $('#master_unit').show();
+                        $('#master_unit').show(); 
                     }
                 },
                 error: function () {
