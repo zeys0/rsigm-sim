@@ -145,7 +145,7 @@ class PendaftaranTmpController extends Controller
         }
         return response()->json($response);
     }
-
+ 
     protected function createNomorPendaftaran()
     {
         $defaultFormat = date('ymd-');
@@ -221,19 +221,12 @@ class PendaftaranTmpController extends Controller
 
     public function cetak(Request $request)
     {
-        $data['data'] = Pasien::where('ktp', $request->identitas)->get();
-        dd($data);
-
-        $filename                       = 'Formulis_Pendaftaran_Online_'.date('YmdHis').'.pdf';
-        $data['data']->tanggal_awal     = Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY');
-        $data['data']->tanggal_akhir    = Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY');
-        $data['data']->printDate        = date('d/m/Y H:i:s', strtotime(now()));
-        $data['data']->totalData        = $data['data']->count();
-
+        $data['data'] = LogPendaftaranTemp::where('id', $request->id)->first();
+        $filename                       = 'Formulir_Pendaftaran_Online_'.date('YmdHis').'.pdf';
         $content        = view('pages.printTemplate.print_pendaftaran_online', $data)->render();
         $html2pdf       = new Html2Pdf('P', 'A4', 'en');
         ob_end_clean();
         $html2pdf->writeHTML($content);
-        $html2pdf->output($filename);
+        $html2pdf->output($filename); 
     }
 }
