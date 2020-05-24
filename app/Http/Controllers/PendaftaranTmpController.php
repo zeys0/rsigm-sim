@@ -145,7 +145,7 @@ class PendaftaranTmpController extends Controller
         }
         return response()->json($response);
     }
-
+ 
     protected function createNomorPendaftaran()
     {
         $defaultFormat = date('ymd-');
@@ -217,5 +217,16 @@ class PendaftaranTmpController extends Controller
         }
         
         return response()->json($response);
+    }
+
+    public function cetak(Request $request)
+    {
+        $data['data'] = LogPendaftaranTemp::where('id', $request->id)->first();
+        $filename                       = 'Formulir_Pendaftaran_Online_'.date('YmdHis').'.pdf';
+        $content        = view('pages.printTemplate.print_pendaftaran_online', $data)->render();
+        $html2pdf       = new Html2Pdf('P', 'A4', 'en');
+        ob_end_clean();
+        $html2pdf->writeHTML($content);
+        $html2pdf->output($filename); 
     }
 }

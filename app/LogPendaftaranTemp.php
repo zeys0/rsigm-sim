@@ -2,6 +2,7 @@
 
 namespace App;
 
+use Illuminate\Support\Carbon;
 use Illuminate\Database\Eloquent\Model;
 
 class LogPendaftaranTemp extends Model
@@ -24,7 +25,13 @@ class LogPendaftaranTemp extends Model
     ];
 
     protected $hidden = [];
-    protected $appends = ['pasien_name', 'pasien_ktp'];
+    protected $appends = [
+        'pasien_name', 
+        'pasien_ktp', 
+        'pasien_kelamin', 
+        'pasien_alamat', 
+        'pasien_tanggal_lahir'
+    ];
 
     public function pasien()
     {
@@ -35,7 +42,7 @@ class LogPendaftaranTemp extends Model
     {
         return $this->belongsTo('App\PasienTemp', 'pasien_id', 'id');
     }
-
+    
     public function master_instalasi()
     {
         return $this->belongsTo('App\MasterInstalasi', 'instalasi_id', 'id');
@@ -53,9 +60,42 @@ class LogPendaftaranTemp extends Model
     public function getPasienKtpAttribute()
     {
         if ($this->nomor_rm != '') {
-            return $this->pasien->ktp;
+            if ($this->pasien->ktp != '' ) {
+                return $this->pasien->ktp;
+            } elseif ($this->pasien->sim) {
+                return $this->pasien->sim;
+            } else {
+                return $this->pasien->passport;
+            }
         } else {
             return $this->pasienTemp->ktp;
+        }
+    }
+
+    public function getPasienKelaminAttribute()
+    {
+        if ($this->nomor_rm != '') {
+            return $this->pasien->kelamin;
+        } else {
+            return $this->pasienTemp->kelamin;
+        }
+    }
+
+    public function getPasienTanggalLahirAttribute()
+    {
+        if ($this->nomor_rm != '') {
+            return Carbon::create(date('Y-m-d', strtotime($this->pasien->tanggal_lahir)))->locale('id')->isoFormat('Do MMMM YYYY');
+        } else {
+            return Carbon::create(date('Y-m-d', strtotime($this->pasienTemp->tanggal_lahir)))->locale('id')->isoFormat('Do MMMM YYYY');
+        }
+    }
+
+    public function getPasienAlamatAttribute()
+    {
+        if ($this->nomor_rm != '') {
+            return $this->pasien->alamat;
+        } else {
+            return $this->pasienTemp->alamat;
         }
     }
 }

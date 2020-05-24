@@ -19,6 +19,7 @@ Route::prefix('pendaftaranOnline')->group(
         Route::put('update', 'UsersController@update');
         Route::post('store', 'UsersController@store');
         Route::delete('delete/{id}', 'UsersController@destroy');
+        Route::get('cetak', 'PendaftaranTmpController@cetak'); 
     }
 );
 
