@@ -225,6 +225,8 @@ class PendaftaranTmpController extends Controller
         $filename                       = 'Formulir_Pendaftaran_Online_'.date('YmdHis').'.pdf';
         $content        = view('pages.printTemplate.print_pendaftaran_online', $data)->render();
         $html2pdf       = new Html2Pdf('P', 'A4', 'en');
+        // TODO: Ganti paper size dengan cetakan sebesar katu nama atau KTP
+        // $html2pdf       = new Html2Pdf('P', 'BUSINESS_CARD_ISO7810', 'en');
         ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output($filename); 
