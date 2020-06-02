@@ -45,12 +45,12 @@
             {{ $data->nomor_pendaftaran }}
     </div>
     <hr>
-    <table cellpadding="0" cellspacing="0" style=" width: 100px;"  align="center">
+    <table cellpadding="0" cellspacing="0"   align="center">
         <tr>
-            <td style="font-size: 10px; font-weight: bold; width: 100px; text-align: center;"> <u>Catatan</u></td>
+            <td style="font-size: 10px; font-weight: bold; text-align: center;"> <u>Catatan</u></td>
         </tr>
         <tr>
-            <td style="font-size: 8px; width: 100px; text-align: justify; padding-top: 5px;">Silahkan Tunjukan bukti pendaftaran ini kepada petugas untuk validasi data dan mendapatkan antrian</td>
+            <td style="font-size: 8px;  text-align: justify; padding-top: 5px;">Silahkan Tunjukan bukti pendaftaran ini kepada petugas untuk validasi data dan mendapatkan antrian</td>
         </tr>
     </table>
 
