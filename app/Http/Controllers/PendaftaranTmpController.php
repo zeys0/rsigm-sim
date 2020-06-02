@@ -36,14 +36,14 @@ class PendaftaranTmpController extends Controller
         return view('pages.pendaftaran.pendaftaran_online', $data);
     }
 
-    public function create(Request $request) 
+    public function create(Request $request)
     {
         if (!empty($request->pasien_id)) {
             $pendaftaranTemp = LogPendaftaranTemp::create(
                 [
                     'nomor_pendaftaran' => $this->createNomorPendaftaran(),
                     'pasien_id'         => $request->pasien_id,
-                    'nomor_rm'          => ($request->nomor_rm=='null' ? '' : $request->nomor_rm),
+                    'nomor_rm'          => ($request->nomor_rm == 'null' ? '' : $request->nomor_rm),
                     'datetime'          => date('Y-m-d H:i:s'),
                     'user_id'           => $request->pasien_id,
                     'unit_id'           => $request->unit_id
@@ -67,7 +67,7 @@ class PendaftaranTmpController extends Controller
                     'kelamin'           => $request->kelamin,
                     'status_pernikahan' => $request->status_pernikahan,
                     'telp'              => $request->telp,
-                    'ktp'               => ((!empty($request->id)) ? $request->id : ''),
+                    'ktp'               => ((!empty($request->nik_pasien)) ? $request->nik_pasien : ''),
                     'sim'               => ((!empty($request->sim)) ? $request->sim : ''),
                     'passport'          => ((!empty($request->passport)) ? $request->passport : ''),
                     'alergi'            => $request->alergi,
@@ -102,7 +102,7 @@ class PendaftaranTmpController extends Controller
     public function dataDetailPasienByNikSimPassport(Request $request)
     {
         $data_detail_pasien = Pasien::where('deleted_at', '=', null)
-            ->where( 
+            ->where(
                 function ($query) use ($request) {
                     $query->where('ktp', '=', $request->id);
                     $query->orWhere('sim', '=', $request->id);
@@ -111,7 +111,7 @@ class PendaftaranTmpController extends Controller
             )
             ->with('logPendaftaranToday')
             ->first();
-        
+
         if (!empty($data_detail_pasien)) {
             $response   = array(
                 'status'    => true,
@@ -120,7 +120,7 @@ class PendaftaranTmpController extends Controller
             );
         } else {
             $data_detail_pasien_temp = PasienTemp::where('deleted_at', '=', null)
-                ->where( 
+                ->where(
                     function ($query) use ($request) {
                         $query->where('ktp', '=', $request->id);
                         $query->orWhere('sim', '=', $request->id);
@@ -145,14 +145,14 @@ class PendaftaranTmpController extends Controller
         }
         return response()->json($response);
     }
- 
+
     protected function createNomorPendaftaran()
     {
         $defaultFormat = date('ymd-');
         $getLastNomorPendaftaran = DB::table('log_pendaftaran_temp')->select(DB::raw('IFNULL(MAX(nomor_pendaftaran),0) as id_max'))
-            ->where('nomor_pendaftaran', 'like', '%'.$defaultFormat.'%')
+            ->where('nomor_pendaftaran', 'like', '%' . $defaultFormat . '%')
             ->first();
-        $resultNewNomorPendaftaran = $defaultFormat.str_pad(((int) (substr($getLastNomorPendaftaran->id_max, -4)) + 1), 4, '0', STR_PAD_LEFT);
+        $resultNewNomorPendaftaran = $defaultFormat . str_pad(((int) (substr($getLastNomorPendaftaran->id_max, -4)) + 1), 4, '0', STR_PAD_LEFT);
 
         return $resultNewNomorPendaftaran;
     }
@@ -165,7 +165,7 @@ class PendaftaranTmpController extends Controller
                 ->addColumn(
                     'action',
                     function ($dataPendaftaranOnline) {
-                        return '<button class="btn btn-xs btn-round btn-success btn-import-data" data-id="'. $dataPendaftaranOnline->id .'">Tambahkan</buton>';
+                        return '<button class="btn btn-xs btn-round btn-success btn-import-data" data-id="' . $dataPendaftaranOnline->id . '">Tambahkan</buton>';
                     }
                 )
                 ->addIndexColumn()
@@ -175,7 +175,7 @@ class PendaftaranTmpController extends Controller
 
     public function importDataToPendaftaran(Request $request, PasienRepository $pasienRepository, PendaftaranService $pendaftaranService)
     {
-        try{
+        try {
             DB::beginTransaction();
             $dataPendaftaranOnline = LogPendaftaranTemp::where('id', '=', $request->id)->first();
 
@@ -215,20 +215,20 @@ class PendaftaranTmpController extends Controller
                 'message' => $e->getMessage()
             ];
         }
-        
+
         return response()->json($response);
     }
 
     public function cetak(Request $request)
     {
         $data['data'] = LogPendaftaranTemp::where('id', $request->id)->first();
-        $filename                       = 'Formulir_Pendaftaran_Online_'.date('YmdHis').'.pdf';
+        $filename                       = 'Formulir_Pendaftaran_Online_' . date('YmdHis') . '.pdf';
         $content        = view('pages.printTemplate.print_pendaftaran_online', $data)->render();
         $html2pdf       = new Html2Pdf('P', 'A4', 'en');
         // TODO: Ganti paper size dengan cetakan sebesar katu nama atau KTP
         // $html2pdf       = new Html2Pdf('P', 'BUSINESS_CARD_ISO7810', 'en');
         ob_end_clean();
         $html2pdf->writeHTML($content);
-        $html2pdf->output($filename); 
+        $html2pdf->output($filename);
     }
 }
