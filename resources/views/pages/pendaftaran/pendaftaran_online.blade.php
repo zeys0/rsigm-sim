@@ -246,7 +246,7 @@
                                             '<div style="border: solid 1px #7d7777; text-align: center; padding: 5px; margin: 5px 0px; border-radius: 5px;">' +
                                                 'Nomor Pendaftaran<br>' +
                                                 '<b>' + response.data.log_pendaftaran_today[i].nomor_pendaftaran + '</b>' +
-                                                '<a href="/pendaftaranOnline/cetak?id='+response.data.log_pendaftaran_today[i].id+'" class="btn btn-primary mb-2" style="width: 100%;">Cetak</a>' +
+                                                '<a href="/pendaftaranOnline/cetak?id='+response.data.log_pendaftaran_today[i].id+'" target="_blank" class="btn btn-primary mb-2" style="width: 100%;">Cetak</a>' +
                                             '</div>';
                         }
                         $('#informasi_pasien').html(informasi + log_daftar);
