@@ -50,7 +50,7 @@
             <td style="font-size: 10px; font-weight: bold; width: 100px; text-align: center;"> <u>Catatan</u></td>
         </tr>
         <tr>
-            <td style="font-size: 8px; width: 100px; text-align: justify;">Silahkan Tunjukan bukti pendaftaran ini kepada petugas untuk validasi data dan mendapatkan antrian</td>
+            <td style="font-size: 8px; width: 100px; text-align: justify; padding-top: 5px;">Silahkan Tunjukan bukti pendaftaran ini kepada petugas untuk validasi data dan mendapatkan antrian</td>
         </tr>
     </table>
 
