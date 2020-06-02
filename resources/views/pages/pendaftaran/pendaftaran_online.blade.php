@@ -1,7 +1,14 @@
 @extends('layouts.apps_pendaftaran')
 
 @section('css')
-	<!-- code css here -->
+	<style>
+        .displayElement {
+            display: '';
+        }
+        .hideElement {
+            display: none;
+        }
+    </style>
 @endsection
 
 @section('body')
@@ -39,13 +46,13 @@
                                     <div id="informasi_pasien" style="font-size: 16px; width: 100%;">
                                     </div>
                                 </div>
-                                <div class="form-group form-inline form-pasien-baru">
+                                <div class="form-group form-inline form-pasien-baru hideElement">
                                     <label class="col-md-4 col-form-label pl-0" style="text-align: left;">Nama Pasien</label>
                                     <div class="col-md-8 p-0">
                                         <input type="text" id="nama" name="nama" class="form-control input-full" value="" placeholder="Nama Pasien">
                                     </div>
                                 </div>
-                                <div class="form-group form-inline form-pasien-baru">
+                                <div class="form-group form-inline form-pasien-baru hideElement">
                                     <label class="col-md-4 col-form-label pl-0" style="text-align: left;">Jenis Kelamin</label>
                                     <div class="col-md-8 p-0">
                                         <div class="form-check" style="justify-content: left;">
@@ -60,7 +67,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="form-group form-inline form-pasien-baru">
+                                <div class="form-group form-inline form-pasien-baru hideElement">
                                     <label class="col-md-4 col-form-label pl-0" style="text-align: left;">Status Pernikahan</label>
                                     <div class="col-md-8 p-0">
                                         <div class="form-check" style="justify-content: left;">
@@ -75,14 +82,14 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="form-group form-inline form-pasien-baru">
+                                <div class="form-group form-inline form-pasien-baru hideElement">
                                     <label class="col-md-4 col-form-label pl-0" style="text-align: left;">Tanggal Lahir</label>
                                     <div class="col-md-8 p-0">
                                         <input type="text" id="tanggal_lahir" name="tanggal_lahir" class="form-control input-full tanggal" placeholder="Tanggal Lahir" value="{{ date('d-m-Y') }}" onchange="getUmur(this);">
                                         <span id="informasi_umur" style="font-weight: bold; color: green;">Umur : 0 Tahun.</span>
                                     </div>
                                 </div>
-                                <div class="form-group form-inline form-pasien-baru">
+                                <div class="form-group form-inline form-pasien-baru hideElement">
                                     <label class="col-md-4 col-form-label pl-0" style="text-align: left;">Golongan Darah</label>
                                     <div class="col-md-8 p-0">
                                         <div class="form-check" style="justify-content: left;">
@@ -109,7 +116,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="form-group form-inline form-pasien-baru">
+                                <div class="form-group form-inline form-pasien-baru hideElement">
                                     <label class="col-md-4 col-form-label pl-0" style="text-align: left;">Agama</label>
                                     <div class="col-md-8 p-0">
                                         <select id="agama" name="agama" class="form-group input-full required select2" style="width: 100%;">
@@ -121,47 +128,47 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="form-group form-inline form-pasien-baru">
+                                <div class="form-group form-inline form-pasien-baru hideElement">
                                     <label class="col-md-4 col-form-label pl-0" style="text-align: left;">Provinsi</label>
                                     <div class="col-md-8 p-0">
                                         <select id="provinsi_id" name="provinsi_id" class="form-group input-full required" style="width: 100%;">
                                         </select>
                                     </div>
                                 </div>
-                                <div class="form-group form-inline form-pasien-baru">
+                                <div class="form-group form-inline form-pasien-baru hideElement">
                                     <label class="col-md-4 col-form-label pl-0" style="text-align: left;">Kota</label>
                                     <div class="col-md-8 p-0">
                                         <select id="kota_id" name="kota_id" class="form-group input-full required" style="width: 100%;">
                                         </select>
                                     </div>
                                 </div>
-                                <div class="form-group form-inline form-pasien-baru">
+                                <div class="form-group form-inline form-pasien-baru hideElement">
                                     <label class="col-md-4 col-form-label pl-0" style="text-align: left;">Kecamatan</label>
                                     <div class="col-md-8 p-0">
                                         <select id="kecamatan_id" name="kecamatan_id" class="form-group input-full required" style="width: 100%;">
                                         </select>
                                     </div>
                                 </div>
-                                <div class="form-group form-inline form-pasien-baru">
+                                <div class="form-group form-inline form-pasien-baru hideElement">
                                     <label class="col-md-4 col-form-label pl-0" style="text-align: left;">Kelurahan</label>
                                     <div class="col-md-8 p-0">
                                         <select id="kelurahan_id" name="kelurahan_id" class="form-group input-full required" style="width: 100%;">
                                         </select>
                                     </div>
                                 </div>
-                                <div class="form-group form-inline form-pasien-baru">
+                                <div class="form-group form-inline form-pasien-baru hideElement">
                                     <label class="col-md-4 col-form-label pl-0" style="text-align: left;">Alamat</label>
                                     <div class="col-md-8 p-0">
                                         <textarea id="alamat" name="alamat" rows="2" class="form-control input-full" placeholder="Jalan Kaligawe Raya No 4"></textarea>
                                     </div>
                                 </div>
-                                <div class="form-group form-inline form-pasien-baru">
+                                <div class="form-group form-inline form-pasien-baru hideElement">
                                     <label class="col-md-4 col-form-label pl-0" style="text-align: left;">Telepon</label>
                                     <div class="col-md-8 p-0">
                                         <input type="text" id="telp" name="telp" class="form-control input-full" placeholder="081234******" value="">
                                     </div>
                                 </div>
-                                <div class="form-group form-inline form-pasien-baru">
+                                <div class="form-group form-inline form-pasien-baru hideElement">
                                     <label class="col-md-4 col-form-label pl-0" style="text-align: left;">Pendidikan Terakhir</label>
                                     <div class="col-md-8 p-0">
                                         <select id="pendidikan_id" name="pendidikan_id" class="form-group input-full required select2" style="width: 100%;">
@@ -171,7 +178,7 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="form-group form-inline form-pasien-baru">
+                                <div class="form-group form-inline form-pasien-baru hideElement">
                                     <label class="col-md-4 col-form-label pl-0" style="text-align: left;">Pekerjaan</label>
                                     <div class="col-md-8 p-0">
                                         <select id="pekerjaan_id" name="pekerjaan_id" class="form-group input-full required select2" style="width: 100%;">
@@ -181,13 +188,13 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="form-group form-inline form-pasien-baru">
+                                <div class="form-group form-inline form-pasien-baru hideElement">
                                     <label class="col-md-4 col-form-label pl-0" style="text-align: left;">Alergi</label>
                                     <div class="col-md-8 p-0">
                                         <textarea id="alergi" name="alergi" rows="2" class="form-control input-full" placeholder="Alergi"></textarea>
                                     </div>
                                 </div>
-                                <div class="form-group form-inline form-pasien-baru" id="master_unit" style="display: none;">
+                                <div class="form-group form-inline form-pasien-baru hideElement" id="master_unit">
                                     <label class="col-md-4 col-form-label pl-0 pl-0" style="text-align: left;">Poli / Unit</label>
                                     <div class="col-md-8 p-0">
                                         <select id="unit_id" name="unit_id" class="form-control select2" style="width: 100%;">
@@ -197,11 +204,11 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="form-group form-inline">
-                                    <button type="button" id="btn-daftar-lama" class="btn btn-success" style="width: 100%; display: none;">Mendaftar</button>
+                                <div class="form-group form-inline hideElement" id="div-btn-daftar-lama">
+                                    <button type="button" id="btn-daftar-lama" class="btn btn-success" style="width: 100%">Mendaftar</button>
                                 </div>
-                                <div class="form-group form-inline form-pasien-baru">
-                                    <button type="button" id="btn-daftar-baru" class="btn btn-success" style="width: 100%; display: none;">Pendaftaran Pasien Baru</button>
+                                <div class="form-group form-inline form-pasien-baru hideElement" id="div-btn-daftar-baru">
+                                    <button type="button" id="btn-daftar-baru" class="btn btn-success" style="width: 100%">Pendaftaran Pasien Baru</button>
                                 </div>
                             </div>
                         </div>
@@ -216,8 +223,6 @@
 @push('javascript')
 <script type="text/javascript">
     var idPendaftaran; 
-
-    $('.form-pasien-baru').hide();
     $('.select2').select2();
     $(document).ready(function () {
         $('#btn-cari').on('click', function() {
@@ -246,29 +251,41 @@
                                             '<div style="border: solid 1px #7d7777; text-align: center; padding: 5px; margin: 5px 0px; border-radius: 5px;">' +
                                                 'Nomor Pendaftaran<br>' +
                                                 '<b>' + response.data.log_pendaftaran_today[i].nomor_pendaftaran + '</b>' +
-                                                '<a href="/pendaftaranOnline/cetak?id='+response.data.log_pendaftaran_today[i].id+'" target="_blank" class="btn btn-primary mb-2" style="width: 100%;">Cetak</a>' +
+                                                '<a href="/pendaftaranOnline/cetak?id='+response.data.log_pendaftaran_today[i].id+'" class="btn btn-primary mb-2" style="width: 100%;">Cetak</a>' +
                                             '</div>';
                         }
                         $('#informasi_pasien').html(informasi + log_daftar);
 
                         if (response.data.log_pendaftaran_today.length==0) {
-                            $('#btn-daftar-lama').show();
-                            $('#btn-daftar-baru').hide();
-                            $('.form-pasien-baru').hide();
-                            $('#master_unit').show();
+                            $('#div-btn-daftar-lama').removeClass('hideElement');
+                            $('#div-btn-daftar-lama').addClass('displayElement');
+                            $('#div-btn-daftar-baru').removeClass('displayElement');
+                            $('#div-btn-daftar-baru').addClass('hideElement');
+                            $('.form-pasien-baru').removeClass('displayElement');
+                            $('.form-pasien-baru').addClass('hideElement');
+                            $('#master_unit').removeClass('hideElement');
+                            $('#master_unit').addClass('displayElement');
                         } else {
-                            $('#btn-daftar-lama').hide();
-                            $('#btn-daftar-baru').hide();
-                            $('.form-pasien-baru').hide();
-                            $('#master_unit').hide();
+                            $('#div-btn-daftar-lama').removeClass('displayElement');
+                            $('#div-btn-daftar-lama').addClass('hideElement');
+                            $('#div-btn-daftar-baru').removeClass('displayElement');
+                            $('#div-btn-daftar-baru').addClass('hideElement');
+                            $('.form-pasien-baru').removeClass('displayElement');
+                            $('.form-pasien-baru').addClass('hideElement');
+                            $('#master_unit').removeClass('displayElement');
+                            $('#master_unit').addClass('hideElement');
                         }
                     } else {
                         var informasi   = '<b style="color: red;">Belum pernah terdaftar.</b>';
                         $('#informasi_pasien').html(informasi);
-                        $('.form-pasien-baru').show();
-                        $('#btn-daftar-baru').show();
-                        $('#btn-daftar-lama').hide();
-                        $('#master_unit').show(); 
+                        $('.form-pasien-baru').removeClass('hideElement');
+                        $('.form-pasien-baru').addClass('displayElement');
+                        $('#div-btn-daftar-baru').removeClass('hideElement');
+                        $('#div-btn-daftar-baru').addClass('displayElement');
+                        $('#div-btn-daftar-lama').removeClass('displayElement');
+                        $('#div-btn-daftar-lama').addClass('hideElement');
+                        $('#master_unit').removeClass('hideElement');
+                        $('#master_unit').addClass('displayElement');
                     }
                 },
                 error: function () {
