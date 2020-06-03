@@ -25,12 +25,14 @@ class RekapKeuanganController extends Controller
                 YEAR(created_at) as tahun,
                 MONTH(created_at) as bulan,
                 SUM(tarif_pembulatan) as total_pendapatan,
-                SUM(jasa_medis) as total_pengeluaran 
+                SUM(jasa_medis) as total_pengeluaran,
+                status_tindakan
             FROM
                 log_tindakan 
             GROUP BY
                 bulan, 
-                tahun 
+                tahun,
+                status_tindakan
             ORDER BY
                 YEAR(created_at),
                 MONTH(created_at) DESC"
@@ -69,7 +71,7 @@ class RekapKeuanganController extends Controller
                         return '';
                     }
                 )
-                ->rawColumns(['periode', 'action', 'total_pengeluaran', 'total_pendapatan', 'status'])
+                ->rawColumns(['periode', 'action', 'total_pengeluaran', 'total_pendapatan'])
                 ->addIndexColumn()
                 ->make(true);
         }
@@ -78,7 +80,7 @@ class RekapKeuanganController extends Controller
     }
 
     /**
-     * get data detail per periode
+     * Get data detail per periode
      * 
      * @param $request menerima data
      * 
@@ -92,8 +94,8 @@ class RekapKeuanganController extends Controller
                 MONTH(created_at) as bulan, 
                 YEAR(created_at) as tahun, 
                 SUM(tarif_pembulatan) as total_pendapatan, 
-                SUM(jasa_medis) as total_pengeluaran, 
-                status_tindakan 
+                SUM(jasa_medis) as total_pengeluaran,
+                status_tindakan
             FROM 
                 log_tindakan 
             WHERE 

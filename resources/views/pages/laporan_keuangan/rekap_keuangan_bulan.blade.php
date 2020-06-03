@@ -120,7 +120,7 @@
                 { data: 'periode' },
                 { data: 'total_pendapatan', class: 'text-right', },
                 { data: 'total_pengeluaran', class: 'text-right', },
-                { data: 'status' },
+                { data: 'status_tindakan' },
                 { data: 'action', width: '20px', class: 'text-center', orderable: false, searchable: false }
             ],
         });

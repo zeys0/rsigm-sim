@@ -60,9 +60,4 @@ class LogTindakan extends Model
         return $this->hasMany('App\LogTindakanKaryawan', 'log_tindakan_id', 'id')
             ->where('sebagai', 'LIKE', 'Dokter%');
     }
-
-    public function getRekapHarianAttribute()
-    {
-        return $this->sum('tarif_pembulatan')->sum('jasa_medis')->groupBy(YEAR('created_at'))->get();
-    }
 }
