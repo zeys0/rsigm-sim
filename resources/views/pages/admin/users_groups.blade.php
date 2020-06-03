@@ -67,15 +67,28 @@
                             <div class="checkbox ml-2">
                                 <label>
                                     <input type="checkbox" name="permissions[]" class="input-icheck menu-{{$userMenu->id}}"
-                                        value="{{ $userMenu->id }}"> {{$userMenu->menu_name}} <i>({{ $userMenu->menu_description }})</i> 
+                                        value="{{ $userMenu->id }}"> {{$userMenu->menu_name}}
+                                        @foreach($duplicates as $dupli)
+                                            @if(preg_match("/{$dupli}/i", ltrim($userMenu->menu_name)))
+                                            <i> ({{ $userMenu->menu_description }}) </i>
+                                            @else 
+
+                                            @endif
+                                        @endforeach
                                 </label>
                             </div>
                                 @foreach($dataUsersSubMenu as $userSubMenu)
                                     @if($userSubMenu->menu_is_main == $current_id)
                                     <div class="checkbox ml-4">
                                         <input type="checkbox" name="permissions[]" class="input-icheck submenu-{{$current_id}}"
-                                            value="{{ $userSubMenu->id }}"> 
-                                        {{$userSubMenu->menu_name}} <i>({{ $userSubMenu->menu_description }})</i>
+                                            value="{{ $userSubMenu->id }}"> {{$userSubMenu->menu_name}} 
+                                        @foreach($duplicates as $dupli)
+                                            @if(preg_match("/{$dupli}/i", $userSubMenu->menu_name))
+                                                <i>({{ $userSubMenu->menu_description }})</i>
+                                            @else 
+
+                                            @endif
+                                        @endforeach
                                     </div>
                                     @endif
                                 @endforeach
