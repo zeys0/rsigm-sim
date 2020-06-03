@@ -70,7 +70,7 @@
                                         value="{{ $userMenu->id }}"> {{$userMenu->menu_name}}
                                         @foreach($duplicates as $dupli)
                                             @if(preg_match("/{$dupli}/i", ltrim($userMenu->menu_name)))
-                                            <i> ({{ $userMenu->menu_description }}) </i>
+                                                <i style="font-weight: normal; color: #5cb85c;"> ({{ $userMenu->menu_description }}) </i>
                                             @else 
 
                                             @endif
@@ -84,7 +84,7 @@
                                             value="{{ $userSubMenu->id }}"> {{$userSubMenu->menu_name}} 
                                         @foreach($duplicates as $dupli)
                                             @if(preg_match("/{$dupli}/i", $userSubMenu->menu_name))
-                                                <i>({{ $userSubMenu->menu_description }})</i>
+                                                <i style="font-weight: normal; color: #5cb85c;"> ({{ $userSubMenu->menu_description }}) </i>
                                             @else 
 
                                             @endif
