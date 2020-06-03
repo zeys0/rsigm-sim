@@ -548,7 +548,8 @@ Route::group(
             ['prefix' => 'rekapKeuanganHarian'],
             function () {
                 Route::get('/', 'RekapKeuanganController@index');
-                Route::get('/{bulan}/{tahun}', 'RekapKeuanganController@getDataPerPeriode');
+                Route::get('/{bulan}/{tahun}', 'RekapKeuanganController@dataPerPeriode');
+                Route::post('getDataPerPeriode', 'RekapKeuanganController@getDataPerPeriode');
             }
         );
     }

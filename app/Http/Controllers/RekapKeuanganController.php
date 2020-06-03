@@ -29,8 +29,8 @@ class RekapKeuanganController extends Controller
             FROM
                 log_tindakan 
             GROUP BY
-                YEAR(created_at), 
-                MONTH(created_at) 
+                bulan, 
+                tahun 
             ORDER BY
                 YEAR(created_at),
                 MONTH(created_at) DESC"
@@ -78,6 +78,64 @@ class RekapKeuanganController extends Controller
     }
 
     /**
+     * get data detail per periode
+     * 
+     * @param $request menerima data
+     * 
+     * @return view
+     */
+    public function getDataPerPeriode(Request $request)
+    {
+        $listDataHarian = DB::select(
+            "SELECT 
+                DAY(created_at) as tanggal,
+                MONTH(created_at) as bulan, 
+                YEAR(created_at) as tahun, 
+                SUM(tarif_pembulatan) as total_pendapatan, 
+                SUM(jasa_medis) as total_pengeluaran, 
+                status_tindakan 
+            FROM 
+                log_tindakan 
+            WHERE 
+                MONTH(created_at) = $request->bulan 
+                AND 
+                YEAR(created_at) = $request->tahun 
+            GROUP BY 
+                tanggal, 
+                bulan, 
+                tahun,
+                status_tindakan
+            ORDER BY
+                DAY(created_at),
+                MONTH(created_at),
+                YEAR(created_at) DESC"
+        );
+
+        return DataTables::of($listDataHarian)
+            ->addColumn(
+                'tanggal',
+                function ($listDataHarian) {
+                    return Carbon::create(date('Y-m-d', strtotime(Carbon::createFromDate($listDataHarian->tahun, $listDataHarian->bulan, $listDataHarian->tanggal))))->locale('id')->isoFormat('Do MMMM YYYY');
+                }
+            )
+            ->addColumn(
+                'total_pendapatan',
+                function ($listDataHarian) {
+                    return 'Rp' . number_format($listDataHarian->total_pendapatan);
+                }
+            )
+            ->addColumn(
+                'total_pengeluaran',
+                function ($listDataHarian) {
+                    return 'Rp' . number_format($listDataHarian->total_pengeluaran);
+                }
+            )
+            ->rawColumns(['tanggal', 'total_pengeluaran', 'total_pendapatan'])
+            ->addIndexColumn()
+            ->make(true);
+    }
+
+    /**
      * Halaman detail per periode
      * 
      * @param $bulan menerima data bulan
@@ -85,8 +143,9 @@ class RekapKeuanganController extends Controller
      * 
      * @return view
      */
-    public function getDataPerPeriode($bulan, $tahun)
+    public function dataPerPeriode($bulan, $tahun)
     {
-        
+        $periode = Carbon::create(date('Y-m-d', strtotime(Carbon::createFromDate($tahun, $bulan))))->locale('id')->isoFormat('MMMM YYYY');
+        return view('pages.laporan_keuangan.rekap_keuangan_harian', compact('bulan', 'tahun', 'periode'));
     }
 }

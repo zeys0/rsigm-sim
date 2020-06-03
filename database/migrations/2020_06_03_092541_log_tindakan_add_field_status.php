@@ -16,7 +16,7 @@ class LogTindakanAddFieldStatus extends Migration
         Schema::table(
             'log_tindakan', 
             function (Blueprint $table) {
-                $table->string('status_tindakan', 50)->nullable()->after('users_id');
+                $table->string('status_tindakan', 50)->nullable()->after('user_id');
             }
         );
     }
