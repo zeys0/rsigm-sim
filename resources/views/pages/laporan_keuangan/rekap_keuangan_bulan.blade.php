@@ -74,7 +74,7 @@
                                             <th style="text-align: center; vertical-align: middle;">Periode</th>
                                             <th style="text-align: center !important; vertical-align: middle;">Pendapatan</th>
                                             <th style="text-align: center !important; vertical-align: middle;">Pengeluaran</th>
-                                            <th style="text-align: center; vertical-align: middle;">status</th>
+                                            <th style="text-align: center; vertical-align: middle;">Status</th>
                                             <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i></th>
                                         </tr>
                                     </thead>
