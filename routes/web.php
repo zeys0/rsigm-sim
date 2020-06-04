@@ -543,5 +543,12 @@ Route::group(
                 Route::post('getHistoryTransaction', 'DokterGigiMudaController@getHistoryTransaction');
             }
         );
+
+        Route::prefix('redaksi')->group(
+            function () {
+                Route::get('/', 'DashboardController@indexDashboardRedaksi');
+            }
+        );
+
     }
 );

@@ -67,7 +67,17 @@ class DashboardController extends Controller
             'tanggalAkhir' => $tanggalAkhir, 
             'kunjungan'    => $kunjungan
         );
-        return response()->json($result);
+        return response()->json($result); 
+    }
+
+    public function indexDashboardRedaksi()
+    {
+        return view('dashboard_redaksi'); 
+    }
+
+    public function grafikPendapatanPengeluaran(Request $request) 
+    {
+        
     }
 
 }

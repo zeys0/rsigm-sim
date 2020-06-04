@@ -154,7 +154,7 @@
                     "type": "input",
                     "label": "Tanggal Kontrol",
                     "name": "tanggal_kontrol",
-                    "class": "tanggal"
+                    "class": ""
                 },
                 {
                     "type": "input",
