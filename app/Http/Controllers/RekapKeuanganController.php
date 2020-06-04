@@ -56,13 +56,13 @@ class RekapKeuanganController extends Controller
                 ->addColumn(
                     'total_pendapatan',
                     function ($listDataBulanan) {
-                        return 'Rp' . number_format($listDataBulanan->total_pendapatan);
+                        return number_format($listDataBulanan->total_pendapatan);
                     }
                 )
                 ->addColumn(
                     'total_pengeluaran',
                     function ($listDataBulanan) {
-                        return 'Rp' . number_format($listDataBulanan->total_pengeluaran);
+                        return number_format($listDataBulanan->total_pengeluaran);
                     }
                 )
                 ->addColumn(
@@ -123,13 +123,13 @@ class RekapKeuanganController extends Controller
             ->addColumn(
                 'total_pendapatan',
                 function ($listDataHarian) {
-                    return 'Rp' . number_format($listDataHarian->total_pendapatan);
+                    return number_format($listDataHarian->total_pendapatan);
                 }
             )
             ->addColumn(
                 'total_pengeluaran',
                 function ($listDataHarian) {
-                    return 'Rp' . number_format($listDataHarian->total_pengeluaran);
+                    return number_format($listDataHarian->total_pengeluaran);
                 }
             )
             ->rawColumns(['tanggal', 'total_pengeluaran', 'total_pendapatan'])
