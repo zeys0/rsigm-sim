@@ -77,7 +77,7 @@ class DashboardController extends Controller
         $day = Carbon::now()->day;
         $month = Carbon::now()->month;
         $year = Carbon::now()->year;
-        $typeApproval = ($day <= 5 ) ? 'due' : 'overdue';
+        $typeApproval = ($day < 5 ) ? 'due' : 'overdue';
         $showNotification = true;
 
         return view('dashboard_redaksi', compact('day', 'month', 'year', 'typeApproval', 'showNotification'));

@@ -547,6 +547,7 @@ Route::group(
         Route::prefix('redaksi')->group(
             function () {
                 Route::get('/', 'DashboardController@indexDashboardRedaksi');
+                Route::get('approve/{bulan}/{tahun}', 'RedaksiController@approvalKeuangan');
             }
         );
     }
