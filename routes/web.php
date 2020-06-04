@@ -19,7 +19,7 @@ Route::prefix('pendaftaranOnline')->group(
         Route::put('update', 'UsersController@update');
         Route::post('store', 'UsersController@store');
         Route::delete('delete/{id}', 'UsersController@destroy');
-        Route::get('cetak', 'PendaftaranTmpController@cetak'); 
+        Route::get('cetak', 'PendaftaranTmpController@cetak');
     }
 );
 
@@ -532,7 +532,7 @@ Route::group(
         );
 
         Route::group(
-            ['prefix' => 'dgm'], 
+            ['prefix' => 'dgm'],
             function () {
                 Route::get('/', 'DokterGigiMudaController@index');
                 Route::get('profil', 'DokterGigiMudaController@profil');
@@ -541,6 +541,15 @@ Route::group(
                 Route::post('getDataPasien', 'DokterGigiMudaController@getDataPasien');
                 Route::post('profil/update', 'DokterGigiMudaController@updateProfil');
                 Route::post('getHistoryTransaction', 'DokterGigiMudaController@getHistoryTransaction');
+            }
+        );
+
+        Route::group(
+            ['prefix' => 'rekapKeuanganHarian'],
+            function () {
+                Route::get('/', 'RekapKeuanganController@index');
+                Route::get('/{bulan}/{tahun}', 'RekapKeuanganController@dataPerPeriode');
+                Route::post('getDataPerPeriode', 'RekapKeuanganController@getDataPerPeriode');
             }
         );
     }
