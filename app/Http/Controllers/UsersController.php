@@ -402,8 +402,9 @@ class UsersController extends Controller
         $dataUsersSubMenu = UsersMenu::where('deleted_at', '=', null)->where('menu_is_main', '!=', '0')->get()->sortBy('menu_sort');
         $dataAllUsersMenu = UsersMenu::where('deleted_at', '=', null)->pluck('menu_name')->toArray();
         $cleanSpaces = array_map('trim', $dataAllUsersMenu);
-        $unique = array_unique($cleanSpaces);
-        $duplicates = array_diff_assoc($cleanSpaces, $unique);
+        $unique      = array_unique($cleanSpaces);
+        $duplicates  = array_diff_assoc($cleanSpaces, $unique);
+        $duplicates  = array_unique($duplicates);
         if ($request->ajax()) {
             return DataTables::of($dataUser)
                 ->addColumn(
