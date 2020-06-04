@@ -7,6 +7,7 @@ use DB;
 use App\Pasien;
 use App\LogPendaftaran;
 use App\RiwayatPasien;
+use Carbon\Carbon;
 
 class DashboardController extends Controller
 {
@@ -63,11 +64,22 @@ class DashboardController extends Controller
         );
 
         $result = array(
-            'tanggalAwal'  => $tanggalAwal, 
-            'tanggalAkhir' => $tanggalAkhir, 
+            'tanggalAwal'  => $tanggalAwal,
+            'tanggalAkhir' => $tanggalAkhir,
             'kunjungan'    => $kunjungan
         );
         return response()->json($result);
     }
 
+    public function indexDashboardRedaksi()
+    {
+        // notification
+        $day = Carbon::now()->day;
+        $month = Carbon::now()->month;
+        $year = Carbon::now()->year;
+        $typeApproval = ($day <= 5 ) ? 'due' : 'overdue';
+        $showNotification = true;
+
+        return view('dashboard_redaksi', compact('day', 'month', 'year', 'typeApproval', 'showNotification'));
+    }
 }
