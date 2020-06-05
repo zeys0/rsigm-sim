@@ -544,10 +544,20 @@ Route::group(
             }
         );
 
-        Route::prefix('redaksi')->group(
+        Route::group(
+            ['prefix' => 'redaksi'],
             function () {
                 Route::get('/', 'DashboardController@indexDashboardRedaksi');
                 Route::get('approve/{bulan}/{tahun}', 'RedaksiController@approvalKeuangan');
+            }
+        );
+
+        Route::group(
+            ['prefix' => 'rekapKeuanganHarian'],
+            function () {
+                Route::get('/', 'RekapKeuanganController@index');
+                Route::get('/{bulan}/{tahun}', 'RekapKeuanganController@dataPerPeriode');
+                Route::post('getDataPerPeriode', 'RekapKeuanganController@getDataPerPeriode');
             }
         );
     }
