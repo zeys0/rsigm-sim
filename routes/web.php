@@ -545,6 +545,15 @@ Route::group(
         );
 
         Route::group(
+            ['prefix' => 'dashboard_direksi'],
+            function () {
+                Route::get('/', 'DashboardController@indexDashboardDireksi');
+                Route::get('approve/{bulan}/{tahun}', 'DireksiController@approvalKeuangan');
+                Route::post('approved', 'DireksiController@updateStatusTindakan');
+            }
+        );
+
+        Route::group(
             ['prefix' => 'rekapKeuanganHarian'],
             function () {
                 Route::get('/', 'RekapKeuanganController@index');
