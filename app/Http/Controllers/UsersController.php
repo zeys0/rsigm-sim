@@ -397,8 +397,11 @@ class UsersController extends Controller
      */
     public function getUsersGroups(Request $request)
     {
-        $dataUser = UsersGroups::where('deleted_at', '=', null)->get();
-        $dataUsersMenu = UsersMenu::where('deleted_at', '=', null)->where('menu_is_main', '=', '0')->get();
+        $dataUser           = UsersGroups::where('deleted_at', '=', null)->get();
+        $dataUsersMenu      = UsersMenu::where('deleted_at', '=', null)
+                                ->where('menu_is_main', '=', '0')
+                                ->orderBy('menu_sort', 'asc')
+                                ->get();
         $dataUsersSubMenu = UsersMenu::where('deleted_at', '=', null)->where('menu_is_main', '!=', '0')->get()->sortBy('menu_sort');
         $dataAllUsersMenu = UsersMenu::where('deleted_at', '=', null)->pluck('menu_name')->toArray();
         $cleanSpaces = array_map('trim', $dataAllUsersMenu);
