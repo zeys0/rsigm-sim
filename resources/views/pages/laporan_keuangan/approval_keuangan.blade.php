@@ -53,45 +53,27 @@
                         </table>
                     </div>
                     <div class="row" style="margin-top: 6em;">
+                        @foreach($dataApproval as $approval)
                         <div class="col-md-4 text-center">
-                            <h5>Approve 1</h5>
-                            <form action="" method="post" id="approval1">
+                            <h5>Approve {{ $loop->iteration }}</h5>
+                            <form action="" method="post" id="approval{{$approval->id}}">
                                 @csrf
                                 <div class="input-group mb-3">
-                                    <input type="hidden" name="idapproval1" value="1">
-                                    <input type="text" class="form-control" placeholder="Nama Approval 1" name="namaapproval1">
+                                    <input type="hidden" name="idapproval{{$approval->id}}" value="{{ $approval->karyawan_id }}">
+                                    <input type="text" class="form-control" placeholder="{{ $approval->nama_karyawan }}" name="namaapproval{{$approval->id}}" value="{{ $approval->nama_karyawan }}" @if(Auth()->user()->id != $approval->karyawan_id) disabled='disabled' @endif>
                                     <div class="input-group-append">
-                                    <button class="btn btn-success" type="button" id="button-approval-1">Approve</button>
+                                        <button
+                                            class="btn btn-success" 
+                                            type="button" 
+                                            id="button-approval-{{$approval->id}}"
+                                            @if(Auth()->user()->id != $approval->karyawan_id) disabled='disabled' @endif>
+                                            Approve
+                                        </button>
                                     </div>
                                 </div>
                             </form> 
                         </div>
-                        <div class="col-md-4 text-center">
-                            <h5>Approve 2</h5>
-                            <form action="" method="post" id="approval2">
-                                @csrf
-                                <div class="input-group mb-3">
-                                    <input type="hidden" name="idapproval2" value="2">
-                                    <input type="text" class="form-control" placeholder="Nama Approval 2" name="namaapproval2">
-                                    <div class="input-group-append">
-                                    <button class="btn btn-success" type="button" id="button-approval-2">Approve</button>
-                                    </div>
-                                </div>
-                            </form> 
-                        </div>
-                        <div class="col-md-4 text-center">
-                            <h5>Approve 3</h5>
-                            <form action="" method="post" id="Approval3">
-                                @csrf
-                                <div class="input-group mb-3">
-                                    <input type="hidden" name="idapproval3" value="3">
-                                    <input type="text" class="form-control" placeholder="Nama Approval 3" name="namaapproval3">
-                                    <div class="input-group-append">
-                                    <button class="btn btn-success" type="button" id="button-approval-3">Approve</button>
-                                    </div>
-                                </div>
-                            </form> 
-                        </div>
+                        @endforeach
                     </div>
                 </div>
             </div>
@@ -101,26 +83,99 @@
 @endsection
 @push('javascript')
 <script>
+    let tingkat = 0;
     $('#button-approval-1').on('click', function() {
-        swal({
-            title: 'Approve Laporan Keuangan?',
-            icon: 'warning',
-            type: 'warning'
-        });
+        tingkat = 1;
+        approvalConfirmation(tingkat);
     });
     $('#button-approval-2').on('click', function() {
-        swal({
-            title: 'Approve Laporan Keuangan?',
-            icon: 'warning',
-            type: 'warning'
-        });
+        tingkat = 2;
+        approvalConfirmation(tingkat);
     });
     $('#button-approval-3').on('click', function() {
+        tingkat = 3;
+        approvalConfirmation(tingkat);
+    });
+
+    function approvalConfirmation(tingkat)
+    {
         swal({
             title: 'Approve Laporan Keuangan?',
             icon: 'warning',
-            type: 'warning'
+            type: 'warning',
+            showLoaderOnConfirm: true,
+            buttons: {
+                cancel: {
+                    visible: true,
+                    text: 'Batal',
+                    className: 'btn btn-warning'
+                },
+                confirm: {
+                    text: 'Approve',
+                    className: 'btn btn-success'
+                }
+            }
+        }).then((Confirm) => {
+            if(Confirm){
+                $.ajax({
+                    url: "{{ url('redaksi/approved') }}",
+                    headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+                    type: 'POST',
+                    data: {
+                        tingkat: tingkat,
+                        month: "{{ $month }}",
+                        year: "{{ $year }}",
+                    },
+                    success: function(response) {
+                        if(response.status) {
+                            swal({
+                                title: response.message,
+                                icon: 'success',
+                                type: 'success',
+                            }).then((Confirm) => {
+                                window.location.reload();
+                            })
+                        } else {
+                            swal({
+                                title: response.message,
+                                icon: 'error',
+                                type: 'error',
+                            }).then((Confirm) => {
+                                window.location.reload();
+                            })
+                        }
+                    }
+                });
+            }
         });
+    }
+
+    $(document).ready(function(){
+        @if($rekapBulanan[0]->status_tindakan == 'Dibayarkan')
+            $('#button-approval-1').html('Ok');
+            $('#button-approval-1').removeClass('btn-success');
+            $('#button-approval-1').addClass('btn-primary');
+
+            $('#button-approval-2').html('Ok');
+            $('#button-approval-2').removeClass('btn-success');
+            $('#button-approval-2').addClass('btn-primary');
+
+            $('#button-approval-3').html('Ok');
+            $('#button-approval-3').removeClass('btn-success');
+            $('#button-approval-3').addClass('btn-primary');
+        @elseif($rekapBulanan[0]->status_tindakan == 'Disetujui Direksi')
+            $('#button-approval-1').html('Ok');
+            $('#button-approval-1').removeClass('btn-success');
+            $('#button-approval-1').addClass('btn-primary');
+
+            $('#button-approval-2').html('Ok');
+            $('#button-approval-2').removeClass('btn-success');
+            $('#button-approval-2').addClass('btn-primary');
+        @elseif($rekapBulanan[0]->status_tindakan == 'Disetujui Manager Keuangan')
+            $('#button-approval-1').html('Ok');
+            $('#button-approval-1').removeClass('btn-success');
+            $('#button-approval-1').addClass('btn-primary');
+        @endif
     });
 </script>
 @endpush

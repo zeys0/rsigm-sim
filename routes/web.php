@@ -549,6 +549,7 @@ Route::group(
             function () {
                 Route::get('/', 'DashboardController@indexDashboardRedaksi');
                 Route::get('approve/{bulan}/{tahun}', 'RedaksiController@approvalKeuangan');
+                Route::post('approved', 'RedaksiController@updateStatusTindakan');
             }
         );
 
