@@ -118,7 +118,7 @@
         }).then((Confirm) => {
             if(Confirm){
                 $.ajax({
-                    url: "{{ url('direksi/approved') }}",
+                    url: "{{ url('dashboard_direksi/approved') }}",
                     headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
                     type: 'POST',
                     data: {
