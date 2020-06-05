@@ -36,7 +36,7 @@
                         <h4><b>Silahkan Approve Laporan Keuangan Periode {{ Carbon\Carbon::createFromDate($year, $month)->locale('id')->isoFormat('MMMM YYYY') }}</b></h4>
                     </div>
                     <div class="card-footer">
-                        <a href="{{ url('redaksi/approve/' . $month . '/' . $year) }}" class="btn @if($typeApproval == 'due') btn-warning @else btn-danger @endif btn-block">Approve</a>
+                        <a href="{{ url('direksi/approve/' . $month . '/' . $year) }}" class="btn @if($typeApproval == 'due') btn-warning @else btn-danger @endif btn-block">Approve</a>
                     </div>
                 </div>  
             </div>

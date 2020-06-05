@@ -118,7 +118,7 @@
         }).then((Confirm) => {
             if(Confirm){
                 $.ajax({
-                    url: "{{ url('redaksi/approved') }}",
+                    url: "{{ url('direksi/approved') }}",
                     headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
                     type: 'POST',
                     data: {
@@ -171,6 +171,7 @@
             $('#button-approval-2').html('Ok');
             $('#button-approval-2').removeClass('btn-success');
             $('#button-approval-2').addClass('btn-primary');
+
         @elseif($rekapBulanan[0]->status_tindakan == 'Disetujui Manager Keuangan')
             $('#button-approval-1').html('Ok');
             $('#button-approval-1').removeClass('btn-success');

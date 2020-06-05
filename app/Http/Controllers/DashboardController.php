@@ -71,7 +71,7 @@ class DashboardController extends Controller
         return response()->json($result);
     }
 
-    public function indexDashboardRedaksi()
+    public function indexDashboardDireksi()
     {
         // notification
         $day = Carbon::now()->day;
@@ -100,6 +100,6 @@ class DashboardController extends Controller
             $showNotification = true;
         }
 
-        return view('dashboard_redaksi', compact('day', 'month', 'year', 'typeApproval', 'showNotification'));
+        return view('dashboard_direksi', compact('day', 'month', 'year', 'typeApproval', 'showNotification'));
     }
 }

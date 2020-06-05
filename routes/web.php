@@ -545,11 +545,11 @@ Route::group(
         );
 
         Route::group(
-            ['prefix' => 'redaksi'],
+            ['prefix' => 'dashboard_direksi'],
             function () {
-                Route::get('/', 'DashboardController@indexDashboardRedaksi');
-                Route::get('approve/{bulan}/{tahun}', 'RedaksiController@approvalKeuangan');
-                Route::post('approved', 'RedaksiController@updateStatusTindakan');
+                Route::get('/', 'DashboardController@indexDashboardDireksi');
+                Route::get('approve/{bulan}/{tahun}', 'DireksiController@approvalKeuangan');
+                Route::post('approved', 'DireksiController@updateStatusTindakan');
             }
         );
 
