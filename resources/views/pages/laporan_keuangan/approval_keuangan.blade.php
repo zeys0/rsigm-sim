@@ -56,14 +56,14 @@
                         @foreach($dataApproval as $approval)
                         <div class="col-md-4 text-center">
                             <h5>Approve {{ $loop->iteration }}</h5>
-                            <form action="" method="post" id="approval{{$approval->id}}">
+                            <form action="" method="post" id="approval{{$approval->id}}" class="approvalForm">
                                 @csrf
                                 <div class="input-group mb-3">
                                     <input type="hidden" name="idapproval{{$approval->id}}" value="{{ $approval->karyawan_id }}">
                                     <input type="text" class="form-control" placeholder="{{ $approval->nama_karyawan }}" name="namaapproval{{$approval->id}}" value="{{ $approval->nama_karyawan }}" @if(Auth()->user()->id != $approval->karyawan_id) disabled='disabled' @endif>
                                     <div class="input-group-append">
                                         <button
-                                            class="btn btn-success" 
+                                            class="btn btn-success btn-approval" 
                                             type="button" 
                                             id="button-approval-{{$approval->id}}"
                                             @if(Auth()->user()->id != $approval->karyawan_id) disabled='disabled' @endif>
@@ -151,31 +151,36 @@
     }
 
     $(document).ready(function(){
-        @if($rekapBulanan[0]->status_tindakan == 'Dibayarkan')
-            $('#button-approval-1').html('Ok');
-            $('#button-approval-1').removeClass('btn-success');
-            $('#button-approval-1').addClass('btn-primary');
+        @if($rekapBulanan)
+            @if($rekapBulanan[0]->status_tindakan == 'Dibayarkan')
+                $('#button-approval-1').html('Ok');
+                $('#button-approval-1').removeClass('btn-success');
+                $('#button-approval-1').addClass('btn-primary');
 
-            $('#button-approval-2').html('Ok');
-            $('#button-approval-2').removeClass('btn-success');
-            $('#button-approval-2').addClass('btn-primary');
+                $('#button-approval-2').html('Ok');
+                $('#button-approval-2').removeClass('btn-success');
+                $('#button-approval-2').addClass('btn-primary');
 
-            $('#button-approval-3').html('Ok');
-            $('#button-approval-3').removeClass('btn-success');
-            $('#button-approval-3').addClass('btn-primary');
-        @elseif($rekapBulanan[0]->status_tindakan == 'Disetujui Direksi')
-            $('#button-approval-1').html('Ok');
-            $('#button-approval-1').removeClass('btn-success');
-            $('#button-approval-1').addClass('btn-primary');
+                $('#button-approval-3').html('Ok');
+                $('#button-approval-3').removeClass('btn-success');
+                $('#button-approval-3').addClass('btn-primary');
+            @elseif($rekapBulanan[0]->status_tindakan == 'Disetujui Direksi')
+                $('#button-approval-1').html('Ok');
+                $('#button-approval-1').removeClass('btn-success');
+                $('#button-approval-1').addClass('btn-primary');
 
-            $('#button-approval-2').html('Ok');
-            $('#button-approval-2').removeClass('btn-success');
-            $('#button-approval-2').addClass('btn-primary');
+                $('#button-approval-2').html('Ok');
+                $('#button-approval-2').removeClass('btn-success');
+                $('#button-approval-2').addClass('btn-primary');
 
-        @elseif($rekapBulanan[0]->status_tindakan == 'Disetujui Manager Keuangan')
-            $('#button-approval-1').html('Ok');
-            $('#button-approval-1').removeClass('btn-success');
-            $('#button-approval-1').addClass('btn-primary');
+            @elseif($rekapBulanan[0]->status_tindakan == 'Disetujui Manager Keuangan')
+                $('#button-approval-1').html('Ok');
+                $('#button-approval-1').removeClass('btn-success');
+                $('#button-approval-1').addClass('btn-primary');
+            @endif
+        @else
+            $('input').prop('disabled', 'true');
+            $('.btn-approval').prop('disabled', 'true');
         @endif
     });
 </script>
