@@ -9,7 +9,6 @@ use DB;
 use App\Pasien;
 use App\LogPendaftaran;
 use App\RiwayatPasien;
-use Carbon\Carbon;
 
 class DashboardController extends Controller
 {
@@ -71,11 +70,6 @@ class DashboardController extends Controller
             'kunjungan'    => $kunjungan
         );
         return response()->json($result); 
-    }
-
-    public function indexDashboardRedaksi()
-    {
-        return view('dashboard_redaksi'); 
     }
 
     public function grafikPendapatanPengeluaran(Request $request) 

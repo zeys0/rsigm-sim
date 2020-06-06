@@ -98,7 +98,7 @@
     </div>
 </div>
 
-<!--Modal Kunjungan per Hari-->
+<!--Modal Grafik-->
 <div class="modal" id="chartModal">
     <div class="modal-dialog modal-dialog-centered modal-sm">
         <div class="modal-content ">
@@ -144,18 +144,21 @@
     </div>
 </div>
 @endsection
+
 @push('javascript')
 <script src="{{ asset('atlantis/js/plugin/chart.js/chart.min.js') }}"></script>
 <script src="{{ asset('atlantis/js/atlantis.min.js') }}"></script>
-<script>
+
+<script type="text/javascript">
     var pendapatanLineChart; 
     var pengeluaranLineChart;
     var jumlahPendapatan = 0; 
     var jumlahPengeluaran = 0;
 
     $(document).ready(function () {
-        refreshData();
+        ulangData();
     });
+
     $("#periode_input").datepicker( {
         format: "mm-yyyy",
         viewMode: "months", 
@@ -179,13 +182,13 @@
     $('#btn-filter').click(function(){
         pendapatanLineChart.destroy();
         pengeluaranLineChart.destroy();
-        refreshData();
+        ulangData();
         $('#chartModal').modal('hide');
     });
 
-    function refreshData() {
+    function ulangData() {
         $.ajax({
-            url: "{{ url('redaksi/getGrafik') }}", 
+            url: "{{ url('dashboard_direksi/getGrafik') }}", 
             headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
             type: "POST",
             data: {
@@ -294,9 +297,10 @@
                     $('#headerPendapatan').html("Grafik Pendapatan Periode: "+response.periode);
                     $('#headerPengeluaran').html("Grafik Pengeluaran Periode: "+response.periode);
                 }
-
             }   
         });
+        console.log('aaaaaaaaaa');
+        
     }
 
     function pendapatanChart(chart, waktu, data, label, color) {
