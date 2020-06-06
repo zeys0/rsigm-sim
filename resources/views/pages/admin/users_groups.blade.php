@@ -61,25 +61,34 @@
                     <div class="form-group">
                         <label for="">Akses menu</label>
                         @foreach($dataUsersMenu as $userMenu)
-                        @php($current_id)
-                        @if($userMenu->menu_is_main == 0)
-                        @php($current_id = $userMenu->id)
-                        <div class="checkbox ml-2">
-                            <label>
-                                <input type="checkbox" name="permissions[]" class="input-icheck menu-{{$userMenu->id}}"
-                                    value="{{ $userMenu->id }}"> {{$userMenu->menu_name}}
-                            </label>
-                        </div>
-                        @foreach($dataUsersSubMenu as $userSubMenu)
-                        @if($userSubMenu->menu_is_main == $current_id)
-                        <div class="checkbox ml-4">
-                            <input type="checkbox" name="permissions[]" class="input-icheck submenu-{{$current_id}}"
-                                value="{{ $userSubMenu->id }}">
-                            {{$userSubMenu->menu_name}}
-                        </div>
-                        @endif
-                        @endforeach
-                        @endif
+                            @php($current_id)
+                            @if($userMenu->menu_is_main == 0)
+                                @php($current_id = $userMenu->id)
+                            <div class="checkbox ml-2">
+                                <label>
+                                    <input type="checkbox" name="permissions[]" class="input-icheck menu-{{$userMenu->id}}"
+                                        value="{{ $userMenu->id }}"> {{$userMenu->menu_name}}
+                                        @foreach($duplicates as $dupli)
+                                            @if($dupli == ltrim($userMenu->menu_name))
+                                                <i style="font-weight: normal; color: #5cb85c;"> ({{ $userMenu->menu_description }}) </i>
+                                            @endif
+                                        @endforeach
+                                </label>
+                            </div>
+                                @foreach($dataUsersSubMenu as $userSubMenu)
+                                    @if($userSubMenu->menu_is_main == $current_id)
+                                    <div class="checkbox ml-4">
+                                        <input type="checkbox" name="permissions[]" class="input-icheck submenu-{{$current_id}}"
+                                            value="{{ $userSubMenu->id }}"> {{$userSubMenu->menu_name}} 
+                                        @foreach($duplicates as $dupli)
+                                            @if($dupli == ltrim($userSubMenu->menu_name))
+                                                <i style="font-weight: normal; color: #5cb85c;"> ({{ $userSubMenu->menu_description }}) </i>
+                                            @endif
+                                        @endforeach
+                                    </div>
+                                    @endif
+                                @endforeach
+                            @endif
                         @endforeach
                     </div>
             </div>

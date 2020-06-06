@@ -397,9 +397,17 @@ class UsersController extends Controller
      */
     public function getUsersGroups(Request $request)
     {
-        $dataUser = UsersGroups::where('deleted_at', '=', null)->get();
-        $dataUsersMenu = UsersMenu::where('deleted_at', '=', null)->where('menu_is_main', '=', '0')->get();
+        $dataUser           = UsersGroups::where('deleted_at', '=', null)->get();
+        $dataUsersMenu      = UsersMenu::where('deleted_at', '=', null)
+                                ->where('menu_is_main', '=', '0')
+                                ->orderBy('menu_sort', 'asc')
+                                ->get();
         $dataUsersSubMenu = UsersMenu::where('deleted_at', '=', null)->where('menu_is_main', '!=', '0')->get()->sortBy('menu_sort');
+        $dataAllUsersMenu = UsersMenu::where('deleted_at', '=', null)->pluck('menu_name')->toArray();
+        $cleanSpaces = array_map('trim', $dataAllUsersMenu);
+        $unique      = array_unique($cleanSpaces);
+        $duplicates  = array_diff_assoc($cleanSpaces, $unique);
+        $duplicates  = array_unique($duplicates);
         if ($request->ajax()) {
             return DataTables::of($dataUser)
                 ->addColumn(
@@ -451,7 +459,7 @@ class UsersController extends Controller
                 ->make(true);
         }
 
-        return view('pages.admin.users_groups', compact('dataUsersMenu', 'dataUsersSubMenu'));
+        return view('pages.admin.users_groups', compact('dataUsersMenu', 'dataUsersSubMenu', 'duplicates'));
     }
 
     /**

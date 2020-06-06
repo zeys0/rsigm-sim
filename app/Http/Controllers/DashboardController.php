@@ -9,6 +9,7 @@ use DB;
 use App\Pasien;
 use App\LogPendaftaran;
 use App\RiwayatPasien;
+use Carbon\Carbon;
 
 class DashboardController extends Controller
 {
@@ -65,8 +66,8 @@ class DashboardController extends Controller
         );
 
         $result = array(
-            'tanggalAwal'  => $tanggalAwal, 
-            'tanggalAkhir' => $tanggalAkhir, 
+            'tanggalAwal'  => $tanggalAwal,
+            'tanggalAkhir' => $tanggalAkhir,
             'kunjungan'    => $kunjungan
         );
         return response()->json($result); 
@@ -134,4 +135,35 @@ class DashboardController extends Controller
         return response()->json($result);
     }
 
+    public function indexDashboardDireksi()
+    {
+        // notification
+        $day = Carbon::now()->day;
+        $month = Carbon::now()->month;
+        $year = Carbon::now()->year;
+        $typeApproval = ($day < 5) ? 'due' : 'overdue';
+        $checkStatusPembayaran = DB::select(
+            "SELECT
+                MONTH(created_at) as bulan,
+                YEAR(created_at) as tahun,
+                status_tindakan
+            FROM
+                log_tindakan
+            WHERE
+                MONTH(created_at) = $month AND
+                YEAR(created_at) = $year
+            GROUP BY
+                MONTH(created_at),
+                YEAR(created_at),
+                status_tindakan"
+        );
+
+        if (count($checkStatusPembayaran) == 1 && $checkStatusPembayaran[0]->status_tindakan == 'Dibayarkan') {
+            $showNotification = false;
+        } else {
+            $showNotification = true;
+        }
+
+        return view('dashboard_direksi', compact('day', 'month', 'year', 'typeApproval', 'showNotification'));
+    }
 }
