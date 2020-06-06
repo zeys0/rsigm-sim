@@ -156,7 +156,7 @@
     var jumlahPengeluaran = 0;
 
     $(document).ready(function () {
-        ulangData();
+        refreshData();
     });
 
     $("#periode_input").datepicker( {
@@ -182,11 +182,11 @@
     $('#btn-filter').click(function(){
         pendapatanLineChart.destroy();
         pengeluaranLineChart.destroy();
-        ulangData();
+        refreshData();
         $('#chartModal').modal('hide');
     });
 
-    function ulangData() {
+    function refreshData() {
         $.ajax({
             url: "{{ url('dashboard_direksi/getGrafik') }}", 
             headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
