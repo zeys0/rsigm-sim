@@ -102,9 +102,5 @@ class DashboardController extends Controller
 
         return view('dashboard_direksi', compact('day', 'month', 'year', 'typeApproval', 'showNotification'));
     }
-
-    public function indexSettingApproval() 
-    {
-        return view('pages.laporan_keuangan.setting_approval_keuangan');
-    }
+    
 }
