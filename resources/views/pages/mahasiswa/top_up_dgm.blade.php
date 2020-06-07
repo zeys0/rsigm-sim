@@ -29,7 +29,8 @@
                                     <label class="col-md-4 col-form-label" style="text-align: left;">Nama Mahasiswa</label>
                                     <div class="col-md-8 p-0">
                                         <input id="id" name="id" type="hidden">
-                                            <select name="nama_mahasiswa" id="nama_mahasiswa" class="form-group input-full select2" style="width: 100%;"></select>
+                                            <select name="nama_mahasiswa" id="nama_mahasiswa" class="form-group input-full select2" style="width: 100%;">
+                                            </select>
                                     </div> 
                                 </div>
                             </div>
@@ -138,7 +139,6 @@
     }
 
     function formatRepoSelection(repo) {
-        hasil = repo;
         return repo.name || repo.name;
     }
 

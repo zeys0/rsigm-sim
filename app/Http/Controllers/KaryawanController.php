@@ -3,10 +3,12 @@
 namespace App\Http\Controllers;
 
 use Datatables;
-use Validator;
-use App\Karyawan;
 use Illuminate\Http\Request;
+use Validator;
 use DB;
+use App\Http\Responses\SelectOptionResponse;
+
+use App\Karyawan;
 
 class KaryawanController extends Controller
 {
@@ -176,5 +178,16 @@ class KaryawanController extends Controller
             ];
         }
         return response()->json($data);
+    }
+
+    public function getKaryawan(Request $request, int $offset = 0) 
+    {
+        $karyawanOption = Karyawan::select('id', 'tipe', 'name')
+            ->where('tipe', '=', 'Karyawan')
+            ->where(DB::raw('UPPER(name)'), 'like', '%' . strtoupper($request->q) . '%')
+            ->offset($offset)
+            ->limit($request->page)
+            ->get();
+        return new SelectOptionResponse($karyawanOption);
     }
 }
