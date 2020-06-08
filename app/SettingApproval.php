@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class SettingApproval extends Model
 {
+    use SoftDeletes; 
+    protected $softDelete   = true;
     protected $table = 'setting_appoval';
     protected $connection = 'mysql';
     protected $fillable = [

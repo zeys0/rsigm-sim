@@ -160,4 +160,5 @@ class DashboardController extends Controller
 
         return view('dashboard_direksi', compact('day', 'month', 'year', 'typeApproval', 'showNotification'));
     }
+    
 }

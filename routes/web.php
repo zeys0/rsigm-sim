@@ -551,6 +551,12 @@ Route::group(
                 Route::post('getGrafik', 'DashboardController@grafikPendapatanPengeluaran');
                 Route::get('approve/{bulan}/{tahun}', 'DireksiController@approvalKeuangan');
                 Route::post('approved', 'DireksiController@updateStatusTindakan');
+                Route::get('settingApproval', 'DireksiController@indexSettingApproval');
+                Route::post('settingApproval/data', 'DireksiController@dataSettingApproval');
+                Route::get('getKaryawan', 'KaryawanController@getKaryawan');
+                Route::post('settingApproval/store', 'DireksiController@storeSettingApproval');
+                Route::put('settingApproval/update/{id}', 'DireksiController@updateSettingApproval');
+                Route::delete('settingApproval/delete/{id}', 'DireksiController@destroySettingApproval');
             }
         );
 

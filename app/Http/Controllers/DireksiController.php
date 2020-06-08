@@ -3,9 +3,12 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\SettingApproval;
-use App\LogTindakan;
 use DB;
+use Yajra\DataTables\Facades\DataTables;
+use Illuminate\Support\Facades\Auth;
+
+use App\LogTindakan;
+use App\SettingApproval;
 
 class DireksiController extends Controller
 {
@@ -125,5 +128,133 @@ class DireksiController extends Controller
 
         return response()->json($response);
 
+    }
+
+    public function indexSettingApproval() 
+    {
+        return view('pages.laporan_keuangan.setting_approval_keuangan');
+    }
+
+    public function dataSettingApproval()
+    {
+        $dataSettingApproval = SettingApproval::get();
+        return Datatables::of($dataSettingApproval)
+            ->addColumn(
+                'action', 
+                function ($data) {
+                    return '<div class="btn-group">
+                                <button id="btn-ubah" class="btn btn-xs btn-warning" 
+                                    data-id="'      . $data->id               . '" 
+                                    data-tingkat="'    . $data->tingkat    . '"
+                                    data-idkaryawan = "'. $data->karyawan_id.'"
+                                    data-jabatan = "'.$data->jabatan.'"
+                                    data-namakaryawan = "'.$data->nama_karyawan.'"
+                                    ><i class="icon-note"></i></button>
+                                <button id="btn-hapus" class="btn btn-xs btn-danger" 
+                                    data-id="'      . $data->id               . '" 
+                                    data-tingkat="'    . $data->tingkat    . '"
+                                    data-idkaryawan = "'. $data->karyawan_id.'"
+                                    data-jabatan = "'.$data->jabatan.'"
+                                    ><i class="icon-trash"></i></button>
+                            </div>';
+                }
+            )
+            ->addIndexColumn()
+            ->make(true);
+    }
+    public function storeSettingApproval(Request $request)
+    {
+            $this->validate(
+                $request,
+                [
+                    'karyawan_id' =>  'required',
+                    'jabatan'  => 'required', 
+                    'tingkat'  =>  'required'
+                ]
+            );
+            $resultCreate = SettingApproval::create(
+                [ 
+                    'karyawan_id' => $request->karyawan_id,
+                    'jabatan'     => $request->jabatan,
+                    'tingkat'     => $request->tingkat,
+                    'keterangan'  => 'Keterangan', 
+                    'updated_by'   => Auth::user()->id,
+
+                ]
+            );
+            
+            if ($resultCreate) {
+                $response   = array(
+                    'status'    => true,
+                    'message'   => 'Simpan data sukses.'
+                );
+            } else {
+                $response   = array(
+                    'status'    => false,
+                    'message'   => 'Simpan data gagal.'
+                );
+            }
+            return response()->json($response);
+    }
+
+    public function updateSettingApproval(Request $request)
+    {
+        $this->validate(
+            $request,
+            [
+                'karyawan_id' =>  'required',
+                'jabatan'  => 'required', 
+                'tingkat'  =>  'required'
+            ]
+        );
+        
+        $resultUpdate = SettingApproval::where('id', '=', $request->id)
+            ->update(
+                [
+                    'karyawan_id' => $request->karyawan_id,
+                    'jabatan'     => $request->jabatan,
+                    'tingkat'     => $request->tingkat,
+                    'updated_by'   => Auth::user()->id,
+                ]
+            );
+
+        if ($resultUpdate) {
+            $response   = array(
+                'status'    => true,
+                'message'   => 'Update data sukses.'
+            );
+        } else {
+            $response   = array(
+                'status'    => false,
+                'message'   => 'Update data gagal.'
+            );
+        }
+        return response()->json($response);
+    }
+
+    public function destroySettingApproval(Request $request)
+    {
+        $this->validate(
+            $request,
+            [
+                'id'        => 'required'
+            ]
+        );
+
+        $resultDelete = SettingApproval::where('id', '=', $request->id)->delete();
+
+        if ($resultDelete) {
+                $response   = array(
+                    'status'    => true,
+                    'message'   => 'Hapus data sukses.'
+                );
+        } else {
+
+            $response   = array(
+                'status'    => false,
+                'message'   => 'Hapus data gagal.'
+            );
+        }
+        return response()->json($response);
     }
 }
