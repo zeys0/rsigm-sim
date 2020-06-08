@@ -444,7 +444,6 @@
 </div>
 
 @endsection
-s
 @push('javascript')
 <!-- javascript body here -->
 
