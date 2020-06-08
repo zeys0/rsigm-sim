@@ -304,7 +304,7 @@
           },
           tooltips: {
             bodySpacing: 4,
-            mode:"nearest",
+            mode:"nearest", 
             intersect: 0,
             position:"nearest",
             xPadding:10,

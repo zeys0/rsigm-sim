@@ -548,6 +548,7 @@ Route::group(
             ['prefix' => 'dashboard_direksi'],
             function () {
                 Route::get('/', 'DashboardController@indexDashboardDireksi');
+                Route::post('getGrafik', 'DashboardController@grafikPendapatanPengeluaran');
                 Route::get('approve/{bulan}/{tahun}', 'DireksiController@approvalKeuangan');
                 Route::post('approved', 'DireksiController@updateStatusTindakan');
             }

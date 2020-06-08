@@ -3,11 +3,12 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use DB;
+
 use App\Pasien;
 use App\LogPendaftaran;
 use App\RiwayatPasien;
-use Carbon\Carbon;
 
 class DashboardController extends Controller
 {
@@ -68,6 +69,63 @@ class DashboardController extends Controller
             'tanggalAkhir' => $tanggalAkhir,
             'kunjungan'    => $kunjungan
         );
+        return response()->json($result); 
+    }
+
+    public function grafikPendapatanPengeluaran(Request $request) 
+    {
+        $result = array();  
+        if (strlen($request->periode) == 7) {
+            $status = 'bulanan';
+            $tanggalAwal = explode('-', $request->periode, 2);
+            $tanggalAwal = $tanggalAwal[1]."-".$tanggalAwal[0];
+            $periode = Carbon::create(date('Y-m-d', strtotime($tanggalAwal)))->locale('id')->isoFormat('MMMM YYYY');
+            $tanggalAwal = date('Y-m-01', strtotime($tanggalAwal));
+            $tanggalAkhir = date('Y-m-t', strtotime($tanggalAwal));
+            $pendapatan = DB::select(
+                "SELECT REPLACE(SUM(tarif_pembulatan), ',', '') as pendapatan, 
+                    LEFT(created_at,10) as tanggal FROM log_tindakan 
+                    WHERE created_at BETWEEN '$tanggalAwal' AND '$tanggalAkhir' 
+                    GROUP BY LEFT(created_at,10)  
+                    ORDER BY LEFT(created_at,10); "
+            );
+            $pengeluaran = DB::select(
+                "SELECT REPLACE(SUM(jasa_medis), ',', '') as pengeluaran, 
+                    LEFT(created_at,10) as tanggal FROM log_tindakan 
+                    WHERE created_at BETWEEN '$tanggalAwal' AND '$tanggalAkhir' 
+                    GROUP BY LEFT(created_at,10)  
+                    ORDER BY LEFT(created_at,10);"
+            ); 
+            $result = array(
+                'pendapatan'   => $pendapatan,
+                'pengeluaran'  => $pengeluaran,
+                'tanggalAwal'  => $tanggalAwal, 
+                'tanggalAkhir' => $tanggalAkhir,
+                'status'       => $status,
+                'periode'      => $periode
+            );
+        } elseif (strlen($request->periode) == 4) {
+            $status = "tahunan";
+            $pendapatan = DB::select(
+                "SELECT SUM(tarif_pembulatan) as pendapatan,
+                MONTH(created_at) as bulan
+                FROM log_tindakan
+                WHERE YEAR(created_at) = $request->periode 
+                GROUP BY MONTH(created_at) ORDER BY MONTH(created_at); "
+            );
+            $pengeluaran = DB::select(
+                "SELECT SUM(jasa_medis) as pengeluaran,
+                MONTH(created_at) as bulan
+                FROM log_tindakan
+                WHERE YEAR(created_at) = '$request->periode' 
+                GROUP BY MONTH(created_at) ORDER BY MONTH(created_at);"
+            );
+            $result = array(
+                'pendapatan'   => $pendapatan,
+                'pengeluaran'  => $pengeluaran,
+                'status'       => $status
+            );
+        }
         return response()->json($result);
     }
 
