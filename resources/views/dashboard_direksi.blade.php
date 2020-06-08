@@ -54,7 +54,9 @@
     <div class="row mt--2">
         <div class="col-md-4">
             <div class="card text-center">
-                <h4 class="card-header" style="background-color:#d2e80c;">Periode</h4>
+                <div class="card-header" style="background-color:#ebdb34;">
+                    <div class="card-title">Periode</div>
+                </div>
                 <div class="card-body pb-4">
                     <span id="periode"></span>
                 </div>
@@ -62,7 +64,9 @@
         </div>
         <div class="col-md-4">
             <div class="card text-center">
-                <h4 class="card-header text-white" style="background-color: #5cb85c;">Pendapatan</h4>
+                <div class="card-header" style="background-color:#5cb85c;">
+                    <div class="card-title">Pendapatan</div>
+                </div>
                 <div class="card-body pb-4">
                     <span id="pendapatan"></span>
                 </div>
@@ -70,7 +74,9 @@
         </div>
         <div class="col-md-4">
             <div class="card text-center">
-                <h4 class="card-header text-white" style="background-color: #f0ad4e;">Pengeluaran</h4>
+                <div class="card-header" style="background-color:#f0ad4e;">
+                    <div class="card-title">Pengeluaran</div>
+                </div>
                 <div class="card-body pb-4">
                     <span id="pengeluaran"></span>
                 </div>
