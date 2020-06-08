@@ -26,10 +26,10 @@ class LogPendaftaranTemp extends Model
 
     protected $hidden = [];
     protected $appends = [
-        'pasien_name', 
-        'pasien_ktp', 
-        'pasien_kelamin', 
-        'pasien_alamat', 
+        'pasien_name',
+        'pasien_ktp',
+        'pasien_kelamin',
+        'pasien_alamat',
         'pasien_tanggal_lahir'
     ];
 
@@ -42,14 +42,19 @@ class LogPendaftaranTemp extends Model
     {
         return $this->belongsTo('App\PasienTemp', 'pasien_id', 'id');
     }
-    
+
     public function master_instalasi()
     {
         return $this->belongsTo('App\MasterInstalasi', 'instalasi_id', 'id');
     }
 
+    public function pendaftaran()
+    {
+        return $this->belongsTo('App\LogPendaftaran', 'nomor_pendaftaran', 'nomor_pendaftaran');
+    }
+
     public function getPasienNameAttribute()
-    {   
+    {
         if ($this->nomor_rm != '') {
             return $this->pasien->nama;
         } else {
@@ -60,7 +65,7 @@ class LogPendaftaranTemp extends Model
     public function getPasienKtpAttribute()
     {
         if ($this->nomor_rm != '') {
-            if ($this->pasien->ktp != '' ) {
+            if ($this->pasien->ktp != '') {
                 return $this->pasien->ktp;
             } elseif ($this->pasien->sim) {
                 return $this->pasien->sim;
@@ -96,6 +101,15 @@ class LogPendaftaranTemp extends Model
             return $this->pasien->alamat;
         } else {
             return $this->pasienTemp->alamat;
+        }
+    }
+
+    public function getActionButtonAttribute()
+    {
+        if (!$this->pendaftaran) {
+            return '<button class="btn btn-xs btn-round btn-success btn-import-data" data-id="' . $this->id . '">Tambahkan</buton>';
+        } else {
+            return 'Ditambahkan';
         }
     }
 }

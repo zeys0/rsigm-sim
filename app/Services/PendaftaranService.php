@@ -265,15 +265,17 @@ class PendaftaranService
      */
     public static function createLogPendaftaran($pasienId, $instalasiId, $unitId, $information, $userId)
     {
-        $pendaftaranId = $this->logPendaftaranRepository->create(
+        $logPendaftaranRepository = new LogPendaftaranRepository;
+        $riwayatPasienRepository = new RiwayatPasienRepository;
+        $pendaftaranId = $logPendaftaranRepository->create(
             $pasienId,
             $instalasiId,
             $unitId,
             $information,
-            ''
+            null
         )->id;
 
-        $this->riwayatPasienRepository->create(
+        $riwayatPasienRepository->create(
             $pendaftaranId,
             $unitId,
             $pasienId,

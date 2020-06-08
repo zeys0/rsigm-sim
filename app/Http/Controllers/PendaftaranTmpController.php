@@ -165,7 +165,7 @@ class PendaftaranTmpController extends Controller
                 ->addColumn(
                     'action',
                     function ($dataPendaftaranOnline) {
-                        return '<button class="btn btn-xs btn-round btn-success btn-import-data" data-id="' . $dataPendaftaranOnline->id . '">Tambahkan</buton>';
+                        return $dataPendaftaranOnline->action_button;
                     }
                 )
                 ->addIndexColumn()
