@@ -53,32 +53,27 @@
     @endif
     <div class="row mt--2">
         <div class="col-md-4">
-            <div class="card text-center">
-                <div class="card-header" style="background-color:#ebdb34;">
-                    <div class="card-title">Periode</div>
-                </div>
-                <div class="card-body pb-4">
-                    <span id="periode"></span>
+            <div class="card">
+                <div class="card-body pb-0">
+                    <h2 class="mb-2" id="periode">0</h2>
+                    <p class="text-muted">Periode</p>
                 </div>
             </div>
         </div>
         <div class="col-md-4">
-            <div class="card text-center">
-                <div class="card-header" style="background-color:#5cb85c;">
-                    <div class="card-title">Pendapatan</div>
-                </div>
-                <div class="card-body pb-4">
-                    <span id="pendapatan"></span>
+            <div class="card">
+                <div class="card-body pb-0">
+                <!-- <div class="h1 fw-bold float-right text-primary">+5%</div> -->
+                    <h2 class="mb-2" id="pendapatan">0</h2>
+                    <p class="text-muted">Pendapatan Periode ini</p>
                 </div>
             </div>
         </div>
         <div class="col-md-4">
-            <div class="card text-center">
-                <div class="card-header" style="background-color:#f0ad4e;">
-                    <div class="card-title">Pengeluaran</div>
-                </div>
-                <div class="card-body pb-4">
-                    <span id="pengeluaran"></span>
+            <div class="card">
+                <div class="card-body pb-0">
+                    <h2 class="mb-2" id="pengeluaran">0</h2>
+                    <p class="text-muted">Pengeluaran Periode Ini</p>
                 </div>
             </div>
         </div>
