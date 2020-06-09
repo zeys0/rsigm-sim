@@ -10,7 +10,7 @@ class SettingApproval extends Model
 {
     use SoftDeletes; 
     protected $softDelete   = true;
-    protected $table = 'setting_appoval';
+    protected $table = 'setting_approval';
     protected $connection = 'mysql';
     protected $fillable = [
         'jabatan',

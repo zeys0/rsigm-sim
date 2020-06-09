@@ -6,9 +6,13 @@ use Illuminate\Http\Request;
 use DB;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\Auth;
+use Carbon\Carbon;
 
 use App\LogTindakan;
 use App\SettingApproval;
+use App\LogPeriode;
+use App\LogPeriodeApproval;
+use App\LaporanKeuangan;
 
 class DireksiController extends Controller
 {
@@ -255,6 +259,100 @@ class DireksiController extends Controller
                 'message'   => 'Hapus data gagal.'
             );
         }
+        return response()->json($response);
+    }
+
+    /**
+     * Fungsi untuk membuat laporan di periode tertentu
+     * 
+     * @param $request menerima data request
+     * 
+     * @return mixed
+     */
+    public function createLaporanPerPeriode(Request $request)
+    {
+        $periode = Carbon::createFromDate($request->tahun, $request->bulan)->locale('id')->isoFormat('MMMM YYYY');
+        $periodeDate = Carbon::createFromDate($request->tahun, $request->bulan);
+        $listDataApproval = SettingApproval::where('deleted_at', '=', null)->get();
+        $listDataTindakan = LogTindakan::whereMonth('created_at', '=', $request->bulan)->whereYear('created_at', '=', $request->tahun)->where('deleted_at', '=', null)->get();
+
+        if (LogPeriode::whereDate('periode', '=', $periodeDate)->first() != null) {
+            $response = [
+                'status' => true,
+                'message' => 'Laporan sudah tersedia, dapat diapprove'
+            ];
+            return response()->json($response);
+        }
+
+        if ($listDataApproval->isNotEmpty() && $listDataTindakan->isNotEmpty()) {
+            try {
+                DB::beginTransaction();
+                $logPeriode = LogPeriode::create(
+                    [
+                        'periode' => $periodeDate,
+                        'status' => ''
+                    ]
+                );
+                foreach ($listDataApproval as $dataApproval) {
+                    LogPeriodeApproval::create(
+                        [
+                            'log_periode_id' => $logPeriode->id,
+                            'jabatan' => $dataApproval->jabatan,
+                            'tingkat' => $dataApproval->tingkat,
+                            'karyawan_id' => $dataApproval->karyawan_id,
+                            'keterangan' => $dataApproval->keterangan,
+                            'status_approve' => 'Belum disetujui'
+                        ]
+                    );
+                }
+                foreach ($listDataTindakan as $dataTindakan) {
+                    LaporanKeuangan::create(
+                        [
+                            'log_periode_id' => $logPeriode->id,
+                            'log_pendaftaran_id' => $dataTindakan->log_pendaftaran_id,
+                            'log_type' => $dataTindakan->log_type, 
+                            'log_table' => $dataTindakan->log_table,
+                            'log_id' => $dataTindakan->log_id, 
+                            'pasien_id' => $dataTindakan->pasien_id, 
+                            'tindakan_id' => $dataTindakan->tindakan_id, 
+                            'kode_tindakan' => $dataTindakan->kode_tindakan, 
+                            'nama_tindakan' => $dataTindakan->nama_tindakan, 
+                            'tarif_jenis_id' => $dataTindakan->tarif_jenis_id, 
+                            'nama_tarif_jenis' => $dataTindakan->nama_tarif_jenis, 
+                            'keterangan' => $dataTindakan->keterangan, 
+                            'fixed_cost' => $dataTindakan->fixed_cost, 
+                            'variable_cost' => $dataTindakan->variable_cost, 
+                            'total_cost' => $dataTindakan->total_cost, 
+                            'laba' => $dataTindakan->laba, 
+                            'harga_jual' => $dataTindakan->harga_jual, 
+                            'jasa_medis' => $dataTindakan->jasa_medis, 
+                            'tarif' => $dataTindakan->tarif, 
+                            'tarif_pembulatan' => $dataTindakan->tarif_pembulatan, 
+                            'user_id' => $dataTindakan->user_id, 
+                            'status_tindakan' => $dataTindakan->status_tindakan 
+                        ]
+                    );
+                }
+                DB::commit();
+                $response = [
+                    'status' => true,
+                    'message' => 'Laporan berhasil dibuat dan bisa di approve'
+                ];
+            } catch (\Exception $e) {
+                DB::rollback();
+                throw $e;
+                $response = [
+                    'status' => false,
+                    'message' => 'Laporan gagal dibuat'
+                ];
+            }
+        } else {
+            $response = [
+                'status' => false,
+                'message' => 'Data periode '. $periode .' belum tersedia'
+            ];
+        }
+
         return response()->json($response);
     }
 }
