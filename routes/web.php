@@ -347,8 +347,7 @@ Route::group(
                 );
 
                 Route::prefix('laporanKeuangan')->group(
-                    function () {
-
+                    function () {                        
                         Route::prefix('penerimaan')->group(
                             function () {
                                 Route::get('/', 'LaporanKeuanganController@penerimaan');
@@ -367,6 +366,7 @@ Route::group(
                                 Route::get('dataExcel', 'LaporanKeuanganController@jasaMedisDataExcel');
                             }
                         );
+
                     }
                 );
             }
@@ -557,6 +557,7 @@ Route::group(
                 Route::post('settingApproval/store', 'DireksiController@storeSettingApproval');
                 Route::put('settingApproval/update/{id}', 'DireksiController@updateSettingApproval');
                 Route::delete('settingApproval/delete/{id}', 'DireksiController@destroySettingApproval');
+                Route::post('createLaporanBaru', 'DireksiController@createLaporanPerPeriode');
             }
         );
 

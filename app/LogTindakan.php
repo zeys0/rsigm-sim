@@ -32,7 +32,8 @@ class LogTindakan extends Model
         'harga_jual',
         'jasa_medis',
         'tarif',
-        'tarif_pembulatan'
+        'tarif_pembulatan',
+        'status_tindakan'
     ];
 
     public function tindakan_karyawan()

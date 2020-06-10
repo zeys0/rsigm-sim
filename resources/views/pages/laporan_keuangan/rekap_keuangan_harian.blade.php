@@ -132,7 +132,7 @@
                 { data: 'tanggal' },
                 { data: 'total_pendapatan', class: 'text-right', },
                 { data: 'total_pengeluaran', class: 'text-right', },
-                { data: 'status_tindakan' },
+                { data: 'status' },
             ],
         });
     }

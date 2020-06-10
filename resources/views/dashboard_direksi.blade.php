@@ -32,6 +32,11 @@
                 <h2 class="text-white pb-2 fw-bold">Dashboard</h2>
                 <h5 class="text-white op-7 mb-3">RSIGM Sultan Agung</h5>
             </div>
+            <div class="ml-md-auto py-2 py-md-0">
+                <button type="button" id="create-laporan-periode" class="btn btn-white btn-border btn-round mr-2" style="border: 2px solid white !important; margin-bottom: 10px; font-weight: bold;">
+                    Buat Laporan Periode Ini
+                </button>
+            </div>
         </div>
     </div>
 </div>
@@ -420,5 +425,32 @@
             }
         });
     }
+
+    $('#create-laporan-periode').on('click',  function() {
+        $.ajax({
+            url: "{{ url('dashboard_direksi/createLaporanBaru') }}",
+            headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+            type: 'POST',
+            data: {
+                bulan: '{{ $month }}',
+                tahun: '{{ $year }}'
+            },
+            success: function(response) {
+                if(response.status) {
+                    swal({
+                        title: response.message,
+                        icon: 'success',
+                        type: 'success'
+                    });
+                } else {
+                    swal({
+                        title: response.message,
+                        icon: 'error',
+                        type: 'error'
+                    });
+                }
+            }
+        });
+    });
 </script>
 @endpush

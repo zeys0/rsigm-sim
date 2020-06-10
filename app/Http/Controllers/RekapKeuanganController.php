@@ -7,6 +7,9 @@ use App\LogTindakan;
 use DB;
 use Yajra\DataTables\DataTables;
 use Carbon\Carbon;
+use App\LogPeriode;
+use App\LogPeriodeApproval;
+use App\LaporanKeuangan;
 
 class RekapKeuanganController extends Controller
 {
@@ -22,20 +25,26 @@ class RekapKeuanganController extends Controller
         if ($request->ajax()) {
             $listDataBulanan = DB::select(
                 "SELECT
-                YEAR(created_at) as tahun,
-                MONTH(created_at) as bulan,
-                SUM(tarif_pembulatan) as total_pendapatan,
-                SUM(jasa_medis) as total_pengeluaran,
-                status_tindakan
-            FROM
-                log_tindakan 
-            GROUP BY
-                bulan, 
-                tahun,
-                status_tindakan
-            ORDER BY
-                YEAR(created_at),
-                MONTH(created_at) DESC"
+                    MONTH(a.periode) as bulan,
+                    YEAR(a.periode) as tahun,
+                    keuangan.pendapatan as total_pendapatan,
+                    keuangan.pengeluaran as total_pengeluaran,
+                    GROUP_CONCAT(DISTINCT d.name, ' (', c.status_approve, ') ' SEPARATOR '<br>') as status
+                FROM
+                    log_periode a
+                INNER JOIN (
+                    SELECT b.log_periode_id, SUM(b.tarif_pembulatan) as pendapatan, SUM(b.jasa_medis) as pengeluaran
+                    FROM laporan_keuangan b
+                    GROUP BY b.log_periode_id
+                    ) as keuangan
+                    ON keuangan.log_periode_id = a.id
+                INNER JOIN log_periode_approval c
+                    ON c.log_periode_id = a.id
+                INNER JOIN users d
+                    ON c.karyawan_id = d.id
+                GROUP BY bulan, tahun, status, total_pendapatan,total_pengeluaran
+                ORDER BY bulan, tahun DESC
+               "
             );
 
             return DataTables::of($listDataBulanan)
@@ -68,10 +77,10 @@ class RekapKeuanganController extends Controller
                 ->addColumn(
                     'status',
                     function ($listDataBulanan) {
-                        return '';
+                        return $listDataBulanan->status;
                     }
                 )
-                ->rawColumns(['periode', 'action', 'total_pengeluaran', 'total_pendapatan'])
+                ->rawColumns(['periode', 'action', 'total_pengeluaran', 'total_pendapatan', 'status'])
                 ->addIndexColumn()
                 ->make(true);
         }
@@ -89,28 +98,39 @@ class RekapKeuanganController extends Controller
     public function getDataPerPeriode(Request $request)
     {
         $listDataHarian = DB::select(
-            "SELECT 
-                DAY(created_at) as tanggal,
-                MONTH(created_at) as bulan, 
-                YEAR(created_at) as tahun, 
-                SUM(tarif_pembulatan) as total_pendapatan, 
-                SUM(jasa_medis) as total_pengeluaran,
-                status_tindakan
+            "SELECT
+                keuangan.b_tanggal as tanggal,
+                keuangan.b_bulan as bulan,
+                keuangan.b_tahun as tahun,
+                keuangan.pendapatan as total_pendapatan,
+                keuangan.pengeluaran as total_pengeluaran,
+                GROUP_CONCAT(DISTINCT d.name, ' (', c.status_approve, ') ' SEPARATOR '<br>') as status
             FROM 
-                log_tindakan 
-            WHERE 
-                MONTH(created_at) = $request->bulan 
-                AND 
-                YEAR(created_at) = $request->tahun 
-            GROUP BY 
-                tanggal, 
-                bulan, 
-                tahun,
-                status_tindakan
-            ORDER BY
-                DAY(created_at),
-                MONTH(created_at),
-                YEAR(created_at) DESC"
+                log_periode a
+            INNER JOIN (
+                SELECT 
+                    DAY(b.created_at) as b_tanggal,
+                    MONTH(b.created_at) as b_bulan,
+                    YEAR(b.created_at) as b_tahun,
+                    b.log_periode_id, SUM(b.tarif_pembulatan) as pendapatan, SUM(b.jasa_medis) as pengeluaran
+                FROM laporan_keuangan b
+                WHERE
+                    YEAR(b.created_at) = $request->tahun AND
+                    MONTH(b.created_at) = $request->bulan
+                GROUP BY b_tanggal, b_bulan, b_tahun, b.log_periode_id
+                ) as keuangan
+            ON
+                keuangan.log_periode_id = a.id
+            INNER JOIN 
+                log_periode_approval c
+            ON 
+                c.log_periode_id = a.id
+            INNER JOIN
+                users d
+            ON
+                c.karyawan_id = d.id
+            GROUP BY tanggal, bulan, tahun, status, total_pendapatan,total_pengeluaran
+            ORDER BY bulan, tahun DESC"
         );
 
         return DataTables::of($listDataHarian)
@@ -132,7 +152,13 @@ class RekapKeuanganController extends Controller
                     return number_format($listDataHarian->total_pengeluaran);
                 }
             )
-            ->rawColumns(['tanggal', 'total_pengeluaran', 'total_pendapatan'])
+            ->addColumn(
+                'status',
+                function ($listDataHarian) {
+                    return $listDataHarian->status;
+                }
+            )
+            ->rawColumns(['tanggal', 'total_pengeluaran', 'total_pendapatan', 'status'])
             ->addIndexColumn()
             ->make(true);
     }

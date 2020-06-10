@@ -6,9 +6,13 @@ use Illuminate\Http\Request;
 use DB;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\Auth;
+use Carbon\Carbon;
 
 use App\LogTindakan;
 use App\SettingApproval;
+use App\LogPeriode;
+use App\LogPeriodeApproval;
+use App\LaporanKeuangan;
 
 class DireksiController extends Controller
 {
@@ -40,7 +44,7 @@ class DireksiController extends Controller
                 status_tindakan"
         );
 
-        $dataApproval = SettingApproval::where('deleted_at', '=', null)->get();
+        $dataApproval = LogPeriode::whereMonth('periode', '=', $month)->whereYear('periode', '=', $year)->has('approval')->where('deleted_at', '=', null)->first();
         return view('pages.laporan_keuangan.approval_keuangan', compact('month', 'year', 'rekapBulanan', 'dataApproval'));
     }
 
@@ -53,76 +57,22 @@ class DireksiController extends Controller
      */
     public function updateStatusTindakan(Request $request)
     {
-        $statusSaatIni = DB::select(
-            "SELECT
-                MONTH(created_at) as month,
-                YEAR(created_at) as year,
-                SUM(tarif_pembulatan) as total_pendapatan,
-                SUM(jasa_medis) as total_pengeluaran,
-                (SUM(tarif_pembulatan) - SUM(jasa_medis)) as laba_kotor,
-                status_tindakan
-            FROM log_tindakan
-            WHERE 
-                MONTH(created_at) = $request->month AND
-                YEAR(created_at) = $request->year
-            GROUP BY
-                MONTH(created_at),
-                YEAR(created_at),
-                status_tindakan"
-        );
-
-        
-
-        if ($request->tingkat == 1) {
-            $statusTindakan = 'Disetujui Manager Keuangan';
-        } else if ($request->tingkat == 2) {
-            $statusTindakan = 'Disetujui Direksi';
-            if ($statusSaatIni[0]->status_tindakan == $statusTindakan) {
-                $response = [
-                    'status' => false,
-                    'message' => 'Sudah disetujui'
-                ];
-                return response()->json($response);
-            } else if ($statusSaatIni[0]->status_tindakan != 'Disetujui Manager Keuangan') {
-                $response = [
-                    'status' => false,
-                    'message' => 'Menunggu persetujuan'
-                ];
-                return response()->json($response);
-            }
-
-        } else if ($request->tingkat == 3) {
-            $statusTindakan = 'Dibayarkan';
-            if ($statusSaatIni[0]->status_tindakan == $statusTindakan) {
-                $response = [
-                    'status' => false,
-                    'message' => 'Sudah disetujui'
-                ];
-                return response()->json($response);
-            } else if ($statusSaatIni[0]->status_tindakan != 'Disetujui Direksi') {
-                $response = [
-                    'status' => false,
-                    'message' => 'Menunggu persetujuan'
-                ];
-                return response()->json($response);
-            }
-        }
-
-        $update = LogTindakan::whereMonth('created_at', $request->month)->whereYear('created_at', $request->year)->update(
-            [
-                'status_tindakan' => $statusTindakan
-            ]
-        );
-
-        if ($update) {
+        $approve = LogPeriodeApproval::where('id', '=', $request->idapproval)
+                ->where('karyawan_id', '=', Auth()->user()->id)
+                ->update(
+                    [
+                        'status_approve' => 'Disetujui'
+                    ]
+                );
+        if ($approve) {
             $response = [
                 'status' => true,
-                'message' => 'Berhasil approval data'
+                'message' => 'Berhasil menyetujui laporan'
             ];
         } else {
             $response = [
                 'status' => false,
-                'message' => 'Gagal approval data'
+                'message' => 'Gagal menyetujui laporan'
             ];
         }
 
@@ -255,6 +205,105 @@ class DireksiController extends Controller
                 'message'   => 'Hapus data gagal.'
             );
         }
+        return response()->json($response);
+    }
+
+    /**
+     * Fungsi untuk membuat laporan di periode tertentu
+     * 
+     * @param $request menerima data request
+     * 
+     * @return mixed
+     */
+    public function createLaporanPerPeriode(Request $request)
+    {
+        $bulan = 3;
+        $tahun = 2020;
+
+        $periode = Carbon::createFromDate($tahun, $bulan)->locale('id')->isoFormat('MMMM YYYY');
+        $periodeDate = Carbon::createFromDate($tahun, $bulan);
+        $listDataApproval = SettingApproval::where('deleted_at', '=', null)->get();
+        $listDataTindakan = LogTindakan::whereMonth('created_at', '=', $bulan)->whereYear('created_at', '=', $tahun)->where('deleted_at', '=', null)->get();
+
+        if (LogPeriode::whereDate('periode', '=', $periodeDate)->first() != null) {
+            $response = [
+                'status' => true,
+                'message' => 'Laporan sudah tersedia, dapat diapprove'
+            ];
+            return response()->json($response);
+        }
+
+        if ($listDataApproval->isNotEmpty() && $listDataTindakan->isNotEmpty()) {
+            try {
+                DB::beginTransaction();
+                $logPeriode = LogPeriode::create(
+                    [
+                        'periode' => $periodeDate,
+                        'status' => ''
+                    ]
+                );
+                foreach ($listDataApproval as $dataApproval) {
+                    LogPeriodeApproval::create(
+                        [
+                            'log_periode_id' => $logPeriode->id,
+                            'jabatan' => $dataApproval->jabatan,
+                            'tingkat' => $dataApproval->tingkat,
+                            'karyawan_id' => $dataApproval->karyawan_id,
+                            'keterangan' => $dataApproval->keterangan,
+                            'status_approve' => 'Belum disetujui'
+                        ]
+                    );
+                }
+                foreach ($listDataTindakan as $dataTindakan) {
+                    LaporanKeuangan::create(
+                        [
+                            'log_periode_id' => $logPeriode->id,
+                            'log_pendaftaran_id' => $dataTindakan->log_pendaftaran_id ?? 0,
+                            'log_type' => $dataTindakan->log_type, 
+                            'log_table' => $dataTindakan->log_table,
+                            'log_id' => $dataTindakan->log_id, 
+                            'pasien_id' => $dataTindakan->pasien_id, 
+                            'tindakan_id' => $dataTindakan->tindakan_id, 
+                            'kode_tindakan' => $dataTindakan->kode_tindakan, 
+                            'nama_tindakan' => $dataTindakan->nama_tindakan, 
+                            'tarif_jenis_id' => $dataTindakan->tarif_jenis_id, 
+                            'nama_tarif_jenis' => $dataTindakan->nama_tarif_jenis, 
+                            'keterangan' => $dataTindakan->keterangan, 
+                            'fixed_cost' => $dataTindakan->fixed_cost, 
+                            'variable_cost' => $dataTindakan->variable_cost, 
+                            'total_cost' => $dataTindakan->total_cost, 
+                            'laba' => $dataTindakan->laba, 
+                            'harga_jual' => $dataTindakan->harga_jual, 
+                            'jasa_medis' => $dataTindakan->jasa_medis, 
+                            'tarif' => $dataTindakan->tarif, 
+                            'tarif_pembulatan' => $dataTindakan->tarif_pembulatan, 
+                            'user_id' => $dataTindakan->user_id, 
+                            'status_tindakan' => $dataTindakan->status_tindakan,
+                            'created_at' => $dataTindakan->created_at, 
+                            'updated_at' => $dataTindakan->updated_at, 
+                        ]
+                    );
+                }
+                DB::commit();
+                $response = [
+                    'status' => true,
+                    'message' => 'Laporan berhasil dibuat dan bisa di approve'
+                ];
+            } catch (\Exception $e) {
+                DB::rollback();
+                throw $e;
+                $response = [
+                    'status' => false,
+                    'message' => 'Laporan gagal dibuat'
+                ];
+            }
+        } else {
+            $response = [
+                'status' => false,
+                'message' => 'Data periode '. $periode .' belum tersedia'
+            ];
+        }
+
         return response()->json($response);
     }
 }

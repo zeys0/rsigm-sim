@@ -53,27 +53,31 @@
                         </table>
                     </div>
                     <div class="row" style="margin-top: 6em;">
-                        @foreach($dataApproval as $approval)
-                        <div class="col-md-4 text-center">
-                            <h5>Approve {{ $loop->iteration }}</h5>
-                            <form action="" method="post" id="approval{{$approval->id}}" class="approvalForm">
-                                @csrf
-                                <div class="input-group mb-3">
-                                    <input type="hidden" name="idapproval{{$approval->id}}" value="{{ $approval->karyawan_id }}">
-                                    <input type="text" class="form-control" placeholder="{{ $approval->nama_karyawan }}" name="namaapproval{{$approval->id}}" value="{{ $approval->nama_karyawan }}" @if(Auth()->user()->id != $approval->karyawan_id) disabled='disabled' @endif>
-                                    <div class="input-group-append">
-                                        <button
-                                            class="btn btn-success btn-approval" 
-                                            type="button" 
-                                            id="button-approval-{{$approval->id}}"
-                                            @if(Auth()->user()->id != $approval->karyawan_id) disabled='disabled' @endif>
-                                            Approve
-                                        </button>
+                        @if($dataApproval)
+                            @foreach($dataApproval->approval as $approval)
+                            <div class="col-md-4 text-center">
+                                <h5>Approve {{ $loop->iteration }}</h5>
+                                <form action="" method="post" id="approval{{$approval->id}}" class="approvalForm">
+                                    @csrf
+                                    <div class="input-group mb-3">
+                                        <input type="hidden" id="idapproval{{$approval->id}}" name="idapproval" value="{{ $approval->id }}">
+                                        <input type="hidden" name="bulan" value="{{ $month }}">
+                                        <input type="hidden" name="tahun" value="{{ $year }}">
+                                        <input type="text" class="form-control" placeholder="{{ $approval->nama_karyawan }}" name="namaapproval{{$approval->id}}" value="{{ $approval->nama_karyawan }}" @if(Auth()->user()->id != $approval->karyawan_id) disabled='disabled' @endif>
+                                        <div class="input-group-append">
+                                            <button
+                                                class="btn btn-success btn-approval" 
+                                                type="button" 
+                                                id="button-approval-{{$loop->iteration}}"
+                                                @if(Auth()->user()->id != $approval->karyawan_id) disabled='disabled' @endif>
+                                                Approve
+                                            </button>
+                                        </div>
                                     </div>
-                                </div>
-                            </form> 
-                        </div>
-                        @endforeach
+                                </form> 
+                            </div>
+                            @endforeach
+                        @endif
                     </div>
                 </div>
             </div>
@@ -83,21 +87,25 @@
 @endsection
 @push('javascript')
 <script>
-    let tingkat = 0;
-    $('#button-approval-1').on('click', function() {
-        tingkat = 1;
-        approvalConfirmation(tingkat);
-    });
-    $('#button-approval-2').on('click', function() {
-        tingkat = 2;
-        approvalConfirmation(tingkat);
-    });
-    $('#button-approval-3').on('click', function() {
-        tingkat = 3;
-        approvalConfirmation(tingkat);
+    $(document).ready(function(){
+        @if($dataApproval)
+            @foreach($dataApproval->approval as $approvalSetting)
+                @if($approvalSetting->status_approve == 'Disetujui')
+                    $('#button-approval-{{ $loop->iteration }}').html('Ok');
+                    $('#button-approval-{{ $loop->iteration }}').removeClass('btn-success');
+                    $('#button-approval-{{ $loop->iteration }}').addClass('btn-primary');
+                @endif
+                @if($approvalSetting->status_approve == 'Belum Disetujui')
+                    $('#button-approval-{{ $loop->iteration + 1 }}').prop('disabled', true);
+                @endif
+                $('#button-approval-{{ $loop->iteration }}').on('click', function() {
+                    approvalConfirmation("{{ $approvalSetting->id }}");
+                });
+            @endforeach
+        @endif
     });
 
-    function approvalConfirmation(tingkat)
+    function approvalConfirmation(iteration)
     {
         swal({
             title: 'Approve Laporan Keuangan?',
@@ -117,15 +125,12 @@
             }
         }).then((Confirm) => {
             if(Confirm){
+                var data = $('#approval' + iteration).serialize();
                 $.ajax({
                     url: "{{ url('dashboard_direksi/approved') }}",
                     headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
                     type: 'POST',
-                    data: {
-                        tingkat: tingkat,
-                        month: "{{ $month }}",
-                        year: "{{ $year }}",
-                    },
+                    data: data,
                     success: function(response) {
                         if(response.status) {
                             swal({
@@ -149,39 +154,5 @@
             }
         });
     }
-
-    $(document).ready(function(){
-        @if($rekapBulanan)
-            @if($rekapBulanan[0]->status_tindakan == 'Dibayarkan')
-                $('#button-approval-1').html('Ok');
-                $('#button-approval-1').removeClass('btn-success');
-                $('#button-approval-1').addClass('btn-primary');
-
-                $('#button-approval-2').html('Ok');
-                $('#button-approval-2').removeClass('btn-success');
-                $('#button-approval-2').addClass('btn-primary');
-
-                $('#button-approval-3').html('Ok');
-                $('#button-approval-3').removeClass('btn-success');
-                $('#button-approval-3').addClass('btn-primary');
-            @elseif($rekapBulanan[0]->status_tindakan == 'Disetujui Direksi')
-                $('#button-approval-1').html('Ok');
-                $('#button-approval-1').removeClass('btn-success');
-                $('#button-approval-1').addClass('btn-primary');
-
-                $('#button-approval-2').html('Ok');
-                $('#button-approval-2').removeClass('btn-success');
-                $('#button-approval-2').addClass('btn-primary');
-
-            @elseif($rekapBulanan[0]->status_tindakan == 'Disetujui Manager Keuangan')
-                $('#button-approval-1').html('Ok');
-                $('#button-approval-1').removeClass('btn-success');
-                $('#button-approval-1').addClass('btn-primary');
-            @endif
-        @else
-            $('input').prop('disabled', 'true');
-            $('.btn-approval').prop('disabled', 'true');
-        @endif
-    });
 </script>
 @endpush

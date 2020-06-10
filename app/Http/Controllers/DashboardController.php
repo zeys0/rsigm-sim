@@ -137,25 +137,24 @@ class DashboardController extends Controller
         $year = Carbon::now()->year;
         $typeApproval = ($day < 5) ? 'due' : 'overdue';
         $checkStatusPembayaran = DB::select(
-            "SELECT
-                MONTH(created_at) as bulan,
-                YEAR(created_at) as tahun,
-                status_tindakan
-            FROM
-                log_tindakan
-            WHERE
-                MONTH(created_at) = $month AND
-                YEAR(created_at) = $year
-            GROUP BY
-                MONTH(created_at),
-                YEAR(created_at),
-                status_tindakan"
+            "SELECT 
+                CASE
+                    WHEN NOT EXISTS (
+                        SELECT a.status_approve 
+                        FROM log_periode_approval a 
+                        JOIN log_periode b ON a.log_periode_id = b.id 
+                        WHERE MONTH(b.periode) = $month
+                            AND YEAR(b.periode) = $year
+                            AND a.status_approve = 'Belum Disetujui') 
+                    THEN true
+                    ELSE false
+                END as result"
         );
 
-        if (count($checkStatusPembayaran) == 1 && $checkStatusPembayaran[0]->status_tindakan == 'Dibayarkan') {
-            $showNotification = false;
-        } else {
+        if ($checkStatusPembayaran) {
             $showNotification = true;
+        } else {
+            $showNotification = false;
         }
 
         return view('dashboard_direksi', compact('day', 'month', 'year', 'typeApproval', 'showNotification'));
