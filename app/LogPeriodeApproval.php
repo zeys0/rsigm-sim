@@ -23,4 +23,14 @@ class LogPeriodeApproval extends Model
     {
         return $this->belongsTo('App\LogPeriode', 'log_periode_id', 'id');
     }
+
+    public function karyawan()
+    {
+        return $this->belongsTo('App\Users', 'karyawan_id', 'id');
+    }
+
+    public function getNamaKaryawanAttribute()
+    {
+        return $this->karyawan->name;
+    }
 }

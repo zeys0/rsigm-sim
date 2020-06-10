@@ -32,6 +32,8 @@ class LaporanKeuangan extends Model
         'tarif_pembulatan',
         'user_id',
         'status_tindakan',
+        'created_at',
+        'updated_at',
     ];
 
     public function periode()
