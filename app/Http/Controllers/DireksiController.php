@@ -227,8 +227,8 @@ class DireksiController extends Controller
 
         if (LogPeriode::whereDate('periode', '=', $periodeDate)->first() != null) {
             $response = [
-                'status' => true,
-                'message' => 'Laporan sudah tersedia, dapat diapprove'
+                'status' => false,
+                'message' => 'Laporan sudah pernah dibuat'
             ];
             return response()->json($response);
         }
