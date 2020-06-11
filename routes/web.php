@@ -448,6 +448,9 @@ Route::group(
                 Route::prefix('halaman')->group(
                     function () {
                         Route::get('', 'SpesialisController@indexHalaman');
+                        Route::post('store', 'SpesialisController@storeHalaman');
+                        Route::post('data', 'SpesialisController@dataHalaman');
+                        Route::delete('delete/{id}', 'SpesialisController@deleteHalaman');
                     }
                 );
 

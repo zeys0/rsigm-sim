@@ -80,14 +80,17 @@
                             <div class="form-group form-inline">
                                 <label class="col-md-4 col-form-label" style="text-align: left;">List Tindakan</label>
                                 <div class="col-md-8">
-                                    <tbody id="listTindakan Spesialis">
-                                    </tbody>
+                                    <table id="listTindakanSpesialis">
+                                        <tbody>
+
+                                        </tbody>
+                                    </table>
                                 </div>
                             </div>
                             <div class="form-group form-inline">
                                 <label for="" class="col-md-4 col-form-label" style="text-align: left;">Tindakan</label>
                                 <div class="col-md-8 p-0">
-                                    <select name="tindakan" id="tindakan" class="form-group input-full required select2" style="width: 100%;">
+                                    <select id="tindakan" class="form-group input-full required select2" style="width: 100%;">
                                         @foreach($tindakanList as $tindakanList1)
                                             <option value="{{ $tindakanList1->id }}">{{ $tindakanList1->tindakan }}</option>
                                         @endforeach
@@ -117,13 +120,35 @@
             text: 'Select an option',
             allowClear: true
         },
-        minimumResultsForSearch: 5
     });
 
     $('#tambahTindakan').click( function() {
-
+        addIntoTable();
     });
-        
+
+    function addIntoTable () {
+        var idTindakan = $('#tindakan').val();
+        var namaTindakan = $('#tindakan').find('option:selected').text();
+        var action = 'hapusRow(this)';
+        var tambah = '<tr>'+ 
+                            '<td style="width:100%" class="input-full">'+ 
+                                '<input type="hidden" name="id[]" id="id" value="'+idTindakan+'">'+
+                                '<input type="text" class="form-control input-full" name="tindakanList[]" id="tindakanList" readonly value="'+namaTindakan+'">'+
+                            '</td>'+
+                            '<td style="text-align: center; width: 50px" padding-left:10px >'+
+                                '<button type="button" class="btn btn-danger btn-xs" onclick="'+action+';">'+
+                                    '<i class="icon-trash"></i>'+
+                                '</button>'+
+                            '</td>'+
+                    '</tr>';
+        $('#listTindakanSpesialis').append(tambah);
+    }
+
+    function hapusRow(r) {
+        var i           = r.parentNode.parentNode.rowIndex;
+        document.getElementById('listTindakanSpesialis').deleteRow(i);
+    }
+
     $(document).ready(function () {
         var tabel = $('#tabel-data').DataTable({
             paginate: true,
@@ -136,12 +161,14 @@
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
-                url: "{{ url('admin/pendidikan/data') }}",
+                url: "{{ url('spesialis/halaman/data') }}",
                 method: 'POST',
             },
             columns: [
             { data: 'DT_RowIndex', width: '40px', class: 'text-center', orderable: false, searchable: false },
-            { data: 'pendidikan' },
+            { data: 'kode' },
+            { data: 'nama' },
+            { data: 'master_spesialis_tindakan_count', class: 'text-right' },
             { data: 'action',      width: '50px', class: 'text-center', orderable: false, searchable: false }
             ]
         });
@@ -152,7 +179,7 @@
             $('#modal-title').html('Tambah Data');
             $('#btn-simpan').html('Simpan');
             $('#btn-simpan').attr('class', 'btn btn-success');
-            $('#form-detail').attr('action', '{{ url("admin/pendidikan/store") }}')
+            $('#form-detail').attr('action', '{{ url("spesialis/halaman/store") }}')
             $('#form-detail')[0].reset();
             $('#ajax-method').val('POST')
             $('#form-detail').parsley().validate();
@@ -162,24 +189,24 @@
             $('#nama').focus();
         });
 
-        $('#tabel-data').on('click', '#btn-ubah', function () {
-            $('#header-modal').css('background-color', '#FFAD46');
-            $('#header-modal').css('color', '#fff');
-            $('#modal-title').html('Edit Data');
-            $('#btn-simpan').html('Simpan');
-            $('#btn-simpan').attr('class', 'btn btn-warning');
-            $('#form-detail').attr('action', '{{ url("admin/pendidikan/update") }}' + '/' + $(this)
-                .data(
-                    'id'), );
-            $('#ajax-method').val('PUT');
-            $('#id').val($(this).data('id'));
-            $('#pendidikan').val($(this).data('pendidikan'));
-            $('#btn-simpan').removeAttr('disabled');
-            $('#form-detail').parsley().validate();
-            $('#modal-detail').modal('show');
-            $('#nama').select();
-            $('#nama').focus();
-        });
+        // $('#tabel-data').on('click', '#btn-ubah', function () {
+        //     $('#header-modal').css('background-color', '#FFAD46');
+        //     $('#header-modal').css('color', '#fff');
+        //     $('#modal-title').html('Edit Data');
+        //     $('#btn-simpan').html('Simpan');
+        //     $('#btn-simpan').attr('class', 'btn btn-warning');
+        //     $('#form-detail').attr('action', '{{ url("admin/pendidikan/update") }}' + '/' + $(this)
+        //         .data(
+        //             'id'), );
+        //     $('#ajax-method').val('PUT');
+        //     $('#id').val($(this).data('id'));
+        //     $('#pendidikan').val($(this).data('pendidikan'));
+        //     $('#btn-simpan').removeAttr('disabled');
+        //     $('#form-detail').parsley().validate();
+        //     $('#modal-detail').modal('show');
+        //     $('#nama').select();
+        //     $('#nama').focus();
+        // });
 
         $('#tabel-data').on('click', '#btn-hapus', function () {
             swal({
@@ -204,7 +231,7 @@
                     $.ajax({
                         type: 'ajax',
                         method: 'delete',
-                        url: '{{ url("admin/pendidikan/delete") }}' + '/' + $(this)
+                        url: '{{ url("spesialis/halaman/delete") }}' + '/' + $(this)
                             .data(
                                 'id'),
                         data: {

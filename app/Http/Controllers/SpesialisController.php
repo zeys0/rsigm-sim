@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\LogSpesialis;
 use App\MasterTindakan;
+use App\MasterSpesialis;
+use App\MasterSpesialisTindakan;
 
 use App\Repositories\RiwayatPasienRepository;
 use App\Repositories\LogSpesialisRepository;
@@ -13,6 +15,9 @@ use App\Services\SpesialisService;
 
 use Illuminate\Http\Request;
 use App\Http\Responses\SpesialisFormResponse;
+use Illuminate\Support\Facades\DB;
+use Yajra\DataTables\Contracts\DataTable;
+use Yajra\DataTables\Facades\DataTables;
 
 class SpesialisController extends Controller
 {
@@ -63,6 +68,93 @@ class SpesialisController extends Controller
 
     public function dataHalaman(Request $request)
     {
+        $dataHalamanSpesialis = MasterSpesialis::withCount('masterSpesialisTindakan')->get();
+        return DataTables::of($dataHalamanSpesialis)
+            ->addColumn(
+                'action', 
+                function ($dataHalamanSpesialis) {
+                    return '<div class="btn-group">
+                                <button id="btn-hapus" class="btn btn-xs btn-danger" 
+                                    data-id="'      . $dataHalamanSpesialis->id               . '" 
+                                    ><i class="icon-trash"></i></button>
+                            </div>';
+                }
+            ) 
+            ->addIndexColumn()
+            ->make(true);
+    }
 
+    public function storeHalaman(Request $request)
+    {  
+        $this->validate(
+            $request, 
+            [
+                'kode' => 'required|unique:master_spesialis,kode',
+                'nama' => 'required',        
+            ]
+        );
+
+        try {
+            
+            DB::beginTransaction(); 
+            $masterSpesialisId = MasterSpesialis::create(
+                [
+                    'kode'       => $request->kode,
+                    'nama'       => $request->nama,
+                    'keterangan' => 'Keterangan'
+                ]
+            )->id;
+
+            for ($i=0; $i<count($request->tindakanList); $i++) { 
+                MasterSpesialisTindakan::create(
+                    [
+                        'master_spesialis_id' => $masterSpesialisId,
+                        'master_tindakan_id'  => $request->id[$i],
+                    ]
+                );
+            }
+            DB::commit();
+            $response = [
+                'status' => true,
+                'message' => 'Berhasil menyimpan data'
+            ];
+        } catch(\Exception $e) {            
+            DB::rollback();
+            DB::rollback();
+            $response = [
+                'status' => false,
+                'message' => 'Gagal menyimpan data'
+            ];
+            throw $e;
+        }
+
+        return response()->json($response);
+
+    }
+
+    public function deleteHalaman(Request $request)
+    {
+        try {
+            
+            DB::beginTransaction(); 
+            MasterSpesialis::where('id', $request->id)->delete();
+            MasterSpesialisTindakan::where('master_spesialis_id', $request->id)->delete();
+
+            DB::commit();
+            $response = [
+                'status' => true,
+                'message' => 'Berhasil menghapus data'
+            ];
+        } catch(\Exception $e) {            
+            DB::rollback();
+            DB::rollback();
+            $response = [
+                'status' => false,
+                'message' => 'Gagal menghapus data'
+            ];
+            throw $e;
+        }
+
+        return response()->json($response);
     }
 }
