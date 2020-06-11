@@ -2,13 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Responses\SpesialisFormResponse;
 use App\LogSpesialis;
+use App\MasterTindakan;
+
 use App\Repositories\RiwayatPasienRepository;
 use App\Repositories\LogSpesialisRepository;
+
 use App\Services\DatatableService;
 use App\Services\SpesialisService;
+
 use Illuminate\Http\Request;
+use App\Http\Responses\SpesialisFormResponse;
 
 class SpesialisController extends Controller
 {
@@ -49,5 +53,16 @@ class SpesialisController extends Controller
     public function update(Request $request, SpesialisService $spesialisService)
     {
         return $spesialisService->update($request);
+    }
+
+    public function indexHalaman()
+    {
+        $tindakanList = MasterTindakan::get(['id', 'type', 'tindakan']);
+        return view('pages.spesialis.halaman_spesialis', compact('tindakanList'));
+    }
+
+    public function dataHalaman(Request $request)
+    {
+
     }
 }

@@ -444,6 +444,13 @@ Route::group(
         Route::prefix('spesialis')->group(
             function () {
 
+
+                Route::prefix('halaman')->group(
+                    function () {
+                        Route::get('', 'SpesialisController@indexHalaman');
+                    }
+                );
+
                 Route::prefix('poli-anak')->group(
                     function () {
                         Route::get('', 'Antrian\PoliAnakController@index');
