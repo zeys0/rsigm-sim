@@ -217,8 +217,8 @@ class DireksiController extends Controller
      */
     public function createLaporanPerPeriode(Request $request)
     {
-        $bulan = 3;
-        $tahun = 2020;
+        $bulan = $request->bulan;
+        $tahun = $request->tahun;
 
         $periode = Carbon::createFromDate($tahun, $bulan)->locale('id')->isoFormat('MMMM YYYY');
         $periodeDate = Carbon::createFromDate($tahun, $bulan);
