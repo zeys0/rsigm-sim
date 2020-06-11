@@ -34,7 +34,7 @@
             </div>
             <div class="ml-md-auto py-2 py-md-0">
                 <button type="button" id="create-laporan-periode" class="btn btn-white btn-border btn-round mr-2" style="border: 2px solid white !important; margin-bottom: 10px; font-weight: bold;">
-                    Buat Laporan Periode Ini
+                    Buat Laporan Per Periode
                 </button>
             </div>
         </div>
@@ -162,6 +162,30 @@
         </div>
     </div>
 </div>
+<div class="modal fade" id="pilihperiodemodal" tabindex="-1" role="dialog" aria-labelledby="pilihperiodemodalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="pilihperiodemodalLabel">Periode</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form action="" method="post" id="formpilihperiode">
+              <div class="form-group">
+                  <label for="periodeinput">Periode</label>
+                  <input type="month" name="periodeinput" id="periodeinput" class="form-control">
+              </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-success" id="btn-create-laporan">Buat Laporan</button>
+        </div>
+      </div>
+    </div>
+  </div>
 @endsection
 @push('javascript')
 <script src="{{ asset('atlantis/js/plugin/chart.js/chart.min.js') }}"></script>
@@ -427,15 +451,23 @@
     }
 
     $('#create-laporan-periode').on('click',  function() {
+        $('.modal-header').css('background-color', '#31CE36');
+        $('.modal-header').css('color', '#fff');
+        $('#pilihperiodemodal').modal('show');
+    });
+
+    $('#btn-create-laporan').on('click',  function() {
+        var date = $('#periodeinput').val();
         $.ajax({
             url: "{{ url('dashboard_direksi/createLaporanBaru') }}",
             headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
             type: 'POST',
             data: {
-                bulan: '{{ $month }}',
-                tahun: '{{ $year }}'
+                bulan: date.split('-')[1],
+                tahun: date.split('-')[0]
             },
             success: function(response) {
+                $('#pilihperiodemodal').modal('hide');
                 if(response.status) {
                     swal({
                         title: response.message,

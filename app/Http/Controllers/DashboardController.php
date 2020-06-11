@@ -9,6 +9,7 @@ use DB;
 use App\Pasien;
 use App\LogPendaftaran;
 use App\RiwayatPasien;
+use App\LogPeriode;
 
 class DashboardController extends Controller
 {
@@ -133,9 +134,11 @@ class DashboardController extends Controller
     {
         // notification
         $day = Carbon::now()->day;
-        $month = Carbon::now()->month;
+        $currentmonth = Carbon::now();
+        $month = $currentmonth->subMonth()->month;
         $year = Carbon::now()->year;
         $typeApproval = ($day < 5) ? 'due' : 'overdue';
+        $checkPeriode = LogPeriode::whereMonth('periode', '=', $month)->whereYear('periode', '=', $year)->count();
         $checkStatusPembayaran = DB::select(
             "SELECT 
                 CASE
@@ -151,7 +154,7 @@ class DashboardController extends Controller
                 END as result"
         );
 
-        if ($checkStatusPembayaran) {
+        if ($checkPeriode == 1 && $checkStatusPembayaran) {
             $showNotification = true;
         } else {
             $showNotification = false;
