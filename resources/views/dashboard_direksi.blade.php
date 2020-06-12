@@ -47,10 +47,10 @@
             <div class="col-md-12">
                 <div class="card text-center" @if($typeApproval == 'due') style="border: #f0ad4e 2px solid;" @else style="border: #f04e4e 2px solid;" @endif>
                     <div class="card-body">
-                        <h4><b>Silahkan Approve Laporan Keuangan Periode {{ Carbon\Carbon::createFromDate($year, $month)->locale('id')->isoFormat('MMMM YYYY') }}</b></h4>
+                        <h4><b>Laporan Keuangan periode {{ Carbon\Carbon::createFromDate($year, $month)->locale('id')->isoFormat('MMMM YYYY') }} sudah dibuat,  sudah bisa dilakukan persetujuan</b></h4>
                     </div>
                     <div class="card-footer">
-                        <a href="{{ url('dashboard_direksi/approve/' . $month . '/' . $year) }}" class="btn @if($typeApproval == 'due') btn-warning @else btn-danger @endif btn-block">Approve</a>
+                        <a href="{{ url('dashboard_direksi/approve/' . $month . '/' . $year) }}" class="btn @if($typeApproval == 'due') btn-warning @else btn-danger @endif btn-block">Lihat Laporan Keuangan</a>
                     </div>
                 </div>  
             </div>

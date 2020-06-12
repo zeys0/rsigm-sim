@@ -18,10 +18,7 @@
 @section('body')
 <div class="panel-header bg-primary-gradient">
     <div class="page-inner py-5">
-        <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
-            <div>
-                <h2 class="text-white pb-2 fw-bold">Approval Keuangan Periode {{ Carbon\Carbon::createFromDate($year, $month)->locale('id')->isoFormat('MMMM YYYY') }} </h2>
-            </div>
+        <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row py-5">
         </div>
     </div>
 </div>
@@ -37,6 +34,7 @@
                 </div>
                 <div class="card-body">
                     <div class="container mb-5">
+                        <h3 class="text-center"><b>Laporan Keuangan Periode<br>{{ Carbon\Carbon::createFromDate($year, $month)->locale('id')->isoFormat('MMMM YYYY') }}</b></h3>
                         <table class="table">
                             <tr>
                                 <td><h4>Total Pendapatan</h4></td>
@@ -50,13 +48,16 @@
                                 <td><h4><b>Laba Kotor</b></h4></td>
                                 <td style="text-align: right;"><h4><b>Rp {{ number_format($rekapBulanan[0]->laba_kotor ?? 0) }}</b></h4></td>
                             </tr>
+                            <tr style="border-top: 1px solid #000">
+                                <td colspan="2"><a href="{{ url('rekapKeuanganHarian/' . $month . '/' . $year) }}" class="btn btn-success float-right" target="_blank">Detail laporan</a></td>
+                            </tr>
                         </table>
                     </div>
                     <div class="row" style="margin-top: 6em;">
                         @if($dataApproval)
                             @foreach($dataApproval->approval as $approval)
                             <div class="col-md-4 text-center">
-                                <h5>Approve {{ $loop->iteration }}</h5>
+                                <h5>{{ $approval->jabatan }}</h5>
                                 <form action="" method="post" id="approval{{$approval->id}}" class="approvalForm">
                                     @csrf
                                     <div class="input-group mb-3">
@@ -95,7 +96,7 @@
                     $('#button-approval-{{ $loop->iteration }}').removeClass('btn-success');
                     $('#button-approval-{{ $loop->iteration }}').addClass('btn-primary');
                 @endif
-                @if($approvalSetting->status_approve == 'Belum Disetujui')
+                @if($approvalSetting->status_approve == 'Belum disetujui')
                     $('#button-approval-{{ $loop->iteration + 1 }}').prop('disabled', true);
                 @endif
                 $('#button-approval-{{ $loop->iteration }}').on('click', function() {

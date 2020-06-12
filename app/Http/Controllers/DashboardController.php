@@ -148,14 +148,18 @@ class DashboardController extends Controller
                         JOIN log_periode b ON a.log_periode_id = b.id 
                         WHERE MONTH(b.periode) = $month
                             AND YEAR(b.periode) = $year
-                            AND a.status_approve = 'Belum Disetujui') 
+                            AND a.status_approve = 'Belum disetujui') 
                     THEN true
                     ELSE false
                 END as result"
         );
 
-        if ($checkPeriode == 1 && $checkStatusPembayaran) {
-            $showNotification = true;
+        if ($checkPeriode == 1) {
+            if ($checkStatusPembayaran) {
+                $showNotification = false;
+            } else {
+                $showNotification = true;
+            }
         } else {
             $showNotification = false;
         }
