@@ -66,17 +66,24 @@ class SpesialisController extends Controller
         return view('pages.spesialis.halaman_spesialis', compact('tindakanList'));
     }
 
-    public function dataHalaman(Request $request)
+    public function dataHalaman()
     {
-        $dataHalamanSpesialis = MasterSpesialis::withCount('masterSpesialisTindakan')->get();
+        $dataHalamanSpesialis = MasterSpesialis::withCount('masterSpesialisTindakan')
+            ->with('masterSpesialisTindakan')->get();
         return DataTables::of($dataHalamanSpesialis)
             ->addColumn(
                 'action', 
-                function ($dataHalamanSpesialis) {
-                    return '<div class="btn-group">
+                function ($data) {
+                    return     '<div class="btn-group">
+                                <button type="button" id="btn-ubah" class="btn btn-xs btn-warning" 
+                                    data-id="'      . $data->id               . '" 
+                                    data-kode="'      . $data->kode               . '" 
+                                    data-nama="'      . $data->nama               . '" 
+                                    data-namatindakan="'      . $data->nama_tindakan               . '" 
+                                    ><i class="icon-note"></i></button> 
                                 <button id="btn-hapus" class="btn btn-xs btn-danger" 
-                                    data-id="'      . $dataHalamanSpesialis->id               . '" 
-                                    ><i class="icon-trash"></i></button>
+                                    data-id="'      . $data->id               . '" 
+                                    ><i class="icon-trash"></i></button>  
                             </div>';
                 }
             ) 
@@ -109,7 +116,7 @@ class SpesialisController extends Controller
                 MasterSpesialisTindakan::create(
                     [
                         'master_spesialis_id' => $masterSpesialisId,
-                        'master_tindakan_id'  => $request->id[$i],
+                        'master_tindakan_id'  => $request->tindakanid[$i],
                     ]
                 );
             }
@@ -120,7 +127,6 @@ class SpesialisController extends Controller
             ];
         } catch(\Exception $e) {            
             DB::rollback();
-            DB::rollback();
             $response = [
                 'status' => false,
                 'message' => 'Gagal menyimpan data'
@@ -130,6 +136,53 @@ class SpesialisController extends Controller
 
         return response()->json($response);
 
+    }
+
+    public function updateHalaman(Request $request)
+    {
+        try {
+
+            DB::beginTransaction();
+            MasterSpesialisTindakan::where('master_spesialis_id', $request->id)->delete();
+            MasterSpesialis::where('id', $request->id)->update(
+                [
+                    'kode' => $request->kode, 
+                    'nama' => $request->nama
+                ]
+            );
+            for ($i=0; $i<count($request->tindakanList); $i++) { 
+                MasterSpesialisTindakan::create(
+                    [
+                        'master_spesialis_id' => $request->id,
+                        'master_tindakan_id'  => $request->tindakanid[$i],
+                    ]
+                );
+            }
+            DB::commit();
+            $response = [
+                'status' => true,
+                'message' => 'Berhasil menyimpan data'
+            ];
+        }catch(\Exception $e) {
+            DB::rollback();
+            $response = [
+                'status' => false,
+                'message' => 'Gagal menyimpan data'
+            ];
+            throw $e;
+        }
+
+        return response()->json($response);
+    }
+
+    public function getDataHalaman(Request $request)
+    {
+        $data = MasterSpesialisTindakan::where('master_spesialis_id', $request->id)->get('master_tindakan_id');
+        $result = [
+            'data' => $data
+        ]; 
+
+        return response()->json($result);
     }
 
     public function deleteHalaman(Request $request)

@@ -451,6 +451,8 @@ Route::group(
                         Route::post('store', 'SpesialisController@storeHalaman');
                         Route::post('data', 'SpesialisController@dataHalaman');
                         Route::delete('delete/{id}', 'SpesialisController@deleteHalaman');
+                        Route::put('update/{id}', 'SpesialisController@updateHalaman');
+                        Route::get('getDataHalaman', 'SpesialisController@getDataHalaman');
                     }
                 );
 

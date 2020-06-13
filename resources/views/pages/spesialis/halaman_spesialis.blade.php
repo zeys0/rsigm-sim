@@ -88,17 +88,14 @@
                                 </div>
                             </div>
                             <div class="form-group form-inline">
-                                <label for="" class="col-md-4 col-form-label" style="text-align: left;">Tindakan</label>
-                                <div class="col-md-8 p-0">
+                                <button type="button" class="btn btn-success btn-block" id="tambahTindakan"><i class="fas fa-plus"> Tambah Tindakan</i></button>
+                            </div>
+                            <div class="form-group form-inline">
                                     <select id="tindakan" class="form-group input-full required select2" style="width: 100%;">
                                         @foreach($tindakanList as $tindakanList1)
                                             <option value="{{ $tindakanList1->id }}">{{ $tindakanList1->tindakan }}</option>
                                         @endforeach
                                     </select>
-                                </div>
-                            </div>
-                            <div class="form-group form-inline">
-                                <button type="button" class="btn btn-success btn-block" id="tambahTindakan"><i class="fas fa-plus"> Tambah Tindakan</i></button>
                             </div>
                         </div>
                     </div>
@@ -127,20 +124,20 @@
     });
 
     function addIntoTable () {
-        var idTindakan = $('#tindakan').val();
-        var namaTindakan = $('#tindakan').find('option:selected').text();
-        var action = 'hapusRow(this)';
-        var tambah = '<tr>'+ 
+        let idTindakan = $('#tindakan').val();
+        let namaTindakan = $('#tindakan').find('option:selected').text();
+        let action = 'hapusRow(this)';
+        let tambah = '<tr>'+ 
                             '<td style="width:100%" class="input-full">'+ 
-                                '<input type="hidden" name="id[]" id="id" value="'+idTindakan+'">'+
-                                '<input type="text" class="form-control input-full" name="tindakanList[]" id="tindakanList" readonly value="'+namaTindakan+'">'+
+                                '<input type="hidden" name="tindakanid[]" value="'+idTindakan+'">'+
+                                '<input type="text" class="form-control input-full" name="tindakanList[]" readonly value="'+namaTindakan+'">'+
                             '</td>'+
                             '<td style="text-align: center; width: 50px" padding-left:10px >'+
                                 '<button type="button" class="btn btn-danger btn-xs" onclick="'+action+';">'+
                                     '<i class="icon-trash"></i>'+
                                 '</button>'+
                             '</td>'+
-                    '</tr>';
+                    '</tr>';                    
         $('#listTindakanSpesialis').append(tambah);
     }
 
@@ -188,25 +185,61 @@
             $('#nama').select();
             $('#nama').focus();
         });
-
-        // $('#tabel-data').on('click', '#btn-ubah', function () {
-        //     $('#header-modal').css('background-color', '#FFAD46');
-        //     $('#header-modal').css('color', '#fff');
-        //     $('#modal-title').html('Edit Data');
-        //     $('#btn-simpan').html('Simpan');
-        //     $('#btn-simpan').attr('class', 'btn btn-warning');
-        //     $('#form-detail').attr('action', '{{ url("admin/pendidikan/update") }}' + '/' + $(this)
-        //         .data(
-        //             'id'), );
-        //     $('#ajax-method').val('PUT');
-        //     $('#id').val($(this).data('id'));
-        //     $('#pendidikan').val($(this).data('pendidikan'));
-        //     $('#btn-simpan').removeAttr('disabled');
-        //     $('#form-detail').parsley().validate();
-        //     $('#modal-detail').modal('show');
-        //     $('#nama').select();
-        //     $('#nama').focus();
-        // });
+        
+        $('#tabel-data').on('click', '#btn-ubah', function () {
+            $('#listTindakanSpesialis tbody').empty();
+            let id = $(this).data('id');
+            let tambah = '';
+            let action = 'hapusRow(this)';
+            $.ajax({
+                        type: 'ajax',
+                        method: 'GET',
+                        url: '{{ url("spesialis/halaman/getDataHalaman") }}',
+                        data: {
+                            "_token": "{{ csrf_token() }}",
+                            "id": id
+                        },
+                        async: true,
+                        dataType: 'json',
+                        success: function (response) {
+                            response.data.forEach(function (data) {                                
+                                tambah += '<tr>'+ 
+                                            '<td style="width:100%" class="input-full">'+ 
+                                                '<input type="hidden" name="tindakanid[]" value="'+data.master_tindakan_id+'">'+
+                                                '<input type="text" class="form-control input-full" name="tindakanList[]" readonly value="'+data.tindakan+'">'+
+                                            '</td>'+
+                                            '<td style="text-align: center; width: 50px" padding-left:10px >'+
+                                                '<button type="button" class="btn btn-danger btn-xs" onclick="'+action+';">'+
+                                                    '<i class="icon-trash"></i>'+
+                                                '</button>'+
+                                            '</td>'+
+                                        '</tr>'; 
+                            });
+                            $('#listTindakanSpesialis').append(tambah);
+                        },
+                        error: function (response) {
+                            swal({
+                                title: response.message,
+                                type: 'error',
+                                icon: 'error'
+                            });
+                        }
+            });
+            $('#header-modal').css('background-color', '#FFAD46');
+            $('#header-modal').css('color', '#fff');
+            $('#modal-title').html('Edit Data');
+            $('#btn-simpan').html('Simpan');
+            $('#btn-simpan').attr('class', 'btn btn-warning');
+            $('#form-detail').attr('action', '{{ url("spesialis/halaman/update") }}' + '/' + $(this).data('id'), );
+            $('#ajax-method').val('PUT');
+            $('#id').val($(this).data('id'));
+            $('#nama').val($(this).data('nama'));
+            $('#kode').val($(this).data('kode'));
+            $('#btn-simpan').removeAttr('disabled');
+            $('#form-detail').parsley().validate();
+            $('#modal-detail').modal('show');
+            
+        });
 
         $('#tabel-data').on('click', '#btn-hapus', function () {
             swal({
