@@ -68,7 +68,6 @@
 <script type="text/javascript">
   $('#btn-tambah{{$riwayatPasien->id}}').click(function (evt) {
     addIntoTableResep{{ $riwayatPasien->id }}({{ $riwayatPasien->id }});
-    console.log(selectObat{{$riwayatPasien->id}});
   });
 
   var listObat{{$riwayatPasien->id}} = '';
@@ -81,7 +80,7 @@
     listObat{{ $riwayatPasien->id }} +
     '</select>';
 
-  function addIntoTableResep{{ $riwayatPasien->id }}(riwayatId) {
+  function addIntoTableResep{{ $riwayatPasien->id }}(riwayatId) { 
     var rows        = document.getElementById("tabel-data-obat-{{$riwayatPasien->id}}").rows.length;
     var action  =   "hapus_row_obat" + riwayatId + "(this, 'tabel-data-obat-" + riwayatId + "')";
     var tambah 	=   '<tr>' +
@@ -109,7 +108,6 @@
                         '</button>'+
                       '</td>'+
                     '</tr>';
-    console.log(tambah);
     $('#tabel-data-obat-' + riwayatId + ' tr:last').before(tambah);
   }
 
@@ -118,7 +116,7 @@
     document.getElementById(tableNameId).deleteRow(i);
     calculateSum{{ $riwayatPasien->id }}();
   };
- 
+
   function addHarga{{ $riwayatPasien->id }}(select){
     var hargaSatuan = $(select).find(':selected').data('harga');
     var jumlahObat = $(select).closest("tr").find("input.jumlah-obat").val();
@@ -150,7 +148,6 @@
     });
     //.toFixed() method will roundoff the final sum to 2 decimal places
     $("#subtotal{{ $riwayatPasien->id }}").html((sum).toLocaleString());
-    console.log(sum);
 	}
 
   $(document).ready(function(e){

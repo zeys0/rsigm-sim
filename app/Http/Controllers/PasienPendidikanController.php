@@ -112,7 +112,7 @@ class PasienPendidikanController extends Controller
         return response()->json($response);
     }
 
-    public function data(Request $request)
+    public function data()
     {
         $dataPasienPendidikan = PasienPendidikan::get();
         return Datatables::of($dataPasienPendidikan)

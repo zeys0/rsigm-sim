@@ -8,18 +8,8 @@
     .card .separator-dashed, .card-light .separator-dashed {
         margin: 5px 0;
     }
-
     .tidakTampil {
         display: none;
-    }
-    #periode {
-        font-size: 16px;
-    }
-    #pendapatan {
-        font-size: 16px;
-    }
-    #pengeluaran {
-        font-size: 16px;
     }
 </style>
 @endsection
@@ -42,7 +32,7 @@
 </div>
 
 <div class="page-inner mt--5">
-    @if($showNotification)
+    @if($showNotification) 
         <div class="row">
             <div class="col-md-12">
                 <div class="card text-center" @if($typeApproval == 'due') style="border: #f0ad4e 2px solid;" @else style="border: #f04e4e 2px solid;" @endif>
@@ -83,33 +73,34 @@
             </div>
         </div>
     </div>
-</div>
-<div class="row mx-4">
-    <div class="col">
-        <div class="card">
-            <div class="card-header">
-                <div class="card-title"> <span id="headerPendapatan">Grafik Pendapatan Periode: </span> 
-                    <button class="btn btn-success btn-sm pull-right" id="modal-detail" data-toggle="modal" data-target="#chartModal"><i class="icon-calendar"></i></button>
+
+    <div class="row">
+        <div class="col">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"> <span id="headerPendapatan">Grafik Pendapatan Periode: </span> 
+                        <button class="btn btn-success btn-sm pull-right" id="modal-detail" data-toggle="modal" data-target="#chartModal"><i class="icon-calendar"></i></button>
+                    </div>
                 </div>
-            </div>
-            <div class="card-body">
-                <div class="chart-container">
-                    <canvas id="pendapatanChart"></canvas>
+                <div class="card-body pb-0">
+                    <div class="chart-container">
+                        <canvas id="pendapatanChart"></canvas>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
-<div class="row mx-4">
-    <div class="col">
-        <div class="card">
-            <div class="card-header">
-                <div class="card-title"> <span id="headerPengeluaran">Grafik Pengeluaran Periode: </span> 
+    <div class="row">
+        <div class="col">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"> <span id="headerPengeluaran">Grafik Pengeluaran Periode: </span> 
+                    </div>
                 </div>
-            </div>
-            <div class="card-body">
-                <div class="chart-container">
-                    <canvas id="pengeluaranChart"></canvas>
+                <div class="card-body pb-0">
+                    <div class="chart-container">
+                        <canvas id="pengeluaranChart"></canvas>
+                    </div>
                 </div>
             </div>
         </div>
