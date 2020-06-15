@@ -22,7 +22,7 @@
                   <input type="hidden" name="id_obat[]" value="{{ $dataResep1->obat_id }}">
                   {{ $dataResep1->nama_obat }}
                   <br>
-                  <span style="font-size: 12px; color: blue; font-style: italic;">{{ number_format($dataResep1->master_obat->harga_jual) }} / {{ $dataResep1->master_obat->master_obat_satuan->nama_satuan }}</span>
+                  <span style="font-size: 12px; color: blue; font-style: italic;">{{ number_format($dataResep1->master_obat->harga_jual) ?? 'Data belum tersedia' }} / {{ $dataResep1->master_obat->master_obat_satuan->nama_satuan }}</span>
                 </td>
                 <td>
                     <input type="hidden" name="dosis_obat[]" value="{{ $dataResep1->dosis }}">
@@ -41,8 +41,8 @@
                     {{ $dataResep1->waktu_pemberian }}</td>
                 </td>
                 <td style="text-align: right;">
-                    <input type="hidden" class="harga-asli{{ $riwayatPasien->id }}" name="harga_obat[]" value="{{ $dataResep1->harga_jual }}">
-                    {{ number_format($dataResep1->harga_jual) }}</td style="text-align: right;">
+                    <input type="hidden" class="harga-asli{{ $riwayatPasien->id }}" name="harga_obat[]" value="{{ $dataResep1->harga_jual ?? 'Data belum tersedia'}}">
+                    {{ number_format($dataResep1->harga_jual) ?? 'Data belum tersedia' }}</td style="text-align: right;">
                 <td style="text-align: center;">
                   <button type="button" class="btn btn-danger btn-xs btn-round" onclick="hapus_row_obat{{ $riwayatPasien->id }}(this, 'tabel-data-obat-{{$riwayatPasien->id}}');">
                     <i class="icon-trash"></i>
@@ -72,7 +72,7 @@
 
   var listObat{{$riwayatPasien->id}} = '';
   @foreach($obatList as $obatList2)
-    listObat{{$riwayatPasien->id}} += '<option value="{{ $obatList2->id }}" data-harga="{{ $obatList2->harga_jual }}">{{ $obatList2->nama_obat }}</option>';
+    listObat{{$riwayatPasien->id}} += "<option value='{{ $obatList2->id }}' data-harga='{{ $obatList2->harga_jual ?? 'Data belum tersedia' }}'>{{ $obatList2->nama_obat }}</option>";
   @endforeach ;
 
   var selectObat{{$riwayatPasien->id}} = '<select class="form-control select-obat" name="id_obat[]" onchange="addHarga{{$riwayatPasien->id}}(this)">' +
