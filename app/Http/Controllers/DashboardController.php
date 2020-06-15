@@ -136,7 +136,7 @@ class DashboardController extends Controller
         $day = Carbon::now()->day;
         $currentmonth = Carbon::now();
         $month = $currentmonth->subMonth()->month;
-        $year = Carbon::now()->year;
+        $year = $currentmonth->subMonth()->year;
         $typeApproval = ($day < 5) ? 'due' : 'overdue';
         $checkPeriode = LogPeriode::whereMonth('periode', '=', $month)->whereYear('periode', '=', $year)->count();
         $checkStatusPembayaran = DB::select(
