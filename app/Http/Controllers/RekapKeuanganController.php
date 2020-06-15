@@ -29,7 +29,12 @@ class RekapKeuanganController extends Controller
                     YEAR(a.periode) as tahun,
                     keuangan.pendapatan as total_pendapatan,
                     keuangan.pengeluaran as total_pengeluaran,
-                    GROUP_CONCAT(DISTINCT d.name, ' (', c.status_approve, ') ' SEPARATOR '<br>') as status
+                    GROUP_CONCAT(DISTINCT d.name, ' ', (
+                        CASE
+                            WHEN c.status_approve = 'Disetujui' THEN '<i class=\"fas fa-check text-success\"></i>'
+                            ELSE ''
+                        END
+                    ), ' ' ORDER BY c.tingkat ASC SEPARATOR '<br>') as status
                 FROM
                     log_periode a
                 INNER JOIN (
@@ -104,7 +109,12 @@ class RekapKeuanganController extends Controller
                 keuangan.b_tahun as tahun,
                 keuangan.pendapatan as total_pendapatan,
                 keuangan.pengeluaran as total_pengeluaran,
-                GROUP_CONCAT(DISTINCT d.name, ' (', c.status_approve, ') ' SEPARATOR '<br>') as status
+                GROUP_CONCAT(DISTINCT d.name, ' ', (
+                    CASE
+                        WHEN c.status_approve = 'Disetujui' THEN '<i class=\"fas fa-check text-success\"></i>'
+                        ELSE ''
+                    END
+                ), ' ' ORDER BY c.tingkat ASC SEPARATOR '<br>') as status
             FROM 
                 log_periode a
             INNER JOIN (
