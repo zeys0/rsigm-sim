@@ -68,6 +68,19 @@ Route::group(
             }
         );
 
+        Route::prefix('admin')->group(
+            function () {
+                Route::prefix('dataBahan')->group(
+                    function () {
+                        Route::get('/', 'MasterBahanController@index');
+                        Route::post('store', 'MasterBahanController@store');
+                        Route::post('data', 'MasterBahanController@data');
+                        Route::post('update/{id}', 'MasterBahanController@update');
+                        Route::delete('delete/{id}', 'MasterBahanController@destroy');
+                    });
+            }
+        );
+
         Route::group(
             ['middleware' => 'aksesmenu'],
             function () {
