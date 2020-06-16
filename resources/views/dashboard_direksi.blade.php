@@ -448,6 +448,7 @@
     });
 
     $('#btn-create-laporan').on('click',  function() {
+        $('#overlay').show();
         var date = $('#periodeinput').val();
         $.ajax({
             url: "{{ url('dashboard_direksi/createLaporanBaru') }}",
@@ -458,6 +459,7 @@
                 tahun: date.split('-')[0]
             },
             success: function(response) {
+                $('#overlay').hide();
                 $('#pilihperiodemodal').modal('hide');
                 if(response.status) {
                     swal({
