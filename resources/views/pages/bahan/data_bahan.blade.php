@@ -34,9 +34,9 @@
                                     <th>No</th>
                                     <th>Kode Bahan</th>
                                     <th>Nama Bahan</th>
-                                    <th>Harga Beli</th>
-                                    <th>Harga Pokok</th>
-                                    <th>Harga Jual</th>
+                                    <th class="text-center">Harga Beli</th>
+                                    <th class="text-center">Harga Pokok</th>
+                                    <th class="text-center">Harga Jual</th>
                                     <th><i class="icon-grid"></i></th>
                                 </tr>
                             </thead>
