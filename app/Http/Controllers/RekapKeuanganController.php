@@ -48,7 +48,7 @@ class RekapKeuanganController extends Controller
                 INNER JOIN users d
                     ON c.karyawan_id = d.id
                 GROUP BY bulan, tahun, status, total_pendapatan,total_pengeluaran
-                ORDER BY bulan, tahun DESC
+                ORDER BY tahun, bulan DESC
                "
             );
 
@@ -56,7 +56,7 @@ class RekapKeuanganController extends Controller
                 ->addColumn(
                     'periode',
                     function ($listDataBulanan) {
-                        return Carbon::create(date('Y-m-d', strtotime(Carbon::createFromDate($listDataBulanan->tahun, $listDataBulanan->bulan))))->locale('id')->isoFormat('MMMM YYYY');
+                        return Carbon::createFromDate($listDataBulanan->tahun, $listDataBulanan->bulan)->locale('id')->isoFormat('MMMM YYYY');
                     }
                 )
                 ->addColumn(

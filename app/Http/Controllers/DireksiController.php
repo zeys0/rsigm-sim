@@ -278,7 +278,7 @@ class DireksiController extends Controller
                             'tarif' => $dataTindakan->tarif, 
                             'tarif_pembulatan' => $dataTindakan->tarif_pembulatan, 
                             'user_id' => $dataTindakan->user_id, 
-                            'status_tindakan' => $dataTindakan->status_tindakan,
+                            'status_tindakan' => $dataTindakan->status_tindakan ?? '',
                             'created_at' => $dataTindakan->created_at, 
                             'updated_at' => $dataTindakan->updated_at, 
                         ]

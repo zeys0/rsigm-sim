@@ -155,7 +155,7 @@ class DashboardController extends Controller
         );
 
         if ($checkPeriode == 1) {
-            if ($checkStatusPembayaran) {
+            if ($checkStatusPembayaran[0]->result) {
                 $showNotification = false;
             } else {
                 $showNotification = true;
