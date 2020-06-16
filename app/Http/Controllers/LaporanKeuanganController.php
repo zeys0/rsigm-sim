@@ -47,7 +47,7 @@ class LaporanKeuanganController extends Controller
                     $columnDokter = '';
                     foreach ($dataPendapatan->tindakan_karyawan as $listDokter) {
                         if (substr($listDokter->sebagai, 0, 6)=='Dokter') {
-                            $columnDokter .= $listDokter->karyawan->name . '<br>';
+                            $columnDokter .= $listDokter->karyawan ? $listDokter->karyawan->name : "" . '<br>';
                         }
                     }
                     return $columnDokter;
