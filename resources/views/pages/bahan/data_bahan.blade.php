@@ -62,13 +62,12 @@
                     {{ csrf_field() }} {{ method_field('POST') }}
                     <div class="row">
                         <div class="col-md-12">
+                            <input id="id" name="id" type="hidden">
+
                             <div class="form-group form-inline">
                                 <label class="col-md-4 col-form-label" style="text-align: left;">Kode Bahan</label>
                                 <div class="col-md-8 p-0">
-                                    <input id="id" name="id" type="hidden">
-                                    <input type="text" id="kode_bahan" name="kode_bahan"
-                                        class="form-control input-full required" placeholder="Kode Bahan" required
-                                        data-parsley-errors-messages-disabled>
+                                    <input type="text" id="kode_bahan" name="kode_bahan" class="form-control input-full required" placeholder="Kode Bahan" required data-parsley-errors-messages-disabled>
                                 </div>
                             </div>
                             <div class="form-group form-inline">
@@ -128,9 +127,9 @@
               { data: 'DT_RowIndex',          width: '40px', class: 'text-center', orderable: false, searchable: false },
               { data: 'kode_bahan' },
               { data: 'nama_bahan' },
-              { data: 'harga_beli',           render: $.fn.dataTable.render.number(',', '.', 0) },
-              { data: 'harga_pokok',          render: $.fn.dataTable.render.number(',', '.', 0) },
-              { data: 'harga_jual',           render: $.fn.dataTable.render.number(',', '.', 0) },
+              { data: 'harga_beli',           class: 'text-right', render: $.fn.dataTable.render.number(',', '.', 0) },
+              { data: 'harga_pokok',          class: 'text-right', render: $.fn.dataTable.render.number(',', '.', 0) },
+              { data: 'harga_jual',           class: 'text-right', render: $.fn.dataTable.render.number(',', '.', 0) },
               { data: 'action',               width: '50px', class: 'text-center', orderable: false, searchable: false }
             ]
         });
@@ -147,7 +146,7 @@
             $('#btn-simpan').attr('disabled', 'disabled');
             $('#modal-detail').modal('show');
             $('#nama_bahan').select();
-            $('#nama_bahan').focus();
+            $('#kode_bahan').focus();
         });
 
         $('#tabel-data').on('click', '#btn-ubah', function () {
@@ -173,7 +172,7 @@
             $('#form-detail').parsley().validate();
             $('#modal-detail').modal('show');
             $('#nama_bahan').select();
-            $('#nama_bahan').focus();
+            $('#kode_bahan').focus();
         });
 
         $('#tabel-data').on('click', '#btn-hapus', function () {

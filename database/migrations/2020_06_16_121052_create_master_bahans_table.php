@@ -18,7 +18,7 @@ class CreateMasterBahansTable extends Migration
             $table->string('kode_bahan', 50);
             $table->string('nama_bahan', 50);
             $table->decimal('harga_beli', 12, 0)->default(0);
-            $table->decimal('harga_pokok', 12, 0)->default(0);
+            $table->decimal('harga_pokok', 14, 2)->default(0);
             $table->decimal('harga_jual', 12, 0)->default(0);
             $table->string('status_bahan', 50)->nullable();
             $table->timestamps();

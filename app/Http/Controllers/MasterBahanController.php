@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Helpers\CustomHelpers;
 use App\MasterBahan;
 use DataTables;
 use DB;
@@ -12,7 +13,7 @@ class MasterBahanController extends Controller
     public function index() 
     {
         
-        return view('pages.bahan.index');
+        return view('pages.bahan.data_bahan');
     }
 
     public function store(Request $request)
@@ -32,9 +33,9 @@ class MasterBahanController extends Controller
             [
                 'kode_bahan'   => $request->kode_bahan,
                 'nama_bahan'   => $request->nama_bahan,
-                'harga_beli'   => $request->harga_beli,
-                'harga_pokok'  => $request->harga_pokok,
-                'harga_jual'   => $request->harga_jual
+                'harga_beli'   => CustomHelpers::parseNumber($request->harga_beli),
+                'harga_pokok'  => CustomHelpers::parseNumber($request->harga_pokok),
+                'harga_jual'   => CustomHelpers::parseNumber($request->harga_jual) 
             ]
         );
 
@@ -58,6 +59,7 @@ class MasterBahanController extends Controller
         $this->validate(
             $request, 
             [
+                'id'           => 'requierd',
                 'kode_bahan'   => 'required',
                 'nama_bahan'     => 'required',
                 'harga_beli'   => 'required',
@@ -70,10 +72,10 @@ class MasterBahanController extends Controller
             ->update(
                 [
                     'kode_bahan'   => $request->kode_bahan,
-                    'nama_bahan'     => $request->nama_bahan,
-                    'harga_beli'   => $request->harga_beli,
-                    'harga_pokok'     => $request->harga_pokok,
-                    'harga_jual'    => $request->harga_jual
+                    'nama_bahan'   => $request->nama_bahan,
+                    'harga_beli'   => CustomHelpers::parseNumber($request->harga_beli),
+                    'harga_pokok'  => CustomHelpers::parseNumber($request->harga_pokok),
+                    'harga_jual'   => CustomHelpers::parseNumber($request->harga_jual)
                 ]
             );
 
@@ -95,7 +97,7 @@ class MasterBahanController extends Controller
     {
         
         $resultDelete = MasterBahan::where('id', '=', $id)->delete();
-        
+
         if ($resultDelete) {
             $response   = array(
                 'status'    => true,
