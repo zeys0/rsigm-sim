@@ -16,7 +16,7 @@ class LogPeriode extends Model
 
     public function approval()
     {
-        return $this->hasMany('App\LogPeriodeApproval', 'log_periode_id', 'id');
+        return $this->hasMany('App\LogPeriodeApproval', 'log_periode_id', 'id')->orderBy('tingkat', 'ASC');
     }
 
     public function laporanKeuangan()
