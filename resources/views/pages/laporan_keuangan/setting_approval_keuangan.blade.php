@@ -159,7 +159,7 @@
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
-                url: "{{ url('setting/ApprovalLaporanKeuangan/data') }}",
+                url: "{{ url('setting/approvalLaporanKeuangan/data') }}",
                 method: 'POST',
             },
             columns: [
@@ -177,7 +177,7 @@
             $('#modal-title').html('Tambah Data');
             $('#btn-simpan').html('Simpan');
             $('#btn-simpan').attr('class', 'btn btn-success');
-            $('#form-detail').attr('action', '{{ url("setting/ApprovalLaporanKeuangan/store") }}')
+            $('#form-detail').attr('action', '{{ url("setting/approvalLaporanKeuangan/store") }}')
             $('#form-detail')[0].reset();
             $('#ajax-method').val('POST')
             $('#form-detail').parsley().validate();
@@ -193,7 +193,7 @@
             $('#modal-title').html('Edit Data');
             $('#btn-simpan').html('Simpan');
             $('#btn-simpan').attr('class', 'btn btn-warning');
-            $('#form-detail').attr('action', '{{ url("setting/ApprovalLaporanKeuangan/update") }}' + '/' + $(this).data('id'), );
+            $('#form-detail').attr('action', '{{ url("setting/approvalLaporanKeuangan/update") }}' + '/' + $(this).data('id'), );
             $('#jabatan').val($(this).data('jabatan'));
             $('#tingkat').val($(this).data('tingkat'));
             $('#btn-simpan').removeAttr('disabled');
@@ -224,7 +224,7 @@
                     $.ajax({
                         type: 'ajax',
                         method: 'delete',
-                        url: '{{ url("setting/ApprovalLaporanKeuangan/delete") }}' + '/' + $(this)
+                        url: '{{ url("setting/approvalLaporanKeuangan/delete") }}' + '/' + $(this)
                             .data(
                                 'id'),
                         data: {

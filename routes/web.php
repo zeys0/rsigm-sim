@@ -578,11 +578,15 @@ Route::group(
 
         Route::prefix('setting')->group(
             function () {
-                Route::get('ApprovalLaporanKeuangan', 'DireksiController@indexSettingApproval');
-                Route::post('ApprovalLaporanKeuangan/data', 'DireksiController@dataSettingApproval');
-                Route::post('ApprovalLaporanKeuangan/store', 'DireksiController@storeSettingApproval');
-                Route::put('ApprovalLaporanKeuangan/update/{id}', 'DireksiController@updateSettingApproval');
-                Route::delete('ApprovalLaporanKeuangan/delete/{id}', 'DireksiController@destroySettingApproval'); 
+                Route::prefix('approvalLaporanKeuangan')->group(
+                    function () {
+                        Route::get('', 'DireksiController@indexSettingApproval');
+                        Route::post('/data', 'DireksiController@dataSettingApproval');
+                        Route::post('/store', 'DireksiController@storeSettingApproval');
+                        Route::put('/update/{id}', 'DireksiController@updateSettingApproval');
+                        Route::delete('/delete/{id}', 'DireksiController@destroySettingApproval'); 
+                    }
+                );
                 Route::get('getKaryawan', 'KaryawanController@getKaryawan');
             }
         );
