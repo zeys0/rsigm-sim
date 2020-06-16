@@ -22,7 +22,11 @@
                   <input type="hidden" name="id_obat[]" value="{{ $dataResep1->obat_id }}">
                   {{ $dataResep1->nama_obat }}
                   <br>
-                  <span style="font-size: 12px; color: blue; font-style: italic;">{{ number_format($dataResep1->master_obat->harga_jual) ?? 'Data belum tersedia' }} / {{ $dataResep1->master_obat->master_obat_satuan->nama_satuan }}</span>
+                  @if($dataResep1->master_obat != null)
+                    <span style="font-size: 12px; color: blue; font-style: italic;">{{ number_format($dataResep1->master_obat->harga_jual) }} / {{ $dataResep1->master_obat->master_obat_satuan->nama_satuan }}</span>
+                  @else
+                    <span style="font-size: 12px; color: blue; font-style: italic;">Data belum tersedia</span>
+                  @endif
                 </td>
                 <td>
                     <input type="hidden" name="dosis_obat[]" value="{{ $dataResep1->dosis }}">
