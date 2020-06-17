@@ -44,8 +44,24 @@ class DireksiController extends Controller
                 status_tindakan"
         );
 
+        $detailLaporan = DB::select(
+            "SELECT
+            CASE
+                WHEN lk.log_type = 'Spesialis' THEN (SELECT mu.unit FROM log_spesialis sp  JOIN master_unit mu ON sp.unit_id = mu.id WHERE sp.id = lk.log_id)
+                WHEN lk.log_type = 'Rawat Inap' THEN 'Rawat Inap'
+                WHEN lk.log_type = 'IGD' THEN (SELECT CONCAT('IGD ', igd.igd_type) FROM log_igd igd WHERE lk.log_id = igd.id)
+                ELSE 'Not found'
+            END as nama_unit,
+            SUM(lk.tarif_pembulatan) as pendapatan
+            FROM laporan_keuangan lk
+            WHERE
+                YEAR(lk.created_at) = $year AND
+                MONTH(lk.created_at) = $month
+            GROUP BY nama_unit"
+        );
+
         $dataApproval = LogPeriode::whereMonth('periode', '=', $month)->whereYear('periode', '=', $year)->has('approval')->where('deleted_at', '=', null)->first();
-        return view('pages.laporan_keuangan.approval_keuangan', compact('month', 'year', 'rekapBulanan', 'dataApproval'));
+        return view('pages.laporan_keuangan.approval_keuangan', compact('month', 'year', 'rekapBulanan', 'dataApproval', 'detailLaporan'));
     }
 
     /**
