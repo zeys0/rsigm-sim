@@ -20,9 +20,12 @@ use App\Karyawan;
 
 class LaporanKeuanganController extends Controller
 {
-    public function penerimaan() 
+    public function penerimaan($bulan = null, $tahun = null) 
     {
-        return view('pages.laporan_keuangan.laporan_keuangan_penerimaan');
+        $tanggalAwal = ($bulan != null && $tahun != null) ? Carbon::createFromDate($tahun, $bulan)->firstOfMonth()->format('Y-m-d') : null;
+        $tanggalAkhir = ($bulan != null && $tahun != null) ? Carbon::createFromDate($tahun, $bulan)->lastOfMonth()->format('Y-m-d') : null;
+
+        return view('pages.laporan_keuangan.laporan_keuangan_penerimaan', compact('tanggalAwal', 'tanggalAkhir'));
     }
 
     public function penerimaanData(Request $request)
@@ -153,9 +156,12 @@ class LaporanKeuanganController extends Controller
 
     }
 
-    public function jasaMedis() 
+    public function jasaMedis($bulan = null, $tahun = null) 
     {
-        return view('pages.laporan_keuangan.laporan_keuangan_jasa_medis');
+        $tanggalAwal = ($bulan != null && $tahun != null) ? Carbon::createFromDate($tahun, $bulan)->firstOfMonth()->format('Y-m-d') : null;
+        $tanggalAkhir = ($bulan != null && $tahun != null) ? Carbon::createFromDate($tahun, $bulan)->lastOfMonth()->format('Y-m-d') : null;
+
+        return view('pages.laporan_keuangan.laporan_keuangan_jasa_medis', compact('tanggalAwal', 'tanggalAkhir'));
     }
 
     public function jasaMedisData(Request $request)

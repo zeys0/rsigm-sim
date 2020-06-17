@@ -60,8 +60,11 @@ class DireksiController extends Controller
             GROUP BY nama_unit"
         );
 
+        $tanggalAwal = Carbon::createFromDate($year, $month)->firstOfMonth()->format('Y-m-d');
+        $tanggalAkhir = Carbon::createFromDate($year, $month)->lastOfMonth()->format('Y-m-d');
+
         $dataApproval = LogPeriode::whereMonth('periode', '=', $month)->whereYear('periode', '=', $year)->has('approval')->where('deleted_at', '=', null)->first();
-        return view('pages.laporan_keuangan.approval_keuangan', compact('month', 'year', 'rekapBulanan', 'dataApproval', 'detailLaporan'));
+        return view('pages.laporan_keuangan.approval_keuangan', compact('month', 'year', 'rekapBulanan', 'dataApproval', 'detailLaporan', 'tanggalAwal', 'tanggalAkhir'));
     }
 
     /**

@@ -133,6 +133,10 @@
     <!-- javascript body here -->
     <script type="text/javascript">
         $(document).ready(function () {
+            @if($tanggalAwal != null && $tanggalAkhir != null)
+                $('#tanggal_awal').val("{{ $tanggalAwal }}");
+                $('#tanggal_akhir').val("{{ $tanggalAkhir }}");
+            @endif
             refresh_data();
         });
 

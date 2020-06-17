@@ -31,9 +31,9 @@
                                 <td style="vertical-align: middle !important;"><h4><b>Total Pendapatan</b></h4></td>
                                 <td style="text-align: right; vertical-align: middle !important;"><h4><b>Rp {{ number_format($rekapBulanan[0]->total_pendapatan ?? 0) }}</b></h4></td>
                                 <td style="width: 200px; vertical-align: middle !important;">
-                                    <a href="#" class="btn btn-sm btn-success float-right"><i class="fas fa-file-excel"></i></a>
-                                    <a href="#" class="btn btn-sm btn-danger float-right mx-1"><i class="fas fa-file-pdf"></i></a>
-                                    <a href="{{ url('laporanKeuangan/penerimaan') }}" class="btn btn-sm btn-info float-right">Rincian</a>
+                                    <a id="penerimaanExcel" class="btn btn-sm btn-success float-right"><i class="fas fa-file-excel"></i></a>
+                                    <a id="penerimaanPdf" class="btn btn-sm btn-danger float-right mx-1"><i class="fas fa-file-pdf"></i></a>
+                                    <a href="{{ url('laporanKeuangan/penerimaan/' . $month . '/' . $year) }}" class="btn btn-sm btn-info float-right">Rincian</a>
                                 </td>
                             </tr>
                             @foreach($detailLaporan as $detail)
@@ -47,9 +47,9 @@
                                 <td style="vertical-align: middle !important;"><h4><b>Total Pengeluaran</b></h4></td>
                                 <td style="text-align: right; vertical-align: middle !important;"><h4><b>Rp {{ number_format($rekapBulanan[0]->total_pengeluaran ?? 0) }}</b></h4></td>
                                 <td style="vertical-align: middle !important;">
-                                    <a href="#" class="btn btn-sm btn-success float-right"><i class="fas fa-file-excel"></i></a>
-                                    <a href="#" class="btn btn-sm btn-danger float-right mx-1"><i class="fas fa-file-pdf"></i></a>
-                                    <a href="{{ url('laporanKeuangan/jasaMedis') }}" class="btn btn-sm btn-info float-right">Rincian</a>
+                                    <a id="pengeluaranExcel" class="btn btn-sm btn-success float-right"><i class="fas fa-file-excel"></i></a>
+                                    <a id="pengeluaranPdf" class="btn btn-sm btn-danger float-right mx-1"><i class="fas fa-file-pdf"></i></a>
+                                    <a href="{{ url('laporanKeuangan/jasaMedis/' . $month . '/' . $year) }}" class="btn btn-sm btn-info float-right">Rincian</a>
                                 </td>
                             </tr>
                             <tr>
@@ -111,6 +111,19 @@
         @endif
     });
 
+    $('#penerimaanPdf').on('click', function() {
+        exportPdfPenerimaan();
+    });
+    $('#penerimaanExcel').on('click', function() {
+        exportExcelPenerimaan();
+    });
+    $('#pengeluaranPdf').on('click', function() {
+        exportPdfJasaMedis();
+    });
+    $('#pengeluaranExcel').on('click', function() {
+        exportExcelJasaMedis();
+    });
+
     function approvalConfirmation(iteration)
     {
         swal({
@@ -159,6 +172,32 @@
                 });
             }
         });
+    }
+
+    function exportExcelPenerimaan() {
+            var tanggal_awal  = "{{ $tanggalAwal }}"; 
+            var tanggal_akhir = "{{ $tanggalAkhir }}";
+            window.location = '{{ url("laporanKeuangan/penerimaan/dataExcel?") }}' + 'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir;
+        }
+
+    function exportPdfPenerimaan() {
+        var tanggal_awal  = "{{ $tanggalAwal }}";
+        var tanggal_akhir = "{{ $tanggalAkhir }}";
+        window.open ('{{ url("laporanKeuangan/penerimaan/dataPdf?") }}' +  
+        'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir);
+    }
+
+    function exportExcelJasaMedis() {
+        var tanggal_awal  = "{{ $tanggalAwal }}";
+        var tanggal_akhir = "{{ $tanggalAkhir }}";
+        window.location = '{{ url("laporanKeuangan/jasaMedis/dataExcel?") }}' + 'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir;
+    }
+
+    function exportPdfJasaMedis() {
+        var tanggal_awal  = "{{ $tanggalAwal }}";
+        var tanggal_akhir = "{{ $tanggalAkhir }}";
+        window.open ('{{ url("laporanKeuangan/jasaMedis/dataPdf?") }}' +  
+        'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir);
     }
 </script>
 @endpush
