@@ -35,12 +35,12 @@
     @if($showNotification) 
         <div class="row">
             <div class="col-md-12">
-                <div class="card text-center" @if($typeApproval == 'due') style="border: #f0ad4e 2px solid;" @else style="border: #f04e4e 2px solid;" @endif>
+                <div class="card text-center">
                     <div class="card-body">
-                        <h4><b>Laporan Keuangan periode {{ Carbon\Carbon::createFromDate($year, $month)->locale('id')->isoFormat('MMMM YYYY') }} sudah dibuat,  sudah bisa dilakukan persetujuan</b></h4>
+                        <h4><b>{{ $notifMsg }}</b></h4>
                     </div>
                     <div class="card-footer">
-                        <a href="{{ url('dashboard_direksi/approve/' . $month . '/' . $year) }}" class="btn @if($typeApproval == 'due') btn-warning @else btn-danger @endif btn-block">Lihat Laporan Keuangan</a>
+                        <a href="{{ $notifLnk }}" class="btn btn-{{$notifClr}} btn-block">{{ $notifBtn }}</a>
                     </div>
                 </div>  
             </div>
