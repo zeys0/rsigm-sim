@@ -69,7 +69,7 @@
                             </div>
                             <div class="col-md-12 pt-5"> 
                                 <div class="button-group text-right">
-                                    <button class="btn btn-warning">Batal</button>
+                                    <a href="{{ url('/billing') }}"><button type="button" class="btn btn-warning">Batal</button></a>
                                     <button id="btn-simpan" type="button" class="btn btn-success">Simpan</button>
                                 </div>
                             </div>
@@ -117,6 +117,7 @@
         templateSelection: formatRepoSelection 
     });
     function formatRepo(repo) {
+        hasil = repo;
         if (repo.loading) {
             return repo.text;
         }
