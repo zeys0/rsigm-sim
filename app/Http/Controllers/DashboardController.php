@@ -124,7 +124,8 @@ class DashboardController extends Controller
             $result = array(
                 'pendapatan'   => $pendapatan,
                 'pengeluaran'  => $pengeluaran,
-                'status'       => $status
+                'status'       => $status,
+                'periode'      => $request->periode
             );
         }
         return response()->json($result);

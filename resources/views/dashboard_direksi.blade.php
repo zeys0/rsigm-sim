@@ -75,31 +75,58 @@
     </div>
 
     <div class="row">
-        <div class="col">
+        <div class="col-md-6">
             <div class="card">
                 <div class="card-header">
-                    <div class="card-title"> <span id="headerPendapatan">Grafik Pendapatan Periode: </span> 
-                        <button class="btn btn-success btn-sm pull-right" id="modal-detail" data-toggle="modal" data-target="#chartModal"><i class="icon-calendar"></i></button>
+                    <div class="card-title"> <span id="headerPendapatanTahunan">Grafik Pendapatan Periode: </span> 
+                        <button class="btn btn-success btn-sm pull-right" id="modal-detail" data-toggle="modal" data-target="#chartTahunanModal"><i class="icon-calendar"></i></button>
                     </div>
                 </div>
                 <div class="card-body pb-0">
                     <div class="chart-container">
-                        <canvas id="pendapatanChart"></canvas>
+                        <canvas id="pendapatanTahunanChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"> <span id="headerPengeluaranTahunan">Grafik Pengeluaran Periode: </span> 
+                    </div>
+                </div>
+                <div class="card-body pb-0">
+                    <div class="chart-container">
+                        <canvas id="pengeluaranTahunanChart"></canvas>
                     </div>
                 </div>
             </div>
         </div>
     </div>
     <div class="row">
-        <div class="col">
+        <div class="col-md-6">
             <div class="card">
                 <div class="card-header">
-                    <div class="card-title"> <span id="headerPengeluaran">Grafik Pengeluaran Periode: </span> 
+                    <div class="card-title"> <span id="headerPendapatanBulanan">Grafik Pendapatan Periode: </span> 
+                        <button class="btn btn-success btn-sm pull-right" id="modal-detail" data-toggle="modal" data-target="#chartBulananModal"><i class="icon-calendar"></i></button>
                     </div>
                 </div>
                 <div class="card-body pb-0">
                     <div class="chart-container">
-                        <canvas id="pengeluaranChart"></canvas>
+                        <canvas id="pendapatanBulananChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"> <span id="headerPengeluaranBulanan">Grafik Pengeluaran Periode: </span> 
+                    </div>
+                </div>
+                <div class="card-body pb-0">
+                    <div class="chart-container">
+                        <canvas id="pengeluaranBulananChart"></canvas>
                     </div>
                 </div>
             </div>
@@ -109,7 +136,7 @@
 
 
 <!--Modal Grafik-->
-<div class="modal" id="chartModal">
+<div class="modal" id="chartTahunanModal">
     <div class="modal-dialog modal-dialog-centered modal-sm">
         <div class="modal-content ">
             <div id="header-modal" class="modal-header">
@@ -125,21 +152,12 @@
                         <div class="col-12">
                             <div class="form-group">
                                 <div class="col-12 p-0 input-group" id="periode_form">
-                                    <input id="periode_input" name="periode_input" type="text" class="form-control " value="{{date('m-Y')}}" autocomplete="off">
+                                    <input id="periode_input_tahunan" name="periode_input" type="text" class="form-control " value="{{date('Y')}}" autocomplete="off">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text">
                                             <i class="icon-calendar"></i>
                                         </span>
                                     </div>
-                                </div>
-                            </div>
-                            <div class="form_group">
-                                <div class="input-group">
-                                    <select id="listPeriode" class="form-control tidakTampil">
-                                        <option value="" selected disabled hidden>Pilih Periode</option>
-                                        <option value="Bulanan">Bulanan</option>
-                                        <option value="Tahunan">Tahunan</option>
-                                    </select>
                                 </div>
                             </div>
                         </div>
@@ -148,7 +166,42 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Batal</button>
-                <button id="btn-filter" type="button" class="btn btn-primary">Filter</button>
+                <button id="btn-filter-tahunan" type="button" class="btn btn-primary">Filter</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal" id="chartBulananModal">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content ">
+            <div id="header-modal" class="modal-header">
+                <h4 class="modal-title" id="modal-title">Periode </h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="form-detail" data-parsley-validate method="POST" action="">
+                    {{ csrf_field() }}
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-group">
+                                <div class="col-12 p-0 input-group" id="periode_form">
+                                    <input id="periode_input_bulanan" name="periode_input" type="text" class="form-control " value="{{date('m-Y')}}" autocomplete="off">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">
+                                            <i class="icon-calendar"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Batal</button>
+                <button id="btn-filter-bulanan" type="button" class="btn btn-primary">Filter</button>
             </div>
         </div>
     </div>
@@ -183,49 +236,51 @@
 <script src="{{ asset('atlantis/js/atlantis.min.js') }}"></script>
 
 <script type="text/javascript">
-    var pendapatanLineChart; 
-    var pengeluaranLineChart;
+    var pendapatanBulananLineChart; 
+    var pengeluaranBulananLineChart;
+    var pendapatanTahunanLineChart; 
+    var pengeluaranTahunanLineChart;
     var jumlahPendapatan = 0; 
     var jumlahPengeluaran = 0;
 
     $(document).ready(function () {
-        refreshData();
+        refreshData($('#periode_input_bulanan').val());
+        refreshData($('#periode_input_tahunan').val());
     });
 
-    $("#periode_input").datepicker( {
+    $("#periode_input_bulanan").datepicker( {
         format: "mm-yyyy",
         viewMode: "months", 
         minViewMode: "months"
     });  
+    $("#periode_input_tahunan").datepicker( {
+        format: "yyyy",
+        viewMode: "years", 
+        minViewMode: "years"
+    });  
 
-    $('#periode_input').on('change', function() {
-        $('#listPeriode').removeClass('tidakTampil');
-        let tanggalAwal = $('#periode_input').val();
-        $('#listPeriode').change( function(){
-            if ($('#listPeriode').val() == 'Tahunan' ) {
-                let tanggal =  $('#periode_input').val().slice(-4); 
-                $('#periode_input').val(tanggal);  
-            } else if ($('#listPeriode').val() == 'Bulanan') {
-                $('#periode_input').val(tanggalAwal);
-            }
-        });
-
+    $('#btn-filter-bulanan').click(function(){
+        pendapatanBulananLineChart.destroy();
+        pengeluaranBulananLineChart.destroy();
+        refreshData($('#periode_input_bulanan').val());
+        $('#chartBulananModal').modal('hide');
     });
 
-    $('#btn-filter').click(function(){
-        pendapatanLineChart.destroy();
-        pengeluaranLineChart.destroy();
-        refreshData();
-        $('#chartModal').modal('hide');
+    $('#btn-filter-tahunan').click(function(){
+        pendapatanTahunanLineChart.destroy();
+        pengeluaranTahunanLineChart.destroy();
+        refreshData($('#periode_input_tahunan').val());
+        $('#chartTahunanModal').modal('hide');
     });
 
-    function refreshData() {
+    function refreshData(periode) {
+        console.log(periode);
         $.ajax({
             url: "{{ url('dashboard_direksi/getGrafik') }}", 
             headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
             type: "POST",
             data: {
-                'periode': $('#periode_input').val(),
+                'periode': periode,
             }, 
             success: function (response) { 
                 var tanggal     = new Array();
@@ -235,8 +290,10 @@
                 var labelPengeluaran = "pengeluaran"; 
                 var colorPendapatan =  "#1d7af3";
                 var colorPengeluaran = "#FF0000";
-                pendapatanLineChart = document.getElementById('pendapatanChart').getContext('2d');
-                pengeluaranLineChart = document.getElementById('pengeluaranChart').getContext('2d');
+                pendapatanBulananLine = document.getElementById('pendapatanBulananChart').getContext('2d');
+                pendapatanTahunanLine = document.getElementById('pendapatanTahunanChart').getContext('2d');
+                pengeluaranBulananLine = document.getElementById('pengeluaranBulananChart').getContext('2d');
+                pengeluaranTahunanLine = document.getElementById('pengeluaranTahunanChart').getContext('2d');
 
                 if(response.status == 'bulanan') 
                 {
@@ -244,7 +301,7 @@
                     let lastDate = response.tanggalAkhir;
                     let dates = [ ...Array(
                     Date.parse(lastDate)/86400000 - Date.parse(firstDate)/86400000 + 1).keys()    
-                    ].map(k => new Date(
+                    ].map(k => new Date( 
                         86400000*k+Date.parse(firstDate)
                     ).toISOString().slice(0,10));
                     let res = []; 
@@ -274,8 +331,8 @@
                         tanggal.push(a.tanggal);
                         pendapatan.push(a.pendapatan);
                         pengeluaran.push(a.pengeluaran);
-                    });
-
+                    }); console.log(res);
+                    
                     var tanggalTampil = new Array();
                     tanggal.forEach(function(a){
                         var tahun = a.slice(0,4);
@@ -284,13 +341,13 @@
                         var ar = hari +"-"+ bulan +"-"+ tahun;
                         tanggalTampil.push(ar);
                     });
-                    pendapatanChart(pendapatanLineChart, tanggalTampil, pendapatan, labelPendapatan, colorPendapatan); 
-                    pengeluaranChart(pengeluaranLineChart, tanggalTampil, pengeluaran, labelPengeluaran, colorPengeluaran); 
+                    pendapatanBulananChart(pendapatanBulananLine, tanggalTampil, pendapatan, labelPendapatan, colorPendapatan); 
+                    pengeluaranBulananChart(pengeluaranBulananLine, tanggalTampil, pengeluaran, labelPengeluaran, colorPengeluaran); 
                     $('#pendapatan').html("Rp. "+numeral(jumlahPendapatan).format('0,0'));
                     $('#pengeluaran').html("Rp. "+numeral(jumlahPengeluaran).format('0,0'));
                     $('#periode').html(response.periode);
-                    $('#headerPendapatan').html("Grafik Pendapatan Periode: "+response.periode);
-                    $('#headerPengeluaran').html("Grafik Pengeluaran Periode: "+response.periode);
+                    $('#headerPendapatanBulanan').html("Grafik Pendapatan Periode: "+response.periode);
+                    $('#headerPengeluaranBulanan').html("Grafik Pengeluaran Periode: "+response.periode);
                 } else if (response.status == 'tahunan') { 
                     let dates = ['Januari','Februari','Maret','April','Mei','Juni', 'Juli','Agustus','September', 'Oktober','November','Desember'];
                     let angkaBulan = ['1','2','3','4','5','6','7','8','9', '10','11','12'];
@@ -315,27 +372,23 @@
                             pengeluaran: angkaBulan[i] == temp ? response.pengeluaran[k++].pengeluaran : 0,
                         }; 
                     }; 
-                    console.log(res);
                     res.forEach(function(a){
                         jumlahPendapatan += Number(a.pendapatan);
                         jumlahPengeluaran += Number(a.pengeluaran);
                         pendapatan.push(a.pendapatan);
                         pengeluaran.push(a.pengeluaran);
                     });
-                    pendapatanChart(pendapatanLineChart, dates, pendapatan, labelPendapatan, colorPendapatan); 
-                    pengeluaranChart(pengeluaranLineChart, dates, pengeluaran, labelPengeluaran, colorPengeluaran); 
-                    $('#pendapatan').html("Rp. "+numeral(jumlahPendapatan).format('0,0'));
-                    $('#pengeluaran').html("Rp. "+numeral(jumlahPengeluaran).format('0,0'));
-                    $('#periode').html($('#periode_input').val());
-                    $('#headerPendapatan').html("Grafik Pendapatan Periode: "+$('#periode_input').val());
-                    $('#headerPengeluaran').html("Grafik Pengeluaran Periode: "+$('#periode_input').val());
+                    pendapatanTahunanChart(pendapatanTahunanLine, dates, pendapatan, labelPendapatan, colorPendapatan); 
+                    pengeluaranTahunanChart(pengeluaranTahunanLine, dates, pengeluaran, labelPengeluaran, colorPengeluaran); 
+                    $('#headerPendapatanTahunan').html("Grafik Pendapatan Periode: "+response.periode);
+                    $('#headerPengeluaranTahunan').html("Grafik Pengeluaran Periode: "+response.periode);
                 }
             }   
         });        
     }
 
-    function pendapatanChart(chart, waktu, data, label, color) {
-        pendapatanLineChart = new Chart(chart, {
+    function pendapatanBulananChart(chart, waktu, data, label, color) {
+        pendapatanBulananLineChart = new Chart(chart, {
             type: 'line',
             data: {
                 labels: waktu,
@@ -387,8 +440,114 @@
             }
         });
     }
-    function pengeluaranChart(chart, waktu, data, label, color) {
-        pengeluaranLineChart = new Chart(chart, {
+    function pendapatanTahunanChart(chart, waktu, data, label, color) {
+        pendapatanTahunanLineChart = new Chart(chart, {
+            type: 'line',
+            data: {
+                labels: waktu,
+                datasets: [{
+                    label: label,
+                    borderColor: color,
+                    pointBorderColor: "#FFF",
+                    pointBackgroundColor: color,
+                    pointBorderWidth: 2,
+                    pointHoverRadius: 4,
+                    pointHoverBorderWidth: 1,
+                    pointRadius: 4,
+                    backgroundColor: 'transparent',
+                    fill: true,
+                    borderWidth: 2,
+                    data: data
+                }]
+            },
+            options : {
+                responsive: true, 
+                scales: {
+                yAxes: [{
+                    ticks: {
+                    beginAtZero:true,
+                    }
+                }]
+            },
+                maintainAspectRatio: false,
+                legend: {
+                position: 'bottom',
+                display: false,
+                labels : {
+                            padding: 10,
+                            fontColor: color,
+                    }   
+                },
+                tooltips: {
+                    bodySpacing: 4,
+                    mode:"nearest", 
+                    intersect: 0,
+                    position:"nearest",
+                    xPadding:10,
+                    yPadding:10,
+                    caretPadding:10
+                },
+                layout:{
+                    padding:{left:15,right:15,top:15,bottom:15}
+                }   
+            }
+        });
+    }
+    function pengeluaranBulananChart(chart, waktu, data, label, color) {
+        pengeluaranBulananLineChart = new Chart(chart, {
+            type: 'line',
+            data: {
+                labels: waktu,
+                datasets: [{
+                    label: label,
+                    borderColor: color,
+                    pointBorderColor: "#FFF",
+                    pointBackgroundColor: color,
+                    pointBorderWidth: 2,
+                    pointHoverRadius: 4,
+                    pointHoverBorderWidth: 1,
+                    pointRadius: 4,
+                    backgroundColor: 'transparent',
+                    fill: true,
+                    borderWidth: 2,
+                    data: data
+                }]
+            },
+            options : {
+                responsive: true, 
+                scales: {
+                yAxes: [{
+                    ticks: {
+                    beginAtZero:true,
+                    }
+                }]
+            },
+                maintainAspectRatio: false,
+                legend: {
+                position: 'bottom',
+                display: false,
+                labels : {
+                            padding: 10,
+                            fontColor: color,
+                    }   
+                },
+                tooltips: {
+                    bodySpacing: 4,
+                    mode:"nearest", 
+                    intersect: 0,
+                    position:"nearest",
+                    xPadding:10,
+                    yPadding:10,
+                    caretPadding:10
+                },
+                layout:{
+                    padding:{left:15,right:15,top:15,bottom:15}
+                }   
+            }
+        });
+    }
+    function pengeluaranTahunanChart(chart, waktu, data, label, color) {
+        pengeluaranTahunanLineChart = new Chart(chart, {
             type: 'line',
             data: {
                 labels: waktu,
