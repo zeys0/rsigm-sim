@@ -188,7 +188,7 @@ class MahasiswaController extends Controller
     public function getTransaksiTerakhir(LogDepositRepository $logDepositRepository)
     {
         
-        $dataTransaksi = $logDepositRepository->getDepositHistory()->limit(10)->orderBy('tanggal', 'DESC')->get();
+        $dataTransaksi = $logDepositRepository->getDepositHistoryUser(65)->limit(10)->orderBy('tanggal', 'DESC')->get();
 
         foreach($dataTransaksi as $dataTransaksis){
             if ($dataTransaksis->deposit_out != 0) {
