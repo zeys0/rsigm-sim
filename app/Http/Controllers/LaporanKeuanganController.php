@@ -95,8 +95,7 @@ class LaporanKeuanganController extends Controller
             $sheet->setCellValue('A' . $row, $number);
             $sheet->setCellValue('B' . $row, Carbon::parse($content->created_at)->locale('id')->isoFormat('Do MMMM YYYY'));
             if ($content->pasien <> null) {
-                $sheet->setCellValue('C' . $row, $content->pasien->nomor_rm);
-                $sheet->setCellValue('D' . $row, $content->pasien->nama);
+                $sheet->setCellValue('C' . $row, $content->pasien->nama);
             }
             $namaDokter     = '';
             foreach ($content->tindakan_karyawan as $listDokter) {
@@ -108,8 +107,8 @@ class LaporanKeuanganController extends Controller
                     }
                 }
             }
-            $sheet->setCellValue('E' . $row, $namaDokter);
-            $sheet->getStyle('E' . $row)->getAlignment()->setWrapText(true);
+            $sheet->setCellValue('D' . $row, $namaDokter);
+            $sheet->setCellValue('E' . $row, "Profit Center");
             $sheet->setCellValue('F' . $row, $content->kode_tindakan);
             $sheet->setCellValue('G' . $row, $content->nama_tindakan);
             $sheet->setCellValue('H' . $row, $content->tarif_pembulatan);
@@ -118,10 +117,11 @@ class LaporanKeuanganController extends Controller
         }
         $row = 10 + $number;
         $sheet->mergeCells('A'.$row.':G'.$row);
-        $sheet->setCellValue('A'. $row, 'GrandTotal');
+        $sheet->setCellValue('A'. $row, 'Total');
         $sheet->getStyle('A'. $row)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
         $sheet->setCellValue('H'. $row, $total_biaya);
         $sheet->getStyle('A'.$row.':H'.$row)->getFont()->setBold(true);
+        $sheet->getStyle('A'.$row.':H'.$row)->getFont()->setSize(11);
         
         $styleArray = [
             'borders' => [
