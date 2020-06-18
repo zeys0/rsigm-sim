@@ -185,10 +185,10 @@ class MahasiswaController extends Controller
         return view('pages.mahasiswa.top_up_dgm');
     }
 
-    public function getTransaksiTerakhir(LogDepositRepository $logDepositRepository)
+    public function getTransaksiTerakhir($id, LogDepositRepository $logDepositRepository)
     {
         
-        $dataTransaksi = $logDepositRepository->getDepositHistoryUser(65)->limit(10)->orderBy('tanggal', 'DESC')->get();
+        $dataTransaksi = $logDepositRepository->getDepositHistoryUser($id)->limit(10)->orderBy('tanggal', 'DESC')->get();
 
         foreach($dataTransaksi as $dataTransaksis){
             if ($dataTransaksis->deposit_out != 0) {

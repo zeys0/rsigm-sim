@@ -209,7 +209,7 @@
     function getTransaksi(id) {
         $.ajax({
             type:'POST',
-            url: "{{ url('billing/transaksi/terakhir') }}" ,
+            url: "{{ url('billing/transaksi/terakhir') }}/"+ id ,
             success:function(data){
                 console.log(data);
                 var table;
@@ -230,9 +230,6 @@
                                 '</tr>';
                     }
                 });
-
-                console.log(table);
-                
                 $('#transaksi_terakhir').html(table);
                 $('#overlay').hide();
             }
@@ -241,13 +238,18 @@
 
     $('#nama_mahasiswa').change( function ()
     {
+        $('#saldo_mahasiswa').val(numeral(hasil.deposit).format('0,0'));
+        detailMahasiswa();
+    });
+
+    function detailMahasiswa(){
         $('#overlay').show();
         $('#email_mahaiswa').val(hasil.email);
         $('#id').val(hasil.id);
+        $('#saldo').val('0');
         $('#nomor_mahasiswa').val(hasil.username);
-        $('#saldo_mahasiswa').val(numeral(hasil.deposit).format('0,0')); 
         getTransaksi(hasil.id);
-    });
+    }
 
     $('#btn-simpan').click(function() 
     {
@@ -285,7 +287,13 @@
                                 type: 'success',
                                 icon: 'success'
                             });
-                            location.reload();
+
+                            var saldo = $('#saldo_mahasiswa').val().replace(',', '');
+                            var top_up = $('#saldo').val().replace(',', '');
+                             var total = parseInt(saldo) + parseInt(top_up);
+                            $('#saldo_mahasiswa').val(numeral(total).format('0,0'));
+
+                            detailMahasiswa();
                         } else {
                             $('#overlay').hide();
                             swal({
@@ -293,7 +301,7 @@
                                 type: 'error',
                                 icon: 'error' 
                             });
-                            location.reload();
+
                         }
                     }
                 })

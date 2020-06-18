@@ -278,7 +278,7 @@ Route::group(
                         Route::get('getDataPasien', 'BillingController@getDataPasien');
                         Route::post('createBilling', 'BillingController@createFormKlinikIntegrasi');
 
-                        Route::post('transaksi/terakhir', 'MahasiswaController@getTransaksiTerakhir');
+                        Route::post('transaksi/terakhir/{id}', 'MahasiswaController@getTransaksiTerakhir');
                         Route::get('top-up', 'MahasiswaController@topUpMahasiswa');
                         Route::post('deposit', 'MahasiswaController@insertSaldo');
                     }
