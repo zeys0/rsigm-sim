@@ -18,7 +18,7 @@
 
 <div class="page-inner mt--5">
     <div class="row mt--2">
-        <div class="col-md-12">
+        <div class="col-md-6">
             <div class="card full-height">
                 <div class="card-body">  
                     <form id="saldo-form" data-parsley-validate>
@@ -78,6 +78,32 @@
                 </div>
             </div>
         </div>
+        <div class="col-md-6">
+            <div class="card full-height">
+                <div class="card-header">
+                    <h3>10 Transaksi Terakhir</h3>
+                </div>
+                <div class="card-body">
+                    <div class="table-responseive">
+                        <table class="table">
+                            <thead>
+                                <th>No</th>
+                                <th>Tanggal</th>
+                                <th>Keterangan</th>
+                                <th>Masuk</th>
+                                <th>Keluar</th>
+                                <th>Saldo</th>
+                            </thead>
+                            <tbody id="transaksi_terakhir">
+                                <tr>
+                                    <td colspan="6" style="text-align: center;">Belum ada data</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -90,7 +116,12 @@
     $(document).ready(function(){
         $('#saldo-form').parsley().validate();
     });
-     
+
+    
+    function number_format() {
+        $('#harga_jual_asli').val(numeral($('#harga_jual').val()).value());
+    }
+
     $('#nama_mahasiswa').select2({
         placeholder: "Pilih Nama Mahasiswa" ,
         ajax: {
@@ -143,12 +174,79 @@
         return repo.name || repo.name;
     }
 
+    function formatDate(date) {
+        var month = new Array();
+            month[0] = "Jan";
+            month[1] = "Febr";
+            month[2] = "Mar";
+            month[3] = "Apr";
+            month[4] = "May";
+            month[5] = "Jun";
+            month[6] = "Jul";
+            month[7] = "Aug";
+            month[8] = "Sep";
+            month[9] = "Oct";
+            month[10] = "Nov";
+            month[11] = "Dec";
+
+        var d = new Date(date),
+            month = month[d.getMonth()],
+            day = d.getDate(),
+            year = d.getFullYear();
+
+        if (month.length < 2) month = '0' + month;
+        if (day.length < 2) day = '0' + day;
+
+        return [day, month, year ].join(' ');
+    }
+    
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
+
+    function getTransaksi(id) {
+        $.ajax({
+            type:'POST',
+            url: "{{ url('billing/transaksi/terakhir') }}" ,
+            success:function(data){
+                console.log(data);
+                var table;
+                $.each( data.dataTransaksi, function( key, value ) {
+                    key++;
+                    if(value){
+                        table += "<tr>"+
+                                "<td>"+key+"</td>"+
+                                "<td>"+formatDate(value.tanggal)+"</td>"+
+                                "<td>"+value.keterangan+"</td>"+
+                                "<td>"+numeral(value.deposit_in).format('0,0')+"</td>"+
+                                "<td>"+numeral(value.deposit_out).format('0,0')+"</td>"+
+                                "<td>"+numeral(value.saldo).format('0,0')+"</td>"+
+                             "</tr>";
+                    }else{
+                        table = '<tr>'+
+                                    '<td colspan="6" style="text-align: center;">Belum ada data</td>'
+                                '</tr>';
+                    }
+                });
+
+                console.log(table);
+                
+                $('#transaksi_terakhir').html(table);
+                $('#overlay').hide();
+            }
+        });
+    }
+
     $('#nama_mahasiswa').change( function ()
     {
+        $('#overlay').show();
         $('#email_mahaiswa').val(hasil.email);
         $('#id').val(hasil.id);
         $('#nomor_mahasiswa').val(hasil.username);
         $('#saldo_mahasiswa').val(numeral(hasil.deposit).format('0,0')); 
+        getTransaksi(hasil.id);
     });
 
     $('#btn-simpan').click(function() 
