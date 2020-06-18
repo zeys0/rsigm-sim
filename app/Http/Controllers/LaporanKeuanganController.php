@@ -78,6 +78,9 @@ class LaporanKeuanganController extends Controller
         $dataPendapatan = LogTindakan::where(DB::raw('LEFT(created_at, 10)'), '>=', date('Y-m-d', strtotime($request->tanggal_awal)))
             ->where(DB::raw('LEFT(created_at, 10)'), '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))
             ->get();
+        
+        $dataPerProfitCenter = LogTindakan::where(DB::raw('LEFT(created_at, 10)'), '>=', date('Y-m-d', strtotime($request->tanggal_awal)))
+        ->where(DB::raw('LEFT(created_at, 10)'), '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))->groupBy('log_type')->selectRaw('log_type, SUM(tarif_pembulatan) as total')->get();        
 
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         header('Content-Disposition: attachment; filename="laporan_keuangan_penerimaan_' . date('YmdHis') . '.xlsx"');
@@ -131,6 +134,47 @@ class LaporanKeuanganController extends Controller
             ]
         ];
         $sheet->getStyle('A11:H' . $row)->applyFromArray($styleArray);
+
+        $profitRow = 13 + $number;
+        $initialProfitRow = $profitRow + 1;
+        $numRow = 1;
+        $sheet->mergeCells('A' . $profitRow . ':C' . $profitRow);
+        $sheet->setCellValue('A' . $profitRow, 'Detail per Profit Center');
+        $sheet->getStyle('A'. $profitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_LEFT);
+        $sheet->getStyle('A' . $profitRow . ':C' . $profitRow)->getFont()->setBold(true);
+        $sheet->getStyle('A' . $profitRow . ':C' . $profitRow)->getFont()->setSize(11);
+
+        $sheet->setCellValue('A' . $initialProfitRow, "No");
+        $sheet->setCellValue('B' . $initialProfitRow, "Profit Center");
+        $sheet->setCellValue('C' . $initialProfitRow, "Total");
+        $sheet->getStyle('A' . $initialProfitRow)->getFont()->setBold(true);
+        $sheet->getStyle('A' . $initialProfitRow)->getFont()->setSize(11);
+        $sheet->getStyle('A' . $initialProfitRow)->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID);
+        $sheet->getStyle('A' . $initialProfitRow)->getFill()->getStartColor()->setRGB('CCCCCC');
+        $sheet->getStyle('A' . $initialProfitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
+        $sheet->getStyle('B' . $initialProfitRow)->getFont()->setBold(true);
+        $sheet->getStyle('B' . $initialProfitRow)->getFont()->setSize(11);
+        $sheet->getStyle('B' . $initialProfitRow)->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID);
+        $sheet->getStyle('B' . $initialProfitRow)->getFill()->getStartColor()->setRGB('CCCCCC');
+        $sheet->getStyle('B' . $initialProfitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
+        $sheet->getStyle('C' . $initialProfitRow)->getFont()->setBold(true);
+        $sheet->getStyle('C' . $initialProfitRow)->getFont()->setSize(11);
+        $sheet->getStyle('C' . $initialProfitRow)->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID);
+        $sheet->getStyle('C' . $initialProfitRow)->getFill()->getStartColor()->setRGB('CCCCCC');
+        $sheet->getStyle('C' . $initialProfitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
+        $profitRow = $initialProfitRow + 1;
+
+        foreach ($dataPerProfitCenter as $profit) {
+            $sheet->setCellValue('A' . $profitRow, $numRow++);
+            $sheet->setCellValue('B' . $profitRow, $profit->log_type);
+            $sheet->getStyle('B' . $profitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_LEFT);
+            $sheet->setCellValue('C' . $profitRow, number_format($profit->total));
+            $sheet->getStyle('C' . $profitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
+            $profitRow++;
+        }
+
+        $sheet->getStyle('A' . $initialProfitRow . ':C' . ($profitRow-1))->applyFromArray($styleArray);
+
 
         ob_end_clean();
         $writer = new Xlsx($spreadsheet);
