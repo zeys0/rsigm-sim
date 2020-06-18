@@ -10,7 +10,7 @@
     <div class="page-inner py-5">
         <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
             <div>
-                <h2 class="text-white pb-2 fw-bold">Setting Aproval Keuangan Direksi</h2>
+                <h2 class="text-white pb-2 fw-bold">Pengaturan Aproval Keuangan Direksi</h2>
             </div>
             <div class="ml-md-auto py-2 py-md-0">
                 <button type="button" id="btn-tambah" class="btn btn-white btn-border btn-round mr-2"
@@ -33,7 +33,7 @@
                                 <tr>
                                     <th>No</th>
                                     <th>Tingkat</th>
-                                    <th>Karyawan</th>
+                                    <th>Nama</th>
                                     <th>Jabatan</th>
                                     <th><i class="icon-grid"></i></th>
                                 </tr>
