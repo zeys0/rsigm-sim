@@ -16,11 +16,11 @@ class transaksiTopUpEmail extends Mailable
      *
      * @return void
      */
-    public $data;
+    public $mail;
 
-    public function __construct($data)
+    public function __construct($mail)
     {
-        $this->data = $data;
+        $this->mail = $mail;
     }
 
     /**
@@ -30,9 +30,12 @@ class transaksiTopUpEmail extends Mailable
      */
     public function build()
     {
+        
         return $this->from('mifjak1@gmail.com')
                         ->view('mail.transaksiTopUpEmail')
                         ->subject('Info TopUp')
-                        ->with($data);;
+                        ->with([
+                             'mail' => $this->mail
+                            ]);
     }
 }
