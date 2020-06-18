@@ -108,7 +108,7 @@ class LaporanKeuanganController extends Controller
                 }
             }
             $sheet->setCellValue('D' . $row, $namaDokter);
-            $sheet->setCellValue('E' . $row, "Profit Center");
+            $sheet->setCellValue('E' . $row, $content->log_type);
             $sheet->setCellValue('F' . $row, $content->kode_tindakan);
             $sheet->setCellValue('G' . $row, $content->nama_tindakan);
             $sheet->setCellValue('H' . $row, $content->tarif_pembulatan);
