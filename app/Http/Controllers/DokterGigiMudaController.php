@@ -52,7 +52,7 @@ class DokterGigiMudaController extends Controller
         }
        
 
-        return view('pages.mahasiswa.index_dgm', compact('dataPasien', 'dataPengeluaran', 'month', 'semester', 'riwayatPengeluaran', 'dataTransaksi', 'saldo'));
+        return view('pages.mahasiswa.index_dgm', compact('dataPengeluaran', 'month', 'semester', 'riwayatPengeluaran', 'dataTransaksi', 'saldo'));
     }
 
     /**
