@@ -9,6 +9,9 @@ use Illuminate\Support\Facades\Auth;
 
 use App\Http\Responses\SelectOptionResponse;
 
+use Illuminate\Support\Facades\Mail;
+use App\Mail\transaksiTopUpEmail;
+
 use App\Users;
 use App\LogDeposit;
 
@@ -219,7 +222,7 @@ class MahasiswaController extends Controller
         DB::beginTransaction();
         try {
 
-            logDeposit::create(
+            $logDeposit = logDeposit::create(
                 [
                     'mahasiswa_id' => $request->id,
                     'tanggal'      => date('Y-m-d H:i:s'),
@@ -232,6 +235,10 @@ class MahasiswaController extends Controller
                     'user_id'      => Auth::user()->id
                 ]
             );
+
+            $user = Users::findOrFail($request->id);
+
+            Mail::to($user->email)->send(new transaksiTopUpEmail($logDeposit));
 
             Users::where('id', $request->id)->increment('deposit', CustomHelpers::parseNumber($request->saldo));
 
