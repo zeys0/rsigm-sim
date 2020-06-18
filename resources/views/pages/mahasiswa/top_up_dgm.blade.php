@@ -112,7 +112,7 @@
             },
             cache: true
         },
-        minimumInputLength: 3,
+        minimumInputLength: 0,
         templateResult: formatRepo,
         templateSelection: formatRepoSelection 
     });

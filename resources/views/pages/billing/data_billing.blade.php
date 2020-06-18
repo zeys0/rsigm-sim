@@ -606,7 +606,7 @@
             cache: true
         },
         placeholder: '-- Nomor RM / Nama Pasien --',
-        minimumInputLength: 3,
+        minimumInputLength: 0,
         templateResult: formatRepo,
         templateSelection: formatRepoSelection
     });

@@ -332,7 +332,7 @@
             cache: true
         },
         placeholder: '-- Pilih Provinsi --',
-        minimumInputLength: 3,
+        minimumInputLength: 0,
         templateResult: formatRepoWilayahProvinsi,
         templateSelection: formatRepoSelection
     });
@@ -381,7 +381,7 @@
             cache: true
         },
         placeholder: '-- Pilih Kota --',
-        minimumInputLength: 3,
+        minimumInputLength: 0,
         templateResult: formatRepoWilayahKota,
         templateSelection: formatRepoSelection
     });
@@ -433,7 +433,7 @@
             cache: true
         },
         placeholder: '-- Pilih Kecamatan --',
-        minimumInputLength: 3,
+        minimumInputLength: 0,
         templateResult: formatRepoWilayahKecamatan,
         templateSelection: formatRepoSelection
     });
@@ -489,7 +489,7 @@
             cache: true
         },
         placeholder: '-- Pilih Kelurahan --',
-        minimumInputLength: 3,
+        minimumInputLength: 0,
         templateResult: formatRepoWilayahKelurahan,
         templateSelection: formatRepoSelection
     });

@@ -696,7 +696,7 @@
             cache: true
         },
         placeholder: '-- Pilih Nama Pasien --',
-        minimumInputLength: 3,
+        minimumInputLength: 0,
         templateResult: formatRepo,
         templateSelection: formatRepoSelection
     });

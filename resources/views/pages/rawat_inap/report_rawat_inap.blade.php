@@ -159,7 +159,7 @@
                         }, 
                         cache: true
                     },
-                    minimumInputLength: 3,
+                    minimumInputLength: 0,
                     placeholder: "Pilih Semua",
                     allowClear: true
 
@@ -186,7 +186,7 @@
                         cache: true
                     },
                     placeholder: "Pilih Semua",
-                    minimumInputLength: 3,
+                    minimumInputLength: 0,
                     allowClear: true
                 });
 
