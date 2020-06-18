@@ -79,8 +79,21 @@ class LaporanKeuanganController extends Controller
             ->where(DB::raw('LEFT(created_at, 10)'), '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))
             ->get();
         
-        $dataPerProfitCenter = LogTindakan::where(DB::raw('LEFT(created_at, 10)'), '>=', date('Y-m-d', strtotime($request->tanggal_awal)))
-        ->where(DB::raw('LEFT(created_at, 10)'), '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))->groupBy('log_type')->selectRaw('log_type, SUM(tarif_pembulatan) as total')->get();        
+        $dataPerProfitCenter = DB::select(
+            "SELECT
+            CASE
+                WHEN lt.log_type = 'Spesialis' THEN (SELECT md.nama FROM log_spesialis sp  JOIN master_unit mu ON sp.unit_id = mu.id LEFT JOIN master_departemen md ON mu.departemen_id = md.id  WHERE sp.id = lt.log_id)
+                WHEN lt.log_type = 'Rawat Inap' THEN 'Rawat Inap'
+                WHEN lt.log_type = 'IGD' THEN 'IGD'
+                ELSE 'Not found'
+            END as nama_unit,
+            SUM(lt.tarif_pembulatan) as total
+            FROM log_tindakan lt
+            WHERE
+                LEFT(lt.created_at, 10) >= '$request->tanggal_awal' AND
+                LEFT(lt.created_at, 10) <= '$request->tanggal_akhir'
+            GROUP BY nama_unit"
+        );
 
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         header('Content-Disposition: attachment; filename="laporan_keuangan_penerimaan_' . date('YmdHis') . '.xlsx"');
@@ -166,7 +179,7 @@ class LaporanKeuanganController extends Controller
 
         foreach ($dataPerProfitCenter as $profit) {
             $sheet->setCellValue('A' . $profitRow, $numRow++);
-            $sheet->setCellValue('B' . $profitRow, $profit->log_type);
+            $sheet->setCellValue('B' . $profitRow, $profit->nama_unit);
             $sheet->getStyle('B' . $profitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_LEFT);
             $sheet->setCellValue('C' . $profitRow, number_format($profit->total));
             $sheet->getStyle('C' . $profitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
