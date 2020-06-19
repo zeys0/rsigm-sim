@@ -55,8 +55,8 @@ class DireksiController extends Controller
             SUM(lk.tarif_pembulatan) as pendapatan
             FROM laporan_keuangan lk
             WHERE
-                YEAR(lk.created_at) = 2020 AND
-                MONTH(lk.created_at) = 4
+                YEAR(lk.created_at) = $year AND
+                MONTH(lk.created_at) = $month
             GROUP BY nama_unit"
         );
 
@@ -146,7 +146,7 @@ class DireksiController extends Controller
                     'karyawan_id' => $request->karyawan_id,
                     'jabatan'     => $request->jabatan,
                     'tingkat'     => $request->tingkat,
-                    'keterangan'  => 'Keterangan', 
+                    'keterangan'  => '', 
                     'updated_by'   => Auth::user()->id,
 
                 ]
