@@ -43,12 +43,7 @@ class DokterGigiMudaController extends Controller
         $dataTransaksi = $logDepositRepository->getDepositHistory()->limit(10)->orderBy('tanggal', 'DESC')->get();
         
         foreach($dataTransaksi as $dataTransaksis){
-            if ($dataTransaksis->deposit_out != 0) {
-                $dataTransaksis->saldo = $logDepositRepository->getSaldo($dataTransaksis->tanggal, $dataTransaksis->deposit_out);
-            } else {
-                $dataTransaksis->saldo = $logDepositRepository->getSaldo($dataTransaksis->tanggal);
-            }
-            
+                $dataTransaksis->saldo = $logDepositRepository->getSaldo($dataTransaksis->tanggal, Auth()->user()->id, $dataTransaksis->deposit_out);
         }
        
 
@@ -227,10 +222,11 @@ class DokterGigiMudaController extends Controller
                     'saldo',
                     function ($dataTransaksi) use ($logDepositRepository) {
                         if ($dataTransaksi->deposit_out != 0) {
-                            $saldo = $logDepositRepository->getSaldo($dataTransaksi->tanggal, $dataTransaksi->deposit_out);
+                            $saldo = $logDepositRepository->getSaldo($dataTransaksi->tanggal, Auth()->user()->id, $dataTransaksi->deposit_out);
                         } else {
-                            $saldo = $logDepositRepository->getSaldo($dataTransaksi->tanggal);
+                            $saldo = $logDepositRepository->getSaldo($dataTransaksi->tanggal, Auth()->user()->id);
                         }
+                        
                         return number_format($saldo);
                     }
                 )
