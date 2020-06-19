@@ -39,9 +39,10 @@
                 <tr>
                     <td>
                         <div style="padding: 0px 40px;">
-                            <div>Mohon Maaf untuk saldo anda kurang dari 500.000.</div>
-                            <div>Mohon untuk segera lakukan isi ulang saldo.</div>
-                            <div style="margin-top:40px;"> Terimakasih. </div>
+                            <div>Dear {{ $mail['user']->name }},</div>
+                            <div style="margin-top:20px;">Saldo ada saat ini sudah Rp {{ number_format($mail['user']->deposit) }}. Mohon untuk segera melakukan isi ulang saldo melalui kasir RSIGM Sultan Agung.</div>
+                            <div style="margin-top:40px;"> Terima Kasih,</div>
+                            <div>SIM RSIGM Sultan Agung. </div>
                         </div>
                     </td>
                 </tr>

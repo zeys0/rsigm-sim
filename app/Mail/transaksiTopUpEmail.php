@@ -6,6 +6,7 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Auth;
 
 class transaksiTopUpEmail extends Mailable
 {
@@ -31,7 +32,7 @@ class transaksiTopUpEmail extends Mailable
     public function build()
     {
         
-        return $this->from('mifjak1@gmail.com')
+        return $this->from(Auth::user()->email)
                         ->view('mail.transaksiTopUpEmail')
                         ->subject('Info TopUp')
                         ->with([

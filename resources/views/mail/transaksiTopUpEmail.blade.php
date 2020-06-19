@@ -34,11 +34,20 @@
     </page_header>
 
     <page_footer>
-        <table cellpadding="0" cellspacing="0" style="margin-top:30px;">
-            <tr>
-                <td style="text-align: center;">Terimakasi, saldo anda bertambah sebanyak Rp.300.000</td>
-            </tr>
-        </table>
+        <div style="text-align:center;">
+            <table cellpadding="0" cellspacing="0" style="margin-top:30px;">
+                <tr>
+                    <td>
+                        <div style="padding: 0px 40px;">
+                            <div>Dear {{ $mail['user']->name }},</div>
+                            <div style="margin-top:20px;">Terimakasih telah melakukan pengisian saldo, untuk saat ini saldo anda Rp. {{ number_format( $mail['user']->deposit + $mail['logDeposit']->deposit_in) }}.</div>
+                            <div style="margin-top:40px;"> Terima Kasih,</div>
+                            <div>SIM RSIGM Sultan Agung. </div>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </div>
     </page_footer>
     
 </page>
