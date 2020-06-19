@@ -22,7 +22,7 @@ class DokterGigiMudaController extends Controller
      * 
      * @return view
      */
-    public function index()
+    public function index(LogDepositRepository $logDepositRepository)
     {
         $month              = Carbon::now()->format('m');
         $year               = Carbon::now()->format('Y');
@@ -40,32 +40,19 @@ class DokterGigiMudaController extends Controller
         }
 
         $dokter_id = Auth()->user()->id;
-        $dataPasien = DB::select(
-            "SELECT
-                a.log_status, b.nomor_pendaftaran, b.datetime, c.nomor_rm, c.nama as nama_pasien, a.log_type
-            FROM
-                riwayat_pasien a
-            INNER JOIN
-                log_pendaftaran b ON a.log_pendaftaran_id = b.id
-            INNER JOIN 
-                pasien c ON b.pasien_id = c.id 
-            WHERE 
-                a.log_type NOT IN ('Billing', 'Farmasi', 'Pendaftaran')
-                AND 1 = 
-                CASE
-                    WHEN a.log_type = 'Spesialis' THEN (SELECT 1 FROM log_spesialis ls WHERE ls.dokter_id = $dokter_id AND a.log_id = ls.id)
-                    WHEN a.log_type = 'Rawat Inap' THEN (SELECT 1 FROM log_rawat_inap lri WHERE lri.dokter_id = $dokter_id AND a.log_id = lri.id)
-                    WHEN a.log_type = 'IGD' THEN (SELECT 1 FROM log_igd li WHERE li.dokter_id = $dokter_id AND a.log_id = li.id)
-                    WHEN a.log_type = 'Oral Screening' THEN (SELECT 1 FROM log_oral_screening los WHERE los.dokter_id = $dokter_id AND a.log_id = los.id)
-                    ELSE 0
-                END
-            ORDER BY
-                b.datetime DESC
-            LIMIT 0, 5
-            "
-        );
+        $dataTransaksi = $logDepositRepository->getDepositHistory()->limit(10)->orderBy('tanggal', 'DESC')->get();
+        
+        foreach($dataTransaksi as $dataTransaksis){
+            if ($dataTransaksis->deposit_out != 0) {
+                $dataTransaksis->saldo = $logDepositRepository->getSaldo($dataTransaksis->tanggal, $dataTransaksis->deposit_out);
+            } else {
+                $dataTransaksis->saldo = $logDepositRepository->getSaldo($dataTransaksis->tanggal);
+            }
+            
+        }
+       
 
-        return view('pages.mahasiswa.index_dgm', compact('dataPasien', 'dataPengeluaran', 'month', 'semester', 'riwayatPengeluaran'));
+        return view('pages.mahasiswa.index_dgm', compact('dataPengeluaran', 'month', 'semester', 'riwayatPengeluaran', 'dataTransaksi'));
     }
 
     /**

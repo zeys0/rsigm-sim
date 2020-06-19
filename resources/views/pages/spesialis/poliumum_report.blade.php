@@ -160,7 +160,7 @@
                         cache: true
                     },
                     placeholder: '-- Tampil semua --',
-                    minimumInputLength: 3,
+                    minimumInputLength: 0,
                     allowClear: true,
                 });
             });

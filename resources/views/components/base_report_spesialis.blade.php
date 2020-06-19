@@ -161,7 +161,7 @@
                 cache: true
             },
             placeholder: "Pilih Semua",
-            minimumInputLength: 3,
+            minimumInputLength: 0,
             allowClear: true
         });
     });

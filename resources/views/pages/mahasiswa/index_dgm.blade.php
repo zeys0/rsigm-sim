@@ -48,29 +48,29 @@
         <div class="col-md-12">
             <div class="card full-height">
                 <div class="card-header">
-                    <h3>5 Pasien Terakhir</h3>
+                    <h3>10 Transaksi Terakhir</h3>
                 </div>
                 <div class="card-body">
                     <div class="table-responseive">
                         <table class="table">
                             <thead>
                                 <th>No</th>
-                                <th>No. Pendaftaran</th>
                                 <th>Tanggal</th>
-                                <th>No. RM</th>
-                                <th>Pasien</th>
-                                <th>Status</th>
+                                <th>Keterangan</th>
+                                <th>Masuk</th>
+                                <th>Keluar</th>
+                                <th>Saldo</th>
                             </thead>
                             <tbody>
-                                @if($dataPasien)
-                                    @foreach($dataPasien as $pasien)
+                                @if($dataTransaksi)
+                                    @foreach($dataTransaksi as $transaksi)
                                         <tr>
                                             <td>{{ $loop->iteration }}</td>
-                                            <td>{{ $pasien->nomor_pendaftaran }}</td>
-                                            <td>{{ $pasien->datetime }}</td>
-                                            <td>{{ $pasien->nomor_rm }}</td>
-                                            <td>{{ $pasien->nama_pasien }}</td>
-                                            <td>{{ $pasien->log_status }}</td>
+                                            <td>{{ date('d M Y', strtotime($transaksi->tanggal)) }}</td>
+                                            <td>{{ $transaksi->keterangan }}</td>
+                                            <td>{{ number_format($transaksi->deposit_in) }}</td>
+                                            <td>{{ number_format($transaksi->deposit_out) }}</td>
+                                            <td>{{ number_format($transaksi->saldo) }}</td>
                                         </tr>
                                     @endforeach
                                 @else
