@@ -19,6 +19,18 @@ class LogDepositRepository
     }
 
     /**
+     * Get Riwayat Deposit User
+     * 
+     * @return object
+     */
+    public function getDepositHistoryUser($id)
+    {
+        return LogDeposit::where('mahasiswa_id', '=', $id)->where('deleted_at', '=', null);
+    }
+
+    
+
+    /**
      * Hitung saldo tiap transaksi
      * 
      * @param $date    menerima tanggal saat itu, saldo akan dihitung sebelum tanggal ini
