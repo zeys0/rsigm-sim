@@ -31,8 +31,8 @@
                                 <td style="vertical-align: middle !important;"><h4><b>Total Pendapatan</b></h4></td>
                                 <td style="text-align: right; vertical-align: middle !important;"><h4><b>Rp {{ number_format($rekapBulanan[0]->total_pendapatan ?? 0) }}</b></h4></td>
                                 <td style="width: 200px; vertical-align: middle !important;">
-                                    <a id="penerimaanExcel" class="btn btn-sm btn-success float-right"><i class="fas fa-file-excel"></i></a>
-                                    <a id="penerimaanPdf" class="btn btn-sm btn-danger float-right mx-1"><i class="fas fa-file-pdf"></i></a>
+                                    <a id="penerimaanExcel" class="btn btn-sm btn-success float-right">Excel</a>
+                                    <a id="penerimaanPdf" class="btn btn-sm btn-danger float-right mx-1">Pdf</a>
                                     <a href="{{ url('laporanKeuangan/penerimaan/' . $month . '/' . $year) }}" class="btn btn-sm btn-info float-right">Rincian</a>
                                 </td>
                             </tr>
@@ -47,8 +47,8 @@
                                 <td style="vertical-align: middle !important;"><h4><b>Total Pengeluaran</b></h4></td>
                                 <td style="text-align: right; vertical-align: middle !important;"><h4><b>Rp {{ number_format($rekapBulanan[0]->total_pengeluaran ?? 0) }}</b></h4></td>
                                 <td style="vertical-align: middle !important;">
-                                    <a id="pengeluaranExcel" class="btn btn-sm btn-success float-right"><i class="fas fa-file-excel"></i></a>
-                                    <a id="pengeluaranPdf" class="btn btn-sm btn-danger float-right mx-1"><i class="fas fa-file-pdf"></i></a>
+                                    <a id="pengeluaranExcel" class="btn btn-sm btn-success float-right">Excel</a>
+                                    <a id="pengeluaranPdf" class="btn btn-sm btn-danger float-right mx-1">Pdf</a>
                                     <a href="{{ url('laporanKeuangan/jasaMedis/' . $month . '/' . $year) }}" class="btn btn-sm btn-info float-right">Rincian</a>
                                 </td>
                             </tr>
