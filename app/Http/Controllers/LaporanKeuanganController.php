@@ -201,6 +201,28 @@ class LaporanKeuanganController extends Controller
             ->make(true);
     }
 
+    public function headerExcelJasaMedis($spreadsheet, $index, $tanggal_awal, $tanggal_akhir) 
+    {
+        $drawing = new Drawing;
+        $drawing->setName('Logo');
+        $drawing->setPath(public_path('images/header.png'));
+        $drawing->setWidthAndHeight(850, 400);
+        $drawing->setCoordinates('A1');  
+        $drawing->setWorksheet($spreadsheet->getActiveSheet($index)->mergeCells('A1:F9')); 
+        $spreadsheet->getDefaultStyle()->getFont()->setName('Times New Roman')->setSize(10);
+        $spreadsheet->getActiveSheet()->getColumnDimension('A')->setWidth(5)->setAutoSize(false);
+        $spreadsheet->getActiveSheet()->getColumnDimension('B')->setWidth(15)->setAutoSize(false);
+        $spreadsheet->getActiveSheet()->getColumnDimension('C')->setWidth(15)->setAutoSize(false);
+        $spreadsheet->getActiveSheet()->getColumnDimension('D')->setWidth(28);
+        $spreadsheet->getActiveSheet()->getColumnDimension('E')->setWidth(30);
+        $spreadsheet->getActiveSheet()->getColumnDimension('F')->setWidth(18);
+        $spreadsheet->getActiveSheet()->getStyle('A11:A13')->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
+        $spreadsheet->getActiveSheet()->mergeCells('A11:F11')->setCellValue('A11', 'Laporan Rincian Jasa Medis');
+        $spreadsheet->getActiveSheet()->getStyle('A11')->getFont()->setSize(12)->setBold(true);
+        $spreadsheet->getActiveSheet()->mergeCells('A13:F13')->setCellValue('A13', 'Periode '.$tanggal_awal.' s.d. '.$tanggal_akhir);
+        $spreadsheet->getActiveSheet()->getStyle('A13')->getFont()->setBold(true);
+    }
+
     public function jasaMedisDataExcel(Request $request)
     {
         $tanggal_awal   = date('Y-m-d', strtotime($request->tanggal_awal));
@@ -243,32 +265,22 @@ class LaporanKeuanganController extends Controller
         $total = 0;
         $nomor = 1 ; 
         $row = 14 ;
+        $index = 0;
 
-        $drawing = new Drawing;
-        $drawing->setName('Logo');
-        $drawing->setPath(public_path('images/header.png'));
-        $drawing->setWidthAndHeight(850, 400);
-        $drawing->setCoordinates('A1');  
-        $drawing->setWorksheet($spreadsheet->getActiveSheet()->mergeCells('A1:F9')); 
 
-        $spreadsheet->getDefaultStyle()->getFont()->setName('Times New Roman')->setSize(10);
-        $spreadsheet->getActiveSheet()->getColumnDimension('A')->setWidth(5)->setAutoSize(false);
-        $spreadsheet->getActiveSheet()->getColumnDimension('B')->setWidth(15)->setAutoSize(false);
-        $spreadsheet->getActiveSheet()->getColumnDimension('C')->setWidth(15)->setAutoSize(false);
-        $spreadsheet->getActiveSheet()->getColumnDimension('D')->setWidth(28);
-        $spreadsheet->getActiveSheet()->getColumnDimension('E')->setWidth(30);
-        $spreadsheet->getActiveSheet()->getColumnDimension('F')->setWidth(18);
-        $spreadsheet->getActiveSheet()->getStyle('A11:A13')->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
-        $spreadsheet->getActiveSheet()->mergeCells('A11:F11')->setCellValue('A11', 'Laporan Rincian Jasa Medis');
-        $spreadsheet->getActiveSheet()->getStyle('A11')->getFont()->setSize(12)->setBold(true);
-        $spreadsheet->getActiveSheet()->mergeCells('A13:F13')->setCellValue('A13', 'Periode '.$tanggal_awal.' s.d. '.$tanggal_akhir);
-        $spreadsheet->getActiveSheet()->getStyle('A13')->getFont()->setBold(true);
+
 
         foreach ($dataJasaMedis as $data) {
             
             if ($dokter == '') {
+
                 $dokter = $data->nama;
+                $title = explode(" ", $dokter);
                 $periode = substr($data->created_at, 0, 7);
+
+                $this->headerExcelJasaMedis($spreadsheet, $index, $tanggal_awal, $tanggal_akhir);
+                $spreadsheet->setActiveSheetIndex($index)->setTitle($title[0]." ".$title[1]." ".$title[2]);
+
                 $spreadsheet->getActiveSheet()->getStyle('B'.$row)->getFont()->setBold(true);
                 $spreadsheet->getActiveSheet()->setCellValue('B'.$row, Carbon::parse(date('d-m-Y', strtotime($periode)))->locale('id')->isoFormat('MMMM YYYY'));
                 $spreadsheet->getActiveSheet()->getStyle('A'.($row+1).':F'.($row+1))->applyFromArray($borderArray);
@@ -314,11 +326,18 @@ class LaporanKeuanganController extends Controller
                 $spreadsheet->getActiveSheet()->mergeCells('E'.($row+4).':F'.($row+11))->setCellValue('E'.($row+4), 'drg. H. Benni Benyamin, M. Biotech');
 
                 $dokter = $data->nama;
-                $row = $row +14;
+                $title = explode(" ", $dokter);
+                $row = 14;
                 $nomor = 1; 
                 $total = 0; 
                 $subTotal = 0; 
                 $periode = substr($data->created_at, 0, 7);
+                $index++;
+
+                $spreadsheet->createSheet();
+                $spreadsheet->setActiveSheetIndex($index);
+                $this->headerExcelJasaMedis($spreadsheet, $index, $tanggal_awal, $tanggal_akhir);
+                $spreadsheet->setActiveSheetIndex($index)->setTitle($title[0]." ".$title[1]." ".$title[2]);
 
                 $spreadsheet->getActiveSheet()->getStyle('B'.$row)->getFont()->setBold(true);
                 $spreadsheet->getActiveSheet()->setCellValue('B'.$row, Carbon::parse(date('d-m-Y', strtotime($periode)))->locale('id')->isoFormat('MMMM YYYY'));
