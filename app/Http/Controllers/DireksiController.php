@@ -44,8 +44,27 @@ class DireksiController extends Controller
                 status_tindakan"
         );
 
+        $detailLaporan = DB::select(
+            "SELECT
+            CASE
+                WHEN lk.log_type = 'Spesialis' THEN (SELECT md.nama FROM log_spesialis sp  JOIN master_unit mu ON sp.unit_id = mu.id LEFT JOIN master_departemen md ON mu.departemen_id = md.id  WHERE sp.id = lk.log_id)
+                WHEN lk.log_type = 'Rawat Inap' THEN 'Rawat Inap'
+                WHEN lk.log_type = 'IGD' THEN 'IGD'
+                ELSE 'Not found'
+            END as nama_unit,
+            SUM(lk.tarif_pembulatan) as pendapatan
+            FROM laporan_keuangan lk
+            WHERE
+                YEAR(lk.created_at) = $year AND
+                MONTH(lk.created_at) = $month
+            GROUP BY nama_unit"
+        );
+
+        $tanggalAwal = Carbon::createFromDate($year, $month)->firstOfMonth()->format('Y-m-d');
+        $tanggalAkhir = Carbon::createFromDate($year, $month)->lastOfMonth()->format('Y-m-d');
+
         $dataApproval = LogPeriode::whereMonth('periode', '=', $month)->whereYear('periode', '=', $year)->has('approval')->where('deleted_at', '=', null)->first();
-        return view('pages.laporan_keuangan.approval_keuangan', compact('month', 'year', 'rekapBulanan', 'dataApproval'));
+        return view('pages.laporan_keuangan.approval_keuangan', compact('month', 'year', 'rekapBulanan', 'dataApproval', 'detailLaporan', 'tanggalAwal', 'tanggalAkhir'));
     }
 
     /**
@@ -127,7 +146,7 @@ class DireksiController extends Controller
                     'karyawan_id' => $request->karyawan_id,
                     'jabatan'     => $request->jabatan,
                     'tingkat'     => $request->tingkat,
-                    'keterangan'  => 'Keterangan', 
+                    'keterangan'  => '', 
                     'updated_by'   => Auth::user()->id,
 
                 ]

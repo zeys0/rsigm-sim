@@ -21,9 +21,12 @@ use PhpOffice\PhpSpreadsheet\Worksheet\Row;
 
 class LaporanKeuanganController extends Controller
 {
-    public function penerimaan() 
+    public function penerimaan($bulan = null, $tahun = null)
     {
-        return view('pages.laporan_keuangan.laporan_keuangan_penerimaan');
+        $tanggalAwal = ($bulan != null && $tahun != null) ? Carbon::createFromDate($tahun, $bulan)->firstOfMonth()->format('Y-m-d') : null;
+        $tanggalAkhir = ($bulan != null && $tahun != null) ? Carbon::createFromDate($tahun, $bulan)->lastOfMonth()->format('Y-m-d') : null;
+
+        return view('pages.laporan_keuangan.laporan_keuangan_penerimaan', compact('tanggalAwal', 'tanggalAkhir'));
     }
 
     public function penerimaanData(Request $request)
@@ -33,21 +36,21 @@ class LaporanKeuanganController extends Controller
             ->with('pasien:id,nama,nomor_rm')
             ->with('tindakan_karyawan')
             ->get();
-        
+
         return Datatables::of($dataPendapatan)
             ->with('total_sum', $dataPendapatan->sum('tarif_pembualatan'))
             ->addColumn(
-                'tanggal', 
+                'tanggal',
                 function ($dataPendapatan) {
                     return date('Y-m-d', strtotime($dataPendapatan->created_at));
                 }
             )
             ->addColumn(
-                'dokter', 
+                'dokter',
                 function ($dataPendapatan) {
                     $columnDokter = '';
                     foreach ($dataPendapatan->tindakan_karyawan as $listDokter) {
-                        if (substr($listDokter->sebagai, 0, 6)=='Dokter') {
+                        if (substr($listDokter->sebagai, 0, 6) == 'Dokter') {
                             $columnDokter .= $listDokter->karyawan ? $listDokter->karyawan->name : "" . '<br>';
                         }
                     }
@@ -55,13 +58,13 @@ class LaporanKeuanganController extends Controller
                 }
             )
             ->addColumn(
-                'tarif', 
+                'tarif',
                 function ($dataPendapatan) {
                     return number_format($dataPendapatan->tarif_pembulatan);
                 }
             )
             ->addColumn(
-                'jasa_medis', 
+                'jasa_medis',
                 function ($dataPendapatan) {
                     return number_format($dataPendapatan->jasa_medis);
                 }
@@ -77,6 +80,22 @@ class LaporanKeuanganController extends Controller
             ->where(DB::raw('LEFT(created_at, 10)'), '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))
             ->get();
 
+        $dataPerProfitCenter = DB::select(
+            "SELECT
+            CASE
+                WHEN lt.log_type = 'Spesialis' THEN (SELECT md.nama FROM log_spesialis sp  JOIN master_unit mu ON sp.unit_id = mu.id LEFT JOIN master_departemen md ON mu.departemen_id = md.id  WHERE sp.id = lt.log_id)
+                WHEN lt.log_type = 'Rawat Inap' THEN 'Rawat Inap'
+                WHEN lt.log_type = 'IGD' THEN 'IGD'
+                ELSE 'Not found'
+            END as nama_unit,
+            SUM(lt.tarif_pembulatan) as total
+            FROM log_tindakan lt
+            WHERE
+                LEFT(lt.created_at, 10) >= '$request->tanggal_awal' AND
+                LEFT(lt.created_at, 10) <= '$request->tanggal_akhir'
+            GROUP BY nama_unit"
+        );
+
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         header('Content-Disposition: attachment; filename="laporan_keuangan_penerimaan_' . date('YmdHis') . '.xlsx"');
         $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load(public_path('template/template_laporan_keuangan_penerimaan.xlsx'));
@@ -85,29 +104,28 @@ class LaporanKeuanganController extends Controller
         $sheet->setCellValue('A9', 'Periode : ' . Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY') . " s.d " . Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY'));
         $number         = 1;
         $total_biaya    = 0;
-        foreach ($spreadsheet->getActiveSheet()->getRowDimensions() as $rd) { 
-            $rd->setRowHeight(-1); 
+        foreach ($spreadsheet->getActiveSheet()->getRowDimensions() as $rd) {
+            $rd->setRowHeight(-1);
         }
         foreach ($dataPendapatan as $content) {
             $row = 10 + $number;
             $sheet->setCellValue('A' . $row, $number);
             $sheet->setCellValue('B' . $row, Carbon::parse($content->created_at)->locale('id')->isoFormat('Do MMMM YYYY'));
             if ($content->pasien <> null) {
-                $sheet->setCellValue('C' . $row, $content->pasien->nomor_rm);
-                $sheet->setCellValue('D' . $row, $content->pasien->nama);
+                $sheet->setCellValue('C' . $row, $content->pasien->nama);
             }
             $namaDokter     = '';
             foreach ($content->tindakan_karyawan as $listDokter) {
-                if (substr($listDokter->sebagai, 0, 6)=='Dokter') {
-                    if ($namaDokter=='') {
+                if (substr($listDokter->sebagai, 0, 6) == 'Dokter') {
+                    if ($namaDokter == '') {
                         $namaDokter .= $listDokter->karyawan->name;
                     } else {
                         $namaDokter .= PHP_EOL . $listDokter->karyawan->name;
                     }
                 }
             }
-            $sheet->setCellValue('E' . $row, $namaDokter);
-            $sheet->getStyle('E' . $row)->getAlignment()->setWrapText(true);
+            $sheet->setCellValue('D' . $row, $namaDokter);
+            $sheet->setCellValue('E' . $row, $content->profit_center);
             $sheet->setCellValue('F' . $row, $content->kode_tindakan);
             $sheet->setCellValue('G' . $row, $content->nama_tindakan);
             $sheet->setCellValue('H' . $row, $content->tarif_pembulatan);
@@ -115,12 +133,13 @@ class LaporanKeuanganController extends Controller
             $total_biaya    = $total_biaya + $content->tarif_pembulatan;
         }
         $row = 10 + $number;
-        $sheet->mergeCells('A'.$row.':G'.$row);
-        $sheet->setCellValue('A'. $row, 'GrandTotal');
-        $sheet->getStyle('A'. $row)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
-        $sheet->setCellValue('H'. $row, $total_biaya);
-        $sheet->getStyle('A'.$row.':H'.$row)->getFont()->setBold(true);
-        
+        $sheet->mergeCells('A' . $row . ':G' . $row);
+        $sheet->setCellValue('A' . $row, 'Total');
+        $sheet->getStyle('A' . $row)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
+        $sheet->setCellValue('H' . $row, $total_biaya);
+        $sheet->getStyle('A' . $row . ':H' . $row)->getFont()->setBold(true);
+        $sheet->getStyle('A' . $row . ':H' . $row)->getFont()->setSize(11);
+
         $styleArray = [
             'borders' => [
                 'allBorders' => [
@@ -130,33 +149,76 @@ class LaporanKeuanganController extends Controller
         ];
         $sheet->getStyle('A11:H' . $row)->applyFromArray($styleArray);
 
+        $profitRow = 13 + $number;
+        $initialProfitRow = $profitRow + 1;
+        $numRow = 1;
+        $sheet->mergeCells('A' . $profitRow . ':C' . $profitRow);
+        $sheet->setCellValue('A' . $profitRow, 'Detail per Profit Center');
+        $sheet->getStyle('A' . $profitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_LEFT);
+        $sheet->getStyle('A' . $profitRow . ':C' . $profitRow)->getFont()->setBold(true);
+        $sheet->getStyle('A' . $profitRow . ':C' . $profitRow)->getFont()->setSize(11);
+
+        $sheet->setCellValue('A' . $initialProfitRow, "No");
+        $sheet->setCellValue('B' . $initialProfitRow, "Profit Center");
+        $sheet->setCellValue('C' . $initialProfitRow, "Total");
+        $sheet->getStyle('A' . $initialProfitRow)->getFont()->setBold(true);
+        $sheet->getStyle('A' . $initialProfitRow)->getFont()->setSize(11);
+        $sheet->getStyle('A' . $initialProfitRow)->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID);
+        $sheet->getStyle('A' . $initialProfitRow)->getFill()->getStartColor()->setRGB('CCCCCC');
+        $sheet->getStyle('A' . $initialProfitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
+        $sheet->getStyle('B' . $initialProfitRow)->getFont()->setBold(true);
+        $sheet->getStyle('B' . $initialProfitRow)->getFont()->setSize(11);
+        $sheet->getStyle('B' . $initialProfitRow)->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID);
+        $sheet->getStyle('B' . $initialProfitRow)->getFill()->getStartColor()->setRGB('CCCCCC');
+        $sheet->getStyle('B' . $initialProfitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
+        $sheet->getStyle('C' . $initialProfitRow)->getFont()->setBold(true);
+        $sheet->getStyle('C' . $initialProfitRow)->getFont()->setSize(11);
+        $sheet->getStyle('C' . $initialProfitRow)->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID);
+        $sheet->getStyle('C' . $initialProfitRow)->getFill()->getStartColor()->setRGB('CCCCCC');
+        $sheet->getStyle('C' . $initialProfitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
+        $profitRow = $initialProfitRow + 1;
+
+        foreach ($dataPerProfitCenter as $profit) {
+            $sheet->setCellValue('A' . $profitRow, $numRow++);
+            $sheet->setCellValue('B' . $profitRow, $profit->nama_unit);
+            $sheet->getStyle('B' . $profitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_LEFT);
+            $sheet->setCellValue('C' . $profitRow, number_format($profit->total));
+            $sheet->getStyle('C' . $profitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
+            $profitRow++;
+        }
+
+        $sheet->getStyle('A' . $initialProfitRow . ':C' . ($profitRow - 1))->applyFromArray($styleArray);
+
+
         ob_end_clean();
         $writer = new Xlsx($spreadsheet);
         $writer->save('php://output');
         exit;
     }
 
-    public function pendapatanDataPdf(Request $request) 
+    public function pendapatanDataPdf(Request $request)
     {
         $data['data'] = LogTindakan::where(DB::raw('LEFT(created_at, 10)'), '>=', date('Y-m-d', strtotime($request->tanggal_awal)))
-        ->where(DB::raw('LEFT(created_at, 10)'), '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))
-        ->get();
+            ->where(DB::raw('LEFT(created_at, 10)'), '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))
+            ->get();
         $data['data']->tanggal_awal     = Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY');
         $data['data']->tanggal_akhir    = Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY');
         $data['data']->printedBy        = Auth::user()->name;
         $data['data']->printDate        = date('d/m/Y H:i:s', strtotime(now()));
-        $filename = "laporan_keuangan_penerimaan".date('ymdHis').".pdf";
+        $filename = "laporan_keuangan_penerimaan" . date('ymdHis') . ".pdf";
         $content        = view('pages.printTemplate.print_laporan_penerimaan', $data)->render();
         $html2pdf       = new Html2Pdf('L', 'A4', 'en');
         ob_end_clean();
         $html2pdf->writeHTML($content);
-        $html2pdf->output($filename); 
-
+        $html2pdf->output($filename);
     }
 
-    public function jasaMedis() 
+    public function jasaMedis($bulan = null, $tahun = null)
     {
-        return view('pages.laporan_keuangan.laporan_keuangan_jasa_medis');
+        $tanggalAwal = ($bulan != null && $tahun != null) ? Carbon::createFromDate($tahun, $bulan)->firstOfMonth()->format('Y-m-d') : null;
+        $tanggalAkhir = ($bulan != null && $tahun != null) ? Carbon::createFromDate($tahun, $bulan)->lastOfMonth()->format('Y-m-d') : null;
+
+        return view('pages.laporan_keuangan.laporan_keuangan_jasa_medis', compact('tanggalAwal', 'tanggalAkhir'));
     }
 
     public function jasaMedisData(Request $request)
@@ -182,17 +244,17 @@ class LaporanKeuanganController extends Controller
             WHERE a.sebagai LIKE 'Dokter%' AND LEFT(c.created_at,10)>='$tanggal_awal' AND
                 LEFT(c.created_at,10)<='$tanggal_akhir';"
         );
-        
+
         return Datatables::of($dataJasaMedis)
-            ->with('total_sum', (count($dataJasaMedisSum)==0 ? 0 : $dataJasaMedisSum[0]->total_jasa_medis))
+            ->with('total_sum', (count($dataJasaMedisSum) == 0 ? 0 : $dataJasaMedisSum[0]->total_jasa_medis))
             ->addColumn(
-                'tanggal', 
+                'tanggal',
                 function ($dataJasaMedis) {
                     return date('Y-m-d', strtotime($dataJasaMedis->created_at));
                 }
             )
             ->addColumn(
-                'jasa_medis', 
+                'jasa_medis',
                 function ($dataJasaMedis) {
                     return number_format($dataJasaMedis->jasa_medis);
                 }
@@ -227,7 +289,7 @@ class LaporanKeuanganController extends Controller
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         header('Content-Disposition: attachment; filename="laporan_keuangan_jasa_medis_' . date('YmdHis') . '.xlsx"');
         $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load(public_path('template/template_laporan_keuangan_jasa_medis.xlsx'));
-        
+
         $borderArray = [
             'borders' => [
                 'allBorders' => [
@@ -265,7 +327,7 @@ class LaporanKeuanganController extends Controller
         $spreadsheet->getActiveSheet()->getStyle('A13')->getFont()->setBold(true);
 
         foreach ($dataJasaMedis as $data) {
-            
+
             if ($dokter == '') {
                 $dokter = $data->nama;
                 $periode = substr($data->created_at, 0, 7);
@@ -427,14 +489,14 @@ class LaporanKeuanganController extends Controller
         exit;
     }
 
-    public function jasaMedisDataPdf(Request $request) 
+    public function jasaMedisDataPdf(Request $request)
     {
         $data['tanggal_awal']       = Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY');
         $data['tanggal_akhir']      = Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY');
         $data['printedBy']          = Auth::user()->name;
         $data['printDate']          = date('d/m/Y H:i:s', strtotime(now()));
         $data['tanggal_sekarang']   = Carbon::parse(date('Y-m-d'))->locale('id')->isoFormat('Do MMMM YYYY');
-        
+
         $tanggal_awal   = date('Y-m-d', strtotime($request->tanggal_awal));
         $tanggal_akhir  = date('Y-m-d', strtotime($request->tanggal_akhir));
 
@@ -455,12 +517,11 @@ class LaporanKeuanganController extends Controller
             ORDER BY b.name,c.id,pendaftaran_id;"
         );
 
-        $filename       = "laporan_keuangan_jasa_medis".date('ymdHis').".pdf";
+        $filename       = "laporan_keuangan_jasa_medis" . date('ymdHis') . ".pdf";
         $content        = view('pages.printTemplate.print_laporan_jasa_medis', $data)->render();
         $html2pdf       = new Html2Pdf('P', 'A4', 'en');
         ob_end_clean();
         $html2pdf->writeHTML($content);
-        $html2pdf->output($filename); 
-
+        $html2pdf->output($filename);
     }
 }
