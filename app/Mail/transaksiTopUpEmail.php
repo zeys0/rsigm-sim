@@ -32,7 +32,7 @@ class transaksiTopUpEmail extends Mailable
     public function build()
     {
         
-        return $this->from(Auth::user()->email)
+        return $this->from('keuangan.rsigm@unissula.ac.id')
                         ->view('mail.transaksiTopUpEmail')
                         ->subject('Info TopUp')
                         ->with([

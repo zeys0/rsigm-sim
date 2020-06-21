@@ -277,6 +277,7 @@ Route::group(
                         Route::get('importFormKlinikIntegrasi', 'BillingController@getDataFormKlinikIntegrasi');
                         Route::get('getDataPasien', 'BillingController@getDataPasien');
                         Route::post('createBilling', 'BillingController@createFormKlinikIntegrasi');
+                        Route::post('validation', 'BillingController@validationFormKlinikIntegrasi');
 
                         Route::post('transaksi/terakhir/{id}', 'MahasiswaController@getTransaksiTerakhir');
                         Route::get('top-up', 'MahasiswaController@topUpMahasiswa');

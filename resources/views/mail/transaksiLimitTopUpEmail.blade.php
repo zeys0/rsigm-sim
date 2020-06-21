@@ -6,7 +6,7 @@
 </style>
 
 <page backbottom="7mm" backtop="45mm">
-    <page_header >
+    <!-- <page_header >
         <table cellpadding="0" cellspacing="0">
             <tr>
                 <td style="width: 80px; ">
@@ -31,7 +31,7 @@
             </tr> 
         </table>
         <hr/>
-    </page_header>
+    </page_header> -->
 
     <page_footer>
         <div style="text-align:center;">

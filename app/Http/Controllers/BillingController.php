@@ -300,6 +300,7 @@ class BillingController extends Controller
     {
         $listDataDone = [];
         $logPendaftaranId = $billingRepository->getLogPendaftaranIdFromBilling('Ready');
+        
         for ($indexId = 0; $indexId < count($logPendaftaranId); $indexId++) {
             $billingId = $billingRepository->getReadyBillingId($logPendaftaranId[$indexId]->log_pendaftaran_id);
             if (!empty($billingId)) {
@@ -380,6 +381,8 @@ class BillingController extends Controller
     {
 
         $rekamMedis        = $this->http_request("http://103.28.220.98:8084/?no_pasien=" . $request->no_pasien);
+        // $rekamMedis        = $this->http_request("http://103.28.220.98:8084/?no_pasien=20-03-028569");
+
         $rekamMedisResult  = json_decode($rekamMedis, true);
 
         // check ketersediaan data pasien
@@ -490,6 +493,26 @@ class BillingController extends Controller
         return $dataPasienResult;
     }
 
+    public function validationFormKlinikIntegrasi(Request $request)
+    {
+        $idodontogram    = $request->idodontogram;
+        $this->LogPendaftaranRepository = new LogPendaftaranRepository;
+        
+        if($this->LogPendaftaranRepository->checkReferensiId($idodontogram) == false){
+            $response = [
+                'status' => false,
+                'message' => 'Data sudah pernah di import'
+            ];
+        }else{
+            $response = [
+                'status' => true,
+                'message' => 'Data Bisa di import'
+            ];
+        }
+        
+        return response()->json($response);
+    }
+
     public function createBillingKlinikIntegrasi(Request $request)
     {
         $this->billingService->createLogBilling($pendaftaranId, 17, $pasienId);
@@ -498,12 +521,12 @@ class BillingController extends Controller
     public function createFormKlinikIntegrasi(Request $request)
     {
         $dataKlinikIntegrasi    = (json_decode($request->data));
-
+        
         $this->LogPendaftaranRepository = new LogPendaftaranRepository;
         $this->RiwayatPasienRepository  = new RiwayatPasienRepository;
         $this->BillingRepository        = new BillingRepository;
         $this->LogSpesialisRepository   = new LogSpesialisRepository;
-
+        
         if ($this->LogPendaftaranRepository->checkReferensiId($dataKlinikIntegrasi[1]->idodontogram) == false) {
             $response = [
                 'status' => false,
