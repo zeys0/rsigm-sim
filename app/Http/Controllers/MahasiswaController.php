@@ -262,7 +262,7 @@ class MahasiswaController extends Controller
         DB::beginTransaction();
         try {
 
-            $logDeposit = logDeposit::create(
+            $LogDeposit = logDeposit::create(
                 [
                     'mahasiswa_id' => $request->id,
                     'tanggal'      => date('Y-m-d H:i:s'),
@@ -279,7 +279,7 @@ class MahasiswaController extends Controller
             $user = Users::findOrFail($request->id);
 
             $mail = [
-                'logDeposit' => $logDeposit,
+                'logDeposit' => $LogDeposit,
                 'user' => $user
             ];
 
