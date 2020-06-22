@@ -117,11 +117,6 @@
         $('#saldo-form').parsley().validate();
     });
 
-    
-    function number_format() {
-        $('#harga_jual_asli').val(numeral($('#harga_jual').val()).value());
-    }
-
     $('#nama_mahasiswa').select2({
         placeholder: "Pilih Nama Mahasiswa" ,
         ajax: {
@@ -211,7 +206,6 @@
             type:'POST',
             url: "{{ url('billing/transaksi/terakhir') }}/"+ id ,
             success:function(data){
-                console.log(data);
                 var table;
                 $.each( data.dataTransaksi, function( key, value ) {
                     key++;
@@ -290,7 +284,7 @@
 
                             var saldo = $('#saldo_mahasiswa').val().replace(',', '');
                             var top_up = $('#saldo').val().replace(',', '');
-                             var total = parseInt(saldo) + parseInt(top_up);
+                            var total = parseInt(saldo) + parseInt(top_up);
                             $('#saldo_mahasiswa').val(numeral(total).format('0,0'));
 
                             detailMahasiswa();
