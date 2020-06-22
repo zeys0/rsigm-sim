@@ -193,7 +193,7 @@ class MahasiswaController extends Controller
         
         $LogDeposit = $logDepositRepository->getDepositHistoryUser($id)->limit(10)->orderBy('tanggal', 'DESC')->get();
         
-        foreach($LogDeposit as $LogDeposits){
+        foreach ($LogDeposit as $LogDeposits) {
             if ($LogDeposits->deposit_out != 0) {
                 $LogDeposits->saldo = $logDepositRepository->getSaldo($LogDeposits->tanggal, $LogDeposits->mahasiswa_id, $LogDeposits->deposit_out);
             } else {
@@ -202,7 +202,7 @@ class MahasiswaController extends Controller
             
         }
 
-        if($LogDeposit){
+        if ( $LogDeposit ) {
             $response = [
                 'dataTransaksi' => $LogDeposit,
                 'status'    => true,
