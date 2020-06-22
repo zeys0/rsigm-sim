@@ -4,15 +4,6 @@
 <!-- code css here -->
 <!-- CSS Just for demo purpose, don't include it in your project -->
 <link rel="stylesheet" href="{{ asset('atlantis/css/demo.css') }}">
-<style>
-    .card .separator-dashed, .card-light .separator-dashed {
-        margin: 5px 0;
-    }
-
-    .tidakTampil {
-        display: none;
-    }
-</style>
 @endsection
 
 @section('body')
@@ -37,19 +28,33 @@
                         <h3 class="text-center"><b>Laporan Keuangan Periode<br>{{ Carbon\Carbon::createFromDate($year, $month)->locale('id')->isoFormat('MMMM YYYY') }}</b></h3>
                         <table class="table">
                             <tr>
-                                <td><h4>Total Pendapatan</h4></td>
-                                <td style="text-align: right;"><h4>Rp {{ number_format($rekapBulanan[0]->total_pendapatan ?? 0) }}</h4></td>
+                                <td style="vertical-align: middle !important;"><h4><b>Total Pendapatan</b></h4></td>
+                                <td style="text-align: right; vertical-align: middle !important;"><h4><b>Rp {{ number_format($rekapBulanan[0]->total_pendapatan ?? 0) }}</b></h4></td>
+                                <td style="width: 200px; vertical-align: middle !important;">
+                                    <a id="penerimaanExcel" class="btn btn-sm btn-success float-right">Excel</a>
+                                    <a id="penerimaanPdf" class="btn btn-sm btn-danger float-right mx-1">Pdf</a>
+                                    <a href="{{ url('laporanKeuangan/penerimaan/' . $month . '/' . $year) }}" class="btn btn-sm btn-info float-right">Rincian</a>
+                                </td>
+                            </tr>
+                            @foreach($detailLaporan as $detail)
+                                <tr>
+                                    <td>&emsp;&emsp;&emsp;&emsp;{{ $detail->nama_unit }}</td>
+                                    <td style="text-align: right;">Rp {{ number_format($detail->pendapatan) }}</td>
+                                    <td @if($loop->last) style="padding-bottom: 20px" @endif></td>
+                                </tr>
+                            @endforeach
+                            <tr>
+                                <td style="vertical-align: middle !important;"><h4><b>Total Pengeluaran</b></h4></td>
+                                <td style="text-align: right; vertical-align: middle !important;"><h4><b>Rp {{ number_format($rekapBulanan[0]->total_pengeluaran ?? 0) }}</b></h4></td>
+                                <td style="vertical-align: middle !important;">
+                                    <a id="pengeluaranExcel" class="btn btn-sm btn-success float-right">Excel</a>
+                                    <a id="pengeluaranPdf" class="btn btn-sm btn-danger float-right mx-1">Pdf</a>
+                                    <a href="{{ url('laporanKeuangan/jasaMedis/' . $month . '/' . $year) }}" class="btn btn-sm btn-info float-right">Rincian</a>
+                                </td>
                             </tr>
                             <tr>
-                                <td><h4>Total Pengeluaran</h4></td>
-                                <td style="text-align: right;"><h4>Rp {{ number_format($rekapBulanan[0]->total_pengeluaran ?? 0) }}</h4></td>
-                            </tr>
-                            <tr style="border-top: 1px solid #000">
                                 <td><h4><b>Laba Kotor</b></h4></td>
                                 <td style="text-align: right;"><h4><b>Rp {{ number_format($rekapBulanan[0]->laba_kotor ?? 0) }}</b></h4></td>
-                            </tr>
-                            <tr style="border-top: 1px solid #000">
-                                <td colspan="2"><a href="{{ url('rekapKeuanganHarian/' . $month . '/' . $year) }}" class="btn btn-success float-right" target="_blank">Detail laporan</a></td>
                             </tr>
                         </table>
                     </div>
@@ -106,6 +111,19 @@
         @endif
     });
 
+    $('#penerimaanPdf').on('click', function() {
+        exportPdfPenerimaan();
+    });
+    $('#penerimaanExcel').on('click', function() {
+        exportExcelPenerimaan();
+    });
+    $('#pengeluaranPdf').on('click', function() {
+        exportPdfJasaMedis();
+    });
+    $('#pengeluaranExcel').on('click', function() {
+        exportExcelJasaMedis();
+    });
+
     function approvalConfirmation(iteration)
     {
         swal({
@@ -154,6 +172,32 @@
                 });
             }
         });
+    }
+
+    function exportExcelPenerimaan() {
+            var tanggal_awal  = "{{ $tanggalAwal }}"; 
+            var tanggal_akhir = "{{ $tanggalAkhir }}";
+            window.location = '{{ url("laporanKeuangan/penerimaan/dataExcel?") }}' + 'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir;
+        }
+
+    function exportPdfPenerimaan() {
+        var tanggal_awal  = "{{ $tanggalAwal }}";
+        var tanggal_akhir = "{{ $tanggalAkhir }}";
+        window.open ('{{ url("laporanKeuangan/penerimaan/dataPdf?") }}' +  
+        'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir);
+    }
+
+    function exportExcelJasaMedis() {
+        var tanggal_awal  = "{{ $tanggalAwal }}";
+        var tanggal_akhir = "{{ $tanggalAkhir }}";
+        window.location = '{{ url("laporanKeuangan/jasaMedis/dataExcel?") }}' + 'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir;
+    }
+
+    function exportPdfJasaMedis() {
+        var tanggal_awal  = "{{ $tanggalAwal }}";
+        var tanggal_akhir = "{{ $tanggalAkhir }}";
+        window.open ('{{ url("laporanKeuangan/jasaMedis/dataPdf?") }}' +  
+        'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir);
     }
 </script>
 @endpush

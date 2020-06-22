@@ -8,7 +8,7 @@ use Illuminate\Queue\SerializesModels;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Auth;
 
-class transaksiLimitTopUpEmail extends Mailable
+class TransaksiLimitTopUpEmail extends Mailable
 {
     use Queueable, SerializesModels;
 

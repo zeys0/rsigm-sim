@@ -36,6 +36,8 @@ class LogTindakan extends Model
         'status_tindakan'
     ];
 
+    protected $appends = ['profit_center'];
+
     public function tindakan_karyawan()
     {
         return $this->hasMany('App\LogTindakanKaryawan', 'log_tindakan_id', 'id');
@@ -60,5 +62,24 @@ class LogTindakan extends Model
     {
         return $this->hasMany('App\LogTindakanKaryawan', 'log_tindakan_id', 'id')
             ->where('sebagai', 'LIKE', 'Dokter%');
+    }
+
+    public function getProfitCenterAttribute()
+    {
+        if ($this->log_type == 'IGD') {
+            return 'IGD';
+        } else if ($this->log_type == 'Rawat Inap') {
+            return 'Rawat Inap';
+        } else if ($this->log_type == 'Spesialis') {
+            $data = $this->getSpesialis();
+            return $data->first()->unit->master_departemen->nama;
+        } else {
+            return 'Not Found';
+        }
+    }
+
+    public function getSpesialis()
+    {
+        return $this->belongsTo('App\LogSpesialis', 'log_id', 'id')->with('unit.master_departemen');
     }
 }

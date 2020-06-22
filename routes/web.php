@@ -365,20 +365,20 @@ Route::group(
                     function () {                        
                         Route::prefix('penerimaan')->group(
                             function () {
-                                Route::get('/', 'LaporanKeuanganController@penerimaan');
                                 Route::post('data', 'LaporanKeuanganController@penerimaanData');
                                 Route::get('dataPdf', 'LaporanKeuanganController@pendapatanDataPdf');
                                 Route::get('dataExcel', 'LaporanKeuanganController@pendapatanDataExcel');
+                                Route::get('/{bulan?}/{tahun?}', 'LaporanKeuanganController@penerimaan');
                             }
                         );
 
                         Route::prefix('jasaMedis')->group(
                             function () {
-                                Route::get('/', 'LaporanKeuanganController@jasaMedis');
                                 Route::post('data', 'LaporanKeuanganController@jasaMedisData');
                                 Route::get('dataPdf', 'LaporanKeuanganController@jasaMedisDataPdf');
                                 Route::get('dataPdf_v2', 'LaporanKeuanganController@jasaMedisDataPdf_v2');
                                 Route::get('dataExcel', 'LaporanKeuanganController@jasaMedisDataExcel');
+                                Route::get('/{bulan?}/{tahun?}', 'LaporanKeuanganController@jasaMedis');
                             }
                         );
 

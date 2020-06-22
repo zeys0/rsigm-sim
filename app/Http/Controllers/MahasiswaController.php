@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Http\Responses\SelectOptionResponse;
 
 use Illuminate\Support\Facades\Mail;
-use App\Mail\transaksiTopUpEmail;
+use App\Mail\TransaksiTopUpEmail;
 
 use App\Users;
 use App\LogDeposit;
@@ -191,26 +191,26 @@ class MahasiswaController extends Controller
     public function getTransaksiTerakhir($id, LogDepositRepository $logDepositRepository)
     {
         
-        $dataTransaksi = $logDepositRepository->getDepositHistoryUser($id)->limit(10)->orderBy('tanggal', 'DESC')->get();
+        $LogDeposit = $logDepositRepository->getDepositHistoryUser($id)->limit(10)->orderBy('tanggal', 'DESC')->get();
 
-        foreach($dataTransaksi as $dataTransaksis){
-            if ($dataTransaksis->deposit_out != 0) {
-                $dataTransaksis->saldo = $logDepositRepository->getSaldo($dataTransaksis->tanggal, $dataTransaksis->deposit_out);
+        foreach($LogDeposit as $LogDeposits){
+            if ($LogDeposits->deposit_out != 0) {
+                $LogDeposits->saldo = $logDepositRepository->getSaldo($LogDeposits->tanggal, $LogDeposits->deposit_out);
             } else {
-                $dataTransaksis->saldo = $logDepositRepository->getSaldo($dataTransaksis->tanggal);
+                $LogDeposits->saldo = $logDepositRepository->getSaldo($LogDeposits->tanggal);
             }
             
         }
 
-        if($dataTransaksi){
+        if($LogDeposit){
             $response = [
-                'dataTransaksi' => $dataTransaksi,
+                'dataTransaksi' => $LogDeposit,
                 'status'    => true,
                 'message'   => 'data Transaksi sukses.'
             ];
         }else{
             $response = [
-                'dataTransaksi' => $dataTransaksi,
+                'dataTransaksi' => $LogDeposit,
                 'status'    => false,
                 'message'   => 'data Transaksi gagal.'
             ];
@@ -276,7 +276,7 @@ class MahasiswaController extends Controller
                 'user' => $user
             ];
 
-            Mail::to($user->email)->send(new transaksiTopUpEmail($mail));
+            Mail::to($user->email)->send(new TransaksiTopUpEmail($mail));
 
             Users::where('id', $request->id)->increment('deposit', CustomHelpers::parseNumber($request->saldo));
 
