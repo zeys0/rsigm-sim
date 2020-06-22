@@ -192,12 +192,12 @@ class MahasiswaController extends Controller
     {
         
         $LogDeposit = $logDepositRepository->getDepositHistoryUser($id)->limit(10)->orderBy('tanggal', 'DESC')->get();
-
+        
         foreach($LogDeposit as $LogDeposits){
             if ($LogDeposits->deposit_out != 0) {
-                $LogDeposits->saldo = $logDepositRepository->getSaldo($LogDeposits->tanggal, $LogDeposits->deposit_out);
+                $LogDeposits->saldo = $logDepositRepository->getSaldo($LogDeposits->tanggal, $LogDeposits->mahasiswa_id, $LogDeposits->deposit_out);
             } else {
-                $LogDeposits->saldo = $logDepositRepository->getSaldo($LogDeposits->tanggal);
+                $LogDeposits->saldo = $logDepositRepository->getSaldo($LogDeposits->tanggal, $LogDeposits->mahasiswa_id);
             }
             
         }
@@ -222,13 +222,20 @@ class MahasiswaController extends Controller
     public function getMahasiswa(Request $request)
     {
         $mahasiswaOption = Users::select('id', 'name', 'username', 'email', 'deposit')
-            ->where('deleted_at', '=', null)
-            ->where('users_groups_id', '2')
-            ->where(DB::raw('UPPER(name)'), 'like', '%' . strtoupper($request->q) . '%')
-            ->orWhere(DB::raw('username'), 'like', '%' . $request->q . '%')
+            ->where([
+                [DB::raw('UPPER(name)'), 'like', '%' . strtoupper($request->q) . '%'],
+                ['users_groups_id', '=','2'],
+                ['deleted_at', '=', null]
+            ])
+            ->orWhere([
+                [DB::raw('username'), 'like', '%' . $request->q . '%'],
+                ['users_groups_id', '=','2'],
+                ['deleted_at', '=', null]
+            ])
             ->offset(0)
             ->limit($request->page)
             ->get();
+            
         return new SelectOptionResponse($mahasiswaOption);
     }
 
