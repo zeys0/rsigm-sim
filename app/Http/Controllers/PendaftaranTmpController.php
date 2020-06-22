@@ -177,7 +177,7 @@ class PendaftaranTmpController extends Controller
     {
         try {
             DB::beginTransaction();
-            $dataPendaftaranOnline = LogPendaftaranTemp::where('id', '=', $request->id)->first();
+            $dataPendaftaranOnline = LogPendaftaranTemp::where('id', '=', $request->id)->with('pasienTemp')->first();
 
             if (LogPendaftaran::where('nomor_pendaftaran', '=', $dataPendaftaranOnline->nomor_pendaftaran)->count() != 0) {
                 $response = [
