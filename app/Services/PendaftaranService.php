@@ -18,6 +18,7 @@ use Auth;
 use DB;
 use Exception;
 use Illuminate\Http\Request;
+use Carbon\Carbon;
 
 class PendaftaranService
 {
@@ -71,7 +72,7 @@ class PendaftaranService
     public function createPendaftaran(Request $request)
     {
         $pasienId   = $request->pasien_id;
-        
+
         if (empty($pasienId)) {
             $pasienId = $this->pasienRepository->create($request)->id;
         }
@@ -175,7 +176,7 @@ class PendaftaranService
 
         if (empty($request->ktp) && empty($request->sim) && empty($request->passport)) {
             // dd($request->tipe_pasien);
-            if ($request->tipe_pasien=='Pediatric') {
+            if ($request->tipe_pasien == 'Pediatric') {
                 // Tetap bisa registrasi tanpa tanda pengenal
             } else {
                 throw new \Exception('Setidaknya harus memiliki satu Tanda Pengenal (KTP/SIM/Passport).');
@@ -296,10 +297,10 @@ class PendaftaranService
      */
     public function importData($request, $pasienId)
     {
-        try{
+        try {
             DB::beginTransaction();
             $instalasiType = MasterUnit::where('id', '=', $request->unit_id)->first()->log_table;
-            switch($instalasiType){
+            switch ($instalasiType) {
                 case 'log_igd':
                     $instalasiId = 1;
                     $pendaftaranId = $this->importDataLogPendaftaran($request, $instalasiId, $pasienId);
@@ -321,7 +322,24 @@ class PendaftaranService
                     break;
                 default:
             }
-            
+
+            if ($request->nomor_rm == '' || $request->nomor_rm == null) {
+                $age = Carbon::parse($request->pasienTemp->tanggal_lahir)->age;
+                switch($age) {
+                    case $age < 17:
+                        $tipePasien = 'Pediatric';
+                        break;
+                    case $age >= 17 && $age < 65:
+                        $tipePasien = 'Dewasa';
+                        break;
+                    case $age >= 65:
+                        $tipePasien = 'Geriatri';
+                        break;
+                    default:
+                }
+                $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $tipePasien, $unitId);
+            }
+
             $this->farmasiService->createLogFarmasi($pendaftaranId, PendaftaranService::FARMASI, $pasienId);
             $this->billingService->createLogBilling($pendaftaranId, PendaftaranService::BILLING, $pasienId);
             DB::commit();
