@@ -7,6 +7,7 @@ use App\LogFarmasi;
 use App\LogOralScreening;
 use App\MasterUnit;
 use App\LogPendaftaran;
+use App\Pasien;
 use App\Models\LogType;
 use App\Repositories\LogPendaftaranRepository;
 use App\Repositories\LogRadiologiRepository;
@@ -325,7 +326,7 @@ class PendaftaranService
 
             if ($request->nomor_rm == '' || $request->nomor_rm == null) {
                 $age = Carbon::parse($request->pasienTemp->tanggal_lahir)->age;
-                switch($age) {
+                switch ($age) {
                     case $age < 17:
                         $tipePasien = 'Pediatric';
                         break;
@@ -338,6 +339,29 @@ class PendaftaranService
                     default:
                 }
                 $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $tipePasien, $unitId);
+            } else {
+                $lastOralScreening = LogOralScreening::where('pasien_id', '=', $pasienId)
+                    ->orderBy('id', 'desc')->first();
+                if ($lastOralScreening) {
+                    if (Carbon::parse($lastOralScreening->datetime)->diffInMonths(Carbon::now()) > 3) {
+                        $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $lastOralScreening->tipe_pasien, $unitId);
+                    }
+                } else {
+                    $age = Carbon::parse(Pasien::where('id', '=', $pasienId)->first()->tanggal_lahir)->age;
+                    switch ($age) {
+                        case $age < 17:
+                            $tipePasien = 'Pediatric';
+                            break;
+                        case $age >= 17 && $age < 65:
+                            $tipePasien = 'Dewasa';
+                            break;
+                        case $age >= 65:
+                            $tipePasien = 'Geriatri';
+                            break;
+                        default:
+                    }
+                    $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $tipePasien, $unitId);
+                }
             }
 
             $this->farmasiService->createLogFarmasi($pendaftaranId, PendaftaranService::FARMASI, $pasienId);
