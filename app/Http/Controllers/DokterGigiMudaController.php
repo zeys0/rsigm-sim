@@ -46,7 +46,6 @@ class DokterGigiMudaController extends Controller
                 $listTransaksis->saldo = $logDepositRepository->getSaldo($listTransaksis->tanggal, Auth()->user()->id, $listTransaksis->deposit_out);
         }
        
-
         return view('pages.mahasiswa.index_dgm', compact('dataPengeluaran', 'month', 'semester', 'riwayatPengeluaran', 'listTransaksi'));
     }
 
@@ -200,7 +199,7 @@ class DokterGigiMudaController extends Controller
     public function getHistoryTransaction(Request $request, LogDepositRepository $logDepositRepository)
     {
         if ($request->ajax()) {
-            $dataTransaksi = $logDepositRepository->getDepositHistory()->get();
+            $dataTransaksi = $logDepositRepository->getDepositHistory()->orderBy('tanggal', 'DESC')->get();
             return DataTables::of($dataTransaksi)
                 ->addColumn(
                     'tanggal',
@@ -221,17 +220,14 @@ class DokterGigiMudaController extends Controller
                 ->addColumn(
                     'saldo',
                     function ($dataTransaksi) use ($logDepositRepository) {
-                        if ($dataTransaksi->deposit_out != 0) {
-                            $saldo = $logDepositRepository->getSaldo($dataTransaksi->tanggal, Auth()->user()->id, $dataTransaksi->deposit_out);
-                        } else {
-                            $saldo = $logDepositRepository->getSaldo($dataTransaksi->tanggal, Auth()->user()->id);
-                        }
                         
-                        return number_format($saldo);
+                            $saldo = $logDepositRepository->getSaldo($dataTransaksi->tanggal, Auth()->user()->id);
+                        
+                            return number_format($saldo);
                     }
                 )
                 ->addIndexColumn()
-                ->rawColumns(['tanggal', 'total', 'saldo'])
+                ->rawColumns(['tanggal', 'total','saldo'])
                 ->make(true);
         }
     }

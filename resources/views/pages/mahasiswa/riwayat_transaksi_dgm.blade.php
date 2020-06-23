@@ -57,7 +57,7 @@
                 method: 'POST',
             },
             columns: [
-                { data: 'DT_RowIndex', class: 'text-center', orderable: false, searchable: false },
+                { data: 'DT_RowIndex',class: 'text-center', orderable: false, searchable: false },
                 { data: 'tanggal'},
                 { data: 'keterangan' },
                 { data: 'total', class: 'text-right' },
