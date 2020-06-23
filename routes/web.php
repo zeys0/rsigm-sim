@@ -606,6 +606,7 @@ Route::group(
                 Route::prefix('tarifPendaftaran')->group(
                     function () {
                         Route::get('', 'PendaftaranController@tarifPendaftaranIndex');
+                        Route::post('updateTarifPendaftaran', 'PendaftaranController@tarifPendaftaranUpdate');
 
                     }
                 );

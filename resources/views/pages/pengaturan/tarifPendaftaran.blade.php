@@ -24,18 +24,21 @@
                 <div class="card-body">
                     <form action="" id="tarifPendaftaranForm">
                         {{ csrf_field() }}
+                        @foreach($tarifPendaftaran as $tarifPendaftaranList)
                         <div class="form-group row">
                             <label for="pasienBaru" class="col-md-4 col-form-label" style="text-align: left;">Pasien Baru</label>
                             <div class="col-md-8">
-                                <input type="text" class="form-control input-full rupiah" name="pasienBaru" id="pasienBaru" value="{{ number_format(8000) }}">
+                                <input type="hidden" name="id[]" value="{{ $tarifPendaftaranList->id }}">
+                                <input type="text" class="form-control input-full rupiah" name="tarifPasien[]" id="pasienBaru" value="{{ $tarifPendaftaranList->harga }}">
                             </div>
-                        </div>                                
-                        <div class="form-group row">
+                        </div>
+                        @endforeach                                
+                        <!-- <div class="form-group row">
                             <label for="pasienLama" class="col-md-4 col-form-label" style="text-align: left;">Pasien Lama</label>
                             <div class="col-md-8">
                                 <input type="text" class="form-control input-full rupiah" name="pasienLama" id="pasienLama" value="{{ number_format(10000) }}">
                             </div>
-                        </div>                                
+                        </div>                                 -->
                     </form>
                     <div class="form-group pull-right">
                         <button class="btn btn-warning">Batal</button>
@@ -50,4 +53,53 @@
 @endsection
 
 @push('javascript')
+<script class="text/javascript">
+    $(document).ready(function () {
+
+        $('#btn-simpan').click(function () {
+            swal({
+                tittle: "Update Tarif Pendaftaran",
+                text: "Apakah Anda yakin akan mengubah Tarif Pendaftaran?",
+                icon: "warning", 
+                type: "warning", 
+                showCancelButton: true, 
+                showLoaderOnConfirm: true, 
+                buttons: {
+                cancel: {
+                    visible: true,
+                    text: 'Batal',
+                    className: 'btn btn-warning'
+                },
+                confirm: {
+                    text: 'Simpan',
+                    className: 'btn btn-success'
+                }
+            }
+            }).then((Confirm)=>{
+                if (Confirm) {
+                    $('#overlay').show();
+                    var form_data = $('#tarifPendaftaranForm').serialize();
+                    $.ajax({
+                        url: "{{ action('PendaftaranController@tarifPendaftaranUpdate') }}",
+                        method: "POST",
+                        data: form_data,
+                        success: function (response) {
+                            if (response.status) {
+                                $('#overlay').hide();
+                                swal({
+                                    title: response.message,
+                                    type: 'success',
+                                    icon: 'success'
+                                });
+                            }
+                        }
+                    });
+
+                }
+            })
+        });
+
+    });
+
+</script>
 @endpush
