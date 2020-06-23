@@ -34,7 +34,7 @@
     </page_header> -->
 
     <page_footer>
-        <div style="text-align:center;">
+        <div>
             <table cellpadding="0" cellspacing="0" style="margin-top:30px;">
                 <tr>
                     <td>
