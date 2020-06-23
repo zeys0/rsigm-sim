@@ -31,7 +31,7 @@
                                 <th style="text-align: center !important;">Kode</th>
                                 <th style="text-align: center !important;">Nama</th>
                                 <th style="text-align: center !important;">Tipe</th>
-                                <th style="text-align: center !important;">Tarif</th>
+                                <th style="text-align: center !important;">Harga</th>
                                 <th style="text-align: center !important;"><i class="icon-grid"></i></th>
                             </thead>
                         </table>
@@ -58,37 +58,37 @@
                     @csrf
 
                     <input type="hidden" name="id" id="id">
-                    <input type="hidden" name="_method" id="tipeRequest">
+                    <input type="hidden" name="_method" id="typeRequest">
                     <div class="form-group form-inline">
-                        <label for="kode" class="col-md-2 col-form-label">Kode</label>
+                        <label for="kode_tindakan" class="col-md-2 col-form-label">Kode</label>
                         <div class="col-md-10 p-0">
-                            <input type="text" name="kode" id="kode" class="form-control input-full required"
-                                placeholder="Kode Teknik Radiologi" required>
+                            <input type="text" name="kode_tindakan" id="kode_tindakan" class="form-control input-full required"
+                                placeholder="Kode Tindakan" required>
                         </div>
                     </div>
                     <div class="form-group form-inline">
-                        <label for="nama" class="col-md-2 col-form-label">Nama</label>
+                        <label for="tindakan" class="col-md-2 col-form-label">Tindakan</label>
                         <div class="col-md-10 p-0">
-                            <input type="text" name="nama" id="nama" class="form-control input-full required"
-                                placeholder="Nama Teknik Radiologi" required>
+                            <input type="text" name="tindakan" id="tindakan" class="form-control input-full required"
+                                placeholder="Tindakan" required>
                         </div>
                     </div>
                     <div class="form-group form-inline">
-                        <label for="tipe" class="col-md-2 col-form-label">Tipe</label>
+                        <label for="type" class="col-md-2 col-form-label">Tipe</label>
                         <div class="col-md-10 p-0">
-                            <select name="tipe" id="tipe" class="custom-select form-control input-full required">
+                            <select name="type" id="type" class="custom-select form-control input-full required">
                                 <option value="normal">Normal</option>
                                 <option value="cbct">CBCT</option>
                             </select>
                         </div>
                     </div>
                     <div class="form-group form-inline">
-                        <label for="tarif" class="col-md-2 col-form-label">Tarif</label>
+                        <label for="harga" class="col-md-2 col-form-label">Harga</label>
                         <div class="col-md-10 p-0">
-                            <input type="text" id="tarif" class="form-control input-full required"
-                                placeholder="Tarif Teknik Radiologi" required>
-                            <input type="number" min="0" name="tarif" id="tarif_asli"
-                                class="form-control input-full required" placeholder="Tarif Teknik Radiologi" required
+                            <input type="text" id="harga" class="form-control input-full required"
+                                placeholder="harga Teknik Radiologi" required>
+                            <input type="number" min="0" name="harga" id="harga_asli"
+                                class="form-control input-full required" placeholder="harga Teknik Radiologi" required
                                 hidden>
                         </div>
                     </div>
@@ -118,10 +118,10 @@
             },
             columns: [
               { data: 'DT_RowIndex', class: 'text-center',                width: '40px', searchable: false, orderable: false,  },
-              { data: 'kode',   name: 'kode',                             width: '120px' },
-              { data: 'nama',   name: 'nama', },
-              { data: 'tipe', },
-              { data: 'tarif',  name: 'tarif', class: 'text-right',       width: '300px', render: $.fn.dataTable.render.number(',', '.', 0),  },
+              { data: 'kode_tindakan',   name: 'kode_tindakan',                             width: '120px' },
+              { data: 'tindakan',   name: 'tindakan' },
+              { data: 'type', name:'type'},
+              { data: 'harga',  name: 'harga', class: 'text-right',       width: '300px', render: $.fn.dataTable.render.number(',', '.', 0),  },
               { data: 'action', name: 'action',class: 'text-center',      width: '50px', orderable: false, searchable: false,   },
             ]
         });
@@ -135,7 +135,7 @@
             $('.modal-title').text('Tambah data');
             $('.modal-title').text('Tambah data');
             $('#teknikRadiologiForm').attr('action', '{{ url("admin/teknikRadiologi/store") }}');
-            $('#tipeRequest').val('post');
+            $('#typeRequest').val('post');
             // $('#teknikRadiologiForm').parsley().validate();
             $('#teknikRadiologiModal').modal('show');
             $('#kode').focus();
@@ -144,12 +144,10 @@
         $(document).on('click', '.btn-edit', function () {
 
             let id = $(this).data('id');
-            let nama = $(this).data('nama');
-            let kode = $(this).data('kode');
-            let tarif = $(this).data('tarif');
-            let tipe = $(this).data('tipe');
-            // console.log(tarif);
-            // console.log(numeral(tarif).format('0,0'));
+            let tindakan = $(this).data('tindakan');
+            let kode_tindakan = $(this).data('kode_tindakan');
+            let harga = $(this).data('harga');
+            let type = $(this).data('type');
 
             $('#header-modal').css('background-color', '#FFAD46');
             $('#header-modal').css('color', '#fff');
@@ -159,20 +157,20 @@
             $('#teknikRadiologiForm').attr('action', '{{ url("admin/teknikRadiologi/update") }}');
             // $('#teknikRadiologiForm').parsley().validate();
             $('#type-submit').val('edit');
-            $('#nama').val(nama);
-            $('#kode').val(kode);
+            $('#tindakan').val(tindakan);
+            $('#kode_tindakan').val(kode_tindakan);
             $('#id').val(id);
-            $('#tarif').val(numeral($(this).data('tarif')).format('0,0'));
-            $('#tarif_asli').val(tarif);
-            $('#tipe').val(tipe);
-            $('#tipeRequest').val('post');
+            $('#harga').val(numeral($(this).data('harga')).format('0,0'));
+            $('#harga_asli').val(harga);
+            $('#type').val(type);
+            $('#typeRequest').val('post');
             $('#teknikRadiologiModal').modal('show');
             $('#kode').focus();
         });
 
-        $('#tarif').on('keyup', function () {
-            $('#tarif_asli').val(numeral($('#tarif').val()).value());
-            $('#tarif').val(numeral($('#tarif').val()).format('0,0'));
+        $('#harga').on('keyup', function () {
+            $('#harga_asli').val(numeral($('#harga').val()).value());
+            $('#harga').val(numeral($('#harga').val()).format('0,0'));
         });
 
         $('#btn-simpan').on('click', function () {
