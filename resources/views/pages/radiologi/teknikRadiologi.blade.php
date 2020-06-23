@@ -58,7 +58,7 @@
                     @csrf
 
                     <input type="hidden" name="id" id="id">
-                    <input type="hidden" name="_method" id="typeRequest">
+                    <input type="hidden" name="_method" id="tipeRequest">
                     <div class="form-group form-inline">
                         <label for="kode_tindakan" class="col-md-2 col-form-label">Kode</label>
                         <div class="col-md-10 p-0">
@@ -74,11 +74,11 @@
                         </div>
                     </div>
                     <div class="form-group form-inline">
-                        <label for="type" class="col-md-2 col-form-label">Tipe</label>
+                        <label for="tipe" class="col-md-2 col-form-label">Tipe</label>
                         <div class="col-md-10 p-0">
-                            <select name="type" id="type" class="custom-select form-control input-full required">
-                                <option value="normal">Normal</option>
-                                <option value="cbct">CBCT</option>
+                            <select name="tipe" id="tipe" class="custom-select form-control input-full required">
+                                <option value="Normal">Normal</option>
+                                <option value="CBCT">CBCT</option>
                             </select>
                         </div>
                     </div>
@@ -120,7 +120,7 @@
               { data: 'DT_RowIndex', class: 'text-center',                width: '40px', searchable: false, orderable: false,  },
               { data: 'kode_tindakan',   name: 'kode_tindakan',                             width: '120px' },
               { data: 'tindakan',   name: 'tindakan' },
-              { data: 'type', name:'type'},
+              { data: 'tipe', name:'tipe'},
               { data: 'harga',  name: 'harga', class: 'text-right',       width: '300px', render: $.fn.dataTable.render.number(',', '.', 0),  },
               { data: 'action', name: 'action',class: 'text-center',      width: '50px', orderable: false, searchable: false,   },
             ]
@@ -135,7 +135,7 @@
             $('.modal-title').text('Tambah data');
             $('.modal-title').text('Tambah data');
             $('#teknikRadiologiForm').attr('action', '{{ url("admin/teknikRadiologi/store") }}');
-            $('#typeRequest').val('post');
+            $('#tipeRequest').val('post');
             // $('#teknikRadiologiForm').parsley().validate();
             $('#teknikRadiologiModal').modal('show');
             $('#kode').focus();
@@ -147,7 +147,7 @@
             let tindakan = $(this).data('tindakan');
             let kode_tindakan = $(this).data('kode_tindakan');
             let harga = $(this).data('harga');
-            let type = $(this).data('type');
+            let tipe = $(this).data('tipe');
 
             $('#header-modal').css('background-color', '#FFAD46');
             $('#header-modal').css('color', '#fff');
@@ -162,8 +162,8 @@
             $('#id').val(id);
             $('#harga').val(numeral($(this).data('harga')).format('0,0'));
             $('#harga_asli').val(harga);
-            $('#type').val(type);
-            $('#typeRequest').val('post');
+            $('#tipe').val(tipe);
+            $('#tipeRequest').val('post');
             $('#teknikRadiologiModal').modal('show');
             $('#kode').focus();
         });

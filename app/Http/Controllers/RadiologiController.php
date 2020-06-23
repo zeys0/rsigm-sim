@@ -115,7 +115,10 @@ class RadiologiController extends Controller
        
         if ($request->ajax()) {
             
-            $dataTeknikRadiologi = MasterTindakan::where('deleted_at', '=', null)->whereIn('type', ['normal', 'cbct'])->get();
+            $dataTeknikRadiologi = MasterTindakan::where([
+                    ['deleted_at', '=', null],
+                    ['type', '=', 'Radiologi']
+                ])->get();
             
             return Datatables::of($dataTeknikRadiologi)
                 ->addColumn(
@@ -127,7 +130,7 @@ class RadiologiController extends Controller
                                             data-kode_tindakan="'        . $dataTeknikRadiologi->kode_tindakan    . '"
                                             data-tindakan="'        . $dataTeknikRadiologi->tindakan    . '"
                                             data-harga="'       . $dataTeknikRadiologi->harga   . '"
-                                            data-type="'        . $dataTeknikRadiologi->type    . '">
+                                            data-tipe="'        . $dataTeknikRadiologi->tipe    . '">
                                         <i class="icon-note"></i></button>
                                         <button class="btn btn-xs btn-danger btn-delete"
                                             data-id="'          . $dataTeknikRadiologi->id         . '"
@@ -148,13 +151,14 @@ class RadiologiController extends Controller
     public function teknikRadiologiStore(Request $request)
     {
         $checkKode = MasterTindakan::where('kode_tindakan', '=', $request->kode)->count();
-
+        
         if ($checkKode == 0) {
             $storeTeknikRadiologi = MasterTindakan::create(
                 [
                     'kode_tindakan' => $request->kode_tindakan,
                     'tindakan' => $request->tindakan,
-                    'type' => $request->type,
+                    'type' => 'Radiologi',
+                    'tipe' => $request->tipe,
                     'harga' => $request->harga,
                 ]
             );
@@ -190,7 +194,8 @@ class RadiologiController extends Controller
                 [
                     'kode_tindakan' => $request->kode_tindakan,
                     'tindakan' => $request->tindakan,
-                    'type' => $request->type,
+                    'type' => 'Radiologi',
+                    'tipe' => $request->tipe,
                     'harga' => $request->harga,
                 ]
             );
