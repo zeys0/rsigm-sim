@@ -54,19 +54,19 @@
                                                         style="text-align: left;">Nomor Ruangan</label>
                                                     <div class="col-md-10 col-12">
                                                         @if($dataDetail->kamar_id=='')
-                                                        <select id="kamar_id-{{$riwayatPasien->id}}" name="kamar_id"
-                                                            class="form-group input-full required select2"
-                                                            style="width: 100%;">
-                                                            @foreach($kamarList as $kamar)
-                                                            <option value="{{ $kamar->id }}">
-                                                                {{ $kamar->kamar_type->type}} - {{ $kamar->nomor }}
-                                                            </option>
-                                                            @endforeach
-                                                        </select>
+                                                            <select id="kamar_id-{{$riwayatPasien->id}}" name="kamar_id"
+                                                                class="form-group input-full required select2"
+                                                                style="width: 100%;">
+                                                                @foreach($kamarList as $kamar)
+                                                                <option value="{{ $kamar->id }}">
+                                                                    {{ $kamar->kamar_type->type}} - {{ $kamar->nomor }}
+                                                                </option>
+                                                                @endforeach
+                                                            </select>
                                                         @else
-                                                        <input class="form-control input-full"
-                                                            value="{{$dataDetail->kamar->kamar_type->type}} | {{$dataDetail->kamar->nomor}}"
-                                                            readonly>
+                                                            <input class="form-control input-full"
+                                                                value="{{$dataDetail->kamar->kamar_type->type}} | {{$dataDetail->kamar->nomor}}"
+                                                                readonly>
                                                         @endif
                                                     </div>
                                                 </div>
@@ -75,16 +75,16 @@
                                                         style="text-align: left;">Dokter (DPJP)</label>
                                                     <div class="col-md-10 col-12">
                                                         @if($dataDetail->kamar_id=='')
-                                                        <select id="dokter_id-{{$riwayatPasien->id}}" name="dokter_id"
-                                                            class="form-group input-full required select2"
-                                                            style="width: 100%;">
-                                                            @foreach($dokterList as $dokter)
-                                                                <option value="{{ $dokter->id }}">{{ $dokter->name }} </option>
-                                                            @endforeach
-                                                        </select>
+                                                            <select id="dokter_id-{{$riwayatPasien->id}}" name="dokter_id"
+                                                                class="form-group input-full required select2"
+                                                                style="width: 100%;">
+                                                                @foreach($dokterList as $dokter)
+                                                                    <option value="{{ $dokter->id }}">{{ $dokter->name }} </option>
+                                                                @endforeach
+                                                            </select>
                                                         @else
-                                                        <input class="form-control input-full"
-                                                            value="{{$dataDetail->dokter->nama}}" readonly>
+                                                            <input class="form-control input-full"
+                                                                value="{{$dataDetail->dokter->nama}}" readonly>
                                                         @endif
                                                     </div>
                                                 </div>
@@ -93,15 +93,15 @@
                                                         style="text-align: left;">Keterangan</label>
                                                     <div class="col-md-10 col-12">
                                                         @if($dataDetail->kamar_id=='')
-                                                        <textarea id="keterangan-{{$riwayatPasien->id}}"
-                                                            name="keterangan"
-                                                            class="form-control form-group input-full required" rows="6"
-                                                            style="width: 100%; height: 145px;"></textarea>
+                                                            <textarea id="keterangan-{{$riwayatPasien->id}}"
+                                                                name="keterangan"
+                                                                class="form-control form-group input-full required" rows="6"
+                                                                style="width: 100%; height: 145px;"></textarea>
                                                         @else
-                                                        <textarea id="keterangan-{{$riwayatPasien->id}}"
-                                                            name="keterangan" class="form-control form-group input-full"
-                                                            rows="6" style="width: 100%; height: 145px;"
-                                                            readonly>{{ $dataDetail->information }}</textarea>
+                                                            <textarea id="keterangan-{{$riwayatPasien->id}}"
+                                                                name="keterangan" class="form-control form-group input-full"
+                                                                rows="6" style="width: 100%; height: 145px;"
+                                                                readonly>{{ $dataDetail->information }}</textarea>
                                                         @endif
                                                     </div>
                                                 </div>
@@ -141,8 +141,7 @@
                                                                     class="form-group input-full required select2"
                                                                     style="width: 100%;">
                                                                     @foreach($tindakanList as $tindakan)
-                                                                    <option value="{{ $tindakan->id }}">
-                                                                        {{ $tindakan->tindakan }}</option>
+                                                                        <option value="{{ $tindakan->id }}"> {{ $tindakan->tindakan }}</option>
                                                                     @endforeach
                                                                 </select>
                                                             </div>
@@ -150,8 +149,7 @@
                                                         <div class="form-group form-inline row">
                                                             <label class="col-form-label col-md-2 col-12"
                                                                 style="text-align: left;">Tenaga Medis</label>
-                                                            <div class="col-md-10 col-12"
-                                                                id="tenaga_medis-{{$riwayatPasien->id}}">
+                                                            <div class="col-md-10 col-12">
                                                                 <div class="input-group" style="display: flex;">
                                                                     <div class="input-group-prepend">
                                                                         <button class="btn btn-default btn-border"
@@ -167,8 +165,7 @@
                                                                             class="form-group input-full select2"
                                                                             style="width: 100%;display:block;">
                                                                             @foreach($karyawanList as $dokter) 
-                                                                            <option value="{{ $dokter->id }}">
-                                                                                {{ $dokter->name }}</option>
+                                                                                <option value="{{ $dokter->id }}"> {{ $dokter->name }}</option>
                                                                             @endforeach
                                                                         </select>
                                                                     </div>
@@ -310,25 +307,25 @@
         var action = "addKaryawanList('tenaga_medis-{{$riwayatPasien->id}}')";
         var karyawanList = '<div class="input-group" style=" display:flex;">' +
             '<div class="input-group-prepend">' +
-            '<button class="btn btn-default btn-border" type="button" onclick="$(this).parent(\'div\').parent(\'div\').remove();">' +
-            '<i class="fas fa-minus"></i>' +
-            '</button>' +
+                '<button class="btn btn-default btn-border" type="button" onclick="$(this).parent(\'div\').parent(\'div\').remove();">' +
+                    '<i class="fas fa-minus"></i>' +
+                '</button>' +
             '</div>' +
             '<div style="flex-grow:2;flex-basis: 5em;">' +
-            '<select id="tenaga_medis_id-{{$riwayatPasien->id}}[]" name="tenaga_medis_id[]" class="form-group input-full select2" style="width: 100%;">' +
-            '@foreach($karyawanList as $dokter)' +
-            '<option value="{{ $dokter->id }}">{{ $dokter->name }}</option>' +
-            '@endforeach' +
-            '</select>' +
+                '<select id="tenaga_medis_id-{{$riwayatPasien->id}}[]" name="tenaga_medis_id[]" class="form-group input-full select2" style="width: 100%;">' +
+                    '@foreach($karyawanList as $dokter)' +
+                        '<option value="{{ $dokter->id }}">{{ $dokter->name }}</option>' +
+                    '@endforeach' +
+                '</select>' +
             '</div>' +
-            '<div style="flex-grow:2;flex-basis: 5em;">' +
-            '<select id="sebagai-{{$riwayatPasien->id}}[]" name="sebagai[]" class="form-group input-full select2" style="width: 100%;">' +
-            '<option value="Dokter Umum">Dokter Umum</option>' +
-            '<option value="Dokter Spesialis">Dokter Spesialis</option>' +
-            '<option value="Perawat">Perawat</option>' +
-            '</select>' +
-            '</div>' +
-            '</div>' +
+                    '<div style="flex-grow:2;flex-basis: 5em;">' +
+                        '<select id="sebagai-{{$riwayatPasien->id}}[]" name="sebagai[]" class="form-group input-full select2" style="width: 100%;">' +
+                            '<option value="Dokter Umum">Dokter Umum</option>' +
+                            '<option value="Dokter Spesialis">Dokter Spesialis</option>' +
+                            '<option value="Perawat">Perawat</option>' +
+                        '</select>' +
+                    '</div>' +
+                '</div>' +
             '</div>';
         $('#' + targetAppend).append(karyawanList);
         $('.select2').select2({
@@ -344,21 +341,21 @@
         alert(($('#tenaga_medis_id-' + riwayatId)).length);
         var action = "hapus_row_oral_screening(this, 'tabel-data-" + riwayatId + "')";
         var tambah = '<tr>' +
-            '<td>{{ date("Y-m-d H:i") }}</td>' +
-            '<td>' +
-            $('#tindakan_id-' + riwayatId).val() +
-            '</td>' +
-            '<td>' +
-            $('#tenaga_medis_id-' + riwayatId[1]).val() +
-            '</td>' +
-            '<td>' +
-            $('#keterangan-tindakan-' + riwayatId).val() +
-            '</td>' +
-            '<td style="text-align: center;">' +
-            '<button id="btn-hapus" type="button" class="btn btn-danger btn-xs btn-round" onclick="' + action + ';">' +
-            '<i class="icon-trash"></i>' +
-            '</button>' +
-            '</td>' +
+                '<td>{{ date("Y-m-d H:i") }}</td>' +
+                '<td>' +
+                    $('#tindakan_id-' + riwayatId).val() +
+                '</td>' +
+                '<td>' +
+                    $('#tenaga_medis_id-' + riwayatId[1]).val() +
+                '</td>' +
+                '<td>' +
+                    $('#keterangan-tindakan-' + riwayatId).val() +
+                '</td>' +
+                '<td style="text-align: center;">' +
+                    '<button id="btn-hapus" type="button" class="btn btn-danger btn-xs btn-round" onclick="' + action + ';">' +
+                        '<i class="icon-trash"></i>' +
+                    '</button>' +
+                '</td>' +
             '</tr>';
         $('#tabel-data-' + riwayatId).append(tambah);
     }
