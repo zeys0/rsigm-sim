@@ -507,4 +507,14 @@ class PendaftaranController extends Controller
         $html2pdf->writeHTML($content); 
         $html2pdf->output();
     }
+
+    public function tarifPendaftaranIndex()
+    {
+        return view('pages.pengaturan.tarifPendaftaran');
+    }
+
+    public function tarifPendaftaran()
+    {
+
+    }
 }
