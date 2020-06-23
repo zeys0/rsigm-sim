@@ -38,14 +38,21 @@ class LogDepositRepository
      * 
      * @return number
      */
-    public function getSaldo($date, $deposit = null)
+    public function getSaldo($date, $user = null, $deposit = null)
     {
-        if ($deposit == null) {
-            $saldo = LogDeposit::where(DB::raw('LEFT(`log_deposit`.`tanggal`, 10)'), '<=', date('Y-m-d', strtotime($date)))->sum('deposit_in');
-        } else {
-            $saldo = LogDeposit::where(DB::raw('LEFT(`log_deposit`.`tanggal`, 10)'), '<=', date('Y-m-d', strtotime($date)))->sum('deposit_in');
-            $saldo -= $deposit;
-        }
+        $saldo_in = LogDeposit::where([
+                ['tanggal', '<=', $date],
+                ['mahasiswa_id', '=', $user]
+            ])->sum('deposit_in');
+        
+
+        $saldo_out = LogDeposit::where([
+            ['tanggal', '<=', $date],
+            ['mahasiswa_id', '=', $user]
+        ])->sum('deposit_out');
+        
+        $saldo = $saldo_in - $saldo_out;
+        
         return $saldo;
     }
 }
