@@ -40,14 +40,14 @@ class DokterGigiMudaController extends Controller
         }
 
         $dokter_id = Auth()->user()->id;
-        $dataTransaksi = $logDepositRepository->getDepositHistory()->limit(10)->orderBy('tanggal', 'DESC')->get();
+        $listTransaksi = $logDepositRepository->getDepositHistory()->limit(10)->orderBy('tanggal', 'DESC')->get();
         
-        foreach($dataTransaksi as $dataTransaksis){
-                $dataTransaksis->saldo = $logDepositRepository->getSaldo($dataTransaksis->tanggal, Auth()->user()->id, $dataTransaksis->deposit_out);
+        foreach($listTransaksi as $listTransaksis){
+                $listTransaksis->saldo = $logDepositRepository->getSaldo($listTransaksis->tanggal, Auth()->user()->id, $listTransaksis->deposit_out);
         }
        
 
-        return view('pages.mahasiswa.index_dgm', compact('dataPengeluaran', 'month', 'semester', 'riwayatPengeluaran', 'dataTransaksi'));
+        return view('pages.mahasiswa.index_dgm', compact('dataPengeluaran', 'month', 'semester', 'riwayatPengeluaran', 'listTransaksi'));
     }
 
     /**

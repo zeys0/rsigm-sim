@@ -62,8 +62,8 @@
                                 <th>Saldo</th>
                             </thead>
                             <tbody>
-                                @if($dataTransaksi)
-                                    @foreach($dataTransaksi as $transaksi)
+                                @if($listTransaksi)
+                                    @foreach($listTransaksi as $transaksi)
                                         <tr>
                                             <td>{{ $loop->iteration }}</td>
                                             <td>{{ date('d M Y', strtotime($transaksi->tanggal)) }}</td>

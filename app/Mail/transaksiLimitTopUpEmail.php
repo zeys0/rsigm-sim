@@ -8,7 +8,7 @@ use Illuminate\Queue\SerializesModels;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Auth;
 
-class transaksiLimitTopUpEmail extends Mailable
+class TransaksiLimitTopUpEmail extends Mailable
 {
     use Queueable, SerializesModels;
 
@@ -31,7 +31,7 @@ class transaksiLimitTopUpEmail extends Mailable
      */
     public function build()
     {
-        return $this->from(Auth::user()->email)
+        return $this->from('keuangan.rsigm@unissula.ac.id')
                         ->view('mail.transaksiLimitTopUpEmail')
                         ->subject('Info Limit TopUp')
                         ->with([
