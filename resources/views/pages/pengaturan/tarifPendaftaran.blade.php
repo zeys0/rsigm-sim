@@ -25,9 +25,9 @@
                     <form action="" id="tarifPendaftaranForm">
                         {{ csrf_field() }}
                         @foreach($tarifPendaftaran as $tarifPendaftaranList)
-                        <div class="form-group row">
-                            <label for="pasienBaru" class="col-md-4 col-form-label" style="text-align: left;">Pasien Baru</label>
-                            <div class="col-md-8">
+                        <div class="form-group row mx-4">
+                            <label for="pasienBaru" class="col-md-3 col-form-label" style="text-align: left;">Pasien Baru</label>
+                            <div class="col-md-9">
                                 <input type="hidden" name="id[]" value="{{ $tarifPendaftaranList->id }}">
                                 <input type="text" class="form-control input-full rupiah" name="tarifPasien[]" id="pasienBaru" value="{{ $tarifPendaftaranList->harga }}">
                             </div>
@@ -40,7 +40,7 @@
                             </div>
                         </div>                                 -->
                     </form>
-                    <div class="form-group pull-right">
+                    <div class="form-group pull-right mx-5">
                         <button class="btn btn-warning">Batal</button>
                         <button class="btn btn-success" id="btn-simpan">Simpan</button>
                     </div>
@@ -58,8 +58,8 @@
 
         $('#btn-simpan').click(function () {
             swal({
-                tittle: "Update Tarif Pendaftaran",
-                text: "Apakah Anda yakin akan mengubah Tarif Pendaftaran?",
+                title: "Apakah Anda yakin akan mengubah Tarif Pendaftaran?",
+                text: "Perubahan tarif akan diberlakukan hari ini",
                 icon: "warning", 
                 type: "warning", 
                 showCancelButton: true, 
