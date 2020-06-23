@@ -43,7 +43,7 @@
                     <option value="Dokter Umum">Dokter Umum
                     </option>
                     <option value="Dokter Spesialis">Dokter
-                        Spesialis</option>
+                        Spesialis</option> 
                     <option value="Perawat">Perawat</option>
                 </select>
             </div>
@@ -96,8 +96,8 @@ function addKaryawanList(targetAppend) {
     $('.select2').select2({
         placeholder: {
             text: 'Select an option',
-            allowClear: true
-        }
+            allowClear: true,
+        }, 
     });
     $('.select2').trigger('change');
 }

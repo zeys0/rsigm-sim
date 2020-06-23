@@ -79,8 +79,7 @@
                                                             class="form-group input-full required select2"
                                                             style="width: 100%;">
                                                             @foreach($dokterList as $dokter)
-                                                            <option value="{{ $dokter->id }}">{{ $dokter->nama }}
-                                                            </option>
+                                                                <option value="{{ $dokter->id }}">{{ $dokter->name }} </option>
                                                             @endforeach
                                                         </select>
                                                         @else
@@ -167,9 +166,9 @@
                                                                             name="tenaga_medis_id[]"
                                                                             class="form-group input-full select2"
                                                                             style="width: 100%;display:block;">
-                                                                            @foreach($karyawanList as $dokter)
+                                                                            @foreach($karyawanList as $dokter) 
                                                                             <option value="{{ $dokter->id }}">
-                                                                                {{ $dokter->nama }}</option>
+                                                                                {{ $dokter->name }}</option>
                                                                             @endforeach
                                                                         </select>
                                                                     </div>
@@ -318,7 +317,7 @@
             '<div style="flex-grow:2;flex-basis: 5em;">' +
             '<select id="tenaga_medis_id-{{$riwayatPasien->id}}[]" name="tenaga_medis_id[]" class="form-group input-full select2" style="width: 100%;">' +
             '@foreach($karyawanList as $dokter)' +
-            '<option value="{{ $dokter->id }}">{{ $dokter->nama }}</option>' +
+            '<option value="{{ $dokter->id }}">{{ $dokter->name }}</option>' +
             '@endforeach' +
             '</select>' +
             '</div>' +
