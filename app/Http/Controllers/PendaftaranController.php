@@ -24,7 +24,6 @@ use App\Services\RadiologiService;
 use App\Services\MasterDataService;
 
 use App\Pasien;
-use App\MasterTeknikRadiologi;
 use App\LogPendaftaran;
 use App\MasterInstalasi;
 use App\MasterUnit;
@@ -115,7 +114,7 @@ class PendaftaranController extends Controller
                 }
             )
             ->orderBy('unit', 'ASC')->first();
-        $teknikRadiologiList    = MasterTeknikRadiologi::get();
+        $teknikRadiologiList    = MasterTindakan::where('type','=','Radiologi')->get();
         $pendidikanList         = PasienPendidikan::get();
         $pekerjaanList          = PasienPekerjaan::get();
         $id                     = $request->id;
@@ -371,7 +370,7 @@ class PendaftaranController extends Controller
             $dataRujukan[] = $lsd->unit_id;
         }
 
-        $teknikRadiologiList = MasterTeknikRadiologi::get();
+        $teknikRadiologiList = MasterTindakan::where('type','=','Radiologi')->get();
         $form = array();
         $riwayatPasienList = array();
 
