@@ -222,10 +222,11 @@
                                                     <div class="form-group row">
                                                         <label for="saldo-info-mahasiswa" class="col-sm-2 col-form-label">Saldo</label>
                                                         <div class="col-sm-6">
-                                                            <input type="text" class="form-control" id="saldo-info-mahasiswa" value="{{ $mahasiswa->deposit }}" readonly>
+                                                            <input type="text" class="form-control" id="saldo-info-mahasiswa" value="{{ number_format($mahasiswa->deposit) }}" readonly>
                                                         </div>
                                                     </div>
-                                                    <input type="hidden" name="billingBayar" value="{{ $mahasiswa->deposit }}">
+                                                    <input type="hidden" name="mahasiswaid" value="{{ $mahasiswa->id }}">
+                                                    <input type="hidden" name="billingBayarDariSaldo" value="{{ $mahasiswa->deposit }}">
                                                     <input type="hidden" name="isFromKlinikIntegrasi" value="true">
                                                 @endif
                                             </div>
@@ -508,8 +509,11 @@
 
     @if($logBilling->logPendaftaran->referensi_id != '' || $logBilling->logPendaftaran->referensi_id != null)
         <script>
-            $('#total-bayar-hidden').hide();
-            $('#total-kembalian-hidden').hide();
+            $(document).ready(function() {
+                $('#total-bayar-hidden').hide();
+                $('#total-kembalian-hidden').hide();
+                $('#btn-simpan-billing').prop('disabled', false);
+            });
         </script>
     @endif
 
