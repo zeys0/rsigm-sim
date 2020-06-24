@@ -44,7 +44,7 @@ use App\LogFarmasi;
 use App\LogBilling;
 use App\LogTindakan;
 use App\Models\LogType;
-
+use App\Users;
 use Datatables;
 use DB;
 use Carbon\Carbon;
@@ -471,7 +471,9 @@ class PendaftaranController extends Controller
                         $riwayatFarmasi   = $logFarmasiRepository->getDataObat(0);
                     }
                     $logBilling = LogBilling::where('log_pendaftaran_id', '=', $id)->with('logPendaftaran')->with('pasien')->first();
-                    $form[] = View::make('pages.billing.form_billing', compact('riwayatPasien', 'riwayatBilling', 'dataLog', 'riwayatBillingLogId', 'logPendaftaranId', 'logBilling', 'riwayatFarmasi'));
+                    $dokterId = LogPendaftaran::where('id', '=', $id)->with('logTindakanOne')->first();
+                    $mahasiswa = ($dokterId) ? Users::where('id', '=', $dokterId->logTindakanOne->dokter_id)->first() : false;
+                    $form[] = View::make('pages.billing.form_billing', compact('mahasiswa', 'riwayatPasien', 'riwayatBilling', 'dataLog', 'riwayatBillingLogId', 'logPendaftaranId', 'logBilling', 'riwayatFarmasi'));
                     $riwayatPasienList[] = $riwayatPasien;
 
                 default:

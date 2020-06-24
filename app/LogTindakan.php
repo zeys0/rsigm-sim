@@ -36,7 +36,7 @@ class LogTindakan extends Model
         'status_tindakan'
     ];
 
-    protected $appends = ['profit_center'];
+    protected $appends = ['profit_center', 'dokter_id'];
 
     public function tindakan_karyawan()
     {
@@ -64,6 +64,12 @@ class LogTindakan extends Model
             ->where('sebagai', 'LIKE', 'Dokter%');
     }
 
+    public function dokterOne()
+    {
+        return $this->hasOne('App\LogTindakanKaryawan', 'log_tindakan_id', 'id')
+            ->where('sebagai', 'LIKE', 'Dokter%');
+    }
+
     public function getProfitCenterAttribute()
     {
         if ($this->log_type == 'IGD') {
@@ -81,5 +87,11 @@ class LogTindakan extends Model
     public function getSpesialis()
     {
         return $this->belongsTo('App\LogSpesialis', 'log_id', 'id')->with('unit.master_departemen');
+    }
+
+    public function getDokterIdAttribute()
+    {
+        return $this->hasOne('App\LogTindakanKaryawan', 'log_tindakan_id', 'id')
+            ->where('sebagai', '=', 'Dokter Umum')->first()->karyawan_id;
     }
 }

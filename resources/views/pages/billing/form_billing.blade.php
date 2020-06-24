@@ -210,23 +210,23 @@
                                                     <div class="form-group row">
                                                         <label for="nama-info-mahasiswa" class="col-sm-2 col-form-label">Nama</label>
                                                         <div class="col-sm-6">
-                                                            <input type="text" class="form-control" id="nama-info-mahasiswa" value="{{ $logBilling->pasien->name }}" readonly>
+                                                            <input type="text" class="form-control" id="nama-info-mahasiswa" value="{{ $mahasiswa->name }}" readonly>
                                                         </div>
                                                     </div>
                                                     <div class="form-group row">
                                                         <label for="nim-info-mahasiswa" class="col-sm-2 col-form-label">NIM</label>
                                                         <div class="col-sm-6">
-                                                            <input type="text" class="form-control" id="nim-info-mahasiswa" value="{{ $logBilling->pasien->username }}" readonly>
+                                                            <input type="text" class="form-control" id="nim-info-mahasiswa" value="{{ $mahasiswa->username }}" readonly>
                                                         </div>
                                                     </div>
                                                     <div class="form-group row">
                                                         <label for="saldo-info-mahasiswa" class="col-sm-2 col-form-label">Saldo</label>
                                                         <div class="col-sm-6">
-                                                            <input type="text" class="form-control" id="saldo-info-mahasiswa" value="{{ $logBilling->pasien->deposit }}" readonly>
+                                                            <input type="text" class="form-control" id="saldo-info-mahasiswa" value="{{ $mahasiswa->deposit }}" readonly>
                                                         </div>
                                                     </div>
-                                                    <input type="text" name="billingBayar" value="{{ $logBilling->pasien->deposit }}">
-                                                    <input type="text" name="isFromKlinikIntegrasi" value="true">
+                                                    <input type="hidden" name="billingBayar" value="{{ $mahasiswa->deposit }}">
+                                                    <input type="hidden" name="isFromKlinikIntegrasi" value="true">
                                                 @endif
                                             </div>
                                             <div class="col-md-6">
