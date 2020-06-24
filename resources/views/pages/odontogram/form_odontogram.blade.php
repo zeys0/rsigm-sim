@@ -17,6 +17,8 @@
           <polygon points="15,5 	20,0 	20,20 	15,15" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,5 	5,15 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="5,5 	15,5 	15,15 	5,15" fill="white" stroke="navy" stroke-width="0.5" id="OKLUSAL/INSISAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3;" />
+          <line x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">18</text>
         </g>
         <g id="P17_id{{$riwayatPasien->id}}" transform="translate(25,0)">
@@ -24,7 +26,9 @@
           <polygon points="0,0 	20,0 	15,5 	5,5" fill="white" stroke="navy" stroke-width="0.5" id="BUKAL/LABIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="5,15 	15,15 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="PALATAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,5 	20,0 	20,20 	15,15" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
-          <polygon points="0,0 	5,5 	5,15 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <polygon points="0,0 	5,5 	5,15 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{ $riwayatPasien->id }}(this);"></polygon>
+          <line x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3;" />
+          <line x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">17</text>
         </g>
         <g id="P16_id{{$riwayatPasien->id}}" transform="translate(50,0)">
@@ -451,8 +455,13 @@
                   {{ $dataOdontogram1->posisi_gigi }}
                 </td>
                 <td>
-                    <input type="hidden" name="diagnosa_id[]" value="{{ $dataOdontogram1->diagnosa_id }}">
-                    {{ $dataOdontogram1->diagnosa->diagnosa }}</td>
+                  <input type="hidden" name="diagnosa_id[]" value="{{ $dataOdontogram1->diagnosa_id }}">
+                  {{ $dataOdontogram1->diagnosa->diagnosa }}
+                </td>
+                <td>
+                  <input type="hidden" name="tindakan_id[]" value="{{ $dataOdontogram1->diagnosa_id }}">
+                  {{ $dataOdontogram1->diagnosa->diagnosa }}
+                </td>
                 <td style="text-align: center;">
                   <button data-gigi="{{ $dataOdontogram1->posisi_gigi }}" type="button" class="btn btn-danger btn-xs btn-round" onclick="hapus_row_odontogram_id{{$riwayatPasien->id}}(this, 'tabel-data-{{$riwayatPasien->id}}');">
                     <i class="icon-trash"></i>
@@ -467,14 +476,21 @@
   </div>
 </div>
 
-<?php 
+@php 
   $selectDiagnosa   = '<select class="form-control" name="diagnosa_id[]">';
     $selectDiagnosa .= '<option value="" selected>-- Pilih Diagnosa --</option>';
     foreach ($diagnosaList as $diagnosaList1) {
       $selectDiagnosa .= '<option value="' . $diagnosaList1->id . '">' . $diagnosaList1->diagnosa . '</option>';
     } 
   $selectDiagnosa   .= '</select>';
-?>
+
+  $selectTindakan   = '<select class="form-control" name="diagnosa_id[]">';
+    $selectTindakan .= '<option value="" selected>-- Pilih Diagnosa --</option>';
+    foreach ($diagnosaList as $diagnosaList1) {
+      $selectDiagnosa .= '<option value="' . $diagnosaList1->id . '">' . $diagnosaList1->diagnosa . '</option>';
+    } 
+  $selectDiagnosa   .= '</select>';
+@endphp
 
 <script type="text/javascript">
   $('polygon').click(function (evt) {
@@ -558,7 +574,6 @@
   function convertSvgToImage() {
     var canvas = document.getElementById("mycanvas");
     var img    = canvas.toDataURL("image/png");
-
   }
   
   
