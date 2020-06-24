@@ -470,7 +470,7 @@ class PendaftaranController extends Controller
                         // Untuk pembentukan agar variable tidak kosong
                         $riwayatFarmasi   = $logFarmasiRepository->getDataObat(0);
                     }
-                    $logBilling = LogBilling::where('log_pendaftaran_id', '=', $id)->with('logPendaftaran')->first();
+                    $logBilling = LogBilling::where('log_pendaftaran_id', '=', $id)->with('logPendaftaran')->with('pasien')->first();
                     $form[] = View::make('pages.billing.form_billing', compact('riwayatPasien', 'riwayatBilling', 'dataLog', 'riwayatBillingLogId', 'logPendaftaranId', 'logBilling', 'riwayatFarmasi'));
                     $riwayatPasienList[] = $riwayatPasien;
 
