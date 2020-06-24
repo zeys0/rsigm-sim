@@ -29,6 +29,6 @@ class InsertDataTarifPasienBaruDanLamaToMasterTindakan extends Migration
      */
     public function down()
     {
-        DB::statement("DELETE FROM master_tindakan WHERE IN ('Tarif Pasien Baru', 'Tarif Pasien Lama');");
+        DB::statement("DELETE FROM master_tindakan WHERE tindakan IN ('Tarif Pasien Baru', 'Tarif Pasien Lama');");
     }
 }
