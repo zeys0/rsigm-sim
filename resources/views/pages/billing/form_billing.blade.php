@@ -355,7 +355,11 @@
             var kembalian = numeral(bayar).value() - hargaTotal;
             if (kembalian < 0) {
                 $('#billingKembalian').val(numeral(kembalian).format('0,0'));
-                $('#btn-simpan-billing').prop('disabled', true);
+                @if($logBilling->logPendaftaran->referensi_id != '' || $logBilling->logPendaftaran->referensi_id != null)
+                    $('#btn-simpan-billing').prop('disabled', false);
+                @else
+                    $('#btn-simpan-billing').prop('disabled', true);
+                @endif
             } else {
                 $('#billingKembalian').val(numeral(kembalian).format('0,0'));
                 $('#btn-simpan-billing').prop('disabled', false);
@@ -396,7 +400,11 @@
             var kembalian = numeral(bayar).value() - (hasilDiskon);
             if (kembalian < 0) {
                 $('#billingKembalian').val(numeral(kembalian).format('0,0'));
-                $('#btn-simpan-billing').prop('disabled', true);
+                @if($logBilling->logPendaftaran->referensi_id != '' || $logBilling->logPendaftaran->referensi_id != null)
+                    $('#btn-simpan-billing').prop('disabled', false);
+                @else
+                    $('#btn-simpan-billing').prop('disabled', true);
+                @endif
             } else {
                 $('#billingKembalian').val(numeral(kembalian).format('0,0'));
                 $('#btn-simpan-billing').prop('disabled', false);

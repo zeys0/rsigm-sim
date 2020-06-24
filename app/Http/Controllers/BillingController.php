@@ -84,7 +84,7 @@ class BillingController extends Controller
                     }
 
                     if (isset($request->isFromKlinikIntegrasi)) {
-                        if (Users::where('id', '=', $request->mahasiswaid)->first()->deposit < CustomHelpers::parseNumber($request->billingGrandtotal)) {
+                        if (Users::where('id', '=', $request->mahasiswaid)->first()->deposit < (CustomHelpers::parseNumber($request->billingGrandtotal) - CustomHelpers::parseNumber($request->billingSetelahDiskon))) {
                             $response = [
                                 'status' => false,
                                 'message' => 'Maaf, saldo tidak cukup'
@@ -95,7 +95,7 @@ class BillingController extends Controller
                             [
                                 'pembayaran_jenis' => 'Debit',
                                 'pembayaran_debit_bank' => 'Deposit',
-                                'pembayaran_debit_nominal' => CustomHelpers::parseNumber($request->billingGrandtotal),
+                                'pembayaran_debit_nominal' => (CustomHelpers::parseNumber($request->billingGrandtotal) - CustomHelpers::parseNumber($request->billingSetelahDiskon)),
                                 'pembayaran_total'  => CustomHelpers::parseNumber($request->billingGrandtotal),
                                 'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
                                 'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingBayarDariSaldo)
@@ -107,12 +107,12 @@ class BillingController extends Controller
                                 'log_type' => 'Billing',
                                 'log_table' => 'log_billing',
                                 'log_id' => LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->first()->id,
-                                'deposit_out' => CustomHelpers::parseNumber($request->billingGrandtotal),
+                                'deposit_out' => (CustomHelpers::parseNumber($request->billingGrandtotal) - CustomHelpers::parseNumber($request->billingSetelahDiskon)),
                                 'tanggal' => now(),
                                 'user_id' => Auth()->user()->id
                             ]
                         );
-                        Users::where('id', '=', $request->mahasiswaid)->decrement('deposit', CustomHelpers::parseNumber($request->billingGrandtotal));
+                        Users::where('id', '=', $request->mahasiswaid)->decrement('deposit', (CustomHelpers::parseNumber($request->billingGrandtotal) - CustomHelpers::parseNumber($request->billingSetelahDiskon)));
                     } else {
                         LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
                             [
@@ -166,7 +166,7 @@ class BillingController extends Controller
                 DB::commit();
                 $response = [
                     'status'    => true,
-                    'message'   => 'Berhasil mengedit data if log tindakan id'
+                    'message'   => 'Berhasil mengedit data'
                 ];
             } catch (\Exception $e) {
                 DB::rollback();
@@ -180,7 +180,7 @@ class BillingController extends Controller
             try {
                 DB::beginTransaction();
                 if (isset($request->isFromKlinikIntegrasi)) {
-                    if (Users::where('id', '=', $request->mahasiswaid)->first()->deposit < CustomHelpers::parseNumber($request->billingGrandtotal)) {
+                    if (Users::where('id', '=', $request->mahasiswaid)->first()->deposit < (CustomHelpers::parseNumber($request->billingGrandtotal) - CustomHelpers::parseNumber($request->billingSetelahDiskon))) {
                         $response = [
                             'status' => false,
                             'message' => 'Maaf, saldo tidak cukup'
@@ -191,7 +191,7 @@ class BillingController extends Controller
                         [
                             'pembayaran_jenis' => 'Debit',
                             'pembayaran_debit_bank' => 'Deposit',
-                            'pembayaran_debit_nominal' => CustomHelpers::parseNumber($request->billingGrandtotal),
+                            'pembayaran_debit_nominal' => (CustomHelpers::parseNumber($request->billingGrandtotal) - CustomHelpers::parseNumber($request->billingSetelahDiskon)),
                             'pembayaran_total'  => CustomHelpers::parseNumber($request->billingGrandtotal),
                             'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
                             'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingBayarDariSaldo)
@@ -203,12 +203,12 @@ class BillingController extends Controller
                             'log_type' => 'Billing',
                             'log_table' => 'log_billing',
                             'log_id' => LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->first()->id,
-                            'deposit_out' => CustomHelpers::parseNumber($request->billingGrandtotal),
+                            'deposit_out' => (CustomHelpers::parseNumber($request->billingGrandtotal) - CustomHelpers::parseNumber($request->billingSetelahDiskon)),
                             'tanggal' => now(),
                             'user_id' => Auth()->user()->id
                         ]
                     );
-                    Users::where('id', '=', $request->mahasiswaid)->decrement('deposit', CustomHelpers::parseNumber($request->billingGrandtotal));
+                    Users::where('id', '=', $request->mahasiswaid)->decrement('deposit', (CustomHelpers::parseNumber($request->billingGrandtotal) - CustomHelpers::parseNumber($request->billingSetelahDiskon)));
                 } else {
                     LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
                         [
@@ -260,7 +260,7 @@ class BillingController extends Controller
                 DB::commit();
                 $response = [
                     'status' => true,
-                    'message' => 'Berhasil mengedit data else'
+                    'message' => 'Berhasil mengedit data'
                 ];
             } catch (Exception $e) {
                 DB::rollback();
