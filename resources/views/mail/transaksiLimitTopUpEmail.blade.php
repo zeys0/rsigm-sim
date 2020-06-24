@@ -42,7 +42,7 @@
                             <div>Dear {{ $mail['user']->name }},</div>
                             <div style="margin-top:20px;">Saldo ada saat ini sudah Rp {{ number_format($mail['user']->deposit) }}. Mohon untuk segera melakukan isi ulang saldo melalui kasir RSIGM Sultan Agung.</div>
                             <div style="margin-top:40px;"> Terima Kasih,</div>
-                            <div>SIM RSIGM Sultan Agung. </div>
+                            <div>SIM RSIGM Sultan Agung Semarang. </div>
                         </div>
                     </td>
                 </tr>

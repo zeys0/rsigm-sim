@@ -42,7 +42,7 @@
                             <div>Dear {{ $mail['user']->name }},</div>
                             <div style="margin-top:20px;">Terimakasih telah melakukan pengisian saldo, untuk saat ini saldo anda Rp. {{ number_format( $mail['user']->deposit + $mail['logDeposit']->deposit_in) }}.</div>
                             <div style="margin-top:40px;"> Terima Kasih,</div>
-                            <div>SIM RSIGM Sultan Agung. </div>
+                            <div>SIM RSIGM Sultan Agung Semarang. </div>
                         </div>
                     </td>
                 </tr>
