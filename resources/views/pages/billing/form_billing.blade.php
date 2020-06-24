@@ -204,7 +204,29 @@
                                             @endif
                                         @endif
                                         <div class="row" id="sesi_pembayaran">
-                                            <div class="col-md-6"></div>
+                                            <div class="col-md-6">
+                                                @if($logBilling->logPendaftaran->referensi_id != '' || $logBilling->logPendaftaran->referensi_id != null)
+                                                    <h3>Informasi Mahasiswa</h3>
+                                                    <div class="form-group row">
+                                                        <label for="nama-info-mahasiswa" class="col-sm-2 col-form-label">Nama</label>
+                                                        <div class="col-sm-6">
+                                                            <input type="text" class="form-control" id="nama-info-mahasiswa">
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group row">
+                                                        <label for="nim-info-mahasiswa" class="col-sm-2 col-form-label">NIM</label>
+                                                        <div class="col-sm-6">
+                                                            <input type="text" class="form-control" id="nim-info-mahasiswa">
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group row">
+                                                        <label for="saldo-info-mahasiswa" class="col-sm-2 col-form-label">Saldo</label>
+                                                        <div class="col-sm-6">
+                                                            <input type="text" class="form-control" id="saldo-info-mahasiswa">
+                                                        </div>
+                                                    </div>
+                                                @endif
+                                            </div>
                                             <div class="col-md-6">
                                                 <div class="form-group row">
                                                     <input type="hidden" id="grandTotalFarmasi" value="{{ array_sum($totalFarmasi) }}">
@@ -227,13 +249,13 @@
                                                         <input type="text" name="billingSetelahDiskon" class="form-control" id="billingSetelahDiskonAsli" hidden value="{{ $logBilling->pembayaran_diskon }}">
                                                     </div>
                                                 </div>
-                                                <div class="form-group row">
+                                                <div class="form-group row" id="total-bayar-hidden">
                                                     <label for="billingBayar" class="col-sm-4 col-form-label">Total Bayar (Rp)</label>
                                                     <div class="col-sm-8">
                                                             <input type="text" name="billingBayar" class="form-control rupiah" id="billingBayar" min="0" value="{{ $logBilling->pembayaran_bersih }}" @if(empty($riwayatBillingLogId)) disabled @endif>
                                                     </div>
                                                 </div>
-                                                <div class="form-group row">
+                                                <div class="form-group row" id="total-kembalian-hidden">
                                                     <label for="billingKembalian" class="col-sm-4 col-form-label">Total Kembalian (Rp)</label>
                                                     <div class="col-sm-8">
                                                             <input type="text" name="billingKembalian" class="form-control rupiah" readonly id="billingKembalian" min="0" value="0">
@@ -479,6 +501,13 @@
     @else
         <script>
             $('#logTindakanForm :input').prop('disabled', false);
+        </script>
+    @endif
+
+    @if($logBilling->logPendaftaran->referensi_id != '' || $logBilling->logPendaftaran->referensi_id != null)
+        <script>
+            $('#total-bayar-hidden').hide();
+            $('#total-kembalian-hidden').hide();
         </script>
     @endif
 
