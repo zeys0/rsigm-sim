@@ -22,6 +22,7 @@ use App\Services\PendaftaranService;
 use App\Services\IgdService;
 use App\Services\RadiologiService;
 use App\Services\MasterDataService;
+use App\Helpers\CustomHelpers;
 
 use App\Pasien;
 use App\MasterTeknikRadiologi;
@@ -506,5 +507,36 @@ class PendaftaranController extends Controller
         ob_end_clean();
         $html2pdf->writeHTML($content); 
         $html2pdf->output();
+    }
+
+    public function tarifPendaftaranIndex()
+    {
+        $tarifPendaftaran = MasterTindakan::where('status', 'fixed')->get();
+        return view('pages.pengaturan.tarifPendaftaran', compact('tarifPendaftaran'));
+    }
+
+    public function tarifPendaftaranUpdate(Request $request)
+    {
+        for ($i=0; $i <count($request->id); $i++) { 
+            $updateTarifTindakan = MasterTindakan::where('id', $request->id[$i])
+            ->update(
+                [
+                    'harga' => CustomHelpers::parseNumber($request->tarifPasien[$i])  
+                ]
+            );
+        }
+
+        if ($updateTarifTindakan) {
+            $response   = array(
+                'status'    => true,
+                'message'   => 'Update data sukses.'
+            );
+        } else {
+            $response   = array(
+                'status'    => false,
+                'message'   => 'Update data gagal.'
+            );
+        } 
+        return response()->json($response);
     }
 }
