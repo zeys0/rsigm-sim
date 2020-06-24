@@ -19,30 +19,28 @@
 
 <div class="page-inner mt--5">
     <div class="row mt--2">
-        <div class="col-md-12">
+        <div class="col-md-6 col-12 mx-auto">
             <div class="card full-height">
                 <div class="card-body">
                     <form action="" id="tarifPendaftaranForm">
                         {{ csrf_field() }}
                         @foreach($tarifPendaftaran as $tarifPendaftaranList)
-                        <div class="form-group row mx-4">
-                            <label for="pasienBaru" class="col-md-3 col-form-label" style="text-align: left;">Pasien Baru</label>
+                        <div class="form-group row ">
+                            @if($tarifPendaftaranList->tindakan == 'Tarif Pasien Baru')
+                                <label class="col-md-3 col-form-label" style="text-align: left;">Pasien Baru</label>
+                            @else 
+                                <label class="col-md-3 col-form-label" style="text-align: left;">Pasien Lama</label>
+                            @endif
                             <div class="col-md-9">
                                 <input type="hidden" name="id[]" value="{{ $tarifPendaftaranList->id }}">
-                                <input type="text" class="form-control input-full rupiah" name="tarifPasien[]" id="pasienBaru" value="{{ $tarifPendaftaranList->harga }}">
+                                <input type="text" class="form-control input-full rupiah" name="tarifPasien[]" value="{{ $tarifPendaftaranList->harga }}">
                             </div>
                         </div>
                         @endforeach                                
-                        <!-- <div class="form-group row">
-                            <label for="pasienLama" class="col-md-4 col-form-label" style="text-align: left;">Pasien Lama</label>
-                            <div class="col-md-8">
-                                <input type="text" class="form-control input-full rupiah" name="pasienLama" id="pasienLama" value="{{ number_format(10000) }}">
-                            </div>
-                        </div>                                 -->
                     </form>
-                    <div class="form-group pull-right mx-5">
+                    <div class="form-group pull-right ">
                         <button class="btn btn-warning">Batal</button>
-                        <button class="btn btn-success" id="btn-simpan">Simpan</button>
+                        <button class="btn btn-success" id="btn-simpan">Simpan</button> 
                     </div>
                 </div>
             </div>
