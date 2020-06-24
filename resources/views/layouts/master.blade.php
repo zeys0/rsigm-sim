@@ -186,17 +186,14 @@
                 @yield("body")
             </div>
             <footer class="footer">
-                <div class="container-fluid">
-                    <nav class="pull-left">
-                        <ul class="nav">
-                            <li class="nav-item">
-                                <a class="nav-link" href="#"
-                                    style="color: #28a745; font-weight: bold; padding-left: 0px;">
-                                    RSIGM Sultan Agung Web Apps © 2018 - 2019
-                                </a>
-                            </li>
-                        </ul>
-                    </nav>
+                <div class="container-fluid navbar navbar-expand-lg">
+                        <a class="navbar" href="#"
+                            style="color: #28a745; font-weight: bold; padding-left: 0px;">
+                            RSIGM Sultan Agung Web Apps © 2018 - 2019
+                        </a>
+                        <div class="collapse navbar-collapse">
+                            <a href="#" class="navbar ml-auto" style="color: #28a745; font-weight: bold; padding-left: 0px;">Versi Aplikasi 0.4.4</a>
+                        </div>
                 </div>
             </footer>
         </div>
