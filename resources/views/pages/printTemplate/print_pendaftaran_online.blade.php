@@ -34,7 +34,7 @@
         <tr>
             <td style="font-size: 8px; width: 50px;">Alamat</td>
             <td style="font-size: 8px; width: 10px; text-align: right; ">:</td>
-            <td style="font-size: 8px; width: 90px; ">jalan jalan ke pinggir kali ikan apa yang kamu </td> 
+            <td style="font-size: 8px; width: 90px; ">{{ $data->pasien_alamat }}</td> 
         </tr>
     </table>
 
