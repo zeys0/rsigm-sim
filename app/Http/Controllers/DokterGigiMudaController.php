@@ -211,9 +211,9 @@ class DokterGigiMudaController extends Controller
                     'total',
                     function ($dataTransaksi) {
                         if ($dataTransaksi->deposit_out == 0) {
-                            return number_format($dataTransaksi->deposit_in);
+                            return $dataTransaksi->deposit_in;
                         } else {
-                            return number_format($dataTransaksi->deposit_out);
+                            return "-".$dataTransaksi->deposit_out;
                         }
                     }
                 )

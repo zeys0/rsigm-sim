@@ -60,7 +60,14 @@
                 { data: 'DT_RowIndex',class: 'text-center', orderable: false, searchable: false },
                 { data: 'tanggal'},
                 { data: 'keterangan' },
-                { data: 'total', class: 'text-right' },
+                { data: 'total', render: function(data){
+                    if(data > 0) {
+                        return '<div style="color:#2DC48D">'+ numeral(data).format('0,0')  +'</div>';
+                    }
+                    else {
+                        return '<div style="color:#DE678B">'+ numeral(data).format('0,0') +'</div>';
+                    }
+                }, class: 'text-right' },
                 { data: 'saldo', class: 'text-right' },
             ]
         });
