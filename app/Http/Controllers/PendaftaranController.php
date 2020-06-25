@@ -22,6 +22,7 @@ use App\Services\PendaftaranService;
 use App\Services\IgdService;
 use App\Services\RadiologiService;
 use App\Services\MasterDataService;
+use App\Helpers\CustomHelpers;
 
 use App\Pasien;
 use App\MasterTeknikRadiologi;
@@ -44,7 +45,7 @@ use App\LogFarmasi;
 use App\LogBilling;
 use App\LogTindakan;
 use App\Models\LogType;
-
+use App\Users;
 use Datatables;
 use DB;
 use Carbon\Carbon;
@@ -417,6 +418,7 @@ class PendaftaranController extends Controller
                     $dataLogId[] = $riwayatPasien->log_id;
                     $form[] = $response->toView();
                     $riwayatPasienList[] = $riwayatPasien;
+                    
                     break;
 
                 case LogType::RAWAT_INAP:
@@ -452,15 +454,12 @@ class PendaftaranController extends Controller
                     break;
 
                 case LogType::FARMASI:
-                    // $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type;
-                    // $dataLogId[] = $riwayatPasien->log_id;
                     $dataObat   = $logFarmasiRepository->getDataObat($logFarmasi->id);
                     $form[] = View::make('pages.farmasi.form_farmasi', compact('riwayatPasien', 'logFarmasi', 'dataSpesialis', 'dataObat'));
                     $riwayatPasienList[] = $riwayatPasien;
                     break;
 
                 case LogType::BILLING:
-                    // $logIdTersedia
                     $riwayatBilling = LogTindakan::whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->where('pasien_id', '=', $riwayatPasien->pasien_id)->get();
                     $riwayatBillingLogId = LogTindakan::select('log_id')->whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->where('pasien_id', '=', $riwayatPasien->pasien_id)->pluck('log_id')->toArray();
                     $logPendaftaranId = $id;
@@ -470,8 +469,10 @@ class PendaftaranController extends Controller
                         // Untuk pembentukan agar variable tidak kosong
                         $riwayatFarmasi   = $logFarmasiRepository->getDataObat(0);
                     }
-                    $logBilling = LogBilling::where('log_pendaftaran_id', '=', $id)->first();
-                    $form[] = View::make('pages.billing.form_billing', compact('riwayatPasien', 'riwayatBilling', 'dataLog', 'riwayatBillingLogId', 'logPendaftaranId', 'logBilling', 'riwayatFarmasi'));
+                    $logBilling = LogBilling::where('log_pendaftaran_id', '=', $id)->with('logPendaftaran')->with('pasien')->first();
+                    $dokterId = ($logBilling->logPendaftaran->referensi_id != '') ? LogPendaftaran::where('id', '=', $id)->with('logTindakanOne')->first() : false;
+                    $mahasiswa = ($dokterId) ? Users::where('id', '=', $dokterId->logTindakanOne->dokter_id)->first() : null;
+                    $form[] = View::make('pages.billing.form_billing', compact('mahasiswa', 'riwayatPasien', 'riwayatBilling', 'dataLog', 'riwayatBillingLogId', 'logPendaftaranId', 'logBilling', 'riwayatFarmasi'));
                     $riwayatPasienList[] = $riwayatPasien;
 
                 default:
@@ -506,5 +507,36 @@ class PendaftaranController extends Controller
         ob_end_clean();
         $html2pdf->writeHTML($content); 
         $html2pdf->output();
+    }
+
+    public function tarifPendaftaranIndex()
+    {
+        $tarifPendaftaran = MasterTindakan::where('status', 'fixed')->get();
+        return view('pages.pengaturan.tarif_pendaftaran', compact('tarifPendaftaran'));
+    }
+
+    public function tarifPendaftaranUpdate(Request $request)
+    {
+        for ($i=0; $i <count($request->id); $i++) { 
+            $updateTarifTindakan = MasterTindakan::where('id', $request->id[$i])
+            ->update(
+                [
+                    'harga' => CustomHelpers::parseNumber($request->tarifPasien[$i])  
+                ]
+            );
+        }
+
+        if ($updateTarifTindakan) {
+            $response   = array(
+                'status'    => true,
+                'message'   => 'Update data sukses.'
+            );
+        } else {
+            $response   = array(
+                'status'    => false,
+                'message'   => 'Update data gagal.'
+            );
+        } 
+        return response()->json($response);
     }
 }

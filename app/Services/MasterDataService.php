@@ -34,7 +34,7 @@ class MasterDataService
         } elseif ($masterTaridId=='2') {
             return DB::select("SELECT a.* FROM master_tindakan a INNER JOIN master_tarif b ON a.id=b.tindakan_id WHERE b.tarif_jenis_id=2 AND a.deleted_at IS NULL ORDER BY a.tindakan;");
         } else {
-            return DB::select("SELECT * FROM master_tindakan WHERE deleted_at IS NULL ORDER BY tindakan DESC");
+            return DB::select("SELECT * FROM master_tindakan WHERE deleted_at IS NULL ORDER BY tindakan ASC;");
         }
     }
 

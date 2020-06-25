@@ -390,11 +390,13 @@
                         $('#data_pasien1').html(info_pasien1);
                         $('#data_pasien2').html(info_pasien2);
                         tabel_kosong();
+                        let totalData = 0;
 
                         for (let countOdontogram = 0; countOdontogram < response.api_result.data.rekam_medis.length; countOdontogram++) {
                             let keterangan  = '';
                             let total_biaya = 0;
                             let status_bayar= '';
+                            totalData++;
 
                             for (let countBiaya = 0; countBiaya < response.api_result.data.rekam_medis[countOdontogram].biaya.length; countBiaya++) {
                                 keterangan  = keterangan + 
@@ -444,7 +446,7 @@
                                     _token : $('meta[name="csrf-token"]').attr('content')
                                 },
                                 success: function (validasi) {
-                                    console.log(validasi)
+                                    // console.log(validasi)
                                     if(validasi.status){
                                         if (response.api_result.data.rekam_medis[countOdontogram].approval_terapi!="0" && response.api_result.data.rekam_medis[countOdontogram].approval_diagnosis!="0"){
                                             button      = '<form method="POST" action="' + url_target + '">{{ csrf_field() }} {{ method_field("POST") }}' +
@@ -480,8 +482,6 @@
                                                                 '</tr>';
                                         $('#tabel-odontogram').append(addTableRow);
                                     } 
-
-                                    setTimeout(function(){ $('#overlayTable').hide()} , 5000);
                                 }
                             });
 
@@ -503,11 +503,15 @@
                                                     '</tr>' + 
                                                 '</table>';
                             $('#data_mahasiswa').html(info_mahasiswa);
+                            
                         }
 
-                        $('#overlay').hide();
-                        $('#overlayTable').show();
-                        
+                        if (totalData == 0) {
+                            var notFound = "<tr class='text-center'>" +
+                                            '<td colspan="7">Belum ada data</td>'
+                                        '</tr>';
+                            $('#tabel-odontogram').append(notFound);
+                        }
                     } else {
                         $('#data_mahasiswa').html(info_mahasiswa);
                         $('#data_pasien').html(info_mahasiswa);
@@ -519,6 +523,7 @@
                             icon: 'error'
                         });
                     }
+                    $('#overlay').hide();
                 },
                 error: function () {
                     $('#overlay').hide();
@@ -562,7 +567,7 @@
         let tabel   = document.getElementById("tabel-odontogram");
         let rows    = tabel.rows.length;
         if (rows>1){
-            for (i = 1; i < rows-1; i++) {
+            for (i = 1; i <= rows-1; i++) {
                 tabel.deleteRow(1);
             }
         }
@@ -601,21 +606,21 @@
                     dataType: 'json',
                     success: function (response) {
                         tabel.ajax.reload();
+                        $('#overlay').hide();
                         swal({
                             title: response.message,
                             type: 'success',
                             icon: 'success'
                         });
-                        $('#overlay').hide();
                     },
                     error: function () {
                         tabel.ajax.reload();
+                        $('#overlay').hide();
                         swal({
                             title: response.message,
                             type: 'error',
                             icon: 'error'
                         });
-                        $('#overlay').hide();
                     }
                 });
             } else {

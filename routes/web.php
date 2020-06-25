@@ -602,7 +602,15 @@ Route::group(
                         Route::delete('/delete/{id}', 'DireksiController@destroySettingApproval'); 
                     }
                 );
-                Route::get('getKaryawan', 'KaryawanController@getKaryawan');
+
+                Route::prefix('tarifPendaftaran')->group(
+                    function () {
+                        Route::get('', 'PendaftaranController@tarifPendaftaranIndex');
+                        Route::post('updateTarifPendaftaran', 'PendaftaranController@tarifPendaftaranUpdate');
+
+                    }
+                );
+                Route::get('getKaryawan', 'KaryawanController@getKaryawan'); 
             }
         );
     }

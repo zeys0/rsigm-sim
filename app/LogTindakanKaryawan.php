@@ -28,4 +28,9 @@ class LogTindakanKaryawan extends Model
     {
         return $this->belongsTo('App\Karyawan', 'karyawan_id', 'id');
     }
+
+    public function user()
+    {
+        return $this->belongsTo('App\Users', 'karyawan_id', 'id');
+    }
 }
