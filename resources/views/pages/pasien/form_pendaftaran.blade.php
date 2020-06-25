@@ -588,6 +588,7 @@
                             var hari = response.data.created_at.slice(8, 10);
                             var tgl_pendaftaran = hari + "-" + bulan + "-" + tahun;
                             var alamat = response.data.pasien.alamat;
+                            var alergi = response.data.pasien.alergi;
 
                             var jenis_kelamin = response.data.pasien.kelamin;
                             var icon_jenis_kelamin = "";
@@ -671,9 +672,7 @@
                                 "<a href='/pendaftaran' class='btn btn-danger mr-auto'>" +
                                 "<i class='icon-action-undo'></i>&nbsp;&nbsp;Kembali</a>" +
                                 "</div>");
-                            console.log(no_pendaftaran);
-                            console.log(jenis_kelamin);
-                            console.log(status_pernikahan);
+                                
                             $('#modal-detail').modal({
                                 backdrop: 'static',
                                 keyboard: false
