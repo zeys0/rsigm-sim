@@ -21,6 +21,7 @@ use DB;
 use Exception;
 use Illuminate\Http\Request;
 use App\Helpers\CustomHelpers;
+use App\RiwayatPasien;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth as FacadesAuth;
 
@@ -280,16 +281,29 @@ class PendaftaranService
             null
         )->id;
         
+        
+
+        $riwayatPasienRepository->create(
+            $pendaftaranId,
+            $unitId,
+            $pasienId,
+            '',
+            'Pendaftaran',
+            'log_pendaftaran',
+            $pendaftaranId,
+            ''
+        );
+
         $checkPasien = LogPendaftaran::where('pasien_id', $pasienId)->count();
         if ($checkPasien > 1) {
             $tarifPendaftaran = MasterTindakan::where('tindakan', 'Tarif Pasien Lama')->first();
             LogTindakan::create(
                 [
                     'log_pendaftaran_id' => $pendaftaranId, 
-                    'log_id' => 0, 
+                    'log_id' => $pendaftaranId, 
                     'tindakan_id' => $tarifPendaftaran->id, 
                     'pasien_id' => $pasienId,
-                    'kode_tindakan' => $tarifPendaftaran->kode_tindakan, 
+                    'kode_tindakan' => $tarifPendaftaran->kode_tindakan,  
                     'nama_tindakan' =>$tarifPendaftaran->tindakan, 
                     'log_type' => 'Pendaftaran',
                     'log_table' => 'log_pendaftaran', 
@@ -307,12 +321,13 @@ class PendaftaranService
                     'user_id' => $userId
                 ]
             );  
+
         } else {
             $tarifPendaftaran = MasterTindakan::where('tindakan', 'Tarif Pasien Baru')->first();
             LogTindakan::create(
                 [
                     'log_pendaftaran_id' => $pendaftaranId, 
-                    'log_id' => 0, 
+                    'log_id' => $pendaftaranId, 
                     'tindakan_id' => $tarifPendaftaran->id, 
                     'pasien_id' => $pasienId,
                     'kode_tindakan' => $tarifPendaftaran->kode_tindakan, 
@@ -332,19 +347,18 @@ class PendaftaranService
                     'tarif_pembulatan' => $tarifPendaftaran->harga, 
                     'user_id' => Auth::user()->id
                 ]
-            );  
+            ); 
         }
 
-        $riwayatPasienRepository->create(
-            $pendaftaranId,
-            $unitId,
-            $pasienId,
-            '',
-            'Pendaftaran',
-            'log_pendaftaran',
-            $pendaftaranId,
-            ''
-        );
+        RiwayatPasien::where('log_pendaftaran_id', $pendaftaranId)
+            ->where('log_id', $pendaftaranId)
+            ->update(
+                [
+                    'total_cost' => $tarifPendaftaran->harga
+                ]
+            );
+
+
         return $pendaftaranId;
     }
 
