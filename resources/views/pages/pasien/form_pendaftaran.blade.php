@@ -340,9 +340,9 @@
                 <div class="form-group form-inline" id="option_teknik_radiologi">
                   <label for="agama" class="col-md-4 col-form-label" style="text-align: left;">Jenis Pemeriksaan Radiologi</label>
                   <div class="col-md-8 p-0">
-                    <select id="teknik_radiologi_id" name="teknik_radiologi_id" class="form-control-sm select2" style="width: 100%">
+                    <select id="teknik_radiologi_id" name="teknik_radiologi_id" class="form-control" style="width: 100%">
                       @foreach ($teknikRadiologiList as $teknikRadiologi)
-                        <option value="{{ $teknikRadiologi->id }}">{{ $teknikRadiologi->nama }}</option>
+                        <option value="{{ $teknikRadiologi->id }}">{{ $teknikRadiologi->tindakan }}</option>
                       @endforeach
                     </select>
                   </div>
