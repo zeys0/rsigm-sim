@@ -145,6 +145,7 @@ class IgdService
             if (isset($request->diagnosa_id)) {
                 $posisiGigi     = $request->posisi_gigi;
                 $diagnosaId     = $request->diagnosa_id;
+                $terapiId       = $request->terapi_id;
 
                 DB::delete(
                     "DELETE FROM log_odontogram_detail 
@@ -182,7 +183,8 @@ class IgdService
                             [
                                 'log_odontogram_id'     => $logOdontogramId,
                                 'posisi_gigi'           => $posisiGigi[$i],
-                                'diagnosa_id'           => $diagnosaId[$i]
+                                'diagnosa_id'           => $diagnosaId[$i],
+                                'tindakan_id'           => $terapiId[$i]
                             ]
                         );
                     }
