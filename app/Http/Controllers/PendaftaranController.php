@@ -417,6 +417,7 @@ class PendaftaranController extends Controller
                     $dataLogId[] = $riwayatPasien->log_id;
                     $form[] = $response->toView();
                     $riwayatPasienList[] = $riwayatPasien;
+                    
                     break;
 
                 case LogType::RAWAT_INAP:
@@ -452,15 +453,12 @@ class PendaftaranController extends Controller
                     break;
 
                 case LogType::FARMASI:
-                    // $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type;
-                    // $dataLogId[] = $riwayatPasien->log_id;
                     $dataObat   = $logFarmasiRepository->getDataObat($logFarmasi->id);
                     $form[] = View::make('pages.farmasi.form_farmasi', compact('riwayatPasien', 'logFarmasi', 'dataSpesialis', 'dataObat'));
                     $riwayatPasienList[] = $riwayatPasien;
                     break;
 
                 case LogType::BILLING:
-                    // $logIdTersedia
                     $riwayatBilling = LogTindakan::whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->where('pasien_id', '=', $riwayatPasien->pasien_id)->get();
                     $riwayatBillingLogId = LogTindakan::select('log_id')->whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->where('pasien_id', '=', $riwayatPasien->pasien_id)->pluck('log_id')->toArray();
                     $logPendaftaranId = $id;

@@ -17,8 +17,8 @@
           <polygon points="15,5 	20,0 	20,20 	15,15" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,5 	5,15 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="5,5 	15,5 	15,15 	5,15" fill="white" stroke="navy" stroke-width="0.5" id="OKLUSAL/INSISAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
-          <line x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3;" />
-          <line x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3;" />
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">18</text>
         </g>
         <g id="P17_id{{$riwayatPasien->id}}" transform="translate(25,0)">
@@ -27,8 +27,8 @@
           <polygon points="5,15 	15,15 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="PALATAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,5 	20,0 	20,20 	15,15" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,5 	5,15 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{ $riwayatPasien->id }}(this);"></polygon>
-          <line x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3;" />
-          <line x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3;" />
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">17</text>
         </g>
         <g id="P16_id{{$riwayatPasien->id}}" transform="translate(50,0)">
@@ -37,6 +37,8 @@
           <polygon points="5,15 	15,15 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="PALATAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,5 	20,0 	20,20 	15,15" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,5 	5,15 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">16</text>
         </g>
         <g id="P15_id{{$riwayatPasien->id}}" transform="translate(75,0)">
@@ -45,6 +47,8 @@
           <polygon points="5,15 	15,15 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="PALATAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,5 	20,0 	20,20 	15,15" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,5 	5,15 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">15</text>
         </g>
         <g id="P14_id{{$riwayatPasien->id}}" transform="translate(100,0)">
@@ -53,6 +57,8 @@
           <polygon points="5,15 	15,15 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="PALATAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,5 	20,0 	20,20 	15,15" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,5 	5,15 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">14</text>
         </g>
         <g id="P13_id{{$riwayatPasien->id}}" transform="translate(125,0)">
@@ -60,6 +66,8 @@
           <polygon points="5,10 	15,10 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="PALATAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,10 	20,0 	20,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,10 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">13</text>
         </g>
         <g id="P12_id{{$riwayatPasien->id}}" transform="translate(150,0)">
@@ -67,6 +75,8 @@
           <polygon points="5,10 	15,10 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="PALATAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,10 	20,0 	20,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,10 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">12</text>
         </g>
         <g id="P11_id{{$riwayatPasien->id}}" transform="translate(175,0)">
@@ -74,6 +84,8 @@
           <polygon points="5,10 	15,10 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="PALATAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,10 	20,0 	20,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,10 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">11</text>
         </g>
         
@@ -85,6 +97,8 @@
           <polygon points="5,15 	15,15 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="PALATAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,5 	20,0 	20,20 	15,15" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,5 	5,15 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">55</text>
         </g>
         <g id="P54_id{{$riwayatPasien->id}}" transform="translate(100,40)">
@@ -93,6 +107,8 @@
           <polygon points="5,15 	15,15 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="PALATAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,5 	20,0 	20,20 	15,15" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,5 	5,15 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">54</text>
         </g>
         <g id="P53_id{{$riwayatPasien->id}}" transform="translate(125,40)">
@@ -100,6 +116,8 @@
           <polygon points="5,10 	15,10 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="PALATAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,10 	20,0 	20,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,10 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">53</text>
         </g>
         <g id="P52_id{{$riwayatPasien->id}}" transform="translate(150,40)">
@@ -107,6 +125,8 @@
           <polygon points="5,10 	15,10 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="PALATAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,10 	20,0 	20,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,10 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">52</text>
         </g>
         <g id="P51_id{{$riwayatPasien->id}}" transform="translate(175,40)">
@@ -114,6 +134,8 @@
           <polygon points="5,10 	15,10 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="PALATAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,10 	20,0 	20,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,10 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">51</text>
         </g>
     
@@ -125,6 +147,8 @@
           <polygon points="5,15 	15,15 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="LABIAL/BUKAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,5 	20,0 	20,20 	15,15" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,5 	5,15 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">85</text>
         </g>
         <g id="P84_id{{$riwayatPasien->id}}" transform="translate(100,80)">
@@ -133,6 +157,8 @@
           <polygon points="5,15 	15,15 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="LABIAL/BUKAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,5 	20,0 	20,20 	15,15" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,5 	5,15 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">84</text>
         </g>
         <g id="P83_id{{$riwayatPasien->id}}" transform="translate(125,80)">
@@ -140,6 +166,8 @@
           <polygon points="5,10 	15,10 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="LABIAL/BUKAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,10 	20,0 	20,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,10 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">83</text>
         </g>
         <g id="P82_id{{$riwayatPasien->id}}" transform="translate(150,80)">
@@ -147,6 +175,8 @@
           <polygon points="5,10 	15,10 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="LABIAL/BUKAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,10 	20,0 	20,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,10 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">82</text>
         </g>
         <g id="P81_id{{$riwayatPasien->id}}" transform="translate(175,80)">
@@ -154,6 +184,8 @@
           <polygon points="5,10 	15,10 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="LABIAL/BUKAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,10 	20,0 	20,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,10 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">81</text>
         </g>
     
@@ -165,6 +197,8 @@
           <polygon points="5,15 	15,15 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="LABIAL/BUKAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,5 	20,0 	20,20 	15,15" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,5 	5,15 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">48</text>
         </g>
         <g id="P47_id{{$riwayatPasien->id}}" transform="translate(25,120)">
@@ -173,6 +207,8 @@
           <polygon points="5,15 	15,15 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="LABIAL/BUKAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,5 	20,0 	20,20 	15,15" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,5 	5,15 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">47</text>
         </g>
         <g id="P46_id{{$riwayatPasien->id}}" transform="translate(50,120)">
@@ -181,6 +217,8 @@
           <polygon points="5,15 	15,15 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="LABIAL/BUKAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,5 	20,0 	20,20 	15,15" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,5 	5,15 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">46</text>
         </g>
         <g id="P45_id{{$riwayatPasien->id}}" transform="translate(75,120)">
@@ -189,6 +227,8 @@
           <polygon points="5,15 	15,15 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="LABIAL/BUKAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,5 	20,0 	20,20 	15,15" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,5 	5,15 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">45</text>
         </g>
         <g id="P44_id{{$riwayatPasien->id}}" transform="translate(100,120)">
@@ -197,6 +237,8 @@
           <polygon points="5,15 	15,15 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="LABIAL/BUKAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,5 	20,0 	20,20 	15,15" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,5 	5,15 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">44</text>
         </g>
         <g id="P43_id{{$riwayatPasien->id}}" transform="translate(125,120)">
@@ -204,6 +246,8 @@
           <polygon points="5,10 	15,10 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="LABIAL/BUKAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,10 	20,0 	20,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,10 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">43</text>
         </g>
         <g id="P42_id{{$riwayatPasien->id}}" transform="translate(150,120)">
@@ -211,6 +255,8 @@
           <polygon points="5,10 	15,10 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="LABIAL/BUKAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,10 	20,0 	20,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,10 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">42</text>
         </g>
         <g id="P41_id{{$riwayatPasien->id}}" transform="translate(175,120)">
@@ -218,6 +264,8 @@
           <polygon points="5,10 	15,10 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="LABIAL/BUKAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,10 	20,0 	20,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,10 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">41</text>
         </g>
         
@@ -228,6 +276,8 @@
           <polygon points="5,10 	15,10 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="PALATAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,10 	20,0 	20,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,10 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">21</text>
         </g>
         <g id="P22_id{{$riwayatPasien->id}}" transform="translate(235,0)">
@@ -235,6 +285,8 @@
           <polygon points="5,10 	15,10 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="PALATAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,10 	20,0 	20,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,10 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">22</text>
         </g>
         <g id="P23_id{{$riwayatPasien->id}}" transform="translate(260,0)">
@@ -242,6 +294,8 @@
           <polygon points="5,10 	15,10 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="PALATAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,10 	20,0 	20,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,10 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">23</text>
         </g>
         <g id="P24_id{{$riwayatPasien->id}}" transform="translate(285,0)">
@@ -250,6 +304,8 @@
           <polygon points="5,15 	15,15 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="PALATAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,5 	20,0 	20,20 	15,15" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,5 	5,15 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">24</text>
         </g>
         <g id="P25_id{{$riwayatPasien->id}}" transform="translate(310,0)">
@@ -258,6 +314,8 @@
           <polygon points="5,15 	15,15 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="PALATAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,5 	20,0 	20,20 	15,15" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,5 	5,15 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">25</text>
         </g>
         <g id="P26_id{{$riwayatPasien->id}}" transform="translate(335,0)">
@@ -266,6 +324,8 @@
           <polygon points="5,15 	15,15 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="PALATAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,5 	20,0 	20,20 	15,15" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,5 	5,15 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">26</text>
         </g>
         <g id="P27_id{{$riwayatPasien->id}}" transform="translate(360,0)">
@@ -274,6 +334,8 @@
           <polygon points="5,15 	15,15 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="PALATAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,5 	20,0 	20,20 	15,15" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,5 	5,15 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">27</text>
         </g>
         <g id="P28_id{{$riwayatPasien->id}}" transform="translate(385,0)">
@@ -282,6 +344,8 @@
           <polygon points="5,15 	15,15 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="PALATAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,5 	20,0 	20,20 	15,15" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,5 	5,15 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">28</text>
         </g>
         
@@ -292,6 +356,8 @@
           <polygon points="5,10 	15,10 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="PALATAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,10 	20,0 	20,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,10 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">61</text>
         </g>
         <g id="P62_id{{$riwayatPasien->id}}" transform="translate(235,40)">
@@ -299,6 +365,8 @@
           <polygon points="5,10 	15,10 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="PALATAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,10 	20,0 	20,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,10 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">62</text>
         </g>
         <g id="P63_id{{$riwayatPasien->id}}" transform="translate(260,40)">
@@ -306,6 +374,8 @@
           <polygon points="5,10 	15,10 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="PALATAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,10 	20,0 	20,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,10 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">63</text>
         </g>
         <g id="P64_id{{$riwayatPasien->id}}" transform="translate(285,40)">
@@ -314,6 +384,8 @@
           <polygon points="5,15 	15,15 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="PALATAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,5 	20,0 	20,20 	15,15" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,5 	5,15 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">64</text>
         </g>
         <g id="P65_id{{$riwayatPasien->id}}" transform="translate(310,40)">
@@ -322,6 +394,8 @@
           <polygon points="5,15 	15,15 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="PALATAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,5 	20,0 	20,20 	15,15" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,5 	5,15 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">65</text>
         </g>
         
@@ -332,6 +406,8 @@
           <polygon points="5,10 	15,10 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="LABIAL/BUKAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,10 	20,0 	20,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,10 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">71</text>
         </g>
         <g id="P72_id{{$riwayatPasien->id}}" transform="translate(235,80)">
@@ -339,6 +415,8 @@
           <polygon points="5,10 	15,10 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="LABIAL/BUKAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,10 	20,0 	20,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,10 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">72</text>
         </g>
         <g id="P73_id{{$riwayatPasien->id}}" transform="translate(260,80)">
@@ -346,6 +424,8 @@
           <polygon points="5,10 	15,10 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="LABIAL/BUKAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,10 	20,0 	20,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,10 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">73</text>
         </g>
         <g id="P74_id{{$riwayatPasien->id}}" transform="translate(285,80)">
@@ -354,6 +434,8 @@
           <polygon points="5,15 	15,15 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="LABIAL/BUKAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,5 	20,0 	20,20 	15,15" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,5 	5,15 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">74</text>
         </g>
         <g id="P75_id{{$riwayatPasien->id}}" transform="translate(310,80)">
@@ -362,6 +444,8 @@
           <polygon points="5,15 	15,15 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="LABIAL/BUKAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,5 	20,0 	20,20 	15,15" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,5 	5,15 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">75</text>
         </g>
         
@@ -372,6 +456,8 @@
           <polygon points="5,10 	15,10 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="LABIAL/BUKAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,10 	20,0 	20,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,10 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">31</text>
         </g>
         <g id="P32_id{{$riwayatPasien->id}}" transform="translate(235,120)">
@@ -379,6 +465,10 @@
           <polygon points="5,10 	15,10 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="LABIAL/BUKAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,10 	20,0 	20,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,10 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" /><line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">32</text>
         </g>
         <g id="P33_id{{$riwayatPasien->id}}" transform="translate(260,120)">
@@ -386,6 +476,10 @@
           <polygon points="5,10 	15,10 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="LABIAL/BUKAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,10 	20,0 	20,20" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,10 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" /><line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">33</text>
         </g>
         <g id="P34_id{{$riwayatPasien->id}}" transform="translate(285,120)">
@@ -394,6 +488,10 @@
           <polygon points="5,15 	15,15 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="LABIAL/BUKAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,5 	20,0 	20,20 	15,15" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,5 	5,15 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" /><line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">34</text>
         </g>
         <g id="P35_id{{$riwayatPasien->id}}" transform="translate(310,120)">
@@ -402,6 +500,8 @@
           <polygon points="5,15 	15,15 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="LABIAL/BUKAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,5 	20,0 	20,20 	15,15" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,5 	5,15 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">35</text>
         </g>
         <g id="P36_id{{$riwayatPasien->id}}" transform="translate(335,120)">
@@ -410,6 +510,8 @@
           <polygon points="5,15 	15,15 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="LABIAL/BUKAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,5 	20,0 	20,20 	15,15" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,5 	5,15 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">36</text>
         </g>
         <g id="P37_id{{$riwayatPasien->id}}" transform="translate(360,120)">
@@ -418,6 +520,8 @@
           <polygon points="5,15 	15,15 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="LABIAL/BUKAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,5 	20,0 	20,20 	15,15" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,5 	5,15 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">37</text>
         </g>
         <g id="P38_id{{$riwayatPasien->id}}" transform="translate(385,120)">
@@ -426,6 +530,8 @@
           <polygon points="5,15 	15,15 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="LABIAL/BUKAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="15,5 	20,0 	20,20 	15,15" fill="white" stroke="navy" stroke-width="0.5" id="DISTAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	5,5 	5,15 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="MESIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
+          <line id="CABUT1" x1="5" y1="0" x2="15" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
+          <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">38</text>
         </g>
       </g>
@@ -436,6 +542,31 @@
 <div class="col-12">
   <div class="dropdown-divider"></div>
 </div>
+
+@php 
+  $selectDiagnosa   = '<select class="form-control" name="diagnosa_id[]">';
+    $selectDiagnosa .= '<option value="" selected>-- Pilih Diagnosa --</option>';
+    foreach ($diagnosaList as $diagnosaList1) {
+      $selectDiagnosa .= '<option value="' . $diagnosaList1->id . '">' . $diagnosaList1->diagnosa . '</option>';
+    } 
+  $selectDiagnosa   .= '</select>';
+@endphp
+
+@if ($riwayatPasien->log_type<>"Oral Screening")
+  @php 
+    $selectTindakan   = '<td><select class="form-control" name="terapi_id[]">';
+      $selectTindakan .= '<option value="" selected>-- Pilih Terapi --</option>';
+      foreach ($tindakanList as $tindakanList1) {
+        $selectTindakan .= '<option value="' . $tindakanList1->id . '">' . $tindakanList1->tindakan . '</option>';
+      } 
+    $selectTindakan   .= '</select></td>';
+  @endphp
+@else 
+  @php 
+    $selectTindakan   = '';
+  @endphp
+@endif
+
 <div class="col-md-12">
   <div class="form-group">
     <div class="col-md-12">
@@ -445,6 +576,9 @@
           <thead>
             <th style="text-align: left; width: 200px;">Element - Lokasi</th>
             <th style="text-align: left;">Diagnosis</th>
+            @if ($riwayatPasien->log_type<>"Oral Screening")
+              <th style="text-align: left;">Terapi</th>
+            @endif
             <th style="text-align: center; width: 70px;">Action</th>
           </thead>
           <tbody>
@@ -458,10 +592,16 @@
                   <input type="hidden" name="diagnosa_id[]" value="{{ $dataOdontogram1->diagnosa_id }}">
                   {{ $dataOdontogram1->diagnosa->diagnosa }}
                 </td>
-                <td>
-                  <input type="hidden" name="tindakan_id[]" value="{{ $dataOdontogram1->diagnosa_id }}">
-                  {{ $dataOdontogram1->diagnosa->diagnosa }}
-                </td>
+                @if ($riwayatPasien->log_type<>"Oral Screening")
+                  @if ($dataOdontogram1->tindakan <> null)
+                  <td>
+                    <input type="hidden" name="terapi_id[]" value="{{ $dataOdontogram1->tindakan_id }}">
+                    {{ $dataOdontogram1->tindakan->tindakan }}
+                  </td>
+                  @else
+                    {!! ($dataOdontogram1->tindakan <> null ? $dataOdontogram1->tindakan->tindakan : $selectTindakan ) !!}
+                  @endif
+                @endif
                 <td style="text-align: center;">
                   <button data-gigi="{{ $dataOdontogram1->posisi_gigi }}" type="button" class="btn btn-danger btn-xs btn-round" onclick="hapus_row_odontogram_id{{$riwayatPasien->id}}(this, 'tabel-data-{{$riwayatPasien->id}}');">
                     <i class="icon-trash"></i>
@@ -475,22 +615,6 @@
     </div>
   </div>
 </div>
-
-@php 
-  $selectDiagnosa   = '<select class="form-control" name="diagnosa_id[]">';
-    $selectDiagnosa .= '<option value="" selected>-- Pilih Diagnosa --</option>';
-    foreach ($diagnosaList as $diagnosaList1) {
-      $selectDiagnosa .= '<option value="' . $diagnosaList1->id . '">' . $diagnosaList1->diagnosa . '</option>';
-    } 
-  $selectDiagnosa   .= '</select>';
-
-  $selectTindakan   = '<select class="form-control" name="diagnosa_id[]">';
-    $selectTindakan .= '<option value="" selected>-- Pilih Diagnosa --</option>';
-    foreach ($diagnosaList as $diagnosaList1) {
-      $selectDiagnosa .= '<option value="' . $diagnosaList1->id . '">' . $diagnosaList1->diagnosa . '</option>';
-    } 
-  $selectDiagnosa   .= '</select>';
-@endphp
 
 <script type="text/javascript">
   $('polygon').click(function (evt) {
@@ -508,7 +632,11 @@
   }
   
   @foreach($dataOdontogram as $dataOdontogram2)
-    tag_odontogram_id{{$riwayatPasien->id}}('{{ $dataOdontogram2->posisi_gigi }}');
+    @if (!empty($dataOdontogram2->tindakan_id))
+      tag_odontogram_id_terapi{{$riwayatPasien->id}}('{{ $dataOdontogram2->posisi_gigi }}');
+    @else
+      tag_odontogram_id{{$riwayatPasien->id}}('{{ $dataOdontogram2->posisi_gigi }}');
+    @endif
   @endforeach
 
   function addIntoTableOdontogram_id{{$riwayatPasien->id}}(riwayatId, nomorGigi) {
@@ -523,7 +651,6 @@
       }
     }
 
-    console.log(nomorGigi);
     if (ketemu==0) {
       var action  =   "hapus_row_odontogram_id{{$riwayatPasien->id}}(this, 'tabel-data-" + riwayatId + "')";
       var tambah 	=   '<tr>' + 
@@ -531,6 +658,7 @@
                           '<input type="hidden" name="posisi_gigi[]" value="' + nomorGigi + '">' + nomorGigi +
                         '</td>'+
                         '<td>{!! $selectDiagnosa !!}</td>'+
+                        '{!! $selectTindakan !!}'+
                         '<td style="text-align: center;">'+
                           '<button data-gigi="' + nomorGigi + '" type="button" class="btn btn-danger btn-xs btn-round" onclick="' + action +';">' +
                             '<i class="icon-trash"></i>'+		
@@ -567,6 +695,19 @@
     for (let index = 0; index < children.length; index++) {
       if (children[index].id==sisiGigi){
         children[index].attributes['fill'].nodeValue='red';
+      }
+    }
+  };
+
+  function tag_odontogram_id_terapi{{$riwayatPasien->id}}(posisiGigi) {
+    var lenOfText   = (posisiGigi).length;
+    nomorGigi       = 'P' + (posisiGigi).substr(0,2) + '_id{{$riwayatPasien->id}}';
+    sisiGigi        = (posisiGigi).substr(5, lenOfText-4);
+    parent          = document.getElementById(nomorGigi); 
+    children        = parent.querySelectorAll('polygon'); 
+    for (let index = 0; index < children.length; index++) {
+      if (children[index].id==sisiGigi){
+        children[index].attributes['fill'].nodeValue='#8d9498';
       }
     }
   };
