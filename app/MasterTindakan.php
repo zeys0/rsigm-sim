@@ -19,6 +19,7 @@ class MasterTindakan extends Model
         'kode_tindakan',
         'master_unit_id',
         'harga',
+        'simbol_odontogram',
         'created_at',
         'updated_at',
         'deleted_at'
