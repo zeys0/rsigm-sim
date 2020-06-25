@@ -4,6 +4,7 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class LogPendaftaran extends Model
 {
@@ -75,4 +76,10 @@ class LogPendaftaran extends Model
     {
         return $this->hasMany('App\LogBilling', 'log_pendaftaran_id', 'id');
     }
+
+    public function logTindakanOne()
+    {
+        return $this->hasOne('App\LogTindakan', 'log_pendaftaran_id', 'id');
+    }
+
 }
