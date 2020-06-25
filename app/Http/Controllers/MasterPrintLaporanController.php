@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\MasterTeknikRadiologi;
+use App\MasterTindakan;
 use App\Repositories\LogRadiologiRepository;
 use App\Repositories\RawatInapRepository;
 use App\Repositories\LogSpesialisRepository;
@@ -32,13 +32,15 @@ class MasterPrintLaporanController extends Controller
     public function lapRadiologiToExcel(Request $request, LogRadiologiRepository $logRadiologiRepository)
     {
         if ($request->status_finalisasi == "All" && $request->jenis_pemeriksaan == "semua") {
+            
             $data = $logRadiologiRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir);
+            
         } else if ($request->status_finalisasi == "All") {
             $data = $logRadiologiRepository->getInRangeWithStatusPemeriksaan($request->tanggal_awal, $request->tanggal_akhir, $request->jenis_pemeriksaan);
-        }
-
-        if ($request->jenis_pemeriksaan != 'semua') {
-            $data->jenis_pemeriksaan = MasterTeknikRadiologi::find($request->jenis_pemeriksaan)->nama;
+            
+        } else if ($request->jenis_pemeriksaan != 'semua') {
+            
+            $data->jenis_pemeriksaan = MasterTindakan::find($request->jenis_pemeriksaan)->tindakan;
         } else {
             $data->jenis_pemeriksaan = $request->jenis_pemeriksaan;
         }
@@ -59,18 +61,15 @@ class MasterPrintLaporanController extends Controller
      */
     public function lapRadiologiToPdf(Request $request, LogRadiologiRepository $logRadiologiRepository)
     {
-
-
-
         if ($request->status_finalisasi == "All" && $request->jenis_pemeriksaan == "semua") {
             $data['data'] = $logRadiologiRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir)->get();
-            $data['total'] = $logRadiologiRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir)->get()->groupBy('teknik_radiologi.nama');
+            $data['total'] = $logRadiologiRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir)->get()->groupBy('teknik_radiologi.tindakan');
         } else if ($request->status_finalisasi == "All") {
             $data['data'] = $logRadiologiRepository->getInRangeWithStatusPemeriksaan($request->tanggal_awal, $request->tanggal_akhir, $request->jenis_pemeriksaan)->get();
         }
 
         if ($request->jenis_pemeriksaan != 'semua') {
-            $data['data']->jenis_pemeriksaan = MasterTeknikRadiologi::find($request->jenis_pemeriksaan)->nama;
+            $data['data']->jenis_pemeriksaan = MasterTindakan::find($request->jenis_pemeriksaan)->tindakan;
         } else {
             $data['data']->jenis_pemeriksaan = $request->jenis_pemeriksaan;
         }

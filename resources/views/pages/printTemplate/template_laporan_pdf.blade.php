@@ -96,7 +96,7 @@
             <td style="vertical-align: middle; border: 1px solid black; width:100px">
                 {{ $detail->pasien->kelamin }}</td>
             <td style="vertical-align: middle; border: 1px solid black; width:120px">
-                {{ $detail->teknik_radiologi->nama }}</td>
+                {{ $detail->teknik_radiologi->tindakan }}</td>
         </tr>
         @endforeach
     </table>
