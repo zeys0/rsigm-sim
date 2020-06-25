@@ -14,6 +14,7 @@ class LogTindakan extends Model
     protected $fillable = [
         'id',
         'log_type',
+        'log_pendaftaran_id',
         'log_table',
         'log_id',
         'pasien_id',
