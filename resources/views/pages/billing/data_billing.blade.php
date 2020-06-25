@@ -506,8 +506,6 @@
                             
                         }
 
-                        console.log(totalData)
-
                         if (totalData == 0) {
                             var notFound = "<tr class='text-center'>" +
                                             '<td colspan="7">Belum ada data</td>'
