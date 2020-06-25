@@ -89,10 +89,10 @@
                                 <label for="agama" class="form-label" style="text-align: left;">Jenis
                                     Pemeriksaan</label>
                                 <select id="teknik_radiologi_id" name="teknik_radiologi_id"
-                                    class="form-control select2">
+                                    class="form-control">
                                     <option value="semua" selected>-- Tampil Semua --</option>
                                     @foreach ($teknikRadiologiList as $teknikRadiologi)
-                                    <option value="{{ $teknikRadiologi->id }}">{{ $teknikRadiologi->nama }}</option>
+                                    <option value="{{ $teknikRadiologi->id }}">{{ $teknikRadiologi->tindakan }}</option>
                                     @endforeach
                                 </select>
                             </div>

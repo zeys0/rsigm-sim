@@ -328,7 +328,7 @@
                 } else {
                     $('#overlay').hide();
                     swal({
-                        title: response.message,
+                        title: "Data Gagal Disimpan",
                         type: 'error',
                         icon: 'error' 
                     }).then((Confirm) => {

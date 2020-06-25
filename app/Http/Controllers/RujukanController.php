@@ -44,13 +44,12 @@ class RujukanController extends Controller
                     // dd($riwayatPasien);
                     break;
                 case MasterUnit::RADIOLOGI_ID:
-                    $request->teknik_radiologi_id = 4;
                     $riwayatPasien = $pendaftaranService->createUnitLog(
                         $request->log_pendaftaran_id,
                         Auth::user()->id,
                         $request->pasien_id,
                         MasterUnit::RADIOLOGI_ID,
-                        $request
+                        $request 
                     );
                     break;
                 case MasterUnit::RAWAT_INAP:

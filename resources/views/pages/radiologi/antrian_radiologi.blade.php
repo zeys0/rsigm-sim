@@ -2,5 +2,5 @@
   'title' => 'Antrian Radiologi',
   'url' => '/radiologi/list-antrian',
   'columns' => ['Teknik Radiologi'],
-  'datas' => ['teknik_radiologi.nama']
+  'datas' => ['teknik_radiologi.tindakan']
 ])

@@ -19,7 +19,7 @@
 <div class="page-inner mt--5">
     <div class="row mt--2">
         <div class="col-md-6">
-            <div class="card full-height">
+            <div class="card ">
                 <div class="card-body">  
                     <form id="saldo-form" data-parsley-validate>
                         <div class="row ">
@@ -88,11 +88,11 @@
                         <table class="table">
                             <thead>
                                 <th>No</th>
-                                <th>Tanggal</th>
+                                <th class="text-center">Tanggal</th>
                                 <th>Keterangan</th>
-                                <th>Masuk</th>
-                                <th>Keluar</th>
-                                <th>Saldo</th>
+                                <th class='text-right'>Masuk</th>
+                                <th class='text-right'>Keluar</th>
+                                <th class='text-right'>Saldo</th>
                             </thead>
                             <tbody id="transaksi_terakhir">
                                 <tr>
@@ -161,7 +161,7 @@
         );
         $container.find(".select2-result-repository__title").text(repo.name);
         $container.find(".select2-result-repository__number").append(repo.username);
-        $container.find(".select2-result-repository__money").append('Rp. '+numeral(repo.deposit).format('0,0'));
+        $container.find(".select2-result-repository__money").append('Rp. ' + numeral(repo.deposit).format('0,0'));
         return $container;
     }
 
@@ -175,14 +175,14 @@
             month[1] = "Febr";
             month[2] = "Mar";
             month[3] = "Apr";
-            month[4] = "May";
+            month[4] = "Mei";
             month[5] = "Jun";
             month[6] = "Jul";
             month[7] = "Aug";
             month[8] = "Sep";
-            month[9] = "Oct";
+            month[9] = "Okt";
             month[10] = "Nov";
-            month[11] = "Dec";
+            month[11] = "Des";
 
         var d = new Date(date),
             month = month[d.getMonth()],
@@ -212,11 +212,11 @@
                     if(value){
                         table += "<tr>"+
                                 "<td>"+key+"</td>"+
-                                "<td>"+formatDate(value.tanggal)+"</td>"+
+                                "<td class='text-center'>"+formatDate(value.tanggal)+"</td>"+
                                 "<td>"+value.keterangan+"</td>"+
-                                "<td>"+numeral(value.deposit_in).format('0,0')+"</td>"+
-                                "<td>"+numeral(value.deposit_out).format('0,0')+"</td>"+
-                                "<td>"+numeral(value.saldo).format('0,0')+"</td>"+
+                                "<td class='text-right'>"+numeral(value.deposit_in).format('0,0')+"</td>"+
+                                "<td class='text-right'>"+numeral(value.deposit_out).format('0,0')+"</td>"+
+                                "<td class='text-right'>"+numeral(value.saldo).format('0,0')+"</td>"+
                              "</tr>";
                     }else{
                         table = '<tr>'+
@@ -282,9 +282,11 @@
                                 icon: 'success'
                             });
 
-                            var saldo = $('#saldo_mahasiswa').val().replace(',', '');
-                            var top_up = $('#saldo').val().replace(',', '');
+                            var saldo = $('#saldo_mahasiswa').val().replace(/,/g, '');
+                            var top_up = $('#saldo').val().replace(/,/g, '');
                             var total = parseInt(saldo) + parseInt(top_up);
+                            console.log(total, saldo, top_up);
+
                             $('#saldo_mahasiswa').val(numeral(total).format('0,0'));
 
                             detailMahasiswa();

@@ -10,7 +10,7 @@ use App\MasterUnit;
 use App\Pasien;
 use App\PasienPekerjaan;
 use App\PasienPendidikan;
-use App\MasterTeknikRadiologi;
+use App\MasterTindakan;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Spipu\Html2Pdf\Html2Pdf;
@@ -64,7 +64,7 @@ class PasienController extends Controller
         $pasien = Pasien::find($id);
         $instalasi = MasterInstalasi::get();
         $unit = MasterUnit::where('deleted_at', '=', null)->get();
-        $teknikRadiologiList = MasterTeknikRadiologi::get();
+        $teknikRadiologiList = MasterTindakan::where('type', '=', 'Radiologi')->get();
         $pendidikanList = PasienPendidikan::get();
         $pekerjaanList = PasienPekerjaan::get();
         return view('pages.pasien.editPasien', compact('instalasi', 'unit', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'pasien'));

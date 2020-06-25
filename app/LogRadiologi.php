@@ -44,7 +44,7 @@ class LogRadiologi extends Model
 
     public function teknik_radiologi()
     {
-        return $this->belongsTo('App\MasterTeknikRadiologi', 'teknik_radiologi_id', 'id');
+        return $this->belongsTo('App\MasterTindakan', 'teknik_radiologi_id', 'id');
     }
 
     public function getDatetime()
