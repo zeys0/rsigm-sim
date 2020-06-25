@@ -38,7 +38,9 @@ class MasterPrintLaporanController extends Controller
         } else if ($request->status_finalisasi == "All") {
             $data = $logRadiologiRepository->getInRangeWithStatusPemeriksaan($request->tanggal_awal, $request->tanggal_akhir, $request->jenis_pemeriksaan);
             
-        } else if ($request->jenis_pemeriksaan != 'semua') {
+        } 
+        
+        if ($request->jenis_pemeriksaan != 'semua') {
             
             $data->jenis_pemeriksaan = MasterTindakan::find($request->jenis_pemeriksaan)->tindakan;
         } else {
