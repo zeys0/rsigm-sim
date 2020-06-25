@@ -200,6 +200,7 @@ class PendaftaranService
      */
     public function createUnitLog(int $pendaftaranId, int $userId, int $pasienId, int $unitId, $request)
     {
+        
         $logType = null;
         $logTable = null;
         $logId = null;
