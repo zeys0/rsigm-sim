@@ -22,7 +22,7 @@ class RadiologiController extends Controller
 
     public function report()
     {
-        $teknikRadiologiList = MasterTindakan::get();
+        $teknikRadiologiList = MasterTindakan::where('type', '=', 'Radiologi')->get();
         return view('pages.radiologi.report_radiologi', compact('teknikRadiologiList'));
     }
 
