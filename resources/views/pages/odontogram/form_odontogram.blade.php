@@ -633,7 +633,11 @@
   
   @foreach($dataOdontogram as $dataOdontogram2)
     @if (!empty($dataOdontogram2->tindakan_id))
-      tag_odontogram_id_terapi{{$riwayatPasien->id}}('{{ $dataOdontogram2->posisi_gigi }}');
+      @if ($dataOdontogram2->tindakan->simbol_odontogram=='Cabut')
+        tag_odontogram_id_cabut{{$riwayatPasien->id}}('{{ $dataOdontogram2->posisi_gigi }}');
+      @else 
+        tag_odontogram_id_terapi{{$riwayatPasien->id}}('{{ $dataOdontogram2->posisi_gigi }}');
+      @endif
     @else
       tag_odontogram_id{{$riwayatPasien->id}}('{{ $dataOdontogram2->posisi_gigi }}');
     @endif
@@ -708,6 +712,22 @@
     for (let index = 0; index < children.length; index++) {
       if (children[index].id==sisiGigi){
         children[index].attributes['fill'].nodeValue='#8d9498';
+      }
+    }
+  };
+
+  function tag_odontogram_id_cabut{{$riwayatPasien->id}}(posisiGigi) {
+    var lenOfText   = (posisiGigi).length;
+    nomorGigi       = 'P' + (posisiGigi).substr(0,2) + '_id{{$riwayatPasien->id}}';
+    sisiGigi        = (posisiGigi).substr(5, lenOfText-4);
+    parent          = document.getElementById(nomorGigi); 
+    children        = parent.querySelectorAll('line'); 
+    for (let index = 0; index < children.length; index++) {
+      if (children[index].id=='CABUT1'){
+        children[index].attributes['style'].nodeValue='stroke:rgb(0,0,0); stroke-width:3; display: block;';
+      }
+      if (children[index].id=='CABUT2'){
+        children[index].attributes['style'].nodeValue='stroke:rgb(0,0,0); stroke-width:3; display: block;';
       }
     }
   };
