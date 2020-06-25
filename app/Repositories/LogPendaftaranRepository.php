@@ -7,7 +7,6 @@ use DB;
 use Auth;
 use App\LogPendaftaran;
 use App\LogTindakan;
-use Exception;
 use Illuminate\Support\Facades\Session;
 
 class LogPendaftaranRepository

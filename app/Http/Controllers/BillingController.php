@@ -50,7 +50,6 @@ class BillingController extends Controller
      */
     public function saveBillingData(Request $request) 
     {
-        dd($request->all());
         if ($request->logtindakanid) {
             try {
                 DB::beginTransaction();
