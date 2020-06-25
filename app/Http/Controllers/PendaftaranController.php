@@ -192,6 +192,12 @@ class PendaftaranController extends Controller
             $pendaftaranId = $pendaftaranService->createPendaftaran($request);
             DB::commit();
             $data = LogPendaftaran::with('pasien')->where('id', $pendaftaranId)->first();
+            RiwayatPasien::where('log_pendaftaran_id', $pendaftaranId)->where('log_id', $pendaftaranId)
+                ->update(
+                    [
+                        'log_status' => 'Done'
+                    ]
+                );
             $response = array(
                 'status'        => true,
                 'pendaftaranId' => $pendaftaranId,
@@ -462,8 +468,8 @@ class PendaftaranController extends Controller
 
                 case LogType::BILLING:
                     // $logIdTersedia
-                    $dataLog['0'] = 'Pendaftaran';
-                    $dataLogId[] = 0;
+                    $dataLog[$id] = 'Pendaftaran';
+                    $dataLogId[] = $id;
                     $riwayatBilling = LogTindakan::whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->where('pasien_id', '=', $riwayatPasien->pasien_id)->get();
                     $riwayatBillingLogId = LogTindakan::select('log_id')->whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->where('pasien_id', '=', $riwayatPasien->pasien_id)->pluck('log_id')->toArray();
                     $logPendaftaranId = $id;

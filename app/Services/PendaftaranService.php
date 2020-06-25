@@ -282,7 +282,6 @@ class PendaftaranService
         )->id;
         
         
-
         $riwayatPasienRepository->create(
             $pendaftaranId,
             $unitId,
@@ -297,67 +296,14 @@ class PendaftaranService
         $checkPasien = LogPendaftaran::where('pasien_id', $pasienId)->count();
         if ($checkPasien > 1) {
             $tarifPendaftaran = MasterTindakan::where('tindakan', 'Tarif Pasien Lama')->first();
-            LogTindakan::create(
-                [
-                    'log_pendaftaran_id' => $pendaftaranId, 
-                    'log_id' => $pendaftaranId, 
-                    'tindakan_id' => $tarifPendaftaran->id, 
-                    'pasien_id' => $pasienId,
-                    'kode_tindakan' => $tarifPendaftaran->kode_tindakan,  
-                    'nama_tindakan' =>$tarifPendaftaran->tindakan, 
-                    'log_type' => 'Pendaftaran',
-                    'log_table' => 'log_pendaftaran', 
-                    'tarif_jenis_id' => 1, 
-                    'nama_tarif_jenis' => 'Tarif Umum', 
-                    'keterangan'  => '-',
-                    'fixed_cost'  => $tarifPendaftaran->harga,
-                    'laba'  => $tarifPendaftaran->harga, 
-                    'variable_cost' => 0, 
-                    'total_cost'  => $tarifPendaftaran->harga,
-                    'harga_jual' => $tarifPendaftaran->harga,
-                    'tarif' => $tarifPendaftaran->harga,
-                    'jasa_medis' => 0, 
-                    'tarif_pembulatan' => $tarifPendaftaran->harga, 
-                    'user_id' => $userId
-                ]
-            );  
+            $logPendaftaranRepository->tarifPendaftaran($pendaftaranId, $pasienId, $tarifPendaftaran, $userId);
 
         } else {
             $tarifPendaftaran = MasterTindakan::where('tindakan', 'Tarif Pasien Baru')->first();
-            LogTindakan::create(
-                [
-                    'log_pendaftaran_id' => $pendaftaranId, 
-                    'log_id' => $pendaftaranId, 
-                    'tindakan_id' => $tarifPendaftaran->id, 
-                    'pasien_id' => $pasienId,
-                    'kode_tindakan' => $tarifPendaftaran->kode_tindakan, 
-                    'nama_tindakan' =>$tarifPendaftaran->tindakan, 
-                    'log_type' => 'Pendaftaran',
-                    'log_table' => 'log_pendaftaran', 
-                    'tarif_jenis_id' => 1, 
-                    'nama_tarif_jenis' => 'Tarif Umum', 
-                    'keterangan'  => '-',
-                    'fixed_cost'  => $tarifPendaftaran->harga,
-                    'laba'  => $tarifPendaftaran->harga, 
-                    'variable_cost' => 0, 
-                    'total_cost'  => $tarifPendaftaran->harga,
-                    'harga_jual' => $tarifPendaftaran->harga,
-                    'tarif' => $tarifPendaftaran->harga,
-                    'jasa_medis' => 0, 
-                    'tarif_pembulatan' => $tarifPendaftaran->harga, 
-                    'user_id' => Auth::user()->id
-                ]
-            ); 
+            $logPendaftaranRepository->tarifPendaftaran($pendaftaranId, $pasienId, $tarifPendaftaran, $userId);
         }
-
-        RiwayatPasien::where('log_pendaftaran_id', $pendaftaranId)
-            ->where('log_id', $pendaftaranId)
-            ->update(
-                [
-                    'total_cost' => $tarifPendaftaran->harga
-                ]
-            );
-
+        
+        $riwayatPasienRepository->insertTotalCost($pendaftaranId, $pendaftaranId, $tarifPendaftaran->harga);
 
         return $pendaftaranId;
     }
