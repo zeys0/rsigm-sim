@@ -25,7 +25,6 @@ use App\Services\MasterDataService;
 use App\Helpers\CustomHelpers;
 
 use App\Pasien;
-use App\MasterTeknikRadiologi;
 use App\LogPendaftaran;
 use App\MasterInstalasi;
 use App\MasterUnit;
@@ -116,7 +115,7 @@ class PendaftaranController extends Controller
                 }
             )
             ->orderBy('unit', 'ASC')->first();
-        $teknikRadiologiList    = MasterTeknikRadiologi::get();
+        $teknikRadiologiList    = MasterTindakan::where('type','=','Radiologi')->get();
         $pendidikanList         = PasienPendidikan::get();
         $pekerjaanList          = PasienPekerjaan::get();
         $id                     = $request->id;
@@ -340,6 +339,7 @@ class PendaftaranController extends Controller
         LogFarmasiRepository $logFarmasiRepository,
         MasterDataService $masterDataService
     ) {
+        
         // TODO: optimasi bagian ini, dimana kita harus mengutangi proses pencarian yang tidak begitu diperlukan
         $logPendaftaran     = LogPendaftaran::where('id', '=', $id)->firstOrFail();
         $logSpesialisData   = LogSpesialis::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->where('status', '=', 'Ready')->get();
@@ -371,20 +371,23 @@ class PendaftaranController extends Controller
         foreach ($logSpesialisData as $lsd) {
             $dataRujukan[] = $lsd->unit_id;
         }
-
-        $teknikRadiologiList = MasterTeknikRadiologi::get();
+        
+        $teknikRadiologiList = MasterTindakan::where('type','=','Radiologi')->get();
         $form = array();
         $riwayatPasienList = array();
 
         
         foreach ($logPendaftaran->riwayat_pasien as $riwayatPasien) {
+            
             switch ($riwayatPasien->log_type) {
+                
                 case LogType::IGD:
                     $dataSpesialis['nama'] = null;
                     $response = new IgdFormResponse(
                         $logIgdRepository->get($riwayatPasien->log_id),
                         $riwayatPasien
                     );
+                    
                     $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type;
                     $dataLogId[] = $riwayatPasien->log_id;
                     $form[] = $response->toView();
