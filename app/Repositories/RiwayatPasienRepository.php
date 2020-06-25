@@ -77,4 +77,14 @@ class RiwayatPasienRepository
             ]
         );
     }
+
+    public static function changeStatusPendaftaran($logPendaftaran, $logId) 
+    {
+        RiwayatPasien::where('log_pendaftaran_id', $logPendaftaran)->where('log_id', $logId)
+            ->update(
+                [
+                    'log_status' => 'Done'
+                ]
+            );
+    }
 }
