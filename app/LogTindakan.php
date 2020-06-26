@@ -14,6 +14,7 @@ class LogTindakan extends Model
     protected $fillable = [
         'id',
         'log_type',
+        'log_pendaftaran_id',
         'log_table',
         'log_id',
         'pasien_id',
@@ -92,6 +93,6 @@ class LogTindakan extends Model
     public function getDokterIdAttribute()
     {
         return $this->hasOne('App\LogTindakanKaryawan', 'log_tindakan_id', 'id')
-            ->where('sebagai', '=', 'Dokter Umum')->first()->karyawan_id;
+            ->where('sebagai', 'LIKE', 'Dokter%')->first();
     }
 }

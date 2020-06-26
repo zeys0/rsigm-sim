@@ -191,6 +191,12 @@ class PendaftaranController extends Controller
             $pendaftaranId = $pendaftaranService->createPendaftaran($request);
             DB::commit();
             $data = LogPendaftaran::with('pasien')->where('id', $pendaftaranId)->first();
+            RiwayatPasien::where('log_pendaftaran_id', $pendaftaranId)->where('log_id', $pendaftaranId)
+                ->update(
+                    [
+                        'log_status' => 'Done'
+                    ]
+                );
             $response = array(
                 'status'        => true,
                 'pendaftaranId' => $pendaftaranId,
@@ -463,19 +469,22 @@ class PendaftaranController extends Controller
                     break;
 
                 case LogType::BILLING:
+                    // $logIdTersedia
+                    $dataLog[$id] = 'Pendaftaran';
+                    $dataLogId[] = $id;
                     $riwayatBilling = LogTindakan::whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->where('pasien_id', '=', $riwayatPasien->pasien_id)->get();
                     $riwayatBillingLogId = LogTindakan::select('log_id')->whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->where('pasien_id', '=', $riwayatPasien->pasien_id)->pluck('log_id')->toArray();
                     $logPendaftaranId = $id;
                     if (!empty($logFarmasi)) {
-                        $riwayatFarmasi   = $logFarmasiRepository->getDataObat($logFarmasi->id);
+                        $riwayatFarmasi   = $logFarmasiRepository->getDataObat($logFarmasi->id); 
                     } else {
                         // Untuk pembentukan agar variable tidak kosong
                         $riwayatFarmasi   = $logFarmasiRepository->getDataObat(0);
                     }
                     $logBilling = LogBilling::where('log_pendaftaran_id', '=', $id)->with('logPendaftaran')->with('pasien')->first();
-                    $dokterId = ($logBilling->logPendaftaran->referensi_id != '') ? LogPendaftaran::where('id', '=', $id)->with('logTindakanOne')->first() : false;
-                    $mahasiswa = (isset($dokterId->logTindakanOne->dokter_id)) ? Users::where('id', '=', $dokterId->logTindakanOne->dokter_id)->first() : null;
-                    $form[] = View::make('pages.billing.form_billing', compact('mahasiswa', 'riwayatPasien', 'riwayatBilling', 'dataLog', 'riwayatBillingLogId', 'logPendaftaranId', 'logBilling', 'riwayatFarmasi'));
+                    $dokterId = ($logBilling->logPendaftaran->referensi_id != '' || $logBilling->logPendaftaran->referensi_id != null) ? LogPendaftaran::where('id', '=', $id)->with('logTindakanOne.dokterOne')->first() : false;
+                    $mahasiswa = ($dokterId) ? Users::where('id', '=', $dokterId->logTindakanOne->dokterOne->karyawan_id)->first() : null;
+                    $form[] = View::make('pages.billing.form_billing', compact('dokterId','mahasiswa', 'riwayatPasien', 'riwayatBilling', 'dataLog', 'riwayatBillingLogId', 'logPendaftaranId', 'logBilling', 'riwayatFarmasi'));
                     $riwayatPasienList[] = $riwayatPasien;
 
                 default:

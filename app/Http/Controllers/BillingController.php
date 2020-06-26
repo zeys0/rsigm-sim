@@ -48,9 +48,8 @@ class BillingController extends Controller
      * 
      * @return mixed
      */
-    public function saveBillingData(Request $request)
+    public function saveBillingData(Request $request) 
     {
-
         if ($request->logtindakanid) {
             try {
                 DB::beginTransaction();

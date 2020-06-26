@@ -6,6 +6,7 @@ namespace App\Repositories;
 use DB;
 use Auth;
 use App\LogPendaftaran;
+use App\LogTindakan;
 use Illuminate\Support\Facades\Session;
 
 class LogPendaftaranRepository
@@ -76,5 +77,33 @@ class LogPendaftaranRepository
         $resultNewNomorPendaftaran = $defaultFormat.str_pad(((int) (substr($getLastNomorPendaftaran->id_max, -4)) + 1), 4, '0', STR_PAD_LEFT);
 
         return $resultNewNomorPendaftaran;
+    }
+
+    public function tarifPendaftaran($pendaftaranId, $pasienId, $tarifPendaftaran, $userId) 
+    {
+            LogTindakan::create(
+                [
+                    'log_pendaftaran_id' => $pendaftaranId, 
+                    'log_id' => $pendaftaranId, 
+                    'tindakan_id' => $tarifPendaftaran->id, 
+                    'pasien_id' => $pasienId,
+                    'kode_tindakan' => $tarifPendaftaran->kode_tindakan,  
+                    'nama_tindakan' =>$tarifPendaftaran->tindakan, 
+                    'log_type' => 'Pendaftaran',
+                    'log_table' => 'log_pendaftaran', 
+                    'tarif_jenis_id' => 1, 
+                    'nama_tarif_jenis' => 'Tarif Umum', 
+                    'keterangan'  => '-',
+                    'fixed_cost'  => $tarifPendaftaran->harga,
+                    'laba'  => $tarifPendaftaran->harga, 
+                    'variable_cost' => 0, 
+                    'total_cost'  => $tarifPendaftaran->harga,
+                    'harga_jual' => $tarifPendaftaran->harga,
+                    'tarif' => $tarifPendaftaran->harga,
+                    'jasa_medis' => 0, 
+                    'tarif_pembulatan' => $tarifPendaftaran->harga, 
+                    'user_id' => $userId
+                ]
+            );
     }
 }
