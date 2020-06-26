@@ -80,7 +80,7 @@ class RujukanController extends Controller
                     $request->description
                 );
             }
-            dd($request->all());
+            
             DB::commit();
             $response   = array(
                 'status'        => true,

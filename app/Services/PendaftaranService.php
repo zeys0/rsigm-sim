@@ -181,7 +181,6 @@ class PendaftaranService
         }
 
         if (empty($request->ktp) && empty($request->sim) && empty($request->passport)) {
-            // dd($request->tipe_pasien);
             if ($request->tipe_pasien == 'Pediatric') {
                 // Tetap bisa registrasi tanpa tanda pengenal
             } else {
