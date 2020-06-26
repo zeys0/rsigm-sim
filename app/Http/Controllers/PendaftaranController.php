@@ -474,7 +474,7 @@ class PendaftaranController extends Controller
                     }
                     $logBilling = LogBilling::where('log_pendaftaran_id', '=', $id)->with('logPendaftaran')->with('pasien')->first();
                     $dokterId = ($logBilling->logPendaftaran->referensi_id != '') ? LogPendaftaran::where('id', '=', $id)->with('logTindakanOne')->first() : false;
-                    $mahasiswa = ($dokterId) ? Users::where('id', '=', $dokterId->logTindakanOne->dokter_id)->first() : null;
+                    $mahasiswa = (isset($dokterId->logTindakanOne->dokter_id)) ? Users::where('id', '=', $dokterId->logTindakanOne->dokter_id)->first() : null;
                     $form[] = View::make('pages.billing.form_billing', compact('mahasiswa', 'riwayatPasien', 'riwayatBilling', 'dataLog', 'riwayatBillingLogId', 'logPendaftaranId', 'logBilling', 'riwayatFarmasi'));
                     $riwayatPasienList[] = $riwayatPasien;
 

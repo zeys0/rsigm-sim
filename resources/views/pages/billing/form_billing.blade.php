@@ -208,32 +208,34 @@
                                                 @if($logBilling->logPendaftaran->referensi_id != '' || $logBilling->logPendaftaran->referensi_id != null)
                                                     <h3>Informasi Mahasiswa</h3>
                                                     <div class="form-group row">
-                                                        <label for="nama-info-mahasiswa" class="col-sm-2 col-form-label">Nama</label>
+                                                        <label for="nama-info-mahasiswa" class="col-sm-3 col-form-label">Nama</label>
                                                         <div class="col-sm-6">
-                                                            <input type="text" class="form-control" id="nama-info-mahasiswa" value="{{ $mahasiswa->name }}" readonly>
+                                                            <input type="text" class="form-control" id="nama-info-mahasiswa" value="{{ $mahasiswa->name ?? 'Belum ada data' }}" readonly>
                                                         </div>
                                                     </div>
                                                     <div class="form-group row">
-                                                        <label for="nim-info-mahasiswa" class="col-sm-2 col-form-label">NIM</label>
+                                                        <label for="nim-info-mahasiswa" class="col-sm-3 col-form-label">NIM</label>
                                                         <div class="col-sm-6">
-                                                            <input type="text" class="form-control" id="nim-info-mahasiswa" value="{{ $mahasiswa->username }}" readonly>
+                                                            <input type="text" class="form-control" id="nim-info-mahasiswa" value="{{ $mahasiswa->username ?? 'Belum ada data' }}" readonly>
                                                         </div>
                                                     </div>
                                                     <div class="form-group row">
-                                                        <label for="saldo-info-mahasiswa" class="col-sm-2 col-form-label">Saldo</label>
+                                                        <label for="saldo-info-mahasiswa" class="col-sm-3 col-form-label">Saldo</label>
                                                         <div class="col-sm-6">
-                                                            <input type="text" class="form-control" id="saldo-info-mahasiswa" value="{{ number_format($mahasiswa->deposit) }}" readonly>
+                                                            <input type="text" class="form-control" id="saldo-info-mahasiswa" value="@if($mahasiswa == null) Belum ada data @else {{ number_format($mahasiswa->deposit) }} @endif" readonly>
                                                         </div>
                                                     </div>
-                                                    <div class="form-group row">
-                                                        <label for="transaksi-info-mahasiswa" class="col-sm-2 col-form-label">Transaksi</label>
-                                                        <div class="col-sm-6">
-                                                            <input type="text" class="form-control" id="transaksi-info-mahasiswa" value="{{ $logBilling->pembayaran_diskon }}" readonly>
+                                                    @if($logBilling->pembayaran_total==0 && $logBilling->pembayaran_diskon==0 && $logBilling->pembayaran_bersih==0 )
+                                                        <div class="form-group row">
+                                                            <label for="transaksi-info-mahasiswa" class="col-sm-3 col-form-label">Saldo Setelah<br>Transaksi</label>
+                                                            <div class="col-sm-6">
+                                                                <input type="text" class="form-control" id="transaksi-info-mahasiswa" value="@if($mahasiswa == null) Belum ada data @else {{ number_format($mahasiswa->deposit - $logBilling->pembayaran_diskon) }} @endif" readonly>
+                                                            </div>
                                                         </div>
-                                                    </div>
-                                                    <input type="hidden" name="mahasiswaid" value="{{ $mahasiswa->id }}">
-                                                    <input type="hidden" name="billingBayarDariSaldo" value="{{ $mahasiswa->deposit }}">
-                                                    <input type="hidden" name="isFromKlinikIntegrasi" value="true">
+                                                    @endif
+                                                    <input type="hidden" name="mahasiswaid" value="{{ $mahasiswa->id ?? 'Belum ada data'}}">
+                                                    <input type="hidden" name="billingBayarDariSaldo" value="{{ $mahasiswa->deposit ?? 'Belum ada data'}}">
+                                                    <input type="hidden" name="isFromKlinikIntegrasi" value="@if($mahasiswa == null) false @else true @endif">
                                                 @endif
                                             </div>
                                             <div class="col-md-6">
