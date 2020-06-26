@@ -191,6 +191,12 @@ class PendaftaranController extends Controller
             $pendaftaranId = $pendaftaranService->createPendaftaran($request);
             DB::commit();
             $data = LogPendaftaran::with('pasien')->where('id', $pendaftaranId)->first();
+            RiwayatPasien::where('log_pendaftaran_id', $pendaftaranId)->where('log_id', $pendaftaranId)
+                ->update(
+                    [
+                        'log_status' => 'Done'
+                    ]
+                );
             $response = array(
                 'status'        => true,
                 'pendaftaranId' => $pendaftaranId,
@@ -463,11 +469,14 @@ class PendaftaranController extends Controller
                     break;
 
                 case LogType::BILLING:
+                    // $logIdTersedia
+                    $dataLog[$id] = 'Pendaftaran';
+                    $dataLogId[] = $id;
                     $riwayatBilling = LogTindakan::whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->where('pasien_id', '=', $riwayatPasien->pasien_id)->get();
                     $riwayatBillingLogId = LogTindakan::select('log_id')->whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->where('pasien_id', '=', $riwayatPasien->pasien_id)->pluck('log_id')->toArray();
                     $logPendaftaranId = $id;
                     if (!empty($logFarmasi)) {
-                        $riwayatFarmasi   = $logFarmasiRepository->getDataObat($logFarmasi->id);
+                        $riwayatFarmasi   = $logFarmasiRepository->getDataObat($logFarmasi->id); 
                     } else {
                         // Untuk pembentukan agar variable tidak kosong
                         $riwayatFarmasi   = $logFarmasiRepository->getDataObat(0);

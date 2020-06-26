@@ -7,6 +7,8 @@ use App\LogFarmasi;
 use App\LogOralScreening;
 use App\MasterUnit;
 use App\LogPendaftaran;
+use App\MasterTindakan;
+use App\LogTindakan;
 use App\Pasien;
 use App\Models\LogType;
 use App\Repositories\LogPendaftaranRepository;
@@ -19,7 +21,10 @@ use Auth;
 use DB;
 use Exception;
 use Illuminate\Http\Request;
+use App\Helpers\CustomHelpers;
+use App\RiwayatPasien;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Auth as FacadesAuth;
 
 class PendaftaranService
 {
@@ -277,7 +282,8 @@ class PendaftaranService
             $information,
             null
         )->id;
-
+        
+        
         $riwayatPasienRepository->create(
             $pendaftaranId,
             $unitId,
@@ -288,6 +294,19 @@ class PendaftaranService
             $pendaftaranId,
             ''
         );
+
+        $checkPasien = LogPendaftaran::where('pasien_id', $pasienId)->count();
+        if ($checkPasien > 1) {
+            $tarifPendaftaran = MasterTindakan::where('tindakan', 'Tarif Pasien Lama')->first();
+            $logPendaftaranRepository->tarifPendaftaran($pendaftaranId, $pasienId, $tarifPendaftaran, $userId);
+
+        } else {
+            $tarifPendaftaran = MasterTindakan::where('tindakan', 'Tarif Pasien Baru')->first();
+            $logPendaftaranRepository->tarifPendaftaran($pendaftaranId, $pasienId, $tarifPendaftaran, $userId);
+        }
+        
+        $riwayatPasienRepository->insertTotalCost($pendaftaranId, $pendaftaranId, $tarifPendaftaran->harga);
+
         return $pendaftaranId;
     }
 
@@ -413,6 +432,20 @@ class PendaftaranService
             $pendaftaranId,
             ''
         );
+
+        $checkPasien = LogPendaftaran::where('pasien_id', $pasienId)->count();
+        if ($checkPasien > 1) {
+            $tarifPendaftaran = MasterTindakan::where('tindakan', 'Tarif Pasien Lama')->first();
+            $this->logPendaftaranRepository->tarifPendaftaran($pendaftaranId, $pasienId, $tarifPendaftaran, Auth::user()->id);
+
+        } else {
+            $tarifPendaftaran = MasterTindakan::where('tindakan', 'Tarif Pasien Baru')->first();
+            $this->logPendaftaranRepository->tarifPendaftaran($pendaftaranId, $pasienId, $tarifPendaftaran, Auth::user()->id);
+        }
+
+        $this->riwayatPasienRepository->insertTotalCost($pendaftaranId, $pendaftaranId, $tarifPendaftaran->harga);
+        $this->riwayatPasienRepository->changeStatusPendaftaran($pendaftaranId, $pendaftaranId);
+
 
         return $pendaftaranId;
     }
