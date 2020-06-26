@@ -490,7 +490,6 @@ class BillingController extends Controller
 
         // check ketersediaan data mahasiswa
             foreach ($rekamMedisResult['data']['rekam_medis'] as $rekamMedis) {
-                // dd($rekamMedis['petugas']);
                 $checkMahasiswa = User::where('username', '=', $rekamMedis['petugas']['username'])
                     ->orWhere('email', '=', $rekamMedis['petugas']['email'])
                     ->first();

@@ -104,7 +104,6 @@ class UsersController extends Controller
 
         // $user_details = $request->all();
         // $permissions = $request->input('permissions');
-        // //dd($permissions);
         // $user_details['password'] = bcrypt($user_details['password']);
 
         // //Buat User
