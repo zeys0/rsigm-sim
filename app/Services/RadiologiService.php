@@ -36,7 +36,7 @@ class RadiologiService
             $radiologiId,
             json_encode($information),
             $request->dokter_id,
-            isset($request->finalize) ? StatusTransaksi::DONE : StatusTransaksi::READY,
+            isset($request->finalize) ? StatusTransaksi::DONE : StatusTransaksi::READY
         );
 
         if (isset($request->finalize)) {
