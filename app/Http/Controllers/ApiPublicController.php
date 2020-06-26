@@ -35,7 +35,6 @@ class ApiPublicController extends Controller
             WHERE a.deleted_at IS NULL
             GROUP BY a.`type`;"
         );
-        // dd($data);
 
         return view('foto_kamar', $data);
     }
