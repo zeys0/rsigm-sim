@@ -33,7 +33,7 @@ class PendaftaranRequest extends FormRequest
             'status_pernikahan' => 'required_without:pasien_id',
             'keluhan'           => 'required',
             'instalasi_id'      => 'required',
-            'alergi'            => 'required',
+            'alergi'            => 'required_without:pasien_id',
             'igd_type'          => 'required_if:instalasi_id,1',
             'unit_id'           => 'required_unless:instalasi_id,1,3',
         ];
