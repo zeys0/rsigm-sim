@@ -143,7 +143,6 @@
         templateSelection: formatRepoSelection 
     });
     function formatRepo(repo) {
-        hasil = repo;
         if (repo.loading) {
             return repo.text;
         }
@@ -166,6 +165,7 @@
     }
 
     function formatRepoSelection(repo) {
+        hasil = repo;
         return repo.name || repo.name;
     }
 
