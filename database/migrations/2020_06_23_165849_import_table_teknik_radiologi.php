@@ -14,8 +14,8 @@ class ImportTableTeknikRadiologi extends Migration
     public function up()
     {
 
-        Schema::table('log_radiologi',function(Blueprint $table) {
-            $table->bigInteger('teknik_radiologi_id')->unsigned()->after('pasien_id');
+        Schema::table('log_radiologi', function (Blueprint $table) {
+            // $table->bigInteger('teknik_radiologi_id')->unsigned()->after('pasien_id');
         });
 
         DB::insert(
