@@ -113,6 +113,7 @@ class IgdService
                     [
                         'log_type'          => 'IGD',
                         'log_table'         => 'log_igd',
+                        'log_pendaftaran_id' => $request->log_pendaftaran_id,
                         'log_id'            => $request->igd_id,
                         'pasien_id'         => $request->pasien_id,
                         'tindakan_id'       => $request->tindakan_id,

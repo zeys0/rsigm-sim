@@ -116,7 +116,7 @@ class RawatInapController extends Controller
                     'message' => 'Jenis Tarif masih kosong, Harap isi tindakan',
                     'note' => ''
                 );
-                return response()->json($response);
+                return response()->json($response); 
             }
             $dataTindakan = $request->all();
             $response = $rawatInapRepository->insertTindakan($dataTindakan, $masterTarif, $tarif_jenis_id);

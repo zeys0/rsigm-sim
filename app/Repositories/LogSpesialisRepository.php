@@ -142,6 +142,7 @@ class LogSpesialisRepository implements LogRepository
                 [
                     'log_type'          => 'Spesialis',
                     'log_table'         => 'log_spesialist',
+                    'log_pendaftaran_id'=> $request->log_pendaftaran_id,
                     'log_id'            => $request->spesialis_id,
                     'pasien_id'         => $request->pasien_id,
                     'tindakan_id'       => $request->tindakan_id,
