@@ -277,6 +277,7 @@
                             @endif
                         @endforeach
                     </ul>
+                    
                     <div class="tab-content mb-3" id="pills-tabContent">
                         @for ($i = 0; $i < count($form); $i++)
                             @if(strpos(str_replace(url('/'), '', url()->previous()), '/billing') !== false || \Request::is('billingAdmin/*'))
