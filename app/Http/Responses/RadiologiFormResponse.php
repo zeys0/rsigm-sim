@@ -81,12 +81,13 @@ class RadiologiFormResponse implements Responsable
             json_decode(
                 json_encode(
                     [
-                    'teknik_radiologi_nama' => $this->radiologi->teknik_radiologi->nama,
+                    'teknik_radiologi_nama' => $this->radiologi->teknik_radiologi->tindakan,
                     ]
                 ),
                 true
             )
         );
+        
         $data = array_merge($data, json_decode(json_encode($this->information), true));
 
         return $data;
