@@ -372,8 +372,14 @@ class BillingController extends Controller
             }
         }
         $listDataBilling = $billingRepository->getListBilling($listDataDone)->get();
-
+        
         return Datatables::of($listDataBilling)
+            ->addColumn(
+                'datetime',
+                function ($listDataBilling) use ($request) {
+                    return date('Y-m-d', strtotime($listDataBilling->logPendaftaran->datetime));
+                }
+            )
             ->addColumn(
                 'action',
                 function ($listDataBilling) use ($request) {
