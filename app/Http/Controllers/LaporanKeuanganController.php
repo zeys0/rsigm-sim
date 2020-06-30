@@ -295,7 +295,7 @@ class LaporanKeuanganController extends Controller
         $tanggal_akhir  = date('Y-m-d', strtotime($request->tanggal_akhir));
         $tanggal_sekarang = Carbon::parse(date('Y-m-d'))->locale('id')->isoFormat('Do MMMM YYYY');
         $dataJasaMedis  = DB::select(
-            "SELECT a.karyawan_id, b.nama, c.*, d.nomor_rm, d.nama AS nama_pasien,
+            "SELECT a.karyawan_id, b.name, c.*, d.nomor_rm, d.nama AS nama_pasien,
             CASE
                 WHEN c.log_table='log_igd' THEN (SELECT li.log_pendaftaran_id FROM log_igd li WHERE li.id=c.log_id)
                 WHEN c.log_table='log_spesialist' THEN (SELECT ls.log_pendaftaran_id FROM log_spesialis ls WHERE ls.id=c.log_id)
@@ -303,12 +303,12 @@ class LaporanKeuanganController extends Controller
                 ELSE 0
             END AS pendaftaran_id
             FROM log_tindakan_karyawan a
-                    INNER JOIN karyawan b ON a.karyawan_id=b.id 
+                    INNER JOIN users b ON a.karyawan_id=b.id 
                     INNER JOIN log_tindakan c ON a.log_tindakan_id=c.id 
                     INNER JOIN pasien d ON c.pasien_id=d.id
             WHERE a.sebagai LIKE 'Dokter%' AND LEFT(c.created_at,10)>='$tanggal_awal' AND
                 LEFT(c.created_at,10)<='$tanggal_akhir'
-            ORDER BY b.nama,c.created_at,pendaftaran_id;"
+            ORDER BY b.name,c.created_at,pendaftaran_id;"
         );
         $tanggal_awal   = Carbon::parse(date('d-m-Y', strtotime($request->tanggal_awal)))->locale('id')->isoFormat('Do MMMM YYYY');
         $tanggal_akhir   = Carbon::parse(date('d-m-Y', strtotime($request->tanggal_akhir)))->locale('id')->isoFormat('Do MMMM YYYY');
@@ -340,12 +340,16 @@ class LaporanKeuanganController extends Controller
 
             if ($dokter == '') {
 
-                $dokter = $data->nama;
+                $dokter = $data->name;
                 $title = explode(" ", $dokter);
                 $periode = substr($data->created_at, 0, 7);
 
                 $this->headerExcelJasaMedis($spreadsheet, $index, $tanggal_awal, $tanggal_akhir);
-                $spreadsheet->setActiveSheetIndex($index)->setTitle($title[0]." ".$title[1]." ".$title[2]);
+                if (str_word_count($dokter) == 1) {
+                    $spreadsheet->setActiveSheetIndex($index)->setTitle($dokter);
+                } else {
+                    $spreadsheet->setActiveSheetIndex($index)->setTitle($title[0]." ".$title[1]." ".$title[2]);
+                }
 
                 $spreadsheet->getActiveSheet()->getStyle('B'.$row)->getFont()->setBold(true);
                 $spreadsheet->getActiveSheet()->setCellValue('B'.$row, Carbon::parse(date('d-m-Y', strtotime($periode)))->locale('id')->isoFormat('MMMM YYYY'));
@@ -372,7 +376,8 @@ class LaporanKeuanganController extends Controller
                 $subTotal = $subTotal + $data->jasa_medis;
                 $row = $row + 3;
                 $nomor++;
-            } elseif ($data->nama != $dokter) {
+            
+            } elseif ($data->name != $dokter) {
                 $total += $subTotal;
                 $spreadsheet->getActiveSheet()->getStyle('A'.$row.':F'.($row+1))->applyFromArray($borderArray);
                 $spreadsheet->getActiveSheet()->mergeCells('A'.$row.':E'.$row)->setCellValue('A'.$row, 'Sub Total');
@@ -391,7 +396,7 @@ class LaporanKeuanganController extends Controller
                 $spreadsheet->getActiveSheet()->mergeCells('B'.($row+4).':D'.($row+11))->setCellValue('B'.($row+4), $dokter);
                 $spreadsheet->getActiveSheet()->mergeCells('E'.($row+4).':F'.($row+11))->setCellValue('E'.($row+4), 'drg. H. Benni Benyamin, M. Biotech');
 
-                $dokter = $data->nama;
+                $dokter = $data->name;
                 $title = explode(" ", $dokter);
                 $row = 14;
                 $nomor = 1; 
@@ -403,7 +408,11 @@ class LaporanKeuanganController extends Controller
                 $spreadsheet->createSheet();
                 $spreadsheet->setActiveSheetIndex($index);
                 $this->headerExcelJasaMedis($spreadsheet, $index, $tanggal_awal, $tanggal_akhir);
-                $spreadsheet->setActiveSheetIndex($index)->setTitle($title[0]." ".$title[1]." ".$title[2]);
+                if (str_word_count($dokter) == 1) {
+                    $spreadsheet->setActiveSheetIndex($index)->setTitle($dokter);
+                } else {
+                    $spreadsheet->setActiveSheetIndex($index)->setTitle($title[0]." ".$title[1]." ".$title[2]);
+                }
 
                 $spreadsheet->getActiveSheet()->getStyle('B'.$row)->getFont()->setBold(true);
                 $spreadsheet->getActiveSheet()->setCellValue('B'.$row, Carbon::parse(date('d-m-Y', strtotime($periode)))->locale('id')->isoFormat('MMMM YYYY'));
@@ -431,7 +440,7 @@ class LaporanKeuanganController extends Controller
                 $row = $row+3;
                 $nomor++;
             } else {
-                $dokter = $data->nama;
+                $dokter = $data->name;
                 if ($periode <> substr($data->created_at, 0, 7)) {
                     $periode = substr($data->created_at, 0, 7);
                     $spreadsheet->getActiveSheet()->getStyle('A'.$row.':F'.($row))->applyFromArray($borderArray);
