@@ -55,7 +55,7 @@ class RujukanController extends Controller
                         MasterUnit::RADIOLOGI_ID,
                         $request 
                     );
-
+                    
                     $masterTarif  = MasterTindakan::findOrFail($request->teknik_radiologi_id);
                     
                     $LogTindakanId  = LogTindakan::create(
@@ -64,7 +64,7 @@ class RujukanController extends Controller
                             'log_type'          => 'Radiologi',
                             'log_table'         => 'log_radiologi',
                             'tindakan_id'       => $request->teknik_radiologi_id,
-                            'log_id'            => $request->log_pendaftaran_id,
+                            'log_id'            => $riwayatPasien->log_id,
                             'pasien_id'         => $request->pasien_id,
                             'tarif_jenis_id'    => 5,
                             'keterangan'        => $request->description,

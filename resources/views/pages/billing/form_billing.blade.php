@@ -20,7 +20,9 @@
                                             @endphp
                                         @else
                                             <input type="hidden" name="logPendaftaranId" value="{{ $logPendaftaranId }}">
+                                            
                                             @foreach($dataLog as $log_id => $log_type)
+                                                
                                                 @php
                                                     $subTotal[$log_id] = 0;
                                                 @endphp

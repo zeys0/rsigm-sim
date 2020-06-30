@@ -15,8 +15,12 @@ use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
 use Spipu\Html2Pdf\Html2Pdf;
 
+use App\Mail\TransaksiBillingEmail;
+use Illuminate\Support\Facades\Mail;
+
 use App\LogTindakan;
 use App\Karyawan;
+use App\Users;
 use PhpOffice\PhpSpreadsheet\Worksheet\Row;
 
 class LaporanKeuanganController extends Controller
@@ -543,4 +547,23 @@ class LaporanKeuanganController extends Controller
         $html2pdf->writeHTML($content);
         $html2pdf->output($filename);
     }
+
+    public function transactionBilling(Request $request)
+    {
+        
+        $filename       = "invoice_billing" . date('ymdHis') . ".pdf";
+        $content        = view('pages.printTemplate.print_invoice_transaction_billing')->render();
+        $html2pdf       = new Html2Pdf('P', 'A4', 'en');
+        $html2pdf->writeHTML($content);
+        $html2pdf->output(public_path('/pdf/'.$filename), 'F');
+        
+        $user = Users::findOrFail(65);
+        $mail = [
+            'filename' => $filename,
+            'user' => $user
+        ];
+
+        Mail::to($user->email)->send(new TransaksiBillingEmail($mail));
+    }
+    
 }
