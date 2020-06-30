@@ -65,7 +65,11 @@ class LogPendaftaranRepository
      */
     public function checkReferensiId($referensi_id)
     {
-        return LogPendaftaran::where('referensi_id', '=', $referensi_id)->count() == 0 ? true : false;
+        if ($referensi_id != 0) {
+            return LogPendaftaran::where('referensi_id', '=', $referensi_id)->count() == 0 ? true : false;
+        } else if ($referensi_id == 0) {
+            return true;
+        }
     }
 
     protected function createNomorPendaftaran()
