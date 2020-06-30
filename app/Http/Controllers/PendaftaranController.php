@@ -115,7 +115,7 @@ class PendaftaranController extends Controller
                 }
             )
             ->orderBy('unit', 'ASC')->first();
-        $teknikRadiologiList    = MasterTindakan::where('type','=','Radiologi')->get();
+        $teknikRadiologiList    = MasterTindakan::where('type', '=', 'Radiologi')->get();
         $pendidikanList         = PasienPendidikan::get();
         $pekerjaanList          = PasienPekerjaan::get();
         $id                     = $request->id;
@@ -142,8 +142,8 @@ class PendaftaranController extends Controller
                     $getRiwayatPasienList   = $dataPendaftaranPasien->riwayat_pasien;
                     $resultList             = '<b><u>' . $dataPendaftaranPasien->master_instalasi->nama . '</u></b><br>';
                     foreach ($getRiwayatPasienList as $riwayatPasienList) {
-                        if ($riwayatPasienList->log_type<>'Pendaftaran') {
-                            if ($riwayatPasienList->log_status=='Ready') {
+                        if ($riwayatPasienList->log_type <> 'Pendaftaran') {
+                            if ($riwayatPasienList->log_status == 'Ready') {
                                 $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->master_unit->unit . '<br>';
                             } else {
                                 $resultList .= '<i class="fas fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->master_unit->unit . '<br>';
@@ -345,7 +345,7 @@ class PendaftaranController extends Controller
         LogFarmasiRepository $logFarmasiRepository,
         MasterDataService $masterDataService
     ) {
-        
+
         // TODO: optimasi bagian ini, dimana kita harus mengutangi proses pencarian yang tidak begitu diperlukan
         $logPendaftaran     = LogPendaftaran::where('id', '=', $id)->firstOrFail();
         $logSpesialisData   = LogSpesialis::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->where('status', '=', 'Ready')->get();
@@ -361,7 +361,7 @@ class PendaftaranController extends Controller
         $dataLog[$id]       = 'Pendaftaran';
         $dataLogId[]        = $id;
 
-        $checkUnitTerpakai  = RiwayatPasien::where('log_pendaftaran_id', '=', $id) ->get();
+        $checkUnitTerpakai  = RiwayatPasien::where('log_pendaftaran_id', '=', $id)->get();
 
         // Validasi rujukan apa saja yang sudah dilakukan
         foreach ($unitList as $unit) {
@@ -379,28 +379,28 @@ class PendaftaranController extends Controller
         foreach ($logSpesialisData as $lsd) {
             $dataRujukan[] = $lsd->unit_id;
         }
-        
-        $teknikRadiologiList = MasterTindakan::where('type','=','Radiologi')->get();
+
+        $teknikRadiologiList = MasterTindakan::where('type', '=', 'Radiologi')->get();
         $form = array();
         $riwayatPasienList = array();
 
-        
+
         foreach ($logPendaftaran->riwayat_pasien as $riwayatPasien) {
 
             switch ($riwayatPasien->log_type) {
-                
+
                 case LogType::IGD:
                     $dataSpesialis['nama'] = null;
                     $response = new IgdFormResponse(
                         $logIgdRepository->get($riwayatPasien->log_id),
                         $riwayatPasien
                     );
-                    
+
                     $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type;
                     $dataLogId[] = $riwayatPasien->log_id;
                     $form[] = $response->toView();
                     $riwayatPasienList[] = $riwayatPasien;
-                    
+
                     break;
 
                 case LogType::ORAL_SCREENING:
@@ -413,7 +413,7 @@ class PendaftaranController extends Controller
                     $dataLogId[] = $riwayatPasien->log_id;
                     $form[] = $response->toView();
                     $riwayatPasienList[] = $riwayatPasien;
-                    
+
                     break;
 
                 case LogType::RADIOLOGI:
@@ -429,7 +429,7 @@ class PendaftaranController extends Controller
                     $dataLogId[] = $riwayatPasien->log_id;
                     $form[] = $response->toView();
                     $riwayatPasienList[] = $riwayatPasien;
-                    
+
                     break;
 
                 case LogType::RAWAT_INAP:
@@ -476,17 +476,17 @@ class PendaftaranController extends Controller
                     $riwayatBillingLogId = LogTindakan::select('log_id')->whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->where('pasien_id', '=', $riwayatPasien->pasien_id)->pluck('log_id')->toArray();
                     $logPendaftaranId = $id;
                     if (!empty($logFarmasi)) {
-                        $riwayatFarmasi   = $logFarmasiRepository->getDataObat($logFarmasi->id); 
+                        $riwayatFarmasi   = $logFarmasiRepository->getDataObat($logFarmasi->id);
                     } else {
                         // Untuk pembentukan agar variable tidak kosong
                         $riwayatFarmasi   = $logFarmasiRepository->getDataObat(0);
                     }
                     $logBilling = LogBilling::where('log_pendaftaran_id', '=', $id)->with('logPendaftaran')->with('pasien')->first();
-                    
+
                     $dokterId = ($logBilling->logPendaftaran->referensi_id != '' || $logBilling->logPendaftaran->referensi_id != null) ? LogPendaftaran::where('id', '=', $id)->with('logTindakanOne.dokterOne')->first() : false;
-                    
-                    $mahasiswa = ($dokterId) ? Users::where('id', '=', $dokterId->logTindakanOne->dokterOne->karyawan_id)->first() : null;
-                    $form[] = View::make('pages.billing.form_billing', compact('dokterId','mahasiswa', 'riwayatPasien', 'riwayatBilling', 'dataLog', 'riwayatBillingLogId', 'logPendaftaranId', 'logBilling', 'riwayatFarmasi'));
+
+                    $mahasiswa = (isset($dokterId->logTindakanOne->dokterOne)) ? Users::where('id', '=', $dokterId->logTindakanOne->dokterOne->karyawan_id)->first() : null;
+                    $form[] = View::make('pages.billing.form_billing', compact('dokterId', 'mahasiswa', 'riwayatPasien', 'riwayatBilling', 'dataLog', 'riwayatBillingLogId', 'logPendaftaranId', 'logBilling', 'riwayatFarmasi'));
                     $riwayatPasienList[] = $riwayatPasien;
 
                 default:
@@ -519,7 +519,7 @@ class PendaftaranController extends Controller
         $content        = view('pages.pasien.pdf_formulir_pendaftaran_pasien', $data)->render();
         $html2pdf       = new Html2Pdf('P', 'A4', 'en');
         ob_end_clean();
-        $html2pdf->writeHTML($content); 
+        $html2pdf->writeHTML($content);
         $html2pdf->output();
     }
 
@@ -531,13 +531,13 @@ class PendaftaranController extends Controller
 
     public function tarifPendaftaranUpdate(Request $request)
     {
-        for ($i=0; $i <count($request->id); $i++) { 
+        for ($i = 0; $i < count($request->id); $i++) {
             $updateTarifTindakan = MasterTindakan::where('id', $request->id[$i])
-            ->update(
-                [
-                    'harga' => CustomHelpers::parseNumber($request->tarifPasien[$i])  
-                ]
-            );
+                ->update(
+                    [
+                        'harga' => CustomHelpers::parseNumber($request->tarifPasien[$i])
+                    ]
+                );
         }
 
         if ($updateTarifTindakan) {
@@ -550,7 +550,7 @@ class PendaftaranController extends Controller
                 'status'    => false,
                 'message'   => 'Update data gagal.'
             );
-        } 
+        }
         return response()->json($response);
     }
 }

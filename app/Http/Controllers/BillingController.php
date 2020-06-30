@@ -714,10 +714,10 @@ class BillingController extends Controller
                 DB::rollback();
                 $response = [
                     'status' => false,
-                    'message' => 'Data gagal diimport. Ada data yang belum lengkap',
+                    'message' => 'Data gagal diimport. Data mahasiswa belum tersedia',
                     'note' => $e->getMessage()
                 ];
-                return redirect('billing')->with('error', $response['note']);
+                return redirect('billing')->with('error', $response['message']);
             }
 
             return redirect(url('pendaftaran/' . $pendaftaranId));
