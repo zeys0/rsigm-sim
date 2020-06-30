@@ -714,7 +714,7 @@ class BillingController extends Controller
                 DB::rollback();
                 $response = [
                     'status' => false,
-                    'message' => 'Data gagal diimport. Data mahasiswa belum tersedia',
+                    'message' => 'Data mahasiswa belum tersedia',
                     'note' => $e->getMessage()
                 ];
                 return redirect('billing')->with('error', $response['message']);
