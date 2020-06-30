@@ -347,6 +347,8 @@ class LaporanKeuanganController extends Controller
                 $this->headerExcelJasaMedis($spreadsheet, $index, $tanggal_awal, $tanggal_akhir);
                 if (str_word_count($dokter) == 1) {
                     $spreadsheet->setActiveSheetIndex($index)->setTitle($dokter);
+                } elseif (str_word_count($dokter) == 2) {
+                    $spreadsheet->setActiveSheetIndex($index)->setTitle($dokter);
                 } else {
                     $spreadsheet->setActiveSheetIndex($index)->setTitle($title[0]." ".$title[1]." ".$title[2]);
                 }
@@ -409,6 +411,8 @@ class LaporanKeuanganController extends Controller
                 $spreadsheet->setActiveSheetIndex($index);
                 $this->headerExcelJasaMedis($spreadsheet, $index, $tanggal_awal, $tanggal_akhir);
                 if (str_word_count($dokter) == 1) {
+                    $spreadsheet->setActiveSheetIndex($index)->setTitle($dokter);
+                } elseif (str_word_count($dokter) == 2) {
                     $spreadsheet->setActiveSheetIndex($index)->setTitle($dokter);
                 } else {
                     $spreadsheet->setActiveSheetIndex($index)->setTitle($title[0]." ".$title[1]." ".$title[2]);
