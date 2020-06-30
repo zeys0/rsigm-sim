@@ -358,6 +358,8 @@ class PendaftaranController extends Controller
         $dataSpesialis      = array();
         $dataLog            = array();
         $dataLogId          = array();
+        $dataLog[$id]       = 'Pendaftaran';
+        $dataLogId[]        = $id;
 
         $checkUnitTerpakai  = RiwayatPasien::where('log_pendaftaran_id', '=', $id) ->get();
 
@@ -384,7 +386,7 @@ class PendaftaranController extends Controller
 
         
         foreach ($logPendaftaran->riwayat_pasien as $riwayatPasien) {
-            
+
             switch ($riwayatPasien->log_type) {
                 
                 case LogType::IGD:
@@ -470,8 +472,6 @@ class PendaftaranController extends Controller
 
                 case LogType::BILLING:
                     // $logIdTersedia
-                    $dataLog[$id] = 'Pendaftaran';
-                    $dataLogId[] = $id;
                     $riwayatBilling = LogTindakan::whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->where('pasien_id', '=', $riwayatPasien->pasien_id)->get();
                     $riwayatBillingLogId = LogTindakan::select('log_id')->whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->where('pasien_id', '=', $riwayatPasien->pasien_id)->pluck('log_id')->toArray();
                     $logPendaftaranId = $id;
