@@ -260,8 +260,8 @@
                                         
                                     </tbody>
                                 </table>
-                                <div id="overlayTable" style="display: none;">
-                                    <img src="http://localhost:8000/assets/img/favicon.png" class="star" style="margin: 5% 50%;">
+                                <div id="overlayTable">
+                                    <img src="{{ url('assets/img/favicon.png') }}" class="star" style="margin: 5% 50%;">
                                 </div>
                             </div>
                         </div>
@@ -281,6 +281,7 @@
 
 <script type="text/javascript">
     $(document).ready(function () {
+        $('#overlayTable').hide();
         refresh_data();
 
         $('#btn-tambah').on('click', function(){
@@ -293,6 +294,7 @@
 
         $('#nomor_pendaftaran').on('change', function(){
             $('#overlay').show();
+            $('#overlayTable').show();
             $.ajax({
                 type: 'ajax',
                 method: 'get',
@@ -303,6 +305,7 @@
                 async: true,
                 dataType: 'json',
                 success: function (response) {
+                    $('#overlayTable').show();
                     if (response.api_result.error==false) {
                         let status_nikah = 'Belum Menikah';
                         if (response.api_result.data.status_pernikahan==2) {
@@ -505,6 +508,7 @@
                             $('#data_mahasiswa').html(info_mahasiswa);
                             
                         }
+                        $('#overlayTable').hide();
 
                         if (totalData == 0) {
                             var notFound = "<tr class='text-center'>" +
