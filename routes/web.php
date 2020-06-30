@@ -68,19 +68,6 @@ Route::group(
             }
         );
 
-        Route::prefix('admin')->group(
-            function () {
-                Route::prefix('dataBahan')->group(
-                    function () {
-                        Route::get('/', 'MasterBahanController@index');
-                        Route::post('store', 'MasterBahanController@store');
-                        Route::post('data', 'MasterBahanController@data');
-                        Route::post('update/{id}', 'MasterBahanController@update');
-                        Route::delete('delete/{id}', 'MasterBahanController@destroy');
-                    });
-            }
-        );
-
         Route::group(
             ['middleware' => 'aksesmenu'],
             function () {
@@ -260,6 +247,16 @@ Route::group(
                                 Route::post('delete', 'KelompokMahasiswaController@delete');
                                 Route::post('data', 'KelompokMahasiswaController@data');
                                 Route::get('dataDetail', 'KelompokMahasiswaController@dataDetail');
+                            }
+                        );
+
+                        Route::prefix('dataBahan')->group(
+                            function () {
+                                Route::get('/', 'MasterBahanController@index');
+                                Route::post('store', 'MasterBahanController@store');
+                                Route::post('data', 'MasterBahanController@data');
+                                Route::post('update/{id}', 'MasterBahanController@update');
+                                Route::delete('delete/{id}', 'MasterBahanController@destroy');
                             }
                         );
                     }
