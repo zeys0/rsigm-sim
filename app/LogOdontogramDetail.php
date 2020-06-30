@@ -16,6 +16,7 @@ class LogOdontogramDetail extends Model
         'diagnosa_id',
         'tindakan_id',
         'keterangan_odontogram_detail',
+        'simbol_odontogram',
         'created_at'
     ];
 

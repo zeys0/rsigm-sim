@@ -9,7 +9,7 @@ use App\Repositories\RiwayatPasienRepository;
 use App\Services\DatatableService;
 use App\Services\RadiologiService;
 use Illuminate\Http\Request;
-use App\MasterTeknikRadiologi;
+use App\MasterTindakan;
 use Yajra\DataTables\Facades\DataTables;
 use App\LogRadiologi;
 
@@ -22,7 +22,7 @@ class RadiologiController extends Controller
 
     public function report()
     {
-        $teknikRadiologiList = MasterTeknikRadiologi::get();
+        $teknikRadiologiList = MasterTindakan::where('type', '=', 'Radiologi')->get();
         return view('pages.radiologi.report_radiologi', compact('teknikRadiologiList'));
     }
 
@@ -112,8 +112,14 @@ class RadiologiController extends Controller
 
     public function teknikRadiologiIndex(Request $request)
     {
+       
         if ($request->ajax()) {
-            $dataTeknikRadiologi = MasterTeknikRadiologi::where('deleted_at', '=', null)->get();
+            
+            $dataTeknikRadiologi = MasterTindakan::where([
+                    ['deleted_at', '=', null],
+                    ['type', '=', 'Radiologi']
+                ])->get();
+            
             return Datatables::of($dataTeknikRadiologi)
                 ->addColumn(
                     'action',
@@ -121,9 +127,9 @@ class RadiologiController extends Controller
                         $button = '<div class="btn-group">
                                         <button class="btn btn-warning btn-xs btn-edit"
                                             data-id="'          . $dataTeknikRadiologi->id      . '"
-                                            data-kode="'        . $dataTeknikRadiologi->kode    . '"
-                                            data-nama="'        . $dataTeknikRadiologi->nama    . '"
-                                            data-tarif="'       . $dataTeknikRadiologi->tarif   . '"
+                                            data-kode_tindakan="'        . $dataTeknikRadiologi->kode_tindakan    . '"
+                                            data-tindakan="'        . $dataTeknikRadiologi->tindakan    . '"
+                                            data-harga="'       . $dataTeknikRadiologi->harga   . '"
                                             data-tipe="'        . $dataTeknikRadiologi->tipe    . '">
                                         <i class="icon-note"></i></button>
                                         <button class="btn btn-xs btn-danger btn-delete"
@@ -138,19 +144,22 @@ class RadiologiController extends Controller
                 ->addIndexColumn()
                 ->make(true);
         }
+
         return view('pages.radiologi.teknikRadiologi');
     }
 
     public function teknikRadiologiStore(Request $request)
     {
-        $checkKode = MasterTeknikRadiologi::where('kode', '=', $request->kode)->count();
+        $checkKode = MasterTindakan::where('kode_tindakan', '=', $request->kode)->count();
+        
         if ($checkKode == 0) {
-            $storeTeknikRadiologi = MasterTeknikRadiologi::create(
+            $storeTeknikRadiologi = MasterTindakan::create(
                 [
-                    'kode' => $request->kode,
-                    'nama' => $request->nama,
+                    'kode_tindakan' => $request->kode_tindakan,
+                    'tindakan' => $request->tindakan,
+                    'type' => 'Radiologi',
                     'tipe' => $request->tipe,
-                    'tarif' => $request->tarif,
+                    'harga' => $request->harga,
                 ]
             );
 
@@ -177,15 +186,17 @@ class RadiologiController extends Controller
 
     public function teknikRadiologiUpdate(Request $request)
     {
-        $checkKode = MasterTeknikRadiologi::where('kode', '=', $request->kode)
+        $checkKode = MasterTindakan::where('kode_tindakan', '=', $request->kode)
             ->where('id', '<>', $request->id)->count();
+
         if ($checkKode == 0) {
-            $updateTeknikRadiologi = MasterTeknikRadiologi::find($request->id)->update(
+            $updateTeknikRadiologi = MasterTindakan::find($request->id)->update(
                 [
-                    'kode' => $request->kode,
-                    'nama' => $request->nama,
+                    'kode_tindakan' => $request->kode_tindakan,
+                    'tindakan' => $request->tindakan,
+                    'type' => 'Radiologi',
                     'tipe' => $request->tipe,
-                    'tarif' => $request->tarif,
+                    'harga' => $request->harga,
                 ]
             );
 
@@ -215,7 +226,7 @@ class RadiologiController extends Controller
         $checkLink = LogRadiologi::where('teknik_radiologi_id', '=', $request->id)->count();
 
         if ($checkLink == 0) {
-            $deleteTeknikRadiologi = MasterTeknikRadiologi::find($request->id)->delete();
+            $deleteTeknikRadiologi = MasterTindakan::find($request->id)->delete();
 
             if ($deleteTeknikRadiologi) {
                 $response = [

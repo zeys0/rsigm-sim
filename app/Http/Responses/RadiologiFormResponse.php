@@ -47,6 +47,7 @@ class RadiologiFormResponse implements Responsable
 
     protected function getData()
     {
+        
         $tipe = $this->radiologi->teknik_radiologi->tipe;
         $data = $this->getMergedData();
         $form = json_decode(MasterForm::find($this->radiologiForm($tipe))->fields, true);
@@ -80,12 +81,13 @@ class RadiologiFormResponse implements Responsable
             json_decode(
                 json_encode(
                     [
-                    'teknik_radiologi_nama' => $this->radiologi->teknik_radiologi->nama,
+                    'teknik_radiologi_nama' => $this->radiologi->teknik_radiologi->tindakan,
                     ]
                 ),
                 true
             )
         );
+        
         $data = array_merge($data, json_decode(json_encode($this->information), true));
 
         return $data;

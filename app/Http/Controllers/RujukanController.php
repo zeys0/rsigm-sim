@@ -9,6 +9,9 @@ use App\Services\IgdService;
 use App\Services\OralScreeningService;
 use App\Services\PendaftaranService;
 use App\Services\RawatInapService;
+use App\Repositories\LogTindakanRepository; 
+use App\MasterTindakan;
+use App\LogTindakan;
 use Auth;
 use DB;
 
@@ -21,7 +24,8 @@ class RujukanController extends Controller
         OralScreeningService $oralScreeningService,
         PendaftaranService $pendaftaranService,
         RujukanRepository $rujukanRepository,
-        RawatInapService $rawatInapService
+        RawatInapService $rawatInapService, 
+        LogTindakanRepository $LogTindakanRepository
     ) {
         DB::beginTransaction();
         try {
@@ -41,16 +45,42 @@ class RujukanController extends Controller
                         Auth::user()->id,
                         $request->pasien_id
                     );
-                    // dd($riwayatPasien);
+
                     break;
                 case MasterUnit::RADIOLOGI_ID:
-                    $request->teknik_radiologi_id = 4;
                     $riwayatPasien = $pendaftaranService->createUnitLog(
                         $request->log_pendaftaran_id,
                         Auth::user()->id,
                         $request->pasien_id,
                         MasterUnit::RADIOLOGI_ID,
-                        $request
+                        $request 
+                    );
+
+                    $masterTarif  = MasterTindakan::findOrFail($request->teknik_radiologi_id);
+                    
+                    $LogTindakanId  = LogTindakan::create(
+                        [ 
+                            'log_pendaftaran_id' => $request->log_pendaftaran_id,
+                            'log_type'          => 'Radiologi',
+                            'log_table'         => 'log_radiologi',
+                            'tindakan_id'       => $request->teknik_radiologi_id,
+                            'log_id'            => $request->log_pendaftaran_id,
+                            'pasien_id'         => $request->pasien_id,
+                            'tarif_jenis_id'    => 5,
+                            'keterangan'        => $request->description,
+                            'kode_tindakan'     => $masterTarif->kode_tindakan, 
+                            'nama_tindakan'     => $masterTarif->tindakan, 
+                            'nama_tarif_jenis'  => 'Tarif Radiologi',
+                            'fixed_cost'        => $masterTarif->harga,
+                            'variable_cost'     => 0,
+                            'total_cost'        => 0,  
+                            'laba'              => 0, 
+                            'harga_jual'        => 0, 
+                            'jasa_medis'        => 0,  
+                            'tarif'             => 0,
+                            'tarif_pembulatan'  => $masterTarif->harga, 
+                            'user_id'           => Auth::user()->id
+                        ]
                     );
                     break;
                 case MasterUnit::RAWAT_INAP:
@@ -72,7 +102,7 @@ class RujukanController extends Controller
                         $request
                     );
             }
-            // dd($riwayatPasien);
+
             if (isset($riwayatPasien)) {
                 $rujukanRepository->create(
                     $request->riwayat_pasien_asal_id,
@@ -81,7 +111,7 @@ class RujukanController extends Controller
                     $request->description
                 );
             }
-
+            
             DB::commit();
             $response   = array(
                 'status'        => true,

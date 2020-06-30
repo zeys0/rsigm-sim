@@ -2,5 +2,5 @@
   'title' => 'Radiologi',
   'url' => '/radiologi/list',
   'columns' => ['Teknik Radiologi'],
-  'datas' => ['teknik_radiologi.nama']
+  'datas' => ['teknik_radiologi.tindakan']
 ])

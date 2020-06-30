@@ -18,8 +18,8 @@
 
 <div class="page-inner mt--5">
     <div class="row mt--2">
-        <div class="col-md-12">
-            <div class="card full-height">
+        <div class="col-md-6">
+            <div class="card ">
                 <div class="card-body">  
                     <form id="saldo-form" data-parsley-validate>
                         <div class="row ">
@@ -78,6 +78,32 @@
                 </div>
             </div>
         </div>
+        <div class="col-md-6">
+            <div class="card full-height">
+                <div class="card-header">
+                    <h3>10 Transaksi Terakhir</h3>
+                </div>
+                <div class="card-body">
+                    <div class="table-responseive">
+                        <table class="table">
+                            <thead>
+                                <th>No</th>
+                                <th class="text-center">Tanggal</th>
+                                <th>Keterangan</th>
+                                <th class='text-right'>Masuk</th>
+                                <th class='text-right'>Keluar</th>
+                                <th class='text-right'>Saldo</th>
+                            </thead>
+                            <tbody id="transaksi_terakhir">
+                                <tr>
+                                    <td colspan="6" style="text-align: center;">Belum ada data</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -90,7 +116,7 @@
     $(document).ready(function(){
         $('#saldo-form').parsley().validate();
     });
-     
+
     $('#nama_mahasiswa').select2({
         placeholder: "Pilih Nama Mahasiswa" ,
         ajax: {
@@ -117,7 +143,6 @@
         templateSelection: formatRepoSelection 
     });
     function formatRepo(repo) {
-        hasil = repo;
         if (repo.loading) {
             return repo.text;
         }
@@ -135,21 +160,90 @@
         );
         $container.find(".select2-result-repository__title").text(repo.name);
         $container.find(".select2-result-repository__number").append(repo.username);
-        $container.find(".select2-result-repository__money").append('Rp. '+numeral(repo.deposit).format('0,0'));
+        $container.find(".select2-result-repository__money").append('Rp. ' + numeral(repo.deposit).format('0,0'));
         return $container;
     }
 
     function formatRepoSelection(repo) {
+        hasil = repo;
         return repo.name || repo.name;
+    }
+
+    function formatDate(date) {
+        var month = new Array();
+            month[0] = "Jan";
+            month[1] = "Febr";
+            month[2] = "Mar";
+            month[3] = "Apr";
+            month[4] = "Mei";
+            month[5] = "Jun";
+            month[6] = "Jul";
+            month[7] = "Aug";
+            month[8] = "Sep";
+            month[9] = "Okt";
+            month[10] = "Nov";
+            month[11] = "Des";
+
+        var d = new Date(date),
+            month = month[d.getMonth()],
+            day = d.getDate(),
+            year = d.getFullYear();
+
+        if (month.length < 2) month = '0' + month;
+        if (day.length < 2) day = '0' + day;
+
+        return [day, month, year ].join(' ');
+    }
+    
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
+
+    function getTransaksi(id) {
+        $.ajax({
+            type:'POST',
+            url: "{{ url('billing/transaksi/terakhir') }}/"+ id ,
+            success:function(data){
+                var table;
+                $.each( data.dataTransaksi, function( key, value ) {
+                    key++;
+                    if(value){
+                        table += "<tr>"+
+                                "<td>"+key+"</td>"+
+                                "<td class='text-center'>"+formatDate(value.tanggal)+"</td>"+
+                                "<td>"+value.keterangan+"</td>"+
+                                "<td class='text-right'>"+numeral(value.deposit_in).format('0,0')+"</td>"+
+                                "<td class='text-right'>"+numeral(value.deposit_out).format('0,0')+"</td>"+
+                                "<td class='text-right'>"+numeral(value.saldo).format('0,0')+"</td>"+
+                             "</tr>";
+                    }else{
+                        table = '<tr>'+
+                                    '<td colspan="6" style="text-align: center;">Belum ada data</td>'
+                                '</tr>';
+                    }
+                });
+                $('#transaksi_terakhir').html(table);
+                $('#overlay').hide();
+            }
+        });
     }
 
     $('#nama_mahasiswa').change( function ()
     {
+        $('#saldo_mahasiswa').val(numeral(hasil.deposit).format('0,0'));
+        detailMahasiswa();
+    });
+
+    function detailMahasiswa(){
+        $('#overlay').show();
         $('#email_mahaiswa').val(hasil.email);
         $('#id').val(hasil.id);
+        $('#saldo').val('0');
         $('#nomor_mahasiswa').val(hasil.username);
-        $('#saldo_mahasiswa').val(numeral(hasil.deposit).format('0,0')); 
-    });
+        getTransaksi(hasil.id);
+    }
 
     $('#btn-simpan').click(function() 
     {
@@ -187,7 +281,15 @@
                                 type: 'success',
                                 icon: 'success'
                             });
-                            location.reload();
+
+                            var saldo = $('#saldo_mahasiswa').val().replace(/,/g, '');
+                            var top_up = $('#saldo').val().replace(/,/g, '');
+                            var total = parseInt(saldo) + parseInt(top_up);
+                            console.log(total, saldo, top_up);
+
+                            $('#saldo_mahasiswa').val(numeral(total).format('0,0'));
+
+                            detailMahasiswa();
                         } else {
                             $('#overlay').hide();
                             swal({
@@ -195,7 +297,7 @@
                                 type: 'error',
                                 icon: 'error' 
                             });
-                            location.reload();
+
                         }
                     }
                 })

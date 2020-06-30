@@ -177,15 +177,7 @@ class PendaftaranTmpController extends Controller
     {
         try {
             DB::beginTransaction();
-            $dataPendaftaranOnline = LogPendaftaranTemp::where('id', '=', $request->id)->first();
-
-            if (LogPendaftaran::where('nomor_pendaftaran', '=', $dataPendaftaranOnline->nomor_pendaftaran)->count() != 0) {
-                $response = [
-                    'status' => false,
-                    'message' => 'Data sudah tersedia'
-                ];
-                return response()->json($response);
-            }
+            $dataPendaftaranOnline = LogPendaftaranTemp::where('id', '=', $request->id)->with('pasienTemp')->first();
 
             if (empty($dataPendaftaranOnline->nomor_rm) || $dataPendaftaranOnline->nomor_rm == '') {
                 $dataPasienPendaftaranOnline = PasienTemp::where('id', '=', $dataPendaftaranOnline->pasien_id)->first();
@@ -196,6 +188,11 @@ class PendaftaranTmpController extends Controller
             } else {
                 $createPendaftaran = $pendaftaranService->importData($dataPendaftaranOnline, $dataPendaftaranOnline->pasien_id);
             }
+            LogPendaftaranTemp::where('id', '=', $request->id)->update(
+                [
+                    'status' => 'Done'
+                ]
+            );
             DB::commit();
             if ($createPendaftaran) {
                 $response = [

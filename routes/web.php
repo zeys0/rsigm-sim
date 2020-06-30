@@ -277,7 +277,9 @@ Route::group(
                         Route::get('importFormKlinikIntegrasi', 'BillingController@getDataFormKlinikIntegrasi');
                         Route::get('getDataPasien', 'BillingController@getDataPasien');
                         Route::post('createBilling', 'BillingController@createFormKlinikIntegrasi');
+                        Route::post('validation', 'BillingController@validationFormKlinikIntegrasi');
 
+                        Route::post('transaksi/terakhir/{id}', 'MahasiswaController@getTransaksiTerakhir');
                         Route::get('top-up', 'MahasiswaController@topUpMahasiswa');
                         Route::post('deposit', 'MahasiswaController@insertSaldo');
                     }
@@ -363,20 +365,20 @@ Route::group(
                     function () {                        
                         Route::prefix('penerimaan')->group(
                             function () {
-                                Route::get('/', 'LaporanKeuanganController@penerimaan');
                                 Route::post('data', 'LaporanKeuanganController@penerimaanData');
                                 Route::get('dataPdf', 'LaporanKeuanganController@pendapatanDataPdf');
                                 Route::get('dataExcel', 'LaporanKeuanganController@pendapatanDataExcel');
+                                Route::get('/{bulan?}/{tahun?}', 'LaporanKeuanganController@penerimaan');
                             }
                         );
 
                         Route::prefix('jasaMedis')->group(
                             function () {
-                                Route::get('/', 'LaporanKeuanganController@jasaMedis');
                                 Route::post('data', 'LaporanKeuanganController@jasaMedisData');
                                 Route::get('dataPdf', 'LaporanKeuanganController@jasaMedisDataPdf');
                                 Route::get('dataPdf_v2', 'LaporanKeuanganController@jasaMedisDataPdf_v2');
                                 Route::get('dataExcel', 'LaporanKeuanganController@jasaMedisDataExcel');
+                                Route::get('/{bulan?}/{tahun?}', 'LaporanKeuanganController@jasaMedis');
                             }
                         );
 
@@ -600,7 +602,15 @@ Route::group(
                         Route::delete('/delete/{id}', 'DireksiController@destroySettingApproval'); 
                     }
                 );
-                Route::get('getKaryawan', 'KaryawanController@getKaryawan');
+
+                Route::prefix('tarifPendaftaran')->group(
+                    function () {
+                        Route::get('', 'PendaftaranController@tarifPendaftaranIndex');
+                        Route::post('updateTarifPendaftaran', 'PendaftaranController@tarifPendaftaranUpdate');
+
+                    }
+                );
+                Route::get('getKaryawan', 'KaryawanController@getKaryawan'); 
             }
         );
     }

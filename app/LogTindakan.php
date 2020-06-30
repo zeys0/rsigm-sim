@@ -14,6 +14,7 @@ class LogTindakan extends Model
     protected $fillable = [
         'id',
         'log_type',
+        'log_pendaftaran_id',
         'log_table',
         'log_id',
         'pasien_id',
@@ -35,6 +36,8 @@ class LogTindakan extends Model
         'tarif_pembulatan',
         'status_tindakan'
     ];
+
+    protected $appends = ['profit_center', 'dokter_id'];
 
     public function tindakan_karyawan()
     {
@@ -60,5 +63,36 @@ class LogTindakan extends Model
     {
         return $this->hasMany('App\LogTindakanKaryawan', 'log_tindakan_id', 'id')
             ->where('sebagai', 'LIKE', 'Dokter%');
+    }
+
+    public function dokterOne()
+    {
+        return $this->hasOne('App\LogTindakanKaryawan', 'log_tindakan_id', 'id')
+            ->where('sebagai', 'LIKE', 'Dokter%');
+    }
+
+    public function getProfitCenterAttribute()
+    {
+        if ($this->log_type == 'IGD') {
+            return 'IGD';
+        } else if ($this->log_type == 'Rawat Inap') {
+            return 'Rawat Inap';
+        } else if ($this->log_type == 'Spesialis') {
+            $data = $this->getSpesialis();
+            return $data->first()->unit->master_departemen->nama;
+        } else {
+            return 'Not Found';
+        }
+    }
+
+    public function getSpesialis()
+    {
+        return $this->belongsTo('App\LogSpesialis', 'log_id', 'id')->with('unit.master_departemen');
+    }
+
+    public function getDokterIdAttribute()
+    {
+        return $this->hasOne('App\LogTindakanKaryawan', 'log_tindakan_id', 'id')
+            ->where('sebagai', 'LIKE', 'Dokter%')->first();
     }
 }

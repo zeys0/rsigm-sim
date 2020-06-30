@@ -62,7 +62,7 @@ class RekapKeuanganController extends Controller
                 ->addColumn(
                     'action',
                     function ($listDataBulanan) {
-                        return '<a href="' . url("rekapKeuanganHarian/" . $listDataBulanan->bulan . '/' . $listDataBulanan->tahun) . '" class="btn btn-xs btn-round btn-success">
+                        return '<a href="' . url("dashboard_direksi/approve/" . $listDataBulanan->bulan . '/' . $listDataBulanan->tahun) . '" class="btn btn-xs btn-round btn-success">
                         <i class="la flaticon-search-2"></i>
                     </a>';
                     }

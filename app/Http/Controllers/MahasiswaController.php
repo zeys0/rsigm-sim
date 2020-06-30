@@ -9,10 +9,14 @@ use Illuminate\Support\Facades\Auth;
 
 use App\Http\Responses\SelectOptionResponse;
 
+use Illuminate\Support\Facades\Mail;
+use App\Mail\TransaksiTopUpEmail;
+
 use App\Users;
 use App\LogDeposit;
 
 use App\Helpers\CustomHelpers;
+use App\Repositories\LogDepositRepository;
 
 use Yajra\DataTables\Facades\DataTables;
 
@@ -164,6 +168,7 @@ class MahasiswaController extends Controller
         );
 
         $resultDelete = users::where('id', $request->id)->delete();
+
         if ($resultDelete) {
             $response   = array(
                 'status'    => true,
@@ -183,16 +188,51 @@ class MahasiswaController extends Controller
         return view('pages.mahasiswa.top_up_dgm');
     }
 
+    public function getTransaksiTerakhir($id, LogDepositRepository $logDepositRepository)
+    {
+        
+        $LogDeposit = $logDepositRepository->getDepositHistoryUser($id)->limit(10)->orderBy('tanggal', 'DESC')->get();
+        
+        foreach ($LogDeposit as $LogDeposits) {
+            
+                $LogDeposits->saldo = $logDepositRepository->getSaldo($LogDeposits->tanggal, $LogDeposits->mahasiswa_id);
+            
+        }
+
+        if ( $LogDeposit ) {
+            $response = [
+                'dataTransaksi' => $LogDeposit,
+                'status'    => true,
+                'message'   => 'data Transaksi sukses.'
+            ];
+        }else{
+            $response = [
+                'dataTransaksi' => $LogDeposit,
+                'status'    => false,
+                'message'   => 'data Transaksi gagal.'
+            ];
+        }
+
+        return response()->json($response);
+    }
+
     public function getMahasiswa(Request $request)
     {
         $mahasiswaOption = Users::select('id', 'name', 'username', 'email', 'deposit')
-            ->where('deleted_at', '=', null)
-            ->where('users_groups_id', '2')
-            ->where(DB::raw('UPPER(name)'), 'like', '%' . strtoupper($request->q) . '%')
-            ->orWhere(DB::raw('username'), 'like', '%' . $request->q . '%')
+            ->where([
+                [DB::raw('UPPER(name)'), 'like', '%' . strtoupper($request->q) . '%'],
+                ['users_groups_id', '=','2'],
+                ['deleted_at', '=', null]
+            ])
+            ->orWhere([
+                [DB::raw('username'), 'like', '%' . $request->q . '%'],
+                ['users_groups_id', '=','2'],
+                ['deleted_at', '=', null]
+            ])
             ->offset(0)
             ->limit($request->page)
             ->get();
+            
         return new SelectOptionResponse($mahasiswaOption);
     }
 
@@ -219,7 +259,7 @@ class MahasiswaController extends Controller
         DB::beginTransaction();
         try {
 
-            logDeposit::create(
+            $LogDeposit = logDeposit::create(
                 [
                     'mahasiswa_id' => $request->id,
                     'tanggal'      => date('Y-m-d H:i:s'),
@@ -232,6 +272,15 @@ class MahasiswaController extends Controller
                     'user_id'      => Auth::user()->id
                 ]
             );
+
+            $user = Users::findOrFail($request->id);
+
+            $mail = [
+                'logDeposit' => $LogDeposit,
+                'user' => $user
+            ];
+
+            Mail::to($user->email)->send(new TransaksiTopUpEmail($mail));
 
             Users::where('id', $request->id)->increment('deposit', CustomHelpers::parseNumber($request->saldo));
 

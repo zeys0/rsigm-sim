@@ -56,6 +56,7 @@ class IgdService
 
     public function update(Request $request)
     {
+        
         $information = array_filter($request->all());
         unset($information['_token']);
         unset($information['_method']);
@@ -71,14 +72,26 @@ class IgdService
                 isset($request->finalize) ? StatusTransaksi::DONE : StatusTransaksi::READY
             );
 
+            $validasiFarmasi = RiwayatPasien::where('log_pendaftaran_id', $request->log_pendaftaran_id)->count();
+
             if (isset($request->finalize)) {
                 DB::update(
                     "UPDATE riwayat_pasien SET log_status='Done' 
                     WHERE log_type='IGD' AND log_table='log_igd' AND log_id=$request->igd_id;"
                 );
+
+                if ($validasiFarmasi == 4 ) { 
+                    RiwayatPasien::where('log_pendaftaran_id', $request->log_pendaftaran_id)
+                        ->where('log_type', 'Farmasi')->update(
+                            [
+                                'log_status' => 'Done'
+                            ]
+                        );
+                }
+
             }
 
-            // Simpan Tindakan
+            // Simpan Tindakan 
             if (!empty($request->tindakan_id)) {
                 $tarif_jenis_id = MasterUnit::where('id', '=', '7')->value('tarif_jenis_id');
                 $masterTarif    = MasterTarif::with('masterTindakan', 'jenisTarif')
@@ -100,6 +113,7 @@ class IgdService
                     [
                         'log_type'          => 'IGD',
                         'log_table'         => 'log_igd',
+                        'log_pendaftaran_id' => $request->log_pendaftaran_id,
                         'log_id'            => $request->igd_id,
                         'pasien_id'         => $request->pasien_id,
                         'tindakan_id'       => $request->tindakan_id,
@@ -145,6 +159,7 @@ class IgdService
             if (isset($request->diagnosa_id)) {
                 $posisiGigi     = $request->posisi_gigi;
                 $diagnosaId     = $request->diagnosa_id;
+                $terapiId       = $request->terapi_id;
 
                 DB::delete(
                     "DELETE FROM log_odontogram_detail 
@@ -182,7 +197,8 @@ class IgdService
                             [
                                 'log_odontogram_id'     => $logOdontogramId,
                                 'posisi_gigi'           => $posisiGigi[$i],
-                                'diagnosa_id'           => $diagnosaId[$i]
+                                'diagnosa_id'           => $diagnosaId[$i],
+                                'tindakan_id'           => $terapiId[$i]
                             ]
                         );
                     }

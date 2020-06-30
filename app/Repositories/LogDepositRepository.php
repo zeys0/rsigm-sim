@@ -19,6 +19,18 @@ class LogDepositRepository
     }
 
     /**
+     * Get Riwayat Deposit User
+     * 
+     * @return object
+     */
+    public function getDepositHistoryUser($id)
+    {
+        return LogDeposit::where('mahasiswa_id', '=', $id)->where('deleted_at', '=', null);
+    }
+
+    
+
+    /**
      * Hitung saldo tiap transaksi
      * 
      * @param $date    menerima tanggal saat itu, saldo akan dihitung sebelum tanggal ini
@@ -26,14 +38,21 @@ class LogDepositRepository
      * 
      * @return number
      */
-    public function getSaldo($date, $deposit = null)
+    public function getSaldo($date, $user = null, $deposit = null)
     {
-        if ($deposit == null) {
-            $saldo = LogDeposit::where(DB::raw('LEFT(`log_deposit`.`tanggal`, 10)'), '<=', date('Y-m-d', strtotime($date)))->sum('deposit_in');
-        } else {
-            $saldo = LogDeposit::where(DB::raw('LEFT(`log_deposit`.`tanggal`, 10)'), '<=', date('Y-m-d', strtotime($date)))->sum('deposit_in');
-            $saldo -= $deposit;
-        }
+        $saldo_in = LogDeposit::where([
+                ['tanggal', '<=', $date],
+                ['mahasiswa_id', '=', $user]
+            ])->sum('deposit_in');
+        
+
+        $saldo_out = LogDeposit::where([
+            ['tanggal', '<=', $date],
+            ['mahasiswa_id', '=', $user]
+        ])->sum('deposit_out');
+        
+        $saldo = $saldo_in - $saldo_out;
+        
         return $saldo;
     }
 }

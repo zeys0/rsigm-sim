@@ -40,19 +40,13 @@ class DokterGigiMudaController extends Controller
         }
 
         $dokter_id = Auth()->user()->id;
-        $dataTransaksi = $logDepositRepository->getDepositHistory()->limit(10)->orderBy('tanggal', 'DESC')->get();
+        $listTransaksi = $logDepositRepository->getDepositHistory()->limit(10)->orderBy('tanggal', 'DESC')->get();
         
-        foreach($dataTransaksi as $dataTransaksis){
-            if ($dataTransaksis->deposit_out != 0) {
-                $dataTransaksis->saldo = $logDepositRepository->getSaldo($dataTransaksis->tanggal, $dataTransaksis->deposit_out);
-            } else {
-                $dataTransaksis->saldo = $logDepositRepository->getSaldo($dataTransaksis->tanggal);
-            }
-            
+        foreach($listTransaksi as $listTransaksis){
+                $listTransaksis->saldo = $logDepositRepository->getSaldo($listTransaksis->tanggal, Auth()->user()->id, $listTransaksis->deposit_out);
         }
        
-
-        return view('pages.mahasiswa.index_dgm', compact('dataPengeluaran', 'month', 'semester', 'riwayatPengeluaran', 'dataTransaksi'));
+        return view('pages.mahasiswa.index_dgm', compact('dataPengeluaran', 'month', 'semester', 'riwayatPengeluaran', 'listTransaksi'));
     }
 
     /**
@@ -205,7 +199,7 @@ class DokterGigiMudaController extends Controller
     public function getHistoryTransaction(Request $request, LogDepositRepository $logDepositRepository)
     {
         if ($request->ajax()) {
-            $dataTransaksi = $logDepositRepository->getDepositHistory()->get();
+            $dataTransaksi = $logDepositRepository->getDepositHistory()->orderBy('tanggal', 'DESC')->get();
             return DataTables::of($dataTransaksi)
                 ->addColumn(
                     'tanggal',
@@ -217,25 +211,23 @@ class DokterGigiMudaController extends Controller
                     'total',
                     function ($dataTransaksi) {
                         if ($dataTransaksi->deposit_out == 0) {
-                            return number_format($dataTransaksi->deposit_in);
+                            return $dataTransaksi->deposit_in;
                         } else {
-                            return number_format($dataTransaksi->deposit_out);
+                            return "-".$dataTransaksi->deposit_out;
                         }
                     }
                 )
                 ->addColumn(
                     'saldo',
                     function ($dataTransaksi) use ($logDepositRepository) {
-                        if ($dataTransaksi->deposit_out != 0) {
-                            $saldo = $logDepositRepository->getSaldo($dataTransaksi->tanggal, $dataTransaksi->deposit_out);
-                        } else {
-                            $saldo = $logDepositRepository->getSaldo($dataTransaksi->tanggal);
-                        }
-                        return number_format($saldo);
+                        
+                            $saldo = $logDepositRepository->getSaldo($dataTransaksi->tanggal, Auth()->user()->id);
+                        
+                            return number_format($saldo);
                     }
                 )
                 ->addIndexColumn()
-                ->rawColumns(['tanggal', 'total', 'saldo'])
+                ->rawColumns(['tanggal', 'total','saldo'])
                 ->make(true);
         }
     }

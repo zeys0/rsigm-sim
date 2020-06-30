@@ -10,6 +10,10 @@ use App\Pasien;
 use App\LogPendaftaran;
 use App\RiwayatPasien;
 use App\LogPeriode;
+use App\SettingApproval;
+use App\LogTindakan;
+use App\LogPeriodeApproval;
+use App\LaporanKeuangan;
 
 class DashboardController extends Controller
 {
@@ -124,7 +128,8 @@ class DashboardController extends Controller
             $result = array(
                 'pendapatan'   => $pendapatan,
                 'pengeluaran'  => $pengeluaran,
-                'status'       => $status
+                'status'       => $status,
+                'periode'      => $request->periode
             );
         }
         return response()->json($result);
@@ -132,39 +137,135 @@ class DashboardController extends Controller
 
     public function indexDashboardDireksi()
     {
-        // notification
-        $day = Carbon::now()->day;
-        $currentmonth = Carbon::now();
-        $month = $currentmonth->subMonth()->month;
-        $year = $currentmonth->subMonth()->year;
-        $typeApproval = ($day < 5) ? 'due' : 'overdue';
-        $checkPeriode = LogPeriode::whereMonth('periode', '=', $month)->whereYear('periode', '=', $year)->count();
-        $checkStatusPembayaran = DB::select(
+        $this->_createLaporanPeriodeSebelumnya();
+
+        $today              = Carbon::now();
+        $bulanSebelumnya    = $today->subMonth()->month;
+        $tahun              = $today->subMonth()->year;
+        $periodeSebelumnya  = Carbon::createFromDate($tahun, $bulanSebelumnya)->locale('id')->isoFormat('MMMM YYYY');
+        $isOverdue          = ($today->day > 4) ? true : false;
+
+        $checkPeriode       = LogPeriode::whereYear('periode', '=', $tahun)->whereMonth('periode', '=', $bulanSebelumnya)->count();
+        $checkStatus        = DB::select(
             "SELECT 
                 CASE
                     WHEN NOT EXISTS (
                         SELECT a.status_approve 
                         FROM log_periode_approval a 
                         JOIN log_periode b ON a.log_periode_id = b.id 
-                        WHERE MONTH(b.periode) = $month
-                            AND YEAR(b.periode) = $year
+                        WHERE MONTH(b.periode) = $bulanSebelumnya
+                            AND YEAR(b.periode) = $tahun
                             AND a.status_approve = 'Belum disetujui') 
                     THEN true
-                    ELSE false
-                END as result"
+                ELSE false
+            END as result"
         );
 
-        if ($checkPeriode == 1) {
-            if ($checkStatusPembayaran[0]->result) {
-                $showNotification = false;
+        if ($checkPeriode) {
+            $showNotification = true;
+            if ($checkStatus[0]->result) {
+                $notifMsg = "Laporan Keuangan Bulan $periodeSebelumnya Telah Disetujui";
+                $notifClr = "success";
             } else {
-                $showNotification = true;
+                $notifMsg = "Laporan Keuangan Bulan $periodeSebelumnya Belum Disetujui";
+                $notifClr = ($isOverdue) ? "danger" : "warning";
             }
+            $notifLnk = url('dashboard_direksi/approve/' . $bulanSebelumnya . '/' . $tahun);
+            $notifBtn = "Lihat Detail Laporan Keuangan";
         } else {
-            $showNotification = false;
+            $showNotification = true;
+            $notifMsg = "Laporan Keuangan Bulan $periodeSebelumnya Belum Dibuat";
+            $notifClr = "danger";
+            $notifLnk = url('dashboard_direksi');
+            $notifBtn = "Buat Laporan Keuangan Bulan $periodeSebelumnya"; 
         }
 
-        return view('dashboard_direksi', compact('day', 'month', 'year', 'typeApproval', 'showNotification'));
+        return view('dashboard_direksi', compact('today', 'showNotification', 'notifMsg', 'notifClr', 'notifLnk', 'notifBtn'));
+    }
+
+    /**
+     * Fungsi untuk membuat laporan di periode tertentu
+     * 
+     * @param $request menerima data request
+     * 
+     * @return mixed
+     */
+    private function _createLaporanPeriodeSebelumnya()
+    {
+        $current = Carbon::now();
+        $bulan = $current->subMonth()->month;
+        $tahun = $current->subMonth()->year;
+
+        $periode = Carbon::createFromDate($tahun, $bulan)->locale('id')->isoFormat('MMMM YYYY');
+        $periodeDate = Carbon::createFromDate($tahun, $bulan);
+        $listDataApproval = SettingApproval::where('deleted_at', '=', null)->get();
+        $listDataTindakan = LogTindakan::whereMonth('created_at', '=', $bulan)->whereYear('created_at', '=', $tahun)->where('deleted_at', '=', null)->get();
+
+        if (LogPeriode::whereDate('periode', '=', $periodeDate)->first() != null) {
+            return false;
+        }
+
+        if ($listDataApproval->isNotEmpty() && $listDataTindakan->isNotEmpty()) {
+            try {
+                DB::beginTransaction();
+                $logPeriode = LogPeriode::create(
+                    [
+                        'periode' => $periodeDate,
+                        'status' => ''
+                    ]
+                );
+                foreach ($listDataApproval as $dataApproval) {
+                    LogPeriodeApproval::create(
+                        [
+                            'log_periode_id' => $logPeriode->id,
+                            'jabatan' => $dataApproval->jabatan,
+                            'tingkat' => $dataApproval->tingkat,
+                            'karyawan_id' => $dataApproval->karyawan_id,
+                            'keterangan' => $dataApproval->keterangan,
+                            'status_approve' => 'Belum disetujui'
+                        ]
+                    );
+                }
+                foreach ($listDataTindakan as $dataTindakan) {
+                    LaporanKeuangan::create(
+                        [
+                            'log_periode_id' => $logPeriode->id,
+                            'log_pendaftaran_id' => $dataTindakan->log_pendaftaran_id ?? 0,
+                            'log_type' => $dataTindakan->log_type, 
+                            'log_table' => $dataTindakan->log_table,
+                            'log_id' => $dataTindakan->log_id, 
+                            'pasien_id' => $dataTindakan->pasien_id, 
+                            'tindakan_id' => $dataTindakan->tindakan_id, 
+                            'kode_tindakan' => $dataTindakan->kode_tindakan, 
+                            'nama_tindakan' => $dataTindakan->nama_tindakan, 
+                            'tarif_jenis_id' => $dataTindakan->tarif_jenis_id, 
+                            'nama_tarif_jenis' => $dataTindakan->nama_tarif_jenis, 
+                            'keterangan' => $dataTindakan->keterangan, 
+                            'fixed_cost' => $dataTindakan->fixed_cost, 
+                            'variable_cost' => $dataTindakan->variable_cost, 
+                            'total_cost' => $dataTindakan->total_cost, 
+                            'laba' => $dataTindakan->laba, 
+                            'harga_jual' => $dataTindakan->harga_jual, 
+                            'jasa_medis' => $dataTindakan->jasa_medis, 
+                            'tarif' => $dataTindakan->tarif, 
+                            'tarif_pembulatan' => $dataTindakan->tarif_pembulatan, 
+                            'user_id' => $dataTindakan->user_id, 
+                            'status_tindakan' => $dataTindakan->status_tindakan ?? '',
+                            'created_at' => $dataTindakan->created_at, 
+                            'updated_at' => $dataTindakan->updated_at, 
+                        ]
+                    );
+                }
+                DB::commit();
+            } catch (\Exception $e) {
+                DB::rollback();
+                throw $e;
+            }
+        } else {
+            return false;
+        }
+
+        return true;
     }
     
 }

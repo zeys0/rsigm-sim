@@ -106,7 +106,7 @@ class LogPendaftaranTemp extends Model
 
     public function getActionButtonAttribute()
     {
-        if (!$this->pendaftaran) {
+        if ($this->status == 'Ready') {
             return '<button class="btn btn-xs btn-round btn-success btn-import-data" data-id="' . $this->id . '">Tambahkan</buton>';
         } else {
             return 'Ditambahkan';

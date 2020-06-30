@@ -173,9 +173,9 @@
                                         <div class="form-group form-inline" id="option_teknik_radiologi" style="display: none;">
                                             <label for="agama" class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Jenis Pemeriksaan Radiologi</label>
                                             <div class="col-md-7 col-12 p-0">
-                                                <select id="teknik_radiologi_id" name="teknik_radiologi_id" class="form-control-sm select2" style="width: 100%">
+                                                <select id="teknik_radiologi_id" name="teknik_radiologi_id" class="form-control required" style="width: 100%">
                                                     @foreach ($teknikRadiologiList as $teknikRadiologi)
-                                                        <option value="{{ $teknikRadiologi->id }}">{{ $teknikRadiologi->nama }}</option>
+                                                        <option value="{{ $teknikRadiologi->id }}">{{ $teknikRadiologi->tindakan }}</option>
                                                     @endforeach
                                                 </select>
                                             </div>
@@ -277,6 +277,7 @@
                             @endif
                         @endforeach
                     </ul>
+                    
                     <div class="tab-content mb-3" id="pills-tabContent">
                         @for ($i = 0; $i < count($form); $i++)
                             @if(strpos(str_replace(url('/'), '', url()->previous()), '/billing') !== false || \Request::is('billingAdmin/*'))
@@ -402,6 +403,7 @@
         $('#overlay').show();
         $('#form-rujukan').ajaxForm({
           success: function (response) {
+              console.log(response);
             if (response.status == true) {
               location.reload();
             }

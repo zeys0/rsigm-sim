@@ -29,7 +29,8 @@ use App\Repositories\LogPendaftaranRepository;
 use App\Repositories\LogSpesialisRepository;
 
 use App\Helpers\CustomHelpers;
-
+use App\LogDeposit;
+use App\Users;
 use Spipu\Html2Pdf\Html2Pdf;
 use Illuminate\Support\Facades\Auth;
 use Riskihajar\Terbilang\Terbilang;
@@ -47,9 +48,8 @@ class BillingController extends Controller
      * 
      * @return mixed
      */
-    public function saveBillingData(Request $request)
+    public function saveBillingData(Request $request) 
     {
-
         if ($request->logtindakanid) {
             try {
                 DB::beginTransaction();
@@ -82,13 +82,45 @@ class BillingController extends Controller
                         RiwayatPasienRepository::insertTotalCost($request->logPendaftaranId, $request->logidpasien[$i], CustomHelpers::parseNumber($request->subTotalPerLog[$i]));
                     }
 
-                    LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-                        [
-                            'pembayaran_total'  => CustomHelpers::parseNumber($request->billingGrandtotal),
-                            'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
-                            'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingBayar)
-                        ]
-                    );
+                    if (isset($request->isFromKlinikIntegrasi)) {
+                        if (Users::where('id', '=', $request->mahasiswaid)->first()->deposit < (CustomHelpers::parseNumber($request->billingGrandtotal) - CustomHelpers::parseNumber($request->billingSetelahDiskon))) {
+                            $response = [
+                                'status' => false,
+                                'message' => 'Maaf, saldo tidak cukup'
+                            ];
+                            return response()->json($response);
+                        } 
+                        LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                            [
+                                'pembayaran_jenis' => 'Debit',
+                                'pembayaran_debit_bank' => 'Deposit',
+                                'pembayaran_debit_nominal' => (CustomHelpers::parseNumber($request->billingGrandtotal) - CustomHelpers::parseNumber($request->billingSetelahDiskon)),
+                                'pembayaran_total'  => CustomHelpers::parseNumber($request->billingGrandtotal),
+                                'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
+                                'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingBayarDariSaldo)
+                            ]
+                        );
+                        LogDeposit::create(
+                            [
+                                'mahasiswa_id' => $request->mahasiswaid,
+                                'log_type' => 'Billing',
+                                'log_table' => 'log_billing',
+                                'log_id' => LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->first()->id,
+                                'deposit_out' => (CustomHelpers::parseNumber($request->billingGrandtotal) - CustomHelpers::parseNumber($request->billingSetelahDiskon)),
+                                'tanggal' => now(),
+                                'user_id' => Auth()->user()->id
+                            ]
+                        );
+                        Users::where('id', '=', $request->mahasiswaid)->decrement('deposit', (CustomHelpers::parseNumber($request->billingGrandtotal) - CustomHelpers::parseNumber($request->billingSetelahDiskon)));
+                    } else {
+                        LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                            [
+                                'pembayaran_total'  => CustomHelpers::parseNumber($request->billingGrandtotal),
+                                'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
+                                'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingBayar)
+                            ]
+                        );
+                    }
 
                     $logType = RiwayatPasien::select('log_type')->where('log_pendaftaran_id', '=', $request->logPendaftaranId)->get();
                     foreach ($logType as $tipe_log) {
@@ -146,13 +178,45 @@ class BillingController extends Controller
         } else {
             try {
                 DB::beginTransaction();
-                LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-                    [
-                        'pembayaran_total'  => CustomHelpers::parseNumber($request->billingGrandtotal),
-                        'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
-                        'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingBayar)
-                    ]
-                );
+                if (isset($request->isFromKlinikIntegrasi)) {
+                    if (Users::where('id', '=', $request->mahasiswaid)->first()->deposit < (CustomHelpers::parseNumber($request->billingGrandtotal) - CustomHelpers::parseNumber($request->billingSetelahDiskon))) {
+                        $response = [
+                            'status' => false,
+                            'message' => 'Maaf, saldo tidak cukup'
+                        ];
+                        return response()->json($response);
+                    } 
+                    LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                        [
+                            'pembayaran_jenis' => 'Debit',
+                            'pembayaran_debit_bank' => 'Deposit',
+                            'pembayaran_debit_nominal' => (CustomHelpers::parseNumber($request->billingGrandtotal) - CustomHelpers::parseNumber($request->billingSetelahDiskon)),
+                            'pembayaran_total'  => CustomHelpers::parseNumber($request->billingGrandtotal),
+                            'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
+                            'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingBayarDariSaldo)
+                        ]
+                    );
+                    LogDeposit::create(
+                        [
+                            'mahasiswa_id' => $request->mahasiswaid,
+                            'log_type' => 'Billing',
+                            'log_table' => 'log_billing',
+                            'log_id' => LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->first()->id,
+                            'deposit_out' => (CustomHelpers::parseNumber($request->billingGrandtotal) - CustomHelpers::parseNumber($request->billingSetelahDiskon)),
+                            'tanggal' => now(),
+                            'user_id' => Auth()->user()->id
+                        ]
+                    );
+                    Users::where('id', '=', $request->mahasiswaid)->decrement('deposit', (CustomHelpers::parseNumber($request->billingGrandtotal) - CustomHelpers::parseNumber($request->billingSetelahDiskon)));
+                } else {
+                    LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                        [
+                            'pembayaran_total'  => CustomHelpers::parseNumber($request->billingGrandtotal),
+                            'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
+                            'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingBayar)
+                        ]
+                    );
+                }
                 $logType = RiwayatPasien::select('log_type')->where('log_pendaftaran_id', '=', $request->logPendaftaranId)->get();
                 foreach ($logType as $tipe_log) {
                     switch ($tipe_log->log_type) {
@@ -300,6 +364,7 @@ class BillingController extends Controller
     {
         $listDataDone = [];
         $logPendaftaranId = $billingRepository->getLogPendaftaranIdFromBilling('Ready');
+        
         for ($indexId = 0; $indexId < count($logPendaftaranId); $indexId++) {
             $billingId = $billingRepository->getReadyBillingId($logPendaftaranId[$indexId]->log_pendaftaran_id);
             if (!empty($billingId)) {
@@ -307,8 +372,14 @@ class BillingController extends Controller
             }
         }
         $listDataBilling = $billingRepository->getListBilling($listDataDone)->get();
-
+        
         return Datatables::of($listDataBilling)
+            ->addColumn(
+                'datetime',
+                function ($listDataBilling) use ($request) {
+                    return date('Y-m-d', strtotime($listDataBilling->logPendaftaran->datetime));
+                }
+            )
             ->addColumn(
                 'action',
                 function ($listDataBilling) use ($request) {
@@ -380,6 +451,8 @@ class BillingController extends Controller
     {
 
         $rekamMedis        = $this->http_request("http://103.28.220.98:8084/?no_pasien=" . $request->no_pasien);
+        // $rekamMedis        = $this->http_request("http://103.28.220.98:8084/?no_pasien=15-12-012638");
+
         $rekamMedisResult  = json_decode($rekamMedis, true);
 
         // check ketersediaan data pasien
@@ -423,18 +496,18 @@ class BillingController extends Controller
 
         // check ketersediaan data mahasiswa
             foreach ($rekamMedisResult['data']['rekam_medis'] as $rekamMedis) {
-                // dd($rekamMedis['petugas']);
-                $checkMahasiswa = User::where('username', '=', $rekamMedis['petugas']['username'])
+                $checkMahasiswa = User::where('username', '=', $rekamMedis['operator_id'])
                     ->orWhere('email', '=', $rekamMedis['petugas']['email'])
                     ->first();
                 if ($checkMahasiswa==null) {
                     user::create(
                         [
-                            'username'          => $rekamMedis['petugas']['username'],
+                            'username'          => $rekamMedis['operator_id'],
                             'name'              => $rekamMedis['petugas']['display_name'],
                             'email'             => $rekamMedis['petugas']['email'],
-                            'password'          => bcrypt($rekamMedis['petugas']['username']),
-                            'users_groups_id'   => 2
+                            'password'          => bcrypt($rekamMedis['operator_id']),
+                            'users_groups_id'   => 2,
+                            'tipe'              => 'Mahasiswa'
                         ]
                     );
                 }
@@ -490,6 +563,26 @@ class BillingController extends Controller
         return $dataPasienResult;
     }
 
+    public function validationFormKlinikIntegrasi(Request $request)
+    {
+        $idodontogram    = $request->idodontogram;
+        $this->LogPendaftaranRepository = new LogPendaftaranRepository;
+        
+        if($this->LogPendaftaranRepository->checkReferensiId($idodontogram) == false){
+            $response = [
+                'status' => false,
+                'message' => 'Data sudah pernah di import'
+            ];
+        }else{
+            $response = [
+                'status' => true,
+                'message' => 'Data Bisa di import'
+            ];
+        }
+        
+        return response()->json($response);
+    }
+
     public function createBillingKlinikIntegrasi(Request $request)
     {
         $this->billingService->createLogBilling($pendaftaranId, 17, $pasienId);
@@ -498,13 +591,13 @@ class BillingController extends Controller
     public function createFormKlinikIntegrasi(Request $request)
     {
         $dataKlinikIntegrasi    = (json_decode($request->data));
-
+        
         $this->LogPendaftaranRepository = new LogPendaftaranRepository;
         $this->RiwayatPasienRepository  = new RiwayatPasienRepository;
         $this->BillingRepository        = new BillingRepository;
         $this->LogSpesialisRepository   = new LogSpesialisRepository;
-
-        if ($this->LogPendaftaranRepository->checkReferensiId($dataKlinikIntegrasi[1]->idodontogram) == false) {
+        
+        if ($this->LogPendaftaranRepository->checkReferensiId($dataKlinikIntegrasi[0]->idodontogram) == false) {
             $response = [
                 'status' => false,
                 'message' => 'Data sudah pernah di import'
@@ -513,7 +606,7 @@ class BillingController extends Controller
         } else {
 
             $pasienId               = Pasien::where('nomor_rm', '=', $request->no_pasien)->first();
-
+            
             try {
                 DB::beginTransaction();
                 //Create Pendaftaran & Riwayat Pasien
@@ -522,9 +615,9 @@ class BillingController extends Controller
                     2,                  // Masuk ke Instalasi Rawat Jalan => 2
                     17,                 // Billing
                     array(),             // Array kosong
-                    $dataKlinikIntegrasi[1]->idodontogram // referensi id
+                    $dataKlinikIntegrasi[0]->idodontogram // referensi id
                 )->id;
-
+                
                 $this->RiwayatPasienRepository->create(
                     $pendaftaranId,
                     17,
@@ -536,7 +629,7 @@ class BillingController extends Controller
                     ''
                 );
                 //Create Pendaftaran & Riwayat Pasien
-
+                
                 //Create Poli Umum & Tindakan beserta Tarifnya
                 $spesialistId = $this->LogSpesialisRepository->create(
                     $pendaftaranId,
@@ -546,7 +639,7 @@ class BillingController extends Controller
                         'unit_id' => 3
                     ]
                 )->id;
-
+                
                 foreach ($dataKlinikIntegrasi as $dataTindakan) {
                     // Simpan Tindakan
                     $LogTindakanId = LogTindakan::create(
@@ -574,6 +667,7 @@ class BillingController extends Controller
                     )->id;
                     
                     $mahasiswaID            = User::where('username', '=', $dataTindakan->operator_id)->first();
+                    
                     LogTindakanKaryawan::create(
                         [
                             'log_tindakan_id'   => $LogTindakanId,
@@ -581,7 +675,9 @@ class BillingController extends Controller
                             'sebagai'           => 'Dokter Umum'
                         ]
                     );
+                    
                 }
+                
 
                 $this->RiwayatPasienRepository->create(
                     $pendaftaranId,
@@ -595,7 +691,7 @@ class BillingController extends Controller
                 );
 
                 //Create Poli Umum & Tindakan beserta Tarifnya
-
+                
                 //Create Billing & Riawayat Pasien
                 $billingId = $this->BillingRepository->create(
                     $pendaftaranId, 
@@ -618,9 +714,10 @@ class BillingController extends Controller
                 DB::rollback();
                 $response = [
                     'status' => false,
-                    'message' => 'Data gagal diimport. Ada data yang belum lengkap'
+                    'message' => 'Data gagal diimport. Ada data yang belum lengkap',
+                    'note' => $e->getMessage()
                 ];
-                return redirect('billing')->with('error', $response['message']);
+                return redirect('billing')->with('error', $response['note']);
             }
 
             return redirect(url('pendaftaran/' . $pendaftaranId));
