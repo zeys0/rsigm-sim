@@ -231,7 +231,10 @@
                                                         <div class="form-group row">
                                                             <label for="transaksi-info-mahasiswa" class="col-sm-3 col-form-label">Saldo Setelah<br>Transaksi</label>
                                                             <div class="col-sm-6">
-                                                                <input type="text" class="form-control" id="transaksi-info-mahasiswa" value="@if($mahasiswa == null) Belum ada data @else {{ number_format($mahasiswa->deposit - $logBilling->pembayaran_diskon) }} @endif" readonly>
+                                                                <input type="text" class="form-control"
+                                                                    id="transaksi-info-mahasiswa"
+                                                                    value="@if($mahasiswa == null) Belum ada data @else {{ number_format($mahasiswa->deposit - (array_sum($subTotal) + array_sum($totalFarmasi))) }} @endif"
+                                                                    readonly>
                                                             </div>
                                                         </div>
                                                     @endif
@@ -430,6 +433,14 @@
                 $('#billingKembalian').val(numeral(kembalian).format('0,0'));
                 $('#btn-simpan-billing').prop('disabled', false);
             }
+
+            @if($mahasiswa != null)
+                var saldo = "{{ $mahasiswa->deposit }}";
+            @else
+                var saldo = 0;
+            @endif
+
+            $('#transaksi-info-mahasiswa').val(numeral(saldo - $('#billingSetelahDiskonAsli').val()).format('0,0'));
         }
 
         $('#billingGrandtotalAsli').on('keyup', function () {
