@@ -29,7 +29,8 @@ class RujukanEksternalController extends Controller
     public function show($id)
     {
         $logPendaftaran = LogPendaftaran::where('id', '=', $id)->firstOrFail();
-        return view('pages.rujukan.form_rujukan_eksternal', compact('logPendaftaran'));
+        $dokterList = Karyawan::where('tipe', 'LIKE', 'Dokter%')->orderBy('name', 'ASC')->get();
+        return view('pages.rujukan.form_rujukan_eksternal', compact('logPendaftaran', 'dokterList'));
     }
 
     public function edit($id)

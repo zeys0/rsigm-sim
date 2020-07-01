@@ -87,7 +87,7 @@
                   <div class="col-md-8 p-0">
                     <select id="dokter_id" name="dokter_id" class="form-group input-full select2" style="width: 100%;">
                       @foreach($dokterList as $dokter)
-                        <option value="{{$dokter->id}}">{{$dokter->nama}}</option>
+                        <option value="{{$dokter->id}}">{{$dokter->name}}</option>
                       @endforeach
                     </select>
                   </div>

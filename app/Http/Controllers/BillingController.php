@@ -48,7 +48,7 @@ class BillingController extends Controller
      * 
      * @return mixed
      */
-    public function saveBillingData(Request $request) 
+    public function saveBillingData(Request $request)
     {
         if ($request->logtindakanid) {
             try {
@@ -74,22 +74,29 @@ class BillingController extends Controller
                                     'user_id'           => Auth::user()->id
                                 ]
                             );
-                        $subTotalPerLog += ceil($tarif / 1000) * 1000; 
+                        $subTotalPerLog += ceil($tarif / 1000) * 1000;
                         RiwayatPasienRepository::insertTotalCost($request->logPendaftaranId, $request->logidpasien[$i], CustomHelpers::parseNumber($subTotalPerLog));
-                    } 
+                    }
                 } else {
                     for ($i = 0; $i < count($request->logtindakanid); $i++) {
                         RiwayatPasienRepository::insertTotalCost($request->logPendaftaranId, $request->logidpasien[$i], CustomHelpers::parseNumber($request->subTotalPerLog[$i]));
                     }
 
                     if (isset($request->isFromKlinikIntegrasi)) {
+                        if (Users::where('id', '=', $request->mahasiswaid)->count() == 0) {
+                            $response = [
+                                'status' => false,
+                                'message' => 'Maaf, data mahasiswa belum tersedia'
+                            ];
+                            return response()->json($response);
+                        }
                         if (Users::where('id', '=', $request->mahasiswaid)->first()->deposit < (CustomHelpers::parseNumber($request->billingGrandtotal) - CustomHelpers::parseNumber($request->billingSetelahDiskon))) {
                             $response = [
                                 'status' => false,
                                 'message' => 'Maaf, saldo tidak cukup'
                             ];
                             return response()->json($response);
-                        } 
+                        }
                         LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
                             [
                                 'pembayaran_jenis' => 'Debit',
@@ -179,13 +186,20 @@ class BillingController extends Controller
             try {
                 DB::beginTransaction();
                 if (isset($request->isFromKlinikIntegrasi)) {
+                    if (Users::where('id', '=', $request->mahasiswaid)->count() == 0) {
+                        $response = [
+                            'status' => false,
+                            'message' => 'Maaf, data mahasiswa belum tersedia'
+                        ];
+                        return response()->json($response);
+                    }
                     if (Users::where('id', '=', $request->mahasiswaid)->first()->deposit < (CustomHelpers::parseNumber($request->billingGrandtotal) - CustomHelpers::parseNumber($request->billingSetelahDiskon))) {
                         $response = [
                             'status' => false,
                             'message' => 'Maaf, saldo tidak cukup'
                         ];
                         return response()->json($response);
-                    } 
+                    }
                     LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
                         [
                             'pembayaran_jenis' => 'Debit',
@@ -285,7 +299,7 @@ class BillingController extends Controller
         $riwayatFarmasi = new LogFarmasiRepository();
         $data['data'] = LogTindakan::whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->get();
         $data['data']->riwayatBillingLogId = LogTindakan::select('log_id')->whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->pluck('log_id')->toArray();
-        if ($logFarmasiId<>null) {
+        if ($logFarmasiId <> null) {
             $data['data']->riwayatFarmasi = $riwayatFarmasi->getDataObat($logFarmasiId->id);
         }
         $data['data']->logBilling = LogBilling::where('log_pendaftaran_id', '=', $request->id)->with('pasien')->with('logPendaftaran')->first();
@@ -315,8 +329,8 @@ class BillingController extends Controller
                     $dokterid[] = 'Belum ditentukan';
             }
         }
-        
-        if ($logFarmasiId<>null) {
+
+        if ($logFarmasiId <> null) {
             foreach ($data['data']->riwayatFarmasi as $dataFarmasi) {
                 $totalHargaFarmasi += $dataFarmasi->harga_jual;
             }
@@ -364,7 +378,7 @@ class BillingController extends Controller
     {
         $listDataDone = [];
         $logPendaftaranId = $billingRepository->getLogPendaftaranIdFromBilling('Ready');
-        
+
         for ($indexId = 0; $indexId < count($logPendaftaranId); $indexId++) {
             $billingId = $billingRepository->getReadyBillingId($logPendaftaranId[$indexId]->log_pendaftaran_id);
             if (!empty($billingId)) {
@@ -372,7 +386,7 @@ class BillingController extends Controller
             }
         }
         $listDataBilling = $billingRepository->getListBilling($listDataDone)->get();
-        
+
         return Datatables::of($listDataBilling)
             ->addColumn(
                 'datetime',
@@ -385,12 +399,21 @@ class BillingController extends Controller
                 function ($listDataBilling) use ($request) {
                     if (isset($request->is_admin)) {
                         return '<a href="' . url("billingAdmin/" . $listDataBilling->log_pendaftaran_id) . '" class="btn btn-xs btn-round btn-success">
+<<<<<<< HEAD
                                     <i class="la flaticon-search-2"></i>
                                 </a>';
                     } else {
                         return '<a href="' . url("pendaftaran/" . $listDataBilling->log_pendaftaran_id) . '" class="btn btn-xs btn-round btn-success">
                                     <i class="la flaticon-search-2"></i>
                                 </a>';
+=======
+                                <i class="la flaticon-search-2"></i>
+                            </a>';
+                    } else {
+                        return '<a href="' . url("pendaftaran/" . $listDataBilling->log_pendaftaran_id) . '" class="btn btn-xs btn-round btn-success">
+                                <i class="la flaticon-search-2"></i>
+                            </a>';
+>>>>>>> 84b5f175207afe6175dd324f5425dd7e52cf2f2c
                     }
                 }
             )
@@ -454,64 +477,64 @@ class BillingController extends Controller
         $rekamMedisResult  = json_decode($rekamMedis, true);
 
         // check ketersediaan data pasien
-            $checkPasien    = Pasien::where('nomor_rm', '=', $rekamMedisResult['data']['no_pasien'])->first();
-            if ($checkPasien==null) {
-                switch ($rekamMedisResult['data']['status_pernikahan']) {
-                    case 1:
-                        $status_nikah = 'Belum Menikah';
-                        break;
-                    case 2:
-                        $status_nikah = 'Sudah Menikah';
-                        break;
-                    default:
-                        $status_nikah = 'Belum Menikah';
-                        break;
-                }
-
-                Pasien::create(
-                    [
-                        'nama'              => $rekamMedisResult['data']['nama'],
-                        'nomor_rm'          => $rekamMedisResult['data']['no_pasien'],
-                        'alamat'            => $rekamMedisResult['data']['alamat'],
-                        'agama'             => $rekamMedisResult['data']['agama'],
-                        'golongan_darah'    => ($rekamMedisResult['data']['goldarah']==null ? 'Tidak Tahu' : $rekamMedisResult['data']['goldarah']),
-                        'tanggal_lahir'     => date('Y-m-d', strtotime($rekamMedisResult['data']['tanggal_lahir'])),
-                        'kelamin'           => $rekamMedisResult['data']['jenis_kelamin'],
-                        'status_pernikahan' => $status_nikah,
-                        'pekerjaan'         => $rekamMedisResult['data']['pekerjaan'],
-                        'telp'              => $rekamMedisResult['data']['telp'],
-                        'ktp'               => (($rekamMedisResult['data']['identitas']=='ktp') ? $rekamMedisResult['data']['identitas_nomor'] : ''),
-                        'sim'               => (($rekamMedisResult['data']['identitas']=='sim') ? $rekamMedisResult['data']['identitas_nomor'] : ''),
-                        'passport'          => (($rekamMedisResult['data']['identitas']=='passport') ? $rekamMedisResult['data']['identitas_nomor'] : ''),
-                        'alergi'            => '~',
-                        // 'kelurahan_id'      => $request->kelurahan_id,
-                        'pekerjaan_id'      => 1,
-                        'pendidikan_id'     => 1
-                    ]
-                );
+        $checkPasien    = Pasien::where('nomor_rm', '=', $rekamMedisResult['data']['no_pasien'])->first();
+        if ($checkPasien == null) {
+            switch ($rekamMedisResult['data']['status_pernikahan']) {
+                case 1:
+                    $status_nikah = 'Belum Menikah';
+                    break;
+                case 2:
+                    $status_nikah = 'Sudah Menikah';
+                    break;
+                default:
+                    $status_nikah = 'Belum Menikah';
+                    break;
             }
+
+            Pasien::create(
+                [
+                    'nama'              => $rekamMedisResult['data']['nama'],
+                    'nomor_rm'          => $rekamMedisResult['data']['no_pasien'],
+                    'alamat'            => $rekamMedisResult['data']['alamat'],
+                    'agama'             => $rekamMedisResult['data']['agama'],
+                    'golongan_darah'    => ($rekamMedisResult['data']['goldarah'] == null ? 'Tidak Tahu' : $rekamMedisResult['data']['goldarah']),
+                    'tanggal_lahir'     => date('Y-m-d', strtotime($rekamMedisResult['data']['tanggal_lahir'])),
+                    'kelamin'           => $rekamMedisResult['data']['jenis_kelamin'],
+                    'status_pernikahan' => $status_nikah,
+                    'pekerjaan'         => $rekamMedisResult['data']['pekerjaan'],
+                    'telp'              => $rekamMedisResult['data']['telp'],
+                    'ktp'               => (($rekamMedisResult['data']['identitas'] == 'ktp') ? $rekamMedisResult['data']['identitas_nomor'] : ''),
+                    'sim'               => (($rekamMedisResult['data']['identitas'] == 'sim') ? $rekamMedisResult['data']['identitas_nomor'] : ''),
+                    'passport'          => (($rekamMedisResult['data']['identitas'] == 'passport') ? $rekamMedisResult['data']['identitas_nomor'] : ''),
+                    'alergi'            => '~',
+                    // 'kelurahan_id'      => $request->kelurahan_id,
+                    'pekerjaan_id'      => 1,
+                    'pendidikan_id'     => 1
+                ]
+            );
+        }
         // check ketersediaan data pasien
 
         // check ketersediaan data mahasiswa
-            foreach ($rekamMedisResult['data']['rekam_medis'] as $rekamMedis) {
-                $checkMahasiswa = User::where('username', '=', $rekamMedis['operator_id'])
-                    ->orWhere('email', '=', $rekamMedis['petugas']['email'])
-                    ->first();
-                if ($checkMahasiswa==null) {
-                    user::create(
-                        [
-                            'username'          => $rekamMedis['operator_id'],
-                            'name'              => $rekamMedis['petugas']['display_name'],
-                            'email'             => $rekamMedis['petugas']['email'],
-                            'password'          => bcrypt($rekamMedis['operator_id']),
-                            'users_groups_id'   => 2,
-                            'tipe'              => 'Mahasiswa'
-                        ]
-                    );
-                }
+        foreach ($rekamMedisResult['data']['rekam_medis'] as $rekamMedis) {
+            $checkMahasiswa = User::where('username', '=', $rekamMedis['operator_id'])
+                ->orWhere('email', '=', $rekamMedis['petugas']['email'])
+                ->first();
+            if ($checkMahasiswa == null) {
+                user::create(
+                    [
+                        'username'          => $rekamMedis['operator_id'],
+                        'name'              => $rekamMedis['petugas']['display_name'],
+                        'email'             => $rekamMedis['petugas']['email'],
+                        'password'          => bcrypt($rekamMedis['operator_id']),
+                        'users_groups_id'   => 2,
+                        'tipe'              => 'Mahasiswa'
+                    ]
+                );
             }
+        }
         // check ketersediaan data mahasiswa
-        
+
         $response       = array(
             'pasien_check'      => $checkPasien,
             'mahasiswa_check'   => !empty($checkMahasiswa) ? $checkMahasiswa : '',
@@ -521,7 +544,11 @@ class BillingController extends Controller
         return response()->json($response);
     }
 
+<<<<<<< HEAD
     public function httpRequest($url) 
+=======
+    public function http_request($url)
+>>>>>>> 84b5f175207afe6175dd324f5425dd7e52cf2f2c
     {
         // persiapkan curl
         $ch = curl_init();
@@ -531,7 +558,7 @@ class BillingController extends Controller
 
         // set user agent    
         curl_setopt($ch, CURLOPT_USERAGENT, 'Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.13) Gecko/20080311 Firefox/2.0.0.13');
-    
+
         // return the transfer as a string 
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
 
@@ -565,7 +592,11 @@ class BillingController extends Controller
     {
         $idodontogram    = $request->idodontogram;
         $this->LogPendaftaranRepository = new LogPendaftaranRepository;
+<<<<<<< HEAD
         
+=======
+
+>>>>>>> 84b5f175207afe6175dd324f5425dd7e52cf2f2c
         if ($this->LogPendaftaranRepository->checkReferensiId($idodontogram) == false) {
             $response = [
                 'status' => false,
@@ -577,7 +608,7 @@ class BillingController extends Controller
                 'message' => 'Data Bisa di import'
             ];
         }
-        
+
         return response()->json($response);
     }
 
@@ -589,12 +620,12 @@ class BillingController extends Controller
     public function createFormKlinikIntegrasi(Request $request)
     {
         $dataKlinikIntegrasi    = (json_decode($request->data));
-        
+
         $this->LogPendaftaranRepository = new LogPendaftaranRepository;
         $this->RiwayatPasienRepository  = new RiwayatPasienRepository;
         $this->BillingRepository        = new BillingRepository;
         $this->LogSpesialisRepository   = new LogSpesialisRepository;
-        
+
         if ($this->LogPendaftaranRepository->checkReferensiId($dataKlinikIntegrasi[0]->idodontogram) == false) {
             $response = [
                 'status' => false,
@@ -604,7 +635,7 @@ class BillingController extends Controller
         } else {
 
             $pasienId               = Pasien::where('nomor_rm', '=', $request->no_pasien)->first();
-            
+
             try {
                 DB::beginTransaction();
                 //Create Pendaftaran & Riwayat Pasien
@@ -615,7 +646,7 @@ class BillingController extends Controller
                     array(),             // Array kosong
                     $dataKlinikIntegrasi[0]->idodontogram // referensi id
                 )->id;
-                
+
                 $this->RiwayatPasienRepository->create(
                     $pendaftaranId,
                     17,
@@ -627,7 +658,7 @@ class BillingController extends Controller
                     ''
                 );
                 //Create Pendaftaran & Riwayat Pasien
-                
+
                 //Create Poli Umum & Tindakan beserta Tarifnya
                 $spesialistId = $this->LogSpesialisRepository->create(
                     $pendaftaranId,
@@ -637,7 +668,7 @@ class BillingController extends Controller
                         'unit_id' => 3
                     ]
                 )->id;
-                
+
                 foreach ($dataKlinikIntegrasi as $dataTindakan) {
                     // Simpan Tindakan
                     $LogTindakanId = LogTindakan::create(
@@ -649,23 +680,23 @@ class BillingController extends Controller
                             'tindakan_id'       => 0,
                             'tarif_jenis_id'    => 3,
                             'keterangan'        => '-',
-                            'kode_tindakan'     => 0, 
-                            'nama_tindakan'     => $dataTindakan->nama_biaya, 
+                            'kode_tindakan'     => 0,
+                            'nama_tindakan'     => $dataTindakan->nama_biaya,
                             'nama_tarif_jenis'  => 'Tarif DGM',
                             'fixed_cost'        => $dataTindakan->harga_akhir,
                             'variable_cost'     => 0,
-                            'total_cost'        => $dataTindakan->harga_akhir, 
-                            'laba'              => 0, 
+                            'total_cost'        => $dataTindakan->harga_akhir,
+                            'laba'              => 0,
                             'harga_jual'        => $dataTindakan->harga_akhir,
-                            'jasa_medis'        => 0,  
+                            'jasa_medis'        => 0,
                             'tarif'             => $dataTindakan->harga_akhir,
-                            'tarif_pembulatan'  => $dataTindakan->harga_akhir, 
+                            'tarif_pembulatan'  => $dataTindakan->harga_akhir,
                             'user_id'           => Auth::user()->id
                         ]
                     )->id;
-                    
+
                     $mahasiswaID            = User::where('username', '=', $dataTindakan->operator_id)->first();
-                    
+
                     LogTindakanKaryawan::create(
                         [
                             'log_tindakan_id'   => $LogTindakanId,
@@ -673,9 +704,8 @@ class BillingController extends Controller
                             'sebagai'           => 'Dokter Umum'
                         ]
                     );
-                    
                 }
-                
+
 
                 $this->RiwayatPasienRepository->create(
                     $pendaftaranId,
@@ -689,10 +719,10 @@ class BillingController extends Controller
                 );
 
                 //Create Poli Umum & Tindakan beserta Tarifnya
-                
+
                 //Create Billing & Riawayat Pasien
                 $billingId = $this->BillingRepository->create(
-                    $pendaftaranId, 
+                    $pendaftaranId,
                     $pasienId->id
                 );
 
