@@ -451,8 +451,6 @@ class BillingController extends Controller
     {
 
         $rekamMedis        = $this->httpRequest("http://103.28.220.98:8084/?no_pasien=" . $request->no_pasien);
-        // $rekamMedis        = $this->httpRequest("http://103.28.220.98:8084/?no_pasien=15-12-012638");
-
         $rekamMedisResult  = json_decode($rekamMedis, true);
 
         // check ketersediaan data pasien
