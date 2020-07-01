@@ -384,13 +384,13 @@ class BillingController extends Controller
                 'action',
                 function ($listDataBilling) use ($request) {
                     if (isset($request->is_admin)) {
-                    return '<a href="' . url("billingAdmin/" . $listDataBilling->log_pendaftaran_id) . '" class="btn btn-xs btn-round btn-success">
-                                <i class="la flaticon-search-2"></i>
-                            </a>';
+                        return '<a href="' . url("billingAdmin/" . $listDataBilling->log_pendaftaran_id) . '" class="btn btn-xs btn-round btn-success">
+                                    <i class="la flaticon-search-2"></i>
+                                </a>';
                     } else {
-                    return '<a href="' . url("pendaftaran/" . $listDataBilling->log_pendaftaran_id) . '" class="btn btn-xs btn-round btn-success">
-                                <i class="la flaticon-search-2"></i>
-                            </a>';
+                        return '<a href="' . url("pendaftaran/" . $listDataBilling->log_pendaftaran_id) . '" class="btn btn-xs btn-round btn-success">
+                                    <i class="la flaticon-search-2"></i>
+                                </a>';
                     }
                 }
             )
@@ -450,8 +450,8 @@ class BillingController extends Controller
     public function getDataFormKlinikIntegrasi(Request $request)
     {
 
-        $rekamMedis        = $this->http_request("http://103.28.220.98:8084/?no_pasien=" . $request->no_pasien);
-        // $rekamMedis        = $this->http_request("http://103.28.220.98:8084/?no_pasien=15-12-012638");
+        $rekamMedis        = $this->httpRequest("http://103.28.220.98:8084/?no_pasien=" . $request->no_pasien);
+        // $rekamMedis        = $this->httpRequest("http://103.28.220.98:8084/?no_pasien=15-12-012638");
 
         $rekamMedisResult  = json_decode($rekamMedis, true);
 
@@ -523,7 +523,7 @@ class BillingController extends Controller
         return response()->json($response);
     }
 
-    public function http_request($url) 
+    public function httpRequest($url) 
     {
         // persiapkan curl
         $ch = curl_init();
@@ -549,7 +549,7 @@ class BillingController extends Controller
 
     public function getDataPasien(Request $request)
     {
-        $dataPasien        = $this->http_request("http://103.28.220.98:8084/pasien?q=" . $request->q . "&page=" . $request->page);
+        $dataPasien        = $this->httpRequest("http://103.28.220.98:8084/pasien?q=" . $request->q . "&page=" . $request->page);
         $dataPasienResult  = json_decode(str_replace('nama', 'text', (str_replace('no_pasien', 'id', $dataPasien))), true);
 
         return response()->json(
@@ -568,12 +568,12 @@ class BillingController extends Controller
         $idodontogram    = $request->idodontogram;
         $this->LogPendaftaranRepository = new LogPendaftaranRepository;
         
-        if($this->LogPendaftaranRepository->checkReferensiId($idodontogram) == false){
+        if ($this->LogPendaftaranRepository->checkReferensiId($idodontogram) == false) {
             $response = [
                 'status' => false,
                 'message' => 'Data sudah pernah di import'
             ];
-        }else{
+        } else {
             $response = [
                 'status' => true,
                 'message' => 'Data Bisa di import'
