@@ -560,23 +560,5 @@ class LaporanKeuanganController extends Controller
         $html2pdf->writeHTML($content);
         $html2pdf->output($filename);
     }
-
-    public function transactionBilling(Request $request)
-    {
-        
-        $filename       = "invoice_billing" . date('ymdHis') . ".pdf";
-        $content        = view('pages.printTemplate.print_invoice_transaction_billing')->render();
-        $html2pdf       = new Html2Pdf('P', 'A4', 'en');
-        $html2pdf->writeHTML($content);
-        $html2pdf->output(public_path('/pdf/'.$filename), 'F');
-        
-        $user = Users::findOrFail(65);
-        $mail = [
-            'filename' => $filename,
-            'user' => $user
-        ];
-
-        Mail::to($user->email)->send(new TransaksiBillingEmail($mail));
-    }
     
 }

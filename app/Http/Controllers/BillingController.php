@@ -7,6 +7,11 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Exception;
 
+use Spipu\Html2Pdf\Html2Pdf;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\TransaksiBillingEmail;
+use App\Mail\TransaksiLimitTopUpEmail;
+
 use App\LogTindakan;
 use App\LogTindakanKaryawan;
 use App\LogBilling;
@@ -31,7 +36,6 @@ use App\Repositories\LogSpesialisRepository;
 use App\Helpers\CustomHelpers;
 use App\LogDeposit;
 use App\Users;
-use Spipu\Html2Pdf\Html2Pdf;
 use Illuminate\Support\Facades\Auth;
 use Riskihajar\Terbilang\Terbilang;
 use Yajra\DataTables\DataTables;
@@ -84,6 +88,7 @@ class BillingController extends Controller
 
                     if (isset($request->isFromKlinikIntegrasi)) {
                         if (Users::where('id', '=', $request->mahasiswaid)->count() == 0) {
+                            
                             $response = [
                                 'status' => false,
                                 'message' => 'Maaf, data mahasiswa belum tersedia'
@@ -91,12 +96,21 @@ class BillingController extends Controller
                             return response()->json($response);
                         }
                         if (Users::where('id', '=', $request->mahasiswaid)->first()->deposit < (CustomHelpers::parseNumber($request->billingGrandtotal) - CustomHelpers::parseNumber($request->billingSetelahDiskon))) {
+                            // Mail Saldo kurang dari 500 RB
+                            $user = Users::findOrFail($request->mahasiswaid);
+                            $mail = [
+                                'user' => $user
+                            ];
+
+                            Mail::to($user->email)->send(new TransaksiLimitTopUpEmail($mail));
+
                             $response = [
                                 'status' => false,
                                 'message' => 'Maaf, saldo tidak cukup'
                             ];
                             return response()->json($response);
                         }
+
                         LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
                             [
                                 'pembayaran_jenis' => 'Debit',
@@ -169,6 +183,28 @@ class BillingController extends Controller
                         ]
                     );
                 }
+                
+                // invoice pdf
+                $filename       = "invoice_billing" . date('ymdHis') . ".pdf";
+                $content        = view('pages.printTemplate.print_invoice_transaction_billing')->render();
+                $html2pdf       = new Html2Pdf('P', 'A4', 'en');
+                $html2pdf->writeHTML($content);
+                $html2pdf->output(public_path('/pdf/'.$filename), 'F');
+                
+                $user = Users::findOrFail($request->mahasiswaid);
+                $mail = [
+                    'filename' => $filename,
+                    'user' => $user
+                ];
+
+                if($user->deposit <= 500000){
+                    // email limit saldo transaksi
+                    Mail::to($user->email)->send(new TransaksiLimitTopUpEmail($mail));
+                }
+                
+                // invoice pdf send email
+                Mail::to($user->email)->send(new TransaksiBillingEmail($mail));
+
                 DB::commit();
                 $response = [
                     'status'    => true,
@@ -656,6 +692,7 @@ class BillingController extends Controller
                     // Simpan Tindakan
                     $LogTindakanId = LogTindakan::create(
                         [
+                            'log_pendaftaran_id'=> $pendaftaranId,
                             'log_type'          => 'Spesialis',
                             'log_table'         => 'log_spesialist',
                             'log_id'            => $spesialistId,
