@@ -227,10 +227,10 @@
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-md-4 col-sm-6 col-12">
+                        <!-- <div class="col-md-4 col-sm-6 col-12">
                             <span style="width: 100%; font-weight: bold; font-size: 18px;">Informasi Mahasiswa</span>
                             <div id="data_mahasiswa"></div>
-                        </div>
+                        </div> -->
                         <div class="col-md-8 col-sm-6 col-12">
                             <span style="width: 100%; font-weight: bold; font-size: 18px;">Informasi Pasien</span>
                             <div class="row">
