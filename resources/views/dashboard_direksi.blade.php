@@ -274,7 +274,6 @@
     });
 
     function refreshData(periode) {
-        console.log(periode);
         $.ajax({
             url: "{{ url('dashboard_direksi/getGrafik') }}", 
             headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
@@ -326,12 +325,12 @@
                         }; 
                     }; 
                     res.forEach(function(a){
-                        jumlahPendapatan += Number(a.pendapatan);
+                        jumlahPendapatan += (Number(a.pendapatan));
                         jumlahPengeluaran += Number(a.pengeluaran);
                         tanggal.push(a.tanggal);
                         pendapatan.push(a.pendapatan);
                         pengeluaran.push(a.pengeluaran);
-                    }); console.log(res);
+                    }); 
                     
                     var tanggalTampil = new Array();
                     tanggal.forEach(function(a){
@@ -378,6 +377,7 @@
                         pendapatan.push(a.pendapatan);
                         pengeluaran.push(a.pengeluaran);
                     });
+                    
                     pendapatanTahunanChart(pendapatanTahunanLine, dates, pendapatan, labelPendapatan, colorPendapatan); 
                     pengeluaranTahunanChart(pengeluaranTahunanLine, dates, pengeluaran, labelPengeluaran, colorPengeluaran); 
                     $('#headerPendapatanTahunan').html("Grafik Pendapatan Bulanan: "+response.periode);
