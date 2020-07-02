@@ -300,9 +300,9 @@ Route::group(
                         Route::get('checkPassport', 'PendaftaranController@validasiPassport');
                         Route::get('getLastRiwayatPasien', 'PendaftaranController@getRiwayatPasienOralScreening');
                         Route::get('getSubInstalasi', 'PendaftaranController@subInstalasi');
-                        Route::get('cetakformulir/{id}', 'PendaftaranController@pdfFormulir');
-                        Route::get('cetaklabel/{id}', 'PasienController@cetakLabel');
-                        Route::get('cetakkartu/{id}', 'PasienController@cetakKartu');
+                        Route::get('cetakformulir/{id}/{temp?}', 'PendaftaranController@pdfFormulir');
+                        Route::get('cetaklabel/{id}/{temp?}', 'PasienController@cetakLabel');
+                        Route::get('cetakkartu/{id}/{temp?}', 'PasienController@cetakKartu');
                         Route::get('detail/{id}', 'PendaftaranController@subInstalasi');
                         Route::get('{id}', 'PendaftaranController@detailKunjunganPasien');
                         Route::post('billing/update', 'BillingController@saveBillingData');

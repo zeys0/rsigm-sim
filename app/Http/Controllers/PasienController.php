@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\LogOdontogram;
 use App\LogPendaftaran;
+use App\LogPendaftaranTemp;
 use App\LogSpesialis;
 use App\MasterInstalasi;
 use App\MasterUnit;
@@ -11,6 +12,7 @@ use App\Pasien;
 use App\PasienPekerjaan;
 use App\PasienPendidikan;
 use App\MasterTindakan;
+use App\PasienTemp;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Spipu\Html2Pdf\Html2Pdf;
@@ -111,11 +113,16 @@ class PasienController extends Controller
         }
     }
 
-    public function cetakLabel(Request $request)
+    public function cetakLabel(Request $request, $id, $temp = null)
     {
         // QR Menggunakan nomor_pendaftaran dari log_pendaftaran terakhir (latest)
-        $data['data']       = Pasien::find($request->id);
-        $nomor_pendaftaran   = LogPendaftaran::where('log_pendaftaran.pasien_id', '=', $request->id)->orderBy('created_at', 'desc')->first();
+        if ($temp != null) {
+            $data['data']       = PasienTemp::find($request->id);
+            $nomor_pendaftaran   = LogPendaftaranTemp::where('pasien_id', '=', $request->id)->orderBy('created_at', 'desc')->first();
+        } else {
+            $data['data']       = Pasien::find($request->id);
+            $nomor_pendaftaran   = LogPendaftaran::where('log_pendaftaran.pasien_id', '=', $request->id)->orderBy('created_at', 'desc')->first();
+        }
         if ($data['data'] == null) {
             return redirect()->back();
         }
@@ -134,9 +141,13 @@ class PasienController extends Controller
         $html2pdf->output();
     }
 
-    public function cetakKartu(Request $request)
+    public function cetakKartu(Request $request, $id, $temp = null)
     {
-        $data['data']       = Pasien::find($request->id);
+        if ($temp != null) {
+            $data['data'] = PasienTemp::find($request->id);
+        } else {
+            $data['data'] = Pasien::find($request->id);
+        }
         if ($data['data'] == null) {
             return redirect()->back();
         }

@@ -26,6 +26,7 @@ use App\Helpers\CustomHelpers;
 
 use App\Pasien;
 use App\LogPendaftaran;
+use App\LogPendaftaranTemp;
 use App\MasterInstalasi;
 use App\MasterUnit;
 use App\RiwayatPasien;
@@ -510,14 +511,19 @@ class PendaftaranController extends Controller
         return response()->json($response);
     }
 
-    public function pdfFormulir(Request $request)
+    public function pdfFormulir(Request $request, $id, $temp = null)
     {
-
-        $data['data']       = LogPendaftaran::where('id', '=', $request->id)->with('pasien.pasien_pekerjaan')->first();
+        if ($temp != null) {
+            $data['data']       = LogPendaftaranTemp::where('id', '=', $request->id)->with('pasienTemp.pasien_pekerjaan')->first();
+            $template           = 'pasien.pdf_formulir_pendaftaran_pasien_temp';
+        } else {
+            $data['data']       = LogPendaftaran::where('id', '=', $request->id)->with('pasien.pasien_pekerjaan')->first();
+            $template           = 'pasien.pdf_formulir_pendaftaran_pasien';
+        }
         $data['dataDetail'] = json_decode($data['data']->information);
         $data['data']->printedBy        = Auth::user()->name;
         $data['data']->printDate        = date('d/m/Y H:i:s', strtotime(now()));
-        $content        = view('pages.pasien.pdf_formulir_pendaftaran_pasien', $data)->render();
+        $content        = view('pages.' . $template, $data)->render();
         $html2pdf       = new Html2Pdf('P', 'A4', 'en');
         ob_end_clean();
         $html2pdf->writeHTML($content);
