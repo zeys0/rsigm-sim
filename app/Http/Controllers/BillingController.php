@@ -402,7 +402,7 @@ class BillingController extends Controller
      */
     public function cetakBilling(Request $request)
     {
-        $cetakPDF = $this->cetakPDF( $dataLogId = $request->logidpasien[0], $dataPendaftaranId = $request->logPendaftaranId );
+        $cetakPDF       = $this->cetakPDF( $dataLogId = $request->dataLogId, $dataPendaftaranId = $request->id );
         $content        = view('pages.billing.cetak_billing_pdf', $cetakPDF)->render();
         $html2pdf       = new Html2Pdf('P', 'A4', 'en');
         $html2pdf->writeHTML($content);
