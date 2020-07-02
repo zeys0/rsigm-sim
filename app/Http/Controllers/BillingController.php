@@ -54,6 +54,7 @@ class BillingController extends Controller
      */
     public function saveBillingData(Request $request)
     {
+        
         if ($request->logtindakanid) {
             try {
                 DB::beginTransaction();
@@ -183,11 +184,13 @@ class BillingController extends Controller
                         ]
                     );
                 }
-                
+
                 // invoice pdf
-                $filename       = "invoice_billing" . date('ymdHis') . ".pdf";
-                $content        = view('pages.printTemplate.print_invoice_transaction_billing')->render();
+                $cetakPDF = $this->cetakPDF( $dataLogId = $request->logidpasien[0], $dataPendaftaranId = $request->logPendaftaranId );
+                $content        = view('pages.billing.cetak_billing_pdf', $cetakPDF)->render();
                 $html2pdf       = new Html2Pdf('P', 'A4', 'en');
+                ob_end_clean();
+                $filename       = "invoice_billing" . date('ymdHis') . ".pdf";
                 $html2pdf->writeHTML($content);
                 $html2pdf->output(public_path('/pdf/'.$filename), 'F');
                 
@@ -197,11 +200,10 @@ class BillingController extends Controller
                     'user' => $user
                 ];
 
-                if($user->deposit <= 500000){
+                if(round($user->deposit) <= 500000){
                     // email limit saldo transaksi
                     Mail::to($user->email)->send(new TransaksiLimitTopUpEmail($mail));
                 }
-                
                 // invoice pdf send email
                 Mail::to($user->email)->send(new TransaksiBillingEmail($mail));
 
@@ -328,17 +330,17 @@ class BillingController extends Controller
      * 
      * @return mixed
      */
-    public function cetakBilling(Request $request)
+    public function cetakPDF( $dataLogId, $dataPendaftaranId )
     {
-        $dataLogId = explode(",", $request->dataLogId);
-        $logFarmasiId = LogFarmasi::where('log_pendaftaran_id', '=', $request->id)->where('deleted_at', '=', null)->first();
+        $dataLogId = explode(",", $dataLogId);
+        $logFarmasiId = LogFarmasi::where('log_pendaftaran_id', '=', $dataPendaftaranId)->where('deleted_at', '=', null)->first();
         $riwayatFarmasi = new LogFarmasiRepository();
         $data['data'] = LogTindakan::whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->get();
         $data['data']->riwayatBillingLogId = LogTindakan::select('log_id')->whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->pluck('log_id')->toArray();
         if ($logFarmasiId <> null) {
             $data['data']->riwayatFarmasi = $riwayatFarmasi->getDataObat($logFarmasiId->id);
         }
-        $data['data']->logBilling = LogBilling::where('log_pendaftaran_id', '=', $request->id)->with('pasien')->with('logPendaftaran')->first();
+        $data['data']->logBilling = LogBilling::where('log_pendaftaran_id', '=', $dataPendaftaranId)->with('pasien')->with('logPendaftaran')->first();
         $data['data']->dataLogId = $dataLogId;
         $totalHargaTindakan = 0;
         $totalHargaFarmasi = 0;
@@ -353,17 +355,21 @@ class BillingController extends Controller
             $totalHargaTindakan += $dataTindakan->tarif_pembulatan;
             switch ($dataTindakan->log_type) {
                 case 'IGD':
-                    $dokterid[] = LogIgd::where('log_pendaftaran_id', '=', $request->id)->pluck('dokter_id');
+                    $dokterid[] = LogIgd::where('log_pendaftaran_id', '=', $dataPendaftaranId)->pluck('dokter_id');
                     break;
                 case 'Spesialis':
-                    $dokterid[] = LogSpesialis::where('log_pendaftaran_id', '=', $request->id)->pluck('dokter_id');
+                    $dokterid[] = LogSpesialis::where('log_pendaftaran_id', '=', $dataPendaftaranId)->pluck('dokter_id');
                     break;
                 case 'Rawat Inap':
-                    $dokterid[] = LogRawatInap::where('log_pendaftaran_id', '=', $request->id)->pluck('dokter_id');
+                    $dokterid[] = LogRawatInap::where('log_pendaftaran_id', '=', $dataPendaftaranId)->pluck('dokter_id');
                     break;
                 default:
                     $dokterid[] = 'Belum ditentukan';
             }
+        }
+        
+        if ($logFarmasiId <> null) {
+            $data['data']->riwayatFarmasi = $riwayatFarmasi->getDataObat($logFarmasiId->id);
         }
 
         if ($logFarmasiId <> null) {
@@ -384,9 +390,21 @@ class BillingController extends Controller
         $data['data']->namaDokter =  str_replace(['[', '"', ']'], '', implode(',', $dokterName));
         $data['dataDetail'] = json_decode($data['data']);
 
-        $content        = view('pages.billing.cetak_billing_pdf', $data)->render();
+        return $data;
+    }
+
+    /**
+     * Fungsi untuk mencetak data billing
+     * 
+     * @param Request $request menerima data request
+     * 
+     * @return mixed
+     */
+    public function cetakBilling(Request $request)
+    {
+        $cetakPDF = $this->cetakPDF( $dataLogId = $request->logidpasien[0], $dataPendaftaranId = $request->logPendaftaranId );
+        $content        = view('pages.billing.cetak_billing_pdf', $cetakPDF)->render();
         $html2pdf       = new Html2Pdf('P', 'A4', 'en');
-        ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output();
     }
