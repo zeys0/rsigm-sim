@@ -12,11 +12,13 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
 use PhpOffice\PhpSpreadsheet\Style;
 use PhpOffice\PhpSpreadsheet\Style\Border;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use Spipu\Html2Pdf\Html2Pdf;
 use App\Repositories\BillingRepository;
+use App\Repositories\LogPendaftaranRepository;
 
 class MasterPrintLaporanController extends Controller
 {
@@ -781,6 +783,116 @@ class MasterPrintLaporanController extends Controller
         $lastRow = 14 + $number;
         $sheet->setCellValue('F' . $lastRow, 'Grand Total');
         $sheet->setCellValue('G' . $lastRow, number_format($grandTotal))->getStyle('G' . $lastRow)->getAlignment()->setHorizontal('right');
+        $sheet->getStyle('F' . $lastRow)->applyFromArray($setStyle);
+        $sheet->getStyle('G' . $lastRow)->applyFromArray($setStyle);
+
+        ob_end_clean();
+        $writer = new Xlsx($spreadsheet);
+        $writer->save('php://output');
+        exit;
+    }
+
+    public function pdfLaporanKunjungan(Request $request, LogPendaftaranRepository $logPendaftaranRepository)
+    {
+        $data['data'] = $logPendaftaranRepository->getInRangeWithStatus($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $request->status_finalisasi)->get();
+        $data['data']->nama_laporan   = "Laporan Kunjungan";
+        $filename       = 'Laporan_Kunjungan_' . date('YmdHis') . '.pdf';
+        $template                       = 'print_laporan_kunjungan';
+        $data['data']->printDate        = date('d/m/Y H:i:s', strtotime(now()));
+        $data['data']->tanggal_awal     = Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data['data']->tanggal_akhir    = Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data['data']->printedBy        = Auth::user()->name;
+
+        $this->exportPdf(
+            $data,
+            $filename,
+            $template
+        );
+    }
+
+    public function excelLaporanKunjungan(LogPendaftaranRepository $logPendaftaranRepository, Request $request)
+    {
+        $data = $logPendaftaranRepository->getInRangeWithStatus($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $request->status_finalisasi)->get();
+
+
+        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        header('Content-Disposition: attachment; filename="Laporan_Kunjungan_'.date('YmdHis').'.xlsx'. '"');
+
+        $setStyle = [
+            'borders' => [
+                'top' => [
+                    'borderStyle' => Border::BORDER_THIN
+                ],
+                'right' => [
+                    'borderStyle' => Border::BORDER_THIN
+                ],
+                'bottom' => [
+                    'borderStyle' => Border::BORDER_THIN
+                ],
+                'left' => [
+                    'borderStyle' => Border::BORDER_THIN
+                ],
+
+            ],
+        ];
+
+        $borderArray = [
+            'borders' => [
+                'allBorders' => [
+                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
+                    'color' => ['argb' => '00000000'],
+                ],
+            ]
+        ];
+
+        $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load(public_path('template/template_laporan_kunjungan.xlsx'));
+        
+        $drawing = new Drawing;
+        $drawing->setName('Logo');
+        $drawing->setPath(public_path('images/header.png'));
+        $drawing->setWidthAndHeight(850, 400);
+        $drawing->setCoordinates('A1');  
+        $drawing->setWorksheet($spreadsheet->getActiveSheet(0)->mergeCells('A1:G9')); 
+        $spreadsheet->getDefaultStyle()->getFont()->setName('Times New Roman')->setSize(10);
+        $spreadsheet->getActiveSheet()->getColumnDimension('A')->setWidth(5)->setAutoSize(false);
+        $spreadsheet->getActiveSheet()->getColumnDimension('B')->setWidth(14)->setAutoSize(false);
+        $spreadsheet->getActiveSheet()->getColumnDimension('C')->setWidth(14)->setAutoSize(false);
+        $spreadsheet->getActiveSheet()->getColumnDimension('D')->setWidth(14);
+        $spreadsheet->getActiveSheet()->getColumnDimension('E')->setWidth(26);
+        $spreadsheet->getActiveSheet()->getColumnDimension('F')->setWidth(15);
+        $spreadsheet->getActiveSheet()->getColumnDimension('G')->setWidth(18);
+        
+        $sheet = $spreadsheet->setActiveSheetIndex(0);
+        $sheet->getStyle('A13')->getFont()->setSize(12)->setBold(true);
+        $sheet->getStyle('A14')->getFont()->setBold(true);
+        $sheet->mergeCells('A13:G13')->setCellValue('A13', 'Laporan Kunjungan Pasien');
+        $sheet->mergeCells('A14:G14')->setCellValue('A14', Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY') . " s.d " . Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY'));
+        $spreadsheet->getActiveSheet()->getStyle('A11:G16')->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
+
+        $sheet->setCellValue('A16', 'No.');
+        $sheet->setCellValue('B16', 'No Pendaftaran');
+        $sheet->setCellValue('C16', 'Tgl Pendaftaran');
+        $sheet->setCellValue('D16', 'Nomor RM');
+        $sheet->setCellValue('E16', 'Nama Pasien');
+        $sheet->setCellValue('F16', 'Jenis Kelamin');
+        $sheet->setCellValue('G16', 'Unit');
+        $sheet->getStyle('A16:G16')->applyFromArray($borderArray);
+
+        $number = 1;
+        foreach ($data as $content) {
+            $row = 16 + $number;
+            $sheet->setCellValue('A' . $row, $number);
+            $sheet->setCellValue('B' . $row, $content->nomor_pendaftaran);
+            $sheet->setCellValue('C' . $row, Carbon::parse($content->datetime)->format('d-m-Y'));
+            $sheet->setCellValue('D' . $row, $content->pasien->nomor_rm);
+            $sheet->setCellValue('E' . $row, $content->pasien->nama);
+            $sheet->setCellValue('F' . $row, $content->pasien->kelamin);
+            $sheet->setCellValue('G' . $row, $content->masterUnit->unit);
+            $sheet->getStyle('A'.$row.':D'.$row)->getAlignment()->setHorizontal('center');
+            $sheet->getStyle('A'.$row.':G'.$row)->applyFromArray($borderArray);
+            $number++;
+        }
+        $lastRow = 14 + $number;
         $sheet->getStyle('F' . $lastRow)->applyFromArray($setStyle);
         $sheet->getStyle('G' . $lastRow)->applyFromArray($setStyle);
 
