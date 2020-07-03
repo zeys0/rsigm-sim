@@ -399,21 +399,12 @@ class BillingController extends Controller
                 function ($listDataBilling) use ($request) {
                     if (isset($request->is_admin)) {
                         return '<a href="' . url("billingAdmin/" . $listDataBilling->log_pendaftaran_id) . '" class="btn btn-xs btn-round btn-success">
-<<<<<<< HEAD
-                                    <i class="la flaticon-search-2"></i>
-                                </a>';
-                    } else {
-                        return '<a href="' . url("pendaftaran/" . $listDataBilling->log_pendaftaran_id) . '" class="btn btn-xs btn-round btn-success">
-                                    <i class="la flaticon-search-2"></i>
-                                </a>';
-=======
                                 <i class="la flaticon-search-2"></i>
                             </a>';
                     } else {
                         return '<a href="' . url("pendaftaran/" . $listDataBilling->log_pendaftaran_id) . '" class="btn btn-xs btn-round btn-success">
                                 <i class="la flaticon-search-2"></i>
                             </a>';
->>>>>>> 84b5f175207afe6175dd324f5425dd7e52cf2f2c
                     }
                 }
             )
@@ -544,11 +535,7 @@ class BillingController extends Controller
         return response()->json($response);
     }
 
-<<<<<<< HEAD
-    public function httpRequest($url) 
-=======
     public function http_request($url)
->>>>>>> 84b5f175207afe6175dd324f5425dd7e52cf2f2c
     {
         // persiapkan curl
         $ch = curl_init();
