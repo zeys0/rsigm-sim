@@ -274,7 +274,6 @@
     });
 
     function refreshData(periode) {
-        console.log(periode);
         $.ajax({
             url: "{{ url('dashboard_direksi/getGrafik') }}", 
             headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
@@ -326,12 +325,12 @@
                         }; 
                     }; 
                     res.forEach(function(a){
-                        jumlahPendapatan += Number(a.pendapatan);
+                        jumlahPendapatan += (Number(a.pendapatan));
                         jumlahPengeluaran += Number(a.pengeluaran);
                         tanggal.push(a.tanggal);
                         pendapatan.push(a.pendapatan);
                         pengeluaran.push(a.pengeluaran);
-                    }); console.log(res);
+                    }); 
                     
                     var tanggalTampil = new Array();
                     tanggal.forEach(function(a){
@@ -346,8 +345,8 @@
                     $('#pendapatan').html("Rp. "+numeral(jumlahPendapatan).format('0,0'));
                     $('#pengeluaran').html("Rp. "+numeral(jumlahPengeluaran).format('0,0'));
                     $('#periode').html(response.periode);
-                    $('#headerPendapatanBulanan').html("Grafik Pendapatan Periode: "+response.periode);
-                    $('#headerPengeluaranBulanan').html("Grafik Pengeluaran Periode: "+response.periode);
+                    $('#headerPendapatanBulanan').html("Grafik Pendapatan Harian: "+response.periode);
+                    $('#headerPengeluaranBulanan').html("Grafik Pengeluaran Harian: "+response.periode);
                 } else if (response.status == 'tahunan') { 
                     let dates = ['Januari','Februari','Maret','April','Mei','Juni', 'Juli','Agustus','September', 'Oktober','November','Desember'];
                     let angkaBulan = ['1','2','3','4','5','6','7','8','9', '10','11','12'];
@@ -378,10 +377,11 @@
                         pendapatan.push(a.pendapatan);
                         pengeluaran.push(a.pengeluaran);
                     });
+                    
                     pendapatanTahunanChart(pendapatanTahunanLine, dates, pendapatan, labelPendapatan, colorPendapatan); 
                     pengeluaranTahunanChart(pengeluaranTahunanLine, dates, pengeluaran, labelPengeluaran, colorPengeluaran); 
-                    $('#headerPendapatanTahunan').html("Grafik Pendapatan Periode: "+response.periode);
-                    $('#headerPengeluaranTahunan').html("Grafik Pengeluaran Periode: "+response.periode);
+                    $('#headerPendapatanTahunan').html("Grafik Pendapatan Bulanan: "+response.periode);
+                    $('#headerPengeluaranTahunan').html("Grafik Pengeluaran Bulanan: "+response.periode);
                 }
             }   
         });        
