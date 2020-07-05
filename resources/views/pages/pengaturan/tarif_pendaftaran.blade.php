@@ -33,7 +33,7 @@
                             @endif
                             <div class="col-md-9">
                                 <input type="hidden" name="id[]" value="{{ $tarifPendaftaranList->id }}">
-                                <input type="text" class="form-control input-full rupiah" name="tarifPasien[]" value="{{ $tarifPendaftaranList->harga }}">
+                                <input type="text" class="form-control input-full rupiah" name="tarifPasien[]" value="{{ number_format($tarifPendaftaranList->harga) }}">
                             </div>
                         </div>
                         @endforeach                                
