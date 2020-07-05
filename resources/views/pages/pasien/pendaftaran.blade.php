@@ -134,6 +134,19 @@
                 </button>
             </div>
             <div class="modal-body" id="modal-body">
+                <div class="row mb-3 ml-2 d-flex align-items-end">
+                    <div class="form-group col-2">
+                        <label for="tanggal_awal_online">Tanggal awal</label>
+                        <input type="date" name="tanggal_awal_online" id="tanggal_awal_online" class="form-control">
+                    </div>
+                    <div class="form-group col-2">
+                        <label for="tanggal_akhir_online">Tanggal akhir</label>
+                        <input type="date" name="tanggal_akhir_online" id="tanggal_akhir_online" class="form-control">
+                    </div>
+                    <div class="form-group col-2">
+                        <button id="btn-filter-online" class="btn btn-success">Filter</button>
+                    </div>
+                </div>
                 <div class="table-responsive">
                     <table class="table display table-striped" id="data-pendaftaran-online" width="100%">
                         <thead>
@@ -145,10 +158,22 @@
                                 <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i>
                             </tr>
                         </thead>
+                        <tbody></tbody>
                     </table>
                 </div>
             </div>
             <div class="modal-footer justify-content-between">
+                <div class='btn-group'>
+                    <a id="cetakLabelonline" class='btn btn-info' target='_blank'>
+                        <i class='icon-printer'> </i>&nbsp;&nbsp;Cetak label
+                    </a>
+                    <a id="cetakkartuonline" class='btn btn-success' target='_blank'>
+                        <i class='icon-printer'> </i>&nbsp;&nbsp;Cetak kartu
+                    </a>
+                    <a id="cetakformulironline" class='btn btn-warning' target='_blank'>
+                        <i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Formulir
+                    </a>
+                </div>
             </div>
         </div>
     </div>
@@ -173,10 +198,35 @@
         $('#tabel-data').on('click', '#btn-edit', function () {
             view_pasien_detail($(this).data('kode'));
         });
+
+        $('#btn-filter-online').on('click', function() {
+            data_pendaftaran_online();
+        });
+
+        $('#data-pendaftaran-online tbody').on('click', 'tr', function() {
+            if($(this).hasClass('bg-info')) {
+                $(this).removeClass('bg-info');
+            } else {
+                var nomorpendaftaran = $(this).find('td:nth-child(2)').html();
+                var nik = $(this).find('td:nth-child(3)').html();
+                var idpendaftarantemp = $(this).find('button').data('id');
+                var idpasientemp = $(this).find('button').data('pasienid');
+                $('tr.bg-info').removeClass('bg-info');
+                $(this).addClass('bg-info');
+                if (idpendaftarantemp && idpasientemp) {
+                    $('#cetakLabelonline').show();
+                    $('#cetakkartuonline').show();
+                    $('#cetakformulironline').show();
+                }
+                $('#cetakLabelonline').attr('href', '/pendaftaran/cetaklabel/' + idpasientemp + '/temp');
+                $('#cetakkartuonline').attr('href', '/pendaftaran/cetakkartu/' + idpasientemp + '/temp');
+                $('#cetakformulironline').attr('href', '/pendaftaran/cetakformulir/' + idpendaftarantemp + '/temp');
+            }
+        });
     });
 
     function data_pendaftaran_online() {
-        tabel = $('#data-pendaftaran-online').DataTable({
+        table = $('#data-pendaftaran-online').DataTable({
             destroy: true,
             paginate: true,
             info: true,
@@ -192,6 +242,10 @@
                 },
                 url: "{{url('pendaftaran/getDataPendaftaranOnline')}}",
                 method: 'POST',
+                data: {
+                    tanggal_awal_online: $('#tanggal_awal_online').val(),
+                    tanggal_akhir_online: $('#tanggal_akhir_online').val(),
+                }
             },
             columns: [
                 { data: 'DT_RowIndex', class: 'text-center', width: '20px', orderable: false, searchable: false },
@@ -294,6 +348,9 @@
     }
 
     $('#btn-pendaftaran-online').on('click', function() {
+        $('#cetakLabelonline').hide();
+        $('#cetakkartuonline').hide();
+        $('#cetakformulironline').hide();
         data_pendaftaran_online();
         $('#modal-data-pendaftaran').modal('show');
     });

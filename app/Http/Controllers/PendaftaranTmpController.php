@@ -169,7 +169,17 @@ class PendaftaranTmpController extends Controller
     public function getDataPendaftaranOnline(Request $request)
     {
         if ($request->ajax()) {
-            $dataPendaftaranOnline = LogPendaftaranTemp::where('deleted_at', '=', null)->get();
+            if ($request->tanggal_awal_online != '' && $request->tanggal_akhir_online != '') {
+                $dataPendaftaranOnline = LogPendaftaranTemp::where(DB::raw('LEFT(datetime, 10)'), '>=', $request->tanggal_awal_online)
+                    ->where(DB::raw('LEFT(datetime, 10)'), '<=', $request->tanggal_akhir_online)
+                    ->where('deleted_at', '=', null)->get();
+            } else {
+                $today = Carbon::now();
+                $dataPendaftaranOnline = LogPendaftaranTemp::whereYear('datetime', '=', $today->year)
+                    ->whereMonth('datetime', '=', $today->month)
+                    ->whereDay('datetime', '=', $today->day)
+                    ->where('deleted_at', '=', null)->get();
+            }
             return Datatables::of($dataPendaftaranOnline)
                 ->addColumn(
                     'action',
