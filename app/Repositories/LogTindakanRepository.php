@@ -14,7 +14,7 @@ class LogTindakanRepository
             DB::beginTransaction();
             $LogTindakanId  = LogTindakan::create(
                 [ 
-                    'log_pendaftaran_id' => $dataTindakan['log_id'],
+                    'log_pendaftaran_id' => $dataTindakan['log_pendaftaran_id'],
                     'log_type'          => 'Radiologi',
                     'log_table'         => 'log_radiologi',
                     'tindakan_id'       => $dataTindakan['tindakan_id'],
