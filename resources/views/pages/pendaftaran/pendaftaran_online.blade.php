@@ -572,9 +572,9 @@
                     type: "post",
                     data: dataForm,
                     success: function (response) {
-                        idPendaftaran = response.data.id;
                         $('#overlay').hide();
                         if (response.status == true) {      
+                            idPendaftaran = response.data.id;
                             swal({
                                 title: response.message,
                                 text: response.note,

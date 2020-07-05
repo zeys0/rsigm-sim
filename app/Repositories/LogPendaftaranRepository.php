@@ -7,6 +7,7 @@ use DB;
 use Auth;
 use App\LogPendaftaran;
 use App\LogTindakan;
+use Composer\DependencyResolver\Request;
 use Illuminate\Support\Facades\Session;
 
 class LogPendaftaranRepository
@@ -109,5 +110,16 @@ class LogPendaftaranRepository
                     'user_id' => $userId
                 ]
             );
+    }
+
+    public function getInRangeWithStatus($tanggalAwal, $tanggalAkhir, $pasienId, $statusFinalisasi)
+    {
+        if ($statusFinalisasi == 'All') {
+            return LogPendaftaran::where(DB::raw('LEFT(log_pendaftaran.datetime,10)'), '>=', date('Y-m-d', strtotime($tanggalAwal)))
+                ->where(DB::raw('LEFT(log_pendaftaran.datetime,10)'), '<=', date('Y-m-d', strtotime($tanggalAkhir)))
+                ->where(DB::raw('CONVERT(log_pendaftaran.pasien_id, CHAR(10))'), 'like', '%' . $pasienId . '%')
+                ->with('pasien:id,nomor_rm,nama,kelamin')
+                ->with('masterUnit');
+        }
     }
 }
