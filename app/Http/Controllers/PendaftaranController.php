@@ -23,6 +23,7 @@ use App\Services\IgdService;
 use App\Services\RadiologiService;
 use App\Services\MasterDataService;
 use App\Helpers\CustomHelpers;
+use App\Services\DatatableService;
 
 use App\Pasien;
 use App\LogPendaftaran;
@@ -44,6 +45,7 @@ use App\LogFarmasi;
 use App\LogBilling;
 use App\LogTindakan;
 use App\Models\LogType;
+use App\Repositories\LogPendaftaranRepository;
 use App\Users;
 use Datatables;
 use DB;
@@ -562,5 +564,21 @@ class PendaftaranController extends Controller
             );
         }
         return response()->json($response);
+    }
+
+    public function halamanLaporanKunjungan()
+    {
+        return view('pages.pendaftaran.report_kunjungan');
+    }
+
+    public function dataLaporanKunjungan(Request $request, LogPendaftaranRepository $logPendaftaranRepository, DatatableService $datatableService)
+    {
+        $data = $logPendaftaranRepository->getInRangeWithStatus($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $request->status_finalisasi);
+        return $datatableService->logTransaction(
+            $data,
+            function ($datum) {
+                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
+            }
+        );
     }
 }
