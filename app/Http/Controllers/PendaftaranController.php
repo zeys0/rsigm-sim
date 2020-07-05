@@ -138,6 +138,12 @@ class PendaftaranController extends Controller
         $dataPendaftaranPasien = LogPendaftaran::whereDate('datetime', $tanggalSekarang)->with('pasien')->with('master_instalasi');
         return Datatables::of($dataPendaftaranPasien)
             ->addColumn(
+                'created_at',
+                function ($dataPendaftaranPasien) {
+                    return Carbon::parse($dataPendaftaranPasien->created_at)->locale('id')->isoFormat('Do MMMM YYYY');
+                }
+            )
+            ->addColumn(
                 'instalasi',
                 function ($dataPendaftaranPasien) {
                     $getRiwayatPasienList   = $dataPendaftaranPasien->riwayat_pasien;

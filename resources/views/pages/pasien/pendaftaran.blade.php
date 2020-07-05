@@ -73,11 +73,10 @@
                                 <tr>
                                     <th style="text-align: center; vertical-align: middle;">No</th>
                                     <th style="text-align: center; vertical-align: middle;">No Pendaftaran</th>
-                                    <th style="text-align: center; vertical-align: middle;">Tgl. Daftar</th>
-                                    <th style="text-align: center; vertical-align: middle;">Instalasi</th>
                                     <th style="text-align: center; vertical-align: middle;">Nomor RM</th>
+                                    <th style="text-align: center; vertical-align: middle;">Tanggal</th>
                                     <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
-                                    <th style="text-align: center; vertical-align: middle;">Kelamin</th>
+                                    <th style="text-align: center; vertical-align: middle;">Instalasi</th>
                                     <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i>
                                     </th>
                                 </tr>
@@ -225,14 +224,10 @@
             columns: [
                 { data: 'DT_RowIndex',        class: 'text-center', width: '20px', orderable: false, searchable: false },
                 { data: 'nomor_pendaftaran',  class: 'text-center', width: '120px' },
-                { data: 'created_at',         class: 'text-center', width: '100px', render: function (data, type, row) {
-                        return create_tanggal_indo(data);
-                    }
-                },
-                { data: 'instalasi',          width: '200px',         orderable: false, searchable: false },
                 { data: 'pasien.nomor_rm',    class: 'text-center', width: '110px' },
+                { data: 'created_at',         class: 'text-center', width: '100px' },
                 { data: 'pasien.nama'         },
-                { data: 'pasien.kelamin'      },
+                { data: 'instalasi',          width: '200px',         orderable: false, searchable: false },
                 { data: 'action',             class: 'text-center', width: '20px', orderable: false, searchable: false }
             ]
         });
