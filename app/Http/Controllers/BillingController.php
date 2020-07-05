@@ -633,7 +633,7 @@ class BillingController extends Controller
     {
         $idodontogram    = $request->idodontogram;
         $this->LogPendaftaranRepository = new LogPendaftaranRepository;
-
+        
         if ($this->LogPendaftaranRepository->checkReferensiId($idodontogram) == false) {
             $response = [
                 'status' => false,
@@ -710,9 +710,9 @@ class BillingController extends Controller
                     // Simpan Tindakan
                     $LogTindakanId = LogTindakan::create(
                         [
-                            'log_pendaftaran_id'=> $pendaftaranId,
+                            'log_pendaftaran_id' => $pendaftaranId,
                             'log_type'          => 'Spesialis',
-                            'log_table'         => 'log_spesialist',
+                            'log_table'         => 'log_spesialis',
                             'log_id'            => $spesialistId,
                             'pasien_id'         => $pasienId->id,
                             'tindakan_id'       => 0,

@@ -207,7 +207,7 @@
                                         @endif
                                         <div class="row" id="sesi_pembayaran">
                                             <div class="col-md-6">
-                                                @if($logBilling->logPendaftaran->referensi_id != '' || $logBilling->logPendaftaran->referensi_id != null)
+                                                @if($logBilling->logPendaftaran->referensi_id != '' || $logBilling->logPendaftaran->referensi_id != null || !$logBilling->logPendaftaran->referensi_id)
                                                     <h3>Informasi Mahasiswa</h3>
                                                     <div class="form-group row">
                                                         <label for="nama-info-mahasiswa" class="col-sm-3 col-form-label">Nama</label>
