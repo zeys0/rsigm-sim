@@ -57,43 +57,52 @@ class PendaftaranTmpController extends Controller
                 'note'      => ''
             );
         } else {
-            $PasienTemp  = PasienTemp::create(
-                [
-                    'nama'              => $request->nama,
-                    'alamat'            => $request->alamat,
-                    'agama'             => $request->agama,
-                    'golongan_darah'    => $request->golongan_darah,
-                    'tanggal_lahir'     => date('Y-m-d', strtotime($request->tanggal_lahir)),
-                    'kelamin'           => $request->kelamin,
-                    'status_pernikahan' => $request->status_pernikahan,
-                    'telp'              => $request->telp,
-                    'ktp'               => ((!empty($request->nik_pasien)) ? $request->nik_pasien : ''),
-                    'sim'               => ((!empty($request->sim)) ? $request->sim : ''),
-                    'passport'          => ((!empty($request->passport)) ? $request->passport : ''),
-                    'alergi'            => $request->alergi,
-                    'kelurahan_id'      => $request->kelurahan_id,
-                    'pekerjaan_id'      => $request->pekerjaan_id,
-                    'pendidikan_id'     => $request->pendidikan_id
-                ]
-            );
+            if (empty($request->nik_pasien)) { 
+                $response = array(
+                    'status'    => false,
+                    'message'   => 'Mohon masukan nomor identitas anda',
+                    'note'      => ''
+                );
 
-            $pendaftaranTemp = LogPendaftaranTemp::create(
-                [
-                    'nomor_pendaftaran' => $this->createNomorPendaftaran(),
-                    'pasien_id'         => $PasienTemp->id,
-                    'nomor_rm'          => '',
-                    'datetime'          => date('Y-m-d H:i:s'),
-                    'user_id'           => $PasienTemp->id,
-                    'unit_id'           => $request->unit_id
-                ]
-            );
-
-            $response = array(
-                'status'    => true,
-                'message'   => 'Pendaftaran sukses.',
-                'data'      => $pendaftaranTemp,
-                'note'      => ''
-            );
+            } else {
+                $PasienTemp  = PasienTemp::create(
+                    [
+                        'nama'              => $request->nama,
+                        'alamat'            => $request->alamat,
+                        'agama'             => $request->agama,
+                        'golongan_darah'    => $request->golongan_darah,
+                        'tanggal_lahir'     => date('Y-m-d', strtotime($request->tanggal_lahir)),
+                        'kelamin'           => $request->kelamin,
+                        'status_pernikahan' => $request->status_pernikahan,
+                        'telp'              => $request->telp,
+                        'ktp'               => ((!empty($request->nik_pasien)) ? $request->nik_pasien : ''),
+                        'sim'               => ((!empty($request->sim)) ? $request->sim : ''),
+                        'passport'          => ((!empty($request->passport)) ? $request->passport : ''),
+                        'alergi'            => $request->alergi,
+                        'kelurahan_id'      => $request->kelurahan_id,
+                        'pekerjaan_id'      => $request->pekerjaan_id,
+                        'pendidikan_id'     => $request->pendidikan_id
+                    ]
+                );
+    
+                $pendaftaranTemp = LogPendaftaranTemp::create(
+                    [
+                        'nomor_pendaftaran' => $this->createNomorPendaftaran(),
+                        'pasien_id'         => $PasienTemp->id,
+                        'nomor_rm'          => '',
+                        'datetime'          => date('Y-m-d H:i:s'),
+                        'user_id'           => $PasienTemp->id,
+                        'unit_id'           => $request->unit_id
+                    ]
+                );
+    
+                $response = array(
+                    'status'    => true,
+                    'message'   => 'Pendaftaran sukses.',
+                    'data'      => $pendaftaranTemp,
+                    'note'      => ''
+                );
+            }
         }
 
         return response()->json($response);

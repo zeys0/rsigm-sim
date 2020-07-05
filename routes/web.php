@@ -304,11 +304,15 @@ Route::group(
                         Route::get('cetaklabel/{id}/{temp?}', 'PasienController@cetakLabel');
                         Route::get('cetakkartu/{id}/{temp?}', 'PasienController@cetakKartu');
                         Route::get('detail/{id}', 'PendaftaranController@subInstalasi');
+                        Route::get('laporan', 'PendaftaranController@halamanLaporanKunjungan');
+                        Route::get('laporan/pdf', 'MasterPrintLaporanController@pdfLaporanKunjungan');
+                        Route::get('laporan/excel', 'MasterPrintLaporanController@excelLaporanKunjungan');
                         Route::get('{id}', 'PendaftaranController@detailKunjunganPasien');
                         Route::post('billing/update', 'BillingController@saveBillingData');
                         Route::get('billing/cetakPdf', 'BillingController@cetakBilling');
                         Route::post('getDataPendaftaranOnline', 'PendaftaranTmpController@getDataPendaftaranOnline');
                         Route::post('importData', 'PendaftaranTmpController@importDataToPendaftaran');
+                        Route::post('laporanData', 'PendaftaranController@dataLaporanKunjungan');
                     }
                 );
 
