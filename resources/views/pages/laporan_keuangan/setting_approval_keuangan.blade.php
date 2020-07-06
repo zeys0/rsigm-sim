@@ -163,10 +163,10 @@
                 method: 'POST',
             },
             columns: [
-                { data: 'DT_RowIndex', width: '40px', class: 'text-center', orderable: false, searchable: false },
-                { data: 'tingkat' },
+                { data: 'DT_RowIndex',  width: '40px', class: 'text-center', orderable: false, searchable: false },
+                { data: 'tingkat'       },
                 { data: 'nama_karyawan' },
-                { data: 'jabatan' },
+                { data: 'jabatan'       },
                 { data: 'action',      width: '50px', class: 'text-center', orderable: false, searchable: false }
             ]
         });

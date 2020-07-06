@@ -3,7 +3,6 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class SettingApproval extends Model
@@ -13,7 +12,7 @@ class SettingApproval extends Model
     protected $table        = 'setting_approval';
     protected $connection   = 'mysql';
 
-    protected $appends = ['nama_karyawan', 'nama_updated_by'];
+    protected $appends      = ['nama_karyawan', 'nama_updated_by'];
 
     protected $fillable = [
         'jabatan',
@@ -23,7 +22,7 @@ class SettingApproval extends Model
         'updated_by'
     ];
 
-    public function updatedBy()
+    public function updated_by()
     {
         return $this->belongsTo('App\Users', 'updated_by', 'id');
     }
@@ -40,6 +39,6 @@ class SettingApproval extends Model
 
     public function getNamaUpdatedByAttribute()
     {
-        return $this->updatedBy->name;
+        return $this->updated_by->name;
     }
 }
