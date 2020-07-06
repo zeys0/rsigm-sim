@@ -574,17 +574,41 @@ class PendaftaranController extends Controller
 
     public function halamanLaporanKunjungan()
     {
-        return view('pages.pendaftaran.report_kunjungan');
+        return view('pages.pendaftaran.report_kunjungan'); 
     }
 
     public function dataLaporanKunjungan(Request $request, LogPendaftaranRepository $logPendaftaranRepository, DatatableService $datatableService)
     {
         $data = $logPendaftaranRepository->getInRangeWithStatus($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $request->status_finalisasi);
-        return $datatableService->logTransaction(
-            $data,
-            function ($datum) {
-                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
-            }
-        );
+        return Datatables::of($data)
+            ->addColumn(
+                'instalasi',
+                function ($dataPendaftaranPasien) {
+                    $getRiwayatPasienList   = $dataPendaftaranPasien->riwayat_pasien;
+                    $resultList             = '<b><u>' . $dataPendaftaranPasien->master_instalasi->nama . '</u></b><br>';
+                    foreach ($getRiwayatPasienList as $riwayatPasienList) {
+                        if ($riwayatPasienList->log_type <> 'Pendaftaran') {
+                            if ($riwayatPasienList->log_status == 'Ready') {
+                                $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->master_unit->unit . '<br>';
+                            } else {
+                                $resultList .= '<i class="fas fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->master_unit->unit . '<br>';
+                            }
+                        }
+                    }
+                    return $resultList;
+                }
+            )
+            ->addColumn(
+                'action',
+                function ($dataPendaftaranPasien) {
+                    return  '<a href="' . url('pendaftaran/' . $dataPendaftaranPasien->id) . '" class="btn btn-xs btn-round btn-success">
+                        <i class="la flaticon-search-2"></i>
+                </a>';
+                }
+            )
+
+            ->addIndexColumn()
+            ->rawColumns(['instalasi', 'action'])
+            ->make(true);
     }
 }
