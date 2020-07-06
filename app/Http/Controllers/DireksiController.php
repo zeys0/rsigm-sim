@@ -113,24 +113,27 @@ class DireksiController extends Controller
                 function ($data) {
                     return '<div class="btn-group">
                                 <button id="btn-ubah" class="btn btn-xs btn-warning" 
-                                    data-id="'      . $data->id               . '" 
-                                    data-tingkat="'    . $data->tingkat    . '"
-                                    data-idkaryawan = "'. $data->karyawan_id.'"
-                                    data-jabatan = "'.$data->jabatan.'"
-                                    data-namakaryawan = "'.$data->nama_karyawan.'"
-                                    ><i class="icon-note"></i></button>
+                                    data-id="'              . $data->id             . '" 
+                                    data-tingkat="'         . $data->tingkat        . '"
+                                    data-idkaryawan = "'    . $data->karyawan_id    . '"
+                                    data-jabatan = "'       . $data->jabatan        . '"
+                                    data-namakaryawan = "'  . $data->nama_karyawan  . '"
+                                    ><i class="icon-note"></i>
+                                </button>
                                 <button id="btn-hapus" class="btn btn-xs btn-danger" 
-                                    data-id="'      . $data->id               . '" 
-                                    data-tingkat="'    . $data->tingkat    . '"
-                                    data-idkaryawan = "'. $data->karyawan_id.'"
-                                    data-jabatan = "'.$data->jabatan.'"
-                                    ><i class="icon-trash"></i></button>
+                                    data-id="'              . $data->id             . '" 
+                                    data-tingkat="'         . $data->tingkat        . '"
+                                    data-idkaryawan = "'    . $data->karyawan_id    . '"
+                                    data-jabatan = "'       . $data->jabatan        . '"
+                                    ><i class="icon-trash"></i>
+                                </button>
                             </div>';
                 }
             )
             ->addIndexColumn()
             ->make(true);
     }
+    
     public function storeSettingApproval(Request $request)
     {
             $this->validate(

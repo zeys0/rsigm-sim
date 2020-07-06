@@ -10,8 +10,11 @@ class SettingApproval extends Model
 {
     use SoftDeletes; 
     protected $softDelete   = true;
-    protected $table = 'setting_approval';
-    protected $connection = 'mysql';
+    protected $table        = 'setting_approval';
+    protected $connection   = 'mysql';
+
+    protected $appends = ['nama_karyawan', 'nama_updated_by'];
+
     protected $fillable = [
         'jabatan',
         'tingkat',
@@ -20,16 +23,14 @@ class SettingApproval extends Model
         'updated_by'
     ];
 
-    protected $appends = ['nama_karyawan', 'nama_updated_by'];
-
     public function updatedBy()
     {
-        return $this->BelongsTo('App\Users', 'updated_by', 'id');
+        return $this->belongsTo('App\Users', 'updated_by', 'id');
     }
 
     public function karyawan()
     {
-        return $this->BelongsTo('App\Users', 'karyawan_id', 'id');
+        return $this->belongsTo('App\Users', 'karyawan_id', 'id');
     }
 
     public function getNamaKaryawanAttribute()
