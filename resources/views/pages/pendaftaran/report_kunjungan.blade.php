@@ -119,7 +119,7 @@
                                             <th style="text-align: center; vertical-align: middle;">Tgl. Daftar</th>
                                             <th style="text-align: center; vertical-align: middle;">Nomor RM</th>
                                             <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
-                                            <th style="text-align: center; vertical-align: middle;">Jenis Kelamin</th>
+                                            <th style="text-align: center; vertical-align: middle;">Instalasi</th>
                                             <th style="text-align: center; vertical-align: middle;"><i
                                                     class="icon-grid"></i></th>
                                         </tr>
@@ -196,7 +196,7 @@
                 { data: 'tanggal',                    class: 'text-center', width: '100px',  },
                 { data: 'pasien.nomor_rm',               class: 'text-center', width: '100px' },
                 { data: 'pasien.nama' },
-                { data: 'pasien.kelamin' },
+                { data: 'instalasi' },
                 { data: 'action',                        class: 'text-center', width: '20px', orderable: false, searchable: false }
             ]
         });
