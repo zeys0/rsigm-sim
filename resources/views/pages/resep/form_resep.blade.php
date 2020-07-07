@@ -1,8 +1,15 @@
+<style>
+  .custom-input {
+    border-color: #a8a9ad !important; 
+    padding: 0.275rem .75rem;
+  }
+</style>
+
 <div class="col-md-12">
   <div class="form-group">
     <div class="col-md-12">
       <div class="table-responsive">
-        <table id="tabel-data-obat-{{$riwayatPasien->id}}" class="display table table-striped" width="100%">
+        <table id="tabel-data-obat-{{$riwayatPasien->id}}" class="display table" width="100%">
           <thead>
             <th style="text-align: left; width: 200px;">Nama Obat</th>
             <th style="text-align: left;">Dosis</th>
@@ -79,7 +86,7 @@
     listObat{{$riwayatPasien->id}} += "<option value='{{ $obatList2->id }}' data-harga='{{ $obatList2->harga_jual ?? 'Data belum tersedia' }}'>{{ $obatList2->nama_obat }}</option>";
   @endforeach ;
 
-  var selectObat{{$riwayatPasien->id}} = '<select class="form-control select-obat" name="id_obat[]" onchange="addHarga{{$riwayatPasien->id}}(this)">' +
+  var selectObat{{$riwayatPasien->id}} = '<select class="form-control select-obat custom-input"  name="id_obat[]" onchange="addHarga{{$riwayatPasien->id}}(this)">' +
     '<option value="" selected>-- Pilih Obat --</option>' +
     listObat{{ $riwayatPasien->id }} +
     '</select>';
@@ -88,21 +95,21 @@
     var rows        = document.getElementById("tabel-data-obat-{{$riwayatPasien->id}}").rows.length;
     var action  =   "hapus_row_obat" + riwayatId + "(this, 'tabel-data-obat-" + riwayatId + "')";
     var tambah 	=   '<tr>' +
-                      '<td>' + selectObat{{ $riwayatPasien->id }} + '</td>'+
-                      '<td>' +
-                      '<input type="text" autocomplete="off" class="form-control" name="dosis_obat[]">' +
+                      '<td style="padding: 2px 2px !important;">' + selectObat{{ $riwayatPasien->id }} + '</td>'+
+                      '<td style="padding: 2px 2px !important;">' +
+                      '<input type="text" autocomplete="off"  class="form-control custom-input" name="dosis_obat[]">' +
                       '</td>'+
-                      '<td>' +
-                      '<input type="text" autocomplete="off" class=" jumlah-obat form-control text-right" name="jumlah_obat[]" onkeyup="changeHarga' + riwayatId + '(this)">' +
+                      '<td style="padding: 2px 2px !important;">' +
+                      '<input type="text" autocomplete="off"  class=" jumlah-obat form-control custom-input text-right" name="jumlah_obat[]" onkeyup="changeHarga' + riwayatId + '(this)">' +
                       '</td>'+
-                      '<td>' +
-                      '<input type="text" autocomplete="off" class="form-control" name="cara_pemberian_obat[]">' +
+                      '<td style="padding: 2px 2px !important;">' +
+                      '<input type="text" autocomplete="off"  class="form-control custom-input" name="cara_pemberian_obat[]">' +
                       '</td>'+
-                      '<td>' +
-                      '<input type="text" autocomplete="off" class="form-control" name="waktu_pemberian_obat[]">' +
+                      '<td style="padding: 2px 2px !important;">' +
+                      '<input type="text" autocomplete="off"  class="form-control custom-input" name="waktu_pemberian_obat[]">' +
                       '</td>'+
-                      '<td>' +
-                      '<input type="text" class="form-control harga' + riwayatId + ' text-right" name="harga" disabled>' +
+                      '<td style="padding: 2px 2px !important;">' +
+                      '<input type="text"  class="form-control custom-input harga' + riwayatId + ' text-right" name="harga" disabled>' +
                       '<input type="text" class="form-control harga-asli' + riwayatId + ' text-right" name="harga_obat[]" hidden>' +
                       '<input type="hidden" name="nama_obat[]" class="nama-obat">' +
                       '</td>'+
