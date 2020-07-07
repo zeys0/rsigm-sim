@@ -33,7 +33,7 @@ class PendaftaranTmpController extends Controller
             ->orderBy('unit', 'ASC')->get();
         $data['pendidikanList'] = PasienPendidikan::get();
         $data['pekerjaanList']  = PasienPekerjaan::get();
-        return view('pages.pendaftaran.pendaftaran_online', $data);
+        return view('pages.pendaftaran.pendaftaran_online_new', $data);
     }
 
     public function create(Request $request)
@@ -44,7 +44,7 @@ class PendaftaranTmpController extends Controller
                     'nomor_pendaftaran' => $this->createNomorPendaftaran(),
                     'pasien_id'         => $request->pasien_id,
                     'nomor_rm'          => ($request->nomor_rm == 'null' ? '' : $request->nomor_rm),
-                    'datetime'          => date('Y-m-d H:i:s'),
+                    'datetime'          => $request->tanggal_kunjungan,
                     'user_id'           => $request->pasien_id,
                     'unit_id'           => $request->unit_id
                 ]
@@ -90,7 +90,7 @@ class PendaftaranTmpController extends Controller
                         'nomor_pendaftaran' => $this->createNomorPendaftaran(),
                         'pasien_id'         => $PasienTemp->id,
                         'nomor_rm'          => '',
-                        'datetime'          => date('Y-m-d H:i:s'),
+                        'datetime'          => $request->tanggal_kunjungan,
                         'user_id'           => $PasienTemp->id,
                         'unit_id'           => $request->unit_id
                     ]
@@ -118,7 +118,7 @@ class PendaftaranTmpController extends Controller
                     $query->orWhere('passport', '=', $request->id);
                 }
             )
-            ->with('logPendaftaranToday')
+            ->with('logPendaftaranToday.master_unit')
             ->first();
 
         if (!empty($data_detail_pasien)) {
@@ -136,7 +136,7 @@ class PendaftaranTmpController extends Controller
                         $query->orWhere('passport', '=', $request->id);
                     }
                 )
-                ->with('logPendaftaranToday')
+                ->with('logPendaftaranToday.master_unit')
                 ->first();
             if (!empty($data_detail_pasien_temp)) {
                 $response   = array(
