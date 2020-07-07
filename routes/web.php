@@ -459,8 +459,6 @@ Route::group(
 
         Route::prefix('spesialis')->group(
             function () {
-
-
                 Route::prefix('halaman')->group(
                     function () {
                         Route::get('', 'SpesialisController@indexHalaman');
@@ -556,6 +554,20 @@ Route::group(
                 Route::post('list', 'SpesialisController@list');
                 Route::get('{id}', 'SpesialisController@show');
                 Route::post('update', 'SpesialisController@update');
+            }
+        );
+
+        Route::prefix('klinikIntegrasi')->group(
+            function () {
+                Route::get('', 'KlinikIntegrasiController@index');
+                Route::get('report', 'KlinikIntegrasiController@report');
+                Route::post('list', 'KlinikIntegrasiController@list');
+                Route::post('list-antrian', 'KlinikIntegrasiController@listAntrian');
+                Route::post('update', 'KlinikIntegrasiController@update');
+                Route::post('deleteImage', 'KlinikIntegrasiController@deleteImage');
+                Route::get('print/excel', 'MasterPrintLaporanController@lapRadiologiToExcel');
+                Route::get('print/pdf', 'MasterPrintLaporanController@lapRadiologiToPdf');
+                Route::get('{id}', 'KlinikIntegrasiController@show');
             }
         );
 
