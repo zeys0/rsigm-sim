@@ -118,7 +118,7 @@ class PendaftaranTmpController extends Controller
                     $query->orWhere('passport', '=', $request->id);
                 }
             )
-            ->with('logPendaftaranToday')
+            ->with('logPendaftaranToday.master_unit')
             ->first();
 
         if (!empty($data_detail_pasien)) {
@@ -136,7 +136,7 @@ class PendaftaranTmpController extends Controller
                         $query->orWhere('passport', '=', $request->id);
                     }
                 )
-                ->with('logPendaftaranToday')
+                ->with('logPendaftaranToday.master_unit')
                 ->first();
             if (!empty($data_detail_pasien_temp)) {
                 $response   = array(

@@ -99,7 +99,6 @@
                                     <div class="col-md-7">
                                         <div class="title-field">Saudara belum tercatat sebagai pasien di RSIGM Sultan Agung Semarang</div>
                                         <div class="title-field">Silahkan kembali dan pilih menu 'Saya Pasien Baru'</div>
-                                        <div class="informasi_pasien"></div>
                                     </div>
                                 </div>
                             </div>
@@ -108,8 +107,14 @@
                             <div class="nik_telah_terdaftar" style="display: none;">
                                 <div class="row justify-content-md-center" style="margin-top:30px;">
                                     <div class="col-md-7">
-                                        <div class="title-field">Biodata Saudara telah terdaftar pada poli/unit:</div>
+                                        <div class="title-field">Biodata Saudara telah terdaftar</div>
                                         <div class="informasi_pasien"></div>
+                                        <h5 class="mt-5">Melakukan pendaftaran untuk poli/ unit</h5>
+                                        <div class="bg-info p-2 text-center"><span class="text-white" id="konfirmasi-lama-unit_id"></span></div>
+                                        <h5 class="mt-3">Pada Tanggal</h5>
+                                        <div class="bg-info p-2 text-center"><span class="text-white" id="konfirmasi-lama-tanggal_kunjungan"></span></div>
+                                        <h5 class="mt-3">Perkiraan Jam Periksa</h5>
+                                        <div class="bg-info p-2 text-center">Periksa</div>
                                         <div class="title-field">Klik Selanjutnya untuk mencetak kartu pendaftaran</div>
                                     </div>
                                 </div>
@@ -288,7 +293,7 @@
                                 <div class="form-group form-inline form-pasien-baru" id="master_unit">
                                     <label class="col-md-4 col-form-label pl-0 pl-0" style="text-align: left;">Poli / Unit</label>
                                     <div class="col-md-8 p-0">
-                                        <select id="unit_id" name="unit_id" class="unit_id form-control select2" style="width: 100%;">
+                                        <select id="unit_id" name="unit_id" class="form-control select2" style="width: 100%;">
                                             @foreach($unit as $unitList)
                                                 <option value="{{ $unitList->id }}">{{ $unitList->unit }}</option>
                                             @endforeach
@@ -449,6 +454,11 @@
                         </div>
                     </div>
                 </div>
+            </div>
+            <div class="actions-btn clearfix test">
+                <a id="btn-Selanjutnya" class="btn btn-Selanjutnya" onclick="cetak();" style="display:none;">
+                    Selanjutnya
+                </a>
             </div>
         </div>
     </div>
@@ -738,6 +748,7 @@
                 dataType: 'json',
                 success: function (response) {
                     $('#overlay').hide();
+                    console.log(response);
                     if ( response.status == true ) {
                         var informasi       =   '<input type="hidden" id="pasien_id" name="pasien_id" value="' + response.data.id + '"/>' + 
                                                 '<input type="hidden" id="nomor_rm" name="nomor_rm" value="' + response.data.nomor_rm + '"/>' +
@@ -773,24 +784,29 @@
 
                                 var informasi_tanggal  = '<div class="title_pendaftaran">'+ response.data.log_pendaftaran_today[i].datetime +'</div>';
 
+                                var informasi_poli  = '<div class="title_pendaftaran">'+ $('#unit_id').select2('data')[0].text +'</div>';
+
                                 var tombol_kartu = '<a href="/pendaftaranOnline/cetak?id='+response.data.log_pendaftaran_today[i].id+'" style="text-decoration: none;"><div class="btn btn-status" style="margin:20px 0px;">Download Kartu Pendaftaran</div></a>'+
                                 '<a href="/pendaftaranOnline/cetak?id='+response.data.log_pendaftaran_today[i].id+'" style="text-decoration: none;" target="_blank"><div class="btn btn-status" style="margin:20px 0px;">Cetak Kartu Pendaftaran</div></a>';
                         }
 
                         $('.informasi_pasien').html(informasi);
                         $('.informasi_pendaftaran_tanggal').html(informasi_tanggal);
-                        $('.informasi_pendaftaran_poli').html($('#unit_id').select2('data')[0].text);
+                        $('.informasi_pendaftaran_poli').html(informasi_poli);
                         $('.informasi_pendaftaran_nomor').html(log_daftar);
                         $('.informasi_pendaftaran_button').html(tombol_kartu);
                         if (response.data.log_pendaftaran_today.length==0) {
                             status_tercatat();
                         } else {
+                            $('#konfirmasi-lama-unit_id').html(response.data.log_pendaftaran_today[0].master_unit.deskripsi);
+                            $('#konfirmasi-lama-tanggal_kunjungan').html(response.data.log_pendaftaran_today[0].datetime.substr(0,10));
+                            $('#selanjutnya-btn').css('display', 'block');
                             status_terdaftar();
                         }
 
                     } else {
-                        var informasi       = '<div class="title-field"> Klik Selanjutnya untuk mengisi formulir Pasien baru </div>';
-                        $('.informasi_pasien').html(informasi);
+                        // var informasi       = '<div class="title-field"> Klik Selanjutnya untuk mengisi formulir Pasien baru </div>';
+                        // $('.informasi_pasien').html(informasi);
                         status_belum_tercatat();
                     }
 
@@ -932,6 +948,7 @@
     function cetak() {
         $('#pendaftaran-success').css('display', 'block');
         $('#pendaftaran-online').css('display', 'none');
+        $('#btn-Selanjutnya').css('display', 'none');
     }
     function reload() {
         window.location.reload();

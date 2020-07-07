@@ -112,4 +112,9 @@ class LogPendaftaranTemp extends Model
             return 'Ditambahkan';
         }
     }
+
+    public function master_unit()
+    {
+        return $this->belongsTo('App\MasterUnit', 'unit_id', 'id');
+    }
 }
