@@ -110,9 +110,9 @@
                                         <div class="title-field">Biodata Saudara telah terdaftar</div>
                                         <div class="informasi_pasien"></div>
                                         <h5 class="mt-5">Melakukan pendaftaran untuk poli/ unit</h5>
-                                        <div class="bg-info p-2 text-center"><span class="text-white" id="konfirmasi-lama-unit_id"></span></div>
+                                        <div class="bg-info p-2 text-center"><span class="text-white" id="konfirmasi-lama-terdaftar-unit_id"></span></div>
                                         <h5 class="mt-3">Pada Tanggal</h5>
-                                        <div class="bg-info p-2 text-center"><span class="text-white" id="konfirmasi-lama-tanggal_kunjungan"></span></div>
+                                        <div class="bg-info p-2 text-center"><span class="text-white" id="konfirmasi-lama-terdaftar-tanggal_kunjungan"></span></div>
                                         <h5 class="mt-3">Perkiraan Jam Periksa</h5>
                                         <div class="bg-info p-2 text-center">Periksa</div>
                                         <div class="title-field">Klik Selanjutnya untuk mencetak kartu pendaftaran</div>
@@ -455,7 +455,7 @@
                     </div>
                 </div>
             </div>
-            <div class="actions-btn clearfix test">
+            <div class="actions-btn clearfix test" style="padding-bottom: 5em;">
                 <a id="btn-Selanjutnya" class="btn btn-Selanjutnya" onclick="cetak();" style="display:none;">
                     Selanjutnya
                 </a>
@@ -782,9 +782,9 @@
                         for (let i = 0; i < response.data.log_pendaftaran_today.length; i++) {
                                 var log_daftar  = '<div class="title_pendaftaran">'+ response.data.log_pendaftaran_today[i].nomor_pendaftaran +'</div>';
 
-                                var informasi_tanggal  = '<div class="title_pendaftaran">'+ response.data.log_pendaftaran_today[i].datetime +'</div>';
+                                var informasi_tanggal  = '<div class="title_pendaftaran">'+ response.data.log_pendaftaran_today[i].datetime.substr(0,10) +'</div>';
 
-                                var informasi_poli  = '<div class="title_pendaftaran">'+ $('#unit_id').select2('data')[0].text +'</div>';
+                                var informasi_poli  = '<div class="title_pendaftaran">'+ response.data.log_pendaftaran_today[i].master_unit.deskripsi +'</div>';
 
                                 var tombol_kartu = '<a href="/pendaftaranOnline/cetak?id='+response.data.log_pendaftaran_today[i].id+'" style="text-decoration: none;"><div class="btn btn-status" style="margin:20px 0px;">Download Kartu Pendaftaran</div></a>'+
                                 '<a href="/pendaftaranOnline/cetak?id='+response.data.log_pendaftaran_today[i].id+'" style="text-decoration: none;" target="_blank"><div class="btn btn-status" style="margin:20px 0px;">Cetak Kartu Pendaftaran</div></a>';
@@ -798,8 +798,8 @@
                         if (response.data.log_pendaftaran_today.length==0) {
                             status_tercatat();
                         } else {
-                            $('#konfirmasi-lama-unit_id').html(response.data.log_pendaftaran_today[0].master_unit.deskripsi);
-                            $('#konfirmasi-lama-tanggal_kunjungan').html(response.data.log_pendaftaran_today[0].datetime.substr(0,10));
+                            $('#konfirmasi-lama-terdaftar-unit_id').html(response.data.log_pendaftaran_today[0].master_unit.deskripsi);
+                            $('#konfirmasi-lama-terdaftar-tanggal_kunjungan').html(response.data.log_pendaftaran_today[0].datetime.substr(0,10));
                             $('#selanjutnya-btn').css('display', 'block');
                             status_terdaftar();
                         }
@@ -985,13 +985,13 @@
                             $('#overlay').hide();
                             var log_daftar  = '<div class="title_pendaftaran">'+ response.data.nomor_pendaftaran +'</div>';
                             var informasi_tanggal  = '<div class="title_pendaftaran">'+ response.data.datetime +'</div>';
-                            // var informasi_poli  = '<div class="title_pendaftaran">'+ $('#unit_id').select2('data')[0].text +'</div>';
+                            var informasi_poli  = '<div class="title_pendaftaran">'+ $('#unit_id').select2('data')[0].text +'</div>';
 
                             var tombol_kartu = '<div class="row"><div class="col"><a href="/pendaftaranOnline/cetak?id='+response.data.id+'" style="text-decoration: none;"><div class="btn btn-status" style="margin:20px 0px;">Download Kartu Pendaftaran</div></a></div>'+
                             '<div class="col"><a href="/pendaftaranOnline/cetak?id='+response.data.id+'" style="text-decoration: none;" target="_blank"><div class="btn btn-status" style="margin:20px 0px;">Cetak Kartu Pendaftaran</div></a></div></div>';
                 
                             $('.informasi_pendaftaran_tanggal').html(informasi_tanggal);
-                            // $('.informasi_pendaftaran_poli').html(informasi_poli);
+                            $('.informasi_pendaftaran_poli').html(informasi_poli);
                             $('.informasi_pendaftaran_nomor').html(log_daftar);
                             $('.informasi_pendaftaran_button').html(tombol_kartu);
                             cetak();
