@@ -392,6 +392,42 @@
                                 <div class="bg-info p-2 text-center">Periksa</div>
                             </div>
                         </div>
+                        <div class="field-4-pasien-lama" style="display: none;">
+                            <h2 class="text-center mb-2">Halaman Konfirmasi</h2>
+                            <h4 class="text-center mb-5">Pastikan data yang saudara isi benar</h4>
+                            <div style="padding: 0 6em">
+                                <div class="row">
+                                    <div class="col-2"></div>
+                                    <div class="col-8">
+                                        <table>
+                                            <tr>
+                                                <td>Nama Lengkap</td>
+                                                <td id="konfirmasi-lama-nama"></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Jenis Kelamin</td>
+                                                <td id="konfirmasi-lama-kelamin"></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Tanggal Lahir</td>
+                                                <td id="konfirmasi-lama-tanggal_lahir"></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Alamat</td>
+                                                <td id="konfirmasi-lama-alamat"></td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                    <div class="col-2"></div>
+                                </div>
+                                <h5 class="mt-5">Melakukan pendaftaran untuk poli/ unit</h5>
+                                <div class="bg-info p-2 text-center"><span class="text-white" id="konfirmasi-lama-unit_id"></span></div>
+                                <h5 class="mt-3">Pada Tanggal</h5>
+                                <div class="bg-info p-2 text-center"><span class="text-white" id="konfirmasi-lama-tanggal_kunjungan"></span></div>
+                                <h5 class="mt-3">Perkiraan Jam Periksa</h5>
+                                <div class="bg-info p-2 text-center">Periksa</div>
+                            </div>
+                        </div>
                     </fieldset>
                 </form>
             </div>
@@ -431,8 +467,9 @@
             $('#check-pasien-baru').removeClass('fas fa-check');
             $('.bagian-pasien-lama').css('display', 'block');
             $('.bagian-pasien-baru').css('display', 'none');
-            $('.field-3-pasien-baru').css('display', 'none');
+            $('.field-3-pasien-baru').css('display', 'block');
             $('.field-4-pasien-baru').css('display', 'none');
+            $('.field-4-pasien-lama').css('display', 'block');
         });
         $('#saya-pasien-baru').on('click', function() {
             $('.actions').css('display', 'block');
@@ -726,6 +763,11 @@
                         var log_daftar      = '';
                         var tombol_kartu      = '';
 
+                        $('#konfirmasi-lama-nama').html(": " + response.data.nama);
+                        $('#konfirmasi-lama-kelamin').html(": " + response.data.kelamin);
+                        $('#konfirmasi-lama-tanggal_lahir').html(": " + response.data.tanggal_lahir);
+                        $('#konfirmasi-lama-alamat').html(": " + response.data.alamat);
+
                         for (let i = 0; i < response.data.log_pendaftaran_today.length; i++) {
                                 var log_daftar  = '<div class="title_pendaftaran">'+ response.data.log_pendaftaran_today[i].nomor_pendaftaran +'</div>';
 
@@ -825,6 +867,7 @@
             $('#konfirmasi-pendidikan_id').html(": " + $('#pendidikan_id option:selected').text());
             $('#konfirmasi-pekerjaan_id').html(": " + $('#pekerjaan_id option:selected').text());
             $('#konfirmasi-unit_id').html($('#unit_id option:selected').text());
+            $('#konfirmasi-lama-unit_id').html($('#unit_id option:selected').text());
         }
 
         $.each(biodata, function( index, value ) {
@@ -856,6 +899,7 @@
                             $('#konfirmasi-' + value.name).html(": " + selected[0].text);
                         } else {
                             $('#konfirmasi-' + value.name).html(selected[0].text);
+                            $('#konfirmasi-lama-' + value.name).html(selected[0].text);
                         }
                     }
                 })
@@ -866,6 +910,7 @@
                         $('#konfirmasi-' + value.name).html(": " + $(this).val());
                     } else {
                         $('#konfirmasi-' + value.name).html($(this).val());
+                        $('#konfirmasi-lama-' + value.name).html($(this).val());
                     }
                 })
             }
