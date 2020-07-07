@@ -888,6 +888,9 @@
         $('#pendaftaran-success').css('display', 'block');
         $('#pendaftaran-online').css('display', 'none');
     }
+    function reload() {
+        window.location.reload();
+    }
     $('a[href="#finish"]').on('click', function () {
         swal({
                 title: "Simpan Data?",
@@ -920,13 +923,13 @@
                             $('#overlay').hide();
                             var log_daftar  = '<div class="title_pendaftaran">'+ response.data.nomor_pendaftaran +'</div>';
                             var informasi_tanggal  = '<div class="title_pendaftaran">'+ response.data.datetime +'</div>';
-                            var informasi_tanggal  = '<div class="title_pendaftaran">'+ $('#unit_id').select2('data')[0].text +'</div>';
+                            // var informasi_poli  = '<div class="title_pendaftaran">'+ $('#unit_id').select2('data')[0].text +'</div>';
 
                             var tombol_kartu = '<div class="row"><div class="col"><a href="/pendaftaranOnline/cetak?id='+response.data.id+'" style="text-decoration: none;"><div class="btn btn-status" style="margin:20px 0px;">Download Kartu Pendaftaran</div></a></div>'+
                             '<div class="col"><a href="/pendaftaranOnline/cetak?id='+response.data.id+'" style="text-decoration: none;" target="_blank"><div class="btn btn-status" style="margin:20px 0px;">Cetak Kartu Pendaftaran</div></a></div></div>';
                 
                             $('.informasi_pendaftaran_tanggal').html(informasi_tanggal);
-                            $('.informasi_pendaftaran_poli').html(informasi_poli);
+                            // $('.informasi_pendaftaran_poli').html(informasi_poli);
                             $('.informasi_pendaftaran_nomor').html(log_daftar);
                             $('.informasi_pendaftaran_button').html(tombol_kartu);
                             cetak();
