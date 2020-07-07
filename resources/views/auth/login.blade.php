@@ -33,21 +33,32 @@
     <link rel="stylesheet" href="{{ asset('atlantis/css/atlantis.css') }}">
 
     <style type="text/css">
-      .login_page {
+    .login_page {
         background-image: url("{{ asset('atlantis/img/bg-3.jpg') }}");
         background-repeat: no-repeat;
         background-size: cover;
         height: auto;
-      }
+    }
 
-      .box_login {
+    .box_login {
         position: fixed;
         top: 15%;
         left: 50%;
         width: 30em;
         height: 18em;
         margin-left: -15em;
-      }
+    }
+
+    @media only screen and (max-width: 726px) {
+    .box_login {
+        position: absolute;
+        top: 15%;
+        left: 50%;
+        width: 24em;
+        height: 10em;
+        margin-left: -12em;
+    }
+    }
     </style>
 </head>
 
@@ -66,7 +77,7 @@
                         <br>
                         <span>Silahkan login untuk mengakses aplikasi</span>
                         <br>
-                      </center>
+                        </center>
                     </div>
                     <div class="form-group">
                         <div class="input-icon">
@@ -116,15 +127,13 @@
                     </div>
                     <div>
                         <div>SIM RSIGM Sultan Agung - © 2019</div>
-                        <div>Version 0.4.0</div>
+                        <div>Version 0.4.4</div>
                         <div>Tampilan Terbaik Gunakan 
-                        <a style="color:#536c79;text-decoration: underline;" href="https://www.google.com/chrome/browser/desktop/" target="blank">Google Chrome</a> 
-                        Terbaru
+                            <a style="color:#536c79;text-decoration: underline;" href="https://www.google.com/chrome/browser/desktop/" target="blank">Google Chrome</a> 
+                            Terbaru
                         </div>
                     </div>
-
             </div>
-
             </form>
         </center>
     </div>
