@@ -726,8 +726,7 @@
         birthDate = new Date(birthDate);
         var age = today.getFullYear() - birthDate.getFullYear();
         var m = today.getMonth() - birthDate.getMonth();
-        if (m < 0 || (m === 0 && today.getDate() < birthDate
-                .getDate())) {
+        if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
             age--;
         }
         $('#informasi_umur').html('Umur : ' + age + ' Tahun.'); 
@@ -738,10 +737,10 @@
     $('#btn-cari').on('click', function() {
         $('#overlay').show();
             $.ajax({
-                type:   'ajax',
+                type: 'ajax',
                 method: 'get',
-                url:    '{{ url("/pendaftaranOnline/cari") }}',
-                data:   {
+                url: '{{ url("/pendaftaranOnline/cari") }}',
+                data: {
                     "id": $('#nik_pasien_lama').val()
                 },
                 async: true,
@@ -750,26 +749,26 @@
                     $('#overlay').hide();
                     console.log(response);
                     if ( response.status == true ) {
-                        var informasi       =   '<input type="hidden" id="pasien_id" name="pasien_id" value="' + response.data.id + '"/>' + 
-                                                '<input type="hidden" id="nomor_rm" name="nomor_rm" value="' + response.data.nomor_rm + '"/>' +
-                                                    '<div>' + '<table>' + '<tbody>' +
-                                                    '<tr>' +
-                                                        '<td class="title">Nama Lengkap</td>' +
-                                                        '<td>'+ response.data.nama +'</td>' +
-                                                    '</tr>' +
-                                                    '<tr>' +
-                                                        '<td class="title">Jenis Kelamin</td>' +
-                                                        '<td>'+ response.data.kelamin +'</td>' +
-                                                    '</tr>' +
-                                                    '<tr>' +
-                                                        '<td class="title">Tanggal Lahir</td>' +
-                                                        '<td>'+ response.data.tanggal_lahir +'</td>' +
-                                                    '</tr>' +
-                                                    '<tr>' +
-                                                        '<td class="title">Alamat</td>' +
-                                                        '<td>'+ response.data.alamat +'</td>' +
-                                                    '</tr>' +
-                                                    '</tbody>' + '</table>' + '</div>';
+                        var informasi = '<input type="hidden" id="pasien_id" name="pasien_id" value="' + response.data.id + '"/>' + 
+                        '<input type="hidden" id="nomor_rm" name="nomor_rm" value="' + response.data.nomor_rm + '"/>' +
+                        '<div>' + '<table>' + '<tbody>' +
+                            '<tr>' +
+                                '<td class="title">Nama Lengkap</td>' +
+                                '<td>'+ response.data.nama +'</td>' +
+                            '</tr>' +
+                            '<tr>' +
+                                '<td class="title">Jenis Kelamin</td>' +
+                                '<td>'+ response.data.kelamin +'</td>' +
+                            '</tr>' +
+                            '<tr>' +
+                                '<td class="title">Tanggal Lahir</td>' +
+                                '<td>'+ response.data.tanggal_lahir +'</td>' +
+                            '</tr>' +
+                            '<tr>' +
+                                '<td class="title">Alamat</td>' +
+                                '<td>'+ response.data.alamat +'</td>' +
+                            '</tr>' +
+                        '</tbody>' + '</table>' + '</div>';
                         
                         var log_daftar      = '';
                         var tombol_kartu      = '';
@@ -780,14 +779,25 @@
                         $('#konfirmasi-lama-alamat').html(": " + response.data.alamat);
 
                         for (let i = 0; i < response.data.log_pendaftaran_today.length; i++) {
-                                var log_daftar  = '<div class="title_pendaftaran">'+ response.data.log_pendaftaran_today[i].nomor_pendaftaran +'</div>';
+                                var log_daftar  = '<div class="title_pendaftaran">'+
+                                    response.data.log_pendaftaran_today[i].nomor_pendaftaran +
+                                    '</div>';
 
-                                var informasi_tanggal  = '<div class="title_pendaftaran">'+ response.data.log_pendaftaran_today[i].datetime.substr(0,10) +'</div>';
+                                var informasi_tanggal  = '<div class="title_pendaftaran">'+
+                                    response.data.log_pendaftaran_today[i].datetime.substr(0,10) +
+                                    '</div>';
 
-                                var informasi_poli  = '<div class="title_pendaftaran">'+ response.data.log_pendaftaran_today[i].master_unit.deskripsi +'</div>';
+                                var informasi_poli  = '<div class="title_pendaftaran">'+
+                                    response.data.log_pendaftaran_today[i].master_unit.deskripsi +
+                                    '</div>';
 
-                                var tombol_kartu = '<a href="/pendaftaranOnline/cetak?id='+response.data.log_pendaftaran_today[i].id+'" style="text-decoration: none;"><div class="btn btn-status" style="margin:20px 0px;">Download Kartu Pendaftaran</div></a>'+
-                                '<a href="/pendaftaranOnline/cetak?id='+response.data.log_pendaftaran_today[i].id+'" style="text-decoration: none;" target="_blank"><div class="btn btn-status" style="margin:20px 0px;">Cetak Kartu Pendaftaran</div></a>';
+                                var tombol_kartu = '<div class="row">' +
+                                    '<div class="col">' +
+                                        '<a href="/pendaftaranOnline/cetak?id='+response.data.log_pendaftaran_today[i].id+'" style="text-decoration: none;"><div class="btn btn-status" style="margin:20px 0px;">Download Kartu Pendaftaran</div></a>'+
+                                    '</div>'+
+                                    '<div class="col">'+
+                                        '<a href="/pendaftaranOnline/cetak?id='+response.data.log_pendaftaran_today[i].id+'" style="text-decoration: none;" target="_blank"><div class="btn btn-status" style="margin:20px 0px;">Cetak Kartu Pendaftaran</div></a>'+
+                                    '</div>';
                         }
 
                         $('.informasi_pasien').html(informasi);
@@ -795,6 +805,7 @@
                         $('.informasi_pendaftaran_poli').html(informasi_poli);
                         $('.informasi_pendaftaran_nomor').html(log_daftar);
                         $('.informasi_pendaftaran_button').html(tombol_kartu);
+                        
                         if (response.data.log_pendaftaran_today.length==0) {
                             status_tercatat();
                         } else {
@@ -805,8 +816,6 @@
                         }
 
                     } else {
-                        // var informasi       = '<div class="title-field"> Klik Selanjutnya untuk mengisi formulir Pasien baru </div>';
-                        // $('.informasi_pasien').html(informasi);
                         status_belum_tercatat();
                     }
 
@@ -889,14 +898,11 @@
         $.each(biodata, function( index, value ) {
             
             if ( value.type == 'text' ) {
-
                 $('#'+ value.name).on('keyup', function() {
                     $('.'+ value.name).html($(this).val());
                     $('#konfirmasi-'+ value.name).html(": " + $(this).val());
                 })
-
             } else if ( value.type == 'select2' ) {
-
                 $('#'+ value.name).change( function() {
                     var selected = $('#'+ value.name).select2('data');
                     if(selected) {
@@ -904,9 +910,7 @@
                         $('#konfirmasi-'+ value.name).html(": " + selected[0].nama);
                     }
                 })
-
             } else if ( value.type == 'select' ) {
-
                 $('#'+ value.name).change( function() {
                     var selected = $('#'+ value.name).select2('data');
                     if(selected) {
@@ -919,7 +923,6 @@
                         }
                     }
                 })
-
             } else if ( value.type == 'date') {
                 $('#' + value.name).change(function() {
                     if (value.name != 'tanggal_kunjungan') {
@@ -929,17 +932,13 @@
                         $('#konfirmasi-lama-' + value.name).html($(this).val());
                     }
                 })
-            }
-            
-            else {
+            } else {
                 $('input[name='+ value.name + ']').click( function() {
                     $('.'+ value.name).html($(this).val());
                     $('#konfirmasi-'+ value.name).html(": " + $(this).val());
                 })
             }
-
             updateKonfirmasi();
-
         }); 
     })
 </script>
@@ -950,9 +949,11 @@
         $('#pendaftaran-online').css('display', 'none');
         $('#btn-Selanjutnya').css('display', 'none');
     }
+
     function reload() {
         window.location.reload();
     }
+
     $('a[href="#finish"]').on('click', function () {
         swal({
                 title: "Simpan Data?",
@@ -972,67 +973,78 @@
                     }
                 }
                 }).then((Confirm) => {
-                if (Confirm) {
-                    $('#overlay').show();
-                    var dataForm = $("#signup-form").serialize();
-                    $.ajax({
-                    headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
-                    url: "pendaftaranOnline/create",
-                    type: "post",
-                    data: dataForm,
-                    success: function (response) {
-                        if (response.status == true) {
+                    if (Confirm) {
+                        $('#overlay').show();
+                        var dataForm = $("#signup-form").serialize();
+                        $.ajax({
+                        headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+                        url: "pendaftaranOnline/create",
+                        type: "post",
+                        data: dataForm,
+                        success: function (response) {
+                            if (response.status == true) {
+                                $('#overlay').hide();
+                                var log_daftar  = '<div class="title_pendaftaran">'+
+                                        response.data.nomor_pendaftaran +
+                                    '</div>';
+                                var informasi_tanggal  = '<div class="title_pendaftaran">'+
+                                        response.data.datetime +
+                                    '</div>';
+                                var informasi_poli  = '<div class="title_pendaftaran">'+
+                                        $('#unit_id').select2('data')[0].text +
+                                    '</div>';
+
+                                var tombol_kartu = '<div class="row">'+
+                                    '<div class="col">'+
+                                        '<a href="/pendaftaranOnline/cetak?id='+response.data.id+'" style="text-decoration: none;"><div class="btn btn-status" style="margin:20px 0px;">Download Kartu Pendaftaran</div></a>'+
+                                    '</div>'+
+                                    '<div class="col">'+
+                                        '<a href="/pendaftaranOnline/cetak?id='+response.data.id+'" style="text-decoration: none;" target="_blank"><div class="btn btn-status" style="margin:20px 0px;">Cetak Kartu Pendaftaran</div></a>'+
+                                    '</div></div>';
+                    
+                                $('.informasi_pendaftaran_tanggal').html(informasi_tanggal);
+                                $('.informasi_pendaftaran_poli').html(informasi_poli);
+                                $('.informasi_pendaftaran_nomor').html(log_daftar);
+                                $('.informasi_pendaftaran_button').html(tombol_kartu);
+                                cetak();
+
+                                swal({
+                                    title: response.message,
+                                    type: "success",
+                                    icon: "success",
+                                    showCancelButton: false,
+                                    showLoaderOnConfirm: true,
+                                    buttons: {
+                                    confirm: {
+                                        text: 'Ok',
+                                        className: 'btn btn-info'
+                                    }
+                                    }
+                                }).then((Confirm) => {
+                                    if (Confirm) {
+                                        $('#overlay').hide();
+                                    }
+                                });
+                            } else {
+                                $('#overlay').hide();
+                            }
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+                            if (jqXHR.status == 422) {
                             $('#overlay').hide();
-                            var log_daftar  = '<div class="title_pendaftaran">'+ response.data.nomor_pendaftaran +'</div>';
-                            var informasi_tanggal  = '<div class="title_pendaftaran">'+ response.data.datetime +'</div>';
-                            var informasi_poli  = '<div class="title_pendaftaran">'+ $('#unit_id').select2('data')[0].text +'</div>';
-
-                            var tombol_kartu = '<div class="row"><div class="col"><a href="/pendaftaranOnline/cetak?id='+response.data.id+'" style="text-decoration: none;"><div class="btn btn-status" style="margin:20px 0px;">Download Kartu Pendaftaran</div></a></div>'+
-                            '<div class="col"><a href="/pendaftaranOnline/cetak?id='+response.data.id+'" style="text-decoration: none;" target="_blank"><div class="btn btn-status" style="margin:20px 0px;">Cetak Kartu Pendaftaran</div></a></div></div>';
-                
-                            $('.informasi_pendaftaran_tanggal').html(informasi_tanggal);
-                            $('.informasi_pendaftaran_poli').html(informasi_poli);
-                            $('.informasi_pendaftaran_nomor').html(log_daftar);
-                            $('.informasi_pendaftaran_button').html(tombol_kartu);
-                            cetak();
-
                             swal({
-                                title: response.message,
-                                type: "success",
-                                icon: "success",
-                                showCancelButton: false,
-                                showLoaderOnConfirm: true,
-                                buttons: {
-                                confirm: {
-                                    text: 'Ok',
-                                    className: 'btn btn-info'
-                                }
-                                }
-                            }).then((Confirm) => {
-                                if (Confirm) {
-                                    $('#overlay').hide();
-                                }
+                                title: jqXHR.responseJSON.message,
+                                text: Object.values(jqXHR.responseJSON.errors).map(error => error[0]).join('\n'),
+                                type: 'error',
+                                icon: 'error'
                             });
-                        } else {
-                            $('#overlay').hide();
+                            }
                         }
-                    },
-                    error: function (jqXHR, textStatus, errorThrown) {
-                        if (jqXHR.status == 422) {
-                        $('#overlay').hide();
-                        swal({
-                            title: jqXHR.responseJSON.message,
-                            text: Object.values(jqXHR.responseJSON.errors).map(error => error[0]).join('\n'),
-                            type: 'error',
-                            icon: 'error'
                         });
-                        }
+                    } else {
+                        $('#overlay').hide();
+                        swal.close();
                     }
-                    });
-                } else {
-                    $('#overlay').hide();
-                    swal.close();
-                }
             });
     });
 </script>
