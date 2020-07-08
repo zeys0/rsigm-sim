@@ -11,7 +11,7 @@
     <div class="page-inner py-5">
         <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
             <div>
-                <h2 class="text-white pb-2 fw-bold">Form Edit Rujukan Eksternal</h2>
+                <h2 class="text-white pb-2 fw-bold">Form Edit Rujukan Eksternal 2</h2>
                 <h5 class="text-white op-7 mb-3">Transaksi Pencatatan Rujukan Eksternal Seluruh Pasien RSIGM Sultan
                     Agung</h5>
             </div>
@@ -97,7 +97,7 @@
                                         <select id="dokter_id" name="dokter_id" class="form-group input-full select2"
                                             style="width: 100%;">
                                             @foreach($dokterList as $dokter)
-                                            <option value="{{$dokter->id}}">{{$dokter->nama}}</option>
+                                            <option value="{{$dokter->id}}" @if($dokter->id == $logRujukanEksternal->dokter_id) selected="selected" @endif>{{$dokter->name}}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -563,7 +563,7 @@
     });
 
     $(document).ready(function () {
-        $('#select2-dokter_id-container').text("{{$dataDokter->nama}}");
+        $('#select2-dokter_id-container').text("{{$dataDokter->name}}");
     });
 
     $('#btn-tambah').on('click', function () {
