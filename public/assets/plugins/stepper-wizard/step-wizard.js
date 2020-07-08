@@ -8,8 +8,6 @@
         rules: {
             nik_pasien : {
                 required: true,
-                minlength: 15,
-                maxlength: 17
             },
             nama : {
                 required: true,
@@ -39,8 +37,6 @@
         messages: {
             nik_pasien : {
                 required : "Nomer KTP/SIM/PASSPORT tidak boleh kosong",
-                minlength : "Nomer KTP/SIM/PASSPORT harus berisi minimal 15 angka",
-                maxlength : "Nomer KTP/SIM/PASSPORT harus berisi maximal 17 angka"
             },
             nama : {
                 required : "nama tidak boleh kosong"

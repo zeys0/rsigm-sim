@@ -232,6 +232,17 @@ display-flex, .select-icon, .select-icon i, .form-radio input + label figure, .f
       .form-group-flex {
         width: 310px; } }
     @media screen and (max-width: 768px) {
+      .main-panel>.content {
+        height: 100%;
+      }
+      .actions ul li a {
+        width: 111px;
+        height: 41px;
+      }
+      .actions {
+        padding-right: 0px;
+        padding-left: 0px;
+      }
       .steps ul, .form-row {
         flex-direction: column;
         -moz-flex-direction: column;
@@ -259,6 +270,13 @@ display-flex, .select-icon, .select-icon i, .form-radio input + label figure, .f
         width: 100%; } }
 
     @media screen and (max-width: 480px) {
+      .main-panel>.content {
+        height: 100%;
+      }
+      .actions {
+        padding-right: 0px;
+        padding-left: 0px;
+      }
       .signup-form {
         padding-left: 30px;
         padding-right: 30px; } }
