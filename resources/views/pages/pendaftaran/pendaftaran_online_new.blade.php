@@ -719,9 +719,10 @@
     function getUmur() {
         var today = new Date();
         var birthDate = $('#tanggal_lahir').val();
-        var tahun = birthDate.slice(6,10);
-        var hari  = birthDate.slice(0,2);
-        var bulan = birthDate.slice(3,5);
+        
+        var tahun = birthDate.slice(0,4);
+        var hari  = birthDate.slice(8,11);
+        var bulan = birthDate.slice(5,7);
         birthDate = tahun +"-"+ bulan +"-"+ hari;
         birthDate = new Date(birthDate);
         var age = today.getFullYear() - birthDate.getFullYear();

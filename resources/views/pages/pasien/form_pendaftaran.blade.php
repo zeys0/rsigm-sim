@@ -1201,8 +1201,8 @@
         birthDate = new Date(birthDate);
         var age = today.getFullYear() - birthDate.getFullYear();
         var m = today.getMonth() - birthDate.getMonth();
-        if (m < 0 || (m === 0 && today.getDate() < birthDate
-                .getDate())) {
+        
+        if ( m < 0 || ( m === 0 && today.getDate() < birthDate.getDate() ) ) {
             age--;
         }
         $('#informasi_umur').html('Umur : ' + age + ' Tahun.'); 
