@@ -343,7 +343,7 @@
                                                 '<tr>' +
                                                     '<td>Tanggal Lahir</td>' +
                                                     '<td>:</td>' +
-                                                    '<td>' + response.api_result.data.tanggal_lahir + '</td>' +
+                                                    '<td>' + getTanggalCovert(response.api_result.data.tanggal_lahir) + '</td>' +
                                                 '</tr>' + 
                                                 '<tr>' +
                                                     '<td>Agama</td>' +
@@ -692,6 +692,33 @@
     function formatRepoSelection(repo) {
         return repo.text || repo.text;
     }
+
+    function getTanggalCovert(date) {
+        var month = new Array();
+            month[0] = "Jan";
+            month[1] = "Febr";
+            month[2] = "Mar";
+            month[3] = "Apr";
+            month[4] = "Mei";
+            month[5] = "Jun";
+            month[6] = "Jul";
+            month[7] = "Aug";
+            month[8] = "Sep";
+            month[9] = "Okt";
+            month[10] = "Nov";
+            month[11] = "Des";
+
+        var d = new Date(date),
+            month = month[d.getMonth()],
+            day = d.getDate(),
+            year = d.getFullYear();
+
+        if (month.length < 2) month = '0' + month;
+        if (day.length < 2) day = '0' + day;
+
+        return [day, month, year ].join(' ');   
+    }
+
 
     $(document).ready(function() {
         @if(session('error'))
