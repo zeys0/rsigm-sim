@@ -338,6 +338,8 @@
                 </div>
                 
                 <input type="hidden" value="{{ $unitRawatInap->id }}" name="rawat_inap" id="rawat_inap" disabled>
+                <input type="hidden" value="{{ $unitRawatInap->id }}" name="klinik_integrasi" id="klinik_integrasi" disabled>
+                
                 <div class="form-group form-inline" id="option_teknik_radiologi">
                   <label for="agama" class="col-md-4 col-form-label" style="text-align: left;">Jenis Pemeriksaan Radiologi</label>
                   <div class="col-md-8 p-0">
@@ -831,6 +833,7 @@
           $('#option_unit').hide();
           $('#rawat_jalan').prop("disabled", true);
           $('#rawat_inap').prop("disabled", true);
+          $('#klinik_integrasi').prop("disabled", true);
           break;
         case '2':
           $('#option_igd').hide();
@@ -838,6 +841,7 @@
           $('#option_unit').show();
           $('#rawat_jalan').prop("disabled", false);
           $('#rawat_inap').prop("disabled", true);
+          $('#klinik_integrasi').prop("disabled", true);
           break;
         case '3':
           $('#unit_id').val('2').trigger('change');
@@ -846,6 +850,16 @@
           $('#igd_type').prop("disabled", true);
           $('#rawat_jalan').prop("disabled", true);
           $('#rawat_inap').prop("disabled", false);
+          $('#klinik_integrasi').prop("disabled", true);
+          break;
+        case '4':
+          $('#unit_id').val('2').trigger('change');
+          $('#option_igd').hide();
+          $('#option_unit').hide();
+          $('#igd_type').prop("disabled", true);
+          $('#rawat_jalan').prop("disabled", true);
+          $('#rawat_inap').prop("disabled", true);
+          $('#klinik_integrasi').prop("disabled", false);
           break;
         case '':
           $('#option_igd').hide();
@@ -853,6 +867,7 @@
           $('#igd_type').prop("disabled", true);
           $('#rawat_jalan').prop("disabled", true);
           $('#rawat_inap').prop("disabled", true);
+          $('#klinik_integrasi').prop("disabled", true);
           break;
         default:
           $('#option_igd').hide();
