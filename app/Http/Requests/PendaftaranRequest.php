@@ -35,7 +35,7 @@ class PendaftaranRequest extends FormRequest
             'instalasi_id'      => 'required',
             'alergi'            => 'required_without:pasien_id',
             'igd_type'          => 'required_if:instalasi_id,1',
-            'unit_id'           => 'required_unless:instalasi_id,1,3',
+            'unit_id'           => 'required_unless:instalasi_id,1,3,4',
         ];
     }
 }
