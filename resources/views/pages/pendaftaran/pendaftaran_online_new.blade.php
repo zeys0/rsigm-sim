@@ -17,11 +17,11 @@
             /* <-- Apparently some margin are still there even though it's hidden */
         }
 
-        @media (max-width: 769px) {
+        /* @media (max-width: 769px) {
             .steps {
                 display: none;
             }
-        }
+        } */
     </style>
 @endsection
 
