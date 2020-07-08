@@ -28,7 +28,7 @@
             <div id="pendaftaran-online">
                 <form method="POST" id="signup-form" class="signup-form" enctype="multipart/form-data">
                     <h3 id="test">
-                        Langah 1
+                        Daftar Pasien <span class="img"></span>
                     </h3>
                     <fieldset data-step="0">
                         <div>
@@ -62,7 +62,7 @@
                     </fieldset>
 
                     <h3 id="test">
-                        Langkah 2
+                        Biodata Pasien <span class="img"></span>
                     </h3>
                     <fieldset data-step="1">
                         <div class="bagian-pasien-lama" style="display: none">
@@ -121,7 +121,7 @@
 
                         <div class="bagian-pasien-baru" style="display: none;">
                             <h2 class="text-center mb-5">Formulir Pendaftaran Pasien Baru</h2>
-                            <div style="padding: 0 6em">
+                            <div class="form-pendaftaran">
                                 <h4 class="text-left" style="margin-left: 4px;">Data Diri</h4>
                                 <div class="form-group form-inline form-pasien-baru form-error">
                                     <label class="col-md-4 col-form-label pl-0" style="text-align: left;">KTP / SIM / PASSPORT</label>
@@ -283,7 +283,7 @@
                     </fieldset>
 
                     <h3 id="test">
-                        Langkah 3
+                        Pilih Unit / Poli <span class="img"></span>
                     </h3>
                     <fieldset data-step="2">
                         <div class="field-3-pasien-baru" style="display: none;">
@@ -309,7 +309,7 @@
                         </div>
                     </fieldset>
                     <h3 id="test">
-                        Konfirmasi
+                        Konfirmasi Pendaftaran <span class="img"></span>
                     </h3>
                     <fieldset data-step="3">
                         <div class="field-4-pasien-baru" style="display : none">

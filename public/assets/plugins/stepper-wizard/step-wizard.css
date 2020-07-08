@@ -193,6 +193,10 @@ display-flex, .select-icon, .select-icon i, .form-radio input + label figure, .f
           -ms-border-radius: 5px; 
     }
 
+    .form-pendaftaran {
+      padding: 0 6em;
+    }
+
     .btn-btn-Selanjutnya:hover {
       cursor: pointer;
     }
@@ -239,6 +243,9 @@ display-flex, .select-icon, .select-icon i, .form-radio input + label figure, .f
         width: 111px;
         height: 41px;
       }
+      .form-pendaftaran {
+        padding: 0;
+      }
       .actions {
         padding-right: 0px;
         padding-left: 0px;
@@ -272,6 +279,9 @@ display-flex, .select-icon, .select-icon i, .form-radio input + label figure, .f
     @media screen and (max-width: 480px) {
       .main-panel>.content {
         height: 100%;
+      }
+      .form-pendaftaran {
+        padding: 0;
       }
       .actions {
         padding-right: 0px;

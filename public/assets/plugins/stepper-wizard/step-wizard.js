@@ -81,13 +81,15 @@
     form.steps({
         headerTag: "h3",
         bodyTag: "fieldset",
-        transitionEffect: "fade",
+        transitionEffect: "slideLeft",
+        autoFocus: true,
         labels: {
-            previous : 'Previous',
-            next : 'Next',
-            finish : 'Finish',
+            previous : 'Sebelumnya',
+            next : 'Selanjutnya',
+            finish : 'Selesai',
             current : ''
         },
+
         titleTemplate : '<h3 class="title">#title#</h3>',
         onInit : function (event, currentIndex) { 
             // Suppress (skip) "Warning" step if the user is old enough.
@@ -98,6 +100,10 @@
         onStepChanging: function (event, currentIndex, newIndex)
         {
             form.validate().settings.ignore = ":disabled,:hidden";
+            $('.done h3').css('color', '#1ed760');
+            $('.current h3').css('color', '#1ed760');
+            $('.done .img').html('<i id="check-pasien-baru" class="text-success fas fa-check" style="font-size: 20px;"></i>');
+            $('.current .img').html('<i id="check-pasien-baru" class="text-success fas fa-check" style="font-size: 20px;"></i>');
             return form.valid();
         },
         onFinishing: function (event, currentIndex)
@@ -111,8 +117,7 @@
         },
         onStepChanged: function (event, currentIndex, priorIndex)
         {
-
-         
+            //
         }
     });
 
