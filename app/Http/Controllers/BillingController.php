@@ -683,7 +683,7 @@ class BillingController extends Controller
                     array(),             // Array kosong
                     $dataKlinikIntegrasi[0]->idodontogram // referensi id
                 )->id;
-
+                
                 $this->RiwayatPasienRepository->create(
                     $pendaftaranId,
                     17,
