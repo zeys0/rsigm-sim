@@ -42,8 +42,9 @@ class RujukanEksternalController extends Controller
         $dataPasien = Pasien::find($logRujukanEksternal->pasien_id);
         $dataDokter = Karyawan::find($logRujukanEksternal->dokter_id);
         $dataPerawat = Users::find($logRujukanEksternal->user_id);
+        $dokterList = Karyawan::where('tipe', 'LIKE', 'Dokter%')->orderBy('name', 'ASC')->get();
 
-        return view('pages.rujukan.edit_rujukan_eksternal', compact('logRujukanEksternal', 'information', 'dataPasien', 'dataPerawat', 'monitoring', 'dataDokter', 'logPendaftaran'));
+        return view('pages.rujukan.edit_rujukan_eksternal', compact('dokterList', 'logRujukanEksternal', 'information', 'dataPasien', 'dataPerawat', 'monitoring', 'dataDokter', 'logPendaftaran'));
     }
 
     public function create(Request $request)
