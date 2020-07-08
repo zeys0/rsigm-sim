@@ -466,29 +466,23 @@
 <script>
     $(document).ready(function() {
 
-        // var wizard = $('.signup-form').steps({});
-
         $('#saya-pasien-lama').on('click', function() {
-            $('.signup-form').steps('next', {});
-            $('#check-pasien-lama').addClass('fas fa-check');
-            $('#check-pasien-baru').removeClass('fas fa-check');
-            $('.bagian-pasien-lama').css('display', 'block');
-            $('.bagian-pasien-baru').css('display', 'none');
-            $('.field-3-pasien-baru').css('display', 'block');
             $('.field-4-pasien-baru').css('display', 'none');
+            $('.bagian-pasien-baru').css('display', 'none');
+            $('.bagian-pasien-lama').css('display', 'block');
+            $('.field-3-pasien-baru').css('display', 'block');
             $('.field-4-pasien-lama').css('display', 'block');
+            $('.signup-form').steps('next', {});
         });
 
         $('#saya-pasien-baru').on('click', function() {
-            $('.signup-form').steps('next', {});
-            $('#check-pasien-baru').addClass('fas fa-check');
-            $('#check-pasien-lama').removeClass('fas fa-check');
+            $('.bagian-pasien-lama').css('display', 'none');
+            $('.field-4-pasien-lama').css('display', 'none');
             $('.bagian-pasien-baru').css('display', 'block');
             $('.field-3-pasien-baru').css('display', 'block');
             $('.field-4-pasien-baru').css('display', 'block');
-            $('.bagian-pasien-lama').css('display', 'none');
-            $('.field-4-pasien-lama').css('display', 'none');
             $('.actions').css('display', 'block');
+            $('.signup-form').steps('next', {});
         });
     })
 </script>
@@ -844,6 +838,7 @@
     }
 
     function status_belum_tercatat() {
+        $('a[href="#next"]').hide();
         $('.actions').css('display', 'block');
         $('.nik_telah_tercatat').css('display', 'none');
         $('.nik_belum_tercatat').css('display', 'block');
@@ -1050,5 +1045,12 @@
                     }
             });
     });
+
+    $('a[href="#previous"]').on('click', function () {
+        if ($('.signup-form').steps('getCurrentIndex') == 0) {
+            $('a[href="#next"]').show();
+            $('.actions').css('display', 'none');
+        }
+    })
 </script>
 @endpush
