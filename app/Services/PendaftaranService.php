@@ -31,6 +31,7 @@ class PendaftaranService
     const INSTALASI_IGD         = 1;
     const INSTALASI_RAWAT_JALAN = 2;
     const INSTALASI_RAWAT_INAP  = 3;
+    const INSTALASI_KLINIK_INTEGRASI = 4;
     const FARMASI               = 8;
     const BILLING               = 17;
 
@@ -157,6 +158,30 @@ class PendaftaranService
                 }
 
                 $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->unit_id, $request);
+                break;
+
+            case PendaftaranService::INSTALASI_KLINIK_INTEGRASI : 
+
+                //oralScreeaningGetLastId
+                if ($request->oral_screening == 'on') {
+                    $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $request->tipe_pasien, $unitId);
+                } else {
+                    $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
+                        ->orderBy('id', 'desc')->first();
+                    $newRiwayatPasien = $this->riwayatPasienRepository->create(
+                        $pendaftaranId,
+                        pendaftaranService::UNIT_ID_ORALSCREENING,
+                        $pasienId,
+                        '',
+                        'Oral Screening',
+                        'log_oral_screening',
+                        $oralScreeaningGetLastId->id,
+                        ''
+                    );
+                    $riwayatId = $newRiwayatPasien->id;
+                    DB::update("UPDATE riwayat_pasien SET log_status='Done' WHERE id=$riwayatId;");
+                }
+                
                 break;
             default:
                 break;
