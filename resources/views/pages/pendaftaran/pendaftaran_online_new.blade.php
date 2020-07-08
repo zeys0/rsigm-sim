@@ -126,6 +126,7 @@
                                 <div class="form-group form-inline form-pasien-baru form-error">
                                     <label class="col-md-4 col-form-label pl-0" style="text-align: left;">KTP / SIM / PASSPORT</label>
                                     <div class="col-md-8 p-0">
+                                        <small id="error-saat-terdaftar" class="text-danger"></small><br>
                                         <input type="text" id="nik_pasien" name="nik_pasien" class="form-control input-full" value="" placeholder="KTP / SIM / PASSPORT">
                                     </div>
                                 </div>
@@ -938,6 +939,25 @@
             }
             updateKonfirmasi();
         }); 
+
+        $('#nik_pasien').on('change', function() {
+            $.ajax({
+                url: "{{ url('pendaftaranOnline/cari') }}",
+                method: 'get',
+                data: {
+                    id: $(this).val(),
+                },
+                success: function(response) {
+                    if(response.status) {
+                        $('a[href="#next"]').css('display', 'none');
+                        $('#error-saat-terdaftar').html('No identitas sudah terdaftar');
+                    } else {
+                        $('a[href="#next"]').css('display', '');
+                        $('#error-saat-terdaftar').html('');
+                    }
+                }
+            });
+        });
     })
 </script>
 
