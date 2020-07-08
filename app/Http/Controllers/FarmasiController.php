@@ -151,10 +151,11 @@ class FarmasiController extends Controller
     public function simpanDataObat(Request $request)
     {
         $log_farmasi_id = $request->log_farmasi_id;
+        $total_cost_farmasi = 0;
         
-        for ($i = 0; $i < $request->totalObat; $i++) {
-            try {
-                DB::beginTransaction();
+        try {
+            DB::beginTransaction();
+            for ($i = 0; $i < $request->totalObat; $i++) {
                 LogFarmasiDetail::where('log_farmasi_id', $log_farmasi_id)
                     ->where('obat_id', $request->obat_id[$i])    
                     ->update(
@@ -168,26 +169,32 @@ class FarmasiController extends Controller
                             'waktu_pemberian' => $request->waktu_pemberian[$i]
                         ]
                     );
+                $total_cost_farmasi += CustomHelpers::parseNumber($request->total[$i]);
                 RiwayatPasien::where('id', $request->riwayatPasienId)
                     ->update(
                         [
                             'log_status' => 'Done'
                         ]
                     );
-                
-                DB::commit();
-                $response = [
-                    'status' => true,
-                    'message' => 'Berhasil menyimpan data'
-                ];
-            } catch (\Exception $e) {
-                DB::rollback();
-                $response = [
-                    'status' => false,
-                    'message' => 'Gagal mengedit data'
-                ];
-                throw $e;
             }
+            RiwayatPasien::where('id', $request->riwayatPasienId)
+                ->update(
+                    [
+                        'total_cost' => CustomHelpers::parseNumber($total_cost_farmasi)
+                    ]
+                );
+            DB::commit();
+            $response = [
+                'status' => true,
+                'message' => 'Data berhasil disimpan'
+            ];
+        } catch (\Exception $e) {
+            DB::rollback();
+            $response = [
+                'status' => false,
+                'message' => 'Gagal mengedit data'
+            ];
+            throw $e;
         }
 
         return response()->json($response);
