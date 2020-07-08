@@ -13,7 +13,14 @@
         input::-webkit-inner-spin-button {
             /* display: none; <- Crashes Chrome on hover */
             -webkit-appearance: none;
-            margin: 0; /* <-- Apparently some margin are still there even though it's hidden */
+            margin: 0; 
+            /* <-- Apparently some margin are still there even though it's hidden */
+        }
+
+        @media (max-width: 769px) {
+            .steps {
+                display: none;
+            }
         }
     </style>
 @endsection
@@ -27,36 +34,20 @@
             </div>
             <div id="pendaftaran-online">
                 <form method="POST" id="signup-form" class="signup-form" enctype="multipart/form-data">
-                    <h3 id="test">
+                   
+                    <h3 id="test" style="display: none;">
                         Langah 1
                     </h3>
                     <fieldset data-step="0">
                         <div>
                             <h2 class="text-center mb-5">Saudara Sebagai?</h2>
                             <div class="row justify-content-md-center">
-                                <div class="col-md-2"></div>
-                                <div class="col-md-3 text-center">
-                                    <div class="card">
-                                        <!-- <div class="card-body">
-                                            <i id="check-pasien-lama" class="text-success" style="font-size: 20px;"></i>
-                                        </div> -->
-                                        <div class="card-footer">
-                                            <button role="menuitem" class="btn btn-primary" id="saya-pasien-lama" type="button">Saya Pasien Lama</button>
-                                        </div>
-                                    </div>
+                                <div class="col-md-4 text-center">
+                                    <button class="btn btn-primary btn-lg" id="saya-pasien-lama" type="button" style="margin: 10px 0px; width: 100%;">Saya Pasien Lama</button>
                                 </div>
-                                <div class="col-md-2"></div>
-                                <div class="col-md-3 text-center">
-                                    <div class="card">
-                                        <!-- <div class="card-body">
-                                            <i id="check-pasien-baru" class="text-success" style="font-size: 20px;"></i>
-                                        </div> -->
-                                        <div class="card-footer">
-                                            <button class="btn btn-primary" id="saya-pasien-baru" type="button">Saya Pasien Baru</button>
-                                        </div>
-                                    </div>
+                                <div class="col-md-4 text-center">
+                                    <button class="btn btn-primary btn-lg" id="saya-pasien-baru" type="button" style="margin: 10px 0px; width: 100%;">Saya Pasien Baru</button>
                                 </div>
-                                <div class="col-md-2"></div>
                             </div>
                         </div>
                     </fieldset>
@@ -308,6 +299,7 @@
                             </div>
                         </div>
                     </fieldset>
+
                     <h3 id="test">
                         Konfirmasi
                     </h3>
