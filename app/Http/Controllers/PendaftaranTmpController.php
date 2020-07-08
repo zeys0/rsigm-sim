@@ -243,6 +243,10 @@ class PendaftaranTmpController extends Controller
         $html2pdf       = new Html2Pdf('P', 'BUSINESS_CARD_ISO7810', 'en');
         ob_end_clean();
         $html2pdf->writeHTML($content);
-        $html2pdf->output($filename);
+        if (isset($request->dl)) {
+            $html2pdf->output($filename, 'D');
+        } else {
+            $html2pdf->output($filename);
+        }
     }
 }

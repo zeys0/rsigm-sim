@@ -30,16 +30,16 @@
                     <h3 id="test">
                         Langah 1
                     </h3>
-                    <fieldset>
+                    <fieldset data-step="0">
                         <div>
                             <h2 class="text-center mb-5">Saudara Sebagai?</h2>
                             <div class="row justify-content-md-center">
                                 <div class="col-md-2"></div>
                                 <div class="col-md-3 text-center">
                                     <div class="card">
-                                        <div class="card-body">
+                                        <!-- <div class="card-body">
                                             <i id="check-pasien-lama" class="text-success" style="font-size: 20px;"></i>
-                                        </div>
+                                        </div> -->
                                         <div class="card-footer">
                                             <button role="menuitem" class="btn btn-primary" id="saya-pasien-lama" type="button">Saya Pasien Lama</button>
                                         </div>
@@ -48,9 +48,9 @@
                                 <div class="col-md-2"></div>
                                 <div class="col-md-3 text-center">
                                     <div class="card">
-                                        <div class="card-body">
+                                        <!-- <div class="card-body">
                                             <i id="check-pasien-baru" class="text-success" style="font-size: 20px;"></i>
-                                        </div>
+                                        </div> -->
                                         <div class="card-footer">
                                             <button class="btn btn-primary" id="saya-pasien-baru" type="button">Saya Pasien Baru</button>
                                         </div>
@@ -64,7 +64,7 @@
                     <h3 id="test">
                         Langkah 2
                     </h3>
-                    <fieldset>
+                    <fieldset data-step="1">
                         <div class="bagian-pasien-lama" style="display: none">
                             <div class="row justify-content-md-center">
                                 <div class="col-md-7">
@@ -284,7 +284,7 @@
                     <h3 id="test">
                         Langkah 3
                     </h3>
-                    <fieldset>
+                    <fieldset data-step="2">
                         <div class="field-3-pasien-baru" style="display: none;">
                             <h2 class="text-center mb-5">Pilih Unit/ Poli dan Tanggal Kunjungan</h2>
                             <div style="padding: 0 6em">
@@ -310,7 +310,7 @@
                     <h3 id="test">
                         Konfirmasi
                     </h3>
-                    <fieldset>
+                    <fieldset data-step="3">
                         <div class="field-4-pasien-baru" style="display : none">
                             <h2 class="text-center mb-2">Halaman Konfirmasi</h2>
                             <h4 class="text-center mb-5">Pastikan data yang saudara isi benar</h4>
@@ -465,8 +465,11 @@
 
 <script>
     $(document).ready(function() {
+
+        // var wizard = $('.signup-form').steps({});
+
         $('#saya-pasien-lama').on('click', function() {
-            $('.actions').css('display', 'block');
+            $('.signup-form').steps('next', {});
             $('#check-pasien-lama').addClass('fas fa-check');
             $('#check-pasien-baru').removeClass('fas fa-check');
             $('.bagian-pasien-lama').css('display', 'block');
@@ -475,14 +478,17 @@
             $('.field-4-pasien-baru').css('display', 'none');
             $('.field-4-pasien-lama').css('display', 'block');
         });
+
         $('#saya-pasien-baru').on('click', function() {
-            $('.actions').css('display', 'block');
+            $('.signup-form').steps('next', {});
             $('#check-pasien-baru').addClass('fas fa-check');
             $('#check-pasien-lama').removeClass('fas fa-check');
             $('.bagian-pasien-baru').css('display', 'block');
             $('.field-3-pasien-baru').css('display', 'block');
             $('.field-4-pasien-baru').css('display', 'block');
             $('.bagian-pasien-lama').css('display', 'none');
+            $('.field-4-pasien-lama').css('display', 'none');
+            $('.actions').css('display', 'block');
         });
     })
 </script>
@@ -788,7 +794,7 @@
 
                                 var tombol_kartu = '<div class="row">' +
                                     '<div class="col">' +
-                                        '<a href="/pendaftaranOnline/cetak?id='+response.data.log_pendaftaran_today[i].id+'" style="text-decoration: none;"><div class="btn btn-status" style="margin:20px 0px;">Download Kartu Pendaftaran</div></a>'+
+                                        '<a href="/pendaftaranOnline/cetak?dl=true&id='+response.data.log_pendaftaran_today[i].id+'" style="text-decoration: none;"><div class="btn btn-status" style="margin:20px 0px;">Download Kartu Pendaftaran</div></a>'+
                                     '</div>'+
                                     '<div class="col">'+
                                         '<a href="/pendaftaranOnline/cetak?id='+response.data.log_pendaftaran_today[i].id+'" style="text-decoration: none;" target="_blank"><div class="btn btn-status" style="margin:20px 0px;">Cetak Kartu Pendaftaran</div></a>'+
@@ -993,7 +999,7 @@
 
                                 var tombol_kartu = '<div class="row">'+
                                     '<div class="col">'+
-                                        '<a href="/pendaftaranOnline/cetak?id='+response.data.id+'" style="text-decoration: none;"><div class="btn btn-status" style="margin:20px 0px;">Download Kartu Pendaftaran</div></a>'+
+                                        '<a href="/pendaftaranOnline/cetak?dl=true&id='+response.data.id+'" style="text-decoration: none;"><div class="btn btn-status" style="margin:20px 0px;">Download Kartu Pendaftaran</div></a>'+
                                     '</div>'+
                                     '<div class="col">'+
                                         '<a href="/pendaftaranOnline/cetak?id='+response.data.id+'" style="text-decoration: none;" target="_blank"><div class="btn btn-status" style="margin:20px 0px;">Cetak Kartu Pendaftaran</div></a>'+
