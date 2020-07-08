@@ -113,8 +113,6 @@
                                         <div class="bg-info p-2 text-center"><span class="text-white" id="konfirmasi-lama-terdaftar-unit_id"></span></div>
                                         <h5 class="mt-3">Pada Tanggal</h5>
                                         <div class="bg-info p-2 text-center"><span class="text-white" id="konfirmasi-lama-terdaftar-tanggal_kunjungan"></span></div>
-                                        <h5 class="mt-3">Perkiraan Jam Periksa</h5>
-                                        <div class="bg-info p-2 text-center">Periksa</div>
                                         <div class="title-field">Klik Selanjutnya untuk mencetak kartu pendaftaran</div>
                                     </div>
                                 </div>
@@ -303,7 +301,7 @@
                                 <div class="form-group form-inline form-pasien-baru">
                                     <label class="col-md-4 col-form-label pl-0 pl-0" style="text-align: left;">Tanggal Kunjungan</label>
                                     <div class="col-md-8 p-0">
-                                        <input type="date" class="form-control input-full" name="tanggal_kunjungan" placeholder="Tanggal Kunjungan" id="tanggal_kunjungan" required>
+                                        <input type="date" class="form-control input-full" name="tanggal_kunjungan" placeholder="Tanggal Kunjungan" id="tanggal_kunjungan" required value="{{ \Carbon\Carbon::now()->format('Y-m-d') }}">
                                     </div>
                                 </div>
                             </div>
@@ -393,8 +391,6 @@
                                 <div class="bg-info p-2 text-center"><span class="text-white" id="konfirmasi-unit_id"></span></div>
                                 <h5 class="mt-3">Pada Tanggal</h5>
                                 <div class="bg-info p-2 text-center"><span class="text-white" id="konfirmasi-tanggal_kunjungan"></span></div>
-                                <h5 class="mt-3">Perkiraan Jam Periksa</h5>
-                                <div class="bg-info p-2 text-center">Periksa</div>
                             </div>
                         </div>
                         <div class="field-4-pasien-lama" style="display: none;">
@@ -429,8 +425,6 @@
                                 <div class="bg-info p-2 text-center"><span class="text-white" id="konfirmasi-lama-unit_id"></span></div>
                                 <h5 class="mt-3">Pada Tanggal</h5>
                                 <div class="bg-info p-2 text-center"><span class="text-white" id="konfirmasi-lama-tanggal_kunjungan"></span></div>
-                                <h5 class="mt-3">Perkiraan Jam Periksa</h5>
-                                <div class="bg-info p-2 text-center">Periksa</div>
                             </div>
                         </div>
                     </fieldset>
@@ -894,6 +888,8 @@
             $('#konfirmasi-pekerjaan_id').html(": " + $('#pekerjaan_id option:selected').text());
             $('#konfirmasi-unit_id').html($('#unit_id option:selected').text());
             $('#konfirmasi-lama-unit_id').html($('#unit_id option:selected').text());
+            $('#konfirmasi-tanggal_kunjungan').html($('#tanggal_kunjungan').val());
+            $('#konfirmasi-lama-tanggal_kunjungan').html($('#tanggal_kunjungan').val());
         }
 
         $.each(biodata, function( index, value ) {
