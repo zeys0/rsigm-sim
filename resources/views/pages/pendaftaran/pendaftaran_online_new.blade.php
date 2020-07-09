@@ -468,8 +468,6 @@
             $('.bagian-pasien-lama').css('display', 'block');
             $('.field-3-pasien-baru').css('display', 'block');
             $('.field-4-pasien-lama').css('display', 'block');
-            $('.actions').css('display', 'block');
-            $('a[href="#next"]').hide();
             $('.signup-form').steps('next', {});
         });
 
