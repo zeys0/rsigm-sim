@@ -45,6 +45,7 @@ class LogIgdRepository implements LogRepository
 
     public function getInRange($startDate,  $endDate)
     {
+        
         return LogIgd::where(
             DB::raw('LEFT(log_igd.datetime,10)'),
             '>=',

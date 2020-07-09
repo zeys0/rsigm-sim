@@ -6,6 +6,8 @@ use App\LogSpesialis;
 use App\MasterTindakan;
 use App\MasterSpesialis;
 use App\MasterSpesialisTindakan;
+use App\LogKlinikIntegrasi;
+use App\Repositories\LogKlinikIntegrasiRepository;
 
 use App\Repositories\RiwayatPasienRepository;
 use App\Repositories\LogSpesialisRepository;
@@ -16,6 +18,7 @@ use App\Services\SpesialisService;
 use Illuminate\Http\Request;
 use App\Http\Responses\SpesialisFormResponse;
 use Illuminate\Support\Facades\DB;
+
 use Yajra\DataTables\Contracts\DataTable;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -23,12 +26,29 @@ class KlinikIntegrasiController extends Controller
 {
     public function index()
     {
-        return view('pages.spesialis.spesialis_list');
+        $data['app'] = $this->app;
+        
+        return view('pages.klinik_integrasi.trasaction_klinik_integrasi', $data);
+    }
+
+    public function getLogIgd(Request $request, LogKlinikIntegrasiRepository $logKlinikIntegrasiRepository, DatatableService $datatableService)
+    {
+        
+        $data = LogKlinikIntegrasi::with('pasien')
+            ->with('pendaftaran:id,nomor_pendaftaran');
+
+        return $datatableService->logTransaction(
+            $data,
+            function ($datum) {
+                return url('/pendaftaran/' . $datum->log_pendaftaran_id); 
+            }
+        );
     }
 
     public function list(Request $request, DatatableService $datatableService, LogSpesialisRepository $logSpesialisRepository)
     {
         $data = $logSpesialisRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir);
+        
         return $datatableService->logTransaction(
             $data,
             function ($datum) {

@@ -35,6 +35,7 @@ class RawatInapRepository implements LogRepository
      */
     public function getInRange($startDate, $endDate)
     {
+        
         return LogRawatInap::where(
             DB::raw('LEFT(`log_rawat_inap`.`datetime`, 10)'),
             '>=',
