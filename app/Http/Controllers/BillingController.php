@@ -194,19 +194,20 @@ class BillingController extends Controller
                 $html2pdf->writeHTML($content);
                 $html2pdf->output(public_path('/pdf/'.$filename), 'F');
                 
-                $user = Users::findOrFail($request->mahasiswaid);
-                $mail = [
-                    'filename' => $filename,
-                    'user' => $user
-                ];
+                if (isset($request->isFromKlinikIntegrasi)) {
+                    $user = Users::findOrFail($request->mahasiswaid);
+                    $mail = [
+                        'filename' => $filename,
+                        'user' => $user
+                    ];
 
-                if(round($user->deposit) <= 500000){
-                    // email limit saldo transaksi
-                    Mail::to($user->email)->send(new TransaksiLimitTopUpEmail($mail));
+                    if (round($user->deposit) <= 500000) {
+                        // email limit saldo transaksi
+                        Mail::to($user->email)->send(new TransaksiLimitTopUpEmail($mail));
+                    }
+                    // invoice pdf send email
+                    Mail::to($user->email)->send(new TransaksiBillingEmail($mail));
                 }
-                // invoice pdf send email
-                Mail::to($user->email)->send(new TransaksiBillingEmail($mail));
-
                 DB::commit();
                 $response = [
                     'status'    => true,
@@ -683,7 +684,7 @@ class BillingController extends Controller
                     array(),             // Array kosong
                     $dataKlinikIntegrasi[0]->idodontogram // referensi id
                 )->id;
-
+                
                 $this->RiwayatPasienRepository->create(
                     $pendaftaranId,
                     17,

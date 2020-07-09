@@ -97,7 +97,7 @@
                                         <select id="dokter_id" name="dokter_id" class="form-group input-full select2"
                                             style="width: 100%;">
                                             @foreach($dokterList as $dokter)
-                                            <option value="{{$dokter->id}}">{{$dokter->nama}}</option>
+                                            <option value="{{$dokter->id}}" @if($dokter->id == $logRujukanEksternal->dokter_id) selected="selected" @endif>{{$dokter->name}}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -563,7 +563,7 @@
     });
 
     $(document).ready(function () {
-        $('#select2-dokter_id-container').text("{{$dataDokter->nama}}");
+        $('#select2-dokter_id-container').text("{{$dataDokter->name}}");
     });
 
     $('#btn-tambah').on('click', function () {
