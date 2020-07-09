@@ -64,7 +64,7 @@
                                         <div class="title-field col-md-12 text-center">Silahkan isi nomor KTP / SIM / PASSPORT Saudara</div>
                                         <div class="col-md-12 p-0">
                                             <div class="input-group">
-                                                <input type="number" id="nik_pasien_lama" name="nik_pasien" class="form-control" placeholder="KTP / SIM / PASSPORT" aria-label="" aria-describedby="basic-addon1">
+                                                <input type="number" id="nik_pasien_lama" name="nik_pasien_lama" class="form-control" placeholder="KTP / SIM / PASSPORT" aria-label="" aria-describedby="basic-addon1">
                                                 <div class="input-group-prepend">
                                                     <button id="btn-cari" class="btn btn-purple" type="button">Cari Data</button>
                                                 </div>
@@ -468,6 +468,8 @@
             $('.bagian-pasien-lama').css('display', 'block');
             $('.field-3-pasien-baru').css('display', 'block');
             $('.field-4-pasien-lama').css('display', 'block');
+            $('.actions').css('display', 'block');
+            $('a[href="#next"]').hide();
             $('.signup-form').steps('next', {});
         });
 
@@ -478,6 +480,7 @@
             $('.field-3-pasien-baru').css('display', 'block');
             $('.field-4-pasien-baru').css('display', 'block');
             $('.actions').css('display', 'block');
+            $('a[href="#next"]').show();
             $('.signup-form').steps('next', {});
         });
     })
@@ -820,6 +823,7 @@
     });
 
     function status_tercatat() {
+        $('a[href="#next"]').show();
         $('.actions').css('display', 'block');
         $('.nik_telah_tercatat').css('display', 'block');
         $('.nik_telah_tercatat :input').attr("disabled", false);
