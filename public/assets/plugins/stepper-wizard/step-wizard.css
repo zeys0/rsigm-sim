@@ -46,6 +46,13 @@ display-flex, .select-icon, .select-icon i, .form-radio input + label figure, .f
       margin: 15px;
     }
 
+    .title-dekstop {
+      display: block;
+    }
+    .title-mobile {
+      display: none;
+    }
+
       fieldset {
         border: none;
         margin: 0px;
@@ -193,6 +200,10 @@ display-flex, .select-icon, .select-icon i, .form-radio input + label figure, .f
           -ms-border-radius: 5px; 
     }
 
+    .form-pendaftaran {
+      padding: 0 6em;
+    }
+
     .btn-btn-Selanjutnya:hover {
       cursor: pointer;
     }
@@ -228,6 +239,13 @@ display-flex, .select-icon, .select-icon i, .form-radio input + label figure, .f
       .container {
         width: calc(100% - 40px);
         max-width: 100%; }
+
+      .title-dekstop {
+        display: block;
+      }
+      .title-mobile {
+        display: none;
+      }
     
       .form-group-flex {
         width: 310px; } }
@@ -235,20 +253,34 @@ display-flex, .select-icon, .select-icon i, .form-radio input + label figure, .f
       .main-panel>.content {
         height: 100%;
       }
+      .title-dekstop {
+        display: none;
+      }
+      .title-mobile {
+        display: block;
+      }
+      .container {
+        background:none;
+        box-shadow:none;
+        -webkit-box-shadow:none;
+      }
       .actions ul li a {
         width: 111px;
         height: 41px;
+      }
+      .form-pendaftaran {
+        padding: 0;
       }
       .actions {
         padding-right: 0px;
         padding-left: 0px;
       }
       .steps ul, .form-row {
-        flex-direction: column;
-        -moz-flex-direction: column;
-        -webkit-flex-direction: column;
-        -o-flex-direction: column;
-        -ms-flex-direction: column; }
+        flex-direction: none;
+        -moz-flex-direction: none;
+        -webkit-flex-direction: none;
+        -o-flex-direction: none;
+        -ms-flex-direction: none; }
         .steps ul li a {
           border-top: none;
           border-top-color : none;}
@@ -270,16 +302,37 @@ display-flex, .select-icon, .select-icon i, .form-radio input + label figure, .f
         width: 100%; } }
 
     @media screen and (max-width: 480px) {
+      .title-dekstop {
+        display: none;
+      }
+      .title-mobile {
+        display: block;
+      }
       .main-panel>.content {
         height: 100%;
+      }
+      .steps ul, .form-row {
+        -moz-flex-direction: none;
+        -o-flex-direction: none;
+        -ms-flex-direction: none;
+      }
+      
+      .container {
+        background:none;
+        box-shadow:none;
+        -webkit-box-shadow:none;
+      }
+      
+      .form-pendaftaran {
+        padding: 0;
       }
       .actions {
         padding-right: 0px;
         padding-left: 0px;
       }
       .signup-form {
-        padding-left: 30px;
-        padding-right: 30px; } }
+        padding-left: 0;
+        padding-right: 0; } }
     
     /*# sourceMappingURL=style.css.map */
   

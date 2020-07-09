@@ -34,9 +34,9 @@
             </div>
             <div id="pendaftaran-online">
                 <form method="POST" id="signup-form" class="signup-form" enctype="multipart/form-data">
-                   
-                    <h3 id="test" style="display: none;">
-                        Langah 1
+                    <h3 id="test">
+                        <div class="title-dekstop">Daftar Pasien <span class="img"></span></div>
+                        <div class="title-mobile">Daftar <span class="img"></span></div>
                     </h3>
                     <fieldset data-step="0">
                         <div>
@@ -53,7 +53,8 @@
                     </fieldset>
 
                     <h3 id="test">
-                        Langkah 2
+                        <div class="title-dekstop">Biodata Pasien <span class="img"></span></div>
+                        <div class="title-mobile">Biodata <span class="img"></span></div>
                     </h3>
                     <fieldset data-step="1">
                         <div class="bagian-pasien-lama" style="display: none">
@@ -112,7 +113,7 @@
 
                         <div class="bagian-pasien-baru" style="display: none;">
                             <h2 class="text-center mb-5">Formulir Pendaftaran Pasien Baru</h2>
-                            <div style="padding: 0 6em">
+                            <div class="form-pendaftaran">
                                 <h4 class="text-left" style="margin-left: 4px;">Data Diri</h4>
                                 <div class="form-group form-inline form-pasien-baru form-error">
                                     <label class="col-md-4 col-form-label pl-0" style="text-align: left;">KTP / SIM / PASSPORT</label>
@@ -274,7 +275,8 @@
                     </fieldset>
 
                     <h3 id="test">
-                        Langkah 3
+                        <div class="title-dekstop">Pilih Unit / Poli <span class="img"></span></div>
+                        <div class="title-mobile">Poli <span class="img"></span></div>
                     </h3>
                     <fieldset data-step="2">
                         <div class="field-3-pasien-baru" style="display: none;">
@@ -301,7 +303,8 @@
                     </fieldset>
 
                     <h3 id="test">
-                        Konfirmasi
+                        <div class="title-dekstop">Konfirmasi Pendaftaran <span class="img"></span></div>
+                        <div class="title-mobile">Print <span class="img"></span></div>
                     </h3>
                     <fieldset data-step="3">
                         <div class="field-4-pasien-baru" style="display : none">
