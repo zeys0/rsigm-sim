@@ -64,7 +64,7 @@
                                         <div class="title-field col-md-12 text-center">Silahkan isi nomor KTP / SIM / PASSPORT Saudara</div>
                                         <div class="col-md-12 p-0">
                                             <div class="input-group">
-                                                <input type="number" id="nik_pasien_lama" name="nik_pasien" class="form-control" placeholder="KTP / SIM / PASSPORT" aria-label="" aria-describedby="basic-addon1">
+                                                <input type="number" id="nik_pasien_lama" name="nik_pasien_lama" class="form-control" placeholder="KTP / SIM / PASSPORT" aria-label="" aria-describedby="basic-addon1">
                                                 <div class="input-group-prepend">
                                                     <button id="btn-cari" class="btn btn-purple" type="button">Cari Data</button>
                                                 </div>
@@ -161,7 +161,7 @@
                                 <div class="form-group form-inline form-pasien-baru">
                                     <label class="col-md-4 col-form-label pl-0" style="text-align: left;">Tanggal Lahir</label>
                                     <div class="col-md-8 p-0">
-                                        <input type="date" id="tanggal_lahir" name="tanggal_lahir" class="form-control input-full tanggal" placeholder="Tanggal Lahir" value="{{ date('d-m-Y') }}" onchange="getUmur();">
+                                        <input type="text" id="tanggal_lahir" name="tanggal_lahir" class="form-control input-full tanggal" placeholder="Tanggal Lahir" onchange="getUmur();">
                                         <span id="informasi_umur" style="font-weight: bold; color: green;">Umur : 0 Tahun.</span>
                                     </div>
                                 </div>
@@ -295,7 +295,7 @@
                                 <div class="form-group form-inline form-pasien-baru">
                                     <label class="col-md-4 col-form-label pl-0 pl-0" style="text-align: left;">Tanggal Kunjungan</label>
                                     <div class="col-md-8 p-0">
-                                        <input type="date" class="form-control input-full" name="tanggal_kunjungan" placeholder="Tanggal Kunjungan" id="tanggal_kunjungan" required value="{{ \Carbon\Carbon::now()->format('Y-m-d') }}">
+                                        <input type="text" class="form-control input-full tanggal" name="tanggal_kunjungan" placeholder="Tanggal Kunjungan" id="tanggal_kunjungan" required value="{{ date('Y-m-d', strtotime(now())) }}">
                                     </div>
                                 </div>
                             </div>
@@ -345,19 +345,19 @@
                                             </tr>
                                             <tr>
                                                 <td>Provinsi</td>
-                                                <td id="konfirmasi-provinsi-pasien">:</td>
+                                                <td id="konfirmasi-provinsi_id-pasien">:</td>
                                             </tr>
                                             <tr>
                                                 <td>Kota</td>
-                                                <td id="konfirmasi-kota-pasien">:</td>
+                                                <td id="konfirmasi-kota_id-pasien">:</td>
                                             </tr>
                                             <tr>
                                                 <td>Kecamatan</td>
-                                                <td id="konfirmasi-kecamatan-pasien">:</td>
+                                                <td id="konfirmasi-kecamatan_id-pasien">:</td>
                                             </tr>
                                             <tr>
                                                 <td>Kelurahan</td>
-                                                <td id="konfirmasi-kelurahan-pasien">:</td>
+                                                <td id="konfirmasi-kelurahan_id-pasien">:</td>
                                             </tr>
                                             <tr>
                                                 <td>Alamat</td>
@@ -468,6 +468,8 @@
             $('.bagian-pasien-lama').css('display', 'block');
             $('.field-3-pasien-baru').css('display', 'block');
             $('.field-4-pasien-lama').css('display', 'block');
+            $('.actions').css('display', 'block');
+            $('a[href="#next"]').hide();
             $('.signup-form').steps('next', {});
         });
 
@@ -478,6 +480,7 @@
             $('.field-3-pasien-baru').css('display', 'block');
             $('.field-4-pasien-baru').css('display', 'block');
             $('.actions').css('display', 'block');
+            $('a[href="#next"]').show();
             $('.signup-form').steps('next', {});
         });
     })
@@ -531,7 +534,6 @@
         );
 
         $container.find(".select2-result-repository__title").text(repo.nama);
-        $('#konfirmasi-provinsi-pasien').html(": " + repo.nama);
 
         return $container;
     }
@@ -583,7 +585,6 @@
 
         $container.find(".select2-result-repository__title").text(repo.nama);
         $container.find(".select2-result-repository__address").append('PROVINSI : ' + repo.wilayah_provinsi.nama);
-        $('#konfirmasi-kota-pasien').html(": " + repo.nama);
 
         return $container;
     }
@@ -639,7 +640,6 @@
         $container.find(".select2-result-repository__address").append('PROVINSI : ' + repo.wilayah_kota.wilayah_provinsi
             .nama);
         $container.find(".select2-result-repository__birthday").append('KOTA : ' + repo.wilayah_kota.nama);
-        $('#konfirmasi-kecamatan-pasien').html(": " + repo.nama);
         return $container;
     }
 
@@ -698,7 +698,6 @@
         $container.find(".select2-result-repository__birthday").append('KOTA : ' + repo.wilayah_kecamatan.wilayah_kota
             .nama);
         $container.find(".select2-result-repository__phone").append('KECAMATAN : ' + repo.wilayah_kecamatan.nama);
-        $('#konfirmasi-kelurahan-pasien').html(": " + repo.nama);
         return $container;
     }
 
@@ -824,6 +823,7 @@
     });
 
     function status_tercatat() {
+        $('a[href="#next"]').show();
         $('.actions').css('display', 'block');
         $('.nik_telah_tercatat').css('display', 'block');
         $('.nik_telah_tercatat :input').attr("disabled", false);
@@ -901,7 +901,7 @@
                     var selected = $('#'+ value.name).select2('data');
                     if(selected) {
                         $('.'+ value.name).html(selected[0].nama);
-                        $('#konfirmasi-'+ value.name).html(": " + selected[0].nama);
+                        $('#konfirmasi-'+ value.name + '-pasien').html(": " + selected[0].nama);
                     }
                 })
             } else if ( value.type == 'select' ) {
@@ -1066,6 +1066,11 @@
             $('a[href="#next"]').show();
             $('.actions').css('display', 'none');
         }
-    })
+    });
+
+    $('.tanggal').datepicker({
+        format: "yyyy-mm-dd",
+        autoclose: true
+    });
 </script>
 @endpush
