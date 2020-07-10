@@ -31,7 +31,7 @@ class KlinikIntegrasiController extends Controller
         return view('pages.klinik_integrasi.trasaction_klinik_integrasi', $data);
     }
 
-    public function getLogIgd(Request $request, LogKlinikIntegrasiRepository $logKlinikIntegrasiRepository, DatatableService $datatableService)
+    public function getLogKlinikIntegrasi(Request $request, LogKlinikIntegrasiRepository $logKlinikIntegrasiRepository, DatatableService $datatableService)
     {
         
         $data = LogKlinikIntegrasi::with('pasien')
