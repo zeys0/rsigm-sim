@@ -560,7 +560,7 @@ Route::group(
         Route::prefix('klinikIntegrasi')->group(
             function () {
                 Route::get('', 'KlinikIntegrasiController@index');
-                Route::post('store', 'KlinikIntegrasiController@getLogIgd');
+                Route::post('store', 'KlinikIntegrasiController@getLogKlinikIntegrasi');
 
                 // Route::get('report', 'KlinikIntegrasiController@report');
                 // Route::post('list', 'KlinikIntegrasiController@list');
