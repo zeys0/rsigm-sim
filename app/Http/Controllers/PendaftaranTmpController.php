@@ -170,8 +170,8 @@ class PendaftaranTmpController extends Controller
     {
         if ($request->ajax()) {
             if ($request->tanggal_awal_online != '' && $request->tanggal_akhir_online != '') {
-                $dataPendaftaranOnline = LogPendaftaranTemp::where(DB::raw('LEFT(datetime, 10)'), '>=', $request->tanggal_awal_online)
-                    ->where(DB::raw('LEFT(datetime, 10)'), '<=', $request->tanggal_akhir_online)
+                $dataPendaftaranOnline = LogPendaftaranTemp::where(DB::raw('LEFT(datetime, 10)'), '>=', date('Y-m-d', strtotime($request->tanggal_awal_online)))
+                    ->where(DB::raw('LEFT(datetime, 10)'), '<=', date('Y-m-d', strtotime($request->tanggal_akhir_online))) 
                     ->where('deleted_at', '=', null)->get();
             } else {
                 $today = Carbon::now();
@@ -179,7 +179,7 @@ class PendaftaranTmpController extends Controller
                     ->whereMonth('datetime', '=', $today->month)
                     ->whereDay('datetime', '=', $today->day)
                     ->where('deleted_at', '=', null)->get();
-            }
+            } 
             return Datatables::of($dataPendaftaranOnline)
                 ->addColumn(
                     'action',
