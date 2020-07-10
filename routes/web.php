@@ -560,14 +560,16 @@ Route::group(
         Route::prefix('klinikIntegrasi')->group(
             function () {
                 Route::get('', 'KlinikIntegrasiController@index');
-                Route::get('report', 'KlinikIntegrasiController@report');
-                Route::post('list', 'KlinikIntegrasiController@list');
-                Route::post('list-antrian', 'KlinikIntegrasiController@listAntrian');
-                Route::post('update', 'KlinikIntegrasiController@update');
-                Route::post('deleteImage', 'KlinikIntegrasiController@deleteImage');
-                Route::get('print/excel', 'MasterPrintLaporanController@lapRadiologiToExcel');
-                Route::get('print/pdf', 'MasterPrintLaporanController@lapRadiologiToPdf');
-                Route::get('{id}', 'KlinikIntegrasiController@show');
+                Route::post('store', 'KlinikIntegrasiController@getLogKlinikIntegrasi');
+
+                // Route::get('report', 'KlinikIntegrasiController@report');
+                // Route::post('list', 'KlinikIntegrasiController@list');
+                // Route::post('list-antrian', 'KlinikIntegrasiController@listAntrian');
+                // Route::post('update', 'KlinikIntegrasiController@update');
+                // Route::post('deleteImage', 'KlinikIntegrasiController@deleteImage');
+                // Route::get('print/excel', 'MasterPrintLaporanController@lapRadiologiToExcel');
+                // Route::get('print/pdf', 'MasterPrintLaporanController@lapRadiologiToPdf');
+                // Route::get('{id}', 'KlinikIntegrasiController@show');
             }
         );
 

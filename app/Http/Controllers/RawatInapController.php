@@ -31,7 +31,7 @@ class RawatInapController extends Controller
 
     public function list(Request $request, DatatableService $datatableService, RawatInapRepository $RawatInapRepository)
     {
-
+        
         $data = $RawatInapRepository->getInRangeWithStatusFilter($request->tanggal_awal, $request->tanggal_akhir, $request->status_finalisasi, $request->filter_pasien);
         
         return $datatableService->logTransaction(

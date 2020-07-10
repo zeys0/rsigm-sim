@@ -2,7 +2,7 @@
 
 namespace App\Services;
 
-use App\LogRawatInap;
+use App\LogKlinikIntegrasi;
 use App\Models\LogType;
 use App\Models\StatusTransaksi;
 use App\Repositories\RiwayatPasienRepository;
@@ -23,6 +23,27 @@ class KlinikIntegrasiService
      */
     public function createKlinikIntegrasi(int $pendaftaranId, int $userId, int $pasienId, int $unitId)
     {
-        return ;
+        $logId = LogKlinikIntegrasi::create(
+            [
+                'log_pendaftaran_id' => $pendaftaranId,
+                'datetime' => date('Y-m-d H:i:s'),
+                'user_id' => $userId,
+                'pasien_id' => $pasienId,
+                'unit_id'  => $unitId,
+                'information' => '[]',
+                'status' => StatusTransaksi::READY,
+            ]
+        )->id;
+
+        return $this->riwayatPasienRepository->create(
+            $pendaftaranId,
+            $unitId,
+            $pasienId,
+            '',
+            LogType::KLINIK_INTEGRASI,
+            'log_klinik_integrasi',
+            $logId,
+            ''
+        );
     }
 }
