@@ -16,16 +16,11 @@
             margin: 0; 
             /* <-- Apparently some margin are still there even though it's hidden */
         }
-
-        /* @media (max-width: 769px) {
-            .steps {
-                display: none;
-            }
-        } */
     </style>
 @endsection
 
 @section('body')
+    <div id="preloader"><img src="http://localhost:8000/assets/img/favicon-min.png" class="star-preloader"></div>
     <div class="main">
         <div class="container">
             <div style="padding-top:30px;">
@@ -36,7 +31,7 @@
                 <form method="POST" id="signup-form" class="signup-form" enctype="multipart/form-data">
                     <h3 id="test">
                         <div class="title-dekstop">Daftar Pasien <span class="img"></span></div>
-                        <div class="title-mobile">Daftar <span class="img"></span></div>
+                        <div class="title-mobile">Daftar </div>
                     </h3>
                     <fieldset data-step="0">
                         <div>
@@ -54,7 +49,7 @@
 
                     <h3 id="test">
                         <div class="title-dekstop">Biodata Pasien <span class="img"></span></div>
-                        <div class="title-mobile">Biodata <span class="img"></span></div>
+                        <div class="title-mobile">Biodata </div>
                     </h3>
                     <fieldset data-step="1">
                         <div class="bagian-pasien-lama" style="display: none">
@@ -161,7 +156,7 @@
                                 <div class="form-group form-inline form-pasien-baru">
                                     <label class="col-md-4 col-form-label pl-0" style="text-align: left;">Tanggal Lahir</label>
                                     <div class="col-md-8 p-0">
-                                        <input type="text" id="tanggal_lahir" name="tanggal_lahir" class="form-control input-full tanggal" placeholder="Tanggal Lahir" onchange="getUmur();">
+                                        <input type="text" id="tanggal_lahir" name="tanggal_lahir" class="form-control input-full tanggal-lahir" autocomplete="off" placeholder="Tanggal Lahir" onchange="getUmur();">
                                         <span id="informasi_umur" style="font-weight: bold; color: green;">Umur : 0 Tahun.</span>
                                     </div>
                                 </div>
@@ -276,12 +271,12 @@
 
                     <h3 id="test">
                         <div class="title-dekstop">Pilih Unit / Poli <span class="img"></span></div>
-                        <div class="title-mobile">Poli <span class="img"></span></div>
+                        <div class="title-mobile">Poli </div>
                     </h3>
                     <fieldset data-step="2">
                         <div class="field-3-pasien-baru" style="display: none;">
                             <h2 class="text-center mb-5">Pilih Unit/ Poli dan Tanggal Kunjungan</h2>
-                            <div style="padding: 0 6em">
+                            <div class="form-pendaftaran">
                                 <div class="form-group form-inline form-pasien-baru" id="master_unit">
                                     <label class="col-md-4 col-form-label pl-0 pl-0" style="text-align: left;">Poli / Unit</label>
                                     <div class="col-md-8 p-0">
@@ -304,16 +299,16 @@
 
                     <h3 id="test">
                         <div class="title-dekstop">Konfirmasi Pendaftaran <span class="img"></span></div>
-                        <div class="title-mobile">Print <span class="img"></span></div>
+                        <div class="title-mobile">Print </div>
                     </h3>
                     <fieldset data-step="3">
                         <div class="field-4-pasien-baru" style="display : none">
                             <h2 class="text-center mb-2">Halaman Konfirmasi</h2>
                             <h4 class="text-center mb-5">Pastikan data yang saudara isi benar</h4>
-                            <div style="padding: 0 6em">
+                            <div class="form-pendaftaran">
                                 <div class="row">
-                                    <div class="col-2"></div>
-                                    <div class="col-8">
+                                    <div class="col-md-2"></div>
+                                    <div class="col-md-8">
                                         <table>
                                             <tr>
                                                 <td>KTP/ SIM/ PASSPORT</td>
@@ -381,7 +376,7 @@
                                             </tr>
                                         </table>
                                     </div>
-                                    <div class="col-2"></div>
+                                    <div class="col-md-2"></div>
                                 </div>
                                 <h5 class="mt-5">Melakukan pendaftaran untuk poli/ unit</h5>
                                 <div class="bg-info p-2 text-center"><span class="text-white" id="konfirmasi-unit_id"></span></div>
@@ -392,10 +387,10 @@
                         <div class="field-4-pasien-lama" style="display: none;">
                             <h2 class="text-center mb-2">Halaman Konfirmasi</h2>
                             <h4 class="text-center mb-5">Pastikan data yang saudara isi benar</h4>
-                            <div style="padding: 0 6em">
+                            <div class="form-pendaftaran">
                                 <div class="row">
-                                    <div class="col-2"></div>
-                                    <div class="col-8">
+                                    <div class="col-md-2"></div>
+                                    <div class="col-md-8">
                                         <table>
                                             <tr>
                                                 <td>Nama Lengkap</td>
@@ -415,7 +410,7 @@
                                             </tr>
                                         </table>
                                     </div>
-                                    <div class="col-2"></div>
+                                    <div class="col-md-2"></div>
                                 </div>
                                 <h5 class="mt-5">Melakukan pendaftaran untuk poli/ unit</h5>
                                 <div class="bg-info p-2 text-center"><span class="text-white" id="konfirmasi-lama-unit_id"></span></div>
@@ -453,6 +448,7 @@
         </div>
     </div>
 @endsection
+
 @push('javascript')
 <script src="{{ asset('assets/plugins/stepper-wizard/jquery.validate.min.js') }}"></script>
 <script src="{{ asset('assets/plugins/stepper-wizard/additional-methods.min.js') }}"></script>
@@ -461,7 +457,7 @@
 
 <script>
     $(document).ready(function() {
-
+        $('#preloader').hide();
         $('#saya-pasien-lama').on('click', function() {
             $('.field-4-pasien-baru').css('display', 'none');
             $('.bagian-pasien-baru').css('display', 'none');
@@ -487,6 +483,7 @@
 </script>
 
 <script>
+    
     var idPendaftaran; 
     $('.select2').select2();
 
@@ -1068,6 +1065,11 @@
         }
     });
 
+    $('.tanggal-lahir').datepicker({
+        format: "yyyy-mm-dd",
+        startView:"years",
+        autoclose: true
+    });
     $('.tanggal').datepicker({
         format: "yyyy-mm-dd",
         autoclose: true
