@@ -134,17 +134,17 @@
                 </button>
             </div>
             <div class="modal-body" id="modal-body">
-                <div class="row mb-3 ml-2 d-flex align-items-end">
+                <div class="row mb-3 ml-2 d-flex align-items-end"> 
                     <div class="form-group col-2">
                         <label for="tanggal_awal_online">Tanggal awal</label>
-                        <input type="date" name="tanggal_awal_online" id="tanggal_awal_online" class="form-control">
+                        <input type="text" name="tanggal_awal_online" id="tanggal_awal_online" class="form-control tanggal" autocomplete="off" value="{{ date('d-m-Y') }}">
                     </div>
                     <div class="form-group col-2">
                         <label for="tanggal_akhir_online">Tanggal akhir</label>
-                        <input type="date" name="tanggal_akhir_online" id="tanggal_akhir_online" class="form-control">
+                        <input type="text" name="tanggal_akhir_online" id="tanggal_akhir_online" class="form-control input-full tanggal" autocomplete="off" value="{{ date('d-m-Y') }}"> 
                     </div>
                     <div class="form-group col-2">
-                        <button id="btn-filter-online" class="btn btn-success">Filter</button>
+                        <button id="btn-filter-online" class="btn btn-success">Filter</button> 
                     </div>
                 </div>
                 <div class="table-responsive">
@@ -155,6 +155,8 @@
                                 <th style="text-align: center; vertical-align: middle;">No. Pendaftaran</th>
                                 <th style="text-align: center; vertical-align: middle;">NIK</th>
                                 <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
+                                <th style="text-align: center; vertical-align: middle;">Unit</th>
+                                <th style="text-align: center; vertical-align: middle;">Tanggal Kunjungan</th>
                                 <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i>
                             </tr>
                         </thead>
@@ -203,6 +205,7 @@
             data_pendaftaran_online();
         });
 
+
         $('#data-pendaftaran-online tbody').on('click', 'tr', function() {
             if($(this).hasClass('bg-info')) {
                 $(this).removeClass('bg-info');
@@ -240,7 +243,7 @@
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
-                url: "{{url('pendaftaran/getDataPendaftaranOnline')}}",
+                url: "{{ action('PendaftaranTmpController@getDataPendaftaranOnline') }}",
                 method: 'POST',
                 data: {
                     tanggal_awal_online: $('#tanggal_awal_online').val(),
@@ -248,10 +251,12 @@
                 }
             },
             columns: [
-                { data: 'DT_RowIndex', class: 'text-center', width: '20px', orderable: false, searchable: false },
+                { data: 'DT_RowIndex', class: 'text-center', width: '20px', orderable: false, searchable: false }, 
                 { data: 'nomor_pendaftaran', class: 'text-center', width: '120px' },
                 { data: 'pasien_ktp', defaultContent:'Belum terdaftar' },
                 { data: 'pasien_name' },
+                { data: 'poli_unit', class:'text-center',  width: '100px' },
+                { data: 'tanggal_kunjungan', class:'text-center', width: '150px'},
                 { data: 'action', class: 'text-center', width: '20px', orderable: false, searchable: false }
             ]
         });
@@ -272,7 +277,7 @@
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
-                url: "pendaftaran/store",
+                url: "{{ action('PendaftaranController@dataPendaftaranPasien') }}",
                 method: 'POST',
             },
             columns: [
@@ -359,7 +364,7 @@
         $('#overlay').show();
         var id = $(this).data('id');
         $.ajax({
-            url: "{{ url('pendaftaran/importData') }}",
+            url: "{{ action('PendaftaranTmpController@importDataToPendaftaran') }}",
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },

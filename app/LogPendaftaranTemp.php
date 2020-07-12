@@ -30,7 +30,9 @@ class LogPendaftaranTemp extends Model
         'pasien_ktp',
         'pasien_kelamin',
         'pasien_alamat',
-        'pasien_tanggal_lahir'
+        'pasien_tanggal_lahir', 
+        'tanggal_kunjungan', 
+        'poli_unit'
     ];
 
     public function pasien()
@@ -77,6 +79,11 @@ class LogPendaftaranTemp extends Model
         }
     }
 
+    public function getPoliUnitAttribute()
+    {
+        return $this->master_unit->unit;
+    }
+
     public function getPasienKelaminAttribute()
     {
         if ($this->nomor_rm != '') {
@@ -84,6 +91,11 @@ class LogPendaftaranTemp extends Model
         } else {
             return $this->pasienTemp->kelamin;
         }
+    }
+
+    public function getTanggalKunjunganAttribute()
+    {
+        return Carbon::create(date('Y-m-d', strtotime($this->datetime)))->locale('id')->isoFormat('Do MMMM YYYY') ;
     }
 
     public function getPasienTanggalLahirAttribute()
@@ -117,4 +129,5 @@ class LogPendaftaranTemp extends Model
     {
         return $this->belongsTo('App\MasterUnit', 'unit_id', 'id');
     }
+
 }
