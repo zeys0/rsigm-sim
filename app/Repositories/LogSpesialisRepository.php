@@ -134,10 +134,19 @@ class LogSpesialisRepository implements LogRepository
     {
         DB::beginTransaction();
         try {
-            $jenisTarif  = MasterUnit::where('id', $request->unit_id)->value('tarif_jenis_id');
-            $masterTarif = MasterTarif::where('tindakan_id', $request->tindakan_id)
-                ->where('tarif_jenis_id', $jenisTarif)
+
+            if ($request->unit_id == '13') {
+                $jenisTarif = 2;
+                $masterTarif = MasterTarif::where('tindakan_id', $request->tindakan_id)
+                ->where('tarif_jenis_id', $jenisTarif) //2 adalah tarif spesialis
                 ->first();
+            } else {
+                $jenisTarif  = MasterUnit::where('id', $request->unit_id)->value('tarif_jenis_id'); 
+                $masterTarif = MasterTarif::where('tindakan_id', $request->tindakan_id)
+                    ->where('tarif_jenis_id', $jenisTarif)
+                    ->first();
+            }
+
             $LogTindakanId = LogTindakan::create(
                 [
                     'log_type'          => 'Spesialis',
