@@ -149,6 +149,7 @@
         });
 
         $('#btn-tambah').click(function () {
+            $('#spesialis_id').val(null).trigger('change');
             $('#header-modal').css('background-color', '#31CE36');
             $('#header-modal').css('color', '#fff');
             $('#modal-title').html('Tambah Data');
