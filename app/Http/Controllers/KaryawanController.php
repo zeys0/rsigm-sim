@@ -14,7 +14,7 @@ use App\MasterSpesialis;
 class KaryawanController extends Controller
 {
 
-    public function index()
+    public function index() 
     {
         $spesialis = MasterSpesialis::get();
 
@@ -49,7 +49,7 @@ class KaryawanController extends Controller
                 'password'      => bcrypt($request->nomor_induk),
                 'name'          => $request->nama,
                 'tipe'          => $request->tipe,
-                'spesialis_id'  => $request->spesialis ? $request->spesialis: null
+                'spesialis_id'  => $request->spesialis ? $request->spesialis : null
             ]
         );
 
@@ -94,7 +94,7 @@ class KaryawanController extends Controller
                         'email'        => $request->nomor_induk,
                         'username'     => $request->nomor_induk,
                         'tipe'         => $request->tipe, 
-                        'spesialis_id' => $request->spesialis ? $request->spesialis: null
+                        'spesialis_id' => $request->spesialis ? $request->spesialis : null
                     ]
                 );
             
@@ -196,6 +196,6 @@ class KaryawanController extends Controller
             ->offset($offset)
             ->limit($request->page)
             ->get();
-        return new SelectOptionResponse($karyawanOption);
+        return new SelectOptionResponse($karyawanOption); 
     }
 }
