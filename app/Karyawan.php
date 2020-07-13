@@ -17,7 +17,8 @@ class Karyawan extends Model
         'tipe',
         'name',
         'password',
-        'email'
+        'email', 
+        'spesialis_id'
     ];
 
     protected $hidden = [

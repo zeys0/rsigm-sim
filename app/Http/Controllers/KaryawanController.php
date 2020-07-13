@@ -2,28 +2,32 @@
 
 namespace App\Http\Controllers;
 
-use Datatables;
-use Illuminate\Http\Request;
-use Validator;
 use DB;
+use Datatables;
+use Validator;
+use Illuminate\Http\Request;
 use App\Http\Responses\SelectOptionResponse;
 
 use App\Karyawan;
+use App\MasterSpesialis;
 
 class KaryawanController extends Controller
 {
 
-    public function index(Request $request)
+    public function index()
     {
-        return view('pages.karyawan.data_karyawan');
-    }
+        $spesialis = MasterSpesialis::get();
 
+        return view('pages.karyawan.data_karyawan', compact('spesialis'));
+    }
+ 
     public function create(Request $request)
     {
         $validasi = array(
             'nomor_induk'       => 'required|unique:users,email',
             'nama'              => 'required',
-            'tipe'              => 'required'
+            'tipe'              => 'required',
+            'spesialis'         => 'required'
         );
 
         $validator = Validator::make($request->all(), $validasi);
@@ -40,11 +44,12 @@ class KaryawanController extends Controller
 
         $resultCreate = Karyawan::create(
             [
-                'email'     => $request->nomor_induk,
-                'username'  => $request->nomor_induk,
-                'password'  => bcrypt($request->nomor_induk),
-                'name'      => $request->nama,
-                'tipe'      => $request->tipe
+                'email'         => $request->nomor_induk,
+                'username'      => $request->nomor_induk,
+                'password'      => bcrypt($request->nomor_induk),
+                'name'          => $request->nama,
+                'tipe'          => $request->tipe,
+                'spesialis_id'  => $request->spesialis ? $request->spesialis: null
             ]
         );
 
@@ -70,7 +75,8 @@ class KaryawanController extends Controller
                 'id'                => 'required',
                 'nomor_induk'       => 'required',
                 'nama'              => 'required',
-                'tipe'              => 'required'
+                'tipe'              => 'required', 
+                'spesialis'         => 'required'
             ]
         );
 
@@ -84,10 +90,11 @@ class KaryawanController extends Controller
             $resultUpdate = Karyawan::where('id', '=', $request->id)
                 ->update(
                     [
-                        'name'      => $request->nama,
-                        'email'     => $request->nomor_induk,
-                        'username'  => $request->nomor_induk,
-                        'tipe'      => $request->tipe
+                        'name'         => $request->nama,
+                        'email'        => $request->nomor_induk,
+                        'username'     => $request->nomor_induk,
+                        'tipe'         => $request->tipe, 
+                        'spesialis_id' => $request->spesialis ? $request->spesialis: null
                     ]
                 );
             
@@ -146,10 +153,11 @@ class KaryawanController extends Controller
                 function ($data) {
                     return '<div class="btn-group">
                                 <button id="btn-ubah" class="btn btn-xs btn-warning"
-                                    data-id="'              . $data->id      . '"
-                                    data-nomor_induk="'     . $data->username. '"
-                                    data-nama="'            . $data->name    . '"
-                                    data-tipe="'            . $data->tipe    . '"
+                                    data-id="'              . $data->id           . '"
+                                    data-nomor_induk="'     . $data->username     . '"
+                                    data-nama="'            . $data->name         . '"
+                                    data-tipe="'            . $data->tipe         . '"
+                                    data-spesialis="'       . $data->spesialis_id . '"
                                     ><i class="icon-note"></i></button>
                                 <button id="btn-hapus" class="btn btn-xs btn-danger"
                                     data-id="'              . $data->id      . '"
