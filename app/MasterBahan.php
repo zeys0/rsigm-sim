@@ -26,5 +26,4 @@ class MasterBahan extends Model
     protected $hidden = [
         'deleted_at',
     ];
-
 }

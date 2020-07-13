@@ -142,11 +142,15 @@
           ]
       ]
     },
-    "7. Resep": {
+    "7. Bahan": {
+        "type":"bahan",
+        "content":[]
+    },
+    "8. Resep": {
         "type": "resep",
         "content": []
     },
-    "8. Kontrol": {
+    "9. Kontrol": {
         "type": "normal",
         "content": [
             [

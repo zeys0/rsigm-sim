@@ -62,6 +62,11 @@ class LogSpesialis extends Model
             ->orderBy('id', 'DESC');
     }
 
+    public function bahan()
+    {
+        return $this->hasMany('App\LogBahan', 'log_pendaftaran_id', 'id');
+    }
+
     public function resep()
     {
         return $this->belongsTo('App\LogResep', 'id', 'log_id')

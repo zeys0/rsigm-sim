@@ -6,6 +6,7 @@ use App\RiwayatPasien;
 use Illuminate\Contracts\Support\Responsable;
 use App\LogSpesialis;
 use App\MasterForm;
+use App\LogBahan;
 use App\LogOdontogram;
 
 class SpesialisFormResponse implements Responsable
@@ -77,6 +78,8 @@ class SpesialisFormResponse implements Responsable
             }
         }
 
+        $dataBahan     = LogBahan::where('log_id', '=', $data['log_id'])->get();
+
         if ($dataResep     = $this->spesialis->resep!=null) {
             $dataResep     = $this->spesialis->resep->resep_detail;
         } else {
@@ -85,7 +88,7 @@ class SpesialisFormResponse implements Responsable
 
         $finalisasi  = LogSpesialis::with('dokter:id,name')->where('log_pendaftaran_id', '=', $data['log_pendaftaran_id'])->first();
 
-        return compact('data', 'form', 'riwayatPasien', 'dataTindakan', 'dataOdontogram', 'dataMukosa', 'finalisasi', 'dataResep');
+        return compact('data', 'form', 'riwayatPasien', 'dataTindakan', 'dataOdontogram', 'dataMukosa', 'finalisasi', 'dataBahan', 'dataResep');
     }
 
     protected function getMergedData()

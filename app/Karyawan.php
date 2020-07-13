@@ -40,4 +40,9 @@ class Karyawan extends Model
     {
         return $this->hasMany('App\LogTindakanKaryawan', 'karyawan_id', 'id');
     }
+
+    public function log_bahan()
+    {
+        return $this->hasMany('App\LogBahan', 'karyawan_id', 'id');
+    }
 }
