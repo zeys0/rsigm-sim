@@ -158,7 +158,7 @@
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
-                url: "{{ url('spesialis/halaman/data') }}",
+                url: "{{ action('SpesialisController@dataHalaman') }}", 
                 method: 'POST',
             },
             columns: [
@@ -171,12 +171,13 @@
         });
 
         $('#btn-tambah').click(function () {
+            $('#listTindakanSpesialis tbody').empty();
             $('#header-modal').css('background-color', '#31CE36');
             $('#header-modal').css('color', '#fff');
             $('#modal-title').html('Tambah Data');
             $('#btn-simpan').html('Simpan');
             $('#btn-simpan').attr('class', 'btn btn-success');
-            $('#form-detail').attr('action', '{{ url("spesialis/halaman/store") }}')
+            $('#form-detail').attr('action', '{{ action("SpesialisController@storeHalaman") }}')
             $('#form-detail')[0].reset();
             $('#ajax-method').val('POST')
             $('#form-detail').parsley().validate();
@@ -194,7 +195,7 @@
             $.ajax({
                         type: 'ajax',
                         method: 'GET',
-                        url: '{{ url("spesialis/halaman/getDataHalaman") }}',
+                        url: '{{ action("SpesialisController@getDataHalaman") }}',
                         data: {
                             "_token": "{{ csrf_token() }}",
                             "id": id
@@ -230,7 +231,7 @@
             $('#modal-title').html('Edit Data');
             $('#btn-simpan').html('Simpan');
             $('#btn-simpan').attr('class', 'btn btn-warning');
-            $('#form-detail').attr('action', '{{ url("spesialis/halaman/update") }}' + '/' + $(this).data('id'), );
+            $('#form-detail').attr('action', '{{ action("SpesialisController@updateHalaman", ["id" => '+id+']) }}');
             $('#ajax-method').val('PUT');
             $('#id').val($(this).data('id'));
             $('#nama').val($(this).data('nama'));
@@ -261,12 +262,11 @@
                 }
             }).then((Delete) => {
                 if (Delete) {
+                    let id = $(this).data('id');
                     $.ajax({
                         type: 'ajax',
                         method: 'delete',
-                        url: '{{ url("spesialis/halaman/delete") }}' + '/' + $(this)
-                            .data(
-                                'id'),
+                        url: '{{ action("SpesialisController@deleteHalaman", ["id" => '+id+']) }}',
                         data: {
                             "_token": "{{ csrf_token() }}",
                             "id": $(this).data('id')
