@@ -40,7 +40,8 @@ class User extends Authenticatable
         'remember_token',
         'api_token',
         'users_groups_id',
-        'deposit'
+        'deposit', 
+        'spesialis_id'
     ];
 
     /**

@@ -90,6 +90,17 @@
                                     </select>
                                 </div>
                             </div>
+                            <div class="form-group form-inline">
+                                <label class="col-md-4 col-form-label" style="text-align: left;">Spesialis</label>
+                                <div class="col-md-8 p-0">
+                                    <select name="spesialis"  id="spesialis_id" class="form-control select2"  style="width: 100%;" placeholder="Spesialis"
+                                        required data-parsley-errors-messages-disabled>
+                                        @foreach($spesialis as  $dataSpesialis)
+                                            <option value="{{$dataSpesialis->id}}">{{ $dataSpesialis->nama }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </form>
@@ -107,7 +118,14 @@
 <!-- javascript body here -->
 
 <script type="text/javascript">
+
+    $('.select2').select2({
+        placeholder: "Tidak ada", 
+        allowClear: true
+    });
+
     $(document).ready(function () {
+    
 
         var tabel = $('#tabel-data').DataTable({
             paginate: true,
@@ -118,25 +136,26 @@
             order: [1, 'ASC'],
             ajax: {
                 headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
-                url: "{{ url('admin/karyawan/data') }}",
+                url: "{{  action('KaryawanController@data') }}", 
                 method: 'POST',
             },
             columns: [
-			  { data: 'DT_RowIndex',width: '40px',  class: 'text-center', orderable: false, searchable: false },
-              { data: 'username',   width: '100px', class: 'text-center' },
-              { data: 'name'        },
-              { data: 'tipe',       width: '100px'  },
-              { data: 'action',     width: '50px',  class: 'text-center', orderable: false, searchable: false }
+			    { data: 'DT_RowIndex',width: '40px',  class: 'text-center', orderable: false, searchable: false },
+                { data: 'username',   width: '100px', class: 'text-center' },
+                { data: 'name'        },
+                { data: 'tipe',       width: '100px'  },
+                { data: 'action',     width: '50px',  class: 'text-center', orderable: false, searchable: false }
             ]
         });
 
         $('#btn-tambah').click(function () {
+            $('#spesialis_id').val(null).trigger('change');
             $('#header-modal').css('background-color', '#31CE36');
             $('#header-modal').css('color', '#fff');
             $('#modal-title').html('Tambah Data');
             $('#btn-simpan').html('Simpan');
             $('#btn-simpan').attr('class', 'btn btn-success');
-            $('#form-detail').attr('action', '{{ url("admin/karyawan/create") }}')
+            $('#form-detail').attr('action', '{{ action("KaryawanController@create") }}')
             $('#form-detail')[0].reset();
             $('#form-detail').parsley().validate();
             $('#btn-simpan').attr('disabled', 'disabled');
@@ -146,14 +165,17 @@
         });
 
         $('#tabel-data').on('click', '#btn-ubah', function () {
+            $('#spesialis_id').val(null).trigger('change');
             $('#header-modal').css('background-color', '#FFAD46');
             $('#header-modal').css('color', '#fff');
             $('#modal-title').html('Edit Data');
             $('#btn-simpan').html('Simpan');
             $('#btn-simpan').attr('class', 'btn btn-warning');
-            $('#form-detail').attr('action', '{{ url("admin/karyawan/update") }}')
+            $('#form-detail').attr('action', '{{ action("KaryawanController@update") }}')
             $('#id').val($(this).data('id'));
             $('#nomor_induk').val($(this).data('nomor_induk'));
+            $('#spesialis_id').val($(this).data('spesialis'));
+            $('#spesialis_id').trigger('change');
             $('#nama').val($(this).data('nama'));
             $('#tipe').val($(this).data('tipe'));
             $('#btn-simpan').removeAttr('disabled');
@@ -187,7 +209,7 @@
                     $.ajax({
                         type: 'ajax',
                         method: 'post',
-                        url: '{{ url("admin/karyawan/delete") }}',
+                        url: '{{ action("KaryawanController@delete") }}',
                         data: {
                             "_token": "{{ csrf_token() }}",
                             "id": $(this).data('id')
@@ -267,8 +289,9 @@
                 $('#btn-simpan').removeAttr('disabled');
             }
         })
-
     });
+
+    
 
 </script>
 @endpush
