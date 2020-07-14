@@ -145,6 +145,13 @@ class AppServiceProvider extends ServiceProvider
             }
         );
 
+        view::composer(
+            'pages.bahan.form_bahan',
+            function ($view) use ($masterDataService) {
+                $view->with('bahanList', $masterDataService->getBahan());
+            }
+        );
+
         View::composer(
             'pages.resep.form_resep',
             function ($view) use ($masterDataService) {
