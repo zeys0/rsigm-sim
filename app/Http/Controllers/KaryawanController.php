@@ -27,7 +27,6 @@ class KaryawanController extends Controller
             'nomor_induk'       => 'required|unique:users,email',
             'nama'              => 'required',
             'tipe'              => 'required',
-            'spesialis'         => 'required'
         );
 
         $validator = Validator::make($request->all(), $validasi);
@@ -76,7 +75,6 @@ class KaryawanController extends Controller
                 'nomor_induk'       => 'required',
                 'nama'              => 'required',
                 'tipe'              => 'required', 
-                'spesialis'         => 'required'
             ]
         );
 
@@ -146,7 +144,7 @@ class KaryawanController extends Controller
 
     public function data(Request $request)
     {
-        $dataKaryawan = Karyawan::where('users_groups_id', '<>', 2)->get();
+        $dataKaryawan = Karyawan::where('users_groups_id', '<>', 2) ->get();
         return Datatables::of($dataKaryawan)
             ->addColumn(
                 'action',

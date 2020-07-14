@@ -53,7 +53,7 @@ class Karyawan extends Model
     public function getNamaSpesialisAttribute()
     {
         if ($this->masterSpesialis['nama'] == null) {
-            return "Tidak ada";
+            return "-";
         } else {
             return $this->masterSpesialis['nama'];
         }

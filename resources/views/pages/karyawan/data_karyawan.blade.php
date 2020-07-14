@@ -94,8 +94,7 @@
                             <div class="form-group form-inline">
                                 <label class="col-md-4 col-form-label" style="text-align: left;">Spesialis</label>
                                 <div class="col-md-8 p-0">
-                                    <select name="spesialis"  id="spesialis_id" class="form-control select2"  style="width: 100%;" placeholder="Spesialis"
-                                        required data-parsley-errors-messages-disabled>
+                                    <select name="spesialis"  id="spesialis_id" class="form-control select2"  style="width: 100%;" placeholder="Spesialis">
                                         @foreach($spesialis as  $dataSpesialis)
                                             <option value="{{$dataSpesialis->id}}">{{ $dataSpesialis->nama }}</option>
                                         @endforeach
