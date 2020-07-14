@@ -12,7 +12,7 @@ class Users extends Model
     protected $table = 'users';
     public $timestamps = false;
 
-    protected $appends = ['deposit_format'];
+    protected $appends = ['deposit_format', 'tindakan_spesialis'];
 
     protected $fillable = [
         'id',
@@ -65,5 +65,19 @@ class Users extends Model
     public function getDepositFormatAttribute()
     {
         return number_format($this->deposit);
+    }
+
+    public function masterSpesialis()
+    {
+        return $this->hasMany('App\MasterSpesialisTindakan', 'master_spesialis_id', 'spesialis_id'); 
+    }
+
+    public function getTindakanSpesialisAttribute()
+    {   
+        $tindakanIdList = array();
+        foreach ($this->masterSpesialis as $data) {
+            $tindakanIdList[] = $data->master_tindakan_id;
+        }
+        return $tindakanIdList;
     }
 }

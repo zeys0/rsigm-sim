@@ -24,26 +24,16 @@
                 </button>
             </div>
             <div style="flex-grow: 2; flex-basis: 5em">
-                <select
-                    id="tenaga_medis_id-{{$riwayatPasien->id}}[]"
-                    name="tenaga_medis_id[]"
-                    class="form-group form-control select2"
-                    style="width: 100%;display:block;" required>
+                <select id="tenaga_medis_id-{{$riwayatPasien->id}}[]" name="tenaga_medis_id[]" class="form-group form-control select2" style="width: 100%;display:block;" required>
                     @foreach($tenagaMedisList as $medis)
-                    <option value="{{ $medis->id }}">
-                        {{ $medis->name }}</option> 
+                        <option value="{{ $medis->id }}"> {{ $medis->name }} </option> 
                     @endforeach
                 </select>
             </div>
             <div style="flex-grow: 2; flex-basis: 5em">
-                <select id="sebagai-{{$riwayatPasien->id}}[]"
-                    name="sebagai[]"
-                    class="form-group input-full select2"
-                    style="width: 100%;display:block;" required>
-                    <option value="Dokter Umum">Dokter Umum
-                    </option>
-                    <option value="Dokter Spesialis">Dokter
-                        Spesialis</option> 
+                <select id="sebagai-{{$riwayatPasien->id}}[]" name="sebagai[]" class="form-group input-full select2" style="width: 100%;display:block;" required>
+                    <option value="Dokter Umum">Dokter Umum </option>
+                    <option value="Dokter Spesialis">Dokter Spesialis</option> 
                     <option value="Perawat">Perawat</option>
                 </select>
             </div>
