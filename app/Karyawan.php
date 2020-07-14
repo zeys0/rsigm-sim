@@ -11,13 +11,16 @@ class Karyawan extends Model
     protected $connection   = 'mysql';
     protected $table        = 'users';
 
+    protected $appends = ['nama_spesialis'];
+
     protected $fillable = [
         'id',
         'username',
         'tipe',
         'name',
         'password',
-        'email'
+        'email', 
+        'spesialis_id'
     ];
 
     protected $hidden = [
@@ -25,6 +28,7 @@ class Karyawan extends Model
         'updated_at',
         'deleted_at',
     ];
+
 
     public function logIgd()
     {
@@ -39,5 +43,19 @@ class Karyawan extends Model
     public function tindakan_karyawan()
     {
         return $this->hasMany('App\LogTindakanKaryawan', 'karyawan_id', 'id');
+    }
+
+    public function masterSpesialis()
+    {
+        return $this->belongsTo('App\MasterSpesialis', 'spesialis_id', 'id');
+    }
+
+    public function getNamaSpesialisAttribute()
+    {
+        if ($this->masterSpesialis['nama'] == null) {
+            return "-";
+        } else {
+            return $this->masterSpesialis['nama'];
+        }
     }
 }
