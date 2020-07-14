@@ -10,6 +10,7 @@ use App\Http\Responses\IgdFormResponse;
 use App\Http\Responses\RadiologiFormResponse;
 use App\Http\Responses\SelectOptionResponse;
 use App\Http\Responses\SpesialisFormResponse;
+use App\Http\Responses\KlinikIntegrasiFormResponse;
 use App\Http\Responses\OralScreeningFormResponse;
 
 use App\Repositories\LogRadiologiRepository;
@@ -472,6 +473,18 @@ class PendaftaranController extends Controller
                 case LogType::SPESIALIS:
                     $dataSpesialis['nama'] = $riwayatPasien->master_unit->unit;
                     $response = new SpesialisFormResponse(
+                        $logSpesialisRepository->get($riwayatPasien->log_id),
+                        $riwayatPasien
+                    );
+                    $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type . ' - ' . MasterUnit::where('id', '=', $riwayatPasien->unit_id)->first()->unit;
+                    $dataLogId[] = $riwayatPasien->log_id;
+                    $form[] = $response->toView();
+                    $riwayatPasienList[] = $riwayatPasien;
+                    break;
+                
+                case LogType::KLINIK_INTEGRASI:
+                    $dataSpesialis['nama'] = $riwayatPasien->master_unit->unit;
+                    $response = new KlinikIntegrasiFormResponse(
                         $logSpesialisRepository->get($riwayatPasien->log_id),
                         $riwayatPasien
                     );
