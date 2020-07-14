@@ -41,11 +41,6 @@ class CreateLogBahansTable extends Migration
      */
     public function down()
     {
-        Schema::table(
-            'log_bahan',
-            function (Blueprint $table) {
-                $table->dropColumn('simbol_odontogram');
-            }
-        );
+        Schema::dropIfExists('log_bahan');
     }
 }
