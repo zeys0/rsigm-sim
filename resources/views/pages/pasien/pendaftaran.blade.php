@@ -286,7 +286,7 @@
                 { data: 'pasien.nomor_rm',    class: 'text-center', width: '110px' },
                 { data: 'created_at',         class: 'text-center', width: '100px' },
                 { data: 'pasien.nama'         },
-                { data: 'instalasi',          width: '200px',         orderable: false, searchable: false },
+                { data: 'instalasi',          width: '200px',       orderable: false, searchable: false },
                 { data: 'action',             class: 'text-center', width: '20px', orderable: false, searchable: false }
             ]
         });
@@ -361,39 +361,62 @@
     });
 
     $(document).on('click', '.btn-import-data', function(){
-        $('#overlay').show();
-        var id = $(this).data('id');
-        $.ajax({
-            url: "{{ action('PendaftaranTmpController@importDataToPendaftaran') }}",
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            },
-            data: {
-                id: id
-            },
-            method: 'POST',
-            success: function(response) {
-                if (response.status) {
-                    $('#overlay').hide();
-                    swal({
-                        title: response.message,
-                        type: 'success',
-                        icon: 'success'
-                    }).then((Confirm) => {
-                        location.reload();
-                    });
-                } else {
-                    $('#overlay').hide();
-                    swal({
-                        title: response.message,
-                        type: 'error',
-                        icon: 'error' 
-                    }).then((Confirm) => {
-                        location.reload();
-                    });
+        swal({
+            title: 'Tambahkan data',
+            text: 'Apakah anda yakin menambahkan data ini?',
+            icon: 'warning',
+            type: 'warning',
+                icon: "warning",
+                showLoaderOnConfirm: true,
+                buttons: {
+                    cancel: {
+                        visible: true,
+                        text: 'Batal',
+                        className: 'btn btn-warning'
+                    },
+                    confirm: {
+                        text: 'Tambahkan',
+                        className: 'btn btn-success'
+                    }
                 }
+            
+        }).then((Confirm) => {
+            if (Confirm) {
+                $('#overlay').show();
+                var id = $(this).data('id');
+                $.ajax({
+                    url: "{{ action('PendaftaranTmpController@importDataToPendaftaran') }}",
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    data: {
+                        id: id
+                    },
+                    method: 'POST',
+                    success: function(response) {
+                        if (response.status) {
+                            $('#overlay').hide();
+                            swal({
+                                title: response.message,
+                                type: 'success',
+                                icon: 'success'
+                            }).then((Confirm) => {
+                                location.reload();
+                            });
+                        } else {
+                            $('#overlay').hide();
+                            swal({
+                                title: response.message,
+                                type: 'error',
+                                icon: 'error' 
+                            }).then((Confirm) => {
+                                location.reload();
+                            });
+                        }
+                    }
+                });
             }
-        });
+        })
     })
 </script>
 @endpush
