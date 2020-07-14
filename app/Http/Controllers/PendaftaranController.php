@@ -363,44 +363,20 @@ class PendaftaranController extends Controller
         LogFarmasiRepository $logFarmasiRepository,
         MasterDataService $masterDataService
     ) {
-        
-        // TODO: optimasi bagian ini, dimana kita harus mengutangi proses pencarian yang tidak begitu diperlukan
-        $logPendaftaran     = LogPendaftaran::where('id', '=', $id)->firstOrFail();
-        $logSpesialisData   = LogSpesialis::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->where('status', '=', 'Ready')->get();
-        $logIgdData         = LogIgd::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->where('status', '=', 'Ready')->count();
-        $logRadiologiData   = LogRadiologi::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->where('status', '=', 'Ready')->count();
+        $logPendaftaran     = LogPendaftaran::where('id', '=', $id)->firstOrFail();        
         $logFarmasi         = LogFarmasi::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->first();
-        $logBilling         = LogBilling::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->get();
-        $unitList           = MasterUnit::where('deleted_at', '=', null)->where('rujukan', '=', 'Aktif')->get();
-        $dataRujukan        = array();
         $dataSpesialis      = array();
         $dataLog            = array();
         $dataLogId          = array();
         $dataLog[$id]       = 'Pendaftaran';
         $dataLogId[]        = $id;
+        
+        $checkUnitTerpakai  = RiwayatPasien::where('log_pendaftaran_id', '=', $id)->get('unit_id')->pluck('unit_id');
+        $unitList           = MasterUnit::where('deleted_at', '=', null)->whereNotIn('id', $checkUnitTerpakai)->where('rujukan', '=', 'Aktif')->get();
 
-        $checkUnitTerpakai  = RiwayatPasien::where('log_pendaftaran_id', '=', $id)->get();
-
-        // Validasi rujukan apa saja yang sudah dilakukan
-        foreach ($unitList as $unit) {
-            if ($unit->unit == 'IGD') {
-                if ($logIgdData != 0) {
-                    $dataRujukan[] = $unit->id;
-                }
-            }
-            if ($unit->unit == 'Radiologi') {
-                if ($logRadiologiData != 0) {
-                    $dataRujukan[] = $unit->id;
-                }
-            }
-        }
-        foreach ($logSpesialisData as $lsd) {
-            $dataRujukan[] = $lsd->unit_id;
-        }
-
-        $teknikRadiologiList = MasterTindakan::where('type', '=', 'Radiologi')->get();
-        $form = array();
-        $riwayatPasienList = array();
+        $teknikRadiologiList= MasterTindakan::where('type', '=', 'Radiologi')->get();
+        $form               = array();
+        $riwayatPasienList  = array();
 
 
         foreach ($logPendaftaran->riwayat_pasien as $riwayatPasien) {
@@ -527,7 +503,7 @@ class PendaftaranController extends Controller
         }
         
         
-        return view('pages.pasien.form_kunjungan_pasien', compact('form', 'riwayatPasienList', 'unitList', 'logPendaftaran', 'teknikRadiologiList', 'dataRujukan', 'logFarmasi', 'logBilling'));
+        return view('pages.pasien.form_kunjungan_pasien', compact('form', 'riwayatPasienList', 'unitList', 'logPendaftaran', 'teknikRadiologiList', 'logFarmasi', 'logBilling'));
     }
 
     public function subInstalasi(Request $request)

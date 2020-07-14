@@ -3,14 +3,17 @@
 namespace App\Repositories;
 
 use DB;
+use App\Models\StatusTransaksi;
+use Illuminate\Support\Facades\Auth;
+
+use App\Users;
 use App\MasterUnit;
 use App\LogTindakan;
 use App\MasterTarif; 
 use App\LogSpesialis;
-use App\LogTindakanKaryawan;
 use App\RiwayatPasien;
-use App\Models\StatusTransaksi;
-use Illuminate\Support\Facades\Auth;
+use App\MasterSpesialisTindakan;
+use App\LogTindakanKaryawan;
 
 class LogSpesialisRepository implements LogRepository
 {
@@ -134,11 +137,35 @@ class LogSpesialisRepository implements LogRepository
     {
         DB::beginTransaction();
         try {
-            $jenisTarif  = MasterUnit::where('id', $request->unit_id)->value('tarif_jenis_id');
-            $masterTarif = MasterTarif::where('tindakan_id', $request->tindakan_id)
-                ->where('tarif_jenis_id', $jenisTarif)
+            $dokterCheck = Users::where('id', $request->tenaga_medis_id)->value('spesialis_id');
+            if ($request->unit_id == '13') {
+                $jenisTarif = 2;
+                $masterTarif = MasterTarif::where('tindakan_id', $request->tindakan_id)
+                ->where('tarif_jenis_id', $jenisTarif) //2 adalah tarif spesialis
                 ->first();
-            $LogTindakanId = LogTindakan::create(
+            } else {
+                if ($dokterCheck == null) {
+                    $jenisTarif  = 1 ; 
+                    $masterTarif = MasterTarif::where('tindakan_id', $request->tindakan_id)
+                        ->where('tarif_jenis_id', $jenisTarif)
+                        ->first();
+                } else {
+                    $listTindakan = MasterSpesialisTindakan::where('master_spesialis_id', $dokterCheck)->pluck('master_tindakan_id');
+                    if ($listTindakan->contains($request->tindakan_id)) {
+                        $jenisTarif  = 2;
+                        $masterTarif = MasterTarif::where('tindakan_id', $request->tindakan_id)
+                            ->where('tarif_jenis_id', $jenisTarif)
+                            ->first();
+                    } else {    
+                        $jenisTarif  = 1 ; 
+                        $masterTarif = MasterTarif::where('tindakan_id', $request->tindakan_id)
+                        ->where('tarif_jenis_id', $jenisTarif)
+                        ->first();
+                    }
+                }
+            }
+
+            $LogTindakanId = LogTindakan::create( 
                 [
                     'log_type'          => 'Spesialis',
                     'log_table'         => 'log_spesialist',

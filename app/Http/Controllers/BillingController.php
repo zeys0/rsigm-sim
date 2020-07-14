@@ -116,10 +116,10 @@ class BillingController extends Controller
                             [
                                 'pembayaran_jenis' => 'Debit',
                                 'pembayaran_debit_bank' => 'Deposit',
-                                'pembayaran_debit_nominal' => (CustomHelpers::parseNumber($request->billingGrandtotal) - CustomHelpers::parseNumber($request->billingSetelahDiskon)),
+                                'pembayaran_debit_nominal' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
                                 'pembayaran_total'  => CustomHelpers::parseNumber($request->billingGrandtotal),
                                 'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
-                                'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingBayarDariSaldo)
+                                'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingSetelahDiskon)
                             ]
                         );
                         LogDeposit::create(
@@ -128,12 +128,12 @@ class BillingController extends Controller
                                 'log_type' => 'Billing',
                                 'log_table' => 'log_billing',
                                 'log_id' => LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->first()->id,
-                                'deposit_out' => (CustomHelpers::parseNumber($request->billingGrandtotal) - CustomHelpers::parseNumber($request->billingSetelahDiskon)),
+                                'deposit_out' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
                                 'tanggal' => now(),
                                 'user_id' => Auth()->user()->id
                             ]
                         );
-                        Users::where('id', '=', $request->mahasiswaid)->decrement('deposit', (CustomHelpers::parseNumber($request->billingGrandtotal) - CustomHelpers::parseNumber($request->billingSetelahDiskon)));
+                        Users::where('id', '=', $request->mahasiswaid)->decrement('deposit', CustomHelpers::parseNumber($request->billingSetelahDiskon));
                     } else {
                         LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
                             [
@@ -243,10 +243,10 @@ class BillingController extends Controller
                         [
                             'pembayaran_jenis' => 'Debit',
                             'pembayaran_debit_bank' => 'Deposit',
-                            'pembayaran_debit_nominal' => (CustomHelpers::parseNumber($request->billingGrandtotal) - CustomHelpers::parseNumber($request->billingSetelahDiskon)),
+                            'pembayaran_debit_nominal' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
                             'pembayaran_total'  => CustomHelpers::parseNumber($request->billingGrandtotal),
                             'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
-                            'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingBayarDariSaldo)
+                            'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingSetelahDiskon)
                         ]
                     );
                     LogDeposit::create(
@@ -255,12 +255,12 @@ class BillingController extends Controller
                             'log_type' => 'Billing',
                             'log_table' => 'log_billing',
                             'log_id' => LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->first()->id,
-                            'deposit_out' => (CustomHelpers::parseNumber($request->billingGrandtotal) - CustomHelpers::parseNumber($request->billingSetelahDiskon)),
+                            'deposit_out' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
                             'tanggal' => now(),
                             'user_id' => Auth()->user()->id
                         ]
                     );
-                    Users::where('id', '=', $request->mahasiswaid)->decrement('deposit', (CustomHelpers::parseNumber($request->billingGrandtotal) - CustomHelpers::parseNumber($request->billingSetelahDiskon)));
+                    Users::where('id', '=', $request->mahasiswaid)->decrement('deposit', CustomHelpers::parseNumber($request->billingSetelahDiskon));
                 } else {
                     LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
                         [
