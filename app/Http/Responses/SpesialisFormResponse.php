@@ -78,7 +78,12 @@ class SpesialisFormResponse implements Responsable
             }
         }
 
-        $dataBahan     = LogBahan::where('log_id', '=', $data['log_id'])->get();
+        if (isset($data['log_id'])) {
+            $dataBahan     = LogBahan::where('log_id', '=', $data['log_id'])->get();
+        } else {
+            $dataBahan = [];
+        }
+        
 
         if ($dataResep     = $this->spesialis->resep!=null) {
             $dataResep     = $this->spesialis->resep->resep_detail;

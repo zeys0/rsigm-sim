@@ -105,15 +105,11 @@
           ]
       ]
     },
-    "10. Bahan": {
-        "type":"bahan",
-        "content":[]
-    },
-    "11. Resep": {
+    "10. Resep": {
         "type": "resep",
         "content": []
     },
-    "12. Kontrol": {
+    "11. Kontrol": {
         "type": "normal",
         "content": [
             [
