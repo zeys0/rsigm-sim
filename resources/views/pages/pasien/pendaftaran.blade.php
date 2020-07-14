@@ -361,39 +361,62 @@
     });
 
     $(document).on('click', '.btn-import-data', function(){
-        $('#overlay').show();
-        var id = $(this).data('id');
-        $.ajax({
-            url: "{{ action('PendaftaranTmpController@importDataToPendaftaran') }}",
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            },
-            data: {
-                id: id
-            },
-            method: 'POST',
-            success: function(response) {
-                if (response.status) {
-                    $('#overlay').hide();
-                    swal({
-                        title: response.message,
-                        type: 'success',
-                        icon: 'success'
-                    }).then((Confirm) => {
-                        location.reload();
-                    });
-                } else {
-                    $('#overlay').hide();
-                    swal({
-                        title: response.message,
-                        type: 'error',
-                        icon: 'error' 
-                    }).then((Confirm) => {
-                        location.reload();
-                    });
+        swal({
+            title: 'Tambahkan data',
+            text: 'Apakah anda yakin menambahkan data ini?',
+            icon: 'warning',
+            type: 'warning',
+                icon: "warning",
+                showLoaderOnConfirm: true,
+                buttons: {
+                    cancel: {
+                        visible: true,
+                        text: 'Batal',
+                        className: 'btn btn-warning'
+                    },
+                    confirm: {
+                        text: 'Tambahkan',
+                        className: 'btn btn-success'
+                    }
                 }
+            
+        }).then((Confirm) => {
+            if (Confirm) {
+                $('#overlay').show();
+                var id = $(this).data('id');
+                $.ajax({
+                    url: "{{ action('PendaftaranTmpController@importDataToPendaftaran') }}",
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    data: {
+                        id: id
+                    },
+                    method: 'POST',
+                    success: function(response) {
+                        if (response.status) {
+                            $('#overlay').hide();
+                            swal({
+                                title: response.message,
+                                type: 'success',
+                                icon: 'success'
+                            }).then((Confirm) => {
+                                location.reload();
+                            });
+                        } else {
+                            $('#overlay').hide();
+                            swal({
+                                title: response.message,
+                                type: 'error',
+                                icon: 'error' 
+                            }).then((Confirm) => {
+                                location.reload();
+                            });
+                        }
+                    }
+                });
             }
-        });
+        })
     })
 </script>
 @endpush
