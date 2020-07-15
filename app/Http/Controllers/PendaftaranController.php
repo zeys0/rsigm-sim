@@ -378,7 +378,6 @@ class PendaftaranController extends Controller
         $form               = array();
         $riwayatPasienList  = array();
 
-
         foreach ($logPendaftaran->riwayat_pasien as $riwayatPasien) {
 
             switch ($riwayatPasien->log_type) {
@@ -472,7 +471,7 @@ class PendaftaranController extends Controller
                     $logBilling             = LogBilling::where('log_pendaftaran_id', '=', $id)->with('logPendaftaran')->with('pasien')->first();
                     $dokterId               = ($logBilling->logPendaftaran->referensi_id != '' || $logBilling->logPendaftaran->referensi_id != null) ? LogPendaftaran::where('id', '=', $id)->with('logTindakanOne.dokterOne')->first() : false;
                     $mahasiswa              = (isset($dokterId->logTindakanOne->dokterOne)) ? Users::where('id', '=', $dokterId->logTindakanOne->dokterOne->karyawan_id)->first() : null;
-                    $logBahan               = ($mahasiswa != null) ? LogBahan::where('dokter_id', '=', $mahasiswa->id)->get() : null;
+                    $logBahan               = ($mahasiswa != null) ? LogBahan::where('dokter_id', '=', $mahasiswa->id)->whereIn('log_id', $dataLogId)->get() : null;
                     $form[]                 = View::make('pages.billing.form_billing', compact('dokterId', 'mahasiswa', 'riwayatPasien', 'riwayatBilling', 'dataLog', 'riwayatBillingLogId', 'logPendaftaranId', 'logBilling', 'riwayatFarmasi', 'logBahan'));
                     $riwayatPasienList[]    = $riwayatPasien;
 
@@ -480,7 +479,6 @@ class PendaftaranController extends Controller
                     // Nothing
             }
         }
-        
         
         return view('pages.pasien.form_kunjungan_pasien', compact('form', 'riwayatPasienList', 'unitList', 'logPendaftaran', 'teknikRadiologiList', 'logFarmasi', 'logBilling'));
     }
