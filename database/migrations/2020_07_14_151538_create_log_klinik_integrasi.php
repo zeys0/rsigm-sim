@@ -19,22 +19,22 @@ class CreateLogKlinikIntegrasi extends Migration
             'log_klinik_integrasi',
             function (Blueprint $table) {
                 $table->bigIncrements('id');
-                $table->bigInteger('riwayat_id')->unsigned();
-                $table->dateTime('tanggal');
+                $table->bigInteger('riwayat_id')->unsigned(); // dihapus
+                $table->date('tanggal'); 
                 $table->bigInteger('user_id')->unsigned();
                 $table->bigInteger('mahasiswa_id')->unsigned()->nullable();
                 $table->bigInteger('supervisor_id')->unsigned()->nullable();
                 $table->bigInteger('pasien_id')->unsigned();
                 $table->string('ok1', 50)->default('Ready');
-                $table->dateTime('tanggal_ok1')->nullable();
+                $table->date('tanggal_ok1')->nullable();
                 $table->string('ok2', 50)->default('Ready');
-                $table->dateTime('tanggal_ok2')->nullable();
+                $table->date('tanggal_ok2')->nullable();
                 $table->text('information')->nullable();
                 $table->string('status', 50)->default('Ready');
                 $table->timestamps();
                 $table->softDeletes();
 
-                $table->index('riwayat_id');
+                $table->index('riwayat_id'); // dihapus
                 $table->index('user_id');
                 $table->index('mahasiswa_id');
                 $table->index('supervisor_id');

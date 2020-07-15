@@ -4,28 +4,28 @@ namespace App\Http\Responses;
 
 use App\RiwayatPasien;
 use Illuminate\Contracts\Support\Responsable;
-use App\LogSpesialis;
+use App\LogKlinikIntegrasi;
 use App\MasterForm;
 use App\LogBahan;
 use App\LogOdontogram;
 
-class SpesialisFormResponse implements Responsable
+class KlinikIntegrasiFormResponse implements Responsable
 {
-    private $spesialis;
+    private $klinikIntegrasi;
     private $riwayatPasien;
     private $information;
 
     /**
      * Create new instances for dependencies.
      *
-     * @param $spesialis
+     * @param $klinikIntegrasi
      * @param $riwayatPasien
      */
-    public function __construct(LogSpesialis $spesialis, RiwayatPasien $riwayatPasien)
+    public function __construct(LogKlinikIntegrasi $klinikIntegrasi, RiwayatPasien $riwayatPasien)
     {
         $this->riwayatPasien = $riwayatPasien;
-        $this->spesialis = $spesialis;
-        $this->information = json_decode($spesialis->information);
+        $this->klinikIntegrasi = $klinikIntegrasi;
+        $this->information = json_decode($klinikIntegrasi->information);
     }
 
     /**
@@ -48,14 +48,14 @@ class SpesialisFormResponse implements Responsable
     protected function getData()
     {
         $data = $this->getMergedData();
-        $form = json_decode(MasterForm::find('Spesialis-2')->fields, true);
+        $form = json_decode(MasterForm::find('klinik-integrasi')->fields, true);
         $riwayatPasien = $this->riwayatPasien;
-        $dataTindakan   = $this->spesialis->tindakan;
-        if ($dataOdontogram = $this->spesialis->odontogram!=null) {
-            $dataOdontogram = $this->spesialis->odontogram->odontogram_detail;
+        $dataTindakan   = $this->klinikIntegrasi->tindakan;
+        if ($dataOdontogram = $this->klinikIntegrasi->odontogram!=null) {
+            $dataOdontogram = $this->klinikIntegrasi->odontogram->odontogram_detail;
         } else {
             $lastOdontogram = LogOdontogram::where('keterangan', '=', 'Odontogram')
-                ->where('pasien_id', '=', $this->spesialis->pasien_id)    
+                ->where('pasien_id', '=', $this->klinikIntegrasi->pasien_id)    
                 ->orderBy('id', 'desc')->first();
             if ($lastOdontogram==null) {
                 $dataOdontogram = [];
@@ -64,12 +64,12 @@ class SpesialisFormResponse implements Responsable
             }
         }
 
-        if ($dataMukosa     = $this->spesialis->mukosa!=null) {
-            $dataMukosa     = $this->spesialis->mukosa->odontogram_detail;
+        if ($dataMukosa     = $this->klinikIntegrasi->mukosa!=null) {
+            $dataMukosa     = $this->klinikIntegrasi->mukosa->odontogram_detail;
         } else {
             $dataMukosa     = [];
             $lastMukosa = LogOdontogram::where('keterangan', '=', 'Mukosa')
-                ->where('pasien_id', '=', $this->spesialis->pasien_id)
+                ->where('pasien_id', '=', $this->klinikIntegrasi->pasien_id)
                 ->orderBy('id', 'desc')->first();
             if ($lastMukosa==null) {
                 $dataMukosa = [];
@@ -85,13 +85,13 @@ class SpesialisFormResponse implements Responsable
         }
         
 
-        if ($dataResep     = $this->spesialis->resep!=null) {
-            $dataResep     = $this->spesialis->resep->resep_detail;
+        if ($dataResep     = $this->klinikIntegrasi->resep!=null) {
+            $dataResep     = $this->klinikIntegrasi->resep->resep_detail;
         } else {
             $dataResep     = [];
         }
 
-        $finalisasi  = LogSpesialis::with('dokter:id,name')->where('log_pendaftaran_id', '=', $data['log_pendaftaran_id'])->first();
+        $finalisasi  = LogKlinikIntegrasi::with('dokter:id,name')->where('log_pendaftaran_id', '=', $data['log_pendaftaran_id'])->first();
 
         return compact('data', 'form', 'riwayatPasien', 'dataTindakan', 'dataOdontogram', 'dataMukosa', 'finalisasi', 'dataBahan', 'dataResep');
     }
@@ -99,15 +99,15 @@ class SpesialisFormResponse implements Responsable
     protected function getMergedData()
     {
         $data = [];
-        $data = array_merge($data, json_decode(json_encode($this->spesialis->unit), true));
-        $data = array_merge($data, json_decode(json_encode($this->spesialis->pasien), true));
-        $data = array_merge($data, json_decode(json_encode($this->spesialis), true));
+        $data = array_merge($data, json_decode(json_encode($this->klinikIntegrasi->unit), true));
+        $data = array_merge($data, json_decode(json_encode($this->klinikIntegrasi->pasien), true));
+        $data = array_merge($data, json_decode(json_encode($this->klinikIntegrasi), true));
         $data = array_merge(
             $data,
             json_decode(
                 json_encode(
                     [
-                    'unit' => $this->spesialis->unit->unit,
+                    'unit' => $this->klinikIntegrasi->unit->unit,
                     ]
                 ),
                 true

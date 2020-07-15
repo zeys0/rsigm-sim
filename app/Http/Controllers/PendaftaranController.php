@@ -18,6 +18,7 @@ use App\Repositories\LogIgdRepository;
 use App\Repositories\LogFarmasiRepository;
 use App\Repositories\LogOralScreeningRepository;
 use App\Repositories\LogSpesialisRepository;
+use App\Repositories\LogKlinikIntegrasiRepository;
 
 use App\Services\PendaftaranService;
 use App\Services\IgdService;
@@ -359,6 +360,7 @@ class PendaftaranController extends Controller
         LogIgdRepository $logIgdRepository,
         LogRadiologiRepository $logRadiologiRepository,
         LogSpesialisRepository $logSpesialisRepository,
+        LogKlinikIntegrasiRepository $logKlinikIntegrasiRepository,
         LogOralScreeningRepository $logOralScreeningRepository,
         LogFarmasiRepository $logFarmasiRepository,
         MasterDataService $masterDataService
@@ -460,8 +462,9 @@ class PendaftaranController extends Controller
                 
                 case LogType::KLINIK_INTEGRASI:
                     $dataSpesialis['nama'] = $riwayatPasien->master_unit->unit;
+                    dd($logKlinikIntegrasiRepository->get($riwayatPasien->log_id));
                     $response = new KlinikIntegrasiFormResponse(
-                        $logSpesialisRepository->get($riwayatPasien->log_id),
+                        $logKlinikIntegrasiRepository->get($riwayatPasien->log_id),
                         $riwayatPasien
                     );
                     $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type . ' - ' . MasterUnit::where('id', '=', $riwayatPasien->unit_id)->first()->unit;
