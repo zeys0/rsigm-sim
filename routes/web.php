@@ -48,7 +48,10 @@ Route::group(
             function () {
                 Route::get('optionPasien', 'IgdController@dataPasienSelectOption');
                 Route::get('optionDokter', 'IgdController@dataDokterSelectOption');
+                Route::get('optionMahasiswa', 'IgdController@dataMahasiswaSelectOption');
                 Route::get('getDetailPasien', 'IgdController@dataDetailPasien');
+                Route::get('getDetailMahasiswa', 'IgdController@dataDetailMahasiswa');
+                Route::get('getDetailDokter', 'IgdController@dataDetailDokter');
                 Route::get('formPasienDetail', 'IgdController@formDetailPasien');
                 Route::get('showFormPasienDetail', 'PendaftaranController@showFormDetailPasien');
                 Route::post('storeRiwayat', 'RiwayatPasienController@dataRiwayatPasien');
@@ -561,11 +564,11 @@ Route::group(
             function () {
                 Route::get('', 'KlinikIntegrasiController@index');
                 Route::post('store', 'KlinikIntegrasiController@getLogKlinikIntegrasi');
+                Route::post('update', 'KlinikIntegrasiController@update');
 
                 // Route::get('report', 'KlinikIntegrasiController@report');
                 // Route::post('list', 'KlinikIntegrasiController@list');
                 // Route::post('list-antrian', 'KlinikIntegrasiController@listAntrian');
-                // Route::post('update', 'KlinikIntegrasiController@update');
                 // Route::post('deleteImage', 'KlinikIntegrasiController@deleteImage');
                 // Route::get('print/excel', 'MasterPrintLaporanController@lapRadiologiToExcel');
                 // Route::get('print/pdf', 'MasterPrintLaporanController@lapRadiologiToPdf');

@@ -13,10 +13,15 @@ class LogKlinikIntegrasi extends Model
         'id',
         'log_pendaftaran_id',
         'unit_id',
-        'datetime',
+        'tanggal',
         'user_id',
-        'dokter_id',
+        'mahasiswa_id',
+        'supervisor_id',
         'pasien_id',
+        'ok1',
+        'tanggal_ok1',
+        'ok2',
+        'tanggal_ok2',
         'information',
         'status',
         'created_at'
@@ -26,6 +31,11 @@ class LogKlinikIntegrasi extends Model
         'deleted_at',
         'updated_at'
     ];
+
+    public function unit()
+    {
+        return $this->belongsTo('App\MasterUnit', 'unit_id', 'id');
+    }
 
     public function pasien()
     {
@@ -40,6 +50,11 @@ class LogKlinikIntegrasi extends Model
     public function pendaftaran()
     {
         return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');
+    }
+
+    public function tindakan() 
+    {
+        return $this->hasMany('App\LogTindakan', 'log_id', 'id')->where('log_type', 'Klinik Integrasi');
     }
 
 }

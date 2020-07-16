@@ -7,16 +7,15 @@ use App\MasterTindakan;
 use App\MasterSpesialis;
 use App\MasterSpesialisTindakan;
 use App\LogKlinikIntegrasi;
-use App\Repositories\LogKlinikIntegrasiRepository;
 
+use App\Repositories\LogKlinikIntegrasiRepository;
 use App\Repositories\RiwayatPasienRepository;
-use App\Repositories\LogSpesialisRepository;
 
 use App\Services\DatatableService;
-use App\Services\SpesialisService;
+use App\Services\KlinikIntegrasiService;
 
 use Illuminate\Http\Request;
-use App\Http\Responses\SpesialisFormResponse;
+use App\Http\Responses\KlinikIntegrasiFormResponse;
 use Illuminate\Support\Facades\DB;
 
 use Yajra\DataTables\Contracts\DataTable;
@@ -45,9 +44,9 @@ class KlinikIntegrasiController extends Controller
         );
     }
 
-    public function list(Request $request, DatatableService $datatableService, LogSpesialisRepository $logSpesialisRepository)
+    public function list(Request $request, DatatableService $datatableService, LogKlinikIntegrasiRepository $logKlinikIntegrasiRepository)
     {
-        $data = $logSpesialisRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir);
+        $data = $logKlinikIntegrasiRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir);
         
         return $datatableService->logTransaction(
             $data,
@@ -57,11 +56,11 @@ class KlinikIntegrasiController extends Controller
         );
     }
 
-    public function show($id, LogSpesialisRepository $logSpesialisRepository, RiwayatPasienRepository $riwayatPasienRepository)
+    public function show($id, LogKlinikIntegrasiRepository $logKlinikIntegrasiRepository, RiwayatPasienRepository $riwayatPasienRepository)
     {
-        $spesialis = $logSpesialisRepository->get($id);
+        $spesialis = $logKlinikIntegrasiRepository->get($id);
 
-        return new SpesialisFormResponse(
+        return new KlinikIntegrasiFormResponse(
             $spesialis,
             $riwayatPasienRepository->get('Spesialis', $id)
         );
@@ -71,13 +70,13 @@ class KlinikIntegrasiController extends Controller
      * Update data spesialis.
      *
      * @param Request $request
-     * @param SpesialisService $spesialisService
+     * @param KlinikIntegrasiService $klinikIntegrasiService
      *
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function update(Request $request, SpesialisService $spesialisService)
+    public function update(Request $request, KlinikIntegrasiService $klinikIntegrasiService)
     {
-        return $spesialisService->update($request);
+        return $klinikIntegrasiService->update($request);
     }
 
     public function indexHalaman()

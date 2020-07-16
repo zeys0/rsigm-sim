@@ -126,7 +126,7 @@ class PendaftaranController extends Controller
         $pekerjaanList          = PasienPekerjaan::get();
         $id                     = $request->id;
 
-        return view('pages.pasien.form_pendaftaran', compact('instalasi', 'unitIgd', 'unitRawatJalan', 'unitRawatInap', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id'));
+        return view('pages.pasien.form_pendaftaran', compact('instalasi', 'unitIgd', 'unitRawatJalan', 'unitRawatInap', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id' ));
     }
 
     public function showFormDetailPasien(Request $request)
@@ -462,15 +462,20 @@ class PendaftaranController extends Controller
                 
                 case LogType::KLINIK_INTEGRASI:
                     $dataSpesialis['nama'] = $riwayatPasien->master_unit->unit;
-                    dd($logKlinikIntegrasiRepository->get($riwayatPasien->log_id));
+                    // dd($logKlinikIntegrasiRepository->get($riwayatPasien->log_id));
                     $response = new KlinikIntegrasiFormResponse(
                         $logKlinikIntegrasiRepository->get($riwayatPasien->log_id),
                         $riwayatPasien
                     );
+                    
                     $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type . ' - ' . MasterUnit::where('id', '=', $riwayatPasien->unit_id)->first()->unit;
+                    
                     $dataLogId[] = $riwayatPasien->log_id;
+                    
                     $form[] = $response->toView();
+                    
                     $riwayatPasienList[] = $riwayatPasien;
+                    
                     break;
 
                 case LogType::FARMASI:
@@ -504,7 +509,6 @@ class PendaftaranController extends Controller
                     // Nothing
             }
         }
-        
         
         return view('pages.pasien.form_kunjungan_pasien', compact('form', 'riwayatPasienList', 'unitList', 'logPendaftaran', 'teknikRadiologiList', 'logFarmasi', 'logBilling'));
     }

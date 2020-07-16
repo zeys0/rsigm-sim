@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Repositories\LogIgdRepository;
 use App\Repositories\KaryawanRepository;
+use App\Repositories\MahasiswaRepository;
 use App\Repositories\PasienRepository;
 use App\Repositories\RiwayatPasienRepository;
 use App\Services\DatatableService;
@@ -59,6 +60,20 @@ class IgdController extends Controller
         return response()->json($dataDetailPasien);
     }
 
+    public function dataDetailDokter(Request $request)
+    {
+        $dataDetailDokter = Karyawan::findOrFail($request->id);
+
+        return response()->json($dataDetailDokter);
+    }
+
+    public function dataDetailMahasiswa(Request $request)
+    {
+        $dataDetailMahasiswa = Karyawan::findOrFail($request->id);
+
+        return response()->json($dataDetailMahasiswa);
+    }
+
     public function dataPasienSelectOption(Request $request, PasienRepository $pasienRepository)
     {
         $dataPasienSelectOption = $pasienRepository->getPasienByName($request->q, $request->page);
@@ -71,6 +86,13 @@ class IgdController extends Controller
         $dataDokterSelectOption = $karyawanRepository->getDokterByName($request->q, $request->page);
 
         return new SelectOptionResponse($dataDokterSelectOption);
+    }
+
+    public function dataMahasiswaSelectOption(Request $request, MahasiswaRepository $mahasiswaRepository)
+    {
+        $dataMahasiswaSelectOption = $mahasiswaRepository->getMahasiswaByName($request->q, $request->page);
+
+        return new SelectOptionResponse($dataMahasiswaSelectOption);
     }
 
     public function getLogReport(Request $request, LogIgdRepository $igdRepository, DatatableService $datatableService)

@@ -20,7 +20,7 @@ class LogKlinikIntegrasiRepository implements LogRepository
     }
 
     /**
-     * Membuat log Spesialis baru.
+     * Membuat log Klinik Integrasi baru.
      *
      * @param int        $pendaftaranId
      * @param int        $userId
@@ -45,9 +45,31 @@ class LogKlinikIntegrasiRepository implements LogRepository
         );
     }
 
+    /**
+     * Update data log Klinik Integrasi.
+     *
+     * @param int         $logKlinikIntegrasi
+     * @param string|null $information
+     * @param int|null    $dokterId
+     * @param string|null $status
+     *  
+     * @return none
+     */
+    public function update(int $logKlinikIntegrasi, ?string $information, ?int $dokterId, ?string $status = StatusTransaksi::READY)
+    {
+        LogKlinikIntegrasi::where('id', '=', $logKlinikIntegrasi)
+            ->update(
+                [
+                    'information' => $information,
+                    'supervisor_id' => $dokterId,
+                    'status' => $status,
+                ]
+            );
+    }
+
 
     /**
-     * Mengambil data log Spesialis diantara 2 tanggal.
+     * Mengambil data log Klinik Integrasi diantara 2 tanggal.
      *
      * @param string $startDate
      * @param string $endDate
