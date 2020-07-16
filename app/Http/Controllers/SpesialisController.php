@@ -2,10 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Users;
+use App\LogSpesialis;
 use App\MasterTindakan;
 use App\MasterSpesialis;
 use App\MasterSpesialisTindakan;
-use App\Users;
 
 use App\Repositories\RiwayatPasienRepository;
 use App\Repositories\LogSpesialisRepository;
@@ -191,6 +192,14 @@ class SpesialisController extends Controller
         try {
             
             DB::beginTransaction(); 
+            $checkDataRelasi = Users::where('spesialis_id', $request->id)->count();
+            if ($checkDataRelasi > 0) {
+                $response = [
+                    'status'  => false, 
+                    'message' => 'Data yang akan terhapus telah teralasi dengan data lain'
+                ];
+                return response()->json($response);
+            }
             MasterSpesialis::where('id', $request->id)->delete();
             MasterSpesialisTindakan::where('master_spesialis_id', $request->id)->delete();
 

@@ -14,7 +14,7 @@ use App\MasterSpesialis;
 class KaryawanController extends Controller
 {
 
-    public function index()
+    public function index() 
     {
         $spesialis = MasterSpesialis::get();
 
@@ -27,7 +27,6 @@ class KaryawanController extends Controller
             'nomor_induk'       => 'required|unique:users,email',
             'nama'              => 'required',
             'tipe'              => 'required',
-            'spesialis'         => 'required'
         );
 
         $validator = Validator::make($request->all(), $validasi);
@@ -49,7 +48,7 @@ class KaryawanController extends Controller
                 'password'      => bcrypt($request->nomor_induk),
                 'name'          => $request->nama,
                 'tipe'          => $request->tipe,
-                'spesialis_id'  => $request->spesialis ? $request->spesialis: null
+                'spesialis_id'  => $request->spesialis ? $request->spesialis : null
             ]
         );
 
@@ -76,7 +75,6 @@ class KaryawanController extends Controller
                 'nomor_induk'       => 'required',
                 'nama'              => 'required',
                 'tipe'              => 'required', 
-                'spesialis'         => 'required'
             ]
         );
 
@@ -94,7 +92,7 @@ class KaryawanController extends Controller
                         'email'        => $request->nomor_induk,
                         'username'     => $request->nomor_induk,
                         'tipe'         => $request->tipe, 
-                        'spesialis_id' => $request->spesialis ? $request->spesialis: null
+                        'spesialis_id' => $request->spesialis ? $request->spesialis : null
                     ]
                 );
             
@@ -146,7 +144,7 @@ class KaryawanController extends Controller
 
     public function data(Request $request)
     {
-        $dataKaryawan = Karyawan::where('users_groups_id', '<>', 2)->get();
+        $dataKaryawan = Karyawan::where('users_groups_id', '<>', 2) ->get();
         return Datatables::of($dataKaryawan)
             ->addColumn(
                 'action',
@@ -196,6 +194,6 @@ class KaryawanController extends Controller
             ->offset($offset)
             ->limit($request->page)
             ->get();
-        return new SelectOptionResponse($karyawanOption);
+        return new SelectOptionResponse($karyawanOption); 
     }
 }

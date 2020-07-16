@@ -275,11 +275,19 @@
                         dataType: 'json',
                         success: function (response) {
                             tabel.ajax.reload();
-                            swal({
-                                title: response.message,
-                                type: 'success',
-                                icon: 'success'
-                            });
+                            if(response.message == true) {
+                                swal({
+                                    title: response.message,
+                                    type: 'success',
+                                    icon: 'success'
+                                });
+                            } else {
+                                swal({
+                                    title: response.message,
+                                    type: 'error',
+                                    icon: 'error'
+                                });
+                            }
                         },
                         error: function (response) {
                             tabel.ajax.reload();

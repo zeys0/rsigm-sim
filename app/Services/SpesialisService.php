@@ -13,6 +13,7 @@ use App\LogFarmasi;
 use App\LogSpesialis;
 use App\LogOdontogram;
 use App\LogResepDetail;
+use App\LogBahan;
 use App\LogFarmasiDetail;
 use App\LogOdontogramDetail;
 use App\Repositories\LogSpesialisRepository;
@@ -180,6 +181,44 @@ class SpesialisService
                 }
             }
 
+            // Simpan data Bahan
+            if (isset($request->id_bahan)) {
+                $idBahan            = $request->id_bahan;
+                $namaBahan          = $request->nama_bahan;
+                $kodeBahan         = $request->kode_bahan;
+                $hargaBeliBahan        = $request->harga_beli_bahan;
+                $hargaPokokBahan        = $request->harga_pokok_bahan;
+                $hargaJualBahan         = $request->harga_jual_bahan;
+                $jumlahBahan      = $request->jumlah_bahan;
+                
+                LogBahan::destroy(LogBahan::where('log_id', '=', $spesialisId)->pluck('id'));
+
+                if (isset($request->spesialis_dokterid)) {
+                    $dokterId = $request->spesialis_dokterid;
+                } else {
+                    $dokterId = LogSpesialis::where('log_pendaftaran_id', '=', $log_pendaftaran_id)->first()->dokter_id;
+                }
+                
+                for ($i=0; $i < count($idBahan); $i++) { 
+                        LogBahan::create(
+                            [
+                                'log_type'      => 'Spesialis',
+                                'log_table'     => 'log_spesialis',
+                                'log_id'        => $spesialisId,
+                                'user_id'       => Auth::user()->id,
+                                'dokter_id'     => $dokterId,
+                                'kode_bahan'    => $kodeBahan[$i],
+                                'nama_bahan'    => $namaBahan[$i],
+                                'harga_beli'    => CustomHelpers::parseNumber($hargaBeliBahan[$i]),
+                                'harga_pokok'   => CustomHelpers::parseNumber($hargaPokokBahan[$i]),
+                                'harga_jual'    => CustomHelpers::parseNumber($hargaJualBahan[$i]),
+                                'jumlah_bahan'  => CustomHelpers::parseNumber($jumlahBahan[$i]),
+                            ]
+                        );
+                }
+            }
+
+            // Simpan data Resep Obat
             if (isset($request->id_obat)) {
                 $idObat             = $request->id_obat;
                 $namaObat           = $request->nama_obat;
@@ -276,7 +315,8 @@ class SpesialisService
             DB::rollback();
             $response   = array(
                 'status'        => false,
-                'message'       => 'Simpan Data Gagal',
+                // 'message'       => 'Simpan Data Gagal',
+                'message'       => $e->getMessage(),
             );
         }
         return response()->json($response);

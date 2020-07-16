@@ -4,6 +4,7 @@ namespace App\Services;
 
 use DB;
 use App\MasterObat;
+use App\MasterBahan;
 
 class MasterDataService
 {
@@ -41,6 +42,11 @@ class MasterDataService
     {
         return DB::select("SELECT * FROM master_diagnosa WHERE deleted_at IS NULL ORDER BY diagnosa;");
         // return DB::select("SELECT * FROM master_diagnosa WHERE log_type='$logType' AND deleted_at IS NULL ORDER BY diagnosa DESC");
+    }
+
+    public function getBahan() 
+    {
+        return MasterBahan::all();
     }
 
     public function getObat()

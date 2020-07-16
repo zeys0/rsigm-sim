@@ -394,6 +394,13 @@ class PendaftaranService
 
     /**
      * Create data oralscreening from online registration
+     * 
+     * @param $request       menerima data
+     * @param $pendaftaranId id pendaftaran
+     * @param $pasienId      id pasien
+     * @param $unitId        id unit
+     * 
+     * @return mixed
      */
     private function _validateAndCreateOralSCreening($request, $pendaftaranId, $pasienId, $unitId)
     {
@@ -414,10 +421,28 @@ class PendaftaranService
             return $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $tipePasien, $unitId);
         } else {
             $lastOralScreening = LogOralScreening::where('pasien_id', '=', $pasienId)
+                ->with('pasien')
                 ->orderBy('id', 'desc')->first();
             if ($lastOralScreening) {
                 if (Carbon::parse($lastOralScreening->datetime)->diffInMonths(Carbon::now()) > 3) {
                     return $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $lastOralScreening->tipe_pasien, $unitId);
+                } else {
+                    return RiwayatPasien::create(
+                        [
+                            'log_pendaftaran_id'    => $pendaftaranId,
+                            'unit_id'               => pendaftaranService::UNIT_ID_ORALSCREENING,
+                            'pasien_id'             => $pasienId,
+                            'nomor_rm'              => $lastOralScreening->pasien->nomor_rm,
+                            'log_type'              => 'Oral Screening',
+                            'log_table'             => 'log_oral_screening',
+                            'log_id'                => $lastOralScreening->id,
+                            'log_status'            => 'Done',
+                            'nomor_referensi'       => '',
+                            'datetime'              => now(),
+                            'total_cost'            => 0,
+                            'sort_riwayat_pasien'   => 0
+                        ]
+                    );
                 }
             } else {
                 $age = Carbon::parse(Pasien::where('id', '=', $pasienId)->first()->tanggal_lahir)->age;

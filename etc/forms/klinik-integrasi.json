@@ -5,12 +5,12 @@
             [
                 {
                     "type": "selects.dokter",
-                    "label": "Nama Dokter",
+                    "label": "Mahasiswa",
                     "name": "dokter_id"
                 },
                 {
                     "type": "selects.dokter",
-                    "label": "Nama Perawat",
+                    "label": "Supervisor",
                     "name": "perawat_id"
                 },
                 {

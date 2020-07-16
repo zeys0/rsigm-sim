@@ -161,11 +161,7 @@
                                             <div class="col-md-7 col-12 p-0">
                                                 <select id="unit_id" name="unit_id" class="form-group input-full required select2" style="width: 100%;" required data-parsley-errors-messages-disabled>
                                                     @foreach($unitList as $unit)
-                                                        @if(in_array($unit['id'], $dataRujukan))
-                                                            @continue
-                                                        @else
-                                                            <option value="{{$unit->id}}">{{$unit->unit}}</option>
-                                                        @endif
+                                                        <option value="{{$unit->id}}">{{$unit->unit}}</option>
                                                     @endforeach
                                                 </select>
                                             </div>
@@ -173,7 +169,7 @@
                                         <div class="form-group form-inline" id="option_teknik_radiologi" style="display: none;">
                                             <label for="agama" class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Jenis Pemeriksaan Radiologi</label>
                                             <div class="col-md-7 col-12 p-0">
-                                                <select id="teknik_radiologi_id" name="teknik_radiologi_id" class="form-control required" style="width: 100%">
+                                                <select id="teknik_radiologi_id" name="teknik_radiologi_id" class="form-control input-full select2 required" style="width: 100%">
                                                     @foreach ($teknikRadiologiList as $teknikRadiologi)
                                                         <option value="{{ $teknikRadiologi->id }}">{{ $teknikRadiologi->tindakan }}</option>
                                                     @endforeach

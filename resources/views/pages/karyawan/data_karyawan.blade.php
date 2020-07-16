@@ -37,6 +37,7 @@
                                     <th>No Induk</th>
                                     <th>Nama</th>
                                     <th>Tipe</th>
+                                    <th>Spesialis</th>
                                     <th><i class="icon-grid"></i></th>
                                 </tr>
                             </thead>
@@ -93,8 +94,7 @@
                             <div class="form-group form-inline">
                                 <label class="col-md-4 col-form-label" style="text-align: left;">Spesialis</label>
                                 <div class="col-md-8 p-0">
-                                    <select name="spesialis"  id="spesialis_id" class="form-control select2"  style="width: 100%;" placeholder="Spesialis"
-                                        required data-parsley-errors-messages-disabled>
+                                    <select name="spesialis"  id="spesialis_id" class="form-control select2"  style="width: 100%;" placeholder="Spesialis">
                                         @foreach($spesialis as  $dataSpesialis)
                                             <option value="{{$dataSpesialis->id}}">{{ $dataSpesialis->nama }}</option>
                                         @endforeach
@@ -140,11 +140,12 @@
                 method: 'POST',
             },
             columns: [
-			    { data: 'DT_RowIndex',width: '40px',  class: 'text-center', orderable: false, searchable: false },
-                { data: 'username',   width: '100px', class: 'text-center' },
+			    { data: 'DT_RowIndex',       width: '40px',  class: 'text-center', orderable: false, searchable: false },
+                { data: 'username',          width: '100px', class: 'text-center' },
                 { data: 'name'        },
-                { data: 'tipe',       width: '100px'  },
-                { data: 'action',     width: '50px',  class: 'text-center', orderable: false, searchable: false }
+                { data: 'tipe',              width: '100px'  },
+                { data: 'nama_spesialis',  width: '100px'  },
+                { data: 'action',            width: '50px',  class: 'text-center', orderable: false, searchable: false }
             ]
         });
 
@@ -165,7 +166,7 @@
         });
 
         $('#tabel-data').on('click', '#btn-ubah', function () {
-            $('#spesialis_id').val(null).trigger('change');
+            $('#spesialis_id').val($(this).data('spesialis')).trigger('change');
             $('#header-modal').css('background-color', '#FFAD46');
             $('#header-modal').css('color', '#fff');
             $('#modal-title').html('Edit Data');
@@ -174,8 +175,6 @@
             $('#form-detail').attr('action', '{{ action("KaryawanController@update") }}')
             $('#id').val($(this).data('id'));
             $('#nomor_induk').val($(this).data('nomor_induk'));
-            $('#spesialis_id').val($(this).data('spesialis'));
-            $('#spesialis_id').trigger('change');
             $('#nama').val($(this).data('nama'));
             $('#tipe').val($(this).data('tipe'));
             $('#btn-simpan').removeAttr('disabled');
