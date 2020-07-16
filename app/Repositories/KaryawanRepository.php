@@ -79,6 +79,6 @@ class KaryawanRepository
     public function getTenagaMedis()
     {
         return Users::where('deleted_at', '=', null)
-            ->where('tipe', '!=', 'Karyawan')->where('tipe', '<>', 'Mahasiswa')->with('masterSpesialis')->get();
+            ->where('tipe', '!=', 'Karyawan')->where('tipe', '<>', 'Mahasiswa')->get();
     }
 }

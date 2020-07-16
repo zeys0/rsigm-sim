@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\LogSpesialis;
 use App\MasterTindakan;
 use App\MasterSpesialis;
 use App\MasterSpesialisTindakan;
+use App\Users;
 
 use App\Repositories\RiwayatPasienRepository;
 use App\Repositories\LogSpesialisRepository;
@@ -16,6 +16,7 @@ use App\Services\SpesialisService;
 use Illuminate\Http\Request;
 use App\Http\Responses\SpesialisFormResponse;
 use Illuminate\Support\Facades\DB;
+use Spipu\Html2Pdf\Tag\Svg\Rect;
 use Yajra\DataTables\Contracts\DataTable;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -200,7 +201,6 @@ class SpesialisController extends Controller
             ];
         } catch(\Exception $e) {            
             DB::rollback();
-            DB::rollback();
             $response = [
                 'status' => false,
                 'message' => 'Gagal menghapus data'
@@ -208,6 +208,25 @@ class SpesialisController extends Controller
             throw $e;
         }
 
+        return response()->json($response);
+    }
+
+    public function dataTindakanSpesialis(Request $request)
+    {
+        $dokterCheck  = Users::where('id', $request->tenagaMedisId)->value('spesialis_id');
+        $statusSpesialisasi = false;
+        $listTindakan = MasterSpesialisTindakan::where('master_spesialis_id', $dokterCheck)->pluck('master_tindakan_id');
+        if ($dokterCheck == null) {
+            $statusSpesialisasi = false;
+        }
+        if ($listTindakan->contains($request->tindakanId)) {
+            $statusSpesialisasi = true;
+        } else {    
+            $statusSpesialisasi = false;
+        }
+        $response = [
+            'spesialisasiStatus' => $statusSpesialisasi,
+        ];
         return response()->json($response);
     }
 }
