@@ -24,29 +24,29 @@
                                     <div class="text-center mb-5">
                                         <ul class="nav nav-tabs nav-secondary justify-content-center nav-fill" id="form-wizard" role="tablist">
                                             <li class="nav-item">
-                                                <h3 style="font-weight: 600;" class="nav-link active" id="steps-1" data-pos='1' data-toggle="pill" href="#tab1" role="tab" aria-controls="1" aria-selected="true">Daftar Pasien</h3>
+                                                <h4 style="font-weight: 600;" class="nav-link active" id="steps-1" data-pos='1' data-toggle="pill" href="#tab1" aria-controls="1" aria-selected="true">Daftar Pasien</h4>
                                             </li>
                                             <li class="nav-item">
-                                                <h3 style="font-weight: 600;" class="nav-link" id="steps-2" data-pos='2' data-toggle="pill" href="#tab2" role="tab" aria-controls="2" aria-selected="false">Biodata Pasien</h3>
+                                                <h4 style="font-weight: 600;" class="nav-link" id="steps-2" data-pos='2' data-toggle="pill" href="#tab2" aria-controls="2" aria-selected="false">Biodata Pasien</h4>
                                             </li>
                                             <li class="nav-item">
-                                                <h3 style="font-weight: 600;" class="nav-link" id="steps-3" data-pos='3' data-toggle="pill" href="#tab3" role="tab" aria-controls="3" aria-selected="false">Pilih Poli / Unit</h3>
+                                                <h4 style="font-weight: 600;" class="nav-link" id="steps-3" data-pos='3' data-toggle="pill" href="#tab3" aria-controls="3" aria-selected="false">Pilih Poli/Unit</h4>
                                             </li>
                                             <li class="nav-item">
-                                                <h3 style="font-weight: 600;" class="nav-link" id="steps-4" data-pos='4' data-toggle="pill" href="#tab4" role="tab" aria-controls="4" aria-selected="false">Konfirmasi Pendaftaran</h3>
+                                                <h4 style="font-weight: 600;" class="nav-link" id="steps-4" data-pos='4' data-toggle="pill" href="#tab4" aria-controls="4" aria-selected="false">Konfirmasi Pendaftaran</h4>
                                             </li>
                                         </ul>
                                     </div>
                                     <div class="tab-content mt-2 mb-3" id="steps-tab">
 
                                         <div class="tab-pane show active" id="tab1" role="tabpanel" aria-labelledby="pills-home-tab">
-                                            <h3 class="text-center" style="font-weight: 600;">Saudara Sebagai?</h3>
-                                            <div class="row d-flex justify-content-md-center mt-5">
+                                            <h3 class="text-center mb-5" style="font-weight: 600;">Saudara Sebagai?</h3>
+                                            <div class="row d-flex justify-content-md-center">
                                                 <div class="col-md-4 text-center">
-                                                    <button class="btn btn-primary" id="btn-pasien-lama" type="button">Saya Pasien Lama</button>
+                                                    <button class="btn btn-primary" style="margin: 10px 0" id="btn-pasien-lama" type="button">Saya Pasien Lama</button>
                                                 </div>
                                                 <div class="col-md-4 text-center">
-                                                    <button class="btn btn-primary" id="btn-pasien-baru" type="button">Saya Pasien Baru</button>
+                                                    <button class="btn btn-primary" style="margin: 10px 0" id="btn-pasien-baru" type="button">Saya Pasien Baru</button>
                                                 </div>
                                             </div>
                                         </div>
@@ -428,7 +428,8 @@
                                     <div class="col-md-10">
                                         <button class="btn btn-default float-left" id="btn-prev" style="display: none;" type="button">Sebelumnya</button>
                                         <button class="btn btn-success float-right" id="btn-next" style="display: none;" type="button">Selanjutnya</button>
-                                        <button class="btn btn-success float-right" id="btn-daftar" style="display: none;" type="button">Daftar</button>
+                                        <button class="btn btn-success float-right" id="btn-daftar" style="display: none;" type="button">Selesai</button>
+                                        <button class="btn btn-success float-right" id="btn-cetak" style="display: none;" type="button">Selanjutnya</button>
                                     </div>
                                 </div>
                             </div>
@@ -451,11 +452,11 @@
                             <p style="margin:20px 0px;font-size: 16px;">Tanggal</p>
                             <div class="informasi_pendaftaran_tanggal"></div>
                             <div class="informasi_pendaftaran_button"></div>
-                            <div>
-                                <a class="btn btn-selesai" onclick="reload();">
-                                    Selesai
-                                </a>
-                            </div>
+                        </div>
+                        <div class="card-footer text-center">
+                            <a class="btn btn-default" onclick="reload();">
+                                Selesai
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -483,16 +484,18 @@
     }
 
     $('#btn-prev').on('click', function() {
-        var curPos = $('ul#form-wizard li h3.active').data('pos');
+        var curPos = $('ul#form-wizard li h4.active').data('pos');
         if(curPos != 1) {
             if (curPos == 2) {
                 $('#btn-prev').hide();
                 $('#btn-next').hide();
+                $('#form-pendaftaran')[0].reset();
             }
             --curPos;
             $('#steps-' + curPos).tab('show');
             $('#btn-daftar').hide();
-            $('#btn-next').show();
+            // $('#btn-next').show();
+            $('#btn-cetak').hide();
 
         }
 
@@ -500,7 +503,7 @@
     });
 
     $('#btn-next').on('click', function() {
-        var curPos = $('ul#form-wizard li h3.active').data('pos');
+        var curPos = $('ul#form-wizard li h4.active').data('pos');
         if(curPos != 4) {
             if (curPos == 3) {
                 $('#btn-next').hide();
@@ -511,6 +514,7 @@
             }
             ++curPos;
             $('#steps-' + curPos).tab('show');
+            $('#btn-cetak').hide();
         }
         allowTab(curPos);
     });
@@ -829,24 +833,24 @@
                         $('#konfirmasi-lama-alamat').html(": " + response.data.alamat);
 
                         for (let i = 0; i < response.data.log_pendaftaran_today.length; i++) {
-                                var log_daftar  = '<div class="title_pendaftaran">'+
+                                var log_daftar  = '<h3 style="font-weight: 600">'+
                                     response.data.log_pendaftaran_today[i].nomor_pendaftaran +
-                                    '</div>';
+                                    '</h3>';
 
-                                var informasi_tanggal  = '<div class="title_pendaftaran">'+
+                                var informasi_tanggal  = '<h3 style="font-weight: 600">'+
                                     response.data.log_pendaftaran_today[i].datetime.substr(0,10) +
-                                    '</div>';
+                                    '</h3>';
 
-                                var informasi_poli  = '<div class="title_pendaftaran">'+
+                                var informasi_poli  = '<h3 style="font-weight: 600">'+
                                     response.data.log_pendaftaran_today[i].master_unit.deskripsi +
-                                    '</div>';
+                                    '</h3>';
 
-                                var tombol_kartu = '<div class="row">' +
-                                    '<div class="col">' +
-                                        '<a href="/pendaftaranOnline/cetak?dl=true&id='+response.data.log_pendaftaran_today[i].id+'" style="text-decoration: none;"><div class="btn btn-status" style="margin:20px 0px;">Download Kartu Pendaftaran</div></a>'+
+                                var tombol_kartu = '<div class="row d-flex justify-content-md-center">' +
+                                    '<div class="col-md-4">' +
+                                        '<a href="/pendaftaranOnline/cetak?dl=true&id='+response.data.log_pendaftaran_today[i].id+'" style="text-decoration: none;"><div class="btn btn-success" style="margin:20px 0px;">Unduh Kartu Pendaftaran</div></a>'+
                                     '</div>'+
-                                    '<div class="col">'+
-                                        '<a href="/pendaftaranOnline/cetak?id='+response.data.log_pendaftaran_today[i].id+'" style="text-decoration: none;" target="_blank"><div class="btn btn-status" style="margin:20px 0px;">Cetak Kartu Pendaftaran</div></a>'+
+                                    '<div class="col-md-4">'+
+                                        '<a href="/pendaftaranOnline/cetak?id='+response.data.log_pendaftaran_today[i].id+'" style="text-decoration: none;" target="_blank"><div class="btn btn-success" style="margin:20px 0px;">Cetak Kartu Pendaftaran</div></a>'+
                                     '</div>';
                         }
 
@@ -885,6 +889,7 @@
     function status_tercatat() {
         $('#btn-next').show();
         $('#btn-prev').show();
+        $('#btn-cetak').hide();
         $('.nik_telah_tercatat').css('display', 'block');
         $('.nik_telah_tercatat :input').attr("disabled", false);
         $('.nik_belum_tercatat').css('display', 'none');
@@ -896,6 +901,7 @@
     function status_belum_tercatat() {
         $('#btn-next').hide();
         $('#btn-prev').show();
+        $('#btn-cetak').hide();
         $('.nik_telah_tercatat').css('display', 'none');
         $('.nik_belum_tercatat').css('display', 'block');
         $('.nik_belum_tercatat :input').attr("disabled", false);
@@ -903,8 +909,9 @@
     }
 
     function status_terdaftar() {
-        $('#btn-next').show();
+        $('#btn-next').hide();
         $('#btn-prev').show();
+        $('#btn-cetak').show();
         $('.nik_telah_tercatat').css('display', 'none');
         $('.nik_telah_tercatat :input').attr("disabled", true);
         $('.nik_belum_tercatat').css('display', 'none');
@@ -1003,10 +1010,10 @@
                 },
                 success: function(response) {
                     if(response.status) {
-                        $('a[href="#next"]').css('display', 'none');
+                        $('#btn-next').css('display', 'none');
                         $('#error-saat-terdaftar').html('No identitas sudah terdaftar');
                     } else {
-                        $('a[href="#next"]').css('display', '');
+                        $('#btn-next').css('display', '');
                         $('#error-saat-terdaftar').html('');
                     }
                 }
@@ -1024,6 +1031,10 @@
     function reload() {
         window.location.reload();
     }
+
+    $('#btn-cetak').on('click', function() {
+        cetak();
+    });
 
     $('#btn-daftar').on('click', function () {
         swal({
