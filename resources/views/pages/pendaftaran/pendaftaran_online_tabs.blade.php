@@ -14,7 +14,7 @@
 @section('body')
     <div class="main" style="padding-top: 50px">
         <div class="container" id="pendaftaran-online">
-            <form action="" id="form-pendaftaran">
+            <form action="" method="POST" id="form-pendaftaran">
                 <div class="row d-flex justify-content-md-center">
                     <div class="col-md-10">
                         <div class="card">
@@ -295,7 +295,7 @@
                                                     <div class="form-group form-inline form-pasien-baru">
                                                         <label class="col-md-4 col-form-label pl-0 pl-0" style="text-align: left;">Tanggal Kunjungan</label>
                                                         <div class="col-md-8 p-0">
-                                                            <input type="text" class="form-control input-full tanggal" name="tanggal_kunjungan" placeholder="Tanggal Kunjungan" id="tanggal_kunjungan" required value="{{ date('Y-m-d', strtotime(now())) }}">
+                                                            <input type="date" class="form-control input-full" name="tanggal_kunjungan" placeholder="Tanggal Kunjungan" id="tanggal_kunjungan" required value="{{ date('Y-m-d', strtotime(now())) }}">
                                                         </div>
                                                     </div>
                                                 </div>
@@ -428,6 +428,7 @@
                                     <div class="col-md-10">
                                         <button class="btn btn-default float-left" id="btn-prev" style="display: none;" type="button">Sebelumnya</button>
                                         <button class="btn btn-success float-right" id="btn-next" style="display: none;" type="button">Selanjutnya</button>
+                                        <button class="btn btn-success float-right" id="btn-daftar" style="display: none;" type="button">Daftar</button>
                                     </div>
                                 </div>
                             </div>
@@ -470,6 +471,11 @@
         $('#steps-1').addClass('text-success');
         $('#steps-' + (curPos - 1)).addClass('text-success');
         $('#steps-' + (curPos + 1)).removeClass('text-success');
+
+        $('#steps-' + (curPos - 1)).prop('disabled', false);
+        $('#steps-' + (curPos + 1)).prop('disabled', true);
+        $('#steps-' + (curPos + 2)).prop('disabled', true);
+        $('#steps-' + (curPos + 3)).prop('disabled', true);
     }
 
     $('#btn-prev').on('click', function() {
@@ -481,6 +487,8 @@
             }
             --curPos;
             $('#steps-' + curPos).tab('show');
+            $('#btn-daftar').hide();
+            $('#btn-next').show();
 
         }
 
@@ -490,6 +498,13 @@
     $('#btn-next').on('click', function() {
         var curPos = $('ul#form-wizard li h3.active').data('pos');
         if(curPos != 4) {
+            if (curPos == 3) {
+                $('#btn-next').hide();
+                $('#btn-daftar').show();
+            } else {
+                $('#btn-daftar').hide();
+                $('#btn-next').show();
+            }
             ++curPos;
             $('#steps-' + curPos).tab('show');
         }
@@ -1006,7 +1021,7 @@
         window.location.reload();
     }
 
-    $('a[href="#finish"]').on('click', function () {
+    $('#btn-daftar').on('click', function () {
         swal({
                 title: "Simpan Data?",
                 type: "info",
