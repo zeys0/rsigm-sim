@@ -4,7 +4,7 @@
     var form = $("#signup-form");
     form.validate({
         errorPlacement: function errorPlacement(error, element) {
-             element.before(error); 
+             element.after(error); 
         },
         rules: {
             nik_pasien : {
@@ -40,22 +40,22 @@
                 required : "Nomer KTP/SIM/PASSPORT tidak boleh kosong",
             },
             nama : {
-                required : "nama tidak boleh kosong"
+                required : "Nama tidak boleh kosong"
             },
             provinsi_id : {
-                required : "nama provinsi tidak boleh kosong"
+                required : "Nama provinsi tidak boleh kosong"
             },
             kota_id : {
-                required : "nama kota tidak boleh kosong"
+                required : "Nama kota tidak boleh kosong"
             },
             kecamatan_id : {
-                required : "nama kecamatan tidak boleh kosong"
+                required : "Nama kecamatan tidak boleh kosong"
             },
             kelurahan_id : {
-                required : "nama kelurahan tidak boleh kosong"
+                required : "Nama kelurahan tidak boleh kosong"
             },
             alamat : {
-                required : "alamat tidak boleh kosong"
+                required : "Alamat tidak boleh kosong"
             },
             telp : {
                 required : "No telp tidak boleh kosong"
@@ -82,7 +82,6 @@
     form.steps({
         headerTag: "h3",
         bodyTag: "fieldset",
-        transitionEffect: "slideLeft",
         autoFocus: true,
         labels: {
             previous : 'Sebelumnya',

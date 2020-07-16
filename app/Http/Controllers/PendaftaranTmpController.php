@@ -33,7 +33,7 @@ class PendaftaranTmpController extends Controller
             ->orderBy('unit', 'ASC')->get();
         $data['pendidikanList'] = PasienPendidikan::get();
         $data['pekerjaanList']  = PasienPekerjaan::get();
-        return view('pages.pendaftaran.pendaftaran_online_new', $data);
+        return view('pages.pendaftaran.pendaftaran_online_tabs', $data);
     }
 
     public function create(Request $request)

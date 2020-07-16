@@ -105,7 +105,7 @@
             height: auto !important;
         }
     </style>
-    @yield("css")
+    @stack("css")
 </head>
 
 <body>

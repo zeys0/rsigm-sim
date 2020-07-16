@@ -20,7 +20,7 @@
 @endsection
 
 @section('body')
-    <div id="preloader"><img src="http://localhost:8000/assets/img/favicon-min.png" class="star-preloader"></div>
+    <div id="preloader"><img src="{{url('assets/img/favicon-min.png')}}" class="star-preloader"></div>
     <div class="main">
         <div class="container">
             <div style="padding-top:30px;">
@@ -85,7 +85,7 @@
                                 <div class="row justify-content-md-center" style="margin-top:30px;">
                                     <div class="col-md-7">
                                         <div class="title-field">Saudara belum tercatat sebagai pasien di RSIGM Sultan Agung Semarang</div>
-                                        <div class="title-field">Silahkan kembali dan pilih menu 'Saya Pasien Baru'</div>
+                                        <div class="title-field">Silahkan kembali dan pilih menu 'Saya Pasien Baru</div>
                                     </div>
                                 </div>
                             </div>
