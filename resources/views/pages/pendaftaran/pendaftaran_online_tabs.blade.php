@@ -13,7 +13,7 @@
 
 @section('body')
     <div class="main" style="padding-top: 50px">
-        <div class="container">
+        <div class="container" id="pendaftaran-online">
             <form action="" id="form-pendaftaran">
                 <div class="row d-flex justify-content-md-center">
                     <div class="col-md-10">
@@ -24,22 +24,22 @@
                                     <div class="text-center mb-5">
                                         <ul class="nav nav-tabs nav-secondary justify-content-center nav-fill" id="form-wizard" role="tablist">
                                             <li class="nav-item">
-                                                <h3 class="nav-link active" id="steps-1" data-pos='1' data-toggle="pill" href="#tab1" role="tab" aria-controls="1" aria-selected="true">Daftar Pasien</h3>
+                                                <h3 style="font-weight: 600;" class="nav-link active" id="steps-1" data-pos='1' data-toggle="pill" href="#tab1" role="tab" aria-controls="1" aria-selected="true">Daftar Pasien</h3>
                                             </li>
                                             <li class="nav-item">
-                                                <h3 class="nav-link" id="steps-2" data-pos='2' data-toggle="pill" href="#tab2" role="tab" aria-controls="2" aria-selected="false">Biodata Pasien</h3>
+                                                <h3 style="font-weight: 600;" class="nav-link" id="steps-2" data-pos='2' data-toggle="pill" href="#tab2" role="tab" aria-controls="2" aria-selected="false">Biodata Pasien</h3>
                                             </li>
                                             <li class="nav-item">
-                                                <h3 class="nav-link" id="steps-3" data-pos='3' data-toggle="pill" href="#tab3" role="tab" aria-controls="3" aria-selected="false">Pilih Poli / Unit</h3>
+                                                <h3 style="font-weight: 600;" class="nav-link" id="steps-3" data-pos='3' data-toggle="pill" href="#tab3" role="tab" aria-controls="3" aria-selected="false">Pilih Poli / Unit</h3>
                                             </li>
                                             <li class="nav-item">
-                                                <h3 class="nav-link" id="steps-4" data-pos='4' data-toggle="pill" href="#tab4" role="tab" aria-controls="4" aria-selected="false">Konfirmasi Pendaftaran</h3>
+                                                <h3 style="font-weight: 600;" class="nav-link" id="steps-4" data-pos='4' data-toggle="pill" href="#tab4" role="tab" aria-controls="4" aria-selected="false">Konfirmasi Pendaftaran</h3>
                                             </li>
                                         </ul>
                                     </div>
                                     <div class="tab-content mt-2 mb-3" id="steps-tab">
 
-                                        <div class="tab-pane fade show active" id="tab1" role="tabpanel" aria-labelledby="pills-home-tab">
+                                        <div class="tab-pane show active" id="tab1" role="tabpanel" aria-labelledby="pills-home-tab">
                                             <h3 class="text-center" style="font-weight: 600;">Saudara Sebagai?</h3>
                                             <div class="row d-flex justify-content-md-center mt-5">
                                                 <div class="col-md-4 text-center">
@@ -51,7 +51,7 @@
                                             </div>
                                         </div>
 
-                                        <div class="tab-pane fade" id="tab2" role="tabpanel" aria-labelledby="pills-profile-tab">
+                                        <div class="tab-pane" id="tab2" role="tabpanel" aria-labelledby="pills-profile-tab">
 
                                             <!-- Pasien lama -->
                                             <div class="row d-flex justify-content-md-center" id="tab2-pasien-lama" style="display: none !important;">
@@ -118,7 +118,7 @@
                                             <div class="row d-flex justify-content-md-center" id="tab2-pasien-baru" style="display: none !important;">
                                                 <div class="col-md-10">
                                                     <h2 class="text-center" style="font-weight: 600;">Formulir Pendaftaran Pasien Baru</h2>
-                                                    <h5>Data diri</h5>
+                                                    <h2 style="font-weight: 600">Data diri</h2>
                                                     <div class="form-group form-inline form-pasien-baru form-error">
                                                         <label class="col-md-4 col-form-label pl-0" style="text-align: left;">KTP / SIM / PASSPORT</label>
                                                         <div class="col-md-8 p-0">
@@ -278,7 +278,7 @@
                                             </div>
                                         </div>
 
-                                        <div class="tab-pane fade" id="tab3" role="tabpanel" aria-labelledby="pills-contact-tab">
+                                        <div class="tab-pane" id="tab3" role="tabpanel" aria-labelledby="pills-contact-tab">
                                             <div class="row d-flex justify-content-md-center" id="tab3-pasien" style="display: none !important;">
                                                 <div class="col-md-10">
                                                     <h2 class="text-center" style="font-weight: 600;">Pilih Unit/ Poli dan Tanggal Kunjungan</h2>
@@ -302,7 +302,7 @@
                                             </div>
                                         </div>
 
-                                        <div class="tab-pane fade" id="tab4" role="tabpanel" aria-labelledby="pills-contact-tab">
+                                        <div class="tab-pane" id="tab4" role="tabpanel" aria-labelledby="pills-contact-tab">
 
                                             <!-- Pasien baru -->
                                             <div class="row d-flex justify-content-md-center" id="tab4-pasien-baru" style="display: none !important;">
@@ -436,6 +436,26 @@
                 </div>
             </form>
         </div>
+
+        <div class="container" id="pendaftaran-success" style="display: none;">
+            <div class="row justify-content-md-center">
+                <div class="col-md-10">
+                    <h2 style="font-weight:bold">Pendaftaran Berhasil</h2>
+                    <div style="margin:20px 0px;">Selamat, Saudara berhasil melakukan Pendaftaran dengan nomor pendaftaran</div>
+                    <div class="informasi_pendaftaran_nomor"></div>
+                    <div style="margin:20px 0px;">Pada Poli/ Unit</div>
+                    <div class="informasi_pendaftaran_poli"></div>
+                    <div style="margin:20px 0px;">Tanggal</div>
+                    <div class="informasi_pendaftaran_tanggal"></div>
+                    <div class="informasi_pendaftaran_button"></div>
+                    <div>
+                        <a class="btn btn-selesai" onclick="reload();">
+                            Selesai
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
     <div id="preloader" class="text-center" style="display: none;">
         <img src="{{url('assets/img/favicon-min.png')}}" class="star-preloader">
@@ -444,6 +464,14 @@
 
 @push('javascript')
 <script>
+    
+    function allowTab(curPos)
+    {
+        $('#steps-1').addClass('text-success');
+        $('#steps-' + (curPos - 1)).addClass('text-success');
+        $('#steps-' + (curPos + 1)).removeClass('text-success');
+    }
+
     $('#btn-prev').on('click', function() {
         var curPos = $('ul#form-wizard li h3.active').data('pos');
         if(curPos != 1) {
@@ -455,6 +483,8 @@
             $('#steps-' + curPos).tab('show');
 
         }
+
+        allowTab(curPos);
     });
 
     $('#btn-next').on('click', function() {
@@ -463,10 +493,12 @@
             ++curPos;
             $('#steps-' + curPos).tab('show');
         }
+        allowTab(curPos);
     });
 
     $(document).ready(function () {
         $('#preloader').hide();
+        allowTab(1);
     });
 
     $('#btn-pasien-lama').on('click', function() {
@@ -752,20 +784,20 @@
                         '<input type="hidden" id="nomor_rm" name="nomor_rm" value="' + response.data.nomor_rm + '"/>' +
                         '<div>' + '<table>' + '<tbody>' +
                             '<tr>' +
-                                '<td class="title">Nama Lengkap</td>' +
-                                '<td>'+ response.data.nama +'</td>' +
+                                '<td style="font-size: 16px" class="title">Nama Lengkap</td>' +
+                                '<td style="font-size: 16px">: '+ response.data.nama +'</td>' +
                             '</tr>' +
                             '<tr>' +
-                                '<td class="title">Jenis Kelamin</td>' +
-                                '<td>'+ response.data.kelamin +'</td>' +
+                                '<td style="font-size: 16px" class="title">Jenis Kelamin</td>' +
+                                '<td style="font-size: 16px">: '+ response.data.kelamin +'</td>' +
                             '</tr>' +
                             '<tr>' +
-                                '<td class="title">Tanggal Lahir</td>' +
-                                '<td>'+ response.data.tanggal_lahir +'</td>' +
+                                '<td style="font-size: 16px" class="title">Tanggal Lahir</td>' +
+                                '<td style="font-size: 16px">: '+ response.data.tanggal_lahir +'</td>' +
                             '</tr>' +
                             '<tr>' +
-                                '<td class="title">Alamat</td>' +
-                                '<td>'+ response.data.alamat +'</td>' +
+                                '<td style="font-size: 16px" class="title">Alamat</td>' +
+                                '<td style="font-size: 16px">: '+ response.data.alamat +'</td>' +
                             '</tr>' +
                         '</tbody>' + '</table>' + '</div>';
                         
@@ -968,7 +1000,6 @@
     function cetak() {
         $('#pendaftaran-success').css('display', 'block');
         $('#pendaftaran-online').css('display', 'none');
-        $('#btn-Selanjutnya').css('display', 'none');
     }
 
     function reload() {
