@@ -9,14 +9,13 @@ use App\MasterTarif;
 use App\LogTindakanKaryawan;
 use App\LogTindakan;
 use App\LogFarmasi; 
-use App\LogSpesialis;
+use App\LogKlinikIntegrasi;
 use App\LogOdontogram;
 use App\LogResepDetail;
 use App\LogBahan;
 use App\LogFarmasiDetail;
 use App\LogOdontogramDetail;
 use App\RiwayatPasien;
-use App\LogKlinikIntegrasi;
 
 use App\Repositories\LogKlinikIntegrasiRepository;
 use App\Repositories\RiwayatPasienRepository;
@@ -24,6 +23,7 @@ use App\Repositories\RiwayatPasienRepository;
 use App\Models\LogType;
 use App\Models\StatusTransaksi;
 
+use App\Helpers\CustomHelpers;
 use Illuminate\Http\Request;
 use Auth;
 use DB;
@@ -241,7 +241,7 @@ class KlinikIntegrasiService
                 if (isset($request->spesialis_dokterid)) {
                     $dokterId = $request->spesialis_dokterid;
                 } else {
-                    $dokterId = LogSpesialis::where('log_pendaftaran_id', '=', $log_pendaftaran_id)->first()->dokter_id;
+                    $dokterId = LogKlinikIntegrasi::where('log_pendaftaran_id', '=', $log_pendaftaran_id)->first()->supervisor_id;
                 }
                 
                 for ($i=0; $i < count($idBahan); $i++) { 
@@ -291,7 +291,7 @@ class KlinikIntegrasiService
                 if (isset($request->spesialis_dokterid)) {
                     $dokterId = $request->spesialis_dokterid;
                 } else {
-                    $dokterId = LogSpesialis::where('log_pendaftaran_id', '=', $log_pendaftaran_id)->first()->dokter_id;
+                    $dokterId = LogKlinikIntegrasi::where('log_pendaftaran_id', '=', $log_pendaftaran_id)->first()->supervisor_id;
                 }
                 
                 if ($logResep == null) {

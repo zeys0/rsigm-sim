@@ -44,7 +44,7 @@ class LogKlinikIntegrasi extends Model
 
     public function dokter()
     {
-        return $this->belongsTo('App\Karyawan', 'dokter_id', 'id');
+        return $this->belongsTo('App\Karyawan', 'supervisor_id', 'id');
     }
 
     public function pendaftaran()
