@@ -57,4 +57,33 @@ class LogKlinikIntegrasi extends Model
         return $this->hasMany('App\LogTindakan', 'log_id', 'id')->where('log_type', 'Klinik Integrasi');
     }
 
+    public function odontogram() 
+    {
+        return $this->belongsTo('App\LogOdontogram', 'id', 'log_id')
+            ->where('log_type', '=', 'Klinik Integrasi')
+            ->where('keterangan', '=', 'Odontogram')
+            ->orderBy('id', 'DESC');
+    }
+
+    public function mukosa() 
+    {
+        return $this->belongsTo('App\LogOdontogram', 'id', 'log_id')
+            ->where('log_type', '=', 'Klinik Integrasi')
+            ->where('keterangan', '=', 'Mukosa')
+            ->orderBy('id', 'DESC');
+    }
+
+    public function bahan()
+    {
+        return $this->hasMany('App\LogBahan', 'log_pendaftaran_id', 'id');
+    }
+
+    public function resep()
+    {
+        return $this->belongsTo('App\LogResep', 'id', 'log_id')
+            ->where('log_type', '=', 'Klinik Integrasi')
+            ->where('log_table', '=', 'log_klinik_integrasi')
+            ->orderBy('id', 'DESC');
+    }
+
 }
