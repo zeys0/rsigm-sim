@@ -13,7 +13,7 @@
 
 @section('body')
     <div class="main" style="padding-top: 50px">
-        <div class="container" id="pendaftaran-online">
+        <div class="container" id="pendaftaran-online" style="display: block;">
             <form action="" method="POST" id="form-pendaftaran">
                 <div class="row d-flex justify-content-md-center">
                     <div class="col-md-10">
@@ -439,20 +439,24 @@
         </div>
 
         <div class="container" id="pendaftaran-success" style="display: none;">
-            <div class="row justify-content-md-center">
+            <div class="row d-flex justify-content-md-center">
                 <div class="col-md-10">
-                    <h2 style="font-weight:bold">Pendaftaran Berhasil</h2>
-                    <div style="margin:20px 0px;">Selamat, Saudara berhasil melakukan Pendaftaran dengan nomor pendaftaran</div>
-                    <div class="informasi_pendaftaran_nomor"></div>
-                    <div style="margin:20px 0px;">Pada Poli/ Unit</div>
-                    <div class="informasi_pendaftaran_poli"></div>
-                    <div style="margin:20px 0px;">Tanggal</div>
-                    <div class="informasi_pendaftaran_tanggal"></div>
-                    <div class="informasi_pendaftaran_button"></div>
-                    <div>
-                        <a class="btn btn-selesai" onclick="reload();">
-                            Selesai
-                        </a>
+                    <div class="card">
+                        <div class="card-body text-center p-5">
+                            <h2 style="font-weight:600">Pendaftaran Berhasil</h2>
+                            <p style="margin:20px 0px;font-size: 16px;" class="text-center">Selamat, Saudara berhasil melakukan Pendaftaran dengan nomor pendaftaran</p>
+                            <div class="informasi_pendaftaran_nomor"></div>
+                            <p style="margin:20px 0px; font-size: 16px;">Pada Poli/ Unit</p>
+                            <div class="informasi_pendaftaran_poli"></div>
+                            <p style="margin:20px 0px;font-size: 16px;">Tanggal</p>
+                            <div class="informasi_pendaftaran_tanggal"></div>
+                            <div class="informasi_pendaftaran_button"></div>
+                            <div>
+                                <a class="btn btn-selesai" onclick="reload();">
+                                    Selesai
+                                </a>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
