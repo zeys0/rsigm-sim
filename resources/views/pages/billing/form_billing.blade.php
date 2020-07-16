@@ -19,7 +19,7 @@
                                                 $subTotal[0] = 0;
                                             @endphp
                                         @else
-                                            <input type="hidden" name="logPendaftaranId" value="{{ $logPendaftaranId }}">
+                                            <input type="hidden" name="logPendaftaranId" value="{{ $id }}">
                                             
                                             @foreach($dataLog as $log_id => $log_type)
                                                 
@@ -613,7 +613,7 @@
             filterId = filterId.toString();
             
             $('#btn-cetak-billing').on('click', function () {
-                window.open("{{ url('pendaftaran/billing/cetakPdf?') }}" + "dataLogId=" + filterId + "&id=" + "{{ $logPendaftaranId }}" + "&_blank");
+                window.open("{{ url('pendaftaran/billing/cetakPdf?') }}" + "dataLogId=" + filterId + "&id=" + "{{ $id }}" + "&_blank");
             });
         }
     </script>
