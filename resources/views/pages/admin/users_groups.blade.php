@@ -69,7 +69,7 @@
                                     <input type="checkbox" name="permissions[]" class="input-icheck menu-{{$userMenu->id}}"
                                         value="{{ $userMenu->id }}"> {{$userMenu->menu_name}}
                                         @foreach($duplicates as $dupli)
-                                            @if($dupli == ltrim($userMenu->menu_name))
+                                            @if($dupli == ltrim(rtrim($userMenu->menu_name)))
                                                 <i style="font-weight: normal; color: #5cb85c;"> ({{ $userMenu->menu_description }}) </i>
                                             @endif
                                         @endforeach
@@ -81,11 +81,11 @@
                                         <input type="checkbox" name="permissions[]" class="input-icheck submenu-{{$current_id}}"
                                             value="{{ $userSubMenu->id }}"> {{$userSubMenu->menu_name}} 
                                         @foreach($duplicates as $dupli)
-                                            @if($dupli == ltrim($userSubMenu->menu_name))
+                                            @if($dupli == ltrim(rtrim($userSubMenu->menu_name)))
                                                 <i style="font-weight: normal; color: #5cb85c;"> ({{ $userSubMenu->menu_description }}) </i>
                                             @endif
                                         @endforeach
-                                    </div>
+                                    </div> 
                                     @endif
                                 @endforeach
                             @endif
@@ -109,7 +109,7 @@
             processing: true,
             serverSide: true,
             order: [ [1, 'asc'] ],
-            ajax: { url: "{{ url('admin/usersGroups') }}", },
+            ajax: { url: "{{ action('UsersController@getUsersGroups') }}", },
             columns: [
                 { data: 'DT_RowIndex',                                       searchable: false, orderable: false, width: '40px', class: 'text-center', },
                 { data: 'groups_name', },
@@ -123,7 +123,7 @@
             $('#header-modal').css('color', '#fff');
             $('#btn-simpan').attr('class', 'btn btn-success');
             $('.modal-title').text('Tambah data');
-            $('#formAuth').attr('action', '{{ url("admin/usersGroups/store") }}');
+            $('#formAuth').attr('action', '{{ action("UsersController@storeUsersGroups") }}');
             $('#tambahModal').modal('show');
         });
 
@@ -142,7 +142,7 @@
             $('#btn-simpan').attr('class', 'btn btn-warning');
             // $('#btn-simpan').removeAttr('class', 'btn btn-warning');
             $('#formAuth').removeAttr('action');
-            $('#formAuth').attr('action', '{{ url("admin/usersGroups/update") }}');
+            $('#formAuth').attr('action', '{{ action("UsersController@updateUsersGroups") }}');
             $('#id').val(id);
             $('#groups_name').val(groups_name);
             $('#tambahModal').modal('show');
@@ -212,7 +212,7 @@
                 if (Confirm) {
                     $.ajax({
                         headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
-                        url: "{{ url('admin/usersGroups/delete') }}",
+                        url: "{{ action('UsersController@deleteUsersGroups') }}",
                         type: "ajax",
                         method: "post",
                         dataType: "JSON",
@@ -275,7 +275,7 @@
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
-            url: '{{url("admin/usersGroups/getGroupsMenu")}}  ',
+            url: '{{ action("UsersController@getGroupsMenu") }}  ',
             method: 'POST',
             data: {
                 id: id
