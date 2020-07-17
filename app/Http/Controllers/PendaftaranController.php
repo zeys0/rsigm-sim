@@ -10,6 +10,7 @@ use App\Http\Responses\IgdFormResponse;
 use App\Http\Responses\RadiologiFormResponse;
 use App\Http\Responses\SelectOptionResponse;
 use App\Http\Responses\SpesialisFormResponse;
+use App\Http\Responses\KlinikIntegrasiFormResponse;
 use App\Http\Responses\OralScreeningFormResponse;
 
 use App\Repositories\LogRadiologiRepository;
@@ -17,6 +18,7 @@ use App\Repositories\LogIgdRepository;
 use App\Repositories\LogFarmasiRepository;
 use App\Repositories\LogOralScreeningRepository;
 use App\Repositories\LogSpesialisRepository;
+use App\Repositories\LogKlinikIntegrasiRepository;
 
 use App\Services\PendaftaranService;
 use App\Services\IgdService;
@@ -125,7 +127,7 @@ class PendaftaranController extends Controller
         $pekerjaanList          = PasienPekerjaan::get();
         $id                     = $request->id;
 
-        return view('pages.pasien.form_pendaftaran', compact('instalasi', 'unitIgd', 'unitRawatJalan', 'unitRawatInap', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id'));
+        return view('pages.pasien.form_pendaftaran', compact('instalasi', 'unitIgd', 'unitRawatJalan', 'unitRawatInap', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id' ));
     }
 
     public function showFormDetailPasien(Request $request)
@@ -359,6 +361,7 @@ class PendaftaranController extends Controller
         LogIgdRepository $logIgdRepository,
         LogRadiologiRepository $logRadiologiRepository,
         LogSpesialisRepository $logSpesialisRepository,
+        LogKlinikIntegrasiRepository $logKlinikIntegrasiRepository,
         LogOralScreeningRepository $logOralScreeningRepository,
         LogFarmasiRepository $logFarmasiRepository,
         MasterDataService $masterDataService
@@ -455,6 +458,24 @@ class PendaftaranController extends Controller
                     $dataLogId[]                    = $riwayatPasien->log_id;
                     $form[]                         = $response->toView();
                     $riwayatPasienList[]            = $riwayatPasien;
+                    break;
+                
+                case LogType::KLINIK_INTEGRASI:
+                    $dataSpesialis['nama'] = $riwayatPasien->master_unit->unit;
+                    // dd($logKlinikIntegrasiRepository->get($riwayatPasien->log_id));
+                    $response = new KlinikIntegrasiFormResponse(
+                        $logKlinikIntegrasiRepository->get($riwayatPasien->log_id),
+                        $riwayatPasien
+                    );
+                    
+                    $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type . ' - ' . MasterUnit::where('id', '=', $riwayatPasien->unit_id)->first()->unit;
+                    
+                    $dataLogId[] = $riwayatPasien->log_id;
+                    
+                    $form[] = $response->toView();
+                    
+                    $riwayatPasienList[] = $riwayatPasien;
+                    
                     break;
 
                 case LogType::FARMASI:

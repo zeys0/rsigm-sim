@@ -3,6 +3,7 @@
 
 namespace App\Repositories;
 
+use DB;
 use App\Karyawan;
 use Illuminate\Http\Request;
 

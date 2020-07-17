@@ -191,7 +191,7 @@ class PendaftaranService
                     DB::update("UPDATE riwayat_pasien SET log_status='Done' WHERE id=$riwayatId;");
                 }
                 
-                $this->klinikIntegrasiService->createKlinikIntegrasi($pendaftaranId, Auth::user()->id, $pasienId, $unitId);
+                $this->klinikIntegrasiService->createKlinikIntegrasi($pendaftaranId, Auth::user()->id, $pasienId, $unitId, $request->mahasiswa_id, $request->supervisor_id);
                 break;
             default:
                 break;

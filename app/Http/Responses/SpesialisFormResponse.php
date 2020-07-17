@@ -98,6 +98,7 @@ class SpesialisFormResponse implements Responsable
 
     protected function getMergedData()
     {
+        
         $data = [];
         $data = array_merge($data, json_decode(json_encode($this->spesialis->unit), true));
         $data = array_merge($data, json_decode(json_encode($this->spesialis->pasien), true));

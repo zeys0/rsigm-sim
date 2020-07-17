@@ -8,10 +8,12 @@
             <th style="text-align: {{ $headerTable['align'] }};">{{ $headerTable['name'] }}</th>
             @endforeach
           </thead>
+         
           <tbody>
             @php
             $total = 0
             @endphp
+            
             @foreach ($data as $dataDetail)
             <tr>
               <td>{{ date('Y-m-d H:i', strtotime($dataDetail->created_at)) }}</td>
@@ -27,6 +29,7 @@
               @endphp
             </tr>
             @endforeach
+            
             <tr>
               <td colspan="3" style="text-align: right; font-weight: bold; font-size: 18px;">Total :</td>
               <td style="text-align: right; font-weight: bold; font-size: 18px;"> <strong> Rp. {{ number_format($total, 0 ,',', '.') }} </strong></td>

@@ -712,8 +712,8 @@ class BillingController extends Controller
                     $LogTindakanId = LogTindakan::create(
                         [
                             'log_pendaftaran_id' => $pendaftaranId,
-                            'log_type'          => 'Spesialis',
-                            'log_table'         => 'log_spesialis',
+                            'log_type'          => 'Klinik Integrasi',
+                            'log_table'         => 'log_klinik_integrasi',
                             'log_id'            => $spesialistId,
                             'pasien_id'         => $pasienId->id,
                             'tindakan_id'       => 0,

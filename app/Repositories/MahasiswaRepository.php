@@ -1,0 +1,30 @@
+<?php
+
+
+namespace App\Repositories;
+
+use DB;
+use App\Karyawan;
+use Illuminate\Http\Request;
+
+class MahasiswaRepository
+{
+    /**
+     * Mengambil data dokter dari tabel karyawan berdasarkan nama
+     *
+     * @param string $query
+     * @param int $limit
+     * @param int $offset
+     * @return mixed
+     */
+    public function getMahasiswaByName(string $query, int $limit, int $offset = 0)
+    {
+        
+        return Karyawan::select('id', 'username', 'tipe', 'name', 'deposit')
+            ->where('tipe', '=', 'Mahasiswa')
+            ->where(DB::raw('UPPER(name)'), 'like', '%' . strtoupper($query) . '%')
+            ->offset($offset)
+            ->limit($limit)
+            ->get();
+    }
+}
