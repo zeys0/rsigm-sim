@@ -19,12 +19,13 @@
                                                 $subTotal[0] = 0;
                                             @endphp
                                         @else
-                                            <input type="hidden" name="logPendaftaranId" value="{{ $logPendaftaranId }}">
+                                            <input type="hidden" name="logPendaftaranId" value="{{ $id }}">
                                             
                                             @foreach($dataLog as $log_id => $log_type)
                                                 
                                                 @php
                                                     $subTotal[$log_id] = 0;
+                                                    $subtotalBahan = 0;
                                                 @endphp
                                                 @if(in_array($log_id, $riwayatBillingLogId))
                                                     <span style="font-size: 20px;"><b>{{ $log_type }}</b></span>
@@ -205,6 +206,48 @@
                                                 @endphp
                                             @endif
                                         @endif
+                                        @if(!empty($logBahan))
+                                            <span style="font-size: 20px;">Data Bahan<b></b></span>
+                                            <hr class="mb-3" style="margin-top: -1px;">
+                                            <div class="table-responsive mb-3">
+                                                <table class="table table-striped table-bordered" id="tabel-data-farmasi-{{$riwayatPasien->id}}">
+                                                    <thead>
+                                                        <th style="width: 50px;">No</th>
+                                                        <th style="width: 150px;">Kode</th>
+                                                        <th style="width: 125px;">Bahan</th>
+                                                        <th style="width: 75px;">Harga</th>
+                                                        <th style="width: 125px;">Jumlah</th>
+                                                        <th style="width: 125px;">Sub Total</th>
+                                                    </thead>
+                                                    <tbody>
+                                                        @if($logBahan->isEmpty())
+                                                            <tr>
+                                                                <td colspan="6" class="text-center"><span style="font-size:14px; font-weight:bold">Belum ada data</span></td>
+                                                            </tr>
+                                                        @else
+                                                            @foreach($logBahan as $databahan)
+                                                                <tr>
+                                                                    <td>{{ $lopp->iteration }}</td>
+                                                                    <td>{{ $databahan->kode_bahan }}</td>
+                                                                    <td>{{ $databahan->nama_bahan }}</td>
+                                                                    <td>{{ $databahan->harga_jual }}</td>
+                                                                    <td>{{ $databahan->jumlah_bahan }}</td>
+                                                                    <td>{{ $databahan->harga_jual * $databahan->jumlah_bahan }}</td>
+                                                                </tr>
+                                                                @php
+                                                                    $subtotalBahan += ($databahan->harga_jual * $databahan->jumlah_bahan);
+                                                                @endphp
+                                                            @endforeach
+                                                            <tr>
+                                                                <td colspan="5" class="text-right"><span style="font-size: 20px;"><b>Sub Total</b></span></td>
+                                                                <td class="text-right"><span style="font-size: 20px;" id="subTotalBahan"><b>Rp. {{ number_format($subtotalBahan) }}</b>
+                                                                    </span></td>
+                                                            </tr>
+                                                        @endif
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        @endif
                                         <div class="row" id="sesi_pembayaran">
                                             <div class="col-md-6">
                                                 @if($logBilling->logPendaftaran->referensi_id != '' || $logBilling->logPendaftaran->referensi_id != null || $logBilling->logPendaftaran->referensi_id === 0)
@@ -248,8 +291,8 @@
                                                     <input type="hidden" id="grandTotalFarmasi" value="{{ array_sum($totalFarmasi) }}">
                                                     <label for="billingGrandTotal" class="col-sm-4 col-form-label">Grand Total (Rp)</label>
                                                     <div class="col-sm-8">
-                                                        <input type="text" class="form-control rupiah" id="billingGrandTotal" readonly value="{{ array_sum($subTotal) + array_sum($totalFarmasi) }}">
-                                                        <input type="text" name="billingGrandtotal" class="form-control" id="billingGrandTotalAsli" hidden value="{{ array_sum($subTotal) + array_sum($totalFarmasi) }}">
+                                                        <input type="text" class="form-control rupiah" id="billingGrandTotal" readonly value="{{ array_sum($subTotal) + array_sum($totalFarmasi) + $subtotalBahan}}">
+                                                        <input type="text" name="billingGrandtotal" class="form-control" id="billingGrandTotalAsli" hidden value="{{ array_sum($subTotal) + array_sum($totalFarmasi) + $subtotalBahan}}">
                                                     </div>
                                                 </div>
                                                 <div class="form-group row">
@@ -570,7 +613,7 @@
             filterId = filterId.toString();
             
             $('#btn-cetak-billing').on('click', function () {
-                window.open("{{ url('pendaftaran/billing/cetakPdf?') }}" + "dataLogId=" + filterId + "&id=" + "{{ $logPendaftaranId }}" + "&_blank");
+                window.open("{{ url('pendaftaran/billing/cetakPdf?') }}" + "dataLogId=" + filterId + "&id=" + "{{ $id }}" + "&_blank");
             });
         }
     </script>
