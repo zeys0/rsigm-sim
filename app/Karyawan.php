@@ -11,7 +11,7 @@ class Karyawan extends Model
     protected $connection   = 'mysql';
     protected $table        = 'users';
 
-    protected $appends = ['nama_spesialis'];
+    protected $appends = ['nama_spesialis', 'nama_hak_akses'];
 
     protected $fillable = [
         'id',
@@ -33,6 +33,11 @@ class Karyawan extends Model
     public function logIgd()
     {
         return $this->hasMany('App\LogIgd', 'id', 'dokter_id');
+    }
+
+    public function hakAkses()
+    {
+        return $this->belongsTo('App\UsersGroups', 'users_groups_id', 'id');
     }
 
     public function logSpesialis()
@@ -62,5 +67,10 @@ class Karyawan extends Model
         } else {
             return $this->masterSpesialis['nama'];
         }
+    }
+
+    public function getNamaHakAksesAttribute()
+    {
+        return $this->hakAkses->groups_name;
     }
 }
