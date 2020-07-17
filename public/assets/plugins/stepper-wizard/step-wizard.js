@@ -102,8 +102,8 @@
             form.validate().settings.ignore = ":disabled,:hidden";
             $('.done h3').css('color', '#1ed760');
             $('.current h3').css('color', '#1ed760');
-            $('.done .img').html('<i id="check-pasien-baru" class="text-success fas fa-check" style="font-size: 20px;"></i>');
-            $('.current .img').html('<i id="check-pasien-baru" class="text-success fas fa-check" style="font-size: 20px;"></i>');
+            // $('.done .img').html('<i id="check-pasien-baru" class="text-success fas fa-check" style="font-size: 20px;"></i>');
+            // $('.current .img').html('<i id="check-pasien-baru" class="text-success fas fa-check" style="font-size: 20px;"></i>');
             return form.valid();
         },
         onFinishing: function (event, currentIndex)

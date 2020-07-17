@@ -8,6 +8,11 @@
     .hideElement {
         display: 'none !important';
     }
+
+    .nav-tabs {
+        border-bottom: 1px solid #1ed760;
+    }
+
 </style>
 @endpush
 
@@ -208,28 +213,28 @@
                                                             </select>
                                                         </div>
                                                     </div>
-                                                    <div class="form-group form-inline form-pasien-baru">
+                                                    <div class="form-group form-inline form-pasien-baru form-error">
                                                         <label class="col-md-4 col-form-label pl-0" style="text-align: left;">Provinsi</label>
                                                         <div class="col-md-8 p-0">
                                                             <select id="provinsi_id" name="provinsi_id" class="form-group input-full required" style="width: 100%;">
                                                             </select>
                                                         </div>
                                                     </div>
-                                                    <div class="form-group form-inline form-pasien-baru">
+                                                    <div class="form-group form-inline form-pasien-baru form-error">
                                                         <label class="col-md-4 col-form-label pl-0" style="text-align: left;">Kota</label>
                                                         <div class="col-md-8 p-0">
                                                             <select id="kota_id" name="kota_id" class="form-group input-full required" style="width: 100%;">
                                                             </select>
                                                         </div>
                                                     </div>
-                                                    <div class="form-group form-inline form-pasien-baru">
+                                                    <div class="form-group form-inline form-pasien-baru form-error">
                                                         <label class="col-md-4 col-form-label pl-0" style="text-align: left;">Kecamatan</label>
                                                         <div class="col-md-8 p-0">
                                                             <select id="kecamatan_id" name="kecamatan_id" class="form-group input-full required" style="width: 100%;">
                                                             </select>
                                                         </div>
                                                     </div>
-                                                    <div class="form-group form-inline form-pasien-baru">
+                                                    <div class="form-group form-inline form-pasien-baru form-error">
                                                         <label class="col-md-4 col-form-label pl-0" style="text-align: left;">Kelurahan</label>
                                                         <div class="col-md-8 p-0">
                                                             <select id="kelurahan_id" name="kelurahan_id" class="form-group input-full required" style="width: 100%;">
@@ -469,85 +474,8 @@
 @endsection
 
 @push('javascript')
-<script>
-    
-    function allowTab(curPos)
-    {
-        $('#steps-1').addClass('text-success');
-        $('#steps-' + (curPos - 1)).addClass('text-success');
-        $('#steps-' + (curPos + 1)).removeClass('text-success');
-
-        $('#steps-' + (curPos - 1)).prop('disabled', false);
-        $('#steps-' + (curPos + 1)).prop('disabled', true);
-        $('#steps-' + (curPos + 2)).prop('disabled', true);
-        $('#steps-' + (curPos + 3)).prop('disabled', true);
-    }
-
-    $('#btn-prev').on('click', function() {
-        var curPos = $('ul#form-wizard li h4.active').data('pos');
-        if(curPos != 1) {
-            if (curPos == 2) {
-                $('#btn-prev').hide();
-                $('#btn-next').hide();
-                $('#form-pendaftaran')[0].reset();
-            }
-            --curPos;
-            $('#steps-' + curPos).tab('show');
-            $('#btn-daftar').hide();
-            // $('#btn-next').show();
-            $('#btn-cetak').hide();
-
-        }
-
-        allowTab(curPos);
-    });
-
-    $('#btn-next').on('click', function() {
-        var curPos = $('ul#form-wizard li h4.active').data('pos');
-        if(curPos != 4) {
-            if (curPos == 3) {
-                $('#btn-next').hide();
-                $('#btn-daftar').show();
-            } else {
-                $('#btn-daftar').hide();
-                $('#btn-next').show();
-            }
-            ++curPos;
-            $('#steps-' + curPos).tab('show');
-            $('#btn-cetak').hide();
-        }
-        allowTab(curPos);
-    });
-
-    $(document).ready(function () {
-        $('#preloader').hide();
-        allowTab(1);
-    });
-
-    $('#btn-pasien-lama').on('click', function() {
-        $('#tab2-pasien-lama').attr('style', 'display: block');
-        $('#tab3-pasien').attr('style', 'display: block');
-        $('#tab4-pasien-lama').attr('style', 'display: block');
-        $('#tab2-pasien-baru').attr('style', 'display: none !important');
-        $('#tab4-pasien-baru').attr('style', 'display: none !important');
-        $('#steps-2').tab('show');
-        $('#btn-prev').show();
-    })
-
-    $('#btn-pasien-baru').on('click', function() {
-        $('#tab2-pasien-lama').attr('style', 'display: none !important');
-        $('#tab3-pasien').attr('style', 'display: block');
-        $('#tab4-pasien-lama').attr('style', 'display: none !important');
-        $('#tab2-pasien-baru').attr('style', 'display: block');
-        $('#tab4-pasien-baru').attr('style', 'display: block');
-        $('#steps-2').tab('show');
-        $('#btn-prev').show();
-        $('#btn-next').show();
-    })
-
-    
-
-</script>
+<script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/jquery.validate.min.js"></script>
+<script src="{{ url('assets/plugins/stepper-wizard/custom-wizard.js') }}"></script>
 
 <script>
     
