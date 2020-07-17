@@ -73,6 +73,6 @@ class Karyawan extends Model
 
     public function getNamaHakAksesAttribute()
     {
-        return $this->hakAkses->groups_name;
+        return $this->hakAkses ? $this->hakAkses->groups_name : '';
     }
 }

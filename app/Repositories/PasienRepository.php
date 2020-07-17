@@ -17,14 +17,16 @@ class PasienRepository
      *
      * @return mixed
      */
-    public function getPasienByName(string $query, int $limit, int $offset = 0)
+    public function getPasienByName(string $query = null, int $limit, int $offset = 0)
     {
-        return Pasien::select('id', 'nama', 'alamat', 'tanggal_lahir', 'telp', 'nomor_rm')
-            ->where('deleted_at', '=', null)
-            ->where(DB::raw('UPPER(nama)'), 'like', '%'.strtoupper($query).'%')
-            ->offset($offset)
-            ->limit($limit)
-            ->get();
+        if ( $query ) {
+            return Pasien::select('id', 'nama', 'alamat', 'tanggal_lahir', 'telp', 'nomor_rm')
+                        ->where('deleted_at', '=', null)
+                        ->where(DB::raw('UPPER(nama)'), 'like', '%'.strtoupper($query).'%')
+                        ->offset($offset)
+                        ->limit($limit)
+                        ->get();
+        }
     }
 
     public function create(Request $request)
