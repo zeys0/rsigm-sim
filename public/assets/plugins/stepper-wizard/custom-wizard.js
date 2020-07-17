@@ -13,7 +13,11 @@ function validate() {
     var form = $("#form-pendaftaran");
     form.validate({
         errorPlacement: function errorPlacement(error, element) {
-             element.after(error); 
+            if(element.hasClass('select2')) {
+                error.insertAfter(element.next('.select2-container'));
+            } else {
+                error.insertAfter(element); 
+            }
         },
         rules: {
             nik_pasien : {
@@ -91,6 +95,10 @@ function validate() {
     return form.valid();
 }
 
+$('.select2').on('change', function() {
+    validate();
+});
+
 $('#btn-prev').on('click', function () {
     var curPos = $('ul#form-wizard li h4.active').data('pos');
     if (curPos != 1) {
@@ -98,6 +106,8 @@ $('#btn-prev').on('click', function () {
             $('#btn-prev').hide();
             $('#btn-next').hide();
             $('#form-pendaftaran')[0].reset();
+        } else {
+            $('#btn-next').show();
         }
         --curPos;
         $('#steps-' + curPos).tab('show');

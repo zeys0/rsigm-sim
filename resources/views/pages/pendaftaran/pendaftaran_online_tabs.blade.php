@@ -216,28 +216,28 @@
                                                     <div class="form-group form-inline form-pasien-baru form-error">
                                                         <label class="col-md-4 col-form-label pl-0" style="text-align: left;">Provinsi</label>
                                                         <div class="col-md-8 p-0">
-                                                            <select id="provinsi_id" name="provinsi_id" class="form-group input-full required" style="width: 100%;">
+                                                            <select id="provinsi_id" name="provinsi_id" class="form-group select2 input-full required" style="width: 100%;">
                                                             </select>
                                                         </div>
                                                     </div>
                                                     <div class="form-group form-inline form-pasien-baru form-error">
                                                         <label class="col-md-4 col-form-label pl-0" style="text-align: left;">Kota</label>
                                                         <div class="col-md-8 p-0">
-                                                            <select id="kota_id" name="kota_id" class="form-group input-full required" style="width: 100%;">
+                                                            <select id="kota_id" name="kota_id" class="form-group input-full select2 required" style="width: 100%;">
                                                             </select>
                                                         </div>
                                                     </div>
                                                     <div class="form-group form-inline form-pasien-baru form-error">
                                                         <label class="col-md-4 col-form-label pl-0" style="text-align: left;">Kecamatan</label>
                                                         <div class="col-md-8 p-0">
-                                                            <select id="kecamatan_id" name="kecamatan_id" class="form-group input-full required" style="width: 100%;">
+                                                            <select id="kecamatan_id" name="kecamatan_id" class="form-group input-full select2 required" style="width: 100%;">
                                                             </select>
                                                         </div>
                                                     </div>
                                                     <div class="form-group form-inline form-pasien-baru form-error">
                                                         <label class="col-md-4 col-form-label pl-0" style="text-align: left;">Kelurahan</label>
                                                         <div class="col-md-8 p-0">
-                                                            <select id="kelurahan_id" name="kelurahan_id" class="form-group input-full required" style="width: 100%;">
+                                                            <select id="kelurahan_id" name="kelurahan_id" class="form-group input-full select2 required" style="width: 100%;">
                                                             </select>
                                                         </div>
                                                     </div>
@@ -775,7 +775,7 @@
 
                                 var tombol_kartu = '<div class="row d-flex justify-content-md-center">' +
                                     '<div class="col-md-4">' +
-                                        '<a href="/pendaftaranOnline/cetak?dl=true&id='+response.data.log_pendaftaran_today[i].id+'" style="text-decoration: none;"><div class="btn btn-success" style="margin:20px 0px;">Unduh Kartu Pendaftaran</div></a>'+
+                                        '<a href="/pendaftaranOnline/cetak?dl=true&id='+response.data.log_pendaftaran_today[i].id+'" style="text-decoration: none;"><div class="btn btn-success" style="margin:20px 0px;">Download Kartu Pendaftaran</div></a>'+
                                     '</div>'+
                                     '<div class="col-md-4">'+
                                         '<a href="/pendaftaranOnline/cetak?id='+response.data.log_pendaftaran_today[i].id+'" style="text-decoration: none;" target="_blank"><div class="btn btn-success" style="margin:20px 0px;">Cetak Kartu Pendaftaran</div></a>'+
@@ -1004,12 +1004,12 @@
                                         $('#unit_id').select2('data')[0].text +
                                     '</div>';
 
-                                var tombol_kartu = '<div class="row">'+
-                                    '<div class="col">'+
-                                        '<a href="/pendaftaranOnline/cetak?dl=true&id='+response.data.id+'" style="text-decoration: none;"><div class="btn btn-status" style="margin:20px 0px;">Download Kartu Pendaftaran</div></a>'+
+                                var tombol_kartu = '<div class="row d-flex justify-content-md-center">'+
+                                    '<div class="col-md-4">'+
+                                        '<a href="/pendaftaranOnline/cetak?dl=true&id='+response.data.id+'" style="text-decoration: none;"><div class="btn btn-success" style="margin:20px 0px;">Download Kartu Pendaftaran</div></a>'+
                                     '</div>'+
-                                    '<div class="col">'+
-                                        '<a href="/pendaftaranOnline/cetak?id='+response.data.id+'" style="text-decoration: none;" target="_blank"><div class="btn btn-status" style="margin:20px 0px;">Cetak Kartu Pendaftaran</div></a>'+
+                                    '<div class="col-md-4">'+
+                                        '<a href="/pendaftaranOnline/cetak?id='+response.data.id+'" style="text-decoration: none;" target="_blank"><div class="btn btn-success" style="margin:20px 0px;">Cetak Kartu Pendaftaran</div></a>'+
                                     '</div></div>';
                     
                                 $('.informasi_pendaftaran_tanggal').html(informasi_tanggal);
