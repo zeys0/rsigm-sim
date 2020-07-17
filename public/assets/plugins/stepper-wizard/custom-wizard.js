@@ -168,3 +168,33 @@ $('#btn-pasien-baru').on('click', function () {
     $('#btn-next').show();
 });
 
+$(window).resize(function() {
+    var width = $(window).width();
+    if (width < 1200){
+        $('#steps-1').html('Daftar');
+        $('#steps-2').html('Biodata');
+        $('#steps-3').html('Poli/Unit');
+        $('#steps-4').html('Konfirmasi');
+    } else {
+        $('#steps-1').html('Daftar Pasien');
+        $('#steps-2').html('Biodata Pasien');
+        $('#steps-3').html('Pilih Poli/Unit');
+        $('#steps-4').html('Konfirmasi Pendaftaran');
+    }
+});
+
+$(document).ready(function() {
+    var width = $(window).width();
+    if (width < 1200){
+        $('#steps-1').html('Daftar');
+        $('#steps-2').html('Biodata');
+        $('#steps-3').html('Poli/Unit');
+        $('#steps-4').html('Konfirmasi');
+    } else {
+        $('#steps-1').html('Daftar Pasien');
+        $('#steps-2').html('Biodata Pasien');
+        $('#steps-3').html('Pilih Poli/Unit');
+        $('#steps-4').html('Konfirmasi Pendaftaran');
+    }
+});
+

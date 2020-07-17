@@ -994,13 +994,13 @@
                         success: function (response) {
                             if (response.status == true) {
                                 $('#overlay').hide();
-                                var log_daftar  = '<div class="title_pendaftaran">'+
+                                var log_daftar  = '<div style="font-weight: 600">'+
                                         response.data.nomor_pendaftaran +
                                     '</div>';
-                                var informasi_tanggal  = '<div class="title_pendaftaran">'+
+                                var informasi_tanggal  = '<div style="font-weight: 600">'+
                                         response.data.datetime +
                                     '</div>';
-                                var informasi_poli  = '<div class="title_pendaftaran">'+
+                                var informasi_poli  = '<div style="font-weight: 600">'+
                                         $('#unit_id').select2('data')[0].text +
                                     '</div>';
 
