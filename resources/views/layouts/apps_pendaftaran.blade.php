@@ -104,8 +104,16 @@
             width: 100% !important;
             height: auto !important;
         }
+
+        @media (max-width: 575.98px) {
+            .nav-tabs>li {
+                display: table-cell;
+                width: 50%;
+            }
+        }
+
     </style>
-    @yield("css")
+    @stack("css")
 </head>
 
 <body>
