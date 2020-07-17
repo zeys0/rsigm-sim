@@ -5,6 +5,7 @@ namespace App\Repositories;
 
 use DB;
 use App\Karyawan;
+use App\Users;
 use Illuminate\Http\Request;
 
 class KaryawanRepository
@@ -78,6 +79,7 @@ class KaryawanRepository
      */
     public function getTenagaMedis()
     {
-        return Karyawan::where('deleted_at', '=', null)->get();
+        return Users::where('deleted_at', '=', null)
+            ->where('tipe', '!=', 'Karyawan')->where('tipe', '<>', 'Mahasiswa')->get();
     }
 }

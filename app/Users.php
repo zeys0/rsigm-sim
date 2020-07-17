@@ -66,4 +66,10 @@ class Users extends Model
     {
         return number_format($this->deposit);
     }
+
+    public function masterSpesialis()
+    {
+        return $this->hasMany('App\MasterSpesialisTindakan', 'master_spesialis_id', 'spesialis_id'); 
+    }
+
 }
