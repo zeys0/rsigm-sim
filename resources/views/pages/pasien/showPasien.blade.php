@@ -255,10 +255,7 @@
             columns: [
               { data: 'DT_RowIndex',       class: 'text-center', width: '20px', orderable: false, searchable: false },
               { data: 'nomor_pendaftaran', class: 'text-center', width: '110px' },
-              { data: 'created_at',        class: 'text-center', width: '100px', render: function (data, type, row) {
-                        return create_tanggal_indo(data);
-                    }
-              },
+              { data: 'created_at',        class: 'text-center', width: '100px' },
               { data: 'instalasi',                              width: '100px' },
               { data: 'action',           class: 'text-center', width: '20px', orderable: false, searchable: false }
             ]
@@ -301,10 +298,7 @@
                 {
                     data: 'created_at',
                     class: 'text-center',
-                    width: '100px',
-                    render: function (data, type, row) {
-                        return create_tanggal_indo(data);
-                    }
+                    width: '100px'
                 },
                 {
                     data: 'keterangan',

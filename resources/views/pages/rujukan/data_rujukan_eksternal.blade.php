@@ -145,10 +145,7 @@
             },
             columns: [
               { data: 'DT_RowIndex', class: 'text-center', width: '20px', orderable: false, searchable: false },
-              { data: 'created_at', class: 'text-center', width: '100px', render: function (data, type, row) {
-                        return create_tanggal_indo(data);
-                    }
-              },
+              { data: 'created_at', class: 'text-center', width: '100px' },
               { data: 'pendaftaran.nomor_pendaftaran', class: 'text-center', width: '100px', render: function ( data, type, row, meta ) {
                         return '<a href="pendaftaran/'+row.log_pendaftaran_id+'" data-toggle="tooltip" data-placement="bottom" title="Info lebih detail">'+row.pendaftaran.nomor_pendaftaran+'</a>';
                     }
