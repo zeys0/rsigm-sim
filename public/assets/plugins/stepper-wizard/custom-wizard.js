@@ -106,6 +106,9 @@ $('#btn-prev').on('click', function () {
             $('#btn-prev').hide();
             $('#btn-next').hide();
             $('#form-pendaftaran')[0].reset();
+            $('.nik_telah_tercatat').hide();
+            $('.nik_belum_tercatat').hide();
+            $('.nik_telah_terdaftar').hide();
         } else {
             $('#btn-next').show();
         }

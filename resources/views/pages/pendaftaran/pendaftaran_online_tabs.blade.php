@@ -300,7 +300,7 @@
                                                     <div class="form-group form-inline form-pasien-baru">
                                                         <label class="col-md-4 col-form-label pl-0 pl-0" style="text-align: left;">Tanggal Kunjungan</label>
                                                         <div class="col-md-8 p-0">
-                                                            <input type="date" class="form-control input-full" name="tanggal_kunjungan" placeholder="Tanggal Kunjungan" id="tanggal_kunjungan" required value="{{ date('Y-m-d', strtotime(now())) }}">
+                                                            <input type="text" class="form-control tgl-kunjungan" name="tanggal_kunjungan" placeholder="Tanggal Kunjungan" id="tanggal_kunjungan" required value="{{ date('Y-m-d', strtotime(now())) }}">
                                                         </div>
                                                     </div>
                                                 </div>
@@ -729,7 +729,6 @@
                 dataType: 'json',
                 success: function (response) {
                     $('#overlay').hide();
-                    console.log(response);
                     if ( response.status == true ) {
                         var informasi = '<input type="hidden" id="pasien_id" name="pasien_id" value="' + response.data.id + '"/>' + 
                         '<input type="hidden" id="nomor_rm" name="nomor_rm" value="' + response.data.nomor_rm + '"/>' +
@@ -994,15 +993,15 @@
                         success: function (response) {
                             if (response.status == true) {
                                 $('#overlay').hide();
-                                var log_daftar  = '<div style="font-weight: 600">'+
+                                var log_daftar  = '<h3 style="font-weight: 600">'+
                                         response.data.nomor_pendaftaran +
-                                    '</div>';
-                                var informasi_tanggal  = '<div style="font-weight: 600">'+
+                                    '</h3>';
+                                var informasi_tanggal  = '<h3 style="font-weight: 600">'+
                                         response.data.datetime +
-                                    '</div>';
-                                var informasi_poli  = '<div style="font-weight: 600">'+
+                                    '</h3>';
+                                var informasi_poli  = '<h3 style="font-weight: 600">'+
                                         $('#unit_id').select2('data')[0].text +
-                                    '</div>';
+                                    '</h3>';
 
                                 var tombol_kartu = '<div class="row d-flex justify-content-md-center">'+
                                     '<div class="col-md-4">'+
@@ -1063,8 +1062,10 @@
         startView:"years",
         autoclose: true
     });
-    $('.tanggal').datepicker({
+
+    $('.tgl-kunjungan').datepicker({
         format: "yyyy-mm-dd",
+        startDate: "{{ date('Y-m-d', strtotime(now())) }}",
         autoclose: true
     });
 </script>
