@@ -36,8 +36,10 @@
                                     <th>No</th>
                                     <th>No Induk</th>
                                     <th>Nama</th>
+                                    <th>Email</th>
                                     <th>Tipe</th>
                                     <th>Spesialis</th>
+                                    <th>Hak Akses</th>
                                     <th><i class="icon-grid"></i></th>
                                 </tr>
                             </thead>
@@ -143,8 +145,10 @@
 			    { data: 'DT_RowIndex',       width: '40px',  class: 'text-center', orderable: false, searchable: false },
                 { data: 'username',          width: '100px', class: 'text-center' },
                 { data: 'name'        },
+                { data: 'email',             width: '80px'},
                 { data: 'tipe',              width: '100px'  },
-                { data: 'nama_spesialis',  width: '100px'  },
+                { data: 'nama_spesialis',    width: '100px'  }, 
+                { data: 'nama_hak_akses',    width: '100px'  },
                 { data: 'action',            width: '50px',  class: 'text-center', orderable: false, searchable: false }
             ]
         });
