@@ -46,12 +46,12 @@ Route::group(
 
         Route::prefix('master')->group(
             function () {
-                Route::get('optionPasien', 'IgdController@dataPasienSelectOption');
-                Route::get('optionDokter', 'IgdController@dataDokterSelectOption');
-                Route::get('optionMahasiswa', 'IgdController@dataMahasiswaSelectOption');
-                Route::get('getDetailPasien', 'IgdController@dataDetailPasien');
-                Route::get('getDetailMahasiswa', 'IgdController@dataDetailMahasiswa');
-                Route::get('getDetailDokter', 'IgdController@dataDetailDokter');
+                Route::get('optionPasien', 'SelectOptionController@dataPasienSelectOption');
+                Route::get('optionDokter', 'SelectOptionController@dataDokterSelectOption');
+                Route::get('optionMahasiswa', 'SelectOptionController@dataMahasiswaSelectOption');
+                Route::get('getDetailPasien', 'SelectOptionController@dataDetailPasien');
+                Route::get('getDetailMahasiswa', 'SelectOptionController@dataDetailMahasiswa');
+                Route::get('getDetailDokter', 'SelectOptionController@dataDetailDokter');
                 Route::get('formPasienDetail', 'IgdController@formDetailPasien');
                 Route::get('showFormPasienDetail', 'PendaftaranController@showFormDetailPasien');
                 Route::post('storeRiwayat', 'RiwayatPasienController@dataRiwayatPasien');

@@ -205,10 +205,7 @@
                         {
                             data: 'created_at',
                             class: 'text-center',
-                            width: '100px',
-                            render: function (data, type, row) {
-                                return create_tanggal_indo(data);
-                            }
+                            width: '100px'
                         },
                         {
                             data: 'pasien.nomor_rm',

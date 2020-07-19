@@ -53,48 +53,6 @@ class IgdController extends Controller
         return $igdService->update($request);
     }
 
-    public function dataDetailPasien(Request $request)
-    {
-        $dataDetailPasien = Pasien::where('id', '=', $request->id)->first();
-
-        return response()->json($dataDetailPasien);
-    }
-
-    public function dataDetailDokter(Request $request)
-    {
-        $dataDetailDokter = Karyawan::findOrFail($request->id);
-
-        return response()->json($dataDetailDokter);
-    }
-
-    public function dataDetailMahasiswa(Request $request)
-    {
-        $dataDetailMahasiswa = Karyawan::findOrFail($request->id);
-
-        return response()->json($dataDetailMahasiswa);
-    }
-
-    public function dataPasienSelectOption(Request $request, PasienRepository $pasienRepository)
-    {
-        $dataPasienSelectOption = $pasienRepository->getPasienByName($request->q, $request->page);
-
-        return new SelectOptionResponse($dataPasienSelectOption);
-    }
-
-    public function dataDokterSelectOption(Request $request, KaryawanRepository $karyawanRepository)
-    {
-        $dataDokterSelectOption = $karyawanRepository->getDokterByName($request->q, $request->page);
-
-        return new SelectOptionResponse($dataDokterSelectOption);
-    }
-
-    public function dataMahasiswaSelectOption(Request $request, MahasiswaRepository $mahasiswaRepository)
-    {
-        $dataMahasiswaSelectOption = $mahasiswaRepository->getMahasiswaByName($request->q, $request->page);
-
-        return new SelectOptionResponse($dataMahasiswaSelectOption);
-    }
-
     public function getLogReport(Request $request, LogIgdRepository $igdRepository, DatatableService $datatableService)
     {
         $logIgdList = $igdRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->pasien_id, $request->status_finalisasi);

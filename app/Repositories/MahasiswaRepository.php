@@ -17,14 +17,16 @@ class MahasiswaRepository
      * @param int $offset
      * @return mixed
      */
-    public function getMahasiswaByName(string $query, int $limit, int $offset = 0)
+    public function getMahasiswaByName(string $query = null, int $limit, int $offset = 0)
     {
+        if ( $query ) {
+            return Karyawan::select('id', 'username', 'tipe', 'name', 'deposit')
+                    ->where('tipe', '=', 'Mahasiswa')
+                    ->where(DB::raw('UPPER(name)'), 'like', '%' . strtoupper($query) . '%')
+                    ->offset($offset)
+                    ->limit($limit)
+                    ->get();
+        }
         
-        return Karyawan::select('id', 'username', 'tipe', 'name', 'deposit')
-            ->where('tipe', '=', 'Mahasiswa')
-            ->where(DB::raw('UPPER(name)'), 'like', '%' . strtoupper($query) . '%')
-            ->offset($offset)
-            ->limit($limit)
-            ->get();
     }
 }

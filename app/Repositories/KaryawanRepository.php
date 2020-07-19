@@ -18,14 +18,17 @@ class KaryawanRepository
      * @param int $offset
      * @return mixed
      */
-    public function getDokterByName(string $query, int $limit, int $offset = 0)
+    public function getDokterByName(string $query = null, int $limit, int $offset = 0)
     {
-        return Karyawan::select('id', 'username', 'tipe', 'name')
-            ->where('tipe', '=', 'Dokter')
-            ->where(DB::raw('UPPER(name)'), 'like', '%' . strtoupper($query) . '%')
-            ->offset($offset)
-            ->limit($limit)
-            ->get();
+        if ( $query ) {
+            return Karyawan::select('id', 'username', 'tipe', 'name')
+                        ->where('tipe', '=', 'Dokter')
+                        ->where(DB::raw('UPPER(name)'), 'like', '%' . strtoupper($query) . '%')
+                        ->offset($offset)
+                        ->limit($limit)
+                        ->get();
+        }
+        
     }
 
     public function getAllDokter()
