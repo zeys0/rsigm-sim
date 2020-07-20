@@ -103,6 +103,7 @@ $('#btn-prev').on('click', function () {
     var curPos = $('ul#form-wizard li h4.active').data('pos');
     if (curPos != 1) {
         if (curPos == 2) {
+            $('#maincardfooter').attr('style', 'display: none !important');
             $('#btn-prev').hide();
             $('#btn-next').hide();
             $('#form-pendaftaran')[0].reset();
@@ -151,6 +152,7 @@ $(document).ready(function () {
 });
 
 $('#btn-pasien-lama').on('click', function () {
+    $('#maincardfooter').attr('style', 'display: block');
     $('#tab2-pasien-lama').attr('style', 'display: block');
     $('#tab3-pasien').attr('style', 'display: block');
     $('#tab4-pasien-lama').attr('style', 'display: block');
@@ -161,6 +163,7 @@ $('#btn-pasien-lama').on('click', function () {
 });
 
 $('#btn-pasien-baru').on('click', function () {
+    $('#maincardfooter').attr('style', 'display: block');
     $('#tab2-pasien-lama').attr('style', 'display: none !important');
     $('#tab3-pasien').attr('style', 'display: block');
     $('#tab4-pasien-lama').attr('style', 'display: none !important');
@@ -171,33 +174,53 @@ $('#btn-pasien-baru').on('click', function () {
     $('#btn-next').show();
 });
 
-$(window).resize(function() {
+function mobile() {
+    $('#steps-1').html('Daftar');
+    $('#steps-2').html('Biodata');
+    $('#steps-3').html('Poli/Unit');
+    $('#steps-4').html('Konfirmasi');
+    $('#maincard').removeClass('card');
+    $('#maincardbody').removeClass('card-body');
+    $('#maincardbody').removeClass('py-5');
+    $('#maincardfooter').removeClass('card-footer');
+    $('#maincardfooter').removeClass('py-5');
+    $('#cardsuccess').removeClass('card');
+    $('#cardbodysuccess').removeClass('card-body');
+    $('#cardbodysuccess').removeClass('p-5');
+    $('#cardfootersuccess').removeClass('card-footer');
+}
+
+function desktop() {
+    $('#maincard').addClass('card');
+    $('#maincardbody').addClass('card-body');
+    $('#maincardbody').addClass('py-5');
+    $('#maincardfooter').addClass('card-footer');
+    $('#maincardfooter').addClass('py-5');
+    $('#steps-1').html('Daftar Pasien');
+    $('#steps-2').html('Biodata Pasien');
+    $('#steps-3').html('Pilih Poli/Unit');
+    $('#steps-4').html('Konfirmasi Pendaftaran');
+    $('#cardsuccess').addClass('card');
+    $('#cardbodysuccess').addClass('card-body');
+    $('#cardbodysuccess').addClass('p-5');
+    $('#cardfootersuccess').addClass('card-footer');
+}
+
+function doResponsive() {
     var width = $(window).width();
-    if (width < 1200){
-        $('#steps-1').html('Daftar');
-        $('#steps-2').html('Biodata');
-        $('#steps-3').html('Poli/Unit');
-        $('#steps-4').html('Konfirmasi');
+    if (width < 1000){
+        mobile();
     } else {
-        $('#steps-1').html('Daftar Pasien');
-        $('#steps-2').html('Biodata Pasien');
-        $('#steps-3').html('Pilih Poli/Unit');
-        $('#steps-4').html('Konfirmasi Pendaftaran');
+        desktop();
     }
+}
+
+$(function() {
+    doResponsive();
 });
 
-$(document).ready(function() {
-    var width = $(window).width();
-    if (width < 1200){
-        $('#steps-1').html('Daftar');
-        $('#steps-2').html('Biodata');
-        $('#steps-3').html('Poli/Unit');
-        $('#steps-4').html('Konfirmasi');
-    } else {
-        $('#steps-1').html('Daftar Pasien');
-        $('#steps-2').html('Biodata Pasien');
-        $('#steps-3').html('Pilih Poli/Unit');
-        $('#steps-4').html('Konfirmasi Pendaftaran');
-    }
-});
+$(window).resize(function() {
+    doResponsive();
+})
+
 

@@ -22,8 +22,8 @@
             <form action="" method="POST" id="form-pendaftaran">
                 <div class="row d-flex justify-content-md-center">
                     <div class="col-md-10">
-                        <div class="card">
-                            <div class="card-body p-5">
+                        <div id="maincard">
+                            <div id="maincardbody">
                                 <h2 class="text-center" style="font-weight: 600;">Pendaftaran Online Pasien<br>RSIGM Sultan Agung Semarang</h2>
                                 <div class="container mt-5">
                                     <div class="text-center mb-5">
@@ -45,7 +45,7 @@
                                     <div class="tab-content mt-2 mb-3" id="steps-tab">
 
                                         <div class="tab-pane show active" id="tab1" role="tabpanel" aria-labelledby="pills-home-tab">
-                                            <h3 class="text-center mb-5" style="font-weight: 600;">Saudara Sebagai?</h3>
+                                            <h3 class="text-center" style="font-weight: 600;" id="title-step-1">Saudara Sebagai?</h3>
                                             <div class="row d-flex justify-content-md-center">
                                                 <div class="col-md-4 text-center">
                                                     <button class="btn btn-primary" style="margin: 10px 0" id="btn-pasien-lama" type="button">Saya Pasien Lama</button>
@@ -428,7 +428,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="card-footer py-5" style="display: block;">
+                            <div style="display: none;" id="maincardfooter">
                                 <div class="row d-flex justify-content-md-center">
                                     <div class="col-md-10">
                                         <button class="btn btn-default float-left" id="btn-prev" style="display: none;" type="button">Sebelumnya</button>
@@ -447,8 +447,8 @@
         <div class="container" id="pendaftaran-success" style="display: none;">
             <div class="row d-flex justify-content-md-center">
                 <div class="col-md-10">
-                    <div class="card">
-                        <div class="card-body text-center p-5">
+                    <div class="" id="cardsuccess">
+                        <div class="text-center" id="cardbodysuccess">
                             <h2 style="font-weight:600">Pendaftaran Berhasil</h2>
                             <p style="margin:20px 0px;font-size: 16px;" class="text-center">Selamat, Saudara berhasil melakukan Pendaftaran dengan nomor pendaftaran</p>
                             <div class="informasi_pendaftaran_nomor"></div>
@@ -458,7 +458,7 @@
                             <div class="informasi_pendaftaran_tanggal"></div>
                             <div class="informasi_pendaftaran_button"></div>
                         </div>
-                        <div class="card-footer text-center">
+                        <div class="text-center" id="cardfootersuccess">
                             <a class="btn btn-default" onclick="reload();">
                                 Selesai
                             </a>
@@ -776,7 +776,7 @@
                                     '<div class="col-md-4">' +
                                         '<a href="/pendaftaranOnline/cetak?dl=true&id='+response.data.log_pendaftaran_today[i].id+'" style="text-decoration: none;"><div class="btn btn-success" style="margin:20px 0px;">Download Kartu Pendaftaran</div></a>'+
                                     '</div>'+
-                                    '<div class="col-md-4">'+
+                                    '<div class="col-md-4 mt-mobile-3">'+
                                         '<a href="/pendaftaranOnline/cetak?id='+response.data.log_pendaftaran_today[i].id+'" style="text-decoration: none;" target="_blank"><div class="btn btn-success" style="margin:20px 0px;">Cetak Kartu Pendaftaran</div></a>'+
                                     '</div>';
                         }
@@ -1007,7 +1007,7 @@
                                     '<div class="col-md-4">'+
                                         '<a href="/pendaftaranOnline/cetak?dl=true&id='+response.data.id+'" style="text-decoration: none;"><div class="btn btn-success" style="margin:20px 0px;">Download Kartu Pendaftaran</div></a>'+
                                     '</div>'+
-                                    '<div class="col-md-4">'+
+                                    '<div class="col-md-4 mt-mobile-3">'+
                                         '<a href="/pendaftaranOnline/cetak?id='+response.data.id+'" style="text-decoration: none;" target="_blank"><div class="btn btn-success" style="margin:20px 0px;">Cetak Kartu Pendaftaran</div></a>'+
                                     '</div></div>';
                     
