@@ -15,9 +15,23 @@
 
     #title-step-1 {
             padding-bottom: 2em !important;
-        }
+    }
 
-    @media (max-width: 575.98px) {
+    #steps-1:after {
+            content: 'Daftar Pasien';
+        }
+        #steps-2:after {
+            content: 'Biodata Pasien';
+        }
+        #steps-3:after {
+            content: 'Pilih Poli/Unit';
+        }
+        #steps-4:after {
+            content: 'Konfirmasi Pendaftaran';
+        }
+    
+
+    @media (max-width: 991.98px) {
         .nav-tabs>li {
             display: inline-flex !important;
             text-align: center !important;
@@ -47,6 +61,23 @@
         .mt-mobile-3 {
             margin-top: -2em !important;
         }
+
+        .card, .card-body, .card-footer {
+            all: unset;
+        }
+
+        #steps-1:after {
+            content: 'Daftar';
+        }
+        #steps-2:after {
+            content: 'Biodata';
+        }
+        #steps-3:after {
+            content: 'Poli/Unit';
+        }
+        #steps-4:after {
+            content: 'Konfirmasi';
+        }
     }
 </style>
 @endpush
@@ -57,23 +88,23 @@
             <form action="" method="POST" id="form-pendaftaran">
                 <div class="row d-flex justify-content-md-center">
                     <div class="col-md-10">
-                        <div id="maincard">
-                            <div id="maincardbody">
+                        <div class="card" id="maincard">
+                            <div class="card-body" id="maincardbody">
                                 <h2 class="text-center" style="font-weight: 600;">Pendaftaran Online Pasien<br>RSIGM Sultan Agung Semarang</h2>
                                 <div class="container mt-5">
                                     <div class="text-center mb-5">
                                         <ul class="nav nav-tabs nav-secondary justify-content-center nav-fill" id="form-wizard" role="tablist">
                                             <li class="nav-item">
-                                                <h4 style="font-weight: 600;" class="nav-link active" id="steps-1" data-pos='1' data-toggle="pill" href="#tab1" aria-controls="1" aria-selected="true">Daftar Pasien</h4>
+                                                <h4 style="font-weight: 600;" class="nav-link active" id="steps-1" data-pos='1' data-toggle="pill" href="#tab1" aria-controls="1" aria-selected="true"></h4>
                                             </li>
                                             <li class="nav-item">
-                                                <h4 style="font-weight: 600;" class="nav-link" id="steps-2" data-pos='2' data-toggle="pill" href="#tab2" aria-controls="2" aria-selected="false">Biodata Pasien</h4>
+                                                <h4 style="font-weight: 600;" class="nav-link" id="steps-2" data-pos='2' data-toggle="pill" href="#tab2" aria-controls="2" aria-selected="false"></h4>
                                             </li>
                                             <li class="nav-item">
-                                                <h4 style="font-weight: 600;" class="nav-link" id="steps-3" data-pos='3' data-toggle="pill" href="#tab3" aria-controls="3" aria-selected="false">Pilih Poli/Unit</h4>
+                                                <h4 style="font-weight: 600;" class="nav-link" id="steps-3" data-pos='3' data-toggle="pill" href="#tab3" aria-controls="3" aria-selected="false"></h4>
                                             </li>
                                             <li class="nav-item">
-                                                <h4 style="font-weight: 600;" class="nav-link" id="steps-4" data-pos='4' data-toggle="pill" href="#tab4" aria-controls="4" aria-selected="false">Konfirmasi Pendaftaran</h4>
+                                                <h4 style="font-weight: 600;" class="nav-link" id="steps-4" data-pos='4' data-toggle="pill" href="#tab4" aria-controls="4" aria-selected="false"></h4>
                                             </li>
                                         </ul>
                                     </div>
@@ -463,7 +494,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div style="display: none;" id="maincardfooter">
+                            <div class="card-footer" style="display: none;" id="maincardfooter">
                                 <div class="row d-flex justify-content-md-center">
                                     <div class="col-md-10">
                                         <button class="btn btn-default float-left" id="btn-prev" style="display: none;" type="button">Sebelumnya</button>
