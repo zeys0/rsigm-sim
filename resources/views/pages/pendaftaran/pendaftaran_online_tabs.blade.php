@@ -13,6 +13,41 @@
         border-bottom: 1px solid #1ed760;
     }
 
+    #title-step-1 {
+            padding-bottom: 2em !important;
+        }
+
+    @media (max-width: 575.98px) {
+        .nav-tabs>li {
+            display: inline-flex !important;
+            text-align: center !important;
+            float: left !important;
+        }
+
+        .nav-tabs>li>h4 {
+            font-size: 16px;
+            padding: 0px 3px;
+            text-align: center;
+        }
+
+        #maincardfooter, #cardfootersuccess {
+            padding: 0 0 3em 0;
+        }
+
+        .footer {
+            font-size: 13px !important;
+            margin-top: -2em !important;
+        }
+
+        #title-step-1 {
+            padding-bottom: 10px !important;
+            margin-top: -10px !important;
+        }
+
+        .mt-mobile-3 {
+            margin-top: -2em !important;
+        }
+    }
 </style>
 @endpush
 
