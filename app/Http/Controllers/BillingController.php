@@ -34,7 +34,9 @@ use App\Repositories\LogPendaftaranRepository;
 use App\Repositories\LogSpesialisRepository;
 
 use App\Helpers\CustomHelpers;
+use App\LogBahan;
 use App\LogDeposit;
+use App\LogKlinikIntegrasi;
 use App\Users;
 use Illuminate\Support\Facades\Auth;
 use Riskihajar\Terbilang\Terbilang;
@@ -63,7 +65,7 @@ class BillingController extends Controller
                     for ($i = 0; $i < count($request->logtindakanid); $i++) {
                         $totalCost = CustomHelpers::parseNumber($request->fixedCost[$i]) + CustomHelpers::parseNumber($request->variabelCost[$i]);
                         $hargaJual = $totalCost + CustomHelpers::parseNumber($request->laba[$i]);
-                        $tarif = $hargaJual + CustomHelpers::parseNumber($request->jasaMedis[$i]);
+                        $tarif = $hargaJual + CustomHelpers::parseNumber($request->jasaMedis[$i]); 
 
                         LogTindakan::where('id', '=', $request->logtindakanid[$i])
                             ->update(
@@ -338,10 +340,9 @@ class BillingController extends Controller
         $riwayatFarmasi = new LogFarmasiRepository();
         $data['data'] = LogTindakan::whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->get();
         $data['data']->riwayatBillingLogId = LogTindakan::select('log_id')->whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->pluck('log_id')->toArray();
-        if ($logFarmasiId <> null) {
-            $data['data']->riwayatFarmasi = $riwayatFarmasi->getDataObat($logFarmasiId->id);
-        }
         $data['data']->logBilling = LogBilling::where('log_pendaftaran_id', '=', $dataPendaftaranId)->with('pasien')->with('logPendaftaran')->first();
+        $klinikIntegrasiId = LogKlinikIntegrasi::where('log_pendaftaran_id', $dataPendaftaranId)->where('deleted_at', null)->first();
+        $data['data']->bahanList = ($klinikIntegrasiId != null) ? LogBahan::where('log_id', $klinikIntegrasiId->id)->where('deleted_at', null)->get() : null;
         $data['data']->dataLogId = $dataLogId;
         $totalHargaTindakan = 0;
         $totalHargaFarmasi = 0;
@@ -350,6 +351,10 @@ class BillingController extends Controller
 
         if ($data['data'] == null) {
             return redirect()->back();
+        }
+
+        if ($klinikIntegrasiId != null) {
+            $dokterid = LogKlinikIntegrasi::where('log_pendaftaran_id', $dataPendaftaranId)->pluck('supervisor_id');
         }
 
         foreach ($data['data'] as $dataTindakan) {
