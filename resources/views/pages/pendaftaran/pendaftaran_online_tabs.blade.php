@@ -18,20 +18,20 @@
     }
 
     #steps-1:after {
-            content: 'Daftar Pasien';
-        }
-        #steps-2:after {
-            content: 'Biodata Pasien';
-        }
-        #steps-3:after {
-            content: 'Pilih Poli/Unit';
-        }
-        #steps-4:after {
-            content: 'Konfirmasi Pendaftaran';
-        }
+        content: 'Daftar Pasien';
+    }
+    #steps-2:after {
+        content: 'Biodata Pasien';
+    }
+    #steps-3:after {
+        content: 'Pilih Poli/Unit';
+    }
+    #steps-4:after {
+        content: 'Konfirmasi Pendaftaran';
+    }
     
 
-    @media (max-width: 991.98px) {
+    @media (max-width: 575.98px) {
         .nav-tabs>li {
             display: inline-flex !important;
             text-align: center !important;
