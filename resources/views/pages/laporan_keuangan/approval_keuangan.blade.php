@@ -33,7 +33,7 @@
                                 <td style="width: 200px; vertical-align: middle !important;">
                                     <a id="penerimaanExcel" class="btn btn-sm btn-success float-right">Excel</a>
                                     <a id="penerimaanPdf" class="btn btn-sm btn-danger float-right mx-1">Pdf</a>
-                                    <a href="{{ url('laporanKeuangan/penerimaan/' . $month . '/' . $year) }}" class="btn btn-sm btn-info float-right">Rincian</a>
+                                    <a href="{{ url('laporanKeuangan/penerimaan/' . $month . '/' . $year) }}" target="_blank" class="btn btn-sm btn-info float-right">Rincian</a>
                                 </td>
                             </tr>
                             @foreach($detailLaporan as $detail)
@@ -69,7 +69,7 @@
                                         <input type="hidden" id="idapproval{{$approval->id}}" name="idapproval" value="{{ $approval->id }}">
                                         <input type="hidden" name="bulan" value="{{ $month }}">
                                         <input type="hidden" name="tahun" value="{{ $year }}">
-                                        <input type="text" class="form-control" placeholder="{{ $approval->nama_karyawan }}" name="namaapproval{{$approval->id}}" value="{{ $approval->nama_karyawan }}" @if(Auth()->user()->id != $approval->karyawan_id) disabled='disabled' @endif>
+                                        <input type="text" id="name-approval-{{$loop->iteration}}" class="form-control" placeholder="{{ $approval->nama_karyawan }}" name="namaapproval{{$approval->id}}" value="{{ $approval->nama_karyawan }}" @if(Auth()->user()->id != $approval->karyawan_id) disabled='disabled' @endif>
                                         <div class="input-group-append">
                                             <button
                                                 class="btn btn-success btn-approval" 
@@ -100,6 +100,8 @@
                     $('#button-approval-{{ $loop->iteration }}').html('Ok');
                     $('#button-approval-{{ $loop->iteration }}').removeClass('btn-success');
                     $('#button-approval-{{ $loop->iteration }}').addClass('btn-primary');
+                    $('#button-approval-{{ $loop->iteration }}').prop('disabled', true);
+                    $('#name-approval-{{ $loop->iteration }}').prop('disabled', true);
                 @endif
                 @if($approvalSetting->status_approve == 'Belum disetujui')
                     $('#button-approval-{{ $loop->iteration + 1 }}').prop('disabled', true);
