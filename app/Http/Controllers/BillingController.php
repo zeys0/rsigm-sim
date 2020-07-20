@@ -55,7 +55,7 @@ class BillingController extends Controller
     public function saveBillingData(Request $request)
     {
         
-        if ($request->logtindakanid) {
+        if ($request->logtindakanid) { 
             try {
                 DB::beginTransaction();
                 $subTotalPerLog = 0;

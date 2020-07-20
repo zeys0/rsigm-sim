@@ -29,7 +29,7 @@
   <div class="page-inner py-5">
     <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
       <div>
-        <h2 class="text-white pb-2 fw-bold">Form Pendaftaran Pasien {{ ($id==1 ? 'IGD' : ($id==2 ? 'Rawat Jalan' : ($id==3 ? 'Rawat Inap' : ''))) }}</h2>
+        <h2 class="text-white pb-2 fw-bold">Form Pendaftaran Pasien {{ ($id==1 ? 'IGD' : ($id==2 ? 'Rawat Jalan' : ($id==3 ? 'Rawat Inap' : ($id==4 ? 'Klinik Integrasi' : '')))) }}</h2>
         <h5 class="text-white op-7 mb-3">Transaksi Pencatatan Pendaftaran Seluruh Pasien RSIGM Sultan Agung</h5>
       </div>
     </div>
@@ -373,7 +373,7 @@
                   
                   <input type="hidden" value="{{ $unitRawatInap->id }}" name="rawat_inap" id="rawat_inap" disabled>
 
-                  <input type="hidden" value="{{ $unitRawatInap->id }}" name="klinik_integrasi" id="klinik_integrasi" disabled>
+                  <input type="hidden" value="{{ $unitKlinikIntegrasi->id }}" name="klinik_integrasi" id="klinik_integrasi" disabled>
                   
                   <div class="form-group form-inline" id="option_teknik_radiologi">
                     <label for="agama" class="col-md-4 col-form-label" style="text-align: left;">Jenis Pemeriksaan Radiologi</label>
