@@ -13,6 +13,72 @@
         border-bottom: 1px solid #1ed760;
     }
 
+    #title-step-1 {
+            padding-bottom: 2em !important;
+    }
+
+    #steps-1:after {
+            content: 'Daftar Pasien';
+        }
+        #steps-2:after {
+            content: 'Biodata Pasien';
+        }
+        #steps-3:after {
+            content: 'Pilih Poli/Unit';
+        }
+        #steps-4:after {
+            content: 'Konfirmasi Pendaftaran';
+        }
+    
+
+    @media (max-width: 991.98px) {
+        .nav-tabs>li {
+            display: inline-flex !important;
+            text-align: center !important;
+            float: left !important;
+        }
+
+        .nav-tabs>li>h4 {
+            font-size: 16px;
+            padding: 0px 3px;
+            text-align: center;
+        }
+
+        #maincardfooter, #cardfootersuccess {
+            padding: 0 0 3em 0;
+        }
+
+        .footer {
+            font-size: 13px !important;
+            margin-top: -2em !important;
+        }
+
+        #title-step-1 {
+            padding-bottom: 10px !important;
+            margin-top: -10px !important;
+        }
+
+        .mt-mobile-3 {
+            margin-top: -2em !important;
+        }
+
+        .card, .card-body, .card-footer {
+            all: unset;
+        }
+
+        #steps-1:after {
+            content: 'Daftar';
+        }
+        #steps-2:after {
+            content: 'Biodata';
+        }
+        #steps-3:after {
+            content: 'Poli/Unit';
+        }
+        #steps-4:after {
+            content: 'Konfirmasi';
+        }
+    }
 </style>
 @endpush
 
@@ -22,30 +88,30 @@
             <form action="" method="POST" id="form-pendaftaran">
                 <div class="row d-flex justify-content-md-center">
                     <div class="col-md-10">
-                        <div class="card">
-                            <div class="card-body p-5">
+                        <div class="card" id="maincard">
+                            <div class="card-body" id="maincardbody">
                                 <h2 class="text-center" style="font-weight: 600;">Pendaftaran Online Pasien<br>RSIGM Sultan Agung Semarang</h2>
                                 <div class="container mt-5">
                                     <div class="text-center mb-5">
                                         <ul class="nav nav-tabs nav-secondary justify-content-center nav-fill" id="form-wizard" role="tablist">
                                             <li class="nav-item">
-                                                <h4 style="font-weight: 600;" class="nav-link active" id="steps-1" data-pos='1' data-toggle="pill" href="#tab1" aria-controls="1" aria-selected="true">Daftar Pasien</h4>
+                                                <h4 style="font-weight: 600;" class="nav-link active" id="steps-1" data-pos='1' data-toggle="pill" href="#tab1" aria-controls="1" aria-selected="true"></h4>
                                             </li>
                                             <li class="nav-item">
-                                                <h4 style="font-weight: 600;" class="nav-link" id="steps-2" data-pos='2' data-toggle="pill" href="#tab2" aria-controls="2" aria-selected="false">Biodata Pasien</h4>
+                                                <h4 style="font-weight: 600;" class="nav-link" id="steps-2" data-pos='2' data-toggle="pill" href="#tab2" aria-controls="2" aria-selected="false"></h4>
                                             </li>
                                             <li class="nav-item">
-                                                <h4 style="font-weight: 600;" class="nav-link" id="steps-3" data-pos='3' data-toggle="pill" href="#tab3" aria-controls="3" aria-selected="false">Pilih Poli/Unit</h4>
+                                                <h4 style="font-weight: 600;" class="nav-link" id="steps-3" data-pos='3' data-toggle="pill" href="#tab3" aria-controls="3" aria-selected="false"></h4>
                                             </li>
                                             <li class="nav-item">
-                                                <h4 style="font-weight: 600;" class="nav-link" id="steps-4" data-pos='4' data-toggle="pill" href="#tab4" aria-controls="4" aria-selected="false">Konfirmasi Pendaftaran</h4>
+                                                <h4 style="font-weight: 600;" class="nav-link" id="steps-4" data-pos='4' data-toggle="pill" href="#tab4" aria-controls="4" aria-selected="false"></h4>
                                             </li>
                                         </ul>
                                     </div>
                                     <div class="tab-content mt-2 mb-3" id="steps-tab">
 
                                         <div class="tab-pane show active" id="tab1" role="tabpanel" aria-labelledby="pills-home-tab">
-                                            <h3 class="text-center mb-5" style="font-weight: 600;">Saudara Sebagai?</h3>
+                                            <h3 class="text-center" style="font-weight: 600;" id="title-step-1">Saudara Sebagai?</h3>
                                             <div class="row d-flex justify-content-md-center">
                                                 <div class="col-md-4 text-center">
                                                     <button class="btn btn-primary" style="margin: 10px 0" id="btn-pasien-lama" type="button">Saya Pasien Lama</button>
@@ -428,7 +494,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="card-footer py-5" style="display: block;">
+                            <div class="card-footer" style="display: none;" id="maincardfooter">
                                 <div class="row d-flex justify-content-md-center">
                                     <div class="col-md-10">
                                         <button class="btn btn-default float-left" id="btn-prev" style="display: none;" type="button">Sebelumnya</button>
@@ -447,8 +513,8 @@
         <div class="container" id="pendaftaran-success" style="display: none;">
             <div class="row d-flex justify-content-md-center">
                 <div class="col-md-10">
-                    <div class="card">
-                        <div class="card-body text-center p-5">
+                    <div class="" id="cardsuccess">
+                        <div class="text-center" id="cardbodysuccess">
                             <h2 style="font-weight:600">Pendaftaran Berhasil</h2>
                             <p style="margin:20px 0px;font-size: 16px;" class="text-center">Selamat, Saudara berhasil melakukan Pendaftaran dengan nomor pendaftaran</p>
                             <div class="informasi_pendaftaran_nomor"></div>
@@ -458,7 +524,7 @@
                             <div class="informasi_pendaftaran_tanggal"></div>
                             <div class="informasi_pendaftaran_button"></div>
                         </div>
-                        <div class="card-footer text-center">
+                        <div class="text-center" id="cardfootersuccess">
                             <a class="btn btn-default" onclick="reload();">
                                 Selesai
                             </a>
@@ -776,7 +842,7 @@
                                     '<div class="col-md-4">' +
                                         '<a href="/pendaftaranOnline/cetak?dl=true&id='+response.data.log_pendaftaran_today[i].id+'" style="text-decoration: none;"><div class="btn btn-success" style="margin:20px 0px;">Download Kartu Pendaftaran</div></a>'+
                                     '</div>'+
-                                    '<div class="col-md-4">'+
+                                    '<div class="col-md-4 mt-mobile-3">'+
                                         '<a href="/pendaftaranOnline/cetak?id='+response.data.log_pendaftaran_today[i].id+'" style="text-decoration: none;" target="_blank"><div class="btn btn-success" style="margin:20px 0px;">Cetak Kartu Pendaftaran</div></a>'+
                                     '</div>';
                         }
@@ -1007,7 +1073,7 @@
                                     '<div class="col-md-4">'+
                                         '<a href="/pendaftaranOnline/cetak?dl=true&id='+response.data.id+'" style="text-decoration: none;"><div class="btn btn-success" style="margin:20px 0px;">Download Kartu Pendaftaran</div></a>'+
                                     '</div>'+
-                                    '<div class="col-md-4">'+
+                                    '<div class="col-md-4 mt-mobile-3">'+
                                         '<a href="/pendaftaranOnline/cetak?id='+response.data.id+'" style="text-decoration: none;" target="_blank"><div class="btn btn-success" style="margin:20px 0px;">Cetak Kartu Pendaftaran</div></a>'+
                                     '</div></div>';
                     
