@@ -164,10 +164,10 @@
     <table cellpadding="0" cellspacing="0" border="1" style="margin-top:20px;">
         <tr>
             <td style="width: 20px;text-align: center; font-weight: bold; padding: 4px;">No</td>
-            <td style="width: 200px;  text-align: center; font-weight: bold; padding: 4px;">Nama Bahan</td>
-            <td style="width: 163px;  text-align: center; font-weight: bold; padding: 4px;">Harga Jual</td>
-            <td style="width: 100px;  text-align: center; font-weight: bold; padding: 4px;">Jumlah Bahan</td>
-            <td style="width: 170px;  text-align: center; font-weight: bold; padding: 4px;">Harga</td>
+            <td style="width: 363px;  text-align: center; font-weight: bold; padding: 4px;">Nama Bahan</td>
+            <td style="width: 90px;  text-align: center; font-weight: bold; padding: 4px;">Harga Jual</td>
+            <td style="width: 90px;  text-align: center; font-weight: bold; padding: 4px;">Jumlah</td>
+            <td style="width: 90px;  text-align: center; font-weight: bold; padding: 4px;">Harga</td>
         </tr>
         @foreach($data->bahanList as $dataBahan)
         <tr>
