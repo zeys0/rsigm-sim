@@ -34,19 +34,21 @@
                                                         <table class="table table-striped table-bordered">
                                                             <thead>
                                                                 <th style="width: 20px; text-align: center;">No</th>
-                                                                <th style="width: 200px;">Kode</th>
-                                                                <th style="width: 394px;">Nama Tindakan</th>
+                                                                <th @if(\Request::is('billingAdmin/*')) style="width: 60px;" @else style="width: 200px;" @endif>Kode</th>
+                                                                <th @if(\Request::is('billingAdmin/*')) style="width: 84px;" @else style="width: 394px;" @endif>Nama Tindakan</th>
                                                                 @if(\Request::is('billingAdmin/*'))
-                                                                    <th>Jenis Tarif</th>
-                                                                    <th>Fixed Cost</th>
-                                                                    <th>Variabel Cost</th>
-                                                                    <th>Total Cost</th>
-                                                                    <th>Laba</th>
-                                                                    <th>Harga Jual</th>
-                                                                    <th>Jasa Medis</th>
-                                                                    <th>Tarif</th>
+                                                                    <th style="width: 60px;">Jenis Tarif</th>
+                                                                    <th style="width: 60px;">Fixed Cost</th>
+                                                                    <th style="width: 60px;">Variabel Cost</th>
+                                                                    <th style="width: 60px;">Total Cost</th>
+                                                                    <th style="width: 60px;">Laba</th>
+                                                                    <th style="width: 60px;">Harga Jual</th>
+                                                                    <th style="width: 60px;">Jasa Medis</th>
+                                                                    <th style="width: 60px;">Tarif</th>
+                                                                    <th style="width: 60px;">Pembulatan</th>
+                                                                @else
+                                                                    <th style="width: 125px;">Tarif</th>
                                                                 @endif
-                                                                <th style="width: 125px;">Tarif</th>
                                                             </thead>
                                                             <tbody>
                                                                 @php
@@ -126,8 +128,8 @@
                                                                     @endif
                                                                 @endforeach
                                                                 <tr>
-                                                                    <td colspan="3" class="text-right"><span style="font-size: 20px;"><b>Sub Total</b></span></td>
-                                                                    <td @if(\Request::is('billingAdmin/*')) colspan="9" @else colspan="2" @endif class="text-right">
+                                                                    <td @if(\Request::is('billingAdmin/*')) colspan="10" @else colspan="3" @endif class="text-right"><span style="font-size: 20px;"><b>Sub Total</b></span></td>
+                                                                    <td @if(\Request::is('billingAdmin/*')) colspan="2" @endif  class="text-right">
                                                                         <span style="font-size: 20px;"
                                                                             id="subTotal-{{$log_id}}"><b>Rp. {{ number_format($subTotal[$log_id]) }}</b>
                                                                         </span>
