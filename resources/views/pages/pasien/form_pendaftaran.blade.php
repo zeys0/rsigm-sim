@@ -43,7 +43,7 @@
           <form class="m-form m-form--label-align-left- m-form--state-" id="form_pendaftaran" method="POST" action="{{ url('pendaftaran/create') }}">
             {{ csrf_field() }} {{ method_field('POST') }}
             <!-- form pendaftaran klinik integrasi -->
-            <div class="mt-2 mb-3 info-klinik-integrasi"> 
+            <div class="mt-2 mb-3 info-klinik-integrasi" id="field-pendaftaran-klinik-integrasi" style="display: none;"> 
               <div style="border: 1px solid #ebedf2;  padding-top: 10px !important; padding-bottom: 10px !important; box-shadow: 0px 5px 10px 0px rgba(69,65,78,0.1)">
                 <div class="row">
                   <div class="col-md-6">
@@ -73,7 +73,7 @@
               </div>
             </div>
           
-            <div class="info-detail-pasien">
+            <div class="info-detail-pasien" id="field-pendaftaran" style="display: none;">
               <ul class="nav nav-pills nav-secondary" id="pills-tab" role="tablist" style="padding-left: 20px;">
                 <li class="nav-item" style="background-color: white;">
                   <a class="nav-link active" id="pills-home-tab" data-toggle="pill" href="#pills-home" role="tab" aria-controls="pills-home" aria-selected="true">
@@ -371,7 +371,7 @@
                     </div>
                   </div>
                   
-                  <input type="hidden" value="{{ $unitRawatInap->id }}" name="rawat_inap" id="rawat_inap" disabled>
+                  <input type="hidden" value="{{ $unitRawatInap->id  }}" name="rawat_inap" id="rawat_inap" disabled>
 
                   <input type="hidden" value="{{ $unitRawatInap->id }}" name="klinik_integrasi" id="klinik_integrasi" disabled>
                   
@@ -436,7 +436,7 @@
               </div>
             </div>
 
-            <div class="row">
+            <div class="row" id="button-action" style="display: none;">
               <div class="col-md-6">
                 <div class="form-group form-inline">
                   <div class="btn-group" style="margin-top: 20px;">
@@ -1430,5 +1430,14 @@
         }
         $('#informasi_umur').html('Umur : ' + age + ' Tahun.'); 
     }
+
+    $(function() {
+      @if($id == 4)
+        $('#field-pendaftaran-klinik-integrasi').show();
+      @else
+        $('#field-pendaftaran').show();
+      @endif
+      $('#button-action').show();
+    })
 </script>
 @endpush
