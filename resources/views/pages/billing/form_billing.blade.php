@@ -33,9 +33,9 @@
                                                     <div class="table-responsive mb-3">
                                                         <table class="table table-striped table-bordered">
                                                             <thead>
-                                                                <th>No</th>
-                                                                <th>Kode</th>
-                                                                <th>Nama Tindakan</th>
+                                                                <th style="width: 20px; text-align: center;">No</th>
+                                                                <th style="width: 200px;">Kode</th>
+                                                                <th style="width: 394px;">Nama Tindakan</th>
                                                                 @if(\Request::is('billingAdmin/*'))
                                                                     <th>Jenis Tarif</th>
                                                                     <th>Fixed Cost</th>
@@ -46,15 +46,18 @@
                                                                     <th>Jasa Medis</th>
                                                                     <th>Tarif</th>
                                                                 @endif
-                                                                <th>Tarif</th>
+                                                                <th style="width: 125px;">Tarif</th>
                                                             </thead>
                                                             <tbody>
+                                                                @php
+                                                                    $iterationtindakan = 1
+                                                                @endphp
                                                                 @foreach($riwayatBilling as $dataBilling)
                                                                     @if($dataBilling->log_id == $log_id)
                                                                         <input type="hidden" name="logtindakanid[]" value="{{$dataBilling->id}}">
                                                                         <input type="hidden" name="logidpasien[]" value="{{$dataBilling->log_id}}">
                                                                         <tr>
-                                                                            <td>{{ $loop->iteration }}</td>
+                                                                            <td class="text-center">{{ $iterationtindakan++ }}</td>
                                                                             <td>{{ $dataBilling->kode_tindakan }}</td>
                                                                             <td>{{ $dataBilling->nama_tindakan }}</td>
                                                                             @if(\Request::is('billingAdmin/*'))
@@ -143,14 +146,14 @@
                                                 <div class="table-responsive mb-3">
                                                     <table class="table table-striped table-bordered" id="tabel-data-farmasi-{{$riwayatPasien->id}}">
                                                         <thead>
-                                                            <th style="width: 50px;">No</th>
-                                                            <th style="width: 150px;">Nama Obat</th>
-                                                            <th style="width: 125px;">Dosis</th>
-                                                            <th style="width: 75px;">Jumlah</th>
-                                                            <th style="width: 125px;">Cara Pemberian</th>
-                                                            <th style="width: 125px;">Waktu Pemberian</th>
-                                                            <th style="width: 100px;">Harga Jual</th>
-                                                            <th>Total</th>
+                                                            <th style="width: 20px; text-align: center;">No</th>
+                                                            <th style="width: 130px;">Nama Obat</th>
+                                                            <th style="width: 50px;">Dosis</th>
+                                                            <th style="width: 50px;">Jumlah</th>
+                                                            <th style="width: 137px;">Cara Pemberian</th>
+                                                            <th style="width: 137px;">Waktu Pemberian</th>
+                                                            <th style="width: 90px;">Harga Jual</th>
+                                                            <th style="width: 125px;">Total</th>
                                                         </thead>
                                                         <tbody>
                                                             @foreach($riwayatFarmasi as $farmasi)
@@ -159,7 +162,7 @@
                                                                     $satuan         = $farmasi->harga_jual / $farmasi->jumlah;
                                                                     $totalFarmasi[] = $farmasi->harga_jual;
                                                                     @endphp
-                                                                    <td>{{ $loop->iteration }}</td>
+                                                                    <td class="text-center">{{ $loop->iteration }}</td>
                                                                     <td>{{ $farmasi->nama_obat }}</td>
                                                                     <td>
                                                                         <input type="hidden" min="0" class="form-control input-table" name="dosis[]" value="{{ $farmasi->dosis }}">
@@ -207,22 +210,27 @@
                                             @endif
                                         @endif
                                         @if(!empty($logBahan))
-                                            <span style="font-size: 20px;">Data Bahan<b></b></span>
+                                            <span style="font-size: 20px;"><b>Data Bahan</b></span>
                                             <hr class="mb-3" style="margin-top: -1px;">
                                             <div class="table-responsive mb-3">
                                                 <table class="table table-striped table-bordered" id="tabel-data-farmasi-{{$riwayatPasien->id}}">
                                                     <thead>
-                                                        <th style="width: 50px;">No</th>
-                                                        <th style="width: 150px;">Kode</th>
-                                                        <th style="width: 125px;">Bahan</th>
+                                                        <th style="width: 20px;">No</th>
+                                                        <th style="width: 194px;">Kode</th>
+                                                        <th style="width: 250px;">Bahan</th>
                                                         <th style="width: 75px;">Harga</th>
-                                                        <th style="width: 125px;">Jumlah</th>
+                                                        <th style="width: 75px;">Jumlah</th>
                                                         <th style="width: 125px;">Sub Total</th>
                                                     </thead>
                                                     <tbody>
                                                         @if($logBahan->isEmpty())
-                                                            <tr>
+                                                            <!-- <tr>
                                                                 <td colspan="6" class="text-center"><span style="font-size:14px; font-weight:bold">Belum ada data</span></td>
+                                                            </tr> -->
+                                                            <tr>
+                                                                <td colspan="5" class="text-right"><span style="font-size: 20px;"><b>Sub Total</b></span></td>
+                                                                <td class="text-right"><span style="font-size: 20px;" id="subTotalBahan"><b>Rp. {{ number_format($subtotalBahan) }}</b>
+                                                                    </span></td>
                                                             </tr>
                                                         @else
                                                             @foreach($logBahan as $databahan)
@@ -230,51 +238,9 @@
                                                                     <td>{{ $loop->iteration }}</td>
                                                                     <td>{{ $databahan->kode_bahan }}</td>
                                                                     <td>{{ $databahan->nama_bahan }}</td>
-                                                                    <td>{{ $databahan->harga_jual }}</td>
-                                                                    <td>{{ $databahan->jumlah_bahan }}</td>
-                                                                    <td>{{ $databahan->harga_jual * $databahan->jumlah_bahan }}</td>
-                                                                </tr>
-                                                                @php
-                                                                    $subtotalBahan += ($databahan->harga_jual * $databahan->jumlah_bahan);
-                                                                @endphp
-                                                            @endforeach
-                                                            <tr>
-                                                                <td colspan="5" class="text-right"><span style="font-size: 20px;"><b>Sub Total</b></span></td>
-                                                                <td class="text-right"><span style="font-size: 20px;" id="subTotalBahan"><b>Rp. {{ number_format($subtotalBahan) }}</b>
-                                                                    </span></td>
-                                                            </tr>
-                                                        @endif
-                                                    </tbody>
-                                                </table>
-                                            </div>
-                                        @endif
-                                        @if(!empty($bahanList))
-                                            <span style="font-size: 20px;">Data Bahan<b></b></span>
-                                            <hr class="mb-3" style="margin-top: -1px;">
-                                            <div class="table-responsive mb-3">
-                                                <table class="table table-striped table-bordered" id="tabel-data-farmasi-{{$riwayatPasien->id}}">
-                                                    <thead>
-                                                        <th style="width: 50px;">No</th>
-                                                        <th style="width: 150px;">Kode</th>
-                                                        <th style="width: 125px;">Bahan</th>
-                                                        <th style="width: 75px;">Harga</th>
-                                                        <th style="width: 125px;">Jumlah</th>
-                                                        <th style="width: 125px;">Sub Total</th>
-                                                    </thead>
-                                                    <tbody>
-                                                        @if($bahanList->isEmpty())
-                                                            <tr>
-                                                                <td colspan="6" class="text-center"><span style="font-size:14px; font-weight:bold">Belum ada data</span></td>
-                                                            </tr>
-                                                        @else
-                                                            @foreach($bahanList as $databahan)
-                                                                <tr>
-                                                                    <td>{{ $loop->iteration }}</td>
-                                                                    <td>{{ $databahan->kode_bahan }}</td>
-                                                                    <td>{{ $databahan->nama_bahan }}</td>
-                                                                    <td>{{ number_format($databahan->harga_jual) }}</td>
-                                                                    <td>{{ number_format($databahan->jumlah_bahan) }}</td>
-                                                                    <td>{{ number_format($databahan->harga_jual * $databahan->jumlah_bahan) }}</td>
+                                                                    <td style="text-align: right">{{ $databahan->harga_jual }}</td>
+                                                                    <td style="text-align: right">{{ $databahan->jumlah_bahan }}</td>
+                                                                    <td style="text-align: right">{{ $databahan->harga_jual * $databahan->jumlah_bahan }}</td>
                                                                 </tr>
                                                                 @php
                                                                     $subtotalBahan += ($databahan->harga_jual * $databahan->jumlah_bahan);
