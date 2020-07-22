@@ -125,6 +125,8 @@
     </table>
     @php
     $subTotalFarmasi = 0;
+    $subTotalBahan = 0;
+    $subBahan = 0;
     @endphp
 
     @if(!empty($data->riwayatFarmasi))
@@ -158,9 +160,37 @@
             </tr>
         </table>
     @endif
+    @if(!empty($data->bahanList))
+    <table cellpadding="0" cellspacing="0" border="1" style="margin-top:20px;">
+        <tr>
+            <td style="width: 20px;text-align: center; font-weight: bold; padding: 4px;">No</td>
+            <td style="width: 363px;  text-align: center; font-weight: bold; padding: 4px;">Nama Bahan</td>
+            <td style="width: 90px;  text-align: center; font-weight: bold; padding: 4px;">Harga Jual</td>
+            <td style="width: 90px;  text-align: center; font-weight: bold; padding: 4px;">Jumlah</td>
+            <td style="width: 90px;  text-align: center; font-weight: bold; padding: 4px;">Harga</td>
+        </tr>
+        @foreach($data->bahanList as $dataBahan)
+        <tr>
+            <td style="padding:5px; text-align: center;">{{ $loop->iteration }}</td>
+            <td style="padding:5px; text-align: left;">{{ $dataBahan->nama_bahan }}</td>
+            <td style="padding:5px; text-align: right;">{{ number_format($dataBahan->harga_jual) }}</td>
+            <td style="text-align:right; padding: 5px;">{{ number_format($dataBahan->jumlah_bahan) }}</td>
+            <td style="text-align:right; padding: 5px;">{{ number_format($dataBahan->harga_jual) }}</td>
+        </tr>
+        @php
+        $subBahan = $dataBahan->harga_jual * $dataBahan->jumlah_bahan;
+        $subTotalBahan += $subBahan;
+        @endphp
+        @endforeach
+        <tr>
+            <td colspan="4" style="text-align: center; font-weight: bold; padding: 5px;">SubTotal </td>
+            <td style="text-align: right; font-weight: bold; padding: 5px;">{{ number_format($subTotalBahan) }}</td>
+        </tr>
+    </table>
+    @endif
 
     @php
-    $totalBiaya = $subTotalFarmasi + $subTotal;
+    $totalBiaya = $subTotalFarmasi + $subTotal + $subTotalBahan;
     @endphp
     <table cellpadding="0" cellspacing="0" style="margin-top: 20px; border: 0;">
         <tr>

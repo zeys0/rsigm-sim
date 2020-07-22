@@ -47,6 +47,7 @@ use App\LogRadiologi;
 use App\LogSpesialis;
 use App\LogFarmasi;
 use App\LogBilling;
+use App\LogKlinikIntegrasi;
 use App\LogTindakan;
 use App\Models\LogType;
 use App\Repositories\LogPendaftaranRepository;
@@ -121,13 +122,26 @@ class PendaftaranController extends Controller
                 }
             )
             ->orderBy('unit', 'ASC')->first();
-        
+        $unitKlinikIntegrasi         = MasterUnit::where('deleted_at', '=', null)
+            ->whereHas(
+                'master_departemen',
+                function ($master_departemen) use ($request) {
+                    $master_departemen->where('nama', '<>', 'Poli Penunjang');
+                    $master_departemen->whereHas(
+                        'master_instalasi',
+                        function ($master_instalasi) use ($request) {
+                            $master_instalasi->where('id', '=', $request->id);
+                        }
+                    );
+                }
+            )
+            ->first();
         $teknikRadiologiList    = MasterTindakan::where('type', '=', 'Radiologi')->get();
         $pendidikanList         = PasienPendidikan::get();
         $pekerjaanList          = PasienPekerjaan::get();
         $id                     = $request->id;
 
-        return view('pages.pasien.form_pendaftaran', compact('instalasi', 'unitIgd', 'unitRawatJalan', 'unitRawatInap', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id' ));
+        return view('pages.pasien.form_pendaftaran', compact('instalasi', 'unitIgd', 'unitRawatJalan', 'unitRawatInap', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id', 'unitKlinikIntegrasi'));
     }
 
     public function showFormDetailPasien(Request $request)
@@ -485,14 +499,16 @@ class PendaftaranController extends Controller
                     break;
 
                 case LogType::BILLING:
-                    $riwayatBilling         = LogTindakan::whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->where('pasien_id', '=', $riwayatPasien->pasien_id)->get();
-                    $riwayatBillingLogId    = LogTindakan::select('log_id')->whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->where('pasien_id', '=', $riwayatPasien->pasien_id)->pluck('log_id')->toArray();
+                    $riwayatBilling         = LogTindakan::whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->where('log_pendaftaran_id', $id)->where('pasien_id', '=', $riwayatPasien->pasien_id)->get();
+                    $riwayatBillingLogId    = LogTindakan::select('log_id')->whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->where('log_pendaftaran_id', $id)->where('pasien_id', '=', $riwayatPasien->pasien_id)->pluck('log_id')->toArray();
                     $riwayatFarmasi         = (!empty($logFarmasi)) ? $logFarmasiRepository->getDataObat($logFarmasi->id) : $logFarmasiRepository->getDataObat(0);
                     $logBilling             = LogBilling::where('log_pendaftaran_id', '=', $id)->with('logPendaftaran')->with('pasien')->first();
                     $dokterId               = ($logBilling->logPendaftaran->referensi_id != '' || $logBilling->logPendaftaran->referensi_id != null) ? LogPendaftaran::where('id', '=', $id)->with('logTindakanOne.dokterOne')->first() : false;
                     $mahasiswa              = (isset($dokterId->logTindakanOne->dokterOne)) ? Users::where('id', '=', $dokterId->logTindakanOne->dokterOne->karyawan_id)->first() : null;
                     $logBahan               = ($mahasiswa != null) ? LogBahan::where('dokter_id', '=', $mahasiswa->id)->whereIn('log_id', $dataLogId)->get() : null;
-                    $form[]                 = View::make('pages.billing.form_billing', compact('dokterId', 'mahasiswa', 'riwayatPasien', 'riwayatBilling', 'dataLog', 'riwayatBillingLogId', 'id', 'logBilling', 'riwayatFarmasi', 'logBahan'));
+                    $klinikIntegrasiId      = LogKlinikIntegrasi::where('log_pendaftaran_id', $id)->where('deleted_at', null)->first();
+                    $bahanList              = ($klinikIntegrasiId != null) ? LogBahan::where('log_id', $klinikIntegrasiId->id)->where('deleted_at', null)->get() : null;
+                    $form[]                 = View::make('pages.billing.form_billing', compact('dokterId', 'mahasiswa', 'riwayatPasien', 'riwayatBilling', 'dataLog', 'riwayatBillingLogId', 'id', 'logBilling', 'riwayatFarmasi', 'logBahan', 'bahanList'));
                     $riwayatPasienList[]    = $riwayatPasien;
 
                 default:
