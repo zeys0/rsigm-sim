@@ -14,6 +14,7 @@ use App\PasienPendidikan;
 use App\MasterTindakan;
 use App\PasienTemp;
 use Carbon\Carbon;
+use DB;
 use Illuminate\Http\Request;
 use Spipu\Html2Pdf\Html2Pdf;
 use Yajra\DataTables\Facades\DataTables;
@@ -30,14 +31,15 @@ class PasienController extends Controller
 
     public function dataListPasien(Request $request)
     {
-        $pasien = Pasien::where('deleted_at', '=', null)->orderBy('id', 'desc')->get();
+        // $pasien = Pasien::where('deleted_at', '=', null)->orderBy('id', 'desc')->get();
+        $pasien     = DB::select("SELECT id, nomor_rm, nama, alamat, tanggal_lahir, alergi, kelamin FROM pasien WHERE deleted_at is Null;");
         return DataTables::of($pasien)
             ->addColumn(
                 'action',
                 function ($pasien) {
                     $button = "<div class='btn-group'>";
-                    $button .= '<a href="' . url('admin/pasien', $pasien->id) . '" class="btn btn-success btn-xs"><i class="la flaticon-search-2"></i></a>';
-                    $button .= '<a href="' . url('admin/pasien/' . $pasien->id . '/edit') . '" class="btn btn-warning btn-xs"><i class="icon-note"></i></a>';
+                    $button .= '<a href="' . url('/admin/pasien', $pasien->id) . '" class="btn btn-success btn-xs"><i class="la flaticon-search-2"></i></a>';
+                    $button .= '<a href="' . url('/admin/pasien/' . $pasien->id . '/edit') . '" class="btn btn-warning btn-xs"><i class="icon-note"></i></a>';
                     $button .= "</div>";
                     return $button;
                 }
