@@ -46,6 +46,7 @@ class SidebarAuthRepository
                 'users_menu',
                 function ($usersMenu) {
                     $usersMenu->where('menu_is_main', '=', '0');
+                    $usersMenu->where('deleted_at', '=', null);
                 }
             )
             ->get()
@@ -73,6 +74,7 @@ class SidebarAuthRepository
                 'users_menu',
                 function ($usersMenu) use ($menu_id) {
                     $usersMenu->where('menu_is_main', '=', $menu_id);
+                    $usersMenu->where('deleted_at', '=', null);
                 }
             )
             ->get()
