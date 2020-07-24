@@ -279,26 +279,30 @@
                 <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab" style="min-height: 150px;">
                   <!-- content tab nama pasien -->
                   <div class="row">
-                    <div class="col-md-6">
-                      <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Cari Nama Pasien</label>
-                        <div class="col-md-8 p-0">
-                          <select id="pasien_id" name="pasien_id" class="form-group input-full required select2" style="width: 100%;">
-                          </select>
+                    <div class="col-md-12 col-12 row">
+                      <div class="col-md-6">
+                        <div class="form-group form-inline">
+                          <label class="col-md-4 col-form-label" style="text-align: left;">Cari Nama Pasien</label>
+                          <div class="col-md-8 p-0">
+                            <select id="pasien_id" name="pasien_id" class="form-group input-full required select2" style="width: 100%;">
+                            </select>
+                          </div>
                         </div>
                       </div>
                     </div>
-                    <div class="col-md-6">
-                      <div class="form-group form-inline">
-                        <div class="col-md-12">
-                          <span id="informasi1"></span>
+                    <div class="col-md-12 col-12 row">
+                      <div class="col-md-6">
+                        <div class="form-group form-inline">
+                          <div class="col-md-12">
+                            <span id="informasi1"></span>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                    <div class="col-md-6">
-                      <div class="form-group form-inline">
-                        <div class="col-md-12">
-                          <span id="informasi2"></span>
+                      <div class="col-md-6">
+                        <div class="form-group form-inline">
+                          <div class="col-md-12">
+                            <span id="informasi2"></span>
+                          </div>
                         </div>
                       </div>
                     </div>
