@@ -262,6 +262,17 @@ Route::group(
                                 Route::delete('delete/{id}', 'MasterBahanController@destroy');
                             }
                         );
+
+                        Route::prefix('masterSpesialis')->group(
+                            function () {
+                                Route::get('', 'SpesialisController@indexHalaman');
+                                Route::post('store', 'SpesialisController@storeHalaman');
+                                Route::post('data', 'SpesialisController@dataHalaman');
+                                Route::delete('delete/{id}', 'SpesialisController@deleteHalaman');
+                                Route::put('update/{id}', 'SpesialisController@updateHalaman');
+                                Route::get('getDataHalaman', 'SpesialisController@getDataHalaman');
+                            }
+                        );
                     }
                 );
 
@@ -462,17 +473,6 @@ Route::group(
 
         Route::prefix('spesialis')->group(
             function () {
-                Route::prefix('halaman')->group(
-                    function () {
-                        Route::get('', 'SpesialisController@indexHalaman');
-                        Route::post('store', 'SpesialisController@storeHalaman');
-                        Route::post('data', 'SpesialisController@dataHalaman');
-                        Route::delete('delete/{id}', 'SpesialisController@deleteHalaman');
-                        Route::put('update/{id}', 'SpesialisController@updateHalaman');
-                        Route::get('getDataHalaman', 'SpesialisController@getDataHalaman');
-                    }
-                );
-
                 Route::prefix('poli-anak')->group(
                     function () {
                         Route::get('', 'Antrian\PoliAnakController@index');
