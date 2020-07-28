@@ -169,7 +169,7 @@
               <td style="width: 200px;">PEKERJAAN </td> 
               <td style="width: 010px;">:</td>
               <td style="width: 400px;">
-                @if($data->pasien->pasien_pekerjaa === null)
+                @if($data->pasien->pasien_pekerjaan === null)
                     Belum Terinput
                 @else
                     {{ strtoupper($data->pasien->pasien_pekerjaan->pekerjaan) }}
