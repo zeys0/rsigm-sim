@@ -260,7 +260,7 @@
                                         @endif
                                         <div class="row" id="sesi_pembayaran">
                                             <div class="col-md-6">
-                                                @if($logBilling->logPendaftaran->referensi_id != '' || $logBilling->logPendaftaran->referensi_id != null || $logBilling->logPendaftaran->referensi_id == 0 || $logBilling->logPendaftaran->instalasi_id == 4)
+                                                @if($logBilling->logPendaftaran->referensi_id > 0 || $logBilling->logPendaftaran->instalasi_id == 4)
                                                     <h3>Informasi Mahasiswa</h3>
                                                     <div class="form-group row">
                                                         <label for="nama-info-mahasiswa" class="col-sm-3 col-form-label">Nama</label>
@@ -573,7 +573,6 @@
                                     $('#logTindakanForm :input').prop('disabled', true);
                                     $('#billingBayar').prop('disabled', true);
                                     $('#billingDiskon').prop('disabled', true);
-                                    // location.reload();
                                 });
                             } else {
                                 $('#overlay').hide();
