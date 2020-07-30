@@ -686,10 +686,10 @@ class BillingController extends Controller
                 //Create Pendaftaran & Riwayat Pasien
                 $pendaftaranId = $this->LogPendaftaranRepository->create(
                     $pasienId->id,
-                    2,                  // Masuk ke Instalasi Rawat Jalan => 2
-                    17,                 // Billing
-                    array(),             // Array kosong
-                    $dataKlinikIntegrasi[0]->idodontogram // referensi id
+                    2,                                      // Masuk ke Instalasi Klinik Integrasi => 4
+                    17,                                     // Billing
+                    array(),                                // Array kosong
+                    $dataKlinikIntegrasi[0]->idodontogram   // referensi id
                 )->id;
                 
                 $this->RiwayatPasienRepository->create(
@@ -700,7 +700,8 @@ class BillingController extends Controller
                     'Pendaftaran',
                     'log_pendaftaran',
                     $pendaftaranId,
-                    ''
+                    '',
+                    'DONE'
                 );
                 //Create Pendaftaran & Riwayat Pasien
 
@@ -710,8 +711,9 @@ class BillingController extends Controller
                     Auth::user()->id,
                     $pasienId->id,
                     [
-                        'unit_id' => 3
-                    ]
+                        'unit_id' => 20
+                    ],
+                    'DONE'
                 )->id;
 
                 foreach ($dataKlinikIntegrasi as $dataTindakan) {
@@ -761,7 +763,8 @@ class BillingController extends Controller
                     'Spesialis',
                     'log_spesialis',
                     $spesialistId,
-                    ''
+                    '',
+                    'DONE'
                 );
 
                 //Create Poli Umum & Tindakan beserta Tarifnya
