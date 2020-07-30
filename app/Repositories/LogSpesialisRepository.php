@@ -27,7 +27,7 @@ class LogSpesialisRepository implements LogRepository
      *
      * @return mixed
      */
-    public function create(int $pendaftaranId, int $userId, int $pasienId, ?array $detail)
+    public function create(int $pendaftaranId, int $userId, int $pasienId, ?array $detail, $status=null)
     {
         return LogSpesialis::create(
             array_merge(
@@ -37,7 +37,7 @@ class LogSpesialisRepository implements LogRepository
                     'user_id'           => $userId,
                     'pasien_id'         => $pasienId,
                     'information'       => json_encode(array()),
-                    'status'            => StatusTransaksi::READY,
+                    'status'            => ($status==null ? StatusTransaksi::READY : StatusTransaksi::DONE)
                 ],
                 $detail
             )
