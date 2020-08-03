@@ -11,9 +11,6 @@
             <div>
                 <h2 class="text-white pb-2 fw-bold">Data Karyawan</h2>
             </div>
-            <!-- <div class="ml-md-auto py-2 py-md-0">
-          <button type="button" id="btn-tambah" class="btn btn-sm btn-white btn-round mr-2" style="font-weight: bold;">Tambah Data</button>
-        </div> -->
             <div class="ml-md-auto py-2 py-md-0">
                 <button type="button" id="btn-tambah" class="btn btn-white btn-border btn-round mr-2"
                     style="border: 2px solid white !important; margin-bottom: 10px;">
@@ -34,7 +31,7 @@
                             <thead>
                                 <tr>
                                     <th>No</th>
-                                    <th>No Induk</th>
+                                    <th>Username</th>
                                     <th>Nama</th>
                                     <th>Email</th>
                                     <th>Tipe</th>
@@ -66,11 +63,11 @@
                     <div class="row">
                         <div class="col-md-12">
                             <div class="form-group form-inline">
-                                <label class="col-md-4 col-form-label" style="text-align: left;">Nomor Induk</label>
+                                <label class="col-md-4 col-form-label" style="text-align: left;">Username</label>
                                 <div class="col-md-8 p-0">
                                     <input id="id" name="id" type="hidden">
                                     <input type="text" id="nomor_induk" name="nomor_induk"
-                                        class="form-control input-full required" placeholder="Nomor Induk" required
+                                        class="form-control input-full required" placeholder="Username" required
                                         data-parsley-errors-messages-disabled>
                                 </div>
                             </div>
@@ -79,6 +76,13 @@
                                 <div class="col-md-8 p-0">
                                     <input type="text" id="nama" name="nama" class="form-control input-full required"
                                         placeholder="Nama Karyawan" required data-parsley-errors-messages-disabled>
+                                </div>
+                            </div>
+                            <div class="form-group form-inline">
+                                <label class="col-md-4 col-form-label" style="text-align: left;">Email</label>
+                                <div class="col-md-8 p-0">
+                                    <input type="email" id="email" name="email" class="form-control input-full required"
+                                        placeholder="Email" required data-parsley-errors-messages-disabled>
                                 </div>
                             </div>
                             <div class="form-group form-inline">
@@ -127,8 +131,6 @@
     });
 
     $(document).ready(function () {
-    
-
         var tabel = $('#tabel-data').DataTable({
             paginate: true,
             info: true,
@@ -142,14 +144,14 @@
                 method: 'POST',
             },
             columns: [
-			    { data: 'DT_RowIndex',       width: '40px',  class: 'text-center', orderable: false, searchable: false },
-                { data: 'username',          width: '100px', class: 'text-center' },
-                { data: 'name'        },
-                { data: 'email',             width: '80px'},
-                { data: 'tipe',              width: '100px'  },
-                { data: 'nama_spesialis',    width: '100px'  }, 
-                { data: 'nama_hak_akses',    width: '100px'  },
-                { data: 'action',            width: '50px',  class: 'text-center', orderable: false, searchable: false }
+			    { data: 'DT_RowIndex',      width: '40px',  class: 'text-center', orderable: false, searchable: false },
+                { data: 'username',         width: '100px', class: 'text-center' },
+                { data: 'name'              },
+                { data: 'email',            width: '80px'},
+                { data: 'tipe',             width: '100px'  },
+                { data: 'nama_spesialis',   width: '100px'  }, 
+                { data: 'nama_hak_akses',   width: '100px'  },
+                { data: 'action',           width: '50px',  class: 'text-center', orderable: false, searchable: false }
             ]
         });
 
@@ -180,6 +182,7 @@
             $('#id').val($(this).data('id'));
             $('#nomor_induk').val($(this).data('nomor_induk'));
             $('#nama').val($(this).data('nama'));
+            $('#email').val($(this).data('email'));
             $('#tipe').val($(this).data('tipe'));
             $('#btn-simpan').removeAttr('disabled');
             $('#form-detail').parsley().validate();
