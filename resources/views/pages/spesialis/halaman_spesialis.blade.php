@@ -62,7 +62,7 @@
                         <div class="col-md-12">
                             <div class="form-group form-inline">
                                 <label class="col-md-3 col-form-label" style="text-align: left;">Kode</label>
-                                <div class="col-md-8 p-0">
+                                <div class="col-md-9 p-0">
                                     <input type="hidden" name="_method" value="POST" id="ajax-method">
                                     <input id="id" name="id" type="hidden">
                                     <input type="text" id="kode" name="kode"
