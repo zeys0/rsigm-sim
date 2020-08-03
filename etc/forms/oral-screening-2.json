@@ -4,6 +4,14 @@
         "content": [
             [
                 {
+                    "type": "input",
+                    "label": "Oral Screening Terakhir",
+                    "name": "created_at",
+                    "value": "Tes",
+                    "readonly": true,
+                    "class": "form-control-plaintext"
+                },
+                {
                     "type": "selects.dokter",
                     "label": "Nama Dokter",
                     "name": "dokter_id"
