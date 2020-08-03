@@ -68,9 +68,16 @@ class IgdFormResponse implements Responsable
         } else {
             $dataMukosa     = [];
         }
+
+        if ($dataResep     = $this->igd->resep!=null) {
+            $dataResep     = $this->igd->resep->resep_detail;
+        } else {
+            $dataResep     = [];
+        }
+
         $finalisasi  = LogIgd::with('dokter:id,name')->where('log_pendaftaran_id', '=', $data['log_pendaftaran_id'])->first();
 
-        return compact('data', 'form', 'riwayatPasien', 'dataTindakan', 'dataOdontogram', 'dataMukosa', 'finalisasi');
+        return compact('data', 'form', 'riwayatPasien', 'dataTindakan', 'dataOdontogram', 'dataMukosa', 'finalisasi', 'dataResep');
     }
 
     protected function getMergedData()

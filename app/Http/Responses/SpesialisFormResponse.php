@@ -83,7 +83,6 @@ class SpesialisFormResponse implements Responsable
         } else {
             $dataBahan = [];
         }
-        
 
         if ($dataResep     = $this->spesialis->resep!=null) {
             $dataResep     = $this->spesialis->resep->resep_detail;

@@ -556,14 +556,10 @@
     },
     "9. Tindakan": {
         "type": "table",
-        "content": [
-            [
-                {
-                    "type": "textarea",
-                    "label": "Tindakan",
-                    "name": "tindakan"
-                }
-            ]
-        ]
+        "content": []
+    },
+    "10. Resep": {
+        "type": "resep",
+        "content": []
     }
 }
