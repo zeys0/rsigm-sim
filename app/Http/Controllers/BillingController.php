@@ -525,13 +525,13 @@ class BillingController extends Controller
     {
         try {
             $rekamMedis         = $this->httpRequest("http://103.28.220.98:8084/?mahasiswa_id=" . $request->mahasiswa_id);
-            // $rekamMedis         = $this->httpRequest("http://127.0.0.1:8084/?mahasiswa_id=" . $request->mahasiswa_id);
             $rekamMedisResult   = json_decode($rekamMedis, true);
 
             // check ketersediaan data mahasiswa
             $checkMahasiswa = User::where('username', '=', $rekamMedisResult['data']['username'])
                 ->orWhere('email', '=', $rekamMedisResult['data']['email'])
                 ->first();
+            
             if ($checkMahasiswa == null) {
                 $resultCreateMahasiswa  = user::create(
                     [
@@ -578,7 +578,8 @@ class BillingController extends Controller
                             'alergi'            => '~',
                             'pekerjaan_id'      => 1,
                             'pendidikan_id'     => 1,
-                            'kelurahan_id'      => 3374090013
+                            'kelurahan_id'      => 3374090013,
+                            'old_id'            => $listRekamMedis['pasien'][0]['idpasien']
                         ]
                     );
                 }
@@ -625,7 +626,6 @@ class BillingController extends Controller
     public function getDataPasien(Request $request)
     {
         $dataPasien        = $this->httpRequest("http://103.28.220.98:8084/mahasiswa?q=" . $request->q . "&page=" . $request->page);
-        // $dataPasien        = $this->httpRequest("http://127.0.0.1:8084/mahasiswa?q=" . $request->q . "&page=" . $request->page);
         $dataPasienResult  = json_decode(str_replace('nama', 'text', (str_replace('no_pasien', 'id', $dataPasien))), true);
 
         return response()->json(
@@ -667,7 +667,7 @@ class BillingController extends Controller
     public function createFormKlinikIntegrasi(Request $request)
     {
         $dataKlinikIntegrasi    = (json_decode($request->data));
-
+        // dd($dataKlinikIntegrasi);
         $this->LogPendaftaranRepository = new LogPendaftaranRepository;
         $this->RiwayatPasienRepository  = new RiwayatPasienRepository;
         $this->BillingRepository        = new BillingRepository;
@@ -681,14 +681,14 @@ class BillingController extends Controller
             return redirect('billing')->with('error', $response['message']);
         } else {
 
-            $pasienId               = Pasien::where('nomor_rm', '=', $request->no_pasien)->first();
+            $pasienId               = Pasien::where('old_id', '=', $request->idpasien)->first();
 
             try {
                 DB::beginTransaction();
                 //Create Pendaftaran & Riwayat Pasien
                 $pendaftaranId = $this->LogPendaftaranRepository->create(
                     $pasienId->id,
-                    2,                                      // Masuk ke Instalasi Klinik Integrasi => 4
+                    4,                                      // Masuk ke Instalasi Klinik Integrasi => 4
                     17,                                     // Billing
                     array(),                                // Array kosong
                     $dataKlinikIntegrasi[0]->idodontogram   // referensi id
@@ -792,10 +792,11 @@ class BillingController extends Controller
             } catch (\Exception $e) {
                 DB::rollback();
                 $response = [
-                    'status' => false,
-                    'message' => 'Data mahasiswa belum tersedia',
-                    'note' => $e->getMessage()
+                    'status'    => false,
+                    'message'   => $e->getMessage(),
+                    'note'      => $e->getMessage()
                 ];
+                dd($response);
                 return redirect('billing')->with('error', $response['message']);
             }
 

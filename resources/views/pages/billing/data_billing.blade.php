@@ -283,6 +283,7 @@
         $('#nomor_pendaftaran').on('change', function(){
             $('#overlay').show();
             $('#overlayTable').show();
+            tabel_kosong();
             $.ajax({
                 type: 'ajax',
                 method: 'get',
@@ -318,7 +319,7 @@
                                                 '</tr>' + 
                                             '</table>';
                         $('#data_pasien1').html(info_pasien1);
-                        tabel_kosong();
+                        // tabel_kosong();
                         let totalData = 0;
 
                         for (let countOdontogram = 0; countOdontogram < response.api_result.data.rekam_medis.length; countOdontogram++) {
@@ -381,19 +382,19 @@
                                     },
                                     success: function (validasi) {
                                         if(validasi.status){
-                                            if (response.api_result.data.rekam_medis[countOdontogram].approval_terapi!="0" && response.api_result.data.rekam_medis[countOdontogram].approval_diagnosis!="0"){
+                                            // if (response.api_result.data.rekam_medis[countOdontogram].approval_terapi!="0" && response.api_result.data.rekam_medis[countOdontogram].approval_diagnosis!="0"){
                                                 button      = '<form method="POST" action="' + url_target + '">{{ csrf_field() }} {{ method_field("POST") }}' +
                                                                 '<input type="hidden" name="no_pasien" value="' + response.api_result.data.no_pasien + '"/>' +
                                                                 '<textarea type="hidden" name="data" style="display: none;">' + JSON.stringify(response.api_result.data.rekam_medis[countOdontogram].biaya) + '</textarea>' +
                                                                 '<button type="submit" class="btn btn-info btn-sm">Bayar</button>'
                                                             '</form>';
-                                            }else{
-                                                button      = '<form method="POST" action="' + url_target + '">{{ csrf_field() }} {{ method_field("POST") }}' +
-                                                                '<input type="hidden" name="no_pasien" value="' + response.api_result.data.no_pasien + '"/>' +
-                                                                '<textarea type="hidden" name="data" style="display: none;">' + JSON.stringify(response.api_result.data.rekam_medis[countOdontogram].biaya) + '</textarea>' +
-                                                                '<button type="submit" class="btn btn-info btn-sm" disabled>Bayar</button>'
-                                                            '</form>';
-                                            }
+                                            // }else{
+                                            //     button      = '<form method="POST" action="' + url_target + '">{{ csrf_field() }} {{ method_field("POST") }}' +
+                                            //                     '<input type="hidden" name="no_pasien" value="' + response.api_result.data.no_pasien + '"/>' +
+                                            //                     '<textarea type="hidden" name="data" style="display: none;">' + JSON.stringify(response.api_result.data.rekam_medis[countOdontogram].biaya) + '</textarea>' +
+                                            //                     '<button type="submit" class="btn btn-info btn-sm" disabled>Bayar</button>'
+                                            //                 '</form>';
+                                            // }
                                         }else{
                                             button      = '<form method="POST" action="' + url_target + '">{{ csrf_field() }} {{ method_field("POST") }}' +
                                                                 '<input type="hidden" name="no_pasien" value="' + response.api_result.data.no_pasien + '"/>' +
@@ -409,7 +410,7 @@
                                                                     '<td>' + response.api_result.data.rekam_medis[countOdontogram].idodontogram + '</td>' + 
                                                                     '<td class="text-center">' + ok1 + '</td>' + 
                                                                     '<td class="text-center">' + ok2 + '</td>' + 
-                                                                    '<td>' + keterangan + '</td>' + 
+                                                                    '<td style="width: 35%;">' + keterangan + '</td>' + 
                                                                     '<td class="text-center" style="width: 110px; vertical-align: middle !important;">' + button + '</td>' + 
                                                                 '</tr>';
                                         $('#tabel-odontogram').append(addTableRow);
@@ -428,7 +429,6 @@
                         }
 
                     } else {
-                        $('#data_mahasiswa').html(info_mahasiswa);
                         $('#data_pasien').html(info_mahasiswa);
                         tabel_kosong();
                         $('#overlay').hide();
