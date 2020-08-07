@@ -524,52 +524,16 @@ class BillingController extends Controller
     public function getDataFormKlinikIntegrasi(Request $request)
     {
         try {
-            // $rekamMedis         = $this->httpRequest("http://103.28.220.98:8084/?mahasiswa_id=" . $request->mahasiswa_id);
-            $rekamMedis         = $this->httpRequest("http://127.0.0.1:8084/?mahasiswa_id=" . $request->mahasiswa_id);
+            $rekamMedis         = $this->httpRequest("http://103.28.220.98:8084/?mahasiswa_id=" . $request->mahasiswa_id);
+            // $rekamMedis         = $this->httpRequest("http://127.0.0.1:8084/?mahasiswa_id=" . $request->mahasiswa_id);
             $rekamMedisResult   = json_decode($rekamMedis, true);
-            // $checkPasien        = Pasien::where('nomor_rm', '=', $rekamMedisResult['data']['no_pasien'])->first();
-            // if ($checkPasien == null) {
-            //     switch ($rekamMedisResult['data']['status_pernikahan']) {
-            //         case 1:
-            //             $status_nikah = 'Belum Menikah';
-            //             break;
-            //         case 2:
-            //             $status_nikah = 'Sudah Menikah';
-            //             break;
-            //         default:
-            //             $status_nikah = 'Belum Menikah';
-            //             break;
-            //     }
-    
-            //     Pasien::create(
-            //         [
-            //             'nama'              => $rekamMedisResult['data']['nama'],
-            //             'nomor_rm'          => $rekamMedisResult['data']['no_pasien'],
-            //             'alamat'            => $rekamMedisResult['data']['alamat'],
-            //             'agama'             => $rekamMedisResult['data']['agama'],
-            //             'golongan_darah'    => ($rekamMedisResult['data']['goldarah'] == null ? 'Tidak Tahu' : $rekamMedisResult['data']['goldarah']),
-            //             'tanggal_lahir'     => date('Y-m-d', strtotime($rekamMedisResult['data']['tanggal_lahir'])),
-            //             'kelamin'           => $rekamMedisResult['data']['jenis_kelamin'],
-            //             'status_pernikahan' => $status_nikah,
-            //             'pekerjaan'         => $rekamMedisResult['data']['pekerjaan'],
-            //             'telp'              => $rekamMedisResult['data']['telp'],
-            //             'ktp'               => (($rekamMedisResult['data']['identitas'] == 'ktp') ? $rekamMedisResult['data']['identitas_nomor'] : ''),
-            //             'sim'               => (($rekamMedisResult['data']['identitas'] == 'sim') ? $rekamMedisResult['data']['identitas_nomor'] : ''),
-            //             'passport'          => (($rekamMedisResult['data']['identitas'] == 'passport') ? $rekamMedisResult['data']['identitas_nomor'] : ''),
-            //             'alergi'            => '~',
-            //             // 'kelurahan_id'      => $request->kelurahan_id,
-            //             'pekerjaan_id'      => 1,
-            //             'pendidikan_id'     => 1
-            //         ]
-            //     );
-            // }
-    
+
             // check ketersediaan data mahasiswa
             $checkMahasiswa = User::where('username', '=', $rekamMedisResult['data']['username'])
                 ->orWhere('email', '=', $rekamMedisResult['data']['email'])
                 ->first();
             if ($checkMahasiswa == null) {
-                user::create(
+                $resultCreateMahasiswa  = user::create(
                     [
                         'username'          => $rekamMedisResult['data']['id'],
                         'name'              => $rekamMedisResult['data']['display_name'],
@@ -580,9 +544,48 @@ class BillingController extends Controller
                     ]
                 );
             }
-    
+
+            foreach ($rekamMedisResult['data']['rekam_medis'] as $listRekamMedis) {
+                $checkPasien        = Pasien::where('nomor_rm', '=', $listRekamMedis['pasien'][0]['no_pasien'])->first();
+                if ($checkPasien == null) {
+                    switch ($listRekamMedis['pasien'][0]['status_pernikahan']) {
+                        case 1:
+                            $status_nikah = 'Belum Menikah';
+                            break;
+                        case 2:
+                            $status_nikah = 'Sudah Menikah';
+                            break;
+                        default:
+                            $status_nikah = 'Belum Menikah';
+                            break;
+                    }
+        
+                    Pasien::create(
+                        [
+                            'nama'              => $listRekamMedis['pasien'][0]['nama'],
+                            'nomor_rm'          => $listRekamMedis['pasien'][0]['no_pasien'],
+                            'alamat'            => $listRekamMedis['pasien'][0]['alamat'],
+                            'agama'             => $listRekamMedis['pasien'][0]['agama'],
+                            'golongan_darah'    => ($listRekamMedis['pasien'][0]['goldarah'] == null ? 'Tidak Tahu' : $listRekamMedis['pasien'][0]['goldarah']),
+                            'tanggal_lahir'     => date('Y-m-d', strtotime($listRekamMedis['pasien'][0]['tanggal_lahir'])),
+                            'kelamin'           => $listRekamMedis['pasien'][0]['jenis_kelamin'],
+                            'status_pernikahan' => $status_nikah,
+                            'pekerjaan'         => $listRekamMedis['pasien'][0]['pekerjaan'],
+                            'telp'              => $listRekamMedis['pasien'][0]['telp'],
+                            'ktp'               => (($listRekamMedis['pasien'][0]['identitas'] == 'ktp') ? $listRekamMedis['pasien'][0]['identitas_nomor'] : ''),
+                            'sim'               => (($listRekamMedis['pasien'][0]['identitas'] == 'sim') ? $listRekamMedis['pasien'][0]['identitas_nomor'] : ''),
+                            'passport'          => (($listRekamMedis['pasien'][0]['identitas'] == 'passport') ? $listRekamMedis['pasien'][0]['identitas_nomor'] : ''),
+                            'alergi'            => '~',
+                            'pekerjaan_id'      => 1,
+                            'pendidikan_id'     => 1,
+                            'kelurahan_id'      => 3374090013
+                        ]
+                    );
+                }
+            }
+
             $response       = array(
-                'mahasiswa_check'   => !empty($checkMahasiswa) ? $checkMahasiswa : '',
+                'mahasiswa_check'   => !empty($checkMahasiswa) ? $checkMahasiswa : $resultCreateMahasiswa,
                 'api_result'        => $rekamMedisResult
             );
         } catch (\Exception $e) {
@@ -621,8 +624,8 @@ class BillingController extends Controller
 
     public function getDataPasien(Request $request)
     {
-        // $dataPasien        = $this->httpRequest("http://103.28.220.98:8084/pasien?q=" . $request->q . "&page=" . $request->page);
-        $dataPasien        = $this->httpRequest("http://127.0.0.1:8084/mahasiswa?q=" . $request->q . "&page=" . $request->page);
+        $dataPasien        = $this->httpRequest("http://103.28.220.98:8084/mahasiswa?q=" . $request->q . "&page=" . $request->page);
+        // $dataPasien        = $this->httpRequest("http://127.0.0.1:8084/mahasiswa?q=" . $request->q . "&page=" . $request->page);
         $dataPasienResult  = json_decode(str_replace('nama', 'text', (str_replace('no_pasien', 'id', $dataPasien))), true);
 
         return response()->json(
