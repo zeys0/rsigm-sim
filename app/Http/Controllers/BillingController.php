@@ -691,7 +691,7 @@ class BillingController extends Controller
                     4,                                      // Masuk ke Instalasi Klinik Integrasi => 4
                     17,                                     // Billing
                     array(),                                // Array kosong
-                    $dataKlinikIntegrasi[0]->idodontogram   // referensi id
+                    $dataKlinikIntegrasi[1]->idodontogram   // referensi id
                 )->id;
                 
                 $this->RiwayatPasienRepository->create(
