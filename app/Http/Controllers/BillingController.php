@@ -718,6 +718,7 @@ class BillingController extends Controller
                     'DONE'
                 )->id;
 
+                $totalBilling   = 0;
                 foreach ($dataKlinikIntegrasi as $dataTindakan) {
                     // Simpan Tindakan
                     $LogTindakanId = LogTindakan::create(
@@ -754,6 +755,8 @@ class BillingController extends Controller
                             'sebagai'           => 'Dokter Umum'
                         ]
                     );
+
+                    $totalBilling += $dataTindakan->harga_akhir;
                 }
 
 
@@ -766,7 +769,8 @@ class BillingController extends Controller
                     'log_spesialis',
                     $spesialistId,
                     '',
-                    'DONE'
+                    'DONE',
+                    $totalBilling
                 );
 
                 //Create Poli Umum & Tindakan beserta Tarifnya
@@ -796,7 +800,6 @@ class BillingController extends Controller
                     'message'   => $e->getMessage(),
                     'note'      => $e->getMessage()
                 ];
-                dd($response);
                 return redirect('billing')->with('error', $response['message']);
             }
 
