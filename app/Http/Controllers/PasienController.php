@@ -13,7 +13,6 @@ use App\PasienPekerjaan;
 use App\PasienPendidikan;
 use App\MasterTindakan;
 use App\PasienTemp;
-use Carbon\Carbon;
 use DB;
 use Illuminate\Http\Request;
 use Spipu\Html2Pdf\Html2Pdf;
@@ -23,7 +22,7 @@ use Yajra\DataTables\Facades\DataTables;
 class PasienController extends Controller
 {
 
-    public function index()
+    public function index(Request $request)
     {
         $data['app'] = $this->app;
         return view('pages.pasien.list_pasien', $data);
@@ -32,7 +31,7 @@ class PasienController extends Controller
     public function dataListPasien(Request $request)
     {
         // $pasien = Pasien::where('deleted_at', '=', null)->orderBy('id', 'desc')->get();
-        $pasien     = DB::select("SELECT id, nomor_rm, nama, alamat, tanggal_lahir, alergi, kelamin FROM pasien WHERE deleted_at is Null;");
+        $pasien     = DB::select("SELECT id, nomor_rm, nama, alamat, tanggal_lahir, alergi, kelamin, CAST((DATEDIFF(CURDATE(), tanggal_lahir)/365) as int) as usia FROM pasien WHERE deleted_at is Null;");
         return DataTables::of($pasien)
             ->addColumn(
                 'action',
@@ -47,7 +46,7 @@ class PasienController extends Controller
             ->addColumn(
                 'usia',
                 function ($pasien) {
-                    return Carbon::parse($pasien->tanggal_lahir)->age;
+                    return $pasien->usia;
                 }
             )
             ->addIndexColumn()

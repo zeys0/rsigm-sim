@@ -262,6 +262,15 @@ Route::group(
                                 Route::delete('delete/{id}', 'MasterBahanController@destroy');
                             }
                         );
+
+                        Route::prefix('rekammedis')->group(
+                            function () {
+                                Route::get('/', 'RekamMedisController@index');
+                                Route::get('/{id}', 'RekamMedisController@show');
+                                Route::post('/dataRekamMedis', 'RekamMedisController@dataRekamMedis');
+                                Route::post('/dataRiwayatOdontogram', 'RekamMedisController@dataRiwayatOdontogram');
+                            }
+                        );
                     }
                 );
 
