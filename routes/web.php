@@ -272,6 +272,7 @@ Route::group(
                             }
                         );
                         
+
                         Route::prefix('masterSpesialis')->group(
                             function () {
                                 Route::get('', 'SpesialisController@indexHalaman');
@@ -280,6 +281,7 @@ Route::group(
                                 Route::delete('delete/{id}', 'SpesialisController@deleteHalaman');
                                 Route::put('update/{id}', 'SpesialisController@updateHalaman');
                                 Route::get('getDataHalaman', 'SpesialisController@getDataHalaman');
+
                             }
                         );
                     }
