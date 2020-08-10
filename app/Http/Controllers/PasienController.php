@@ -43,12 +43,6 @@ class PasienController extends Controller
                     return $button;
                 }
             )
-            ->addColumn(
-                'usia',
-                function ($pasien) {
-                    return $pasien->usia;
-                }
-            )
             ->addIndexColumn()
             ->rawColumns(['action', 'usia'])
             ->make(true);

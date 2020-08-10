@@ -14,9 +14,12 @@ class AddOldIdColumn extends Migration
     public function up()
     {
         if (!Schema::hasColumn('pasien', 'old_id')) {
-            Schema::table('pasien', function (Blueprint $table) {
-                $table->bigInteger('old_id')->nullable();
-            });
+            Schema::table(
+                'pasien', 
+                function (Blueprint $table) {
+                    $table->bigInteger('old_id')->nullable()->after('kelurahan_id');
+                }
+            );
         }
     }
 
@@ -27,8 +30,13 @@ class AddOldIdColumn extends Migration
      */
     public function down()
     {
-        Schema::table('pasien', function (Blueprint $table) {
-            //
-        });
+        if (Schema::hasColumn('pasien', 'old_id')) {
+            Schema::table(
+                'pasien',
+                function (Blueprint $table) {
+                    $table->dropColumn('old_id');
+                }
+            );
+        }
     }
 }
