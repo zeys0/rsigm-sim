@@ -222,7 +222,7 @@
                                                         <th style="width: 250px;">Bahan</th>
                                                         <th style="width: 75px;">Harga</th>
                                                         <th style="width: 75px;">Jumlah</th>
-                                                        <th style="width: 125px;">Sub Total</th>
+                                                        <th style="width: 125px;">SubTotal</th>
                                                     </thead>
                                                     <tbody>
                                                         @if($logBahan->isEmpty())
@@ -260,31 +260,31 @@
                                         @endif
                                         <div class="row" id="sesi_pembayaran">
                                             <div class="col-md-6">
-                                                @if($logBilling->logPendaftaran->referensi_id != '' || $logBilling->logPendaftaran->referensi_id != null || $logBilling->logPendaftaran->referensi_id === 0)
-                                                    <h3>Informasi Mahasiswa</h3>
+                                                @if($logBilling->logPendaftaran->referensi_id > 0 || $logBilling->logPendaftaran->instalasi_id == 4)
+                                                    <!-- <h3>Informasi Mahasiswa</h3> -->
                                                     <div class="form-group row">
-                                                        <label for="nama-info-mahasiswa" class="col-sm-3 col-form-label">Nama</label>
-                                                        <div class="col-sm-6">
-                                                            <input type="text" class="form-control" id="nama-info-mahasiswa" value="{{ $mahasiswa->name ?? 'Belum ada data' }}" readonly>
+                                                        <label for="nama-info-mahasiswa" class="col-sm-4 col-form-label">Nama Mahasiswa / NIM</label>
+                                                        <div class="col-sm-8">
+                                                            <input type="text" class="form-control" id="nama-info-mahasiswa" value="{{ $mahasiswa->name ?? 'Belum ada data' }} / {{ $mahasiswa->username ?? 'Belum ada data' }}" readonly>
                                                         </div>
                                                     </div>
-                                                    <div class="form-group row">
-                                                        <label for="nim-info-mahasiswa" class="col-sm-3 col-form-label">NIM</label>
-                                                        <div class="col-sm-6">
+                                                    <div class="form-group row" style="display: none;">
+                                                        <label for="nim-info-mahasiswa" class="col-sm-4 col-form-label">NIM</label>
+                                                        <div class="col-sm-8">
                                                             <input type="text" class="form-control" id="nim-info-mahasiswa" value="{{ $mahasiswa->username ?? 'Belum ada data' }}" readonly>
                                                         </div>
                                                     </div>
                                                     <div class="form-group row">
-                                                        <label for="saldo-info-mahasiswa" class="col-sm-3 col-form-label">Saldo</label>
-                                                        <div class="col-sm-6">
-                                                            <input type="text" class="form-control" id="saldo-info-mahasiswa" value="@if($mahasiswa == null) Belum ada data @else {{ number_format($mahasiswa->deposit) }} @endif" readonly>
+                                                        <label for="saldo-info-mahasiswa" class="col-sm-4 col-form-label">Saldo Deposit</label>
+                                                        <div class="col-sm-8">
+                                                            <input type="text" class="form-control text-right" id="saldo-info-mahasiswa" value="@if($mahasiswa == null) Belum ada data @else {{ number_format($mahasiswa->deposit) }} @endif" readonly>
                                                         </div>
                                                     </div>
                                                     @if($logBilling->pembayaran_total==0 && $logBilling->pembayaran_diskon==0 && $logBilling->pembayaran_bersih==0 )
                                                         <div class="form-group row">
-                                                            <label for="transaksi-info-mahasiswa" class="col-sm-3 col-form-label">Saldo Setelah<br>Transaksi</label>
-                                                            <div class="col-sm-6">
-                                                                <input type="text" class="form-control"
+                                                            <label for="transaksi-info-mahasiswa" class="col-sm-4 col-form-label">Saldo Setelah Transaksi</label>
+                                                            <div class="col-sm-8">
+                                                                <input type="text" class="form-control text-right"
                                                                     id="transaksi-info-mahasiswa"
                                                                     value="@if($mahasiswa == null) Belum ada data @else {{ number_format($mahasiswa->deposit - (array_sum($subTotal) + array_sum($totalFarmasi))) }} @endif"
                                                                     readonly>
@@ -573,7 +573,6 @@
                                     $('#logTindakanForm :input').prop('disabled', true);
                                     $('#billingBayar').prop('disabled', true);
                                     $('#billingDiskon').prop('disabled', true);
-                                    // location.reload();
                                 });
                             } else {
                                 $('#overlay').hide();

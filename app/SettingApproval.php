@@ -34,11 +34,11 @@ class SettingApproval extends Model
 
     public function getNamaKaryawanAttribute()
     {
-        return $this->karyawan->name;
+        return (isset($this->karyawan->name)) ? $this->karyawan->name : 'Data belum tersedia';
     }
 
     public function getNamaUpdatedByAttribute()
     {
-        return $this->updated_by->name;
+        return (isset($this->updated_by->name)) ? $this->updated_by->name : 'Data belum tersedia';
     }
 }

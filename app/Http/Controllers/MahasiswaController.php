@@ -240,8 +240,8 @@ class MahasiswaController extends Controller
     {
 
         $validator =  [
-            'saldo'      => 'required',
-            'nama_mahasiswa' => 'required',
+            'saldo'         => 'required',
+            'nama_mahasiswa'=> 'required',
         ];
 
         $validasi = Validator::make($request->all(), $validator);
@@ -250,7 +250,7 @@ class MahasiswaController extends Controller
             return response()
                 ->json(
                     [
-                        'status' => false,
+                        'status'    => false,
                         'message'   => 'Masukan Jumlah Saldo atau Mahasiswa'
                     ]
                 );
@@ -263,9 +263,9 @@ class MahasiswaController extends Controller
                 [
                     'mahasiswa_id' => $request->id,
                     'tanggal'      => date('Y-m-d H:i:s'),
-                    'log_type'     => null,
-                    'log_tabel'    => null,
-                    'log_id'       => null,
+                    'log_type'     => "Top Up Deposit",
+                    'log_tabel'    => "",
+                    'log_id'       => 0,
                     'keterangan'   => "Top Up Deposit",
                     'deposit_in'   => CustomHelpers::parseNumber($request->saldo),
                     'deposit_out'  => CustomHelpers::parseNumber(0),

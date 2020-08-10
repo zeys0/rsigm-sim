@@ -225,12 +225,6 @@ class PendaftaranController extends Controller
             $pendaftaranId = $pendaftaranService->createPendaftaran($request);
             DB::commit();
             $data = LogPendaftaran::with('pasien')->where('id', $pendaftaranId)->first();
-            RiwayatPasien::where('log_pendaftaran_id', $pendaftaranId)->where('log_id', $pendaftaranId)
-                ->update(
-                    [
-                        'log_status' => 'Done'
-                    ]
-                );
             $response = array(
                 'status'        => true,
                 'pendaftaranId' => $pendaftaranId,

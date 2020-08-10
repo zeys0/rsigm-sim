@@ -10,7 +10,7 @@
     <div class="page-inner py-5">
         <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
             <div>
-                <h2 class="text-white pb-2 fw-bold">Halaman Spesialis</h2>
+                <h2 class="text-white pb-2 fw-bold">Spesialis</h2>
             </div>
             <div class="ml-md-auto py-2 py-md-0">
                 <button type="button" id="btn-tambah" class="btn btn-white btn-border btn-round mr-2"
@@ -47,7 +47,7 @@
 </div>
 
 <div class="modal" id="modal-detail">
-    <div class="modal-dialog">
+    <div class="modal-dialog" style="min-width: 700px;">
         <div class="modal-content">
             <div id="header-modal" class="modal-header">
                 <h4 class="modal-title" id="modal-title">Data Detail</h4>
@@ -61,8 +61,8 @@
                     <div class="row">
                         <div class="col-md-12">
                             <div class="form-group form-inline">
-                                <label class="col-md-4 col-form-label" style="text-align: left;">Kode</label>
-                                <div class="col-md-8 p-0">
+                                <label class="col-md-3 col-form-label" style="text-align: left;">Kode</label>
+                                <div class="col-md-9 p-0">
                                     <input type="hidden" name="_method" value="POST" id="ajax-method">
                                     <input id="id" name="id" type="hidden">
                                     <input type="text" id="kode" name="kode"
@@ -71,15 +71,21 @@
                                 </div>
                             </div>
                             <div class="form-group form-inline">
-                                <label for="" class="col-md-4 col-form-label" style="text-align: left;">Nama</label>
-                                <div class="col-md-8 p-0">
+                                <label for="" class="col-md-3 col-form-label" style="text-align: left;">Nama</label>
+                                <div class="col-md-9 p-0">
                                     <input type="text" name="nama" id="nama" class="form-control input-full required" placeholder="Nama"
                                     required data-parsley-errors-messages-disabled>
                                 </div>
                             </div>
                             <div class="form-group form-inline">
-                                <label class="col-md-4 col-form-label" style="text-align: left;">List Tindakan</label>
-                                <div class="col-md-8">
+                                <label class="col-md-3 col-form-label" style="text-align: left;">List Tindakan</label>
+                                <div class="col-md-9 p-0">
+                                    <select id="tindakan" class="form-group input-full required select2" style="width: 100%;">
+                                        @foreach($tindakanList as $tindakanList1)
+                                            <option value="{{ $tindakanList1->id }}">{{ $tindakanList1->tindakan }}</option>
+                                        @endforeach
+                                    </select>
+                                    <button type="button" class="btn btn-success btn-block" id="tambahTindakan" style="margin: 5px 0px;">Tambah Tindakan</button>
                                     <table id="listTindakanSpesialis">
                                         <tbody>
 
@@ -87,22 +93,12 @@
                                     </table>
                                 </div>
                             </div>
-                            <div class="form-group form-inline">
-                                <button type="button" class="btn btn-success btn-block" id="tambahTindakan"><i class="fas fa-plus"> Tambah Tindakan</i></button>
-                            </div>
-                            <div class="form-group form-inline">
-                                    <select id="tindakan" class="form-group input-full required select2" style="width: 100%;">
-                                        @foreach($tindakanList as $tindakanList1)
-                                            <option value="{{ $tindakanList1->id }}">{{ $tindakanList1->tindakan }}</option>
-                                        @endforeach
-                                    </select>
-                            </div>
                         </div>
                     </div>
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Kembali</button>
+                <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Batal</button>
                 <button id="btn-simpan" type="button" class="btn btn-primary">Simpan</button>
             </div>
         </div>
@@ -123,22 +119,27 @@
         addIntoTable();
     });
 
+    $('#modal-detail').on('show.bs.modal', function () {
+        $('#tindakan').val('').trigger('change');
+    });
+
     function addIntoTable () {
         let idTindakan = $('#tindakan').val();
         let namaTindakan = $('#tindakan').find('option:selected').text();
         let action = 'hapusRow(this)';
         let tambah = '<tr>'+ 
-                            '<td style="width:100%" class="input-full">'+ 
-                                '<input type="hidden" name="tindakanid[]" value="'+idTindakan+'">'+
-                                '<input type="text" class="form-control input-full" name="tindakanList[]" readonly value="'+namaTindakan+'">'+
-                            '</td>'+
-                            '<td style="text-align: center; width: 50px" padding-left:10px >'+
-                                '<button type="button" class="btn btn-danger btn-xs" onclick="'+action+';">'+
+                            '<td style="text-align: center; width: 50px" padding-right:10px >'+
+                                '<button type="button" data-toggle="tooltip" title="Hapus List Tindakan!" class="btn btn-danger btn-sm btn-border btn-round" onclick="'+action+';">'+
                                     '<i class="icon-trash"></i>'+
                                 '</button>'+
                             '</td>'+
+                            '<td style="width:100%" class="input-full">'+ 
+                                '<input type="hidden" name="tindakanid[]" value="'+idTindakan+'">'+
+                                '<input type="text" class="form-control input-full" name="tindakanList[]" readonly value="'+namaTindakan+'" style="background: transparent !important; border: transparent; color: black; font-weight: bold; padding: 0px;">'+
+                            '</td>'+
                     '</tr>';                    
         $('#listTindakanSpesialis').append(tambah);
+        $('#tindakan').val('').trigger('change');
     }
 
     function hapusRow(r) {
@@ -205,14 +206,14 @@
                         success: function (response) {
                             response.data.forEach(function (data) {                                
                                 tambah += '<tr>'+ 
-                                            '<td style="width:100%" class="input-full">'+ 
-                                                '<input type="hidden" name="tindakanid[]" value="'+data.master_tindakan_id+'">'+
-                                                '<input type="text" class="form-control input-full" name="tindakanList[]" readonly value="'+data.tindakan+'">'+
-                                            '</td>'+
-                                            '<td style="text-align: center; width: 50px" padding-left:10px >'+
-                                                '<button type="button" class="btn btn-danger btn-xs" onclick="'+action+';">'+
+                                            '<td style="text-align: center; width: 50px" padding-right:10px >'+
+                                                '<button type="button" data-toggle="tooltip" title="Hapus List Tindakan!" class="btn btn-danger btn-sm btn-border btn-round" onclick="'+action+';">'+
                                                     '<i class="icon-trash"></i>'+
                                                 '</button>'+
+                                            '</td>'+
+                                            '<td style="width:100%" class="input-full">'+ 
+                                                '<input type="hidden" name="tindakanid[]" value="'+data.master_tindakan_id+'">'+
+                                                '<input type="text" class="form-control input-full" name="tindakanList[]" readonly value="'+data.tindakan+'"  style="background: transparent !important; border: transparent; color: black; font-weight: bold; padding: 0px;">'+
                                             '</td>'+
                                         '</tr>'; 
                             });

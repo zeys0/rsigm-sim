@@ -31,6 +31,7 @@ class Pasien extends Model
         'pekerjaan_id',
         'kelurahan_id',
         'created_at',
+        'old_id'
     ];
 
     protected $hidden = [

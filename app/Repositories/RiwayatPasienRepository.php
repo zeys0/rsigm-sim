@@ -17,7 +17,7 @@ class RiwayatPasienRepository
      * @param $referensi
      * @return array
      */
-    public function create(int $pendaftaranId, int $unitId, int $pasienId, string $nomorRm, string $logType, string $logTable, int $logId, ?string $referensi)
+    public function create(int $pendaftaranId, int $unitId, int $pasienId, string $nomorRm, string $logType, string $logTable, int $logId, ?string $referensi, $status=null, $total=null)
     {
         switch ($unitId) {
             case 8:
@@ -40,9 +40,11 @@ class RiwayatPasienRepository
                 'log_type'              => $logType,
                 'log_table'             => $logTable,
                 'log_id'                => $logId,
+                'log_status'            => ($status==null ? 'Ready' : 'Done'),
                 'nomor_referensi'       => $referensi,
                 'datetime'              => date('Y-m-d H:i:s'),
-                'sort_riwayat_pasien'   => $sort
+                'sort_riwayat_pasien'   => $sort,
+                'total_cost'            => ($total==null ? 0 : $total),
             ]
         );
 
