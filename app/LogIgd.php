@@ -59,5 +59,13 @@ class LogIgd extends Model
             ->where('keterangan', '=', 'Mukosa')
             ->orderBy('id', 'DESC');
     }
+
+    public function resep()
+    {
+        return $this->belongsTo('App\LogResep', 'id', 'log_id')
+            ->where('log_type', '=', 'IGD')
+            ->where('log_table', '=', 'log_igd')
+            ->orderBy('id', 'DESC');
+    }
     
 }

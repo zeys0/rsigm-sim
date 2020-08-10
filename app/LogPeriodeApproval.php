@@ -31,6 +31,6 @@ class LogPeriodeApproval extends Model
 
     public function getNamaKaryawanAttribute()
     {
-        return $this->karyawan->name;
+        return (isset($this->karyawan->name)) ? $this->karyawan->name : 'Belum ada data';
     }
 }

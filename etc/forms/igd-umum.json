@@ -344,5 +344,13 @@
                 }
             ]
         ]
+    },
+    "9. Tindakan": {
+        "type": "table",
+        "content": []
+    },
+    "10. Resep": {
+        "type": "resep",
+        "content": []
     }
 }

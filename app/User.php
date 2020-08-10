@@ -24,7 +24,16 @@ class User extends Authenticatable
      */
     protected $dates = ['deleted_at'];
 
-    protected $fillable = ['name', 'email', 'password', 'username', 'users_groups_id', 'deposit', 'tipe'];
+    protected $fillable = [
+        'name', 
+        'email', 
+        'password', 
+        'username', 
+        'users_groups_id', 
+        'deposit', 
+        'tipe', 
+        'spesialis_id'
+    ];
 
     protected $hidden = [
         'password',
@@ -38,10 +47,7 @@ class User extends Authenticatable
         'active',
         'api_key',
         'remember_token',
-        'api_token',
-        'users_groups_id',
-        'deposit', 
-        'spesialis_id'
+        'api_token'
     ];
 
     /**

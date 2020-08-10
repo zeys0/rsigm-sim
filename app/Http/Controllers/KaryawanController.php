@@ -24,9 +24,10 @@ class KaryawanController extends Controller
     public function create(Request $request)
     {
         $validasi = array(
-            'nomor_induk'       => 'required|unique:users,email',
-            'nama'              => 'required',
-            'tipe'              => 'required',
+            'nomor_induk'   => 'required|unique:users,username',
+            'nama'          => 'required',
+            'tipe'          => 'required',
+            'email'         => 'required|unique:users,email'
         );
 
         $validator = Validator::make($request->all(), $validasi);
@@ -43,7 +44,7 @@ class KaryawanController extends Controller
 
         $resultCreate = Karyawan::create(
             [
-                'email'         => $request->nomor_induk,
+                'email'         => $request->email,
                 'username'      => $request->nomor_induk,
                 'password'      => bcrypt($request->nomor_induk),
                 'name'          => $request->nama,
@@ -74,6 +75,7 @@ class KaryawanController extends Controller
                 'id'                => 'required',
                 'nomor_induk'       => 'required',
                 'nama'              => 'required',
+                'email'             => 'required',
                 'tipe'              => 'required', 
             ]
         );
@@ -82,14 +84,15 @@ class KaryawanController extends Controller
         $checkAvailable = DB::select(
             "SELECT * 
             FROM users 
-            WHERE username='$request->nomor_induk' AND id<>$request->id AND deleted_at=null;"
+            WHERE (username='$request->nomor_induk' OR email='$request->email') AND id<>$request->id AND deleted_at is null;"
         );
+
         if (count($checkAvailable) == 0) {
             $resultUpdate = Karyawan::where('id', '=', $request->id)
                 ->update(
                     [
                         'name'         => $request->nama,
-                        'email'        => $request->nomor_induk,
+                        'email'        => $request->email,
                         'username'     => $request->nomor_induk,
                         'tipe'         => $request->tipe, 
                         'spesialis_id' => $request->spesialis ? $request->spesialis : null
@@ -110,7 +113,7 @@ class KaryawanController extends Controller
         } else {
             $response   = array(
                 'status'    => false,
-                'message'   => 'Update data gagal, Nomor Induk telah digunakan!'
+                'message'   => 'Update data gagal, Username atau Email sudah pernah digunakan!'
             );
         }
 
@@ -154,14 +157,16 @@ class KaryawanController extends Controller
                                     data-id="'              . $data->id           . '"
                                     data-nomor_induk="'     . $data->username     . '"
                                     data-nama="'            . $data->name         . '"
+                                    data-email="'           . $data->email        . '"
                                     data-tipe="'            . $data->tipe         . '"
                                     data-spesialis="'       . $data->spesialis_id . '"
                                     ><i class="icon-note"></i></button>
                                 <button id="btn-hapus" class="btn btn-xs btn-danger"
-                                    data-id="'              . $data->id      . '"
-                                    data-nomor_induk="'     . $data->username. '"
-                                    data-nama="'            . $data->name    . '"
-                                    data-tipe="'            . $data->tipe    . '"
+                                    data-id="'              . $data->id         . '"
+                                    data-nomor_induk="'     . $data->username   . '"
+                                    data-nama="'            . $data->name       . '"
+                                    data-email="'           . $data->email      . '"
+                                    data-tipe="'            . $data->tipe       . '"
                                     ><i class="icon-trash"></i></button>
                             </div>';
                 }

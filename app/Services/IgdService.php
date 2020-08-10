@@ -12,6 +12,8 @@ use App\LogOdontogram;
 use App\LogOdontogramDetail;
 use App\MasterUnit;
 use App\RiwayatPasien;
+use App\LogResep;
+use App\LogIgd;
 use App\Models\StatusTransaksi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -241,6 +243,103 @@ class IgdService
                     }
                 }
             }
+
+            // Simpan data Resep Obat
+            if (isset($request->id_obat)) {
+                $idObat             = $request->id_obat;
+                $namaObat           = $request->nama_obat;
+                $dosisObat          = $request->dosis_obat;
+                $jumlahObat         = $request->jumlah_obat;
+                $caraPemberianObat  = $request->cara_pemberian_obat;
+                $waktuPemberianObat = $request->waktu_pemberian_obat;
+                $hargaJualObat      = $request->harga_obat;
+
+                DB::delete( 
+                    "DELETE FROM log_resep_detail 
+                    WHERE log_resep_id IN (
+                        SELECT id FROM log_resep 
+                        WHERE log_type='IGD' 
+                        AND log_id=$request->igd_id
+                    );
+                    "
+                );
+                
+                $logResep = LogResep::where('log_type', '=', 'IGD')
+                    ->where('log_id', '=', $request->igd_id)
+                    ->where('log_table', '=', 'log_igd')
+                    ->first('id');
+                    
+                if (isset($request->spesialis_dokterid)) {
+                    $dokterId = $request->spesialis_dokterid;
+                } else {
+                    $dokterId = LogIgd::where('log_pendaftaran_id', '=', $request->log_pendaftaran_id)->first()->dokter_id;
+                }
+                
+                if ($logResep == null) {
+                    $logResep = LogResep::create(
+                        [
+                            'log_type'      => 'IGD',
+                            'log_table'     => 'log_igd',
+                            'log_id'        => $request->igd_id,
+                            'user_id'       => Auth::user()->id,
+                            'dokter_id'     => $dokterId
+                        ]
+                    );
+
+                    $logFarmasi = LogFarmasi::where('log_pendaftaran_id', $request->log_pendaftaran_id)
+                        ->update(
+                            ['log_resep_id' => $logResep->id]
+                        ); 
+                }
+
+                $logFarmasi = LogFarmasi::where('log_pendaftaran_id', $request->log_pendaftaran_id)->value('id');
+                DB::delete( 
+                    "DELETE FROM log_farmasi_detail 
+                    WHERE log_farmasi_id IN (
+                        SELECT id FROM log_farmasi 
+                        WHERE id = '$logFarmasi'
+                    );
+                    "
+                );
+                for ($i=0; $i < count($idObat); $i++) { 
+                    if ($idObat[$i]<>null) {
+                        LogResepDetail::create(
+                            [
+                                'log_resep_id'     => $logResep->id,
+                                'obat_id'          => $idObat[$i],
+                                'dosis'            => $dosisObat[$i],
+                                'jumlah'           => CustomHelpers::parseNumber($jumlahObat[$i]),
+                                'cara_pemberian'   => $caraPemberianObat[$i],
+                                'waktu_pemberian'  => $waktuPemberianObat[$i],
+                                'harga_jual'       => CustomHelpers::parseNumber($hargaJualObat[$i]),
+                                'nama_obat'        => $namaObat[$i]
+                            ]
+                        );
+
+                        LogFarmasiDetail::create(
+                            [
+                                'log_farmasi_id'   => $logFarmasi,
+                                'obat_id'          => $idObat[$i],
+                                'dosis'            => $dosisObat[$i],
+                                'jumlah'           => CustomHelpers::parseNumber($jumlahObat[$i]),
+                                'cara_pemberian'   => $caraPemberianObat[$i],
+                                'waktu_pemberian'  => $waktuPemberianObat[$i],
+                                'harga_jual'       => CustomHelpers::parseNumber($hargaJualObat[$i]),
+                                'nama_obat'        => $namaObat[$i]
+                            ]
+                        );
+                    }
+                }
+
+                RiwayatPasien::where('log_pendaftaran_id', $request->log_pendaftaran_id)
+                    ->where('log_type', '=', 'Farmasi')
+                    ->update(
+                        [
+                            'total_cost' => array_sum($request->harga_obat)
+                        ]
+                    );
+            }
+
             DB::commit();
             $response = array(
                 'status' => true,
