@@ -65,7 +65,7 @@
                 { data: 'tanggal', defaultContent: '' },
                 { data: 'nomor_rm', class: 'text-center', defaultContent: 'Belum disetting' },
                 { data: 'nama_pasien', defaultContent: 'Belum disetting' },
-                { data: 'tenaga_medis.karyawan_id', defaultContent: '' },
+                { data: 'supervisor', defaultContent: '' },
                 { data: 'log_type', defaultContent: '' },
                 { data: 'nama_tindakan' },
                 { data: 'log_status', defaultContent: 'Belum disetting' },

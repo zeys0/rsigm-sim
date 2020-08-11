@@ -12,7 +12,7 @@ use App\LogDeposit;
 use App\Repositories\LogDepositRepository;
 
 use Carbon\Carbon;
-use Yajra\DataTables\DataTables;
+use Yajra\DataTables\Facades\DataTables;
 use DB;
 
 class DokterGigiMudaController extends Controller
@@ -41,11 +41,11 @@ class DokterGigiMudaController extends Controller
 
         $dokter_id = Auth()->user()->id;
         $listTransaksi = $logDepositRepository->getDepositHistory()->limit(10)->orderBy('tanggal', 'DESC')->get();
-        
-        foreach($listTransaksi as $listTransaksis){
-                $listTransaksis->saldo = $logDepositRepository->getSaldo($listTransaksis->tanggal, Auth()->user()->id, $listTransaksis->deposit_out);
+
+        foreach ($listTransaksi as $listTransaksis) {
+            $listTransaksis->saldo = $logDepositRepository->getSaldo($listTransaksis->tanggal, Auth()->user()->id, $listTransaksis->deposit_out);
         }
-       
+
         return view('pages.mahasiswa.index_dgm', compact('dataPengeluaran', 'month', 'semester', 'riwayatPengeluaran', 'listTransaksi'));
     }
 
@@ -132,6 +132,7 @@ class DokterGigiMudaController extends Controller
     public function getDataPasien(Request $request)
     {
         if ($request->ajax()) {
+            $dokter_id = Auth()->user()->id;
             $dataPasien = DB::select(
                 "SELECT 
                     a.log_table, a.pasien_id, a.log_type, a.nama_tindakan, a.log_id, b.nama as nama_pasien, b.nomor_rm,
@@ -159,8 +160,19 @@ class DokterGigiMudaController extends Controller
                 INNER JOIN
                     pasien b
                 ON
-                    a.pasien_id = b.id"
+                    a.pasien_id = b.id
+                WHERE
+                    (CASE
+                        WHEN a.log_table = 'log_igd' THEN (SELECT dokter_id FROM log_igd li WHERE li.id = a.log_id)
+                        WHEN a.log_table = 'log_rawat_inap' THEN (SELECT dokter_id FROM log_rawat_inap lri WHERE lri.id = a.log_id)
+                        WHEN a.log_table = 'log_spesialist' THEN (SELECT dokter_id FROM log_spesialis ls WHERE ls.id = a.log_id)
+                        ELSE 0
+                    END) = $dokter_id
+                ORDER BY
+                    log_status DESC"
+
             );
+
             return DataTables::of($dataPasien)
                 ->addColumn(
                     'action',
@@ -171,19 +183,19 @@ class DokterGigiMudaController extends Controller
                     }
                 )
                 ->addColumn(
-                    'nomor_pendaftaran',
+                    'supervisor',
                     function ($dataPasien) {
-                        return $dataPasien->nomor_pendaftaran;
+                        return '-';
                     }
                 )
                 ->addColumn(
-                    'datetime',
+                    'tanggal',
                     function ($dataPasien) {
-                        return $dataPasien->tanggal;
+                        return Carbon::parse($dataPasien->tanggal)->locale('id')->isoFormat('Do MMMM YYYY');
                     }
                 )
                 ->addIndexColumn()
-                ->rawColumns(['action', 'nomor_pendaftaran', 'datetime'])
+                ->rawColumns(['action'])
                 ->make(true);
         }
     }
@@ -213,21 +225,21 @@ class DokterGigiMudaController extends Controller
                         if ($dataTransaksi->deposit_out == 0) {
                             return $dataTransaksi->deposit_in;
                         } else {
-                            return "-".$dataTransaksi->deposit_out;
+                            return "-" . $dataTransaksi->deposit_out;
                         }
                     }
                 )
                 ->addColumn(
                     'saldo',
                     function ($dataTransaksi) use ($logDepositRepository) {
-                        
-                            $saldo = $logDepositRepository->getSaldo($dataTransaksi->tanggal, Auth()->user()->id);
-                        
-                            return number_format($saldo);
+
+                        $saldo = $logDepositRepository->getSaldo($dataTransaksi->tanggal, Auth()->user()->id);
+
+                        return number_format($saldo);
                     }
                 )
                 ->addIndexColumn()
-                ->rawColumns(['tanggal', 'total','saldo'])
+                ->rawColumns(['tanggal', 'total', 'saldo'])
                 ->make(true);
         }
     }
