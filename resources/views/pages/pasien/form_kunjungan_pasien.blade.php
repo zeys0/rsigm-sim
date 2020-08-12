@@ -549,5 +549,10 @@
         }
     });
 
+    $(document).ready(function(){
+        $("select[name='dokter_id']").select2();
+        $("select[name='perawat_id']").select2();
+    });
+
 </script>
 @endpush

@@ -556,7 +556,7 @@
         }
     });
 
-    $('.select2').val(null).trigger('change');
+    // $('.select2').val(null).trigger('change');
 
     $(document).ready(function () {
         $('#select2-pasien_id-container').text("{{$dataPasien->nama}}");
