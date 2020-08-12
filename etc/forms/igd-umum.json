@@ -1,8 +1,18 @@
 {
-    "1. Keluhan Utama": {
+    "1. Informasi Umum": {
         "type": "normal",
         "content": [
             [
+                {
+                    "type": "selects.dokter",
+                    "label": "Nama Dokter",
+                    "name": "dokter_id"
+                },
+                {
+                    "type": "selects.perawat",
+                    "label": "Nama Perawat",
+                    "name": "perawat_id"
+                },
                 {
                     "type": "textarea",
                     "label": "Keluhan Utama",

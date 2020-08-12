@@ -228,9 +228,6 @@
                                                         </thead>
                                                         <tbody>
                                                             @if($logBahan->isEmpty())
-                                                                <!-- <tr>
-                                                                    <td colspan="6" class="text-center"><span style="font-size:14px; font-weight:bold">Belum ada data</span></td>
-                                                                </tr> -->
                                                                 <tr>
                                                                     <td colspan="5" class="text-right"><span style="font-size: 20px;"><b>Sub Total</b></span></td>
                                                                     <td class="text-right"><span style="font-size: 20px;" id="subTotalBahan"><b>Rp. {{ number_format($subtotalBahan) }}</b>
@@ -303,7 +300,7 @@
                                                     <input type="hidden" id="grandTotalFarmasi" value="{{ array_sum($totalFarmasi) }}">
                                                     <label for="billingGrandTotal" class="col-sm-4 col-form-label">Grand Total (Rp)</label>
                                                     <div class="col-sm-8">
-                                                        <input type="text" class="form-control rupiah" id="billingGrandTotal" readonly value="{{ array_sum($subTotal) + array_sum($totalFarmasi) + $subtotalBahan}}">
+                                                        <input type="text" class="form-control rupiah readonly" id="billingGrandTotal" readonly value="{{ number_format(array_sum($subTotal) + array_sum($totalFarmasi) + $subtotalBahan) }}">
                                                         <input type="text" name="billingGrandtotal" class="form-control" id="billingGrandTotalAsli" hidden value="{{ array_sum($subTotal) + array_sum($totalFarmasi) + $subtotalBahan}}">
                                                     </div>
                                                 </div>
@@ -316,7 +313,7 @@
                                                 <div class="form-group row">
                                                     <label for="billingSetelahDiskon" class="col-sm-4 col-form-label">Setelah Diskon (Rp)</label>
                                                     <div class="col-sm-8">
-                                                        <input type="text" class="form-control rupiah" name="billingSetelahDiskon" id="billingSetelahDiskon" readonly value="{{ ($logBilling->pembayaran_bersih==0 ? (array_sum($subTotal) + array_sum($totalFarmasi) + $subtotalBahan) : $logBilling->pembayaran_bersih) }}">
+                                                        <input type="text" class="form-control rupiah" name="billingSetelahDiskon" id="billingSetelahDiskon" readonly value="{{ number_format($logBilling->pembayaran_bersih==0 ? (array_sum($subTotal) + array_sum($totalFarmasi) + $subtotalBahan) : $logBilling->pembayaran_bersih) }}">
                                                     </div>
                                                 </div>
                                                 <div class="form-group row" id="total-bayar-hidden">
@@ -416,6 +413,7 @@
                 $('#total-bayar-hidden').hide();
                 $('#total-kembalian-hidden').hide();
                 $('#btn-simpan-billing').prop('disabled', false);
+                updateTotalAkhir();
             });
         </script>
     @endif
@@ -429,25 +427,6 @@
             @endforeach
             $('#billingGrandTotal').val(numeral(parseInt(billingGrandTotal) + parseInt(grandTotalFarmasi)).format('0,0'));
             $('#billingGrandTotalAsli').val(parseInt(billingGrandTotal) + parseInt(grandTotalFarmasi));
-        }
-
-        function updateGrandTotal() {
-            var billingGrandTotal   = $('#billingGrandTotalAsli').val();
-            var billingDiskon       = $('#billingDiskon').val();
-            var hasilDiskon         = billingGrandTotal - numeral(billingDiskon).value();
-            $('#billingDiskon').val(numeral(billingDiskon).format('0,0'));
-            $('#billingSetelahDiskon').val(numeral(hasilDiskon).format('0,0'));
-
-            var bayar               = $('#billingBayar').val();
-            $('#billingBayar').val(numeral(bayar).format('0,0'));
-            var kembalian           = numeral(bayar).value() - hasilDiskon;
-            if (kembalian < 0) {
-                $('#billingKembalian').val(numeral(kembalian).format('0,0'));
-                $('#btn-simpan-billing').prop('disabled', true);
-            } else {
-                $('#billingKembalian').val(numeral(kembalian).format('0,0'));
-                $('#btn-simpan-billing').prop('disabled', false);
-            }
         }
 
         function updateSubTotal(log_id) {
@@ -467,7 +446,7 @@
             $('#tarifPembulatan-' + id + '-' + log_id).val(numeral(Math.ceil(tarif / 1000) * 1000).format('0,0'));
             checkAllGrandTotal();
             updateSubTotal(log_id);
-            updateGrandTotal();
+            // updateGrandTotal();
         }
 
         function updateTotalAkhir() {
@@ -475,6 +454,7 @@
             var billingDiskon       = numeral($('#billingDiskon').val()).value();
             var hasilDiskon         = billingGrandTotal - billingDiskon;
             $('#billingDiskon').val(numeral(billingDiskon).format('0,0'));
+            console.log('check2')
             $('#billingSetelahDiskon').val(numeral(hasilDiskon).format('0,0'));
             var bayar               = $('#billingBayar').val();
             $('#billingBayar').val(numeral(bayar).format('0,0'));
