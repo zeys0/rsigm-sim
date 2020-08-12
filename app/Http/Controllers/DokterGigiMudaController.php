@@ -12,7 +12,7 @@ use App\LogDeposit;
 use App\Repositories\LogDepositRepository;
 
 use Carbon\Carbon;
-use Yajra\DataTables\DataTables;
+use Yajra\DataTables\Facades\DataTables;
 use DB;
 
 class DokterGigiMudaController extends Controller
@@ -41,11 +41,11 @@ class DokterGigiMudaController extends Controller
 
         $dokter_id = Auth()->user()->id;
         $listTransaksi = $logDepositRepository->getDepositHistory()->limit(10)->orderBy('tanggal', 'DESC')->get();
-        
-        foreach($listTransaksi as $listTransaksis){
-                $listTransaksis->saldo = $logDepositRepository->getSaldo($listTransaksis->tanggal, Auth()->user()->id, $listTransaksis->deposit_out);
+
+        foreach ($listTransaksi as $listTransaksis) {
+            $listTransaksis->saldo = $logDepositRepository->getSaldo($listTransaksis->tanggal, Auth()->user()->id, $listTransaksis->deposit_out);
         }
-       
+
         return view('pages.mahasiswa.index_dgm', compact('dataPengeluaran', 'month', 'semester', 'riwayatPengeluaran', 'listTransaksi'));
     }
 
@@ -132,35 +132,49 @@ class DokterGigiMudaController extends Controller
     public function getDataPasien(Request $request)
     {
         if ($request->ajax()) {
+            $mahasiswa_username = Auth()->user()->username;
             $dataPasien = DB::select(
                 "SELECT 
                     a.log_table, a.pasien_id, a.log_type, a.nama_tindakan, a.log_id, b.nama as nama_pasien, b.nomor_rm,
                 CASE
-                    WHEN a.log_table = 'log_igd' THEN (SELECT li.log_pendaftaran_id FROM log_igd li INNER JOIN log_pendaftaran lp ON  li.log_pendaftaran_id = lp.id  WHERE li.id = a.log_id)
-                    WHEN a.log_table = 'log_rawat_inap' THEN (SELECT lri.log_pendaftaran_id FROM log_rawat_inap lri INNER JOIN log_pendaftaran lp ON  lri.log_pendaftaran_id = lp.id  WHERE lri.id = a.log_id)
-                    WHEN a.log_table = 'log_spesialist' THEN (SELECT ls.log_pendaftaran_id FROM log_spesialis ls INNER JOIN log_pendaftaran lp ON  ls.log_pendaftaran_id = lp.id  WHERE ls.id = a.log_id)
+                    WHEN a.log_table = 'log_igd' THEN (SELECT li.log_pendaftaran_id FROM log_igd li INNER JOIN log_pendaftaran lp ON  li.log_pendaftaran_id = lp.id  WHERE li.id = a.log_id AND li.deleted_at is NULL)
+                    WHEN a.log_table = 'log_rawat_inap' THEN (SELECT lri.log_pendaftaran_id FROM log_rawat_inap lri INNER JOIN log_pendaftaran lp ON  lri.log_pendaftaran_id = lp.id  WHERE lri.id = a.log_id AND lri.deleted_at is NULL)
+                    WHEN a.log_table = 'log_spesialist' THEN (SELECT ls.log_pendaftaran_id FROM log_spesialis ls INNER JOIN log_pendaftaran lp ON  ls.log_pendaftaran_id = lp.id  WHERE ls.id = a.log_id AND ls.deleted_at is NULL)
                     ELSE 0
                 END as pendaftaran_id,
                 CASE
-                    WHEN a.log_table = 'log_igd' THEN (SELECT lp.nomor_pendaftaran FROM log_igd li INNER JOIN log_pendaftaran lp ON  li.log_pendaftaran_id = lp.id  WHERE li.id = a.log_id)
-                    WHEN a.log_table = 'log_rawat_inap' THEN (SELECT lp.nomor_pendaftaran FROM log_rawat_inap lri INNER JOIN log_pendaftaran lp ON  lri.log_pendaftaran_id = lp.id  WHERE lri.id = a.log_id)
-                    WHEN a.log_table = 'log_spesialist' THEN (SELECT lp.nomor_pendaftaran FROM log_spesialis ls INNER JOIN log_pendaftaran lp ON  ls.log_pendaftaran_id = lp.id  WHERE ls.id = a.log_id)
+                    WHEN a.log_table = 'log_igd' THEN (SELECT lp.nomor_pendaftaran FROM log_igd li INNER JOIN log_pendaftaran lp ON  li.log_pendaftaran_id = lp.id  WHERE li.id = a.log_id AND li.deleted_at is NULL)
+                    WHEN a.log_table = 'log_rawat_inap' THEN (SELECT lp.nomor_pendaftaran FROM log_rawat_inap lri INNER JOIN log_pendaftaran lp ON  lri.log_pendaftaran_id = lp.id  WHERE lri.id = a.log_id AND lri.deleted_at is NULL)
+                    WHEN a.log_table = 'log_spesialist' THEN (SELECT lp.nomor_pendaftaran FROM log_spesialis ls INNER JOIN log_pendaftaran lp ON  ls.log_pendaftaran_id = lp.id  WHERE ls.id = a.log_id AND ls.deleted_at is NULL)
                     ELSE 0
                 END as nomor_pendaftaran,
                 CASE
-                    WHEN a.log_table = 'log_igd' THEN (SELECT lp.datetime FROM log_igd li INNER JOIN log_pendaftaran lp ON  li.log_pendaftaran_id = lp.id  WHERE li.id = a.log_id)
-                    WHEN a.log_table = 'log_rawat_inap' THEN (SELECT lp.datetime FROM log_rawat_inap lri INNER JOIN log_pendaftaran lp ON  lri.log_pendaftaran_id = lp.id  WHERE lri.id = a.log_id)
-                    WHEN a.log_table = 'log_spesialist' THEN (SELECT lp.datetime FROM log_spesialis ls INNER JOIN log_pendaftaran lp ON  ls.log_pendaftaran_id = lp.id  WHERE ls.id = a.log_id)
+                    WHEN a.log_table = 'log_igd' THEN (SELECT lp.datetime FROM log_igd li INNER JOIN log_pendaftaran lp ON  li.log_pendaftaran_id = lp.id  WHERE li.id = a.log_id AND li.deleted_at is NULL)
+                    WHEN a.log_table = 'log_rawat_inap' THEN (SELECT lp.datetime FROM log_rawat_inap lri INNER JOIN log_pendaftaran lp ON  lri.log_pendaftaran_id = lp.id  WHERE lri.id = a.log_id AND lri.deleted_at is NULL)
+                    WHEN a.log_table = 'log_spesialist' THEN (SELECT lp.datetime FROM log_spesialis ls INNER JOIN log_pendaftaran lp ON  ls.log_pendaftaran_id = lp.id  WHERE ls.id = a.log_id AND ls.deleted_at is NULL)
                     ELSE 0
                 END as tanggal,
-                (SELECT rp.log_status FROM riwayat_pasien rp WHERE a.log_id = rp.log_id AND a.log_table = rp.log_table AND a.pasien_id = rp.pasien_id) as log_status
+                CASE
+                    WHEN a.log_table = 'log_klinik_integrasi' THEN (SELECT supervisor_id FROM log_klinik_integrasi lki WHERE lki.id = a.log_id AND lki.deleted_at is NULL)
+                    ELSE 0
+                END as supervisor_id,
+                (SELECT rp.log_status FROM riwayat_pasien rp WHERE a.log_id = rp.log_id AND a.log_table = rp.log_table AND a.pasien_id = rp.pasien_id AND rp.deleted_at is NULL) as log_status
                 FROM
                     log_tindakan a
                 INNER JOIN
                     pasien b
                 ON
-                    a.pasien_id = b.id"
+                    a.pasien_id = b.id
+                WHERE
+                    (CASE
+                        WHEN a.log_table = 'log_klinik_integrasi' THEN (SELECT lki.mahasiswa_id FROM log_klinik_integrasi lki WHERE lki.id = a.log_id AND lki.deleted_at is NULL)
+                        ELSE 0
+                    END) = $mahasiswa_username
+                ORDER BY
+                    log_status DESC"
+
             );
+
             return DataTables::of($dataPasien)
                 ->addColumn(
                     'action',
@@ -171,19 +185,19 @@ class DokterGigiMudaController extends Controller
                     }
                 )
                 ->addColumn(
-                    'nomor_pendaftaran',
+                    'supervisor',
                     function ($dataPasien) {
-                        return $dataPasien->nomor_pendaftaran;
+                        return ($dataPasien->supervisor_id == 0) ? 'Data tidak tersedia' : $dataPasien->supervisor_id;
                     }
                 )
                 ->addColumn(
-                    'datetime',
+                    'tanggal',
                     function ($dataPasien) {
-                        return $dataPasien->tanggal;
+                        return Carbon::parse($dataPasien->tanggal)->locale('id')->isoFormat('Do MMMM YYYY');
                     }
                 )
                 ->addIndexColumn()
-                ->rawColumns(['action', 'nomor_pendaftaran', 'datetime'])
+                ->rawColumns(['action'])
                 ->make(true);
         }
     }
@@ -213,21 +227,21 @@ class DokterGigiMudaController extends Controller
                         if ($dataTransaksi->deposit_out == 0) {
                             return $dataTransaksi->deposit_in;
                         } else {
-                            return "-".$dataTransaksi->deposit_out;
+                            return "-" . $dataTransaksi->deposit_out;
                         }
                     }
                 )
                 ->addColumn(
                     'saldo',
                     function ($dataTransaksi) use ($logDepositRepository) {
-                        
-                            $saldo = $logDepositRepository->getSaldo($dataTransaksi->tanggal, Auth()->user()->id);
-                        
-                            return number_format($saldo);
+
+                        $saldo = $logDepositRepository->getSaldo($dataTransaksi->tanggal, Auth()->user()->id);
+
+                        return number_format($saldo);
                     }
                 )
                 ->addIndexColumn()
-                ->rawColumns(['tanggal', 'total','saldo'])
+                ->rawColumns(['tanggal', 'total', 'saldo'])
                 ->make(true);
         }
     }
