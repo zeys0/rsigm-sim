@@ -438,7 +438,7 @@ class PendaftaranController extends Controller
 
                 case LogType::RAWAT_INAP:
                     $dataSpesialis['nama']  = null;
-                    $dataDetail             = LogRawatInap::where('id', '=', $riwayatPasien->log_id)->first();
+                    $dataDetail             = LogRawatInap::where('id', '=', $riwayatPasien->log_id)->with('dokter:id,name')->first();
                     $riwayatPasien          = $riwayatPasien;
                     $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type;
                     $dataLogId[]            = $riwayatPasien->log_id;

@@ -310,6 +310,15 @@
         autoclose: true
     });
 
+    function hitung_usia() {
+        let today = new Date();
+        let tglLahir = $('#tanggal_lahir').val().split('-');
+        let tglFormated = new Date(tglLahir[2] + '-' + tglLahir[1] + '-' + tglLahir[0]);
+        const age = Math.floor((today - tglFormated) / (365.25 * 24 * 60 * 60 * 1000));
+        $('#usia').html(age);
+        console.log(age);
+    }
+
     $(document).ready(function () {
         hitung_usia();
     })
@@ -574,13 +583,6 @@
             }
         });
     });
-
-    function hitung_usia(e) {
-        var today = new Date();
-        tglLahir = new Date($('#tanggal_lahir').val());
-        const age = Math.floor((today - tglLahir) / (365.25 * 24 * 60 * 60 * 1000));
-        $('#usia').html(age);
-    }
 
 </script>
 @endpush

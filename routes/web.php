@@ -263,6 +263,16 @@ Route::group(
                             }
                         );
 
+                        Route::prefix('rekammedis')->group(
+                            function () {
+                                Route::get('/', 'RekamMedisController@index');
+                                Route::get('/{id}', 'RekamMedisController@show');
+                                Route::post('/dataRekamMedis', 'RekamMedisController@dataRekamMedis');
+                                Route::post('/dataRiwayatOdontogram', 'RekamMedisController@dataRiwayatOdontogram');
+                            }
+                        );
+                        
+
                         Route::prefix('masterSpesialis')->group(
                             function () {
                                 Route::get('', 'SpesialisController@indexHalaman');
@@ -271,6 +281,7 @@ Route::group(
                                 Route::delete('delete/{id}', 'SpesialisController@deleteHalaman');
                                 Route::put('update/{id}', 'SpesialisController@updateHalaman');
                                 Route::get('getDataHalaman', 'SpesialisController@getDataHalaman');
+
                             }
                         );
                     }
