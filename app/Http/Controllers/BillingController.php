@@ -56,7 +56,6 @@ class BillingController extends Controller
      */
     public function saveBillingData(Request $request)
     {
-        
         if ($request->logtindakanid) { 
             try {
                 DB::beginTransaction();
@@ -116,23 +115,24 @@ class BillingController extends Controller
 
                         LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
                             [
-                                'pembayaran_jenis' => 'Debit',
-                                'pembayaran_debit_bank' => 'Deposit',
-                                'pembayaran_debit_nominal' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
-                                'pembayaran_total'  => CustomHelpers::parseNumber($request->billingGrandtotal),
-                                'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
-                                'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingSetelahDiskon)
+                                'pembayaran_jenis'          => 'Debit',
+                                'pembayaran_debit_bank'     => 'Deposit',
+                                'pembayaran_debit_nominal'  => CustomHelpers::parseNumber($request->billingSetelahDiskon),
+                                'pembayaran_total'          => CustomHelpers::parseNumber($request->billingGrandtotal),
+                                'pembayaran_diskon'         => CustomHelpers::parseNumber($request->billingSetelahDiskon),
+                                'pembayaran_bersih'         => CustomHelpers::parseNumber($request->billingSetelahDiskon)
                             ]
                         );
+                        
                         LogDeposit::create(
                             [
-                                'mahasiswa_id' => $request->mahasiswaid,
-                                'log_type' => 'Billing',
-                                'log_table' => 'log_billing',
-                                'log_id' => LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->first()->id,
-                                'deposit_out' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
-                                'tanggal' => now(),
-                                'user_id' => Auth()->user()->id
+                                'mahasiswa_id'  => $request->mahasiswaid,
+                                'log_type'      => 'Billing',
+                                'log_table'     => 'log_billing',
+                                'log_id'        => LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->first()->id,
+                                'deposit_out'   => CustomHelpers::parseNumber($request->billingSetelahDiskon),
+                                'tanggal'       => now(),
+                                'user_id'       => Auth()->user()->id
                             ]
                         );
                         Users::where('id', '=', $request->mahasiswaid)->decrement('deposit', CustomHelpers::parseNumber($request->billingSetelahDiskon));
@@ -667,7 +667,6 @@ class BillingController extends Controller
     public function createFormKlinikIntegrasi(Request $request)
     {
         $dataKlinikIntegrasi    = (json_decode($request->data));
-        // dd($dataKlinikIntegrasi);
         $this->LogPendaftaranRepository = new LogPendaftaranRepository;
         $this->RiwayatPasienRepository  = new RiwayatPasienRepository;
         $this->BillingRepository        = new BillingRepository;
@@ -680,8 +679,7 @@ class BillingController extends Controller
             ];
             return redirect('billing')->with('error', $response['message']);
         } else {
-
-            $pasienId               = Pasien::where('old_id', '=', $request->idpasien)->first();
+            $pasienId               = Pasien::where('nomor_rm', '=', $request->no_pasien)->first();
 
             try {
                 DB::beginTransaction();
@@ -773,8 +771,6 @@ class BillingController extends Controller
                     $totalBilling
                 );
 
-                //Create Poli Umum & Tindakan beserta Tarifnya
-
                 //Create Billing & Riawayat Pasien
                 $billingId = $this->BillingRepository->create(
                     $pendaftaranId,
@@ -794,6 +790,7 @@ class BillingController extends Controller
                 //Create Billing & Riawayat Pasien
                 DB::commit();
             } catch (\Exception $e) {
+                dd($e);
                 DB::rollback();
                 $response = [
                     'status'    => false,

@@ -526,14 +526,14 @@
     $(document).ready(function () {
         // numeral.locale('id');
         var grandTotal = $('#billingGrandTotalAsli').val();
-        var hargaSetelahDiskonAsli = $('#billingSetelahDiskonAsli').val();
+        var hargaSetelahDiskon = $('#billingSetelahDiskon').val();
         var bayar = numeral($('#billingBayar').val()).value();
-        if (hargaSetelahDiskonAsli == 0) {
+        if (hargaSetelahDiskon == 0) {
             var diskon = 0;
             var hargaSetelahDiskon = grandTotal - diskon;
         } else {
-            var diskon = grandTotal - hargaSetelahDiskonAsli;
-            var hargaSetelahDiskon = $('#billingSetelahDiskonAsli').val();
+            var diskon = grandTotal - hargaSetelahDiskon;
+            var hargaSetelahDiskon = $('#billingSetelahDiskon').val();
         }
         $('#billingBayar').val(numeral(bayar).format('0,0'));
         $('#billingGrandTotal').val(numeral(grandTotal).format('0,0'));
