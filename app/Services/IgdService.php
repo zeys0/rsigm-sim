@@ -2,22 +2,31 @@
 
 namespace App\Services;
 
+use App\Helpers\CustomHelpers;
+
 use App\Models\LogType;
+use App\Models\StatusTransaksi;
+
 use App\Repositories\LogIgdRepository;
 use App\Repositories\RiwayatPasienRepository;
+
 use App\MasterTarif;
 use App\LogTindakan;
 use App\LogTindakanKaryawan;
 use App\LogOdontogram;
 use App\LogOdontogramDetail;
+use App\LogFarmasi;
+use App\LogFarmasiDetail;
 use App\MasterUnit;
 use App\RiwayatPasien;
 use App\LogResep;
+use App\LogResepDetail;
 use App\LogIgd;
-use App\Models\StatusTransaksi;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+
 use Datatables;
 
 class IgdService
