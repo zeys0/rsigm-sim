@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use DB;
 use App\LogKlinikIntegrasi;
+use Carbon\Carbon;
 
 class LogKlinikIntegrasiRepository implements LogRepository
 {
@@ -99,6 +100,28 @@ class LogKlinikIntegrasiRepository implements LogRepository
             ->with('pasien:id,nomor_rm,nama,kelamin')
             ->with('dokter:id,name')
             ->with('pendaftaran:id,nomor_pendaftaran'); 
+    }
+
+    public function importData($pendaftaranId, $data)
+    {
+        $information = [];
+        return LogKlinikIntegrasi::create(
+            [
+                'log_pendaftaran_id' => $pendaftaranId,
+                'unit_id' => 20,                        // id master unit untuk klinik integrasi
+                'tanggal' => Carbon::parse($data->tanggal)->format('Y-m-d'),
+                'user_id' => Auth()->user()->id,
+                'mahasiswa_id' => $data->operator_id,
+                'supervisor_id' => $data->idpetugas,
+                'pasien_id' => $data->idpasien,
+                'ok1' => 'ok1',                         //next fix
+                'tanggal_ok1' => null,
+                'ok2' => 'ok2',                         //next fix
+                'tanggal_ok2' => null,
+                'information' => json_encode($information),
+                'status' => ($data->status == null) ? 'Ready' : $data->status,
+            ]
+        );
     }
 
 

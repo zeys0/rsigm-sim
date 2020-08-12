@@ -32,6 +32,7 @@ use App\Repositories\LogFarmasiRepository;
 use App\Repositories\BillingRepository;
 use App\Repositories\LogPendaftaranRepository;
 use App\Repositories\LogSpesialisRepository;
+use App\Repositories\LogKlinikIntegrasiRepository;
 
 use App\Helpers\CustomHelpers;
 use App\LogBahan;
@@ -667,11 +668,13 @@ class BillingController extends Controller
     public function createFormKlinikIntegrasi(Request $request)
     {
         $dataKlinikIntegrasi    = (json_decode($request->data));
-        // dd($dataKlinikIntegrasi);
+        // dd($request->idpasien);
+        // return response()->json($res);die;
         $this->LogPendaftaranRepository = new LogPendaftaranRepository;
         $this->RiwayatPasienRepository  = new RiwayatPasienRepository;
         $this->BillingRepository        = new BillingRepository;
         $this->LogSpesialisRepository   = new LogSpesialisRepository;
+        $this->LogKlinikIntegrasiRepository   = new LogKlinikIntegrasiRepository;
 
         if ($this->LogPendaftaranRepository->checkReferensiId($dataKlinikIntegrasi[0]->idodontogram) == false) {
             $response = [
@@ -681,7 +684,7 @@ class BillingController extends Controller
             return redirect('billing')->with('error', $response['message']);
         } else {
 
-            $pasienId               = Pasien::where('old_id', '=', $request->idpasien)->first();
+            $pasienId               = Pasien::where('old_id', '=', $dataKlinikIntegrasi[1]->idpasien)->first();
 
             try {
                 DB::beginTransaction();
@@ -708,15 +711,17 @@ class BillingController extends Controller
                 //Create Pendaftaran & Riwayat Pasien
 
                 //Create Poli Umum & Tindakan beserta Tarifnya
-                $spesialistId = $this->LogSpesialisRepository->create(
-                    $pendaftaranId,
-                    Auth::user()->id,
-                    $pasienId->id,
-                    [
-                        'unit_id' => 20
-                    ],
-                    'DONE'
-                )->id;
+                // $spesialistId = $this->LogSpesialisRepository->create(
+                //     $pendaftaranId,
+                //     Auth::user()->id,
+                //     $pasienId->id,
+                //     [
+                //         'unit_id' => 20
+                //     ],
+                //     'DONE'
+                // )->id;
+
+                $klinikIntegrasiId = $this->LogKlinikIntegrasiRepository->importData($pendaftaranId, $dataKlinikIntegrasi[1])->id;
 
                 $totalBilling   = 0;
                 foreach ($dataKlinikIntegrasi as $dataTindakan) {
@@ -726,7 +731,7 @@ class BillingController extends Controller
                             'log_pendaftaran_id' => $pendaftaranId,
                             'log_type'          => 'Klinik Integrasi',
                             'log_table'         => 'log_klinik_integrasi',
-                            'log_id'            => $spesialistId,
+                            'log_id'            => $klinikIntegrasiId,
                             'pasien_id'         => $pasienId->id,
                             'tindakan_id'       => 0,
                             'tarif_jenis_id'    => 3,
@@ -765,9 +770,9 @@ class BillingController extends Controller
                     3,
                     $pasienId->id,
                     '',
-                    'Spesialis',
-                    'log_spesialis',
-                    $spesialistId,
+                    'Klinik Integrasi',
+                    'log_klinik_integrasi',
+                    $klinikIntegrasiId,
                     '',
                     'DONE',
                     $totalBilling

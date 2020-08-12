@@ -132,7 +132,7 @@ class DokterGigiMudaController extends Controller
     public function getDataPasien(Request $request)
     {
         if ($request->ajax()) {
-            $dokter_id = Auth()->user()->id;
+            $mahasiswa_username = Auth()->user()->username;
             $dataPasien = DB::select(
                 "SELECT 
                     a.log_table, a.pasien_id, a.log_type, a.nama_tindakan, a.log_id, b.nama as nama_pasien, b.nomor_rm,
@@ -155,7 +155,7 @@ class DokterGigiMudaController extends Controller
                     ELSE 0
                 END as tanggal,
                 CASE
-                    WHEN a.log_table = 'log_klinik_integrasi' THEN (SELECT mahasiswa_id FROM log_klinik_integrasi lki WHERE lki.id = a.log_id AND lki.deleted_at is NULL)
+                    WHEN a.log_table = 'log_klinik_integrasi' THEN (SELECT supervisor_id FROM log_klinik_integrasi lki WHERE lki.id = a.log_id AND lki.deleted_at is NULL)
                     ELSE 0
                 END as supervisor_id,
                 (SELECT rp.log_status FROM riwayat_pasien rp WHERE a.log_id = rp.log_id AND a.log_table = rp.log_table AND a.pasien_id = rp.pasien_id AND rp.deleted_at is NULL) as log_status
@@ -167,12 +167,9 @@ class DokterGigiMudaController extends Controller
                     a.pasien_id = b.id
                 WHERE
                     (CASE
-                        -- WHEN a.log_table = 'log_igd' THEN (SELECT dokter_id FROM log_igd li WHERE li.id = a.log_id AND li.deleted_at is NULL)
-                        -- WHEN a.log_table = 'log_rawat_inap' THEN (SELECT dokter_id FROM log_rawat_inap lri WHERE lri.id = a.log_id AND lri.deleted_at is NULL)
-                        -- WHEN a.log_table = 'log_spesialist' THEN (SELECT dokter_id FROM log_spesialis ls WHERE ls.id = a.log_id AND ls.deleted_at is NULL)
-                        WHEN a.log_table = 'log_klinik_integrasi' THEN (SELECT mahasiswa_id FROM log_klinik_integrasi lki WHERE lki.id = a.log_id AND lki.deleted_at is NULL)
+                        WHEN a.log_table = 'log_klinik_integrasi' THEN (SELECT lki.mahasiswa_id FROM log_klinik_integrasi lki WHERE lki.id = a.log_id AND lki.deleted_at is NULL)
                         ELSE 0
-                    END) = $dokter_id
+                    END) = $mahasiswa_username
                 ORDER BY
                     log_status DESC"
 
