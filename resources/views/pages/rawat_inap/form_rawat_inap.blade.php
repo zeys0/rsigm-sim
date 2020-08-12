@@ -84,7 +84,7 @@
                                                             </select>
                                                         @else
                                                             <input class="form-control input-full"
-                                                                value="{{$dataDetail->dokter->nama}}" readonly>
+                                                                value="{{$dataDetail->dokter->name}}" readonly>
                                                         @endif
                                                     </div>
                                                 </div>
@@ -92,17 +92,10 @@
                                                     <label class="col-form-label col-md-2 col-12"
                                                         style="text-align: left;">Keterangan</label>
                                                     <div class="col-md-10 col-12">
-                                                        @if($dataDetail->kamar_id=='')
-                                                            <textarea id="keterangan-{{$riwayatPasien->id}}"
-                                                                name="keterangan"
-                                                                class="form-control form-group input-full required" rows="6"
-                                                                style="width: 100%; height: 145px;"></textarea>
-                                                        @else
-                                                            <textarea id="keterangan-{{$riwayatPasien->id}}"
-                                                                name="keterangan" class="form-control form-group input-full"
-                                                                rows="6" style="width: 100%; height: 145px;"
-                                                                readonly>{{ $dataDetail->information }}</textarea>
-                                                        @endif
+                                                        <textarea id="keterangan-{{$riwayatPasien->id}}"
+                                                            name="keterangan"
+                                                            class="form-control form-group input-full required" rows="6"
+                                                            style="width: 100%; height: 145px;" @if($dataDetail->kamar_id!='') readonly @endif>{{ $dataDetail->information }}</textarea>
                                                     </div>
                                                 </div>
                                                 @if($dataDetail->kamar_id=='')
@@ -359,5 +352,9 @@
             '</tr>';
         $('#tabel-data-' + riwayatId).append(tambah);
     }
+
+    $(document).ready(function() {
+        $('#dokter_id-{{$riwayatPasien->id}}').val("{{ $dataDetail->dokter_id }}").trigger('change');
+    })
 
 </script>
