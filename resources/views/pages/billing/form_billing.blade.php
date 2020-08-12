@@ -211,57 +211,59 @@
                                                 @endphp
                                             @endif
                                         @endif
+
                                         @if(!empty($logBahan))
-                                            <span style="font-size: 20px;"><b>Data Bahan</b></span>
-                                            <hr class="mb-3" style="margin-top: -1px;">
-                                            <div class="table-responsive mb-3">
-                                                <table class="table table-striped table-bordered" id="tabel-data-farmasi-{{$riwayatPasien->id}}">
-                                                    <thead>
-                                                        <th style="width: 20px;">No</th>
-                                                        <th style="width: 194px;">Kode</th>
-                                                        <th style="width: 250px;">Bahan</th>
-                                                        <th style="width: 75px;">Harga</th>
-                                                        <th style="width: 75px;">Jumlah</th>
-                                                        <th style="width: 125px;">SubTotal</th>
-                                                    </thead>
-                                                    <tbody>
-                                                        @if($logBahan->isEmpty())
-                                                            <!-- <tr>
-                                                                <td colspan="6" class="text-center"><span style="font-size:14px; font-weight:bold">Belum ada data</span></td>
-                                                            </tr> -->
-                                                            <tr>
-                                                                <td colspan="5" class="text-right"><span style="font-size: 20px;"><b>Sub Total</b></span></td>
-                                                                <td class="text-right"><span style="font-size: 20px;" id="subTotalBahan"><b>Rp. {{ number_format($subtotalBahan) }}</b>
-                                                                    </span></td>
-                                                            </tr>
-                                                        @else
-                                                            @foreach($logBahan as $databahan)
+                                            @if(count($logBahan)>0)
+                                                <span style="font-size: 20px;"><b>Data Bahan</b></span>
+                                                <hr class="mb-3" style="margin-top: -1px;">
+                                                <div class="table-responsive mb-3">
+                                                    <table class="table table-striped table-bordered" id="tabel-data-farmasi-{{$riwayatPasien->id}}">
+                                                        <thead>
+                                                            <th style="width: 20px;">No</th>
+                                                            <th style="width: 194px;">Kode</th>
+                                                            <th style="width: 250px;">Bahan</th>
+                                                            <th style="width: 75px;">Harga</th>
+                                                            <th style="width: 75px;">Jumlah</th>
+                                                            <th style="width: 125px;">SubTotal</th>
+                                                        </thead>
+                                                        <tbody>
+                                                            @if($logBahan->isEmpty())
+                                                                <!-- <tr>
+                                                                    <td colspan="6" class="text-center"><span style="font-size:14px; font-weight:bold">Belum ada data</span></td>
+                                                                </tr> -->
                                                                 <tr>
-                                                                    <td>{{ $loop->iteration }}</td>
-                                                                    <td>{{ $databahan->kode_bahan }}</td>
-                                                                    <td>{{ $databahan->nama_bahan }}</td>
-                                                                    <td style="text-align: right">{{ $databahan->harga_jual }}</td>
-                                                                    <td style="text-align: right">{{ $databahan->jumlah_bahan }}</td>
-                                                                    <td style="text-align: right">{{ $databahan->harga_jual * $databahan->jumlah_bahan }}</td>
+                                                                    <td colspan="5" class="text-right"><span style="font-size: 20px;"><b>Sub Total</b></span></td>
+                                                                    <td class="text-right"><span style="font-size: 20px;" id="subTotalBahan"><b>Rp. {{ number_format($subtotalBahan) }}</b>
+                                                                        </span></td>
                                                                 </tr>
-                                                                @php
-                                                                    $subtotalBahan += ($databahan->harga_jual * $databahan->jumlah_bahan);
-                                                                @endphp
-                                                            @endforeach
-                                                            <tr>
-                                                                <td colspan="5" class="text-right"><span style="font-size: 20px;"><b>Sub Total</b></span></td>
-                                                                <td class="text-right"><span style="font-size: 20px;" id="subTotalBahan"><b>Rp. {{ number_format($subtotalBahan) }}</b>
-                                                                    </span></td>
-                                                            </tr>
-                                                        @endif
-                                                    </tbody>
-                                                </table>
-                                            </div>
+                                                            @else
+                                                                @foreach($logBahan as $databahan)
+                                                                    <tr>
+                                                                        <td>{{ $loop->iteration }}</td>
+                                                                        <td>{{ $databahan->kode_bahan }}</td>
+                                                                        <td>{{ $databahan->nama_bahan }}</td>
+                                                                        <td style="text-align: right">{{ $databahan->harga_jual }}</td>
+                                                                        <td style="text-align: right">{{ $databahan->jumlah_bahan }}</td>
+                                                                        <td style="text-align: right">{{ $databahan->harga_jual * $databahan->jumlah_bahan }}</td>
+                                                                    </tr>
+                                                                    @php
+                                                                        $subtotalBahan += ($databahan->harga_jual * $databahan->jumlah_bahan);
+                                                                    @endphp
+                                                                @endforeach
+                                                                <tr>
+                                                                    <td colspan="5" class="text-right"><span style="font-size: 20px;"><b>Sub Total</b></span></td>
+                                                                    <td class="text-right"><span style="font-size: 20px;" id="subTotalBahan"><b>Rp. {{ number_format($subtotalBahan) }}</b>
+                                                                        </span></td>
+                                                                </tr>
+                                                            @endif
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            @endif
                                         @endif
                                         <div class="row" id="sesi_pembayaran">
                                             <div class="col-md-6">
                                                 @if($logBilling->logPendaftaran->referensi_id > 0 || $logBilling->logPendaftaran->instalasi_id == 4)
-                                                    <!-- <h3>Informasi Mahasiswa</h3> -->
                                                     <div class="form-group row">
                                                         <label for="nama-info-mahasiswa" class="col-sm-4 col-form-label">Nama Mahasiswa / NIM</label>
                                                         <div class="col-sm-8">
@@ -314,20 +316,23 @@
                                                 <div class="form-group row">
                                                     <label for="billingSetelahDiskon" class="col-sm-4 col-form-label">Setelah Diskon (Rp)</label>
                                                     <div class="col-sm-8">
-                                                        <input type="text" class="form-control rupiah" id="billingSetelahDiskon" readonly value="{{ $logBilling->pembayaran_diskon }}">
-                                                        <input type="text" name="billingSetelahDiskon" class="form-control" id="billingSetelahDiskonAsli" hidden value="{{ $logBilling->pembayaran_diskon }}">
+                                                        <input type="text" class="form-control rupiah" name="billingSetelahDiskon" id="billingSetelahDiskon" readonly value="{{ ($logBilling->pembayaran_bersih==0 ? (array_sum($subTotal) + array_sum($totalFarmasi) + $subtotalBahan) : $logBilling->pembayaran_bersih) }}">
                                                     </div>
                                                 </div>
                                                 <div class="form-group row" id="total-bayar-hidden">
                                                     <label for="billingBayar" class="col-sm-4 col-form-label">Total Bayar (Rp)</label>
                                                     <div class="col-sm-8">
-                                                            <input type="text" name="billingBayar" class="form-control rupiah" id="billingBayar" min="0" value="{{ $logBilling->pembayaran_bersih }}" @if(empty($riwayatBillingLogId)) disabled @endif>
+                                                        @if($logBilling->logPendaftaran->referensi_id > 0 || $logBilling->logPendaftaran->instalasi_id == 4)
+                                                            <input type="text" name="billingBayar" class="form-control rupiah" id="billingBayar" min="0" value="{{ array_sum($subTotal) + array_sum($totalFarmasi) + $subtotalBahan }}" @if(empty($riwayatBillingLogId)) disabled @endif>
+                                                        @else
+                                                        <input type="text" name="billingBayar" class="form-control rupiah" id="billingBayar" min="0" value="{{ $logBilling->pembayaran_bersih }}" @if(empty($riwayatBillingLogId)) disabled @endif>
+                                                        @endif
                                                     </div>
                                                 </div>
                                                 <div class="form-group row" id="total-kembalian-hidden">
                                                     <label for="billingKembalian" class="col-sm-4 col-form-label">Total Kembalian (Rp)</label>
                                                     <div class="col-sm-8">
-                                                            <input type="text" name="billingKembalian" class="form-control rupiah" readonly id="billingKembalian" min="0" value="0">
+                                                        <input type="text" name="billingKembalian" class="form-control rupiah" readonly id="billingKembalian" min="0" value="0">
                                                     </div>
                                                 </div>
                                             </div>
@@ -427,17 +432,15 @@
         }
 
         function updateGrandTotal() {
-            var billingGrandTotal = $('#billingGrandTotalAsli').val();
-            var billingDiskon = $('#billingDiskon').val();
-            var hasilDiskon = billingGrandTotal - numeral(billingDiskon).value();
+            var billingGrandTotal   = $('#billingGrandTotalAsli').val();
+            var billingDiskon       = $('#billingDiskon').val();
+            var hasilDiskon         = billingGrandTotal - numeral(billingDiskon).value();
             $('#billingDiskon').val(numeral(billingDiskon).format('0,0'));
             $('#billingSetelahDiskon').val(numeral(hasilDiskon).format('0,0'));
-            $('#billingSetelahDiskonAsli').val(hasilDiskon);
 
-            var hargaTotal = $('#billingSetelahDiskonAsli').val();
-            var bayar = $('#billingBayar').val();
+            var bayar               = $('#billingBayar').val();
             $('#billingBayar').val(numeral(bayar).format('0,0'));
-            var kembalian = numeral(bayar).value() - hargaTotal;
+            var kembalian           = numeral(bayar).value() - hasilDiskon;
             if (kembalian < 0) {
                 $('#billingKembalian').val(numeral(kembalian).format('0,0'));
                 $('#btn-simpan-billing').prop('disabled', true);
@@ -468,15 +471,12 @@
         }
 
         function updateTotalAkhir() {
-            var billingGrandTotal = $('#billingGrandTotalAsli').val();
-            var billingDiskon = $('#billingDiskon').val();
-            var hasilDiskon = billingGrandTotal - numeral(billingDiskon).value();
+            var billingGrandTotal   = numeral($('#billingGrandTotalAsli').val()).value();
+            var billingDiskon       = numeral($('#billingDiskon').val()).value();
+            var hasilDiskon         = billingGrandTotal - billingDiskon;
             $('#billingDiskon').val(numeral(billingDiskon).format('0,0'));
             $('#billingSetelahDiskon').val(numeral(hasilDiskon).format('0,0'));
-            $('#billingSetelahDiskonAsli').val(hasilDiskon);
-            var hargaSetelahDiskon = $('#billingSetelahDiskonAsli').val();
-            var hargaTotal = $('#billingSetelahDiskonAsli').val();
-            var bayar = $('#billingBayar').val();
+            var bayar               = $('#billingBayar').val();
             $('#billingBayar').val(numeral(bayar).format('0,0'));
             var kembalian = numeral(bayar).value() - (hasilDiskon);
             if (kembalian < 0) {
@@ -493,7 +493,7 @@
                 var saldo = 0;
             @endif
 
-            $('#transaksi-info-mahasiswa').val(numeral(saldo - $('#billingSetelahDiskonAsli').val()).format('0,0'));
+            $('#transaksi-info-mahasiswa').val(numeral(saldo - $('#billingSetelahDiskon').val()).format('0,0'));
         }
 
         $('#billingGrandtotalAsli').on('keyup', function () {
