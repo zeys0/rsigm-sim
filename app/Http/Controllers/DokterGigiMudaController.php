@@ -154,6 +154,10 @@ class DokterGigiMudaController extends Controller
                     WHEN a.log_table = 'log_spesialist' THEN (SELECT lp.datetime FROM log_spesialis ls INNER JOIN log_pendaftaran lp ON  ls.log_pendaftaran_id = lp.id  WHERE ls.id = a.log_id AND ls.deleted_at is NULL)
                     ELSE 0
                 END as tanggal,
+                CASE
+                    WHEN a.log_table = 'log_klinik_integrasi' THEN (SELECT mahasiswa_id FROM log_klinik_integrasi lki WHERE lki.id = a.log_id AND lki.deleted_at is NULL)
+                    ELSE 0
+                END as supervisor_id,
                 (SELECT rp.log_status FROM riwayat_pasien rp WHERE a.log_id = rp.log_id AND a.log_table = rp.log_table AND a.pasien_id = rp.pasien_id AND rp.deleted_at is NULL) as log_status
                 FROM
                     log_tindakan a
@@ -163,9 +167,10 @@ class DokterGigiMudaController extends Controller
                     a.pasien_id = b.id
                 WHERE
                     (CASE
-                        WHEN a.log_table = 'log_igd' THEN (SELECT dokter_id FROM log_igd li WHERE li.id = a.log_id AND li.deleted_at is NULL)
-                        WHEN a.log_table = 'log_rawat_inap' THEN (SELECT dokter_id FROM log_rawat_inap lri WHERE lri.id = a.log_id AND lri.deleted_at is NULL)
-                        WHEN a.log_table = 'log_spesialist' THEN (SELECT dokter_id FROM log_spesialis ls WHERE ls.id = a.log_id AND ls.deleted_at is NULL)
+                        -- WHEN a.log_table = 'log_igd' THEN (SELECT dokter_id FROM log_igd li WHERE li.id = a.log_id AND li.deleted_at is NULL)
+                        -- WHEN a.log_table = 'log_rawat_inap' THEN (SELECT dokter_id FROM log_rawat_inap lri WHERE lri.id = a.log_id AND lri.deleted_at is NULL)
+                        -- WHEN a.log_table = 'log_spesialist' THEN (SELECT dokter_id FROM log_spesialis ls WHERE ls.id = a.log_id AND ls.deleted_at is NULL)
+                        WHEN a.log_table = 'log_klinik_integrasi' THEN (SELECT mahasiswa_id FROM log_klinik_integrasi lki WHERE lki.id = a.log_id AND lki.deleted_at is NULL)
                         ELSE 0
                     END) = $dokter_id
                 ORDER BY
@@ -185,7 +190,7 @@ class DokterGigiMudaController extends Controller
                 ->addColumn(
                     'supervisor',
                     function ($dataPasien) {
-                        return 'Data tidak tersedia';
+                        return ($dataPasien->supervisor_id == 0) ? 'Data tidak tersedia' : $dataPasien->supervisor_id;
                     }
                 )
                 ->addColumn(
