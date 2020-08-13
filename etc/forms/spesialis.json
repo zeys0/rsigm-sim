@@ -4,48 +4,6 @@
         "content": [
             [
                 {
-                    "label": "Spesialis",
-                    "type": "radio",
-                    "name": "poli_spesialis",
-                    "options": [
-                        {
-                            "value": "Poli Dokter Gigi Umum",
-                            "label": "Poli Dokter Gigi Umum"
-                        },
-                        {
-                            "value": "Poli Penodonsia",
-                            "label": "Poli Penodonsia"
-                        },
-                        {
-                            "value": "Poli Prostodonsia",
-                            "label": "Poli Prostodonsia"
-                        },
-                        {
-                            "value": "Poli Bedah Mulut",
-                            "label": "Poli Bedah Mulut"
-                        },
-                        {
-                            "value": "Poli Penyakit Mulut",
-                            "label": "Poli Penyakit Mulut"
-                        },
-                        {
-                            "value": "Poli Orthodonsia",
-                            "label": "Poli Orthodonsia"
-                        },{
-                            "value": "Poli Konservasi Gigi",
-                            "label": "Poli Konservasi Gigi"
-                        },
-                        {
-                            "value": "Poli Kedokteran Gigi",
-                            "label": "Poli Kedokteran Gigi"
-                        },
-                        {
-                            "value": "Poli Anak",
-                            "label": "Poli Anak"
-                        }
-                    ]
-                },
-                {
                     "type": "selects.dokter",
                     "label": "Nama Dokter",
                     "name": "dokter_id"
