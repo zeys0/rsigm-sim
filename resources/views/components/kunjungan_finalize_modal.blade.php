@@ -8,36 +8,10 @@
                 </div>
             </div>
             <div class="modal-body">
-                <table class="table table-borderless">
-                    <tbody>
-                        <tr>
-                            <th scope="row">Nama Pasien</th>
-                            <td>: {{ $pasienName }}</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Nama Dokter</th>
-                            <td>: {{ isset($dokterName) ? $dokterName : "Belum diisi" }}</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Nama Perawat</th>
-                            <td>: Ny. Aliana</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Tindakan</th>
-                            <td>: -</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Daftar Resep Obat</th>
-                            <td>: Panadon</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Total Biaya</th>
-                            <td class="table-info">: Rp500.000</td>
-                        </tr>
-                    </tbody>
-                </table>
                 <div class="text-center">
-                    <div class="alert alert-warning" role="alert">Setelah finalisasi, data tidak dapat diubah lagi.
+                    <div class="alert alert-warning" role="alert" style="font-size: 20px;">
+                        Setelah finalisasi, data tidak dapat diubah lagi
+                        <br>
                         Apakah anda yakin untuk melakukan finalisasi?
                     </div>
                 </div>
