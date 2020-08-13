@@ -16,7 +16,7 @@ class RekamMedisController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            $pasien     = DB::select("SELECT id, nomor_rm, nama, alamat, tanggal_lahir, alergi, kelamin, CAST((DATEDIFF(CURDATE(), tanggal_lahir)/365) as int) as usia FROM pasien WHERE deleted_at is Null;");
+            $pasien     = DB::select("SELECT id, nomor_rm, nama, alamat, tanggal_lahir, alergi, kelamin, ROUND(DATEDIFF(CURDATE(), tanggal_lahir) / 365) as usia FROM pasien WHERE deleted_at is Null;");
             return DataTables::of($pasien)
                 ->addColumn(
                     'action',

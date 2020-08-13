@@ -13,6 +13,7 @@ use App\PasienPekerjaan;
 use App\PasienPendidikan;
 use App\MasterTindakan;
 use App\PasienTemp;
+use Carbon\Carbon;
 use DB;
 use Illuminate\Http\Request;
 use Spipu\Html2Pdf\Html2Pdf;
@@ -30,8 +31,7 @@ class PasienController extends Controller
 
     public function dataListPasien(Request $request)
     {
-        // $pasien = Pasien::where('deleted_at', '=', null)->orderBy('id', 'desc')->get();
-        $pasien     = DB::select("SELECT id, nomor_rm, nama, alamat, tanggal_lahir, alergi, kelamin, CAST((DATEDIFF(CURDATE(), tanggal_lahir)/365) as int) as usia FROM pasien WHERE deleted_at is Null;");
+        $pasien     = DB::select("SELECT id, nomor_rm, nama, alamat, tanggal_lahir, alergi, kelamin, ROUND(DATEDIFF(CURDATE(), tanggal_lahir) / 365) as usia FROM pasien WHERE deleted_at is Null;");
         return DataTables::of($pasien)
             ->addColumn(
                 'action',
