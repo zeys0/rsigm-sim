@@ -2,6 +2,7 @@
 <div class="col-md-12">
   <div class="form-group">
     <div class="col-md-12">
+      <h6 class="text-danger" id="catatan-belum-memilih-dokter" style="display: none;">Catatan: Pastikan saudara sudah mengisi informasi dokter</h6>
       <div class="table-responsive">
         <table id="tabel-data-obat-{{$riwayatPasien->id}}" class="display table" width="100%">
           <thead>
