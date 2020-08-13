@@ -27,7 +27,7 @@ class RadiologiImage extends Model
 
     public function log_radiologi()
     {
-        return $this->belongsTo('App\logRadiologi', 'log_radiologi_id', 'id');
+        return $this->belongsTo('App\LogRadiologi', 'log_radiologi_id', 'id');
     }
 }
 

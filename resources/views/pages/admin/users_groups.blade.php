@@ -70,7 +70,7 @@
                                         value="{{ $userMenu->id }}"> {{$userMenu->menu_name}}
                                         @foreach($duplicates as $dupli)
                                             @if($dupli == ltrim(rtrim($userMenu->menu_name)))
-                                                <i style="font-weight: normal; color: #5cb85c;"> ({{ $userMenu->menu_description }}) </i>
+                                                <i style="font-weight: normal; color: #5cb85c;"> {{ ($userMenu->menu_description == '') ? '' : "(". $userMenu->menu_description .")" }} </i>
                                             @endif
                                         @endforeach
                                 </label>
@@ -82,7 +82,7 @@
                                             value="{{ $userSubMenu->id }}"> {{$userSubMenu->menu_name}} 
                                         @foreach($duplicates as $dupli)
                                             @if($dupli == ltrim(rtrim($userSubMenu->menu_name)))
-                                                <i style="font-weight: normal; color: #5cb85c;"> ({{ $userSubMenu->menu_description }}) </i>
+                                                <i style="font-weight: normal; color: #5cb85c;"> {{ ($userSubMenu->menu_description == '') ? '' : "(" . $userSubMenu->menu_description . ")" }} </i>
                                             @endif
                                         @endforeach
                                     </div> 
