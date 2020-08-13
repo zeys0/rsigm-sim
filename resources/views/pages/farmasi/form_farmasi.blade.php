@@ -21,7 +21,7 @@
                                             <div class="table-responsive mb-3">
                                                 <table class="table table-striped table-bordered" id="tabel-data-farmasi-{{$riwayatPasien->id}}">
                                                     <thead style="text-align: center;">
-                                                        <th>No</th>
+                                                        <th style="width: 20px;">No</th>
                                                         <th>Nama Obat</th>
                                                         <th>Dosis</th>
                                                         <th>Jumlah</th>
@@ -47,8 +47,12 @@
                                                             <input type="hidden" name="log_farmasi_id" value="{{ $logFarmasi->id}}">
                                                             <input type="hidden" name="obat_id[]" value="{{ $farmasi->obat_id}}">
                                                             
-                                                            <td>{{ $loop->iteration }}</td>
-                                                            <td>{{ $farmasi->nama_obat }}</td>
+                                                            <td>
+                                                                <input type="text" class="form-control input-table" disabled value="{{ $loop->iteration }}">
+                                                            </td>
+                                                            <td>
+                                                                <input type="text" class="form-control input-table" disabled value="{{ $farmasi->nama_obat }}">
+                                                            </td>
                                                             <td>
                                                                 <input type="text" min="0" class="form-control input-table" name="dosis[]" value="{{ $farmasi->dosis }}">
                                                             </td> 
@@ -69,14 +73,14 @@
                                                             </td> 
                                                         </tr> 
                                                         @endforeach
+                                                        <tr>
+                                                            <input type="hidden" name="totalObat" value="{{ $TotalObat }}">
+                                                            <td colspan="7" style="text-align: right; font-weight: bold; font-size: 18px;">Total :</td>
+                                                            <td style="text-align: right; font-weight: bold; font-size: 18px;">
+                                                                <input id="subTotal" type="text" disabled class="form-control rupiah" value="{{ number_format(array_sum($total)) }}"> 
+                                                            </td>
+                                                        </tr>
                                                     </tbody>
-                                                            <tr>
-                                                                <input type="hidden" name="totalObat" value="{{ $TotalObat }}">
-                                                                <td colspan="7" style="text-align: right; font-weight: bold; font-size: 18px;">Total :</td>
-                                                                <td style="text-align: right; font-weight: bold; font-size: 18px;">
-                                                                    <input id="subTotal" type="text" disabled class="form-control rupiah" value="{{ number_format(array_sum($total)) }}"> 
-                                                                </td>
-                                                            </tr>
                                                 </table>
                                             </div>
                                         </form>

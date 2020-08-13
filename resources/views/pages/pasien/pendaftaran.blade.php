@@ -284,7 +284,7 @@
                 { data: 'DT_RowIndex',        class: 'text-center', width: '20px', orderable: false, searchable: false },
                 { data: 'nomor_pendaftaran',  class: 'text-center', width: '120px' },
                 { data: 'pasien.nomor_rm',    class: 'text-center', width: '110px' },
-                { data: 'created_at',         class: 'text-center', width: '100px' },
+                { data: 'created_at',         class: 'text-center', width: '140px' },
                 { data: 'pasien.nama'         },
                 { data: 'instalasi',          width: '200px',       orderable: false, searchable: false },
                 { data: 'action',             class: 'text-center', width: '20px', orderable: false, searchable: false }
