@@ -62,9 +62,9 @@ class RadiologiFormResponse implements Responsable
     protected function radiologiForm($tipe)
     {
         switch ($tipe) {
-            case 'normal':
+            case 'normal' || 'Normal':
                 return 'Radiologi-Normal-1';
-            case 'cbct':
+            case 'cbct' || 'CBCT':
                 return 'Radiologi-CBCT-1';
             default:
                 return '';
