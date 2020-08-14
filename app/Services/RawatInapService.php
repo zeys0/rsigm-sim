@@ -29,7 +29,7 @@ class RawatInapService
                 'datetime' => date('Y-m-d H:i:s'),
                 'user_id' => $userId,
                 'pasien_id' => $pasienId,
-                'information' => '[]',
+                'information' => '',
                 'status' => StatusTransaksi::READY,
             ]
         )->id;

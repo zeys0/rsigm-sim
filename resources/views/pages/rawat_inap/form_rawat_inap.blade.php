@@ -57,6 +57,7 @@
                                                             <select id="kamar_id-{{$riwayatPasien->id}}" name="kamar_id"
                                                                 class="form-group input-full required select2"
                                                                 style="width: 100%;">
+                                                                <!-- <option value="">Pilih Kamar</option> -->
                                                                 @foreach($kamarList as $kamar)
                                                                 <option value="{{ $kamar->id }}">
                                                                     {{ $kamar->kamar_type->type}} - {{ $kamar->nomor }}
@@ -78,6 +79,7 @@
                                                             <select id="dokter_id-{{$riwayatPasien->id}}" name="dokter_id"
                                                                 class="form-group input-full required select2"
                                                                 style="width: 100%;">
+                                                                <option value="" disabled>Pilih Dokter</option>
                                                                 @foreach($dokterList as $dokter)
                                                                     <option value="{{ $dokter->id }}">{{ $dokter->name }} </option>
                                                                 @endforeach
@@ -354,7 +356,9 @@
     }
 
     $(document).ready(function() {
-        $('#dokter_id-{{$riwayatPasien->id}}').val("{{ $dataDetail->dokter_id }}").trigger('change');
+        @if($dataDetail->dokter_id != null)
+            $('#dokter_id-{{$riwayatPasien->id}}').val("{{ $dataDetail->dokter_id }}").trigger('change');
+        @endif
     })
 
 </script>

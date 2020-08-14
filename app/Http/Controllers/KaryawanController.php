@@ -37,7 +37,7 @@ class KaryawanController extends Controller
                 ->json(
                     [
                         'status' => false,
-                        'message'   => 'Simpan data gagal.'
+                        'message'   => 'Simpan data gagal. Username atau email sudah pernah digunakan!'
                     ]
                 );
         }
