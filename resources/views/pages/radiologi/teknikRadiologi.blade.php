@@ -416,6 +416,7 @@
             let tipe = $(this).data('tipe');
 
             getDataTarif(id);
+            $('#teknikRadiologiForm')[0].reset();
             $('#header-modal').css('background-color', '#FFAD46');
             $('#header-modal').css('color', '#fff');
             $('.modal-title').text('Edit data');
@@ -427,8 +428,8 @@
             $('#tindakan').val(tindakan);
             $('#kode').val(kode_tindakan);
             $('#id').val(id);
-            $('#harga').val(numeral($(this).data('harga')).format('0,0'));
-            $('#harga_asli').val(harga);
+            // $('#harga').val(numeral($(this).data('harga')).format('0,0'));
+            // $('#harga_asli').val(harga);
             $('#tipe').val(tipe);
             $('#tipeRequest').val('post');
             $('#teknikRadiologiModal').modal('show');
@@ -586,7 +587,7 @@
         var token = $(this).data("token");
         swal({
             title: 'Hapus data',
-            text: "Apakah anda yakin akan menghapus data ini ?",
+            text: "Apakah anda yakin akan menghapus data ini?",
             icon: 'warning',
             type: 'warning',
             showCancelButton: true,
@@ -618,23 +619,23 @@
                         "_token": token,
                     },
                     success: function (response) {
-                        tabelTarif.ajax.reload();
                         swal({
                             title: response.message,
                             type: "success",
                             icon: "success",
                         });
                         $('#overlay').hide();
+                        window.location.reload();
 
                     },
                     fail: function (response) {
-                        tabelTarif.ajax.reload();
                         swal({
                             title: response.message,
                             type: "error",
                             icon: "error",
                         });
                         $('#overlay').hide();
+                        window.location.reload();
                     },
                 });
             } else {

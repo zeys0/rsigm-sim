@@ -188,7 +188,6 @@ Route::group(
                                 Route::post('hapus', 'TindakanController@hapus');
                                 Route::get('data', 'TindakanController@data');
                                 Route::get('data-tarif', 'TindakanController@dataTarif');
-                                Route::post('hapusTarif', 'TindakanController@hapusTarif');
                             }
                         );
 
@@ -219,6 +218,7 @@ Route::group(
                                 Route::post('update', 'RadiologiController@teknikRadiologiUpdate');
                                 Route::delete('delete', 'RadiologiController@teknikRadiologiDelete');
                                 Route::get('data-tarif', 'RadiologiController@getDataTarif');
+                                Route::post('hapusTarif', 'RadiologiController@hapusTarif');
                             }
                         );
 
