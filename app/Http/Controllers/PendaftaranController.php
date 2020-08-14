@@ -159,7 +159,7 @@ class PendaftaranController extends Controller
         $idPendaftaranPasien = RiwayatPasien::where('log_status', '<>', 'Done')->groupBy('log_pendaftaran_id', 'log_status')->distinct('log_pendaftaran_id')->pluck('log_pendaftaran_id')->toArray();
 
         $dataPendaftaranPasien = LogPendaftaran::whereDate('datetime', $tanggalSekarang)
-            ->orWhereIn('id', $idPendaftaranPasien)
+            ->orWhereIn('log_pendaftaran.id', $idPendaftaranPasien)
             ->with('pasien')
             ->with('master_instalasi');
 

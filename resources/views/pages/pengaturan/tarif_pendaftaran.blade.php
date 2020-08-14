@@ -39,7 +39,6 @@
                         @endforeach                                
                     </form>
                     <div class="form-group pull-right ">
-                        <button class="btn btn-warning">Batal</button>
                         <button class="btn btn-success" id="btn-simpan">Simpan</button> 
                     </div>
                 </div>
