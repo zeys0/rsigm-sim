@@ -75,6 +75,13 @@ class IgdService
         unset($information['keluhan_utama']);
         DB::beginTransaction();
         try {
+            if (!isset($request->dokter_id) || $request->dokter_id == null) {
+                $response = [
+                    'status' => false,
+                    'message' => 'Pastikan saudara telah memilih dokter'
+                ];
+                return response()->json($response);
+            }
             $this->logIgdRepository->update(
                 $request->igd_id,
                 json_encode($information),
