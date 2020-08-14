@@ -42,66 +42,6 @@
     </div>
 </div>
 
-<!-- Modal -->
-<!-- <div class="modal fade" id="teknikRadiologiModal" tabindex="-1" role="dialog"
-    aria-labelledby="teknikRadiologiModalLabel" aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header" id="header-modal">
-                <h5 class="modal-title" id="teknikRadiologiModalLabel">Modal title</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modal-body">
-                <form action="" id="teknikRadiologiForm" method="post">
-                    @csrf
-
-                    <input type="hidden" name="id" id="id">
-                    <input type="hidden" name="_method" id="tipeRequest">
-                    <div class="form-group form-inline">
-                        <label for="kode_tindakan" class="col-md-2 col-form-label">Kode</label>
-                        <div class="col-md-10 p-0">
-                            <input type="text" name="kode_tindakan" id="kode_tindakan" class="form-control input-full required"
-                                placeholder="Kode Tindakan" required>
-                        </div>
-                    </div>
-                    <div class="form-group form-inline">
-                        <label for="tindakan" class="col-md-2 col-form-label">Tindakan</label>
-                        <div class="col-md-10 p-0">
-                            <input type="text" name="tindakan" id="tindakan" class="form-control input-full required"
-                                placeholder="Tindakan" required>
-                        </div>
-                    </div>
-                    <div class="form-group form-inline">
-                        <label for="tipe" class="col-md-2 col-form-label">Tipe</label>
-                        <div class="col-md-10 p-0">
-                            <select name="tipe" id="tipe" class="custom-select form-control input-full required">
-                                <option value="Normal">Normal</option>
-                                <option value="CBCT">CBCT</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="form-group form-inline">
-                        <label for="harga" class="col-md-2 col-form-label">Harga</label>
-                        <div class="col-md-10 p-0">
-                            <input type="text" id="harga" class="form-control input-full required"
-                                placeholder="harga Teknik Radiologi" required>
-                            <input type="number" min="0" name="harga" id="harga_asli"
-                                class="form-control input-full required" placeholder="harga Teknik Radiologi" required
-                                hidden>
-                        </div>
-                    </div>
-                </form>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">Kembali</button>
-                <button type="button" class="btn btn-primary" id="btn-simpan">Simpan</button>
-            </div>
-        </div>
-    </div>
-</div> -->
-
 <div class="modal" id="teknikRadiologiModal" tabindex="-1" role="dialog" aria-labelledby="teknikRadiologiModalLabel"
     aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
@@ -402,7 +342,6 @@
             $('.modal-title').text('Tambah data');
             $('#teknikRadiologiForm').attr('action', '{{ url("admin/teknikRadiologi/store") }}');
             $('#tipeRequest').val('post');
-            // $('#teknikRadiologiForm').parsley().validate();
             $('#teknikRadiologiModal').modal('show');
             $('#kode').focus();
         });
@@ -423,13 +362,10 @@
             $('#btn-simpan').html('Simpan');
             $('#btn-simpan').attr('class', 'btn btn-warning float-right');
             $('#teknikRadiologiForm').attr('action', '{{ url("admin/teknikRadiologi/update") }}');
-            // $('#teknikRadiologiForm').parsley().validate();
             $('#type-submit').val('edit');
             $('#tindakan').val(tindakan);
             $('#kode').val(kode_tindakan);
             $('#id').val(id);
-            // $('#harga').val(numeral($(this).data('harga')).format('0,0'));
-            // $('#harga_asli').val(harga);
             $('#tipe').val(tipe);
             $('#tipeRequest').val('post');
             $('#teknikRadiologiModal').modal('show');
@@ -645,14 +581,10 @@
     });
 
     function number_format() {
-        // $('#harga_asli').val(numeral($('#harga').val()).value());
         $('#fixed_asli').val(numeral($('#fixed').val()).value());
         $('#variable_asli').val(numeral($('#variable').val()).value());
-        // $('#total_asli').val(numeral($('#total').val()).value());
         $('#laba_asli').val(numeral($('#laba').val()).value());
         $('#medis_asli').val(numeral($('#medis').val()).value());
-        // $('#tarif_asli').val(numeral($('#tarif').val()).value());
-        // $('#pembulatan_asli').val(numeral($('#pembulatan').val()).value());
         totalCost();
         hargaAsli();
         tarifAsli();
