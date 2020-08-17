@@ -12,6 +12,8 @@ use Illuminate\Http\Request;
 use App\MasterTindakan;
 use Yajra\DataTables\Facades\DataTables;
 use App\LogRadiologi;
+use App\MasterTarif;
+use DB;
 
 class RadiologiController extends Controller
 {
@@ -140,7 +142,21 @@ class RadiologiController extends Controller
                         return $button;
                     }
                 )
-                ->rawColumns(['action'])
+                ->addColumn(
+                    'list_harga',
+                    function ($dataTeknikRadiologi) {
+                        $getHargaList   = $dataTeknikRadiologi->masterTarif;
+                        $resultList = '';
+                        foreach ($getHargaList as $harga) {
+                            $resultList .= '<div class="d-flex justify-content-between" style="border-bottom: solid 1px #dcd6d6;">
+                            <div class="p-1">' . $harga->jenisTarif->nama_tarif_jenis . '</div>
+                            <div class="p-1">' . number_format($harga->tarif_pembulatan, 0, ",", ".") . '</div></div>';
+                        }
+
+                        return $resultList;
+                    }
+                )
+                ->rawColumns(['action', 'list_harga'])
                 ->addIndexColumn()
                 ->make(true);
         }
@@ -150,34 +166,61 @@ class RadiologiController extends Controller
 
     public function teknikRadiologiStore(Request $request)
     {
-        $checkKode = MasterTindakan::where('kode_tindakan', '=', $request->kode)->count();
-        
-        if ($checkKode == 0) {
-            $storeTeknikRadiologi = MasterTindakan::create(
-                [
-                    'kode_tindakan' => $request->kode_tindakan,
-                    'tindakan' => $request->tindakan,
-                    'type' => 'Radiologi',
-                    'tipe' => $request->tipe,
-                    'harga' => $request->harga,
-                ]
-            );
+        try {
+            DB::beginTransaction();
+            $checkKode = MasterTindakan::where('kode_tindakan', '=', $request->kode)->where('deleted_at', '=', null)->count();
+            
+            if ($checkKode == 0) {
+                $storeTeknikRadiologi = MasterTindakan::create(
+                    [
+                        'kode_tindakan' => $request->kode,
+                        'tindakan' => $request->tindakan,
+                        'type' => 'Radiologi',
+                        'tipe' => $request->tipe,
+                    ]
+                );
 
-            if ($storeTeknikRadiologi) {
-                $response = [
-                    'status' => true,
-                    'message' => 'Data berhasil ditambahkan'
-                ];
+                if ($request->jenis_tarif != "pilih") {
+                    MasterTarif::create(
+                        [
+                            "tindakan_id" => $storeTeknikRadiologi->id,
+                            "tarif_jenis_id" => $request->jenis_tarif,
+                            "fixed_cost" => $request->fixed,
+                            "variable_cost" => $request->variable,
+                            "total_cost" => $request->total,
+                            "laba" => $request->laba,
+                            "harga_jual" => $request->harga,
+                            "jasa_medis" => $request->medis,
+                            "tarif" => $request->tarif,
+                            "tarif_pembulatan" => $request->pembulatan
+                        ]
+                    );
+                }
+                
+                DB::commit();
+                if ($storeTeknikRadiologi) {
+                    $response = [
+                        'status' => true,
+                        'message' => 'Data berhasil ditambahkan'
+                    ];
+                } else {
+                    $response = [
+                        'status' => false,
+                        'message' => 'Data gagal ditambahkan'
+                    ];
+                }
             } else {
                 $response = [
                     'status' => false,
-                    'message' => 'Data gagal ditambahkan'
+                    'message' => 'Kode sudah tersedia'
                 ];
             }
-        } else {
+        } catch (\Exception $e) {
+            DB::rollback();
+            throw $e;
             $response = [
                 'status' => false,
-                'message' => 'Kode sudah tersedia'
+                'message' => $e->getMessage()
             ];
         }
 
@@ -186,36 +229,68 @@ class RadiologiController extends Controller
 
     public function teknikRadiologiUpdate(Request $request)
     {
-        $checkKode = MasterTindakan::where('kode_tindakan', '=', $request->kode)
-            ->where('id', '<>', $request->id)->count();
-
-        if ($checkKode == 0) {
-            $updateTeknikRadiologi = MasterTindakan::find($request->id)->update(
-                [
-                    'kode_tindakan' => $request->kode_tindakan,
-                    'tindakan' => $request->tindakan,
-                    'type' => 'Radiologi',
-                    'tipe' => $request->tipe,
-                    'harga' => $request->harga,
-                ]
-            );
-
-            if ($updateTeknikRadiologi) {
-                $response = [
-                    'status' => true,
-                    'message' => 'Data berhasil disimpan'
-                ];
+        try {
+            DB::beginTransaction();
+            $checkKode = MasterTindakan::where('kode_tindakan', '=', $request->kode)
+                ->where('id', '<>', $request->id)->count();
+    
+            if ($checkKode == 0) {
+                $updateTeknikRadiologi = MasterTindakan::find($request->id)->update(
+                    [
+                        'kode_tindakan' => $request->kode,
+                        'tindakan' => $request->tindakan,
+                        'type' => 'Radiologi',
+                        'tipe' => $request->tipe,
+                    ]
+                );
+    
+                if ($request->jenis_tarif != "pilih") {
+                    MasterTarif::updateOrCreate(
+                        [
+                            "id" => $request->tarif_id
+                        ],
+                        [
+                            "tindakan_id" => $request->id,
+                            "tarif_jenis_id" => $request->jenis_tarif,
+                            "fixed_cost" => $request->fixed,
+                            "variable_cost" => $request->variable,
+                            "total_cost" => $request->total,
+                            "laba" => $request->laba,
+                            "harga_jual" => $request->harga,
+                            "jasa_medis" => $request->medis,
+                            "tarif" => $request->tarif,
+                            "tarif_pembulatan" => $request->pembulatan
+                        ]
+                    );
+                }
+    
+                DB::commit();
+    
+                if ($updateTeknikRadiologi) {
+                    $response = [
+                        'status' => true,
+                        'message' => 'Data berhasil disimpan'
+                    ];
+                } else {
+                    $response = [
+                        'status' => false,
+                        'message' => 'Data gagal disimpan'
+                    ];
+                }
             } else {
                 $response = [
                     'status' => false,
-                    'message' => 'Data gagal disimpan'
+                    'message' => 'Kode sudah tersedia'
                 ];
             }
-        } else {
+        } catch (\Exception $e) {
+            DB::rollback();
+            throw $e;
             $response = [
                 'status' => false,
-                'message' => 'Kode sudah tersedia'
+                'message' => $e->getMessage()
             ];
+            
         }
 
         return response()->json($response);
@@ -243,6 +318,62 @@ class RadiologiController extends Controller
             $response = [
                 'status' => false,
                 'message' => 'Data tidak bisa dihapus. Masih digunakan pada log radiologi'
+            ];
+        }
+
+        return response()->json($response);
+    }
+
+    public function getDataTarif(Request $request)
+    {
+        if ($request->ajax()) {
+            $tarif = MasterTarif::with('jenisTarif:id,nama_tarif_jenis')
+                ->where('tindakan_id', $request->tindakan_id)->get();
+            return DataTables::of($tarif)
+                ->addColumn(
+                    'action',
+                    function ($tarif) {
+                        $button = '<div class="btn-group">
+                                    <button class="btn btn-warning btn-xs btn-ubah"
+                                        data-id="'          . $tarif->id         . '"
+                                        data-tarif-id="'    . $tarif->jenisTarif->id         . '"
+                                        data-fixed="'       . $tarif->fixed_cost   . '"
+                                        data-variable="'    . $tarif->variable_cost   . '"
+                                        data-total="'    . $tarif->total_cost   . '"
+                                        data-laba="'        . $tarif->laba   . '"
+                                        data-harga="'       . $tarif->harga_jual   . '"
+                                        data-medis="'       . $tarif->jasa_medis   . '"
+                                        data-tarif="'       . $tarif->tarif   . '"
+                                        data-tarif-pembulatan="'       . $tarif->tarif_pembulatan   . '">
+                                    <i class="icon-note"></i></button>
+                                    <button class="btn btn-xs btn-danger btn-hapus"
+                                        data-id="'          . $tarif->id         . '"
+                                        data-token="'       . csrf_token()          . '">
+                                    <i class="icon-trash"></i></button>
+                                </div>';
+                        return $button;
+                    }
+                )
+                ->rawColumns(['action'])
+                ->addIndexColumn()
+                ->make(true);
+        }
+    }
+
+    public function hapusTarif(Request $request)
+    {
+        $tarif = MasterTarif::find($request->id);
+        $delete = $tarif->delete();
+
+        if ($delete) {
+            $response = [
+                'status' => true,
+                'message' => 'Hapus data sukses'
+            ];
+        } else {
+            $response = [
+                'status' => false,
+                'message' => 'Hapus data gagal'
             ];
         }
 

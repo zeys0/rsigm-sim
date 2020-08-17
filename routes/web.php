@@ -217,6 +217,8 @@ Route::group(
                                 Route::post('store', 'RadiologiController@teknikRadiologiStore');
                                 Route::post('update', 'RadiologiController@teknikRadiologiUpdate');
                                 Route::delete('delete', 'RadiologiController@teknikRadiologiDelete');
+                                Route::get('data-tarif', 'RadiologiController@getDataTarif');
+                                Route::post('hapusTarif', 'RadiologiController@hapusTarif');
                             }
                         );
 

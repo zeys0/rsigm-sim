@@ -363,8 +363,6 @@
             let kode = $(this).data('kode');
             let harga = $(this).data('harga');
 
-            console.log(tindakan);
-
             $('#header-modal').css('background-color', '#FFAD46');
             $('#header-modal').css('color', '#fff');
             $('.modal-title').text('Edit data');
@@ -491,6 +489,8 @@
                         },
 
                     });
+                } else {
+                    $('#overlay').hide();
                 }
             });
         });
@@ -551,6 +551,8 @@
                             $('#overlay').hide();
                         },
                     });
+                } else {
+                    $('#overlay').hide();
                 }
             });
         });

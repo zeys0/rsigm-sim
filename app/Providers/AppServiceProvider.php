@@ -179,5 +179,12 @@ class AppServiceProvider extends ServiceProvider
                 $view->with('jenisTarifList', $masterJenisTarifRepository->getAllJenisTarif());
             }
         );
+
+        View::composer(
+            'pages.radiologi.teknikRadiologi',
+            function ($view) use ($masterJenisTarifRepository) {
+                $view->with('jenisTarifList', $masterJenisTarifRepository->getAllJenisTarif());
+            }
+        );
     }
 }
