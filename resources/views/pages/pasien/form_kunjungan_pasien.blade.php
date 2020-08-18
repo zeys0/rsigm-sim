@@ -146,6 +146,7 @@
                                         <input type="hidden" id="rujukan_log_pendaftaran_id" name="log_pendaftaran_id" value="{{ $logPendaftaran->id }}">
                                         <input type="hidden" id="rujukan_riwayat_pasien_asal_id" name="riwayat_pasien_asal_id" value="{{ $logPendaftaran->id }}">
                                         <input type="hidden" id="rujukan_pasien_id" name="pasien_id" value="{{ $logPendaftaran->pasien->id }}">
+                                        <input type="hidden" id="rujukan_dari_unit_id" name="rujukan_dari_unit_id">
                                         <div class="form-group form-inline" style="display: none;">
                                             <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Dokter yang Merujuk</label>
                                             <div class="col-md-7 col-12 p-0">
@@ -389,6 +390,7 @@
       $('#unit_id').val(null).trigger('change');
       $('#teknik_radiologi_id').val(null).trigger('change');
       $('#dokter_id').val(null).trigger('change');
+      $('#rujukan_dari_unit_id').val($(a).data('rujukan_dari_unit_id'));
       $('.modal-title').html('Rujukan Dari : ' + $(a).data('log_type'));
       $('#rujukan_riwayat_pasien_asal_id').val($(a).data('riwayat_pasien_id'));
       $('#modal-rujukan').modal('show');
@@ -398,18 +400,24 @@
       if ($('#form-rujukan').parsley().validate()==true){
         $('#overlay').show();
         $('#form-rujukan').ajaxForm({
-          success: function (response) {
-              console.log(response);
-            if (response.status == true) {
-              location.reload();
-            }
+            success: function (response) {
+                $('#overlay').hide();
+                if (response.status == true) {
+                location.reload();
+                } else {
+                    swal({
+                        title: response.message,
+                        type: 'error',
+                        icon: 'error'
+                    });
+                }
           },
           error: function () {
-            swal({
-              title: 'Transaksi Error',
-              type: 'error',
-              icon: 'error'
-            });
+                swal({
+                title: 'Transaksi Error',
+                type: 'error',
+                icon: 'error'
+                });
           }
         }).submit();
       }
