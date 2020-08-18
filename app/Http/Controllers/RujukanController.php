@@ -14,6 +14,8 @@ use App\MasterTindakan;
 use App\LogTindakan;
 use Auth;
 use DB;
+use App\MasterJenisTarif;
+use App\MasterTarif;
 
 class RujukanController extends Controller
 {
@@ -31,7 +33,8 @@ class RujukanController extends Controller
         try {
             switch ($request->unit_id) {
                 case MasterUnit::IGD_ID:
-                    $riwayatPasien = $igdService->createLogIgd(
+                    $riwayatPasien = $igdService->createLogIgd
+                    (
                         $request->log_pendaftaran_id,
                         'Dental',
                         Auth::user()->id,
@@ -40,7 +43,8 @@ class RujukanController extends Controller
                     );
                     break;
                 case MasterUnit::ORAL_SCREENING_ID:
-                    $riwayatPasien = $oralScreeningService->createOralScreening(
+                    $riwayatPasien = $oralScreeningService->createOralScreening
+                    (
                         $request->log_pendaftaran_id,
                         Auth::user()->id,
                         $request->pasien_id
@@ -56,32 +60,44 @@ class RujukanController extends Controller
                         $request 
                     );
                     
-                    $masterTarif  = MasterTindakan::findOrFail($request->teknik_radiologi_id);
+                    // $masterTarif  = MasterTindakan::findOrFail($request->teknik_radiologi_id);
+                    $masterTarif = MasterTarif::where('tindakan_id', '=', $request->teknik_radiologi_id)
+                        ->where('tarif_jenis_id', '=', $request->rujukan_dari_unit_id)
+                        ->with('masterTindakan')->first();
                     
-                    $LogTindakanId  = LogTindakan::create(
-                        [ 
-                            'log_pendaftaran_id' => $request->log_pendaftaran_id,
-                            'log_type'          => 'Radiologi',
-                            'log_table'         => 'log_radiologi',
-                            'tindakan_id'       => $request->teknik_radiologi_id,
-                            'log_id'            => $riwayatPasien->log_id,
-                            'pasien_id'         => $request->pasien_id,
-                            'tarif_jenis_id'    => 5,
-                            'keterangan'        => $request->description,
-                            'kode_tindakan'     => $masterTarif->kode_tindakan, 
-                            'nama_tindakan'     => $masterTarif->tindakan, 
-                            'nama_tarif_jenis'  => 'Tarif Radiologi',
-                            'fixed_cost'        => $masterTarif->harga,
-                            'variable_cost'     => 0,
-                            'total_cost'        => 0,  
-                            'laba'              => 0, 
-                            'harga_jual'        => 0, 
-                            'jasa_medis'        => 0,  
-                            'tarif'             => 0,
-                            'tarif_pembulatan'  => $masterTarif->harga, 
-                            'user_id'           => Auth::user()->id
-                        ]
-                    );
+                    if ($masterTarif != null) {
+                        $LogTindakanId  = LogTindakan::create(
+                            [ 
+                                'log_pendaftaran_id' => $request->log_pendaftaran_id,
+                                'log_type'          => 'Radiologi',
+                                'log_table'         => 'log_radiologi',
+                                'tindakan_id'       => $request->teknik_radiologi_id,
+                                'log_id'            => $riwayatPasien->log_id,
+                                'pasien_id'         => $request->pasien_id,
+                                'tarif_jenis_id'    => 5,
+                                'keterangan'        => $request->description,
+                                'kode_tindakan'     => $masterTarif->masterTindakan->kode_tindakan, 
+                                'nama_tindakan'     => $masterTarif->masterTindakan->tindakan, 
+                                'nama_tarif_jenis'  => 'Tarif Radiologi',
+                                'fixed_cost'        => $masterTarif->fixed_cost,
+                                'variable_cost'     => $masterTarif->variable_cost,
+                                'total_cost'        => $masterTarif->total_cost,  
+                                'laba'              => $masterTarif->laba, 
+                                'harga_jual'        => $masterTarif->harga_jual, 
+                                'jasa_medis'        => $masterTarif->jasa_medis,  
+                                'tarif'             => $masterTarif->tarif,
+                                'tarif_pembulatan'  => $masterTarif->tarif_pembulatan, 
+                                'user_id'           => Auth::user()->id
+                            ]
+                        );
+                    } else {
+                        $response   = array(
+                            'status'        => false,
+                            'message'       => 'Tarif Radiologi Belum Ditentukan',
+                            'note'          => ''
+                        );
+                        return response()->json($response);
+                    }
                     break;
                 case MasterUnit::RAWAT_INAP:
                     $riwayatPasien = $rawatInapService->createRawatInap(

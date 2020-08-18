@@ -19,7 +19,7 @@
           <tbody>
             @foreach($dataResep as $dataResep1)
               <tr>
-                <td style="text-align: left;">
+                <td style="text-align: left;" class="align-middle">
                   <input type="hidden" name="nama_obat[]" value="{{ $dataResep1->nama_obat }}">
                   <input type="hidden" name="id_obat[]" value="{{ $dataResep1->obat_id }}">
                   {{ $dataResep1->nama_obat }}
@@ -30,26 +30,27 @@
                     <span style="font-size: 12px; color: blue; font-style: italic;">Data belum tersedia</span>
                   @endif
                 </td>
-                <td>
+                <td class="align-middle">
                     <input type="hidden" name="dosis_obat[]" value="{{ $dataResep1->dosis }}">
-                    {{ $dataResep1->dosis }}</td>
+                    {{ $dataResep1->dosis }}
                 </td>
-                <td style="text-align: right;">
+                <td style="text-align: right;" class="align-middle">
                     <input type="hidden" name="jumlah_obat[]" value="{{ $dataResep1->jumlah }}">
-                    {{ $dataResep1->jumlah }}</td>
+                    {{ $dataResep1->jumlah }}
                 </td>
-                <td>
+                <td class="align-middle">
                     <input type="hidden" name="cara_pemberian_obat[]" value="{{ $dataResep1->cara_pemberian }}">
-                    {{ $dataResep1->cara_pemberian }}</td>
+                    {{ $dataResep1->cara_pemberian }}
                 </td>
-                <td>
+                <td class="align-middle">
                     <input type="hidden" name="waktu_pemberian_obat[]" value="{{ $dataResep1->waktu_pemberian }}">
-                    {{ $dataResep1->waktu_pemberian }}</td>
+                    {{ $dataResep1->waktu_pemberian }}
                 </td>
-                <td style="text-align: right;">
+                <td style="text-align: right;" class="align-middle">
                     <input type="hidden" class="harga-asli{{ $riwayatPasien->id }}" name="harga_obat[]" value="{{ $dataResep1->harga_jual ?? 'Data belum tersedia'}}">
-                    {{ number_format($dataResep1->harga_jual) ?? 'Data belum tersedia' }}</td style="text-align: right;">
-                <td style="text-align: center;">
+                    {{ number_format($dataResep1->harga_jual) ?? 'Data belum tersedia' }}
+                </td>
+                <td style="text-align: center;" class="align-middle">
                   <button type="button" class="btn btn-danger btn-xs btn-round" onclick="hapus_row_obat{{ $riwayatPasien->id }}(this, 'tabel-data-obat-{{$riwayatPasien->id}}');">
                     <i class="icon-trash"></i>
                   </button>
@@ -74,6 +75,7 @@
 <script type="text/javascript">
   $('#btn-tambah{{$riwayatPasien->id}}').click(function (evt) {
     addIntoTableResep{{ $riwayatPasien->id }}({{ $riwayatPasien->id }});
+    $('.select2resep').select2();
   });
 
   var listObat{{$riwayatPasien->id}} = '';
@@ -82,7 +84,7 @@
     listObat{{$riwayatPasien->id}} += "<option value='{{ $obatList2->id }}' data-harga='{{ $obatList2->harga_jual ?? 'Data belum tersedia' }}'>{{ $obatList2->nama_obat }}</option>";
   @endforeach ;
 
-  var selectObat{{$riwayatPasien->id}} = '<select class="form-control select-obat custom-input"  name="id_obat[]" onchange="addHarga{{$riwayatPasien->id}}(this)">' +
+  var selectObat{{$riwayatPasien->id}} = '<select class="form-control select-obat custom-input select2resep"  name="id_obat[]" onchange="addHarga{{$riwayatPasien->id}}(this)">' +
     '<option value="" selected>-- Pilih Obat --</option>' +
     listObat{{ $riwayatPasien->id }} +
     '</select>';
@@ -93,19 +95,19 @@
     var tambah 	=   '<tr>' +
                       '<td style="padding: 2px 2px !important;">' + selectObat{{ $riwayatPasien->id }} + '</td>'+
                       '<td style="padding: 2px 2px !important;">' +
-                      '<input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.275rem .75rem;"  class="form-control custom-input" name="dosis_obat[]">' +
+                      '<input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;"  class="form-control custom-input" name="dosis_obat[]">' +
                       '</td>'+
                       '<td style="padding: 2px 2px !important;">' +
-                      '<input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.275rem .75rem;"  class=" jumlah-obat form-control custom-input text-right" name="jumlah_obat[]" onkeyup="changeHarga' + riwayatId + '(this)">' +
+                      '<input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;"  class=" jumlah-obat form-control custom-input text-right" name="jumlah_obat[]" onkeyup="changeHarga' + riwayatId + '(this)">' +
                       '</td>'+
                       '<td style="padding: 2px 2px !important;">' +
-                      '<input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.275rem .75rem;"  class="form-control custom-input" name="cara_pemberian_obat[]">' +
+                      '<input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;"  class="form-control custom-input" name="cara_pemberian_obat[]">' +
                       '</td>'+
                       '<td style="padding: 2px 2px !important;">' +
-                      '<input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.275rem .75rem;"  class="form-control custom-input" name="waktu_pemberian_obat[]">' +
+                      '<input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;"  class="form-control custom-input" name="waktu_pemberian_obat[]">' +
                       '</td>'+
                       '<td style="padding: 2px 2px !important;">' +
-                      '<input type="text" style="border-color: #a8a9ad !important; padding: 0.275rem .75rem;" class="form-control custom-input harga' + riwayatId + ' text-right" name="harga" disabled>' +
+                      '<input type="text" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;" class="form-control custom-input harga' + riwayatId + ' text-right" name="harga" disabled>' +
                       '<input type="text" class="form-control harga-asli' + riwayatId + ' text-right" name="harga_obat[]" hidden>' +
                       '<input type="hidden" name="nama_obat[]" class="nama-obat">' +
                       '</td>'+

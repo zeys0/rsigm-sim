@@ -195,7 +195,13 @@ class RadiologiController extends Controller
                             "tarif_pembulatan" => $request->pembulatan
                         ]
                     );
+                    MasterTindakan::where('id', $storeTeknikRadiologi->id)->update(
+                        [
+                            'harga' => $request->pembulatan
+                        ]
+                    );
                 }
+
                 
                 DB::commit();
                 if ($storeTeknikRadiologi) {
@@ -262,6 +268,12 @@ class RadiologiController extends Controller
                             "tarif_pembulatan" => $request->pembulatan
                         ]
                     );
+                    $totalHarga = MasterTarif::where('tindakan_id', '=', $request->id)->sum('tarif_pembulatan');
+                    MasterTindakan::where('id', $request->id)->update(
+                        [
+                            'harga' => $totalHarga
+                        ]
+                    );
                 }
     
                 DB::commit();
@@ -297,27 +309,38 @@ class RadiologiController extends Controller
     }
 
     public function teknikRadiologiDelete(Request $request)
-    {
-        $checkLink = LogRadiologi::where('teknik_radiologi_id', '=', $request->id)->count();
-
-        if ($checkLink == 0) {
-            $deleteTeknikRadiologi = MasterTindakan::find($request->id)->delete();
-
-            if ($deleteTeknikRadiologi) {
-                $response = [
-                    'status' => true,
-                    'message' => 'Data berhasil dihapus'
-                ];
+    {   
+        try {
+            $checkLink = LogRadiologi::where('teknik_radiologi_id', '=', $request->id)->count();
+    
+            if ($checkLink == 0) {
+                DB::beginTransaction();
+                $deleteTeknikRadiologi = MasterTindakan::find($request->id)->delete();
+                MasterTarif::where('tindakan_id', '=', $request->id)->delete();
+                DB::commit();
+    
+                if ($deleteTeknikRadiologi) {
+                    $response = [
+                        'status' => true,
+                        'message' => 'Data berhasil dihapus'
+                    ];
+                } else {
+                    $response = [
+                        'status' => false,
+                        'message' => 'Data gagal dihapus'
+                    ];
+                }
             } else {
                 $response = [
                     'status' => false,
-                    'message' => 'Data gagal dihapus'
+                    'message' => 'Data tidak bisa dihapus. Masih digunakan pada log radiologi'
                 ];
             }
-        } else {
+        } catch (\Exception $e) {
+            DB::rollback();
             $response = [
-                'status' => false,
-                'message' => 'Data tidak bisa dihapus. Masih digunakan pada log radiologi'
+                'status' => true,
+                'message' => $e->getMessage()
             ];
         }
 

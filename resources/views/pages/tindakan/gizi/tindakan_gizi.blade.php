@@ -415,6 +415,8 @@
                         },
 
                     });
+                } else {
+                    $('#overlay').hide();
                 }
             });
         });
@@ -475,6 +477,8 @@
                             $('#overlay').hide();
                         },
                     });
+                } else {
+                    $('#overlay').hide();
                 }
             });
         });
