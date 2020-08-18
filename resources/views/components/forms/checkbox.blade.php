@@ -1,6 +1,9 @@
-@component('components.forms.base', ['label' => $label])
+@component('components.forms.base', ['label' => $label, 'style' => $style])
   @foreach($options as $option)
-    <label class="form-check-label float-left col-12 row">
+    @php
+      $customStyle = (isset($option['style']) ? $option['style'] : '');
+    @endphp
+    <label class="form-check-label float-left col-12 row" style="{{ $customStyle }}">
       <input 
         type="checkbox" 
         id="{{ $option['name'] }}"
@@ -8,7 +11,7 @@
         class="form-check-input"
         {!! isset($value[$option['name']]) && $value[$option['name']] == 'on' ? 'checked="checked" ' : '' !!}
       />
-      <span class="form-check-sign">{{ $option['label'] }}</span>
+    <span class="form-check-sign">{{ $option['label'] }}</span>
     </label>
   @endforeach
   @if (isset($checkboxEtcName))

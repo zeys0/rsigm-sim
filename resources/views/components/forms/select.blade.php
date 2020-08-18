@@ -1,4 +1,4 @@
-@component('components.forms.base', ['label' => $label])
+@component('components.forms.base', ['label' => $label, 'style' => $style])
   <select
     id="{{ $name }}" 
     name="{{ $name }}"

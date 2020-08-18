@@ -8,9 +8,9 @@
         <div class="row">
             @foreach ($column['content'] as $sectionedColumn)
             @include('components.forms.tabs.section_content', [
-            'tab' => $column['content'],
-            'column' => $sectionedColumn,
-            'data' => $data,
+                'tab' => $column['content'],
+                'column' => $sectionedColumn,
+                'data' => $data,
             ])
             @endforeach
         </div>
