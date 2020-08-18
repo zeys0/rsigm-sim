@@ -1,4 +1,4 @@
-@component('components.forms.base', ['label' => $label])
+@component('components.forms.base', ['label' => $label, 'style' => $style])
   <div class="form-check" style="justify-content: left;">
     @foreach($options as $option)
       <label class="form-radio-label">

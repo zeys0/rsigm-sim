@@ -2,6 +2,7 @@
   @foreach ($column as $formItem)
     @include('components.forms.' . ($formItem['type'] ?? 'column_title'), [
       'label' => $formItem['label'] ?? null,
+      'style' => $formItem['style'] ?? null,
       'name' => $formItem['name'] ?? null,
       'placeholder' => $formItem['placeholder'] ?? null,
       'value' => isset($formItem['name']) ? ($data[$formItem['name']] ?? '') : $data,

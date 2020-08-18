@@ -125,7 +125,119 @@
             ]
         ]
     },
-    "3. Pemeriksaan Ekstra Oral": {
+    "3. TRIASE": {
+        "type": "normal",
+        "content": [
+            [
+
+                {
+                    "label": "Airway",
+                    "type": "checkbox",
+                    "options": [
+                        {
+                            "name": "airway_merah",
+                            "label": "Merah",
+                            "style": "background-color: #e88e8e;"
+                        },
+                        {
+                            "name": "airway_kuning",
+                            "label": "Kuning",
+                            "style": "background-color: #f5f575;"
+                        },
+                        {
+                            "name": "airway_hijau",
+                            "label": "Hijau",
+                            "style": "background-color: #4dce4d;"
+                        },
+                        {
+                            "name": "airway_hitam",
+                            "label": "Hitam",
+                            "style": "background-color: #a7a5a5;"
+                        }
+                    ]
+                },
+                {
+                    "label": "Breathing",
+                    "type": "checkbox",
+                    "options": [
+                        {
+                            "name": "breathing_merah",
+                            "label": "Merah",
+                            "style": "background-color: #e88e8e;"
+                        },
+                        {
+                            "name": "breathing_kuning",
+                            "label": "Kuning",
+                            "style": "background-color: #f5f575;"
+                        },
+                        {
+                            "name": "breathing_hijau",
+                            "label": "Hijau",
+                            "style": "background-color: #4dce4d;"
+                        },
+                        {
+                            "name": "breathing_hitam",
+                            "label": "Hitam",
+                            "style": "background-color: #a7a5a5;"
+                        }
+                    ]
+                },
+                {
+                    "label": "Circulation",
+                    "type": "checkbox",
+                    "options": [
+                        {
+                            "name": "circulation_merah",
+                            "label": "Merah",
+                            "style": "background-color: #e88e8e;"
+                        },
+                        {
+                            "name": "circulation_kuning",
+                            "label": "Kuning",
+                            "style": "background-color: #f5f575;"
+                        },
+                        {
+                            "name": "circulation_hijau",
+                            "label": "Hijau",
+                            "style": "background-color: #4dce4d;"
+                        },
+                        {
+                            "name": "circulation_hitam",
+                            "label": "Hitam",
+                            "style": "background-color: #a7a5a5;"
+                        }
+                    ]
+                },
+                {
+                    "label": "Disability",
+                    "type": "checkbox",
+                    "options": [
+                        {
+                            "name": "disability_merah",
+                            "label": "Merah",
+                            "style": "background-color: #e88e8e;"
+                        },
+                        {
+                            "name": "disability_kuning",
+                            "label": "Kuning",
+                            "style": "background-color: #f5f575;"
+                        },
+                        {
+                            "name": "disability_hijau",
+                            "label": "Hijau",
+                            "style": "background-color: #4dce4d;"
+                        },
+                        {
+                            "name": "disability_hitam",
+                            "label": "Hitam",
+                            "style": "background-color: #a7a5a5;"
+                        }
+                    ]
+                }
+            ]
+        ]
+    },
+    "4. Pemeriksaan Ekstra Oral": {
         "type": "normal",
         "content": [
             [
@@ -235,7 +347,7 @@
             ]
         ]
     },
-    "4. Pemeriksaan Intra Oral": {
+    "5. Pemeriksaan Intra Oral": {
         "type": "normal",
         "content": [
             [
@@ -412,7 +524,7 @@
             ]
         ]
     },
-    "5. Mukosa Mulut": {
+    "6. Mukosa Mulut": {
         "type": "mukosa",
         "content": [
             [
@@ -424,7 +536,7 @@
             ]
         ]
     },
-    "6. Odontogram": {
+    "7. Odontogram": {
         "type": "odontogram",
         "content": [
             [
@@ -436,7 +548,7 @@
             ]
         ]
     },
-    "7. Pemeriksaan Penunjang": {
+    "8. Pemeriksaan Penunjang": {
         "type": "normal",
         "content": [
             [
@@ -515,7 +627,7 @@
             ]
         ]
     },
-    "8.Diagnosis": {
+    "9. Diagnosis": {
         "type": "normal",
         "content": [
             [
@@ -569,11 +681,11 @@
             ]
         ]
     },
-    "9. Tindakan": {
+    "10. Tindakan": {
         "type": "table",
         "content": []
     },
-    "10. Resep": {
+    "11. Resep": {
         "type": "resep",
         "content": []
     }
