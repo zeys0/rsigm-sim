@@ -52,7 +52,6 @@ class RujukanController extends Controller
 
                     break;
                 case MasterUnit::RADIOLOGI_ID:
-                    $tarifJenisId = MasterUnit::where('id', $request->rujukan_dari_unit_id)->first()->tarif_jenis_id;
                     $riwayatPasien = $pendaftaranService->createUnitLog(
                         $request->log_pendaftaran_id,
                         Auth::user()->id,
@@ -63,7 +62,7 @@ class RujukanController extends Controller
                     
                     // $masterTarif  = MasterTindakan::findOrFail($request->teknik_radiologi_id);
                     $masterTarif = MasterTarif::where('tindakan_id', '=', $request->teknik_radiologi_id)
-                        ->where('tarif_jenis_id', '=', $tarifJenisId)
+                        ->where('tarif_jenis_id', '=', $request->rujukan_dari_unit_id)
                         ->with('masterTindakan')->first();
                     
                     if ($masterTarif != null) {
