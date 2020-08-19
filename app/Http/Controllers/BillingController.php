@@ -100,18 +100,22 @@ class BillingController extends Controller
                         }
                         if (Users::where('id', '=', $request->mahasiswaid)->first()->deposit < (CustomHelpers::parseNumber($request->billingGrandtotal) - CustomHelpers::parseNumber($request->billingSetelahDiskon))) {
                             // Mail Saldo kurang dari 500 RB
-                            $user = Users::findOrFail($request->mahasiswaid);
-                            $mail = [
-                                'user' => $user
-                            ];
+                            $user = Users::where('id', $request->mahasiswaid)->first();
+                            if ($user != null) {
+                                $mail = [
+                                    'user' => $user
+                                ];
 
-                            Mail::to($user->email)->send(new TransaksiLimitTopUpEmail($mail));
+                                if (filter_var($user->email, FILTER_VALIDATE_EMAIL)) {
+                                    Mail::to($user->email)->send(new TransaksiLimitTopUpEmail($mail));
+                                }
 
-                            $response = [
-                                'status' => false,
-                                'message' => 'Maaf, saldo tidak cukup'
-                            ];
-                            return response()->json($response);
+                                $response = [
+                                    'status' => false,
+                                    'message' => 'Maaf, saldo tidak cukup'
+                                ];
+                                return response()->json($response);
+                            }
                         }
 
                         LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
@@ -198,18 +202,24 @@ class BillingController extends Controller
                 $html2pdf->output(public_path('/pdf/'.$filename), 'F');
                 
                 if (isset($request->isFromKlinikIntegrasi)) {
-                    $user = Users::findOrFail($request->mahasiswaid);
-                    $mail = [
-                        'filename' => $filename,
-                        'user' => $user
-                    ];
+                    $user = Users::where('id', $request->mahasiswaid)->first();
+                    if ($user != null) {
+                        $mail = [
+                            'filename' => $filename,
+                            'user' => $user
+                        ];
 
-                    if (round($user->deposit) <= 500000) {
-                        // email limit saldo transaksi
-                        Mail::to($user->email)->send(new TransaksiLimitTopUpEmail($mail));
+                        if (round($user->deposit) <= 500000) {
+                            // email limit saldo transaksi
+                            if (filter_var($user->email, FILTER_VALIDATE_EMAIL)) {
+                                Mail::to($user->email)->send(new TransaksiLimitTopUpEmail($mail));
+                            }
+                        }
+                        // invoice pdf send email
+                        if (filter_var($user->email, FILTER_VALIDATE_EMAIL)) {
+                            Mail::to($user->email)->send(new TransaksiBillingEmail($mail));
+                        }
                     }
-                    // invoice pdf send email
-                    Mail::to($user->email)->send(new TransaksiBillingEmail($mail));
                 }
                 DB::commit();
                 $response = [
