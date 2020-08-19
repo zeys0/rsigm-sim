@@ -381,27 +381,27 @@
                                         _token : $('meta[name="csrf-token"]').attr('content')
                                     },
                                     success: function (validasi) {
-                                        // if(validasi.status){
-                                        //     if (response.api_result.data.rekam_medis[countOdontogram].approval_terapi!="0" && response.api_result.data.rekam_medis[countOdontogram].approval_diagnosis!="0"){
+                                        if(validasi.status){
+                                            if (response.api_result.data.rekam_medis[countOdontogram].approval_terapi!="0" && response.api_result.data.rekam_medis[countOdontogram].approval_diagnosis!="0"){
                                                 button      = '<form method="POST" action="' + url_target + '">{{ csrf_field() }} {{ method_field("POST") }}' +
                                                                 '<input type="hidden" name="no_pasien" value="' + response.api_result.data.rekam_medis[countOdontogram].pasien[0].no_pasien + '"/>' +
                                                                 '<textarea type="hidden" name="data" style="display: none;">' + JSON.stringify(response.api_result.data.rekam_medis[countOdontogram].biaya) + '</textarea>' +
                                                                 '<button type="submit" class="btn btn-info btn-sm">Bayar</button>'
                                                             '</form>';
-                                        //     }else{
-                                        //         button      = '<form method="POST" action="' + url_target + '">{{ csrf_field() }} {{ method_field("POST") }}' +
-                                        //                         '<input type="hidden" name="no_pasien" value="' + response.api_result.data.rekam_medis[countOdontogram].pasien[0].no_pasien + '"/>' +
-                                        //                         '<textarea type="hidden" name="data" style="display: none;">' + JSON.stringify(response.api_result.data.rekam_medis[countOdontogram].biaya) + '</textarea>' +
-                                        //                         '<button type="submit" class="btn btn-info btn-sm" disabled>Bayar</button>'
-                                        //                     '</form>';
-                                        //     }
-                                        // }else{
-                                        //     button      = '<form method="POST" action="' + url_target + '">{{ csrf_field() }} {{ method_field("POST") }}' +
-                                        //                         '<input type="hidden" name="no_pasien" value="' + response.api_result.data.rekam_medis[countOdontogram].pasien[0].no_pasien + '"/>' +
-                                        //                         '<textarea type="hidden" name="data" style="display: none;">' + JSON.stringify(response.api_result.data.rekam_medis[countOdontogram].biaya) + '</textarea>' +
-                                        //                         '<button type="submit" class="btn btn-info btn-sm" disabled>Bayar</button>'
-                                        //                     '</form>';
-                                        // } 
+                                            }else{
+                                                button      = '<form method="POST" action="' + url_target + '">{{ csrf_field() }} {{ method_field("POST") }}' +
+                                                                '<input type="hidden" name="no_pasien" value="' + response.api_result.data.rekam_medis[countOdontogram].pasien[0].no_pasien + '"/>' +
+                                                                '<textarea type="hidden" name="data" style="display: none;">' + JSON.stringify(response.api_result.data.rekam_medis[countOdontogram].biaya) + '</textarea>' +
+                                                                '<button type="submit" class="btn btn-info btn-sm" disabled>Bayar</button>'
+                                                            '</form>';
+                                            }
+                                        }else{
+                                            button      = '<form method="POST" action="' + url_target + '">{{ csrf_field() }} {{ method_field("POST") }}' +
+                                                                '<input type="hidden" name="no_pasien" value="' + response.api_result.data.rekam_medis[countOdontogram].pasien[0].no_pasien + '"/>' +
+                                                                '<textarea type="hidden" name="data" style="display: none;">' + JSON.stringify(response.api_result.data.rekam_medis[countOdontogram].biaya) + '</textarea>' +
+                                                                '<button type="submit" class="btn btn-info btn-sm" disabled>Bayar</button>'
+                                                            '</form>';
+                                        } 
 
                                         let addTableRow     =   '<tr>' +
                                                                     '<td>' + (countOdontogram + 1) + '</td>' + 
