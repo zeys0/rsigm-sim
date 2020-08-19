@@ -9,7 +9,7 @@
                     "name": "dokter_id"
                 },
                 {
-                    "type": "selects.dokter",
+                    "type": "selects.perawat",
                     "label": "Nama Perawat",
                     "name": "perawat_id"
                 },
