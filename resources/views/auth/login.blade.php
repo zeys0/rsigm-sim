@@ -84,12 +84,12 @@
                             <span class="input-icon-addon">
                                 <i class="icon-user"></i>
                             </span>
-                            <input id="email" type="text"
-                                class="form-control{{ $errors->has('email') ? ' is-invalid' : '' }}" name="email"
-                                value="{{ old('email') }}" placeholder="Email" required autofocus>
-                            @if ($errors->has('email'))
+                            <input id="username" type="text"
+                                class="form-control{{ $errors->has('username') ? ' is-invalid' : '' }}" name="username"
+                                value="{{ old('username') }}" placeholder="Username" required autofocus>
+                            @if ($errors->has('username'))
                             <span class="invalid-feedback" role="alert">
-                                <strong>{{ $errors->first('email') }}</strong>
+                                <strong>{{ $errors->first('username') }}</strong>
                             </span>
                             @endif
                         </div>
