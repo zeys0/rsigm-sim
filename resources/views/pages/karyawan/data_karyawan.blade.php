@@ -113,6 +113,7 @@
                 </form>
             </div>
             <div class="modal-footer">
+                <span>Catatan : <br>Untuk karyawan baru secara otomatis password default sama dengan Username.</span>
                 <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Kembali</button>
                 <button id="btn-simpan" type="button" class="btn btn-primary">Simpan</button>
             </div>
