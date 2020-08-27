@@ -72,7 +72,7 @@
                                 <label class="col-md-5 col-form-label" style="text-align: left;">Nomor Mahasiswa</label>
                                 <div class="col-md-7 p-0">
                                     <input type="text" id="nomor_mahasiswa" name="nomor_mahasiswa" class="form-control input-full required" placeholder="Nomor Mahasiswa" required data-parsley-errors-messages-disabled>
-                                </div>
+                                 </div>
                             </div>
                             <div class="form-group form-inline">
                                 <label class="col-md-5 col-form-label" style="text-align: left;">Email Mahasiswa</label>
@@ -85,6 +85,7 @@
                 </form>
             </div>
             <div class="modal-footer">
+                <span>Catatan : <br>Untuk mahasiswa baru secara otomatis password default sama dengan Nomor Mahasiswa.</span>
                 <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Batal</button>
                 <button id="btn-simpan" type="button" class="btn btn-primary">Simpan</button>
             </div>
