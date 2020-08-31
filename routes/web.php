@@ -273,7 +273,7 @@ Route::group(
                                 Route::post('/dataRiwayatOdontogram', 'RekamMedisController@dataRiwayatOdontogram');
                             }
                         );
-                        
+
 
                         Route::prefix('masterSpesialis')->group(
                             function () {
@@ -283,7 +283,6 @@ Route::group(
                                 Route::delete('delete/{id}', 'SpesialisController@deleteHalaman');
                                 Route::put('update/{id}', 'SpesialisController@updateHalaman');
                                 Route::get('getDataHalaman', 'SpesialisController@getDataHalaman');
-
                             }
                         );
                     }
@@ -390,7 +389,7 @@ Route::group(
                 );
 
                 Route::prefix('laporanKeuangan')->group(
-                    function () {                        
+                    function () {
                         Route::prefix('penerimaan')->group(
                             function () {
                                 Route::post('data', 'LaporanKeuanganController@penerimaanData');
@@ -409,7 +408,6 @@ Route::group(
                                 Route::get('/{bulan?}/{tahun?}', 'LaporanKeuanganController@jasaMedis');
                             }
                         );
-
                     }
                 );
             }
@@ -631,7 +629,7 @@ Route::group(
                         Route::post('/data', 'DireksiController@dataSettingApproval');
                         Route::post('/store', 'DireksiController@storeSettingApproval');
                         Route::put('/update/{id}', 'DireksiController@updateSettingApproval');
-                        Route::delete('/delete/{id}', 'DireksiController@destroySettingApproval'); 
+                        Route::delete('/delete/{id}', 'DireksiController@destroySettingApproval');
                     }
                 );
 
@@ -639,10 +637,9 @@ Route::group(
                     function () {
                         Route::get('', 'PendaftaranController@tarifPendaftaranIndex');
                         Route::post('updateTarifPendaftaran', 'PendaftaranController@tarifPendaftaranUpdate');
-
                     }
                 );
-                Route::get('getKaryawan', 'KaryawanController@getKaryawan'); 
+                Route::get('getKaryawan', 'KaryawanController@getKaryawan');
             }
         );
     }
