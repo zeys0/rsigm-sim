@@ -49,12 +49,12 @@ class MasterJenisTarifRepository
                     return '<div class="btn-group">
                     <button id="btn-ubah" class="btn btn-xs btn-warning"
                         data-id="'              . $data->id           . '"
-                        data-nama="'              . $data->nama_tarif_jenis           . '"
+                        data-nama="'              . $data->nama_tarif_jenis . '"
                         ><i class="icon-note"></i></button>
                     <button id="btn-hapus" class="btn btn-xs btn-danger"
-                        data-id="'              . $data->id         . '"
+                        data-id="'              . $data->id . '"
                         ><i class="icon-trash"></i></button>
-                </div>'
+                </div>';
                 }
 
             )
