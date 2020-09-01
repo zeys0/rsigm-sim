@@ -285,6 +285,16 @@ Route::group(
                                 Route::get('getDataHalaman', 'SpesialisController@getDataHalaman');
                             }
                         );
+
+                        Route::prefix('tarifjenis')->group(
+                            function () {
+                                Route::get('', 'TarifJenisController@index');
+                                Route::post('/getData', 'TarifJenisController@getData');
+                                Route::post('/createData', 'TarifJenisController@createData');
+                                Route::post('/editData', 'TarifJenisController@editData');
+                                Route::post('/deleteData', 'TarifJenisController@deleteData');
+                            }
+                        );
                     }
                 );
 

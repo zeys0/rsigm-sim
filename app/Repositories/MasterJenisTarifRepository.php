@@ -17,26 +17,95 @@ class MasterJenisTarifRepository
 
     public function createJenisTarif($request)
     {
-        return MasterJenisTarif::create(
-            [
-                'nama_tarif_jenis' => $request->nama_tarif_jenis
-            ]
-        );
-    }
-
-    public function editJenisTarif($request)
-    {
-        return MasterJenisTarif::where('id', '=', $request->id)
-            ->update(
+        if (MasterJenisTarif::where('nama_tarif_jenis', $request->nama_tarif_jenis)->count() == 0) {
+            $action = MasterJenisTarif::create(
                 [
                     'nama_tarif_jenis' => $request->nama_tarif_jenis
                 ]
             );
+            if ($action) {
+                $res = [
+                    'status' => true,
+                    'message' => 'Berhasil Menambahkan Data',
+                    'notes' => '',
+                    'icon' => 'success'
+                ];
+            } else {
+                $res = [
+                    'status' => false,
+                    'message' => 'Gagal Menambahkan Data',
+                    'notes' => '',
+                    'icon' => 'error'
+                ];
+            }
+        } else {
+            $res = [
+                'status' => false,
+                'message' => 'Nama Traif Jenis sudah tersedia',
+                'notes' => '',
+                'icon' => 'error'
+            ];
+        }
+
+        return $res;
+    }
+
+    public function editJenisTarif($request)
+    {
+        if (MasterJenisTarif::where('nama_tarif_jenis', $request->nama_tarif_jenis)->whereNotIn('id', [$request->id])->count() == 0) {
+            $action = MasterJenisTarif::where('id', '=', $request->id)
+                ->update(
+                    [
+                        'nama_tarif_jenis' => $request->nama_tarif_jenis
+                    ]
+                );
+            if ($action) {
+                $res = [
+                    'status' => true,
+                    'message' => 'Berhasil Mengedit Data',
+                    'notes' => '',
+                    'icon' => 'success'
+                ];
+            } else {
+                $res = [
+                    'status' => false,
+                    'message' => 'Gagal Mengedit Data',
+                    'notes' => '',
+                    'icon' => 'error'
+                ];
+            }
+        } else {
+            $res = [
+                'status' => false,
+                'message' => 'Nama Tarif Jenis sudah ada',
+                'notes' => '',
+                'icon' => 'error'
+            ];
+        }
+
+        return $res;
     }
 
     public function deleteJenisTarif($request)
     {
-        return MasterJenisTarif::where('id', '=', $request->id)->delete();
+        $action = MasterJenisTarif::where('id', '=', $request->id)->delete();
+        if ($action) {
+            $res = [
+                'status' => true,
+                'message' => 'Berhasil Menghapus Data',
+                'notes' => '',
+                'icon' => 'success'
+            ];
+        } else {
+            $res = [
+                'status' => false,
+                'message' => 'Gagal Menghapus Data',
+                'notes' => '',
+                'icon' => 'error'
+            ];
+        }
+
+        return $res;
     }
 
     public function getDataJenisTarif()
@@ -47,11 +116,11 @@ class MasterJenisTarifRepository
                 'action',
                 function ($data) {
                     return '<div class="btn-group">
-                    <button id="btn-ubah" class="btn btn-xs btn-warning"
+                    <button id="btn-ubah" class="btn btn-xs btn-warning btn-ubah"
                         data-id="'              . $data->id           . '"
                         data-nama="'              . $data->nama_tarif_jenis . '"
                         ><i class="icon-note"></i></button>
-                    <button id="btn-hapus" class="btn btn-xs btn-danger"
+                    <button id="btn-hapus" class="btn btn-xs btn-danger btn-hapus"
                         data-id="'              . $data->id . '"
                         ><i class="icon-trash"></i></button>
                 </div>';
