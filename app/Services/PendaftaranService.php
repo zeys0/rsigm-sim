@@ -508,4 +508,14 @@ class PendaftaranService
 
         return $pendaftaranId;
     }
+
+    public function validatePasienFromOldSim($request)
+    {
+        return true;
+    }
+
+    public function createPendaftaranFromOldSim($request)
+    {
+        return true;
+    }
 }

@@ -290,17 +290,19 @@
                         </div>
                       </div>
                       <div class="col-md-6">
+                        <input type="hidden" id="source-data-pasien" value='{{ url("master/optionPasien") }}'>
+                        <input type="hidden" id="source-get-data-pasien" value='{{ url("master/getDetailPasien?id=") }}'>
                         <div class="form-check" style="justify-content: left;">
                           <label class="form-radio-label">
-                            <input class="form-radio-input" type="radio" id="sistem-baru" name="source-data" value="baru" checked>
+                            <input class="form-radio-input" type="radio" id="sistem-baru" name="source_data" value="baru" checked onclick="switchSource(this)">
                             <span class="form-radio-sign"> &nbsp;&nbsp;Sistem Baru</span>
                           </label><br>
                           <label class="form-radio-label">
-                            <input class="form-radio-input" type="radio" id="sistem-lama" name="source-data" value="lama">
+                            <input class="form-radio-input" type="radio" id="sistem-lama" name="source_data" value="lama"  onclick="switchSource(this)">
                             <span class="form-radio-sign"> &nbsp;&nbsp;Sistem Lama</span>
                           </label><br>
                           <label class="form-radio-label">
-                            <input class="form-radio-input" type="radio" id="sistem-integrasi" name="source-data" value="integrasi">
+                            <input class="form-radio-input" type="radio" id="sistem-integrasi" name="source_data" value="integrasi">
                             <span class="form-radio-sign"> &nbsp;&nbsp;Klinik Integrasi</span>
                           </label>
                         </div>
@@ -899,7 +901,7 @@
     function writeInformationPasien() {
         if ($('#pasien_id').val() != null) {
             $.ajax({
-                url: "{{ url('master/getDetailPasien?id=') }}" + $('#pasien_id').val(),
+                url: $('#source-get-data-pasien').val() + $('#pasien_id').val(),
                 type: "get",
                 success: function (response) {
                     var informasi1 = '<b>' + response.nama + '</b><br>' +
@@ -1119,7 +1121,7 @@
 
     $('#pasien_id').select2({
         ajax: {
-            url: '{{ url("master/optionPasien") }}',
+            url: $('#source-data-pasien').val(),
             dataType: 'json',
             delay: 500,
             data: function (params) {
@@ -1138,7 +1140,7 @@
                     }
                 };
             },
-            cache: true
+            cache: false
         },
         placeholder: '-- Pilih Nama Pasien --',
         minimumInputLength: 0,
@@ -1458,6 +1460,45 @@
         $('#field-pendaftaran').show();
       @endif
       $('#button-action').show();
-    })
+    });
+
+    function switchSource(from) {
+      if(from.value == 'lama') {
+        $('#source-data-pasien').val("{{ url('master/optionPasienLama') }}");
+        $('#source-get-data-pasien').val("{{ url('master/getDetailPasienLama?id=') }}");
+      } else if (from.value == 'baru') {
+        $('#source-data-pasien').val("{{ url('master/optionPasien') }}");
+        $('#source-get-data-pasien').val('{{ url("master/getDetailPasien?id=") }}');
+      }
+      // $('#pasien_id').select2({
+      //   ajax: {
+      //       url: $('#source-data-pasien').val(),
+      //       dataType: 'json',
+      //       delay: 500,
+      //       data: function (params) {
+      //           return {
+      //               q: params.term, // search term
+      //               page: 30
+      //           };
+      //       },
+      //       processResults: function (data, params) {
+      //           params.page = params.page || 1;
+
+      //           return {
+      //               results: data.items,
+      //               pagination: {
+      //                   more: (params.page * 30) < data.total_count
+      //               }
+      //           };
+      //       },
+      //       cache: false
+      //   },
+      //   placeholder: '-- Pilih Nama Pasien --',
+      //   minimumInputLength: 0,
+      //   templateResult: formatRepo,
+      //   templateSelection: formatRepoSelection 
+      // });
+      // writeInformationPasien();
+    }
 </script>
 @endpush

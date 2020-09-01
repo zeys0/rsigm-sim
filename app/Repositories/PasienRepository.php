@@ -3,6 +3,7 @@
 namespace App\Repositories;
 
 use App\Pasien;
+use App\PasienSimLama;
 use DB;
 use Illuminate\Http\Request;
 
@@ -115,5 +116,17 @@ class PasienRepository
                 'pendidikan_id' => $request->pendidikan_id
             ]
         )->id;
+    }
+
+    public function getPasienSimLama($query = null, $limit, $offset = 0)
+    {
+        if ( $query ) {
+            return PasienSimLama::select('id', 'nm', 'almt', 'tgl_lhr', 'telp', 'kd')
+                        ->where('del', '=', false)
+                        ->where(DB::raw('UPPER(nm)'), 'like', '%'.strtoupper($query).'%')
+                        ->offset($offset)
+                        ->limit($limit)
+                        ->get();
+        }
     }
 }

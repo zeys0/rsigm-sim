@@ -12,6 +12,8 @@ use App\Http\Responses\SelectOptionResponse;
 
 use App\Karyawan;
 use App\Pasien;
+use App\PasienSimLama;
+use Spipu\Html2Pdf\Tag\Svg\Rect;
 
 class SelectOptionController extends Controller
 {
@@ -55,5 +57,18 @@ class SelectOptionController extends Controller
         $dataMahasiswaSelectOption = $mahasiswaRepository->getMahasiswaByName($request->q, $request->page);
 
         return new SelectOptionResponse($dataMahasiswaSelectOption);
+    }
+
+    public function dataPasienSimLama(Request $request, PasienRepository $pasienRepository)
+    {
+        $dataPasienLama = $pasienRepository->getPasienSimLama($request->q, $request->page);
+        
+        return new SelectOptionResponse($dataPasienLama);
+    }
+
+    public function getDetailPasienLama(Request $request)
+    {
+        $pasienLama = PasienSimLama::where('id', '=' ,$request->id)->first();
+        return response()->json($pasienLama);
     }
 }

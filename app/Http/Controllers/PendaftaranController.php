@@ -221,8 +221,13 @@ class PendaftaranController extends Controller
     {
         try {
             DB::beginTransaction();
-            $pendaftaranService->validateNewPasien($request);
-            $pendaftaranId = $pendaftaranService->createPendaftaran($request);
+            if ($request->source_data == 'lama') {
+                $pendaftaranService->validatePasienFromOldSim($request);
+                $pendaftaranId = $pendaftaranService->createPendaftaranFromOldSim($request);
+            } else {
+                $pendaftaranService->validateNewPasien($request);
+                $pendaftaranId = $pendaftaranService->createPendaftaran($request);
+            }
             DB::commit();
             $data = LogPendaftaran::with('pasien')->where('id', $pendaftaranId)->first();
             $response = array(
