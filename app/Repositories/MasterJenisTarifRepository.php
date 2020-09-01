@@ -41,7 +41,7 @@ class MasterJenisTarifRepository
         } else {
             $res = [
                 'status' => false,
-                'message' => 'Nama Traif Jenis sudah tersedia',
+                'message' => 'Nama Jenis Tarif sudah tersedia',
                 'notes' => '',
                 'icon' => 'error'
             ];
@@ -77,7 +77,7 @@ class MasterJenisTarifRepository
         } else {
             $res = [
                 'status' => false,
-                'message' => 'Nama Tarif Jenis sudah ada',
+                'message' => 'Nama Jenis Tarif sudah ada',
                 'notes' => '',
                 'icon' => 'error'
             ];

@@ -286,7 +286,7 @@ Route::group(
                             }
                         );
 
-                        Route::prefix('tarifjenis')->group(
+                        Route::prefix('jenistarif')->group(
                             function () {
                                 Route::get('', 'TarifJenisController@index');
                                 Route::post('/getData', 'TarifJenisController@getData');

@@ -89,7 +89,7 @@
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
-                url: "{{  url('admin/tarifjenis/getData') }}",
+                url: "{{  url('admin/jenistarif/getData') }}",
                 method: 'POST',
             },
             columns: [{
@@ -131,7 +131,7 @@
         $('#tarifjenisModalLabel').html('Tambah Data');
         $('#btn-simpan').html('Tambah Data');
         $('#id_tarif').val(null);
-        $('#formdata').attr('action', "{{ url('admin/tarifjenis/createData') }}");
+        $('#formdata').attr('action', "{{ url('admin/jenistarif/createData') }}");
         $('#nama_tarif_jenis').focus();
     });
 
@@ -144,7 +144,7 @@
         $('#btn-simpan').html('Simpan Data');
         $('#id_tarif').val($(this).data('id'));
         $('#nama_tarif_jenis').val($(this).data('nama'));
-        $('#formdata').attr('action', "{{ url('admin/tarifjenis/editData') }}");
+        $('#formdata').attr('action', "{{ url('admin/jenistarif/editData') }}");
         $('#nama_tarif_jenis').focus();
     });
 
@@ -173,7 +173,7 @@
                 $.ajax({
                     type: 'ajax',
                     method: 'post',
-                    url: '{{ url("admin/tarifjenis/deleteData") }}',
+                    url: '{{ url("admin/jenistarif/deleteData") }}',
                     data: {
                         "_token": "{{ csrf_token() }}",
                         "id": id
@@ -194,9 +194,9 @@
 
     function simpanData() {
         if ($('#id_tarif').val() == '') {
-            var url = "{{ url('admin/tarifjenis/createData') }}";
+            var url = "{{ url('admin/jenistarif/createData') }}";
         } else {
-            var url = "{{ url('admin/tarifjenis/editData') }}";
+            var url = "{{ url('admin/jenistarif/editData') }}";
         }
         var data = $('#formdata').serialize();
         $('#overlay').show();
