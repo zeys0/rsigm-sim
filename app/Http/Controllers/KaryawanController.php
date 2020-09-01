@@ -10,6 +10,7 @@ use App\Http\Responses\SelectOptionResponse;
 
 use App\Karyawan;
 use App\MasterSpesialis;
+use App\UsersGroups;
 
 class KaryawanController extends Controller
 {
@@ -17,8 +18,9 @@ class KaryawanController extends Controller
     public function index() 
     {
         $spesialis = MasterSpesialis::get();
+        $hakAkses = UsersGroups::where('deleted_at', '=', null)->get();
 
-        return view('pages.karyawan.data_karyawan', compact('spesialis'));
+        return view('pages.karyawan.data_karyawan', compact('spesialis', 'hakAkses'));
     }
  
     public function create(Request $request)
@@ -27,7 +29,7 @@ class KaryawanController extends Controller
             'nomor_induk'   => 'required|unique:users,username',
             'nama'          => 'required',
             'tipe'          => 'required',
-            'email'         => 'required|unique:users,email'
+            'email'         => 'required|unique:users,email',
         );
 
         $validator = Validator::make($request->all(), $validasi);
@@ -37,7 +39,7 @@ class KaryawanController extends Controller
                 ->json(
                     [
                         'status' => false,
-                        'message'   => 'Simpan data gagal. Username atau email sudah pernah digunakan!'
+                        'message'   => json_encode($validator->fails())
                     ]
                 );
         }
@@ -49,7 +51,8 @@ class KaryawanController extends Controller
                 'password'      => bcrypt($request->nomor_induk),
                 'name'          => $request->nama,
                 'tipe'          => $request->tipe,
-                'spesialis_id'  => $request->spesialis ? $request->spesialis : null
+                'spesialis_id'  => $request->spesialis ? $request->spesialis : null,
+                'users_groups_id' => $request->hak_akses
             ]
         );
 
@@ -95,7 +98,8 @@ class KaryawanController extends Controller
                         'email'        => $request->email,
                         'username'     => $request->nomor_induk,
                         'tipe'         => $request->tipe, 
-                        'spesialis_id' => $request->spesialis ? $request->spesialis : null
+                        'spesialis_id' => $request->spesialis ? $request->spesialis : null,
+                        'users_groups_id' => $request->hak_akses
                     ]
                 );
             
@@ -160,6 +164,7 @@ class KaryawanController extends Controller
                                     data-email="'           . $data->email        . '"
                                     data-tipe="'            . $data->tipe         . '"
                                     data-spesialis="'       . $data->spesialis_id . '"
+                                    data-hakakses="'        . $data->users_groups_id . '"
                                     ><i class="icon-note"></i></button>
                                 <button id="btn-hapus" class="btn btn-xs btn-danger"
                                     data-id="'              . $data->id         . '"

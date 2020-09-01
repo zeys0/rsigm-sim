@@ -289,6 +289,22 @@
                           </div>
                         </div>
                       </div>
+                      <div class="col-md-6">
+                        <div class="form-check" style="justify-content: left;">
+                          <label class="form-radio-label">
+                            <input class="form-radio-input" type="radio" id="sistem-baru" name="source-data" value="baru" checked>
+                            <span class="form-radio-sign"> &nbsp;&nbsp;Sistem Baru</span>
+                          </label><br>
+                          <label class="form-radio-label">
+                            <input class="form-radio-input" type="radio" id="sistem-lama" name="source-data" value="lama">
+                            <span class="form-radio-sign"> &nbsp;&nbsp;Sistem Lama</span>
+                          </label><br>
+                          <label class="form-radio-label">
+                            <input class="form-radio-input" type="radio" id="sistem-integrasi" name="source-data" value="integrasi">
+                            <span class="form-radio-sign"> &nbsp;&nbsp;Klinik Integrasi</span>
+                          </label>
+                        </div>
+                      </div>
                     </div>
                     <div class="col-md-12 col-12 row">
                       <div class="col-md-6">

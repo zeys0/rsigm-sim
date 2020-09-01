@@ -108,6 +108,18 @@
                                     </select>
                                 </div>
                             </div>
+                            <div class="form-group form-inline">
+                                <label for="hak_akses" class="col-md-4 col-form-label" style="text-align:left;">
+                                Hak akses</label>
+                                <div class="col-md-8 p-0">
+                                    <select name="hak_akses" id="hak_akses" class="form-control select2 required" style="width: 100%;" placeholder='Pilih Hak Akses'>
+                                        <option value="0">Tidak ada</option>
+                                        @foreach($hakAkses as $akses)
+                                            <option value="{{ $akses->id }}">{{ $akses->groups_name }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </form>
@@ -186,11 +198,13 @@
             $('#nama').val($(this).data('nama'));
             $('#email').val($(this).data('email'));
             $('#tipe').val($(this).data('tipe'));
+            $('#hak_akses').val($(this).data('hakakses'));
             $('#btn-simpan').removeAttr('disabled');
             $('#form-detail').parsley().validate();
             $('#modal-detail').modal('show');
             $('#nomor_induk').select();
             $('#nomor_induk').focus();
+            $('.select2').trigger('change');
         });
 
         $('#tabel-data').on('click', '#btn-hapus', function () {
