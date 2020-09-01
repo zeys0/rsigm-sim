@@ -12,9 +12,7 @@
                 <h2 class="text-white pb-2 fw-bold">Tarif Jenis</h2>
             </div>
             <div class="ml-md-auto py-2 py-md-0">
-                <button type="button" id="btn-tambah" class="btn btn-white btn-border btn-round mr-2"
-                    style="border: 2px solid white !important; margin-bottom: 10px;">
-                    Tambah Data
+                <button type="button" id="btn-tambah" class="btn btn-white btn-border btn-round mr-2" style="border: 2px solid white !important; margin-bottom: 10px;">Tambah Data
                 </button>
             </div>
         </div>
@@ -58,8 +56,7 @@
                     <input type="hidden" name="id" id="id_tarif">
                     <div class="form-group">
                         <label for="nama_tarif_jenis">Nama Tarif Jenis</label>
-                        <input type="text" name="nama_tarif_jenis" id="nama_tarif_jenis" placeholder="Nama Tarif Jenis"
-                            class='form-control'>
+                        <input type="text" name="nama_tarif_jenis" id="nama_tarif_jenis" placeholder="Nama Tarif Jenis" class='form-control'>
                     </div>
                 </form>
             </div>
@@ -92,23 +89,10 @@
                 url: "{{  url('admin/jenistarif/getData') }}",
                 method: 'POST',
             },
-            columns: [{
-                    data: 'DT_RowIndex',
-                    width: '40px',
-                    class: 'text-center',
-                    orderable: false,
-                    searchable: false
-                },
-                {
-                    data: 'nama_tarif_jenis'
-                },
-                {
-                    data: 'action',
-                    width: '50px',
-                    class: 'text-center',
-                    orderable: false,
-                    searchable: false
-                }
+            columns: [
+                { data: 'DT_RowIndex', width: '40px', class: 'text-center', orderable: false, searchable: false },
+                { data: 'nama_tarif_jenis' },
+                { data: 'action', width: '50px', class: 'text-center', orderable: false, searchable: false }
             ]
         });
     }
