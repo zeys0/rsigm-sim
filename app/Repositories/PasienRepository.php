@@ -3,6 +3,8 @@
 namespace App\Repositories;
 
 use App\Pasien;
+use App\PasienPekerjaan;
+use App\PasienPendidikan;
 use App\PasienSimLama;
 use DB;
 use Illuminate\Http\Request;
@@ -128,5 +130,35 @@ class PasienRepository
                         ->limit($limit)
                         ->get();
         }
+    }
+
+    public function createWithOld($request)
+    {
+        $pasienLama = PasienSimLama::where('id', $request->pasien_id)->first();
+        $pekerjaan = PasienPekerjaan::where('pekerjaan', 'LIKE', '%' . $pasienLama->kerja . '%')->first()->id;
+        $pendidikan = PasienPendidikan::where('pendidikan', 'LIKE', '%' . $pasienLama->pend . '%')->first()->id;
+        $ktp = ($pendidikan->jn_idn == 'ktp') ? abs($pendidikan->no_idn) : '0';
+        return Pasien::create(
+            [
+                'nama' => $pasienLama->nm,
+                'nomor_rm' => $pasienLama->kd,
+                'alamat' => $pasienLama->almt,
+                'agama' => $pasienLama->agama,
+                'golongan_darah' => $pasienLama->gol_drh,
+                'tanggal_lahir' => date('Y-m-d', strtotime($pasienLama->tgl_lhr)),
+                'kelamin' => $pasienLama->kelamin,
+                'status_pernikahan' => $pasienLama->stat_nkh,
+                'pekerjaan' => $pasienLama->kerja,
+                'telp' => $pasienLama->telp,
+                'ktp' => ((!empty($ktp)) ? $ktp : ''),
+                'sim' => ((!empty($pasienLama->sim)) ? $pasienLama->sim : ''),
+                'passport' => ((!empty($pasienLama->passport)) ? $pasienLama->passport : ''),
+                'alergi' => $pasienLama->alergi,
+                'kelurahan_id' => ((!empty($pasienLama->id_kel)) ? $pasienLama->id_kel : '0') ,
+                'pekerjaan_id' => $pekerjaan ?? 0,
+                'pendidikan_id' => $pendidikan ?? 0,
+                'old_id' => $pasienLama->id
+            ]
+        );
     }
 }

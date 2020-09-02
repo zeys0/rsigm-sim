@@ -993,7 +993,7 @@
     }
 
     $('#pasien_id').on('change', function () {
-      writeInformationPasien();
+      // writeInformationPasien();
       alertOralScreening();
     });
 
@@ -1470,34 +1470,34 @@
         $('#source-data-pasien').val("{{ url('master/optionPasien') }}");
         $('#source-get-data-pasien').val('{{ url("master/getDetailPasien?id=") }}');
       }
-      // $('#pasien_id').select2({
-      //   ajax: {
-      //       url: $('#source-data-pasien').val(),
-      //       dataType: 'json',
-      //       delay: 500,
-      //       data: function (params) {
-      //           return {
-      //               q: params.term, // search term
-      //               page: 30
-      //           };
-      //       },
-      //       processResults: function (data, params) {
-      //           params.page = params.page || 1;
+      $('#pasien_id').select2({
+        ajax: {
+            url: $('#source-data-pasien').val(),
+            dataType: 'json',
+            delay: 500,
+            data: function (params) {
+                return {
+                    q: params.term, // search term
+                    page: 30
+                };
+            },
+            processResults: function (data, params) {
+                params.page = params.page || 1;
 
-      //           return {
-      //               results: data.items,
-      //               pagination: {
-      //                   more: (params.page * 30) < data.total_count
-      //               }
-      //           };
-      //       },
-      //       cache: false
-      //   },
-      //   placeholder: '-- Pilih Nama Pasien --',
-      //   minimumInputLength: 0,
-      //   templateResult: formatRepo,
-      //   templateSelection: formatRepoSelection 
-      // });
+                return {
+                    results: data.items,
+                    pagination: {
+                        more: (params.page * 30) < data.total_count
+                    }
+                };
+            },
+            cache: false
+        },
+        placeholder: '-- Pilih Nama Pasien --',
+        minimumInputLength: 0,
+        templateResult: formatRepo,
+        templateSelection: formatRepoSelection 
+      });
       // writeInformationPasien();
     }
 </script>
