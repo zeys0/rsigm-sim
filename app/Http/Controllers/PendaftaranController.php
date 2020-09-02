@@ -208,10 +208,10 @@ class PendaftaranController extends Controller
                                     data-nikah="' . $dataPendaftaranPasien->pasien->status_pernikahan . '"
                                     data-telp="' . $dataPendaftaranPasien->pasien->telp . '"
                                     data-alamat="' . $dataPendaftaranPasien->pasien->alamat . '"
-                                    data-kelurahan="' . $dataPendaftaranPasien->pasien->wilayah_kelurahan->nama . '"
-                                    data-kecamatan="' . $dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->nama . '"
-                                    data-kota="' . $dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->nama . '"
-                                    data-provinsi="' . $dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi->nama . '"
+                                    data-kelurahan="' . ((isset($dataPendaftaranPasien->pasien->wilayah_kelurahan)) ? $dataPendaftaranPasien->pasien->wilayah_kelurahan->nama : '') . '"
+                                    data-kecamatan="' . ((isset($dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan)) ? $dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->nama : '') . '"
+                                    data-kota="' . ((isset($dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota)) ? $dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->nama : '') . '"
+                                    data-provinsi="' . ((isset($dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi)) ? $dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi->nama : '') . '"
                                     >
                     <i class="la flaticon-search-2"></i> 
                 </a>';

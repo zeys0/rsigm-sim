@@ -993,7 +993,7 @@
     }
 
     $('#pasien_id').on('change', function () {
-      // writeInformationPasien();
+      writeInformationPasien();
       alertOralScreening();
     });
 
@@ -1118,7 +1118,7 @@
     function formatRepoSupervisorSelection(repo) {
       return repo.name || repo.name;
     }
-
+    
     $('#pasien_id').select2({
         ajax: {
             url: $('#source-data-pasien').val(),
@@ -1470,6 +1470,8 @@
         $('#source-data-pasien').val("{{ url('master/optionPasien') }}");
         $('#source-get-data-pasien').val('{{ url("master/getDetailPasien?id=") }}');
       }
+      $('#pasien_id').select2('destroy');
+      //reinitialize select2
       $('#pasien_id').select2({
         ajax: {
             url: $('#source-data-pasien').val(),
@@ -1498,7 +1500,8 @@
         templateResult: formatRepo,
         templateSelection: formatRepoSelection 
       });
-      // writeInformationPasien();
+      $('#informasi1').empty(); 
+      $('#informasi2').empty();
     }
 </script>
 @endpush

@@ -137,7 +137,7 @@ class PasienRepository
         $pasienLama = PasienSimLama::where('id', $request->pasien_id)->first();
         $pekerjaan = PasienPekerjaan::where('pekerjaan', 'LIKE', '%' . $pasienLama->kerja . '%')->first()->id;
         $pendidikan = PasienPendidikan::where('pendidikan', 'LIKE', '%' . $pasienLama->pend . '%')->first()->id;
-        $ktp = ($pendidikan->jn_idn == 'ktp') ? abs($pendidikan->no_idn) : '0';
+        $ktp = ($pasienLama->jn_idn == 'ktp') ? abs($pasienLama->no_idn) : '0';
         return Pasien::create(
             [
                 'nama' => $pasienLama->nm,
