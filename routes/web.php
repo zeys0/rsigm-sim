@@ -55,6 +55,8 @@ Route::group(
                 Route::get('formPasienDetail', 'IgdController@formDetailPasien');
                 Route::get('showFormPasienDetail', 'PendaftaranController@showFormDetailPasien');
                 Route::post('storeRiwayat', 'RiwayatPasienController@dataRiwayatPasien');
+                Route::get('optionPasienLama', 'SelectOptionController@dataPasienSimLama');
+                Route::get('getDetailPasienLama', 'SelectOptionController@getDetailPasienLama');
             }
         );
 

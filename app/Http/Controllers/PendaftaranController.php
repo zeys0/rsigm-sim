@@ -171,6 +171,12 @@ class PendaftaranController extends Controller
                 }
             )
             ->addColumn(
+                'namaPasien',
+                function ($dataPendaftaranPasien) {
+                    return (isset($dataPendaftaranPasien->pasien->nama)) ? $dataPendaftaranPasien->pasien->nama :  '';
+                }
+            )
+            ->addColumn(
                 'instalasi',
                 function ($dataPendaftaranPasien) {
                     $getRiwayatPasienList   = $dataPendaftaranPasien->riwayat_pasien;
@@ -197,15 +203,15 @@ class PendaftaranController extends Controller
                                     data-norm="' . $dataPendaftaranPasien->pasien->nomor_rm . '"
                                     data-tglpendaftaran="' . $dataPendaftaranPasien->created_at . '"
                                     data-tgllhr="' . $dataPendaftaranPasien->pasien->tanggal_lahir . '"
-                                    data-nama="' . $dataPendaftaranPasien->pasien->nama . '"
+                                    data-nama="' .  $dataPendaftaranPasien->pasien->nama .'"
                                     data-kelamin="' . $dataPendaftaranPasien->pasien->kelamin . '"
                                     data-nikah="' . $dataPendaftaranPasien->pasien->status_pernikahan . '"
                                     data-telp="' . $dataPendaftaranPasien->pasien->telp . '"
                                     data-alamat="' . $dataPendaftaranPasien->pasien->alamat . '"
-                                    data-kelurahan="' . $dataPendaftaranPasien->pasien->wilayah_kelurahan->nama . '"
-                                    data-kecamatan="' . $dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->nama . '"
-                                    data-kota="' . $dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->nama . '"
-                                    data-provinsi="' . $dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi->nama . '"
+                                    data-kelurahan="' . ((isset($dataPendaftaranPasien->pasien->wilayah_kelurahan)) ? $dataPendaftaranPasien->pasien->wilayah_kelurahan->nama : '') . '"
+                                    data-kecamatan="' . ((isset($dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan)) ? $dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->nama : '') . '"
+                                    data-kota="' . ((isset($dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota)) ? $dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->nama : '') . '"
+                                    data-provinsi="' . ((isset($dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi)) ? $dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi->nama : '') . '"
                                     >
                     <i class="la flaticon-search-2"></i> 
                 </a>';
@@ -221,8 +227,20 @@ class PendaftaranController extends Controller
     {
         try {
             DB::beginTransaction();
-            $pendaftaranService->validateNewPasien($request);
-            $pendaftaranId = $pendaftaranService->createPendaftaran($request);
+            if ($request->source_data == 'lama') {
+                $pendaftaranId = $pendaftaranService->validatePasienFromOldSim($request);
+                if (!$pendaftaranId) {
+                    $response = array(
+                        'status' => false,
+                        'message' => 'Pasien sudah terdaftar di SIM Baru',
+                        'note' => '',
+                    );
+                    return response()->json($response);
+                }
+            } else {
+                $pendaftaranService->validateNewPasien($request);
+                $pendaftaranId = $pendaftaranService->createPendaftaran($request);
+            }
             DB::commit();
             $data = LogPendaftaran::with('pasien')->where('id', $pendaftaranId)->first();
             $response = array(
@@ -374,18 +392,18 @@ class PendaftaranController extends Controller
         LogFarmasiRepository $logFarmasiRepository,
         MasterDataService $masterDataService
     ) {
-        $logPendaftaran     = LogPendaftaran::where('id', '=', $id)->firstOrFail();        
+        $logPendaftaran     = LogPendaftaran::where('id', '=', $id)->firstOrFail();
         $logFarmasi         = LogFarmasi::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->first();
         $dataSpesialis      = array();
         $dataLog            = array();
         $dataLogId          = array();
         $dataLog[$id]       = 'Pendaftaran';
         $dataLogId[]        = $id;
-        
+
         $checkUnitTerpakai  = RiwayatPasien::where('log_pendaftaran_id', '=', $id)->get('unit_id')->pluck('unit_id');
         $unitList           = MasterUnit::where('deleted_at', '=', null)->whereNotIn('id', $checkUnitTerpakai)->where('rujukan', '=', 'Aktif')->get();
 
-        $teknikRadiologiList= MasterTindakan::where('type', '=', 'Radiologi')->get();
+        $teknikRadiologiList = MasterTindakan::where('type', '=', 'Radiologi')->get();
         $form               = array();
         $riwayatPasienList  = array();
 
@@ -422,7 +440,7 @@ class PendaftaranController extends Controller
 
                 case LogType::RADIOLOGI:
                     $dataSpesialis['nama']  = null;
-                $radiologiImage             = $logRadiologiRepository->getImage($riwayatPasien->log_id);
+                    $radiologiImage             = $logRadiologiRepository->getImage($riwayatPasien->log_id);
                     $log                    = $logRadiologiRepository->get($riwayatPasien->log_id);
                     $response = new RadiologiFormResponse(
                         $log,
@@ -467,7 +485,7 @@ class PendaftaranController extends Controller
                     $form[]                         = $response->toView();
                     $riwayatPasienList[]            = $riwayatPasien;
                     break;
-                
+
                 case LogType::KLINIK_INTEGRASI:
                     $dataSpesialis['nama'] = $riwayatPasien->master_unit->unit;
                     // dd($logKlinikIntegrasiRepository->get($riwayatPasien->log_id));
@@ -475,15 +493,15 @@ class PendaftaranController extends Controller
                         $logKlinikIntegrasiRepository->get($riwayatPasien->log_id),
                         $riwayatPasien
                     );
-                    
+
                     $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type . ' - ' . MasterUnit::where('id', '=', $riwayatPasien->unit_id)->first()->unit;
-                    
+
                     $dataLogId[] = $riwayatPasien->log_id;
-                    
+
                     $form[] = $response->toView();
-                    
+
                     $riwayatPasienList[] = $riwayatPasien;
-                    
+
                     break;
 
                 case LogType::FARMASI:
@@ -509,7 +527,7 @@ class PendaftaranController extends Controller
                     // Nothing
             }
         }
-        
+
         return view('pages.pasien.form_kunjungan_pasien', compact('form', 'riwayatPasienList', 'unitList', 'logPendaftaran', 'teknikRadiologiList', 'logFarmasi', 'logBilling'));
     }
 
@@ -577,7 +595,7 @@ class PendaftaranController extends Controller
 
     public function halamanLaporanKunjungan()
     {
-        return view('pages.pendaftaran.report_kunjungan'); 
+        return view('pages.pendaftaran.report_kunjungan');
     }
 
     public function dataLaporanKunjungan(Request $request, LogPendaftaranRepository $logPendaftaranRepository, DatatableService $datatableService)

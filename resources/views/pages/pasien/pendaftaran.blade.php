@@ -285,7 +285,7 @@
                 { data: 'nomor_pendaftaran',  class: 'text-center', width: '120px' },
                 { data: 'pasien.nomor_rm',    class: 'text-center', width: '110px' },
                 { data: 'created_at',         class: 'text-center', width: '140px' },
-                { data: 'pasien.nama'         },
+                { data: 'namaPasien'         },
                 { data: 'instalasi',          width: '200px',       orderable: false, searchable: false },
                 { data: 'action',             class: 'text-center', width: '20px', orderable: false, searchable: false }
             ]
@@ -337,8 +337,12 @@
             $('.kelamin').html(icon_jenis_kelamin + "" + element.kelamin);
             $('.status-nikah').html(icon_nikah + "" + element.nikah);
             $('.telp').html("<i class='icon-phone'></i> &nbsp;&nbsp;" + element.telp);
-            $('.alamat').html("<i class='icon-map'></i> &nbsp;&nbsp;" + element.alamat + ", " + element
-                .kelurahan + ", " + element.kecamatan + ", " + element.kota + ", " + element.provinsi);
+            if(element.kelurahan != '') {
+                $('.alamat').html("<i class='icon-map'></i> &nbsp;&nbsp;" + element.alamat + ", " + element
+                    .kelurahan + ", " + element.kecamatan + ", " + element.kota + ", " + element.provinsi);
+            } else {
+                $('.alamat').html("<i class='icon-map'></i> &nbsp;&nbsp;" + element.alamat);
+            }
             $('.modal-footer').html("<div class='btn-group'> " +
                 "<a href='/pendaftaran/cetaklabel/" + idPasien + "' class='btn btn-info' target='_blank'>" +
                 "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak label</a>" +

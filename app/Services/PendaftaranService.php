@@ -22,6 +22,7 @@ use DB;
 use Exception;
 use Illuminate\Http\Request;
 use App\Helpers\CustomHelpers;
+use App\PasienSimLama;
 use App\RiwayatPasien;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth as FacadesAuth;
@@ -80,9 +81,13 @@ class PendaftaranService
      * @return mixed
      * @throws Exception
      */
-    public function createPendaftaran(Request $request)
+    public function createPendaftaran(Request $request, $fromOld = false)
     {
-        $pasienId   = $request->pasien_id;
+        if($fromOld == true) {
+            $pasienId = $this->pasienRepository->createWithOld($request)->id;
+        } else {
+            $pasienId   = $request->pasien_id;
+        }
 
         if (empty($pasienId)) {
             $pasienId = $this->pasienRepository->create($request)->id;
@@ -507,5 +512,20 @@ class PendaftaranService
 
 
         return $pendaftaranId;
+    }
+
+    public function validatePasienFromOldSim($request)
+    {
+        try {
+            $pasienLama = PasienSimLama::where('id', '=', $request->pasien_id)->first();
+            if(Pasien::where('nama', $pasienLama->nm)->where('nomor_rm', $pasienLama->kd)->count() == 0) {
+                return $this->createPendaftaran($request, true);
+            } else {
+                return false;
+            }
+        } catch (\Exception $e) {
+            throw $e;
+            return false;
+        }
     }
 }

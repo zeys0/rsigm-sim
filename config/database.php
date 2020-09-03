@@ -108,6 +108,21 @@ return [
             'prefix' => '',
             'prefix_indexes' => true,
         ],
+
+        'pgsql_sim_lama' => [
+            'driver' => 'pgsql',
+            'url' => env('DATABASE_URL'),
+            'host' => env('DB_LAMA_HOST', '127.0.0.1'),
+            'port' => env('DB_LAMA_PORT', '5432'),
+            'database' => env('DB_LAMA_DATABASE', 'forge'),
+            'username' => env('DB_LAMA_USERNAME', 'forge'),
+            'password' => env('DB_LAMA_PASSWORD', ''),
+            'charset' => 'utf8',
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'schema' => 'rbac',
+            'sslmode' => 'prefer',
+        ],
     ],
 
     /*

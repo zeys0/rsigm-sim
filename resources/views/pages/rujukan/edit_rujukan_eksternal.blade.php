@@ -55,10 +55,12 @@
                             <span><i class="icon-phone"></i>&nbsp;&nbsp;{{$logPendaftaran->pasien->telp}}</span><br>
                             <span><i class="icon-map"></i>&nbsp;&nbsp;
                                 {{$logPendaftaran->pasien->alamat}},&nbsp;
+                                @if($logPendaftaran->pasien->wilayah_kelurahan != null)
                                 {{$logPendaftaran->pasien->wilayah_kelurahan->nama}},&nbsp;
                                 {{$logPendaftaran->pasien->wilayah_kelurahan->wilayah_kecamatan->nama}},&nbsp;
                                 {{$logPendaftaran->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->nama}},&nbsp;
                                 {{$logPendaftaran->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi->nama}}
+                                @endif
                             </span><br>
                         </div>
                         <!-- <div class="col-md-4 col-12">
