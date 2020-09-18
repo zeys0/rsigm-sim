@@ -203,7 +203,7 @@ class PendaftaranController extends Controller
                                     data-norm="' . $dataPendaftaranPasien->pasien->nomor_rm . '"
                                     data-tglpendaftaran="' . $dataPendaftaranPasien->created_at . '"
                                     data-tgllhr="' . $dataPendaftaranPasien->pasien->tanggal_lahir . '"
-                                    data-nama="' .  $dataPendaftaranPasien->pasien->nama .'"
+                                    data-nama="' .  $dataPendaftaranPasien->pasien->nama . '"
                                     data-kelamin="' . $dataPendaftaranPasien->pasien->kelamin . '"
                                     data-nikah="' . $dataPendaftaranPasien->pasien->status_pernikahan . '"
                                     data-telp="' . $dataPendaftaranPasien->pasien->telp . '"
@@ -254,7 +254,8 @@ class PendaftaranController extends Controller
             $response = array(
                 'status' => false,
                 'message' => 'Simpan data gagal.',
-                'note' => $exception->getMessage(),
+                'note' => '',
+                'error' => $exception->getLine() . ' -- ' . $exception->getMessage() // Untuk mengetahui letak kesalan dan pesan, dilihat hanya dari tab network.
             );
         }
 
