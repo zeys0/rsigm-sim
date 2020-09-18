@@ -302,7 +302,7 @@
                             <span class="form-radio-sign"> &nbsp;&nbsp;Sistem Lama</span>
                           </label><br>
                           <label class="form-radio-label">
-                            <input class="form-radio-input" type="radio" id="sistem-integrasi" name="source_data" value="integrasi">
+                            <input class="form-radio-input" type="radio" id="sistem-integrasi" name="source_data" value="integrasi" onclick="switchSource(this)">
                             <span class="form-radio-sign"> &nbsp;&nbsp;Klinik Integrasi</span>
                           </label>
                         </div>
@@ -1469,6 +1469,9 @@
       } else if (from.value == 'baru') {
         $('#source-data-pasien').val("{{ url('master/optionPasien') }}");
         $('#source-get-data-pasien').val('{{ url("master/getDetailPasien?id=") }}');
+      } else if (from.value = 'integrasi') {
+        $('#source-data-pasien').val("{{ url('master/optionPasienLama') }}");
+        $('#source-get-data-pasien').val("{{ url('master/getDetailPasienLama?id=') }}");
       }
       $('#pasien_id').select2('destroy');
       //reinitialize select2
