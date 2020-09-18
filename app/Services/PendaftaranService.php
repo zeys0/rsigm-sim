@@ -91,7 +91,7 @@ class PendaftaranService
 
         if (empty($pasienId) || $pasienId == null) {
             $pasienId = $this->pasienRepository->create($request);
-            $pasienId = (isset($pasienId->id)) ? $pasienId : null;
+            $pasienId = (isset($pasienId->id)) ? $pasienId->id : null;
         }
 
         if (isset($request->penanggung_jawab_nama)) {
