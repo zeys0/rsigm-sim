@@ -37,6 +37,8 @@ class PendaftaranService
     const BILLING               = 17;
 
     const UNIT_ID_ORALSCREENING = 2;
+    const TARIF_PASIEN_LAMA_ID  = 344;
+    const TARIF_PASIEN_BARU_ID  = 343;
 
     protected $riwayatPasienRepository;
     protected $igdService;
@@ -345,10 +347,10 @@ class PendaftaranService
 
             $checkPasien = LogPendaftaran::where('pasien_id', $pasienId)->count();
             if ($checkPasien > 1) {
-                $tarifPendaftaran = MasterTindakan::where('tindakan', 'Tarif Pasien Lama')->first();
+                $tarifPendaftaran = MasterTindakan::where('id', PendaftaranService::TARIF_PASIEN_LAMA_ID)->first();
                 $logPendaftaranRepository->tarifPendaftaran($pendaftaranId, $pasienId, $tarifPendaftaran, $userId);
             } else {
-                $tarifPendaftaran = MasterTindakan::where('tindakan', 'Tarif Pasien Baru')->first();
+                $tarifPendaftaran = MasterTindakan::where('id', PendaftaranService::TARIF_PASIEN_BARU_ID)->first();
                 $logPendaftaranRepository->tarifPendaftaran($pendaftaranId, $pasienId, $tarifPendaftaran, $userId);
             }
 
