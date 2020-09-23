@@ -7,7 +7,7 @@
 </head>
 
 <body style="font-size: 12px;">
-    <table cellpadding="0" cellspacing="0" rowspacing="0" width="278">
+    <table cellpadding="0" cellspacing="0" rowspacing="0" width="150">
         <tr>
             <td colspan="3"><b>{{ strtoupper($data->nama) }}</b></td>
         </tr>

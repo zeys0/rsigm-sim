@@ -130,7 +130,7 @@ class PasienController extends Controller
         }
         $data['dataDetail'] = json_decode($data['data']);
         $content        = view('pages.pasien.cetak_label', $data)->render();
-        $html2pdf       = new Html2Pdf('L', 'BUSINESS_CARD_ISO7810', 'en');
+        $html2pdf       = new Html2Pdf('L', array(50, 30), 'en',  false, 'UTF-8', array(4, 2, 0, 0));
         ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output();
