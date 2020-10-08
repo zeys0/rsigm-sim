@@ -25,7 +25,7 @@
             </td>
         </tr>
         <tr>
-            <td colspan="3">{{ $data->alamat }}</td>
+            <td colspan="3" style="font-size: 10px;">{{ $data->alamat }}</td>
         </tr>
         <tr>
             <td colspan="3">
