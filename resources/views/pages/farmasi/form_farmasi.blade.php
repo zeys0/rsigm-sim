@@ -38,7 +38,12 @@
                                                         @foreach($dataObat as $farmasi) 
                                                         <tr>
                                                             @php
-                                                                $satuan = $farmasi->harga_jual / $farmasi->jumlah;
+                                                                if ($farmasi->jumlah==0) {
+                                                                    $satuan = 0;
+                                                                } else {
+                                                                    $satuan = $farmasi->harga_jual / $farmasi->jumlah;
+                                                                }
+                                                                    
                                                                 $total[]  = $farmasi->harga_jual;
                                                                 $TotalObat ++ ; 
                                                             @endphp 
