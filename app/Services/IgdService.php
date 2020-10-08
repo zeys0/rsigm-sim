@@ -75,12 +75,14 @@ class IgdService
         unset($information['keluhan_utama']);
         DB::beginTransaction();
         try {
-            if (!isset($request->dokter_id) || $request->dokter_id == null) {
-                $response = [
-                    'status' => false,
-                    'message' => 'Pastikan saudara telah memilih dokter'
-                ];
-                return response()->json($response);
+            if (isset($request->created_at)) {
+                if (!isset($request->dokter_id) || $request->dokter_id == null) {
+                    $response = [
+                        'status' => false,
+                        'message' => 'Pastikan saudara telah memilih dokter'
+                    ];
+                    return response()->json($response);
+                }
             }
             $this->logIgdRepository->update(
                 $request->igd_id,
@@ -319,6 +321,13 @@ class IgdService
                 );
                 for ($i=0; $i < count($idObat); $i++) { 
                     if ($idObat[$i]<>null) {
+                        if ($jumlahObat[$i] == 0) {
+                            $response = [
+                                'status' => false,
+                                'message' => 'Jumlah obat tidak boleh sama dengan 0'
+                            ];
+                            return response()->json($response);
+                        }
                         LogResepDetail::create(
                             [
                                 'log_resep_id'     => $logResep->id,
@@ -380,7 +389,7 @@ class IgdService
             case 7:
                 return 'IGD-Dental-2';
             case 18:
-                return 'IGD-Umum-1';
+                return 'IGD-Umum-3';
         }
     }
 

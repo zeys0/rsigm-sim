@@ -98,7 +98,7 @@
                       '<input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;"  class="form-control custom-input" name="dosis_obat[]">' +
                       '</td>'+
                       '<td style="padding: 2px 2px !important;">' +
-                      '<input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;"  class=" jumlah-obat form-control custom-input text-right" name="jumlah_obat[]" onkeyup="changeHarga' + riwayatId + '(this)">' +
+                      '<input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;"  class=" jumlah-obat form-control custom-input text-right" name="jumlah_obat[]" min="1" onkeyup="changeHarga' + riwayatId + '(this)">' +
                       '</td>'+
                       '<td style="padding: 2px 2px !important;">' +
                       '<input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;"  class="form-control custom-input" name="cara_pemberian_obat[]">' +
@@ -143,6 +143,16 @@
     var jumlahObat = $(select).val();
     var hargaTotal = ( hargaSatuan * jumlahObat );
     var hargaRibuan = numeral(hargaTotal).format('0,0');
+    if (jumlahObat == 0 || jumlahObat == '') {
+      $(select).val(1);
+      jumlahObat = 1;
+      $(select).tooltip({
+        title: 'Jumlah obat tidak boleh sama dengan 0',
+        placement: "bottom",
+      });
+    } else {
+      $(select).tooltip('disable');
+    }
     $(select).closest("tr").find("input.harga{{ $riwayatPasien->id }}").val(hargaRibuan);
     $(select).closest("tr").find("input.harga-asli{{ $riwayatPasien->id }}").val(hargaTotal);
     calculateSum{{ $riwayatPasien->id }}();
