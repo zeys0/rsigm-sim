@@ -387,7 +387,7 @@ class IgdService
     {
         switch ($igdType) {
             case 7:
-                return 'IGD-Dental-2';
+                return 'IGD-Dental-3';
             case 18:
                 return 'IGD-Umum-3';
         }
