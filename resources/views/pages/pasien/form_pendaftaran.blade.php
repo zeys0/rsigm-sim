@@ -572,7 +572,7 @@
 
     $(document).ready(function () {
         $('#instalasi_id').val("{{ $id }}");
-    })
+    });
 
     $('#option_unit').hide();
     $('#option_igd').hide();
