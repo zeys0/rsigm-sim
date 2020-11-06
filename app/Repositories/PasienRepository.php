@@ -120,16 +120,15 @@ class PasienRepository
         )->id;
     }
 
-    public function getPasienSimLama($query = null, $limit, $offset = 0)
+    public function getPasienSimLama($query = '', $limit, $offset = 0)
     {
-        if ( $query ) {
-            return PasienSimLama::select('id', 'nm', 'almt', 'tgl_lhr', 'telp', 'kd')
-                        ->where('del', '=', false)
-                        ->where(DB::raw('UPPER(nm)'), 'like', '%'.strtoupper($query).'%')
-                        ->offset($offset)
-                        ->limit($limit)
-                        ->get();
-        }
+        return PasienSimLama::select('id', 'nm', 'almt', 'tgl_lhr', 'telp', 'kd')
+            ->where('del', '=', false)
+            ->where(DB::raw('UPPER(nm)'), 'like', '%'.strtoupper($query).'%')
+            ->orderBy('nm', 'asc')
+            ->offset($offset)
+            ->limit($limit)
+            ->get();
     }
 
     public function createWithOld($request)

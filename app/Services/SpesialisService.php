@@ -49,12 +49,14 @@ class SpesialisService
         unset($information['spesialis_id']);
         DB::beginTransaction();
         try {
-            if (!isset($request->dokter_id) || $request->dokter_id == null) {
-                $response = [
-                    'status' => false,
-                    'message' => 'Pastikan saudara telah memilih dokter'
-                ];
-                return response()->json($response);
+            if (isset($request->created_at)) {
+                if (!isset($request->dokter_id) || $request->dokter_id == null) {
+                    $response = [
+                        'status' => false,
+                        'message' => 'Pastikan saudara telah memilih dokter'
+                    ];
+                    return response()->json($response);
+                }
             }
             $this->logSpesialisRepository->update(
                 $spesialisId,

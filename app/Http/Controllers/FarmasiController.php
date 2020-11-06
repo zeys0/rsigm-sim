@@ -156,6 +156,15 @@ class FarmasiController extends Controller
         try {
             DB::beginTransaction();
             for ($i = 0; $i < $request->totalObat; $i++) {
+
+                if ($request->jumlah[$i] == 0) {
+                    $response = [
+                        'status' => false,
+                        'message' => 'Jumlah obat tidak boleh sama dengan 0'
+                    ];
+                    return response()->json($response);
+                }
+                
                 LogFarmasiDetail::where('log_farmasi_id', $log_farmasi_id)
                     ->where('obat_id', $request->obat_id[$i])    
                     ->update(
