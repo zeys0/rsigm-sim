@@ -2,13 +2,10 @@
 
 namespace App\Services;
 
-use App\LogBilling;
-use App\LogFarmasi;
 use App\LogOralScreening;
 use App\MasterUnit;
 use App\LogPendaftaran;
 use App\MasterTindakan;
-use App\LogTindakan;
 use App\Pasien;
 use App\Models\LogType;
 use App\Repositories\LogPendaftaranRepository;
@@ -16,16 +13,13 @@ use App\Repositories\LogRadiologiRepository;
 use App\Repositories\LogSpesialisRepository;
 use App\Repositories\PasienRepository;
 use App\Repositories\RiwayatPasienRepository;
-use App\User;
 use Auth;
 use DB;
 use Exception;
 use Illuminate\Http\Request;
-use App\Helpers\CustomHelpers;
 use App\PasienSimLama;
 use App\RiwayatPasien;
 use Carbon\Carbon;
-use Illuminate\Support\Facades\Auth as FacadesAuth;
 
 class PendaftaranService
 {
