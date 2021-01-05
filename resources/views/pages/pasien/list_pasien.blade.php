@@ -35,7 +35,6 @@
             max-width: 1100px !important;
         }
     }
-
 </style>
 @endsection @section('body')
 <div class="panel-header bg-primary-gradient">
@@ -111,9 +110,7 @@
             sort: true,
             processing: true,
             serverSide: true,
-            order: [
-                [1, "desc"]
-            ],
+            order: [],
             ajax:     {
                         headers: { "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content") },
                         url: "{{ url('admin/pasien/dataPasien') }}",
