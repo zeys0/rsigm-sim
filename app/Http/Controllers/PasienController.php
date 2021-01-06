@@ -49,7 +49,7 @@ class PasienController extends Controller
                 }
             )
             ->addIndexColumn()
-            ->rawColumns(['action', 'usia'])
+            ->rawColumns(['action'])
             ->make(true);
     }
 

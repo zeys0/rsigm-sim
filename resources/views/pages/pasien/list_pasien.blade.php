@@ -96,13 +96,7 @@
 <div class="flashdata-failed" data-flashdata="{{Session::get('failed')}}"></div>
 @endsection @push('javascript')
 <script type="text/javascript">
-    $(".select2").select2();
-
     $(document).ready(function () {
-        refresh_data();
-    });
-
-    function refresh_data() {
         var tabel = $("#tabel-data").DataTable({
             destroy: true,
             paginate: true,
@@ -110,6 +104,7 @@
             sort: true,
             processing: true,
             serverSide: true,
+            searchDelay: 1500,
             order: [],
             ajax:     {
                         headers: { "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content") },
@@ -125,10 +120,17 @@
                         {data: "usia", class: "text-center"  },
                         {data: "alergi" },
                         {data: "action", class: "text-center", width: "20px",  orderable: false, searchable: false }
-                      ]
+                      ],
+            "initComplete": function(settings, json) {
+                $('#tabel-data_filter input').unbind();
+                $('#tabel-data_filter input').bind('keyup', function(e) {
+                    if(e.keyCode == 13) {
+                        tabel.search( this.value ).draw();
+                    }
+                }); 
+            }
         });
-    }
-
+    });
 </script>
 
 <script>
