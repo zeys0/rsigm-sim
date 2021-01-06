@@ -26,6 +26,7 @@ class PasienRepository
             return Pasien::select('id', 'nama', 'alamat', 'tanggal_lahir', 'telp', 'nomor_rm')
                         ->where('deleted_at', '=', null)
                         ->where(DB::raw('UPPER(nama)'), 'like', '%'.strtoupper($query).'%')
+                        ->orwhere(DB::raw('UPPER(nomor_rm)'), 'like', '%'.strtoupper($query).'%')
                         ->offset($offset)
                         ->limit($limit)
                         ->get();
@@ -125,6 +126,7 @@ class PasienRepository
         return PasienSimLama::select('id', 'nm', 'almt', 'tgl_lhr', 'telp', 'kd')
             ->where('del', '=', false)
             ->where(DB::raw('UPPER(nm)'), 'like', '%'.strtoupper($query).'%')
+            ->orwhere(DB::raw('UPPER(kd)'), 'like', '%'.strtoupper($query).'%')
             ->orderBy('nm', 'asc')
             ->offset($offset)
             ->limit($limit)
