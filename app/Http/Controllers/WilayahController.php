@@ -14,7 +14,7 @@ class WilayahController extends Controller
 {
     public function selectProvinsi(Request $request)
     {
-        $dataWilayahProvinsi = WilayahProvinsi::select('id', 'nama')
+        $dataWilayahProvinsi = WilayahProvinsi::select('id', 'nama', 'nama as text')
             ->where(DB::raw('UPPER(nama)'), 'like', '%' . strtoupper($request->q) . '%')
             ->offset(0)
             ->limit($request->page)
@@ -25,7 +25,7 @@ class WilayahController extends Controller
 
     public function selectKota(Request $request)
     {
-        $dataWilayahKota = WilayahKota::select('id', 'nama', 'provinsi_id')
+        $dataWilayahKota = WilayahKota::select('id', 'nama', 'provinsi_id', 'nama as text')
             ->with('wilayah_provinsi:id,nama')
             ->where(DB::raw('UPPER(nama)'), 'like', '%' . strtoupper($request->q) . '%')
             ->where('provinsi_id', 'like', '%' . $request->provinsi_id . '%')
@@ -38,7 +38,7 @@ class WilayahController extends Controller
 
     public function selectKecamatan(Request $request)
     {
-        $dataWilayahKecamatan = WilayahKecamatan::select('id', 'nama', 'kota_id')
+        $dataWilayahKecamatan = WilayahKecamatan::select('id', 'nama', 'kota_id', 'nama as text')
             ->with('wilayah_kota')
             ->with('wilayah_kota.wilayah_provinsi')
             ->where(DB::raw('UPPER(nama)'), 'like', '%' . strtoupper($request->q) . '%')
@@ -52,7 +52,7 @@ class WilayahController extends Controller
 
     public function selectKelurahan(Request $request)
     {
-        $dataWilayahKelurahan = WilayahKelurahan::select('id', 'nama', 'kecamatan_id')
+        $dataWilayahKelurahan = WilayahKelurahan::select('id', 'nama', 'kecamatan_id', 'nama as text')
             ->with('wilayah_kecamatan')
             ->with('wilayah_kecamatan.wilayah_kota')
             ->with('wilayah_kecamatan.wilayah_kota.wilayah_provinsi')
@@ -78,9 +78,13 @@ class WilayahController extends Controller
                 'message' => 'Data ditemukan',
                 'wilayah' => [
                     'provinsi' => $provinsi->nama,
+                    'provinsi_id' => $provinsi->id,
                     'kota' => $kota->nama,
+                    'kota_id' => $kota->id,
                     'kecamatan' => $kecamatan->nama,
+                    'kecamatan_id' => $kecamatan->id,
                     'kelurahan' => $kelurahan->nama,
+                    'kelurahan_id' => $kelurahan->id,
                 ]
             ];
         } else {
