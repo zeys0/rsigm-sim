@@ -121,15 +121,20 @@
                         {data: "alergi" },
                         {data: "action", class: "text-center", width: "20px",  orderable: false, searchable: false }
                       ],
-            // "initComplete": function(settings, json) {
-            //     $('#tabel-data_filter input').unbind();
-            //     $('#tabel-data_filter input').bind('keyup', function(e) {
-            //         if(e.keyCode == 13) {
-            //             tabel.search( this.value ).draw();
-            //         }
-            //     }); 
-            // }
+            columnDefs: [
+                { searchable: false, orderable: false, targets: 0 }
+            ],
         });
+
+        tabel.on('order.dt search.dt', function() {
+            tabel.column(0, {
+                search: 'applied',
+                order: 'applied'
+            }).nodes().each(function(cell, i) {
+                cell.innerHTML = i + 1;
+            });
+        }).draw();
+
     });
 </script>
 
