@@ -102,7 +102,7 @@ class PasienController extends Controller
         $pasien->status_pernikahan = $request->status_pernikahan;
         $pasien->telp = $request->telp;
         $pasien->pekerjaan = $request->pekerjaan;
-        $pasien->alergi = $request->alergi;
+        $pasien->alergi = $request->alergi ?? '-';
         $pasien->updated_at = now();
         $save = $pasien->save();
 

@@ -97,14 +97,14 @@
                                             <label class="form-radio-label">
                                                 <input class="form-radio-input" type="radio" id="status_pernikahan"
                                                     name="status_pernikahan" value="Belum Menikah"
-                                                    @if($pasien->status_pernikahan == 'Belum Menikah') checked="checked"
+                                                    @if($pasien->status_pernikahan == 'Belum Menikah' || $pasien->status_pernikahan == 1) checked="checked"
                                                 @endif>
                                                 <span class="form-radio-sign"> &nbsp;&nbsp;Belum Menikah</span>
                                             </label>
                                             <label class="form-radio-label">
                                                 <input class="form-radio-input" type="radio" id="status_pernikahan"
                                                     name="status_pernikahan" value="Sudah Menikah"
-                                                    @if($pasien->status_pernikahan == 'Sudah Menikah') checked="checked"
+                                                    @if($pasien->status_pernikahan == 'Sudah Menikah' || $pasien->status_pernikahan == 2) checked="checked"
                                                 @endif>
                                                 <span class="form-radio-sign"> &nbsp;&nbsp;Sudah Menikah</span>
                                             </label>

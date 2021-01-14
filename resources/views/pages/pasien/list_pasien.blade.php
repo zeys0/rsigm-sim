@@ -104,7 +104,7 @@
             sort: true,
             processing: true,
             serverSide: true,
-            searchDelay: 1500,
+            searchDelay: 300,
             order: [],
             ajax:     {
                         headers: { "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content") },
