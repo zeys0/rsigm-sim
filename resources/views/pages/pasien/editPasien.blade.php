@@ -296,10 +296,15 @@
                 id: '{{ $pasien->kelurahan_id }}'
             },
             success: function (data) {
-                $('#select2-provinsi_id-container').text(data.wilayah.provinsi);
-                $('#select2-kota_id-container').text(data.wilayah.kota);
-                $('#select2-kecamatan_id-container').text(data.wilayah.kecamatan);
-                $('#select2-kelurahan_id-container').text(data.wilayah.kelurahan);
+                // console.log(data);
+                $('#provinsi_id').append('<option value="' + data.wilayah.provinsi_id + '" title="' + data.wilayah.provinsi + '">' + data.wilayah.provinsi + '</option>');
+                $('#kota_id').append('<option value="' + data.wilayah.kota_id + '" title="' + data.wilayah.kota + '">' + data.wilayah.kota + '</option>');
+                $('#kecamatan_id').append('<option value="' + data.wilayah.kecamatan_id + '" title="' + data.wilayah.kecamatan + '">' + data.wilayah.kecamatan + '</option>');
+                $('#kelurahan_id').append('<option value="' + data.wilayah.kelurahan_id + '" title="' + data.wilayah.kelurahan + '">' + data.wilayah.kelurahan + '</option>');
+                $('#provinsi_id').val(data.wilayah.provinsi_id).trigger('change');
+                $('#kota_id').val(data.wilayah.kota_id).trigger('change'); 
+                $('#kecamatan_id').val(data.wilayah.kecamatan_id).trigger('change');
+                $('#kelurahan_id').val(data.wilayah.kelurahan_id).trigger('change');
             }
         })
 
@@ -316,7 +321,6 @@
         let tglFormated = new Date(tglLahir[2] + '-' + tglLahir[1] + '-' + tglLahir[0]);
         const age = Math.floor((today - tglFormated) / (365.25 * 24 * 60 * 60 * 1000));
         $('#usia').html(age);
-        console.log(age);
     }
 
     $(document).ready(function () {
@@ -544,7 +548,7 @@
     }
 
     function formatRepoSelection(repo) {
-        return repo.nama || repo.nama;
+        return repo.nama || repo.text;
     }
 
     $('#btn-simpan').on('click', function () {
