@@ -74,6 +74,25 @@ class PasienController extends Controller
 
     public function update(Request $request, $id)
     {
+
+        $validated = $request->validate([
+            'pendidikan_id' => 'required',
+            'pekerjaan_id' => 'required',
+            'nama' => 'required',
+            'alamat' => 'required',
+            'agama' => 'required',
+            'golongan_darah' => 'required',
+            'tanggal_lahir' => 'required',
+            'kelamin' => 'required',
+            'status_pernikahan' => 'required',
+            'telp' => 'required',
+            'alergi' => 'required',
+        ]);
+
+        if (!$validated) {
+            return redirect('admin/pasien/' . $id . '/edit')->with('failed', 'Data Gagal disimpan. Pastikan semua data terisi dengan benar');
+        }
+
         $pasien = Pasien::find($id);
 
         if ($request->kelurahan_id == null) {
@@ -102,7 +121,7 @@ class PasienController extends Controller
         $pasien->status_pernikahan = $request->status_pernikahan;
         $pasien->telp = $request->telp;
         $pasien->pekerjaan = $request->pekerjaan;
-        $pasien->alergi = $request->alergi;
+        $pasien->alergi = $request->alergi ?? '-';
         $pasien->updated_at = now();
         $save = $pasien->save();
 

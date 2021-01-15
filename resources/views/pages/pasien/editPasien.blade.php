@@ -31,14 +31,14 @@
                                 <div class="form-group form-inline">
                                     <label class="col-md-4 col-form-label" style="text-align: left;">Nomor RM</label>
                                     <div class="col-md-8 p-0">
-                                        <input type="text" id="nomor_rm" name="nomor_rm" class="form-control input-full"
+                                        <input type="text" id="nomor_rm" name="nomor_rm" class="form-control required input-full"
                                             value="{{$pasien->nomor_rm}}" readonly="readonly" placeholder="Nomor RM">
                                     </div>
                                 </div>
                                 <div class="form-group form-inline">
                                     <label class="col-md-4 col-form-label" style="text-align: left;">Nama Pasien</label>
                                     <div class="col-md-8 p-0">
-                                        <input type="text" id="nama" name="nama" class="form-control input-full"
+                                        <input type="text" id="nama" name="nama" class="form-control required input-full"
                                             value="{{$pasien->nama}}" placeholder="Nama Pasien">
                                     </div>
                                 </div>
@@ -97,14 +97,14 @@
                                             <label class="form-radio-label">
                                                 <input class="form-radio-input" type="radio" id="status_pernikahan"
                                                     name="status_pernikahan" value="Belum Menikah"
-                                                    @if($pasien->status_pernikahan == 'Belum Menikah') checked="checked"
+                                                    @if($pasien->status_pernikahan == 'Belum Menikah' || $pasien->status_pernikahan == 1) checked="checked"
                                                 @endif>
                                                 <span class="form-radio-sign"> &nbsp;&nbsp;Belum Menikah</span>
                                             </label>
                                             <label class="form-radio-label">
                                                 <input class="form-radio-input" type="radio" id="status_pernikahan"
                                                     name="status_pernikahan" value="Sudah Menikah"
-                                                    @if($pasien->status_pernikahan == 'Sudah Menikah') checked="checked"
+                                                    @if($pasien->status_pernikahan == 'Sudah Menikah' || $pasien->status_pernikahan == 2) checked="checked"
                                                 @endif>
                                                 <span class="form-radio-sign"> &nbsp;&nbsp;Sudah Menikah</span>
                                             </label>
@@ -116,7 +116,7 @@
                                         Lahir</label>
                                     <div class="col-md-8 p-0">
                                         <input type="text" id="tanggal_lahir" name="tanggal_lahir"
-                                            class="form-control input-full tanggal" placeholder="Tanggal Lahir"
+                                            class="form-control required input-full tanggal" placeholder="Tanggal Lahir"
                                             value="{{ date('d-m-Y', strtotime($pasien->tanggal_lahir )) }}"
                                             onchange="hitung_usia()">
                                         <p class="mt-1">Usia: <b><span id="usia"></span> tahun</b></p>
@@ -257,7 +257,7 @@
                                 <div class="form-group form-inline">
                                     <label class="col-md-4 col-form-label" style="text-align: left;">Alergi</label>
                                     <div class="col-md-8 p-0">
-                                        <textarea id="alergi" name="alergi" rows="2" class="form-control input-full"
+                                        <textarea id="alergi" name="alergi" rows="2" class="required form-control input-full"
                                             placeholder="Alergi">{{$pasien->alergi}}</textarea>
                                     </div>
                                 </div>
@@ -552,41 +552,77 @@
     }
 
     $('#btn-simpan').on('click', function () {
-        swal({
-            title: "Simpan data pasien?",
-            type: "info",
-            icon: "info",
-            showCancelButton: true,
-            showLoaderOnConfirm: true,
-            buttons: {
-                cancel: {
-                    visible: true,
-                    text: 'Tidak',
-                    className: 'btn btn-warning'
-                },
-                confirm: {
-                    text: 'Simpan',
-                    className: 'btn btn-success'
-                }
-            }
-        }).then((Confirm) => {
-            if (Confirm) {
-                var dataForm = $("#form_edit").serialize();
-                $.ajax({
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        if (validate()) {
+            swal({
+                title: "Simpan data pasien?",
+                type: "info",
+                icon: "info",
+                showCancelButton: true,
+                showLoaderOnConfirm: true,
+                buttons: {
+                    cancel: {
+                        visible: true,
+                        text: 'Tidak',
+                        className: 'btn btn-warning'
                     },
-                    url: "{{ url('admin/pasien/update/'. $pasien->id) }}",
-                    type: "post",
-                    data: dataForm,
-                });
-                location.replace("{{url('admin/pasien')}}");
-            } else {
-                $('#overlay').hide();
-                swal.close();
+                    confirm: {
+                        text: 'Simpan',
+                        className: 'btn btn-success'
+                    }
+                }
+            }).then((Confirm) => {
+                if (Confirm) {
+                    var dataForm = $("#form_edit").serialize();
+                    $.ajax({
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        url: "{{ url('admin/pasien/update/'. $pasien->id) }}",
+                        type: "post",
+                        data: dataForm,
+                        success: function(res) {
+                            location.replace("{{url('admin/pasien')}}");
+                        },
+                        error: function(res) {
+                            var errors = JSON.parse(res.responseText);
+                            var messageError = '';
+                            $.each(errors.errors, function(idx, val) {
+                                messageError += val[0] + '. ';
+                            });
+                            swal({
+                                title: errors.message,
+                                text: messageError,
+                                type: "error",
+                                icon: "error",
+                            })
+                        }
+                    });
+                } else {
+                    $('#overlay').hide();
+                    swal.close();
+                }
+            });
+        } else {
+            swal({
+                title: "Pastikan semua data telah terisi dengan baik",
+                type: "error",
+                icon: "error",
+            })
+        }
+    });
+
+    function validate() {
+        var validated = true;
+        $('.required').each(function (i, el) {
+            var data = $(el).val();
+            var len = data.length;
+            if (len<1) {
+                validated = false;
             }
         });
-    });
+
+        return validated;
+    }
 
 </script>
 @endpush
