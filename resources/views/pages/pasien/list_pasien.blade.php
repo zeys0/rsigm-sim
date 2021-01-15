@@ -116,9 +116,9 @@
                         {data: "nomor_rm",    class: "text-center", width: "110px"  },
                         {data: "nama" },
                         {data: "alamat" },
-                        {data: "kelamin" },
-                        {data: "usia", class: "text-center"  },
-                        {data: "alergi" },
+                        {data: "kelamin", searchable: false},
+                        {data: "usia", class: "text-center", searchable: false},
+                        {data: "alergi", searchable: false},
                         {data: 'action', class: "text-center", width: "20px",  orderable: false, searchable: false }
                       ],
             initComplete: function(settings, json) {
