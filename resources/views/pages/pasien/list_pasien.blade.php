@@ -104,7 +104,7 @@
             sort: true,
             processing: true,
             serverSide: true,
-            searchDelay: 1500,
+            searchDelay: 300,
             order: [],
             ajax:     {
                         headers: { "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content") },
@@ -116,20 +116,33 @@
                         {data: "nomor_rm",    class: "text-center", width: "110px"  },
                         {data: "nama" },
                         {data: "alamat" },
-                        {data: "kelamin" },
-                        {data: "usia", class: "text-center"  },
-                        {data: "alergi" },
-                        {data: "action", class: "text-center", width: "20px",  orderable: false, searchable: false }
+                        {data: "kelamin", searchable: false},
+                        {data: "usia", class: "text-center", searchable: false},
+                        {data: "alergi", searchable: false},
+                        {data: 'action', class: "text-center", width: "20px",  orderable: false, searchable: false }
                       ],
-            "initComplete": function(settings, json) {
+            initComplete: function(settings, json) {
                 $('#tabel-data_filter input').unbind();
                 $('#tabel-data_filter input').bind('keyup', function(e) {
                     if(e.keyCode == 13) {
                         tabel.search( this.value ).draw();
                     }
                 }); 
-            }
+            },
+            columnDefs: [
+                { searchable: false, orderable: false, targets: 0 }
+            ],
         });
+
+        tabel.on('order.dt search.dt', function() {
+            tabel.column(0, {
+                search: 'applied',
+                order: 'applied'
+            }).nodes().each(function(cell, i) {
+                cell.innerHTML = i + 1;
+            });
+        }).draw();
+
     });
 </script>
 

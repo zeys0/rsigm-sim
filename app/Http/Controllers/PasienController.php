@@ -31,12 +31,11 @@ class PasienController extends Controller
 
     public function dataListPasien(Request $request)
     {
-        $pasien     = DB::select(
-            "SELECT id, nomor_rm, nama, alamat, tanggal_lahir, alergi, kelamin, 
-                ROUND(DATEDIFF(CURDATE(), tanggal_lahir) / 365) AS usia
-            FROM pasien 
-            WHERE deleted_at is Null 
-            ORDER BY RIGHT(nomor_rm,6) DESC;");
+        $pasien = DB::table('pasien')->select('id', 'nomor_rm', 'nama', 'alamat', 'tanggal_lahir', 'alergi', 'kelamin')
+        ->selectRaw('ROUND(DATEDIFF(CURDATE(), tanggal_lahir) / 365) AS usia')
+        ->where('deleted_at', '=', null)
+        ->orderByDesc(DB::raw('RIGHT(nomor_rm,6)'));
+
         return DataTables::of($pasien)
             ->addColumn(
                 'action',
