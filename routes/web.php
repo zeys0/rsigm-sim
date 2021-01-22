@@ -341,6 +341,7 @@ Route::group(
                         Route::get('cetakformulir/{id}/{temp?}', 'PendaftaranController@pdfFormulir');
                         Route::get('cetaklabel/{id}/{temp?}', 'PasienController@cetakLabel');
                         Route::get('cetakkartu/{id}/{temp?}', 'PasienController@cetakKartu');
+                        Route::get('cetaknorm/{id}/{temp?}', 'PasienController@cetakNoRM');
                         Route::get('detail/{id}', 'PendaftaranController@subInstalasi');
                         Route::get('laporan', 'PendaftaranController@halamanLaporanKunjungan');
                         Route::get('laporan/pdf', 'MasterPrintLaporanController@pdfLaporanKunjungan');
