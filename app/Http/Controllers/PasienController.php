@@ -401,4 +401,20 @@ class PasienController extends Controller
         }
         return response()->json($data);
     }
+
+    public function cetakNoRM(Request $request, $id, $temp = null)
+    {
+
+        if ($temp != null) {
+            $data['data']       = LogPendaftaranTemp::where('id', '=', $request->id)->with('pasienTemp.pasien_pekerjaan')->first();
+        } else {
+            $data['data']       = LogPendaftaran::where('id', '=', $request->id)->with(['pasien', 'masterUnit'])->first();
+        }
+
+        $content        = view('pages.pasien.cetak_no_rm', $data)->render();
+        $html2pdf       = new Html2Pdf('P', array(80, 90), 'en',  false, 'UTF-8', array(4, 2, 4, 2));
+        ob_end_clean();
+        $html2pdf->writeHTML($content);
+        $html2pdf->output();
+    }
 }
