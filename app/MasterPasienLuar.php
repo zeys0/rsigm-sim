@@ -3,9 +3,11 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class MasterPasienLuar extends Model
 {
+    use SoftDeletes;
     protected $connection = 'mysql';
     protected $table = 'master_pasien_luar';
     protected $softDelete = true;
@@ -22,7 +24,7 @@ class MasterPasienLuar extends Model
         'deleted_at',
     ];
 
-    protected $hidden = [
+    protected $dates = [
         'deleted_at',
     ];
 }
