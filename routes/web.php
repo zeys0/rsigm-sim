@@ -288,6 +288,16 @@ Route::group(
                             }
                         );
 
+                        Route::prefix('pasienLuar')->group(
+                            function () {
+                                Route::get('/', 'PasienLuarController@index');
+                                Route::post('store', 'PasienLuarController@store');
+                                Route::post('data', 'PasienLuarController@data');
+                                Route::delete('delete/{id}', 'PasienLuarController@delete');
+                                Route::post('update/{id}', 'PasienLuarController@update');
+                            }
+                        );
+
                         Route::prefix('jenistarif')->group(
                             function () {
                                 Route::get('', 'TarifJenisController@index');
