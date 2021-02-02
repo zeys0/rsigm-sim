@@ -117,8 +117,8 @@
             columns: [
                 { data: 'DT_RowIndex', width: '40px', class: 'text-center', orderable: false, searchable: false },
                 { data: 'nama' },
-                { data: 'alamat', class: 'text-right' },
-                { data: 'telepon', class: 'text-right' },
+                { data: 'alamat'},
+                { data: 'telepon'},
                 { data: 'action', width: '50px', class: 'text-center', orderable: false, searchable: false }
             ]
         });
