@@ -274,13 +274,17 @@
                         }
                         $('#overlay').hide();
                     },
-                    error: function () {
-                        swal({
-                            title: $('.modal-title').html(),
-                            type: 'error',
-                            icon: 'error'
-                        });
-                        $('#overlay').hide();
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        if (jqXHR.status == 422) {
+                            swal({
+                                title: jqXHR.responseJSON.message,
+                                text: Object.values(jqXHR.responseJSON.errors).map(
+                                    error => error[0]).join('\n'),
+                                type: 'error',
+                                icon: 'error'
+                            });
+                            $('#overlay').hide();
+                        }
                     }
                 }).submit();
             }
