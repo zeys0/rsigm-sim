@@ -241,7 +241,8 @@
                         swal({
                             title: $('.modal-title').html(),
                             type: 'error',
-                            icon: 'error'
+                            icon: 'error',
+                            text: 'Harap isi nomor telepon dengan angka.'
                         });
                         $('#overlay').hide();
                     }
