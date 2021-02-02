@@ -24,7 +24,7 @@ class PasienLuarController extends Controller
                 'kelamin' => 'required',
                 'tanggal_lahir' => 'required',
                 'alamat' => 'required',
-                'telepon' => 'required',
+                'telepon' => 'required|numeric',
             ]
         );
 
@@ -63,7 +63,7 @@ class PasienLuarController extends Controller
                 'kelamin' => 'required',
                 'tanggal_lahir' => 'required',
                 'alamat' => 'required',
-                'telepon' => 'required',
+                'telepon' => 'required|numeric',
             ]
         );
 

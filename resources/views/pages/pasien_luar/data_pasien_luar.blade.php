@@ -90,17 +90,17 @@
                             <div class="form-group form-inline">
                                 <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Lahir</label>
                                 <div class="col-md-8 p-0">
-                                    <input type="date" id="tanggal_lahir" name="tanggal_lahir"
-                                        class="form-control input-full required" placeholder="Tanggal Lahir" required
+                                    <input type="text" id="tanggal_lahir" name="tanggal_lahir"
+                                        class="form-control input-full selector required" placeholder="Tanggal Lahir" required
                                         data-parsley-errors-messages-disabled>
                                 </div>
                             </div>
                             <div class="form-group form-inline">
                                 <label class="col-md-4 col-form-label" style="text-align: left;">Alamat</label>
                                 <div class="col-md-8 p-0">
-                                    <input type="text" id="alamat" name="alamat"
+                                    <textarea rows="3" id="alamat" name="alamat"
                                         class="form-control input-full required" placeholder="Alamat" required
-                                        data-parsley-errors-messages-disabled>
+                                        data-parsley-errors-messages-disabled></textarea>
                                 </div>
                             </div>
                             <div class="form-group form-inline">
@@ -127,6 +127,11 @@
 @push('javascript')
 <!-- javascript body here -->
 <script type="text/javascript">
+    $('.selector').datepicker({
+        format: "yyyy-mm-dd",
+        autoclose: true
+    });
+
     $(document).ready(function () {
         var tabel = $('#tabel-data').DataTable({
             paginate: true,
