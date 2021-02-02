@@ -288,6 +288,16 @@ Route::group(
                             }
                         );
 
+                        Route::prefix('dokterEksternal')->group(
+                            function () {
+                                Route::get('/', 'DokterEksternalController@index');
+                                Route::post('store', 'DokterEksternalController@store');
+                                Route::post('data', 'DokterEksternalController@data');
+                                Route::delete('delete/{id}', 'DokterEksternalController@delete');
+                                Route::post('update/{id}', 'DokterEksternalController@update');
+                            }
+                        );
+
                         Route::prefix('jenistarif')->group(
                             function () {
                                 Route::get('', 'TarifJenisController@index');
