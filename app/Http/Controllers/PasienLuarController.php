@@ -67,7 +67,7 @@ class PasienLuarController extends Controller
             ]
         );
 
-        $resultUpdate = MasterPasienLuar::where('id', '=', $request->id)->update(
+        $resultUpdate = MasterPasienLuar::find($request->id)->update(
             [
                 'nama' => $request->nama,
                 'kelamin' => $request->kelamin,
@@ -94,7 +94,7 @@ class PasienLuarController extends Controller
 
     public function delete(Request $request, $id)
     {
-        $resultDelete = MasterPasienLuar::where('id', '=', $id)->delete();
+        $resultDelete = MasterPasienLuar::find($id)->delete();
 
         if ($resultDelete) {
             $response   = array(
@@ -113,7 +113,7 @@ class PasienLuarController extends Controller
 
     public function data(Request $request)
     {
-        $dataMasterPasienLuar = MasterPasienLuar::get();
+        $dataMasterPasienLuar = MasterPasienLuar::query();
 
         return Datatables::of($dataMasterPasienLuar)->addColumn(
             'action',
