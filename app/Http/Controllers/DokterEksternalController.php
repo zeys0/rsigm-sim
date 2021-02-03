@@ -61,7 +61,7 @@ class DokterEksternalController extends Controller
             ]
         );
 
-        $resultUpdate = MasterDokterEksternal::where('id', '=', $request->id)->update(
+        $resultUpdate = MasterDokterEksternal::find($request->id)->update(
             [
                 'nama' => $request->nama,
                 'alamat' => $request->alamat,
@@ -86,7 +86,7 @@ class DokterEksternalController extends Controller
 
     public function delete(Request $request, $id)
     {
-        $resultDelete = MasterDokterEksternal::where('id', '=', $id)->delete();
+        $resultDelete = MasterDokterEksternal::find($id)->delete();
 
         if ($resultDelete) {
             $response   = array(
@@ -105,7 +105,7 @@ class DokterEksternalController extends Controller
 
     public function data(Request $request)
     {
-        $dataMasterDokterEksternal = MasterDokterEksternal::get();
+        $dataMasterDokterEksternal = MasterDokterEksternal::query();
 
         return Datatables::of($dataMasterDokterEksternal)->addColumn(
             'action',
