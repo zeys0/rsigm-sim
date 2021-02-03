@@ -11,6 +11,7 @@ class CreateMasterFaskesEksternal extends Migration
      *
      * @return void
      */
+    
     public function up()
     {
         Schema::create('master_faskes_eksternal', function (Blueprint $table) {
@@ -42,10 +43,13 @@ class CreateMasterFaskesEksternal extends Migration
     {
         Schema::dropIfExists('master_faskes_eksternal');
 
+        $statement = DB::select("SHOW TABLE STATUS LIKE 'users_menu'");
+        $nextId = $statement[0]->Auto_increment;
+        
         DB::statement(
-            "DELETE FROM users_menu WHERE menu_number IN(84);"
+            "DELETE FROM users_menu WHERE menu_number IN(". ($nextId-1) .");"
         );
 
-        DB::statement("ALTER TABLE users_menu AUTO_INCREMENT = 84;");
+        DB::statement("ALTER TABLE users_menu AUTO_INCREMENT =". ($nextId-1) .";");
     }
 }
