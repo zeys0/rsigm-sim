@@ -297,7 +297,7 @@ Route::group(
                                 Route::post('update/{id}', 'DokterEksternalController@update');
                             }
                         );
-                        
+
                         Route::prefix('pasienLuar')->group(
                             function () {
                                 Route::get('/', 'PasienLuarController@index');
