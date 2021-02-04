@@ -16,7 +16,7 @@ class FaskesEksternalController extends Controller
 
     public function data(Request $request)
     {
-        $dataFaskesEksternal = MasterFaskesEksternal::get();
+        $dataFaskesEksternal = MasterFaskesEksternal::query();
         return Datatables::of($dataFaskesEksternal)
             ->addColumn(
                 'action',
@@ -85,7 +85,7 @@ class FaskesEksternalController extends Controller
             ]
         );
 
-        $resultUpdate = MasterFaskesEksternal::where('id', '=', $request->id)->update(
+        $resultUpdate = MasterFaskesEksternal::find($request->id)->update(
             [
                 'nama' => $request->nama,
                 'alamat' => $request->alamat,
@@ -110,7 +110,7 @@ class FaskesEksternalController extends Controller
 
     public function delete(Request $request, $id)
     {
-        $resultDelete = MasterFaskesEksternal::where('id', '=', $id)->delete();
+        $resultDelete = MasterFaskesEksternal::find($id)->delete();
 
         if ($resultDelete) {
             $response   = array(
