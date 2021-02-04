@@ -314,7 +314,7 @@ Route::group(
                                 Route::post('store', 'FaskesEksternalController@store');
                                 Route::post('data', 'FaskesEksternalController@data');
                                 Route::post('update/{id}', 'FaskesEksternalController@update');
-                                Route::delete('delete/{id}', 'FaskesEksternalController@destroy');
+                                Route::delete('delete/{id}', 'FaskesEksternalController@delete');
                             }
                         );
 
