@@ -1048,6 +1048,7 @@
           $('#rawat_jalan').prop("disabled", true);
           $('#rawat_inap').prop("disabled", true);
           $('#klinik_integrasi').prop("disabled", true);
+          $('#radiologi').prop("disabled", true);
           break;
         case '2':
           $('#option_igd').hide();
@@ -1058,6 +1059,7 @@
           $('#rawat_jalan').prop("disabled", false);
           $('#rawat_inap').prop("disabled", true);
           $('#klinik_integrasi').prop("disabled", true);
+          $('#radiologi').prop("disabled", true);
           break;
         case '3':
           $('#unit_id').val('2').trigger('change');
@@ -1069,6 +1071,7 @@
           $('#rawat_jalan').prop("disabled", true);
           $('#rawat_inap').prop("disabled", false);
           $('#klinik_integrasi').prop("disabled", true);
+          $('#radiologi').prop("disabled", true);
           break;
         case '4':
           $('#unit_id').val('2').trigger('change');
@@ -1081,6 +1084,18 @@
           $('#rawat_jalan').prop("disabled", true);
           $('#rawat_inap').prop("disabled", true);
           $('#klinik_integrasi').prop("disabled", false);
+          $('#radiologi').prop("disabled", true);
+          break;
+        case '5':
+          $('#option_igd').hide();
+          $('#igd_type').prop("disabled", true);
+          $('#option_unit').hide();
+          $('.info-klinik-integrasi').css("display", 'none');
+          $('.info-klinik-integrasi').prop("disabled", true);
+          $('#rawat_jalan').prop("disabled", true);
+          $('#rawat_inap').prop("disabled", true);
+          $('#klinik_integrasi').prop("disabled", true);
+          $('#radiologi').prop("disabled", false);
           break;
         case '':
           $('#option_igd').hide();
@@ -1090,6 +1105,7 @@
           $('#rawat_jalan').prop("disabled", true);
           $('#rawat_inap').prop("disabled", true);
           $('#klinik_integrasi').prop("disabled", true);
+          $('#radiologi').prop("disabled", true);
           break;
         default:
           $('#option_igd').hide();
