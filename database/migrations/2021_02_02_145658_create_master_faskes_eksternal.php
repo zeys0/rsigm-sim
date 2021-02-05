@@ -23,14 +23,12 @@ class CreateMasterFaskesEksternal extends Migration
             $table->softDeletes();
         });
 
-        $statement = DB::select("SHOW TABLE STATUS LIKE 'users_menu'");
-        $nextId = $statement[0]->Auto_increment;
+        $maxNumber = DB::table('users_menu')->max('menu_number') + 1;
 
-        DB::insert(
+        DB::statement(
             "INSERT INTO users_menu 
             (menu_number, menu_name, menu_description, menu_icon, menu_link, menu_sort, menu_is_main, created_at, updated_at)
-            VALUES
-            (". $nextId .", 'Faskes Eksternal', 'Menu untuk mengakses data Fasker Eksternal', 'sub-item', '/admin/faskesEksternal', 19, 2, now(), now());"    
+            SELECT MAX(menu_number)+1, 'Faskes Eksternal', 'Menu untuk mengakses data Fasker Eksternal', 'sub-item', '/admin/faskesEksternal', 19, 2, now(), now() FROM users_menu;"    
         );
     }
 
@@ -42,14 +40,10 @@ class CreateMasterFaskesEksternal extends Migration
     public function down()
     {
         Schema::dropIfExists('master_faskes_eksternal');
-
-        $statement = DB::select("SHOW TABLE STATUS LIKE 'users_menu'");
-        $nextId = $statement[0]->Auto_increment;
         
         DB::statement(
-            "DELETE FROM users_menu WHERE menu_number IN(". ($nextId-1) .");"
+            "DELETE FROM users_menu WHERE menu_name IN('Faskes Eksternal');"
         );
 
-        DB::statement("ALTER TABLE users_menu AUTO_INCREMENT =". ($nextId-1) .";");
     }
 }
