@@ -308,16 +308,6 @@ Route::group(
                             }
                         );
 
-                        Route::prefix('faskesEksternal')->group(
-                            function () {
-                                Route::get('/', 'FaskesEksternalController@index');
-                                Route::post('store', 'FaskesEksternalController@store');
-                                Route::post('data', 'FaskesEksternalController@data');
-                                Route::post('update/{id}', 'FaskesEksternalController@update');
-                                Route::delete('delete/{id}', 'FaskesEksternalController@delete');
-                            }
-                        );
-
                         Route::prefix('jenistarif')->group(
                             function () {
                                 Route::get('', 'TarifJenisController@index');
