@@ -28,7 +28,8 @@ class CreateMasterFaskesEksternal extends Migration
         DB::raw(
             "INSERT INTO users_menu 
             (menu_number, menu_name, menu_description, menu_icon, menu_link, menu_sort, menu_is_main, created_at, updated_at)
-            ((SELECT (MAX(menu_number)+1) as maxid from s_menu), 'Faskes Eksternal', 'Menu untuk mengakses data Fasker Eksternal', 'sub-item', '/admin/faskesEksternal', 19, 2, now(), now() FROM users_menu;"    
+            VALUES 
+            ((SELECT (MAX(menu_number)+1) as maxid from s_menu), 'Faskes Eksternal', 'Menu untuk mengakses data Fasker Eksternal', 'sub-item', '/admin/faskesEksternal', 19, 2, now(), now());"    
         );
     }
 
