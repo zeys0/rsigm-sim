@@ -25,11 +25,11 @@ class CreateMasterFaskesEksternal extends Migration
 
         $maxNumber = DB::table('users_menu')->max('menu_number') + 1;
 
-        DB::raw(
+        DB::insert(
             "INSERT INTO users_menu 
             (menu_number, menu_name, menu_description, menu_icon, menu_link, menu_sort, menu_is_main, created_at, updated_at)
             VALUES 
-            ((SELECT (MAX(menu_number)+1) as maxid from s_menu), 'Faskes Eksternal', 'Menu untuk mengakses data Fasker Eksternal', 'sub-item', '/admin/faskesEksternal', 19, 2, now(), now());"    
+            ($maxNumber, 'Faskes Eksternal', 'Menu untuk mengakses data Fasker Eksternal', 'sub-item', '/admin/faskesEksternal', 19, 2, now(), now());"    
         );
     }
 
