@@ -15,6 +15,7 @@ class LogPendaftaran extends Model
     protected $fillable = [
         'id',
         'nomor_pendaftaran',
+        'pasien_type',
         'pasien_id',
         'nomor_rm',
         'datetime',
@@ -91,7 +92,7 @@ class LogPendaftaran extends Model
 
     public function getTanggalAttribute()
     {
-        return Carbon::parse($this->datetime)->locale('id')->isoFormat('Do MMMM YYYY'); 
+        return Carbon::parse($this->datetime)->locale('id')->isoFormat('Do MMMM YYYY');
     }
 
 }

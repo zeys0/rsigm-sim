@@ -27,6 +27,7 @@ class PendaftaranService
     const INSTALASI_RAWAT_JALAN = 2;
     const INSTALASI_RAWAT_INAP  = 3;
     const INSTALASI_KLINIK_INTEGRASI = 4;
+    const INSTALASI_RADIOLOGI   = 5;
     const FARMASI               = 8;
     const BILLING               = 17;
 
@@ -43,6 +44,7 @@ class PendaftaranService
     protected $logSpesialisRepository;
     protected $rawatInapService;
     protected $klinikIntegrasiService;
+    protected $radiologiService;
     protected $farmasiService;
     protected $billingService;
 
@@ -56,6 +58,7 @@ class PendaftaranService
         PasienRepository $pasienRepository,
         RawatInapService $rawatInapService,
         KlinikIntegrasiService $klinikIntegrasiService,
+        RadiologiService $radiologiService,
         FarmasiService $farmasiService,
         BillingService $billingService
     ) {
@@ -68,6 +71,7 @@ class PendaftaranService
         $this->logSpesialisRepository   = $logSpesialisRepository;
         $this->rawatInapService         = $rawatInapService;
         $this->klinikIntegrasiService   = $klinikIntegrasiService;
+        $this->radiologiService         = $radiologiService;
         $this->farmasiService           = $farmasiService;
         $this->billingService           = $billingService;
     }
@@ -118,6 +122,9 @@ class PendaftaranService
         } else if ($request->klinik_integrasi) {
             $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->klinik_integrasi, $information, $userId);
             $unitId = $request->klinik_integrasi;
+        } else if ($request->radiologi) {
+            $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->radiologi, $information, $userId);
+            $unitId = $request->radiologi;
         }
 
         switch ($request->instalasi_id) {
@@ -196,6 +203,11 @@ class PendaftaranService
 
                 $this->klinikIntegrasiService->createKlinikIntegrasi($pendaftaranId, Auth::user()->id, $pasienId, $unitId, $request->mahasiswa_id, $request->supervisor_id);
                 break;
+
+                case PendaftaranService::INSTALASI_RADIOLOGI:
+                $this->radiologiService->createRadiologi($pendaftaranId, $request->igd_type, Auth::user()->id, $pasienId, $request->pasien_type, $unitId);
+                break;
+
             default:
                 break;
         }
@@ -408,12 +420,12 @@ class PendaftaranService
 
     /**
      * Create data oralscreening from online registration
-     * 
+     *
      * @param $request       menerima data
      * @param $pendaftaranId id pendaftaran
      * @param $pasienId      id pasien
      * @param $unitId        id unit
-     * 
+     *
      * @return mixed
      */
     private function _validateAndCreateOralSCreening($request, $pendaftaranId, $pasienId, $unitId)

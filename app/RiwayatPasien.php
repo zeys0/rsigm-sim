@@ -16,6 +16,7 @@ class RiwayatPasien extends Model
         'id',
         'log_pendaftaran_id',
         'unit_id',
+        'pasien_type',
         'pasien_id',
         'nomor_rm',
         'log_type',

@@ -31,11 +31,11 @@ class PendaftaranRequest extends FormRequest
             'tanggal_lahir'     => 'required_without:pasien_id',
             'kelamin'           => 'required_without:pasien_id',
             'status_pernikahan' => 'required_without:pasien_id',
-            'keluhan'           => 'required',
+            'keluhan'           => 'required_unless:instalasi_id,5',
             'instalasi_id'      => 'required',
             'alergi'            => 'required_without:pasien_id',
             'igd_type'          => 'required_if:instalasi_id,1',
-            'unit_id'           => 'required_unless:instalasi_id,1,3,4',
+            'unit_id'           => 'required_unless:instalasi_id,1,3,4,5',
         ];
     }
 }
