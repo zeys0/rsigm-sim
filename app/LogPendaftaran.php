@@ -95,4 +95,9 @@ class LogPendaftaran extends Model
         return Carbon::parse($this->datetime)->locale('id')->isoFormat('Do MMMM YYYY');
     }
 
+    public function pasien_luar()
+    {
+        return $this->belongsTo('App\MasterPasienLuar', 'pasien_id', 'id');
+    }
+
 }

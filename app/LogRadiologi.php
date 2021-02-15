@@ -21,6 +21,7 @@ class LogRadiologi extends Model
         'information',
         'teknik_radiologi_id',
         'status',
+        'pasien_type'
     ];
 
     protected $dates = [
@@ -50,6 +51,11 @@ class LogRadiologi extends Model
     public function getDatetime()
     {
         return $this->datetime->format('d M Y');
+    }
+
+    public function pasien_luar()
+    {
+        return $this->belongsTo('App\MasterPasienLuar', 'pasien_id', 'id');
     }
 }
 
