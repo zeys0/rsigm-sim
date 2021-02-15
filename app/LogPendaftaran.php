@@ -26,13 +26,17 @@ class LogPendaftaran extends Model
         'referensi_id'  // Digunakan untuk identifikasi ID Transaksi pada Klinik Integrasi (API)
     ];
 
-    protected $appends = ['tanggal'];
+    protected $appends = ['tanggal', 'tipe_pasien'];
 
     protected $hidden = [];
 
     public function pasien()
     {
-        return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
+        if ($this->tipe_pasien == 'pasien_luar') {
+            return $this->belongsTo('App\MasterPasienLuar', 'pasien_id', 'id');
+        } else {
+            return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
+        }
     }
 
     public function master_instalasi()
@@ -95,9 +99,9 @@ class LogPendaftaran extends Model
         return Carbon::parse($this->datetime)->locale('id')->isoFormat('Do MMMM YYYY');
     }
 
-    public function pasien_luar()
+    public function getTipePasienAttribute()
     {
-        return $this->belongsTo('App\MasterPasienLuar', 'pasien_id', 'id');
+        return $this->pasien_type;
     }
 
 }

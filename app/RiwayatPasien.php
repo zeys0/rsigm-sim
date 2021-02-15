@@ -35,9 +35,15 @@ class RiwayatPasien extends Model
         'deleted_at',
     ];
 
+    protected $appends = ['tipe_pasien'];
+
     public function pasien()
     {
-        return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
+        if ($this->tipe_pasien == 'pasien_luar') {
+            return $this->belongsTo('App\MasterPasienLuar', 'pasien_id', 'id');
+        } else {
+            return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
+        }
     }
 
     public function rujukan_dari()
@@ -60,8 +66,8 @@ class RiwayatPasien extends Model
         return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');
     }
 
-    public function pasien_luar()
+    public function getTipePasienAttribute()
     {
-        return $this->belongsTo('App\MasterPasienLuar', 'pasien_id', 'id');
+        return $this->pasien_type;
     }
 }
