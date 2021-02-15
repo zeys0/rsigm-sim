@@ -20,14 +20,15 @@ class LogPendaftaranRepository
      * @param int   $unitId       get unit id
      * @param array $information  get information
      * @param int   $referensi_id get idodontogram
-     * 
+     *
      * @return mixed
      */
-    public function create($pasienId, int $instalasiId, int $unitId, array $information, int $referensi_id = null)
+    public function create($pasienId, string $pasienType, int $instalasiId, int $unitId, array $information, int $referensi_id = null)
     {
         return LogPendaftaran::create(
             [
                 'nomor_pendaftaran' => $this->createNomorPendaftaran(),
+                'pasien_type' => $pasienType,
                 'pasien_id' => (int)$pasienId,
                 'nomor_rm' => '',
                 'datetime' => date('Y-m-d H:i:s'),
@@ -42,10 +43,10 @@ class LogPendaftaranRepository
 
     /**
      * Update referensi_id
-     * 
+     *
      * @param $id           id pendaftaran
      * @param $referensi_id id odontogram
-     * 
+     *
      * @return mixed
      */
     public function updateReferensiId($id, $referensi_id)
@@ -59,9 +60,9 @@ class LogPendaftaranRepository
 
     /**
      * Check referensi id jika tersedia
-     * 
+     *
      * @param $referensi_id
-     * 
+     *
      * @return boolean
      */
     public function checkReferensiId($referensi_id)
@@ -84,29 +85,29 @@ class LogPendaftaranRepository
         return $resultNewNomorPendaftaran;
     }
 
-    public function tarifPendaftaran($pendaftaranId, $pasienId, $tarifPendaftaran, $userId) 
+    public function tarifPendaftaran($pendaftaranId, $pasienId, $tarifPendaftaran, $userId)
     {
             LogTindakan::create(
                 [
-                    'log_pendaftaran_id' => $pendaftaranId, 
-                    'log_id' => $pendaftaranId, 
-                    'tindakan_id' => $tarifPendaftaran->id, 
+                    'log_pendaftaran_id' => $pendaftaranId,
+                    'log_id' => $pendaftaranId,
+                    'tindakan_id' => $tarifPendaftaran->id,
                     'pasien_id' => $pasienId,
-                    'kode_tindakan' => $tarifPendaftaran->kode_tindakan,  
-                    'nama_tindakan' =>$tarifPendaftaran->tindakan, 
+                    'kode_tindakan' => $tarifPendaftaran->kode_tindakan,
+                    'nama_tindakan' =>$tarifPendaftaran->tindakan,
                     'log_type' => 'Pendaftaran',
-                    'log_table' => 'log_pendaftaran', 
-                    'tarif_jenis_id' => 1, 
-                    'nama_tarif_jenis' => 'Tarif Umum', 
+                    'log_table' => 'log_pendaftaran',
+                    'tarif_jenis_id' => 1,
+                    'nama_tarif_jenis' => 'Tarif Umum',
                     'keterangan'  => '-',
                     'fixed_cost'  => $tarifPendaftaran->harga,
-                    'laba'  => $tarifPendaftaran->harga, 
-                    'variable_cost' => 0, 
+                    'laba'  => $tarifPendaftaran->harga,
+                    'variable_cost' => 0,
                     'total_cost'  => $tarifPendaftaran->harga,
                     'harga_jual' => $tarifPendaftaran->harga,
                     'tarif' => $tarifPendaftaran->harga,
-                    'jasa_medis' => 0, 
-                    'tarif_pembulatan' => $tarifPendaftaran->harga, 
+                    'jasa_medis' => 0,
+                    'tarif_pembulatan' => $tarifPendaftaran->harga,
                     'user_id' => $userId
                 ]
             );

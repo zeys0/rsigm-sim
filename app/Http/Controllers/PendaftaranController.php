@@ -45,6 +45,7 @@ use App\LogFarmasi;
 use App\LogBilling;
 use App\LogKlinikIntegrasi;
 use App\LogTindakan;
+use App\MasterPasienLuar;
 use App\Models\LogType;
 use App\Repositories\LogPendaftaranRepository;
 use App\Users;
@@ -132,12 +133,28 @@ class PendaftaranController extends Controller
                 }
             )
             ->first();
+
+        $unitRadiologi        = MasterUnit::where('deleted_at', '=', null)
+            ->whereHas(
+                'master_departemen',
+                function ($master_departemen) use ($request) {
+                    $master_departemen->where('nama', '<>', 'Poli Penunjang');
+                    $master_departemen->whereHas(
+                        'master_instalasi',
+                        function ($master_instalasi) use ($request) {
+                            $master_instalasi->where('id', '=', $request->id);
+                        }
+                    );
+                }
+            )
+            ->orderBy('unit', 'ASC')->get();
+
         $teknikRadiologiList    = MasterTindakan::where('type', '=', 'Radiologi')->get();
         $pendidikanList         = PasienPendidikan::get();
         $pekerjaanList          = PasienPekerjaan::get();
         $id                     = $request->id;
 
-        return view('pages.pasien.form_pendaftaran', compact('instalasi', 'unitIgd', 'unitRawatJalan', 'unitRawatInap', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id', 'unitKlinikIntegrasi'));
+        return view('pages.pasien.form_pendaftaran', compact('instalasi', 'unitIgd', 'unitRawatJalan', 'unitRawatInap', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id', 'unitKlinikIntegrasi', 'unitRadiologi'));
     }
 
     public function showFormDetailPasien(Request $request)
@@ -145,6 +162,7 @@ class PendaftaranController extends Controller
         $data['instalasi']    = MasterInstalasi::get();
         $data['unit']         = MasterUnit::where('deleted_at', '=', null)->get();
         $data['pasien']       = Pasien::where('id', '=', $request->id)->first();
+        $data['pasien_luar']  = MasterPasienLuar::where('id', '=', $request->id)->first();
 
         return view('pages.pasien.form_pasien_detail', $data);
     }
@@ -192,10 +210,10 @@ class PendaftaranController extends Controller
             ->addColumn(
                 'action',
                 function ($dataPendaftaranPasien) {
-                    return  '<a class="btn btn-xs btn-round btn-success btn-trig" 
+                    return  '<a class="btn btn-xs btn-round btn-success btn-trig"
                                     data-id="' . $dataPendaftaranPasien->pasien->id . '"
-                                    data-iddaftar= "' . $dataPendaftaranPasien->id . '" 
-                                    data-nopendaftaran="' . $dataPendaftaranPasien->nomor_pendaftaran . '" 
+                                    data-iddaftar= "' . $dataPendaftaranPasien->id . '"
+                                    data-nopendaftaran="' . $dataPendaftaranPasien->nomor_pendaftaran . '"
                                     data-norm="' . $dataPendaftaranPasien->pasien->nomor_rm . '"
                                     data-tglpendaftaran="' . $dataPendaftaranPasien->created_at . '"
                                     data-tgllhr="' . $dataPendaftaranPasien->pasien->tanggal_lahir . '"
@@ -209,7 +227,7 @@ class PendaftaranController extends Controller
                                     data-kota="' . ((isset($dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota)) ? $dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->nama : '') . '"
                                     data-provinsi="' . ((isset($dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi)) ? $dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi->nama : '') . '"
                                     >
-                    <i class="la flaticon-search-2"></i> 
+                    <i class="la flaticon-search-2"></i>
                 </a>';
                 }
             )
@@ -239,6 +257,45 @@ class PendaftaranController extends Controller
             }
             DB::commit();
             $data = LogPendaftaran::with('pasien')->where('id', $pendaftaranId)->first();
+            $response = array(
+                'status'        => true,
+                'pendaftaranId' => $pendaftaranId,
+                'message'       => 'Simpan data sukses.',
+                'data'          => $data,
+            );
+        } catch (\Exception $exception) {
+            DB::rollback();
+            $response = array(
+                'status' => false,
+                'message' => 'Simpan data gagal.',
+                'note' => '',
+                'error' => $exception->getLine() . ' -- ' . $exception->getMessage() // Untuk mengetahui letak kesalan dan pesan, dilihat hanya dari tab network.
+            );
+        }
+
+        return response()->json($response);
+    }
+
+    public function createPendaftaranPasienLuar(PendaftaranRequest $request, PendaftaranService $pendaftaranService)
+    {
+        try {
+            DB::beginTransaction();
+            if ($request->source_data == 'lama') {
+                $pendaftaranId = $pendaftaranService->validatePasienFromOldSim($request);
+                if (!$pendaftaranId) {
+                    $response = array(
+                        'status' => false,
+                        'message' => 'Pasien sudah terdaftar di SIM Baru',
+                        'note' => '',
+                    );
+                    return response()->json($response);
+                }
+            } else {
+                $pendaftaranService->validateNewPasien($request);
+                $pendaftaranId = $pendaftaranService->createPendaftaran($request);
+            }
+            DB::commit();
+            $data = LogPendaftaran::with('pasien_luar')->where('id', $pendaftaranId)->first();
             $response = array(
                 'status'        => true,
                 'pendaftaranId' => $pendaftaranId,

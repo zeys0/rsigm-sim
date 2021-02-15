@@ -17,7 +17,7 @@ class RiwayatPasienRepository
      * @param $referensi
      * @return array
      */
-    public function create(int $pendaftaranId, int $unitId, int $pasienId, string $nomorRm, string $logType, string $logTable, int $logId, ?string $referensi, $status=null, $total=null)
+    public function create(int $pendaftaranId, int $unitId, string $pasienType, int $pasienId, string $nomorRm, string $logType, string $logTable, int $logId, ?string $referensi, $status=null, $total=null)
     {
         switch ($unitId) {
             case 8:
@@ -30,11 +30,12 @@ class RiwayatPasienRepository
                 $sort   = 0;
                 break;
         }
-        
+
         $resultRiwayatPasienCreated = RiwayatPasien::create(
             [
                 'log_pendaftaran_id'    => $pendaftaranId,
                 'unit_id'               => $unitId,
+                'pasien_type'             => $pasienType,
                 'pasien_id'             => $pasienId,
                 'nomor_rm'              => $nomorRm,
                 'log_type'              => $logType,
@@ -63,11 +64,11 @@ class RiwayatPasienRepository
 
     /**
      * Fungsi untuk memasukkan total cost ke riwayat pasien
-     * 
+     *
      * @param integer $logpendaftaranid menerima id riwayat pasien
      * @param integer $logid            menerima id riwayat pasien
      * @param integer $totalCost        menerima total cost
-     * 
+     *
      * @return mixed
      */
     public static function insertTotalCost($logpendaftaranid, $logid, $totalCost)
@@ -80,7 +81,7 @@ class RiwayatPasienRepository
         );
     }
 
-    public static function changeStatusPendaftaran($logPendaftaran, $logId) 
+    public static function changeStatusPendaftaran($logPendaftaran, $logId)
     {
         RiwayatPasien::where('log_pendaftaran_id', $logPendaftaran)->where('log_id', $logId)
             ->update(

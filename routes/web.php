@@ -363,6 +363,7 @@ Route::group(
                         Route::get('form', 'PendaftaranController@formPendaftaran');
                         Route::post('store', 'PendaftaranController@dataPendaftaranPasien');
                         Route::post('create', 'PendaftaranController@createPendaftaranPasien');
+                        Route::post('createLuar', 'PendaftaranController@createPendaftaranPasienLuar');
                         Route::get('checkKtp', 'PendaftaranController@validasiKtp');
                         Route::get('checkSim', 'PendaftaranController@validasiSim');
                         Route::get('checkPassport', 'PendaftaranController@validasiPassport');
