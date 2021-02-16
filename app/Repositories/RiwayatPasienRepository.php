@@ -17,7 +17,7 @@ class RiwayatPasienRepository
      * @param $referensi
      * @return array
      */
-    public function create(int $pendaftaranId, int $unitId, string $pasienType, int $pasienId, string $nomorRm, string $logType, string $logTable, int $logId, ?string $referensi, $status=null, $total=null)
+    public function create(int $pendaftaranId, int $unitId, int $pasienId, string $nomorRm, string $logType, string $logTable, int $logId, ?string $referensi, $status=null, $total=null, string $pasienType = 'pasien')
     {
         switch ($unitId) {
             case 8:
