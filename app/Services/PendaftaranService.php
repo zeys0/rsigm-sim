@@ -208,7 +208,24 @@ class PendaftaranService
                 break;
 
                 case PendaftaranService::INSTALASI_RADIOLOGI:
-                $this->radiologiService->createRadiologi($pendaftaranId, $request->igd_type, Auth::user()->id, $pasienId, $request->pasien_type, $unitId);
+                $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
+                        ->orderBy('id', 'desc')->first();
+
+                $newRiwayatPasien = $this->riwayatPasienRepository->create(
+                    $pendaftaranId,
+                    pendaftaranService::UNIT_ID_ORALSCREENING,
+                    'pasien_luar',
+                    $pasienId,
+                    '',
+                    'Oral Screening',
+                    'log_oral_screening',
+                    $oralScreeaningGetLastId->id,
+                    ''
+                );
+                $riwayatId = $newRiwayatPasien->id;
+                DB::update("UPDATE riwayat_pasien SET log_status='Done' WHERE id=$riwayatId;");
+            
+            $this->createUnitLog($pendaftaranId, Auth::user()->id, $request->pasienType, $pasienId, $request->unit_id, $request);
                 break;
 
             default:
