@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Helpers\CustomHelpers;
 use App\MasterDokterEksternal;
+use App\Http\Responses\SelectOptionResponse;
 use DataTables;
 use DB;
 
@@ -126,5 +127,17 @@ class DokterEksternalController extends Controller
         ->addIndexColumn()
         ->rawColumns(['action'])
         ->make(true);
+    }
+
+    public function getList(Request $request)
+    {
+        $data = MasterDokterEksternal::select('id', 'nama', 'nama as text')
+            ->where(DB::raw('UPPER(nama)'), 'like', '%' . strtoupper($request->q) . '%')
+            ->offset(0)
+            ->limit($request->page)
+            ->get();
+
+        $result = new SelectOptionResponse($data);
+        return $result->toResponse($request);
     }
 }

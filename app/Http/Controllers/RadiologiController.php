@@ -11,6 +11,7 @@ use App\Services\RadiologiService;
 use Illuminate\Http\Request;
 use App\MasterTindakan;
 use Yajra\DataTables\Facades\DataTables;
+use App\Http\Responses\SelectOptionResponse;
 use App\LogRadiologi;
 use App\MasterTarif;
 use DB;
@@ -401,5 +402,18 @@ class RadiologiController extends Controller
         }
 
         return response()->json($response);
+    }
+
+    public function getList(Request $request)
+    {
+        $data = MasterTindakan::select('id', 'tindakan', 'tindakan as text')
+            ->where(DB::raw('UPPER(tindakan)'), 'like', '%' . strtoupper($request->q) . '%')
+            ->where('type', '=', 'Radiologi')
+            ->offset(0)
+            ->limit($request->page)
+            ->get();
+
+        $result = new SelectOptionResponse($data);
+        return $result->toResponse($request);
     }
 }
