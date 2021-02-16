@@ -26,7 +26,7 @@ class UpdateFieldRadiologiMasterUnit extends Migration
     public function down()
     {
         DB::statement(
-            "DELETE FROM master_unit WHERE unit = 'Radiologi';"
+            "UPDATE master_unit SET departemen_id=6, tarif_jenis_id=6, unit='Radiologi', deskripsi='Radiologi', log_type='Radiologi', log_table='log_radiologi', created_at=NOW(), updated_at=NOW(), deleted_at=NULL, sort_master_unit=0, rujukan='Aktif' WHERE id=1;"
         );
     }
 }
