@@ -31,12 +31,8 @@ class UsersMenuAddMenuDokterEksternal extends Migration
      */
     public function down()
     {
-        $maxNumber = DB::table('users_menu')->max('menu_number') + 1;
-
         DB::statement(
             "DELETE FROM users_menu WHERE menu_name='Dokter Eksternal';"
         );
-
-        DB::statement("ALTER TABLE users_menu AUTO_INCREMENT = $maxNumber;");
     }
 }

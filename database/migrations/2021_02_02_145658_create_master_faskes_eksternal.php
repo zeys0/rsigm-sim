@@ -43,7 +43,7 @@ class CreateMasterFaskesEksternal extends Migration
         Schema::dropIfExists('master_faskes_eksternal');
         
         DB::statement(
-            "DELETE FROM users_menu WHERE menu_name IN('Faskes Eksternal');"
+            "DELETE FROM users_menu WHERE menu_name='Faskes Eksternal';"
         );
 
     }

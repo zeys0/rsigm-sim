@@ -13,11 +13,13 @@ class UsersMenuAddMenuPasienLuar extends Migration
      */
     public function up()
     {
+        $maxNumber = DB::table('users_menu')->max('menu_number') + 1;
+
         DB::insert(
             "INSERT INTO users_menu 
             (menu_number, menu_name, menu_description, menu_icon, menu_link, menu_sort, menu_is_main, created_at, updated_at)
             VALUES
-            (84, 'Pasien Luar', 'Menu untuk mengakses data Pasien Luar', 'sub-item', '/admin/pasienLuar', 18, 2, now(), now());"    
+            ($maxNumber, 'Pasien Luar', 'Menu untuk mengakses data Pasien Luar', 'sub-item', '/admin/pasienLuar', 18, 2, now(), now());"    
         );    
     }
 
@@ -29,9 +31,7 @@ class UsersMenuAddMenuPasienLuar extends Migration
     public function down()
     {
         DB::statement(
-            "DELETE FROM users_menu WHERE menu_number IN(84);"
+            "DELETE FROM users_menu WHERE menu_name='Pasien Luar';"
         );
-
-        DB::statement("ALTER TABLE users_menu AUTO_INCREMENT = 84;");
     }
 }
