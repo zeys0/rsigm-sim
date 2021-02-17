@@ -132,28 +132,12 @@ class PendaftaranController extends Controller
                 }
             )
             ->first();
-
-        $unitRadiologi        = MasterUnit::where('deleted_at', '=', null)
-            ->whereHas(
-                'master_departemen',
-                function ($master_departemen) use ($request) {
-                    $master_departemen->where('nama', '<>', 'Poli Penunjang');
-                    $master_departemen->whereHas(
-                        'master_instalasi',
-                        function ($master_instalasi) use ($request) {
-                            $master_instalasi->where('id', '=', $request->id);
-                        }
-                    );
-                }
-            )
-            ->orderBy('unit', 'ASC')->get();
-
         $teknikRadiologiList    = MasterTindakan::where('type', '=', 'Radiologi')->get();
         $pendidikanList         = PasienPendidikan::get();
         $pekerjaanList          = PasienPekerjaan::get();
         $id                     = $request->id;
 
-        return view('pages.pasien.form_pendaftaran', compact('instalasi', 'unitIgd', 'unitRawatJalan', 'unitRawatInap', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id', 'unitKlinikIntegrasi', 'unitRadiologi'));
+        return view('pages.pasien.form_pendaftaran', compact('instalasi', 'unitIgd', 'unitRawatJalan', 'unitRawatInap', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id', 'unitKlinikIntegrasi'));
     }
 
     public function showFormDetailPasien(Request $request)
@@ -208,10 +192,10 @@ class PendaftaranController extends Controller
             ->addColumn(
                 'action',
                 function ($dataPendaftaranPasien) {
-                    return  '<a class="btn btn-xs btn-round btn-success btn-trig"
+                    return  '<a class="btn btn-xs btn-round btn-success btn-trig" 
                                     data-id="' . $dataPendaftaranPasien->pasien->id . '"
-                                    data-iddaftar= "' . $dataPendaftaranPasien->id . '"
-                                    data-nopendaftaran="' . $dataPendaftaranPasien->nomor_pendaftaran . '"
+                                    data-iddaftar= "' . $dataPendaftaranPasien->id . '" 
+                                    data-nopendaftaran="' . $dataPendaftaranPasien->nomor_pendaftaran . '" 
                                     data-norm="' . $dataPendaftaranPasien->pasien->nomor_rm . '"
                                     data-tglpendaftaran="' . $dataPendaftaranPasien->created_at . '"
                                     data-tgllhr="' . $dataPendaftaranPasien->pasien->tanggal_lahir . '"
@@ -225,7 +209,7 @@ class PendaftaranController extends Controller
                                     data-kota="' . ((isset($dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota)) ? $dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->nama : '') . '"
                                     data-provinsi="' . ((isset($dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi)) ? $dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi->nama : '') . '"
                                     >
-                    <i class="la flaticon-search-2"></i>
+                    <i class="la flaticon-search-2"></i> 
                 </a>';
                 }
             )
