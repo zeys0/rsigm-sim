@@ -278,37 +278,77 @@ class PendaftaranController extends Controller
 
     public function createPendaftaranPasienLuar(PendaftaranRequest $request, PendaftaranService $pendaftaranService)
     {
-        try {
-            DB::beginTransaction();
-            if ($request->source_data == 'lama') {
-                $pendaftaranId = $pendaftaranService->validatePasienFromOldSim($request);
-                if (!$pendaftaranId) {
-                    $response = array(
-                        'status' => false,
-                        'message' => 'Pasien sudah terdaftar di SIM Baru',
-                        'note' => '',
-                    );
-                    return response()->json($response);
-                }
-            } else {
-                $pendaftaranService->validateNewPasien($request);
-                $pendaftaranId = $pendaftaranService->createPendaftaran($request);
-            }
-            DB::commit();
-            $data = LogPendaftaran::with('pasien_luar')->where('id', $pendaftaranId)->first();
+        //jika menggunakan ini masih error undefined variable pendaftaranId
+        //
+        // try {
+        //     DB::beginTransaction();
+        //     if ($request->source_data == 'lama') {
+        //         $pendaftaranId = $pendaftaranService->validatePasienFromOldSim($request);
+        //         if (!$pendaftaranId) {
+        //             $response = array(
+        //                 'status' => false,
+        //                 'message' => 'Pasien sudah terdaftar di SIM Baru',
+        //                 'note' => '',
+        //             );
+        //             return response()->json($response);
+        //         }
+        //     } else {
+        //         $pendaftaranService->validateNewPasien($request);
+        //         $pendaftaranId = $pendaftaranService->createPendaftaran($request);
+        //     }
+        //     DB::commit();
+        //     $data = LogPendaftaran::with('pasien_luar')->where('id', $pendaftaranId)->first();
+        //     $response = array(
+        //         'status'        => true,
+        //         'pendaftaranId' => $pendaftaranId,
+        //         'message'       => 'Simpan data sukses.',
+        //         'data'          => $data,
+        //     );
+        // } catch (\Exception $exception) {
+        //     DB::rollback();
+        //     $response = array(
+        //         'status' => false,
+        //         'message' => 'Simpan data gagal.',
+        //         'note' => '',
+        //         'error' => $exception->getLine() . ' -- ' . $exception->getMessage() // Untuk mengetahui letak kesalan dan pesan, dilihat hanya dari tab network.
+        //     );
+        // }
+
+        // return response()->json($response);
+
+        $this->validate(
+            $request,
+            [
+                'nama' => 'required',
+                'kelamin' => 'required',
+                'tanggal_lahir' => 'required',
+                'alamat' => 'required',
+                'telp' => 'required|numeric',
+            ]
+        );
+
+        $tanggal_lahir = $request->tanggal_lahir;
+        $tanggal_lahir_konversi = date("Y-m-d", strtotime($tanggal_lahir));
+
+        $resultCreate = MasterPasienLuar::create(
+            [
+                'nama' => $request->nama,
+                'kelamin' => $request->kelamin,
+                'tanggal_lahir' => $tanggal_lahir_konversi,
+                'alamat' => $request->alamat,
+                'telepon' => $request->telp,
+            ]
+        );
+
+        if ($resultCreate) {
             $response = array(
-                'status'        => true,
-                'pendaftaranId' => $pendaftaranId,
-                'message'       => 'Simpan data sukses.',
-                'data'          => $data,
+                'status' => true,
+                'message' => 'Simpan data sukses.'
             );
-        } catch (\Exception $exception) {
-            DB::rollback();
+        } else {
             $response = array(
                 'status' => false,
-                'message' => 'Simpan data gagal.',
-                'note' => '',
-                'error' => $exception->getLine() . ' -- ' . $exception->getMessage() // Untuk mengetahui letak kesalan dan pesan, dilihat hanya dari tab network.
+                'message' => 'Simpan data gagal.'
             );
         }
 
