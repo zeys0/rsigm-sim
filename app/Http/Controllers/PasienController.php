@@ -7,6 +7,7 @@ use App\LogPendaftaran;
 use App\LogPendaftaranTemp;
 use App\LogSpesialis;
 use App\MasterInstalasi;
+use App\MasterPasienLuar;
 use App\MasterUnit;
 use App\Pasien;
 use App\PasienPekerjaan;
@@ -135,12 +136,18 @@ class PasienController extends Controller
     {
         // QR Menggunakan nomor_pendaftaran dari log_pendaftaran terakhir (latest)
         if ($temp != null) {
-            $data['data']       = PasienTemp::find($request->id);
-            $nomor_pendaftaran   = LogPendaftaranTemp::where('pasien_id', '=', $request->id)->orderBy('created_at', 'desc')->first();
+            if ($temp == 'luar') {
+                $data['data']       = MasterPasienLuar::find($id);
+                $nomor_pendaftaran  = LogPendaftaran::where('pasien_id', '=', $id)->where('pasien_type', 'pasien_luar')->orderBy('created_at', 'desc')->first();
+            } else {
+                $data['data']       = PasienTemp::find($id);
+                $nomor_pendaftaran  = LogPendaftaranTemp::where('pasien_id', '=', $id)->orderBy('created_at', 'desc')->first();
+            }
         } else {
-            $data['data']       = Pasien::find($request->id);
-            $nomor_pendaftaran   = LogPendaftaran::where('log_pendaftaran.pasien_id', '=', $request->id)->orderBy('created_at', 'desc')->first();
+            $data['data']       = Pasien::find($id);
+            $nomor_pendaftaran  = LogPendaftaran::where('pasien_id', '=', $id)->where('pasien_type', 'pasien')->orderBy('created_at', 'desc')->first();
         }
+
         if ($data['data'] == null) {
             return redirect()->back();
         }
@@ -159,12 +166,16 @@ class PasienController extends Controller
         $html2pdf->output();
     }
 
-    public function cetakKartu(Request $request, $id, $temp = null)
+    public function cetakKartu($id, $temp = null)
     {
         if ($temp != null) {
-            $data['data'] = PasienTemp::find($request->id);
+            if ($temp == 'luar') {
+                $data['data'] = MasterPasienLuar::find($id);
+            } else {
+                $data['data'] = PasienTemp::find($id);
+            }
         } else {
-            $data['data'] = Pasien::find($request->id);
+            $data['data'] = Pasien::find($id);
         }
         if ($data['data'] == null) {
             return redirect()->back();
@@ -408,7 +419,7 @@ class PasienController extends Controller
         if ($temp != null) {
             $data['data']       = LogPendaftaranTemp::where('id', '=', $request->id)->with('pasienTemp.pasien_pekerjaan')->first();
         } else {
-            $data['data']       = LogPendaftaran::where('id', '=', $request->id)->with(['pasien', 'masterUnit'])->first();
+            $data['data']       = LogPendaftaran::where('id', '=', $request->id)->with('masterUnit')->first();
         }
 
         $content        = view('pages.pasien.cetak_no_rm', $data)->render();

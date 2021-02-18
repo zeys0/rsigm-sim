@@ -979,6 +979,7 @@
                     type: "post",
                     data: dataForm,
                     success: function (response) {
+                      console.log(response);
                         if (response.status == true) {
                             $('#overlay').hide();
 
@@ -999,8 +1000,8 @@
                             var bulan = response.data.created_at.slice(5, 7);
                             var hari = response.data.created_at.slice(8, 10);
                             var tgl_pendaftaran = hari + "-" + bulan + "-" + tahun;
-                            var alamat = response.data.master_pasien_luar.alamat;
-                            var jenis_kelamin = response.data.master_pasien_luar.kelamin;
+                            var alamat = response.data.pasien_luar.alamat;
+                            var jenis_kelamin = response.data.pasien_luar.kelamin;
 
                             var icon_jenis_kelamin = "";
                             if (jenis_kelamin == "Laki-laki") {
@@ -1010,7 +1011,6 @@
                                 icon_jenis_kelamin =
                                     "<i class='icon-symbol-female'> </i> &nbsp;&nbsp;";
                             }
-                            var kelurahan_id = response.data.pasien.kelurahan_id;
 
                             $('.nomor-pendaftaran').html(
                                 "<i class='fas fa-list-ol'></i>  &nbsp;&nbsp;" +
@@ -1018,46 +1018,23 @@
                             $('.tanggal-pendaftaran').html(
                                 "<i class='icon-calendar'></i> &nbsp;&nbsp;" +
                                 tgl_pendaftaran);
+                            $('.no-rm').html(
+                                "<strong> <i class='icon-notebook'></i>&nbsp;&nbsp;Pasien Luar</strong>");
                             $('.nama-pasien').html(
                                 "<i class='icon-user'></i> &nbsp;&nbsp;" + response.data
-                                .master_pasien_luar.nama);
+                                .pasien_luar.nama);
                             $('.umur').html("<i class='icon-present'></i> &nbsp;&nbsp;" +
-                                getAge(response.data.master_pasien_luar.tanggal_lahir) + " tahun");
+                                getAge(response.data.pasien_luar.tanggal_lahir) + " tahun");
                             $('.kelamin').html(icon_jenis_kelamin + "" + response.data
-                                .pasien.kelamin);
+                                .pasien_luar.kelamin);
+                            $('.status-nikah').html("<i class='flaticon-like-1'> </i> &nbsp;&nbsp;-");
                             $('.telp').html("<i class='icon-phone'></i> &nbsp;&nbsp;" +
-                                response.data.master_pasien_luar.telepon);
+                                response.data.pasien_luar.telepon);
 
-                            $.ajax({
-                                url: '{{ url("wilayah/get") }}',
-                                type: "GET",
-                                dataType: "json",
-                                data: {
-                                    id: kelurahan_id
-                                },
-                                success: function (data) {
-                                    $(".alamat").html(
-                                        "<i class='icon-map'></i> &nbsp;&nbsp;" +
-                                        alamat +
-                                        ", " +
-                                        data.wilayah.kelurahan +
-                                        ", " +
-                                        data.wilayah.kecamatan +
-                                        ", " +
-                                        data.wilayah.kota +
-                                        ", " +
-                                        data.wilayah.provinsi
-                                    );
-                                },
-                                fail: function () {
-                                    $(".alamat").html(
-                                        "Alamat belum ditentukan");
-                                }
-                            });
                             $('.modal-footer').html("<div class='btn-group'> " +
-                                "<a href='/pendaftaran/cetaklabel/" + response.data.master_pasien_luar.id +"' class='btn btn-info ml-auto' target='_blank'>" +
+                                "<a href='/pendaftaran/cetaklabel/" + response.data.pasien_luar.id +"' class='btn btn-info ml-auto' target='_blank'>" +
                                   "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Label</a>" +
-                                "<a href='/pendaftaran/cetakkartu/" + response.data.master_pasien_luar.id +"' class='btn btn-success' target='_blank'>" +
+                                "<a href='/pendaftaran/cetakkartu/" + response.data.pasien_luar.id +"' class='btn btn-success' target='_blank'>" +
                                   "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Kartu</a>" +
                                 "<a href='/pendaftaran/cetakformulir/" + response.data.id + "' class='btn btn-warning' target='_blank'>" +
                                   "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Formulir</a>" +
