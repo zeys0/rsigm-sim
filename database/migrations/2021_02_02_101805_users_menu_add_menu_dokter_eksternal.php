@@ -1,5 +1,7 @@
 <?php
 
+use App\UsersGroupsGetMenu;
+use App\UsersMenu;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
@@ -31,8 +33,11 @@ class UsersMenuAddMenuDokterEksternal extends Migration
      */
     public function down()
     {
-        DB::statement(
-            "DELETE FROM users_menu WHERE menu_name='Dokter Eksternal';"
-        );
+        $datas = UsersMenu::where('menu_name', 'Dokter Eksternal')->get();
+
+        foreach ($datas as $data) {
+            UsersMenu::destroy($data->id);
+            UsersGroupsGetMenu::where('users_menu_id', $data->id)->delete();
+        }
     }
 }
