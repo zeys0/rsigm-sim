@@ -57,6 +57,8 @@ Route::group(
                 Route::post('storeRiwayat', 'RiwayatPasienController@dataRiwayatPasien');
                 Route::get('optionPasienLama', 'SelectOptionController@dataPasienSimLama');
                 Route::get('getDetailPasienLama', 'SelectOptionController@getDetailPasienLama');
+                Route::get('optionPasienLuar', 'SelectOptionController@dataPasienLuarSelectOption');
+                Route::get('getDetailPasienLuar', 'SelectOptionController@dataDetailPasienLuar');
             }
         );
 

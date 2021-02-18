@@ -291,8 +291,13 @@
                         </div>
                       </div>
                       <div class="col-md-6">
+                        @if($id == '5')
+                        <input type="hidden" id="source-data-pasien" value='{{ url("master/optionPasienLuar") }}'>
+                        <input type="hidden" id="source-get-data-pasien" value='{{ url("master/getDetailPasienLuar?id=") }}'>
+                        @else
                         <input type="hidden" id="source-data-pasien" value='{{ url("master/optionPasien") }}'>
                         <input type="hidden" id="source-get-data-pasien" value='{{ url("master/getDetailPasien?id=") }}'>
+                        @endif
                         <div class="form-check" style="justify-content: left;">
                           <label class="form-radio-label">
                             <input class="form-radio-input" type="radio" id="sistem-baru" name="source_data" value="baru" checked onclick="switchSource(this)">
@@ -1193,15 +1198,16 @@
                 url: $('#source-get-data-pasien').val() + $('#pasien_id').val(),
                 type: "get",
                 success: function (response) {
+                  console.log(response);
                     var informasi1 = '<b>' + response.nama + '</b><br>' +
                         response.alamat + '<br>' +
-                        response.agama + '<br>' +
-                        'Gol. Darah : ' + response.golongan_darah + '<br>';
+                        ((response.agama) ? response.agama + '<br>' : '') +
+                        'Gol. Darah : ' + (response.golongan_darah ?? '-') + '<br>';
                     var informasi2 = create_tanggal_indo(response.tanggal_lahir) + '<br>' +
                         response.kelamin + '<br>' +
-                        response.status_pernikahan + '<br>' +
-                        response.telp + '<br>' +
-                        'Alergi : ' + response.alergi;
+                        ((response.status_pernikahan) ? response.status_pernikahan + '<br>' : '') +
+                        ((response.telp) ? response.telepon + '<br>' : '') +
+                        'Alergi : ' + (response.alergi ?? '-');
                     $('#informasi1').html(informasi1);
                     $('#informasi2').html(informasi2);
                 }
@@ -1783,8 +1789,13 @@
         $('#source-data-pasien').val("{{ url('master/optionPasienLama') }}");
         $('#source-get-data-pasien').val("{{ url('master/getDetailPasienLama?id=') }}");
       } else if (from.value == 'baru') {
+        @if($id == '5')
+        $('#source-data-pasien').val("{{ url('master/optionPasienLuar') }}");
+        $('#source-get-data-pasien').val("{{ url('master/getDetailPasienLuar?id=') }}");
+        @else
         $('#source-data-pasien').val("{{ url('master/optionPasien') }}");
         $('#source-get-data-pasien').val('{{ url("master/getDetailPasien?id=") }}');
+        @endif
       } else if (from.value = 'integrasi') {
         $('#source-data-pasien').val("{{ url('master/optionPasienLama') }}");
         $('#source-get-data-pasien').val("{{ url('master/getDetailPasienLama?id=') }}");
