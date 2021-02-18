@@ -393,9 +393,9 @@
                     </div>
                   </div>
 
-                  <input type="hidden" value="{{ $unitRawatInap->id  }}" name="rawat_inap" id="rawat_inap" disabled>
+                  <input type="hidden" value="{{ $unitRawatInap->id ?? 0  }}" name="rawat_inap" id="rawat_inap" disabled>
 
-                  <input type="hidden" value="{{ $unitKlinikIntegrasi->id }}" name="klinik_integrasi" id="klinik_integrasi" disabled>
+                  <input type="hidden" value="{{ $unitKlinikIntegrasi->id ?? 0 }}" name="klinik_integrasi" id="klinik_integrasi" disabled>
 
                   <div class="form-group form-inline" id="option_teknik_radiologi">
                     <label for="agama" class="col-md-4 col-form-label" style="text-align: left;">Jenis Pemeriksaan Radiologi</label>
@@ -549,7 +549,33 @@
               <form id="form-detail-faskes-perujuk" data-parsley-validate method="POST" action="{{ url('admin/faskesEksternal/store') }}">
                   {{ csrf_field() }} {{ method_field('POST') }}
                   <div class="row">
+                    <div class="col-md-12">
+                        <input id="id" name="id" type="hidden">
 
+                        <div class="form-group form-inline">
+                            <label class="col-md-4 col-form-label" style="text-align: left;">Nama</label>
+                            <div class="col-md-8 p-0">
+                                <input type="text" id="nama" name="nama" class="form-control input-full required"
+                                    placeholder="Nama" required data-parsley-errors-messages-disabled>
+                            </div>
+                        </div>
+                        <div class="form-group form-inline">
+                            <label class="col-md-4 col-form-label" style="text-align: left;">Alamat</label>
+                            <div class="col-md-8 p-0">
+                                <textarea rows="3" id="alamat" name="alamat"
+                                    class="form-control input-full required" placeholder="Alamat" required
+                                    data-parsley-errors-messages-disabled></textarea>
+                            </div>
+                        </div>
+                        <div class="form-group form-inline">
+                            <label class="col-md-4 col-form-label" style="text-align: left;">Telepon</label>
+                            <div class="col-md-8 p-0">
+                                <input type="text" id="telepon" name="telepon"
+                                    class="form-control input-full required" placeholder="Telepon" required
+                                    data-parsley-errors-messages-disabled>
+                            </div>
+                        </div>
+                    </div>
                   </div>
               </form>
           </div>
@@ -575,31 +601,32 @@
                   {{ csrf_field() }} {{ method_field('POST') }}
                   <div class="row">
                     <div class="col-md-12">
-                      <input id="id" name="id" type="hidden">
+                        <input id="id" name="id" type="hidden">
 
-                      <div class="form-group form-inline">
-                          <label class="col-md-4 col-form-label" style="text-align: left;">Nama</label>
-                          <div class="col-md-8 p-0">
-                              <input type="text" id="nama" name="nama"
-                                  class="form-control input-full required" placeholder="Nama" required
-                                  data-parsley-errors-messages-disabled>
-                          </div>
-                      </div>
-                      <div class="form-group form-inline">
-                          <label class="col-md-4 col-form-label" style="text-align: left;">Alamat</label>
-                          <div class="col-md-8 p-0">
-                              <textarea row="2" id="alamat" name="alamat" class="form-control input-full required" placeholder="Alamat" required
-                                  data-parsley-errors-messages-disabled></textarea>
-                          </div>
-                      </div>
-                      <div class="form-group form-inline">
-                          <label class="col-md-4 col-form-label" style="text-align: left;">Telepon</label>
-                          <div class="col-md-8 p-0">
-                              <input type="text" id="telepon" name="telepon"
-                                  class="form-control input-full required" placeholder="Telepon" required
-                                  data-parsley-errors-messages-disabled>
-                          </div>
-                      </div>
+                        <div class="form-group form-inline">
+                            <label class="col-md-4 col-form-label" style="text-align: left;">Nama</label>
+                            <div class="col-md-8 p-0">
+                                <input type="text" id="nama" name="nama"
+                                    class="form-control input-full required" placeholder="Nama" required
+                                    data-parsley-errors-messages-disabled>
+                            </div>
+                        </div>
+                        <div class="form-group form-inline">
+                            <label class="col-md-4 col-form-label" style="text-align: left;">Alamat</label>
+                            <div class="col-md-8 p-0">
+                                <textarea row="2" id="alamat" name="alamat" class="form-control input-full required" placeholder="Alamat" required
+                                    data-parsley-errors-messages-disabled></textarea>
+                            </div>
+                        </div>
+                        <div class="form-group form-inline">
+                            <label class="col-md-4 col-form-label" style="text-align: left;">Telepon</label>
+                            <div class="col-md-8 p-0">
+                                <input type="text" id="telepon" name="telepon"
+                                    class="form-control input-full required" placeholder="Telepon" required
+                                    data-parsley-errors-messages-disabled>
+                            </div>
+                        </div>
+                    </div>
                   </div>
               </form>
           </div>
