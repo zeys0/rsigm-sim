@@ -269,7 +269,7 @@ class PendaftaranController extends Controller
                 'status' => false,
                 'message' => 'Simpan data gagal.',
                 'note' => '',
-                'error' => $exception->getLine() . ' -- ' . $exception->getMessage() // Untuk mengetahui letak kesalan dan pesan, dilihat hanya dari tab network.
+                'error' => $exception->getMessage() // Untuk mengetahui letak kesalan dan pesan, dilihat hanya dari tab network.
             );
         }
 
