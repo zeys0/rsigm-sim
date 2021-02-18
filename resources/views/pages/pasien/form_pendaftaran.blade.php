@@ -393,9 +393,9 @@
                     </div>
                   </div>
 
-                  <input type="hidden" value="{{ $unitRawatInap->id  }}" name="rawat_inap" id="rawat_inap" disabled>
+                  <input type="hidden" value="{{ $unitRawatInap->id ?? 0  }}" name="rawat_inap" id="rawat_inap" disabled>
 
-                  <input type="hidden" value="{{ $unitKlinikIntegrasi->id }}" name="klinik_integrasi" id="klinik_integrasi" disabled>
+                  <input type="hidden" value="{{ $unitKlinikIntegrasi->id ?? 0 }}" name="klinik_integrasi" id="klinik_integrasi" disabled>
 
                   <div class="form-group form-inline" id="option_teknik_radiologi">
                     <label for="agama" class="col-md-4 col-form-label" style="text-align: left;">Jenis Pemeriksaan Radiologi</label>
