@@ -613,9 +613,10 @@ class PendaftaranController extends Controller
             $data['data']       = LogPendaftaranTemp::where('id', '=', $request->id)->with('pasienTemp.pasien_pekerjaan')->first();
             $template           = 'pasien.pdf_formulir_pendaftaran_pasien_temp';
         } else {
-            $data['data']       = LogPendaftaran::where('id', '=', $request->id)->with('pasien.pasien_pekerjaan')->first();
+            $data['data']       = LogPendaftaran::where('id', '=', $request->id)->first();
             $template           = 'pasien.pdf_formulir_pendaftaran_pasien';
         }
+
         $data['dataDetail'] = json_decode($data['data']->information);
         $data['data']->printedBy        = Auth::user()->name;
         $data['data']->printDate        = date('d/m/Y H:i:s', strtotime(now()));

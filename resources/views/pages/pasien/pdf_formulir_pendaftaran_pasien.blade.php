@@ -110,7 +110,7 @@
             <tr>
               <td style="width: 200px;">NOMOR REKAM MEDIS</td>
               <td style="width: 010px;">:</td>
-              <td style="width: 400px;">{{ $data->pasien->nomor_rm }}</td>
+              <td style="width: 400px;">{{ $data->pasien->nomor_rm ?? '-' }}</td>
             </tr>
             <tr>
               <td style="width: 200px;">JENIS KARTU IDENTITAS</td>
@@ -129,11 +129,11 @@
               <td style="width: 010px;">:</td>
               <td style="width: 400px;">
                 @if(!empty($data->pasien->ktp))
-                  {{ $data->pasien->ktp }}
+                  {{ $data->pasien->ktp ?? '-' }}
                 @elseif (!empty($data->pasien->sim))
-                  {{ $data->pasien->sim }}
+                  {{ $data->pasien->sim ?? '-' }}
                 @else
-                  {{ $data->pasien->passport }}
+                  {{ $data->pasien->passport ?? '-' }}
                 @endif
               </td>
             </tr>
@@ -162,7 +162,7 @@
               <td style="width: 200px;">PENDIDIKAN TERAKHIR </td>
               <td style="width: 010px;">:</td>
               <td style="width: 400px;">
-                    {{ strtoupper($data->pasien->pasien_pendidikan->pendidikan) }}
+                    {{ ($data->pasien->pasien_pendidikan) ? strtoupper($data->pasien->pasien_pendidikan->pendidikan) : '-' }}
               </td>
             </tr>
             <tr>
@@ -172,7 +172,7 @@
                 @if($data->pasien->pasien_pekerjaan === null)
                     Belum Terinput
                 @else
-                    {{ strtoupper($data->pasien->pasien_pekerjaan->pekerjaan) }}
+                    {{ ($data->pasien->pasien_pekerjaan) ? strtoupper($data->pasien->pasien_pekerjaan->pekerjaan) : '-' }}
                 @endif
               </td>
             </tr>
@@ -180,21 +180,21 @@
               <td style="width: 200px;">AGAMA </td>
               <td style="width: 010px;">:</td>
               <td style="width: 400px;">
-                    {{ strtoupper($data->pasien->agama) }}
+                    {{ ($data->pasien->agama) ? strtoupper($data->pasien->agama) : '-' }}
               </td>
             </tr>
             <tr>
               <td style="width: 200px;">STATUS PERNIKAHAN </td>
               <td style="width: 010px;">:</td>
               <td style="width: 400px;">
-                    {{ strtoupper($data->pasien->status_pernikahan) }}
+                    {{ ($data->pasien->status_pernikahan) ? strtoupper($data->pasien->status_pernikahan) : '-' }}
               </td>
             </tr>
             <tr>
               <td style="width: 200px;">GOLONGAN DARAH</td>
               <td style="width: 010px;">:</td>
               <td style="width: 400px;">
-                    {{ strtoupper($data->pasien->golongan_darah) }}
+                    {{ ($data->pasien->golongan_darah) ? strtoupper($data->pasien->golongan_darah) : '-' }}
               </td>
             </tr>
           </table>
@@ -217,12 +217,12 @@
             <tr>
               <td style="width: 200px;">KOTA</td>
               <td style="width: 010px;">:</td>
-              <td style="width: 400px;">{{ strtoupper($data->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->nama) }}</td>
+              <td style="width: 400px;">{{ ($data->pasien->wilayah_kelurahan) ? strtoupper($data->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->nama) : '-' }}</td>
             </tr>
             <tr>
               <td style="width: 200px;">PROVINSI</td>
               <td style="width: 010px;">:</td>
-              <td style="width: 400px;">{{ strtoupper($data->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi->nama) }}</td>
+              <td style="width: 400px;">{{ ($data->pasien->wilayah_kelurahan) ? strtoupper($data->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi->nama) : '-' }}</td>
             </tr>
             <tr>
               <td style="width: 200px;">NEGARA</td>
@@ -232,7 +232,7 @@
             <tr>
               <td style="width: 200px;">NO. TELEPON </td>
               <td style="width: 010px;">:</td>
-              <td style="width: 400px;">{{ strtoupper($data->pasien->telp) }}</td>
+              <td style="width: 400px;">{{ ($data->pasien->telp) ? strtoupper($data->pasien->telp) : $data->pasien->telepon }}</td>
             </tr>
           </table>
         </td>        
@@ -251,7 +251,7 @@
               <td style="width: 010px;">:</td>
               <td style="width: 400px;">
                 @if(!empty($dataDetail))
-                  {{ $dataDetail->penangung_jawab_hubungan }}
+                  {{ $dataDetail->penangung_jawab_hubungan ?? '-' }}
                 @else 
                   DIRI SENDIRI
                 @endif
@@ -262,7 +262,7 @@
               <td style="width: 010px;">:</td>
               <td style="width: 400px;">
                 @if(!empty($dataDetail->penanggung_jawab_nama))
-                  {{ strtoupper($dataDetail->penanggung_jawab_nama) }}
+                  {{ strtoupper($dataDetail->penanggung_jawab_nama ?? '-') }}
                 @else
                   {{ strtoupper($data->pasien->nama )}}
                 @endif
@@ -278,7 +278,7 @@
               <td style="width: 010px;">:</td>
               <td style="width: 400px;">
               @if(!empty($dataDetail->penanggung_jawab_alamat))
-                {{ strtoupper($dataDetail->penanggung_jawab_alamat) }}
+                {{ strtoupper($dataDetail->penanggung_jawab_alamat ?? '-') }}
               @else
                 -
               @endif
@@ -289,7 +289,7 @@
               <td style="width: 010px;">:</td>
               <td style="width: 400px;">
               @if(!empty($dataDetail->penanggung_jawab_pekerjaan))
-                {{ strtoupper($dataDetail->penanggung_jawab_pekerjaan) }}
+                {{ strtoupper($dataDetail->penanggung_jawab_pekerjaan ?? '-') }}
               @else
                 -
               @endif
@@ -298,7 +298,7 @@
             <tr>
               <td style="width: 200px;">ALERGI OBAT/MAKANAN </td>
               <td style="width: 010px;">:</td>
-              <td style="width: 400px;">{{ strtoupper($data->pasien->alergi) }}</td>
+              <td style="width: 400px;">{{ ($data->pasien->alergi) ? strtoupper($data->pasien->alergi) : '-' }}</td>
             </tr>
           </table>
         </td> 
