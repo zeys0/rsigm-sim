@@ -295,6 +295,7 @@ Route::group(
                                 Route::post('data', 'DokterEksternalController@data');
                                 Route::delete('delete/{id}', 'DokterEksternalController@delete');
                                 Route::post('update/{id}', 'DokterEksternalController@update');
+                                Route::get('get_list', 'DokterEksternalController@getList');
                             }
                         );
 
@@ -315,6 +316,7 @@ Route::group(
                                 Route::post('data', 'FaskesEksternalController@data');
                                 Route::post('update/{id}', 'FaskesEksternalController@update');
                                 Route::delete('delete/{id}', 'FaskesEksternalController@delete');
+                                Route::get('get_list', 'FaskesEksternalController@getList');
                             }
                         );
 
@@ -521,6 +523,7 @@ Route::group(
                 Route::post('deleteImage', 'RadiologiController@deleteImage');
                 Route::get('print/excel', 'MasterPrintLaporanController@lapRadiologiToExcel');
                 Route::get('print/pdf', 'MasterPrintLaporanController@lapRadiologiToPdf');
+                Route::get('list_tindakan', 'RadiologiController@getList');
                 Route::get('{id}', 'RadiologiController@show');
             }
         );

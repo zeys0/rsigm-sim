@@ -33,7 +33,7 @@ class DokterEksternalController extends Controller
                 'telepon' => $request->telepon,
             ]
         );
-        
+
         if ($resultCreate) {
             $response = array(
                 'status' => true,
@@ -111,14 +111,14 @@ class DokterEksternalController extends Controller
             'action',
             function ($data) {
                 return '<div class="btn-group">
-                            <button id="btn-ubah" class="btn btn-xs btn-warning" 
-                                data-id="'       . $data->id           . '" 
+                            <button id="btn-ubah" class="btn btn-xs btn-warning"
+                                data-id="'       . $data->id           . '"
                                 data-nama="'     . $data->nama   . '"
                                 data-alamat="' . $data->alamat  . '"
                                 data-telepon="' . $data->telepon   . '"
                                 ><i class="icon-note"></i></button>
-                            <button id="btn-hapus" class="btn btn-xs btn-danger" 
-                                data-id="'      . $data->id               . '" 
+                            <button id="btn-hapus" class="btn btn-xs btn-danger"
+                                data-id="'      . $data->id               . '"
                                 ><i class="icon-trash"></i></button>
                         </div>';
             }

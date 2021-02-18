@@ -76,7 +76,7 @@ class RadiologiController extends Controller
     /**
      * Update Baru Upload Gambar.
      *
-     * @param \Illuminate\Http\Request      $request          request 
+     * @param \Illuminate\Http\Request      $request          request
      * @param App\Services\RadiologiService $radiologiService Get Radiologi Service
      *
      * @return \Illuminate\Http\Response
@@ -114,14 +114,14 @@ class RadiologiController extends Controller
 
     public function teknikRadiologiIndex(Request $request)
     {
-       
+
         if ($request->ajax()) {
-            
+
             $dataTeknikRadiologi = MasterTindakan::where([
                     ['deleted_at', '=', null],
                     ['type', '=', 'Radiologi']
                 ])->get();
-            
+
             return Datatables::of($dataTeknikRadiologi)
                 ->addColumn(
                     'action',
@@ -169,7 +169,7 @@ class RadiologiController extends Controller
         try {
             DB::beginTransaction();
             $checkKode = MasterTindakan::where('kode_tindakan', '=', $request->kode)->where('deleted_at', '=', null)->count();
-            
+
             if ($checkKode == 0) {
                 $storeTeknikRadiologi = MasterTindakan::create(
                     [
@@ -202,7 +202,7 @@ class RadiologiController extends Controller
                     );
                 }
 
-                
+
                 DB::commit();
                 if ($storeTeknikRadiologi) {
                     $response = [
@@ -239,7 +239,7 @@ class RadiologiController extends Controller
             DB::beginTransaction();
             $checkKode = MasterTindakan::where('kode_tindakan', '=', $request->kode)
                 ->where('id', '<>', $request->id)->count();
-    
+
             if ($checkKode == 0) {
                 $updateTeknikRadiologi = MasterTindakan::find($request->id)->update(
                     [
@@ -249,7 +249,7 @@ class RadiologiController extends Controller
                         'tipe' => $request->tipe,
                     ]
                 );
-    
+
                 if ($request->jenis_tarif != "pilih") {
                     MasterTarif::updateOrCreate(
                         [
@@ -275,9 +275,9 @@ class RadiologiController extends Controller
                         ]
                     );
                 }
-    
+
                 DB::commit();
-    
+
                 if ($updateTeknikRadiologi) {
                     $response = [
                         'status' => true,
@@ -302,23 +302,23 @@ class RadiologiController extends Controller
                 'status' => false,
                 'message' => $e->getMessage()
             ];
-            
+
         }
 
         return response()->json($response);
     }
 
     public function teknikRadiologiDelete(Request $request)
-    {   
+    {
         try {
             $checkLink = LogRadiologi::where('teknik_radiologi_id', '=', $request->id)->count();
-    
+
             if ($checkLink == 0) {
                 DB::beginTransaction();
                 $deleteTeknikRadiologi = MasterTindakan::find($request->id)->delete();
                 MasterTarif::where('tindakan_id', '=', $request->id)->delete();
                 DB::commit();
-    
+
                 if ($deleteTeknikRadiologi) {
                     $response = [
                         'status' => true,

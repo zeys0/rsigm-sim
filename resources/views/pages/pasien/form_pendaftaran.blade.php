@@ -29,7 +29,7 @@
   <div class="page-inner py-5">
     <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
       <div>
-        <h2 class="text-white pb-2 fw-bold">Form Pendaftaran Pasien {{ ($id==1 ? 'IGD' : ($id==2 ? 'Rawat Jalan' : ($id==3 ? 'Rawat Inap' : ($id==4 ? 'Klinik Integrasi' : '')))) }}</h2>
+        <h2 class="text-white pb-2 fw-bold">Form Pendaftaran Pasien {{ ($id==1 ? 'IGD' : ($id==2 ? 'Rawat Jalan' : ($id==3 ? 'Rawat Inap' : ($id==4 ? 'Klinik Integrasi' : ($id==5 ? 'Radiologi': ''))))) }}</h2>
         <h5 class="text-white op-7 mb-3">Transaksi Pencatatan Pendaftaran Seluruh Pasien RSIGM Sultan Agung</h5>
       </div>
     </div>
@@ -43,7 +43,7 @@
           <form class="m-form m-form--label-align-left- m-form--state-" id="form_pendaftaran" method="POST" action="{{ url('pendaftaran/create') }}">
             {{ csrf_field() }} {{ method_field('POST') }}
             <!-- form pendaftaran klinik integrasi -->
-            <div class="mt-2 mb-3 info-klinik-integrasi" id="field-pendaftaran-klinik-integrasi" style="display: none;"> 
+            <div class="mt-2 mb-3 info-klinik-integrasi" id="field-pendaftaran-klinik-integrasi" style="display: none;">
               <div style="border: 1px solid #ebedf2;  padding-top: 10px !important; padding-bottom: 10px !important; box-shadow: 0px 5px 10px 0px rgba(69,65,78,0.1)">
                 <div class="row">
                   <div class="col-md-6">
@@ -72,7 +72,7 @@
                 </div>
               </div>
             </div>
-          
+
             <div class="info-detail-pasien" id="field-pendaftaran" style="display: none;">
               <ul class="nav nav-pills nav-secondary" id="pills-tab" role="tablist" style="padding-left: 20px;">
                 <li class="nav-item" style="background-color: white;">
@@ -329,7 +329,7 @@
               </div>
 
               <div class="row">
-                <div class="col-md-6 col-12">
+                <div class="col-md-6 col-12" id='field-pendaftaran-rawat'>
                   <div class="form-group form-inline">
                     <label class="col-md-4 col-form-label" style="text-align: left;">Tipe Pasien</label>
                     <div class="col-md-8 p-0">
@@ -392,11 +392,11 @@
                       </select>
                     </div>
                   </div>
-                  
-                  <input type="hidden" value="{{ $unitRawatInap->id  }}" name="rawat_inap" id="rawat_inap" disabled>
 
-                  <input type="hidden" value="{{ $unitKlinikIntegrasi->id }}" name="klinik_integrasi" id="klinik_integrasi" disabled>
-                  
+                  <input type="hidden" value="{{ $unitRawatInap->id ?? 0  }}" name="rawat_inap" id="rawat_inap" disabled>
+
+                  <input type="hidden" value="{{ $unitKlinikIntegrasi->id ?? 0 }}" name="klinik_integrasi" id="klinik_integrasi" disabled>
+
                   <div class="form-group form-inline" id="option_teknik_radiologi">
                     <label for="agama" class="col-md-4 col-form-label" style="text-align: left;">Jenis Pemeriksaan Radiologi</label>
                     <div class="col-md-8 p-0">
@@ -417,6 +417,36 @@
                     <div class="col-12 form-group" id="alert_oral_screening"></div>
                   </div>
                 </div>
+
+                <div class="col-md-7 col-12" id='field-pendaftaran-radiologi'>
+                  <div class="form-group form-inline" id="option_faskes_perujuk">
+                    <label for="agama" class="col-md-4 col-form-label" style="text-align: left;">Faskes Perujuk</label>
+                    <div class="col-md-6 p-0">
+                      <select id="faskes_perujuk" name="faskes_perujuk" class="form-control-sm select2" style="width: 100%">
+
+                      </select>
+                    </div>
+                    <button id="btn-tambah-faskes-perujuk" type="button" class="btn btn-sm btn-success ml-2">+</button>
+                  </div>
+                  <div class="form-group form-inline" id="option_dokter_perujuk">
+                    <label for="agama" class="col-md-4 col-form-label" style="text-align: left;">Dokter Perujuk</label>
+                    <div class="col-md-6 p-0">
+                      <select id="dokter_perujuk" name="dokter_perujuk" class="form-control-sm select2" style="width: 100%">
+
+                      </select>
+                    </div>
+                    <button id="btn-tambah-dokter-perujuk" type="button" class="btn btn-sm btn-success ml-2">+</button>
+                  </div>
+                  <div class="form-group form-inline" id="option_jenis_pemeriksaan_radiologi">
+                    <label for="agama" class="col-md-4 col-form-label" style="text-align: left;">Jenis Pemeriksaan Radiologi</label>
+                    <div class="col-md-6 p-0">
+                      <select id="jenis_pemeriksaan_radiologi" name="jenis_pemeriksaan_radiologi" class="form-control-sm select2" style="width: 100%">
+
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
                 <div class="col-md-6 col-12">
                   <div class="form-group form-inline penanggung_jawab_form">
                     <label class="col-md-4 col-form-label" style="text-align: left;">Nama Penanggung Jawab</label>
@@ -505,6 +535,108 @@
   </div>
 </div>
 
+<div class="modal" id="modal-faskes-perujuk">
+  <div class="modal-dialog">
+      <div class="modal-content">
+          <div id="header-modal" class="modal-header">
+              <h4 class="modal-title" id="modal-title">Tambah Faskes Perujuk</h4>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">×</span>
+              </button>
+          </div>
+          <div class="modal-body">
+              <form id="form-detail-faskes-perujuk" data-parsley-validate method="POST" action="{{ url('admin/faskesEksternal/store') }}">
+                  {{ csrf_field() }} {{ method_field('POST') }}
+                  <div class="row">
+                    <div class="col-md-12">
+                        <input id="id" name="id" type="hidden">
+
+                        <div class="form-group form-inline">
+                            <label class="col-md-4 col-form-label" style="text-align: left;">Nama</label>
+                            <div class="col-md-8 p-0">
+                                <input type="text" id="nama" name="nama" class="form-control input-full required"
+                                    placeholder="Nama" required data-parsley-errors-messages-disabled>
+                            </div>
+                        </div>
+                        <div class="form-group form-inline">
+                            <label class="col-md-4 col-form-label" style="text-align: left;">Alamat</label>
+                            <div class="col-md-8 p-0">
+                                <textarea rows="3" id="alamat" name="alamat"
+                                    class="form-control input-full required" placeholder="Alamat" required
+                                    data-parsley-errors-messages-disabled></textarea>
+                            </div>
+                        </div>
+                        <div class="form-group form-inline">
+                            <label class="col-md-4 col-form-label" style="text-align: left;">Telepon</label>
+                            <div class="col-md-8 p-0">
+                                <input type="text" id="telepon" name="telepon"
+                                    class="form-control input-full required" placeholder="Telepon" required
+                                    data-parsley-errors-messages-disabled>
+                            </div>
+                        </div>
+                    </div>
+                  </div>
+              </form>
+          </div>
+          <div class="modal-footer">
+              <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Kembali</button>
+              <button id="btn-simpan-faskes-perujuk" type="button" class="btn btn-primary">Simpan</button>
+          </div>
+      </div>
+  </div>
+</div>
+
+<div class="modal" id="modal-dokter-perujuk">
+  <div class="modal-dialog">
+      <div class="modal-content">
+          <div id="header-modal" class="modal-header">
+              <h4 class="modal-title" id="modal-title">Tambah Dokter Perujuk</h4>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">×</span>
+              </button>
+          </div>
+          <div class="modal-body">
+              <form id="form-detail-dokter-perujuk" data-parsley-validate method="POST" action="{{ url('admin/dokterEksternal/store') }}">
+                  {{ csrf_field() }} {{ method_field('POST') }}
+                  <div class="row">
+                    <div class="col-md-12">
+                        <input id="id" name="id" type="hidden">
+
+                        <div class="form-group form-inline">
+                            <label class="col-md-4 col-form-label" style="text-align: left;">Nama</label>
+                            <div class="col-md-8 p-0">
+                                <input type="text" id="nama" name="nama"
+                                    class="form-control input-full required" placeholder="Nama" required
+                                    data-parsley-errors-messages-disabled>
+                            </div>
+                        </div>
+                        <div class="form-group form-inline">
+                            <label class="col-md-4 col-form-label" style="text-align: left;">Alamat</label>
+                            <div class="col-md-8 p-0">
+                                <textarea row="2" id="alamat" name="alamat" class="form-control input-full required" placeholder="Alamat" required
+                                    data-parsley-errors-messages-disabled></textarea>
+                            </div>
+                        </div>
+                        <div class="form-group form-inline">
+                            <label class="col-md-4 col-form-label" style="text-align: left;">Telepon</label>
+                            <div class="col-md-8 p-0">
+                                <input type="text" id="telepon" name="telepon"
+                                    class="form-control input-full required" placeholder="Telepon" required
+                                    data-parsley-errors-messages-disabled>
+                            </div>
+                        </div>
+                    </div>
+                  </div>
+              </form>
+          </div>
+          <div class="modal-footer">
+              <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Kembali</button>
+              <button id="btn-simpan-dokter-perujuk" type="button" class="btn btn-primary">Simpan</button>
+          </div>
+      </div>
+  </div>
+</div>
+
 @endsection
 @push('javascript')
 <!-- javascript body here -->
@@ -527,7 +659,7 @@
         $('.btn-info-klinik-integrasi').prop("disabled", true);
         $('.info-detail-pasien').css('display', 'none');
         $('.info-detail-pasien').prop('disabled', true);
-        
+
       } else {
         var notification = '';
 
@@ -549,7 +681,7 @@
                   var infoMahasiswa = 'Nim : ' + response.username + '<br>' +
                             'Nama : ' + response.name + '<br>' +
                             'Saldo : ' + numeral(response.deposit).format('0,0') + '<br><br>';
-      
+
                   var notification = checkSaldo(response.deposit);
 
                   $('#infoMahasiswa').html(infoMahasiswa + notification);
@@ -777,7 +909,7 @@
                                 "<a href='/pendaftaran' class='btn btn-danger mr-auto'>" +
                                   "<i class='icon-action-undo'></i>&nbsp;&nbsp;Kembali</a>" +
                                 "</div>");
-                                
+
                             $('#modal-detail').modal({
                                 backdrop: 'static',
                                 keyboard: false
@@ -814,6 +946,34 @@
         });
     });
 
+    //button tambah faskes dan dokter perujuk, menampilkan modal
+    $('#btn-tambah-faskes-perujuk').on('click', function () {
+      $('#header-modal').css('background-color', '#31CE36');
+            $('#header-modal').css('color', '#fff');
+            $('#modal-title').html('Tambah Faskes Perujuk');
+            $('#btn-simpan').html('Simpan');
+            $('#btn-simpan').attr('class', 'btn btn-success');
+            //$('#form-detail').attr('action', '{{url("admin/dokterEksternal/store")}}')
+            $('#form-detail-faskes-perujuk')[0].reset();
+            $('#form-detail-faskes-perujuk').parsley().validate();
+            $('#btn-simpan').attr('disabled', 'disabled');
+            $('#modal-faskes-perujuk').modal('show');
+    });
+
+    $('#btn-tambah-dokter-perujuk').on('click', function () {
+      $('#header-modal').css('background-color', '#31CE36');
+            $('#header-modal').css('color', '#fff');
+            $('#modal-title').html('Tambah Dokter Perujuk');
+            $('#btn-simpan').html('Simpan');
+            $('#btn-simpan').attr('class', 'btn btn-success');
+            //$('#form-detail').attr('action', '{{url("admin/dokterEksternal/store")}}')
+            $('#form-detail-dokter-perujuk')[0].reset();
+            $('#form-detail-dokter-perujuk').parsley().validate();
+            $('#btn-simpan').attr('disabled', 'disabled');
+            $('#modal-dokter-perujuk').modal('show');
+    });
+
+
     $('#instalasi_id').ready(function () {
         // Search riwayat pasien Oral Screening
         alertOralScreening();
@@ -840,7 +1000,7 @@
                                 alertMessage =
                                 '<div class="alert alert-success" role="alert" style="width: 100%;"> ' +
                                 '<span data-notify="icon" class="fa fa-bell"></span>' +
-                                '<strong style="padding-left: 40px;">Pasien terakhir melakukan Oral Screening'+ 
+                                '<strong style="padding-left: 40px;">Pasien terakhir melakukan Oral Screening'+
                                     '<p style="padding-left:40px;">tanggal : ' +
                                 create_tanggal_indo(response.data['datetime']) + '</strong>' +
                                 '</div>';
@@ -852,7 +1012,7 @@
                             alertMessage =
                                 '<div class="alert alert-success" role="alert" style="width: 100%;"> ' +
                                 '<span data-notify="icon" class="fas fa-check"></span>' +
-                                '<strong style="padding-left: 40px;">Pasien terakhir melakukan Oral Screening'+ 
+                                '<strong style="padding-left: 40px;">Pasien terakhir melakukan Oral Screening'+
                                     '<p style="padding-left:40px;">tanggal : ' +
                                 create_tanggal_indo(response.data['datetime']) + '</strong>' +
                                 '</div>';
@@ -873,7 +1033,7 @@
                 $('#alert_oral_screening').html(alertMessage);
                 $('#oral_screening').attr('checked', 'checked');
             }
-        } 
+        }
     }
 
     $('#unit_id').on('change', function () {
@@ -940,6 +1100,7 @@
           $('#rawat_jalan').prop("disabled", true);
           $('#rawat_inap').prop("disabled", true);
           $('#klinik_integrasi').prop("disabled", true);
+          $('#radiologi').prop("disabled", true);
           break;
         case '2':
           $('#option_igd').hide();
@@ -950,6 +1111,7 @@
           $('#rawat_jalan').prop("disabled", false);
           $('#rawat_inap').prop("disabled", true);
           $('#klinik_integrasi').prop("disabled", true);
+          $('#radiologi').prop("disabled", true);
           break;
         case '3':
           $('#unit_id').val('2').trigger('change');
@@ -961,6 +1123,7 @@
           $('#rawat_jalan').prop("disabled", true);
           $('#rawat_inap').prop("disabled", false);
           $('#klinik_integrasi').prop("disabled", true);
+          $('#radiologi').prop("disabled", true);
           break;
         case '4':
           $('#unit_id').val('2').trigger('change');
@@ -973,6 +1136,18 @@
           $('#rawat_jalan').prop("disabled", true);
           $('#rawat_inap').prop("disabled", true);
           $('#klinik_integrasi').prop("disabled", false);
+          $('#radiologi').prop("disabled", true);
+          break;
+        case '5':
+          $('#option_igd').hide();
+          $('#igd_type').prop("disabled", true);
+          $('#option_unit').hide();
+          $('.info-klinik-integrasi').css("display", 'none');
+          $('.info-klinik-integrasi').prop("disabled", true);
+          $('#rawat_jalan').prop("disabled", true);
+          $('#rawat_inap').prop("disabled", true);
+          $('#klinik_integrasi').prop("disabled", true);
+          $('#radiologi').prop("disabled", false);
           break;
         case '':
           $('#option_igd').hide();
@@ -982,6 +1157,7 @@
           $('#rawat_jalan').prop("disabled", true);
           $('#rawat_inap').prop("disabled", true);
           $('#klinik_integrasi').prop("disabled", true);
+          $('#radiologi').prop("disabled", true);
           break;
         default:
           $('#option_igd').hide();
@@ -1000,7 +1176,7 @@
     });
 
     $('#pills-profile-tab').click(function(){
-        $('#informasi1').empty(); 
+        $('#informasi1').empty();
         $('#informasi2').empty();
     })
 
@@ -1030,7 +1206,7 @@
         placeholder: '-- Pilih Nama Mahasiswa --',
         minimumInputLength: 0,
         templateResult: formatRepoMahasiswa,
-        templateSelection: formatRepoMahasiswaSelection 
+        templateSelection: formatRepoMahasiswaSelection
     });
 
     function formatRepoMahasiswa(repo) {
@@ -1087,7 +1263,7 @@
         placeholder: '-- Pilih Nama Supervisor --',
         minimumInputLength: 0,
         templateResult: formatRepoSupervisor,
-        templateSelection: formatRepoSupervisorSelection 
+        templateSelection: formatRepoSupervisorSelection
     });
 
     function formatRepoSupervisor(repo) {
@@ -1115,7 +1291,7 @@
     function formatRepoSupervisorSelection(repo) {
       return repo.name || repo.name;
     }
-    
+
     $('#pasien_id').select2({
         ajax: {
             url: $('#source-data-pasien').val(),
@@ -1142,7 +1318,7 @@
         placeholder: '-- Pilih Nama Pasien --',
         minimumInputLength: 0,
         templateResult: formatRepo,
-        templateSelection: formatRepoSelection 
+        templateSelection: formatRepoSelection
     });
 
     function formatRepo(repo) {
@@ -1358,7 +1534,7 @@
         $container.find(".select2-result-repository__address").append('PROVINSI : ' + repo.wilayah_kota.wilayah_provinsi
             .nama);
         $container.find(".select2-result-repository__birthday").append('KOTA : ' + repo.wilayah_kota.nama);
-        
+
         return $container;
     }
 
@@ -1443,18 +1619,23 @@
         birthDate = new Date(birthDate);
         var age = today.getFullYear() - birthDate.getFullYear();
         var m = today.getMonth() - birthDate.getMonth();
-        
+
         if ( m < 0 || ( m === 0 && today.getDate() < birthDate.getDate() ) ) {
             age--;
         }
-        $('#informasi_umur').html('Umur : ' + age + ' Tahun.'); 
+        $('#informasi_umur').html('Umur : ' + age + ' Tahun.');
     }
 
     $(function() {
       @if($id == 4)
         $('#field-pendaftaran-klinik-integrasi').show();
+      @elseif($id == 5)
+        $('#field-pendaftaran').show();
+        $('#field-pendaftaran-rawat').hide();
+        $('#field-pendaftaran-radiologi').show();
       @else
         $('#field-pendaftaran').show();
+        $('#field-pendaftaran-radiologi').hide();
       @endif
       $('#button-action').show();
     });
@@ -1498,10 +1679,164 @@
         placeholder: '-- Pilih Nama Pasien --',
         minimumInputLength: 0,
         templateResult: formatRepo,
-        templateSelection: formatRepoSelection 
+        templateSelection: formatRepoSelection
       });
-      $('#informasi1').empty(); 
+      $('#informasi1').empty();
       $('#informasi2').empty();
     }
+
+    $('#faskes_perujuk').select2({
+      ajax: {
+          url: "{{ url('admin/faskesEksternal/get_list') }}",
+          dataType: 'json',
+          delay: 500,
+          data: function (params) {
+              return {
+                  q: params.term, // search term
+                  page: 30
+              };
+          },
+          processResults: function (data, params) {
+              params.page = params.page || 1;
+
+              return {
+                  results: data.items,
+                  pagination: {
+                      more: (params.page * 30) < data.total_count
+                  }
+              };
+          },
+          cache: false
+      },
+      placeholder: '-- Pilih Faskes Perujuk --',
+      minimumInputLength: 0,
+    })
+
+    $('#dokter_perujuk').select2({
+      ajax: {
+          url: "{{ url('admin/dokterEksternal/get_list') }}",
+          dataType: 'json',
+          delay: 500,
+          data: function (params) {
+              return {
+                  q: params.term, // search term
+                  page: 30
+              };
+          },
+          processResults: function (data, params) {
+              params.page = params.page || 1;
+
+              return {
+                  results: data.items,
+                  pagination: {
+                      more: (params.page * 30) < data.total_count
+                  }
+              };
+          },
+          cache: false
+      },
+      placeholder: '-- Pilih Dokter Perujuk --',
+      minimumInputLength: 0,
+    })
+
+    $('#jenis_pemeriksaan_radiologi').select2({
+      ajax: {
+          url: "{{ url('radiologi/list_tindakan') }}",
+          dataType: 'json',
+          delay: 500,
+          data: function (params) {
+              return {
+                  q: params.term, // search term
+                  page: 30
+              };
+          },
+          processResults: function (data, params) {
+              params.page = params.page || 1;
+
+              return {
+                  results: data.items,
+                  pagination: {
+                      more: (params.page * 30) < data.total_count
+                  }
+              };
+          },
+          cache: false
+      },
+      placeholder: '-- Pilih Dokter Perujuk --',
+      minimumInputLength: 0,
+    })
+
+    $('#btn-simpan-faskes-perujuk').on('click', function () {
+      if ($('#form-detail-faskes-perujuk').parsley().validate() == true) {
+          $('#overlay').show();
+          $('#form-detail-faskes-perujuk').ajaxForm({
+              success: function (response) {
+                  if (response.status == true) {
+                      swal({
+                          title: response.message,
+                          type: 'success',
+                          icon: 'success'
+                      });
+                      $('#form-detail-faskes-perujuk')[0].reset();
+                      $('#modal-faskes-perujuk').modal('hide');
+                  } else {
+                      swal({
+                          title: response.message,
+                          type: 'error',
+                          icon: 'error'
+                      });
+                  }
+                  $('#overlay').hide();
+              },
+              error: function (jqXHR, textStatus, errorThrown) {
+                  if (jqXHR.status == 422) {
+                      swal({
+                          title: jqXHR.responseJSON.message,
+                          text: Object.values(jqXHR.responseJSON.errors).map(
+                              error => error[0]).join('\n'),
+                          type: 'error',
+                          icon: 'error'
+                      });
+                    }
+                  $('#overlay').hide();
+              }
+          }).submit();
+        }
+      });
+
+      $('#btn-simpan-dokter-perujuk').on('click', function () {
+        if ($('#form-detail-dokter-perujuk').parsley().validate() == true) {
+            $('#overlay').show();
+            $('#form-detail-dokter-perujuk').ajaxForm({
+                success: function (response) {
+                    if (response.status == true) {
+                        swal({
+                            title: response.message,
+                            type: 'success',
+                            icon: 'success'
+                        });
+                        $('#form-detail-dokter-perujuk')[0].reset();
+                        $('#modal-dokter-perujuk').modal('hide');
+                    } else {
+                        swal({
+                            title: response.message,
+                            type: 'error',
+                            icon: 'error'
+                        });
+                    }
+                    $('#overlay').hide();
+                },
+                error: function () {
+                    swal({
+                        title: $('.modal-title').html(),
+                        type: 'error',
+                        icon: 'error',
+                        text: 'Harap isi nomor telepon dengan angka.'
+                    });
+                    $('#overlay').hide();
+                }
+            }).submit();
+          }
+        });
 </script>
 @endpush
