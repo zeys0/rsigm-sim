@@ -35,7 +35,7 @@ class RiwayatPasienRepository
             [
                 'log_pendaftaran_id'    => $pendaftaranId,
                 'unit_id'               => $unitId,
-                'pasien_type'             => $pasienType,
+                'pasien_type'           => $pasienType,
                 'pasien_id'             => $pasienId,
                 'nomor_rm'              => $nomorRm,
                 'log_type'              => $logType,

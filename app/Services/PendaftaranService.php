@@ -90,8 +90,13 @@ class PendaftaranService
         }
 
         if (empty($pasienId) || $pasienId == null) {
-            $pasienId = $this->pasienRepository->create($request);
-            $pasienId = (isset($pasienId->id)) ? $pasienId->id : null;
+            if ($request->pasienType == 'pasien_luar') {
+                $pasienId = $this->pasienRepository->createPasienLuar($request);
+                $pasienId = (isset($pasienId->id)) ? $pasienId->id : null;
+            } else {
+                $pasienId = $this->pasienRepository->create($request);
+                $pasienId = (isset($pasienId->id)) ? $pasienId->id : null;
+            }
         }
 
         if (isset($request->penanggung_jawab_nama)) {
@@ -109,6 +114,7 @@ class PendaftaranService
 
         // Jika pendaftaran online, maka tidak memakai auth, jadi userId adalah pasien_id
         $userId     = (Auth::check() ? Auth::user()->id : $request->pasien_id);
+        $request->pasienType = ($request->pasienType == 'pasien_luar') ? $request->pasienType : 'pasien';
 
         if ($request->igd_type) {
             $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->igd_type, $information, $userId, $request->pasienType);
@@ -129,20 +135,19 @@ class PendaftaranService
 
         switch ($request->instalasi_id) {
             case PendaftaranService::INSTALASI_IGD:
-                $this->igdService->createLogIgd($pendaftaranId, $request->igd_type, Auth::user()->id, $pasienId, $request->keluhan, $unitId, $request->pasienType);
+                $this->igdService->createLogIgd($pendaftaranId, $request->igd_type, Auth::user()->id, $pasienId, $request->keluhan, $unitId);
                 break;
 
             case PendaftaranService::INSTALASI_RAWAT_INAP:
                 //oralScreeaningGetLastId
                 if ($request->oral_screening == 'on') {
-                    $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $request->tipe_pasien, $unitId, $request->pasienType);
+                    $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $request->tipe_pasien, $unitId);
                 } else {
                     $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
                         ->orderBy('id', 'desc')->first();
                     $newRiwayatPasien = $this->riwayatPasienRepository->create(
                         $pendaftaranId,
                         pendaftaranService::UNIT_ID_ORALSCREENING,
-                        $request->pasienType,
                         $pasienId,
                         '',
                         'Oral Screening',
@@ -154,19 +159,18 @@ class PendaftaranService
                     DB::update("UPDATE riwayat_pasien SET log_status='Done' WHERE id=$riwayatId;");
                 }
 
-                $this->rawatInapService->createRawatInap($pendaftaranId, Auth::user()->id, $pasienId, $unitId, $request->pasienType);
+                $this->rawatInapService->createRawatInap($pendaftaranId, Auth::user()->id, $pasienId, $unitId);
                 break;
             case PendaftaranService::INSTALASI_RAWAT_JALAN:
                 //oralScreeaningGetLastId
                 if ($request->oral_screening == 'on') {
-                    $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $request->tipe_pasien, $unitId, $request->pasienType);
+                    $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $request->tipe_pasien, $unitId);
                 } else {
                     $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
                         ->orderBy('id', 'desc')->first();
                     $newRiwayatPasien = $this->riwayatPasienRepository->create(
                         $pendaftaranId,
                         pendaftaranService::UNIT_ID_ORALSCREENING,
-                        $request->pasienType,
                         $pasienId,
                         '',
                         'Oral Screening',
@@ -178,21 +182,20 @@ class PendaftaranService
                     DB::update("UPDATE riwayat_pasien SET log_status='Done' WHERE id=$riwayatId;");
                 }
 
-                $this->createUnitLog($pendaftaranId, Auth::user()->id, $request->pasienType, $pasienId, $request->unit_id, $request);
+                $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->unit_id, $request);
                 break;
 
             case PendaftaranService::INSTALASI_KLINIK_INTEGRASI:
 
                 //oralScreeaningGetLastId
                 if ($request->oral_screening == 'on') {
-                    $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $request->pasienType, $pasienId, $request->tipe_pasien, $unitId);
+                    $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $request->tipe_pasien, $unitId);
                 } else {
                     $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
                         ->orderBy('id', 'desc')->first();
                     $newRiwayatPasien = $this->riwayatPasienRepository->create(
                         $pendaftaranId,
                         pendaftaranService::UNIT_ID_ORALSCREENING,
-                        $request->pasienType,
                         $pasienId,
                         '',
                         'Oral Screening',
@@ -204,35 +207,18 @@ class PendaftaranService
                     DB::update("UPDATE riwayat_pasien SET log_status='Done' WHERE id=$riwayatId;");
                 }
 
-                $this->klinikIntegrasiService->createKlinikIntegrasi($pendaftaranId, Auth::user()->id, $pasienId, $unitId, $request->mahasiswa_id, $request->supervisor_id, $request->pasienType);
+                $this->klinikIntegrasiService->createKlinikIntegrasi($pendaftaranId, Auth::user()->id, $pasienId, $unitId, $request->mahasiswa_id, $request->supervisor_id);
                 break;
 
-                case PendaftaranService::INSTALASI_RADIOLOGI:
-                $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
-                        ->orderBy('id', 'desc')->first();
-
-                $newRiwayatPasien = $this->riwayatPasienRepository->create(
-                    $pendaftaranId,
-                    pendaftaranService::UNIT_ID_ORALSCREENING,
-                    'pasien_luar',
-                    $pasienId,
-                    '',
-                    'Oral Screening',
-                    'log_oral_screening',
-                    $oralScreeaningGetLastId->id,
-                    ''
-                );
-                $riwayatId = $newRiwayatPasien->id;
-                DB::update("UPDATE riwayat_pasien SET log_status='Done' WHERE id=$riwayatId;");
-            
-            $this->createUnitLog($pendaftaranId, Auth::user()->id, $request->pasienType, $pasienId, $request->unit_id, $request);
+            case PendaftaranService::INSTALASI_RADIOLOGI:
+                $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->unit_id, $request, $request->pasienType);
                 break;
 
             default:
                 break;
         }
 
-        $this->farmasiService->createLogFarmasi($pendaftaranId, PendaftaranService::FARMASI, $pasienId);
+        if ($request->pasienType != 'pasien_luar') $this->farmasiService->createLogFarmasi($pendaftaranId, PendaftaranService::FARMASI, $pasienId);
         $this->billingService->createLogBilling($pendaftaranId, PendaftaranService::BILLING, $pasienId);
 
         return $pendaftaranId;
@@ -331,7 +317,10 @@ class PendaftaranService
                 $logType,
                 $logTable,
                 $logId,
-                ''
+                '',
+                null,
+                null,
+                $pasienType
             );
         } catch (\Exception $e) {
             return response()->json([
@@ -365,16 +354,18 @@ class PendaftaranService
             $riwayatPasienRepository->create(
                 $pendaftaranId,
                 $unitId,
-                $pasienType,
                 $pasienId,
                 '',
                 'Pendaftaran',
                 'log_pendaftaran',
                 $pendaftaranId,
-                ''
+                '',
+                null,
+                null,
+                $pasienType,
             );
 
-            $checkPasien = LogPendaftaran::where('pasien_id', $pasienId)->count();
+            $checkPasien = ($pasienType == 'pasien') ? LogPendaftaran::where('pasien_id', $pasienId)->where('pasien_type', 'pasien')->count() : LogPendaftaran::where('pasien_id', $pasienId)->where('pasien_type', 'pasien_luar')->count();
             if ($checkPasien > 1) {
                 $tarifPendaftaran = MasterTindakan::where('id', PendaftaranService::TARIF_PASIEN_LAMA_ID)->first();
                 $logPendaftaranRepository->tarifPendaftaran($pendaftaranId, $pasienId, $tarifPendaftaran, $userId);
