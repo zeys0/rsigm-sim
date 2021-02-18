@@ -174,7 +174,7 @@ class PendaftaranController extends Controller
 
         $dataPendaftaranPasien = LogPendaftaran::whereDate('datetime', $tanggalSekarang)
             ->orWhereIn('log_pendaftaran.id', $idPendaftaranPasien)
-            ->with('pasien')
+            ->with(['pasien', 'pasien_luar'])
             ->with('master_instalasi');
 
         return Datatables::of($dataPendaftaranPasien)
@@ -187,7 +187,11 @@ class PendaftaranController extends Controller
             ->addColumn(
                 'namaPasien',
                 function ($dataPendaftaranPasien) {
-                    return (isset($dataPendaftaranPasien->pasien->nama)) ? $dataPendaftaranPasien->pasien->nama :  '';
+                    if ($dataPendaftaranPasien->pasien_type == 'pasien_luar') {
+                        return (isset($dataPendaftaranPasien->pasien_luar->nama)) ? $dataPendaftaranPasien->pasien_luar->nama :  '';
+                    } else {
+                        return (isset($dataPendaftaranPasien->pasien->nama)) ? $dataPendaftaranPasien->pasien->nama :  '';
+                    }
                 }
             )
             ->addColumn(
@@ -211,24 +215,30 @@ class PendaftaranController extends Controller
                 'action',
                 function ($dataPendaftaranPasien) {
                     return  '<a class="btn btn-xs btn-round btn-success btn-trig"
-                                    data-id="' . $dataPendaftaranPasien->pasien->id . '"
-                                    data-iddaftar= "' . $dataPendaftaranPasien->id . '"
-                                    data-nopendaftaran="' . $dataPendaftaranPasien->nomor_pendaftaran . '"
-                                    data-norm="' . $dataPendaftaranPasien->pasien->nomor_rm . '"
-                                    data-tglpendaftaran="' . $dataPendaftaranPasien->created_at . '"
-                                    data-tgllhr="' . $dataPendaftaranPasien->pasien->tanggal_lahir . '"
-                                    data-nama="' .  $dataPendaftaranPasien->pasien->nama . '"
-                                    data-kelamin="' . $dataPendaftaranPasien->pasien->kelamin . '"
-                                    data-nikah="' . $dataPendaftaranPasien->pasien->status_pernikahan . '"
-                                    data-telp="' . $dataPendaftaranPasien->pasien->telp . '"
-                                    data-alamat="' . $dataPendaftaranPasien->pasien->alamat . '"
-                                    data-kelurahan="' . ((isset($dataPendaftaranPasien->pasien->wilayah_kelurahan)) ? $dataPendaftaranPasien->pasien->wilayah_kelurahan->nama : '') . '"
-                                    data-kecamatan="' . ((isset($dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan)) ? $dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->nama : '') . '"
-                                    data-kota="' . ((isset($dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota)) ? $dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->nama : '') . '"
-                                    data-provinsi="' . ((isset($dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi)) ? $dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi->nama : '') . '"
+                                    data-id="'              . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? $dataPendaftaranPasien->pasien_luar->id : $dataPendaftaranPasien->pasien->id) . '"
+                                    data-iddaftar= "'       . $dataPendaftaranPasien->id . '"
+                                    data-nopendaftaran="'   . $dataPendaftaranPasien->nomor_pendaftaran . '"
+                                    data-norm="'            . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? 'Pasien Luar' : $dataPendaftaranPasien->pasien->nomor_rm) . '"
+                                    data-tglpendaftaran="'  . $dataPendaftaranPasien->created_at . '"
+                                    data-tgllhr="'          . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? $dataPendaftaranPasien->pasien_luar->tanggal_lahir : $dataPendaftaranPasien->pasien->tanggal_lahir) . '"
+                                    data-nama="'            . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? $dataPendaftaranPasien->pasien_luar->nama : $dataPendaftaranPasien->pasien->nama) . '"
+                                    data-kelamin="'         . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? $dataPendaftaranPasien->pasien_luar->kelamin : $dataPendaftaranPasien->pasien->kelamin) . '"
+                                    data-nikah="'           . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : $dataPendaftaranPasien->pasien->status_pernikahan) . '"
+                                    data-telp="'            . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? $dataPendaftaranPasien->pasien_luar->telepon : $dataPendaftaranPasien->pasien->telp) . '"
+                                    data-alamat="'          . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? $dataPendaftaranPasien->pasien_luar->alamat : $dataPendaftaranPasien->pasien->alamat) . '"
+                                    data-kelurahan="'       . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : ((isset($dataPendaftaranPasien->pasien->wilayah_kelurahan)) ? $dataPendaftaranPasien->pasien->wilayah_kelurahan->nama : '')) . '"
+                                    data-kecamatan="'       . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : ((isset($dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan)) ? $dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->nama : '')) . '"
+                                    data-kota="'            . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : ((isset($dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota)) ? $dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->nama : '')) . '"
+                                    data-provinsi="'        . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : ((isset($dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi)) ? $dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi->nama : '')) . '"
                                     >
                     <i class="la flaticon-search-2"></i>
                 </a>';
+                }
+            )
+            ->addColumn(
+                'nomor_rm',
+                function ($dataPendaftaranPasien) {
+                    return ($dataPendaftaranPasien->pasien_type == 'pasien_luar') ? 'Pasien Luar' : $dataPendaftaranPasien->pasien->nomor_rm;
                 }
             )
 
@@ -494,7 +504,7 @@ class PendaftaranController extends Controller
 
                 case LogType::RADIOLOGI:
                     $dataSpesialis['nama']  = null;
-                    $radiologiImage             = $logRadiologiRepository->getImage($riwayatPasien->log_id);
+                    $radiologiImage         = $logRadiologiRepository->getImage($riwayatPasien->log_id);
                     $log                    = $logRadiologiRepository->get($riwayatPasien->log_id);
                     $response = new RadiologiFormResponse(
                         $log,
