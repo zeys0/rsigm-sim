@@ -120,7 +120,7 @@ class PendaftaranService
             $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->igd_type, $information, $userId, $request->pasienType);
             $unitId = $request->igd_type;
         } else if ($request->unit_id) {
-            $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->unit_id, $information, $userId), $request->pasienType;
+            $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->unit_id, $information, $userId, $request->pasienType);
             $unitId = $request->unit_id;
         } else if ($request->rawat_inap) {
             $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->rawat_inap, $information, $userId, $request->pasienType);
