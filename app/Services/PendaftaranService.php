@@ -367,6 +367,8 @@ class PendaftaranService
                 null,
                 null,
                 $pasienType,
+                $dokterEksternal,
+                $faskesEksternal,
             );
 
             $checkPasien = ($pasienType == 'pasien') ? LogPendaftaran::where('pasien_id', $pasienId)->where('pasien_type', 'pasien')->count() : LogPendaftaran::where('pasien_id', $pasienId)->where('pasien_type', 'pasien_luar')->count();
