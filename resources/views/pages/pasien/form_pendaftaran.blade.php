@@ -78,12 +78,12 @@
               <ul class="nav nav-pills nav-secondary" id="pills-tab" role="tablist" style="padding-left: 20px;">
                 <li class="nav-item" style="background-color: white;">
                   <a class="nav-link active" id="pills-home-tab" data-toggle="pill" href="#pills-home" role="tab" aria-controls="pills-home" aria-selected="true">
-                    <i class="icon-user-follow"> Pasien Baru</i>
+                    <i class="icon-user-follow"></i> Pasien Baru
                   </a>
                 </li>
                 <li class="nav-item" style="background-color: white;">
                   <a class="nav-link" id="pills-profile-tab" data-toggle="pill" href="#pills-profile" role="tab" aria-controls="pills-profile" aria-selected="false">
-                    <i class="icon-user"> Pasien Lama</i>
+                    <i class="icon-user"></i> Pasien Lama
                   </a>
                 </li>
               </ul>
@@ -680,7 +680,6 @@
 
     $('#mahasiswa_id').on('change', function() {
       if ($(this).val() != null) {
-        console.log($(this).val());
         $.ajax({
                 url: "{{ url('master/getDetailMahasiswa?id=') }}" + $(this).val(),
                 type: "get",
@@ -984,7 +983,6 @@
                     type: "post",
                     data: dataForm,
                     success: function (response) {
-                      console.log(response);
                         if (response.status == true) {
                             $('#overlay').hide();
 
@@ -1198,7 +1196,6 @@
                 url: $('#source-get-data-pasien').val() + $('#pasien_id').val(),
                 type: "get",
                 success: function (response) {
-                  console.log(response);
                     var informasi1 = '<b>' + response.nama + '</b><br>' +
                         response.alamat + '<br>' +
                         ((response.agama) ? response.agama + '<br>' : '') +
