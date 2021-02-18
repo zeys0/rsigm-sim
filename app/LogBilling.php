@@ -26,8 +26,9 @@ class LogBilling extends Model
         'pembayaran_keterangan',
         'pembayaran_status',
         'user_id',
+        'pasien_type'
     ];
-    protected $appends = ['pendaftaran_datetime', 'pasien_nomorrm', 'pasien_nama', 'pasien_kelamin', 'grand_total'];
+    protected $appends = ['pendaftaran_datetime', 'pasien_nomorrm', 'pasien_nama', 'pasien_kelamin', 'grand_total', 'tipe_pasien'];
 
     public function logPendaftaran()
     {
@@ -36,7 +37,11 @@ class LogBilling extends Model
 
     public function pasien()
     {
-        return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
+        if ($this->tipe_pasien == 'pasien_luar') {
+            return $this->belongsTo('App\MasterPasienLuar', 'pasien_id', 'id');
+        } else {
+            return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
+        }
     }
 
     public function riwayat_pasien()
@@ -82,6 +87,11 @@ class LogBilling extends Model
         } else {
             return number_format($this->get_total_billing->sum('total_cost'));
         }
+    }
+
+    public function getTipePasienAttribute()
+    {
+        return $this->pasien_type;
     }
 
 }

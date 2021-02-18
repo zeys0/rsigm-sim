@@ -21,15 +21,22 @@ class LogRadiologi extends Model
         'information',
         'teknik_radiologi_id',
         'status',
+        'pasien_type'
     ];
 
     protected $dates = [
         'datetime',
     ];
 
+    protected $appends = ['tipe_pasien'];
+
     public function pasien()
     {
-        return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
+        if ($this->tipe_pasien == 'pasien_luar') {
+            return $this->belongsTo('App\MasterPasienLuar', 'pasien_id', 'id');
+        } else {
+            return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
+        }
     }
 
     public function dokter()
@@ -50,6 +57,11 @@ class LogRadiologi extends Model
     public function getDatetime()
     {
         return $this->datetime->format('d M Y');
+    }
+
+    public function getTipePasienAttribute()
+    {
+        return $this->pasien_type;
     }
 }
 
