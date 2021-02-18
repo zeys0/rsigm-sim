@@ -147,8 +147,8 @@ class PendaftaranController extends Controller
                     );
                 }
             )
-            ->orderBy('unit', 'ASC')->get();
-
+            ->orderBy('unit', 'ASC')->first();
+        
         $teknikRadiologiList    = MasterTindakan::where('type', '=', 'Radiologi')->get();
         $pendidikanList         = PasienPendidikan::get();
         $pekerjaanList          = PasienPekerjaan::get();

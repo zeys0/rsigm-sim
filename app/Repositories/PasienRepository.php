@@ -174,6 +174,6 @@ class PasienRepository
                 'alamat' => $request->alamat,
                 'telepon' => $request->telp,
             ]
-        )
+        );
     }
 }

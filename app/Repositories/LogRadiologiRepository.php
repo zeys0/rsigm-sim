@@ -109,7 +109,7 @@ class LogRadiologiRepository implements LogRepository
 
 
 
-    public function create(int $pendaftaranId, int $userId, int $pasienId, ?array $detail)
+    public function create(int $pendaftaranId, int $userId, int $pasienId, ?array $detail, $pasienType = 'pasien')
     {
         return LogRadiologi::create(
             array_merge(

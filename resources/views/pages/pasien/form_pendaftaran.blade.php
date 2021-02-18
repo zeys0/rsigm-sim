@@ -395,8 +395,8 @@
                   </div>
 
                   <input type="hidden" value="{{ $unitRawatInap->id ?? 0  }}" name="rawat_inap" id="rawat_inap" disabled>
-
                   <input type="hidden" value="{{ $unitKlinikIntegrasi->id ?? 0 }}" name="klinik_integrasi" id="klinik_integrasi" disabled>
+                  <input type="text" value="{{ $unitRadiologi->id ?? 0 }}" name="radiologi" id="radiologi" disabled>
 
                   <div class="form-group form-inline" id="option_teknik_radiologi">
                     <label for="agama" class="col-md-4 col-form-label" style="text-align: left;">Jenis Pemeriksaan Radiologi</label>
@@ -952,7 +952,6 @@
     $('#btn-simpan-pasien-luar').on('click', function () {
         swal({
             title: "Simpan data pendaftaran?",
-            // text: "Simpan data pendaftaran?",
             type: "info",
             icon: "info",
             showCancelButton: true,
@@ -995,8 +994,7 @@
                                 return age;
                             }
 
-                            var no_pendaftaran = response.data.nomor_pendaftaran.slice(7,
-                                11);
+                            var no_pendaftaran = response.data.nomor_pendaftaran.slice(7, 11);
                             var tahun = response.data.created_at.slice(0, 4);
                             var bulan = response.data.created_at.slice(5, 7);
                             var hari = response.data.created_at.slice(8, 10);
