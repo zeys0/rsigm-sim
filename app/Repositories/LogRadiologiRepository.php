@@ -93,18 +93,18 @@ class LogRadiologiRepository implements LogRepository
     public function getByDate()
     {
         return LogRadiologi::orderBy('log_radiologi.datetime', 'asc')
-            ->with('pasien')
+            ->with(['pasien', 'pasien_luar'])
             ->with('pendaftaran:id,nomor_pendaftaran,datetime')
-            ->with('teknik_radiologi:id,tindakan');
+            ->with('teknik_radiologi:id,tindakan')->get();
     }
 
     public function getByDateWithStatus($status_finalisasi)
     {
         return LogRadiologi::where('status', $status_finalisasi)
             ->orderBy('log_radiologi.datetime', 'asc')
-            ->with('pasien')
+            ->with(['pasien', 'pasien_luar'])
             ->with('pendaftaran:id,nomor_pendaftaran,datetime')
-            ->with('teknik_radiologi:id,tindakan');
+            ->with('teknik_radiologi:id,tindakan')->get();
     }
 
 
