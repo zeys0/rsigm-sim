@@ -58,7 +58,7 @@
                         <input type="text" name="groups_name" id="groups_name" class="form-control" required
                             placeholder="Nama akses">
                     </div>
-                    <div class="form-group">
+                    <div class="form-group" id="akses-menu">
                         <label for="">Akses menu</label>
                         @foreach($dataUsersMenu as $userMenu)
                             @php($current_id)
@@ -79,13 +79,13 @@
                                     @if($userSubMenu->menu_is_main == $current_id)
                                     <div class="checkbox ml-4">
                                         <input type="checkbox" name="permissions[]" class="input-icheck submenu-{{$current_id}}"
-                                            value="{{ $userSubMenu->id }}"> {{$userSubMenu->menu_name}} 
+                                            value="{{ $userSubMenu->id }}"> {{$userSubMenu->menu_name}}
                                         @foreach($duplicates as $dupli)
                                             @if($dupli == ltrim(rtrim($userSubMenu->menu_name)))
                                                 <i style="font-weight: normal; color: #5cb85c;"> {{ ($userSubMenu->menu_description == '') ? '' : "(" . $userSubMenu->menu_description . ")" }} </i>
                                             @endif
                                         @endforeach
-                                    </div> 
+                                    </div>
                                     @endif
                                 @endforeach
                             @endif
@@ -125,6 +125,8 @@
             $('.modal-title').text('Tambah data');
             $('#formAuth').attr('action', '{{ action("UsersController@storeUsersGroups") }}');
             $('#tambahModal').modal('show');
+            $('#akses-menu').css('height', '55vh');
+            $('#akses-menu').css('overflow-y', 'auto');
         });
 
         $(document).on('click', '.btn-edit', function () {
@@ -146,6 +148,8 @@
             $('#id').val(id);
             $('#groups_name').val(groups_name);
             $('#tambahModal').modal('show');
+            $('#akses-menu').css('height', '55vh');
+            $('#akses-menu').css('overflow-y', 'auto');
         });
 
         $('#btn-simpan').on('click', function () {
