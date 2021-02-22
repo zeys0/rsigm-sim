@@ -243,7 +243,7 @@
                       <div class="form-group form-inline">
                         <label class="col-md-4 col-form-label" style="text-align: left;">Telepon</label>
                         <div class="col-md-8 p-0">
-                          <input type="text" id="telp" name="telp" class="form-control input-full" placeholder="081234******" value="">
+                          <input type="text" id="telp" name="telp" class="form-control input-full" placeholder="081234******" value="" required>
                         </div>
                       </div>
                       <div class="form-group form-inline">
@@ -298,7 +298,7 @@
                         <input type="hidden" id="source-data-pasien" value='{{ url("master/optionPasien") }}'>
                         <input type="hidden" id="source-get-data-pasien" value='{{ url("master/getDetailPasien?id=") }}'>
                         @endif
-                        <div class="form-check" style="justify-content: left;">
+                        <!-- <div class="form-check" style="justify-content: left;">
                           <label class="form-radio-label">
                             <input class="form-radio-input" type="radio" id="sistem-baru" name="source_data" value="baru" checked onclick="switchSource(this)">
                             <span class="form-radio-sign"> &nbsp;&nbsp;Sistem Baru</span>
@@ -311,7 +311,7 @@
                             <input class="form-radio-input" type="radio" id="sistem-integrasi" name="source_data" value="integrasi" onclick="switchSource(this)">
                             <span class="form-radio-sign"> &nbsp;&nbsp;Klinik Integrasi</span>
                           </label>
-                        </div>
+                        </div> -->
                       </div>
                     </div>
                     <div class="col-md-12 col-12 row">
