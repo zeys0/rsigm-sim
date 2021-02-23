@@ -1908,7 +1908,7 @@
           },
           cache: false
       },
-      placeholder: '-- Pilih Dokter Perujuk --',
+      placeholder: '-- Jenis Pemeriksaan Readiologi --',
       minimumInputLength: 0,
     })
 
