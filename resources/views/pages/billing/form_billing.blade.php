@@ -12,6 +12,9 @@
                                 <div class="card-body">
                                     <form action="" method="post" id="logTindakanForm">
                                         {{ csrf_field() }} {{ method_field('POST') }}
+                                        @php
+                                            $subtotalBahan = 0;
+                                        @endphp
                                         @if(empty($riwayatBillingLogId) && count($riwayatFarmasi)== 0 )
                                             <span style="font-size:18px; font-weight:bold">Belum ada data</span>
                                             <hr>
@@ -25,7 +28,6 @@
                                                 
                                                 @php
                                                     $subTotal[$log_id] = 0;
-                                                    $subtotalBahan = 0;
                                                 @endphp
                                                 @if(in_array($log_id, $riwayatBillingLogId))
                                                     <span style="font-size: 20px;"><b>{{ $log_type }}</b></span>
@@ -320,7 +322,7 @@
                                                     <label for="billingBayar" class="col-sm-4 col-form-label">Total Bayar (Rp)</label>
                                                     <div class="col-sm-8">
                                                         @if($logBilling->logPendaftaran->referensi_id > 0 || $logBilling->logPendaftaran->instalasi_id == 4)
-                                                            <input type="text" name="billingBayar" class="form-control rupiah" id="billingBayar" min="0" value="{{ array_sum($subTotal) + array_sum($totalFarmasi) + $subtotalBahan }}" @if(empty($riwayatBillingLogId)) disabled @endif>
+                                                            <input type="text" name="billingBayar" class="form-control rupiah" id="billingBayar" min="0" value="{{ array_sum($subTotal) + array_sum($totalFarmasi) + (!empty($subtotalBahan) ? $subtotalBahan : 0) }}" @if(empty($riwayatBillingLogId)) disabled @endif>
                                                         @else
                                                         <input type="text" name="billingBayar" class="form-control rupiah" id="billingBayar" min="0" value="{{ $logBilling->pembayaran_bersih }}" @if(empty($riwayatBillingLogId)) disabled @endif>
                                                         @endif
