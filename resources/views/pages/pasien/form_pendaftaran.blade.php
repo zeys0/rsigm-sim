@@ -123,6 +123,13 @@
                         </div>
                       </div>
                       <div class="form-group form-inline">
+                        <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Lahir</label>
+                        <div class="col-md-8 p-0">
+                          <input type="text" id="tanggal_lahir" name="tanggal_lahir" class="form-control input-full tanggal" placeholder="Tanggal Lahir" value="{{ date('d-m-Y') }}" onchange="getUmur(this);">
+                          <span id="informasi_umur" style="font-weight: bold; color: green;">Umur : 0 Tahun.</span>
+                        </div>
+                      </div>
+                      <div class="form-group form-inline">
                         <label class="col-md-4 col-form-label" style="text-align: left;">Jenis Kelamin</label>
                         <div class="col-md-8 p-0">
                           <div class="form-check" style="justify-content: left;">
