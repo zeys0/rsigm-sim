@@ -90,6 +90,68 @@
               <div class="tab-content mt-2 mb-3" id="pills-tabContent" style="border: 1px solid #ebedf2; margin-top: -24px !important; padding-top: 30px !important; padding-bottom: 10px !important; box-shadow: 0px 5px 10px 0px rgba(69,65,78,0.1)">
                 <!-- tab pasien baru -->
                 <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab">
+                  @if($id == 5)
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="form-group form-inline">
+                        <label class="col-md-4 col-form-label" style="text-align: left;">Nama Pasien</label>
+                        <div class="col-md-8 p-0">
+                          <input type="text" id="nama" name="nama" class="form-control input-full" value="" placeholder="Nama Pasien">
+                        </div>
+                      </div>
+                      <div class="form-group form-inline">
+                        <div class="col-md-4" style="padding-left: 10px; padding-right: 10px;">
+                          <select id="identitas" class="input-full" style="height: 42px; color: #495057; font-weight: bold; border: transparent;" onChange="identitasOption();">
+                            <option value="KTP" selected>KTP</option>
+                            <option value="SIM">SIM</option>
+                            <option value="Passport">Passport</option>
+                          </select>
+                        </div>
+                        <div class="col-md-8 p-0">
+                          <div class="input-icon" id="identitas-ktp">
+                            <input type="pokok" id="ktp" name="ktp" class="form-control input-full" placeholder="33221803********" value="">
+                            <span id="ktp_icon" class="input-icon-addon"></span>
+                          </div>
+                          <div class="input-icon" id="identitas-sim">
+                            <input type="text" id="sim" name="sim" class="form-control input-full" placeholder="970214******" value="">
+                            <span id="sim_icon" class="input-icon-addon"></span>
+                          </div>
+                          <div class="input-icon" id="identitas-passport">
+                            <input type="text" id="passport" name="passport" class="form-control input-full" placeholder="A456****" value="">
+                            <span id="passport_icon" class="input-icon-addon"></span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="form-group form-inline">
+                        <label class="col-md-4 col-form-label" style="text-align: left;">Jenis Kelamin</label>
+                        <div class="col-md-8 p-0">
+                          <div class="form-check" style="justify-content: left;">
+                            <label class="form-radio-label">
+                              <input class="form-radio-input" type="radio" id="kelamin" name="kelamin" value="Laki-laki">
+                              <span class="form-radio-sign"> &nbsp;&nbsp;Laki-laki</span>
+                            </label>
+                            <label class="form-radio-label">
+                              <input class="form-radio-input" type="radio" id="kelamin" name="kelamin" value="Perempuan">
+                              <span class="form-radio-sign"> &nbsp;&nbsp;Perempuan</span>
+                            </label>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="form-group form-inline">
+                        <label class="col-md-4 col-form-label" style="text-align: left;">Alamat</label>
+                        <div class="col-md-8 p-0">
+                          <textarea id="alamat" name="alamat" rows="2" class="form-control input-full" placeholder="Jalan Kaligawe Raya No 4"></textarea>
+                        </div>
+                      </div>
+                      <div class="form-group form-inline">
+                        <label class="col-md-4 col-form-label" style="text-align: left;">Telepon</label>
+                        <div class="col-md-8 p-0">
+                          <input type="text" id="telp" name="telp" class="form-control input-full" placeholder="081234******" value="" required>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  @else
                   <div class="row">
                     <div class="col-md-6">
                       <div class="form-group form-inline">
@@ -274,6 +336,7 @@
                       </div>
                     </div>
                   </div>
+                  @endif
                 </div>
 
                 <!-- tab pasien lama -->
