@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
 use App\Http\Requests\PendaftaranRequest;
+use App\Http\Requests\PendaftaranLuarRequest;
 use App\Http\Responses\IgdFormResponse;
 use App\Http\Responses\RadiologiFormResponse;
 use App\Http\Responses\SelectOptionResponse;
@@ -230,6 +231,7 @@ class PendaftaranController extends Controller
                                     data-kecamatan="'       . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : ((isset($dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan)) ? $dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->nama : '')) . '"
                                     data-kota="'            . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : ((isset($dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota)) ? $dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->nama : '')) . '"
                                     data-provinsi="'        . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : ((isset($dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi)) ? $dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi->nama : '')) . '"
+                                    data-type="'            . $dataPendaftaranPasien->pasien_type . '"
                                     >
                     <i class="la flaticon-search-2"></i>
                 </a>';
@@ -286,7 +288,7 @@ class PendaftaranController extends Controller
         return response()->json($response);
     }
 
-    public function createPendaftaranPasienLuar(PendaftaranRequest $request, PendaftaranService $pendaftaranService)
+    public function createPendaftaranPasienLuar(PendaftaranLuarRequest $request, PendaftaranService $pendaftaranService)
     {
         try {
             DB::beginTransaction();

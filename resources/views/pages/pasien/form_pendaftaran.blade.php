@@ -983,7 +983,7 @@
                                   "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Kartu</a>" +
                                 "<a href='/pendaftaran/cetakformulir/" + response.data.id + "' class='btn btn-warning' target='_blank'>" +
                                   "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Formulir</a>" +
-                                "<a href='/pendaftaran' class='btn btn-danger mr-auto'>" +
+                                "<a onclick='window.location.reload()' class='btn btn-danger mr-auto'>" +
                                   "<i class='icon-action-undo'></i>&nbsp;&nbsp;Kembali</a>" +
                                 "</div>");
 
@@ -1111,7 +1111,7 @@
                                   "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Kartu</a>" +
                                 "<a href='/pendaftaran/cetakformulir/" + response.data.id + "' class='btn btn-warning' target='_blank'>" +
                                   "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Formulir</a>" +
-                                "<a href='/pendaftaran' class='btn btn-danger mr-auto'>" +
+                                "<a onclick='window.location.reload()' class='btn btn-danger mr-auto'>" +
                                   "<i class='icon-action-undo'></i>&nbsp;&nbsp;Kembali</a>" +
                                 "</div>");
 

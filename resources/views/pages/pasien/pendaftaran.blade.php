@@ -328,6 +328,8 @@
             } else {
                 icon_nikah = "<i class='fas fa-heart' style='color: red;'> </i> &nbsp;&nbsp;";
             }
+            var type = element.type;
+            var cetakdetail = (type == 'pasien_luar') ? '/luar' : '';
 
             $('.nomor-pendaftaran').html("<i class='fas fa-list-ol'></i>  &nbsp;&nbsp;" + no_pendaftaran);
             $('.tanggal-pendaftaran').html("<i class='icon-calendar'></i> &nbsp;&nbsp;" + tgl_pendaftaran);
@@ -344,9 +346,9 @@
                 $('.alamat').html("<i class='icon-map'></i> &nbsp;&nbsp;" + element.alamat);
             }
             $('.modal-footer').html("<div class='btn-group'> " +
-                "<a href='/pendaftaran/cetaklabel/" + idPasien + "' class='btn btn-info' target='_blank'>" +
+                "<a href='/pendaftaran/cetaklabel/" + idPasien + cetakdetail +"' class='btn btn-info' target='_blank'>" +
                 "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak label</a>" +
-                "<a href='/pendaftaran/cetakkartu/" + idPasien +
+                "<a href='/pendaftaran/cetakkartu/" + idPasien + cetakdetail +
                 "' class='btn btn-success' target='_blank'>" +
                 "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak kartu</a>" +
                 "<a href='/pendaftaran/cetakformulir/" + idPendaftaran +
