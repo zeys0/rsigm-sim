@@ -371,6 +371,7 @@ Route::group(
                         Route::get('checkKtp', 'PendaftaranController@validasiKtp');
                         Route::get('checkSim', 'PendaftaranController@validasiSim');
                         Route::get('checkPassport', 'PendaftaranController@validasiPassport');
+                        Route::get('checkKtpLuar', 'PendaftaranController@validasiKtpLuar');
                         Route::get('getLastRiwayatPasien', 'PendaftaranController@getRiwayatPasienOralScreening');
                         Route::get('getSubInstalasi', 'PendaftaranController@subInstalasi');
                         Route::get('cetakformulir/{id}/{temp?}', 'PendaftaranController@pdfFormulir');

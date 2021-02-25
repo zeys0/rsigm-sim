@@ -100,25 +100,11 @@
                         </div>
                       </div>
                       <div class="form-group form-inline">
-                        <div class="col-md-4" style="padding-left: 10px; padding-right: 10px;">
-                          <select id="identitas" class="input-full" style="height: 42px; color: #495057; font-weight: bold; border: transparent;" onChange="identitasOption();">
-                            <option value="KTP" selected>KTP</option>
-                            <option value="SIM">SIM</option>
-                            <option value="Passport">Passport</option>
-                          </select>
-                        </div>
+                        <label class="col-md-4 col-form-label" style="text-align: left;">KTP</label>
                         <div class="col-md-8 p-0">
-                          <div class="input-icon" id="identitas-ktp">
-                            <input type="pokok" id="ktp" name="ktp" class="form-control input-full" placeholder="33221803********" value="">
-                            <span id="ktp_icon" class="input-icon-addon"></span>
-                          </div>
-                          <div class="input-icon" id="identitas-sim">
-                            <input type="text" id="sim" name="sim" class="form-control input-full" placeholder="970214******" value="">
-                            <span id="sim_icon" class="input-icon-addon"></span>
-                          </div>
-                          <div class="input-icon" id="identitas-passport">
-                            <input type="text" id="passport" name="passport" class="form-control input-full" placeholder="A456****" value="">
-                            <span id="passport_icon" class="input-icon-addon"></span>
+                          <div class="input-icon" id="identitas-ktp-luar">
+                            <input type="text" id="ktp_luar" name="ktp" class="form-control input-full" placeholder="33221803********" value="">
+                            <span id="ktp_luar_icon" class="input-icon-addon"></span>
                           </div>
                         </div>
                       </div>
@@ -2054,5 +2040,27 @@
             }).submit();
           }
         });
+
+        $('#ktp_luar').on('change', function () {
+          if ($(this).val() != '') {
+              $.ajax({
+                  url: "{{ url('pendaftaran/checkKtpLuar?id=') }}" + $(this).val(),
+                  type: "get",
+                  success: function (response) {
+                    console.log(response);
+                      if (response.status == true) {
+                          $('#ktp_luar_icon').html(response.note);
+                      } else {
+                          $('#ktp_luar_icon').html(response.note);
+                      }
+                  },
+                  error: function (jqXHR, textStatus, errorThrown) {
+                      console.log(textStatus, errorThrown);
+                  }
+              });
+          } else {
+              $('#ktp_luar_icon').html('');
+          }
+      });
 </script>
 @endpush

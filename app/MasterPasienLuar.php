@@ -22,6 +22,7 @@ class MasterPasienLuar extends Model
         'created_at',
         'updated_at',
         'deleted_at',
+        'ktp'
     ];
 
     protected $dates = [

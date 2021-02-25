@@ -173,6 +173,7 @@ class PasienRepository
                 'tanggal_lahir' => date('Y-m-d', strtotime($request->tanggal_lahir)),
                 'alamat' => $request->alamat,
                 'telepon' => $request->telp,
+                'ktp' => $request->ktp
             ]
         );
     }

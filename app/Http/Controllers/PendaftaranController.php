@@ -699,4 +699,25 @@ class PendaftaranController extends Controller
             ->rawColumns(['instalasi', 'action'])
             ->make(true);
     }
+
+    public function validasiKtpLuar(Request $request)
+    {
+        $checkValidasiKtp = MasterPasienLuar::where('ktp', '=', $request->id)->first();
+
+        if ($checkValidasiKtp) {
+            $response = array(
+                'status' => false,
+                'message' => 'KTP : ' . $request->id . ' sudah tersedia.',
+                'note' => '<i class="icon-close" style="color: #f4516c;"></i>',
+            );
+        } else {
+            $response = array(
+                'status' => true,
+                'message' => 'KTP belum tersedia.',
+                'note' => '<i class="icon-check" style="color: #299781;"></i>',
+            );
+        }
+
+        return response()->json($response);
+    }
 }
