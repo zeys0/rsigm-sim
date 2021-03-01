@@ -25,7 +25,7 @@
               </td>
               <td style="text-align: right;">{{ number_format($dataDetail->tarif_pembulatan, 0, ',', '.') }}</td>
               <td>
-                <button type="button" onclick="deleteTindakan({{$dataDetail->id}})" class="btn btn-danger btn-sm text-center">Del</button>
+                <button type="button" onclick="deleteTindakan({{$dataDetail->id}})" class="btn btn-danger btn-sm text-center"><i class="icon-trash"></i></button>
               </td>
               @php
               $total += $dataDetail->tarif_pembulatan

@@ -230,7 +230,7 @@
                                                                 {{ number_format($rawatInapTindakan->tarif_pembulatan) }}
                                                             </td>
                                                             <td>
-                                                                <button onclick="deleteTindakan({{$rawatInapTindakan->id}})" class="btn btn-danger btn-sm text-center">Del</button>
+                                                                <button onclick="deleteTindakan({{$rawatInapTindakan->id}})" class="btn btn-danger btn-sm text-center"><i class="icon-trash"></i></button>
                                                             </td>
                                                         </tr>
                                                         @php
