@@ -25,6 +25,9 @@
           ],[ 
             'name'    => 'Harga',
             'align'   => 'right'
+          ], [
+            'name'    => "<i class='icon-grid'></i>",
+            'align'   => 'center'
           ]
         ),
         'data' => $data
