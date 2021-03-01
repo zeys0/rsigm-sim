@@ -164,4 +164,25 @@ class RawatInapController extends Controller
         return response()->json($data);
     }
 
+    public function deleteTindakan(Request $request, RawatInapRepository $rawatInapRepository)
+    {
+        $deleteTindakan = $rawatInapRepository->deleteTindakan($request->id);
+
+        if ($deleteTindakan) {
+            $response = [
+                'status' => true,
+                'message' => 'Tindakan berhasil dihapus',
+                'note' => '',
+            ];
+        } else {
+            $response = [
+                'status' => false,
+                'message' => 'Tindakan gagal dihapus',
+                'note' => '',
+            ];
+        }
+
+        return response()->json($response);
+    }
+
 }

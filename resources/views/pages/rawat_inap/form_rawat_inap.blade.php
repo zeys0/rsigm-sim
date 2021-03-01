@@ -208,6 +208,7 @@
                                                             <th style="vertical-align: middle;">Layanan / Tindakan</th>
                                                             <th style="vertical-align: middle;">Tenaga Medis</th>
                                                             <th style="vertical-align: middle;">Harga</th>
+                                                            <th style="vertical-align: middle;"><i class="icon-grid"></i></th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
@@ -227,6 +228,9 @@
                                                             </td>
                                                             <td style="text-align: right;">
                                                                 {{ number_format($rawatInapTindakan->tarif_pembulatan) }}
+                                                            </td>
+                                                            <td>
+                                                                <button onclick="deleteTindakan({{$rawatInapTindakan->id}})" class="btn btn-danger btn-sm text-center">Del</button>
                                                             </td>
                                                         </tr>
                                                         @php
@@ -360,5 +364,64 @@
             $('#dokter_id-{{$riwayatPasien->id}}').val("{{ $dataDetail->dokter_id }}").trigger('change');
         @endif
     })
+
+    function deleteTindakan(id)
+    {
+        swal({
+            title: 'Hapus data',
+            text: "Apakah anda yakin akan menghapus data ini ?",
+            type: 'warning',
+            icon: "warning",
+            showLoaderOnConfirm: true,
+            buttons: {
+                cancel: {
+                    visible: true,
+                    text: 'Batal',
+                    className: 'btn btn-warning'
+                },
+                confirm: {
+                    text: 'Hapus',
+                    className: 'btn btn-danger'
+                }
+            }
+        }).then((Delete) => {
+            if(Delete) {
+                $.ajax({
+                    type: 'ajax',
+                    method: 'POST',
+                    url: '{{ url("rawatInap/deleteTindakan") }}',
+                    data: {
+                        "_token" : "{{ csrf_token() }}",
+                        "id"     : id, 
+                    },
+                    async: true,
+                    dataType: 'json',
+                    success: function (response) {
+                        if (response.status) {
+                            swal({
+                                title: response.message,
+                                type: 'success',
+                                icon: 'success'
+                            });
+                        } else {
+                            swal({
+                                title: response.message,
+                                type: 'error',
+                                icon: 'error'
+                            });
+                        }
+                        window.location.reload();                        
+                    },
+                    error: function (response) {
+                        swal({
+                            title: response.message,
+                            type: 'error',
+                            icon: 'error'
+                        });
+                    }
+                });
+            }
+        })
+    }
 
 </script>

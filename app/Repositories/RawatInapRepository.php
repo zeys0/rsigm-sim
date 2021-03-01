@@ -184,5 +184,10 @@ class RawatInapRepository implements LogRepository
         return $response;
     }
 
+    public function deleteTindakan($id)
+    {
+        return LogTindakan::where('id', $id)->delete();
+    }
+
 
 }

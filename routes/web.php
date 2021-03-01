@@ -400,6 +400,7 @@ Route::group(
                         Route::get('print/pdf/lapRawatInap', 'MasterPrintLaporanController@lapRawatInapToPdf');
                         Route::get('print/excel/lapRawatInap', 'MasterPrintLaporanController@lapRawatInapToExcel');
                         Route::get('pasien', 'RawatInapController@dataPasienSelectOption');
+                        Route::post('deleteTindakan', 'RawatInapController@deleteTindakan');
                     }
                 );
 
