@@ -280,7 +280,7 @@ class PendaftaranController extends Controller
             $response = array(
                 'status' => false,
                 'message' => 'Simpan data gagal.',
-                'note' => '',
+                'note' => 'Pastikan semua kolom terisi dan oral screening terceklist untuk pasien baru',
                 'error' => $exception->getMessage() // Untuk mengetahui letak kesalan dan pesan, dilihat hanya dari tab network.
             );
         }
