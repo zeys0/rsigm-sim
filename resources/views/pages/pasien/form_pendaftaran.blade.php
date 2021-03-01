@@ -354,20 +354,6 @@
                         <input type="hidden" id="source-data-pasien" value='{{ url("master/optionPasien") }}'>
                         <input type="hidden" id="source-get-data-pasien" value='{{ url("master/getDetailPasien?id=") }}'>
                         @endif
-                        <!-- <div class="form-check" style="justify-content: left;">
-                          <label class="form-radio-label">
-                            <input class="form-radio-input" type="radio" id="sistem-baru" name="source_data" value="baru" checked onclick="switchSource(this)">
-                            <span class="form-radio-sign"> &nbsp;&nbsp;Sistem Baru</span>
-                          </label><br>
-                          <label class="form-radio-label">
-                            <input class="form-radio-input" type="radio" id="sistem-lama" name="source_data" value="lama"  onclick="switchSource(this)">
-                            <span class="form-radio-sign"> &nbsp;&nbsp;Sistem Lama</span>
-                          </label><br>
-                          <label class="form-radio-label">
-                            <input class="form-radio-input" type="radio" id="sistem-integrasi" name="source_data" value="integrasi" onclick="switchSource(this)">
-                            <span class="form-radio-sign"> &nbsp;&nbsp;Klinik Integrasi</span>
-                          </label>
-                        </div> -->
                       </div>
                     </div>
                     <div class="col-md-12 col-12 row">

@@ -28,11 +28,11 @@ class PendaftaranLuarRequest extends FormRequest
             'alamat'            => 'required_without:pasien_id',
             'tanggal_lahir'     => 'required_without:pasien_id',
             'kelamin'           => 'required_without:pasien_id',
-            'telp'              => 'required',
+            'telp'              => 'required_without:pasien_id',
             'faskes_perujuk'    => 'required',
             'dokter_perujuk'    => 'required',
             'jenis_pemeriksaan_radiologi' => 'required',
-            'ktp'               => 'required|unique:master_pasien_luar,ktp'
+            'ktp'               => 'required_without:pasien_id|unique:master_pasien_luar,ktp,' . $this->pasien_id
         ];
     }
 }
