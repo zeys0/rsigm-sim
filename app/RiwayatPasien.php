@@ -26,7 +26,9 @@ class RiwayatPasien extends Model
         'nomor_referensi',
         'datetime',
         'total_cost',
-        'sort_riwayat_pasien'
+        'sort_riwayat_pasien',
+        'dokter_eksternal_id',
+        'faskes_eksternal_id'
     ];
 
     protected $hidden = [

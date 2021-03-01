@@ -32,7 +32,7 @@ class PendaftaranLuarRequest extends FormRequest
             'faskes_perujuk'    => 'required',
             'dokter_perujuk'    => 'required',
             'jenis_pemeriksaan_radiologi' => 'required',
-            'ktp'               => 'required_without:pasien_id|unique:master_pasien_luar,ktp,' . $this->pasien_id
+            'ktp'               => 'required_without:pasien_id'
         ];
     }
 }

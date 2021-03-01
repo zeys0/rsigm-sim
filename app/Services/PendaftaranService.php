@@ -275,7 +275,7 @@ class PendaftaranService
                         $userId,
                         $pasienId,
                         [
-                            'teknik_radiologi_id' => $request->teknik_radiologi_id
+                            'teknik_radiologi_id' => ($pasienType == 'pasien_luar') ? $request->jenis_pemeriksaan_radiologi : $request->teknik_radiologi_id
                         ],
                         $pasienType
                     );
