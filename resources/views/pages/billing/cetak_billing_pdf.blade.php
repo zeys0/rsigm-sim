@@ -58,8 +58,8 @@
                         <td style="width: 250px;">{{ $data->logBilling->pasien->nama }}</td>
                     </tr>
                     <tr>
-                        <td style="width: 110px;">Alamat</td>
-                        <td style="width: 10px;">:</td>
+                        <td style="width: 110px; vertical-align: top;">Alamat</td>
+                        <td style="width: 10px; vertical-align: top;">:</td>
                         <td style="width: 250px;">{{ $data->logBilling->pasien->alamat }}</td>
                     </tr>
                     <tr>
@@ -73,8 +73,8 @@
                         <td style="width: 250px;">{{ $data->logBilling->pasien->kelamin }}</td>
                     </tr>
                 </table>
-            </td>     
-            <td style="width: 350px;">
+            </td>
+            <td style="width: 350px; vertical-align: top;">
                 <table cellpadding="0" cellspacing="0">
                     <tr>
                         <td style="width: 110px;">No Pendaftaran</td>
