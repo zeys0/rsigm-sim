@@ -1238,21 +1238,22 @@
                 url: $('#source-get-data-pasien').val() + $('#pasien_id').val(),
                 type: "get",
                 success: function (response) {
+                  console.log(response.telp);
                     var informasi1 = '<b>' + response.nama + '</b><br>' +
                         response.alamat + '<br>' +
                         ((response.agama) ? response.agama + '<br>' : '') +
-                        'Gol. Darah : ' + (response.golongan_darah ?? '-') + '<br>';
+                        ((response.golongan_darah) ? 'Gol. Darah : ' + (response.golongan_darah ?? '-') : '') + '<br>';
                     var informasi2 = create_tanggal_indo(response.tanggal_lahir) + '<br>' +
                         response.kelamin + '<br>' +
                         ((response.status_pernikahan) ? response.status_pernikahan + '<br>' : '') +
-                        ((response.telp) ? response.telepon + '<br>' : '') +
-                        'Alergi : ' + (response.alergi ?? '-');
+                        ((response.telp) ? response.telp : response.telepon) + '<br>' +
+                        ((response.alergi) ? 'Alergi : ' + (response.alergi ?? '-') : '');
                     $('#informasi1').html(informasi1);
                     $('#informasi2').html(informasi2);
                 }
             });
         } else {
-            var informasi1 = '<b>' + $('#nama').val() + '</b> (Pasien Baru)<br>' +
+            var informasi1 = '<br>' + $('#nama').val() + '</br> (Pasien Baru)<br>' +
                 $('#alamat').val() + '<br>' +
                 $('#agama').val() + '<br>' +
                 'Gol. Darah : ' + $('#golongan_darah').val() + '<br>';
