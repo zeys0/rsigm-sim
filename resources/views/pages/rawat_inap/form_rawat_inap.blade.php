@@ -208,7 +208,7 @@
                                                             <th style="vertical-align: middle;">Layanan / Tindakan</th>
                                                             <th style="vertical-align: middle;">Tenaga Medis</th>
                                                             <th style="vertical-align: middle;">Harga</th>
-                                                            <th style="vertical-align: middle;"><i class="icon-grid"></i></th>
+                                                            <th style="vertical-align: middle; text-align: center;"><i class="icon-grid"></i></th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
@@ -229,8 +229,9 @@
                                                             <td style="text-align: right;">
                                                                 {{ number_format($rawatInapTindakan->tarif_pembulatan) }}
                                                             </td>
-                                                            <td>
-                                                                <button onclick="deleteTindakan({{$rawatInapTindakan->id}})" class="btn btn-danger btn-sm text-center"><i class="icon-trash"></i></button>
+                                                            <td class="text-center">
+                                                                <!-- Delete Tindakan Button -->
+                                                                <button onclick="deleteTindakan({{$rawatInapTindakan->id}})" class="btn btn-danger btn-sm text-center" @if(strtolower($riwayatPasien->log_status) == 'done') disabled='disabled' @endif><i class="icon-trash"></i></button>
                                                             </td>
                                                         </tr>
                                                         @php
@@ -365,6 +366,7 @@
         @endif
     })
 
+    @if(strtolower($riwayatPasien->log_status) != 'done')
     function deleteTindakan(id)
     {
         swal({
@@ -423,5 +425,6 @@
             }
         })
     }
+    @endif
 
 </script>

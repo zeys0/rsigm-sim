@@ -130,6 +130,7 @@
             }
     }
 
+    @if(strtolower($riwayatPasien->log_status) != 'done')
     function deleteTindakan(id)
     {
         swal({
@@ -188,4 +189,5 @@
             }
         })
     }
+    @endif
 </script>

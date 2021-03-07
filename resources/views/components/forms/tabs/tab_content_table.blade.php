@@ -30,7 +30,8 @@
             'align'   => 'center'
           ]
         ),
-        'data' => $data
+        'data' => $data,
+        'status' => $status
       ]
     )
   </div>
