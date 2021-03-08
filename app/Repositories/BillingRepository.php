@@ -18,7 +18,7 @@ class BillingRepository
      * 
      * @return mixed
      */
-    public function create($idPendaftaran, $pasienId)
+    public function create($idPendaftaran, $pasienId, $pasienType = 'pasien')
     {
         try {
             DB::beginTransaction();
@@ -27,6 +27,7 @@ class BillingRepository
                     'log_pendaftaran_id' => $idPendaftaran,
                     'pasien_id' => $pasienId,
                     'user_id' => Auth::user()->id,
+                    'pasien_type' => $pasienType
                 ]
             );
             DB::commit();

@@ -2,6 +2,7 @@
 
 namespace App\Repositories;
 
+use App\MasterPasienLuar;
 use App\Pasien;
 use App\PasienPekerjaan;
 use App\PasienPendidikan;
@@ -159,6 +160,20 @@ class PasienRepository
                 'pekerjaan_id' => $pekerjaan ?? 0,
                 'pendidikan_id' => $pendidikan ?? 0,
                 'old_id' => $pasienLama->id
+            ]
+        );
+    }
+
+    public function createPasienLuar($request)
+    {
+        return MasterPasienLuar::create(
+            [
+                'nama' => $request->nama,
+                'kelamin' => $request->kelamin,
+                'tanggal_lahir' => date('Y-m-d', strtotime($request->tanggal_lahir)),
+                'alamat' => $request->alamat,
+                'telepon' => $request->telp,
+                'ktp' => $request->ktp
             ]
         );
     }

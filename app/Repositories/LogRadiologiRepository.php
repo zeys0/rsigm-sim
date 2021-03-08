@@ -93,23 +93,23 @@ class LogRadiologiRepository implements LogRepository
     public function getByDate()
     {
         return LogRadiologi::orderBy('log_radiologi.datetime', 'asc')
-            ->with('pasien')
+            ->with(['pasien', 'pasien_luar'])
             ->with('pendaftaran:id,nomor_pendaftaran,datetime')
-            ->with('teknik_radiologi:id,tindakan');
+            ->with('teknik_radiologi:id,tindakan')->get();
     }
 
     public function getByDateWithStatus($status_finalisasi)
     {
         return LogRadiologi::where('status', $status_finalisasi)
             ->orderBy('log_radiologi.datetime', 'asc')
-            ->with('pasien')
+            ->with(['pasien', 'pasien_luar'])
             ->with('pendaftaran:id,nomor_pendaftaran,datetime')
-            ->with('teknik_radiologi:id,tindakan');
+            ->with('teknik_radiologi:id,tindakan')->get();
     }
 
 
 
-    public function create(int $pendaftaranId, int $userId, int $pasienId, ?array $detail)
+    public function create(int $pendaftaranId, int $userId, int $pasienId, ?array $detail, $pasienType = 'pasien')
     {
         return LogRadiologi::create(
             array_merge(
@@ -120,6 +120,7 @@ class LogRadiologiRepository implements LogRepository
                     'pasien_id' => $pasienId,
                     'information' => json_encode(array()),
                     'status' => StatusTransaksi::READY,
+                    'pasien_type' => $pasienType
                 ],
                 $detail
             )

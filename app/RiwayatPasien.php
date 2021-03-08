@@ -16,6 +16,7 @@ class RiwayatPasien extends Model
         'id',
         'log_pendaftaran_id',
         'unit_id',
+        'pasien_type',
         'pasien_id',
         'nomor_rm',
         'log_type',
@@ -25,7 +26,9 @@ class RiwayatPasien extends Model
         'nomor_referensi',
         'datetime',
         'total_cost',
-        'sort_riwayat_pasien'
+        'sort_riwayat_pasien',
+        'dokter_eksternal_id',
+        'faskes_eksternal_id'
     ];
 
     protected $hidden = [
@@ -36,7 +39,11 @@ class RiwayatPasien extends Model
 
     public function pasien()
     {
-        return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
+        if ($this->pasien_type == 'pasien_luar') {
+            return $this->belongsTo('App\MasterPasienLuar', 'pasien_id', 'id');
+        } else {
+            return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
+        }
     }
 
     public function rujukan_dari()
@@ -57,5 +64,10 @@ class RiwayatPasien extends Model
     public function pendaftaran()
     {
         return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');
+    }
+
+    public function pasien_luar()
+    {
+        return $this->belongsTo('App\MasterPasienLuar', 'pasien_id', 'id');
     }
 }

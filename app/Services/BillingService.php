@@ -28,9 +28,9 @@ class BillingService
      * 
      * @return mixed
      */
-    public function createLogBilling($idPendaftaran, $unitId, $pasienId)
+    public function createLogBilling($idPendaftaran, $unitId, $pasienId, $pasienType = 'pasien')
     {
-        $billing = $this->logBillingRepository->create($idPendaftaran, $pasienId);
+        $billing = $this->logBillingRepository->create($idPendaftaran, $pasienId, $pasienType);
 
         return $this->riwayatPasienRepository->create(
             $idPendaftaran,
@@ -40,7 +40,10 @@ class BillingService
             LogType::BILLING,
             'log_billing',
             $billing,
-            ''
+            '',
+            null,
+            null,
+            $pasienType
         );
     }
 

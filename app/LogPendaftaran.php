@@ -15,6 +15,7 @@ class LogPendaftaran extends Model
     protected $fillable = [
         'id',
         'nomor_pendaftaran',
+        'pasien_type',
         'pasien_id',
         'nomor_rm',
         'datetime',
@@ -22,7 +23,9 @@ class LogPendaftaran extends Model
         'instalasi_id',
         'unit_id',
         'information',
-        'referensi_id'  // Digunakan untuk identifikasi ID Transaksi pada Klinik Integrasi (API)
+        'referensi_id',  // Digunakan untuk identifikasi ID Transaksi pada Klinik Integrasi (API)
+        'dokter_eksternal_id',
+        'faskes_eksternal_id'
     ];
 
     protected $appends = ['tanggal'];
@@ -31,7 +34,11 @@ class LogPendaftaran extends Model
 
     public function pasien()
     {
-        return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
+        if ($this->pasien_type == 'pasien_luar') {
+            return $this->belongsTo('App\MasterPasienLuar', 'pasien_id', 'id');
+        } else {
+            return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
+        }
     }
 
     public function master_instalasi()
@@ -91,7 +98,12 @@ class LogPendaftaran extends Model
 
     public function getTanggalAttribute()
     {
-        return Carbon::parse($this->datetime)->locale('id')->isoFormat('Do MMMM YYYY'); 
+        return Carbon::parse($this->datetime)->locale('id')->isoFormat('Do MMMM YYYY');
+    }
+
+    public function pasien_luar()
+    {
+        return $this->belongsTo('App\MasterPasienLuar', 'pasien_id', 'id');
     }
 
 }

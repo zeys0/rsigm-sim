@@ -22,9 +22,22 @@ class MasterPasienLuar extends Model
         'created_at',
         'updated_at',
         'deleted_at',
+        'ktp'
     ];
 
     protected $dates = [
         'deleted_at',
     ];
+
+    public function logPendaftaran()
+    {
+        return $this->hasMany('App\LogPendaftaran', 'pasien_id', 'id');
+    }
+
+    public function logPendaftaranToday()
+    {
+        return $this->hasMany('App\LogPendaftaranTemp', 'pasien_id', 'id')
+            ->where(DB::raw('LEFT(datetime, 10)'), '=', date('Y-m-d'))
+            ->where('nomor_rm', '<>', '');
+    }
 }

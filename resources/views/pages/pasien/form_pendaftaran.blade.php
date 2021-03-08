@@ -42,6 +42,7 @@
         <div class="card-body">
           <form class="m-form m-form--label-align-left- m-form--state-" id="form_pendaftaran" method="POST" action="{{ url('pendaftaran/create') }}">
             {{ csrf_field() }} {{ method_field('POST') }}
+            <input type="hidden" name="pasienType" id="pasienType" value="pasien">
             <!-- form pendaftaran klinik integrasi -->
             <div class="mt-2 mb-3 info-klinik-integrasi" id="field-pendaftaran-klinik-integrasi" style="display: none;">
               <div style="border: 1px solid #ebedf2;  padding-top: 10px !important; padding-bottom: 10px !important; box-shadow: 0px 5px 10px 0px rgba(69,65,78,0.1)">
@@ -77,18 +78,73 @@
               <ul class="nav nav-pills nav-secondary" id="pills-tab" role="tablist" style="padding-left: 20px;">
                 <li class="nav-item" style="background-color: white;">
                   <a class="nav-link active" id="pills-home-tab" data-toggle="pill" href="#pills-home" role="tab" aria-controls="pills-home" aria-selected="true">
-                    <i class="icon-user-follow"> Pasien Baru</i>
+                    <i class="icon-user-follow"></i> Pasien Baru
                   </a>
                 </li>
                 <li class="nav-item" style="background-color: white;">
                   <a class="nav-link" id="pills-profile-tab" data-toggle="pill" href="#pills-profile" role="tab" aria-controls="pills-profile" aria-selected="false">
-                    <i class="icon-user"> Pasien Lama</i>
+                    <i class="icon-user"></i> Pasien Lama
                   </a>
                 </li>
               </ul>
               <div class="tab-content mt-2 mb-3" id="pills-tabContent" style="border: 1px solid #ebedf2; margin-top: -24px !important; padding-top: 30px !important; padding-bottom: 10px !important; box-shadow: 0px 5px 10px 0px rgba(69,65,78,0.1)">
                 <!-- tab pasien baru -->
                 <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab">
+                  @if($id == 5)
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="form-group form-inline">
+                        <label class="col-md-4 col-form-label" style="text-align: left;">Nama Pasien</label>
+                        <div class="col-md-8 p-0">
+                          <input type="text" id="nama" name="nama" class="form-control input-full" value="" placeholder="Nama Pasien">
+                        </div>
+                      </div>
+                      <div class="form-group form-inline">
+                        <label class="col-md-4 col-form-label" style="text-align: left;">KTP</label>
+                        <div class="col-md-8 p-0">
+                          <div class="input-icon" id="identitas-ktp-luar">
+                            <input type="text" id="ktp_luar" name="ktp" class="form-control input-full" placeholder="33221803********" value="">
+                            <span id="ktp_luar_icon" class="input-icon-addon"></span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="form-group form-inline">
+                        <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Lahir</label>
+                        <div class="col-md-8 p-0">
+                          <input type="text" id="tanggal_lahir" name="tanggal_lahir" class="form-control input-full tanggal" placeholder="Tanggal Lahir" value="{{ date('d-m-Y') }}" onchange="getUmur(this);">
+                          <span id="informasi_umur" style="font-weight: bold; color: green;">Umur : 0 Tahun.</span>
+                        </div>
+                      </div>
+                      <div class="form-group form-inline">
+                        <label class="col-md-4 col-form-label" style="text-align: left;">Jenis Kelamin</label>
+                        <div class="col-md-8 p-0">
+                          <div class="form-check" style="justify-content: left;">
+                            <label class="form-radio-label">
+                              <input class="form-radio-input" type="radio" id="kelamin" name="kelamin" value="Laki-laki">
+                              <span class="form-radio-sign"> &nbsp;&nbsp;Laki-laki</span>
+                            </label>
+                            <label class="form-radio-label">
+                              <input class="form-radio-input" type="radio" id="kelamin" name="kelamin" value="Perempuan">
+                              <span class="form-radio-sign"> &nbsp;&nbsp;Perempuan</span>
+                            </label>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="form-group form-inline">
+                        <label class="col-md-4 col-form-label" style="text-align: left;">Alamat</label>
+                        <div class="col-md-8 p-0">
+                          <textarea id="alamat" name="alamat" rows="2" class="form-control input-full" placeholder="Jalan Kaligawe Raya No 4"></textarea>
+                        </div>
+                      </div>
+                      <div class="form-group form-inline">
+                        <label class="col-md-4 col-form-label" style="text-align: left;">Telepon</label>
+                        <div class="col-md-8 p-0">
+                          <input type="text" id="telp" name="telp" class="form-control input-full" placeholder="081234******" value="" required>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  @else
                   <div class="row">
                     <div class="col-md-6">
                       <div class="form-group form-inline">
@@ -242,7 +298,7 @@
                       <div class="form-group form-inline">
                         <label class="col-md-4 col-form-label" style="text-align: left;">Telepon</label>
                         <div class="col-md-8 p-0">
-                          <input type="text" id="telp" name="telp" class="form-control input-full" placeholder="081234******" value="">
+                          <input type="text" id="telp" name="telp" class="form-control input-full" placeholder="081234******" value="" required>
                         </div>
                       </div>
                       <div class="form-group form-inline">
@@ -273,6 +329,7 @@
                       </div>
                     </div>
                   </div>
+                  @endif
                 </div>
 
                 <!-- tab pasien lama -->
@@ -290,22 +347,13 @@
                         </div>
                       </div>
                       <div class="col-md-6">
+                        @if($id == '5')
+                        <input type="hidden" id="source-data-pasien" value='{{ url("master/optionPasienLuar") }}'>
+                        <input type="hidden" id="source-get-data-pasien" value='{{ url("master/getDetailPasienLuar?id=") }}'>
+                        @else
                         <input type="hidden" id="source-data-pasien" value='{{ url("master/optionPasien") }}'>
                         <input type="hidden" id="source-get-data-pasien" value='{{ url("master/getDetailPasien?id=") }}'>
-                        <div class="form-check" style="justify-content: left;">
-                          <label class="form-radio-label">
-                            <input class="form-radio-input" type="radio" id="sistem-baru" name="source_data" value="baru" checked onclick="switchSource(this)">
-                            <span class="form-radio-sign"> &nbsp;&nbsp;Sistem Baru</span>
-                          </label><br>
-                          <label class="form-radio-label">
-                            <input class="form-radio-input" type="radio" id="sistem-lama" name="source_data" value="lama"  onclick="switchSource(this)">
-                            <span class="form-radio-sign"> &nbsp;&nbsp;Sistem Lama</span>
-                          </label><br>
-                          <label class="form-radio-label">
-                            <input class="form-radio-input" type="radio" id="sistem-integrasi" name="source_data" value="integrasi" onclick="switchSource(this)">
-                            <span class="form-radio-sign"> &nbsp;&nbsp;Klinik Integrasi</span>
-                          </label>
-                        </div>
+                        @endif
                       </div>
                     </div>
                     <div class="col-md-12 col-12 row">
@@ -394,8 +442,8 @@
                   </div>
 
                   <input type="hidden" value="{{ $unitRawatInap->id ?? 0  }}" name="rawat_inap" id="rawat_inap" disabled>
-
                   <input type="hidden" value="{{ $unitKlinikIntegrasi->id ?? 0 }}" name="klinik_integrasi" id="klinik_integrasi" disabled>
+                  <input type="hidden" value="{{ $unitRadiologi->id ?? 0 }}" name="radiologi" id="radiologi" disabled>
 
                   <div class="form-group form-inline" id="option_teknik_radiologi">
                     <label for="agama" class="col-md-4 col-form-label" style="text-align: left;">Jenis Pemeriksaan Radiologi</label>
@@ -494,6 +542,7 @@
                   <div class="btn-group" style="margin-top: 20px;">
                     <button id="btn-batal" type="button" class="btn btn-lg btn-warning">Batal</button>
                     <button id="btn-simpan" type="button" class="btn btn-lg btn-success btn-info-klinik-integrasi">Simpan</button>
+                    <button id="btn-simpan-pasien-luar" type="button" class="btn btn-lg btn-success btn-info-klinik-integrasi">Simpan</button>
                   </div>
                 </div>
               </div>
@@ -673,7 +722,6 @@
 
     $('#mahasiswa_id').on('change', function() {
       if ($(this).val() != null) {
-        console.log($(this).val());
         $.ajax({
                 url: "{{ url('master/getDetailMahasiswa?id=') }}" + $(this).val(),
                 type: "get",
@@ -823,6 +871,7 @@
                                 }
                                 return age;
                             }
+
                             var no_pendaftaran = response.data.nomor_pendaftaran.slice(7,
                                 11);
                             var tahun = response.data.created_at.slice(0, 4);
@@ -906,7 +955,135 @@
                                   "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Kartu</a>" +
                                 "<a href='/pendaftaran/cetakformulir/" + response.data.id + "' class='btn btn-warning' target='_blank'>" +
                                   "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Formulir</a>" +
-                                "<a href='/pendaftaran' class='btn btn-danger mr-auto'>" +
+                                "<a onclick='window.location.reload()' class='btn btn-danger mr-auto'>" +
+                                  "<i class='icon-action-undo'></i>&nbsp;&nbsp;Kembali</a>" +
+                                "</div>");
+
+                            $('#modal-detail').modal({
+                                backdrop: 'static',
+                                keyboard: false
+                            }, 'show');
+
+                            window.open("{{ url('pendaftaran/cetaknorm') }}/" + response.data.id);
+                        } else {
+                            $('#overlay').hide();
+                            swal({
+                                title: response.message,
+                                text: response.note,
+                                type: 'error',
+                                icon: 'error',
+                            });
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        if (jqXHR.status == 422) {
+                            $('#overlay').hide();
+                            swal({
+                                title: jqXHR.responseJSON.message,
+                                text: Object.values(jqXHR.responseJSON.errors).map(
+                                    error => error[0]).join('\n'),
+                                type: 'error',
+                                icon: 'error'
+                            });
+                        }
+                    }
+                });
+            } else {
+                $('#overlay').hide();
+                swal.close();
+            }
+        });
+    });
+
+    $('#btn-simpan-pasien-luar').on('click', function () {
+        swal({
+            title: "Simpan data pendaftaran?",
+            type: "info",
+            icon: "info",
+            showCancelButton: true,
+            showLoaderOnConfirm: true,
+            buttons: {
+                cancel: {
+                    visible: true,
+                    text: 'Tidak',
+                    className: 'btn btn-warning'
+                },
+                confirm: {
+                    text: 'Simpan',
+                    className: 'btn btn-success'
+                }
+            }
+        }).then((Confirm) => {
+            if (Confirm) {
+                $('#overlay').show();
+                var dataForm = $("#form_pendaftaran").serialize();
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ url('pendaftaran/createLuar') }}",
+                    type: "post",
+                    data: dataForm,
+                    success: function (response) {
+                        if (response.status == true) {
+                            $('#overlay').hide();
+
+                            function getAge(dateString) {
+                                var today = new Date();
+                                var birthDate = new Date(dateString);
+                                var age = today.getFullYear() - birthDate.getFullYear();
+                                var m = today.getMonth() - birthDate.getMonth();
+                                if (m < 0 || (m === 0 && today.getDate() < birthDate
+                                        .getDate())) {
+                                    age--;
+                                }
+                                return age;
+                            }
+
+                            var no_pendaftaran = response.data.nomor_pendaftaran.slice(7, 11);
+                            var tahun = response.data.created_at.slice(0, 4);
+                            var bulan = response.data.created_at.slice(5, 7);
+                            var hari = response.data.created_at.slice(8, 10);
+                            var tgl_pendaftaran = hari + "-" + bulan + "-" + tahun;
+                            var alamat = response.data.pasien_luar.alamat;
+                            var jenis_kelamin = response.data.pasien_luar.kelamin;
+
+                            var icon_jenis_kelamin = "";
+                            if (jenis_kelamin == "Laki-laki") {
+                                icon_jenis_kelamin =
+                                    "<i class='icon-symbol-male'> </i> &nbsp;&nbsp;";
+                            } else {
+                                icon_jenis_kelamin =
+                                    "<i class='icon-symbol-female'> </i> &nbsp;&nbsp;";
+                            }
+
+                            $('.nomor-pendaftaran').html(
+                                "<i class='fas fa-list-ol'></i>  &nbsp;&nbsp;" +
+                                no_pendaftaran);
+                            $('.tanggal-pendaftaran').html(
+                                "<i class='icon-calendar'></i> &nbsp;&nbsp;" +
+                                tgl_pendaftaran);
+                            $('.no-rm').html(
+                                "<strong> <i class='icon-notebook'></i>&nbsp;&nbsp;Pasien Luar</strong>");
+                            $('.nama-pasien').html(
+                                "<i class='icon-user'></i> &nbsp;&nbsp;" + response.data
+                                .pasien_luar.nama);
+                            $('.umur').html("<i class='icon-present'></i> &nbsp;&nbsp;" +
+                                getAge(response.data.pasien_luar.tanggal_lahir) + " tahun");
+                            $('.kelamin').html(icon_jenis_kelamin + "" + response.data
+                                .pasien_luar.kelamin);
+                            $('.status-nikah').html("<i class='flaticon-like-1'> </i> &nbsp;&nbsp;-");
+                            $('.telp').html("<i class='icon-phone'></i> &nbsp;&nbsp;" +
+                                response.data.pasien_luar.telepon);
+
+                            $('.modal-footer').html("<div class='btn-group'> " +
+                                "<a href='/pendaftaran/cetaklabel/" + response.data.pasien_luar.id +"/luar' class='btn btn-info ml-auto' target='_blank'>" +
+                                  "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Label</a>" +
+                                "<a href='/pendaftaran/cetakkartu/" + response.data.pasien_luar.id +"/luar' class='btn btn-success' target='_blank'>" +
+                                  "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Kartu</a>" +
+                                "<a href='/pendaftaran/cetakformulir/" + response.data.id + "' class='btn btn-warning' target='_blank'>" +
+                                  "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Formulir</a>" +
+                                "<a onclick='window.location.reload()' class='btn btn-danger mr-auto'>" +
                                   "<i class='icon-action-undo'></i>&nbsp;&nbsp;Kembali</a>" +
                                 "</div>");
 
@@ -1061,21 +1238,22 @@
                 url: $('#source-get-data-pasien').val() + $('#pasien_id').val(),
                 type: "get",
                 success: function (response) {
+                  console.log(response.telp);
                     var informasi1 = '<b>' + response.nama + '</b><br>' +
                         response.alamat + '<br>' +
-                        response.agama + '<br>' +
-                        'Gol. Darah : ' + response.golongan_darah + '<br>';
+                        ((response.agama) ? response.agama + '<br>' : '') +
+                        ((response.golongan_darah) ? 'Gol. Darah : ' + (response.golongan_darah ?? '-') : '') + '<br>';
                     var informasi2 = create_tanggal_indo(response.tanggal_lahir) + '<br>' +
                         response.kelamin + '<br>' +
-                        response.status_pernikahan + '<br>' +
-                        response.telp + '<br>' +
-                        'Alergi : ' + response.alergi;
+                        ((response.status_pernikahan) ? response.status_pernikahan + '<br>' : '') +
+                        ((response.telp) ? response.telp : response.telepon) + '<br>' +
+                        ((response.alergi) ? 'Alergi : ' + (response.alergi ?? '-') : '');
                     $('#informasi1').html(informasi1);
                     $('#informasi2').html(informasi2);
                 }
             });
         } else {
-            var informasi1 = '<b>' + $('#nama').val() + '</b> (Pasien Baru)<br>' +
+            var informasi1 = '<br>' + $('#nama').val() + '</br> (Pasien Baru)<br>' +
                 $('#alamat').val() + '<br>' +
                 $('#agama').val() + '<br>' +
                 'Gol. Darah : ' + $('#golongan_darah').val() + '<br>';
@@ -1629,13 +1807,19 @@
     $(function() {
       @if($id == 4)
         $('#field-pendaftaran-klinik-integrasi').show();
-      @elseif($id == 5)
+        $('#btn-simpan-pasien-luar').hide();
+     @elseif($id == 5)
+        $('#pasienType').val('pasien_luar');
         $('#field-pendaftaran').show();
         $('#field-pendaftaran-rawat').hide();
         $('#field-pendaftaran-radiologi').show();
+        $('#btn-simpan').hide();
+        $('#btn-simpan-pasien-luar').show();
       @else
         $('#field-pendaftaran').show();
         $('#field-pendaftaran-radiologi').hide();
+        $('#btn-simpan').show();
+        $('#btn-simpan-pasien-luar').hide();
       @endif
       $('#button-action').show();
     });
@@ -1645,8 +1829,13 @@
         $('#source-data-pasien').val("{{ url('master/optionPasienLama') }}");
         $('#source-get-data-pasien').val("{{ url('master/getDetailPasienLama?id=') }}");
       } else if (from.value == 'baru') {
+        @if($id == '5')
+        $('#source-data-pasien').val("{{ url('master/optionPasienLuar') }}");
+        $('#source-get-data-pasien').val("{{ url('master/getDetailPasienLuar?id=') }}");
+        @else
         $('#source-data-pasien').val("{{ url('master/optionPasien') }}");
         $('#source-get-data-pasien').val('{{ url("master/getDetailPasien?id=") }}');
+        @endif
       } else if (from.value = 'integrasi') {
         $('#source-data-pasien').val("{{ url('master/optionPasienLama') }}");
         $('#source-get-data-pasien').val("{{ url('master/getDetailPasienLama?id=') }}");
@@ -1762,7 +1951,7 @@
           },
           cache: false
       },
-      placeholder: '-- Pilih Dokter Perujuk --',
+      placeholder: '-- Jenis Pemeriksaan Readiologi --',
       minimumInputLength: 0,
     })
 
@@ -1838,5 +2027,27 @@
             }).submit();
           }
         });
+
+        $('#ktp_luar').on('change', function () {
+          if ($(this).val() != '') {
+              $.ajax({
+                  url: "{{ url('pendaftaran/checkKtpLuar?id=') }}" + $(this).val(),
+                  type: "get",
+                  success: function (response) {
+                    console.log(response);
+                      if (response.status == true) {
+                          $('#ktp_luar_icon').html(response.note);
+                      } else {
+                          $('#ktp_luar_icon').html(response.note);
+                      }
+                  },
+                  error: function (jqXHR, textStatus, errorThrown) {
+                      console.log(textStatus, errorThrown);
+                  }
+              });
+          } else {
+              $('#ktp_luar_icon').html('');
+          }
+      });
 </script>
 @endpush

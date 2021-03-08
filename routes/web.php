@@ -57,6 +57,8 @@ Route::group(
                 Route::post('storeRiwayat', 'RiwayatPasienController@dataRiwayatPasien');
                 Route::get('optionPasienLama', 'SelectOptionController@dataPasienSimLama');
                 Route::get('getDetailPasienLama', 'SelectOptionController@getDetailPasienLama');
+                Route::get('optionPasienLuar', 'SelectOptionController@dataPasienLuarSelectOption');
+                Route::get('getDetailPasienLuar', 'SelectOptionController@dataDetailPasienLuar');
             }
         );
 
@@ -365,9 +367,11 @@ Route::group(
                         Route::get('form', 'PendaftaranController@formPendaftaran');
                         Route::post('store', 'PendaftaranController@dataPendaftaranPasien');
                         Route::post('create', 'PendaftaranController@createPendaftaranPasien');
+                        Route::post('createLuar', 'PendaftaranController@createPendaftaranPasienLuar');
                         Route::get('checkKtp', 'PendaftaranController@validasiKtp');
                         Route::get('checkSim', 'PendaftaranController@validasiSim');
                         Route::get('checkPassport', 'PendaftaranController@validasiPassport');
+                        Route::get('checkKtpLuar', 'PendaftaranController@validasiKtpLuar');
                         Route::get('getLastRiwayatPasien', 'PendaftaranController@getRiwayatPasienOralScreening');
                         Route::get('getSubInstalasi', 'PendaftaranController@subInstalasi');
                         Route::get('cetakformulir/{id}/{temp?}', 'PendaftaranController@pdfFormulir');

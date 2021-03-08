@@ -27,6 +27,7 @@ class PendaftaranService
     const INSTALASI_RAWAT_JALAN = 2;
     const INSTALASI_RAWAT_INAP  = 3;
     const INSTALASI_KLINIK_INTEGRASI = 4;
+    const INSTALASI_RADIOLOGI   = 5;
     const FARMASI               = 8;
     const BILLING               = 17;
 
@@ -43,6 +44,7 @@ class PendaftaranService
     protected $logSpesialisRepository;
     protected $rawatInapService;
     protected $klinikIntegrasiService;
+    protected $radiologiService;
     protected $farmasiService;
     protected $billingService;
 
@@ -56,6 +58,7 @@ class PendaftaranService
         PasienRepository $pasienRepository,
         RawatInapService $rawatInapService,
         KlinikIntegrasiService $klinikIntegrasiService,
+        RadiologiService $radiologiService,
         FarmasiService $farmasiService,
         BillingService $billingService
     ) {
@@ -68,6 +71,7 @@ class PendaftaranService
         $this->logSpesialisRepository   = $logSpesialisRepository;
         $this->rawatInapService         = $rawatInapService;
         $this->klinikIntegrasiService   = $klinikIntegrasiService;
+        $this->radiologiService         = $radiologiService;
         $this->farmasiService           = $farmasiService;
         $this->billingService           = $billingService;
     }
@@ -86,8 +90,13 @@ class PendaftaranService
         }
 
         if (empty($pasienId) || $pasienId == null) {
-            $pasienId = $this->pasienRepository->create($request);
-            $pasienId = (isset($pasienId->id)) ? $pasienId->id : null;
+            if ($request->pasienType == 'pasien_luar') {
+                $pasienId = $this->pasienRepository->createPasienLuar($request);
+                $pasienId = (isset($pasienId->id)) ? $pasienId->id : null;
+            } else {
+                $pasienId = $this->pasienRepository->create($request);
+                $pasienId = (isset($pasienId->id)) ? $pasienId->id : null;
+            }
         }
 
         if (isset($request->penanggung_jawab_nama)) {
@@ -105,19 +114,23 @@ class PendaftaranService
 
         // Jika pendaftaran online, maka tidak memakai auth, jadi userId adalah pasien_id
         $userId     = (Auth::check() ? Auth::user()->id : $request->pasien_id);
+        $request->pasienType = ($request->pasienType == 'pasien_luar') ? $request->pasienType : 'pasien';
 
         if ($request->igd_type) {
-            $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->igd_type, $information, $userId);
+            $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->igd_type, $information, $userId, $request->pasienType);
             $unitId = $request->igd_type;
         } else if ($request->unit_id) {
-            $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->unit_id, $information, $userId);
+            $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->unit_id, $information, $userId, $request->pasienType);
             $unitId = $request->unit_id;
         } else if ($request->rawat_inap) {
-            $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->rawat_inap, $information, $userId);
+            $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->rawat_inap, $information, $userId, $request->pasienType);
             $unitId = $request->rawat_inap;
         } else if ($request->klinik_integrasi) {
-            $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->klinik_integrasi, $information, $userId);
+            $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->klinik_integrasi, $information, $userId, $request->pasienType);
             $unitId = $request->klinik_integrasi;
+        } else if ($request->radiologi) {
+            $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->radiologi, $information, $userId, $request->pasienType, $request->dokter_perujuk, $request->faskes_perujuk);
+            $unitId = $request->radiologi;
         }
 
         switch ($request->instalasi_id) {
@@ -196,12 +209,19 @@ class PendaftaranService
 
                 $this->klinikIntegrasiService->createKlinikIntegrasi($pendaftaranId, Auth::user()->id, $pasienId, $unitId, $request->mahasiswa_id, $request->supervisor_id);
                 break;
+
+            case PendaftaranService::INSTALASI_RADIOLOGI:
+                $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->radiologi, $request, $request->pasienType);
+                break;
+
             default:
                 break;
         }
 
-        $this->farmasiService->createLogFarmasi($pendaftaranId, PendaftaranService::FARMASI, $pasienId);
-        $this->billingService->createLogBilling($pendaftaranId, PendaftaranService::BILLING, $pasienId);
+        if ($request->pasienType != 'pasien_luar') {
+            $this->farmasiService->createLogFarmasi($pendaftaranId, PendaftaranService::FARMASI, $pasienId);
+        }
+        $this->billingService->createLogBilling($pendaftaranId, PendaftaranService::BILLING, $pasienId, $request->pasienType);
 
         return $pendaftaranId;
     }
@@ -241,7 +261,7 @@ class PendaftaranService
      * @param  Request $request
      * @throws  Exception
      */
-    public function createUnitLog(int $pendaftaranId, int $userId, int $pasienId, int $unitId, $request)
+    public function createUnitLog(int $pendaftaranId, int $userId, int $pasienId, int $unitId, $request, string $pasienType = 'pasien')
     {
 
         try {
@@ -255,8 +275,9 @@ class PendaftaranService
                         $userId,
                         $pasienId,
                         [
-                            'teknik_radiologi_id' => $request->teknik_radiologi_id
-                        ]
+                            'teknik_radiologi_id' => ($pasienType == 'pasien_luar') ? $request->jenis_pemeriksaan_radiologi : $request->teknik_radiologi_id
+                        ],
+                        $pasienType
                     );
                     $logId = (isset($log->id)) ? $log->id : null;
                     $logType = LogType::RADIOLOGI;
@@ -298,7 +319,10 @@ class PendaftaranService
                 $logType,
                 $logTable,
                 $logId,
-                ''
+                '',
+                null,
+                null,
+                $pasienType
             );
         } catch (\Exception $e) {
             return response()->json([
@@ -314,7 +338,7 @@ class PendaftaranService
      * @param $instalasiId
      * @return mixed
      */
-    public static function createLogPendaftaran($pasienId, $instalasiId, $unitId, $information, $userId)
+    public static function createLogPendaftaran($pasienId, $instalasiId, $unitId, $information, $userId, $pasienType = 'pasien', $dokterEksternal = null, $faskesEksternal = null)
     {
         try {
             $logPendaftaranRepository = new LogPendaftaranRepository;
@@ -324,7 +348,10 @@ class PendaftaranService
                 $instalasiId,
                 $unitId,
                 $information,
-                null
+                null,
+                $pasienType,
+                $dokterEksternal,
+                $faskesEksternal,
             );
             $pendaftaranId = (isset($pendaftaranId->id)) ? $pendaftaranId->id : null;
 
@@ -336,10 +363,15 @@ class PendaftaranService
                 'Pendaftaran',
                 'log_pendaftaran',
                 $pendaftaranId,
-                ''
+                '',
+                null,
+                null,
+                $pasienType,
+                $dokterEksternal,
+                $faskesEksternal,
             );
 
-            $checkPasien = LogPendaftaran::where('pasien_id', $pasienId)->count();
+            $checkPasien = ($pasienType == 'pasien') ? LogPendaftaran::where('pasien_id', $pasienId)->where('pasien_type', 'pasien')->count() : LogPendaftaran::where('pasien_id', $pasienId)->where('pasien_type', 'pasien_luar')->count();
             if ($checkPasien > 1) {
                 $tarifPendaftaran = MasterTindakan::where('id', PendaftaranService::TARIF_PASIEN_LAMA_ID)->first();
                 $logPendaftaranRepository->tarifPendaftaran($pendaftaranId, $pasienId, $tarifPendaftaran, $userId);
@@ -364,7 +396,7 @@ class PendaftaranService
      * @return mixed
      * @throws Exception
      */
-    public function importData($request, $pasienId)
+    public function importData($request, $pasienId, $pasienType = 'pasien')
     {
         try {
             DB::beginTransaction();
@@ -372,25 +404,25 @@ class PendaftaranService
             switch ($instalasiType) {
                 case 'log_igd':
                     $instalasiId = 1;
-                    $pendaftaranId = $this->importDataLogPendaftaran($request, $instalasiId, $pasienId);
+                    $pendaftaranId = $this->importDataLogPendaftaran($request, $instalasiId, $pasienId, $pasienType);
                     $unitId = $request->unit_id;
-                    $this->_validateAndCreateOralSCreening($request, $pendaftaranId, $pasienId, $unitId);
-                    $this->igdService->createLogIgd($pendaftaranId, $request->unit_id, Auth::user()->id, $pasienId, '', $unitId);
+                    $this->_validateAndCreateOralSCreening($request, $pendaftaranId, $pasienId, $unitId, $pasienType);
+                    $this->igdService->createLogIgd($pendaftaranId, $request->unit_id, Auth::user()->id, $pasienId, '', $unitId, $pasienType);
                     break;
                 case 'log_spesialis':
                     $instalasiId = 2;
-                    $pendaftaranId = $this->importDataLogPendaftaran($request, $instalasiId, $pasienId);
+                    $pendaftaranId = $this->importDataLogPendaftaran($request, $instalasiId, $pasienId, $pasienType);
                     $unitId = $request->unit_id;
                     $request->teknik_radiologi_id = null;
-                    $this->_validateAndCreateOralSCreening($request, $pendaftaranId, $pasienId, $unitId);
-                    $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->unit_id, $request);
+                    $this->_validateAndCreateOralSCreening($request, $pendaftaranId, $pasienId, $unitId, $pasienType);
+                    $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->unit_id, $request, $pasienType);
                     break;
                 case 'log_rawat_inap':
                     $instalasiId = 3;
-                    $pendaftaranId = $this->importDataLogPendaftaran($request, $instalasiId, $pasienId);
+                    $pendaftaranId = $this->importDataLogPendaftaran($request, $instalasiId, $pasienId, $pasienType);
                     $unitId = $request->unit_id;
-                    $this->_validateAndCreateOralSCreening($request, $pendaftaranId, $pasienId, $unitId);
-                    $this->rawatInapService->createRawatInap($pendaftaranId, Auth::user()->id, $pasienId, $unitId);
+                    $this->_validateAndCreateOralSCreening($request, $pendaftaranId, $pasienId, $unitId, $pasienType);
+                    $this->rawatInapService->createRawatInap($pendaftaranId, Auth::user()->id, $pasienId, $unitId, $pasienType);
                     break;
                 default:
             }
@@ -408,15 +440,15 @@ class PendaftaranService
 
     /**
      * Create data oralscreening from online registration
-     * 
+     *
      * @param $request       menerima data
      * @param $pendaftaranId id pendaftaran
      * @param $pasienId      id pasien
      * @param $unitId        id unit
-     * 
+     *
      * @return mixed
      */
-    private function _validateAndCreateOralSCreening($request, $pendaftaranId, $pasienId, $unitId)
+    private function _validateAndCreateOralSCreening($request, $pendaftaranId, $pasienId, $unitId, $pasienType = 'pasien')
     {
         if ($request->nomor_rm == '' || $request->nomor_rm == null) {
             $age = Carbon::parse($request->pasienTemp->tanggal_lahir)->age;
@@ -445,6 +477,7 @@ class PendaftaranService
                         [
                             'log_pendaftaran_id'    => $pendaftaranId,
                             'unit_id'               => pendaftaranService::UNIT_ID_ORALSCREENING,
+                            'pasien_type'           => $pasienType,
                             'pasien_id'             => $pasienId,
                             'nomor_rm'              => $lastOralScreening->pasien->nomor_rm,
                             'log_type'              => 'Oral Screening',
@@ -479,11 +512,12 @@ class PendaftaranService
         return true;
     }
 
-    public function importDataLogPendaftaran($data, $instalasiId, $pasienId)
+    public function importDataLogPendaftaran($data, $instalasiId, $pasienId, $pasienType = 'pasien')
     {
         $pendaftaranId = LogPendaftaran::create(
             [
                 'nomor_pendaftaran' => $data->nomor_pendaftaran,
+                'pasien_type' => $pasienType,
                 'pasien_id' => $pasienId,
                 'nomor_rm' => $data->nomor_rm,
                 'datetime' => $data->datetime,
@@ -503,7 +537,10 @@ class PendaftaranService
             'Pendaftaran',
             'log_pendaftaran',
             $pendaftaranId,
-            ''
+            '',
+            null,
+            null,
+            $pasienType,
         );
 
         $checkPasien = LogPendaftaran::where('pasien_id', $pasienId)->count();

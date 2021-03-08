@@ -11,6 +11,7 @@ use App\Repositories\PasienRepository;
 use App\Http\Responses\SelectOptionResponse;
 
 use App\Karyawan;
+use App\MasterPasienLuar;
 use App\Pasien;
 use App\PasienSimLama;
 use Spipu\Html2Pdf\Tag\Svg\Rect;
@@ -71,4 +72,17 @@ class SelectOptionController extends Controller
         $pasienLama = PasienSimLama::where('id', '=' ,$request->id)->first();
         return response()->json($pasienLama);
     }
+
+    public function dataPasienLuarSelectOption(Request $request)
+    {
+        $pasienLuar = MasterPasienLuar::get();
+        return new SelectOptionResponse($pasienLuar);
+    }
+
+    public function dataDetailPasienLuar(Request $request)
+    {
+        $dataDetailPasienLuar = MasterPasienLuar::where('id', '=', $request->id)->first();
+        return response()->json($dataDetailPasienLuar);
+    }
+
 }

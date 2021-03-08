@@ -41,7 +41,7 @@ class RadiologiService
 
         if (isset($request->finalize)) {
             DB::update(
-                "UPDATE riwayat_pasien SET log_status='Done' 
+                "UPDATE riwayat_pasien SET log_status='Done'
                 WHERE log_type='Radiologi' AND log_table='log_radiologi' AND log_id=$radiologiId;"
             );
         }
