@@ -73,8 +73,8 @@
                         <td style="width: 250px;">{{ ($data->logBilling->pasien_type == 'pasien') ? $data->logBilling->pasien->kelamin : $data->logBilling->pasien_luar->kelamin }}</td>
                     </tr>
                 </table>
-            </td>     
-            <td style="width: 350px;">
+            </td>
+            <td style="width: 350px; vertical-align: top;">
                 <table cellpadding="0" cellspacing="0">
                     <tr>
                         <td style="width: 110px;">No Pendaftaran</td>

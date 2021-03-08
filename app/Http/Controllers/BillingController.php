@@ -366,23 +366,36 @@ class BillingController extends Controller
 
         if ($klinikIntegrasiId != null) {
             $dokterid = LogKlinikIntegrasi::where('log_pendaftaran_id', $dataPendaftaranId)->pluck('supervisor_id');
+        } else {
+            $listRiwayatPasien = RiwayatPasien::where('log_pendaftaran_id', $dataPendaftaranId)
+                ->where(
+                    function ($queryOfLogType) {
+                        $queryOfLogType->orWhere('log_type', '=', 'IGD');
+                        $queryOfLogType->orWhere('log_type', '=', 'Spesialis');
+                        $queryOfLogType->orWhere('log_type', '=', 'Rawat Inap');
+                    }
+                )
+                ->get();
+            foreach ($listRiwayatPasien as $listRiwayatPasien) {
+                switch ($listRiwayatPasien->log_type) {
+                    case 'IGD':
+                        $dokterid[] = LogIgd::where('log_pendaftaran_id', '=', $dataPendaftaranId)->pluck('dokter_id');
+                        break;
+                    case 'Spesialis':
+                        $dokterid[] = LogSpesialis::where('log_pendaftaran_id', '=', $dataPendaftaranId)->pluck('dokter_id');
+                        break;
+                    case 'Rawat Inap':
+                        $dokterid[] = LogRawatInap::where('log_pendaftaran_id', '=', $dataPendaftaranId)->pluck('dokter_id');
+                        break;
+                    default:
+                        $dokterid[] = 'Belum ditentukan';
+                }
+            }
         }
 
+        // dd($data['data']);
         foreach ($data['data'] as $dataTindakan) {
             $totalHargaTindakan += $dataTindakan->tarif_pembulatan;
-            switch ($dataTindakan->log_type) {
-                case 'IGD':
-                    $dokterid[] = LogIgd::where('log_pendaftaran_id', '=', $dataPendaftaranId)->pluck('dokter_id');
-                    break;
-                case 'Spesialis':
-                    $dokterid[] = LogSpesialis::where('log_pendaftaran_id', '=', $dataPendaftaranId)->pluck('dokter_id');
-                    break;
-                case 'Rawat Inap':
-                    $dokterid[] = LogRawatInap::where('log_pendaftaran_id', '=', $dataPendaftaranId)->pluck('dokter_id');
-                    break;
-                default:
-                    $dokterid[] = 'Belum ditentukan';
-            }
         }
         
         if ($logFarmasiId <> null) {
