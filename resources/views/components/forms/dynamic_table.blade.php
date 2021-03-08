@@ -5,7 +5,7 @@
         <table id="tabel-data-{{$riwayatPasien->id}}" class="display table table-striped" width="100%">
           <thead>
             @foreach ($headerTable as $headerTable)
-            <th style="text-align: {{ $headerTable['align'] }};">{{ $headerTable['name'] }}</th>
+            <th style="text-align: {{ $headerTable['align'] }};">{!! $headerTable['name'] !!}</th>
             @endforeach
           </thead>
          
@@ -24,6 +24,10 @@
                 @endforeach
               </td>
               <td style="text-align: right;">{{ number_format($dataDetail->tarif_pembulatan, 0, ',', '.') }}</td>
+              <td class="text-center">
+                <!-- delete tindakan button -->
+                <button type="button" onclick="deleteTindakan({{$dataDetail->id}})" class="btn btn-danger btn-sm text-center" @if(strtolower($status) == 'done') disabled='disabled' @endif><i class="icon-trash"></i></button>
+              </td>
               @php
               $total += $dataDetail->tarif_pembulatan
               @endphp
