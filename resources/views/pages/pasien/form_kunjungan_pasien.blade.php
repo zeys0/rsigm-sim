@@ -69,7 +69,7 @@
                             <div class="col-md-4 col-12">
                                 <span>
                                     <strong>
-                                        @if($logPendaftaran->pasien_type == 'pasien'))
+                                        @if($logPendaftaran->pasien_type == 'pasien')
                                         <i class="icon-notebook"></i>&nbsp;&nbsp;Nomor RM:
                                         {{$logPendaftaran->pasien->nomor_rm}}
                                         @else
@@ -92,7 +92,7 @@
                                     <span><i class="icon-symbol-female"></i>&nbsp;&nbsp;Perempuan</span>
                                 @endif
                                 <br>
-                                @if($logPendaftaran->pasien_type == 'pasien'))
+                                @if($logPendaftaran->pasien_type == 'pasien')
                                 @if($logPendaftaran->pasien->status_pernikahan=='Belum Menikah')
                                     <span><i class="flaticon-like-1"></i>&nbsp;&nbsp;Belum Menikah</span>
                                 @else
@@ -213,6 +213,7 @@
                         </div>
                     </div>
 
+                    @if($logPendaftaran->pasien_type == 'pasien')
                     <div class="alert alert-warning my-3" role="alert">
                         <div class="row">
                             <div class="col-auto mr-auto">
@@ -237,6 +238,7 @@
                             </div>
                         </div>
                     </div>
+                    @endif
 
                     <div class="dropdown-divider"></div>
 
