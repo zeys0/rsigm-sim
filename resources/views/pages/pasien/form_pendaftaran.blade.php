@@ -410,7 +410,7 @@
                       @if($id == null)
                         <select id="instalasi_id" name="instalasi_id" class="form-control-sm custom-select" style="width: 100%">
                       @else
-                        <input type="hidden" value="{{$id}}" class="form-control" name="instalasi_id">
+                        <input type="text" value="{{$id}}" class="form-control" name="instalasi_id" id="instalasi_id_kunjungan">
                         <select id="instalasi_id" name="" class="form-control-sm custom-select" disabled style="width: 100%">
                       @endif
                       @foreach ($instalasi as $instalasi)
@@ -431,7 +431,7 @@
                     </div>
                   </div>
                   <div class="form-group form-inline" id="option_unit">
-                    <label for="agama" class="col-md-4 col-form-label" style="text-align: left;">Pilihan Unit</label>
+                    <label for="rawat_jalan" class="col-md-4 col-form-label" style="text-align: left;">Pilihan Unit</label>
                     <div class="col-md-8 p-0">
                       <select id="rawat_jalan" name="unit_id" class="form-control-sm select2" style="width: 100%" disabled>
                         @foreach ($unitRawatJalan as $rawatJalanUnit)
@@ -444,9 +444,10 @@
                   <input type="hidden" value="{{ $unitRawatInap->id ?? 0  }}" name="rawat_inap" id="rawat_inap" disabled>
                   <input type="hidden" value="{{ $unitKlinikIntegrasi->id ?? 0 }}" name="klinik_integrasi" id="klinik_integrasi" disabled>
                   <input type="hidden" value="{{ $unitRadiologi->id ?? 0 }}" name="radiologi" id="radiologi" disabled>
+                  <input type="hidden" value="false" name="instalasi_pasien_luar" id="instalasi_pasien_luar" disabled>
 
                   <div class="form-group form-inline" id="option_teknik_radiologi">
-                    <label for="agama" class="col-md-4 col-form-label" style="text-align: left;">Jenis Pemeriksaan Radiologi</label>
+                    <label for="teknik_radiologi_id" class="col-md-4 col-form-label" style="text-align: left;">Jenis Pemeriksaan Radiologi</label>
                     <div class="col-md-8 p-0">
                       <select id="teknik_radiologi_id" name="teknik_radiologi_id" class="form-control" style="width: 100%">
                         @foreach ($teknikRadiologiList as $teknikRadiologi)
@@ -468,7 +469,7 @@
 
                 <div class="col-md-7 col-12" id='field-pendaftaran-radiologi'>
                   <div class="form-group form-inline" id="option_faskes_perujuk">
-                    <label for="agama" class="col-md-4 col-form-label" style="text-align: left;">Faskes Perujuk</label>
+                    <label for="faskes_perujuk" class="col-md-4 col-form-label" style="text-align: left;">Faskes Perujuk</label>
                     <div class="col-md-6 p-0">
                       <select id="faskes_perujuk" name="faskes_perujuk" class="form-control-sm select2" style="width: 100%">
 
@@ -477,19 +478,42 @@
                     <button id="btn-tambah-faskes-perujuk" type="button" class="btn btn-sm btn-success ml-2">+</button>
                   </div>
                   <div class="form-group form-inline" id="option_dokter_perujuk">
-                    <label for="agama" class="col-md-4 col-form-label" style="text-align: left;">Dokter Perujuk</label>
+                    <label for="dokter_perujuk" class="col-md-4 col-form-label" style="text-align: left;">Dokter Perujuk</label>
                     <div class="col-md-6 p-0">
                       <select id="dokter_perujuk" name="dokter_perujuk" class="form-control-sm select2" style="width: 100%">
-
                       </select>
                     </div>
                     <button id="btn-tambah-dokter-perujuk" type="button" class="btn btn-sm btn-success ml-2">+</button>
                   </div>
+                  <div class="form-group form-inline" id="option_pilihan_jenis_instalasi_luar">
+                    <label class="col-md-4 col-form-label" style="text-align: left;">Jenis Instalasi</label>
+                    <div class="col-md-8 p-0">
+                      <div class="form-check" style="justify-content: left;">
+                        <label class="form-radio-label">
+                          <input class="form-radio-input" type="radio" id="jenis_instalasi_luar" name="jenis_instalasi_luar" value="Radiologi" checked onchange="showHideJenisInstalasiLuar(this);">
+                          <span class="form-radio-sign"> &nbsp;&nbsp;Radiologi</span>
+                        </label>
+                        <label class="form-radio-label">
+                          <input class="form-radio-input" type="radio" id="jenis_instalasi_luar" name="jenis_instalasi_luar" value="RawatJalan" onchange="showHideJenisInstalasiLuar(this);">
+                          <span class="form-radio-sign"> &nbsp;&nbsp;Rawat Jalan</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
                   <div class="form-group form-inline" id="option_jenis_pemeriksaan_radiologi">
-                    <label for="agama" class="col-md-4 col-form-label" style="text-align: left;">Jenis Pemeriksaan Radiologi</label>
+                    <label for="jenis_pemeriksaan_radiologi" class="col-md-4 col-form-label" style="text-align: left;">Jenis Pemeriksaan Radiologi</label>
                     <div class="col-md-6 p-0">
                       <select id="jenis_pemeriksaan_radiologi" name="jenis_pemeriksaan_radiologi" class="form-control-sm select2" style="width: 100%">
-
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group form-inline" id="option_unit_luar" style="display: none;">
+                    <label for="rawat_jalan" class="col-md-4 col-form-label" style="text-align: left;">Pilihan Unit</label>
+                    <div class="col-md-6 p-0">
+                      <select id="rawat_jalan_luar" name="unit_id_luar" class="form-control-sm select2" style="width: 100%">
+                        @foreach ($unitRawatJalan as $rawatJalanUnit)
+                          <option value="{{ $rawatJalanUnit->id }}">{{ $rawatJalanUnit->unit }}</option>
+                        @endforeach
                       </select>
                     </div>
                   </div>
@@ -1326,6 +1350,8 @@
           $('#rawat_inap').prop("disabled", true);
           $('#klinik_integrasi').prop("disabled", true);
           $('#radiologi').prop("disabled", false);
+          $('#instalasi_pasien_luar').val('true');
+          $('#instalasi_pasien_luar').prop('disabled', false);
           break;
         case '':
           $('#option_igd').hide();
@@ -2049,5 +2075,28 @@
               $('#ktp_luar_icon').html('');
           }
       });
+
+      function showHideJenisInstalasiLuar(obj) {
+        const INSTALASI_ID_RADIOLOGI = 5;
+        const INSTALASI_ID_RAWAT_JALAN = 2;
+
+        if ($(obj).val() == 'Radiologi') {
+          $('#option_jenis_pemeriksaan_radiologi').show();
+          $('#option_unit_luar').hide();
+          $('#jenis_pemeriksaan_radiologi').prop('disabled', false);
+          $('#rawat_jalan_luar').prop('disabled', true);
+          $('#instalasi_id_kunjungan').val(INSTALASI_ID_RADIOLOGI);
+          $('#radiologi').prop("disabled", false);
+          $('#unit_id_luar').prop("disabled", true);
+        } else {
+          $('#option_jenis_pemeriksaan_radiologi').hide();
+          $('#option_unit_luar').show();
+          $('#jenis_pemeriksaan_radiologi').prop('disabled', true);
+          $('#rawat_jalan_luar').prop('disabled', false);
+          $('#instalasi_id_kunjungan').val(INSTALASI_ID_RAWAT_JALAN);
+          $('#radiologi').prop("disabled", true);
+          $('#unit_id_luar').prop("disabled", false);
+        }
+      }
 </script>
 @endpush

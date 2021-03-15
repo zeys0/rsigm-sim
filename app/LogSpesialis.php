@@ -19,11 +19,16 @@ class LogSpesialis extends Model
         'pasien_id',
         'information',
         'status',
+        'pasien_type'
     ];
 
     public function pasien()
     {
-        return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
+        if ($this->pasien_type == 'pasien_luar') {
+            return $this->belongsTo('App\MasterPasienLuar', 'pasien_id', 'id');
+        } else {
+            return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
+        }
     }
 
     public function dokter()
@@ -73,5 +78,10 @@ class LogSpesialis extends Model
             ->where('log_type', '=', 'Spesialis')
             ->where('log_table', '=', 'log_spesialis')
             ->orderBy('id', 'DESC');
+    }
+
+    public function pasien_luar()
+    {
+        return $this->belongsTo('App\MasterPasienLuar', 'pasien_id', 'id');
     }
 }

@@ -119,7 +119,7 @@ class LogSpesialisRepository implements LogRepository
 
     public function getByDate($poli)
     {
-        return LogSpesialis::with('pasien')
+        return LogSpesialis::with(['pasien', 'pasien_luar'])
             ->with('pendaftaran:id,nomor_pendaftaran')
             ->where('log_spesialis.unit_id', $poli)
             ->orderBy('log_spesialis.datetime', 'asc');
@@ -127,7 +127,7 @@ class LogSpesialisRepository implements LogRepository
 
     public function getByDateWithStatus($status_finalisasi, $poli)
     {
-        return LogSpesialis::with('pasien')
+        return LogSpesialis::with(['pasien', 'pasien_luar'])
             ->with('pendaftaran:id,nomor_pendaftaran')
             ->where('log_spesialis.status', $status_finalisasi)->where('log_spesialis.unit_id', $poli)
             ->orderBy('log_spesialis.datetime', 'asc');
