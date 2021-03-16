@@ -29,7 +29,7 @@
   <div class="page-inner py-5">
     <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
       <div>
-        <h2 class="text-white pb-2 fw-bold">Form Pendaftaran Pasien {{ ($id==1 ? 'IGD' : ($id==2 ? 'Rawat Jalan' : ($id==3 ? 'Rawat Inap' : ($id==4 ? 'Klinik Integrasi' : ($id==5 ? 'Radiologi': ''))))) }}</h2>
+        <h2 class="text-white pb-2 fw-bold">Form Pendaftaran Pasien {{ ($id==1 ? 'IGD' : ($id==2 ? 'Rawat Jalan' : ($id==3 ? 'Rawat Inap' : ($id==4 ? 'Klinik Integrasi' : ($id==5 ? 'Luar': ''))))) }}</h2>
         <h5 class="text-white op-7 mb-3">Transaksi Pencatatan Pendaftaran Seluruh Pasien RSIGM Sultan Agung</h5>
       </div>
     </div>
@@ -410,7 +410,7 @@
                       @if($id == null)
                         <select id="instalasi_id" name="instalasi_id" class="form-control-sm custom-select" style="width: 100%">
                       @else
-                        <input type="text" value="{{$id}}" class="form-control" name="instalasi_id" id="instalasi_id_kunjungan">
+                        <input type="hidden" value="{{$id}}" class="form-control" name="instalasi_id" id="instalasi_id_kunjungan">
                         <select id="instalasi_id" name="" class="form-control-sm custom-select" disabled style="width: 100%">
                       @endif
                       @foreach ($instalasi as $instalasi)
@@ -444,7 +444,7 @@
                   <input type="hidden" value="{{ $unitRawatInap->id ?? 0  }}" name="rawat_inap" id="rawat_inap" disabled>
                   <input type="hidden" value="{{ $unitKlinikIntegrasi->id ?? 0 }}" name="klinik_integrasi" id="klinik_integrasi" disabled>
                   <input type="hidden" value="{{ $unitRadiologi->id ?? 0 }}" name="radiologi" id="radiologi" disabled>
-                  <input type="hidden" value="false" name="instalasi_pasien_luar" id="instalasi_pasien_luar" disabled>
+                  <input type="hidden" value="false" name="instalasi_pasien_luar" id="instalasi_pasien_luar">
 
                   <div class="form-group form-inline" id="option_teknik_radiologi">
                     <label for="teknik_radiologi_id" class="col-md-4 col-form-label" style="text-align: left;">Jenis Pemeriksaan Radiologi</label>
