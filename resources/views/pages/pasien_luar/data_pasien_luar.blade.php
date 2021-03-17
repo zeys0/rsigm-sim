@@ -12,12 +12,6 @@
             <div>
                 <h2 class="text-white pb-2 fw-bold">Data Pasien Luar</h2>
             </div>
-            <div class="ml-md-auto py-2 py-md-0">
-                <button type="button" id="btn-tambah" class="btn btn-white btn-border btn-round mr-2"
-                    style="border: 2px solid white !important; margin-bottom: 10px;">
-                    Tambah Data
-                </button>
-            </div>
         </div>
     </div>
 </div>
@@ -33,6 +27,7 @@
                                 <tr>
                                     <th>No</th>
                                     <th>Nama</th>
+                                    <th>KTP</th>
                                     <th>Kelamin</th>
                                     <th>Tanggal Lahir</th>
                                     <th>Alamat</th>
@@ -69,6 +64,14 @@
                                 <div class="col-md-8 p-0">
                                     <input type="text" id="nama" name="nama"
                                         class="form-control input-full required" placeholder="Nama" required
+                                        data-parsley-errors-messages-disabled>
+                                </div>
+                            </div>
+                            <div class="form-group form-inline">
+                                <label class="col-md-4 col-form-label" style="text-align: left;">KTP</label>
+                                <div class="col-md-8 p-0">
+                                    <input type="text" id="ktp" name="ktp"
+                                        class="form-control input-full required" placeholder="Ktp" required
                                         data-parsley-errors-messages-disabled>
                                 </div>
                             </div>
@@ -148,27 +151,13 @@
             columns: [
                 { data: 'DT_RowIndex', width: '40px', class: 'text-center', orderable: false, searchable: false },
                 { data: 'nama' },
+                { data: 'ktp' },
                 { data: 'kelamin' },
                 { data: 'tanggal_lahir', class: 'text-right' },
                 { data: 'alamat', class: 'text-right' },
                 { data: 'telepon', class: 'text-right' },
                 { data: 'action', width: '50px', class: 'text-center', orderable: false, searchable: false }
             ]
-        });
-
-        $('#btn-tambah').click(function () {
-            $('#header-modal').css('background-color', '#31CE36');
-            $('#header-modal').css('color', '#fff');
-            $('#modal-title').html('Tambah Data');
-            $('#btn-simpan').html('Simpan');
-            $('#btn-simpan').attr('class', 'btn btn-success');
-            $('#form-detail').attr('action', '{{url("admin/pasienLuar/store")}}')
-            $('#form-detail')[0].reset();
-            $('#form-detail').parsley().validate();
-            $('#btn-simpan').attr('disabled', 'disabled');
-            $('#modal-detail').modal('show');
-            $('#nama').select();
-            $('#nama').focus();
         });
 
         $('#tabel-data').on('click', '#btn-ubah', function () {
@@ -186,6 +175,7 @@
             $('#tanggal_lahir').val($(this).data('tanggal_lahir'));
             $('#alamat').val($(this).data('alamat'));
             $('#telepon').val($(this).data('telepon'));
+            $('#ktp').val($(this).data('ktp'));
 
             $('#btn-simpan').removeAttr('disabled');
             $('#form-detail').parsley().validate();

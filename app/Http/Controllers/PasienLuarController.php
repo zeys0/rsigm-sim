@@ -25,6 +25,7 @@ class PasienLuarController extends Controller
                 'tanggal_lahir' => 'required',
                 'alamat' => 'required',
                 'telepon' => 'required|numeric',
+                'ktp' => 'required|unique:master_pasien_luar,ktp'
             ]
         );
 
@@ -35,6 +36,7 @@ class PasienLuarController extends Controller
                 'tanggal_lahir' => $request->tanggal_lahir,
                 'alamat' => $request->alamat,
                 'telepon' => $request->telepon,
+                'ktp' => $request->ktp,
             ]
         );
         
@@ -64,6 +66,7 @@ class PasienLuarController extends Controller
                 'tanggal_lahir' => 'required',
                 'alamat' => 'required',
                 'telepon' => 'required|numeric',
+                'ktp' => 'required|unique:master_pasien_luar,ktp,' . $request->id . ',id'
             ]
         );
 
@@ -73,6 +76,7 @@ class PasienLuarController extends Controller
                 'kelamin' => $request->kelamin,
                 'tanggal_lahir' => $request->tanggal_lahir,
                 'alamat' => $request->alamat,
+                'telepon' => $request->telepon,
                 'telepon' => $request->telepon,
             ]
         );
@@ -126,6 +130,7 @@ class PasienLuarController extends Controller
                                 data-tanggal_lahir="'   . $data->tanggal_lahir   . '"
                                 data-alamat="' . $data->alamat  . '"
                                 data-telepon="' . $data->telepon   . '"
+                                data-ktp="' . $data->ktp   . '"
                                 ><i class="icon-note"></i></button>
                             <button id="btn-hapus" class="btn btn-xs btn-danger" 
                                 data-id="'      . $data->id               . '" 
