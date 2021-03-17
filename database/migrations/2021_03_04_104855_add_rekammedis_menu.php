@@ -1,5 +1,6 @@
 <?php
 
+use App\UsersGroupsGetMenu;
 use App\UsersMenu;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;

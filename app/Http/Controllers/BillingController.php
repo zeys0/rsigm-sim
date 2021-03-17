@@ -349,7 +349,7 @@ class BillingController extends Controller
         $dataLogId = explode(",", $dataLogId);
         $logFarmasiId = LogFarmasi::where('log_pendaftaran_id', '=', $dataPendaftaranId)->where('deleted_at', '=', null)->first();
         $riwayatFarmasi = new LogFarmasiRepository();
-        $data['data'] = LogTindakan::whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->get();
+        $data['data'] = LogTindakan::whereIn('log_id', $dataLogId)->where('log_pendaftaran_id', $dataPendaftaranId)->where('deleted_at', '=', null)->get();
         $data['data']->riwayatBillingLogId = LogTindakan::select('log_id')->whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->pluck('log_id')->toArray();
         $data['data']->logBilling = LogBilling::where('log_pendaftaran_id', '=', $dataPendaftaranId)->with(['pasien', 'pasien_luar'])->with('logPendaftaran')->first();
         $klinikIntegrasiId = LogKlinikIntegrasi::where('log_pendaftaran_id', $dataPendaftaranId)->where('deleted_at', null)->first();
