@@ -66,7 +66,8 @@ class RawatInapRepository implements LogRepository
                 ->where(DB::raw('CONVERT(log_rawat_inap.pasien_id, CHAR(10))'), 'like', '%' . $pasienId . '%')
                 ->with('pasien:id,nomor_rm,nama,kelamin')
                 ->with('pendaftaran:id,nomor_pendaftaran')
-                ->with('dokter:id,name');
+                ->with('dokter:id,name')
+                ->orderby('log_rawat_inap.id', 'desc');
         }
     }
 
