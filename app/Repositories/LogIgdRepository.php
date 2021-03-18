@@ -59,7 +59,7 @@ class LogIgdRepository implements LogRepository
 
     public function getByDate()
     {
-        return LogIgd::orderBy('log_igd.datetime', 'asc')
+        return LogIgd::orderBy('log_igd.datetime', 'desc')
             ->with('pasien')
             ->with('pendaftaran')
             ->with('dokter');
@@ -71,7 +71,7 @@ class LogIgdRepository implements LogRepository
             ->with('pendaftaran')
             ->with('pasien')
             ->with('dokter')
-            ->orderBy('log_igd.datetime');
+            ->orderBy('log_igd.id', 'desc');
     }
 
     /**

@@ -47,7 +47,8 @@ class RawatInapController extends Controller
     {
         $data = LogRawatInap::with('pasien')
             ->with('pendaftaran:id,nomor_pendaftaran')
-            ->with('kamar.kamar_type');
+            ->with('kamar.kamar_type')
+            ->orderby('log_rawat_inap.id', 'desc');
         
         return $datatableService->logTransaction(
             $data, function ($datum) {

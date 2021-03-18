@@ -41,7 +41,7 @@ class LogOralScreeningRepository
 
     public function getByDate()
     {
-        return LogOralScreening::orderBy('log_oral_screening.datetime', 'asc')
+        return LogOralScreening::orderBy('log_oral_screening.datetime', 'desc')
             ->with('pasien')
             ->with('pendaftaran:id,nomor_pendaftaran');
     }
@@ -49,7 +49,7 @@ class LogOralScreeningRepository
     public function getByDateWithStatus($status_finalisasi)
     {
         return LogOralScreening::where('status', $status_finalisasi)
-            ->orderBy('log_oral_screening.datetime', 'asc')
+            ->orderBy('log_oral_screening.datetime', 'desc')
             ->with('pasien')
             ->with('pendaftaran:id,nomor_pendaftaran');
     }
