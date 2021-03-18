@@ -176,7 +176,7 @@
         <tr>
             <td style="width: 70%;"></td>
             <td style="width: 30%; text-align: center; height: 50px;"  valign="bottom">
-                .........................
+              {{ ($dokter != null) ? $dokter->nama : 'Belum disetting' }}
             </td>
         </tr>
     </table>
