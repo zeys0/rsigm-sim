@@ -330,6 +330,7 @@
             }
             var type = element.type;
             var cetakdetail = (type == 'pasien_luar') ? '/luar' : '';
+            var isradiologi = (element.instalasi == 'radiologi') ? 'cetakformulirRadiologi' : 'cetakformulir';
 
             $('.nomor-pendaftaran').html("<i class='fas fa-list-ol'></i>  &nbsp;&nbsp;" + no_pendaftaran);
             $('.tanggal-pendaftaran').html("<i class='icon-calendar'></i> &nbsp;&nbsp;" + tgl_pendaftaran);
@@ -351,7 +352,7 @@
                 "<a href='/pendaftaran/cetakkartu/" + idPasien + cetakdetail +
                 "' class='btn btn-success' target='_blank'>" +
                 "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak kartu</a>" +
-                "<a href='/pendaftaran/cetakformulir/" + idPendaftaran +
+                "<a href='/pendaftaran/" + isradiologi + "/" + idPendaftaran +
                 "' class='btn btn-warning' target='_blank'>" +
                 "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Formulir</a>" +
                 " </div>");

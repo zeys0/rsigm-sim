@@ -946,6 +946,8 @@
                             $('.telp').html("<i class='icon-phone'></i> &nbsp;&nbsp;" +
                                 response.data.pasien.telp);
 
+                            var isradiologi = (response.data.instalasi_id == 5) ? 'cetakformulirRadiologi' : 'cetakformulir';
+
                             $.ajax({
                                 url: '{{ url("wilayah/get") }}',
                                 type: "GET",
@@ -977,7 +979,7 @@
                                   "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Label</a>" +
                                 "<a href='/pendaftaran/cetakkartu/" + response.data.pasien.id +"' class='btn btn-success' target='_blank'>" +
                                   "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Kartu</a>" +
-                                "<a href='/pendaftaran/cetakformulir/" + response.data.id + "' class='btn btn-warning' target='_blank'>" +
+                                "<a href='/pendaftaran/"+ isradiologi + "/" + response.data.id + "' class='btn btn-warning' target='_blank'>" +
                                   "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Formulir</a>" +
                                 "<a onclick='window.location.reload()' class='btn btn-danger mr-auto'>" +
                                   "<i class='icon-action-undo'></i>&nbsp;&nbsp;Kembali</a>" +
@@ -1100,12 +1102,14 @@
                             $('.telp').html("<i class='icon-phone'></i> &nbsp;&nbsp;" +
                                 response.data.pasien_luar.telepon);
 
+                            var isradiologi = (response.data.instalasi_id == 5) ? 'cetakformulirRadiologi' : 'cetakformulir';
+
                             $('.modal-footer').html("<div class='btn-group'> " +
                                 "<a href='/pendaftaran/cetaklabel/" + response.data.pasien_luar.id +"/luar' class='btn btn-info ml-auto' target='_blank'>" +
                                   "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Label</a>" +
                                 "<a href='/pendaftaran/cetakkartu/" + response.data.pasien_luar.id +"/luar' class='btn btn-success' target='_blank'>" +
                                   "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Kartu</a>" +
-                                "<a href='/pendaftaran/cetakformulir/" + response.data.id + "' class='btn btn-warning' target='_blank'>" +
+                                "<a href='/pendaftaran/" + isradiologi + "/" + response.data.id + "' class='btn btn-warning' target='_blank'>" +
                                   "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Formulir</a>" +
                                 "<a onclick='window.location.reload()' class='btn btn-danger mr-auto'>" +
                                   "<i class='icon-action-undo'></i>&nbsp;&nbsp;Kembali</a>" +

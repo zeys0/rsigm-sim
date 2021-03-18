@@ -375,6 +375,7 @@ Route::group(
                         Route::get('getLastRiwayatPasien', 'PendaftaranController@getRiwayatPasienOralScreening');
                         Route::get('getSubInstalasi', 'PendaftaranController@subInstalasi');
                         Route::get('cetakformulir/{id}/{temp?}', 'PendaftaranController@pdfFormulir');
+                        Route::get('cetakformulirRadiologi/{id}', 'PendaftaranController@pdfFormulirRadiologi');
                         Route::get('cetaklabel/{id}/{temp?}', 'PasienController@cetakLabel');
                         Route::get('cetakkartu/{id}/{temp?}', 'PasienController@cetakKartu');
                         Route::get('cetaknorm/{id}/{temp?}', 'PasienController@cetakNoRM');

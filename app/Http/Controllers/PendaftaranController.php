@@ -45,10 +45,12 @@ use App\LogRawatInap;
 use App\LogFarmasi;
 use App\LogBilling;
 use App\LogKlinikIntegrasi;
+use App\LogRadiologi;
 use App\LogTindakan;
 use App\MasterPasienLuar;
 use App\Models\LogType;
 use App\Repositories\LogPendaftaranRepository;
+use App\User;
 use App\Users;
 use Datatables;
 use DB;
@@ -232,6 +234,7 @@ class PendaftaranController extends Controller
                                     data-kota="'            . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : ((isset($dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota)) ? $dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->nama : '')) . '"
                                     data-provinsi="'        . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : ((isset($dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi)) ? $dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi->nama : '')) . '"
                                     data-type="'            . $dataPendaftaranPasien->pasien_type . '"
+                                    data-instalasi="'       . strtolower($dataPendaftaranPasien->master_instalasi->nama) . '"
                                     >
                     <i class="la flaticon-search-2"></i>
                 </a>';
@@ -719,5 +722,30 @@ class PendaftaranController extends Controller
         }
 
         return response()->json($response);
+    }
+
+    public function pdfFormulirRadiologi($id)
+    {
+        $data['data']          = LogPendaftaran::where('id', '=', $id)->first();
+        $data['listRadiologi'] = MasterTindakan::where('type', '=', 'Radiologi')->get();
+        $data['detail']        = LogRadiologi::where('log_pendaftaran_id', $id)->first();
+        $data['information']   = json_decode($data['detail']->information);
+
+        if (!empty($data['information'])) {
+            $data['dokter']    = User::where('id', $data['information']->dokter_interpretasi)->first();
+        } else {
+            $data['dokter']    = null;
+        }
+
+        $template              = 'pasien.pdf_formulir_pendaftaran_radiologi';
+
+        $data['dataDetail'] = json_decode($data['data']->information);
+        $data['data']->printedBy        = Auth::user()->name;
+        $data['data']->printDate        = date('d/m/Y H:i:s', strtotime(now()));
+        $content        = view('pages.' . $template, $data)->render();
+        $html2pdf       = new Html2Pdf('P', 'A4', 'en');
+        ob_end_clean();
+        $html2pdf->writeHTML($content);
+        $html2pdf->output();
     }
 }
