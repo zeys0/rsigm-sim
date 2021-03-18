@@ -1120,7 +1120,7 @@
                                 keyboard: false
                             }, 'show');
 
-                            window.open("{{ url('pendaftaran/cetaknorm') }}/" + response.data.id);
+                            window.open("{{ url('pendaftaran') }}/" + isradiologi + '/' + response.data.id);
                         } else {
                             $('#overlay').hide();
                             swal({
