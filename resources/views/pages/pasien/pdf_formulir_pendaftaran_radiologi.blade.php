@@ -84,7 +84,7 @@
             <td>{{ strtoupper($data->pasien->nama) }}</td>
             <td style="width: 130px;">UMUR</td>
             <td style="width: 10px;">:</td>
-            <td>KD PASIEN</td>
+            <td>{{ \Carbon\Carbon::createFromDate($data->pasien->tanggal_lahir)->diff(now())->format('%y TAHUN %m BULAN %d HARI') }}</td>
         </tr>
         <tr>
             <td>NO. TELP</td>
