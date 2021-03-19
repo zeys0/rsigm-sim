@@ -308,6 +308,7 @@ Route::group(
                                 Route::post('data', 'PasienLuarController@data');
                                 Route::delete('delete/{id}', 'PasienLuarController@delete');
                                 Route::post('update/{id}', 'PasienLuarController@update');
+                                Route::get('{id}', 'PasienLuarController@detail');
                             }
                         );
 

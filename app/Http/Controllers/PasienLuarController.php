@@ -123,6 +123,7 @@ class PasienLuarController extends Controller
             'action',
             function ($data) {
                 return '<div class="btn-group">
+                            <a href="' . url('/admin/pasienLuar', $data->id) . '" class="btn btn-success btn-xs"><i class="la flaticon-search-2"></i></a>
                             <button id="btn-ubah" class="btn btn-xs btn-warning"
                                 data-id="'       . $data->id           . '"
                                 data-nama="'     . $data->nama   . '"
@@ -132,14 +133,19 @@ class PasienLuarController extends Controller
                                 data-telepon="' . $data->telepon   . '"
                                 data-ktp="' . $data->ktp   . '"
                                 ><i class="icon-note"></i></button>
-                            <button id="btn-hapus" class="btn btn-xs btn-danger"
-                                data-id="'      . $data->id               . '"
-                                ><i class="icon-trash"></i></button>
+
                         </div>';
             }
         )
         ->addIndexColumn()
         ->rawColumns(['action'])
         ->make(true);
+    }
+
+    public function detail($id)
+    {
+        $data = MasterPasienLuar::where('id', $id)->first();
+
+        return view('pages.pasien_luar.detail_pasien_luar', compact('data'));
     }
 }
