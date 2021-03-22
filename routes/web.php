@@ -67,7 +67,8 @@ Route::group(
         Route::get('karyawan/getDokter', 'KaryawanController@getDokter');
         Route::get('pasien/getPasien', 'PasienController@getPasien');
         Route::get('getMahasiswa', 'MahasiswaController@getMahasiswa');
-
+        Route::post('deleteTindakan', 'RawatInapController@deleteTindakan');
+        
         Route::prefix('dashboard')->group(
             function () {
                 Route::get('countData', 'DashboardController@headerCount');
