@@ -68,6 +68,20 @@ Route::group(
         Route::get('pasien/getPasien', 'PasienController@getPasien');
         Route::get('getMahasiswa', 'MahasiswaController@getMahasiswa');
         Route::post('deleteTindakan', 'RawatInapController@deleteTindakan');
+
+        Route::prefix('dokterEksternal')->group(
+            function () {
+                Route::post('store', 'DokterEksternalController@store');
+                Route::get('get_list', 'DokterEksternalController@getList');
+            }
+        );
+
+        Route::prefix('faskesEksternal')->group(
+            function () {
+                Route::post('store', 'FaskesEksternalController@store');
+                Route::get('get_list', 'FaskesEksternalController@getList');
+            }
+        );
         
         Route::prefix('dashboard')->group(
             function () {
@@ -294,11 +308,11 @@ Route::group(
                         Route::prefix('dokterEksternal')->group(
                             function () {
                                 Route::get('/', 'DokterEksternalController@index');
-                                Route::post('store', 'DokterEksternalController@store');
+                                // Route::post('store', 'DokterEksternalController@store');
                                 Route::post('data', 'DokterEksternalController@data');
                                 Route::delete('delete/{id}', 'DokterEksternalController@delete');
                                 Route::post('update/{id}', 'DokterEksternalController@update');
-                                Route::get('get_list', 'DokterEksternalController@getList');
+                                // Route::get('get_list', 'DokterEksternalController@getList');
                             }
                         );
 
@@ -315,11 +329,11 @@ Route::group(
                         Route::prefix('faskesEksternal')->group(
                             function () {
                                 Route::get('/', 'FaskesEksternalController@index');
-                                Route::post('store', 'FaskesEksternalController@store');
+                                // Route::post('store', 'FaskesEksternalController@store');
                                 Route::post('data', 'FaskesEksternalController@data');
                                 Route::post('update/{id}', 'FaskesEksternalController@update');
                                 Route::delete('delete/{id}', 'FaskesEksternalController@delete');
-                                Route::get('get_list', 'FaskesEksternalController@getList');
+                                // Route::get('get_list', 'FaskesEksternalController@getList');
                             }
                         );
 
