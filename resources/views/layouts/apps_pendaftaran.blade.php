@@ -178,10 +178,8 @@
         });
 
         function create_tanggal_indo(tanggal) {
-            var tahun = (tanggal).substring(0, 4);
-            var bulan = (tanggal).substring(5, 7);
-            var tanggal = (tanggal).substring(8, 10);
-            return tanggal + '-' + bulan + '-' + tahun;
+            const tgl = new Date(tanggal);
+            return tgl.getDate().toString().padStart(2, '0') + '-' + tgl.getMonth() + 1 + '-' + tgl.getFullYear();
         };
     </script>
     @stack("javascript")
