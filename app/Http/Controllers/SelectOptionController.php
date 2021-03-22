@@ -14,7 +14,7 @@ use App\Karyawan;
 use App\MasterPasienLuar;
 use App\Pasien;
 use App\PasienSimLama;
-use Spipu\Html2Pdf\Tag\Svg\Rect;
+use DB;
 
 class SelectOptionController extends Controller
 {
@@ -69,13 +69,15 @@ class SelectOptionController extends Controller
 
     public function getDetailPasienLama(Request $request)
     {
-        $pasienLama = PasienSimLama::where('id', '=' ,$request->id)->first();
+        $pasienLama = PasienSimLama::where('id', '=', $request->id)->first();
         return response()->json($pasienLama);
     }
 
     public function dataPasienLuarSelectOption(Request $request)
     {
-        $pasienLuar = MasterPasienLuar::get();
+        $pasienLuar = MasterPasienLuar::where(DB::raw('UPPER(nama)'), 'like', '%' . strtoupper($request->q) . '%')
+            ->limit($request->page)
+            ->get();
         return new SelectOptionResponse($pasienLuar);
     }
 

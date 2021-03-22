@@ -1160,7 +1160,6 @@
             $('#modal-title').html('Tambah Faskes Perujuk');
             $('#btn-simpan').html('Simpan');
             $('#btn-simpan').attr('class', 'btn btn-success');
-            //$('#form-detail').attr('action', '{{url("admin/dokterEksternal/store")}}')
             $('#form-detail-faskes-perujuk')[0].reset();
             $('#form-detail-faskes-perujuk').parsley().validate();
             $('#btn-simpan').attr('disabled', 'disabled');
@@ -1173,7 +1172,6 @@
             $('#modal-title').html('Tambah Dokter Perujuk');
             $('#btn-simpan').html('Simpan');
             $('#btn-simpan').attr('class', 'btn btn-success');
-            //$('#form-detail').attr('action', '{{url("admin/dokterEksternal/store")}}')
             $('#form-detail-dokter-perujuk')[0].reset();
             $('#form-detail-dokter-perujuk').parsley().validate();
             $('#btn-simpan').attr('disabled', 'disabled');
