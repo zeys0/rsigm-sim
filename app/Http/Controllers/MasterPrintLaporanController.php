@@ -254,8 +254,8 @@ class MasterPrintLaporanController extends Controller
             $sheet->setCellValue('A' . $row, $number)->getStyle('A' . $row)->getAlignment()->setHorizontal('center');
             $sheet->setCellValue('B' . $row, $content->pendaftaran->nomor_pendaftaran)->getStyle('B' . $row)->getAlignment()->setHorizontal('center');
             $sheet->setCellValue('C' . $row, Carbon::parse($content->pendaftaran->datetime)->locale('id')->isoFormat('Do MMMM YYYY, H:m'))->getStyle('C' . $row)->getAlignment()->setHorizontal('center');
-            $sheet->setCellValue('D' . $row, $content->pasien->nomor_rm)->getStyle('D' . $row)->getAlignment()->setHorizontal('center');
-            $sheet->setCellValue('E' . $row, $content->pasien->nama);
+            $sheet->setCellValue('D' . $row, ($content->pasien_type == 'pasien_luar') ? 'Pasien Luar' : $content->pasien->nomor_rm)->getStyle('D' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('E' . $row, ($content->pasien_type == 'pasien_luar') ? $content->pasien_lama->nama : $content->pasien->nama);
             $sheet->setCellValue('F' . $row, $content->pasien->kelamin);
             if ($content->dokter) {
                 $sheet->setCellValue('G' . $row, $content->dokter->nama);
@@ -437,8 +437,8 @@ class MasterPrintLaporanController extends Controller
             $sheet->setCellValue('A' . $row, $number)->getStyle('A' . $row)->getAlignment()->setHorizontal('center');
             $sheet->setCellValue('B' . $row, $content->pendaftaran->nomor_pendaftaran)->getStyle('B' . $row)->getAlignment()->setHorizontal('center');
             $sheet->setCellValue('C' . $row, Carbon::parse($content->pendaftaran->datetime)->locale('id')->isoFormat('Do MMMM YYYY, H:m'))->getStyle('C' . $row)->getAlignment()->setHorizontal('center');
-            $sheet->setCellValue('D' . $row, $content->pasien->nomor_rm)->getStyle('D' . $row)->getAlignment()->setHorizontal('center');
-            $sheet->setCellValue('E' . $row, $content->pasien->nama);
+            $sheet->setCellValue('D' . $row, ($content->pasien_type == 'pasien_luar') ? 'Pasien Luar' : $content->pasien->nomor_rm)->getStyle('D' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('E' . $row, ($content->pasien_type == 'pasien_luar') ? $content->pasien_luar->nama : $content->pasien->nama);
             $sheet->setCellValue('F' . $row, $content->pasien->kelamin);
             $sheet->setCellValue('G' . $row, $content->teknik_radiologi->nama);
             $sheet->getStyle('A' . $row)->applyFromArray($setStyle);
