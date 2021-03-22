@@ -78,9 +78,9 @@ class FarmasiController extends Controller
             $sheet->getStyle('A' . $row)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
             $sheet->setCellValue('B' . $row, Carbon::parse($content->created_at)->locale('id')->isoFormat('DD-MM-YYYY'));
             $sheet->getStyle('B' . $row)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
-            $sheet->setCellValue('C' . $row, $content->pendaftaran->pasien->nomor_rm);
+            $sheet->setCellValue('C' . $row, ($content->pendaftaran->pasien_type == 'pasien_luar') ? 'Pasien Luar' : $content->pendaftaran->pasien->nomor_rm);
             $sheet->getStyle('C' . $row)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
-            $sheet->setCellValue('D' . $row, $content->pendaftaran->pasien->nama);
+            $sheet->setCellValue('D' . $row, ($content->pendaftaran->pasien_type == 'pasien_luar') ? $content->pendaftaran->pasien_luar->nama : $content->pendaftaran->pasien->nama);
             $sheet->getStyle('D' . $row)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
             $namaObat = ''; 
             $jumlahObat = '';
