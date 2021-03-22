@@ -47,6 +47,7 @@ use App\LogBilling;
 use App\LogKlinikIntegrasi;
 use App\LogRadiologi;
 use App\LogTindakan;
+use App\MasterDokterEksternal;
 use App\MasterPasienLuar;
 use App\Models\LogType;
 use App\Repositories\LogPendaftaranRepository;
@@ -729,15 +730,13 @@ class PendaftaranController extends Controller
         $data['data']          = LogPendaftaran::where('id', '=', $id)->first();
         $data['listRadiologi'] = MasterTindakan::where('type', '=', 'Radiologi')->get();
         $data['detail']        = LogRadiologi::where('log_pendaftaran_id', $id)->first();
-        $data['information']   = json_decode($data['detail']->information);
+        $template              = 'pasien.pdf_formulir_pendaftaran_radiologi';
 
-        if (!empty($data['information'])) {
-            $data['dokter']    = User::where('id', $data['information']->dokter_interpretasi)->first();
+        if ($data['data']->dokter_eksternal_id != null) {
+            $data['dokter']    = MasterDokterEksternal::where('id', $data['data']->dokter_eksternal_id)->first();
         } else {
             $data['dokter']    = null;
         }
-
-        $template              = 'pasien.pdf_formulir_pendaftaran_radiologi';
 
         $data['dataDetail'] = json_decode($data['data']->information);
         $data['data']->printedBy        = Auth::user()->name;
