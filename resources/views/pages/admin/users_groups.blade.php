@@ -78,7 +78,7 @@
                                 @foreach($dataUsersSubMenu as $userSubMenu)
                                     @if($userSubMenu->menu_is_main == $current_id)
                                     <div class="checkbox ml-4">
-                                        <input type="checkbox" name="permissions[]" class="input-icheck submenu-{{$current_id}}"
+                                        <input type="checkbox" name="permissions[]" class="input-icheck submenu-{{$current_id}} submenuid-{{ $userSubMenu->id }}"
                                             value="{{ $userSubMenu->id }}"> {{$userSubMenu->menu_name}}
                                         @foreach($duplicates as $dupli)
                                             @if($dupli == ltrim(rtrim($userSubMenu->menu_name)))
@@ -159,23 +159,27 @@
                     if (response.status == true) {
                         tabel.ajax.reload();
                         $('#overlay').hide();
+                        $('#tambahModal').modal('hide');
+                        $('#formAuth')[0].reset();
                         swal({
                             title: response.message,
                             type: 'success',
                             icon: 'success'
+                        }).then((Confirm) => {
+                            window.location.reload();
                         });
-                        $('#tambahModal').modal('hide');
-                        $('#formAuth')[0].reset();
                     } else {
                         tabel.ajax.reload();
                         $('#overlay').hide();
+                        $('#tambahModal').modal('hide');
+                        $('#formAuth')[0].reset();
                         swal({
                             title: response.message,
                             type: 'error',
                             icon: 'error'
+                        }).then((Confirm) => {
+                            window.location.reload();
                         });
-                        $('#tambahModal').modal('hide');
-                        $('#formAuth')[0].reset();
                     }
                 },
                 error: function () {
@@ -231,12 +235,16 @@
                                     title: response.message,
                                     type: "success",
                                     icon: "success",
+                                }).then((Confirm) => {
+                                    window.location.reload();
                                 });
                             } else {
                                 swal({
                                     title: response.message,
                                     type: "error",
                                     icon: "error",
+                                }).then((Confirm) => {
+                                    window.location.reload();
                                 });
                             }
                             $('#overlay').hide();
@@ -287,9 +295,10 @@
                 id: id
             },
             success: function (response) {
+                console.log(response);
                 $.each(response.data, function (index, value) {
                     if (value.users_menu.menu_is_main != '0') {
-                        $('.submenu-' + value.users_menu.menu_is_main).prop('checked',
+                        $('.submenuid-' + value.users_menu.id).prop('checked',
                             true);
                     } else {
                         $('.menu-' + value.users_menu_id).prop('checked', true);
