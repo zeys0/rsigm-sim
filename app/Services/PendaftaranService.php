@@ -238,9 +238,9 @@ class PendaftaranService
                 break;
         }
 
-        // if ($request->instalasi_id != PendaftaranService::INSTALASI_RADIOLOGI) {
-        $this->farmasiService->createLogFarmasi($pendaftaranId, PendaftaranService::FARMASI, $pasienId);
-        // }
+        if ($request->instalasi_id != PendaftaranService::INSTALASI_RADIOLOGI) {
+            $this->farmasiService->createLogFarmasi($pendaftaranId, PendaftaranService::FARMASI, $pasienId);
+        }
         $this->billingService->createLogBilling($pendaftaranId, PendaftaranService::BILLING, $pasienId, $request->pasienType);
 
         return $pendaftaranId;
