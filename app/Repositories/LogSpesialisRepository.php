@@ -166,7 +166,7 @@ class LogSpesialisRepository implements LogRepository
                 }
             }
 
-            if ($dokterCheck == null || $masterTarif == null) {
+            if ($dokterCheck == null && $masterTarif == null) {
                 return false;
             }
 
