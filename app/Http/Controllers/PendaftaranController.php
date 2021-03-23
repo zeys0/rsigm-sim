@@ -173,11 +173,17 @@ class PendaftaranController extends Controller
 
     public function dataPendaftaranPasien(Request $request)
     {
+        $tanggalAwal = $request->tanggal_awal;
+        $tanggalAkhir = $request->tanggal_akhir;
+        $pasienType = $request->pasien_type;
+
         $tanggalSekarang = date("Y-m-d");
         $idPendaftaranPasien = RiwayatPasien::where('log_status', '<>', 'Done')->groupBy('log_pendaftaran_id', 'log_status')->distinct('log_pendaftaran_id')->pluck('log_pendaftaran_id')->toArray();
 
-        $dataPendaftaranPasien = LogPendaftaran::whereDate('datetime', $tanggalSekarang)
-            ->orWhereIn('log_pendaftaran.id', $idPendaftaranPasien)
+        $dataPendaftaranPasien = LogPendaftaran::whereDate('datetime', '>=', $tanggalAwal)
+            ->whereDate('datetime','<=', $tanggalAkhir)
+            ->where('pasien_type', $pasienType)
+            // ->orWhereIn('log_pendaftaran.id', $idPendaftaranPasien)
             ->with(['pasien', 'pasien_luar'])
             ->with('master_instalasi');
 

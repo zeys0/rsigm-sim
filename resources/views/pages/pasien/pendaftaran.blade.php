@@ -67,6 +67,35 @@
         <div class="col-md-12">
             <div class="card full-height">
                 <div class="card-body">
+                    <div class="row d-flex align-items-end">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="tanggal_awal">Tanggal Awal</label>
+                                <input type="date" class="form-control" name="tanggal_awal" id="tanggal_awal" value="{{ date('Y-m-01') }}">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="tanggal_akhir">Tanggal Akhir</label>
+                                <input type="date" class="form-control" name="tanggal_akhir" id="tanggal_akhir" value="{{ date('Y-m-d') }}">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="pasien_type">Tipe Pasien</label>
+                                <select name="pasien_type" id="pasien_type" class="custom-select">
+                                    <option value="pasien">Pasien</option>
+                                    <option value="pasien_luar">Pasien Luar</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <button type="button" id="filter_button" class="btn btn-success">Filter</button>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
                     <div class="table-responsive">
                         <table id="tabel-data" class="display table table-striped" width="100%">
                             <thead>
@@ -279,6 +308,11 @@
                 },
                 url: "{{ action('PendaftaranController@dataPendaftaranPasien') }}",
                 method: 'POST',
+                data: {
+                    tanggal_awal: $('#tanggal_awal').val(),
+                    tanggal_akhir: $('#tanggal_akhir').val(),
+                    pasien_type: $('#pasien_type').val(),
+                }
             },
             columns: [
                 { data: 'DT_RowIndex',        class: 'text-center', width: '20px', orderable: false, searchable: false },
@@ -424,6 +458,10 @@
                 });
             }
         })
+    });
+
+    $('#filter_button').on('click', function() {
+        refresh_data();
     })
 </script>
 @endpush
