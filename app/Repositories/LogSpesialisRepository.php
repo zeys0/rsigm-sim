@@ -142,27 +142,32 @@ class LogSpesialisRepository implements LogRepository
                 $jenisTarif = 2;
                 $masterTarif = MasterTarif::where('tindakan_id', $request->tindakan_id)
                 ->where('tarif_jenis_id', $jenisTarif) //2 adalah tarif spesialis
+                ->with('masterTindakan')
                 ->first();
             } else {
                 if ($dokterCheck == null) {
                     $jenisTarif  = 1 ; 
                     $masterTarif = MasterTarif::where('tindakan_id', $request->tindakan_id)
                         ->where('tarif_jenis_id', $jenisTarif)
-                        ->first();
+                        ->with('masterTindakan')->first();
                 } else {
                     $listTindakan = MasterSpesialisTindakan::where('master_spesialis_id', $dokterCheck)->pluck('master_tindakan_id');
                     if ($listTindakan->contains($request->tindakan_id)) {
                         $jenisTarif  = 2;
                         $masterTarif = MasterTarif::where('tindakan_id', $request->tindakan_id)
                             ->where('tarif_jenis_id', $jenisTarif)
-                            ->first();
+                            ->with('masterTindakan')->first();
                     } else {    
                         $jenisTarif  = 1 ; 
                         $masterTarif = MasterTarif::where('tindakan_id', $request->tindakan_id)
                         ->where('tarif_jenis_id', $jenisTarif)
-                        ->first();
+                        ->with('masterTindakan')->first();
                     }
                 }
+            }
+
+            if ($dokterCheck == null || $masterTarif == null) {
+                return false;
             }
 
             $LogTindakanId = LogTindakan::create( 
@@ -212,8 +217,10 @@ class LogSpesialisRepository implements LogRepository
                 }
             }
             DB::commit();
+            return true;
         } catch (\Exception $e) {
             DB::rollback();
+            return false;
         }
         
     }
