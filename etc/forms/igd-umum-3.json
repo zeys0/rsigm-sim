@@ -1,5 +1,27 @@
 {
-    "1. Keluhan Utama": {
+    "1. Informasi Umum": {
+        "type": "normal",
+        "content": [
+            [
+                {
+                    "type": "selects.dokter",
+                    "label": "Nama Dokter",
+                    "name": "dokter_id"
+                },
+                {
+                    "type": "selects.perawat",
+                    "label": "Nama Perawat",
+                    "name": "perawat_id"
+                },
+                {
+                    "type": "textarea",
+                    "label": "Keluhan Utama",
+                    "name": "keluhan_utama"
+                }
+            ]
+        ]
+    },
+    "2. Keluhan Utama": {
         "type": "normal",
         "content": [
             [
@@ -21,7 +43,7 @@
             ]
         ]
     },
-    "2. Riwayat Penyakit": {
+    "3. Riwayat Penyakit": {
         "type": "normal",
         "content": [
             [
@@ -52,7 +74,7 @@
             ]
         ]
     },
-    "3. Pemeriksaan": {
+    "4. Pemeriksaan": {
         "type": "section",
         "content": [
             {
@@ -267,7 +289,7 @@
             }
         ]
     },
-    "4. Skala Nyeri": {
+    "5. Skala Nyeri": {
         "type": "normal",
         "content": [
             [
@@ -308,7 +330,7 @@
             ]
         ]
     },
-    "5. Skala Psikologi": {
+    "6. Skala Psikologi": {
         "type": "normal",
         "content": [
             [
@@ -319,7 +341,7 @@
             ]
         ]
     },
-    "6. Resiko Jatuh": {
+    "7. Resiko Jatuh": {
         "type": "normal",
         "content": [
             [
@@ -346,7 +368,7 @@
             ]
         ]
     },
-    "7. Status Lokalis": {
+    "8. Status Lokalis": {
         "type": "normal",
         "content": [
             [
@@ -363,7 +385,7 @@
             ]
         ]
     },
-    "8. Evaluasi": {
+    "9. Evaluasi": {
         "type": "normal",
         "content": [
             [
@@ -375,7 +397,7 @@
             ]
         ]
     },
-    "9. Tindakan": {
+    "10. Tindakan": {
         "type": "table",
         "content": [
             [
@@ -387,7 +409,7 @@
             ]
         ]
     },
-    "10. Resep": {
+    "11. Resep": {
         "type": "resep",
         "content": []
     }
