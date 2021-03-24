@@ -14,7 +14,7 @@ class UpdateFormIgdUmum3 extends Migration
      */
     public function up()
     {
-        $check = MasterForm::where('id', 'IGD-Dental-3')->count();
+        $check = MasterForm::where('id', 'IGD-Umum-3')->count();
         if ($check == 0) {
             DB::insert('INSERT INTO master_form (id, fields) values (?, ?)', ['IGD-Umum-3', '{
                 "1. Informasi Umum": {
@@ -861,6 +861,6 @@ class UpdateFormIgdUmum3 extends Migration
      */
     public function down()
     {
-        //
+        DB::insert("DELETE FROM master_form WHERE id = 'IGD-Umum-3'");
     }
 }
