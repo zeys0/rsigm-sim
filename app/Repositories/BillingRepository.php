@@ -71,6 +71,7 @@ class BillingRepository
         return LogBilling::where('deleted_at', '=', null)
             ->whereIn('log_pendaftaran_id', $logPendaftaranId)
             ->with('pasien:id,nomor_rm,nama,kelamin')
+            ->with('pasien_luar')
             ->with('logPendaftaran:id,datetime,nomor_pendaftaran')
             ->with('riwayat_pasien:log_id');
     }
@@ -96,7 +97,7 @@ class BillingRepository
      */
     public function getReadyBillingId($logPendaftaranId)
     {
-        return DB::select("SELECT a.log_pendaftaran_id FROM riwayat_pasien a WHERE a.log_type = 'Billing' and a.log_status = 'Ready' and a.log_pendaftaran_id = $logPendaftaranId and NOT EXISTS (SELECT * FROM riwayat_pasien WHERE log_pendaftaran_id = $logPendaftaranId and log_type NOT IN ('Billing', 'Farmasi', 'Pendaftaran') and log_status = 'Ready')");
+        return DB::select("SELECT a.log_pendaftaran_id FROM riwayat_pasien a WHERE a.log_type = 'Billing' and a.log_status = 'Ready' and a.log_pendaftaran_id = $logPendaftaranId and NOT EXISTS (SELECT * FROM riwayat_pasien WHERE log_pendaftaran_id = $logPendaftaranId and log_type NOT IN ('Billing', 'Farmasi', 'Pendaftaran', 'Radiologi') and log_status = 'Ready')");
     }
 
     /**

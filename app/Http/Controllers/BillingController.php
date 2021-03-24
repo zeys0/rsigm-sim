@@ -460,6 +460,8 @@ class BillingController extends Controller
      */
     public function getDataBilling(DatatableService $datatableService, BillingRepository $billingRepository, Request $request)
     {
+        // TODO Ini loadingnya cukup berat, mungkin kalau ada ide bisa disederhanakan
+        
         $listDataDone = [];
         $logPendaftaranId = $billingRepository->getLogPendaftaranIdFromBilling('Ready');
 
