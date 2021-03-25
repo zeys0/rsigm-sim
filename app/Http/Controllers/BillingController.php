@@ -462,22 +462,49 @@ class BillingController extends Controller
     {
         // TODO Ini loadingnya cukup berat, mungkin kalau ada ide bisa disederhanakan
         
-        $listDataDone = [];
-        $logPendaftaranId = $billingRepository->getLogPendaftaranIdFromBilling('Ready');
+        // $listDataDone = [];
+        // $logPendaftaranId = $billingRepository->getLogPendaftaranIdFromBilling('Ready');
 
-        for ($indexId = 0; $indexId < count($logPendaftaranId); $indexId++) {
-            $billingId = $billingRepository->getReadyBillingId($logPendaftaranId[$indexId]->log_pendaftaran_id);
-            if (!empty($billingId)) {
-                $listDataDone[$indexId] = $billingId[0]->log_pendaftaran_id;
-            }
-        }
-        $listDataBilling = $billingRepository->getListBilling($listDataDone)->get();
+        // for ($indexId = 0; $indexId < count($logPendaftaranId); $indexId++) {
+        //     $billingId = $billingRepository->getReadyBillingId($logPendaftaranId[$indexId]->log_pendaftaran_id);
+        //     if (!empty($billingId)) {
+        //         $listDataDone[$indexId] = $billingId[0]->log_pendaftaran_id;
+        //     }
+        // }
+        // $listDataDone = $billingRepository->getDataIdBilling();
+        // $listDataBilling = $billingRepository->getListBilling($listDataDone)->get();
+
+        $listDataBilling = $billingRepository->getDataBilling();
 
         return Datatables::of($listDataBilling)
             ->addColumn(
+                'no_rm',
+                function ($listDataBilling) {
+                    return ($listDataBilling->pasien_type == 'pasien_luar') ? 'Pasien Luar' : $listDataBilling->nomor_rm;
+                }
+            )
+            ->addColumn(
+                'nama',
+                function ($listDataBilling) {
+                    return ($listDataBilling->pasien_type == 'pasien_luar') ? $listDataBilling->nama_pasien_luar : $listDataBilling->nama;
+                }
+            )
+            ->addColumn(
+                'kelamin',
+                function ($listDataBilling) {
+                    return ($listDataBilling->pasien_type == 'pasien_luar') ? $listDataBilling->kelamin_pasien_luar : $listDataBilling->kelamin;
+                }
+            )
+            ->addColumn(
                 'datetime',
                 function ($listDataBilling) use ($request) {
-                    return date('Y-m-d', strtotime($listDataBilling->logPendaftaran->datetime));
+                    return date('Y-m-d', strtotime($listDataBilling->datetime));
+                }
+            )
+            ->addColumn(
+                'grand_total',
+                function ($listDataBilling) use ($request) {
+                    return number_format($listDataBilling->grand_total);
                 }
             )
             ->addColumn(
