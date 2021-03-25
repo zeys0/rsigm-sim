@@ -253,7 +253,7 @@
                         @if($dataDetail->status=='Ready')
                         <div class="form-group" style="margin-top: 20px;">
                             <button type="button"
-                                class="btn btn-lg btn-warning">Reset</button>
+                                class="btn btn-lg btn-warning" onclick="open_reset_modal();">Reset</button>
                             <button type="button" class="btn btn-lg btn-secondary"
                                 onclick="submit_form('form-{{$riwayatPasien->id}}');">Simpan</button>
                             <button type="button" class="btn btn-lg btn-success float-right"
