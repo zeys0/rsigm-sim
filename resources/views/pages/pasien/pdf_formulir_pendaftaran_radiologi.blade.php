@@ -69,7 +69,7 @@
       </tr>
     </table>
 
-    <table style="width: 100%;margin-top: 14px;">
+    <table style="width: 100%;margin-top: 14px;margin-left: 30px;">
         <tr>
             <td style="width: 100px;">KD PASIEN</td>
             <td style="width: 10px;">:</td>
@@ -103,7 +103,7 @@
 
     <hr>
 
-    <table style="width: 100%;">
+    <table style="width: 100%; margin-left: 30px;">
         <tr>
             <td><b>Keterangan Klinis (Wajib Isi)</b></td>
         </tr>
@@ -112,7 +112,7 @@
         </tr>
     </table>
 
-    <table style="width: 100%;">
+    <table style="width: 100%; margin-left: 30px;">
         <tr>
             <td><b>Pemeriksaan Obyektif (Foto Intraoral)</b></td>
         </tr>
@@ -121,16 +121,16 @@
         </tr>
     </table>
 
-    <table style="width: 100%; margin-top: 15px;" cellpadding="0" cellspacing="0" border="1">
+    <table style="width: 100%; margin-top: 15px; margin-left: 30px;" cellpadding="0" cellspacing="0" border="1">
         <tr>
             <td rowspan="2" style="width: 85px; text-align: center;">Keterangan Tes Gigi</td>
-            <td style="text-align: center; width: 86px;">Elemen Gigi</td>
-            <td style="text-align: center; width: 86px;">Dingin</td>
-            <td style="text-align: center; width: 86px;">Sondasi</td>
-            <td style="text-align: center; width: 86px;">Perkusi</td>
-            <td style="text-align: center; width: 86px;">Tekan</td>
-            <td style="text-align: center; width: 86px;">Mobility</td>
-            <td style="text-align: center; width: 86px;">Jaringan Sekitar</td>
+            <td style="text-align: center; width: 80px;">Elemen Gigi</td>
+            <td style="text-align: center; width: 80px;">Dingin</td>
+            <td style="text-align: center; width: 80px;">Sondasi</td>
+            <td style="text-align: center; width: 80px;">Perkusi</td>
+            <td style="text-align: center; width: 80px;">Tekan</td>
+            <td style="text-align: center; width: 80px;">Mobility</td>
+            <td style="text-align: center; width: 80px;">Jaringan Sekitar</td>
         </tr>
         <tr>
             <td style="height: 50px;"></td>
@@ -143,17 +143,17 @@
         </tr>
     </table>
 
-    <table style="width: 100%; margin-top: 15px;">
+    <table style="width: 100%; margin-top: 15px; margin-left: 30px;">
         <tr>
             <td>Yth. Teman Sejawat, mohon dilakukan pembuatan/ pemeriksaan radiografis</td>
         </tr>
     </table>
 
-    <table style="width: 100%; margin-top: 10px;" cellpadding="0" cellspacing="0" border="1">
+    <table style="width: 100%; margin-top: 10px; margin-left: 30px;" cellpadding="0" cellspacing="0" border="1">
         <tr>
             <td style="width: 15px; padding: 5px; text-align: center;"><b>No</b></td>
             <td style="width: 325px; padding: 5px;"><b>Jenis Teknis Radiografis</b></td>
-            <td style="width: 340px; padding: 5px;"><b>Keterangan</b></td>
+            <td style="width: 300px; padding: 5px;"><b>Keterangan</b></td>
         </tr>
         @foreach($listRadiologi as $list)
         <tr>
@@ -164,18 +164,18 @@
         @endforeach
     </table>
 
-    <table style="width: 100%; margin-top: 15px;">
+    <table style="width: 100%; margin-top: 15px; margin-left: 30px;">
         <tr>
-            <td style="width: 70%;"></td>
-            <td style="width: 30%; text-align: center;">
+            <td style="width: 55%;"></td>
+            <td style="width: 50%; text-align: center;">
                 SEMARANG, {{ strtoupper(\Carbon\Carbon::parse(now())->locale('id')->isoFormat('Do MMMM YYYY')) }}
                 <br>
                 Dokter Gigi Pengirim
             </td>
         </tr>
         <tr>
-            <td style="width: 70%;"></td>
-            <td style="width: 30%; text-align: center; height: 50px;"  valign="bottom">
+            <td></td>
+            <td style="text-align: center; height: 50px;"  valign="bottom">
               {{ ($dokter != null) ? $dokter->nama : 'Belum disetting' }}
             </td>
         </tr>
