@@ -81,12 +81,12 @@
                                                                 style="width: 100%;">
                                                                 <option value="" disabled>Pilih Dokter</option>
                                                                 @foreach($dokterList as $dokter)
-                                                                    <option value="{{ $dokter->id }}">{{ $dokter->name }} </option>
+                                                                    <option value="{{ $dokter->id }}">{{ $dokter->name ?? 'Tidak ada data' }} </option>
                                                                 @endforeach
                                                             </select>
                                                         @else
                                                             <input class="form-control input-full"
-                                                                value="{{$dataDetail->dokter->name}}" readonly>
+                                                                value="{{$dataDetail->dokter->name ?? 'Tidak ada data'}}" readonly>
                                                         @endif
                                                     </div>
                                                 </div>
@@ -160,7 +160,7 @@
                                                                             class="form-group input-full select2"
                                                                             style="width: 100%;display:block;">
                                                                             @foreach($karyawanList as $dokter) 
-                                                                                <option value="{{ $dokter->id }}"> {{ $dokter->name }}</option>
+                                                                                <option value="{{ $dokter->id }}"> {{ $dokter->name ?? 'Tidak ada data' }}</option>
                                                                             @endforeach
                                                                         </select>
                                                                     </div>
@@ -222,7 +222,7 @@
                                                             <td>
                                                                 @foreach ($rawatInapTindakan->tenaga_medis as
                                                                 $rawatInapTenagaMedis)
-                                                                {{ $rawatInapTenagaMedis->karyawan->name }} (
+                                                                {{ $rawatInapTenagaMedis->karyawan->name ?? 'Tidak ada data' }} (
                                                                 {{ $rawatInapTenagaMedis->sebagai }} )<br>
                                                                 @endforeach
                                                             </td>
@@ -314,7 +314,7 @@
             '<div style="flex-grow:2;flex-basis: 5em;">' +
                 '<select id="tenaga_medis_id-{{$riwayatPasien->id}}[]" name="tenaga_medis_id[]" class="form-group input-full select2" style="width: 100%;">' +
                     '@foreach($karyawanList as $dokter)' +
-                        '<option value="{{ $dokter->id }}">{{ $dokter->name }}</option>' +
+                        '<option value="{{ $dokter->id }}">{{ $dokter->name ?? "Tidak ada data" }}</option>' +
                     '@endforeach' +
                 '</select>' +
             '</div>' +

@@ -48,7 +48,7 @@ class RadiologiFormResponse implements Responsable
     protected function getData()
     {
         
-        $tipe = $this->radiologi->teknik_radiologi->tipe;
+        $tipe = $this->radiologi->teknik_radiologi->tipe ?? 'Tidak ada data';
         $data = $this->getMergedData();
         $form = json_decode(MasterForm::find($this->radiologiForm($tipe))->fields, true);
         $riwayatPasien = $this->riwayatPasien;
@@ -81,7 +81,7 @@ class RadiologiFormResponse implements Responsable
             json_decode(
                 json_encode(
                     [
-                    'teknik_radiologi_nama' => $this->radiologi->teknik_radiologi->tindakan,
+                    'teknik_radiologi_nama' => $this->radiologi->teknik_radiologi->tindakan ?? 'Tidak ada data',
                     ]
                 ),
                 true
