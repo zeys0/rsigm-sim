@@ -71,6 +71,7 @@ class BillingRepository
         return LogBilling::where('deleted_at', '=', null)
             ->whereIn('log_pendaftaran_id', $logPendaftaranId)
             ->with('pasien:id,nomor_rm,nama,kelamin')
+            ->with('pasien_luar')
             ->with('logPendaftaran:id,datetime,nomor_pendaftaran')
             ->with('riwayat_pasien:log_id');
     }
@@ -96,7 +97,7 @@ class BillingRepository
      */
     public function getReadyBillingId($logPendaftaranId)
     {
-        return DB::select("SELECT a.log_pendaftaran_id FROM riwayat_pasien a WHERE a.log_type = 'Billing' and a.log_status = 'Ready' and a.log_pendaftaran_id = $logPendaftaranId and NOT EXISTS (SELECT * FROM riwayat_pasien WHERE log_pendaftaran_id = $logPendaftaranId and log_type NOT IN ('Billing', 'Farmasi', 'Pendaftaran') and log_status = 'Ready')");
+        return DB::select("SELECT a.log_pendaftaran_id FROM riwayat_pasien a WHERE a.log_type = 'Billing' and a.log_status = 'Ready' and a.log_pendaftaran_id = $logPendaftaranId and NOT EXISTS (SELECT * FROM riwayat_pasien WHERE log_pendaftaran_id = $logPendaftaranId and log_type NOT IN ('Billing', 'Farmasi', 'Pendaftaran', 'Radiologi') and log_status = 'Ready')");
     }
 
     /**
@@ -109,5 +110,46 @@ class BillingRepository
     public function getDoneBillingId($logPendaftaranId)
     {
         return DB::select("SELECT log_pendaftaran_id FROM riwayat_pasien a WHERE a.log_type = 'Billing' and a.log_status = 'Done' and a.log_pendaftaran_id = $logPendaftaranId and NOT EXISTS (SELECT * FROM riwayat_pasien WHERE log_pendaftaran_id = $logPendaftaranId and log_type NOT IN ('Billing', 'Pendaftaran') and log_status = 'Ready')");
+    }
+
+    /**
+     * Fungsi untuk get data billing 
+     * 
+     * @return array
+     */
+    public function getDataBilling()
+    {
+        return DB::select(
+            "select lb.log_pendaftaran_id, lp.nomor_pendaftaran, lp.datetime, lb.pasien_type, p.nomor_rm, p.nama, p.kelamin, mpl.nama as nama_pasien_luar, mpl.kelamin as kelamin_pasien_luar,
+            sum(rp3.total_cost) as grand_total
+            from log_billing lb
+            join riwayat_pasien rp on lb.log_pendaftaran_id = rp.log_pendaftaran_id and rp.log_type = 'Billing' and rp.log_status = 'Ready'
+            and not exists (select id from riwayat_pasien rp2 where rp2.log_pendaftaran_id = rp.log_pendaftaran_id and rp2.log_type not in ('Billing', 'Farmasi', 'Pendaftaran', 'Radiologi')
+            and rp2.log_status = 'Ready')
+            join riwayat_pasien rp3 on lb.log_pendaftaran_id = rp3.log_pendaftaran_id and rp3.log_type <> 'Billing'
+            join log_pendaftaran lp on lp.id = lb.log_pendaftaran_id
+            join pasien p on p.id = lp.pasien_id
+            left join master_pasien_luar mpl on mpl.id = lp.pasien_id
+            group by lb.log_pendaftaran_id, lp.nomor_pendaftaran, lp.datetime, lb.pasien_type, p.nomor_rm, p.nama, p.kelamin, mpl.nama, mpl.kelamin"
+        );
+    }
+
+    /**
+     * Fungsi untuk get data billing 
+     * 
+     * @return array
+     */
+    public function getDataIdBilling()
+    {
+        return DB::select(
+            "select lb.log_pendaftaran_id
+            from log_billing lb
+            join riwayat_pasien rp on lb.log_pendaftaran_id = rp.log_pendaftaran_id and rp.log_type = 'Billing' and rp.log_status = 'Ready'
+            and not exists (select id from riwayat_pasien rp2 where rp2.log_pendaftaran_id = rp.log_pendaftaran_id and rp2.log_type not in ('Billing', 'Farmasi', 'Pendaftaran', 'Radiologi')
+            and rp2.log_status = 'Ready')
+            join log_pendaftaran lp on lp.id = lb.log_pendaftaran_id
+            join pasien p on p.id = lp.pasien_id
+            left join master_pasien_luar mpl on mpl.id = lp.pasien_id"
+        );
     }
 }
