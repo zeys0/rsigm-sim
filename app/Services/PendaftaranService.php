@@ -6,6 +6,7 @@ use App\LogOralScreening;
 use App\MasterUnit;
 use App\LogPendaftaran;
 use App\LogTindakan;
+use App\MasterPasienLuar;
 use App\MasterTarif;
 use App\MasterTindakan;
 use App\Pasien;
@@ -619,5 +620,26 @@ class PendaftaranService
                 'user_id'           => Auth::user()->id
             ]
         );
+    }
+
+    /**
+     * PEngecekan jika identitas pasien sudah terdaftar atau belum
+     *
+     * @param  Request $request
+     * @throws Exception
+     */
+    public function validateNewPasienLuar(Request $request)
+    {
+        if (!empty($request->pasien_id)) {
+            return;
+        }
+
+        if (empty($request->ktp)) {
+            throw new \Exception('Setidaknya harus memiliki satu Tanda Pengenal (KTP/SIM/Passport).');
+        } else {
+            if (MasterPasienLuar::where('ktp', $request->ktp)->count() != 0) {
+                throw new \Exception('Pasien sudah terdaftar');
+            }
+        }
     }
 }
