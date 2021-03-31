@@ -84,6 +84,7 @@
                             <div class="form-group">
                                 <label for="pasien_type">Tipe Pasien</label>
                                 <select name="pasien_type" id="pasien_type" class="custom-select">
+                                    <option value="all">Semua Pasien</option>
                                     <option value="pasien">Pasien</option>
                                     <option value="pasien_luar">Pasien Luar</option>
                                 </select>
