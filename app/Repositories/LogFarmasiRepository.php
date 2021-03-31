@@ -48,7 +48,7 @@ class LogFarmasiRepository
         return LogFarmasi::where('log_farmasi.deleted_at', '=', null)
             ->with('pendaftaran:id,datetime,nomor_pendaftaran')
             ->with('pendaftaran.pasien:id,kelamin,nomor_rm,nama')
-            ->with('pendaftaran.pasien_luar')
+            ->with('pendaftaran.pasien_luar:id,nama,kelamin')
             ->whereIn('log_pendaftaran_id', $logPendaftaranId);
 
     }
@@ -71,7 +71,7 @@ class LogFarmasiRepository
                 ->where(DB::raw('log_farmasi.log_resep_id'), '>', '0')
                 ->with('pendaftaran:id,nomor_pendaftaran')
                 ->with('pendaftaran.pasien:id,nomor_rm,nama,kelamin') 
-                ->with('pendaftaran.pasien_luar'); 
+                ->with('pendaftaran.pasien_luar:id,nama,kelamin'); 
         }
     }
 
