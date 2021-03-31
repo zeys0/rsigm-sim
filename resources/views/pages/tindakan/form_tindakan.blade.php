@@ -155,7 +155,7 @@
                 $.ajax({
                     type: 'ajax',
                     method: 'POST',
-                    url: '{{ url("rawatInap/deleteTindakan") }}',
+                    url: '{{ url("deleteTindakan") }}',
                     data: {
                         "_token" : "{{ csrf_token() }}",
                         "id"     : id, 

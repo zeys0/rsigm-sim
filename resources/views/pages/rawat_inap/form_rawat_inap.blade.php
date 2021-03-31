@@ -1,3 +1,4 @@
+
 <div class="row">
     <div class="col-md-12">
         <div class="card mt-5">
@@ -43,7 +44,7 @@
                             <div class="tab-pane fade show active" id="area-tab-1-{{$riwayatPasien->id}}"
                                 role="tabpanel" style="min-height: 300px;">
                                 <div class="card-body">
-                                    <form id="form-rawat-inap-{{$riwayatPasien->id}}" method="POST"
+                                    <form id="form-{{$riwayatPasien->id}}" method="POST"
                                         action="{{ url('rawatInap/update') }}">
                                         {{ csrf_field() }} {{ method_field('POST') }}
                                         <input type="hidden" name="log_id" value="{{$riwayatPasien->log_id}}">
@@ -53,13 +54,13 @@
                                                     <label class="col-form-label col-md-2 col-12"
                                                         style="text-align: left;">Nomor Ruangan</label>
                                                     <div class="col-md-10 col-12">
-                                                        @if($dataDetail->kamar_id=='')
+                                                        @if($dataDetail->status=='Ready')
                                                             <select id="kamar_id-{{$riwayatPasien->id}}" name="kamar_id"
                                                                 class="form-group input-full required select2"
                                                                 style="width: 100%;">
                                                                 <!-- <option value="">Pilih Kamar</option> -->
                                                                 @foreach($kamarList as $kamar)
-                                                                <option value="{{ $kamar->id }}">
+                                                                <option value="{{ $kamar->id }}" @if($dataDetail->kamar_id == $kamar->id) selected='selected' @endif>
                                                                     {{ $kamar->kamar_type->type}} - {{ $kamar->nomor }}
                                                                 </option>
                                                                 @endforeach
@@ -75,7 +76,7 @@
                                                     <label class="col-form-label col-md-2 col-12"
                                                         style="text-align: left;">Dokter (DPJP)</label>
                                                     <div class="col-md-10 col-12">
-                                                        @if($dataDetail->kamar_id=='')
+                                                        @if($dataDetail->status=='Ready')
                                                             <select id="dokter_id-{{$riwayatPasien->id}}" name="dokter_id"
                                                                 class="form-group input-full required select2"
                                                                 style="width: 100%;">
@@ -97,19 +98,9 @@
                                                         <textarea id="keterangan-{{$riwayatPasien->id}}"
                                                             name="keterangan"
                                                             class="form-control form-group input-full required" rows="6"
-                                                            style="width: 100%; height: 145px;" @if($dataDetail->kamar_id!='') readonly @endif>{{ $dataDetail->information }}</textarea>
+                                                            style="width: 100%; height: 145px;" @if($dataDetail->status!='Ready') readonly @endif>{{ $dataDetail->information }}</textarea>
                                                     </div>
                                                 </div>
-                                                @if($dataDetail->kamar_id=='')
-                                                <div class="form-group form-inline float-right">
-                                                    <div class="btn-group" style="margin-top: 20px;">
-                                                        <button type="button"
-                                                            class="btn btn-lg btn-warning">Batal</button>
-                                                        <button type="button" class="btn btn-lg btn-success"
-                                                            onclick="submit_form('form-rawat-inap-{{$riwayatPasien->id}}');">Simpan</button>
-                                                    </div>
-                                                </div>
-                                                @endif
                                             </div>
                                         </div>
                                     </form>
@@ -192,9 +183,11 @@
                                                         </div>
                                                     </div>
                                                     <div class="col-12">
-                                                        <button type="button" class="btn btn-success"
-                                                            onclick="submit_form('form-rawat-inap2-{{$riwayatPasien->id}}');"
-                                                            style="margin-left: 5px;">Simpan</button>
+                                                        <div class="form-group">
+                                                            <button type="button" class="btn btn-success float-right"
+                                                                onclick="submit_form('form-rawat-inap2-{{$riwayatPasien->id}}');"
+                                                                @if(strtolower($riwayatPasien->log_status) == 'done') disabled='disabled' @endif>Simpan Tindakan</button>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </form>
@@ -231,7 +224,7 @@
                                                             </td>
                                                             <td class="text-center">
                                                                 <!-- Delete Tindakan Button -->
-                                                                <button onclick="deleteTindakan({{$rawatInapTindakan->id}})" class="btn btn-danger btn-sm text-center" @if(strtolower($riwayatPasien->log_status) == 'done') disabled='disabled' @endif><i class="icon-trash"></i></button>
+                                                                <button onclick="deleteTindakan({{$rawatInapTindakan->id}})" class="btn btn-danger btn-sm text-center" @if(strtolower($riwayatPasien->log_status) != 'ready') disabled='disabled' @endif><i class="icon-trash"></i></button>
                                                             </td>
                                                         </tr>
                                                         @php
@@ -254,6 +247,19 @@
                                 </div>
                             </div>
                         </div>
+                    </div>
+
+                    <div class="col-md-12">
+                        @if($dataDetail->status=='Ready')
+                        <div class="form-group" style="margin-top: 20px;">
+                            <button type="button"
+                                class="btn btn-lg btn-warning" onclick="open_reset_modal();">Reset</button>
+                            <button type="button" class="btn btn-lg btn-secondary"
+                                onclick="submit_form('form-{{$riwayatPasien->id}}');">Simpan</button>
+                            <button type="button" class="btn btn-lg btn-success float-right"
+                                onclick="open_finalize_modal('{{$riwayatPasien->id}}');">Finalisasi</button>
+                        </div>
+                        @endif
                     </div>
 
                     <div class="col-md-12 col-12">
@@ -301,6 +307,16 @@
         </div>
     </div>
 </div>
+
+@include(
+  'components.kunjungan_finalize_modal', 
+  [
+    'riwayatId'   => $riwayatPasien->id,
+    'unit'        => $riwayatPasien->master_unit->unit,
+    'pasienName'  => $dataDetail->pasien->nama,
+    'dokterName'  => ''
+  ]
+)
 
 <script>
     function addKaryawanList(targetAppend) {
@@ -364,6 +380,9 @@
         @if($dataDetail->dokter_id != null)
             $('#dokter_id-{{$riwayatPasien->id}}').val("{{ $dataDetail->dokter_id }}").trigger('change');
         @endif
+        @if($dataDetail->kamar_id != null)
+            $('#kamar_id-{{$riwayatPasien->id}}').val("{{ $dataDetail->kamar_id }}").trigger('change');
+        @endif
     })
 
     @if(strtolower($riwayatPasien->log_status) != 'done')
@@ -391,7 +410,7 @@
                 $.ajax({
                     type: 'ajax',
                     method: 'POST',
-                    url: '{{ url("rawatInap/deleteTindakan") }}',
+                    url: '{{ url("deleteTindakan") }}',
                     data: {
                         "_token" : "{{ csrf_token() }}",
                         "id"     : id, 
@@ -426,5 +445,4 @@
         })
     }
     @endif
-
 </script>

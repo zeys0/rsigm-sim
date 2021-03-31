@@ -115,6 +115,8 @@
                           <span id="informasi_umur" style="font-weight: bold; color: green;">Umur : 0 Tahun.</span>
                         </div>
                       </div>
+                    </div>
+                    <div class="col-md-6">
                       <div class="form-group form-inline">
                         <label class="col-md-4 col-form-label" style="text-align: left;">Jenis Kelamin</label>
                         <div class="col-md-8 p-0">
@@ -131,15 +133,15 @@
                         </div>
                       </div>
                       <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Alamat</label>
-                        <div class="col-md-8 p-0">
-                          <textarea id="alamat" name="alamat" rows="2" class="form-control input-full" placeholder="Jalan Kaligawe Raya No 4"></textarea>
-                        </div>
-                      </div>
-                      <div class="form-group form-inline">
                         <label class="col-md-4 col-form-label" style="text-align: left;">Telepon</label>
                         <div class="col-md-8 p-0">
                           <input type="text" id="telp" name="telp" class="form-control input-full" placeholder="081234******" value="" required>
+                        </div>
+                      </div>
+                      <div class="form-group form-inline">
+                        <label class="col-md-4 col-form-label" style="text-align: left;">Alamat</label>
+                        <div class="col-md-8 p-0">
+                          <textarea id="alamat" name="alamat" rows="2" class="form-control input-full" placeholder="Jalan Kaligawe Raya No 4"></textarea>
                         </div>
                       </div>
                     </div>
@@ -618,7 +620,7 @@
               </button>
           </div>
           <div class="modal-body">
-              <form id="form-detail-faskes-perujuk" data-parsley-validate method="POST" action="{{ url('admin/faskesEksternal/store') }}">
+              <form id="form-detail-faskes-perujuk" data-parsley-validate method="POST" action="{{ url('faskesEksternal/store') }}">
                   {{ csrf_field() }} {{ method_field('POST') }}
                   <div class="row">
                     <div class="col-md-12">
@@ -669,7 +671,7 @@
               </button>
           </div>
           <div class="modal-body">
-              <form id="form-detail-dokter-perujuk" data-parsley-validate method="POST" action="{{ url('admin/dokterEksternal/store') }}">
+              <form id="form-detail-dokter-perujuk" data-parsley-validate method="POST" action="{{ url('dokterEksternal/store') }}">
                   {{ csrf_field() }} {{ method_field('POST') }}
                   <div class="row">
                     <div class="col-md-12">
@@ -1158,7 +1160,6 @@
             $('#modal-title').html('Tambah Faskes Perujuk');
             $('#btn-simpan').html('Simpan');
             $('#btn-simpan').attr('class', 'btn btn-success');
-            //$('#form-detail').attr('action', '{{url("admin/dokterEksternal/store")}}')
             $('#form-detail-faskes-perujuk')[0].reset();
             $('#form-detail-faskes-perujuk').parsley().validate();
             $('#btn-simpan').attr('disabled', 'disabled');
@@ -1171,7 +1172,6 @@
             $('#modal-title').html('Tambah Dokter Perujuk');
             $('#btn-simpan').html('Simpan');
             $('#btn-simpan').attr('class', 'btn btn-success');
-            //$('#form-detail').attr('action', '{{url("admin/dokterEksternal/store")}}')
             $('#form-detail-dokter-perujuk')[0].reset();
             $('#form-detail-dokter-perujuk').parsley().validate();
             $('#btn-simpan').attr('disabled', 'disabled');
@@ -1906,7 +1906,7 @@
 
     $('#faskes_perujuk').select2({
       ajax: {
-          url: "{{ url('admin/faskesEksternal/get_list') }}",
+          url: "{{ url('faskesEksternal/get_list') }}",
           dataType: 'json',
           delay: 500,
           data: function (params) {
@@ -1933,7 +1933,7 @@
 
     $('#dokter_perujuk').select2({
       ajax: {
-          url: "{{ url('admin/dokterEksternal/get_list') }}",
+          url: "{{ url('dokterEksternal/get_list') }}",
           dataType: 'json',
           delay: 500,
           data: function (params) {
