@@ -61,7 +61,7 @@
                                                                 </select>
                                                             </td>
                                                             <td>
-                                                                <input type="text" min="0" class="form-control input-table" name="dosis[]" value="{{ $farmasi->dosis }}">
+                                                                <input type="text" min="0" class="form-control input-table rupiah" name="dosis[]" value="{{ $farmasi->dosis }}">
                                                             </td> 
                                                             <td>
                                                                 <input type="text" min="0" class="form-control input-table rupiah" name="jumlah[]" id="jumlah-{{$farmasi->id}}" value="{{ number_format($farmasi->jumlah) }}">
@@ -256,7 +256,7 @@
 
     @foreach ($dataObat as $obat)
 
-        $('#jumlah-{{ $obat->id }}').on('change', function() {
+        $('#jumlah-{{ $obat->id }}').on('keyup', function() {
             var harga  = numeral($('#harga-{{ $obat->id }}').val()).value();
             var jumlah = numeral($('#jumlah-{{ $obat->id }}').val()).value();
             var total  = (harga * jumlah );
@@ -265,7 +265,7 @@
             changeTotal();
         });
 
-        $('#harga-{{ $obat->id }}').on('change', function() {
+        $('#harga-{{ $obat->id }}').on('keyup', function() {
             var harga  = numeral($('#harga-{{ $obat->id }}').val()).value();
             var jumlah = numeral($('#jumlah-{{ $obat->id }}').val()).value();
             console.log(harga);
