@@ -150,7 +150,17 @@ class PendaftaranService
             case PendaftaranService::INSTALASI_RAWAT_INAP:
                 //oralScreeaningGetLastId
                 if ($request->oral_screening == 'on') {
-                    $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $request->tipe_pasien, $unitId);
+                    $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
+                        ->orderBy('id', 'desc')->first();
+                    if ($oralScreeaningGetLastId != null) {
+                        $information = $oralScreeaningGetLastId->information;
+                        $informationDecode = json_decode($information, true);
+                        $informationDecode['oral_screening_id'] = (int) $informationDecode['oral_screening_id'] + 1;
+                        $information = json_encode($informationDecode);
+                    } else {
+                        $information = '[]';
+                    }
+                    $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $request->tipe_pasien, $unitId, $information);
                 } else {
                     $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
                         ->orderBy('id', 'desc')->first();
@@ -174,7 +184,17 @@ class PendaftaranService
                 //oralScreeaningGetLastId
                 if ($request->instalasi_pasien_luar == 'false') {
                     if ($request->oral_screening == 'on') {
-                        $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $request->tipe_pasien, $unitId);
+                        $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
+                            ->orderBy('id', 'desc')->first();
+                        if ($oralScreeaningGetLastId != null) {
+                            $information = $oralScreeaningGetLastId->information;
+                            $informationDecode = json_decode($information, true);
+                            $informationDecode['oral_screening_id'] = (int) $informationDecode['oral_screening_id'] + 1;
+                            $information = json_encode($informationDecode);
+                        } else {
+                            $information = '[]';
+                        }
+                        $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $request->tipe_pasien, $unitId, $information);
                     } else {
                         $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
                             ->orderBy('id', 'desc')->first();
