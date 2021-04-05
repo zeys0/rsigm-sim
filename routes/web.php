@@ -710,5 +710,14 @@ Route::group(
                 Route::get('getKaryawan', 'KaryawanController@getKaryawan');
             }
         );
+
+        Route::prefix('demografi')->group(function () {
+            Route::get('/', 'DemografiController@index');
+            Route::get('/getSebaranJenisKelamin', 'DemografiController@getSebaranJenisKelamin');
+            Route::get('/getSebaranTipePasien', 'DemografiController@getSebaranTipePasien');
+            Route::get('/getSebaranUsiaPasien', 'DemografiController@getSebaranUsiaPasien');
+            Route::get('/getSebaranPendidikanPasien', 'DemografiController@getSebaranPendidikanPasien');
+            Route::get('/getSebaranPekerjaanPasien', 'DemografiController@getSebaranPekerjaanPasien');
+        });
     }
 );
