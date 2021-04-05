@@ -189,55 +189,6 @@ class UpdateFormHilangkanExtraOralIgdUmum extends Migration
                                     }
                                 ]
                             ]
-                        },
-                        {
-                            "section": "INTRA ORAL",
-                            "content": [
-                                [
-                                    {
-                                        "type": "column_title",
-                                        "label": "TRIAGE I - EMERGENCY"
-                                    },
-                                    {
-                                        "type": "checkbox",
-                                        "options": [
-                                            {
-                                                "name": "pemeriksaan_intra_oral_1_luxasi_gigi",
-                                                "label": "Luxasi gigi"
-                                            },
-                                            {
-                                                "name": "pemeriksaan_intra_oral_1_pupul_terbuka",
-                                                "label": "Pupil Terbuka"
-                                            },
-                                            {
-                                                "name": "pemeriksaan_intra_oral_1_pendarahan",
-                                                "label": "Pendarahan"
-                                            },
-                                            {
-                                                "name": "pemeriksaan_intra_oral_1_trimus",
-                                                "label": "Trimus >1 jari"
-                                            },
-                                            {
-                                                "name": "pemeriksaan_intra_oral_1_lainnya",
-                                                "label": "Lainnya"
-                                            }
-                                        ],
-                                        "checkboxEtcName": "pemeriksaan_intra_oral_1_lainnya_desc"
-                                    }
-                                ],
-                                [
-                                    {
-                                        "type": "column_title",
-                                        "label": "TRIAGE II - URGENTS"
-                                    }
-                                ],
-                                [
-                                    {
-                                        "type": "column_title",
-                                        "label": "TRIAGE III - ROUTINE CARE"
-                                    }
-                                ]
-                            ]
                         }
                     ]
                 },
