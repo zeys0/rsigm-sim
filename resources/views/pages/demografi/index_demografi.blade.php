@@ -20,6 +20,9 @@
         <button type="button" onclick="window.location.reload()" class="btn btn-white btn-border btn-round mr-2" style="border: 2px solid white !important;">
           <i class="la flaticon-add-user"></i> Refresh
         </button>
+        <button type="button" id="btn_filter_all" data-from="all" class="btn btn-white btn-border btn-round mr-2" style="border: 2px solid white !important;">
+          <i class="la flaticon-reload"></i> Filter Semua Data
+        </button>
       </div>
     </div>
   </div>
@@ -428,6 +431,13 @@
         $('#demografiModal').modal('show');
     })
 
+    $('#btn_filter_all').on('click', function() {
+        var fromdata = $(this).data('from');
+        $('#fromdata').val("");
+        $('#fromdata').val(fromdata);
+        $('#demografiModal').modal('show');
+    })
+
     $("#btn-filter").on('click', function() {
         var fromdata = $('#fromdata').val();
         filterData(fromdata);
@@ -451,9 +461,17 @@
             case 'pekerjaanpasien':
                 sebaranPekerjaanPasien();
                 break;
-            default:
+            case 'all':
                 filterAllData();
         }
+    }
+
+    function filterAllData() {
+        sebaranJenisKelamin(false);
+        sebaranTipePasien(false);
+        sebaranUsiaPasien(false);
+        sebaranPendidikanPasien(false);
+        sebaranPekerjaanPasien(false);
     }
 </script>
 @endpush
