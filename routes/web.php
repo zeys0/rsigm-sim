@@ -452,6 +452,7 @@ Route::group(
                         Route::get('pasien', 'OralScreeningController@dataPasienSelectOption');
                         Route::get('print/pdf/lapOralScreening', 'MasterPrintLaporanController@lapOralScreeningToPdf');
                         Route::get('print/excel/lapOralScreening', 'MasterPrintLaporanController@lapOralScreeningToExcel');
+                        Route::get('print/pdf/oralscreening/{id}', 'OralScreeningController@cetakOralScreening');
                     }
                 );
 

@@ -573,5 +573,9 @@
         $("select[name='perawat_id']").select2();
     });
 
+    function cetak_oral_screening(id) {
+        window.open("{{ url('oralScreening/print/pdf/oralscreening') }}/" + id);
+    }
+
 </script>
 @endpush

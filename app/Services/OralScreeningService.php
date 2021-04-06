@@ -211,4 +211,9 @@ class OralScreeningService
             }
         }
     }
+
+    public function cetakOralScreening($id)
+    {
+        return LogOralScreening::where('id', $id)->with('pasien')->first();
+    }
 }

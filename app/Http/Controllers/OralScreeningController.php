@@ -199,4 +199,12 @@ class OralScreeningController extends Controller
         $html2pdf->writeHTML($content);
         $html2pdf->output();
     }
+
+    public function cetakOralScreening($id, OralScreeningService $oralScreeningService)
+    {
+        $data = $oralScreeningService->cetakOralScreening($id);
+        $information = json_decode($data->information, true);
+
+        dd($data);
+    }
 }
