@@ -30,9 +30,11 @@
     <div class="col-md-6">
       <div class="card">
         <div class="card-header">
-          <div class="card-title">Sebaran pasien berdasarkan jenis kelamin</div>
+          <div class="card-title">Sebaran pasien berdasarkan jenis kelamin
+            <button class="btn btn-success btn-sm float-right modal-btn" data-from="jeniskelamin"><i class="icon-calendar"></i></button>
+          </div>
         </div>
-        <div class="card-body">
+        <div class="card-body" id="container-sebaranberdasarkanjeniskelamin">
             <canvas id="sebaranberdasarkanjeniskelamin"></canvas>
         </div>
       </div>
@@ -40,9 +42,11 @@
     <div class="col-md-6">
       <div class="card">
         <div class="card-header">
-          <div class="card-title">Sebaran pasien berdasarkan tipe pasien</div>
+          <div class="card-title">Sebaran pasien berdasarkan tipe pasien
+            <button class="btn btn-success btn-sm float-right modal-btn" data-from="tipepasien"><i class="icon-calendar"></i></button>
+          </div>
         </div>
-        <div class="card-body">
+        <div class="card-body" id="container-sebaranberdasarkantipepasien">
           <canvas id="sebaranberdasarkantipepasien"></canvas>
         </div>
       </div>
@@ -50,9 +54,11 @@
     <div class="col-md-6">
       <div class="card">
         <div class="card-header">
-          <div class="card-title">Sebaran pasien berdasarkan usia pasien</div>
+          <div class="card-title">Sebaran pasien berdasarkan usia pasien
+            <button class="btn btn-success btn-sm float-right modal-btn" data-from="usiapasien"><i class="icon-calendar"></i></button>
+          </div>
         </div>
-        <div class="card-body pb-0">
+        <div class="card-body pb-0" id="container-sebaranberdasarkanusiapasien">
           <canvas id="sebaranberdasarkanusiapasien"></canvas>
         </div>
       </div>
@@ -60,9 +66,11 @@
     <div class="col-md-6">
       <div class="card">
         <div class="card-header">
-          <div class="card-title">Sebaran pasien berdasarkan pendidikan pasien</div>
+          <div class="card-title">Sebaran pasien berdasarkan pendidikan pasien
+            <button class="btn btn-success btn-sm float-right modal-btn" data-from="pendidikanpasien"><i class="icon-calendar"></i></button>
+          </div>
         </div>
-        <div class="card-body pb-0">
+        <div class="card-body pb-0" id="container-sebaranberdasarkanpendidikanpasien">
           <canvas id="sebaranberdasarkanpendidikanpasien"></canvas>
         </div>
       </div>
@@ -70,14 +78,64 @@
     <div class="col-md-6">
       <div class="card">
         <div class="card-header">
-          <div class="card-title">Sebaran pasien berdasarkan pekerjaan pasien</div>
+          <div class="card-title">Sebaran pasien berdasarkan pekerjaan pasien
+            <button class="btn btn-success btn-sm float-right modal-btn" data-from="pekerjaanpasien"><i class="icon-calendar"></i></button>
+          </div>
         </div>
-        <div class="card-body pb-0">
+        <div class="card-body pb-0" id="container-sebaranberdasarkanpekerjaanpasien">
           <canvas id="sebaranberdasarkanpekerjaanpasien"></canvas>
         </div>
       </div>
     </div>
   </div>
+</div>
+<div class="modal" id="demografiModal">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content ">
+            <div id="header-modal" class="modal-header">
+                <h4 class="modal-title" id="modal-title">Periode Demografi</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="form-detail" data-parsley-validate method="POST" action="">
+                    {{ csrf_field() }}
+                    <input type="hidden" name="fromdata" id="fromdata" value="">
+                  <div class="row">
+                      <div class="col-md-12">
+                        <div class="form-group">
+                          <label class="col-12 col-form-label" style="text-align: left;">Tanggal Awal</label>
+                          <div class="col-12 p-0 input-group">
+                            <input id="tanggal_awal" name="tanggal_awal" type="text" class="form-control tanggal" autocomplete="off" value="{{ date('01-m-Y') }}">
+                            <div class="input-group-prepend">
+                              <span class="input-group-text">
+                              <i class="icon-calendar"></i>
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="form-group">
+                          <label class="col-12 col-form-label" style="text-align: left;">Tanggal Akhir</label>
+                          <div class="col-12 p-0 input-group">
+                              <input id="tanggal_akhir" name="tanggal_akhir" type="text" class="form-control tanggal" autocomplete="off" value="{{ date('d-m-Y') }}">
+                              <div class="input-group-prepend">
+                                <span class="input-group-text">
+                                <i class="icon-calendar"></i>
+                                </span>
+                              </div>
+                          </div>
+                        </div>
+                      </div>
+                  </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Batal</button>
+              <button id="btn-filter" type="button" class="btn btn-primary">Filter</button>
+            </div>
+        </div>
+    </div>
 </div>
 @endsection
 
@@ -90,16 +148,18 @@
 <script>
 
     $(document).ready(function() {
-        sebaranJenisKelamin();
-        sebaranTipePasien();
-        sebaranUsiaPasien();
-        sebaranPendidikanPasien();
-        sebaranPekerjaanPasien();
+        sebaranJenisKelamin(true);
+        sebaranTipePasien(true);
+        sebaranUsiaPasien(true);
+        sebaranPendidikanPasien(true);
+        sebaranPekerjaanPasien(true);
     })
 
-    async function sebaranJenisKelamin() {
+    async function sebaranJenisKelamin(all = false) {
+        var tipe = (all) ? '&type=all' : '';
+
         $.ajax({
-            url: "{{ url('demografi/getSebaranJenisKelamin') }}",
+            url: "{{ url('demografi/getSebaranJenisKelamin') }}?awal=" + $('#tanggal_awal').val() + '&akhir=' + $('#tanggal_akhir').val() + tipe,
             method: "GET",
             success: function (res) {
                 var values = [];
@@ -127,9 +187,11 @@
         })
     }
 
-    async function sebaranTipePasien() {
+    async function sebaranTipePasien(all = false) {
+        var tipe = (all) ? '&type=all' : '';
+
         $.ajax({
-            url: "{{ url('demografi/getSebaranTipePasien') }}",
+            url: "{{ url('demografi/getSebaranTipePasien') }}?awal=" + $('#tanggal_awal').val() + '&akhir=' + $('#tanggal_akhir').val() + tipe,
             method: "GET",
             success: function (res) {
                 var values_lk = [];
@@ -174,9 +236,11 @@
         })
     }
 
-    async function sebaranUsiaPasien() {
+    async function sebaranUsiaPasien(all = false) {
+        var tipe = (all) ? '&type=all' : '';
+
         $.ajax({
-            url: "{{ url('demografi/getSebaranUsiaPasien') }}",
+            url: "{{ url('demografi/getSebaranUsiaPasien') }}?awal=" + $('#tanggal_awal').val() + '&akhir=' + $('#tanggal_akhir').val() + tipe,
             method: "GET",
             success: function (res) {
                 var values_lk = [];
@@ -221,9 +285,11 @@
         })
     }
 
-    async function sebaranPendidikanPasien() {
+    async function sebaranPendidikanPasien(all = false) {
+        var tipe = (all) ? '&type=all' : '';
+
         $.ajax({
-            url: "{{ url('demografi/getSebaranPendidikanPasien') }}",
+            url: "{{ url('demografi/getSebaranPendidikanPasien') }}?awal=" + $('#tanggal_awal').val() + '&akhir=' + $('#tanggal_akhir').val() + tipe,
             method: "GET",
             success: function (res) {
                 var values_lk = [];
@@ -268,9 +334,11 @@
         })
     }
 
-    async function sebaranPekerjaanPasien() {
+    async function sebaranPekerjaanPasien(all = false) {
+        var tipe = (all) ? '&type=all' : '';
+
         $.ajax({
-            url: "{{ url('demografi/getSebaranPekerjaanPasien') }}",
+            url: "{{ url('demografi/getSebaranPekerjaanPasien') }}?awal=" + $('#tanggal_awal').val() + '&akhir=' + $('#tanggal_akhir').val() + tipe,
             method: "GET",
             success: function (res) {
                 var values_lk = [];
@@ -332,18 +400,60 @@
                         text: title
                     }
                 },
+                scales: {
+                    y: {
+                        weight: 1,
+                        ticks: {
+                            stepSize: 1
+                        },
+                        scaleLabel: {
+                            display: true,
+                            labelString: 'probability'
+                        }
+                    }
+                }
             },
         };
 
+        $('#' + element).remove();
+        $('#container-' + element).append("<canvas id='"+element+"'></canvas>");
         var destination = document.getElementById(element).getContext('2d');
         var chart = new Chart(destination, config)
     }
 
-    function generateColor() {
-        var r = Math.floor(Math.random() * 255);
-        var g = Math.floor(Math.random() * 255);
-        var b = Math.floor(Math.random() * 255);
-        return "rgb(" + r + "," + g + "," + b + ")";
+    $(document).on('click', '.modal-btn', function() {
+        var fromdata = $(this).data('from');
+        $('#fromdata').val("");
+        $('#fromdata').val(fromdata);
+        $('#demografiModal').modal('show');
+    })
+
+    $("#btn-filter").on('click', function() {
+        var fromdata = $('#fromdata').val();
+        filterData(fromdata);
+        $('#demografiModal').modal('hide');
+    })
+
+    function filterData(fromdata) {
+        switch(fromdata) {
+            case 'jeniskelamin':
+                sebaranJenisKelamin();
+                break;
+            case 'tipepasien':
+                sebaranTipePasien();
+                break;
+            case 'usiapasien':
+                sebaranUsiaPasien();
+                break;
+            case 'pendidikanpasien':
+                sebaranPendidikanPasien();
+                break;
+            case 'pekerjaanpasien':
+                sebaranPekerjaanPasien();
+                break;
+            default:
+                filterAllData();
+        }
     }
 </script>
 @endpush
