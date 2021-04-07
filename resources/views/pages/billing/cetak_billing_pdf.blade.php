@@ -123,6 +123,9 @@
             <td style="text-align: right; font-weight: bold; padding: 5px;">{{ number_format($subTotal) }}</td>
         </tr>
     </table>
+
+    <page></page>
+
     @php
     $subTotalFarmasi = 0;
     $subTotalBahan = 0;
