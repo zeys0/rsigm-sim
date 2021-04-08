@@ -8,6 +8,7 @@ use App\LogPendaftaranTemp;
 use App\LogSpesialis;
 use App\MasterInstalasi;
 use App\MasterPasienLuar;
+use App\MasterRas;
 use App\MasterUnit;
 use App\Pasien;
 use App\PasienPekerjaan;
@@ -69,7 +70,9 @@ class PasienController extends Controller
         $teknikRadiologiList = MasterTindakan::where('type', '=', 'Radiologi')->get();
         $pendidikanList = PasienPendidikan::get();
         $pekerjaanList = PasienPekerjaan::get();
-        return view('pages.pasien.editPasien', compact('instalasi', 'unit', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'pasien'));
+        $rasList = MasterRas::get();
+
+        return view('pages.pasien.editPasien', compact('instalasi', 'unit', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'pasien', 'rasList'));
     }
 
     public function update(Request $request, $id)
@@ -87,6 +90,7 @@ class PasienController extends Controller
             'status_pernikahan' => 'required',
             'telp' => 'required',
             'alergi' => 'required',
+            'ras_id' => 'required'
         ]);
 
         if (!$validated) {
@@ -122,6 +126,7 @@ class PasienController extends Controller
         $pasien->telp = $request->telp;
         $pasien->pekerjaan = $request->pekerjaan;
         $pasien->alergi = $request->alergi ?? '-';
+        $pasien->ras_id = $request->ras_id;
         $pasien->updated_at = now();
         $save = $pasien->save();
 

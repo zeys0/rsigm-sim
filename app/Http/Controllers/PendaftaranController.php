@@ -49,6 +49,7 @@ use App\LogRadiologi;
 use App\LogTindakan;
 use App\MasterDokterEksternal;
 use App\MasterPasienLuar;
+use App\MasterRas;
 use App\Models\LogType;
 use App\Repositories\LogPendaftaranRepository;
 use App\User;
@@ -157,8 +158,9 @@ class PendaftaranController extends Controller
         $pendidikanList         = PasienPendidikan::get();
         $pekerjaanList          = PasienPekerjaan::get();
         $id                     = $request->id;
+        $rasList                = MasterRas::get();
 
-        return view('pages.pasien.form_pendaftaran', compact('instalasi', 'unitIgd', 'unitRawatJalan', 'unitRawatInap', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id', 'unitKlinikIntegrasi', 'unitRadiologi'));
+        return view('pages.pasien.form_pendaftaran', compact('instalasi', 'unitIgd', 'unitRawatJalan', 'unitRawatInap', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id', 'unitKlinikIntegrasi', 'unitRadiologi', 'rasList'));
     }
 
     public function showFormDetailPasien(Request $request)

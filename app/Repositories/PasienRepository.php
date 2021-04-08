@@ -54,7 +54,8 @@ class PasienRepository
                 'alergi' => $request->alergi,
                 'kelurahan_id' => $request->kelurahan_id,
                 'pekerjaan_id' => $request->pekerjaan_id,
-                'pendidikan_id' => $request->pendidikan_id
+                'pendidikan_id' => $request->pendidikan_id,
+                'ras_id' => $request->ras_id,
             ]
         );
     }
