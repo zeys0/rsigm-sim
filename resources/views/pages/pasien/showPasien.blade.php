@@ -74,7 +74,7 @@
                             @endif
                             <span><i class="icon-drawer"></i>&nbsp;&nbsp;{{ $pasien->pasien_pekerjaan->pekerjaan}}</span><br />
                             <span><i class="icon-trophy"></i>&nbsp;&nbsp;{{ $pasien->pasien_pendidikan->pendidikan}}</span><br />
-                            <span><i class="icon-emotsmile"></i>&nbsp;&nbsp;{{ $pasien->ras->ras}}</span><br />
+                            <span><i class="icon-emotsmile"></i>&nbsp;&nbsp;{{ $pasien->ras->ras ?? '-'}}</span><br />
                         </div>
                         <div class="col-md-4 col-12">
                             <span><i class="icon-present"></i>&nbsp;&nbsp;{{ $pasien->tanggal_lahir}} (<span id="usia">0
