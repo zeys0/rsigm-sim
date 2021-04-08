@@ -72,7 +72,11 @@
                             <span><i class="icon-user"></i>&nbsp;&nbsp;Passport :
                                 <b>{{ $pasien->passport}}</b></span><br />
                             @endif
-                            <span><i class="icon-drawer"></i>&nbsp;&nbsp;{{ $pekerjaan->pekerjaan}}</span><br />
+                            <span><i class="icon-drawer"></i>&nbsp;&nbsp;{{ $pasien->pasien_pekerjaan->pekerjaan}}</span><br />
+                            <span><i class="icon-trophy"></i>&nbsp;&nbsp;{{ $pasien->pasien_pendidikan->pendidikan}}</span><br />
+                            <span><i class="icon-emotsmile"></i>&nbsp;&nbsp;{{ $pasien->ras->ras}}</span><br />
+                        </div>
+                        <div class="col-md-4 col-12">
                             <span><i class="icon-present"></i>&nbsp;&nbsp;{{ $pasien->tanggal_lahir}} (<span id="usia">0
                                     Tahun</span>)</span><br />
                             @if($pasien->kelamin == 'Laki-laki')
@@ -82,8 +86,6 @@
                             @endif
                             <span><i class="fas fa-heart"
                                     style="color: red;"></i>&nbsp;&nbsp;{{ $pasien->status_pernikahan}}</span><br />
-                        </div>
-                        <div class="col-md-4 col-12">
                             <span><i class="icon-phone"></i>&nbsp;&nbsp;{{ $pasien->telp }}</span><br />
                             <span><i class="icon-map"></i>&nbsp;&nbsp;{{ $pasien->alamat }}<br />
                                 <span id="alamat"></span></span>
@@ -111,7 +113,6 @@
 @push('javascript')
 <script>
     $(document).ready(function () {
-        refresh_data();
         var today = new Date();
         var tgl = "{{ $pasien->tanggal_lahir }}";
         tglLahir = new Date(tgl);

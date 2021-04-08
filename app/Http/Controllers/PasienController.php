@@ -56,10 +56,9 @@ class PasienController extends Controller
 
     public function show($id)
     {
-        $pasien = Pasien::find($id);
-        $pendidikan = PasienPendidikan::find($pasien->pendidikan_id);
-        $pekerjaan = PasienPekerjaan::find($pasien->pekerjaan_id);
-        return view('pages.pasien.showPasien', compact('pasien', 'pendidikan', 'pekerjaan'));
+        $pasien = Pasien::where('id', $id)->with(['ras', 'pasien_pendidikan', 'pasien_pekerjaan'])->first();
+        
+        return view('pages.pasien.showPasien', compact('pasien'));
     }
 
     public function edit($id)
