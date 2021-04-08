@@ -111,6 +111,51 @@
             <td style="text-align: right; font-weight: bold; padding: 5px;">{{ number_format($subTotal) }}</td>
         </tr>
     </table>
+    <table cellpadding="0" cellspacing="0" style="margin-top: 20px; border: 0;">
+        <tr>
+            <td rowspan="6" style="width: 418px; vertical-align: top;">
+                Terbilang : <br>
+                <b>{{ ucwords($data->hargaTerbilang) }} Rupiah</b>
+                <br>
+                <br>
+                Kasir
+                <br>
+                <br>
+                <br>
+                <b>{{ $data->namaKasir }}</b>
+            </td>
+            <td style="width: 150px; text-align: right; padding: 4px;">Total</td>
+            <td style="width: 6px; text-align: right; padding: 4px;">:</td>
+            <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
+                {{ number_format($data->totalTindakan + $data->totalFarmasi) }}
+            </td>
+        </tr>
+        <tr>
+            <td style="width: 150px; text-align: right; padding: 4px;">Diskon</td>
+            <td style="width: 6px; text-align: right; padding: 4px;">:</td>
+            <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
+                {{ number_format(($data->totalTindakan + $data->totalFarmasi) - $data->logBilling->pembayaran_diskon) }}</td>
+        </tr>
+        <tr>
+            <td style="width: 150px; text-align: right; padding: 4px;">Grand Total</td>
+            <td style="width: 6px; text-align: right; padding: 4px;">:</td>
+            <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
+                {{ number_format($data->totalSetelahDiskon) }}</td>
+        </tr>
+        <tr>
+            <td style="width: 150px; text-align: right; padding: 4px;">Bayar</td>
+            <td style="width: 6px; text-align: right; padding: 4px;">:</td>
+            <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
+                {{ number_format($data->logBilling->pembayaran_bersih) }}</td>
+        </tr>
+        <tr>
+            <td style="width: 150px; text-align: right; padding: 4px;">Kembali</td>
+            <td style="width: 6px; text-align: right; padding: 4px;">:</td>
+            <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
+                {{ number_format($data->logBilling->pembayaran_bersih - ($data->totalSetelahDiskon - ($data->totalSetelahDiskon - $data->logBilling->pembayaran_diskon))) }}
+            </td>
+        </tr>
+    </table>
     <page_footer>
         <table>
             <tr>
