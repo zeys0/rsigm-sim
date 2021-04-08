@@ -595,7 +595,7 @@ class PendaftaranService
                         ->where('tarif_jenis_id', '=', $tarifSpesialis)
                         ->with('masterTindakan')->first();
 
-        return LogTindakan::create(
+        LogTindakan::create(
             [ 
                 'log_pendaftaran_id' => $pendaftaran_id,
                 'log_type'          => 'Radiologi',
@@ -617,6 +617,12 @@ class PendaftaranService
                 'tarif'             => $masterTarif->tarif,
                 'tarif_pembulatan'  => $masterTarif->tarif_pembulatan, 
                 'user_id'           => Auth::user()->id
+            ]
+        );
+
+        return RiwayatPasien::where('log_pendaftaran_id', $pendaftaran_id)->where('log_type', 'Radiologi')->update(
+            [
+                'total_cost' => $masterTarif->tarif_pembulatan
             ]
         );
     }

@@ -464,11 +464,11 @@
             },
             columns: [
                 { data: 'DT_RowIndex', class: 'text-center',  width: '20px', orderable: false, searchable: false },
-                { data: 'log_pendaftaran.nomor_pendaftaran', class: 'text-center',  width: '130px' },
+                { data: 'nomor_pendaftaran', class: 'text-center',  width: '130px' },
                 { data: 'datetime', class: 'text-center',  width: '100px'},
-                { data: 'pasien.nomor_rm', class: 'text-center',  width: '100px' },
-                { data: 'pasien.nama' },
-                { data: 'pasien.kelamin'},
+                { data: 'no_rm', class: 'text-center',  width: '100px' },
+                { data: 'nama' },
+                { data: 'kelamin'},
                 { data: 'grand_total', class: 'text-right'},
                 { data: 'action', class: 'text-center',  width: '20px', orderable: false, searchable: false }
             ]
