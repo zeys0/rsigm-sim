@@ -71,13 +71,13 @@
                         <div class="col-md-3">
                             <div class="form-group">
                                 <label for="tanggal_awal">Tanggal Awal</label>
-                                <input type="date" class="form-control" name="tanggal_awal" id="tanggal_awal" value="{{ date('Y-m-01') }}">
+                                <input type="text" class="form-control tanggal" name="tanggal_awal" id="tanggal_awal" value="{{ date('d-m-Y') }}">
                             </div>
                         </div>
                         <div class="col-md-3">
                             <div class="form-group">
                                 <label for="tanggal_akhir">Tanggal Akhir</label>
-                                <input type="date" class="form-control" name="tanggal_akhir" id="tanggal_akhir" value="{{ date('Y-m-d') }}">
+                                <input type="text" class="form-control tanggal" name="tanggal_akhir" id="tanggal_akhir" value="{{ date('d-m-Y') }}">
                             </div>
                         </div>
                         <div class="col-md-3">
