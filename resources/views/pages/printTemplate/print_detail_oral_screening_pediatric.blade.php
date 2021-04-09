@@ -1,3 +1,11 @@
+<style>
+    table{
+        page-break-after: always!important;
+        page-break-before: always!important;
+        page-break-inside: auto!important;
+    }
+</style>
+
 <page backbottom="7mm" backtop="33mm" backleft="5mm" >
     <page_header >
         <table cellpadding="0" cellspacing="0">
@@ -233,22 +241,22 @@
             <td colspan="3" style="font-weight: bold; padding: 10px 0; border-bottom: solid 1px #009b4d;">EKSTRA ORAL (EO):</td>
         </tr>
         <tr>
-            <td style="width: 130px; padding: 10px 0;">Wajah</td>
+            <td style="width: 130px;">Wajah</td>
             <td style="width: 5px; text-align: center;">:</td>
             <td style="width: 555px;">{{ $information['wajah_simetris'] ?? '-' }}</td>
         </tr>
         <tr>
-            <td style="width: 10px; padding: 10px 0;">Pipi</td>
+            <td style="width: 10px;">Pipi</td>
             <td style="width: 5px; text-align: center;">:</td>
             <td>{{ $information['pipi_simetris'] ?? '-' }}</td>
         </tr>
         <tr>
-            <td style="width: 10px; padding: 10px 0;">Bibir</td>
+            <td style="width: 10px;">Bibir</td>
             <td style="width: 5px; text-align: center;">:</td>
             <td>{{ $information['bibir_simetris'] ?? '-' }}</td>
         </tr>
         <tr>
-            <td style="width: 10px; padding: 10px 0;">Limfenodu</td>
+            <td style="width: 10px;">Limfenodu</td>
             <td style="width: 5px; text-align: center;">:</td>
             <td>{{ $information['limfenodi_teraba'] ?? '-' }}</td>
         </tr>
@@ -256,58 +264,58 @@
             <td colspan="3" style="font-weight: bold; padding: 10px 0; border-bottom: solid 1px #009b4d;">INTRA ORAL (IO):</td>
         </tr>
         <tr>
-            <td style="padding: 10px 0;">Mukosa Pipi</td>
+            <td>Mukosa Pipi</td>
             <td style="width: 5px; text-align: center;">:</td>
             <td>{{ $information['mukosa_pipi_sehat'] ?? '-' }}</td>
         </tr>
         <tr>
-            <td style="padding: 10px 0;">Lidah</td>
+            <td>Lidah</td>
             <td style="width: 5px; text-align: center;">:</td>
             <td>{{ $information['lidah'] ?? '-' }}</td>
         </tr>
         <tr>
-            <td style="padding: 10px 0;">Mukosa Dasar Mulut</td>
+            <td>Mukosa Dasar Mulut</td>
             <td style="width: 5px; text-align: center;">:</td>
             <td>{{ $information['mukosa_dasar_mulut'] ?? '-' }}</td>
         </tr>
         <tr>
-            <td colspan="3" style="font-weight: bold; padding: 10px 0; border-bottom: solid 1px #009b4d;">MUKOSA MULUT:</td>
+            <td colspan="3" style="font-weight: bold; padding: 10px 0; border-bottom: solid 1px #009b4d;">MUKOSA MULUT</td>
         </tr>
         <tr>
             <td colspan="3" style="font-weight: bold; padding: 10px 0; border-bottom: solid 1px #009b4d;">ODONTOGRAM:</td>
         </tr>
         <tr>
-            <td style="width: 130px; padding: 10px 0;">Oklusi</td>
+            <td style="width: 130px;">Oklusi</td>
             <td style="width: 5px; text-align: center;">:</td>
             <td style="width: 555px;">{{ $information['oklusi'] ?? '-' }}</td>
         </tr>
         <tr>
-            <td style="width: 130px; padding: 10px 0;">Torus Palatinus</td>
+            <td style="width: 130px;">Torus Palatinus</td>
             <td style="width: 5px; text-align: center;">:</td>
             <td style="width: 555px;">{{ $information['torus_palatinus'] ?? '-' }}</td>
         </tr>
         <tr>
-            <td style="width: 130px; padding: 10px 0;">Torus Mandibularis</td>
+            <td style="width: 130px;">Torus Mandibularis</td>
             <td style="width: 5px; text-align: center;">:</td>
             <td style="width: 555px;">{{ $information['torus_mandibularis'] ?? '-' }}</td>
         </tr>
         <tr>
-            <td style="width: 130px; padding: 10px 0;">Palatum</td>
+            <td style="width: 130px;">Palatum</td>
             <td style="width: 5px; text-align: center;">:</td>
             <td style="width: 555px;">{{ $information['palatum'] ?? '-' }}</td>
         </tr>
         <tr>
-            <td style="width: 130px; padding: 10px 0;">Diasterma</td>
+            <td style="width: 130px;">Diasterma</td>
             <td style="width: 5px; text-align: center;">:</td>
             <td style="width: 555px;">{{ $information['diastema'] ?? '-' }} : {{ $information['catatan_diastema'] ?? '-'}}</td>
         </tr>
         <tr>
-            <td style="width: 130px; padding: 10px 0;">Gigi Anomali</td>
+            <td style="width: 130px;">Gigi Anomali</td>
             <td style="width: 5px; text-align: center;">:</td>
             <td style="width: 555px;">{{ $information['gigi_anomali'] ?? '-' }} : {{ $information['catatan_gigi_anomali'] ?? '-'}}</td>
         </tr>
         <tr>
-            <td style="width: 130px; padding: 10px 0;">Lain-lain</td>
+            <td style="width: 130px;">Lain-lain</td>
             <td style="width: 5px; text-align: center;">:</td>
             <td style="width: 555px;">{{ $information['mukosa_mulut_catatan_lain_lain'] ?? '-' }}</td>
         </tr>
@@ -697,6 +705,154 @@
         <tr>
             <td colspan="3"><img src="images/{{ (isset($information['d_topik_kebutuhan_edukasi_pasien_manajemen_nyeri']) && $information['d_topik_kebutuhan_edukasi_pasien_manajemen_nyeri'] == 'on') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Manajemen Nyeri</td>
             <td><img src="images/{{ (isset($information['d_topik_kebutuhan_edukasi_pasien_lainnya']) && $information['d_topik_kebutuhan_edukasi_pasien_lainnya'] == 'on') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Lainnya {{ $information['kebutuhan_edukasi_pasien_catatan_lainnya_khusus'] ?? ''}}</td>
+        </tr>
+    </table>
+
+    <table>
+        <tr> 
+            <td colspan="3" style="border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; margin: 10px;width: 700px;"> <b style="margin-left: 10px;">PSIKO-SOSIO-SPIRITUAL-EKONOMI</b></td>
+        </tr>
+        <tr>
+            <td colspan="3" style="font-weight: bold; padding: 10px 0; border-bottom: solid 1px #009b4d;width: 700px;">STATUS PSIKOLOGI:</td>
+        </tr>
+        <tr>
+            <td><img src="images/{{ (isset($information['status_psikologi_marah']) && $information['status_psikologi_marah'] == 'on') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Marah</td>
+            <td><img src="images/{{ (isset($information['status_psikologi_depresi']) && $information['status_psikologi_depresi'] == 'on') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Depresi</td>
+            <td><img src="images/{{ (isset($information['status_psikologi_tidak_ada_masalah']) && $information['status_psikologi_tidak_ada_masalah'] == 'on') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Tidak Ada Masalah</td>
+        </tr>
+        <tr>
+            <td><img src="images/{{ (isset($information['status_psikologi_takut']) && $information['status_psikologi_takut'] == 'on') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Takut</td>
+            <td><img src="images/{{ (isset($information['status_psikologi_gelisah']) && $information['status_psikologi_gelisah'] == 'on') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Gelisah</td>
+            <td><img src="images/{{ (isset($information['status_psikologi_lain']) && $information['status_psikologi_lain'] == 'on') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Lain-lain</td>
+        </tr>
+        <tr>
+            <td><img src="images/{{ (isset($information['status_psikologi_cemas']) && $information['status_psikologi_cemas'] == 'on') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Cemas</td>
+            <td><img src="images/{{ (isset($information['status_psikologi_kecenderungan']) && $information['status_psikologi_kecenderungan'] == 'on') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Kecenderungan Bunuh Diri</td>
+        </tr>
+        <tr>
+            <td style="padding-top: 10px;">Gangguan Jiwa</td>
+            <td style="padding-top: 10px;"><img src="images/{{ (isset($information['gangguan_jiwa']) && $information['gangguan_jiwa'] == 'gangguan_jiwa_tidak') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Tidak</td>
+            <td style="padding-top: 10px;"><img src="images/{{ (isset($information['gangguan_jiwa']) && $information['gangguan_jiwa'] == 'gangguan_jiwa_ya') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Iya, Ket: {{ $information['keterangan_khusus_gangguan_jiwa'] ?? '-' }}</td>
+        </tr>
+        <tr>
+            <td style="padding-top: 10px;" valign="top">Motivasi Menerima Informasi</td>
+            <td style="padding-top: 10px;" valign="top">
+                <img src="images/{{ (isset($information['motivasi_menerima_informasi']) && $information['motivasi_menerima_informasi'] == 'motivasi_menerima_informasi_siap') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Siap<br>
+                <img src="images/{{ (isset($information['motivasi_menerima_informasi']) && $information['motivasi_menerima_informasi'] == 'motivasi_menerima_informasi_ragu') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Ragu-ragu
+            </td>
+            <td style="padding-top: 10px;" valign="top">
+                <img src="images/{{ (isset($information['motivasi_menerima_informasi']) && $information['motivasi_menerima_informasi'] == 'motivasi_menerima_informasi_tidak_siap') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Tidak Siap<br>
+                <img src="images/{{ (isset($information['motivasi_menerima_informasi']) && $information['motivasi_menerima_informasi'] == 'motivasi_menerima_informasi_tidak_mau') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Tidak Mau
+            </td>
+        </tr>
+        <tr>
+            <td style="padding-top: 10px;" valign="top">Status Pernikahan</td>
+            <td style="padding-top: 10px;" valign="top">
+                <img src="images/{{ (isset($information['status_pernikahan']) && $information['status_pernikahan'] == 'status_pernikahan_lajang') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Lajang<br>
+                <img src="images/{{ (isset($information['status_pernikahan']) && $information['status_pernikahan'] == 'status_pernikahan_menikah') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Menikah<br>
+            </td>
+            <td style="padding-top: 10px;" valign="top">
+                <img src="images/{{ (isset($information['status_pernikahan']) && $information['status_pernikahan'] == 'status_pernikahan_cerai') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Cerai Tinggal Bersama Keluarga<br>
+                <img src="images/{{ (isset($information['status_pernikahan']) && $information['status_pernikahan'] == 'status_pernikahan_ya') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Ya<br>
+                <img src="images/{{ (isset($information['status_pernikahan']) && $information['status_pernikahan'] == 'status_pernikahan_tidak') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Tidak, {{ $information['catatan_jelaskan'] ?? '-' }}
+            </td>
+        </tr>
+        <tr>
+            <td style="padding-top: 10px;" valign="top">Riwayat Kebiasaan </td>
+            <td style="padding-top: 10px;" valign="top">
+                <img src="images/{{ (isset($information['riwayat_kebiasaan']) && $information['riwayat_kebiasaan'] == 'riwayat_kebiasaan_merokok') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Meroko<br>
+                <img src="images/{{ (isset($information['riwayat_kebiasaan']) && $information['riwayat_kebiasaan'] == 'riwayat_kebiasaan_alkohol') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Alkohol<br>
+                <img src="images/{{ (isset($information['riwayat_kebiasaan']) && $information['riwayat_kebiasaan'] == 'riwayat_kebiasaan_tidak_ada') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Tidak Ada
+            </td>
+            <td style="padding-top: 10px;" valign="top">
+                <img src="images/{{ (isset($information['riwayat_kebiasaan']) && $information['riwayat_kebiasaan'] == 'riwayat_kebiasaan_lainnya') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Lainnya<br>
+                Jenis dan Jumlah Per Hari:<br> {{ $information['riwayat_kebiasaan_catatan_lainnya_khusus'] ?? '-' }}
+            </td>
+        </tr>
+        <tr>
+            <td style="padding-top: 10px;" valign="top">Hambatan Fisik </td>
+            <td style="padding-top: 10px;" valign="top">
+                <img src="images/{{ (isset($information['hambatan_fisik']) && $information['hambatan_fisik'] == 'hambatan_fisik_pendengaran') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Pendengaran<br>
+                <img src="images/{{ (isset($information['hambatan_fisik']) && $information['hambatan_fisik'] == 'hambatan_fisik_bicara') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Bicara<br>
+            </td>
+            <td style="padding-top: 10px;" valign="top">
+                <img src="images/{{ (isset($information['hambatan_fisik']) && $information['hambatan_fisik'] == 'hambatan_fisik_penglihatan') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Penglihatan<br>
+                <img src="images/{{ (isset($information['hambatan_fisik']) && $information['hambatan_fisik'] == 'hambatan_fisik_tidak_ada') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Tidak Ada
+            </td>
+        </tr>
+        <tr>
+            <td style="padding-top: 10px;" valign="top">Hambatan Kognitif </td>
+            <td style="padding-top: 10px;" valign="top">
+                <img src="images/{{ (isset($information['hambatan_kognitif']) && $information['hambatan_kognitif'] == 'hambatan_kognitif_ada') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Ada {{ $information['hambatan_kognitif_catatan'] ?? '' }}<br>
+            </td>
+            <td style="padding-top: 10px;" valign="top">
+                <img src="images/{{ (isset($information['hambatan_kognitif']) && $information['hambatan_kognitif'] == 'hambatan_kognitif_tidak_ada') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Tidak Ada
+            </td>
+        </tr>
+        <tr>
+            <td style="padding-top: 10px;" valign="top">Hambatan Sosial </td>
+            <td style="padding-top: 10px;" valign="top">
+                <img src="images/{{ (isset($information['hambatan_sosial_budaya']) && $information['hambatan_sosial_budaya'] == 'on') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Budaya<br>
+                {{ $information['catatan_budaya'] ?? '' }}
+            </td>
+            <td style="padding-top: 10px;" valign="top">
+                <img src="images/{{ (isset($information['hambatan_sosial_kepercayaan']) && $information['hambatan_sosial_kepercayaan'] == 'on') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Kepercayaan<br>
+                {{ $information['catatan_kepercayaan'] ?? '' }}
+            </td>
+        </tr>
+        <tr>
+            <td style="padding-top: 10px;" valign="top">Kebiasaan Teratur Beribadah </td>
+            <td style="padding-top: 10px;" valign="top">
+                <img src="images/{{ (isset($information['kebiasaan_teratur_beribadah']) && $information['kebiasaan_teratur_beribadah'] == 'kebiasaan_teratur_beribadah_ya') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Iya<br>
+            </td>
+            <td style="padding-top: 10px;" valign="top">
+                <img src="images/{{ (isset($information['kebiasaan_teratur_beribadah']) && $information['kebiasaan_teratur_beribadah'] == 'kebiasaan_teratur_beribadah_tidak') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Tidak<br>
+            </td>
+        </tr>
+        <tr>
+            <td style="padding-top: 10px;" valign="top">Keyakinan dan Nilai-Nilai Pribadi</td>
+            <td style="padding-top: 10px;" valign="top">
+                <img src="images/{{ (isset($information['keyakinan_dan_nilai_nilai_pribadi']) && $information['keyakinan_dan_nilai_nilai_pribadi'] == 'Tidak ada kebutuhan khusus') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Tidak ada kebutuhan khusus<br>
+            </td>
+            <td style="padding-top: 10px;" valign="top">
+                <img src="images/{{ (isset($information['keyakinan_dan_nilai_nilai_pribadi']) && $information['keyakinan_dan_nilai_nilai_pribadi'] == 'Ada kebutuhan khusus terkait (tandai pilihan)') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Ada kebutuhan khusus terkait<br>
+            </td>
+        </tr>
+        <tr>
+            <td style="padding-top: 10px;" valign="top">a. Perawatan dilakukan<br>oleh dokter berjenis kelamin</td>
+            <td style="padding-top: 10px;" valign="top">
+                <img src="images/{{ (isset($information['a_perawatan_dilakukan_oleh_dokter_berjenis_kelamin']) && $information['a_perawatan_dilakukan_oleh_dokter_berjenis_kelamin'] == 'a_perawatan_dilakukan_oleh_dokter_berjenis_kelamin_perempuan') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Perempuan<br>
+            </td>
+            <td style="padding-top: 10px;" valign="top">
+                <img src="images/{{ (isset($information['a_perawatan_dilakukan_oleh_dokter_berjenis_kelamin']) && $information['a_perawatan_dilakukan_oleh_dokter_berjenis_kelamin'] == 'a_perawatan_dilakukan_oleh_dokter_berjenis_kelamin_laki') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Laki-laki<br>
+            </td>
+        </tr>
+        <tr>
+            <td style="padding-top: 10px;" valign="top">b. Menolak perawatan hari tertentu</td>
+            <td style="padding-top: 10px;" valign="top">
+                <img src="images/{{ (isset($information['b_menolak_perawatan_hari_tertentu']) && $information['b_menolak_perawatan_hari_tertentu'] == 'b_menolak_perawatan_hari_tertentu_ya') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Iya {{ $information['catatan_sebutkan_hari'] ?? '' }}<br>
+            </td>
+            <td style="padding-top: 10px;" valign="top">
+                <img src="images/{{ (isset($information['b_menolak_perawatan_hari_tertentu']) && $information['b_menolak_perawatan_hari_tertentu'] == 'b_menolak_perawatan_hari_tertentu_tidak') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Tidak<br>
+            </td>
+        </tr>
+        <tr>
+            <td style="padding-top: 10px;" valign="top">Menolak makanan tertentu</td>
+            <td style="padding-top: 10px;" valign="top">
+                <img src="images/{{ (isset($information['menolak_makanan_tertentu']) && $information['menolak_makanan_tertentu'] == 'Ya (sebutkan)') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Iya {{ $information['catatan_sebutkan'] ?? '' }}<br>
+            </td>
+            <td style="padding-top: 10px;" valign="top">
+                <img src="images/{{ (isset($information['menolak_makanan_tertentu']) && $information['menolak_makanan_tertentu'] == 'Tidak') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Tidak<br>
+            </td>
+        </tr>
+        <tr>
+            <td style="padding-top: 10px;" valign="top">Bahasa yang diakui</td>
+            <td style="padding-top: 10px;" valign="top">{{ $information['bahasa_yang_diakui'] ?? '-' }}</td>
+        </tr>
+        <tr>
+            <td style="padding-top: 10px;" valign="top">Ekonomi</td>
+            <td style="padding-top: 10px;" valign="top"><img src="images/{{ (isset($information['ekonomi']) && $information['ekonomi'] == 'ekonomi_baik') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Baik <img src="images/{{ (isset($information['ekonomi']) && $information['ekonomi'] == 'ekonomi_sedang') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;margin-left: 45px;"> Sedang</td>
+            <td style="padding-top: 10px;" valign="top"><img src="images/{{ (isset($information['ekonomi']) && $information['ekonomi'] == 'ekonomi_rendah') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Rendah</td>
         </tr>
     </table>
     
