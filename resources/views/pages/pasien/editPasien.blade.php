@@ -226,6 +226,20 @@
                                     </div>
                                 </div>
                                 <div class="form-group form-inline">
+                                    <label class="col-md-4 col-form-label" style="text-align: left;">Ras Pasien</label>
+                                    <div class="col-md-8 p-0">
+                                        <select id="ras_id" name="ras_id"
+                                            class="form-group input-full required select2 custom-select"
+                                            style="width: 100%;">
+                                            @foreach($rasList as $ras)
+                                            <option value="{{ $ras->id }}" @if($ras->id ==
+                                                $pasien->ras_id) selected="selected"
+                                                @endif>{{ $ras->ras }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group form-inline">
                                     <label class="col-md-4 col-form-label" style="text-align: left;">Pendidikan
                                         Terakhir</label>
                                     <div class="col-md-8 p-0">

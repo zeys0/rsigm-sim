@@ -31,7 +31,8 @@ class Pasien extends Model
         'pekerjaan_id',
         'kelurahan_id',
         'created_at',
-        'old_id'
+        'old_id',
+        'ras_id'
     ];
 
     protected $hidden = [
@@ -64,5 +65,10 @@ class Pasien extends Model
     public function wilayah_kelurahan()
     {
         return $this->belongsTo('App\WilayahKelurahan', 'kelurahan_id', 'id');
+    }
+
+    public function ras()
+    {
+        return $this->belongsTo('App\MasterRas', 'ras_id', 'id');
     }
 }

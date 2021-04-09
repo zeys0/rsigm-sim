@@ -295,7 +295,6 @@
                 id: id
             },
             success: function (response) {
-                console.log(response);
                 $.each(response.data, function (index, value) {
                     if (value.users_menu.menu_is_main != '0') {
                         $('.submenuid-' + value.users_menu.id).prop('checked',

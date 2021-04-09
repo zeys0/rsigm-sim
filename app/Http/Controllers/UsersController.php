@@ -406,6 +406,14 @@ class UsersController extends Controller
         $unique             = array_unique($cleanSpaces);
         $duplicates         = array_diff_assoc($cleanSpaces, $unique);
         $duplicates         = array_unique($duplicates);
+
+        // foreach($dataUsersSubMenu as $menu) {
+        //     if ($menu->menu_is_main == null) {
+        //         print_r($menu);
+        //     }
+        // }
+
+        // die;
         if ($request->ajax()) {
             return DataTables::of($dataUser)
                 ->addColumn(
