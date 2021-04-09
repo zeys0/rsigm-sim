@@ -414,8 +414,12 @@ class BillingController extends Controller
 
         $hargaSetelahDiskon = $totalHargaTindakan - ($totalHargaTindakan - $data['data']->logBilling->pembayaran_diskon);
 
+        $data['data']->totalTindakan = $totalHargaTindakan;
+        $data['data']->totalFarmasi = $totalHargaFarmasi;
+        $data['data']->totalSetelahDiskon = $hargaSetelahDiskon;
+
         $terbilang = new Terbilang;
-        $data['data']->hargaTerbilang = $terbilang->make($hargaSetelahDiskon + $totalHargaFarmasi);
+        $data['data']->hargaTerbilang = $terbilang->make($hargaSetelahDiskon);
         $data['data']->namaKasir = Auth::user()->name;
         $data['data']->namaDokter =  str_replace(['[', '"', ']'], '', implode(',', $dokterName));
         $data['dataDetail'] = json_decode($data['data']);
