@@ -173,13 +173,22 @@ class PendaftaranController extends Controller
 
     public function dataPendaftaranPasien(Request $request)
     {
-        $tanggalSekarang = date("Y-m-d");
-        $idPendaftaranPasien = RiwayatPasien::where('log_status', '<>', 'Done')->groupBy('log_pendaftaran_id', 'log_status')->distinct('log_pendaftaran_id')->pluck('log_pendaftaran_id')->toArray();
+        $tanggalAwal = date('Y-m-d', strtotime($request->tanggal_awal));
+        $tanggalAkhir = date('Y-m-d', strtotime($request->tanggal_akhir));
+        $pasienType = $request->pasien_type;
 
-        $dataPendaftaranPasien = LogPendaftaran::whereDate('datetime', $tanggalSekarang)
-            ->orWhereIn('log_pendaftaran.id', $idPendaftaranPasien)
-            ->with(['pasien', 'pasien_luar'])
-            ->with('master_instalasi');
+        if ($pasienType != 'all') {
+            $dataPendaftaranPasien = LogPendaftaran::whereDate('datetime', '>=', $tanggalAwal)
+                ->whereDate('datetime','<=', $tanggalAkhir)
+                ->where('pasien_type', $pasienType)
+                ->with(['pasien', 'pasien_luar'])
+                ->with('master_instalasi');
+        } else {
+            $dataPendaftaranPasien = LogPendaftaran::whereDate('datetime', '>=', $tanggalAwal)
+                ->whereDate('datetime','<=', $tanggalAkhir)
+                ->with(['pasien', 'pasien_luar'])
+                ->with('master_instalasi');
+        }
 
         return Datatables::of($dataPendaftaranPasien)
             ->addColumn(
