@@ -316,7 +316,7 @@ class PendaftaranController extends Controller
                     return response()->json($response);
                 }
             } else {
-                $pendaftaranService->validateNewPasien($request);
+                $pendaftaranService->validateNewPasienLuar($request);
                 $pendaftaranId = $pendaftaranService->createPendaftaran($request);
             }
             DB::commit();

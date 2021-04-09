@@ -99,12 +99,21 @@
                                                             value="{{ number_format(array_sum($total)) }}">
                                                     </div>
                                                 </div>
-                                                <div class="col-md-12 mt-4">
-                                                    <button class="ml-1 btn btn-success btn-lg float-right" type="button" id="btn-simpan-farmasi">Simpan data</button>
-                                                    <a href="{{ url('pendaftaran') }}" class="mr-1 btn btn-lg btn-warning text-white float-right">Batal</a>
+                                            </div>
+                                        </div>
+                                        @if($riwayatPasien->log_status != 'Done')
+                                        <div class="row" id="action-btn-farmasi">
+                                            <div class="col-md-12 mt-4">
+                                                <div class="form-group form-inline" style="margin-top: 20px; justify-content: space-between;">
+                                                    <div>
+                                                        <a href="{{ url('pendaftaran') }}" class="btn btn-lg btn-warning text-white btn-batal-farmasi">Batal</a>
+                                                        <button class="btn btn-secondary btn-lg" type="button" id="btn-simpan-farmasi">Simpan</button>
+                                                    </div>
+                                                    <button class="btn btn-success btn-lg float-right" type="button" id="btn-finalisasi-farmasi">Finalisasi</button>
                                                 </div>
                                             </div>
                                         </div>
+                                        @endif
                                     @endif
                                 </div>
                             </div> 
@@ -159,10 +168,39 @@
 @push('javascript')
 
 <script>
-    $('#btn-simpan-farmasi').on('click', function () {
+    $('#btn-simpan-farmasi').on('click', function() {
+        $('#overlay').show();
+        var form_data = $('#farmasi-form').serialize() + '&status=Ready';
+        $.ajax({
+            url: "{{ url('farmasi/simpan') }}",
+            type: "POST",
+            data: form_data,
+            success: function (response) {
+                if (response.status) {
+                    $('#overlay').hide();
+                    swal({
+                        title: response.message,
+                        type: 'success',
+                        icon: 'success'
+                    });
+                    location.reload();
+                } else {
+                    $('#overlay').hide();
+                    swal({
+                        title: response.message,
+                        type: 'error',
+                        icon: 'error' 
+                    });
+                    location.reload();
+                }
+            }
+        })
+    })
+
+    $('#btn-finalisasi-farmasi').on('click', function () {
         swal({
-            title: "Apakah Anda yakin menyimpan data?",
-            text: "Data yang sudah tersimpan sudah tidak bisa diedit lagi",
+            title: "Apakah Anda yakin finalisasi data?",
+            text: "Data yang sudah terfinalisasi sudah tidak bisa diedit lagi",
             icon: "warning",
             type: "warning",
             showCancelButton: true,
@@ -174,14 +212,14 @@
                     className: 'btn btn-warning'
                 },
                 confirm: {
-                    text: 'Simpan',
+                    text: 'Finalisasi',
                     className: 'btn btn-success'
                 }
             }
         }).then((Confirm)=>{
             if(Confirm) {
                 $('#overlay').show();
-                var form_data = $('#farmasi-form').serialize();
+                var form_data = $('#farmasi-form').serialize() + '&status=Done';
                 $.ajax({
                     url: "{{ url('farmasi/simpan') }}",
                     type: "POST",
@@ -211,12 +249,6 @@
         })
         
     });
-
-    @if($riwayatPasien->log_status == 'Done')
-        $('#btn-simpan-farmasi').attr("disabled", true);
-    @else 
-        $('#btn-simpan-farmasi').attr("disabled", false);
-    @endif
 
     @foreach ($dataObat as $obat)
 

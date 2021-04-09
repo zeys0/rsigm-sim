@@ -182,7 +182,7 @@ class FarmasiController extends Controller
                 RiwayatPasien::where('id', $request->riwayatPasienId)
                     ->update(
                         [
-                            'log_status' => 'Done'
+                            'log_status' => $request->status
                         ]
                     );
             }

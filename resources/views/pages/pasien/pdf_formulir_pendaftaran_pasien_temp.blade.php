@@ -29,7 +29,7 @@
 </head>
 
 <body style="font-size: 14px;">
-    <table cellpadding="0" cellspacing="0">
+    <table cellpadding="0" cellspacing="0" style="margin-left: 30px;">
       <tr>
         <td style="width: 90px; ">
             <img src="assets/img/logo.png" style="width: 90px; margin: 10px;">
