@@ -423,7 +423,280 @@
     </table>
     <table style="margin-top: 20px;">
         <tr> 
-            <td colspan="3" style="border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; margin: 10px;width: 700px;"> <b style="margin-left: 10px;">B. PERAWAT</b></td>
+            <td colspan="2" style="border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; margin: 10px;width: 700px;"> <b style="margin-left: 10px;">B. PERAWAT</b></td>
+        </tr>
+        <tr>
+            <td style="font-weight: bold; padding: 10px 0; border-bottom: solid 1px #009b4d;width: 350px;">SKRINING NYERI:</td>
+            <td style="font-weight: bold; padding: 10px 0; border-bottom: solid 1px #009b4d;width: 350px;">ASESMEN NYERI:</td>
+        </tr>
+        <tr>
+            <td style="padding: 10px 5px;">
+                <img src="images/{{ (isset($information['perawat_skrining_nyeri']) && $information['perawat_skrining_nyeri'] == 'Tidak Nyeri') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Tidak Nyeri <br>
+                <img src="images/{{ (isset($information['perawat_skrining_nyeri']) && $information['perawat_skrining_nyeri'] == 'Nyeri Kronis') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Nyeri Kronis <br>
+                <img src="images/{{ (isset($information['perawat_skrining_nyeri']) && $information['perawat_skrining_nyeri'] == 'Nyeri Akut') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Nyeri Akut <br>
+            </td>
+        </tr>
+        <tr>
+            <td style="padding-bottom: 10px;">
+                <table>
+                    <tr>
+                        <td style="width:100px">Skala Nyeri</td>
+                        <td style="width:10px">:</td>
+                        <td>{{ $information['skala_nyeri'] ?? '-'}}</td>
+                    </tr>
+                    <tr>
+                        <td>Durasi</td>
+                        <td>:</td>
+                        <td>{{ $information['durasi'] ?? '-'}}</td>
+                    </tr>
+                    <tr>
+                        <td>Lokasi</td>
+                        <td>:</td>
+                        <td>{{ $information['lokasi'] ?? '-'}}</td>
+                    </tr>
+                    <tr>
+                        <td>Frekuensi</td>
+                        <td>:</td>
+                        <td>{{ $information['frekuensi'] ?? '-'}}</td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td><b>Nyeri Hilang Bila</b></td>
+        </tr>
+        <tr>
+            <td style="padding: 10px 5px;">
+                <img src="images/{{ (isset($information['nyeri_hilang_bila_minum_obat']) && $information['nyeri_hilang_bila_minum_obat'] == 'on') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Minum Obat <br>
+                <img src="images/{{ (isset($information['nyeri_hilang_bila_mendengar_musik']) && $information['nyeri_hilang_bila_mendengar_musik'] == 'on') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Mendengarkan Musik <br>
+                <img src="images/{{ (isset($information['nyeri_hilang_bila_istirahat']) && $information['nyeri_hilang_bila_istirahat'] == 'on') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Istirahat <br>
+                <img src="images/{{ (isset($information['nyeri_hilang_bila_berubah_posisi']) && $information['nyeri_hilang_bila_berubah_posisi'] == 'on') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Berubah Posisi/ Tidur <br>
+                <img src="images/{{ (isset($information['nyeri_hilang_bila_lain']) && $information['nyeri_hilang_bila_lain'] == 'on') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Lain-lain <br>
+                <img src="images/{{ (isset($information['nyeri_hilang_bila_pemeriksaan']) && $information['nyeri_hilang_bila_pemeriksaan'] == 'on') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Pemeriksaan Intensif Nyeri <br>
+            </td>
+        </tr>
+    </table>
+    <table>
+        <tr>
+            <td style="width: 100px;">Perkusi</td>
+            <td style="width: 10px;">:</td>
+            <td style="width: 60px;"><img src="images/{{ (isset($information['perkusi']) && $information['perkusi'] == 'Sakit') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Sakit</td>
+            <td style="padding-left: 10px; width: 100px;"><img src="images/{{ (isset($information['perkusi']) && $information['perkusi'] == 'Tidak Sakit') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Tidak Sakit</td>
+        </tr>
+        <tr>
+            <td>Tes Sensitifitas</td>
+            <td>:</td>
+            <td><img src="images/{{ (isset($information['tes_sensitifitas']) && $information['tes_sensitifitas'] == 'Sakit') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Sakit</td>
+            <td style="padding-left: 10px"><img src="images/{{ (isset($information['tes_sensitifitas']) && $information['tes_sensitifitas'] == 'Tidak Sakit') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Tidak Sakit</td>
+        </tr>
+        <tr>
+            <td>Tes Angin</td>
+            <td>:</td>
+            <td><img src="images/{{ (isset($information['tes_angin_sakit']) && $information['tes_angin_sakit'] == 'Sakit') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Sakit</td>
+            <td style="padding-left: 10px"><img src="images/{{ (isset($information['tes_angin_sakit']) && $information['tes_angin_sakit'] == 'Tidak Sakit') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Tidak Sakit</td>
+        </tr>
+    </table>
+    <table>
+        <tr>
+            <td colspan="2" style="font-weight: bold; padding: 10px 0; border-bottom: solid 1px #009b4d;">STATUS FUNGSIONAL:</td>
+        </tr>
+        <tr>
+            <td style="padding-top: 10px;">
+                <img src="images/{{ (isset($information['status_fungsional']) && $information['status_fungsional'] == 'Mandiri') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Mandiri <br>
+                <img src="images/{{ (isset($information['status_fungsional']) && $information['status_fungsional'] == 'Perlu bantuan, Sebutkan') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Perlu Bantuan, Sebutkan {{ $information['status_fungsional_catatan'] ?? '' }}<br>
+                <img src="images/{{ (isset($information['status_fungsional']) && $information['status_fungsional'] == 'Ketergantungan total, dilaporkan kedokter pukul') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Ketergantungan total, dilaporkan kedokter pukul {{ $information['status_fungsional_pukul'] ?? '' }} WIB<br>
+            </td>
+        </tr>
+    </table>
+
+    <!-- TABLE BERBEDA -->
+    <table>
+        <tr>
+            <td colspan="1" style="font-weight: bold; padding: 10px 0; border-bottom: solid 1px #009b4d;width: 700px;">ASESMEN RESIKO JATUH ANAK<br>BERDASARKAN PENILAIAN Skala Jatuh Humpty Dumpty:</td>
+        </tr>
+        <tr>
+            <td style="padding-top: 10px;">
+                <table border="0.5" cellspacing="0" cellpadding="1">
+                    <tr>
+                        <td style="width: 200px; text-align: center; font-weight: bold;">Parameter</td>
+                        <td style="width: 250px; text-align: center; font-weight: bold;">Kriteria</td>
+                        <td style="width: 50px; text-align: center; font-weight: bold;">Nilai</td>
+                        <td style="width: 150px; text-align: center; font-weight: bold;">Skor</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="4">Usia</td>
+                        <td>&lt; 3 Tahun</td>
+                        <td style="text-align: center">4</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>3 - 7 Tahun</td>
+                        <td style="text-align: center">3</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>7 - 13 Tahun</td>
+                        <td style="text-align: center">2</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>&rt; 13 Tahun</td>
+                        <td style="text-align: center">1</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2">Jenis Kelamin</td>
+                        <td>Laki-laki</td>
+                        <td style="text-align: center">2</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>Perempuan</td>
+                        <td style="text-align: center">1</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td rowspan="4">Diagnosis</td>
+                        <td>Diagnosis Neurologi</td>
+                        <td style="text-align: center">4</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>Perubahan Oksigensi (diagnosis<br>respiratori, dehidrasi<br>anemia, anoreksia, sinkop<br>pusing, dll)</td>
+                        <td style="text-align: center">3</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>Gangguan perilaku/ psikiatri</td>
+                        <td style="text-align: center">2</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>Diagnosis lainnya</td>
+                        <td style="text-align: center">1</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td rowspan="3">Gangguan Kognitif</td>
+                        <td>Tidak menyadari keterbatasan lainnya</td>
+                        <td style="text-align: center">3</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>Lupakan adanya keterbatasan</td>
+                        <td style="text-align: center">2</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>Orientasi baik terhadap diri sendiri</td>
+                        <td style="text-align: center">1</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td rowspan="4">Faktor Lingkungan</td>
+                        <td>Riwayat jatuh/ bayi diletakan<br>di tempat tidur dewasa</td>
+                        <td style="text-align: center">4</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>Pasien menggunakan alat bantu/<br>bayi diletakan di dalam<br>tempat tidur bayi/<br>perabot rumah</td>
+                        <td style="text-align: center">3</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>Pasien diletakan pada tempat tidur</td>
+                        <td style="text-align: center">2</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>Area di luar rumah sakit</td>
+                        <td style="text-align: center">1</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td rowspan="3">Pembedahan/ sedasi/ <br>anestesi</td>
+                        <td>Dalam 24 jam</td>
+                        <td style="text-align: center">3</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>Dalam 48 jam</td>
+                        <td style="text-align: center">2</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>&rt; 48 jam dan tidak menjalani<br>pembedahan/ sedasi/ anestesi</td>
+                        <td style="text-align: center">1</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td rowspan="3">Penggunaan medika mantosa</td>
+                        <td>Penggunaan multiple sedative, <br>obat hypnosis, barbiturate<br>fenotiazi, antidepresan, <br>pencahar, diuretic, narkosa</td>
+                        <td style="text-align: center">3</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>Penggunaan obat salah satu di atas</td>
+                        <td style="text-align: center">2</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>Penggunaan medikasi lainnya/ <br>tidak ada madikasi</td>
+                        <td style="text-align: center">1</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td colspan="3" style="text-align: center; font-weight: bold;">Jumlah skor Humpty Dumpty</td>
+                        <td></td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td>~ Skor Penilaian Resiko Jatuh (skor minimum: 7, skor maksimum: 25)</td>
+        </tr>
+        <tr>
+            <td>Skor 7 - 11 Resiko Rendah</td>
+        </tr>
+        <tr>
+            <td>Skor > 12 Reikso Tinggi</td>
+        </tr>
+    </table>
+    <table>
+        <tr>
+            <td colspan="4" style="font-weight: bold; padding: 10px 0; border-bottom: solid 1px #009b4d;width: 700px;">KEBUTUHAN EDUKASI:</td>
+        </tr>
+        <tr>
+            <td>a. Bahasa sehari-hari</td>
+            <td>:</td>
+            <td><img src="images/{{ (isset($information['a_bahasa_sehari_hari']) && $information['a_bahasa_sehari_hari'] == 'Indonesia') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Indonesia</td>
+            <td><img src="images/{{ (isset($information['a_bahasa_sehari_hari']) && $information['a_bahasa_sehari_hari'] == 'Lainnya') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Lainnya, {{ $information['bahasa_seharihari_catatan_lainnya_khusus'] ?? '-' }}</td>
+        </tr>
+        <tr>
+            <td>a. Hambatan Belajar</td>
+            <td>:</td>
+            <td><img src="images/{{ (isset($information['b_hambatan_belajar']) && $information['b_hambatan_belajar'] == 'Tidak Ada') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Indonesia</td>
+            <td><img src="images/{{ (isset($information['b_hambatan_belajar']) && $information['b_hambatan_belajar'] != 'Tidak Ada') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Lainnya: Bahasa/Penglihatan/Pendengaran/Sensori/Hilang Memori</td>
+        </tr>
+        <tr>
+            <td>c. Tingkat Pendidikan</td>
+            <td>:</td>
+            <td colspan="2">{{ $information['c_tingkat_pendidikan'] ?? '-' }}</td>
+        </tr>
+        <tr>
+            <td colspan="4">d. Topik Kebutuhan Edukasi Pasien</td>
+        </tr>
+        <tr>
+            <td colspan="3"><img src="images/{{ (isset($information['d_topik_kebutuhan_edukasi_pasien_pengetahuan']) && $information['d_topik_kebutuhan_edukasi_pasien_pengetahuan'] == 'on') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Pengetahuan tentang penyakit/diagnosis</td>
+            <td><img src="images/{{ (isset($information['d_topik_kebutuhan_edukasi_pasien_cara_menyikat_gigi']) && $information['d_topik_kebutuhan_edukasi_pasien_cara_menyikat_gigi'] == 'on') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Cara menyikat gigi</td>
+        </tr>
+        <tr>
+            <td colspan="3"><img src="images/{{ (isset($information['d_topik_kebutuhan_edukasi_pasien_rencana_tindakan_medis']) && $information['d_topik_kebutuhan_edukasi_pasien_rencana_tindakan_medis'] == 'on') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Rencana Tindakan Medis</td>
+            <td><img src="images/{{ (isset($information['d_topik_kebutuhan_edukasi_pasien_penggunaan']) && $information['d_topik_kebutuhan_edukasi_pasien_penggunaan'] == 'on') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Penggunaan Obat</td>
+        </tr>
+        <tr>
+            <td colspan="3"><img src="images/{{ (isset($information['d_topik_kebutuhan_edukasi_pasien_manajemen_nyeri']) && $information['d_topik_kebutuhan_edukasi_pasien_manajemen_nyeri'] == 'on') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Manajemen Nyeri</td>
+            <td><img src="images/{{ (isset($information['d_topik_kebutuhan_edukasi_pasien_lainnya']) && $information['d_topik_kebutuhan_edukasi_pasien_lainnya'] == 'on') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Lainnya {{ $information['kebutuhan_edukasi_pasien_catatan_lainnya_khusus'] ?? ''}}</td>
         </tr>
     </table>
     
