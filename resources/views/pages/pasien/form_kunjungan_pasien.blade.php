@@ -446,7 +446,7 @@
                         icon: 'success'
                     }).then((Confirm) => {
                         location.reload();
-                    });
+                    })
                 } else {
                     $('#overlay').hide();
                     swal({

@@ -232,7 +232,7 @@ class PendaftaranService
                 break;
         }
 
-        if ($request->pasienType != 'pasien_luar') {
+        if ($request->instalasi_id != PendaftaranService::INSTALASI_RADIOLOGI) {
             $this->farmasiService->createLogFarmasi($pendaftaranId, PendaftaranService::FARMASI, $pasienId);
         }
         $this->billingService->createLogBilling($pendaftaranId, PendaftaranService::BILLING, $pasienId, $request->pasienType);

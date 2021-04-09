@@ -193,11 +193,33 @@
                 { data: 'DT_RowIndex',                   class: 'text-center', width: '20px', orderable: false, searchable: false },
                 { data: 'pendaftaran.nomor_pendaftaran', class: 'text-center', width: '110px' },
                 { data: 'created_at',                    class: 'text-center', width: '100px', render: function (data, type, row) {
-                        return create_tanggal_indo(data);
+                        return create_tanggal_indo(row.created_at);
                     }
                 },
-                { data: 'pendaftaran.pasien.nomor_rm',   class: 'text-center', width: '100px' },
-                { data: 'pendaftaran.pasien.nama' },
+                { data: 'pendaftaran.pasien.nomor_rm',   class: 'text-center', width: '100px', render: function(data, type, row) {
+                        if (typeof row.pendaftaran.pasien_type !== 'undefined') {
+                                if (row.pendaftaran.pasien_type == 'pasien') {
+                                    return row.pendaftaran.pasien.nomor_rm;
+                                } else {
+                                    return 'Pasien Luar';
+                                }
+                            } else {
+                                return row.pendaftaran.pasien.nomor_rm;
+                        }
+                    }
+                },
+                { data: 'pendaftaran.pasien.nama', render: function(data, type, row) {
+                        if (typeof row.pendaftaran.pasien_type !== 'undefined') {
+                                if (row.pendaftaran.pasien_type == 'pasien') {
+                                    return row.pendaftaran.pasien.nama;
+                                } else {
+                                    return row.pendaftaran.pasien_luar.nama;
+                                }
+                            } else {
+                                return row.pendaftaran.pasien.nama;
+                        }
+                    }
+                },
                 { data: 'pendaftaran.pasien.kelamin' },
                 { data: 'action',                        class: 'text-center', width: '20px', orderable: false, searchable: false }
             ]
