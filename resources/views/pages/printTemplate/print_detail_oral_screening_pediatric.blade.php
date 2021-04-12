@@ -4,6 +4,10 @@
         page-break-before: always!important;
         page-break-inside: auto!important;
     }
+
+    table tr td {
+        font-size: 12px;
+    }
 </style>
 
 <page backbottom="7mm" backtop="33mm" backleft="5mm" >
@@ -46,7 +50,7 @@
     <hr>
     <table cellpadding="0" cellspacing="0" width="100%">
         <tr>
-            <td style="padding: 0; font-size: 16px; font-weight: bold; text-align: center; width: 690px;">ASESMEN AWAL GIGI DAN MULUT<br>({{ strtoupper($data->tipe_pasien) }})</td>
+            <td style="padding: 0; font-size: 16px; font-weight: bold; text-align: center; width: 690px;">ASESMEN AWAL GIGI DAN MULUT ({{ strtoupper($data->tipe_pasien) }})</td>
         </tr>
         <tr><td style="text-align: center;"><p>(Dilengkapi dalam waktu 2 jam pertama pasien datang)</p></td></tr>
     </table>
@@ -128,14 +132,14 @@
             <td colspan="2" style="padding:10px 0">
                 <table cellspacing="0" border="0.5">
                     <tr>
-                        <td style="padding: 2px 5px; text-align: center;">Penyakit/ Kelainan</td>
-                        <td style="padding: 2px 5px; text-align: center;">Disangkal</td>
-                        <td style="padding: 2px 5px; text-align: center;">Tidak<br>Disangkal</td>
-                        <td style="padding: 2px 5px; text-align: center;">Keterangan<br>(Obat, Alat, Dll)</td>
-                        <td style="padding: 2px 5px; text-align: center;">Penyakit/ Kelainan</td>
-                        <td style="padding: 2px 5px; text-align: center;">Disangkal</td>
-                        <td style="padding: 2px 5px; text-align: center;">Tidak<br>Disangkal</td>
-                        <td style="padding: 2px 5px; text-align: center;">Keterangan<br>(Obat, Alat, Dll)</td>
+                        <td style="padding: 2px 5px; text-align: center; font-weight: bold;">Penyakit/ Kelainan</td>
+                        <td style="padding: 2px 5px; text-align: center; font-weight: bold;">Disangkal</td>
+                        <td style="padding: 2px 5px; text-align: center; font-weight: bold;">Tidak<br>Disangkal</td>
+                        <td style="padding: 2px 5px; text-align: center; font-weight: bold;">Keterangan<br>(Obat, Alat, Dll)</td>
+                        <td style="padding: 2px 5px; text-align: center; font-weight: bold;">Penyakit/ Kelainan</td>
+                        <td style="padding: 2px 5px; text-align: center; font-weight: bold;">Disangkal</td>
+                        <td style="padding: 2px 5px; text-align: center; font-weight: bold;">Tidak<br>Disangkal</td>
+                        <td style="padding: 2px 5px; text-align: center; font-weight: bold;">Keterangan<br>(Obat, Alat, Dll)</td>
                     </tr>
                     <tr>
                         <td style="padding: 2px 5px">Penyakit Jantung</td>
@@ -857,37 +861,157 @@
     </table>
     <table>
         <tr>
-            <td colspan="3" style="font-weight: bold; padding: 10px 0; border-bottom: solid 1px #009b4d;width: 700px;">PEMERIKSAAN FISIK:</td>
+            <td colspan="6" style="font-weight: bold; padding: 10px 0; border-bottom: solid 1px #009b4d;width: 700px;">PEMERIKSAAN FISIK:</td>
         </tr>
         <tr>
             <td style="width: 50px;">TD</td>
             <td style="width: 10px; text-align: center;">:</td>
-            <td style="width: 640px;">{{ $information['td'] ?? '-' }} mmHg</td>
+            <td style="width: 240px;">{{ $information['td'] ?? '-' }} mmHg</td>
+            <td style="width: 50px;">BB</td>
+            <td style="text-align: center;width: 10px;">:</td>
+            <td style="width: 330px;">{{ $information['bb'] ?? '-' }} kg</td>
         </tr>
         <tr>
             <td>Nadi</td>
             <td style="text-align: center;">:</td>
             <td>{{ $information['nadi'] ?? '-' }} x / mnt</td>
-        </tr>
-        <tr>
-            <td>Suhu</td>
-            <td style="text-align: center;">:</td>
-            <td>{{ $information['suhu'] ?? '-' }} C</td>
-        </tr>
-        <tr>
-            <td>BB</td>
-            <td style="text-align: center;">:</td>
-            <td>{{ $information['bb'] ?? '-' }} kg</td>
-        </tr>
-        <tr>
             <td>TB</td>
             <td style="text-align: center;">:</td>
             <td>{{ $information['tb'] ?? '-' }} cm</td>
         </tr>
         <tr>
+            <td>Suhu</td>
+            <td style="text-align: center;">:</td>
+            <td>{{ $information['suhu'] ?? '-' }} C</td>
             <td>Kesadaran</td>
             <td style="text-align: center;">:</td>
             <td>{{ $information['kesadaran'] ?? '-' }} GCS</td>
+        </tr>
+    </table>
+    <table> 
+        <tr>
+            <td colspan="6" style="font-weight: bold; padding: 10px 0; border-bottom: solid 1px #009b4d;width: 700px;">PEMERIKSAAN LAIN:</td>
+        </tr>
+        <tr>
+            <td style="width: 100px;">Golongan Darah</td>
+            <td style="width: 10px; text-align: center;">:</td>
+            <td style="width: 240px;">{{ $information['golongan_darah'] ?? '-' }}</td>
+            <td style="width: 100px;">Haemophilia</td>
+            <td style="text-align: center;width: 10px;">:</td>
+            <td style="width: 240px;"><img src="images/{{ (isset($information['haemophilia']) && $information['haemophilia'] == 'haemophilia_ada') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Ada <img src="images/{{ (isset($information['haemophilia']) && $information['haemophilia'] == 'haemophilia_tidak_ada') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;margin-left: 45px;"> Tidak Ada</td>
+        </tr>
+        <tr>
+            <td>Penyakit Jantung</td>
+            <td style="text-align: center;">:</td>
+            <td><img src="images/{{ (isset($information['penyakit_jantung']) && $information['penyakit_jantung'] == 'penyakit_jantung_ada') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Ada <img src="images/{{ (isset($information['penyakit_jantung']) && $information['penyakit_jantung'] == 'penyakit_jantung_tidak_ada') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;margin-left: 45px;"> Tidak Ada</td>
+            <td>Hepatitis</td>
+            <td style="text-align: center;">:</td>
+            <td><img src="images/{{ (isset($information['hepatitis']) && $information['hepatitis'] == 'hepatitis_ada') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Ada <img src="images/{{ (isset($information['hepatitis']) && $information['hepatitis'] == 'hepatitis_tidak_ada') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;margin-left: 45px;"> Tidak Ada</td>
+        </tr>
+        <tr>
+            <td>Diabetes</td>
+            <td style="text-align: center;">:</td>
+            <td><img src="images/{{ (isset($information['diabetes']) && $information['diabetes'] == 'diabetes_ada') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Ada <img src="images/{{ (isset($information['diabetes']) && $information['diabetes'] == 'diabetes_tidak_ada') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;margin-left: 45px;"> Tidak Ada</td>
+            <td>Gastritis</td>
+            <td style="text-align: center;">:</td>
+            <td><img src="images/{{ (isset($information['gastritis']) && $information['gastritis'] == 'gastritis_ada') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Ada <img src="images/{{ (isset($information['gastritis']) && $information['gastritis'] == 'gastritis_tidak_ada') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;margin-left: 45px;"> Tidak Ada</td>
+        </tr>
+    </table>
+    <table>
+        <tr>
+            <td>Penyakit Lainnya</td>
+            <td style="text-align: center;">:</td>
+            <td colspan="4"><img src="images/{{ (isset($information['penyakit_lainnya']) && $information['penyakit_lainnya'] == 'Tidak Ada') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Tidak Ada <img src="images/{{ (isset($information['penyakit_lainnya']) && $information['penyakit_lainnya'] == 'Ada, Menular') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;margin-left: 45px;"> Ada, Menular <img src="images/{{ (isset($information['penyakit_lainnya']) && $information['penyakit_lainnya'] == 'Ada, Tidak Menular') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;margin-left: 45px;"> Ada, Tidak Menular</td>
+        </tr>
+        <tr>
+            <td colspan="2"></td>
+            <td colspan="4">{{ $information['penyakit_lainnya_catatan'] ?? ''}}</td></tr>
+        <tr>
+            <td>Alergi Terhadap Obat-obatan</td>
+            <td style="text-align: center;">:</td>
+            <td colspan="4"><img src="images/{{ (isset($information['alergi_terhadap_obat_obatan']) && $information['alergi_terhadap_obat_obatan'] == 'alergi_terhadap_obat_obatan_tidak_ada') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Tidak Ada <img src="images/{{ (isset($information['alergi_terhadap_obat_obatan']) && $information['alergi_terhadap_obat_obatan'] == 'alergi_terhadap_obat_obatan_ada') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;margin-left: 45px;"> Ada, {{ $information['alergi_terhadap_obat_obatan_catatan'] ?? '-'}}</td>
+        </tr>
+        <tr>
+            <td>Alergi Terhadap Makanan</td>
+            <td style="text-align: center;">:</td>
+            <td colspan="4"><img src="images/{{ (isset($information['alergi_terhadap_makanan']) && $information['alergi_terhadap_makanan'] == 'alergi_terhadap_makanan_tidak_ada') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Tidak Ada <img src="images/{{ (isset($information['alergi_terhadap_makanan']) && $information['alergi_terhadap_makanan'] == 'alergi_terhadap_makanan_ada') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;margin-left: 45px;"> Ada, {{ $information['alergi_terhadap_makanan_catatan'] ?? '-'}}</td>
+        </tr>
+        <tr>
+            <td>Pasien Menggunakan Gigi Palsu</td>
+            <td style="text-align: center;">:</td>
+            <td colspan="4"><img src="images/{{ (isset($information['pasien_menggunakan_gigi_palsu']) && $information['pasien_menggunakan_gigi_palsu'] == 'Tidak Ada') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Tidak Ada <img src="images/{{ (isset($information['pasien_menggunakan_gigi_palsu']) && $information['pasien_menggunakan_gigi_palsu'] == 'Ada') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;margin-left: 45px;"> Ada</td>
+        </tr>
+    </table>
+    <table>
+        <tr>
+            <td colspan="2" style="font-weight: bold; padding: 10px 0; border-bottom: solid 1px #009b4d;width: 700px;">Skrining Gizi Berdasarkan Nutrisional</td>
+        </tr>
+        <tr>
+            <td colspan="2" style="font-weight: bold; padding: 10px 0; border-bottom: solid 1px #009b4d;width: 700px;">Parameter Skor</td>
+        </tr>
+        <tr>
+            <td colspan="2">Apakah pasien mengalami penurunan BB yang tidak diinginkan dalam 6 bulan terakhir?</td>
+        </tr>
+        <tr>
+            <td style="width: 350px;">
+                <img src="images/{{ (isset($information['apakah_pasien_mengalami_penurunan_BB_yang_tidak_diinginkan_dalam_6_bulan_terakhir']) && $information['apakah_pasien_mengalami_penurunan_BB_yang_tidak_diinginkan_dalam_6_bulan_terakhir'] == 'Tidak ada penurunan berat badan = Skor 0') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Tidak ada penurunan berat badan = Skor 0<br>
+                <img src="images/{{ (isset($information['apakah_pasien_mengalami_penurunan_BB_yang_tidak_diinginkan_dalam_6_bulan_terakhir']) && $information['apakah_pasien_mengalami_penurunan_BB_yang_tidak_diinginkan_dalam_6_bulan_terakhir'] == 'Tidak yakin = Skor 2') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Tidak yakin = Skor 2
+            </td>
+            <td style="width: 350px;">
+                <img src="images/{{ (isset($information['apakah_pasien_mengalami_penurunan_BB_yang_tidak_diinginkan_dalam_6_bulan_terakhir']) && $information['apakah_pasien_mengalami_penurunan_BB_yang_tidak_diinginkan_dalam_6_bulan_terakhir'] == 'Tidak tahu = Skor 2') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Tidak tahu = Skor 2<br>
+                <img src="images/{{ (isset($information['apakah_pasien_mengalami_penurunan_BB_yang_tidak_diinginkan_dalam_6_bulan_terakhir']) && $information['apakah_pasien_mengalami_penurunan_BB_yang_tidak_diinginkan_dalam_6_bulan_terakhir'] == 'Terasa baju lebih longgar = Skor 2') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Terasa baju lebih longgar = Skor 2
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">Jika ya, berapa penurunan berat badan tersebut?</td>
+        </tr>
+        <tr>
+            <td>
+                <img src="images/{{ (isset($information['Jika_ya_berapa_penurunan_berat_badan_tersebut']) && $information['Jika_ya_berapa_penurunan_berat_badan_tersebut'] == '1 - 5 = Skor 1') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> 1 - 5 = Skor 1<br>
+                <img src="images/{{ (isset($information['Jika_ya_berapa_penurunan_berat_badan_tersebut']) && $information['Jika_ya_berapa_penurunan_berat_badan_tersebut'] == '6 - 10 = Skor 2') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> 6 - 10 = Skor 2
+            </td>
+            <td>
+                <img src="images/{{ (isset($information['Jika_ya_berapa_penurunan_berat_badan_tersebut']) && $information['Jika_ya_berapa_penurunan_berat_badan_tersebut'] == '11 - 15 = Skor 3') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> 11 - 15 = Skor 3<br>
+                <img src="images/{{ (isset($information['Jika_ya_berapa_penurunan_berat_badan_tersebut']) && $information['Jika_ya_berapa_penurunan_berat_badan_tersebut'] == '16 = Skor 4') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> 16 = Skor 4
+            </td>
+        </tr>
+        <tr>
+            <td>Pasien dengan diagnosis khusus</td>
+            <td><img src="images/{{ (isset($information['pasien_dengan_diagnosis_khusus']) && $information['pasien_dengan_diagnosis_khusus'] == 'Ya') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Iya <img src="images/{{ (isset($information['pasien_dengan_diagnosis_khusus']) && $information['pasien_dengan_diagnosis_khusus'] == 'Tidak') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;margin-left: 45px;"> Tidak</td>
+        </tr>
+        <tr>
+            <td colspan="2"><b>Total skor</b> : {{ $information['total_skor'] ?? 0 }}</td>
+        </tr>
+    </table>
+    <table border="0.5" cellspacing="0" cellpadding="0" style="margin-top: 20px;">
+        <tr>
+            <td style="width: 350px; text-align: center; font-weight: bold;">Masalah Keperawatan</td>
+            <td style="width: 350px; text-align: center; font-weight: bold;">Rencana Asuhan</td>
+        </tr>
+        <tr>
+            <td>
+                <img src="images/uncheck.png" style="width: 15px; margin-right: 5px;"> Gangguan rasa nyaman<br>
+                <img src="images/uncheck.png" style="width: 15px; margin-right: 5px;"> Nyeri<br>
+                <img src="images/uncheck.png" style="width: 15px; margin-right: 5px;"> Gangguan mobilitas fisik<br>
+                <img src="images/uncheck.png" style="width: 15px; margin-right: 5px;"> Risiko jatuh<br>
+                <img src="images/uncheck.png" style="width: 15px; margin-right: 5px;"> Nutrisi<br>
+                <img src="images/uncheck.png" style="width: 15px; margin-right: 5px;"> Lainnya: _____________<br>
+            </td>
+            <td>1.<br>2.<br>3.<br>4.<br>5.</td>
+        </tr>
+    </table>
+    <table style="margin-top: 20px;">
+        <tr>
+            <td style="width: 350px;text-align: center;">Jam: ............. WIB, TTD & NAMA</td>
+            <td style="width: 350px;text-align: center;">Jam: ............. WIB, TTD & NAMA</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;">Perawat</td>
+            <td style="text-align: center;">Dokter</td>
+        </tr>
+        <tr>
+            <td style="text-align: center; padding-top: 60px;" valign="end">(.................................)</td>
+            <td style="text-align: center; padding-top: 60px;" valign="end">(.................................)</td>
         </tr>
     </table>
     
