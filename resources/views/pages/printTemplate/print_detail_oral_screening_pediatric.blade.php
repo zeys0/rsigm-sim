@@ -855,6 +855,41 @@
             <td style="padding-top: 10px;" valign="top"><img src="images/{{ (isset($information['ekonomi']) && $information['ekonomi'] == 'ekonomi_rendah') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Rendah</td>
         </tr>
     </table>
+    <table>
+        <tr>
+            <td colspan="3" style="font-weight: bold; padding: 10px 0; border-bottom: solid 1px #009b4d;width: 700px;">PEMERIKSAAN FISIK:</td>
+        </tr>
+        <tr>
+            <td style="width: 50px;">TD</td>
+            <td style="width: 10px; text-align: center;">:</td>
+            <td style="width: 640px;">{{ $information['td'] ?? '-' }} mmHg</td>
+        </tr>
+        <tr>
+            <td>Nadi</td>
+            <td style="text-align: center;">:</td>
+            <td>{{ $information['nadi'] ?? '-' }} x / mnt</td>
+        </tr>
+        <tr>
+            <td>Suhu</td>
+            <td style="text-align: center;">:</td>
+            <td>{{ $information['suhu'] ?? '-' }} C</td>
+        </tr>
+        <tr>
+            <td>BB</td>
+            <td style="text-align: center;">:</td>
+            <td>{{ $information['bb'] ?? '-' }} kg</td>
+        </tr>
+        <tr>
+            <td>TB</td>
+            <td style="text-align: center;">:</td>
+            <td>{{ $information['tb'] ?? '-' }} cm</td>
+        </tr>
+        <tr>
+            <td>Kesadaran</td>
+            <td style="text-align: center;">:</td>
+            <td>{{ $information['kesadaran'] ?? '-' }} GCS</td>
+        </tr>
+    </table>
     
     <!-- <page_footer>
         <table>
