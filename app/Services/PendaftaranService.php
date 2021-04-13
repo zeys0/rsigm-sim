@@ -23,6 +23,7 @@ use Illuminate\Http\Request;
 use App\PasienSimLama;
 use App\RiwayatPasien;
 use Carbon\Carbon;
+use stdClass;
 
 class PendaftaranService
 {
@@ -225,8 +226,14 @@ class PendaftaranService
                 break;
 
             case PendaftaranService::INSTALASI_RADIOLOGI:
-                $log_id = $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->radiologi, $request, $request->pasienType);
-                $this->createTindakanRadiologi($pendaftaranId, $request->jenis_pemeriksaan_radiologi, $pasienId, $log_id);
+                $newRequestRadiologi = new stdClass();                  //create empty object
+                for ($index = 0, $total = count($request->jenis_pemeriksaan_radiologi); $index < $total; $index++) {
+                    $newRequestRadiologi->jenis_pemeriksaan_radiologi = $request->jenis_pemeriksaan_radiologi[$index];
+                    $newRequestRadiologi->teknik_radiologi_id = $request->teknik_radiologi_id;
+                    
+                    $log_id = $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->radiologi, $newRequestRadiologi, $request->pasienType);
+                    $this->createTindakanRadiologi($pendaftaranId, $request->jenis_pemeriksaan_radiologi[$index], $pasienId, $log_id);
+                }
                 break;
 
             default:

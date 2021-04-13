@@ -331,6 +331,7 @@ class PendaftaranController extends Controller
             );
         } catch (\Exception $exception) {
             DB::rollback();
+            dd($exception);
             $response = array(
                 'status' => false,
                 'message' => 'Simpan data gagal.',
