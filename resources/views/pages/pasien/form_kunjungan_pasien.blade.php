@@ -444,8 +444,9 @@
                         title: response.message,
                         type: 'success',
                         icon: 'success'
-                    });
-                    location.reload();
+                    }).then((Confirm) => {
+                        location.reload();
+                    })
                 } else {
                     $('#overlay').hide();
                     swal({

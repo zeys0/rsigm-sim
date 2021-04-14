@@ -49,6 +49,7 @@ use App\LogRadiologi;
 use App\LogTindakan;
 use App\MasterDokterEksternal;
 use App\MasterPasienLuar;
+use App\MasterRas;
 use App\Models\LogType;
 use App\Repositories\LogPendaftaranRepository;
 use App\User;
@@ -157,8 +158,9 @@ class PendaftaranController extends Controller
         $pendidikanList         = PasienPendidikan::get();
         $pekerjaanList          = PasienPekerjaan::get();
         $id                     = $request->id;
+        $rasList                = MasterRas::get();
 
-        return view('pages.pasien.form_pendaftaran', compact('instalasi', 'unitIgd', 'unitRawatJalan', 'unitRawatInap', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id', 'unitKlinikIntegrasi', 'unitRadiologi'));
+        return view('pages.pasien.form_pendaftaran', compact('instalasi', 'unitIgd', 'unitRawatJalan', 'unitRawatInap', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id', 'unitKlinikIntegrasi', 'unitRadiologi', 'rasList'));
     }
 
     public function showFormDetailPasien(Request $request)
@@ -173,13 +175,22 @@ class PendaftaranController extends Controller
 
     public function dataPendaftaranPasien(Request $request)
     {
-        $tanggalSekarang = date("Y-m-d");
-        $idPendaftaranPasien = RiwayatPasien::where('log_status', '<>', 'Done')->groupBy('log_pendaftaran_id', 'log_status')->distinct('log_pendaftaran_id')->pluck('log_pendaftaran_id')->toArray();
+        $tanggalAwal = date('Y-m-d', strtotime($request->tanggal_awal));
+        $tanggalAkhir = date('Y-m-d', strtotime($request->tanggal_akhir));
+        $pasienType = $request->pasien_type;
 
-        $dataPendaftaranPasien = LogPendaftaran::whereDate('datetime', $tanggalSekarang)
-            ->orWhereIn('log_pendaftaran.id', $idPendaftaranPasien)
-            ->with(['pasien', 'pasien_luar'])
-            ->with('master_instalasi');
+        if ($pasienType != 'all') {
+            $dataPendaftaranPasien = LogPendaftaran::whereDate('datetime', '>=', $tanggalAwal)
+                ->whereDate('datetime','<=', $tanggalAkhir)
+                ->where('pasien_type', $pasienType)
+                ->with(['pasien', 'pasien_luar'])
+                ->with('master_instalasi');
+        } else {
+            $dataPendaftaranPasien = LogPendaftaran::whereDate('datetime', '>=', $tanggalAwal)
+                ->whereDate('datetime','<=', $tanggalAkhir)
+                ->with(['pasien', 'pasien_luar'])
+                ->with('master_instalasi');
+        }
 
         return Datatables::of($dataPendaftaranPasien)
             ->addColumn(
@@ -307,7 +318,7 @@ class PendaftaranController extends Controller
                     return response()->json($response);
                 }
             } else {
-                $pendaftaranService->validateNewPasien($request);
+                $pendaftaranService->validateNewPasienLuar($request);
                 $pendaftaranId = $pendaftaranService->createPendaftaran($request);
             }
             DB::commit();
@@ -530,17 +541,11 @@ class PendaftaranController extends Controller
                     $riwayatPasien          = $riwayatPasien;
                     $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type;
                     $dataLogId[]            = $riwayatPasien->log_id;
-                    if ($dataDetail->kamar_id == '') {
-                        $kamarList      = Kamar::get();
-                        $dokterList     = Karyawan::where('tipe', '=', 'Dokter')->get();
-                        $karyawanList   = Karyawan::where('tipe', '<>', 'Dokter')->get();
-                        $tindakanList   = MasterTindakan::where('type', '=', 'Rawat Inap')->get();
-                        $form[]         = View::make('pages.rawat_inap.form_rawat_inap', compact('riwayatPasien', 'dataDetail', 'kamarList', 'dokterList', 'karyawanList', 'tindakanList'));
-                    } else {
-                        $karyawanList   = Karyawan::get();
-                        $tindakanList   = MasterTindakan::where('type', '=', 'Rawat Inap')->get();
-                        $form[]         = View::make('pages.rawat_inap.form_rawat_inap', compact('riwayatPasien', 'dataDetail', 'karyawanList', 'tindakanList'));
-                    }
+                    $kamarList      = Kamar::get();
+                    $dokterList     = Karyawan::where('tipe', '=', 'Dokter')->get();
+                    $karyawanList   = Karyawan::where('tipe', '<>', 'Dokter')->get();
+                    $tindakanList   = MasterTindakan::where('type', '=', 'Rawat Inap')->get();
+                    $form[]         = View::make('pages.rawat_inap.form_rawat_inap', compact('riwayatPasien', 'dataDetail', 'kamarList', 'dokterList', 'karyawanList', 'tindakanList'));
                     $riwayatPasienList[] = $riwayatPasien;
                     break;
 

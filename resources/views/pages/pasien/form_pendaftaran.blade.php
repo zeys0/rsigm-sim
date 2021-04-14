@@ -304,6 +304,16 @@
                         </div>
                       </div>
                       <div class="form-group form-inline">
+                        <label class="col-md-4 col-form-label" style="text-align: left;">Ras Pasien</label>
+                        <div class="col-md-8 p-0">
+                          <select id="ras_id" name="ras_id" class="form-group input-full required select2" style="width: 100%;">
+                            @foreach($rasList as $ras)
+                              <option value="{{ $ras->id }}">{{ $ras->ras }}</option>
+                            @endforeach
+                          </select>
+                        </div>
+                      </div>
+                      <div class="form-group form-inline">
                         <label class="col-md-4 col-form-label" style="text-align: left;">Pendidikan Terakhir</label>
                         <div class="col-md-8 p-0">
                           <select id="pendidikan_id" name="pendidikan_id" class="form-group input-full required select2" style="width: 100%;">
