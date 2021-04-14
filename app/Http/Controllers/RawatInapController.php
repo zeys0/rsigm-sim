@@ -67,6 +67,9 @@ class RawatInapController extends Controller
             // $diagnosa   = $request->diagnosa;
             // $tindakan   = $request->tindakan;
 
+            // Cek jika ganti kamar, kamar sebelumnya diset ready dulu baru di set ready lagi (jika kamar tidak berubah tetap sama)
+            $checkIfChangeKamar = Kamar::where('id', LogRawatInap::where('id', $request->log_id)->first()->kamar_id)->update(['status_kamar' => 'Ready']);
+
             LogRawatInap::where('id', '=', $request->log_id)
                 ->update(
                     [
