@@ -61,22 +61,22 @@
                                                                 </select>
                                                             </td>
                                                             <td>
-                                                                <input type="text" min="0" class="form-control input-table rupiah" name="dosis[]" value="{{ $farmasi->dosis }}" @if($riwayatPasien->log_status == 'Done') disabled='disabled' @endif>
+                                                                <input type="text" min="0" class="form-control  rupiah" name="dosis[]" value="{{ $farmasi->dosis }}" @if($riwayatPasien->log_status == 'Done') disabled='disabled' @endif>
                                                             </td> 
                                                             <td>
-                                                                <input type="text" min="0" class="form-control input-table rupiah" name="jumlah[]" id="jumlah-{{$farmasi->id}}" value="{{ number_format($farmasi->jumlah) }}" @if($riwayatPasien->log_status == 'Done') disabled='disabled' @endif>
+                                                                <input type="text" min="0" class="form-control  rupiah" name="jumlah[]" id="jumlah-{{$farmasi->id}}" value="{{ number_format($farmasi->jumlah) }}" @if($riwayatPasien->log_status == 'Done') disabled='disabled' @endif>
                                                             </td>
                                                             <td>
-                                                                <input type="text" class="form-control input-table" name="cara_pemberian[]" value="{{ $farmasi->cara_pemberian }}" @if($riwayatPasien->log_status == 'Done') disabled='disabled' @endif>
+                                                                <input type="text" class="form-control " name="cara_pemberian[]" value="{{ $farmasi->cara_pemberian }}" @if($riwayatPasien->log_status == 'Done') disabled='disabled' @endif>
                                                             </td>
                                                             <td>  
-                                                                <input type="text" class="form-control input-table" name="waktu_pemberian[]" value="{{ $farmasi->waktu_pemberian }}" @if($riwayatPasien->log_status == 'Done') disabled='disabled' @endif>
+                                                                <input type="text" class="form-control " name="waktu_pemberian[]" value="{{ $farmasi->waktu_pemberian }}" @if($riwayatPasien->log_status == 'Done') disabled='disabled' @endif>
                                                             </td>
                                                             <td>
-                                                                <input type="text" min= "0" class="form-control input-table rupiah" name="harga[]" id="harga-{{$farmasi->id}}" value="{{ number_format($satuan) }}" @if($riwayatPasien->log_status == 'Done') disabled='disabled' @endif>
+                                                                <input type="text" min= "0" class="form-control  rupiah" name="harga[]" id="harga-{{$farmasi->id}}" value="{{ number_format($satuan) }}" @if($riwayatPasien->log_status == 'Done') disabled='disabled' @endif>
                                                             </td> 
                                                             <td>
-                                                                <input type="text" class="form-control input-table rupiah" name="total[]" id="total-{{$farmasi->id}}" readonly value="{{ number_format($farmasi->harga_jual)}}">
+                                                                <input type="text" class="form-control  rupiah" name="total[]" id="total-{{$farmasi->id}}" readonly value="{{ number_format($farmasi->harga_jual)}}">
                                                             </td> 
                                                         </tr> 
                                                         @endforeach
