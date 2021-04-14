@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Kamar;
 use DB;
 use Auth;
 use App\LogRawatInap;
@@ -57,7 +58,7 @@ class RawatInapController extends Controller
         );
     }
 
-    public function updateRawatInap(Request $request)
+    public function updateRawatInap(Request $request, RawatInapRepository $rawatInapRepository)
     {
         DB::beginTransaction();
         try {
@@ -76,11 +77,15 @@ class RawatInapController extends Controller
                     ]
                 );
 
+            $rawatInapRepository->updateKetersediaanKamar($request->kamar_id, 'Not Ready');
+
             if (isset($request->finalize)) {
                 DB::update(
                     "UPDATE riwayat_pasien SET log_status='Done' 
                     WHERE log_type='Rawat Inap' AND log_table='log_rawat_inap' AND log_id=$request->log_id;"
                 );
+
+                $rawatInapRepository->updateKetersediaanKamar($request->kamar_id, 'Ready');
             }
             DB::commit();
             // all good
@@ -184,6 +189,13 @@ class RawatInapController extends Controller
         }
 
         return response()->json($response);
+    }
+
+    public function updateKetersediaanKamar($pendaftaranid, RawatInapRepository $rawatInapRepository)
+    {
+        $kamarId = $rawatInapRepository->getByPendaftaran($pendaftaranid);
+        return $rawatInapRepository->updateKetersediaanKamar($kamarId->kamar_id, 'Not Ready');
+        
     }
 
 }

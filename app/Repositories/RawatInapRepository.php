@@ -2,6 +2,7 @@
 
 namespace App\Repositories;
 
+use App\Kamar;
 use App\LogRawatInap;
 use App\LogTindakan;
 use App\LogTindakanKaryawan;
@@ -190,5 +191,14 @@ class RawatInapRepository implements LogRepository
         return LogTindakan::where('id', $id)->delete();
     }
 
+    public function getByPendaftaran($id)
+    {
+        return LogRawatInap::where('log_pendaftaran_id', $id)->first();
+    }
+
+    public function updateKetersediaanKamar($kamarid, $status)
+    {
+        return Kamar::where('id', $kamarid)->update(['status_kamar' => $status]);
+    }
 
 }

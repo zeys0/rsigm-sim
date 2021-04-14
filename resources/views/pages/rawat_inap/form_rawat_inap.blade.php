@@ -59,8 +59,11 @@
                                                                 class="form-group input-full required select2"
                                                                 style="width: 100%;">
                                                                 <!-- <option value="">Pilih Kamar</option> -->
+                                                                @if($kamarListUsed != null)
+                                                                    <option value="{{ $kamarListUsed->id }}" selected='selected'>{{ $kamarListUsed->kamar_type->type }} - {{ $kamarListUsed->nomor }}</option>
+                                                                @endif
                                                                 @foreach($kamarList as $kamar)
-                                                                <option value="{{ $kamar->id }}" @if($dataDetail->kamar_id == $kamar->id) selected='selected' @endif>
+                                                                <option value="{{ $kamar->id }}">
                                                                     {{ $kamar->kamar_type->type}} - {{ $kamar->nomor }}
                                                                 </option>
                                                                 @endforeach
