@@ -380,13 +380,10 @@
                         }
                     ]
                 }
-
                 render('bar', data, title, 'sebaranberdasarkanpekerjaanpasien')
             }
         })
     }
-
-
 
     async function render(type, data, title, element) {
         var config = {
