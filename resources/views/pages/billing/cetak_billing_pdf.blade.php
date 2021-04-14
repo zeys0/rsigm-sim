@@ -171,6 +171,7 @@
     </page_footer>
 </page>
 
+@if(!empty($data->riwayatFarmasi))
 <page backbottom="7mm" backtop="45mm" backleft="5mm">
     <page_header>
         <table cellpadding="0" cellspacing="0">
@@ -388,3 +389,4 @@
         </table>
     </page_footer>
 </page>
+@endif
