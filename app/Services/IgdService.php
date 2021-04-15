@@ -22,22 +22,25 @@ use App\RiwayatPasien;
 use App\LogResep;
 use App\LogResepDetail;
 use App\LogIgd;
-
+use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 
 use Datatables;
+use stdClass;
 
 class IgdService
 {
     protected $riwayatPasienRepository;
     protected $logIgdRepository;
+    protected $notificationService;
 
-    public function __construct(RiwayatPasienRepository $riwayatPasienRepository, LogIgdRepository $logIgdRepository)
+    public function __construct(RiwayatPasienRepository $riwayatPasienRepository, LogIgdRepository $logIgdRepository, NotificationService $notificationService)
     {
         $this->riwayatPasienRepository = $riwayatPasienRepository;
         $this->logIgdRepository = $logIgdRepository;
+        $this->notificationService = $notificationService;
     }
 
     public function createLogIgd(int $pendaftaranId, String $igdType, int $userId, int $pasienId, ?string $keluhan, ?int $unitId)
@@ -308,6 +311,25 @@ class IgdService
                         ->update(
                             ['log_resep_id' => $logResep->id]
                         ); 
+                    
+                    // Insert Notification
+                    if (!$this->notificationService->checkNotification($logResep['log_type'], $logResep['log_id'])) {
+                        $dataToNotif = new stdClass();
+                        $dataToNotif->log_type = $logResep['log_type'];
+                        $dataToNotif->log_id = $logResep['log_id'];
+                        $dataToNotif->log_table = $logResep['log_table'];
+                        $dataToNotif->title = "IGD #$request->igd_id";
+                        $dataToNotif->deskripsi = "Resep baru ditambahkan";
+                        $dataToNotif->url = "/pendaftaran/$request->log_pendaftaran_id";
+                        
+                        $userFarmasi = User::where('users_groups_id', $this->notificationService::USER_GROUP_FARMASI)->get();
+
+                        foreach ($userFarmasi as $farmasi) {
+                            $dataToNotif->to_id = $farmasi->id;
+
+                            $this->notificationService->insert($dataToNotif);
+                        }
+                    }
                 }
 
                 $logFarmasi = LogFarmasi::where('log_pendaftaran_id', $request->log_pendaftaran_id)->value('id');

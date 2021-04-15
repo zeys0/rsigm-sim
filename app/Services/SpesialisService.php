@@ -20,17 +20,21 @@ use App\LogOdontogramDetail;
 use App\RiwayatPasien;
 
 use App\Repositories\LogSpesialisRepository;
+use App\User;
 use Illuminate\Http\Request;
 use Auth;
 use DB;
+use stdClass;
 
 class SpesialisService
 {
     protected $logSpesialisRepository;
+    protected $notificationService;
 
-    public function __construct(LogSpesialisRepository $logSpesialisRepository)
+    public function __construct(LogSpesialisRepository $logSpesialisRepository, NotificationService $notificationService)
     {
         $this->logSpesialisRepository = $logSpesialisRepository;
+        $this->notificationService = $notificationService;
     }
     
     /**
@@ -283,6 +287,25 @@ class SpesialisService
                         ->update(
                             ['log_resep_id' => $logResep->id]
                         ); 
+
+                    // Insert Notification
+                    if (!$this->notificationService->checkNotification($logResep['log_type'], $logResep['log_id'])) {
+                        $dataToNotif = new stdClass();
+                        $dataToNotif->log_type = $logResep['log_type'];
+                        $dataToNotif->log_id = $logResep['log_id'];
+                        $dataToNotif->log_table = $logResep['log_table'];
+                        $dataToNotif->title = "Spesialis #$spesialisId";
+                        $dataToNotif->deskripsi = "Resep baru ditambahkan";
+                        $dataToNotif->url = "/pendaftaran/$log_pendaftaran_id";
+                        
+                        $userFarmasi = User::where('users_groups_id', $this->notificationService::USER_GROUP_FARMASI)->get();
+
+                        foreach ($userFarmasi as $farmasi) {
+                            $dataToNotif->to_id = $farmasi->id;
+
+                            $this->notificationService->insert($dataToNotif);
+                        }
+                    }
                 }
 
                 $logFarmasi = LogFarmasi::where('log_pendaftaran_id', $log_pendaftaran_id)->value('id');

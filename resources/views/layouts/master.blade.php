@@ -130,6 +130,7 @@
             <nav class="navbar navbar-header navbar-expand-lg" data-background-color="white">
                 <div class="container-fluid">
                     <ul class="navbar-nav topbar-nav ml-md-auto align-items-center">
+                        @include('layouts.notification_layout')
                         <li class="nav-item dropdown hidden-caret">
                             <a class="dropdown-toggle profile-pic" data-toggle="dropdown" href="#"
                                 aria-expanded="false">
@@ -277,6 +278,51 @@
             }
         });
 
+        function getNotification()
+        {
+            $.ajax({
+                url: "{{ url('getNotification') }}",
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': "{{ csrf_token() }}"
+                },
+                success: function(data) {
+                    var count = data.count
+                    var lists = '';
+
+                    if (count > 0) {
+                        $("#notif-count-title").html("Anda mendapatkan " + count + " notifikasi");
+                        $.each(data.lists.reverse(), function(idx, val) {
+                            lists += val
+                        })
+                        $("#notif-center-field").html(lists);
+                    } else {
+                        $("#notif-count-title").html("Tidak ada notifikasi");
+                    }
+
+                    $("#notif-count").html(count);
+                }
+            });
+        }
+
+        function readNotification(id)
+        {
+            $.ajax({
+                url: "{{ url('readNotification') }}",
+                method: 'POST',
+                data: { id:id },
+                headers: {
+                    'X-CSRF-TOKEN': "{{ csrf_token() }}"
+                },
+                success: function(data) {
+                    window.location.reload();
+                }
+            });
+        }
+
+        $(document).ready(function() { getNotification() });
+
+        setInterval(function() { getNotification() }, 5000);
     </script>
     @stack("javascript")
 </body>

@@ -39,6 +39,8 @@ Route::get('layanan_rawat_inap', 'ApiPublicController@fotoRuanganRawatInap');
 Auth::routes();
 
 Route::get('test', 'OralScreeningController@testSvgPdf');
+Route::post('getNotification', 'NotificationController@getNotification');
+Route::post('readNotification', 'NotificationController@read');
 
 Route::group(
     ['middleware' => 'auth'],

@@ -24,9 +24,11 @@ use App\Models\LogType;
 use App\Models\StatusTransaksi;
 
 use App\Helpers\CustomHelpers;
+use App\User;
 use Illuminate\Http\Request;
 use Auth;
 use DB;
+use stdClass;
 
 class KlinikIntegrasiService
 {
@@ -308,7 +310,26 @@ class KlinikIntegrasiService
                     $logFarmasi = LogFarmasi::where('log_pendaftaran_id', $log_pendaftaran_id)
                         ->update(
                             ['log_resep_id' => $logResep->id]
-                        ); 
+                        );
+                    
+                    // Insert Notification
+                    if (!$this->notificationService->checkNotification($logResep['log_type'], $logResep['log_id'])) {
+                        $dataToNotif = new stdClass();
+                        $dataToNotif->log_type = $logResep['log_type'];
+                        $dataToNotif->log_id = $logResep['log_id'];
+                        $dataToNotif->log_table = $logResep['log_table'];
+                        $dataToNotif->title = "Klinik Integrasi #$spesialisId";
+                        $dataToNotif->deskripsi = "Resep baru ditambahkan";
+                        $dataToNotif->url = "/pendaftaran/$log_pendaftaran_id";
+                        
+                        $userFarmasi = User::where('users_groups_id', $this->notificationService::USER_GROUP_FARMASI)->get();
+
+                        foreach ($userFarmasi as $farmasi) {
+                            $dataToNotif->to_id = $farmasi->id;
+
+                            $this->notificationService->insert($dataToNotif);
+                        }
+                    }
                 }
 
                 $logFarmasi = LogFarmasi::where('log_pendaftaran_id', $log_pendaftaran_id)->value('id');
