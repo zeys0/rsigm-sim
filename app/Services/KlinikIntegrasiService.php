@@ -314,10 +314,11 @@ class KlinikIntegrasiService
                     
                     // Insert Notification
                     if (!$this->notificationService->checkNotification($logResep['log_type'], $logResep['log_id'])) {
+                        $logFarmasiId = LogFarmasi::where('log_pendaftaran_id', $log_pendaftaran_id)->first();
                         $dataToNotif = new stdClass();
-                        $dataToNotif->log_type = $logResep['log_type'];
-                        $dataToNotif->log_id = $logResep['log_id'];
-                        $dataToNotif->log_table = $logResep['log_table'];
+                        $dataToNotif->log_type = "Farmasi";
+                        $dataToNotif->log_id = $logFarmasiId->id;
+                        $dataToNotif->log_table = 'log_farmasi';
                         $dataToNotif->title = "Klinik Integrasi #$spesialisId";
                         $dataToNotif->deskripsi = "Resep baru ditambahkan";
                         $dataToNotif->url = "/pendaftaran/$log_pendaftaran_id";

@@ -26,6 +26,11 @@ class NotificationService
         return $this->notificationRepository->getAll();
     }
 
+    public function getMyNotification()
+    {
+        return $this->notificationRepository->getMyNotification();
+    }
+
     public function insert($request)
     {
         return $this->notificationRepository->insertNotif($request);
@@ -43,7 +48,7 @@ class NotificationService
 
     public function getRenderedNotification()
     {
-        $data = $this->getAll();
+        $data = $this->getMyNotification();
         $count = count($data);
         $lists = [];
 
@@ -57,5 +62,10 @@ class NotificationService
         ];
 
         return $result;
+    }
+
+    public function readBy($log_type, $log_id, NotificationRepository $notificationRepository)
+    {
+        return $notificationRepository->readBy($log_type, $log_id);
     }
 }

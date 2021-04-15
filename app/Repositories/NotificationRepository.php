@@ -49,4 +49,12 @@ class NotificationRepository
     {
         return (Notification::where('log_id', $log_id)->where('log_type', $log_type)->count() > 0) ? true : false;
     }
+
+    public function readBy($log_type, $log_id)
+    {
+        return Notification::where('log_type', $log_type)->where('log_id', $log_id)->update([
+            'read_by' => Auth()->user()->id,
+            'status' => 'Done'
+        ]);
+    }
 }
