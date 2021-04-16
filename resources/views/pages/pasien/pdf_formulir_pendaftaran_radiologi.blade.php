@@ -25,6 +25,7 @@
       display: inline;
       margin-left: 10px;
     }
+
   </style>
 </head>
 
@@ -69,7 +70,7 @@
       </tr>
     </table>
 
-    <table style="width: 100%;margin-top: 14px;margin-left: 30px;">
+    <table style="width: 100%;margin-top: 14px;margin-left: 30px; font-size: 12px;">
         <tr>
             <td style="width: 100px;">KD PASIEN</td>
             <td style="width: 10px;">:</td>
@@ -89,7 +90,7 @@
         <tr>
             <td>NO. TELP</td>
             <td style="width: 10px;">:</td>
-            <td>{{ strtoupper($data->pasien->telepon) }}</td>
+            <td>{{ ($data->pasien->telepon) ? strtoupper($data->pasien->telepon) : '-' }}</td>
             <td style="width: 130px;">JENIS KELAMIN</td>
             <td style="width: 10px;">:</td>
             <td>{{ strtoupper($data->pasien->kelamin) }}</td>
@@ -103,25 +104,25 @@
 
     <hr>
 
-    <table style="width: 100%; margin-left: 30px;">
+    <table style="width: 100%; margin-left: 30px;font-size: 12px;">
         <tr>
             <td><b>Keterangan Klinis (Wajib Isi)</b></td>
         </tr>
         <tr>
-            <td style="height: 50px;"></td>
+            <td style="height: 40px;"></td>
         </tr>
     </table>
 
-    <table style="width: 100%; margin-left: 30px;">
+    <table style="width: 100%; margin-left: 30px;font-size: 12px;">
         <tr>
             <td><b>Pemeriksaan Obyektif (Foto Intraoral)</b></td>
         </tr>
         <tr>
-            <td style="height: 50px;"></td>
+            <td style="height: 40px;"></td>
         </tr>
     </table>
 
-    <table style="width: 100%; margin-top: 15px; margin-left: 30px;" cellpadding="0" cellspacing="0" border="1">
+    <table style="width: 100%; margin-top: 15px; margin-left: 30px;font-size: 12px;" cellpadding="0" cellspacing="0" border="1">
         <tr>
             <td rowspan="2" style="width: 85px; text-align: center;">Keterangan Tes Gigi</td>
             <td style="text-align: center; width: 80px;">Elemen Gigi</td>
@@ -143,13 +144,13 @@
         </tr>
     </table>
 
-    <table style="width: 100%; margin-top: 15px; margin-left: 30px;">
+    <table style="width: 100%; margin-top: 15px; margin-left: 30px;font-size: 12px;">
         <tr>
             <td>Yth. Teman Sejawat, mohon dilakukan pembuatan/ pemeriksaan radiografis</td>
         </tr>
     </table>
 
-    <table style="width: 100%; margin-top: 10px; margin-left: 30px;" cellpadding="0" cellspacing="0" border="1">
+    <table style="width: 100%; margin-top: 10px; margin-left: 30px;font-size: 12px;" cellpadding="0" cellspacing="0" border="1">
         <tr>
             <td style="width: 15px; padding: 5px; text-align: center;"><b>No</b></td>
             <td style="width: 325px; padding: 5px;"><b>Jenis Teknis Radiografis</b></td>
@@ -164,7 +165,7 @@
         @endforeach
     </table>
 
-    <table style="width: 100%; margin-top: 15px; margin-left: 30px;">
+    <table style="width: 100%; margin-top: 15px; margin-left: 30px;font-size: 12px;">
         <tr>
             <td style="width: 55%;"></td>
             <td style="width: 50%; text-align: center;">
@@ -183,7 +184,7 @@
 
   <page_footer>
     <table>
-      <tr>
+      <tr style="font-size: 12px;">
         <td>
           <p>Dicetak tanggal: {{ $data->printDate }}, Oleh:  {{ $data->printedBy }}</p>
         </td>
