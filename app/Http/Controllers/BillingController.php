@@ -185,7 +185,7 @@ class BillingController extends Controller
                             default:
                         }
                     }
-                    RiwayatPasien::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                    RiwayatPasien::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->where('log_type', '!=', 'Radiologi')->update(
                         [
                             'log_status' => 'Done'
                         ]
