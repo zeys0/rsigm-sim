@@ -165,9 +165,11 @@ class FarmasiController extends Controller
                     ];
                     return response()->json($response);
                 }
+
+                $namaObat = MasterObat::where('id', $request->obat_id[$i])->first()->nama_obat;
                 
                 LogFarmasiDetail::where('log_farmasi_id', $log_farmasi_id)
-                    ->where('obat_id', $request->obat_id[$i])    
+                    ->where('obat_id', $request->old_obat_id[$i])    
                     ->update(
                         [
                             'log_farmasi_id' => $log_farmasi_id,
@@ -176,7 +178,8 @@ class FarmasiController extends Controller
                             'jumlah' => CustomHelpers::parseNumber($request->jumlah[$i]),
                             'harga_jual' => CustomHelpers::parseNumber($request->total[$i]),
                             'cara_pemberian' => $request->cara_pemberian[$i], 
-                            'waktu_pemberian' => $request->waktu_pemberian[$i]
+                            'waktu_pemberian' => $request->waktu_pemberian[$i],
+                            'nama_obat' => $namaObat
                         ]
                     );
                 $total_cost_farmasi += CustomHelpers::parseNumber($request->total[$i]);

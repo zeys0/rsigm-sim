@@ -61,6 +61,7 @@ Route::group(
                 Route::get('getDetailPasienLama', 'SelectOptionController@getDetailPasienLama');
                 Route::get('optionPasienLuar', 'SelectOptionController@dataPasienLuarSelectOption');
                 Route::get('getDetailPasienLuar', 'SelectOptionController@dataDetailPasienLuar');
+                Route::get('getListObat', 'MasterObatController@listDataObat');
             }
         );
 

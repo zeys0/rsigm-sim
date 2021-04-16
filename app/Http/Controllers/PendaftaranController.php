@@ -747,7 +747,7 @@ class PendaftaranController extends Controller
         $data['data']->printedBy        = Auth::user()->name;
         $data['data']->printDate        = date('d/m/Y H:i:s', strtotime(now()));
         $content        = view('pages.' . $template, $data)->render();
-        $html2pdf       = new Html2Pdf('P', 'A4', 'en');
+        $html2pdf       = new Html2Pdf('P', 'F4', 'en');
         ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output();

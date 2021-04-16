@@ -150,4 +150,15 @@ class MasterObatController extends Controller
             ->addIndexColumn()
             ->make(true);
     }
+
+    public function listDataObat(Request $request)
+    {
+        $query = $request->q;
+        $result = MasterObat::select(DB::raw("nama_obat as text, id"))
+            ->where('nama_obat', 'like', "%$query%")
+            ->orderby('nama_obat', 'asc')
+            ->get()->toarray();
+        
+        return response()->json($result);
+    }
 }
