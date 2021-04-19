@@ -1,136 +1,122 @@
 {
-    "1. Informasi Umum": {
-        "type": "normal",
-        "content": [
-            [
-                {
-                    "type": "selects.dokter",
-                    "label": "Mahasiswa",
-                    "name": "dokter_id"
-                },
-                {
-                    "type": "selects.dokter",
-                    "label": "Supervisor",
-                    "name": "perawat_id"
-                },
-                {
-                    "type": "textarea",
-                    "label": "Keluhan Utama",
-                    "name": "keluhan_utama"
-                }
-            ]
-        ]
-    },
-    "2. Mukosa Mulut": {
-        "type": "mukosa",
-        "content": [
-        ]
-    },
-    "3. Odontogram": {
-        "type": "odontogram",
-        "content": [
-        ]
-    },
-    "4. Bahan": {
-        "type": "bahan",
-        "content": [
-        ]
-    },
-    "5. Subjective": {
-      "type": "normal",
-      "content":[
+  "1. Informasi Umum": {
+    "type": "normal",
+    "content": [
         [
-          {
+            {
+                "type": "selects.mahasiswa",
+                "label": "Mahasiswa",
+                "name": "mahasiswa_id"
+            },
+            {
+                "type": "selects.dokter",
+                "label": "Supervisor",
+                "name": "dokter_id"
+            },
+            {
+                "type": "textarea",
+                "label": "Keluhan Utama",
+                "name": "keluhan_utama"
+            }
+        ]
+    ]
+},
+  "2. Mukosa Mulut": {
+      "type": "mukosa",
+      "content": [
+      ]
+  },
+  "3. Odontogram": {
+      "type": "odontogram",
+      "content": [
+      ]
+  },
+  "4. Subjective": {
+    "type": "normal",
+    "content":[
+      [
+        {
+        "type": "textarea",
+        "label": "Subjective",
+        "name": "subjective"
+        }
+      ]
+    ]
+  },
+  "5. Objective": {
+    "type": "normal",
+    "content":[
+      [
+        {
+        "type": "textarea",
+        "label": "Objective",
+        "name": "objective"
+        }
+      ]
+    ]
+  },
+  "5. Assesment": {
+    "type": "normal",
+    "content":[
+      [
+        {
+        "type": "textarea",
+        "label": "Assesment",
+        "name": "assesment"
+        }
+      ]
+    ]
+  },
+  "5. DD": {
+    "type": "normal",
+    "content":[
+      [
+        {
           "type": "textarea",
-          "label": "Subjective",
-          "name": "subjective"
-          }
-        ]
+          "label": "DD",
+          "name": "dd"
+        }
       ]
-    },
-    "6. Objective": {
-      "type": "normal",
-      "content":[
+    ]
+  },
+  "6. Planning": {
+    "type": "table",
+    "content": [
         [
-          {
-          "type": "textarea",
-          "label": "Objective",
-          "name": "objective"
-          }
+            {
+                "type": "textarea",
+                "label": "Tindakan",
+                "name": "tindakan"
+            }
         ]
-      ]
-    },
-    "7. Assesment": {
+    ]
+  },
+  "7. Resep": {
+      "type": "resep",
+      "content": []
+  },
+  "8. Kontrol": {
       "type": "normal",
-      "content":[
-        [
-          {
-            "type": "select",
-            "label": "Assesment",
-            "name": "assesment",
-            "multiple": true,
-            "options": [
-                {
-                    "value": "Pilihan 1"
-                },
-                {
-                    "value": "Pilihan 2"
-                }
-            ]
-          }
-        ]
-      ]
-    },
-    "8. DD": {
-      "type": "normal",
-      "content":[
-        [
-          {
-            "type": "textarea",
-            "label": "DD",
-            "name": "dd"
-          }
-        ]
-      ]
-    },
-    "9. Planning": {
-      "type": "table",
       "content": [
           [
               {
+                  "type": "input",
+                  "label": "Tanggal Kontrol",
+                  "name": "tanggal_kontrol",
+                  "class": "tanggal"
+              },
+              {
+                  "type": "input",
+                  "label": "Jam Kontrol",
+                  "name": "jam_kontrol",
+                  "class": ""
+              },
+              {
                   "type": "textarea",
-                  "label": "Tindakan",
-                  "name": "tindakan"
+                  "label": "Keterangan",
+                  "name": "kontrol_keterangan"
               }
           ]
       ]
-    },
-    "10. Resep": {
-        "type": "resep",
-        "content": []
-    },
-    "11. Kontrol": {
-        "type": "normal",
-        "content": [
-            [
-                {
-                    "type": "input",
-                    "label": "Tanggal Kontrol",
-                    "name": "tanggal_kontrol",
-                    "class": "tanggal"
-                },
-                {
-                    "type": "input",
-                    "label": "Jam Kontrol",
-                    "name": "jam_kontrol",
-                    "class": ""
-                },
-                {
-                    "type": "textarea",
-                    "label": "Keterangan",
-                    "name": "kontrol_keterangan"
-                }
-            ]
-        ]
-    }
+  }
 }

@@ -31,6 +31,21 @@ class AppServiceProvider extends ServiceProvider
                 $view->with('dokterList', $karyawanRepository->getAllDokterAsOptions());
             }
         );
+
+        View::composer(
+            'components.forms.selects.perawat',
+            function ($view) use ($karyawanRepository) {
+                $view->with('perawatList', $karyawanRepository->getAllPerawatAsOptions());
+            }
+        );
+
+        View::composer(
+            'components.forms.selects.mahasiswa',
+            function ($view) use ($karyawanRepository) {
+                $view->with('mahasiswaList', $mahasiswaRepository->getMahasiswaByName());
+            }
+        );
+
         View::composer(
             'components.forms.lists.riwayat_dosis_radiologi',
             function ($view) use ($logRadiologiRepository) {
@@ -99,20 +114,6 @@ class AppServiceProvider extends ServiceProvider
                 $view->with('diagnosaList', $masterDataService->getDiagnosa('odontogram'));
             }
         );
-
-        View::composer(
-            'components.forms.selects.perawat',
-            function ($view) use ($karyawanRepository) {
-                $view->with('perawatList', $karyawanRepository->getAllPerawatAsOptions());
-            }
-        );
-
-        // View::composer(
-        //     'components.forms.selects.tindakan',
-        //     function ($view) use ($masterDataRepository) {
-        //         $view->with('tindakanList', $masterDataRepository->getAllTindakanAsOptions());
-        //     }
-        // );
 
         View::composer(
             'components.forms.selects.diagnosa',

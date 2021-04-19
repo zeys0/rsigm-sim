@@ -29,4 +29,15 @@ class MahasiswaRepository
         }
         
     }
+
+    public function getAllMahasiswaAsOptions()
+    {
+        $optionsMapper = function ($perawat) {
+            return [
+                'value' => $perawat['id'],
+                'label' => $perawat['name']
+            ];
+        };
+        return array_map($optionsMapper, $this->getAllPerawat()->toArray());
+    }
 }

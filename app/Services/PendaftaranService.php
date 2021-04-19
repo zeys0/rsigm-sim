@@ -103,7 +103,7 @@ class PendaftaranService
         }
 
         if (isset($request->penanggung_jawab_nama)) {
-            $information = array(
+            $information_penannggungjawab = array(
                 'penanggung_jawab_nama'         => $request->penanggung_jawab_nama,
                 'penanggung_jawab_ktp'          => $request->penanggung_jawab_ktp,
                 'penanggung_jawab_umur'         => $request->penanggung_jawab_umur,
@@ -112,8 +112,18 @@ class PendaftaranService
                 'penanggung_jawab_pekerjaan'    => $request->penanggung_jawab_pekerjaan
             );
         } else {
-            $information = array();
+            $information_penannggungjawab = array();
         }
+        if (isset($request->mahasiswa_id)) {
+            $information_mahasiswa = array(
+                'mahasiswa_id' => $request->mahasiswa_id,
+                'supervisor_id' => $request->supervisor_id,
+            );
+        } else {
+            $information_mahasiswa = array();
+        }
+
+        $information = array_merge($information_penannggungjawab, $information_mahasiswa);
 
         // Jika pendaftaran online, maka tidak memakai auth, jadi userId adalah pasien_id
         $userId     = (Auth::check() ? Auth::user()->id : $request->pasien_id);

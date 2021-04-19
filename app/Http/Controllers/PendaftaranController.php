@@ -296,7 +296,7 @@ class PendaftaranController extends Controller
                 'status' => false,
                 'message' => 'Simpan data gagal.',
                 'note' => 'Pastikan semua kolom terisi dan oral screening terceklist untuk pasien baru',
-                'error' => $exception->getMessage() // Untuk mengetahui letak kesalan dan pesan, dilihat hanya dari tab network.
+                'error' => $exception->getMessage()
             );
         }
 
@@ -563,20 +563,14 @@ class PendaftaranController extends Controller
 
                 case LogType::KLINIK_INTEGRASI:
                     $dataSpesialis['nama'] = $riwayatPasien->master_unit->unit;
-                    // dd($logKlinikIntegrasiRepository->get($riwayatPasien->log_id));
                     $response = new KlinikIntegrasiFormResponse(
                         $logKlinikIntegrasiRepository->get($riwayatPasien->log_id),
                         $riwayatPasien
                     );
-
                     $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type . ' - ' . MasterUnit::where('id', '=', $riwayatPasien->unit_id)->first()->unit;
-
                     $dataLogId[] = $riwayatPasien->log_id;
-
                     $form[] = $response->toView();
-
                     $riwayatPasienList[] = $riwayatPasien;
-
                     break;
 
                 case LogType::FARMASI:
