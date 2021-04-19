@@ -77,7 +77,7 @@ class RadiologiService
         $pasien_id      = $request->rad_pasien_id;
         $log_id         = $request->rad_log_id;
         $masterTarif    = MasterTarif::where('tindakan_id', '=', $tindakan_id)
-                            ->with('masterTindakan')->first();
+                            ->with(['masterTindakan', 'jenisTarif'])->first();
 
         if ($masterTarif == null) {
             return false;
@@ -95,7 +95,7 @@ class RadiologiService
                 'keterangan'        => '',
                 'kode_tindakan'     => $masterTarif->masterTindakan->kode_tindakan, 
                 'nama_tindakan'     => $masterTarif->masterTindakan->tindakan, 
-                'nama_tarif_jenis'  => 'Tarif Radiologi',
+                'nama_tarif_jenis'  => $masterTarif->jenisTarif->nama_tarif_jenis,
                 'fixed_cost'        => $masterTarif->fixed_cost,
                 'variable_cost'     => $masterTarif->variable_cost,
                 'total_cost'        => $masterTarif->total_cost,  

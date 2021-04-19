@@ -21,11 +21,11 @@
             </div>
         </div>
         <div class="row d-flex align-items-center mt-2">
-            <div class="col-md-9 text-right pr-4">
+            <div class="col-md-10 text-right">
                 <h4 id="detail-tarif-tindakan" class="mt-2" style="font-weight: bold;">Rp0</h4>
             </div>
-            <div class="col-md-3">
-                <button class="btn btn-success px-4 float-right mr-1" id="btn-simpan-tindakan-radiologi" type="button">Simpan tindakan</button>
+            <div class="col-md-2">
+                <button class="btn btn-success px-4 float-right mr-1" id="btn-simpan-tindakan-radiologi" type="button" @if($riwayatPasien->log_status == 'Done') disabled @endif>Simpan tindakan</button>
             </div>
         </div>
         <div class="row mt-3">
@@ -34,6 +34,7 @@
                     <thead>
                         <th style="width: 15px;">No</th>
                         <th>Tindakan</th>
+                        <th>Jenis Tarif</th>
                         <th class="text-right">Tarif</th>
                         <th style="width: 20px;" class="text-center"><i class="icon-grid"></i></th>
                     </thead>
@@ -43,9 +44,10 @@
                         <tr>
                             <td class="text-center">{{ $loop->iteration }}</td>
                             <td>{{ $tindakanList->nama_tindakan }}</td>
+                            <td>{{ $tindakanList->tarifJenis->nama_tarif_jenis }}</td>
                             <td class="text-right">{{ number_format($tindakanList->tarif_pembulatan) }}</td>
                             <td>
-                                <button class="btn btn-xs btn-danger btn-delete-tindakan-radiologi" data-id="{{ $tindakanList->id }}" type="button" @if($data['teknik_radiologi_id'] == $tindakanList->tindakan_id) disabled @endif><i class="fas fa-trash"></i></button>
+                                <button class="btn btn-xs btn-danger btn-delete-tindakan-radiologi" data-id="{{ $tindakanList->id }}" type="button" @if($data['teknik_radiologi_id'] == $tindakanList->tindakan_id || $riwayatPasien->log_status == 'Done') disabled @endif><i class="fas fa-trash"></i></button>
                             </td>
                         </tr>
                         @php $grandTotalTindakanRadiologi += $tindakanList->tarif_pembulatan @endphp
@@ -56,7 +58,7 @@
                         @endforelse
                     </tbody>
                     <tfoot>
-                        <th colspan="2" class="text-center">Grandtotal</th>
+                        <th colspan="3" class="text-center">Grandtotal</th>
                         <th class="text-right">Rp {{ number_format($grandTotalTindakanRadiologi) }}</th>
                     </tfoot>
                 </table>
@@ -129,7 +131,7 @@
     $(document).on('click', '.btn-delete-tindakan-radiologi', function() {
 
         swal({
-            title: "Simpan tindakan?",
+            title: "Hapus tindakan?",
             type: "info",
             icon: "info",
             showCancelButton: true,
@@ -141,8 +143,8 @@
                     className: 'btn btn-warning'
                 },
                 confirm: {
-                    text: 'Simpan',
-                    className: 'btn btn-success'
+                    text: 'Hapus',
+                    className: 'btn btn-danger'
                 }
             }
         }).then((Confirm) => {
