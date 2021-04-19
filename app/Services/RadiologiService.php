@@ -11,6 +11,7 @@ use App\Models\StatusTransaksi;
 use App\RiwayatPasien;
 use Image;
 use DB;
+use Illuminate\Support\Facades\Log;
 
 class RadiologiService
 {
@@ -69,19 +70,19 @@ class RadiologiService
         }
     }
 
-    public function createTindakanRadiologi($request)
+    public function createTindakanRadiologi(Request $request)
     {
         $pendaftaran_id = $request->rad_log_pendaftaran_id;
         $tindakan_id    = $request->tindakan_radiologi_id;
         $pasien_id      = $request->rad_pasien_id;
         $log_id         = $request->rad_log_id;
-        $tarifSpesialis = 2;
         $masterTarif    = MasterTarif::where('tindakan_id', '=', $tindakan_id)
-                            ->where('tarif_jenis_id', '=', $tarifSpesialis)
                             ->with('masterTindakan')->first();
-        
-        // dd($tindakan_id);
 
+        if ($masterTarif == null) {
+            return false;
+        }
+        
         LogTindakan::create(
             [ 
                 'log_pendaftaran_id' => $pendaftaran_id,
@@ -103,14 +104,35 @@ class RadiologiService
                 'jasa_medis'        => $masterTarif->jasa_medis,  
                 'tarif'             => $masterTarif->tarif,
                 'tarif_pembulatan'  => $masterTarif->tarif_pembulatan, 
-                'user_id'           => Auth::user()->id
+                'user_id'           => Auth()->user()->id
             ]
         );
 
+        $totalCostRadiologi = LogTindakan::where('log_pendaftaran_id', $pendaftaran_id)->where('log_type', 'Radiologi')->sum('tarif_pembulatan');
+
         return RiwayatPasien::where('log_pendaftaran_id', $pendaftaran_id)->where('log_type', 'Radiologi')->update(
             [
-                'total_cost' => $masterTarif->tarif_pembulatan
+                'total_cost' => $totalCostRadiologi
             ]
         );
+    }
+
+    public function deleteTindakan($tindakan_id, $pendaftaran_id)
+    {
+        LogTindakan::where('id', $tindakan_id)->delete();
+        $totalCostRadiologi = LogTindakan::where('log_pendaftaran_id', $pendaftaran_id)->where('log_type', 'Radiologi')->sum('tarif_pembulatan');
+
+        return RiwayatPasien::where('log_pendaftaran_id', $pendaftaran_id)->where('log_type', 'Radiologi')->update(
+            [
+                'total_cost' => $totalCostRadiologi
+            ]
+        );
+
+    }
+
+    public function getDetailTarif($tindakan_id)
+    {
+        return MasterTarif::where('tindakan_id', '=', $tindakan_id)
+            ->with('masterTindakan')->first();
     }
 }
