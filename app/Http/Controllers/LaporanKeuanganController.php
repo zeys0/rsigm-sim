@@ -46,7 +46,7 @@ class LaporanKeuanganController extends Controller
             ->addColumn(
                 'tanggal',
                 function ($dataPendapatan) {
-                    return date('Y-m-d', strtotime($dataPendapatan->created_at));
+                    return date('d-m-Y', strtotime($dataPendapatan->created_at));
                 }
             )
             ->addColumn(
@@ -236,7 +236,8 @@ class LaporanKeuanganController extends Controller
                 INNER JOIN log_tindakan c ON a.log_tindakan_id=c.id 
                 INNER JOIN pasien d ON c.pasien_id=d.id
             WHERE a.sebagai LIKE 'Dokter%' AND LEFT(c.created_at,10)>='$tanggal_awal' AND
-                LEFT(c.created_at,10)<='$tanggal_akhir';"
+                LEFT(c.created_at,10)<='$tanggal_akhir'
+            ORDER BY c.created_at DESC;"
         );
 
         $dataJasaMedisSum  = DB::select(
@@ -272,21 +273,20 @@ class LaporanKeuanganController extends Controller
         $drawing = new Drawing;
         $drawing->setName('Logo');
         $drawing->setPath(public_path('images/header.png'));
-        $drawing->setWidthAndHeight(850, 400);
+        $drawing->setWidthAndHeight(780, 400);
         $drawing->setCoordinates('A1');  
         $drawing->setWorksheet($spreadsheet->getActiveSheet($index)->mergeCells('A1:F9')); 
-        $spreadsheet->getDefaultStyle()->getFont()->setName('Times New Roman')->setSize(10);
         $spreadsheet->getActiveSheet()->getColumnDimension('A')->setWidth(5)->setAutoSize(false);
         $spreadsheet->getActiveSheet()->getColumnDimension('B')->setWidth(15)->setAutoSize(false);
         $spreadsheet->getActiveSheet()->getColumnDimension('C')->setWidth(15)->setAutoSize(false);
         $spreadsheet->getActiveSheet()->getColumnDimension('D')->setWidth(28);
         $spreadsheet->getActiveSheet()->getColumnDimension('E')->setWidth(30);
         $spreadsheet->getActiveSheet()->getColumnDimension('F')->setWidth(18);
-        $spreadsheet->getActiveSheet()->getStyle('A11:A13')->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
+        $spreadsheet->getActiveSheet()->getStyle('A11:A12')->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
         $spreadsheet->getActiveSheet()->mergeCells('A11:F11')->setCellValue('A11', 'Laporan Rincian Jasa Medis');
         $spreadsheet->getActiveSheet()->getStyle('A11')->getFont()->setSize(12)->setBold(true);
-        $spreadsheet->getActiveSheet()->mergeCells('A13:F13')->setCellValue('A13', 'Periode '.$tanggal_awal.' s.d. '.$tanggal_akhir);
-        $spreadsheet->getActiveSheet()->getStyle('A13')->getFont()->setBold(true);
+        $spreadsheet->getActiveSheet()->mergeCells('A12:F12')->setCellValue('A12', 'Periode '.$tanggal_awal.' s.d. '.$tanggal_akhir);
+        $spreadsheet->getActiveSheet()->getStyle('A12')->getFont()->setBold(true);
     }
 
     public function jasaMedisDataExcel(Request $request)
