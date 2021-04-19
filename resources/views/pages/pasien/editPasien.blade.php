@@ -231,6 +231,7 @@
                                         <select id="ras_id" name="ras_id"
                                             class="form-group input-full required select2 custom-select"
                                             style="width: 100%;">
+                                            <option value="0" @if($pasien->ras_id == 0) selected="selected" @endif>PILIH RAS</option>
                                             @foreach($rasList as $ras)
                                             <option value="{{ $ras->id }}" @if($ras->id ==
                                                 $pasien->ras_id) selected="selected"
