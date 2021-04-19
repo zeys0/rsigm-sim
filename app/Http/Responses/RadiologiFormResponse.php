@@ -6,6 +6,7 @@ use App\RiwayatPasien;
 use Illuminate\Contracts\Support\Responsable;
 use App\LogRadiologi;
 use App\MasterForm;
+use App\MasterTindakan;
 use Illuminate\Support\Collection;
 
 class RadiologiFormResponse implements Responsable
@@ -53,10 +54,11 @@ class RadiologiFormResponse implements Responsable
         $form = json_decode(MasterForm::find($this->radiologiForm($tipe))->fields, true);
         $riwayatPasien = $this->riwayatPasien;
         $radiologiImage = $this->radiologiImage;
+        $teknikRadiologiList = MasterTindakan::where('type', '=', 'Radiologi')->get();
 
         $finalisasi  = LogRadiologi::with('dokter:id,name')->where('log_pendaftaran_id', '=', $data['log_pendaftaran_id'])->first();
 
-        return compact('data', 'form', 'riwayatPasien', 'radiologiImage', 'finalisasi');
+        return compact('data', 'form', 'riwayatPasien', 'radiologiImage', 'finalisasi', 'teknikRadiologiList');
     }
 
     protected function radiologiForm($tipe)

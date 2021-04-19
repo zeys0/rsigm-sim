@@ -556,6 +556,7 @@ Route::group(
                 Route::get('print/excel', 'MasterPrintLaporanController@lapRadiologiToExcel');
                 Route::get('print/pdf', 'MasterPrintLaporanController@lapRadiologiToPdf');
                 Route::get('list_tindakan', 'RadiologiController@getList');
+                Route::post('insert_tindakan', 'RadiologiController@insertTindakan');
                 Route::get('{id}', 'RadiologiController@show');
             }
         );

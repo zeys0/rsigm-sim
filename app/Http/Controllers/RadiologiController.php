@@ -422,4 +422,23 @@ class RadiologiController extends Controller
         $result = new SelectOptionResponse($data);
         return $result->toResponse($request);
     }
+
+    public function insertTindakan(Request $request, RadiologiService $radiologiService)
+    {
+        $insert = $radiologiService->createTindakanRadiologi($request);
+
+        if ($insert) {
+            $response = [
+                'status' => true,
+                'message' => 'Update data sukses'
+            ];
+        } else {
+            $response = [
+                'status' => false,
+                'message' => 'Update data gagal'
+            ];
+        }
+
+        return response()->json($response);
+    }
 }

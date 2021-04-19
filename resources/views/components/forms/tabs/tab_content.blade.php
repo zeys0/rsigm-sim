@@ -46,6 +46,12 @@
             'tabIndex' => $loop->index,
             'data' => $dataResep
           ])
+        @elseif ($tab['type'] == 'tindakanradiologi')
+          @include('components.forms.tabs.tab_content_tindakan_radiologi', [
+            'tab' => $tab['content'],
+            'tabIndex' => $loop->index,
+            'data' => $data
+          ])
         @endif
        
       @endforeach
