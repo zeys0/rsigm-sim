@@ -55,7 +55,7 @@ class RadiologiFormResponse implements Responsable
         $form = json_decode(MasterForm::find($this->radiologiForm($tipe))->fields, true);
         $riwayatPasien = $this->riwayatPasien;
         $radiologiImage = $this->radiologiImage;
-        $teknikRadiologiList = MasterTindakan::where('type', '=', 'Radiologi')->get();
+        $teknikRadiologiList = MasterTindakan::where('type', '=', 'Radiologi')->where('id', '!=', $data['teknik_radiologi_id'])->get();
         $tindakanRadiologiPasien = $this->getTindakanRadiologi($riwayatPasien->log_pendaftaran_id);
 
         $finalisasi  = LogRadiologi::with('dokter:id,name')->where('log_pendaftaran_id', '=', $data['log_pendaftaran_id'])->first();
