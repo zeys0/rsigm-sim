@@ -27,7 +27,11 @@ class MahasiswaRepository
                     ->limit($limit)
                     ->get();
         }
-        
+    }
+
+    public function getAllMahasiswa()
+    {
+        return Karyawan::where('tipe', '=', 'Mahasiswa')->get();
     }
 
     public function getAllMahasiswaAsOptions()
@@ -38,6 +42,6 @@ class MahasiswaRepository
                 'label' => $perawat['name']
             ];
         };
-        return array_map($optionsMapper, $this->getAllPerawat()->toArray());
+        return array_map($optionsMapper, $this->getAllMahasiswa()->toArray());
     }
 }

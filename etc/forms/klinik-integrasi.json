@@ -6,7 +6,8 @@
             {
                 "type": "selects.mahasiswa",
                 "label": "Mahasiswa",
-                "name": "mahasiswa_id"
+                "name": "mahasiswa_id",
+                "readonly": true
             },
             {
                 "type": "selects.dokter",
@@ -48,9 +49,9 @@
     "content":[
       [
         {
-        "type": "textarea",
-        "label": "Objective",
-        "name": "objective"
+          "type": "textarea",
+          "label": "Objective",
+          "name": "objective"
         }
       ]
     ]
@@ -60,9 +61,9 @@
     "content":[
       [
         {
-        "type": "textarea",
-        "label": "Assesment",
-        "name": "assesment"
+          "type": "textarea",
+          "label": "Assesment",
+          "name": "assesment"
         }
       ]
     ]

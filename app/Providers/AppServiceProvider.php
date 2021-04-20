@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Repositories\SidebarAuthRepository;
 use App\Repositories\KaryawanRepository;
+use App\Repositories\MahasiswaRepository;
 use App\Repositories\LogRadiologiRepository;
 use App\Repositories\MasterDataRepository;
 use App\Repositories\MasterObatRepository;
@@ -23,7 +24,15 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Bootstrap any application services.
      */
-    public function boot(KaryawanRepository $karyawanRepository, LogRadiologiRepository $logRadiologiRepository, MasterDataService $masterDataService, MasterDataRepository $masterDataRepository, MasterObatRepository $masterObatRepository, MasterJenisTarifRepository $masterJenisTarifRepository, SidebarAuthRepository $sidebarAuthRepository)
+    public function boot(
+        KaryawanRepository $karyawanRepository, 
+        MahasiswaRepository $mahasiswaRepository,
+        LogRadiologiRepository $logRadiologiRepository, 
+        MasterDataService $masterDataService, 
+        MasterDataRepository $masterDataRepository, 
+        MasterObatRepository $masterObatRepository, 
+        MasterJenisTarifRepository $masterJenisTarifRepository, 
+        SidebarAuthRepository $sidebarAuthRepository)
     {
         View::composer(
             'components.forms.selects.dokter',
@@ -41,8 +50,8 @@ class AppServiceProvider extends ServiceProvider
 
         View::composer(
             'components.forms.selects.mahasiswa',
-            function ($view) use ($karyawanRepository) {
-                $view->with('mahasiswaList', $mahasiswaRepository->getMahasiswaByName());
+            function ($view) use ($mahasiswaRepository) {
+                $view->with('mahasiswaList', $mahasiswaRepository->getAllMahasiswaAsOptions());
             }
         );
 
