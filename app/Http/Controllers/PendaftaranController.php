@@ -585,7 +585,13 @@ class PendaftaranController extends Controller
                     $riwayatFarmasi         = (!empty($logFarmasi)) ? $logFarmasiRepository->getDataObat($logFarmasi->id) : $logFarmasiRepository->getDataObat(0);
                     $logBilling             = LogBilling::where('log_pendaftaran_id', '=', $id)->with('logPendaftaran')->with('pasien')->first();
                     $dokterId               = ($logBilling->logPendaftaran->referensi_id != '' || $logBilling->logPendaftaran->referensi_id != null) ? LogPendaftaran::where('id', '=', $id)->with('logTindakanOne.dokterOne')->first() : false;
-                    $mahasiswa              = (isset($dokterId->logTindakanOne->dokterOne)) ? Users::where('id', '=', $dokterId->logTindakanOne->dokterOne->karyawan_id)->first() : null;
+                    if($logBilling->logPendaftaran->instalasi_id==4) {
+                        $information       = json_decode($logBilling->logPendaftaran->information);
+                        
+                        $mahasiswa          = Users::where('id', '=', $information->mahasiswa_id)->first();
+                    } else {
+                        $mahasiswa          = (isset($dokterId->logTindakanOne->dokterOne)) ? Users::where('id', '=', $dokterId->logTindakanOne->dokterOne->karyawan_id)->first() : null;
+                    }
                     $logBahan               = ($mahasiswa != null) ? LogBahan::where('dokter_id', '=', $mahasiswa->id)->whereIn('log_id', $dataLogId)->get() : null;
                     $klinikIntegrasiId      = LogKlinikIntegrasi::where('log_pendaftaran_id', $id)->where('deleted_at', null)->first();
                     $bahanList              = ($klinikIntegrasiId != null) ? LogBahan::where('log_id', $klinikIntegrasiId->id)->where('deleted_at', null)->get() : null;
