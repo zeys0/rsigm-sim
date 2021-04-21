@@ -30,7 +30,7 @@ class OralScreeningService
      * @param int $pasienId
      * @param $referensi
      */
-    public function createOralScreening(int $pendaftaranId, int $userId, int $pasienId, String $tipePasien, ?int $unitId)
+    public function createOralScreening(int $pendaftaranId, int $userId, int $pasienId, String $tipePasien, ?int $unitId, $information = '[]')
     {
         try {
             // FIX UnitId untuk OralScreening = 2
@@ -41,7 +41,7 @@ class OralScreeningService
                     'datetime'              => date('Y-m-d H:i:s'),
                     'user_id'               => $userId,
                     'pasien_id'             => $pasienId,
-                    'information'           => '[]',
+                    'information'           => $information,
                     'status'                => StatusTransaksi::READY,
                 ]
             );
@@ -210,5 +210,10 @@ class OralScreeningService
                 }
             }
         }
+    }
+
+    public function cetakOralScreening($id)
+    {
+        return LogOralScreening::where('id', $id)->with('pasien')->first();
     }
 }

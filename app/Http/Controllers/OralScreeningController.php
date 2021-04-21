@@ -199,4 +199,20 @@ class OralScreeningController extends Controller
         $html2pdf->writeHTML($content);
         $html2pdf->output();
     }
+
+    public function cetakOralScreening($id, OralScreeningService $oralScreeningService)
+    {
+        $data['data'] = $oralScreeningService->cetakOralScreening($id);
+        $data['information'] = json_decode($data['data']->information, true);
+        $data['data']->printDate = date('d-m-Y');
+        $data['data']->printedBy = Auth()->user()->name;
+        
+        // dd($data['information']);
+
+        $content        = view('pages.printTemplate.' . 'print_detail_oral_screening_' . $data['data']->tipe_pasien, $data)->render();
+        $html2pdf       = new Html2Pdf('P', 'A4', 'en');
+        ob_end_clean();
+        $html2pdf->writeHTML($content);
+        $html2pdf->output('oral-screening-' . $data['data']->id . '.pdf');
+    }
 }
