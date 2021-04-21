@@ -71,8 +71,9 @@
                                     <th style="text-align: center; vertical-align: middle;">No Pendaftaran</th>
                                     <th style="text-align: center; vertical-align: middle;">Tgl. Daftar</th>
                                     <th style="text-align: center; vertical-align: middle;">Nomor RM</th>
+                                    <th style="text-align: center; vertical-align: middle;">NIM</th>
+                                    <th style="text-align: center; vertical-align: middle;">Nama Mahasiswa</th>
                                     <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
-                                    <th style="text-align: center; vertical-align: middle;">Kelamin</th>
                                     @if(@isset($columns))
                                     @foreach($columns as $column)
                                     <th style="text-align: center; vertical-align: middle;">{{ $column }}</th>
@@ -138,6 +139,8 @@
                         }
                     }
                 },
+                { data: 'mahasiswa.username' },
+                { data: 'mahasiswa.name' },
                 { data: 'pasien.nama',
                     render: function(data, type, row) {
                         if (typeof row.pasien_type !== 'undefined') {
@@ -148,19 +151,6 @@
                             }
                         } else {
                             return row.pasien.nama;
-                        }
-                    }
-                },
-                { data: 'pasien.kelamin',
-                    render: function(data, type, row) {
-                        if (typeof row.pasien_type !== 'undefined') {
-                            if (row.pasien_type == 'pasien') {
-                                return row.pasien.kelamin;
-                            } else {
-                                return row.pasien_luar.kelamin;
-                            }
-                        } else {
-                            return row.pasien.kelamin;
                         }
                     }
                 },

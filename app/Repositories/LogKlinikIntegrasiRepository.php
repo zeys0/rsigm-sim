@@ -20,6 +20,15 @@ class LogKlinikIntegrasiRepository implements LogRepository
         return LogKlinikIntegrasi::where('id', '=', $klinikIntegrasiId)->first();
     }
 
+    public function getLog()
+    {
+        return LogKlinikIntegrasi::select('log_klinik_integrasi.id','log_klinik_integrasi.created_at','log_pendaftaran_id','user_id','mahasiswa_id','pasien_id')
+            ->with('pasien:id,nama,nomor_rm')
+            ->with('pendaftaran:id,nomor_pendaftaran')
+            ->with('mahasiswa:id,name,username')
+            ->where('status', '=', 'Ready')->get();
+    }
+
     /**
      * Membuat log Klinik Integrasi baru.
      *
