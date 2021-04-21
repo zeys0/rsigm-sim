@@ -107,7 +107,7 @@ class BillingController extends Controller
                                 ];
 
                                 if (filter_var($user->email, FILTER_VALIDATE_EMAIL)) {
-                                    Mail::to($user->email)->send(new TransaksiLimitTopUpEmail($mail));
+                                    // Mail::to($user->email)->send(new TransaksiLimitTopUpEmail($mail));
                                 }
 
                                 $response = [
@@ -193,7 +193,7 @@ class BillingController extends Controller
                 }
 
                 // invoice pdf
-                $cetakPDF = $this->cetakPDF( $dataLogId = $request->logidpasien[0], $dataPendaftaranId = $request->logPendaftaranId );
+                $cetakPDF       = $this->cetakPDF( $dataLogId = $request->logidpasien[0], $dataPendaftaranId = $request->logPendaftaranId );
                 $content        = view('pages.billing.cetak_billing_pdf', $cetakPDF)->render();
                 $html2pdf       = new Html2Pdf('P', 'A4', 'en');
                 ob_end_clean();
@@ -212,12 +212,12 @@ class BillingController extends Controller
                         if (round($user->deposit) <= 500000) {
                             // email limit saldo transaksi
                             if (filter_var($user->email, FILTER_VALIDATE_EMAIL)) {
-                                Mail::to($user->email)->send(new TransaksiLimitTopUpEmail($mail));
+                                // Mail::to($user->email)->send(new TransaksiLimitTopUpEmail($mail));
                             }
                         }
                         // invoice pdf send email
                         if (filter_var($user->email, FILTER_VALIDATE_EMAIL)) {
-                            Mail::to($user->email)->send(new TransaksiBillingEmail($mail));
+                            // Mail::to($user->email)->send(new TransaksiBillingEmail($mail));
                         }
                     }
                 }
