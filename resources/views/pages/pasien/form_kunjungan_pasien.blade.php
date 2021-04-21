@@ -375,11 +375,11 @@
         $('#' + window.localStorage.getItem('ButtonActive')).click();
     }
 
-    $('.select2').select2({
+    $('.select2options').select2({
         placeholder: {
             text: 'Select an option',
             allowClear: true
-        }
+        },
     });
 
     $('#unit_id').on('change', function () {
@@ -446,7 +446,7 @@
                         icon: 'success'
                     }).then((Confirm) => {
                         location.reload();
-                    });
+                    })
                 } else {
                     $('#overlay').hide();
                     swal({

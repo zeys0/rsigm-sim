@@ -6,6 +6,7 @@ use App\LogOralScreening;
 use App\MasterUnit;
 use App\LogPendaftaran;
 use App\LogTindakan;
+use App\MasterPasienLuar;
 use App\MasterTarif;
 use App\MasterTindakan;
 use App\Pasien;
@@ -102,7 +103,7 @@ class PendaftaranService
         }
 
         if (isset($request->penanggung_jawab_nama)) {
-            $information = array(
+            $information_penannggungjawab = array(
                 'penanggung_jawab_nama'         => $request->penanggung_jawab_nama,
                 'penanggung_jawab_ktp'          => $request->penanggung_jawab_ktp,
                 'penanggung_jawab_umur'         => $request->penanggung_jawab_umur,
@@ -111,8 +112,18 @@ class PendaftaranService
                 'penanggung_jawab_pekerjaan'    => $request->penanggung_jawab_pekerjaan
             );
         } else {
-            $information = array();
+            $information_penannggungjawab = array();
         }
+        if (isset($request->mahasiswa_id)) {
+            $information_mahasiswa = array(
+                'mahasiswa_id' => $request->mahasiswa_id,
+                'supervisor_id' => $request->supervisor_id,
+            );
+        } else {
+            $information_mahasiswa = array();
+        }
+
+        $information = array_merge($information_penannggungjawab, $information_mahasiswa);
 
         // Jika pendaftaran online, maka tidak memakai auth, jadi userId adalah pasien_id
         $userId     = (Auth::check() ? Auth::user()->id : $request->pasien_id);
@@ -252,7 +263,7 @@ class PendaftaranService
                 break;
         }
 
-        if ($request->pasienType != 'pasien_luar') {
+        if ($request->instalasi_id != PendaftaranService::INSTALASI_RADIOLOGI) {
             $this->farmasiService->createLogFarmasi($pendaftaranId, PendaftaranService::FARMASI, $pasienId);
         }
         $this->billingService->createLogBilling($pendaftaranId, PendaftaranService::BILLING, $pasienId, $request->pasienType);
@@ -645,5 +656,26 @@ class PendaftaranService
                 'total_cost' => $masterTarif->tarif_pembulatan
             ]
         );
+    }
+
+    /**
+     * PEngecekan jika identitas pasien sudah terdaftar atau belum
+     *
+     * @param  Request $request
+     * @throws Exception
+     */
+    public function validateNewPasienLuar(Request $request)
+    {
+        if (!empty($request->pasien_id)) {
+            return;
+        }
+
+        if (empty($request->ktp)) {
+            throw new \Exception('Setidaknya harus memiliki satu Tanda Pengenal (KTP/SIM/Passport).');
+        } else {
+            if (MasterPasienLuar::where('ktp', $request->ktp)->count() != 0) {
+                throw new \Exception('Pasien sudah terdaftar');
+            }
+        }
     }
 }

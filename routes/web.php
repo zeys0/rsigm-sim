@@ -59,6 +59,7 @@ Route::group(
                 Route::get('getDetailPasienLama', 'SelectOptionController@getDetailPasienLama');
                 Route::get('optionPasienLuar', 'SelectOptionController@dataPasienLuarSelectOption');
                 Route::get('getDetailPasienLuar', 'SelectOptionController@dataDetailPasienLuar');
+                Route::get('getListObat', 'MasterObatController@listDataObat');
             }
         );
 
@@ -345,6 +346,16 @@ Route::group(
                                 Route::post('/createData', 'TarifJenisController@createData');
                                 Route::post('/editData', 'TarifJenisController@editData');
                                 Route::post('/deleteData', 'TarifJenisController@deleteData');
+                            }
+                        );
+
+                        Route::prefix('ras')->group(
+                            function () {
+                                Route::get('/', 'MasterRasController@index');
+                                Route::post('store', 'MasterRasController@store');
+                                Route::delete('delete', 'MasterRasController@delete');
+                                Route::post('data', 'MasterRasController@data');
+                                Route::put('update/{id}', 'MasterRasController@update');
                             }
                         );
                     }

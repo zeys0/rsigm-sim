@@ -1,8 +1,23 @@
 {
-    "1. Keluhan Utama": {
+    "1. Informasi Umum": {
         "type": "normal",
         "content": [
             [
+                {
+                    "type": "selects.dokter",
+                    "label": "Nama Dokter",
+                    "name": "dokter_id"
+                },
+                {
+                    "type": "selects.perawat",
+                    "label": "Nama Perawat",
+                    "name": "perawat_id"
+                },
+                {
+                    "type": "textarea",
+                    "label": "Keluhan Utama",
+                    "name": "keluhan_utama"
+                },
                 {
                     "type": "checkboxes.keluhan",
                     "label": "Keluhan"
@@ -10,7 +25,7 @@
                 {
                     "type": "input",
                     "placeholder": "Kepada",
-                    "label": "Keluhan Kepada",
+                    "label": "Kepada",
                     "name": "keluhan_kepada"
                 },
                 {
@@ -146,72 +161,6 @@
                             "label": "Suhu",
                             "name": "pemeriksaan_umum_3_suhu",
                             "unit": "°C"
-                        }
-                    ]
-                ]
-            },
-            {
-                "section": "EXTRA ORAL",
-                "content": [
-                    [
-                        {
-                            "type": "column_title",
-                            "label": "TRIAGE I - EMERGENCY"
-                        },
-                        {
-                            "type": "checkbox",
-                            "options": [
-                                {
-                                    "name": "pemeriksaan_extra_oral_1_laserasih_fasial",
-                                    "label": "Laserasih fasial"
-                                },
-                                {
-                                    "name": "pemeriksaan_extra_oral_1_laserasih_pembengkakan",
-                                    "label": "Pembengkakan"
-                                },
-                                {
-                                    "name": "pemeriksaan_extra_oral_1_laserasih_pendarahan",
-                                    "label": "Pendarahan"
-                                },
-                                {
-                                    "name": "pemeriksaan_extra_oral_1_laserasih_trimus",
-                                    "label": "Trimus >1 jari"
-                                }
-                            ]
-                        }
-                    ],
-                    [
-                        {
-                            "type": "column_title",
-                            "label": "TRIAGE II - URGENTS"
-                        },
-                        {
-                            "type": "checkbox",
-                            "options": [
-                                {
-                                    "name": "pemeriksaan_extra_oral_1_laserasih_fasial",
-                                    "label": "Laserasih fasial"
-                                },
-                                {
-                                    "name": "pemeriksaan_extra_oral_1_laserasih_pembengkakan",
-                                    "label": "Pembengkakan"
-                                }
-                            ]
-                        }
-                    ],
-                    [
-                        {
-                            "type": "column_title",
-                            "label": "TRIAGE III - ROUTINE CARE"
-                        },
-                        {
-                            "type": "checkbox",
-                            "options": [
-                                {
-                                    "name": "pemeriksaan_extra_oral_3_tak",
-                                    "label": "TAK"
-                                }
-                            ]
                         }
                     ]
                 ]

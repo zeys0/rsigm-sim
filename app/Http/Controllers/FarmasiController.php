@@ -10,7 +10,7 @@ use App\Repositories\LogFarmasiRepository;
 
 use Illuminate\Http\Request;
 use App\Helpers\CustomHelpers;
-
+use App\MasterObat;
 use DB; 
 use Spipu\Html2Pdf\Html2Pdf;
 use Illuminate\Support\Carbon;
@@ -78,9 +78,9 @@ class FarmasiController extends Controller
             $sheet->getStyle('A' . $row)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
             $sheet->setCellValue('B' . $row, Carbon::parse($content->created_at)->locale('id')->isoFormat('DD-MM-YYYY'));
             $sheet->getStyle('B' . $row)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
-            $sheet->setCellValue('C' . $row, $content->pendaftaran->pasien->nomor_rm);
+            $sheet->setCellValue('C' . $row, ($content->pendaftaran->pasien_type == 'pasien_luar') ? 'Pasien Luar' : $content->pendaftaran->pasien->nomor_rm);
             $sheet->getStyle('C' . $row)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
-            $sheet->setCellValue('D' . $row, $content->pendaftaran->pasien->nama);
+            $sheet->setCellValue('D' . $row, ($content->pendaftaran->pasien_type == 'pasien_luar') ? $content->pendaftaran->pasien_luar->nama : $content->pendaftaran->pasien->nama);
             $sheet->getStyle('D' . $row)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
             $namaObat = ''; 
             $jumlahObat = '';
@@ -164,9 +164,11 @@ class FarmasiController extends Controller
                     ];
                     return response()->json($response);
                 }
+
+                $namaObat = MasterObat::where('id', $request->obat_id[$i])->first()->nama_obat;
                 
                 LogFarmasiDetail::where('log_farmasi_id', $log_farmasi_id)
-                    ->where('obat_id', $request->obat_id[$i])    
+                    ->where('obat_id', $request->old_obat_id[$i])    
                     ->update(
                         [
                             'log_farmasi_id' => $log_farmasi_id,
@@ -175,14 +177,15 @@ class FarmasiController extends Controller
                             'jumlah' => CustomHelpers::parseNumber($request->jumlah[$i]),
                             'harga_jual' => CustomHelpers::parseNumber($request->total[$i]),
                             'cara_pemberian' => $request->cara_pemberian[$i], 
-                            'waktu_pemberian' => $request->waktu_pemberian[$i]
+                            'waktu_pemberian' => $request->waktu_pemberian[$i],
+                            'nama_obat' => $namaObat
                         ]
                     );
                 $total_cost_farmasi += CustomHelpers::parseNumber($request->total[$i]);
                 RiwayatPasien::where('id', $request->riwayatPasienId)
                     ->update(
                         [
-                            'log_status' => 'Done'
+                            'log_status' => $request->status
                         ]
                     );
             }

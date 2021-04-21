@@ -304,6 +304,16 @@
                         </div>
                       </div>
                       <div class="form-group form-inline">
+                        <label class="col-md-4 col-form-label" style="text-align: left;">Ras Pasien</label>
+                        <div class="col-md-8 p-0">
+                          <select id="ras_id" name="ras_id" class="form-group input-full required select2" style="width: 100%;">
+                            @foreach($rasList as $ras)
+                              <option value="{{ $ras->id }}">{{ $ras->ras }}</option>
+                            @endforeach
+                          </select>
+                        </div>
+                      </div>
+                      <div class="form-group form-inline">
                         <label class="col-md-4 col-form-label" style="text-align: left;">Pendidikan Terakhir</label>
                         <div class="col-md-8 p-0">
                           <select id="pendidikan_id" name="pendidikan_id" class="form-group input-full required select2" style="width: 100%;">
@@ -579,6 +589,7 @@
     </div>
   </div>
 </div>
+
 <!-- Modal Detail Pasien -->
 <div class="modal" id="modal-detail" tabindex="-1" role="dialog">
   <div class="modal-dialog modal-dialog-centered modal-lg">
@@ -1155,27 +1166,27 @@
 
     //button tambah faskes dan dokter perujuk, menampilkan modal
     $('#btn-tambah-faskes-perujuk').on('click', function () {
-      $('#header-modal').css('background-color', '#31CE36');
-            $('#header-modal').css('color', '#fff');
-            $('#modal-title').html('Tambah Faskes Perujuk');
-            $('#btn-simpan').html('Simpan');
-            $('#btn-simpan').attr('class', 'btn btn-success');
-            $('#form-detail-faskes-perujuk')[0].reset();
-            $('#form-detail-faskes-perujuk').parsley().validate();
-            $('#btn-simpan').attr('disabled', 'disabled');
-            $('#modal-faskes-perujuk').modal('show');
+        $('#header-modal').css('background-color', '#31CE36');
+        $('#header-modal').css('color', '#fff');
+        $('#modal-title').html('Tambah Faskes Perujuk');
+        $('#btn-simpan').html('Simpan');
+        $('#btn-simpan').attr('class', 'btn btn-success');
+        $('#form-detail-faskes-perujuk')[0].reset();
+        $('#form-detail-faskes-perujuk').parsley().validate();
+        $('#btn-simpan').attr('disabled', 'disabled');
+        $('#modal-faskes-perujuk').modal('show');
     });
 
     $('#btn-tambah-dokter-perujuk').on('click', function () {
-      $('#header-modal').css('background-color', '#31CE36');
-            $('#header-modal').css('color', '#fff');
-            $('#modal-title').html('Tambah Dokter Perujuk');
-            $('#btn-simpan').html('Simpan');
-            $('#btn-simpan').attr('class', 'btn btn-success');
-            $('#form-detail-dokter-perujuk')[0].reset();
-            $('#form-detail-dokter-perujuk').parsley().validate();
-            $('#btn-simpan').attr('disabled', 'disabled');
-            $('#modal-dokter-perujuk').modal('show');
+        $('#header-modal').css('background-color', '#31CE36');
+        $('#header-modal').css('color', '#fff');
+        $('#modal-title').html('Tambah Dokter Perujuk');
+        $('#btn-simpan').html('Simpan');
+        $('#btn-simpan').attr('class', 'btn btn-success');
+        $('#form-detail-dokter-perujuk')[0].reset();
+        $('#form-detail-dokter-perujuk').parsley().validate();
+        $('#btn-simpan').attr('disabled', 'disabled');
+        $('#modal-dokter-perujuk').modal('show');
     });
 
 
@@ -1729,10 +1740,8 @@
             "<div class='select2-result-repository clearfix'>" +
             "<div class='select2-result-repository__meta'>" +
             "<div class='select2-result-repository__title' style='font-weight: bold;'></div>" +
-            // "<div class='select2-result-repository__statistics'>" +
             "<div class='select2-result-repository__address'><i class='icon-map'></i> </div>" +
             "<div class='select2-result-repository__birthday'><i class='icon-present'></i> </div>" +
-            // "<div class='select2-result-repository__phone'><i class='icon-note'></i> </div>" +
             "</div>" +
             "</div>" +
             "</div>"
@@ -1837,6 +1846,7 @@
     $(function() {
       @if($id == 4)
         $('#field-pendaftaran-klinik-integrasi').show();
+        $('#field-pendaftaran-radiologi').hide();
         $('#btn-simpan-pasien-luar').hide();
      @elseif($id == 5)
         $('#pasienType').val('pasien_luar');

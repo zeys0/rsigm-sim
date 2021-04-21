@@ -26,14 +26,37 @@ class PendaftaranLuarRequest extends FormRequest
         return [
             'nama'              => 'required_without:pasien_id',
             'alamat'            => 'required_without:pasien_id',
-            'tanggal_lahir'     => 'required_without:pasien_id',
+            'tanggal_lahir'     => ['required_without:pasien_id', 'date'],
             'kelamin'           => 'required_without:pasien_id',
             'telp'              => 'required_without:pasien_id',
             'faskes_perujuk'    => 'required',
             'dokter_perujuk'    => 'required',
             'jenis_pemeriksaan_radiologi' => 'required_if:jenis_instalasi_luar,Radiologi',
             'unit_id_luar' => 'required_if:jenis_instalasi_luar,RawatJalan',
-            'ktp'               => 'required_without:pasien_id'
+            'ktp'               => ['required_without:pasien_id', 'unique:master_pasien_luar,ktp']
+        ];
+    }
+
+    /**
+     * Send messages
+     * 
+     * @return array
+     */
+    public function messages()
+    {
+        return [
+            'nama.required_without'             => 'Kolom nama harus diisi',
+            'alamat.required_without'           => 'Kolom alamat harus diisi',
+            'tanggal_lahir.required_without'    => 'Kolom tanggal lahir harus diisi',
+            'tanggal_lahir.date'                => 'Kolom tanggal harus berupa tanggal',
+            'kelamin.required_without'          => 'Kolom jenis kelamin harus diisi',
+            'telp.required_without'             => 'Kolom telepon harus diisi',
+            'faskes_perujuk.required'   => 'Kolom fakses perujuk harus diisi',
+            'dokter_perujuk.required'   => 'Kolom dokter perujuk harus diisi',
+            'jenis_pemeriksaan_radiologi.required_if' => 'Kolom jenis pemeriksaan radiologi harus diisi',
+            'unit_id_luar.required_if'     => 'Kolom jenis instalasi rawat jalan harus diisi',
+            'ktp.required_without'              => 'Kolom ktp harus diisi',
+            'ktp.unique'              => 'Pasien sudah terdaftar'
         ];
     }
 }

@@ -49,6 +49,7 @@ use App\LogRadiologi;
 use App\LogTindakan;
 use App\MasterDokterEksternal;
 use App\MasterPasienLuar;
+use App\MasterRas;
 use App\Models\LogType;
 use App\Repositories\LogPendaftaranRepository;
 use App\User;
@@ -157,8 +158,9 @@ class PendaftaranController extends Controller
         $pendidikanList         = PasienPendidikan::get();
         $pekerjaanList          = PasienPekerjaan::get();
         $id                     = $request->id;
+        $rasList                = MasterRas::get();
 
-        return view('pages.pasien.form_pendaftaran', compact('instalasi', 'unitIgd', 'unitRawatJalan', 'unitRawatInap', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id', 'unitKlinikIntegrasi', 'unitRadiologi'));
+        return view('pages.pasien.form_pendaftaran', compact('instalasi', 'unitIgd', 'unitRawatJalan', 'unitRawatInap', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id', 'unitKlinikIntegrasi', 'unitRadiologi', 'rasList'));
     }
 
     public function showFormDetailPasien(Request $request)
@@ -173,13 +175,22 @@ class PendaftaranController extends Controller
 
     public function dataPendaftaranPasien(Request $request)
     {
-        $tanggalSekarang = date("Y-m-d");
-        $idPendaftaranPasien = RiwayatPasien::where('log_status', '<>', 'Done')->groupBy('log_pendaftaran_id', 'log_status')->distinct('log_pendaftaran_id')->pluck('log_pendaftaran_id')->toArray();
+        $tanggalAwal = date('Y-m-d', strtotime($request->tanggal_awal));
+        $tanggalAkhir = date('Y-m-d', strtotime($request->tanggal_akhir));
+        $pasienType = $request->pasien_type;
 
-        $dataPendaftaranPasien = LogPendaftaran::whereDate('datetime', $tanggalSekarang)
-            ->orWhereIn('log_pendaftaran.id', $idPendaftaranPasien)
-            ->with(['pasien', 'pasien_luar'])
-            ->with('master_instalasi');
+        if ($pasienType != 'all') {
+            $dataPendaftaranPasien = LogPendaftaran::whereDate('datetime', '>=', $tanggalAwal)
+                ->whereDate('datetime','<=', $tanggalAkhir)
+                ->where('pasien_type', $pasienType)
+                ->with(['pasien', 'pasien_luar'])
+                ->with('master_instalasi');
+        } else {
+            $dataPendaftaranPasien = LogPendaftaran::whereDate('datetime', '>=', $tanggalAwal)
+                ->whereDate('datetime','<=', $tanggalAkhir)
+                ->with(['pasien', 'pasien_luar'])
+                ->with('master_instalasi');
+        }
 
         return Datatables::of($dataPendaftaranPasien)
             ->addColumn(
@@ -285,7 +296,7 @@ class PendaftaranController extends Controller
                 'status' => false,
                 'message' => 'Simpan data gagal.',
                 'note' => 'Pastikan semua kolom terisi dan oral screening terceklist untuk pasien baru',
-                'error' => $exception->getMessage() // Untuk mengetahui letak kesalan dan pesan, dilihat hanya dari tab network.
+                'error' => $exception->getMessage()
             );
         }
 
@@ -307,7 +318,7 @@ class PendaftaranController extends Controller
                     return response()->json($response);
                 }
             } else {
-                $pendaftaranService->validateNewPasien($request);
+                $pendaftaranService->validateNewPasienLuar($request);
                 $pendaftaranId = $pendaftaranService->createPendaftaran($request);
             }
             DB::commit();
@@ -525,16 +536,18 @@ class PendaftaranController extends Controller
                     break;
 
                 case LogType::RAWAT_INAP:
-                    $dataSpesialis['nama']  = null;
-                    $dataDetail             = LogRawatInap::where('id', '=', $riwayatPasien->log_id)->with('dokter:id,name')->first();
-                    $riwayatPasien          = $riwayatPasien;
+                    $dataSpesialis['nama'] = null;
+                    $dataDetail = LogRawatInap::where('id', '=', $riwayatPasien->log_id)->with('dokter:id,name')->first();
+                    $riwayatPasien = $riwayatPasien;
                     $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type;
-                    $dataLogId[]            = $riwayatPasien->log_id;
-                    $kamarList      = Kamar::get();
-                    $dokterList     = Karyawan::where('tipe', '=', 'Dokter')->get();
-                    $karyawanList   = Karyawan::where('tipe', '<>', 'Dokter')->get();
-                    $tindakanList   = MasterTindakan::where('type', '=', 'Rawat Inap')->get();
-                    $form[]         = View::make('pages.rawat_inap.form_rawat_inap', compact('riwayatPasien', 'dataDetail', 'kamarList', 'dokterList', 'karyawanList', 'tindakanList'));
+                    $dataLogId[] = $riwayatPasien->log_id;
+                    $kamarList = Kamar::get();
+                    // $kamarListUsed = ($dataDetail->kamar_id != null ) ? Kamar::where('id', $dataDetail->kamar_id)->first() : null;
+                    $dokterList = Karyawan::where('tipe', '=', 'Dokter')->get();
+                    $karyawanList = Karyawan::where('tipe', '<>', 'Dokter')->get();
+                    $tindakanList = MasterTindakan::where('type', '=', 'Rawat Inap')->get();
+                    // $form[] = View::make('pages.rawat_inap.form_rawat_inap', compact('riwayatPasien', 'dataDetail', 'kamarList', 'dokterList', 'karyawanList', 'tindakanList','kamarListUsed'));
+                    $form[] = View::make('pages.rawat_inap.form_rawat_inap', compact('riwayatPasien', 'dataDetail', 'kamarList', 'dokterList', 'karyawanList', 'tindakanList'));
                     $riwayatPasienList[] = $riwayatPasien;
                     break;
 
@@ -552,20 +565,14 @@ class PendaftaranController extends Controller
 
                 case LogType::KLINIK_INTEGRASI:
                     $dataSpesialis['nama'] = $riwayatPasien->master_unit->unit;
-                    // dd($logKlinikIntegrasiRepository->get($riwayatPasien->log_id));
                     $response = new KlinikIntegrasiFormResponse(
                         $logKlinikIntegrasiRepository->get($riwayatPasien->log_id),
                         $riwayatPasien
                     );
-
                     $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type . ' - ' . MasterUnit::where('id', '=', $riwayatPasien->unit_id)->first()->unit;
-
                     $dataLogId[] = $riwayatPasien->log_id;
-
                     $form[] = $response->toView();
-
                     $riwayatPasienList[] = $riwayatPasien;
-
                     break;
 
                 case LogType::FARMASI:
@@ -580,7 +587,13 @@ class PendaftaranController extends Controller
                     $riwayatFarmasi         = (!empty($logFarmasi)) ? $logFarmasiRepository->getDataObat($logFarmasi->id) : $logFarmasiRepository->getDataObat(0);
                     $logBilling             = LogBilling::where('log_pendaftaran_id', '=', $id)->with('logPendaftaran')->with('pasien')->first();
                     $dokterId               = ($logBilling->logPendaftaran->referensi_id != '' || $logBilling->logPendaftaran->referensi_id != null) ? LogPendaftaran::where('id', '=', $id)->with('logTindakanOne.dokterOne')->first() : false;
-                    $mahasiswa              = (isset($dokterId->logTindakanOne->dokterOne)) ? Users::where('id', '=', $dokterId->logTindakanOne->dokterOne->karyawan_id)->first() : null;
+                    if($logBilling->logPendaftaran->instalasi_id==4) {
+                        $information       = json_decode($logBilling->logPendaftaran->information);
+                        
+                        $mahasiswa          = Users::where('id', '=', $information->mahasiswa_id)->first();
+                    } else {
+                        $mahasiswa          = (isset($dokterId->logTindakanOne->dokterOne)) ? Users::where('id', '=', $dokterId->logTindakanOne->dokterOne->karyawan_id)->first() : null;
+                    }
                     $logBahan               = ($mahasiswa != null) ? LogBahan::where('dokter_id', '=', $mahasiswa->id)->whereIn('log_id', $dataLogId)->get() : null;
                     $klinikIntegrasiId      = LogKlinikIntegrasi::where('log_pendaftaran_id', $id)->where('deleted_at', null)->first();
                     $bahanList              = ($klinikIntegrasiId != null) ? LogBahan::where('log_id', $klinikIntegrasiId->id)->where('deleted_at', null)->get() : null;
@@ -736,7 +749,7 @@ class PendaftaranController extends Controller
         $data['data']->printedBy        = Auth::user()->name;
         $data['data']->printDate        = date('d/m/Y H:i:s', strtotime(now()));
         $content        = view('pages.' . $template, $data)->render();
-        $html2pdf       = new Html2Pdf('P', 'A4', 'en');
+        $html2pdf       = new Html2Pdf('P', 'F4', 'en');
         ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output();

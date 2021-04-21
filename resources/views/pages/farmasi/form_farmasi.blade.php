@@ -22,7 +22,7 @@
                                                 <table class="table table-striped table-bordered" id="tabel-data-farmasi-{{$riwayatPasien->id}}">
                                                     <thead style="text-align: center;">
                                                         <th style="width: 20px;">No</th>
-                                                        <th>Nama Obat</th>
+                                                        <th style="width: 250px;">Nama Obat</th>
                                                         <th>Dosis</th>
                                                         <th>Jumlah</th>
                                                         <th>Cara Pemberian</th>
@@ -50,31 +50,33 @@
                                                             <input type="hidden" name="id[]" value="{{ $farmasi->id}}">
                                                             <input type="hidden" name="riwayatPasienId" value="{{ $riwayatPasien->id }}">
                                                             <input type="hidden" name="log_farmasi_id" value="{{ $logFarmasi->id}}">
-                                                            <input type="hidden" name="obat_id[]" value="{{ $farmasi->obat_id}}">
+                                                            <input type="hidden" name="old_obat_id[]" value="{{ $farmasi->obat_id}}">
                                                             
                                                             <td>
                                                                 <input type="text" class="form-control input-table" disabled value="{{ $loop->iteration }}">
                                                             </td>
                                                             <td>
-                                                                <input type="text" class="form-control input-table" disabled value="{{ $farmasi->nama_obat }}">
+                                                                <select name="obat_id[]" class="form-control select2obat" style="width: 100%;" @if($riwayatPasien->log_status == 'Done') disabled='disabled' @endif>
+                                                                    <option value="{{ $farmasi->obat_id }}" selected='selected'>{{ $farmasi->nama_obat }}</option>
+                                                                </select>
                                                             </td>
                                                             <td>
-                                                                <input type="text" min="0" class="form-control input-table" name="dosis[]" value="{{ $farmasi->dosis }}">
+                                                                <input type="text" min="0" class="form-control  rupiah" name="dosis[]" value="{{ $farmasi->dosis }}" @if($riwayatPasien->log_status == 'Done') disabled='disabled' @endif>
                                                             </td> 
                                                             <td>
-                                                                <input type="text" min="0" class="form-control input-table rupiah" name="jumlah[]" id="jumlah-{{$farmasi->id}}" value="{{ number_format($farmasi->jumlah) }}">
+                                                                <input type="text" min="0" class="form-control  rupiah" name="jumlah[]" id="jumlah-{{$farmasi->id}}" value="{{ number_format($farmasi->jumlah) }}" @if($riwayatPasien->log_status == 'Done') disabled='disabled' @endif>
                                                             </td>
                                                             <td>
-                                                                <input type="text" class="form-control input-table" name="cara_pemberian[]" value="{{ $farmasi->cara_pemberian }}">
+                                                                <input type="text" class="form-control " name="cara_pemberian[]" value="{{ $farmasi->cara_pemberian }}" @if($riwayatPasien->log_status == 'Done') disabled='disabled' @endif>
                                                             </td>
                                                             <td>  
-                                                                <input type="text" class="form-control input-table" name="waktu_pemberian[]" value="{{ $farmasi->waktu_pemberian }}">
+                                                                <input type="text" class="form-control " name="waktu_pemberian[]" value="{{ $farmasi->waktu_pemberian }}" @if($riwayatPasien->log_status == 'Done') disabled='disabled' @endif>
                                                             </td>
                                                             <td>
-                                                                <input type="text" min= "0" class="form-control input-table rupiah" name="harga[]" id="harga-{{$farmasi->id}}" value="{{ number_format($satuan) }}">
+                                                                <input type="text" min= "0" class="form-control  rupiah" name="harga[]" id="harga-{{$farmasi->id}}" value="{{ number_format($satuan) }}" @if($riwayatPasien->log_status == 'Done') disabled='disabled' @endif>
                                                             </td> 
                                                             <td>
-                                                                <input type="text" class="form-control input-table rupiah" name="total[]" id="total-{{$farmasi->id}}" readonly value="{{ number_format($farmasi->harga_jual)}}">
+                                                                <input type="text" class="form-control  rupiah" name="total[]" id="total-{{$farmasi->id}}" readonly value="{{ number_format($farmasi->harga_jual)}}">
                                                             </td> 
                                                         </tr> 
                                                         @endforeach
@@ -99,12 +101,21 @@
                                                             value="{{ number_format(array_sum($total)) }}">
                                                     </div>
                                                 </div>
-                                                <div class="col-md-12 mt-4">
-                                                    <button class="ml-1 btn btn-success btn-lg float-right" type="button" id="btn-simpan-farmasi">Simpan data</button>
-                                                    <a href="{{ url('pendaftaran') }}" class="mr-1 btn btn-lg btn-warning text-white float-right">Batal</a>
+                                            </div>
+                                        </div>
+                                        @if($riwayatPasien->log_status != 'Done')
+                                        <div class="row" id="action-btn-farmasi">
+                                            <div class="col-md-12 mt-4">
+                                                <div class="form-group form-inline" style="margin-top: 20px; justify-content: space-between;">
+                                                    <div>
+                                                        <a href="{{ url('pendaftaran') }}" class="btn btn-lg btn-warning text-white btn-batal-farmasi">Batal</a>
+                                                        <button class="btn btn-secondary btn-lg" type="button" id="btn-simpan-farmasi">Simpan</button>
+                                                    </div>
+                                                    <button class="btn btn-success btn-lg float-right" type="button" id="btn-finalisasi-farmasi">Finalisasi</button>
                                                 </div>
                                             </div>
                                         </div>
+                                        @endif
                                     @endif
                                 </div>
                             </div> 
@@ -159,10 +170,40 @@
 @push('javascript')
 
 <script>
-    $('#btn-simpan-farmasi').on('click', function () {
+    $('#btn-simpan-farmasi').on('click', function() {
+        $('#overlay').show();
+        var form_data = $('#farmasi-form').serialize() + '&status=Ready';
+        $.ajax({
+            url: "{{ url('farmasi/simpan') }}",
+            type: "POST",
+            data: form_data,
+            success: function (response) {
+                if (response.status) {
+                    $('#overlay').hide();
+                    swal({
+                        title: response.message,
+                        type: 'success',
+                        icon: 'success'
+                    }).then((Confirm) => {
+                        location.reload();
+                    });
+                } else {
+                    $('#overlay').hide();
+                    swal({
+                        title: response.message,
+                        type: 'error',
+                        icon: 'error' 
+                    });
+                    location.reload();
+                }
+            }
+        })
+    })
+
+    $('#btn-finalisasi-farmasi').on('click', function () {
         swal({
-            title: "Apakah Anda yakin menyimpan data?",
-            text: "Data yang sudah tersimpan sudah tidak bisa diedit lagi",
+            title: "Apakah Anda yakin finalisasi data?",
+            text: "Data yang sudah terfinalisasi sudah tidak bisa diedit lagi",
             icon: "warning",
             type: "warning",
             showCancelButton: true,
@@ -174,14 +215,14 @@
                     className: 'btn btn-warning'
                 },
                 confirm: {
-                    text: 'Simpan',
+                    text: 'Finalisasi',
                     className: 'btn btn-success'
                 }
             }
         }).then((Confirm)=>{
             if(Confirm) {
                 $('#overlay').show();
-                var form_data = $('#farmasi-form').serialize();
+                var form_data = $('#farmasi-form').serialize() + '&status=Done';
                 $.ajax({
                     url: "{{ url('farmasi/simpan') }}",
                     type: "POST",
@@ -193,8 +234,9 @@
                                 title: response.message,
                                 type: 'success',
                                 icon: 'success'
+                            }).then((Confirm) => {
+                                location.reload();
                             });
-                            location.reload();
                         } else {
                             $('#overlay').hide();
                             swal({
@@ -212,15 +254,9 @@
         
     });
 
-    @if($riwayatPasien->log_status == 'Done')
-        $('#btn-simpan-farmasi').attr("disabled", true);
-    @else 
-        $('#btn-simpan-farmasi').attr("disabled", false);
-    @endif
-
     @foreach ($dataObat as $obat)
 
-        $('#jumlah-{{ $obat->id }}').on('change', function() {
+        $('#jumlah-{{ $obat->id }}').on('keyup', function() {
             var harga  = numeral($('#harga-{{ $obat->id }}').val()).value();
             var jumlah = numeral($('#jumlah-{{ $obat->id }}').val()).value();
             var total  = (harga * jumlah );
@@ -229,7 +265,7 @@
             changeTotal();
         });
 
-        $('#harga-{{ $obat->id }}').on('change', function() {
+        $('#harga-{{ $obat->id }}').on('keyup', function() {
             var harga  = numeral($('#harga-{{ $obat->id }}').val()).value();
             var jumlah = numeral($('#jumlah-{{ $obat->id }}').val()).value();
             console.log(harga);
@@ -250,6 +286,67 @@
         total = numeral(total).format('0,0');
         $('#subTotal').val(total);
         $('#farmasiGrandTotal').val(total);
+    }
+
+    $(document).ready(function() {
+        $('.select2obat').select2();
+        render_list_obat();
+    })
+
+    function render_list_obat()
+    {
+        $('.select2obat').select2({
+            ajax: {
+                url: '{{ url("master/getListObat") }}',
+                dataType: 'json',
+                delay: 500,
+                data: function (params) {
+                    return {
+                        q: params.term, // search term
+                        page: 30
+                    };
+                },
+                processResults: function (data, params) {
+                    console.log(data)
+                    params.page = params.page || 1;
+
+                    return {
+                        results: data,
+                        pagination: {
+                            more: (params.page * 30) < data.total_count
+                        }
+                    };
+                },
+                cache: true
+            },
+            placeholder: '-- Pilih Obat --',
+            minimumInputLength: 0,
+            templateResult: formatObat,
+            templateSelection: formatRepoSelection
+        });
+
+        function formatObat(repo) {
+            if (repo.loading) {
+                return repo.text;
+            }
+
+            var $container = $(
+                "<div class='select2-result-repository clearfix'>" +
+                "<div class='select2-result-repository__meta'>" +
+                "<div class='select2-result-repository__title' style='font-weight: bold;'></div>" +
+                "</div>" +
+                "</div>" +
+                "</div>"
+            );
+
+            $container.find(".select2-result-repository__title").text(repo.text);
+
+            return $container;
+        }
+
+        function formatRepoSelection(repo) {
+            return repo.text || repo.id;
+        }
     }
 
 </script>
