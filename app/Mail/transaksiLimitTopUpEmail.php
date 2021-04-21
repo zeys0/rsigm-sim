@@ -32,10 +32,12 @@ class TransaksiLimitTopUpEmail extends Mailable
     public function build()
     {
         return $this->from('keuangan.rsigm@unissula.ac.id')
-                        ->view('mail.transaksiLimitTopUpEmail')
-                        ->subject('Info Limit TopUp')
-                        ->with([
-                             'mail' => $this->mail
-                            ]);
+            ->view('mail.transaksiLimitTopUpEmail')
+            ->subject('Info Limit TopUp')
+            ->with(
+                [
+                    'mail' => $this->mail
+                ]
+            );
     }
 }
