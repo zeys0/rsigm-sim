@@ -30,14 +30,7 @@ class UpdateFormIgdUmum3KeluhanUtama extends Migration
                                 "type": "selects.perawat",
                                 "label": "Nama Perawat",
                                 "name": "perawat_id"
-                            }
-                        ]
-                    ]
-                },
-                "2. Keluhan Utama": {
-                    "type": "normal",
-                    "content": [
-                        [
+                            },
                             {
                                 "type": "checkboxes.keluhan",
                                 "label": "Keluhan"
@@ -45,7 +38,7 @@ class UpdateFormIgdUmum3KeluhanUtama extends Migration
                             {
                                 "type": "input",
                                 "placeholder": "Kepada",
-                                "label": "Keluhan Kepada",
+                                "label": "Kepada",
                                 "name": "keluhan_kepada"
                             },
                             {
@@ -56,7 +49,7 @@ class UpdateFormIgdUmum3KeluhanUtama extends Migration
                         ]
                     ]
                 },
-                "3. Riwayat Penyakit": {
+                "2. Riwayat Penyakit": {
                     "type": "normal",
                     "content": [
                         [
@@ -87,7 +80,7 @@ class UpdateFormIgdUmum3KeluhanUtama extends Migration
                         ]
                     ]
                 },
-                "4. Pemeriksaan": {
+                "3. Pemeriksaan": {
                     "type": "section",
                     "content": [
                         {
@@ -302,7 +295,7 @@ class UpdateFormIgdUmum3KeluhanUtama extends Migration
                         }
                     ]
                 },
-                "5. Skala Nyeri": {
+                "4. Skala Nyeri": {
                     "type": "normal",
                     "content": [
                         [
@@ -343,7 +336,7 @@ class UpdateFormIgdUmum3KeluhanUtama extends Migration
                         ]
                     ]
                 },
-                "6. Skala Psikologi": {
+                "5. Skala Psikologi": {
                     "type": "normal",
                     "content": [
                         [
@@ -354,7 +347,7 @@ class UpdateFormIgdUmum3KeluhanUtama extends Migration
                         ]
                     ]
                 },
-                "7. Resiko Jatuh": {
+                "6. Resiko Jatuh": {
                     "type": "normal",
                     "content": [
                         [
@@ -381,7 +374,7 @@ class UpdateFormIgdUmum3KeluhanUtama extends Migration
                         ]
                     ]
                 },
-                "8. Status Lokalis": {
+                "7. Status Lokalis": {
                     "type": "normal",
                     "content": [
                         [
@@ -398,7 +391,7 @@ class UpdateFormIgdUmum3KeluhanUtama extends Migration
                         ]
                     ]
                 },
-                "9. Evaluasi": {
+                "8. Evaluasi": {
                     "type": "normal",
                     "content": [
                         [
@@ -410,7 +403,7 @@ class UpdateFormIgdUmum3KeluhanUtama extends Migration
                         ]
                     ]
                 },
-                "10. Tindakan": {
+                "9. Tindakan": {
                     "type": "table",
                     "content": [
                         [
@@ -422,7 +415,7 @@ class UpdateFormIgdUmum3KeluhanUtama extends Migration
                         ]
                     ]
                 },
-                "11. Resep": {
+                "10. Resep": {
                     "type": "resep",
                     "content": []
                 }
