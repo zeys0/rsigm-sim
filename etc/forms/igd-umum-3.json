@@ -17,14 +17,7 @@
                     "type": "textarea",
                     "label": "Keluhan Utama",
                     "name": "keluhan_utama"
-                }
-            ]
-        ]
-    },
-    "2. Keluhan Utama": {
-        "type": "normal",
-        "content": [
-            [
+                },
                 {
                     "type": "checkboxes.keluhan",
                     "label": "Keluhan"
@@ -32,7 +25,7 @@
                 {
                     "type": "input",
                     "placeholder": "Kepada",
-                    "label": "Keluhan Kepada",
+                    "label": "Kepada",
                     "name": "keluhan_kepada"
                 },
                 {
@@ -43,7 +36,7 @@
             ]
         ]
     },
-    "3. Riwayat Penyakit": {
+    "2. Riwayat Penyakit": {
         "type": "normal",
         "content": [
             [
@@ -74,7 +67,7 @@
             ]
         ]
     },
-    "4. Pemeriksaan": {
+    "3. Pemeriksaan": {
         "type": "section",
         "content": [
             {
@@ -223,7 +216,7 @@
             }
         ]
     },
-    "5. Skala Nyeri": {
+    "4. Skala Nyeri": {
         "type": "normal",
         "content": [
             [
@@ -264,7 +257,7 @@
             ]
         ]
     },
-    "6. Skala Psikologi": {
+    "5. Skala Psikologi": {
         "type": "normal",
         "content": [
             [
@@ -275,7 +268,7 @@
             ]
         ]
     },
-    "7. Resiko Jatuh": {
+    "6. Resiko Jatuh": {
         "type": "normal",
         "content": [
             [
@@ -302,7 +295,7 @@
             ]
         ]
     },
-    "8. Status Lokalis": {
+    "7. Status Lokalis": {
         "type": "normal",
         "content": [
             [
@@ -319,7 +312,7 @@
             ]
         ]
     },
-    "9. Evaluasi": {
+    "8. Evaluasi": {
         "type": "normal",
         "content": [
             [
@@ -331,7 +324,7 @@
             ]
         ]
     },
-    "10. Tindakan": {
+    "9. Tindakan": {
         "type": "table",
         "content": [
             [
@@ -343,7 +336,7 @@
             ]
         ]
     },
-    "11. Resep": {
+    "10. Resep": {
         "type": "resep",
         "content": []
     }
