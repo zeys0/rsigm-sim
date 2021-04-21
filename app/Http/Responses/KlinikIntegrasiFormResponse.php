@@ -107,7 +107,7 @@ class KlinikIntegrasiFormResponse implements Responsable
             json_decode(
                 json_encode(
                     [
-                    'unit' => $this->klinikIntegrasi->unit->unit,
+                        'unit' => $this->klinikIntegrasi->unit->unit,
                     ]
                 ),
                 true

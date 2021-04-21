@@ -296,7 +296,7 @@ class PendaftaranController extends Controller
                 'status' => false,
                 'message' => 'Simpan data gagal.',
                 'note' => 'Pastikan semua kolom terisi dan oral screening terceklist untuk pasien baru',
-                'error' => $exception->getMessage() // Untuk mengetahui letak kesalan dan pesan, dilihat hanya dari tab network.
+                'error' => $exception->getMessage()
             );
         }
 
@@ -565,20 +565,14 @@ class PendaftaranController extends Controller
 
                 case LogType::KLINIK_INTEGRASI:
                     $dataSpesialis['nama'] = $riwayatPasien->master_unit->unit;
-                    // dd($logKlinikIntegrasiRepository->get($riwayatPasien->log_id));
                     $response = new KlinikIntegrasiFormResponse(
                         $logKlinikIntegrasiRepository->get($riwayatPasien->log_id),
                         $riwayatPasien
                     );
-
                     $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type . ' - ' . MasterUnit::where('id', '=', $riwayatPasien->unit_id)->first()->unit;
-
                     $dataLogId[] = $riwayatPasien->log_id;
-
                     $form[] = $response->toView();
-
                     $riwayatPasienList[] = $riwayatPasien;
-
                     break;
 
                 case LogType::FARMASI:
@@ -593,7 +587,13 @@ class PendaftaranController extends Controller
                     $riwayatFarmasi         = (!empty($logFarmasi)) ? $logFarmasiRepository->getDataObat($logFarmasi->id) : $logFarmasiRepository->getDataObat(0);
                     $logBilling             = LogBilling::where('log_pendaftaran_id', '=', $id)->with('logPendaftaran')->with('pasien')->first();
                     $dokterId               = ($logBilling->logPendaftaran->referensi_id != '' || $logBilling->logPendaftaran->referensi_id != null) ? LogPendaftaran::where('id', '=', $id)->with('logTindakanOne.dokterOne')->first() : false;
-                    $mahasiswa              = (isset($dokterId->logTindakanOne->dokterOne)) ? Users::where('id', '=', $dokterId->logTindakanOne->dokterOne->karyawan_id)->first() : null;
+                    if($logBilling->logPendaftaran->instalasi_id==4) {
+                        $information       = json_decode($logBilling->logPendaftaran->information);
+                        
+                        $mahasiswa          = Users::where('id', '=', $information->mahasiswa_id)->first();
+                    } else {
+                        $mahasiswa          = (isset($dokterId->logTindakanOne->dokterOne)) ? Users::where('id', '=', $dokterId->logTindakanOne->dokterOne->karyawan_id)->first() : null;
+                    }
                     $logBahan               = ($mahasiswa != null) ? LogBahan::where('dokter_id', '=', $mahasiswa->id)->whereIn('log_id', $dataLogId)->get() : null;
                     $klinikIntegrasiId      = LogKlinikIntegrasi::where('log_pendaftaran_id', $id)->where('deleted_at', null)->first();
                     $bahanList              = ($klinikIntegrasiId != null) ? LogBahan::where('log_id', $klinikIntegrasiId->id)->where('deleted_at', null)->get() : null;
@@ -749,7 +749,7 @@ class PendaftaranController extends Controller
         $data['data']->printedBy        = Auth::user()->name;
         $data['data']->printDate        = date('d/m/Y H:i:s', strtotime(now()));
         $content        = view('pages.' . $template, $data)->render();
-        $html2pdf       = new Html2Pdf('P', 'A4', 'en');
+        $html2pdf       = new Html2Pdf('P', 'F4', 'en');
         ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output();
