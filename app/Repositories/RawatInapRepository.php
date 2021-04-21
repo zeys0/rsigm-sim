@@ -196,9 +196,16 @@ class RawatInapRepository implements LogRepository
         return LogRawatInap::where('log_pendaftaran_id', $id)->first();
     }
 
-    public function updateKetersediaanKamar($kamarid, $status)
+    public function updateKetersediaanKamar()
     {
-        return Kamar::where('id', $kamarid)->update(['status_kamar' => $status]);
+        DB::update("UPDATE kamar SET status_kamar='Ready';");
+        DB::update(
+            "UPDATE kamar SET status_kamar='Not Ready' 
+            WHERE id IN 
+                (
+                    SELECT kamar_id FROM log_rawat_inap WHERE status='Ready'
+                );"
+        );
     }
 
 }

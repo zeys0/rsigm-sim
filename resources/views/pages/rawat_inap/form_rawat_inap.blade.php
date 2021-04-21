@@ -51,19 +51,12 @@
                                         <div class="row">
                                             <div class="col-12">
                                                 <div class="form-group form-inline row">
-                                                    <label class="col-form-label col-md-2 col-12"
-                                                        style="text-align: left;">Nomor Ruangan</label>
+                                                    <label class="col-form-label col-md-2 col-12" style="text-align: left;">Nomor Ruangan</label>
                                                     <div class="col-md-10 col-12">
                                                         @if($dataDetail->status=='Ready')
-                                                            <select id="kamar_id-{{$riwayatPasien->id}}" name="kamar_id"
-                                                                class="form-group input-full required select2"
-                                                                style="width: 100%;">
-                                                                <!-- <option value="">Pilih Kamar</option> -->
-                                                                @if($kamarListUsed != null)
-                                                                    <option value="{{ $kamarListUsed->id }}" selected='selected'>{{ $kamarListUsed->kamar_type->type }} - {{ $kamarListUsed->nomor }}</option>
-                                                                @endif
+                                                            <select id="kamar_id-{{$riwayatPasien->id}}" name="kamar_id" class="form-group input-full required select2" style="width: 100%;">
                                                                 @foreach($kamarList as $kamar)
-                                                                <option value="{{ $kamar->id }}">
+                                                                <option value="{{ $kamar->id }}" {{ $kamar->id==$dataDetail->kamar_id ? 'selected' : '' }} {{ $kamar->status_kamar=='Not Ready' ? 'disabled' : '' }}>
                                                                     {{ $kamar->kamar_type->type}} - {{ $kamar->nomor }}
                                                                 </option>
                                                                 @endforeach

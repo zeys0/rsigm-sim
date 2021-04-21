@@ -536,17 +536,18 @@ class PendaftaranController extends Controller
                     break;
 
                 case LogType::RAWAT_INAP:
-                    $dataSpesialis['nama']  = null;
-                    $dataDetail             = LogRawatInap::where('id', '=', $riwayatPasien->log_id)->with('dokter:id,name')->first();
-                    $riwayatPasien          = $riwayatPasien;
+                    $dataSpesialis['nama'] = null;
+                    $dataDetail = LogRawatInap::where('id', '=', $riwayatPasien->log_id)->with('dokter:id,name')->first();
+                    $riwayatPasien = $riwayatPasien;
                     $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type;
-                    $dataLogId[]            = $riwayatPasien->log_id;
-                    $kamarList      = Kamar::where('status_kamar', 'Ready')->get();
-                    $kamarListUsed  = ($dataDetail->kamar_id != null ) ? Kamar::where('id', $dataDetail->kamar_id)->first() : null;
-                    $dokterList     = Karyawan::where('tipe', '=', 'Dokter')->get();
-                    $karyawanList   = Karyawan::where('tipe', '<>', 'Dokter')->get();
-                    $tindakanList   = MasterTindakan::where('type', '=', 'Rawat Inap')->get();
-                    $form[]         = View::make('pages.rawat_inap.form_rawat_inap', compact('riwayatPasien', 'dataDetail', 'kamarList', 'dokterList', 'karyawanList', 'tindakanList','kamarListUsed'));
+                    $dataLogId[] = $riwayatPasien->log_id;
+                    $kamarList = Kamar::get();
+                    // $kamarListUsed = ($dataDetail->kamar_id != null ) ? Kamar::where('id', $dataDetail->kamar_id)->first() : null;
+                    $dokterList = Karyawan::where('tipe', '=', 'Dokter')->get();
+                    $karyawanList = Karyawan::where('tipe', '<>', 'Dokter')->get();
+                    $tindakanList = MasterTindakan::where('type', '=', 'Rawat Inap')->get();
+                    // $form[] = View::make('pages.rawat_inap.form_rawat_inap', compact('riwayatPasien', 'dataDetail', 'kamarList', 'dokterList', 'karyawanList', 'tindakanList','kamarListUsed'));
+                    $form[] = View::make('pages.rawat_inap.form_rawat_inap', compact('riwayatPasien', 'dataDetail', 'kamarList', 'dokterList', 'karyawanList', 'tindakanList'));
                     $riwayatPasienList[] = $riwayatPasien;
                     break;
 

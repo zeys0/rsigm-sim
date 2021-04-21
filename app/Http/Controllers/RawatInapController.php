@@ -79,17 +79,13 @@ class RawatInapController extends Controller
                         'status'      => isset($request->finalize) ? StatusTransaksi::DONE : StatusTransaksi::READY,
                     ]
                 );
-
-            $rawatInapRepository->updateKetersediaanKamar($request->kamar_id, 'Not Ready');
-
             if (isset($request->finalize)) {
                 DB::update(
                     "UPDATE riwayat_pasien SET log_status='Done' 
                     WHERE log_type='Rawat Inap' AND log_table='log_rawat_inap' AND log_id=$request->log_id;"
                 );
-
-                $rawatInapRepository->updateKetersediaanKamar($request->kamar_id, 'Ready');
             }
+            $rawatInapRepository->updateKetersediaanKamar();
             DB::commit();
             // all good
             $response = array(
@@ -193,12 +189,4 @@ class RawatInapController extends Controller
 
         return response()->json($response);
     }
-
-    public function updateKetersediaanKamar($pendaftaranid, RawatInapRepository $rawatInapRepository)
-    {
-        $kamarId = $rawatInapRepository->getByPendaftaran($pendaftaranid);
-        return $rawatInapRepository->updateKetersediaanKamar($kamarId->kamar_id, 'Not Ready');
-        
-    }
-
 }
