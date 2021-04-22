@@ -487,7 +487,7 @@
 
                       </select>
                     </div>
-                    <button id="btn-tambah-faskes-perujuk" type="button" class="btn btn-sm btn-success ml-2"><i class="fas fa-plus"></i></button>
+                    <button id="btn-tambah-faskes-perujuk" type="button" class="btn btn-sm btn-success ml-2" style="height: 42px;"><i class="fas fa-plus"></i></button>
                   </div>
                   <div class="form-group form-inline" id="option_dokter_perujuk">
                     <label for="dokter_perujuk" class="col-md-4 col-form-label" style="text-align: left;">Dokter Perujuk</label>
@@ -495,7 +495,7 @@
                       <select id="dokter_perujuk" name="dokter_perujuk" class="form-control-sm select2" style="width: 100%">
                       </select>
                     </div>
-                    <button id="btn-tambah-dokter-perujuk" type="button" class="btn btn-sm btn-success ml-2"><i class="fas fa-plus"></i></button>
+                    <button id="btn-tambah-dokter-perujuk" type="button" class="btn btn-sm btn-success ml-2" style="height: 42px;"><i class="fas fa-plus"></i></button>
                   </div>
                   <div class="form-group form-inline" id="option_pilihan_jenis_instalasi_luar">
                     <label class="col-md-4 col-form-label" style="text-align: left;">Jenis Instalasi</label>
@@ -518,9 +518,9 @@
                       <select id="jenis_pemeriksaan_radiologi" name="jenis_pemeriksaan_radiologi[]" class="form-control-sm select2 jenis_pemeriksaan_radiologi" style="width: 100%">
                       </select>
                     </div>
-                    <button id="btn-tambah-new-pemeriksaan-radiologi" type="button" class="btn btn-sm btn-success ml-2"><i class="fas fa-plus"></i></button>
-                    <div class="col-md-4"></div>
-                    <div class="col-md-6 p-0" id="field-pemeriksaan-radiologi"></div>
+                    <button id="btn-tambah-new-pemeriksaan-radiologi" type="button" class="btn btn-sm btn-success ml-2"  style="height: 42px;"><i class="fas fa-plus"></i></button>
+                  </div>
+                  <div class="form-group form-inline" id="field-pemeriksaan-radiologi">
                   </div>
                   <div class="form-group form-inline" id="option_unit_luar" style="display: none;">
                     <label for="rawat_jalan" class="col-md-4 col-form-label" style="text-align: left;">Pilihan Unit</label>
@@ -709,8 +709,7 @@
                             <label class="col-md-4 col-form-label" style="text-align: left;">Telepon</label>
                             <div class="col-md-8 p-0">
                                 <input type="text" id="telepon" name="telepon"
-                                    class="form-control input-full required" placeholder="Telepon" required
-                                    data-parsley-errors-messages-disabled>
+                                    class="form-control input-full required" placeholder="Telepon" required data-parsley-errors-messages-disabled>
                             </div>
                         </div>
                     </div>
@@ -1852,7 +1851,7 @@
       @if($id == 4)
         $('#field-pendaftaran-klinik-integrasi').show();
         $('#btn-simpan-pasien-luar').hide();
-     @elseif($id == 5)
+      @elseif($id == 5)
         $('#pasienType').val('pasien_luar');
         $('#field-pendaftaran').show();
         $('#field-pendaftaran-rawat').hide();
@@ -2121,11 +2120,12 @@
 
       $('#btn-tambah-new-pemeriksaan-radiologi').on('click', function() {
         $('#field-pemeriksaan-radiologi').append(`
-          <div class="mt-2 d-flex align-items-center">
+          <div class="col-md-4" style="margin-bottom: 10px;"></div>
+          <div class="col-md-6 p-0" id="" style="margin-bottom: 10px;">
             <select id="jenis_pemeriksaan_radiologi" name="jenis_pemeriksaan_radiologi[]" class="form-control-sm select2 jenis_pemeriksaan_radiologi" style="width: 100%">
-            </select>
-            <button type="button" class="btn btn-sm btn-danger ml-2 btn-delete-pemeriksaan-radiologi"><i class="fas fa-trash"></i></button>
+            </select>  
           </div>
+          <button type="button" class="btn btn-sm btn-danger ml-2 btn-delete-pemeriksaan-radiologi" style="height: 40px; margin-bottom: 10px;"><i class="fas fa-trash"></i></button>
         `);
         setListPemeriksaanRadiologi();
       });
