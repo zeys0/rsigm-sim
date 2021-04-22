@@ -487,7 +487,7 @@
 
                       </select>
                     </div>
-                    <button id="btn-tambah-faskes-perujuk" type="button" class="btn btn-sm btn-success ml-2">+</button>
+                    <button id="btn-tambah-faskes-perujuk" type="button" class="btn btn-sm btn-success ml-2" style="height: 42px;"><i class="fas fa-plus"></i></button>
                   </div>
                   <div class="form-group form-inline" id="option_dokter_perujuk">
                     <label for="dokter_perujuk" class="col-md-4 col-form-label" style="text-align: left;">Dokter Perujuk</label>
@@ -495,7 +495,7 @@
                       <select id="dokter_perujuk" name="dokter_perujuk" class="form-control-sm select2" style="width: 100%">
                       </select>
                     </div>
-                    <button id="btn-tambah-dokter-perujuk" type="button" class="btn btn-sm btn-success ml-2">+</button>
+                    <button id="btn-tambah-dokter-perujuk" type="button" class="btn btn-sm btn-success ml-2" style="height: 42px;"><i class="fas fa-plus"></i></button>
                   </div>
                   <div class="form-group form-inline" id="option_pilihan_jenis_instalasi_luar">
                     <label class="col-md-4 col-form-label" style="text-align: left;">Jenis Instalasi</label>
@@ -515,9 +515,12 @@
                   <div class="form-group form-inline" id="option_jenis_pemeriksaan_radiologi">
                     <label for="jenis_pemeriksaan_radiologi" class="col-md-4 col-form-label" style="text-align: left;">Jenis Pemeriksaan Radiologi</label>
                     <div class="col-md-6 p-0">
-                      <select id="jenis_pemeriksaan_radiologi" name="jenis_pemeriksaan_radiologi" class="form-control-sm select2" style="width: 100%">
+                      <select id="jenis_pemeriksaan_radiologi" name="jenis_pemeriksaan_radiologi[]" class="form-control-sm select2 jenis_pemeriksaan_radiologi" style="width: 100%">
                       </select>
                     </div>
+                    <button id="btn-tambah-new-pemeriksaan-radiologi" type="button" class="btn btn-sm btn-success ml-2"  style="height: 42px;"><i class="fas fa-plus"></i></button>
+                  </div>
+                  <div class="form-group form-inline" id="field-pemeriksaan-radiologi">
                   </div>
                   <div class="form-group form-inline" id="option_unit_luar" style="display: none;">
                     <label for="rawat_jalan" class="col-md-4 col-form-label" style="text-align: left;">Pilihan Unit</label>
@@ -707,8 +710,7 @@
                             <label class="col-md-4 col-form-label" style="text-align: left;">Telepon</label>
                             <div class="col-md-8 p-0">
                                 <input type="text" id="telepon" name="telepon"
-                                    class="form-control input-full required" placeholder="Telepon" required
-                                    data-parsley-errors-messages-disabled>
+                                    class="form-control input-full required" placeholder="Telepon" required data-parsley-errors-messages-disabled>
                             </div>
                         </div>
                     </div>
@@ -789,6 +791,7 @@
 
     $(document).ready(function () {
         $('#instalasi_id').val("{{ $id }}");
+        setListPemeriksaanRadiologi();
     });
 
     $('#option_unit').hide();
@@ -1848,7 +1851,7 @@
         $('#field-pendaftaran-klinik-integrasi').show();
         $('#field-pendaftaran-radiologi').hide();
         $('#btn-simpan-pasien-luar').hide();
-     @elseif($id == 5)
+      @elseif($id == 5)
         $('#pasienType').val('pasien_luar');
         $('#field-pendaftaran').show();
         $('#field-pendaftaran-rawat').hide();
@@ -1968,32 +1971,34 @@
       minimumInputLength: 0,
     })
 
-    $('#jenis_pemeriksaan_radiologi').select2({
-      ajax: {
-          url: "{{ url('radiologi/list_tindakan') }}",
-          dataType: 'json',
-          delay: 500,
-          data: function (params) {
-              return {
-                  q: params.term, // search term
-                  page: 30
-              };
-          },
-          processResults: function (data, params) {
-              params.page = params.page || 1;
+    function setListPemeriksaanRadiologi() {
+      $('.jenis_pemeriksaan_radiologi').select2({
+        ajax: {
+            url: "{{ url('radiologi/list_tindakan') }}",
+            dataType: 'json',
+            delay: 500,
+            data: function (params) {
+                return {
+                    q: params.term, // search term
+                    page: 30
+                };
+            },
+            processResults: function (data, params) {
+                params.page = params.page || 1;
 
-              return {
-                  results: data.items,
-                  pagination: {
-                      more: (params.page * 30) < data.total_count
-                  }
-              };
-          },
-          cache: false
-      },
-      placeholder: '-- Jenis Pemeriksaan Readiologi --',
-      minimumInputLength: 0,
-    })
+                return {
+                    results: data.items,
+                    pagination: {
+                        more: (params.page * 30) < data.total_count
+                    }
+                };
+            },
+            cache: false
+        },
+        placeholder: '-- Jenis Pemeriksaan Readiologi --',
+        minimumInputLength: 0,
+      })
+    }
 
     $('#btn-simpan-faskes-perujuk').on('click', function () {
       if ($('#form-detail-faskes-perujuk').parsley().validate() == true) {
@@ -2097,7 +2102,7 @@
         if ($(obj).val() == 'Radiologi') {
           $('#option_jenis_pemeriksaan_radiologi').show();
           $('#option_unit_luar').hide();
-          $('#jenis_pemeriksaan_radiologi').prop('disabled', false);
+          $('.jenis_pemeriksaan_radiologi').prop('disabled', false);
           $('#rawat_jalan_luar').prop('disabled', true);
           $('#instalasi_id_kunjungan').val(INSTALASI_ID_RADIOLOGI);
           $('#radiologi').prop("disabled", false);
@@ -2105,12 +2110,28 @@
         } else {
           $('#option_jenis_pemeriksaan_radiologi').hide();
           $('#option_unit_luar').show();
-          $('#jenis_pemeriksaan_radiologi').prop('disabled', true);
+          $('.jenis_pemeriksaan_radiologi').prop('disabled', true);
           $('#rawat_jalan_luar').prop('disabled', false);
           $('#instalasi_id_kunjungan').val(INSTALASI_ID_RAWAT_JALAN);
           $('#radiologi').prop("disabled", true);
           $('#unit_id_luar').prop("disabled", false);
         }
       }
+
+      $('#btn-tambah-new-pemeriksaan-radiologi').on('click', function() {
+        $('#field-pemeriksaan-radiologi').append(`
+          <div class="col-md-4" style="margin-bottom: 10px;"></div>
+          <div class="col-md-6 p-0" id="" style="margin-bottom: 10px;">
+            <select id="jenis_pemeriksaan_radiologi" name="jenis_pemeriksaan_radiologi[]" class="form-control-sm select2 jenis_pemeriksaan_radiologi" style="width: 100%">
+            </select>  
+          </div>
+          <button type="button" class="btn btn-sm btn-danger ml-2 btn-delete-pemeriksaan-radiologi" style="height: 40px; margin-bottom: 10px;"><i class="fas fa-trash"></i></button>
+        `);
+        setListPemeriksaanRadiologi();
+      });
+
+      $(document).on('click', '.btn-delete-pemeriksaan-radiologi', function() {
+        $(this).parent().remove();
+      })
 </script>
 @endpush
