@@ -59,7 +59,7 @@ class LogRadiologiRepository implements LogRepository
                     strtotime($endDate)
                 )
             )
-            ->orderBy('log_radiologi.datetime', 'asc')
+            ->orderBy('log_radiologi.datetime', 'desc')
             ->with(['pasien', 'pasien_luar'])
             ->with('pendaftaran:id,nomor_pendaftaran,datetime')
             ->with('teknik_radiologi:id,tindakan');
@@ -146,7 +146,7 @@ class LogRadiologiRepository implements LogRepository
                 )
             )
             ->where('teknik_radiologi_id', $jenis_pemeriksaan)
-            ->orderBy('log_radiologi.datetime', 'asc')
+            ->orderBy('log_radiologi.datetime', 'desc')
             ->with(['pasien', 'pasien_type'])
             ->with('pendaftaran:id,nomor_pendaftaran,datetime')
             ->with('teknik_radiologi:id,tindakan');
