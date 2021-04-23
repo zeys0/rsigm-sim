@@ -422,4 +422,53 @@ class RadiologiController extends Controller
         $result = new SelectOptionResponse($data);
         return $result->toResponse($request);
     }
+
+    public function insertTindakan(Request $request, RadiologiService $radiologiService)
+    {
+        $insert = $radiologiService->createTindakanRadiologi($request);
+
+        if ($insert) {
+            $response = [
+                'status' => true,
+                'message' => 'Simpan data sukses',
+                'notes' => ''
+            ];
+        } else {
+            $response = [
+                'status' => false,
+                'message' => 'Simpan data gagal',
+                'notes' => 'Tarif spesialis maupun umum belum ditentukan'
+            ];
+        }
+
+        return response()->json($response);
+    }
+
+    public function deleteTindakan(Request $request, RadiologiService $radiologiService)
+    {
+        $delete = $radiologiService->deleteTindakan($request->id, $request->pendaftaran_id);
+
+        if ($delete) {
+            $response = [
+                'status' => true,
+                'message' => 'Hapus data sukses',
+                'notes' => ''
+            ];
+        } else {
+            $response = [
+                'status' => false,
+                'message' => 'Hapus data gagal',
+                'notes' => ''
+            ];
+        }
+
+        return response()->json($response);
+    }
+
+    public function getDetailTarif(Request $request, RadiologiService $radiologiService)
+    {
+        $data = $radiologiService->getDetailTarif($request->id);
+
+        return response()->json($data);
+    }
 }
