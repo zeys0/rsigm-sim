@@ -10,6 +10,19 @@ class SendEmailServices
 {
     public static function sendMail($address, $mail)
     {
-        Mail::to($address)->send(new TestingEmail($mail));
+        try {
+            $sendEmail = Mail::to($address)->send(new TestingEmail($mail));
+            $result = array(
+                'status' => TRUE,
+                'message' => 'Send email success.'
+            );
+            return $result;
+        } catch (Exception $e) {
+            $result = array(
+                'status' => FALSE,
+                'message' => $e->getMessage()
+            );
+            return $result;
+        }
     }
 }
