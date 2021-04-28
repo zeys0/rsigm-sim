@@ -178,7 +178,7 @@ class PendaftaranService
                         ->orderBy('id', 'desc')->first();
                     $newRiwayatPasien = $this->riwayatPasienRepository->create(
                         $pendaftaranId,
-                        pendaftaranService::UNIT_ID_ORALSCREENING,
+                        PendaftaranService::UNIT_ID_ORALSCREENING,
                         $pasienId,
                         '',
                         'Oral Screening',
@@ -212,7 +212,7 @@ class PendaftaranService
                             ->orderBy('id', 'desc')->first();
                         $newRiwayatPasien = $this->riwayatPasienRepository->create(
                             $pendaftaranId,
-                            pendaftaranService::UNIT_ID_ORALSCREENING,
+                            PendaftaranService::UNIT_ID_ORALSCREENING,
                             $pasienId,
                             '',
                             'Oral Screening',
@@ -240,7 +240,7 @@ class PendaftaranService
                         ->orderBy('id', 'desc')->first();
                     $newRiwayatPasien = $this->riwayatPasienRepository->create(
                         $pendaftaranId,
-                        pendaftaranService::UNIT_ID_ORALSCREENING,
+                        PendaftaranService::UNIT_ID_ORALSCREENING,
                         $pasienId,
                         '',
                         'Oral Screening',
@@ -532,7 +532,7 @@ class PendaftaranService
                     return RiwayatPasien::create(
                         [
                             'log_pendaftaran_id'    => $pendaftaranId,
-                            'unit_id'               => pendaftaranService::UNIT_ID_ORALSCREENING,
+                            'unit_id'               => PendaftaranService::UNIT_ID_ORALSCREENING,
                             'pasien_type'           => $pasienType,
                             'pasien_id'             => $pasienId,
                             'nomor_rm'              => $lastOralScreening->pasien->nomor_rm,
