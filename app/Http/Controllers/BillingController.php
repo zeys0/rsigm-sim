@@ -26,6 +26,7 @@ use App\RiwayatPasien;
 use App\User;
 
 use App\Services\BillingService;
+use App\Services\SendEmailServices;
 
 use App\Repositories\RiwayatPasienRepository;
 use App\Repositories\LogFarmasiRepository;
@@ -48,6 +49,16 @@ use Yajra\DataTables\DataTables;
 class BillingController extends Controller
 {
 
+    public function testSendMail() 
+    {
+        $mail = [
+            'logDeposit' => '',
+            'user' => ''
+        ];
+        $test = SendEmailServices::sendMail('m.choeroni1988@gmail.com', $mail);
+        dd($test);
+    }
+    
     /**
      * Fungsi untuk menyimpan data billing dan mengupdate total cost
      * 
