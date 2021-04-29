@@ -49,9 +49,6 @@
                 <h2 class="text-white pb-2 fw-bold">Billing</h2>
             </div>
             <div class="ml-md-auto py-2 py-md-0">
-                <button type="button" id="btn-test" class="btn btn-white btn-border btn-round mr-2" style="border: 2px solid white !important; margin-bottom: 10px; font-weight: bold;">
-                    Test Email
-                </button>
                 <button type="button" id="btn-topup" class="btn btn-white btn-border btn-round mr-2" style="border: 2px solid white !important; margin-bottom: 10px; font-weight: bold;">
                     Top-Up Deposit DGM
                 </button>
@@ -281,22 +278,6 @@
 
         $('#btn-topup').on('click', function(){
             location.replace('{{ url("/billing/top-up") }}');
-        });
-
-        $('#btn-test').on('click', function(){
-            $.ajax({
-                type: 'ajax',
-                method: 'get',
-                url: '{{ url("/testSendMail") }}',
-                async: true,
-                dataType: 'json',
-                success: function (response) {
-                    $('#overlay').hide();
-                },
-                error: function () {
-                    $('#overlay').hide();
-                }
-            });
         });
 
         $('#nomor_pendaftaran').on('change', function(){
