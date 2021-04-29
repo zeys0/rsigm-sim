@@ -9,8 +9,7 @@ use Exception;
 
 use Spipu\Html2Pdf\Html2Pdf;
 use Illuminate\Support\Facades\Mail;
-use App\Mail\TransaksiBillingEmail;
-use App\Mail\TransaksiLimitTopUpEmail;
+
 
 use App\LogTindakan;
 use App\LogTindakanKaryawan;
@@ -26,6 +25,7 @@ use App\RiwayatPasien;
 use App\User;
 
 use App\Services\BillingService;
+use App\Services\SendEmailServices;
 
 use App\Repositories\RiwayatPasienRepository;
 use App\Repositories\LogFarmasiRepository;
@@ -48,6 +48,16 @@ use Yajra\DataTables\DataTables;
 class BillingController extends Controller
 {
 
+    public function testSendMail() 
+    {
+        $mail = [
+            'logDeposit' => '',
+            'user' => ''
+        ];
+        $test = SendEmailServices::sendMail('m.choeroni1988@gmail.com', $mail);
+        dd($test);
+    }
+    
     /**
      * Fungsi untuk menyimpan data billing dan mengupdate total cost
      * 
@@ -106,9 +116,7 @@ class BillingController extends Controller
                                     'user' => $user
                                 ];
 
-                                if (filter_var($user->email, FILTER_VALIDATE_EMAIL)) {
-                                    // Mail::to($user->email)->send(new TransaksiLimitTopUpEmail($mail));
-                                }
+                                SendEmailServices::sendMailLimitTopUp($user->email, $mail);
 
                                 $response = [
                                     'status' => false,
@@ -210,15 +218,9 @@ class BillingController extends Controller
                         ];
 
                         if (round($user->deposit) <= 500000) {
-                            // email limit saldo transaksi
-                            if (filter_var($user->email, FILTER_VALIDATE_EMAIL)) {
-                                // Mail::to($user->email)->send(new TransaksiLimitTopUpEmail($mail));
-                            }
+                            SendEmailServices::sendMailLimitTopUp($user->email, $mail);
                         }
-                        // invoice pdf send email
-                        if (filter_var($user->email, FILTER_VALIDATE_EMAIL)) {
-                            // Mail::to($user->email)->send(new TransaksiBillingEmail($mail));
-                        }
+                        $emailResult = SendEmailServices::sendMailBilling($user->email, $mail);
                     }
                 }
                 DB::commit();

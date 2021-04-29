@@ -30,7 +30,7 @@ class TransaksiBillingEmail extends Mailable
      */
     public function build()
     {
-        return $this->from('keuangan.rsigm@unissula.ac.id')
+        return $this->from(env('MAIL_USERNAME', 'admin@rsigm.com'), env('MAIL_DISPLAYNAME', 'SIM-RSIGM'))
             ->view('mail.transaksiBillingEmail')
             ->subject('Info Limit TopUp')
             ->attach(
