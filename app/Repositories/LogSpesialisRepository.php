@@ -225,5 +225,4 @@ class LogSpesialisRepository implements LogRepository
         }
         
     }
-
 }
