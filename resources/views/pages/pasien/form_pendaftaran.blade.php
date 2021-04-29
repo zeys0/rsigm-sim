@@ -759,15 +759,34 @@
       return notification;
     }
 
+    function ignoreSaldo(saldo) {
+      if (saldo < 500000) {
+        if ($('#ignore_saldo').is(':checked')) {
+          $('.btn-info-klinik-integrasi').prop("disabled", false);
+          $('.info-detail-pasien').css('display', 'block');
+          $('.info-detail-pasien').prop('disabled', false);
+        } else {
+          $('.btn-info-klinik-integrasi').prop("disabled", true);
+          $('.info-detail-pasien').css('display', 'none');
+          $('.info-detail-pasien').prop('disabled', true);
+        }
+      } else {
+        $('.btn-info-klinik-integrasi').prop("disabled", false);
+        $('.info-detail-pasien').css('display', 'block');
+        $('.info-detail-pasien').prop('disabled', false);
+      }
+    }
+
     $('#mahasiswa_id').on('change', function() {
       if ($(this).val() != null) {
         $.ajax({
                 url: "{{ url('master/getDetailMahasiswa?id=') }}" + $(this).val(),
                 type: "get",
                 success: function (response) {
-                  var infoMahasiswa = 'Nim : ' + response.username + '<br>' +
-                            'Nama : ' + response.name + '<br>' +
-                            'Saldo : ' + numeral(response.deposit).format('0,0') + '<br><br>';
+                  var infoMahasiswa = '<span style="display: inline-block; min-width: 50px;">Nim</span>: ' + response.username + '<br>' +
+                    '<span style="display: inline-block; min-width: 50px;">Nama</span>: ' + response.name + '<br>' +
+                    '<span style="display: inline-block; min-width: 50px;">Saldo</span>: ' + numeral(response.deposit).format('0,0') + '<br><br>' +
+                    '<input type="checkbox" id="ignore_saldo" name="ignore_saldo" class="form-check-input" onclick="ignoreSaldo(' + response.deposit + ')"><span class="form-check-sign">Lanjutkan pendaftaran tanpa saldo</span>';
 
                   var notification = checkSaldo(response.deposit);
 
