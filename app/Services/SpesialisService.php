@@ -6,10 +6,6 @@ use App\Helpers\CustomHelpers;
 use App\Models\StatusTransaksi;
 
 use App\LogResep;
-use App\MasterUnit; 
-use App\MasterTarif;
-use App\LogTindakanKaryawan;
-use App\LogTindakan;
 use App\LogFarmasi; 
 use App\LogSpesialis;
 use App\LogOdontogram;
@@ -20,6 +16,7 @@ use App\LogOdontogramDetail;
 use App\RiwayatPasien;
 
 use App\Repositories\LogSpesialisRepository;
+use App\Repositories\LogTindakanRepository;
 use Illuminate\Http\Request;
 use Auth;
 use DB;
@@ -28,9 +25,10 @@ class SpesialisService
 {
     protected $logSpesialisRepository;
 
-    public function __construct(LogSpesialisRepository $logSpesialisRepository)
+    public function __construct(LogSpesialisRepository $logSpesialisRepository, LogTindakanRepository $logTindakanRepository)
     {
         $this->logSpesialisRepository = $logSpesialisRepository;
+        $this->logTindakanRepository = $logTindakanRepository;
     }
     
     /**
@@ -88,8 +86,8 @@ class SpesialisService
                     );
                     return response()->json($response);
                 }
-                $logSpesialisRepository = new LogSpesialisRepository;
-                $insertTindakan = $logSpesialisRepository->simpanTindakan($request); 
+                $logTindakanRepository = new LogTindakanRepository;
+                $insertTindakan = $logTindakanRepository->simpanTindakan($request); 
 
                 if(!$insertTindakan) {
                     $response   = array(
