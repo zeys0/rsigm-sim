@@ -183,17 +183,17 @@ class BillingController extends Controller
                                     ]
                                 );
                                 break;
-                            case "Oral Screening":
-                                LogOralScreening::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-                                    [
-                                        'status' => 'Done'
-                                    ]
-                                );
-                                break;
+                            // case "Oral Screening":
+                            //     LogOralScreening::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                            //         [
+                            //             'status' => 'Done'
+                            //         ]
+                            //     );
+                            //     break;
                             default:
                         }
                     }
-                    RiwayatPasien::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->where('log_type', '!=', 'Radiologi')->update(
+                    RiwayatPasien::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->where('log_type', '!=', 'Radiologi')->where('log_type', '!=', 'Oral Screening')->update(
                         [
                             'log_status' => 'Done'
                         ]
