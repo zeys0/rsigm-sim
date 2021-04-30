@@ -375,7 +375,7 @@
         $('#' + window.localStorage.getItem('ButtonActive')).click();
     }
 
-    $('.select2options').select2({
+    $('.select2').select2({
         placeholder: {
             text: 'Select an option',
             allowClear: true

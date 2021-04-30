@@ -131,63 +131,63 @@
     }
 
     @if(strtolower($riwayatPasien->log_status) != 'done')
-    function deleteTindakan(id)
-    {
-        swal({
-            title: 'Hapus data',
-            text: "Apakah anda yakin akan menghapus data ini ?",
-            type: 'warning',
-            icon: "warning",
-            showLoaderOnConfirm: true,
-            buttons: {
-                cancel: {
-                    visible: true,
-                    text: 'Batal',
-                    className: 'btn btn-warning'
-                },
-                confirm: {
-                    text: 'Hapus',
-                    className: 'btn btn-danger'
-                }
-            }
-        }).then((Delete) => {
-            if(Delete) {
-                $.ajax({
-                    type: 'ajax',
-                    method: 'POST',
-                    url: '{{ url("deleteTindakan") }}',
-                    data: {
-                        "_token" : "{{ csrf_token() }}",
-                        "id"     : id, 
+        function deleteTindakan(id)
+        {
+            swal({
+                title: 'Hapus data',
+                text: "Apakah anda yakin akan menghapus data ini ?",
+                type: 'warning',
+                icon: "warning",
+                showLoaderOnConfirm: true,
+                buttons: {
+                    cancel: {
+                        visible: true,
+                        text: 'Batal',
+                        className: 'btn btn-warning'
                     },
-                    async: true,
-                    dataType: 'json',
-                    success: function (response) {
-                        if (response.status) {
-                            swal({
-                                title: response.message,
-                                type: 'success',
-                                icon: 'success'
-                            });
-                        } else {
+                    confirm: {
+                        text: 'Hapus',
+                        className: 'btn btn-danger'
+                    }
+                }
+            }).then((Delete) => {
+                if(Delete) {
+                    $.ajax({
+                        type: 'ajax',
+                        method: 'POST',
+                        url: '{{ url("deleteTindakan") }}',
+                        data: {
+                            "_token" : "{{ csrf_token() }}",
+                            "id"     : id, 
+                        },
+                        async: true,
+                        dataType: 'json',
+                        success: function (response) {
+                            if (response.status) {
+                                swal({
+                                    title: response.message,
+                                    type: 'success',
+                                    icon: 'success'
+                                });
+                            } else {
+                                swal({
+                                    title: response.message,
+                                    type: 'error',
+                                    icon: 'error'
+                                });
+                            }
+                            window.location.reload();                        
+                        },
+                        error: function (response) {
                             swal({
                                 title: response.message,
                                 type: 'error',
                                 icon: 'error'
                             });
                         }
-                        window.location.reload();                        
-                    },
-                    error: function (response) {
-                        swal({
-                            title: response.message,
-                            type: 'error',
-                            icon: 'error'
-                        });
-                    }
-                });
-            }
-        })
-    }
+                    });
+                }
+            })
+        }
     @endif
 </script>

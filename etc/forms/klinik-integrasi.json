@@ -12,7 +12,7 @@
             {
                 "type": "selects.dokter",
                 "label": "Supervisor",
-                "name": "dokter_id"
+                "name": "supervisor_id"
             },
             {
                 "type": "textarea",
