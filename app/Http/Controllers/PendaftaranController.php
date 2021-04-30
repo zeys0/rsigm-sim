@@ -20,6 +20,7 @@ use App\Repositories\LogFarmasiRepository;
 use App\Repositories\LogOralScreeningRepository;
 use App\Repositories\LogSpesialisRepository;
 use App\Repositories\LogKlinikIntegrasiRepository;
+use App\Repositories\LogPendaftaranRepository;
 
 use App\Services\PendaftaranService;
 use App\Services\IgdService;
@@ -28,6 +29,8 @@ use App\Services\MasterDataService;
 use App\Helpers\CustomHelpers;
 use App\Services\DatatableService;
 
+use App\User;
+use App\Users;
 use App\Pasien;
 use App\LogPendaftaran;
 use App\LogPendaftaranTemp;
@@ -51,17 +54,14 @@ use App\MasterDokterEksternal;
 use App\MasterPasienLuar;
 use App\MasterRas;
 use App\Models\LogType;
-use App\Repositories\LogPendaftaranRepository;
-use App\User;
-use App\Users;
+
 use Datatables;
 use DB;
-use Carbon\Carbon;
 use View;
 use Auth;
+
+use Carbon\Carbon;
 use Spipu\Html2Pdf\Html2Pdf;
-
-
 
 class PendaftaranController extends Controller
 {
@@ -543,25 +543,23 @@ class PendaftaranController extends Controller
                     $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type;
                     $dataLogId[] = $riwayatPasien->log_id;
                     $kamarList = Kamar::get();
-                    // $kamarListUsed = ($dataDetail->kamar_id != null ) ? Kamar::where('id', $dataDetail->kamar_id)->first() : null;
                     $dokterList = Karyawan::where('tipe', '=', 'Dokter')->get();
                     $karyawanList = Karyawan::where('tipe', '<>', 'Dokter')->get();
                     $tindakanList = MasterTindakan::where('type', '=', 'Rawat Inap')->get();
-                    // $form[] = View::make('pages.rawat_inap.form_rawat_inap', compact('riwayatPasien', 'dataDetail', 'kamarList', 'dokterList', 'karyawanList', 'tindakanList','kamarListUsed'));
                     $form[] = View::make('pages.rawat_inap.form_rawat_inap', compact('riwayatPasien', 'dataDetail', 'kamarList', 'dokterList', 'karyawanList', 'tindakanList'));
                     $riwayatPasienList[] = $riwayatPasien;
                     break;
 
                 case LogType::SPESIALIS:
-                    $dataSpesialis['nama']          = $riwayatPasien->master_unit->unit;
+                    $dataSpesialis['nama'] = $riwayatPasien->master_unit->unit;
                     $response = new SpesialisFormResponse(
                         $logSpesialisRepository->get($riwayatPasien->log_id),
                         $riwayatPasien
                     );
                     $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type . ' - ' . MasterUnit::where('id', '=', $riwayatPasien->unit_id)->first()->unit;
-                    $dataLogId[]                    = $riwayatPasien->log_id;
-                    $form[]                         = $response->toView();
-                    $riwayatPasienList[]            = $riwayatPasien;
+                    $dataLogId[] = $riwayatPasien->log_id;
+                    $form[] = $response->toView();
+                    $riwayatPasienList[] = $riwayatPasien;
                     break;
 
                 case LogType::KLINIK_INTEGRASI:
