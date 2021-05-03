@@ -5,7 +5,8 @@
         <label class="col-form-label col-md-3 col-12" style="text-align: left;">Layanan / Tindakan</label>
         <div class="col-md-9 col-12">
             <select id="tindakan_id-{{ $RiwayatId }}" name="tindakan_id"
-                class="form-control input-full required select2" style="width: 100%;">
+                class="form-control input-full required select2" style="width: 100%;" 
+                onchange="spesialis{{$RiwayatId}}()">
                 @foreach($tindakanList as $tindakanList1)
                 <option value="{{ $tindakanList1->id }}">{{ $tindakanList1->tindakan }}</option>
                 @endforeach
@@ -18,8 +19,8 @@
             <div class="col-md-9 col-12" id="tenaga_medis-{{ $RiwayatId }}">
             <div class="input-group layanan" style="display: flex;">
                 <div style="flex-grow: 2; padding-right: 5px;">
-                    <input type="hidden" name="tenaga_medis_id[]" value="{{$finalisasi->mahasiswa_id}}"/>
-                    <input type="text" class="form-control input-full tindakan" style="width: 100%;" value="{{$finalisasi->mahasiswa->name}}" readonly/>
+                    <input type="hidden" name="tenaga_medis_id[]" class="tenaga-medis-utama-{{$riwayatPasien->id}}"" value="{{$finalisasi->mahasiswa_id}}"/>
+                    <input type="text" class="form-control input-full tindakan style="width: 100%;" value="{{$finalisasi->mahasiswa->name}}" readonly/>
                 </div>
                 <div style="flex-grow: 2; padding-left: 5px;">
                     <input type="hidden" name="sebagai[]" value="Dokter Gigi Muda"/>
@@ -41,7 +42,7 @@
                     </button>
                 </div>
                 <div style="flex-grow: 2; flex-basis: 5em; padding-right: 5px;">
-                    <select id="tenaga_medis_id-{{$riwayatPasien->id}}" name="tenaga_medis_id[]" class="form-control input-full select2 tindakan" style="width: 100%;display:block;" required onchange="spesialis{{$RiwayatId}}(this);">
+                    <select id="tenaga_medis_id-{{$riwayatPasien->id}}" name="tenaga_medis_id[]" class="form-control input-full select2 tindakan tenaga-medis-utama-{{$riwayatPasien->id}}" style="width: 100%;display:block;" required onchange="spesialis{{$RiwayatId}}(this);">
                         @foreach($tenagaMedisList as $medis)
                             <option value="{{ $medis->id }}"> {{ $medis->name }} </option> 
                         @endforeach
@@ -84,20 +85,20 @@
 <script>
     function addKaryawanList(targetAppend) {
         var action = "addKaryawanList('tenaga_medis-{{$riwayatPasien->id}}')";
-        var karyawanList =  '<div class="input-group layanan" style=" display:flex;">' +
+        var karyawanList =  '<div class="input-group layanan" style="display:flex; margin-top: 10px;">' +
                                 '<div class="input-group-prepend">' +
                                     '<button class="btn btn-default btn-border" type="button" onclick="$(this).parent(\'div\').parent(\'div\').remove();">' +
                                         '<i class="fas fa-minus"></i>' +
                                     '</button>' +
                                 '</div>' +
-                                '<div style="flex-grow:2;flex-basis: 5em;">' +
+                                '<div style="flex-grow:2;flex-basis: 5em; padding-right: 5px;">' +
                                     '<select id="tenaga_medis_id-{{$riwayatPasien->id}}" name="tenaga_medis_id[]" class="form-control input-full select2 tindakan" style="width: 100%;" required onchange="spesialis{{$RiwayatId}}(this);">' +
                                         '@foreach($tenagaMedisList as $medis)' +
                                         '<option value="{{ $medis->id }}">{{ $medis->name }}</option>' +
                                         '@endforeach' +
                                     '</select>' +
                                 '</div>' +
-                                    '<div style="flex-grow:2;flex-basis: 5em;">' +
+                                    '<div style="flex-grow:2;flex-basis: 5em; padding-left: 5px;">' +
                                         '<select id="sebagai-{{$riwayatPasien->id}}" name="sebagai[]" class="form-control input-full select2 sebagai" style="width: 100%;" required>' +
                                             '<option value="Dokter Umum">Dokter Umum</option>' +
                                             '<option value="Dokter Spesialis">Dokter Spesialis</option>' +
@@ -117,11 +118,10 @@
         $('.select2').trigger('change');
     };
 
-    function spesialis{{$RiwayatId}}(select) {
+    function spesialis{{$RiwayatId}}() {
         let tindakan = $('#tindakan_id-{{ $RiwayatId }}').val();
-        let tenagaMedis = $(select).val();
-        if(tindakan == null && tenagaMedis == null) {
-
+        let tenagaMedis = $('.tenaga-medis-utama-{{$riwayatPasien->id}}').val();
+        if(tindakan == null || tenagaMedis == null) {
         } else {
             $.ajax({
                     type: 'ajax',
@@ -135,13 +135,13 @@
                     async: true,
                     dataType: 'json',
                     success: function (response) {
-                        if(response.spesialisasiStatus == true) {
-                            $(select).closest('.layanan').find('.sebagai').val("Dokter Spesialis").change();
-                            $(select).closest('.layanan').find(".sebagai option[value='Dokter Umum']").remove();
-                            $(select).closest('.layanan').find(".sebagai option[value='Perawat']").remove();
-                        } else {
-                            $(select).closest('.layanan').find('.sebagai').val("Dokter Umum").change();
-                        }
+                        // if(response.spesialisasiStatus == true) {
+                        //     $(select).closest('.layanan').find('.sebagai').val("Dokter Spesialis").change();
+                        //     $(select).closest('.layanan').find(".sebagai option[value='Dokter Umum']").remove();
+                        //     $(select).closest('.layanan').find(".sebagai option[value='Perawat']").remove();
+                        // } else {
+                        //     $(select).closest('.layanan').find('.sebagai').val("Dokter Umum").change();
+                        // }
                         
                     },
                     error: function (response) {

@@ -16,6 +16,7 @@ use App\Services\SpesialisService;
 
 use Illuminate\Http\Request;
 use App\Http\Responses\SpesialisFormResponse;
+use App\MasterTarif;
 use Illuminate\Support\Facades\DB;
 use Spipu\Html2Pdf\Tag\Svg\Rect;
 use Yajra\DataTables\Contracts\DataTable;
@@ -222,19 +223,23 @@ class SpesialisController extends Controller
 
     public function dataTindakanSpesialis(Request $request)
     {
-        $dokterCheck  = Users::where('id', $request->tenagaMedisId)->value('spesialis_id');
-        $statusSpesialisasi = false;
-        $listTindakan = MasterSpesialisTindakan::where('master_spesialis_id', $dokterCheck)->pluck('master_tindakan_id');
-        if ($dokterCheck == null) {
-            $statusSpesialisasi = false;
+        $dokterInfo  = Users::where('id', $request->tenagaMedisId)->first();
+        if ($dokterInfo->tipe=='Mahasiswa') {
+            $listTarifTindakan = MasterTarif::where('tindakan_id', $request->tindakanId)
+                ->where('tarif_jenis_id', 3) // Jenis Tarif untuk DGM adalah 3
+                ->where('deleted_at', null)
+                ->with(['jenisTarif', 'masterTindakan'])
+                ->get();
+        } else {
+            $listTarifTindakan = MasterTarif::where('tindakan_id', $request->tindakanId)
+                ->where('deleted_at', null)
+                ->with(['jenisTarif', 'masterTindakan'])
+                ->get();
         }
-        if ($listTindakan->contains($request->tindakanId)) {
-            $statusSpesialisasi = true;
-        } else {    
-            $statusSpesialisasi = false;
-        }
+        
         $response = [
-            'spesialisasiStatus' => $statusSpesialisasi,
+            'dokterInfo' => $dokterInfo,
+            'listTarifTindakan' => $listTarifTindakan
         ];
         return response()->json($response);
     }
