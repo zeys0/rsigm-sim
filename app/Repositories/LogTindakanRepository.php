@@ -13,7 +13,6 @@ class LogTindakanRepository
 {
     public function insertTindakan($dataTindakan ,$masterTarif, $tarif_jenis_id)
     {
-        
         try {
             DB::beginTransaction();
             $LogTindakanId  = LogTindakan::create(
@@ -61,77 +60,45 @@ class LogTindakanRepository
         return $response;
     }
 
-    public function simpanTindakan($request)
+    public function simpanTindakan($request, $log_type, $log_table)
     {
         DB::beginTransaction();
+        $infoTindakan = json_decode($request->informasi_biaya_tindakan);
         try {
-            $dokterCheck = Users::where('id', $request->tenaga_medis_id)->value('spesialis_id');
-            if ($request->unit_id == '13') {
-                $jenisTarif = 2;
-                $masterTarif = MasterTarif::where('tindakan_id', $request->tindakan_id)
-                ->where('tarif_jenis_id', $jenisTarif) //2 adalah tarif spesialis
-                ->with('masterTindakan')
-                ->first();
-            } else {
-                if ($dokterCheck == null) {
-                    $jenisTarif  = 1 ; 
-                    $masterTarif = MasterTarif::where('tindakan_id', $request->tindakan_id)
-                        ->where('tarif_jenis_id', $jenisTarif)
-                        ->with('masterTindakan')->first();
-                } else {
-                    $listTindakan = MasterSpesialisTindakan::where('master_spesialis_id', $dokterCheck)->pluck('master_tindakan_id');
-                    if ($listTindakan->contains($request->tindakan_id)) {
-                        $jenisTarif  = 2;
-                        $masterTarif = MasterTarif::where('tindakan_id', $request->tindakan_id)
-                            ->where('tarif_jenis_id', $jenisTarif)
-                            ->with('masterTindakan')->first();
-                    } else {    
-                        $jenisTarif  = 1 ; 
-                        $masterTarif = MasterTarif::where('tindakan_id', $request->tindakan_id)
-                        ->where('tarif_jenis_id', $jenisTarif)
-                        ->with('masterTindakan')->first();
-                    }
-                }
-            }
-
-            if ($dokterCheck == null && $masterTarif == null) {
-                return false;
-            }
-
             $LogTindakanId = LogTindakan::create( 
                 [
-                    'log_type'          => 'Spesialis',
-                    'log_table'         => 'log_spesialist',
+                    'log_type'          => $log_type,
+                    'log_table'         => $log_table,
                     'log_pendaftaran_id'=> $request->log_pendaftaran_id,
                     'log_id'            => $request->spesialis_id,
                     'pasien_id'         => $request->pasien_id,
                     'tindakan_id'       => $request->tindakan_id,
-                    'tarif_jenis_id'    => $jenisTarif,
+                    'tarif_jenis_id'    => $infoTindakan->tarif_jenis_id,
                     'keterangan'        => $request->keterangan_tindakan,
-                    'kode_tindakan'     => $masterTarif->masterTindakan->kode_tindakan, 
-                    'nama_tindakan'     => $masterTarif->masterTindakan->tindakan, 
-                    'nama_tarif_jenis'  => $masterTarif->jenisTarif->nama_tarif_jenis,
-                    'fixed_cost'        => $masterTarif->fixed_cost,
-                    'variable_cost'     => $masterTarif->variable_cost ,
-                    'total_cost'        => $masterTarif->total_cost,  
-                    'laba'              => $masterTarif->laba, 
-                    'harga_jual'        => $masterTarif->harga_jual, 
-                    'jasa_medis'        => $masterTarif->jasa_medis,  
-                    'tarif'             => $masterTarif->tarif,
-                    'tarif_pembulatan'  => $masterTarif->tarif_pembulatan, 
+                    'kode_tindakan'     => $infoTindakan->master_tindakan->kode_tindakan, 
+                    'nama_tindakan'     => $infoTindakan->master_tindakan->tindakan, 
+                    'nama_tarif_jenis'  => $infoTindakan->jenis_tarif->nama_tarif_jenis,
+                    'fixed_cost'        => $infoTindakan->fixed_cost,
+                    'variable_cost'     => $infoTindakan->variable_cost ,
+                    'total_cost'        => $infoTindakan->total_cost,  
+                    'laba'              => $infoTindakan->laba, 
+                    'harga_jual'        => $infoTindakan->harga_jual, 
+                    'jasa_medis'        => $infoTindakan->jasa_medis,  
+                    'tarif'             => $infoTindakan->tarif,
+                    'tarif_pembulatan'  => $infoTindakan->tarif_pembulatan, 
                     'user_id'           => Auth::user()->id
                 ]
             )->id;
 
             // simpan data total cost
-            $total_cost = LogTindakan::where('log_type', '=', 'Spesialis')->where('log_id', '=', $request->spesialis_id)->sum('tarif_pembulatan');
-            RiwayatPasien::where('log_pendaftaran_id', '=', $request->log_pendaftaran_id)
-                ->where('log_id', '=', $request->spesialis_id)
-                ->update(
-                    [
-                        'total_cost' => $total_cost
-                    ]
-                );
+            // $total_cost = LogTindakan::where('log_type', '=', 'Spesialis')->where('log_id', '=', $request->spesialis_id)->sum('tarif_pembulatan');
+            // RiwayatPasien::where('log_pendaftaran_id', '=', $request->log_pendaftaran_id)
+            //     ->where('log_id', '=', $request->spesialis_id)
+            //     ->update(
+            //         [
+            //             'total_cost' => $total_cost
+            //         ]
+            //     );
 
             if (!empty($request->tenaga_medis_id)) {
                 for ($i=0; $i < count($request->tenaga_medis_id); $i++) { 
@@ -148,6 +115,7 @@ class LogTindakanRepository
             return true;
         } catch (\Exception $e) {
             DB::rollback();
+            dd($e->getMessage());
             return false;
         }
         

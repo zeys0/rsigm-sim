@@ -62,7 +62,8 @@
     <div class="form-group form-inline">
         <label class="col-form-label col-md-3 col-12" style="text-align: left;">Biaya</label>
         <div class="col-md-9 col-12">
-            <input id="biaya-tindakan-{{ $RiwayatId }}" name="biaya_tindakan" class="form-control input-full required" placeholder="Biaya" style="width: 100%;"/>
+            <input type="text" id="biaya-tindakan-{{ $RiwayatId }}" name="biaya_tindakan" class="form-control input-full required" placeholder="Biaya" value="0" style="font-weight: bold;" readonly/>
+            <input type="hidden" id="informasi-biaya-tindakan-{{ $RiwayatId }}" name="informasi_biaya_tindakan"/>
         </div>
     </div>
     <div class="form-group form-inline">
@@ -122,35 +123,48 @@
         let tindakan = $('#tindakan_id-{{ $RiwayatId }}').val();
         let tenagaMedis = $('.tenaga-medis-utama-{{$riwayatPasien->id}}').val();
         if(tindakan == null || tenagaMedis == null) {
+            // nothing
         } else {
             $.ajax({
-                    type: 'ajax',
-                    method: 'GET',
-                    url: '{{ action("SpesialisController@dataTindakanSpesialis") }}',
-                    data: {
-                        "_token"     : "{{ csrf_token() }}",
-                        "tindakanId"   : tindakan, 
-                        "tenagaMedisId": tenagaMedis 
-                    },
-                    async: true,
-                    dataType: 'json',
-                    success: function (response) {
-                        // if(response.spesialisasiStatus == true) {
-                        //     $(select).closest('.layanan').find('.sebagai').val("Dokter Spesialis").change();
-                        //     $(select).closest('.layanan').find(".sebagai option[value='Dokter Umum']").remove();
-                        //     $(select).closest('.layanan').find(".sebagai option[value='Perawat']").remove();
-                        // } else {
-                        //     $(select).closest('.layanan').find('.sebagai').val("Dokter Umum").change();
-                        // }
-                        
-                    },
-                    error: function (response) {
-                        swal({
-                            title: response.message,
-                            type: 'error',
-                            icon: 'error'
-                        });
+                type: 'ajax',
+                method: 'GET',
+                url: '{{ action("SpesialisController@dataTindakanSpesialis") }}',
+                data: {
+                    "_token"     : "{{ csrf_token() }}",
+                    "tindakanId"   : tindakan, 
+                    "tenagaMedisId": tenagaMedis 
+                },
+                async: true,
+                dataType: 'json',
+                success: function (response) {
+                    if (response.dokterInfo.tipe=='Mahasiswa') {
+                        if (response.listTarifTindakan.length==0) {
+                            swal('Tarif tindakan belum disetting!', '', 'warning');
+                            $('#biaya-tindakan-{{ $RiwayatId }}').val(0);
+                            $('#informasi-biaya-tindakan-{{ $RiwayatId }}').val('');
+                        } else {
+                            $('#biaya-tindakan-{{ $RiwayatId }}').val(numeral(response.listTarifTindakan[0].tarif_pembulatan).format());
+                            $('#informasi-biaya-tindakan-{{ $RiwayatId }}').val(JSON.stringify(response.listTarifTindakan[0]));
+                        }
+                    } else {
+
                     }
+                    // if(response.spesialisasiStatus == true) {
+                    //     $(select).closest('.layanan').find('.sebagai').val("Dokter Spesialis").change();
+                    //     $(select).closest('.layanan').find(".sebagai option[value='Dokter Umum']").remove();
+                    //     $(select).closest('.layanan').find(".sebagai option[value='Perawat']").remove();
+                    // } else {
+                    //     $(select).closest('.layanan').find('.sebagai').val("Dokter Umum").change();
+                    // }
+                    
+                },
+                error: function (response) {
+                    swal({
+                        title: response.message,
+                        type: 'error',
+                        icon: 'error'
+                    });
+                }
             });
         }
     }

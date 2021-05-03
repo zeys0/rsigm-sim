@@ -87,7 +87,7 @@ class SpesialisService
                     return response()->json($response);
                 }
                 $logTindakanRepository = new LogTindakanRepository;
-                $insertTindakan = $logTindakanRepository->simpanTindakan($request); 
+                $insertTindakan = $logTindakanRepository->simpanTindakan($request, 'Spesialis', 'log_spesialist'); 
 
                 if(!$insertTindakan) {
                     $response   = array(

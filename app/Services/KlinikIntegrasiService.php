@@ -88,6 +88,7 @@ class KlinikIntegrasiService
         unset($information['_method']);
         unset($information['spesialis_id']);
         DB::beginTransaction();
+        
         try {
             $this->logKlinikIntegrasiRepository->update(
                 $spesialisId,
@@ -120,15 +121,7 @@ class KlinikIntegrasiService
                     return response()->json($response);
                 }
                 $logTindakanRepository = new LogTindakanRepository;
-                $insertTindakan = $logTindakanRepository->simpanTindakan($request); 
-
-                if(!$insertTindakan) {
-                    $response   = array(
-                        'status'        => false,
-                        'message'       => 'Maaf, spesialis dokter atau tarif spesialis tindakan belum ditentukan',
-                    );
-                    return response()->json($response);
-                }
+                $insertTindakan = $logTindakanRepository->simpanTindakan($request, 'Klinik Integrasi', 'log_klinik_integrasi'); 
             } 
 
             //Simpan data odontogram
