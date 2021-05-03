@@ -121,7 +121,7 @@ class KlinikIntegrasiService
                     return response()->json($response);
                 }
                 $logTindakanRepository = new LogTindakanRepository;
-                $insertTindakan = $logTindakanRepository->simpanTindakan($request, 'Klinik Integrasi', 'log_klinik_integrasi'); 
+                $logTindakanRepository->simpanTindakan($request, 'Klinik Integrasi', 'log_klinik_integrasi'); 
             } 
 
             //Simpan data odontogram

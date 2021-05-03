@@ -87,15 +87,7 @@ class SpesialisService
                     return response()->json($response);
                 }
                 $logTindakanRepository = new LogTindakanRepository;
-                $insertTindakan = $logTindakanRepository->simpanTindakan($request, 'Spesialis', 'log_spesialist'); 
-
-                if(!$insertTindakan) {
-                    $response   = array(
-                        'status'        => false,
-                        'message'       => 'Maaf, spesialis dokter atau tarif spesialis tindakan belum ditentukan',
-                    );
-                    return response()->json($response);
-                }
+                $logTindakanRepository->simpanTindakan($request, 'Spesialis', 'log_spesialist');
             } 
 
             //Simpan data odontogram

@@ -93,18 +93,17 @@
                                     '</button>' +
                                 '</div>' +
                                 '<div style="flex-grow:2;flex-basis: 5em; padding-right: 5px;">' +
-                                    '<select id="tenaga_medis_id-{{$riwayatPasien->id}}" name="tenaga_medis_id[]" class="form-control input-full select2 tindakan" style="width: 100%;" required onchange="spesialis{{$RiwayatId}}(this);">' +
+                                    '<select name="tenaga_medis_id[]" class="form-control input-full select2 tindakan" style="width: 100%;" required onchange="spesialis{{$RiwayatId}}(this);">' +
                                         '@foreach($tenagaMedisList as $medis)' +
-                                        '<option value="{{ $medis->id }}">{{ $medis->name }}</option>' +
+                                            '<option value="{{ $medis->id }}">{{ $medis->name }}</option>' +
                                         '@endforeach' +
                                     '</select>' +
                                 '</div>' +
                                     '<div style="flex-grow:2;flex-basis: 5em; padding-left: 5px;">' +
-                                        '<select id="sebagai-{{$riwayatPasien->id}}" name="sebagai[]" class="form-control input-full select2 sebagai" style="width: 100%;" required>' +
+                                        '<select name="sebagai[]" class="form-control input-full select2 sebagai" style="width: 100%;" required>' +
                                             '<option value="Dokter Umum">Dokter Umum</option>' +
                                             '<option value="Dokter Spesialis">Dokter Spesialis</option>' +
                                             '<option value="Perawat">Perawat</option>' +
-                                            '<option value="DGM">DGM</option>' +
                                         '</select>' +
                                     '</div>' +
                                 '</div>' +
@@ -137,25 +136,15 @@
                 async: true,
                 dataType: 'json',
                 success: function (response) {
-                    if (response.dokterInfo.tipe=='Mahasiswa') {
-                        if (response.listTarifTindakan.length==0) {
-                            swal('Tarif tindakan belum disetting!', '', 'warning');
-                            $('#biaya-tindakan-{{ $RiwayatId }}').val(0);
-                            $('#informasi-biaya-tindakan-{{ $RiwayatId }}').val('');
-                        } else {
-                            $('#biaya-tindakan-{{ $RiwayatId }}').val(numeral(response.listTarifTindakan[0].tarif_pembulatan).format());
-                            $('#informasi-biaya-tindakan-{{ $RiwayatId }}').val(JSON.stringify(response.listTarifTindakan[0]));
-                        }
+                    if (response.listTarifTindakan==null) {
+                        swal('Tarif tindakan belum disetting!', '', 'warning');
+                        $('#biaya-tindakan-{{ $RiwayatId }}').val(0);
+                        $('#informasi-biaya-tindakan-{{ $RiwayatId }}').val('');
                     } else {
-
+                        $('#biaya-tindakan-{{ $RiwayatId }}').val(numeral(response.listTarifTindakan.tarif_pembulatan).format());
+                        $('#informasi-biaya-tindakan-{{ $RiwayatId }}').val(JSON.stringify(response.listTarifTindakan));
+                        $('#sebagai-{{$riwayatPasien->id}}').val(response.listTarifTindakan.jenis_tarif.nama_alias).trigger('change');
                     }
-                    // if(response.spesialisasiStatus == true) {
-                    //     $(select).closest('.layanan').find('.sebagai').val("Dokter Spesialis").change();
-                    //     $(select).closest('.layanan').find(".sebagai option[value='Dokter Umum']").remove();
-                    //     $(select).closest('.layanan').find(".sebagai option[value='Perawat']").remove();
-                    // } else {
-                    //     $(select).closest('.layanan').find('.sebagai').val("Dokter Umum").change();
-                    // }
                     
                 },
                 error: function (response) {

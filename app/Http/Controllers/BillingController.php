@@ -764,18 +764,6 @@ class BillingController extends Controller
                     '',
                     'DONE'
                 );
-                //Create Pendaftaran & Riwayat Pasien
-
-                //Create Poli Umum & Tindakan beserta Tarifnya
-                // $spesialistId = $this->LogSpesialisRepository->create(
-                //     $pendaftaranId,
-                //     Auth::user()->id,
-                //     $pasienId->id,
-                //     [
-                //         'unit_id' => 20
-                //     ],
-                //     'DONE'
-                // )->id;
 
                 $klinikIntegrasiId = $this->LogKlinikIntegrasiRepository->importData($pendaftaranId, $dataKlinikIntegrasi[1])->id;
 
