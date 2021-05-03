@@ -59,7 +59,7 @@ class LogKlinikIntegrasi extends Model
 
     public function tindakan() 
     {
-        return $this->hasMany('App\LogTindakan', 'log_id', 'id')->where('log_type', 'Spesialis');
+        return $this->hasMany('App\LogTindakan', 'log_id', 'id')->where('log_type', 'Klinik Integrasi');
     }
 
     public function odontogram() 
