@@ -60,7 +60,7 @@ class LogTindakanRepository
         return $response;
     }
 
-    public function simpanTindakan($request, $log_type, $log_table)
+    public function simpanTindakan($request, $log_type, $log_table, $log_id)
     {
         DB::beginTransaction();
         $infoTindakan = json_decode($request->informasi_biaya_tindakan);
@@ -70,7 +70,7 @@ class LogTindakanRepository
                     'log_type'          => $log_type,
                     'log_table'         => $log_table,
                     'log_pendaftaran_id'=> $request->log_pendaftaran_id,
-                    'log_id'            => $request->spesialis_id,
+                    'log_id'            => $log_id,
                     'pasien_id'         => $request->pasien_id,
                     'tindakan_id'       => $request->tindakan_id,
                     'tarif_jenis_id'    => $infoTindakan->tarif_jenis_id,

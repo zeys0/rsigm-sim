@@ -118,7 +118,7 @@ class IgdService
                     return response()->json($response);
                 }
                 $logTindakanRepository = new LogTindakanRepository;
-                $logTindakanRepository->simpanTindakan($request, 'IGD', 'log_igd'); 
+                $logTindakanRepository->simpanTindakan($request, 'IGD', 'log_igd', $request->igd_id); 
             } 
 
             //Simpan Odontogram & Mukosa Mulut
