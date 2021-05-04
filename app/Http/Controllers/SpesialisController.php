@@ -16,6 +16,7 @@ use App\Services\SpesialisService;
 
 use Illuminate\Http\Request;
 use App\Http\Responses\SpesialisFormResponse;
+use App\MasterTarif;
 use Illuminate\Support\Facades\DB;
 use Spipu\Html2Pdf\Tag\Svg\Rect;
 use Yajra\DataTables\Contracts\DataTable;
@@ -222,19 +223,58 @@ class SpesialisController extends Controller
 
     public function dataTindakanSpesialis(Request $request)
     {
-        $dokterCheck  = Users::where('id', $request->tenagaMedisId)->value('spesialis_id');
-        $statusSpesialisasi = false;
-        $listTindakan = MasterSpesialisTindakan::where('master_spesialis_id', $dokterCheck)->pluck('master_tindakan_id');
-        if ($dokterCheck == null) {
-            $statusSpesialisasi = false;
+        $dokterInfo  = Users::where('id', $request->tenagaMedisId)->first();
+        $isDokterSpesialist = DB::select(
+            "SELECT mst.master_spesialis_id
+            FROM users u 
+                INNER JOIN master_spesialis ms ON u.spesialis_id=ms.id 
+                INNER JOIN master_spesialis_tindakan mst ON mst.master_spesialis_id=ms.id
+            WHERE u.id=$request->tenagaMedisId AND mst.master_tindakan_id=$request->tindakanId 
+                AND mst.deleted_at IS NULL;"
+        );
+        $isUnitSpesialist = DB::select(
+            "SELECT id FROM master_unit WHERE tarif_jenis_id = 2 AND deleted_at IS NULL;"
+        );
+
+        // Pengecekan syarat spesialis
+        if ($dokterInfo->tipe == 'Mahasiswa') {
+            $listTarifTindakan = MasterTarif::where('tindakan_id', $request->tindakanId)
+                ->where('tarif_jenis_id', 3) // Jenis Tarif untuk DGM adalah 3
+                ->where('deleted_at', null)
+                ->with(['jenisTarif', 'masterTindakan'])
+                ->first();
+        } else {
+            if ($dokterInfo->spesialis_id == null) {
+                $listTarifTindakan = MasterTarif::where('tindakan_id', $request->tindakanId)
+                    ->where('tarif_jenis_id', 1) // Jenis Tarif untuk Umum adalah 1
+                    ->where('deleted_at', null)
+                    ->with(['jenisTarif', 'masterTindakan'])
+                    ->first();
+            } else {
+                if (count($isDokterSpesialist)>0 && count($isUnitSpesialist)>0) {
+                    // kedua syarat terpenuhi maka spesialist
+                    $listTarifTindakan = MasterTarif::where('tindakan_id', $request->tindakanId)
+                        ->where('tarif_jenis_id', 2) // Jenis Tarif untuk Spesialis adalah 1
+                        ->where('deleted_at', null)
+                        ->with(['jenisTarif', 'masterTindakan'])
+                        ->first();
+                } else {
+                    $listTarifTindakan = MasterTarif::where('tindakan_id', $request->tindakanId)
+                        ->where('tarif_jenis_id', 1) // Jenis Tarif untuk Umum adalah 1
+                        ->where('deleted_at', null)
+                        ->with(['jenisTarif', 'masterTindakan'])
+                        ->first();
+                }
+            }
         }
-        if ($listTindakan->contains($request->tindakanId)) {
-            $statusSpesialisasi = true;
-        } else {    
-            $statusSpesialisasi = false;
-        }
+        
         $response = [
-            'spesialisasiStatus' => $statusSpesialisasi,
+            'isDokterSpesialis' => count($isDokterSpesialist)>0 ? TRUE : FALSE,
+            'checkDokterSpesialis' => $isDokterSpesialist,
+            'isUnitSpesialis' => count($isUnitSpesialist)>0 ? TRUE : FALSE,
+            'checkUnitSpesialis' => $isUnitSpesialist,
+            'dokterInfo' => $dokterInfo,
+            'listTarifTindakan' => $listTarifTindakan
         ];
         return response()->json($response);
     }

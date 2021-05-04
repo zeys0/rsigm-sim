@@ -16,7 +16,7 @@
             
             @foreach ($data as $dataDetail)
             <tr>
-              <td>{{ date('Y-m-d H:i', strtotime($dataDetail->created_at)) }}</td>
+              <td style="width: 130px;">{{ date('Y-m-d H:i', strtotime($dataDetail->created_at)) }}</td>
               <td>{{ $dataDetail->nama_tindakan }}</td>
               <td>
                 @foreach ($dataDetail->tenaga_medis as $tenagaMedis)
@@ -26,7 +26,7 @@
               <td style="text-align: right;">{{ number_format($dataDetail->tarif_pembulatan, 0, ',', '.') }}</td>
               <td class="text-center">
                 <!-- delete tindakan button -->
-                <button type="button" onclick="deleteTindakan({{$dataDetail->id}})" class="btn btn-danger btn-sm text-center" @if(strtolower($status) == 'done') disabled='disabled' @endif><i class="icon-trash"></i></button>
+                <button type="button" onclick="deleteTindakan({{$dataDetail->id}})" class="btn btn-danger btn-xs" @if(strtolower($status) == 'done') disabled='disabled' @endif><i class="icon-trash"></i></button>
               </td>
               @php
               $total += $dataDetail->tarif_pembulatan
@@ -36,7 +36,7 @@
             
             <tr>
               <td colspan="3" style="text-align: right; font-weight: bold; font-size: 18px;">Total :</td>
-              <td style="text-align: right; font-weight: bold; font-size: 18px;"> <strong> Rp. {{ number_format($total, 0 ,',', '.') }} </strong></td>
+              <td colspan="2" style="text-align: right; font-weight: bold; font-size: 18px; width: 220px;"> <strong>Rp. {{ number_format($total, 0 ,',', '.') }} </strong></td>
             </tr>
           </tbody>
         </table> 

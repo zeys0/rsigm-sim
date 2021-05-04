@@ -4,5 +4,5 @@
   'value' => ($value == null) ? null : $value,
   'readonly' => isset($readonly) ? $readonly : false,
   'options' => $perawatList,
-  'class' => 'select2options'
+  'class' => 'select2'
 ])
