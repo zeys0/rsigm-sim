@@ -790,9 +790,9 @@
                     '<div class="form-check">' +
                       '<label class="form-check-label">' +
                         '<input class="form-check-input" id="ignore_saldo" name="ignore_saldo" type="checkbox" onclick="ignoreSaldo(' + response.deposit + ')">' +
-                        '<span class="form-check-sign">Pembayaran dengan Deposit</span>' +
+                        '<span class="form-check-sign">Lanjutkan pendaftaran tanpa saldo</span>' +
                       '</label>' +
-                    '</div>';
+                    '</div><br>';
                   var notification = checkSaldo(response.deposit);
 
                   $('#infoMahasiswa').html(infoMahasiswa + notification);
