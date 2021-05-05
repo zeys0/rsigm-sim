@@ -292,6 +292,12 @@
                                                             </div>
                                                         </div>
                                                     @endif
+                                                    <div class="form-check">
+                                                        <label class="form-check-label float-left">
+                                                            <input class="form-check-input" id="dengan_deposit" type="checkbox">
+                                                            <span class="form-check-sign">Pembayaran dengan Deposit</span>
+                                                        </label>
+                                                    </div>
                                                     <input type="hidden" name="mahasiswaid" value="{{ $mahasiswa->id ?? 'Belum ada data'}}">
                                                     <input type="hidden" name="billingBayarDariSaldo" value="{{ $mahasiswa->deposit ?? 'Belum ada data'}}">
                                                     <input type="hidden" name="isFromKlinikIntegrasi" value="@if($mahasiswa == null) false @else true @endif">
@@ -319,7 +325,7 @@
                                                     </div>
                                                 </div>
                                                 <div class="form-group row" id="total-bayar-hidden">
-                                                    <label for="billingBayar" class="col-sm-4 col-form-label">Total Bayar (Rp)</label>
+                                                    <label for="billingBayar" class="col-sm-4 col-form-label">Bayar Tunai (Rp)</label>
                                                     <div class="col-sm-8">
                                                         @if($logBilling->logPendaftaran->referensi_id > 0 || $logBilling->logPendaftaran->instalasi_id == 4)
                                                             <input type="text" name="billingBayar" class="form-control rupiah" id="billingBayar" min="0" value="{{ array_sum($subTotal) + array_sum($totalFarmasi) + (!empty($subtotalBahan) ? $subtotalBahan : 0) }}" @if(empty($riwayatBillingLogId)) disabled @endif>
@@ -329,7 +335,7 @@
                                                     </div>
                                                 </div>
                                                 <div class="form-group row" id="total-kembalian-hidden">
-                                                    <label for="billingKembalian" class="col-sm-4 col-form-label">Total Kembalian (Rp)</label>
+                                                    <label for="billingKembalian" class="col-sm-4 col-form-label">Kembalian (Rp)</label>
                                                     <div class="col-sm-8">
                                                         <input type="text" name="billingKembalian" class="form-control rupiah" readonly id="billingKembalian" min="0" value="0">
                                                     </div>
