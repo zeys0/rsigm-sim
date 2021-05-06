@@ -207,23 +207,25 @@
             url: "{{ url('billing/transaksi/terakhir') }}/"+ id ,
             success:function(data){
                 var table;
-                $.each( data.dataTransaksi, function( key, value ) {
-                    key++;
-                    if(value){
-                        table += "<tr>"+
-                                "<td>"+key+"</td>"+
-                                "<td class='text-center'>"+formatDate(value.tanggal)+"</td>"+
-                                "<td>"+value.keterangan+"</td>"+
-                                "<td class='text-right'>"+numeral(value.deposit_in).format('0,0')+"</td>"+
-                                "<td class='text-right'>"+numeral(value.deposit_out).format('0,0')+"</td>"+
-                                "<td class='text-right'>"+numeral(value.saldo).format('0,0')+"</td>"+
-                             "</tr>";
-                    }else{
-                        table = '<tr>'+
-                                    '<td colspan="6" style="text-align: center;">Belum ada data</td>'
-                                '</tr>';
-                    }
-                });
+                if(data.dataTransaksi !== 0){
+                    $.each( data.dataTransaksi, function( key, value ) {
+                        key++;
+                        if(value){
+                            table += "<tr>"+
+                                    "<td>"+key+"</td>"+
+                                    "<td class='text-center'>"+formatDate(value.tanggal)+"</td>"+
+                                    "<td>"+value.keterangan+"</td>"+
+                                    "<td class='text-right'>"+numeral(value.deposit_in).format('0,0')+"</td>"+
+                                    "<td class='text-right'>"+numeral(value.deposit_out).format('0,0')+"</td>"+
+                                    "<td class='text-right'>"+numeral(value.saldo).format('0,0')+"</td>"+
+                                 "</tr>";
+                        }
+                    });
+                } else {
+                    table = '<tr>' +
+                        '<td colspan="6" style="text-align: center;">Belum ada data</td>' +
+                        '</tr>';
+                }
                 $('#transaksi_terakhir').html(table);
                 $('#overlay').hide();
             }
@@ -234,6 +236,7 @@
     {
         $('#saldo_mahasiswa').val(numeral(hasil.deposit).format('0,0'));
         detailMahasiswa();
+        getTransaksi(hasil.id);
     });
 
     function detailMahasiswa(){
@@ -242,7 +245,6 @@
         $('#id').val(hasil.id);
         $('#saldo').val('0');
         $('#nomor_mahasiswa').val(hasil.username);
-        getTransaksi(hasil.id);
     }
 
     $('#btn-simpan').click(function() 

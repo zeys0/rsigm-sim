@@ -199,7 +199,7 @@ class MahasiswaController extends Controller
             
         }
 
-        if ( $LogDeposit ) {
+        if ( !$LogDeposit->isEmpty() ) {
             $response = [
                 'dataTransaksi' => $LogDeposit,
                 'status'    => true,
@@ -207,7 +207,7 @@ class MahasiswaController extends Controller
             ];
         }else{
             $response = [
-                'dataTransaksi' => $LogDeposit,
+                'dataTransaksi' => 0,
                 'status'    => false,
                 'message'   => 'data Transaksi gagal.'
             ];
