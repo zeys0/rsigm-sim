@@ -292,11 +292,16 @@
                                                             </div>
                                                         </div>
                                                     @endif
-                                                    <div class="form-check">
-                                                        <label class="form-check-label float-left">
-                                                            <input class="form-check-input" id="dengan_deposit" type="checkbox">
-                                                            <span class="form-check-sign">Pembayaran dengan Deposit</span>
-                                                        </label>
+                                                    <div class="form-group row">
+                                                        <div class="col-sm-4"></div>
+                                                        <div class="col-sm-8">
+                                                            <div class="form-check">
+                                                                <label class="form-check-label float-left">
+                                                                    <input class="form-check-input" id="dengan_deposit" type="checkbox" onclick="checkJenisPembayaran();" {{ $mahasiswa->deposit>0 ? 'checked' : '' }}/>
+                                                                    <span class="form-check-sign">Pembayaran dengan Deposit</span>
+                                                                </label>
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                     <input type="hidden" name="mahasiswaid" value="{{ $mahasiswa->id ?? 'Belum ada data'}}">
                                                     <input type="hidden" name="billingBayarDariSaldo" value="{{ $mahasiswa->deposit ?? 'Belum ada data'}}">
@@ -324,17 +329,17 @@
                                                         <input type="text" class="form-control rupiah" name="billingSetelahDiskon" id="billingSetelahDiskon" readonly value="{{ number_format($logBilling->pembayaran_bersih==0 ? (array_sum($subTotal) + array_sum($totalFarmasi) + $subtotalBahan) : $logBilling->pembayaran_bersih) }}">
                                                     </div>
                                                 </div>
-                                                <div class="form-group row" id="total-bayar-hidden">
+                                                <div class="form-group row bayar-tunai">
                                                     <label for="billingBayar" class="col-sm-4 col-form-label">Bayar Tunai (Rp)</label>
                                                     <div class="col-sm-8">
                                                         @if($logBilling->logPendaftaran->referensi_id > 0 || $logBilling->logPendaftaran->instalasi_id == 4)
-                                                            <input type="text" name="billingBayar" class="form-control rupiah" id="billingBayar" min="0" value="{{ array_sum($subTotal) + array_sum($totalFarmasi) + (!empty($subtotalBahan) ? $subtotalBahan : 0) }}" @if(empty($riwayatBillingLogId)) disabled @endif>
+                                                            <input type="text" name="billingBayar" class="form-control rupiah" id="billingBayar" min="0" value="{{ array_sum($subTotal) + array_sum($totalFarmasi) + (!empty($subtotalBahan) ? $subtotalBahan : 0) }}" {{ empty($riwayatBillingLogId) ? 'disabled' : '' }}>
                                                         @else
-                                                        <input type="text" name="billingBayar" class="form-control rupiah" id="billingBayar" min="0" value="{{ $logBilling->pembayaran_bersih }}" @if(empty($riwayatBillingLogId)) disabled @endif>
+                                                            <input type="text" name="billingBayar" class="form-control rupiah" id="billingBayar" min="0" value="{{ $logBilling->pembayaran_bersih }}" {{ empty($riwayatBillingLogId) ? 'disabled' : '' }}>
                                                         @endif
                                                     </div>
                                                 </div>
-                                                <div class="form-group row" id="total-kembalian-hidden">
+                                                <div class="form-group row bayar-tunai">
                                                     <label for="billingKembalian" class="col-sm-4 col-form-label">Kembalian (Rp)</label>
                                                     <div class="col-sm-8">
                                                         <input type="text" name="billingKembalian" class="form-control rupiah" readonly id="billingKembalian" min="0" value="0">
@@ -415,13 +420,12 @@
 </div>
 
 @push('javascript')
-    @if($logBilling->logPendaftaran->referensi_id != '' || $logBilling->logPendaftaran->referensi_id != null)
+    @if($logBilling->logPendaftaran->referensi_id != '' || $logBilling->logPendaftaran->referensi_id != null || $logBilling->logPendaftaran->instalasi_id == 4)
         <script>
             $(document).ready(function() {
-                $('#total-bayar-hidden').hide();
-                $('#total-kembalian-hidden').hide();
                 $('#btn-simpan-billing').prop('disabled', false);
                 updateTotalAkhir();
+                checkJenisPembayaran();
             });
         </script>
     @endif
@@ -612,6 +616,16 @@
             $('#btn-cetak-billing').on('click', function () {
                 window.open("{{ url('pendaftaran/billing/cetakPdf?') }}" + "dataLogId=" + filterId + "&id=" + "{{ $id }}" + "&_blank");
             });
+        }
+
+        function checkJenisPembayaran() {
+            var check = document.getElementById("dengan_deposit").checked;
+            alert(check);
+            if (check) {
+                $('.bayar-tunai').hide();
+            } else {
+                $('.bayar-tunai').show();
+            }
         }
     </script>
 
