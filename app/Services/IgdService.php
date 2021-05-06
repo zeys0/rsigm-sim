@@ -9,15 +9,12 @@ use App\Models\StatusTransaksi;
 
 use App\Repositories\LogIgdRepository;
 use App\Repositories\RiwayatPasienRepository;
+use App\Repositories\LogTindakanRepository;
 
-use App\MasterTarif;
-use App\LogTindakan;
-use App\LogTindakanKaryawan;
 use App\LogOdontogram;
 use App\LogOdontogramDetail;
 use App\LogFarmasi;
 use App\LogFarmasiDetail;
-use App\MasterUnit;
 use App\RiwayatPasien;
 use App\LogResep;
 use App\LogResepDetail;
@@ -36,7 +33,7 @@ class IgdService
     protected $logIgdRepository;
     protected $notificationService;
 
-    public function __construct(RiwayatPasienRepository $riwayatPasienRepository, LogIgdRepository $logIgdRepository, NotificationService $notificationService)
+    public function __construct(RiwayatPasienRepository $riwayatPasienRepository, LogIgdRepository $logIgdRepository, NotificationService $notificationService, LogTindakanRepository $logTindakanRepository)
     {
         $this->riwayatPasienRepository = $riwayatPasienRepository;
         $this->logIgdRepository = $logIgdRepository;
@@ -115,69 +112,18 @@ class IgdService
             }
 
             // Simpan Tindakan 
-            if (!empty($request->tindakan_id)) {
-                $tarif_jenis_id = MasterUnit::where('id', '=', '7')->value('tarif_jenis_id');
-                $masterTarif    = MasterTarif::with('masterTindakan', 'jenisTarif')
-                    ->where('tindakan_id', $request->tindakan_id)
-                    ->where('tarif_jenis_id', $tarif_jenis_id)
-                    ->first();
-
-                if ($masterTarif == null) {
-                    $response = array(
-                        'status' => false,
-                        'message' => 'Jenis Tarif masih kosong, Harap isi tindakan',
-                        'note' => ''
+            if (isset($request->tindakan_id)) {
+                if (empty($request->tenaga_medis_id) || empty($request->sebagai)) {
+                    $response   = array(
+                        'status'        => false,
+                        'message'       => 'Mohon, masukan nama atau status tenaga medis',
                     );
                     return response()->json($response);
                 }
+                $logTindakanRepository = new LogTindakanRepository;
+                $logTindakanRepository->simpanTindakan($request, 'IGD', 'log_igd', $request->igd_id); 
+            } 
 
-
-                $LogTindakanId = LogTindakan::create(
-                    [
-                        'log_type'          => 'IGD',
-                        'log_table'         => 'log_igd',
-                        'log_pendaftaran_id' => $request->log_pendaftaran_id,
-                        'log_id'            => $request->igd_id,
-                        'pasien_id'         => $request->pasien_id,
-                        'tindakan_id'       => $request->tindakan_id,
-                        'tarif_jenis_id'    => $tarif_jenis_id,
-                        'keterangan'        => $request->keterangan_tindakan,
-                        'kode_tindakan'     => $masterTarif->masterTindakan->kode_tindakan,
-                        'nama_tindakan'     => $masterTarif->masterTindakan->tindakan,
-                        'nama_tarif_jenis'  => $masterTarif->jenisTarif->nama_tarif_jenis,
-                        'fixed_cost'        => $masterTarif->fixed_cost,
-                        'variable_cost'     => $masterTarif->variable_cost,
-                        'total_cost'        => $masterTarif->total_cost,
-                        'laba'              => $masterTarif->laba,
-                        'harga_jual'        => $masterTarif->harga_jual,
-                        'jasa_medis'        => $masterTarif->jasa_medis,
-                        'tarif'             => $masterTarif->tarif,
-                        'tarif_pembulatan'  => $masterTarif->tarif_pembulatan,
-                        'user_id'           => Auth::user()->id
-                    ]
-                )->id;
-
-                $total_cost = LogTindakan::where('log_type', '=', 'IGD')->where('log_id', '=', $request->igd_id)->sum('tarif_pembulatan');
-                RiwayatPasien::where('log_pendaftaran_id', '=', $request->log_pendaftaran_id)
-                    ->where('log_id', '=', $request->igd_id)
-                    ->update(
-                        [
-                            'total_cost' => $total_cost
-                        ]
-                    );
-
-                if (!empty($request->tenaga_medis_id)) {
-                    for ($i = 0; $i < count($request->tenaga_medis_id); $i++) {
-                        LogTindakanKaryawan::create(
-                            [
-                                'log_tindakan_id'   => $LogTindakanId,
-                                'karyawan_id'       => $request->tenaga_medis_id[$i],
-                                'sebagai'           => $request->sebagai[$i]
-                            ]
-                        );
-                    }
-                }
-            }
             //Simpan Odontogram & Mukosa Mulut
             if (isset($request->diagnosa_id)) {
                 $posisiGigi     = $request->posisi_gigi;

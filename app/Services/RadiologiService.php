@@ -2,12 +2,16 @@
 
 namespace App\Services;
 
+use App\LogTindakan;
+use App\MasterTarif;
 use App\Repositories\LogRadiologiRepository;
 use Illuminate\Http\Request;
 use App\RadiologiImage;
 use App\Models\StatusTransaksi;
+use App\RiwayatPasien;
 use Image;
 use DB;
+use Illuminate\Support\Facades\Log;
 
 class RadiologiService
 {
@@ -64,5 +68,71 @@ class RadiologiService
                 $dcoImg->save();
             }
         }
+    }
+
+    public function createTindakanRadiologi(Request $request)
+    {
+        $pendaftaran_id = $request->rad_log_pendaftaran_id;
+        $tindakan_id    = $request->tindakan_radiologi_id;
+        $pasien_id      = $request->rad_pasien_id;
+        $log_id         = $request->rad_log_id;
+        $masterTarif    = MasterTarif::where('tindakan_id', '=', $tindakan_id)
+                            ->with(['masterTindakan', 'jenisTarif'])->first();
+
+        if ($masterTarif == null) {
+            return false;
+        }
+        
+        LogTindakan::create(
+            [ 
+                'log_pendaftaran_id' => $pendaftaran_id,
+                'log_type'          => 'Radiologi',
+                'log_table'         => 'log_radiologi',
+                'tindakan_id'       => $tindakan_id,
+                'log_id'            => $log_id,
+                'pasien_id'         => $pasien_id,
+                'tarif_jenis_id'    => 5,
+                'keterangan'        => '',
+                'kode_tindakan'     => $masterTarif->masterTindakan->kode_tindakan, 
+                'nama_tindakan'     => $masterTarif->masterTindakan->tindakan, 
+                'nama_tarif_jenis'  => $masterTarif->jenisTarif->nama_tarif_jenis,
+                'fixed_cost'        => $masterTarif->fixed_cost,
+                'variable_cost'     => $masterTarif->variable_cost,
+                'total_cost'        => $masterTarif->total_cost,  
+                'laba'              => $masterTarif->laba, 
+                'harga_jual'        => $masterTarif->harga_jual, 
+                'jasa_medis'        => $masterTarif->jasa_medis,  
+                'tarif'             => $masterTarif->tarif,
+                'tarif_pembulatan'  => $masterTarif->tarif_pembulatan, 
+                'user_id'           => Auth()->user()->id
+            ]
+        );
+
+        $totalCostRadiologi = LogTindakan::where('log_pendaftaran_id', $pendaftaran_id)->where('log_type', 'Radiologi')->sum('tarif_pembulatan');
+
+        return RiwayatPasien::where('log_pendaftaran_id', $pendaftaran_id)->where('log_type', 'Radiologi')->update(
+            [
+                'total_cost' => $totalCostRadiologi
+            ]
+        );
+    }
+
+    public function deleteTindakan($tindakan_id, $pendaftaran_id)
+    {
+        LogTindakan::where('id', $tindakan_id)->delete();
+        $totalCostRadiologi = LogTindakan::where('log_pendaftaran_id', $pendaftaran_id)->where('log_type', 'Radiologi')->sum('tarif_pembulatan');
+
+        return RiwayatPasien::where('log_pendaftaran_id', $pendaftaran_id)->where('log_type', 'Radiologi')->update(
+            [
+                'total_cost' => $totalCostRadiologi
+            ]
+        );
+
+    }
+
+    public function getDetailTarif($tindakan_id)
+    {
+        return MasterTarif::where('tindakan_id', '=', $tindakan_id)
+            ->with('masterTindakan')->first();
     }
 }

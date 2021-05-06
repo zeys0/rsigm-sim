@@ -11,6 +11,8 @@ Route::get(
     }
 );
 
+Route::get('/testSendMail', 'BillingController@testSendMail');
+
 Route::prefix('pendaftaranOnline')->group(
     function () {
         Route::get('/', 'PendaftaranTmpController@index');
@@ -71,6 +73,7 @@ Route::group(
         Route::get('pasien/getPasien', 'PasienController@getPasien');
         Route::get('getMahasiswa', 'MahasiswaController@getMahasiswa');
         Route::post('deleteTindakan', 'RawatInapController@deleteTindakan');
+        Route::get('getInfoTarifTindakan', 'SpesialisController@dataTindakanSpesialis');
 
         Route::prefix('dokterEksternal')->group(
             function () {
@@ -465,6 +468,7 @@ Route::group(
                         Route::get('pasien', 'OralScreeningController@dataPasienSelectOption');
                         Route::get('print/pdf/lapOralScreening', 'MasterPrintLaporanController@lapOralScreeningToPdf');
                         Route::get('print/excel/lapOralScreening', 'MasterPrintLaporanController@lapOralScreeningToExcel');
+                        Route::get('print/pdf/oralscreening/{id}', 'OralScreeningController@cetakOralScreening');
                     }
                 );
 
@@ -559,6 +563,9 @@ Route::group(
                 Route::get('print/excel', 'MasterPrintLaporanController@lapRadiologiToExcel');
                 Route::get('print/pdf', 'MasterPrintLaporanController@lapRadiologiToPdf');
                 Route::get('list_tindakan', 'RadiologiController@getList');
+                Route::post('insert_tindakan', 'RadiologiController@insertTindakan');
+                Route::post('delete_tindakan', 'RadiologiController@deleteTindakan');
+                Route::post('detail_tindakan', 'RadiologiController@getDetailTarif');
                 Route::get('{id}', 'RadiologiController@show');
             }
         );
@@ -646,7 +653,7 @@ Route::group(
                 Route::post('poli-umum/list', 'Antrian\PoliUmumController@list');
 
                 Route::get('', 'SpesialisController@index');
-                Route::get('spesialisTindakan', 'SpesialisController@dataTindakanSpesialis');
+                
                 Route::post('list', 'SpesialisController@list');
                 Route::get('{id}', 'SpesialisController@show');
                 Route::post('update', 'SpesialisController@update');
@@ -723,5 +730,14 @@ Route::group(
                 Route::get('getKaryawan', 'KaryawanController@getKaryawan');
             }
         );
+
+        Route::prefix('demografi')->group(function () {
+            Route::get('/', 'DemografiController@index');
+            Route::get('/getSebaranJenisKelamin', 'DemografiController@getSebaranJenisKelamin');
+            Route::get('/getSebaranTipePasien', 'DemografiController@getSebaranTipePasien');
+            Route::get('/getSebaranUsiaPasien', 'DemografiController@getSebaranUsiaPasien');
+            Route::get('/getSebaranPendidikanPasien', 'DemografiController@getSebaranPendidikanPasien');
+            Route::get('/getSebaranPekerjaanPasien', 'DemografiController@getSebaranPekerjaanPasien');
+        });
     }
 );

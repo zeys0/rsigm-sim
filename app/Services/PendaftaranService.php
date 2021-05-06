@@ -23,6 +23,7 @@ use Illuminate\Http\Request;
 use App\PasienSimLama;
 use App\RiwayatPasien;
 use Carbon\Carbon;
+use stdClass;
 
 class PendaftaranService
 {
@@ -103,7 +104,7 @@ class PendaftaranService
         }
 
         if (isset($request->penanggung_jawab_nama)) {
-            $information = array(
+            $information_penannggungjawab = array(
                 'penanggung_jawab_nama'         => $request->penanggung_jawab_nama,
                 'penanggung_jawab_ktp'          => $request->penanggung_jawab_ktp,
                 'penanggung_jawab_umur'         => $request->penanggung_jawab_umur,
@@ -112,8 +113,18 @@ class PendaftaranService
                 'penanggung_jawab_pekerjaan'    => $request->penanggung_jawab_pekerjaan
             );
         } else {
-            $information = array();
+            $information_penannggungjawab = array();
         }
+        if (isset($request->mahasiswa_id)) {
+            $information_mahasiswa = array(
+                'mahasiswa_id' => $request->mahasiswa_id,
+                'supervisor_id' => $request->supervisor_id,
+            );
+        } else {
+            $information_mahasiswa = array();
+        }
+
+        $information = array_merge($information_penannggungjawab, $information_mahasiswa);
 
         // Jika pendaftaran online, maka tidak memakai auth, jadi userId adalah pasien_id
         $userId     = (Auth::check() ? Auth::user()->id : $request->pasien_id);
@@ -151,13 +162,23 @@ class PendaftaranService
             case PendaftaranService::INSTALASI_RAWAT_INAP:
                 //oralScreeaningGetLastId
                 if ($request->oral_screening == 'on') {
-                    $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $request->tipe_pasien, $unitId);
+                    $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
+                        ->orderBy('id', 'desc')->first();
+                    if ($oralScreeaningGetLastId != null) {
+                        $information = $oralScreeaningGetLastId->information;
+                        $informationDecode = json_decode($information, true);
+                        $informationDecode['oral_screening_id'] = (int) $informationDecode['oral_screening_id'] + 1;
+                        $information = json_encode($informationDecode);
+                    } else {
+                        $information = '[]';
+                    }
+                    $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $request->tipe_pasien, $unitId, $information);
                 } else {
                     $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
                         ->orderBy('id', 'desc')->first();
                     $newRiwayatPasien = $this->riwayatPasienRepository->create(
                         $pendaftaranId,
-                        pendaftaranService::UNIT_ID_ORALSCREENING,
+                        PendaftaranService::UNIT_ID_ORALSCREENING,
                         $pasienId,
                         '',
                         'Oral Screening',
@@ -175,13 +196,23 @@ class PendaftaranService
                 //oralScreeaningGetLastId
                 if ($request->instalasi_pasien_luar == 'false') {
                     if ($request->oral_screening == 'on') {
-                        $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $request->tipe_pasien, $unitId);
+                        $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
+                            ->orderBy('id', 'desc')->first();
+                        if ($oralScreeaningGetLastId != null) {
+                            $information = $oralScreeaningGetLastId->information;
+                            $informationDecode = json_decode($information, true);
+                            $informationDecode['oral_screening_id'] = (int) $informationDecode['oral_screening_id'] + 1;
+                            $information = json_encode($informationDecode);
+                        } else {
+                            $information = '[]';
+                        }
+                        $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $request->tipe_pasien, $unitId, $information);
                     } else {
                         $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
                             ->orderBy('id', 'desc')->first();
                         $newRiwayatPasien = $this->riwayatPasienRepository->create(
                             $pendaftaranId,
-                            pendaftaranService::UNIT_ID_ORALSCREENING,
+                            PendaftaranService::UNIT_ID_ORALSCREENING,
                             $pasienId,
                             '',
                             'Oral Screening',
@@ -209,7 +240,7 @@ class PendaftaranService
                         ->orderBy('id', 'desc')->first();
                     $newRiwayatPasien = $this->riwayatPasienRepository->create(
                         $pendaftaranId,
-                        pendaftaranService::UNIT_ID_ORALSCREENING,
+                        PendaftaranService::UNIT_ID_ORALSCREENING,
                         $pasienId,
                         '',
                         'Oral Screening',
@@ -225,8 +256,18 @@ class PendaftaranService
                 break;
 
             case PendaftaranService::INSTALASI_RADIOLOGI:
+                // $newRequestRadiologi = new stdClass();                  //create empty object
+                // for ($index = 0, $total = count($request->jenis_pemeriksaan_radiologi); $index < $total; $index++) {
+                //     $newRequestRadiologi->jenis_pemeriksaan_radiologi = $request->jenis_pemeriksaan_radiologi[$index];
+                //     $newRequestRadiologi->teknik_radiologi_id = $request->teknik_radiologi_id;
+                    
+                //     $log_id = $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->radiologi, $newRequestRadiologi, $request->pasienType);
+                //     $this->createTindakanRadiologi($pendaftaranId, $request->jenis_pemeriksaan_radiologi[$index], $pasienId, $log_id);
+                // }
                 $log_id = $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->radiologi, $request, $request->pasienType);
-                $this->createTindakanRadiologi($pendaftaranId, $request->jenis_pemeriksaan_radiologi, $pasienId, $log_id);
+                for ($index = 0, $total = count($request->jenis_pemeriksaan_radiologi); $index < $total; $index++) {
+                    $this->createTindakanRadiologi($pendaftaranId, $request->jenis_pemeriksaan_radiologi[$index], $pasienId, $log_id);
+                }
                 break;
 
             default:
@@ -290,7 +331,7 @@ class PendaftaranService
                         $userId,
                         $pasienId,
                         [
-                            'teknik_radiologi_id' => ($pasienType == 'pasien_luar') ? $request->jenis_pemeriksaan_radiologi : $request->teknik_radiologi_id
+                            'teknik_radiologi_id' => ($pasienType == 'pasien_luar') ? $request->jenis_pemeriksaan_radiologi[0] : $request->teknik_radiologi_id
                         ],
                         $pasienType
                     );
@@ -491,7 +532,7 @@ class PendaftaranService
                     return RiwayatPasien::create(
                         [
                             'log_pendaftaran_id'    => $pendaftaranId,
-                            'unit_id'               => pendaftaranService::UNIT_ID_ORALSCREENING,
+                            'unit_id'               => PendaftaranService::UNIT_ID_ORALSCREENING,
                             'pasien_type'           => $pasienType,
                             'pasien_id'             => $pasienId,
                             'nomor_rm'              => $lastOralScreening->pasien->nomor_rm,

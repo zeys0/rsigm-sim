@@ -6,10 +6,6 @@ use App\Helpers\CustomHelpers;
 use App\Models\StatusTransaksi;
 
 use App\LogResep;
-use App\MasterUnit; 
-use App\MasterTarif;
-use App\LogTindakanKaryawan;
-use App\LogTindakan;
 use App\LogFarmasi; 
 use App\LogSpesialis;
 use App\LogOdontogram;
@@ -18,9 +14,10 @@ use App\LogBahan;
 use App\LogFarmasiDetail;
 use App\LogOdontogramDetail;
 use App\RiwayatPasien;
+use App\User;
 
 use App\Repositories\LogSpesialisRepository;
-use App\User;
+use App\Repositories\LogTindakanRepository;
 use Illuminate\Http\Request;
 use Auth;
 use DB;
@@ -31,10 +28,11 @@ class SpesialisService
     protected $logSpesialisRepository;
     protected $notificationService;
 
-    public function __construct(LogSpesialisRepository $logSpesialisRepository, NotificationService $notificationService)
+    public function __construct(LogSpesialisRepository $logSpesialisRepository, NotificationService $notificationService, LogTindakanRepository $logTindakanRepository)
     {
-        $this->logSpesialisRepository = $logSpesialisRepository;
         $this->notificationService = $notificationService;
+        $this->logSpesialisRepository = $logSpesialisRepository;
+        $this->logTindakanRepository = $logTindakanRepository;
     }
     
     /**
@@ -92,16 +90,8 @@ class SpesialisService
                     );
                     return response()->json($response);
                 }
-                $logSpesialisRepository = new LogSpesialisRepository;
-                $insertTindakan = $logSpesialisRepository->simpanTindakan($request); 
-
-                if(!$insertTindakan) {
-                    $response   = array(
-                        'status'        => false,
-                        'message'       => 'Maaf, spesialis dokter atau tarif spesialis tindakan belum ditentukan',
-                    );
-                    return response()->json($response);
-                }
+                $logTindakanRepository = new LogTindakanRepository;
+                $logTindakanRepository->simpanTindakan($request, 'Spesialis', 'log_spesialist', $request->spesialis_id);
             } 
 
             //Simpan data odontogram

@@ -4,10 +4,6 @@ namespace App\Services;
 
 
 use App\LogResep;
-use App\MasterUnit; 
-use App\MasterTarif;
-use App\LogTindakanKaryawan;
-use App\LogTindakan;
 use App\LogFarmasi; 
 use App\LogKlinikIntegrasi;
 use App\LogOdontogram;
@@ -15,10 +11,10 @@ use App\LogResepDetail;
 use App\LogBahan;
 use App\LogFarmasiDetail;
 use App\LogOdontogramDetail;
-use App\RiwayatPasien;
 
 use App\Repositories\LogKlinikIntegrasiRepository;
 use App\Repositories\RiwayatPasienRepository;
+use App\Repositories\LogTindakanRepository;
 
 use App\Models\LogType;
 use App\Models\StatusTransaksi;
@@ -35,10 +31,11 @@ class KlinikIntegrasiService
     protected $riwayatPasienRepository;
     protected $logKlinikIntegrasiRepository;
 
-    public function __construct(RiwayatPasienRepository $riwayatPasienRepository, LogKlinikIntegrasiRepository $logKlinikIntegrasiRepository)
+    public function __construct(RiwayatPasienRepository $riwayatPasienRepository, LogKlinikIntegrasiRepository $logKlinikIntegrasiRepository, LogTindakanRepository $logTindakanRepository)
     {
         $this->riwayatPasienRepository = $riwayatPasienRepository;
         $this->logKlinikIntegrasiRepository = $logKlinikIntegrasiRepository;
+        $this->logTindakanRepository = $logTindakanRepository;
     }
 
     /**
@@ -93,6 +90,7 @@ class KlinikIntegrasiService
         unset($information['_method']);
         unset($information['spesialis_id']);
         DB::beginTransaction();
+        
         try {
             $this->logKlinikIntegrasiRepository->update(
                 $spesialisId,
@@ -124,9 +122,9 @@ class KlinikIntegrasiService
                     );
                     return response()->json($response);
                 }
-                $logKlinikIntegrasiRepository = new LogKlinikIntegrasi;
-                $logKlinikIntegrasiRepository->simpanTindakan($request); 
-            }
+                $logTindakanRepository = new LogTindakanRepository;
+                $logTindakanRepository->simpanTindakan($request, 'Klinik Integrasi', 'log_klinik_integrasi', $request->spesialis_id); 
+            } 
 
             //Simpan data odontogram
             if (isset($request->diagnosa_id)) {
@@ -138,14 +136,14 @@ class KlinikIntegrasiService
                     "DELETE FROM log_odontogram_detail 
                     WHERE log_odontogram_id IN (
                         SELECT id FROM log_odontogram 
-                        WHERE log_type='Klinik Integrasi' 
+                        WHERE log_type='Spesialis' 
                         AND log_id=$request->spesialis_id
                         AND keterangan='Odontogram'
                     );
                     "
                 );
     
-                $logOdontogram = LogOdontogram::where('log_type', '=', 'Klinik Integrasi')
+                $logOdontogram = LogOdontogram::where('log_type', '=', 'Spesialis')
                     ->where('log_id', '=', $request->spesialis_id)
                     ->where('keterangan', '=', 'Odontogram')
                     ->first();
@@ -153,8 +151,8 @@ class KlinikIntegrasiService
                 if ($logOdontogram==null) {
                     $logOdontogramId = LogOdontogram::create(
                         [
-                            'log_type'      => 'Klinik Integrasi',
-                            'log_table'     => 'log_klinik_integrasi',
+                            'log_type'      => 'Spesialis',
+                            'log_table'     => 'log_spesialis',
                             'log_id'        => $request->spesialis_id,
                             'keterangan'    => 'Odontogram',                      
                             'user_id'       => Auth::user()->id,
@@ -188,14 +186,14 @@ class KlinikIntegrasiService
                     "DELETE FROM log_odontogram_detail 
                     WHERE log_odontogram_id IN (
                         SELECT id FROM log_odontogram 
-                        WHERE log_type='Klinik Integrasi' 
+                        WHERE log_type='Spesialis' 
                         AND log_id=$request->spesialis_id
                         AND keterangan='Mukosa'
                     );
                     "
                 );
     
-                $logMukosa = LogOdontogram::where('log_type', '=', 'Klinik Integrasi')
+                $logMukosa = LogOdontogram::where('log_type', '=', 'Spesialis')
                     ->where('log_id', '=', $request->spesialis_id)
                     ->where('keterangan', '=', 'Mukosa')
                     ->first();
@@ -203,8 +201,8 @@ class KlinikIntegrasiService
                 if ($logMukosa==null) {
                     $logMukosaId = LogOdontogram::create(
                         [
-                            'log_type'      => 'Klinik Integrasi',
-                            'log_table'     => 'log_klinik_integrasi',
+                            'log_type'      => 'Spesialis',
+                            'log_table'     => 'log_spesialis',
                             'log_id'        => $request->spesialis_id,
                             'keterangan'    => 'Mukosa',                      
                             'user_id'       => Auth::user()->id,
