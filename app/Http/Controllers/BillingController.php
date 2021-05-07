@@ -142,6 +142,7 @@ class BillingController extends Controller
                                 'mahasiswa_id'  => $request->mahasiswaid,
                                 'log_type'      => 'Billing',
                                 'log_table'     => 'log_billing',
+                                'keterangan'    => 'Klinik Integrasi',
                                 'log_id'        => LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->first()->id,
                                 'deposit_out'   => CustomHelpers::parseNumber($request->billingSetelahDiskon),
                                 'tanggal'       => now(),

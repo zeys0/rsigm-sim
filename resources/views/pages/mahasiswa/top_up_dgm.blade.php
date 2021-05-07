@@ -236,7 +236,6 @@
     {
         $('#saldo_mahasiswa').val(numeral(hasil.deposit).format('0,0'));
         detailMahasiswa();
-        getTransaksi(hasil.id);
     });
 
     function detailMahasiswa(){
@@ -245,6 +244,7 @@
         $('#id').val(hasil.id);
         $('#saldo').val('0');
         $('#nomor_mahasiswa').val(hasil.username);
+        getTransaksi(hasil.id);
     }
 
     $('#btn-simpan').click(function() 
