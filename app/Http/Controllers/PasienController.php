@@ -104,6 +104,24 @@ class PasienController extends Controller
             $kelurahan_id = $request->kelurahan_id;
         }
 
+        if ($request->kecamatan_id == null) {
+            $kecamatan_id = $pasien->kecamatan_id;
+        } else {
+            $kecamatan_id = $request->kecamatan_id;
+        }
+
+        if ($request->kota_id == null) {
+            $kota_id = $pasien->kota_id;
+        } else {
+            $kota_id = $request->kota_id;
+        }
+
+        if ($request->provinsi_id == null) {
+            $provinsi_id = $pasien->provinsi_id;
+        } else {
+            $provinsi_id = $request->provinsi_id;
+        }
+
         $pasien->pendidikan_id = $request->pendidikan_id;
         $pasien->pekerjaan_id = $request->pekerjaan_id;
         $pasien->nomor_rm = $pasien->nomor_rm;
@@ -115,6 +133,9 @@ class PasienController extends Controller
             $pasien->passport = $request->passport;
         }
         $pasien->kelurahan_id = $kelurahan_id;
+        $pasien->kecamatan_id = $kecamatan_id;
+        $pasien->kota_id = $kota_id;
+        $pasien->provinsi_id = $provinsi_id;
         $pasien->nama = $request->nama;
         $pasien->alamat = $request->alamat;
         $pasien->agama = $request->agama;

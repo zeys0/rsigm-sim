@@ -53,6 +53,9 @@ class PasienRepository
                 'passport' => ((!empty($request->passport)) ? $request->passport : ''),
                 'alergi' => $request->alergi,
                 'kelurahan_id' => $request->kelurahan_id,
+                'kecamatan_id' => $request->kecamatan_id,
+                'kota_id' => $request->kota_id,
+                'provinsi_id' => $request->provinsi_id,
                 'pekerjaan_id' => $request->pekerjaan_id,
                 'pendidikan_id' => $request->pendidikan_id,
                 'ras_id' => $request->ras_id,
@@ -117,6 +120,9 @@ class PasienRepository
                 'passport' => ((!empty($request->passport)) ? $request->passport : ''),
                 'alergi' => $request->alergi,
                 'kelurahan_id' => $request->kelurahan_id,
+                'kecamatan_id' => $request->kecamatan_id,
+                'kota_id' => $request->kota_id,
+                'provinsi_id' => $request->provinsi_id,
                 'pekerjaan_id' => $request->pekerjaan_id,
                 'pendidikan_id' => $request->pendidikan_id
             ]

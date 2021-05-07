@@ -908,6 +908,7 @@
             if (Confirm) {
                 $('#overlay').show();
                 var dataForm = $("#form_pendaftaran").serialize();
+                console.log(dataForm);
                 $.ajax({
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -950,6 +951,9 @@
                                     "<i class='icon-symbol-female'> </i> &nbsp;&nbsp;";
                             }
                             var kelurahan_id = response.data.pasien.kelurahan_id;
+                            var kecamatan_id = response.data.pasien.kelurahan_id.slice(0, 3);
+                            var kota_id = response.data.pasien.kota_id;
+                            var provinsi_id = response.data.pasien.provinsi_id;
                             var status_menikah = response.data.pasien.status_pernikahan;
                             var icon_nikah = "";
                             if (status_menikah == "Belum Menikah") {
@@ -1078,6 +1082,7 @@
             if (Confirm) {
                 $('#overlay').show();
                 var dataForm = $("#form_pendaftaran").serialize();
+                console.log(dataForm);
                 $.ajax({
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')

@@ -30,6 +30,9 @@ class Pasien extends Model
         'pendidikan_id',
         'pekerjaan_id',
         'kelurahan_id',
+        'kecamatan_id',
+        'kota_id',
+        'provinsi_id',
         'created_at',
         'old_id',
         'ras_id'
