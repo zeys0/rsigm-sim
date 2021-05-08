@@ -950,10 +950,10 @@
                                 icon_jenis_kelamin =
                                     "<i class='icon-symbol-female'> </i> &nbsp;&nbsp;";
                             }
-                            var kelurahan_id = response.data.pasien.kelurahan_id;
-                            var kecamatan_id = response.data.pasien.kelurahan_id.slice(0, 3);
-                            var kota_id = response.data.pasien.kota_id;
-                            var provinsi_id = response.data.pasien.provinsi_id;
+                            var kelurahan = response.wilayah.kelurahan;
+                            var kecamatan = response.wilayah.kecamatan;
+                            var kota = response.wilayah.kota;
+                            var provinsi = response.wilayah.provinsi;
                             var status_menikah = response.data.pasien.status_pernikahan;
                             var icon_nikah = "";
                             if (status_menikah == "Belum Menikah") {
@@ -987,32 +987,45 @@
 
                             var isradiologi = (response.data.instalasi_id == 5) ? 'cetakformulirRadiologi' : 'cetakformulir';
 
-                            $.ajax({
-                                url: '{{ url("wilayah/get") }}',
-                                type: "GET",
-                                dataType: "json",
-                                data: {
-                                    id: kelurahan_id
-                                },
-                                success: function (data) {
-                                    $(".alamat").html(
-                                        "<i class='icon-map'></i> &nbsp;&nbsp;" +
-                                        alamat +
-                                        ", " +
-                                        data.wilayah.kelurahan +
-                                        ", " +
-                                        data.wilayah.kecamatan +
-                                        ", " +
-                                        data.wilayah.kota +
-                                        ", " +
-                                        data.wilayah.provinsi
-                                    );
-                                },
-                                fail: function () {
-                                    $(".alamat").html(
-                                        "Alamat belum ditentukan");
-                                }
-                            });
+                            $(".alamat").html(
+                                "<i class='icon-map'></i> &nbsp;&nbsp;" +
+                                alamat +
+                                ", " +
+                                kelurahan +
+                                ", " +
+                                kecamatan +
+                                ", " +
+                                kota +
+                                ", " +
+                                provinsi
+                            );
+
+                            // $.ajax({
+                            //     url: '{{ url("wilayah/get") }}',
+                            //     type: "GET",
+                            //     dataType: "json",
+                            //     data: {
+                            //         id: kelurahan_id
+                            //     },
+                            //     success: function (data) {
+                            //         $(".alamat").html(
+                            //             "<i class='icon-map'></i> &nbsp;&nbsp;" +
+                            //             alamat +
+                            //             ", " +
+                            //             data.wilayah.kelurahan +
+                            //             ", " +
+                            //             data.wilayah.kecamatan +
+                            //             ", " +
+                            //             data.wilayah.kota +
+                            //             ", " +
+                            //             data.wilayah.provinsi
+                            //         );
+                            //     },
+                            //     fail: function () {
+                            //         $(".alamat").html(
+                            //             "Alamat belum ditentukan");
+                            //     }
+                            // });
                             $('.modal-footer').html("<div class='btn-group'> " +
                                 "<a href='/pendaftaran/cetaklabel/" + response.data.pasien.id +"' class='btn btn-info ml-auto' target='_blank'>" +
                                   "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Label</a>" +

@@ -53,6 +53,10 @@ use App\LogTindakan;
 use App\MasterDokterEksternal;
 use App\MasterPasienLuar;
 use App\MasterRas;
+use App\WilayahProvinsi;
+use App\WilayahKota;
+use App\WilayahKecamatan;
+use App\WilayahKelurahan;
 use App\Models\LogType;
 
 use Datatables;
@@ -284,11 +288,21 @@ class PendaftaranController extends Controller
             }
             DB::commit();
             $data = LogPendaftaran::with('pasien')->where('id', $pendaftaranId)->first();
+            $kelurahan = WilayahKelurahan::find($request->kelurahan_id);
+            $kecamatan = WilayahKecamatan::find($request->kecamatan_id);
+            $kota = WilayahKota::find($request->kota_id);
+            $provinsi = WilayahProvinsi::find($request->provinsi_id);
             $response = array(
                 'status'        => true,
                 'pendaftaranId' => $pendaftaranId,
                 'message'       => 'Simpan data sukses.',
                 'data'          => $data,
+                'wilayah'       => [
+                    'provinsi'  => $provinsi->nama,
+                    'kota'      => $kota->nama,
+                    'kecamatan' => $kecamatan->nama,
+                    'kelurahan' => $kelurahan->nama,
+                ]
             );
         } catch (\Exception $exception) {
             DB::rollback();
