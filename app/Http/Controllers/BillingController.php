@@ -131,6 +131,7 @@ class BillingController extends Controller
                                     'log_id' => LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->first()->id,
                                     'deposit_out' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
                                     'tanggal' => now(),
+                                    'keterangan' => 'Pembayaran Kunjungan',
                                     'user_id' => Auth()->user()->id
                                 ]
                             );
