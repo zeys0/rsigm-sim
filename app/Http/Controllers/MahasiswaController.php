@@ -208,8 +208,8 @@ class MahasiswaController extends Controller
         }else{
             $response = [
                 'dataTransaksi' => 0,
-                'status'    => false,
-                'message'   => 'data Transaksi gagal.'
+                'status'    => true,
+                'message'   => 'data Transaksi tidak ada.'
             ];
         }
 
