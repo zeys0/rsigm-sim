@@ -13,7 +13,7 @@
             </select>
         </div>
     </div> 
-    @if ($riwayatPasien->pendaftaran->instalasi_id==4)
+    @if ($riwayatPasien->unit_id==20)
         <div class="form-group form-inline">
             <label class="col-form-label col-md-3 col-12" style="text-align: left;">Tenaga Medis</label>
             <div class="col-md-9 col-12" id="tenaga_medis-{{ $RiwayatId }}">

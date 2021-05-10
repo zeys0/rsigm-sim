@@ -264,15 +264,15 @@
                                             <div class="col-md-6">
                                                 @if($logBilling->logPendaftaran->referensi_id > 0 || $logBilling->logPendaftaran->instalasi_id == 4)
                                                     <div class="form-group row">
-                                                        <label for="nama-info-mahasiswa" class="col-sm-4 col-form-label">Nama Mahasiswa / NIM</label>
-                                                        <div class="col-sm-8">
-                                                            <input type="text" class="form-control" id="nama-info-mahasiswa" value="{{ $mahasiswa->name ?? 'Belum ada data' }} / {{ $mahasiswa->username ?? 'Belum ada data' }}" readonly>
-                                                        </div>
-                                                    </div>
-                                                    <div class="form-group row" style="display: none;">
                                                         <label for="nim-info-mahasiswa" class="col-sm-4 col-form-label">NIM</label>
                                                         <div class="col-sm-8">
                                                             <input type="text" class="form-control" id="nim-info-mahasiswa" value="{{ $mahasiswa->username ?? 'Belum ada data' }}" readonly>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group row">
+                                                        <label for="nama-info-mahasiswa" class="col-sm-4 col-form-label">Nama Mahasiswa</label>
+                                                        <div class="col-sm-8">
+                                                            <input type="text" class="form-control" id="nama-info-mahasiswa" value="{{ $mahasiswa->name ?? 'Belum ada data' }}" readonly>
                                                         </div>
                                                     </div>
                                                     <div class="form-group row">
@@ -281,20 +281,26 @@
                                                             <input type="text" class="form-control text-right" id="saldo-info-mahasiswa" value="@if($mahasiswa == null) Belum ada data @else {{ number_format($mahasiswa->deposit) }} @endif" readonly>
                                                         </div>
                                                     </div>
-                                                    @if($logBilling->pembayaran_total==0 && $logBilling->pembayaran_diskon==0 && $logBilling->pembayaran_bersih==0 )
-                                                        <div class="form-group row">
-                                                            <label for="transaksi-info-mahasiswa" class="col-sm-4 col-form-label">Saldo Setelah Transaksi</label>
-                                                            <div class="col-sm-8">
-                                                                <input type="text" class="form-control text-right"
-                                                                    id="transaksi-info-mahasiswa"
-                                                                    value="@if($mahasiswa == null) Belum ada data @else {{ number_format($mahasiswa->deposit - (array_sum($subTotal) + array_sum($totalFarmasi))) }} @endif"
-                                                                    readonly>
+                                                    <div class="form-group row" style="{{ $logBilling->pembayaran_status=='Done' ? 'display:none;' : ''}}">
+                                                        <label for="transaksi-info-mahasiswa" class="col-sm-4 col-form-label">Saldo Setelah Transaksi</label>
+                                                        <div class="col-sm-8">
+                                                            <input type="text" class="form-control text-right" id="transaksi-info-mahasiswa" value="0" readonly>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group row">
+                                                        <div class="col-sm-4"></div>
+                                                        <div class="col-sm-8">
+                                                            <div class="form-check">
+                                                                <label class="form-check-label float-left">
+                                                                    <input class="form-check-input" id="dengan_deposit" name="dengan_deposit" type="checkbox" onclick="checkJenisPembayaran();" {{ $mahasiswa->deposit>0 ? 'checked' : '' }}/>
+                                                                    <span class="form-check-sign">Pembayaran dengan Deposit</span>
+                                                                </label>
                                                             </div>
                                                         </div>
-                                                    @endif
+                                                    </div>
                                                     <input type="hidden" name="mahasiswaid" value="{{ $mahasiswa->id ?? 'Belum ada data'}}">
                                                     <input type="hidden" name="billingBayarDariSaldo" value="{{ $mahasiswa->deposit ?? 'Belum ada data'}}">
-                                                    <input type="hidden" name="isFromKlinikIntegrasi" value="@if($mahasiswa == null) false @else true @endif">
+                                                    <input type="hidden" name="isFromKlinikIntegrasi" value="{{ $mahasiswa == null ? 'false' : 'true' }}">
                                                 @endif
                                             </div>
                                             <div class="col-md-6">
@@ -309,7 +315,7 @@
                                                 <div class="form-group row">
                                                     <label for="billingDiskon" class="col-sm-4 col-form-label">Diskon (Rp)</label>
                                                     <div class="col-sm-8">
-                                                        <input type="text" name="billingDiskon" class="form-control rupiah" id="billingDiskon" min="0" value="0" @if(empty($riwayatBillingLogId)) disabled @endif>
+                                                        <input type="text" name="billingDiskon" class="form-control rupiah" id="billingDiskon" min="0" value="0" @if(empty($riwayatBillingLogId)) disabled @endif onkeyup="updateTotalAkhir();">
                                                     </div>
                                                 </div>
                                                 <div class="form-group row">
@@ -318,18 +324,28 @@
                                                         <input type="text" class="form-control rupiah" name="billingSetelahDiskon" id="billingSetelahDiskon" readonly value="{{ number_format($logBilling->pembayaran_bersih==0 ? (array_sum($subTotal) + array_sum($totalFarmasi) + $subtotalBahan) : $logBilling->pembayaran_bersih) }}">
                                                     </div>
                                                 </div>
-                                                <div class="form-group row" id="total-bayar-hidden">
-                                                    <label for="billingBayar" class="col-sm-4 col-form-label">Total Bayar (Rp)</label>
+                                                <div class="form-group row bayar-non-tunai">
+                                                    <label class="col-sm-4 col-form-label">Bayar Deposit (Rp)</label>
                                                     <div class="col-sm-8">
-                                                        @if($logBilling->logPendaftaran->referensi_id > 0 || $logBilling->logPendaftaran->instalasi_id == 4)
-                                                            <input type="text" name="billingBayar" class="form-control rupiah" id="billingBayar" min="0" value="{{ array_sum($subTotal) + array_sum($totalFarmasi) + (!empty($subtotalBahan) ? $subtotalBahan : 0) }}" @if(empty($riwayatBillingLogId)) disabled @endif>
+                                                        @if($logBilling->pembayaran_status == 'Done')
+                                                            <input type="text" name="billingBayarDeposit" class="form-control rupiah" id="billingBayarDeposit" min="0" value="{{ number_format($logBilling->pembayaran_debit_nominal) }}" readonly>
                                                         @else
-                                                        <input type="text" name="billingBayar" class="form-control rupiah" id="billingBayar" min="0" value="{{ $logBilling->pembayaran_bersih }}" @if(empty($riwayatBillingLogId)) disabled @endif>
+                                                            <input type="text" name="billingBayarDeposit" class="form-control rupiah" id="billingBayarDeposit" min="0" value="0" readonly/>
                                                         @endif
                                                     </div>
                                                 </div>
-                                                <div class="form-group row" id="total-kembalian-hidden">
-                                                    <label for="billingKembalian" class="col-sm-4 col-form-label">Total Kembalian (Rp)</label>
+                                                <div class="form-group row bayar-tunai">
+                                                    <label class="col-sm-4 col-form-label">Bayar Tunai (Rp)</label>
+                                                    <div class="col-sm-8">
+                                                        @if($logBilling->pembayaran_status == 'Done')
+                                                            <input type="text" name="billingBayar" class="form-control rupiah" id="billingBayar" min="0" value="{{ number_format($logBilling->pembayaran_bersih) }}" {{ empty($riwayatBillingLogId) ? 'disabled' : '' }}>
+                                                        @else
+                                                            <input type="text" name="billingBayar" class="form-control rupiah" id="billingBayar" min="0" onkeyup="updateTotalAkhir();" value="0" {{ empty($riwayatBillingLogId) ? 'disabled' : '' }}>
+                                                        @endif
+                                                    </div>
+                                                </div>
+                                                <div class="form-group row bayar-tunai">
+                                                    <label for="billingKembalian" class="col-sm-4 col-form-label">Kembalian (Rp)</label>
                                                     <div class="col-sm-8">
                                                         <input type="text" name="billingKembalian" class="form-control rupiah" readonly id="billingKembalian" min="0" value="0">
                                                     </div>
@@ -338,21 +354,13 @@
                                             <div class="col-md-12 mt-4" id="btn-form-tindakan">
                                                 <div class="btn-group float-right">
                                                     <button type="button" class="btn btn-warning btn-lg text-white" onclick="window.history.back();">Batal</button>
-                                                    @if($logBilling->pembayaran_total==0 && $logBilling->pembayaran_diskon==0 && $logBilling->pembayaran_bersih==0 )
-                                                        <button class="btn btn-success btn-lg" type="button"
-                                                        @if(empty($riwayatBillingLogId) && count($riwayatFarmasi)== 0 )
-                                                            id="btn-simpan-billing-nol"
-                                                        @else
-                                                            @if($logBilling->logPendaftaran->referensi_id != '' || $logBilling->logPendaftaran->referensi_id != null)
-                                                                id="btn-simpan-billing-klinik"
-                                                            @else
-                                                                id="btn-simpan-billing"
-                                                            @endif
-                                                        @endif>Simpan</button>
-                                                    @else
+                                                    @if($logBilling->pembayaran_status == 'Done')
                                                         <a type="button" id="btn-cetak-billing" class="btn btn-info btn-lg text-white" onclick="cetakBilling()">
                                                             <i class='icon-printer'></i>&nbsp;&nbsp;Cetak
                                                         </a>
+                                                        
+                                                    @else
+                                                        <button class="btn btn-success btn-lg" type="button" id="btn-simpan-billing" onclick="simpanData();">Simpan</button>
                                                     @endif
                                                 </div>
                                             </div>
@@ -409,13 +417,12 @@
 </div>
 
 @push('javascript')
-    @if($logBilling->logPendaftaran->referensi_id != '' || $logBilling->logPendaftaran->referensi_id != null)
+    @if($logBilling->logPendaftaran->referensi_id != '' || $logBilling->logPendaftaran->referensi_id != null || $logBilling->logPendaftaran->instalasi_id == 4)
         <script>
             $(document).ready(function() {
-                $('#total-bayar-hidden').hide();
-                $('#total-kembalian-hidden').hide();
                 $('#btn-simpan-billing').prop('disabled', false);
                 updateTotalAkhir();
+                checkJenisPembayaran();
             });
         </script>
     @endif
@@ -478,18 +485,6 @@
             $('#transaksi-info-mahasiswa').val(numeral(saldo - $('#billingSetelahDiskon').val()).format('0,0'));
         }
 
-        $('#billingGrandtotalAsli').on('keyup', function () {
-            updateTotalAkhir();
-        });
-
-        $('#billingBayar').on('keyup', function () {
-            updateTotalAkhir();
-        });
-
-        $('#billingDiskon').on('keyup', function () {
-            updateTotalAkhir();
-        });
-
         @foreach($riwayatBilling as $dataBillingJs)
             $('#fixedCost-{{$dataBillingJs->id}}').on('keyup', function () {
                 updateTarif("{{ $dataBillingJs->id }}", "{{ $dataBillingJs->log_id }}");
@@ -507,14 +502,6 @@
                 updateTarif("{{ $dataBillingJs->id }}", "{{ $dataBillingJs->log_id }}");
             });
         @endforeach
-
-        $('#btn-simpan-billing-nol').on('click', function(){
-            swal({
-                title: "Maaf, belum ada data",
-                icon: "warning",
-                type: "warning"
-            });
-        });
 
         function simpanData(){
             swal({
@@ -569,16 +556,6 @@
                 }
             })
         }
-
-        @if($logBilling->logPendaftaran->referensi_id != '' || $logBilling->logPendaftaran->referensi_id != null)
-            $('#btn-simpan-billing-klinik').on('click', function() {
-                simpanData();
-            })
-        @else
-            $('#btn-simpan-billing').on('click', function() {
-                simpanData();
-            })
-        @endif
     </script>
 
     @if(empty($riwayatBillingLogId) && count($riwayatFarmasi) == 0 )
@@ -602,10 +579,25 @@
             });
     
             filterId = filterId.toString();
-            
-            $('#btn-cetak-billing').on('click', function () {
-                window.open("{{ url('pendaftaran/billing/cetakPdf?') }}" + "dataLogId=" + filterId + "&id=" + "{{ $id }}" + "&_blank");
-            });
+            window.open("{{ url('pendaftaran/billing/cetakPdf?') }}" + "dataLogId=" + filterId + "&id=" + "{{ $id }}" + "&_blank");
+        }
+
+        function checkJenisPembayaran() {
+            var check = document.getElementById("dengan_deposit").checked;
+            if (check) {
+                saldo = numeral($('#saldo-info-mahasiswa').val()).value();
+                $('#billingBayarDeposit').val($('#billingSetelahDiskon').val());
+                $('#transaksi-info-mahasiswa').val(numeral(saldo - numeral($('#billingSetelahDiskon').val()).value()).format());
+                $('#billingBayar').val(0);
+                $('.bayar-non-tunai').show();
+                $('.bayar-tunai').hide();
+            } else {
+                $('#billingBayar').val(numeral($('#billingSetelahDiskon').val()).format());
+                $('#transaksi-info-mahasiswa').val($('#saldo-info-mahasiswa').val());
+                $('#billingBayarDeposit').val(0);
+                $('.bayar-non-tunai').hide();
+                $('.bayar-tunai').show();
+            }
         }
     </script>
 

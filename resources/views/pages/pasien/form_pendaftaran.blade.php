@@ -737,12 +737,18 @@
 
     function checkSaldo (saldo) {
       if ( saldo < 500000 ) {
-        var notification = '<div class="alert alert-danger" id="dangerAlert" style="width">'+
-                          '<button type="button" class="close" data-dismiss="alert" aria-label="Close">'+
-                          '<span aria-hidden="true">×</span>'+
-                          '</button>'+
-                          '<i class="glyphicon glyphicon-alert myicon-right"></i> saldo dibawah Rp. 500.000 tidak dapat mendaftarkan pasien <br><br>'+
-                          '</div>';
+        var notification =  '<div class="form-check">' +
+                              '<label class="form-check-label">' +
+                                '<input class="form-check-input" id="ignore_saldo" name="ignore_saldo" type="checkbox" onclick="ignoreSaldo();">' +
+                                '<span class="form-check-sign">Lanjutkan pendaftaran tanpa saldo</span>' +
+                              '</label>' +
+                            '</div><br>' +
+                            '<div class="alert alert-danger" id="dangerAlert" style="width">'+
+                              '<button type="button" class="close" data-dismiss="alert" aria-label="Close">'+
+                                '<span aria-hidden="true">×</span>'+
+                              '</button>'+
+                              '<i class="glyphicon glyphicon-alert myicon-right"></i> saldo dibawah Rp. 500.000 tidak dapat mendaftarkan pasien <br><br>'+
+                            '</div>';
 
         $('.btn-info-klinik-integrasi').prop("disabled", true);
         $('.info-detail-pasien').css('display', 'none');
@@ -759,21 +765,15 @@
       return notification;
     }
 
-    function ignoreSaldo(saldo) {
-      if (saldo < 500000) {
-        if ($('#ignore_saldo').is(':checked')) {
-          $('.btn-info-klinik-integrasi').prop("disabled", false);
-          $('.info-detail-pasien').css('display', 'block');
-          $('.info-detail-pasien').prop('disabled', false);
-        } else {
-          $('.btn-info-klinik-integrasi').prop("disabled", true);
-          $('.info-detail-pasien').css('display', 'none');
-          $('.info-detail-pasien').prop('disabled', true);
-        }
-      } else {
+    function ignoreSaldo() {
+      if ($('#ignore_saldo').is(':checked')) {
         $('.btn-info-klinik-integrasi').prop("disabled", false);
         $('.info-detail-pasien').css('display', 'block');
         $('.info-detail-pasien').prop('disabled', false);
+      } else {
+        $('.btn-info-klinik-integrasi').prop("disabled", true);
+        $('.info-detail-pasien').css('display', 'none');
+        $('.info-detail-pasien').prop('disabled', true);
       }
     }
 
@@ -783,11 +783,10 @@
                 url: "{{ url('master/getDetailMahasiswa?id=') }}" + $(this).val(),
                 type: "get",
                 success: function (response) {
-                  var infoMahasiswa = '<span style="display: inline-block; min-width: 50px;">Nim</span>: ' + response.username + '<br>' +
+                  var infoMahasiswa = '<span style="display: inline-block; min-width: 50px;">NIM</span>: ' + response.username + '<br>' +
                     '<span style="display: inline-block; min-width: 50px;">Nama</span>: ' + response.name + '<br>' +
-                    '<span style="display: inline-block; min-width: 50px;">Saldo</span>: ' + numeral(response.deposit).format('0,0') + '<br><br>' +
-                    '<input type="checkbox" id="ignore_saldo" name="ignore_saldo" class="form-check-input" onclick="ignoreSaldo(' + response.deposit + ')"><span class="form-check-sign">Lanjutkan pendaftaran tanpa saldo</span>';
-
+                    '<span style="display: inline-block; min-width: 50px;">Email</span>: ' + response.email + '<br>' +
+                    '<span style="display: inline-block; min-width: 50px;">Saldo</span>: ' + numeral(response.deposit).format('0,0') + '<br><br>';
                   var notification = checkSaldo(response.deposit);
 
                   $('#infoMahasiswa').html(infoMahasiswa + notification);
