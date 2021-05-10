@@ -100,61 +100,62 @@ class BillingController extends Controller
                     }
 
                     if (isset($request->isFromKlinikIntegrasi)) {
-                        if (Users::where('id', '=', $request->mahasiswaid)->count() == 0) {
-                            
-                            $response = [
-                                'status' => false,
-                                'message' => 'Maaf, data mahasiswa belum tersedia'
-                            ];
-                            return response()->json($response);
-                        }
-                        if (Users::where('id', '=', $request->mahasiswaid)->first()->deposit < (CustomHelpers::parseNumber($request->billingGrandtotal) - CustomHelpers::parseNumber($request->billingSetelahDiskon))) {
-                            // Mail Saldo kurang dari 500 RB
-                            $user = Users::where('id', $request->mahasiswaid)->first();
-                            if ($user != null) {
-                                $mail = [
-                                    'user' => $user
-                                ];
-
-                                SendEmailServices::sendMailLimitTopUp($user->email, $mail);
-
+                        if ($request->dengan_deposit=='on') {
+                            if (Users::where('id', '=', $request->mahasiswaid)->first()->deposit < (CustomHelpers::parseNumber($request->billingGrandtotal) - CustomHelpers::parseNumber($request->billingSetelahDiskon))) {
+                                // SendEmailServices::sendMailLimitTopUp($user->email, $mail);
                                 $response = [
                                     'status' => false,
                                     'message' => 'Maaf, saldo tidak cukup'
                                 ];
                                 return response()->json($response);
                             }
-                        }
 
-                        LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-                            [
-                                'pembayaran_jenis'          => 'Debit',
-                                'pembayaran_debit_bank'     => 'Deposit',
-                                'pembayaran_debit_nominal'  => CustomHelpers::parseNumber($request->billingSetelahDiskon),
-                                'pembayaran_total'          => CustomHelpers::parseNumber($request->billingGrandtotal),
-                                'pembayaran_diskon'         => CustomHelpers::parseNumber($request->billingSetelahDiskon),
-                                'pembayaran_bersih'         => CustomHelpers::parseNumber($request->billingSetelahDiskon)
-                            ]
-                        );
-                        
-                        LogDeposit::create(
-                            [
-                                'mahasiswa_id'  => $request->mahasiswaid,
-                                'log_type'      => 'Billing',
-                                'log_table'     => 'log_billing',
-                                'log_id'        => LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->first()->id,
-                                'deposit_out'   => CustomHelpers::parseNumber($request->billingSetelahDiskon),
-                                'tanggal'       => now(),
-                                'user_id'       => Auth()->user()->id
-                            ]
-                        );
-                        Users::where('id', '=', $request->mahasiswaid)->decrement('deposit', CustomHelpers::parseNumber($request->billingSetelahDiskon));
+                            LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                                [
+                                    'pembayaran_total' => CustomHelpers::parseNumber($request->billingGrandtotal),
+                                    'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingDiskon),
+                                    'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
+                                    'pembayaran_jenis' => 'Debit',
+                                    'pembayaran_debit_bank' => 'Deposit',
+                                    'pembayaran_tunai' => CustomHelpers::parseNumber($request->billingBayar),
+                                    'pembayaran_debit_nominal' => CustomHelpers::parseNumber($request->billingBayarDeposit),
+                                    'pembayaran_status' => 'Done'
+                                ]
+                            );
+                            
+                            LogDeposit::create(
+                                [
+                                    'mahasiswa_id' => $request->mahasiswaid,
+                                    'log_type' => 'Billing',
+                                    'log_table' => 'log_billing',
+                                    'log_id' => LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->first()->id,
+                                    'deposit_out' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
+                                    'tanggal' => now(),
+                                    'user_id' => Auth()->user()->id
+                                ]
+                            );
+                            Users::where('id', '=', $request->mahasiswaid)->decrement('deposit', CustomHelpers::parseNumber($request->billingSetelahDiskon));
+                        } else {
+                            LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                                [
+                                    'pembayaran_total' => CustomHelpers::parseNumber($request->billingGrandtotal),
+                                    'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingDiskon),
+                                    'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
+                                    'pembayaran_jenis' => 'Tunai',
+                                    'pembayaran_debit_bank' => '',
+                                    'pembayaran_tunai' => CustomHelpers::parseNumber($request->billingBayar),
+                                    'pembayaran_debit_nominal' => CustomHelpers::parseNumber($request->billingBayarDeposit),
+                                    'pembayaran_status' => 'Done'
+                                ]
+                            );
+                        }
                     } else {
                         LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
                             [
-                                'pembayaran_total'  => CustomHelpers::parseNumber($request->billingGrandtotal),
+                                'pembayaran_total' => CustomHelpers::parseNumber($request->billingGrandtotal),
                                 'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
-                                'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingBayar)
+                                'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingBayar),
+                                'pembayaran_status' => 'Done'
                             ]
                         );
                     }
@@ -183,13 +184,6 @@ class BillingController extends Controller
                                     ]
                                 );
                                 break;
-                            // case "Oral Screening":
-                            //     LogOralScreening::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-                            //         [
-                            //             'status' => 'Done'
-                            //         ]
-                            //     );
-                            //     break;
                             default:
                         }
                     }
@@ -240,48 +234,65 @@ class BillingController extends Controller
             try {
                 DB::beginTransaction();
                 if (isset($request->isFromKlinikIntegrasi)) {
-                    if (Users::where('id', '=', $request->mahasiswaid)->count() == 0) {
-                        $response = [
-                            'status' => false,
-                            'message' => 'Maaf, data mahasiswa belum tersedia'
-                        ];
-                        return response()->json($response);
+                    if ($request->dengan_deposit=='on') {
+                        if (Users::where('id', '=', $request->mahasiswaid)->first()->deposit < (CustomHelpers::parseNumber($request->billingGrandtotal) - CustomHelpers::parseNumber($request->billingSetelahDiskon))) {
+                            $response = [
+                                'status' => false,
+                                'message' => 'Maaf, saldo tidak cukup'
+                            ];
+                            return response()->json($response);
+                        }
+
+                        LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                            [
+                                'pembayaran_total' => CustomHelpers::parseNumber($request->billingGrandtotal),
+                                'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingDiskon),
+                                'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
+                                'pembayaran_jenis' => 'Debit',
+                                'pembayaran_debit_bank' => 'Deposit',
+                                'pembayaran_tunai' => CustomHelpers::parseNumber($request->billingBayar),
+                                'pembayaran_debit_nominal' => CustomHelpers::parseNumber($request->billingBayarDeposit),
+                                'pembayaran_status' => 'Done'
+                            ]
+                        );
+
+                        LogDeposit::create(
+                            [
+                                'mahasiswa_id' => $request->mahasiswaid,
+                                'log_type' => 'Billing',
+                                'log_table' => 'log_billing',
+                                'log_id' => LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->first()->id,
+                                'deposit_out' => CustomHelpers::parseNumber($request->billingBayarDeposit),
+                                'tanggal' => now(),
+                                'user_id' => Auth()->user()->id
+                            ]
+                        );
+                        Users::where('id', '=', $request->mahasiswaid)->decrement('deposit', CustomHelpers::parseNumber($request->billingSetelahDiskon));
+                    } else {
+                        LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                            [
+                                'pembayaran_total' => CustomHelpers::parseNumber($request->billingGrandtotal),
+                                'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingDiskon),
+                                'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
+                                'pembayaran_jenis' => 'Debit',
+                                'pembayaran_debit_bank' => 'Deposit',
+                                'pembayaran_tunai' => CustomHelpers::parseNumber($request->billingBayar),
+                                'pembayaran_debit_nominal' => CustomHelpers::parseNumber($request->billingBayarDeposit),
+                                'pembayaran_status' => 'Done'
+                            ]
+                        );
                     }
-                    if (Users::where('id', '=', $request->mahasiswaid)->first()->deposit < (CustomHelpers::parseNumber($request->billingGrandtotal) - CustomHelpers::parseNumber($request->billingSetelahDiskon))) {
-                        $response = [
-                            'status' => false,
-                            'message' => 'Maaf, saldo tidak cukup'
-                        ];
-                        return response()->json($response);
-                    }
-                    LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-                        [
-                            'pembayaran_jenis' => 'Debit',
-                            'pembayaran_debit_bank' => 'Deposit',
-                            'pembayaran_debit_nominal' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
-                            'pembayaran_total'  => CustomHelpers::parseNumber($request->billingGrandtotal),
-                            'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
-                            'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingSetelahDiskon)
-                        ]
-                    );
-                    LogDeposit::create(
-                        [
-                            'mahasiswa_id' => $request->mahasiswaid,
-                            'log_type' => 'Billing',
-                            'log_table' => 'log_billing',
-                            'log_id' => LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->first()->id,
-                            'deposit_out' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
-                            'tanggal' => now(),
-                            'user_id' => Auth()->user()->id
-                        ]
-                    );
-                    Users::where('id', '=', $request->mahasiswaid)->decrement('deposit', CustomHelpers::parseNumber($request->billingSetelahDiskon));
                 } else {
                     LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
                         [
-                            'pembayaran_total'  => CustomHelpers::parseNumber($request->billingGrandtotal),
-                            'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
-                            'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingBayar)
+                            'pembayaran_total' => CustomHelpers::parseNumber($request->billingGrandtotal),
+                            'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingDiskon),
+                            'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
+                            'pembayaran_jenis' => 'Tunai',
+                            'pembayaran_debit_bank' => '',
+                            'pembayaran_tunai' => CustomHelpers::parseNumber($request->billingBayar),
+                            'pembayaran_debit_nominal' => CustomHelpers::parseNumber($request->billingBayarDeposit),
+                            'pembayaran_status' => 'Done'
                         ]
                     );
                 }
@@ -304,13 +315,6 @@ class BillingController extends Controller
                             break;
                         case "IGD":
                             LogIgd::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-                                [
-                                    'status' => 'Done'
-                                ]
-                            );
-                            break;
-                        case "Oral Screening":
-                            LogOralScreening::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
                                 [
                                     'status' => 'Done'
                                 ]
