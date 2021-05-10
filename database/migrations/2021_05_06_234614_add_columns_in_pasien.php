@@ -15,9 +15,13 @@ class AddColumnsInPasien extends Migration
     {
         Schema::table('pasien', function (Blueprint $table) {
             //
-            $table->string('kecamatan_id', 7)->after('kelurahan_id')->nullable();
-            $table->string('kota_id', 4)->after('kecamatan_id')->nullable();
-            $table->string('provinsi_id', 2)->after('kota_id')->nullable();
+            $table->string('kelurahan_nama')->after('kelurahan_id')->nullable();
+            $table->char('kecamatan_id', 7)->after('kelurahan_nama')->nullable();
+            $table->string('kecamatan_nama')->after('kecamatan_id')->nullable();
+            $table->char('kota_id', 4)->after('kecamatan_nama')->nullable();
+            $table->string('kota_nama')->after('kota_id')->nullable();
+            $table->char('provinsi_id', 2)->after('kota_nama')->nullable();
+            $table->string('provinsi_nama')->after('provinsi_id')->nullable();
         });
     }
 
@@ -30,6 +34,10 @@ class AddColumnsInPasien extends Migration
     {
         Schema::table('pasien', function (Blueprint $table) {
             //
+            $table->dropColumn('kelurahan_nama');
+            $table->dropColumn('kecamatan_nama');
+            $table->dropColumn('kota_nama');
+            $table->dropColumn('provinsi_nama');
             $table->dropColumn('kecamatan_id');
             $table->dropColumn('kota_id');
             $table->dropColumn('provinsi_id');

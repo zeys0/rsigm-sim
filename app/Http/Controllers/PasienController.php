@@ -133,9 +133,13 @@ class PasienController extends Controller
             $pasien->passport = $request->passport;
         }
         $pasien->kelurahan_id = $kelurahan_id;
+        $pasien->kelurahan_nama = $request->kelurahan_nama;
         $pasien->kecamatan_id = $kecamatan_id;
+        $pasien->kecamatan_nama = $request->kecamatan_nama;
         $pasien->kota_id = $kota_id;
+        $pasien->kota_nama = $request->kota_nama;
         $pasien->provinsi_id = $provinsi_id;
+        $pasien->provinsi_nama = $request->provinsi_nama;
         $pasien->nama = $request->nama;
         $pasien->alamat = $request->alamat;
         $pasien->agama = $request->agama;

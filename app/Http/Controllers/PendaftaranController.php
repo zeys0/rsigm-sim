@@ -245,10 +245,10 @@ class PendaftaranController extends Controller
                                     data-nikah="'           . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : $dataPendaftaranPasien->pasien->status_pernikahan) . '"
                                     data-telp="'            . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? $dataPendaftaranPasien->pasien_luar->telepon : $dataPendaftaranPasien->pasien->telp) . '"
                                     data-alamat="'          . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? $dataPendaftaranPasien->pasien_luar->alamat : $dataPendaftaranPasien->pasien->alamat) . '"
-                                    data-kelurahan="'       . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : ((isset($dataPendaftaranPasien->pasien->kelurahan)) ? $dataPendaftaranPasien->pasien->kelurahan->nama : '')) . '"
-                                    data-kecamatan="'       . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : ((isset($dataPendaftaranPasien->pasien->kecamatan)) ? $dataPendaftaranPasien->pasien->kecamatan->nama : '')) . '"
-                                    data-kota="'            . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : ((isset($dataPendaftaranPasien->pasien->kota)) ? $dataPendaftaranPasien->pasien->kota->nama : '')) . '"
-                                    data-provinsi="'        . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : ((isset($dataPendaftaranPasien->pasien->provinsi)) ? $dataPendaftaranPasien->pasien->provinsi->nama : '')) . '"
+                                    data-kelurahan="'       . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : $dataPendaftaranPasien->pasien->kelurahan_nama) . '"
+                                    data-kecamatan="'       . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : $dataPendaftaranPasien->pasien->kecamatan_nama) . '"
+                                    data-kota="'            . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : $dataPendaftaranPasien->pasien->kota_nama) . '"
+                                    data-provinsi="'        . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : $dataPendaftaranPasien->pasien->provinsi_nama) . '"
                                     data-type="'            . $dataPendaftaranPasien->pasien_type . '"
                                     data-instalasi="'       . strtolower($dataPendaftaranPasien->master_instalasi->nama) . '"
                                     >
@@ -288,21 +288,11 @@ class PendaftaranController extends Controller
             }
             DB::commit();
             $data = LogPendaftaran::with('pasien')->where('id', $pendaftaranId)->first();
-            $kelurahan = WilayahKelurahan::find($request->kelurahan_id);
-            $kecamatan = WilayahKecamatan::find($request->kecamatan_id);
-            $kota = WilayahKota::find($request->kota_id);
-            $provinsi = WilayahProvinsi::find($request->provinsi_id);
             $response = array(
                 'status'        => true,
                 'pendaftaranId' => $pendaftaranId,
                 'message'       => 'Simpan data sukses.',
                 'data'          => $data,
-                'wilayah'       => [
-                    'provinsi'  => $provinsi->nama,
-                    'kota'      => $kota->nama,
-                    'kecamatan' => $kecamatan->nama,
-                    'kelurahan' => $kelurahan->nama,
-                ]
             );
         } catch (\Exception $exception) {
             DB::rollback();

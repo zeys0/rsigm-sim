@@ -268,6 +268,7 @@
                         <div class="col-md-8 p-0">
                           <select id="provinsi_id" name="provinsi_id" class="form-group input-full required" style="width: 100%;">
                           </select>
+                          <input type="hidden" id="provinsi_nama" name="provinsi_nama" class="form-control input-full" value="">
                         </div>
                       </div>
                       <div class="form-group form-inline">
@@ -275,6 +276,7 @@
                         <div class="col-md-8 p-0">
                           <select id="kota_id" name="kota_id" class="form-group input-full required" style="width: 100%;">
                           </select>
+                          <input type="hidden" id="kota_nama" name="kota_nama" class="form-control input-full" value="">
                         </div>
                       </div>
                       <div class="form-group form-inline">
@@ -282,6 +284,7 @@
                         <div class="col-md-8 p-0">
                           <select id="kecamatan_id" name="kecamatan_id" class="form-group input-full required" style="width: 100%;">
                           </select>
+                          <input type="hidden" id="kecamatan_nama" name="kecamatan_nama" class="form-control input-full" value="">
                         </div>
                       </div>
                       <div class="form-group form-inline">
@@ -289,6 +292,7 @@
                         <div class="col-md-8 p-0">
                           <select id="kelurahan_id" name="kelurahan_id" class="form-group input-full required" style="width: 100%;">
                           </select>
+                          <input type="hidden" id="kelurahan_nama" name="kelurahan_nama" class="form-control input-full" value="">
                         </div>
                       </div>
                       <div class="form-group form-inline">
@@ -950,10 +954,10 @@
                                 icon_jenis_kelamin =
                                     "<i class='icon-symbol-female'> </i> &nbsp;&nbsp;";
                             }
-                            var kelurahan = response.wilayah.kelurahan;
-                            var kecamatan = response.wilayah.kecamatan;
-                            var kota = response.wilayah.kota;
-                            var provinsi = response.wilayah.provinsi;
+                            var kelurahan = response.data.pasien.kelurahan_nama;
+                            var kecamatan = response.data.pasien.kecamatan_nama;
+                            var kota = response.data.pasien.kota_nama;
+                            var provinsi = response.data.pasien.provinsi_nama;
                             var status_menikah = response.data.pasien.status_pernikahan;
                             var icon_nikah = "";
                             if (status_menikah == "Belum Menikah") {
@@ -1668,6 +1672,9 @@
         minimumInputLength: 0,
         templateResult: formatRepoWilayahProvinsi,
         templateSelection: formatRepoSelection
+    }).on('change', function () {
+      var data = $(this).text();
+      $('#provinsi_nama').find('option:selected').val(data);
     });
 
     function formatRepoWilayahProvinsi(repo) {
@@ -1678,7 +1685,7 @@
         var $container = $(
             "<div class='select2-result-repository clearfix'>" +
             "<div class='select2-result-repository__meta'>" +
-            "<div class='select2-result-repository__title' style='font-weight: bold;'></div>" +
+            "<div id='provinsi_nama' class='select2-result-repository__title' style='font-weight: bold;'></div>" +
             "</div>" +
             "</div>" +
             "</div>"
@@ -1717,6 +1724,9 @@
         minimumInputLength: 0,
         templateResult: formatRepoWilayahKota,
         templateSelection: formatRepoSelection
+    }).on('change', function () {
+      var data = $(this).text();
+      $('#kota_nama').find('option:selected').val(data);
     });
 
     function formatRepoWilayahKota(repo) {
@@ -1727,7 +1737,7 @@
         var $container = $(
             "<div class='select2-result-repository clearfix'>" +
             "<div class='select2-result-repository__meta'>" +
-            "<div class='select2-result-repository__title' style='font-weight: bold;'></div>" +
+            "<div id='kota_nama' class='select2-result-repository__title' style='font-weight: bold;'></div>" +
             "<div class='select2-result-repository__address'><i class='icon-map'></i> </div>" +
             "</div>" +
             "</div>" +
@@ -1769,6 +1779,9 @@
         minimumInputLength: 0,
         templateResult: formatRepoWilayahKecamatan,
         templateSelection: formatRepoSelection
+    }).on('change', function () {
+      var data = $(this).text();
+      $('#kecamatan_nama').find('option:selected').val(data);
     });
 
     function formatRepoWilayahKecamatan(repo) {
@@ -1779,7 +1792,7 @@
         var $container = $(
             "<div class='select2-result-repository clearfix'>" +
             "<div class='select2-result-repository__meta'>" +
-            "<div class='select2-result-repository__title' style='font-weight: bold;'></div>" +
+            "<div id='kecamatan_id' class='select2-result-repository__title' style='font-weight: bold;'></div>" +
             "<div class='select2-result-repository__address'><i class='icon-map'></i> </div>" +
             "<div class='select2-result-repository__birthday'><i class='icon-present'></i> </div>" +
             "</div>" +
@@ -1825,6 +1838,10 @@
         minimumInputLength: 0,
         templateResult: formatRepoWilayahKelurahan,
         templateSelection: formatRepoSelection
+    }).on('change', function() {
+        var data = $(this).find('option:selected').text();
+        $('#kelurahan_nama').val(data);
+        console.log(data)
     });
 
     function formatRepoWilayahKelurahan(repo) {
@@ -1835,7 +1852,7 @@
         var $container = $(
             "<div class='select2-result-repository clearfix'>" +
             "<div class='select2-result-repository__meta'>" +
-            "<div class='select2-result-repository__title' style='font-weight: bold;'></div>" +
+            "<div id='kelurahan_nama' class='select2-result-repository__title' style='font-weight: bold;'></div>" +
             "<div class='select2-result-repository__address'><i class='icon-map'></i> </div>" +
             "<div class='select2-result-repository__birthday'><i class='icon-present'></i> </div>" +
             "<div class='select2-result-repository__phone'><i class='icon-note'></i> </div>" +
