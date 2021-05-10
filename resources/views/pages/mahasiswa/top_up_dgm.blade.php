@@ -206,21 +206,18 @@
             type:'POST',
             url: "{{ url('billing/transaksi/terakhir') }}/"+ id ,
             success:function(data){
-                var table;
+                var table, i;
                 if(data.dataTransaksi !== 0){
-                    $.each( data.dataTransaksi, function( key, value ) {
-                        key++;
-                        if(value){
-                            table += "<tr>"+
-                                    "<td>"+key+"</td>"+
-                                    "<td class='text-center'>"+formatDate(value.tanggal)+"</td>"+
-                                    "<td>"+value.keterangan+"</td>"+
-                                    "<td class='text-right'>"+numeral(value.deposit_in).format('0,0')+"</td>"+
-                                    "<td class='text-right'>"+numeral(value.deposit_out).format('0,0')+"</td>"+
-                                    "<td class='text-right'>"+numeral(value.saldo).format('0,0')+"</td>"+
-                                 "</tr>";
-                        }
-                    });
+                    for (i = 0; i < data.dataTransaksi.length; i++){
+                        table += "<tr>" +
+                                "<td>"+(i+1)+"</td>"+
+                                "<td class='text-center'>"+formatDate(data.dataTransaksi[i].tanggal)+"</td>"+
+                                "<td>"+ data.dataTransaksi[i].keterangan+"</td>"+
+                                "<td class='text-right'>"+numeral(data.dataTransaksi[i].deposit_in).format('0,0')+"</td>"+
+                                "<td class='text-right'>"+numeral(data.dataTransaksi[i].deposit_out).format('0,0')+"</td>"+
+                                "<td class='text-right'>"+numeral(data.dataTransaksi[i].saldo).format('0,0')+"</td>"+
+                                "</tr>"; 
+                    }
                 } else {
                     table = '<tr>' +
                         '<td colspan="6" style="text-align: center;">Belum ada data</td>' +
