@@ -10,7 +10,8 @@ use App\Repositories\LogFarmasiRepository;
 
 use Illuminate\Http\Request;
 use App\Helpers\CustomHelpers;
-use App\MasterObat;
+use App\Repositories\NotificationRepository;
+use App\Services\NotificationService;
 use DB; 
 use Spipu\Html2Pdf\Html2Pdf;
 use Illuminate\Support\Carbon;
@@ -148,7 +149,7 @@ class FarmasiController extends Controller
 
     }
 
-    public function simpanDataObat(Request $request)
+    public function simpanDataObat(Request $request, NotificationRepository $notificationRepository)
     {
         $log_farmasi_id = $request->log_farmasi_id;
         $total_cost_farmasi = 0;
@@ -188,6 +189,11 @@ class FarmasiController extends Controller
                             'log_status' => $request->status
                         ]
                     );
+                
+                if ($request->status == 'Done') {
+                    $notificationRepository->readBy('Farmasi', $log_farmasi_id);
+                }
+                
             }
             RiwayatPasien::where('id', $request->riwayatPasienId)
                 ->update(

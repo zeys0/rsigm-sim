@@ -4,7 +4,6 @@ namespace App\Services;
 
 use App\LogBilling;
 use App\Models\LogType;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use App\Repositories\BillingRepository;
 use App\Repositories\RiwayatPasienRepository;
