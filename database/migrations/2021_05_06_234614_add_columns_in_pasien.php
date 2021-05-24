@@ -14,7 +14,6 @@ class AddColumnsInPasien extends Migration
     public function up()
     {
         Schema::table('pasien', function (Blueprint $table) {
-            //
             $table->string('kelurahan_nama')->after('kelurahan_id')->nullable();
             $table->char('kecamatan_id', 7)->after('kelurahan_nama')->nullable();
             $table->string('kecamatan_nama')->after('kecamatan_id')->nullable();
@@ -33,7 +32,6 @@ class AddColumnsInPasien extends Migration
     public function down()
     {
         Schema::table('pasien', function (Blueprint $table) {
-            //
             $table->dropColumn('kelurahan_nama');
             $table->dropColumn('kecamatan_nama');
             $table->dropColumn('kota_nama');
