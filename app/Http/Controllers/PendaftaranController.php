@@ -53,6 +53,10 @@ use App\LogTindakan;
 use App\MasterDokterEksternal;
 use App\MasterPasienLuar;
 use App\MasterRas;
+use App\WilayahProvinsi;
+use App\WilayahKota;
+use App\WilayahKecamatan;
+use App\WilayahKelurahan;
 use App\Models\LogType;
 
 use Datatables;
@@ -241,10 +245,10 @@ class PendaftaranController extends Controller
                                     data-nikah="'           . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : $dataPendaftaranPasien->pasien->status_pernikahan) . '"
                                     data-telp="'            . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? $dataPendaftaranPasien->pasien_luar->telepon : $dataPendaftaranPasien->pasien->telp) . '"
                                     data-alamat="'          . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? $dataPendaftaranPasien->pasien_luar->alamat : $dataPendaftaranPasien->pasien->alamat) . '"
-                                    data-kelurahan="'       . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : ((isset($dataPendaftaranPasien->pasien->wilayah_kelurahan)) ? $dataPendaftaranPasien->pasien->wilayah_kelurahan->nama : '')) . '"
-                                    data-kecamatan="'       . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : ((isset($dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan)) ? $dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->nama : '')) . '"
-                                    data-kota="'            . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : ((isset($dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota)) ? $dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->nama : '')) . '"
-                                    data-provinsi="'        . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : ((isset($dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi)) ? $dataPendaftaranPasien->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi->nama : '')) . '"
+                                    data-kelurahan="'       . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : $dataPendaftaranPasien->pasien->kelurahan_nama) . '"
+                                    data-kecamatan="'       . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : $dataPendaftaranPasien->pasien->kecamatan_nama) . '"
+                                    data-kota="'            . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : $dataPendaftaranPasien->pasien->kota_nama) . '"
+                                    data-provinsi="'        . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : $dataPendaftaranPasien->pasien->provinsi_nama) . '"
                                     data-type="'            . $dataPendaftaranPasien->pasien_type . '"
                                     data-instalasi="'       . strtolower($dataPendaftaranPasien->master_instalasi->nama) . '"
                                     >

@@ -188,6 +188,7 @@
                                     <div class="col-md-8 p-0">
                                         <select id="provinsi_id" name="provinsi_id"
                                             class="form-group input-full required" style="width: 100%;"> </select>
+                                            <input type="hidden" id="provinsi_nama" name="provinsi_nama" class="form-control input-full" value="">
                                     </div>
                                 </div>
                                 <div class="form-group form-inline">
@@ -195,6 +196,7 @@
                                     <div class="col-md-8 p-0">
                                         <select id="kota_id" name="kota_id" class="form-group input-full required"
                                             style="width: 100%;"> </select>
+                                        <input type="hidden" id="kota_nama" name="kota_nama" class="form-control input-full" value="">
                                     </div>
                                 </div>
                                 <div class="form-group form-inline">
@@ -202,6 +204,7 @@
                                     <div class="col-md-8 p-0">
                                         <select id="kecamatan_id" name="kecamatan_id"
                                             class="form-group input-full required" style="width: 100%;"> </select>
+                                        <input type="hidden" id="kecamatan_nama" name="kecamatan_nama" class="form-control input-full" value="">
                                     </div>
                                 </div>
                                 <div class="form-group form-inline">
@@ -209,6 +212,7 @@
                                     <div class="col-md-8 p-0">
                                         <select id="kelurahan_id" name="kelurahan_id"
                                             class="form-group input-full required" style="width: 100%;"> </select>
+                                        <input type="hidden" id="kelurahan_nama" name="kelurahan_nama" class="form-control input-full" value="">
                                     </div>
                                 </div>
                                 <div class="form-group form-inline">
@@ -302,27 +306,14 @@
 @push('javascript')
 <script>
     $(document).ready(function () {
-
-        $.ajax({
-            url: '{{ url("wilayah/get") }}',
-            type: 'GET',
-            dataType: 'json',
-            data: {
-                id: '{{ $pasien->kelurahan_id }}'
-            },
-            success: function (data) {
-                // console.log(data);
-                $('#provinsi_id').append('<option value="' + data.wilayah.provinsi_id + '" title="' + data.wilayah.provinsi + '">' + data.wilayah.provinsi + '</option>');
-                $('#kota_id').append('<option value="' + data.wilayah.kota_id + '" title="' + data.wilayah.kota + '">' + data.wilayah.kota + '</option>');
-                $('#kecamatan_id').append('<option value="' + data.wilayah.kecamatan_id + '" title="' + data.wilayah.kecamatan + '">' + data.wilayah.kecamatan + '</option>');
-                $('#kelurahan_id').append('<option value="' + data.wilayah.kelurahan_id + '" title="' + data.wilayah.kelurahan + '">' + data.wilayah.kelurahan + '</option>');
-                $('#provinsi_id').val(data.wilayah.provinsi_id).trigger('change');
-                $('#kota_id').val(data.wilayah.kota_id).trigger('change'); 
-                $('#kecamatan_id').val(data.wilayah.kecamatan_id).trigger('change');
-                $('#kelurahan_id').val(data.wilayah.kelurahan_id).trigger('change');
-            }
-        })
-
+        $('#provinsi_id').append('<option value="{{ $pasien->provinsi_id }}" title="{{ $pasien->provinsi_nama }}">{{ $pasien->provinsi_nama }}</option>');
+        $('#kota_id').append('<option value="{{ $pasien->kota_id }}" title="{{ $pasien->kota_nama }}">{{ $pasien->kota_nama }}</option>');
+        $('#kecamatan_id').append('<option value="{{ $pasien->kecamatan_id }}" title="{{ $pasien->kecamatan_nama }}">{{ $pasien->kecamatan_nama }}</option>');
+        $('#kelurahan_id').append('<option value="{{ $pasien->kelurahan_id }}" title="{{ $pasien->kelurahan_nama }}">{{ $pasien->kelurahan_nama }}</option>');
+        $('#provinsi_id').val("{{ $pasien->provinsi_id }}").trigger('change');
+        $('#kota_id').val("{{ $pasien->kota_id }}").trigger('change');
+        $('#kecamatan_id').val("{{ $pasien->kecamatan_id }}").trigger('change');
+        $('#kelurahan_id').val("{{ $pasien->kelurahan_id }}").trigger('change');
     });
 
     $('.tanggal').datepicker({
@@ -369,6 +360,9 @@
         minimumInputLength: 0,
         templateResult: formatRepoWilayahProvinsi,
         templateSelection: formatRepoSelection
+    }).on('change', function () {
+        var data = $(this).find('option:selected').text();
+        $('#provinsi_nama').val(data);
     });
 
     function formatRepoWilayahProvinsi(repo) {
@@ -418,6 +412,9 @@
         minimumInputLength: 0,
         templateResult: formatRepoWilayahKota,
         templateSelection: formatRepoSelection
+    }).on('change', function () {
+        var data = $(this).find('option:selected').text();
+        $('#kota_nama').val(data);
     });
 
     function formatRepoWilayahKota(repo) {
@@ -471,6 +468,9 @@
         minimumInputLength: 0,
         templateResult: formatRepoWilayahKecamatan,
         templateSelection: formatRepoSelection
+    }).on('change', function () {
+        var data = $(this).find('option:selected').text();
+        $('#kecamatan_nama').val(data);
     });
 
     function formatRepoWilayahKecamatan(repo) {
@@ -531,6 +531,9 @@
         minimumInputLength: 0,
         templateResult: formatRepoWilayahKelurahan,
         templateSelection: formatRepoSelection
+    }).on('change', function () {
+        var data = $(this).find('option:selected').text();
+        $('#kelurahan_nama').val(data);
     });
 
     function formatRepoWilayahKelurahan(repo) {
