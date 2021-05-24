@@ -912,7 +912,6 @@
             if (Confirm) {
                 $('#overlay').show();
                 var dataForm = $("#form_pendaftaran").serialize();
-                console.log(dataForm);
                 $.ajax({
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -1004,32 +1003,6 @@
                                 provinsi
                             );
 
-                            // $.ajax({
-                            //     url: '{{ url("wilayah/get") }}',
-                            //     type: "GET",
-                            //     dataType: "json",
-                            //     data: {
-                            //         id: kelurahan_id
-                            //     },
-                            //     success: function (data) {
-                            //         $(".alamat").html(
-                            //             "<i class='icon-map'></i> &nbsp;&nbsp;" +
-                            //             alamat +
-                            //             ", " +
-                            //             data.wilayah.kelurahan +
-                            //             ", " +
-                            //             data.wilayah.kecamatan +
-                            //             ", " +
-                            //             data.wilayah.kota +
-                            //             ", " +
-                            //             data.wilayah.provinsi
-                            //         );
-                            //     },
-                            //     fail: function () {
-                            //         $(".alamat").html(
-                            //             "Alamat belum ditentukan");
-                            //     }
-                            // });
                             $('.modal-footer').html("<div class='btn-group'> " +
                                 "<a href='/pendaftaran/cetaklabel/" + response.data.pasien.id +"' class='btn btn-info ml-auto' target='_blank'>" +
                                   "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Label</a>" +
@@ -1099,7 +1072,6 @@
             if (Confirm) {
                 $('#overlay').show();
                 var dataForm = $("#form_pendaftaran").serialize();
-                console.log(dataForm);
                 $.ajax({
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -1841,7 +1813,6 @@
     }).on('change', function() {
         var data = $(this).find('option:selected').text();
         $('#kelurahan_nama').val(data);
-        console.log(data)
     });
 
     function formatRepoWilayahKelurahan(repo) {

@@ -188,7 +188,7 @@
                                     <div class="col-md-8 p-0">
                                         <select id="provinsi_id" name="provinsi_id"
                                             class="form-group input-full required" style="width: 100%;"> </select>
-                                            <input type="hidden" id="provinsi_nama" name="provinsi_nama" class="form-control input-full" value="{{$pasien->ktp}}">
+                                            <input type="hidden" id="provinsi_nama" name="provinsi_nama" class="form-control input-full" value="">
                                     </div>
                                 </div>
                                 <div class="form-group form-inline">
@@ -196,7 +196,7 @@
                                     <div class="col-md-8 p-0">
                                         <select id="kota_id" name="kota_id" class="form-group input-full required"
                                             style="width: 100%;"> </select>
-                                        <input type="hidden" id="kota_nama" name="kota_nama" class="form-control input-full" value="{{$pasien->ktp}}">
+                                        <input type="hidden" id="kota_nama" name="kota_nama" class="form-control input-full" value="">
                                     </div>
                                 </div>
                                 <div class="form-group form-inline">
@@ -204,7 +204,7 @@
                                     <div class="col-md-8 p-0">
                                         <select id="kecamatan_id" name="kecamatan_id"
                                             class="form-group input-full required" style="width: 100%;"> </select>
-                                        <input type="hidden" id="kecamatan_nama" name="kecamatan_nama" class="form-control input-full" value="{{$pasien->ktp}}">
+                                        <input type="hidden" id="kecamatan_nama" name="kecamatan_nama" class="form-control input-full" value="">
                                     </div>
                                 </div>
                                 <div class="form-group form-inline">
@@ -212,7 +212,7 @@
                                     <div class="col-md-8 p-0">
                                         <select id="kelurahan_id" name="kelurahan_id"
                                             class="form-group input-full required" style="width: 100%;"> </select>
-                                        <input type="hidden" id="kelurahan_nama" name="kelurahan_nama" class="form-control input-full" value="{{$pasien->ktp}}">
+                                        <input type="hidden" id="kelurahan_nama" name="kelurahan_nama" class="form-control input-full" value="">
                                     </div>
                                 </div>
                                 <div class="form-group form-inline">
@@ -534,7 +534,6 @@
     }).on('change', function () {
         var data = $(this).find('option:selected').text();
         $('#kelurahan_nama').val(data);
-        console.log($('#kelurahan_nama').val());
     });
 
     function formatRepoWilayahKelurahan(repo) {
