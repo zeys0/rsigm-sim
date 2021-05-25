@@ -114,7 +114,7 @@ class KlinikIntegrasiService
             }
 
             // Simpan Tindakan
-            if (isset($request->tindakan_id && $request->biaya_tindakan>0)) {
+            if (isset($request->tindakan_id) && $request->biaya_tindakan>0) {
                 if (empty($request->tenaga_medis_id) || empty($request->sebagai)) {
                     $response   = array(
                         'status'        => false,
