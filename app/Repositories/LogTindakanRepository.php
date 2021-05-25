@@ -3,11 +3,8 @@
 namespace App\Repositories;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
-use App\Users;
 use App\LogTindakan;
 use App\LogTindakanKaryawan;
-use App\MasterTarif;
-use App\MasterSpesialisTindakan;
 
 class LogTindakanRepository
 {
@@ -115,7 +112,6 @@ class LogTindakanRepository
             return true;
         } catch (\Exception $e) {
             DB::rollback();
-            dd($e->getMessage());
             return false;
         }
         

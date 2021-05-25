@@ -63,7 +63,7 @@
         <label class="col-form-label col-md-3 col-12" style="text-align: left;">Biaya</label>
         <div class="col-md-9 col-12">
             <input type="text" id="biaya-tindakan-{{ $RiwayatId }}" name="biaya_tindakan" class="form-control input-full required" placeholder="Biaya" value="0" style="font-weight: bold;" readonly/>
-            <input type="hidden" id="informasi-biaya-tindakan-{{ $RiwayatId }}" name="informasi_biaya_tindakan"/>
+            <input type="hidden" id="informasi-biaya-tindakan-{{ $RiwayatId }}" name="informasi_biaya_tindakan" value=""/>
         </div>
     </div>
     <div class="form-group form-inline">

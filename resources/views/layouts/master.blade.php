@@ -322,7 +322,7 @@
 
         $(document).ready(function() { getNotification() });
 
-        setInterval(function() { getNotification() }, 5000);
+        setInterval(function() { getNotification() }, 10000);
     </script>
     @stack("javascript")
 </body>
