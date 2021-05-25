@@ -55,7 +55,6 @@ class BillingController extends Controller
             'user' => ''
         ];
         $test = SendEmailServices::sendMail('m.choeroni1988@gmail.com', $mail);
-        dd($test);
     }
     
     /**
@@ -400,7 +399,6 @@ class BillingController extends Controller
             }
         }
 
-        // dd($data['data']);
         foreach ($data['data'] as $dataTindakan) {
             $totalHargaTindakan += $dataTindakan->tarif_pembulatan;
         }

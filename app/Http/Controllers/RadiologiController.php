@@ -20,12 +20,6 @@ class RadiologiController extends Controller
 {
     public function index()
     {
-        // $test = LogRadiologi::orderBy('log_radiologi.datetime', 'asc')
-        // ->with(['pasien', 'pasien_luar'])
-        // ->with('pendaftaran:id,nomor_pendaftaran,datetime')
-        // ->with('teknik_radiologi:id,tindakan')->get();
-
-        // dd($test);
         return view('pages.radiologi.antrian_radiologi');
     }
 
