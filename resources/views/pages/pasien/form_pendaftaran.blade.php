@@ -1644,8 +1644,8 @@
         templateResult: formatRepoWilayahProvinsi,
         templateSelection: formatRepoSelection
     }).on('change', function () {
-      var data = $(this).text();
-      $('#provinsi_nama').find('option:selected').val(data);
+      var data = $(this).find('option:selected').text();
+      $('#provinsi_nama').val(data);
     });
 
     function formatRepoWilayahProvinsi(repo) {
@@ -1696,8 +1696,8 @@
         templateResult: formatRepoWilayahKota,
         templateSelection: formatRepoSelection
     }).on('change', function () {
-      var data = $(this).text();
-      $('#kota_nama').find('option:selected').val(data);
+      var data = $(this).find('option:selected').text();
+      $('#kota_nama').val(data);
     });
 
     function formatRepoWilayahKota(repo) {
@@ -1751,8 +1751,8 @@
         templateResult: formatRepoWilayahKecamatan,
         templateSelection: formatRepoSelection
     }).on('change', function () {
-      var data = $(this).text();
-      $('#kecamatan_nama').find('option:selected').val(data);
+      var data = $(this).find('option:selected').text();
+      $('#kecamatan_nama').val(data);
     });
 
     function formatRepoWilayahKecamatan(repo) {
