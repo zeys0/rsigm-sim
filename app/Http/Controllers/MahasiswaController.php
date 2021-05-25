@@ -139,6 +139,7 @@ class MahasiswaController extends Controller
                 'name'      => $request->nama_mahasiswa,
                 'email'     => $request->email_mahasiswa,
                 'username'  => $request->nomor_mahasiswa,
+                'tipe'          => 'Mahasiswa',
                 'users_groups_id' => '2',
                 'password'  => bcrypt($request->nomor_mahasiswa),
             ]
