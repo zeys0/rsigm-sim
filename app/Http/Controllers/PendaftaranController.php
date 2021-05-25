@@ -53,10 +53,6 @@ use App\LogTindakan;
 use App\MasterDokterEksternal;
 use App\MasterPasienLuar;
 use App\MasterRas;
-use App\WilayahProvinsi;
-use App\WilayahKota;
-use App\WilayahKecamatan;
-use App\WilayahKelurahan;
 use App\Models\LogType;
 
 use Datatables;

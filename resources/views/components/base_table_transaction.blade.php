@@ -139,6 +139,5 @@
             ]
         });
     }
-
 </script>
 @endpush

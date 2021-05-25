@@ -390,7 +390,7 @@
         }
     });
 
-    $('.select2').val(null).trigger('change');
+    // $('.select2').val(null).trigger('change');
 
     function open_modal(a) {
       $('#form-rujukan')[0].reset();
