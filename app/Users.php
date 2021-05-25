@@ -19,6 +19,7 @@ class Users extends Model
         'ip_address',
         'username',
         'password',
+        'tipe',
         'salt',
         'email',
         'activation_code',
