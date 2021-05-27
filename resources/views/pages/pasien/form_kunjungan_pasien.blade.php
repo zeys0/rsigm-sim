@@ -109,10 +109,17 @@
                                 <span>
                                     <i class="icon-map"></i>&nbsp;&nbsp;
                                     {{$logPendaftaran->pasien->alamat}},&nbsp;
-                                    {{$logPendaftaran->pasien->kelurahan_nama ?? ''}},&nbsp;
-                                    {{$logPendaftaran->pasien->kecamatan_nama ?? ''}},&nbsp;
-                                    {{$logPendaftaran->pasien->kota_nama ?? ''}},&nbsp;
-                                    {{$logPendaftaran->pasien->provinsi_nama ?? ''}}
+                                    @if($logPendaftaran->pasien->kelurahan_nama == null)
+                                        {{$logPendaftaran->pasien->wilayah_kelurahan->nama ?? ''}},&nbsp;
+                                        {{$logPendaftaran->pasien->wilayah_kelurahan->wilayah_kecamatan->nama ?? ''}},&nbsp;
+                                        {{$logPendaftaran->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->nama ?? ''}},&nbsp;
+                                        {{$logPendaftaran->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi->nama ?? ''}}
+                                    @else
+                                        {{$logPendaftaran->pasien->kelurahan_nama ?? ''}},&nbsp;
+                                        {{$logPendaftaran->pasien->kecamatan_nama ?? ''}},&nbsp;
+                                        {{$logPendaftaran->pasien->kota_nama ?? ''}},&nbsp;
+                                        {{$logPendaftaran->pasien->provinsi_nama ?? ''}}
+                                    @endif
                                 </span>
                                 <br>
                             </div>

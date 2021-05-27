@@ -69,22 +69,22 @@ class Pasien extends Model
         return $this->belongsTo('App\PasienPekerjaan', 'pekerjaan_id', 'id');
     }
 
-    public function kelurahan()
+    public function wilayah_kelurahan()
     {
         return $this->belongsTo('App\WilayahKelurahan', 'kelurahan_id', 'id');
     }
 
-    public function kecamatan()
+    public function wilayah_kecamatan()
     {
         return $this->belongsTo('App\WilayahKecamatan', 'kecamatan_id', 'id');
     }
 
-    public function kota()
+    public function wilayah_kota()
     {
         return $this->belongsTo('App\WilayahKota', 'kota_id', 'id');
     }
 
-    public function provinsi()
+    public function wilayah_provinsi()
     {
         return $this->belongsTo('App\WilayahProvinsi', 'provinsi_id', 'id');
     }
