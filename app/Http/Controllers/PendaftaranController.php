@@ -322,6 +322,7 @@ class PendaftaranController extends Controller
                 $pendaftaranId = $pendaftaranService->createPendaftaran($request);
             }
             DB::commit();
+            
             $data = LogPendaftaran::with('pasien_luar')->where('id', $pendaftaranId)->first();
             $response = array(
                 'status'        => true,

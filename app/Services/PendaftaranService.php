@@ -256,17 +256,17 @@ class PendaftaranService
                 break;
 
             case PendaftaranService::INSTALASI_RADIOLOGI:
-                // $newRequestRadiologi = new stdClass();                  //create empty object
-                // for ($index = 0, $total = count($request->jenis_pemeriksaan_radiologi); $index < $total; $index++) {
-                //     $newRequestRadiologi->jenis_pemeriksaan_radiologi = $request->jenis_pemeriksaan_radiologi[$index];
-                //     $newRequestRadiologi->teknik_radiologi_id = $request->teknik_radiologi_id;
-                    
-                //     $log_id = $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->radiologi, $newRequestRadiologi, $request->pasienType);
-                //     $this->createTindakanRadiologi($pendaftaranId, $request->jenis_pemeriksaan_radiologi[$index], $pasienId, $log_id);
-                // }
-                $log_id = $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->radiologi, $request, $request->pasienType);
-                for ($index = 0, $total = count($request->jenis_pemeriksaan_radiologi); $index < $total; $index++) {
-                    $this->createTindakanRadiologi($pendaftaranId, $request->jenis_pemeriksaan_radiologi[$index], $pasienId, $log_id);
+                $checkTarif = MasterTarif::where('tindakan_id', '=', $request->jenis_pemeriksaan_radiologi[0])
+                        ->where('tarif_jenis_id', '=', 1)
+                        ->with('masterTindakan')
+                        ->count();
+                if ($checkTarif>0) {
+                    $log_id = $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->radiologi, $request, $request->pasienType);
+                    for ($index = 0, $total = count($request->jenis_pemeriksaan_radiologi); $index < $total; $index++) {
+                        $this->createTindakanRadiologi($pendaftaranId, $request->jenis_pemeriksaan_radiologi[$index], $pasienId, $log_id);
+                    }
+                } else {
+                    dd('Tarif belum tersetting');
                 }
                 break;
 
@@ -381,9 +381,11 @@ class PendaftaranService
                 $pasienType
             );
         } catch (\Exception $e) {
-            return response()->json([
-                'error' => $e->getLine() . '--' . $e->getMessage()
-            ]);
+            return response()->json(
+                [
+                    'error' => $e->getLine() . '--' . $e->getMessage()
+                ]
+            );
         }
     }
 
@@ -632,7 +634,7 @@ class PendaftaranService
 
     public function createTindakanRadiologi($pendaftaran_id, $tindakan_id, $pasien_id, $log_id)
     {
-        $tarifSpesialis = 2;
+        $tarifSpesialis = 1;
         $masterTarif = MasterTarif::where('tindakan_id', '=', $tindakan_id)
                         ->where('tarif_jenis_id', '=', $tarifSpesialis)
                         ->with('masterTindakan')->first();
