@@ -35,21 +35,23 @@
                                                     <div class="table-responsive mb-3">
                                                         <table class="table table-striped table-bordered">
                                                             <thead>
-                                                                <th style="width: 20px; text-align: center;">No</th>
-                                                                <th @if(\Request::is('billingAdmin/*')) style="width: 60px;" @else style="width: 200px;" @endif>Kode</th>
-                                                                <th @if(\Request::is('billingAdmin/*')) style="width: 84px;" @else style="width: 394px;" @endif>Nama Tindakan</th>
+                                                                <th style="width: 020px; text-align: center; vertical-align: middle !important;">No</th>
+                                                                <th style="width: 100px; text-align: center; vertical-align: middle !important;">Kode</th>
+                                                                <th style="text-align: center; vertical-align: middle !important;">Nama Tindakan</th>
                                                                 @if(\Request::is('billingAdmin/*'))
-                                                                    <th style="width: 60px;">Jenis Tarif</th>
-                                                                    <th style="width: 60px;">Fixed Cost</th>
-                                                                    <th style="width: 60px;">Variabel Cost</th>
-                                                                    <th style="width: 60px;">Total Cost</th>
-                                                                    <th style="width: 60px;">Laba</th>
-                                                                    <th style="width: 60px;">Harga Jual</th>
-                                                                    <th style="width: 60px;">Jasa Medis</th>
-                                                                    <th style="width: 60px;">Tarif</th>
-                                                                    <th style="width: 60px;">Pembulatan</th>
+                                                                    <th style="width: 80px; text-align: center; vertical-align: middle !important;">Jenis Tarif</th>
+                                                                    <th style="width: 80px; text-align: center; vertical-align: middle !important;">Fixed Cost</th>
+                                                                    <th style="width: 80px; text-align: center; vertical-align: middle !important;">Variabel Cost</th>
+                                                                    <th style="width: 80px; text-align: center; vertical-align: middle !important;">Total Cost</th>
+                                                                    <th style="width: 80px; text-align: center; vertical-align: middle !important;">Laba</th>
+                                                                    <th style="width: 80px; text-align: center; vertical-align: middle !important;">Harga Jual</th>
+                                                                    <th style="width: 80px; text-align: center; vertical-align: middle !important;">Jasa Medis</th>
+                                                                    <th style="width: 80px; text-align: center; vertical-align: middle !important;">Tarif</th>
+                                                                    <th style="width: 80px; text-align: center; vertical-align: middle !important;">Pembulatan</th>
                                                                 @else
-                                                                    <th style="width: 125px;">Tarif</th>
+                                                                    <th style="width: 175px; text-align: center; vertical-align: middle !important;">Informasi Diskon</th>
+                                                                    <th style="width: 125px; text-align: center; vertical-align: middle !important;">Total Diskon</th>
+                                                                    <th style="width: 125px; text-align: center; vertical-align: middle !important;">Tarif</th>
                                                                 @endif
                                                             </thead>
                                                             <tbody>
@@ -118,9 +120,15 @@
                                                                                     value="{{ number_format($dataBilling->tarif_pembulatan) }}">
                                                                                 </td>
                                                                             @else
-                                                                            <td style="text-align: right;">
-                                                                                {{ number_format($dataBilling->tarif_pembulatan) }}
-                                                                            </td>
+                                                                                <td>
+                                                                                    {{ 'Diskon RSIGM 40%' }} {!! '<br>Diskon Jasa Medis 40%' !!}
+                                                                                </td>
+                                                                                <td style="text-align: right;">
+                                                                                    {{ number_format(0) }}
+                                                                                </td>
+                                                                                <td style="text-align: right;">
+                                                                                    {{ number_format($dataBilling->tarif_pembulatan) }}
+                                                                                </td>
                                                                             @endif
                                                                         </tr>
                                                                         @php
