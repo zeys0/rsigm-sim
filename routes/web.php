@@ -71,6 +71,7 @@ Route::group(
         Route::get('spesialis/pdf', 'MasterPrintLaporanController@lapSpesialisToPdf');
         Route::get('karyawan/getDokter', 'KaryawanController@getDokter');
         Route::get('pasien/getPasien', 'PasienController@getPasien');
+        Route::get('masterUnit/get', 'MasterUnitController@getUnit');
         Route::get('getMahasiswa', 'MahasiswaController@getMahasiswa');
         Route::post('deleteTindakan', 'RawatInapController@deleteTindakan');
         Route::get('getInfoTarifTindakan', 'SpesialisController@dataTindakanSpesialis');
@@ -198,6 +199,7 @@ Route::group(
                             function () {
                                 Route::get('/', 'MasterUnitController@index');
                                 Route::post('data', 'MasterUnitController@data');
+                                Route::get('get', 'MasterUnitController@getUnit');
                                 Route::post('update', 'MasterUnitController@update');
                             }
                         );

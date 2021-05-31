@@ -83,6 +83,11 @@
                                     </div>
                                 </div>
                                 <div class="form-group">
+                                    <label for="unit_id" class="form-label" style="text-align: left;">Poli/Unit</label>
+                                    <select id="unit_id" name="unit_id" class="form-control select2">
+                                    </select>
+                                </div>
+                                <div class="form-group">
                                     <button type="button" id="btn-refresh" class="btn form-control btn-default btn-border btn-round" onclick="refresh_data();">
                                         <i class="fas fa-search"></i> Cari
                                     </button> 
@@ -133,6 +138,28 @@
                 $('#tanggal_akhir').val("{{ $tanggalAkhir }}");
             @endif
             refresh_data();
+            $('#unit_id').select2({
+                ajax: {
+                    url: "{{ url('masterUnit/get') }}",
+                    dataType: 'JSON',
+                    method: 'GET',
+                    delay: 250,
+                    data: function (params) {
+                        return {
+                            q: params.term,
+                        }
+                    },
+                    processResults: function (data) {
+                        return {
+                            results: data
+                        }
+                    },
+                    cache: true
+                },
+                placeholder: '-- Tampil semua --',
+                minimumInputLength: 0,
+                allowClear: true
+            });
         });
 
         function refresh_data() {
@@ -154,7 +181,8 @@
                     method:   'POST', 
                     data:     {
                         'tanggal_awal' : $('#tanggal_awal').val(),
-                        'tanggal_akhir': $('#tanggal_akhir').val()
+                        'tanggal_akhir': $('#tanggal_akhir').val(),
+                        'unit_id'      : $('#unit_id').val(),
                     }
                 },
                 columns: [
@@ -173,7 +201,11 @@
         function exportExcel() {
             var tanggal_awal  = $('#tanggal_awal').val(); 
             var tanggal_akhir = $('#tanggal_akhir').val();
-            window.location = '{{ url("laporanKeuangan/penerimaan/dataExcel?") }}' + 'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir;
+            var unit_id = $('#unit_id').val();
+            if (unit_id == null) {
+                unit_id = '';
+            }
+            window.location = '{{ url("laporanKeuangan/penerimaan/dataExcel?") }}' + 'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&unit_id=' + unit_id;
         }
 
         function exportPdf() {
@@ -187,11 +219,15 @@
             if (filter_pasien == null ) {
                 filter_pasien = '';
             }
+            var unit_id = $('#unit_id').val();
+            if (unit_id == null) {
+                unit_id = '';
+            }
             
             var status_finalisasi = 'All';
 
             window.open ('{{ url("laporanKeuangan/penerimaan/dataPdf?") }}' +  
-            'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&status_finalisasi=' + status_finalisasi + '&filter_pasien='+ filter_pasien);
+            'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&status_finalisasi=' + status_finalisasi + '&filter_pasien='+ filter_pasien + '&unit_id=' + unit_id);
         }
     </script>
 @endpush
