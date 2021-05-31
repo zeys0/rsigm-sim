@@ -71,6 +71,11 @@ class LogTindakan extends Model
             ->where('sebagai', 'LIKE', 'Dokter%');
     }
 
+    public function riwayat_pasien()
+    {
+        return $this->hasMany('App\RiwayatPasien', 'log_pendaftaran_id', 'log_pendaftaran_id');
+    }
+
     public function getProfitCenterAttribute()
     {
         if ($this->log_type == 'IGD') {

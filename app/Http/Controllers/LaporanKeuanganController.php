@@ -35,14 +35,20 @@ class LaporanKeuanganController extends Controller
 
     public function penerimaanData(Request $request)
     {
+        $unit_id = $request->unit_id;
         $dataPendapatan = LogTindakan::where(DB::raw('LEFT(created_at, 10)'), '>=', date('Y-m-d', strtotime($request->tanggal_awal)))
             ->where(DB::raw('LEFT(created_at, 10)'), '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))
             ->with('pasien:id,nama,nomor_rm')
-            ->with('tindakan_karyawan')
-            ->get();
+            ->with('tindakan_karyawan');
+        if($unit_id != null){
+            $dataPendapatan->whereHas('riwayat_pasien', function ($query) use($unit_id) {
+                return $query->where('unit_id', '=', $unit_id);
+            });
+        }
+        $dataPendapatan->get();
 
         return Datatables::of($dataPendapatan)
-            ->with('total_sum', $dataPendapatan->sum('tarif_pembualatan'))
+            ->with('total_sum', $dataPendapatan->sum('tarif_pembulatan'))
             ->addColumn(
                 'tanggal',
                 function ($dataPendapatan) {
