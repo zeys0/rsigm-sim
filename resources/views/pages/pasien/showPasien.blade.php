@@ -121,28 +121,37 @@
         );
         $("#usia").html(age + " Tahun");
 
-        $.ajax({
-            url: '{{ url("wilayah/get") }}',
-            type: "GET",
-            dataType: "json",
-            data: {
-                id: "{{ $pasien->kelurahan_id }}"
-            },
-            success: function (data) {
-                $("#alamat").html(
-                    data.wilayah.kelurahan +
-                    ", " +
-                    data.wilayah.kecamatan +
-                    ", " +
-                    data.wilayah.kota +
-                    ", " +
-                    data.wilayah.provinsi
-                );
-            },
-            fail: function () {
-                $("#alamat").html("Alamat belum ditentukan");
-            }
-        });
+        @if($pasien->kecamatan_id != null) 
+            $("#alamat").html(
+                "{{ $pasien->kelurahan_nama }}, " +
+                "{{ $pasien->kecamatan_nama }}, " +
+                "{{ $pasien->kota_nama}}, " +
+                "{{ $pasien->provinsi_nama}}"
+            );
+        @else
+            $.ajax({
+                url: '{{ url("wilayah/get") }}',
+                type: "GET",
+                dataType: "json",
+                data: {
+                    id: "{{ $pasien->kelurahan_id }}"
+                },
+                success: function (data) {
+                    $("#alamat").html(
+                        data.wilayah.kelurahan +
+                        ", " +
+                        data.wilayah.kecamatan +
+                        ", " +
+                        data.wilayah.kota +
+                        ", " +
+                        data.wilayah.provinsi
+                    );
+                },
+                fail: function () {
+                    $("#alamat").html("Alamat belum ditentukan");
+                }
+            });
+        @endif
     });
 </script>
 @endpush

@@ -952,6 +952,7 @@
                                 icon_jenis_kelamin =
                                     "<i class='icon-symbol-female'> </i> &nbsp;&nbsp;";
                             }
+                            var kelurahan_id = response.data.pasien.kelurahan_id;
                             var kelurahan = response.data.pasien.kelurahan_nama;
                             var kecamatan = response.data.pasien.kecamatan_nama;
                             var kota = response.data.pasien.kota_nama;
@@ -988,8 +989,9 @@
                                 response.data.pasien.telp);
 
                             var isradiologi = (response.data.instalasi_id == 5) ? 'cetakformulirRadiologi' : 'cetakformulir';
-
-                            $(".alamat").html(
+                            
+                            if(kecamatan){
+                              $(".alamat").html(
                                 "<i class='icon-map'></i> &nbsp;&nbsp;" +
                                 alamat +
                                 ", " +
@@ -1000,8 +1002,36 @@
                                 kota +
                                 ", " +
                                 provinsi
-                            );
-
+                                );
+                            }else{
+                                $.ajax({
+                                  url: '{{ url("wilayah/get") }}',
+                                  type: "GET",
+                                  dataType: "json",
+                                  data: {
+                                    id: kelurahan_id
+                                  },
+                                  success: function (data) {
+                                    $(".alamat").html(
+                                      "<i class='icon-map'></i> &nbsp;&nbsp;" +
+                                      alamat +
+                                      ", " +
+                                      data.wilayah.kelurahan +
+                                      ", " +
+                                      data.wilayah.kecamatan +
+                                      ", " +
+                                      data.wilayah.kota +
+                                      ", " +
+                                      data.wilayah.provinsi
+                                    );
+                                  },
+                                  fail: function () {
+                                    $(".alamat").html(
+                                      "Alamat belum ditentukan");
+                                  }
+                                });
+                            }
+                              
                             $('.modal-footer').html("<div class='btn-group'> " +
                                 "<a href='/pendaftaran/cetaklabel/" + response.data.pasien.id +"' class='btn btn-info ml-auto' target='_blank'>" +
                                   "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Label</a>" +
@@ -1644,8 +1674,8 @@
         templateResult: formatRepoWilayahProvinsi,
         templateSelection: formatRepoSelection
     }).on('change', function () {
-      var data = $(this).text();
-      $('#provinsi_nama').find('option:selected').val(data);
+      var data = $(this).find('option:selected').text();
+      $('#provinsi_nama').val(data);
     });
 
     function formatRepoWilayahProvinsi(repo) {
@@ -1696,8 +1726,8 @@
         templateResult: formatRepoWilayahKota,
         templateSelection: formatRepoSelection
     }).on('change', function () {
-      var data = $(this).text();
-      $('#kota_nama').find('option:selected').val(data);
+      var data = $(this).find('option:selected').text();
+      $('#kota_nama').val(data);
     });
 
     function formatRepoWilayahKota(repo) {
@@ -1751,8 +1781,8 @@
         templateResult: formatRepoWilayahKecamatan,
         templateSelection: formatRepoSelection
     }).on('change', function () {
-      var data = $(this).text();
-      $('#kecamatan_nama').find('option:selected').val(data);
+      var data = $(this).find('option:selected').text();
+      $('#kecamatan_nama').val(data);
     });
 
     function formatRepoWilayahKecamatan(repo) {
