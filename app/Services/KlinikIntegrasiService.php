@@ -30,12 +30,14 @@ class KlinikIntegrasiService
 {
     protected $riwayatPasienRepository;
     protected $logKlinikIntegrasiRepository;
+    protected $notificationService;
 
-    public function __construct(RiwayatPasienRepository $riwayatPasienRepository, LogKlinikIntegrasiRepository $logKlinikIntegrasiRepository, LogTindakanRepository $logTindakanRepository)
+    public function __construct(RiwayatPasienRepository $riwayatPasienRepository, LogKlinikIntegrasiRepository $logKlinikIntegrasiRepository, LogTindakanRepository $logTindakanRepository, NotificationService $notificationService)
     {
         $this->riwayatPasienRepository = $riwayatPasienRepository;
         $this->logKlinikIntegrasiRepository = $logKlinikIntegrasiRepository;
         $this->logTindakanRepository = $logTindakanRepository;
+        $this->notificationService = $notificationService;
     }
 
     /**
