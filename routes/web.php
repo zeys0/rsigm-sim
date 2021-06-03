@@ -383,6 +383,9 @@ Route::group(
                         Route::post('transaksi/terakhir/{id}', 'MahasiswaController@getTransaksiTerakhir');
                         Route::get('top-up', 'MahasiswaController@topUpMahasiswa');
                         Route::post('deposit', 'MahasiswaController@insertSaldo');
+
+                        Route::get('getTindakanDetailByID', 'TindakanController@getTindakanById');
+                        Route::post('updateTindakanDetailByID', 'TindakanController@updateDiskonLogTindakanByID');
                     }
                 );
 

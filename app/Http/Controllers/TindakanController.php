@@ -2,13 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\LogTindakan;
 use Illuminate\Http\Request;
 use App\MasterTindakan;
 use App\MasterTarif;
 use DataTable;
 use DB;
 use Yajra\DataTables\Facades\DataTables;
-
+use App\Helpers\CustomHelpers;
 class TindakanController extends Controller
 {
     /**
@@ -304,6 +305,62 @@ class TindakanController extends Controller
             ];
         }
 
+        return response()->json($response);
+    }
+
+    public function getTindakanByID(Request $request)
+    {
+        $data = LogTindakan::where('id', '=', $request->id)->first();
+        if ($data) {
+            $response = [
+                'status' => true,
+                'message' => 'Request data sukses.',
+                'data' => $data
+            ];
+        } else {
+            $response = [
+                'status' => false,
+                'message' => 'Request data gagal.',
+                'data' => ''
+            ];
+        }
+        return response()->json($response);
+    }
+
+    public function updateDiskonLogTindakanByID(Request $request) 
+    {
+        try {
+            $updateResult = LogTindakan::where('id', '=', $request->log_tindakan_id)
+                ->update(
+                    [
+                        'diskon_laba_pr' => CustomHelpers::parseNumber($request->diskon_rsigm_pr),
+                        'diskon_laba_rp' => CustomHelpers::parseNumber($request->diskon_rsigm_rp),
+                        'diskon_jasa_medis_pr' => CustomHelpers::parseNumber($request->diskon_jasa_medis_pr),
+                        'diskon_jasa_medis_rp' => CustomHelpers::parseNumber($request->diskon_jasa_medis_rp),
+                        'tarif' => CustomHelpers::parseNumber($request->tarif_akhir),
+                        'tarif_pembulatan' => CustomHelpers::parseNumber($request->tarif_pembulatan)
+                    ]
+                );
+
+            if ($updateResult) {
+                $response = [
+                    'status' => true,
+                    'message' => 'Request data sukses.',
+                    'data' => $updateResult
+                ];
+            } else {
+                $response = [
+                    'status' => false,
+                    'message' => 'Update data gagal.',
+                    'data' => ''
+                ];
+            }
+        } catch (\Exception $e) {
+            $response   =  array(
+                'status' => false,
+                'message' => $e->getMessage()
+            );
+        }
         return response()->json($response);
     }
 }

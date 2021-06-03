@@ -16,9 +16,9 @@ class AddFieldDiskonBilling extends Migration
         Schema::table(
             'log_tindakan', 
             function (Blueprint $table) {
-                $table->float('diskon_laba_pr', 3, 2)->after('laba')->default(0);
-                $table->float('diskon_laba_rp', 8, 0)->after('diskon_laba_pr')->default(0);
-                $table->float('diskon_jasa_medis_pr', 3, 2)->after('jasa_medis')->default(0);
+                $table->float('diskon_laba_pr', 5, 2)->after('laba')->default(0);
+                $table->float('diskon_laba_rp', 12, 0)->after('diskon_laba_pr')->default(0);
+                $table->float('diskon_jasa_medis_pr', 5, 2)->after('jasa_medis')->default(0);
                 $table->float('diskon_jasa_medis_rp', 8, 0)->after('diskon_jasa_medis_pr')->default(0);
             }
         );

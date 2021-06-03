@@ -23,9 +23,7 @@
                                             @endphp
                                         @else
                                             <input type="hidden" name="logPendaftaranId" value="{{ $id }}">
-                                            
                                             @foreach($dataLog as $log_id => $log_type)
-                                                
                                                 @php
                                                     $subTotal[$log_id] = 0;
                                                 @endphp
@@ -35,7 +33,9 @@
                                                     <div class="table-responsive mb-3">
                                                         <table class="table table-striped table-bordered">
                                                             <thead>
-                                                                <th style="width: 020px; text-align: center; vertical-align: middle !important;">No</th>
+                                                                <th style="width: 020px; text-align: center; vertical-align: middle !important;">
+                                                                    <i class="icon-grid"></i>
+                                                                </th>
                                                                 <th style="width: 100px; text-align: center; vertical-align: middle !important;">Kode</th>
                                                                 <th style="text-align: center; vertical-align: middle !important;">Nama Tindakan</th>
                                                                 @if(\Request::is('billingAdmin/*'))
@@ -63,7 +63,9 @@
                                                                         <input type="hidden" name="logtindakanid[]" value="{{$dataBilling->id}}">
                                                                         <input type="hidden" name="logidpasien[]" value="{{$dataBilling->log_id}}">
                                                                         <tr>
-                                                                            <td class="text-center">{{ $iterationtindakan++ }}</td>
+                                                                            <td class="text-center">
+                                                                                <button type="button" class="btn btn-xs btn-grey" onclick="getDetailTindakan('{{ $dataBilling->id }}');"><i class="fas fa-edit"></i></button>
+                                                                            </td>
                                                                             <td>{{ $dataBilling->kode_tindakan }}</td>
                                                                             <td>{{ $dataBilling->nama_tindakan }}</td>
                                                                             @if(\Request::is('billingAdmin/*'))
@@ -121,10 +123,11 @@
                                                                                 </td>
                                                                             @else
                                                                                 <td>
-                                                                                    {{ 'Diskon RSIGM 40%' }} {!! '<br>Diskon Jasa Medis 40%' !!}
+                                                                                    {!! $dataBilling->diskon_laba_rp>0 ? 'Diskon RSIGM ' . $dataBilling->diskon_laba_pr . '%<br>' : '' !!}
+                                                                                    {{ $dataBilling->diskon_jasa_medis_rp>0 ? 'Diskon Jasa Medis ' . $dataBilling->diskon_jasa_medis_pr . '%' : '' }}
                                                                                 </td>
                                                                                 <td style="text-align: right;">
-                                                                                    {{ number_format(0) }}
+                                                                                    {{ number_format($dataBilling->diskon_laba_rp + $dataBilling->diskon_jasa_medis_rp) }}
                                                                                 </td>
                                                                                 <td style="text-align: right;">
                                                                                     {{ number_format($dataBilling->tarif_pembulatan) }}
@@ -424,6 +427,115 @@
     </div>
 </div>
 
+<div class="modal" id="modal-tindakan-edit">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div id="header-modal" class="modal-header">
+                <h4 class="modal-title" id="modal-title">Edit Data Tindakan</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="form-tindakan-edit" data-parsley-validate method="POST" action="{{ action('TindakanController@updateDiskonLogTindakanByID') }}">
+                    @csrf
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group form-inline">
+                                <label class="col-md-4 col-form-label" style="text-align: left;">Kode</label>
+                                <div class="col-md-8 p-0">
+                                    <input id="log_tindakan_id" name="log_tindakan_id" type="hidden">
+                                    <input type="text" id="kode_tindakan" class="form-control input-full" placeholder="Kode" readonly>
+                                </div>
+                            </div>
+                            <div class="form-group form-inline">
+                                <label class="col-md-4 col-form-label" style="text-align: left;">Nama Tindakan</label>
+                                <div class="col-md-8 p-0">
+                                    <input type="text" id="nama_tindakan" class="form-control input-full" placeholder="Nama Tindakan" readonly>
+                                </div>
+                            </div>
+                            <div class="form-group form-inline hidden">
+                                <label class="col-md-4 col-form-label" style="text-align: left;">Variable Cost</label>
+                                <div class="col-md-8 p-0">
+                                    <input type="text" id="variable_cost" name="variable_cost" class="form-control input-full rupiah" placeholder="" value="0" required data-parsley-errors-messages-disabled>
+                                </div>
+                            </div>
+                            <div class="form-group form-inline hidden">
+                                <label class="col-md-4 col-form-label" style="text-align: left;">Fix Cost</label>
+                                <div class="col-md-8 p-0">
+                                    <input type="text" id="fixed_cost" name="fixed_cost" class="form-control input-full rupiah" placeholder="" value="0" required data-parsley-errors-messages-disabled>
+                                </div>
+                            </div>
+                            <div class="form-group form-inline hidden">
+                                <label class="col-md-4 col-form-label" style="text-align: left;">Laba</label>
+                                <div class="col-md-8 p-0">
+                                    <input type="text" id="laba" name="laba" class="form-control input-full rupiah" placeholder="" value="0" required data-parsley-errors-messages-disabled>
+                                </div>
+                            </div>
+                            <div class="form-group form-inline hidden">
+                                <label class="col-md-4 col-form-label" style="text-align: left;">Jasa Medis</label>
+                                <div class="col-md-8 p-0">
+                                    <input type="text" id="jasa_medis" name="jasa_medis" class="form-control input-full rupiah" placeholder="" value="0" required data-parsley-errors-messages-disabled>
+                                </div>
+                            </div>
+                            <div class="form-group form-inline">
+                                <label class="col-md-4 col-form-label" style="text-align: left;">Tarif Awal</label>
+                                <div class="col-md-8 p-0">
+                                    <input type="text" id="tarif_awal" name="tarif_awal" class="form-control input-full rupiah" placeholder="" value="0" required data-parsley-errors-messages-disabled>
+                                </div>
+                            </div>
+                            <div class="form-group form-inline">
+                                <label class="col-md-4 col-form-label" style="text-align: left;">Diskon RSIGM</label>
+                                <div class="col-md-3 col-4 pl-0 pr-2">
+                                    <div class="input-group">
+                                        <input type="text" id="diskon_rsigm_pr" name="diskon_rsigm_pr" class="form-control rupiah" placeholder="" value="0" onkeyup="hitungDiskonEdit();">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text">%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-5 col-8 pl-2 pr-0">
+                                    <input type="text" id="diskon_rsigm_rp" name="diskon_rsigm_rp" class="form-control input-full rupiah" placeholder="" value="0" required data-parsley-errors-messages-disabled>
+                                </div>
+                            </div>
+                            <div class="form-group form-inline">
+                                <label class="col-md-4 col-form-label" style="text-align: left;">Diskon Jasa Medis</label>
+                                <div class="col-md-3 col-4 pl-0 pr-2">
+                                    <div class="input-group">
+                                        <input type="text" id="diskon_jasa_medis_pr" name="diskon_jasa_medis_pr" class="form-control rupiah" placeholder="" value="0" onkeyup="hitungDiskonEdit();">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text">%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-5 col-8 pl-2 pr-0">
+                                    <input type="text" id="diskon_jasa_medis_rp" name="diskon_jasa_medis_rp"  class="form-control input-full rupiah" placeholder="" value="0" required data-parsley-errors-messages-disabled>
+                                </div>
+                            </div>
+                            <div class="form-group form-inline">
+                                <label class="col-md-4 col-form-label" style="text-align: left;">Tarif Akhir</label>
+                                <div class="col-md-8 p-0">
+                                    <input type="text" id="tarif_akhir" name="tarif_akhir" class="form-control input-full rupiah" placeholder="" value="0" required data-parsley-errors-messages-disabled>
+                                </div>
+                            </div>
+                            <div class="form-group form-inline">
+                                <label class="col-md-4 col-form-label" style="text-align: left;">Tarif Pembulatan</label>
+                                <div class="col-md-8 p-0">
+                                    <input type="text" id="tarif_pembulatan" name="tarif_pembulatan" class="form-control input-full rupiah" placeholder="" value="0" required data-parsley-errors-messages-disabled>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Kembali</button>
+                <button id="btn-simpan-tindakan-edit" type="button" class="btn btn-primary">Simpan Perubahan</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 @push('javascript')
     @if($logBilling->logPendaftaran->referensi_id != '' || $logBilling->logPendaftaran->referensi_id != null || $logBilling->logPendaftaran->instalasi_id == 4)
         <script>
@@ -436,6 +548,96 @@
     @endif
 
     <script>
+        function getDetailTindakan(id_tindakan) {
+            $.ajax({
+                type:     'ajax',
+                method:   'get',
+                url:      '{{ action("TindakanController@getTindakanById") }}',
+                data:     {
+                            "_token": "{{ csrf_token() }}",
+                            "id": id_tindakan
+                            },
+                async:    true,
+                dataType: 'json',
+                success:  function(response){
+                    $('#modal-tindakan-edit').modal('show');
+                    $('#log_tindakan_id').val(response.data.id);
+                    $('#kode_tindakan').val(response.data.kode_tindakan);
+                    $('#nama_tindakan').val(response.data.nama_tindakan);
+                    $('#variable_cost').val(numeral(parseInt(response.data.variable_cost)).format());
+                    $('#fixed_cost').val(numeral(parseInt(response.data.fixed_cost)).format());
+                    $('#laba').val(numeral(parseInt(response.data.laba)).format());
+                    $('#jasa_medis').val(numeral(parseInt(response.data.jasa_medis)).format());
+                    $('#tarif_awal').val(numeral(parseInt(response.data.tarif)).format());
+                    $('#tarif_awal').val(numeral(parseInt(response.data.tarif)).format());
+                    $('#diskon_rsigm_pr').val(numeral(parseInt(response.data.diskon_laba_pr)).format());
+                    $('#diskon_rsigm_rp').val(numeral(parseInt(response.data.diskon_laba_rp)).format());
+                    $('#diskon_jasa_medis_pr').val(numeral(parseInt(response.data.diskon_jasa_medis_pr)).format());
+                    $('#diskon_jasa_medis_rp').val(numeral(parseInt(response.data.diskon_jasa_medis_rp)).format());
+                    hitungDiskonEdit();
+                },
+                error: function(response){
+                    swal({
+                        title:  response.message,
+                        type:   'error',
+                        icon:   'error'
+                    });
+                }
+            });
+        }
+
+        function hitungDiskonEdit() {
+            let variable_cost = numeral($('#variable_cost').val()).value();
+            let fixed_cost = numeral($('#fixed_cost').val()).value();
+            let laba = numeral($('#laba').val()).value();
+            let jasa_medis = numeral($('#jasa_medis').val()).value();
+            let total_tarif_awal = variable_cost + fixed_cost + laba + jasa_medis;
+            $('#tarif_awal').val(numeral(total_tarif_awal).format());
+
+            let diskon_rsigm_rp = laba * numeral($('#diskon_rsigm_pr').val()).value() / 100;
+            let diskon_jasa_medis_rp = jasa_medis * numeral($('#diskon_jasa_medis_pr').val()).value() / 100;
+            $('#diskon_rsigm_rp').val(numeral(diskon_rsigm_rp).format());
+            $('#diskon_jasa_medis_rp').val(numeral(diskon_jasa_medis_rp).format());
+
+            let total_tarif_akhir = variable_cost + fixed_cost + laba + jasa_medis - diskon_rsigm_rp - diskon_jasa_medis_rp;
+
+            $('#tarif_akhir').val(numeral(total_tarif_akhir).format());
+            $('#tarif_pembulatan').val(numeral(Math.ceil(total_tarif_akhir / 1000) * 1000).format());
+        }
+
+        $('#btn-simpan-tindakan-edit').on('click', function() {
+            if ($('#form-tindakan-edit').parsley().validate() == true) {
+                $('#overlay').show();
+                $('#form-tindakan-edit').ajaxForm({
+                    success: function (response) {
+                        if (response.status == true) {
+                            swal({
+                                title: response.message,
+                                type: 'success',
+                                icon: 'success'
+                            });
+                            $('#modal-detail').modal('hide');
+                        } else {
+                            swal({
+                                title: response.message,
+                                type: 'error',
+                                icon: 'error'
+                            });
+                        }
+                        $('#overlay').hide();
+                    },
+                    error: function () {
+                        swal({
+                            title: $('.modal-title').html(),
+                            type: 'error',
+                            icon: 'error'
+                        });
+                        $('#overlay').hide();
+                    }
+                }).submit();
+            }
+        });
+
         function checkAllGrandTotal() {
             var billingGrandTotal = 0;
             var grandTotalFarmasi = $('#grandTotalFarmasi').val();
@@ -463,7 +665,6 @@
             $('#tarifPembulatan-' + id + '-' + log_id).val(numeral(Math.ceil(tarif / 1000) * 1000).format('0,0'));
             checkAllGrandTotal();
             updateSubTotal(log_id);
-            // updateGrandTotal();
         }
 
         function updateTotalAkhir() {
