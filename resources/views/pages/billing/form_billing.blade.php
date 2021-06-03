@@ -611,12 +611,16 @@
                 $('#form-tindakan-edit').ajaxForm({
                     success: function (response) {
                         if (response.status == true) {
-                            swal({
-                                title: response.message,
-                                type: 'success',
-                                icon: 'success'
-                            });
-                            $('#modal-detail').modal('hide');
+                            // swal(
+                            //     {
+                            //         title: response.message,
+                            //         type: 'success',
+                            //         icon: 'success'
+                            //     },
+                            //     function() { 
+                                    location.reload();
+                            //     }
+                            // );
                         } else {
                             swal({
                                 title: response.message,
