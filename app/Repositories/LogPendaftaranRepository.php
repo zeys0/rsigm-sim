@@ -103,7 +103,7 @@ class LogPendaftaranRepository
                     'nama_tarif_jenis' => 'Tarif Umum',
                     'keterangan'  => '-',
                     'fixed_cost'  => $tarifPendaftaran->harga,
-                    'laba'  => $tarifPendaftaran->harga,
+                    'laba'  => 0,
                     'variable_cost' => 0,
                     'total_cost'  => $tarifPendaftaran->harga,
                     'harga_jual' => $tarifPendaftaran->harga,
