@@ -100,6 +100,15 @@
             color: white !important;
         }
 
+        .btn-grey {
+            color: #6c757d;
+            background: rgb(108 117 125 0.2) !important;
+            border: solid 1px #6c757d !important;
+        }
+
+        .hidden {
+            display: none;
+        }
     </style>
     @yield("css")
 </head>

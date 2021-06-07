@@ -473,7 +473,8 @@ class PendaftaranController extends Controller
         LogKlinikIntegrasiRepository $logKlinikIntegrasiRepository,
         LogOralScreeningRepository $logOralScreeningRepository,
         LogFarmasiRepository $logFarmasiRepository,
-        MasterDataService $masterDataService
+        MasterDataService $masterDataService,
+        $tipe=null
     ) {
         $logPendaftaran     = LogPendaftaran::where('id', '=', $id)->firstOrFail();
         $logFarmasi         = LogFarmasi::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->first();
@@ -482,6 +483,7 @@ class PendaftaranController extends Controller
         $dataLogId          = array();
         $dataLog[$id]       = 'Pendaftaran';
         $dataLogId[]        = $id;
+        $tipe               = !empty($tipe) ? $tipe : null;
 
         $checkUnitTerpakai  = RiwayatPasien::where('log_pendaftaran_id', '=', $id)->get('unit_id')->pluck('unit_id');
         $unitList           = MasterUnit::where('deleted_at', '=', null)->whereNotIn('id', $checkUnitTerpakai)->where('rujukan', '=', 'Aktif')->get();
@@ -608,7 +610,7 @@ class PendaftaranController extends Controller
             }
         }
 
-        return view('pages.pasien.form_kunjungan_pasien', compact('form', 'riwayatPasienList', 'unitList', 'logPendaftaran', 'teknikRadiologiList', 'logFarmasi', 'logBilling'));
+        return view('pages.pasien.form_kunjungan_pasien', compact('form', 'riwayatPasienList', 'unitList', 'logPendaftaran', 'teknikRadiologiList', 'logFarmasi', 'logBilling', 'tipe'));
     }
 
     public function subInstalasi(Request $request)
