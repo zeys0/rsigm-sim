@@ -213,7 +213,7 @@
                                             '</td>'+
                                             '<td style="width:100%" class="input-full">'+ 
                                                 '<input type="hidden" name="tindakanid[]" value="'+data.master_tindakan_id+'">'+
-                                                '<input type="text" class="form-control input-full" name="tindakanList[]" readonly value="'+data.tindakan+'"  style="background: transparent !important; border: transparent; color: black; font-weight: bold; padding: 0px;">'+
+                                                '<input type="text" class="form-control input-full" name="tindakanList[]" readonly value="'+data.master_tindakan.tindakan+'"  style="background: transparent !important; border: transparent; color: black; font-weight: bold; padding: 0px;">'+
                                             '</td>'+
                                         '</tr>'; 
                             });
@@ -276,7 +276,7 @@
                         dataType: 'json',
                         success: function (response) {
                             tabel.ajax.reload();
-                            if(response.message == true) {
+                            if(response.status == true) {
                                 swal({
                                     title: response.message,
                                     type: 'success',

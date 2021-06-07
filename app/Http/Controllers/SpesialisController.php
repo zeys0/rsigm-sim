@@ -72,7 +72,7 @@ class SpesialisController extends Controller
     public function dataHalaman()
     {
         $dataHalamanSpesialis = MasterSpesialis::withCount('masterSpesialisTindakan')
-            ->with('masterSpesialisTindakan')->get();
+            ->with('masterSpesialisTindakan.masterTindakan')->get();
         return DataTables::of($dataHalamanSpesialis)
             ->addColumn(
                 'action', 
@@ -180,7 +180,7 @@ class SpesialisController extends Controller
 
     public function getDataHalaman(Request $request)
     {
-        $data = MasterSpesialisTindakan::where('master_spesialis_id', $request->id)->get('master_tindakan_id');
+        $data = MasterSpesialisTindakan::where('master_spesialis_id', $request->id)->with('masterTindakan')->get('master_tindakan_id');
         $result = [
             'data' => $data
         ]; 
