@@ -418,7 +418,7 @@ Route::group(
                         Route::get('laporan', 'PendaftaranController@halamanLaporanKunjungan');
                         Route::get('laporan/pdf', 'MasterPrintLaporanController@pdfLaporanKunjungan');
                         Route::get('laporan/excel', 'MasterPrintLaporanController@excelLaporanKunjungan');
-                        Route::get('{id}', 'PendaftaranController@detailKunjunganPasien');
+                        Route::get('{id}/{tipe?}', 'PendaftaranController@detailKunjunganPasien');
                         Route::post('billing/update', 'BillingController@saveBillingData');
                         Route::get('billing/cetakPdf', 'BillingController@cetakBilling');
                         Route::post('getDataPendaftaranOnline', 'PendaftaranTmpController@getDataPendaftaranOnline');

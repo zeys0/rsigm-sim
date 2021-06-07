@@ -481,47 +481,47 @@
                             <div class="form-group form-inline">
                                 <label class="col-md-4 col-form-label" style="text-align: left;">Tarif Awal</label>
                                 <div class="col-md-8 p-0">
-                                    <input type="text" id="tarif_awal" name="tarif_awal" class="form-control input-full rupiah" placeholder="" value="0" required data-parsley-errors-messages-disabled>
+                                    <input type="text" id="tarif_awal" name="tarif_awal" class="form-control input-full rupiah readonly" placeholder="" value="0" disabled required data-parsley-errors-messages-disabled>
                                 </div>
                             </div>
                             <div class="form-group form-inline">
                                 <label class="col-md-4 col-form-label" style="text-align: left;">Diskon RSIGM</label>
                                 <div class="col-md-3 col-4 pl-0 pr-2">
                                     <div class="input-group">
-                                        <input type="text" id="diskon_rsigm_pr" name="diskon_rsigm_pr" class="form-control rupiah" placeholder="" value="0" onkeyup="hitungDiskonEdit();">
+                                        <input type="text" id="diskon_rsigm_pr" name="diskon_rsigm_pr" class="form-control rupiah" placeholder="" value="0" onkeyup="hitungDiskonEdit('rsigm', 'persen');">
                                         <div class="input-group-append">
                                             <span class="input-group-text">%</span>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col-md-5 col-8 pl-2 pr-0">
-                                    <input type="text" id="diskon_rsigm_rp" name="diskon_rsigm_rp" class="form-control input-full rupiah" placeholder="" value="0" required data-parsley-errors-messages-disabled>
+                                    <input type="text" id="diskon_rsigm_rp" name="diskon_rsigm_rp" class="form-control input-full rupiah" placeholder="" value="0" onkeyup="hitungDiskonEdit('rsigm', 'rupiah');" required data-parsley-errors-messages-disabled>
                                 </div>
                             </div>
                             <div class="form-group form-inline">
                                 <label class="col-md-4 col-form-label" style="text-align: left;">Diskon Jasa Medis</label>
                                 <div class="col-md-3 col-4 pl-0 pr-2">
                                     <div class="input-group">
-                                        <input type="text" id="diskon_jasa_medis_pr" name="diskon_jasa_medis_pr" class="form-control rupiah" placeholder="" value="0" onkeyup="hitungDiskonEdit();">
+                                        <input type="text" id="diskon_jasa_medis_pr" name="diskon_jasa_medis_pr" class="form-control rupiah" placeholder="" value="0" onkeyup="hitungDiskonEdit('jasa_medis', 'persen');">
                                         <div class="input-group-append">
                                             <span class="input-group-text">%</span>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col-md-5 col-8 pl-2 pr-0">
-                                    <input type="text" id="diskon_jasa_medis_rp" name="diskon_jasa_medis_rp"  class="form-control input-full rupiah" placeholder="" value="0" required data-parsley-errors-messages-disabled>
+                                    <input type="text" id="diskon_jasa_medis_rp" name="diskon_jasa_medis_rp"  class="form-control input-full rupiah" placeholder="" value="0" onkeyup="hitungDiskonEdit('jasa_medis', 'rupiah');" required data-parsley-errors-messages-disabled>
                                 </div>
                             </div>
                             <div class="form-group form-inline">
                                 <label class="col-md-4 col-form-label" style="text-align: left;">Tarif Akhir</label>
                                 <div class="col-md-8 p-0">
-                                    <input type="text" id="tarif_akhir" name="tarif_akhir" class="form-control input-full rupiah" placeholder="" value="0" required data-parsley-errors-messages-disabled>
+                                    <input type="text" id="tarif_akhir" name="tarif_akhir" class="form-control input-full rupiah readonly" placeholder="" value="0" disabled required data-parsley-errors-messages-disabled>
                                 </div>
                             </div>
                             <div class="form-group form-inline">
                                 <label class="col-md-4 col-form-label" style="text-align: left;">Tarif Pembulatan</label>
                                 <div class="col-md-8 p-0">
-                                    <input type="text" id="tarif_pembulatan" name="tarif_pembulatan" class="form-control input-full rupiah" placeholder="" value="0" required data-parsley-errors-messages-disabled>
+                                    <input type="text" id="tarif_pembulatan" name="tarif_pembulatan" class="form-control input-full rupiah readonly" placeholder="" value="0" disabled required data-parsley-errors-messages-disabled>
                                 </div>
                             </div>
                         </div>
@@ -574,7 +574,8 @@
                     $('#diskon_rsigm_rp').val(numeral(parseInt(response.data.diskon_laba_rp)).format());
                     $('#diskon_jasa_medis_pr').val(numeral(parseInt(response.data.diskon_jasa_medis_pr)).format());
                     $('#diskon_jasa_medis_rp').val(numeral(parseInt(response.data.diskon_jasa_medis_rp)).format());
-                    hitungDiskonEdit();
+                    $('#tarif_akhir').val(numeral(parseInt(response.data.tarif)).format());
+                    $('#tarif_pembulatan').val(numeral(parseInt(response.data.tarif_pembulatan)).format());
                 },
                 error: function(response){
                     swal({
@@ -586,21 +587,41 @@
             });
         }
 
-        function hitungDiskonEdit() {
-            let variable_cost = numeral($('#variable_cost').val()).value();
-            let fixed_cost = numeral($('#fixed_cost').val()).value();
-            let laba = numeral($('#laba').val()).value();
-            let jasa_medis = numeral($('#jasa_medis').val()).value();
-            let total_tarif_awal = variable_cost + fixed_cost + laba + jasa_medis;
+        function hitungDiskonEdit(jenis_diskon, tipe_diskon) {
+            // jenis_diskon = rsigm/jasa_medis;
+            // tipe_diskon = persen/rupiah;
+            var variable_cost = numeral($('#variable_cost').val()).value();
+            var fixed_cost = numeral($('#fixed_cost').val()).value();
+            var laba = numeral($('#laba').val()).value();
+            var jasa_medis = numeral($('#jasa_medis').val()).value();
+            var total_tarif_awal = variable_cost + fixed_cost + laba + jasa_medis;
             $('#tarif_awal').val(numeral(total_tarif_awal).format());
 
-            let diskon_rsigm_rp = laba * numeral($('#diskon_rsigm_pr').val()).value() / 100;
-            let diskon_jasa_medis_rp = jasa_medis * numeral($('#diskon_jasa_medis_pr').val()).value() / 100;
-            $('#diskon_rsigm_rp').val(numeral(diskon_rsigm_rp).format());
-            $('#diskon_jasa_medis_rp').val(numeral(diskon_jasa_medis_rp).format());
-
-            let total_tarif_akhir = variable_cost + fixed_cost + laba + jasa_medis - diskon_rsigm_rp - diskon_jasa_medis_rp;
-
+            if (jenis_diskon=='rsigm') {
+                var diskon_jasa_medis_rp = numeral($('#diskon_jasa_medis_rp').val()).value();
+                if (tipe_diskon=='persen') { 
+                    var diskon_rsigm_pr = numeral($('#diskon_rsigm_pr').val()).value();
+                    var diskon_rsigm_rp = laba * diskon_rsigm_pr / 100;
+                    $('#diskon_rsigm_rp').val(numeral(diskon_rsigm_rp).format());
+                } else {
+                    var diskon_rsigm_rp = numeral($('#diskon_rsigm_rp').val()).value();
+                    var diskon_rsigm_pr = diskon_rsigm_rp / laba * 100;
+                    $('#diskon_rsigm_pr').val(numeral(diskon_rsigm_pr).format());
+                }
+            } else {
+                var diskon_rsigm_rp = numeral($('#diskon_rsigm_rp').val()).value();
+                if (tipe_diskon=='persen') { 
+                    var diskon_jasa_medis_pr = numeral($('#diskon_jasa_medis_pr').val()).value();
+                    var diskon_jasa_medis_rp = jasa_medis * diskon_jasa_medis_pr / 100;
+                    $('#diskon_jasa_medis_rp').val(numeral(diskon_jasa_medis_rp).format());
+                } else {
+                    var diskon_jasa_medis_rp = numeral($('#diskon_jasa_medis_rp').val()).value();
+                    var diskon_jasa_medis_pr = diskon_jasa_medis_rp / jasa_medis * 100;
+                    $('#diskon_jasa_medis_pr').val(numeral(diskon_jasa_medis_pr).format());
+                }
+            }
+            var total_tarif_akhir = variable_cost + fixed_cost + laba + jasa_medis - diskon_rsigm_rp - diskon_jasa_medis_rp;
+            
             $('#tarif_akhir').val(numeral(total_tarif_akhir).format());
             $('#tarif_pembulatan').val(numeral(Math.ceil(total_tarif_akhir / 1000) * 1000).format());
         }
@@ -608,19 +629,13 @@
         $('#btn-simpan-tindakan-edit').on('click', function() {
             if ($('#form-tindakan-edit').parsley().validate() == true) {
                 $('#overlay').show();
+                $('.readonly').removeAttr('disabled')
                 $('#form-tindakan-edit').ajaxForm({
                     success: function (response) {
                         if (response.status == true) {
-                            // swal(
-                            //     {
-                            //         title: response.message,
-                            //         type: 'success',
-                            //         icon: 'success'
-                            //     },
-                            //     function() { 
-                                    location.reload();
-                            //     }
-                            // );
+                            let url = window.location.href;
+                            url = url.replace('/billing', '');
+                            location.replace(url + '/billing');
                         } else {
                             swal({
                                 title: response.message,
