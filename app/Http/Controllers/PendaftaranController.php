@@ -613,18 +613,6 @@ class PendaftaranController extends Controller
         return view('pages.pasien.form_kunjungan_pasien', compact('form', 'riwayatPasienList', 'unitList', 'logPendaftaran', 'teknikRadiologiList', 'logFarmasi', 'logBilling', 'tipe'));
     }
 
-    public function subInstalasi(Request $request)
-    {
-        $response = array(
-            'status' => true,
-            'message' => 'Test Response',
-            'note' => $request->id,
-            'data' => '',
-        );
-
-        return response()->json($response);
-    }
-
     public function pdfFormulir(Request $request, $id, $temp = null)
     {
         if ($temp != null) {
@@ -681,7 +669,7 @@ class PendaftaranController extends Controller
         return view('pages.pendaftaran.report_kunjungan');
     }
 
-    public function dataLaporanKunjungan(Request $request, LogPendaftaranRepository $logPendaftaranRepository, DatatableService $datatableService)
+    public function dataLaporanKunjungan(Request $request, LogPendaftaranRepository $logPendaftaranRepository)
     {
         $data = $logPendaftaranRepository->getInRangeWithStatus($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $request->status_finalisasi);
         return Datatables::of($data)
