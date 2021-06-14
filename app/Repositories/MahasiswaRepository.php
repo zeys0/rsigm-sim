@@ -21,8 +21,9 @@ class MahasiswaRepository
     {
         if ( $query ) {
             return Karyawan::select('id', 'username', 'tipe', 'name', 'deposit')
-                    ->where('tipe', '=', 'Mahasiswa')
+                    ->where('users_groups_id', '=', '2')
                     ->where(DB::raw('UPPER(name)'), 'like', '%' . strtoupper($query) . '%')
+                    ->orderBy('name', 'ASC')
                     ->offset($offset)
                     ->limit($limit)
                     ->get();
