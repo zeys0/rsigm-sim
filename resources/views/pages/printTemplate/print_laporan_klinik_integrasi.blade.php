@@ -77,7 +77,7 @@
         <tr>
             <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:20px"> {{$loop->iteration}} </td>
             <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px">
-                {{ \Carbon\Carbon::parse($detail->datetime)->locale('id')->isoFormat('Do MMMM YYYY') }}
+                {{ \Carbon\Carbon::parse($detail->created_at)->locale('id')->isoFormat('Do MMMM YYYY') }}
             </td>
             <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px"> {{ $detail->pasien->nomor_rm }} </td>
             <td style="vertical-align: middle; border: 1px solid black; width:200px;"> {{ $detail->pasien->nama }} </td>
