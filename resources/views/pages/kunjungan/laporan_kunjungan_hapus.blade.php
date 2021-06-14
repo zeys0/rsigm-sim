@@ -159,73 +159,63 @@
                 { data: 'action', class: 'text-center', width: '20px', orderable: false, searchable: false }
             ]
         });
-    }
+    };
 
-    $('#tabel-data').on('click', '.btn-trig', function () {
-            $('#modal-detail').modal('show');
-            var element = $(this).data();
-
-            function getAge(dateString) {
-                var today = new Date();
-                var birthDate = new Date(dateString);
-                var age = today.getFullYear() - birthDate.getFullYear();
-                var m = today.getMonth() - birthDate.getMonth();
-                if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
-                    age--;
+    function hapus_data(idPendaftaran) {
+        swal({
+            title: 'Hapus data',
+            text: "Apakah anda yakin akan menghapus data ini ?",
+            type: 'warning',
+            icon: "warning",
+            showLoaderOnConfirm: true,
+            buttons: {
+                cancel: {
+                    visible: true,
+                    text: 'Batal',
+                    className: 'btn btn-warning'
+                },
+                confirm: {
+                    text: 'Hapus',
+                    className: 'btn btn-danger'
                 }
-                return age;
             }
-            var idPasien = element.id;
-            var idPendaftaran = element.iddaftar;
-            var no_pendaftaran = element.nopendaftaran.slice(9, 13);
-            var tahun = element.tglpendaftaran.slice(0, 4);
-            var bulan = element.tglpendaftaran.slice(5, 7);
-            var hari = element.tglpendaftaran.slice(8, 10);
-            var tgl_pendaftaran = hari + "-" + bulan + "-" + tahun;
-
-            var jenis_kelamin = element.kelamin;
-            var icon_jenis_kelamin = "";
-            if (jenis_kelamin == "Laki-laki") {
-                icon_jenis_kelamin = "<i class='icon-symbol-male'> </i> &nbsp;&nbsp;";
+        }).then((Delete) => {
+            if (Delete) {
+            //     $('#overlay').show();
+            //     $.ajax({
+            //         type: 'ajax',
+            //         method: 'post',
+            //         url: '{{ url("admin/obat-satuan/delete") }}' + '/' + $(this)
+            //             .data('id'),
+            //         data: {
+            //             "_token": "{{ csrf_token() }}",
+            //             "id": $(this).data('id')
+            //         },
+            //         async: true,
+            //         dataType: 'json',
+            //         success: function (response) {
+            //             tabel.ajax.reload();
+            //             swal({
+            //                 title: response.message,
+            //                 type: 'success',
+            //                 icon: 'success'
+            //             });
+            //             $('#overlay').hide();
+            //         },
+            //         error: function () {
+            //             tabel.ajax.reload();
+            //             swal({
+            //                 title: response.message,
+            //                 type: 'error',
+            //                 icon: 'error'
+            //             });
+            //             $('#overlay').hide();
+            //         }
+            //     });
             } else {
-                icon_jenis_kelamin = "<i class='icon-symbol-female'> </i> &nbsp;&nbsp;";
+                swal.close();
             }
-
-            var status_menikah = element.nikah;
-            var icon_nikah = "";
-            if (status_menikah == "Belum Menikah") {
-                icon_nikah = "<i class='flaticon-like-1'> </i> &nbsp;&nbsp;";
-            } else {
-                icon_nikah = "<i class='fas fa-heart' style='color: red;'> </i> &nbsp;&nbsp;";
-            }
-            var type = element.type;
-            var cetakdetail = (type == 'pasien_luar') ? '/luar' : '';
-            var isradiologi = (element.instalasi == 'radiologi') ? 'cetakformulirRadiologi' : 'cetakformulir';
-
-            $('.nomor-pendaftaran').html("<i class='fas fa-list-ol'></i>  &nbsp;&nbsp;" + no_pendaftaran);
-            $('.tanggal-pendaftaran').html("<i class='icon-calendar'></i> &nbsp;&nbsp;" + tgl_pendaftaran);
-            $('.no-rm').html("<strong> <i class='icon-notebook'></i>&nbsp;&nbsp;" + element.norm + "</strong>");
-            $('.nama-pasien').html("<i class='icon-user'></i> &nbsp;&nbsp;" + element.nama);
-            $('.umur').html("<i class='icon-present'></i> &nbsp;&nbsp;" + getAge(element.tgllhr) + " tahun");
-            $('.kelamin').html(icon_jenis_kelamin + "" + element.kelamin);
-            $('.status-nikah').html(icon_nikah + "" + element.nikah);
-            $('.telp').html("<i class='icon-phone'></i> &nbsp;&nbsp;" + element.telp);
-            if(element.kelurahan != '') {
-                $('.alamat').html("<i class='icon-map'></i> &nbsp;&nbsp;" + element.alamat + ", " + element
-                    .kelurahan + ", " + element.kecamatan + ", " + element.kota + ", " + element.provinsi);
-            } else {
-                $('.alamat').html("<i class='icon-map'></i> &nbsp;&nbsp;" + element.alamat);
-            }
-            $('.modal-footer').html("<div class='btn-group'> " +
-                "<a href='/pendaftaran/cetaklabel/" + idPasien + cetakdetail +"' class='btn btn-info' target='_blank'>" +
-                "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak label</a>" +
-                "<a href='/pendaftaran/cetakkartu/" + idPasien + cetakdetail +
-                "' class='btn btn-success' target='_blank'>" +
-                "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak kartu</a>" +
-                "<a href='/pendaftaran/" + isradiologi + "/" + idPendaftaran +
-                "' class='btn btn-warning' target='_blank'>" +
-                "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Formulir</a>" +
-                " </div>");
         });
+    }
 </script>
 @endpush

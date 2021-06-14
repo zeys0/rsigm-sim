@@ -70,27 +70,10 @@ class KunjunganController extends Controller
             ->addColumn(
                 'action',
                 function ($dataPendaftaranPasien) {
-                    return  '<a class="btn btn-xs btn-round btn-danger btn-trig"
-                                    data-id="'              . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? $dataPendaftaranPasien->pasien_luar->id : $dataPendaftaranPasien->pasien->id) . '"
-                                    data-iddaftar= "'       . $dataPendaftaranPasien->id . '"
-                                    data-nopendaftaran="'   . $dataPendaftaranPasien->nomor_pendaftaran . '"
-                                    data-norm="'            . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? 'Pasien Luar' : $dataPendaftaranPasien->pasien->nomor_rm) . '"
-                                    data-tglpendaftaran="'  . $dataPendaftaranPasien->created_at . '"
-                                    data-tgllhr="'          . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? $dataPendaftaranPasien->pasien_luar->tanggal_lahir : $dataPendaftaranPasien->pasien->tanggal_lahir) . '"
-                                    data-nama="'            . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? $dataPendaftaranPasien->pasien_luar->nama : $dataPendaftaranPasien->pasien->nama) . '"
-                                    data-kelamin="'         . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? $dataPendaftaranPasien->pasien_luar->kelamin : $dataPendaftaranPasien->pasien->kelamin) . '"
-                                    data-nikah="'           . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : $dataPendaftaranPasien->pasien->status_pernikahan) . '"
-                                    data-telp="'            . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? $dataPendaftaranPasien->pasien_luar->telepon : $dataPendaftaranPasien->pasien->telp) . '"
-                                    data-alamat="'          . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? $dataPendaftaranPasien->pasien_luar->alamat : $dataPendaftaranPasien->pasien->alamat) . '"
-                                    data-kelurahan="'       . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : $dataPendaftaranPasien->pasien->kelurahan_nama) . '"
-                                    data-kecamatan="'       . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : $dataPendaftaranPasien->pasien->kecamatan_nama) . '"
-                                    data-kota="'            . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : $dataPendaftaranPasien->pasien->kota_nama) . '"
-                                    data-provinsi="'        . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : $dataPendaftaranPasien->pasien->provinsi_nama) . '"
-                                    data-type="'            . $dataPendaftaranPasien->pasien_type . '"
-                                    data-instalasi="'       . strtolower($dataPendaftaranPasien->master_instalasi->nama) . '"
-                                    >
-                    <i class="icon-trash"></i>
-                </a>';
+                    return  '<a class="btn btn-xs btn-round btn-danger btn-hapus" 
+                                onClick="hapus_data(' . $dataPendaftaranPasien->id . ');">
+                                <i class="icon-trash"></i>
+                            </a>';
                 }
             )
             ->addColumn(
@@ -99,7 +82,6 @@ class KunjunganController extends Controller
                     return ($dataPendaftaranPasien->pasien_type == 'pasien_luar') ? 'Pasien Luar' : $dataPendaftaranPasien->pasien->nomor_rm;
                 }
             )
-
             ->addIndexColumn()
             ->rawColumns(['action', 'instalasi'])
             ->make(true);
