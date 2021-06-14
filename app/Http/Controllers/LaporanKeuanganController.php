@@ -39,6 +39,7 @@ class LaporanKeuanganController extends Controller
             ->where(DB::raw('LEFT(created_at, 10)'), '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))
             ->with('pasien:id,nama,nomor_rm')
             ->with('tindakan_karyawan')
+            ->where('log_type', '!=', 'Klinik Integrasi')
             ->get();
 
         return Datatables::of($dataPendapatan)
@@ -82,6 +83,7 @@ class LaporanKeuanganController extends Controller
     {
         $dataPendapatan = LogTindakan::where(DB::raw('LEFT(created_at, 10)'), '>=', date('Y-m-d', strtotime($request->tanggal_awal)))
             ->where(DB::raw('LEFT(created_at, 10)'), '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))
+            ->where('log_type', '!=', 'Klinik Integrasi')
             ->get();
 
         $dataPerProfitCenter = DB::select(
@@ -560,5 +562,138 @@ class LaporanKeuanganController extends Controller
         $html2pdf->writeHTML($content);
         $html2pdf->output($filename);
     }
+
+    public function klinikIntegrasi($bulan = null, $tahun = null)
+    {
+        $tanggalAwal = ($bulan != null && $tahun != null) ? Carbon::createFromDate($tahun, $bulan)->firstOfMonth()->format('Y-m-d') : null;
+        $tanggalAkhir = ($bulan != null && $tahun != null) ? Carbon::createFromDate($tahun, $bulan)->lastOfMonth()->format('Y-m-d') : null;
+
+        return view('pages.laporan_keuangan.laporan_keuangan_klinik_integrasi', compact('tanggalAwal', 'tanggalAkhir'));
+    }
+
+    public function klinikIntegrasiData(Request $request)
+    {
+        $dataKlinikIntegrasi = LogTindakan::where(DB::raw('LEFT(created_at, 10)'), '>=', date('Y-m-d', strtotime($request->tanggal_awal)))
+            ->where(DB::raw('LEFT(created_at, 10)'), '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))
+            ->where('log_type', '=', 'Klinik Integrasi')
+            ->with('pasien:id,nama,nomor_rm')
+            ->with('tindakan_karyawan')
+            ->get();
+
+        return Datatables::of($dataKlinikIntegrasi)
+            ->with('total_sum', $dataKlinikIntegrasi->sum('tarif_pembualatan'))
+            ->addColumn(
+                'tanggal',
+                function ($dataKlinikIntegrasi) {
+                    return date('d-m-Y', strtotime($dataKlinikIntegrasi->created_at));
+                }
+            )
+            ->addColumn(
+                'dgm',
+                function ($dataKlinikIntegrasi) {
+                    $columnDokter = '';
+                    foreach ($dataKlinikIntegrasi->tindakan_karyawan as $listDokter) {
+                            $columnDokter .= $listDokter->karyawan ? $listDokter->karyawan->name : "" . '<br>';
+                    }
+                    return $columnDokter;
+                }
+            )
+            ->addColumn(
+                'tarif',
+                function ($dataKlinikIntegrasi) {
+                    return number_format($dataKlinikIntegrasi->tarif_pembulatan);
+                }
+            )
+            ->addColumn(
+                'jasa_medis',
+                function ($dataKlinikIntegrasi) {
+                    return number_format($dataKlinikIntegrasi->jasa_medis);
+                }
+            )
+            ->rawColumns(['dokter'])
+            ->addIndexColumn()
+            ->make(true);
+    }
+
+    public function klinikIntegrasiDataExcel(Request $request)
+    {
+        $dataKlinikIntegrasi = LogTindakan::where(DB::raw('LEFT(created_at, 10)'), '>=', date('Y-m-d', strtotime($request->tanggal_awal)))
+            ->where(DB::raw('LEFT(created_at, 10)'), '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))
+            ->where('log_type', '=', 'Klinik Integrasi')
+            ->get();
+        
+        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        header('Content-Disposition: attachment; filename="laporan_keuangan_klinik_integrasi_' . date('YmdHis') . '.xlsx"');
+        $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load(public_path('template/template_laporan_keuangan_klinik_integrasi.xlsx'));
+
+        $sheet = $spreadsheet->setActiveSheetIndex(0);
+        $sheet->setCellValue('A9', 'Periode : ' . Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY') . " s.d " . Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY'));
+        $number         = 1;
+        $total_biaya    = 0;
+        foreach ($spreadsheet->getActiveSheet()->getRowDimensions() as $rd) {
+            $rd->setRowHeight(-1);
+        }
+        foreach ($dataKlinikIntegrasi as $content) {
+            $row = 10 + $number;
+            $sheet->setCellValue('A' . $row, $number);
+            $sheet->setCellValue('B' . $row, Carbon::parse($content->created_at)->locale('id')->isoFormat('Do MMMM YYYY'));
+            if ($content->pasien <> null) {
+                $sheet->setCellValue('C' . $row, $content->pasien->nomor_rm);
+                $sheet->setCellValue('D' . $row, $content->pasien->nama);
+            }
+
+            $namaDokter     = '';
+            foreach ($content->tindakan_karyawan as $listDokter) {
+                $namaDokter .= $listDokter->karyawan->name;
+            }
+            
+            $sheet->setCellValue('E' . $row, $namaDokter);
+            $sheet->setCellValue('F' . $row, $content->kode_tindakan);
+            $sheet->setCellValue('G' . $row, $content->nama_tindakan);
+            $sheet->setCellValue('H' . $row, $content->tarif_pembulatan);
+            $number++;
+            $total_biaya    = $total_biaya + $content->tarif_pembulatan;
+        }
+        $row = 10 + $number;
+        $sheet->mergeCells('A' . $row . ':G' . $row);
+        $sheet->setCellValue('A' . $row, 'Total');
+        $sheet->getStyle('A' . $row)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
+        $sheet->setCellValue('H' . $row, $total_biaya);
+        $sheet->getStyle('A' . $row . ':H' . $row)->getFont()->setBold(true);
+        $sheet->getStyle('A' . $row . ':H' . $row)->getFont()->setSize(11);
+
+        $styleArray = [
+            'borders' => [
+                'allBorders' => [
+                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN
+                ],
+            ]
+        ];
+        $sheet->getStyle('A11:H' . $row)->applyFromArray($styleArray);
+
+        ob_end_clean();
+        $writer = new Xlsx($spreadsheet);
+        $writer->save('php://output');
+        exit;
+    }
+
+    public function klinikIntegrasiDataPdf(Request $request)
+    {
+        $data['data'] = LogTindakan::where(DB::raw('LEFT(created_at, 10)'), '>=', date('Y-m-d', strtotime($request->tanggal_awal)))
+            ->where(DB::raw('LEFT(created_at, 10)'), '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))
+            ->where('log_type', '=', 'Klinik Integrasi')
+            ->get();
+        $data['data']->tanggal_awal     = Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data['data']->tanggal_akhir    = Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data['data']->printedBy        = Auth::user()->name;
+        $data['data']->printDate        = date('d/m/Y H:i:s', strtotime(now()));
+        $filename = "laporan_keuangan_klinik_integrasi" . date('ymdHis') . ".pdf";
+        $content        = view('pages.printTemplate.print_laporan_klinik_integrasi', $data)->render();
+        $html2pdf       = new Html2Pdf('L', 'A4', 'en');
+        ob_end_clean();
+        $html2pdf->writeHTML($content);
+        $html2pdf->output($filename);
+    }
+
     
 }

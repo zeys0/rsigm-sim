@@ -495,6 +495,15 @@ Route::group(
                                 Route::get('/{bulan?}/{tahun?}', 'LaporanKeuanganController@jasaMedis');
                             }
                         );
+
+                        Route::prefix('klinikIntegrasi')->group(
+                            function () {
+                                Route::post('data', 'LaporanKeuanganController@klinikIntegrasiData');
+                                Route::get('dataPdf', 'LaporanKeuanganController@klinikIntegrasiDataPdf');
+                                Route::get('dataExcel', 'LaporanKeuanganController@klinikIntegrasiDataExcel');
+                                Route::get('/{bulan?}/{tahun?}', 'LaporanKeuanganController@klinikIntegrasi');
+                            }
+                        );
                     }
                 );
             }
