@@ -429,7 +429,7 @@ Route::group(
                     function () {
                         Route::get('/', 'KunjunganController@index');
                         Route::post('data', 'KunjunganController@data');
-                        // Route::post('hapus', 'KunjunganController@dataPendaftaranPasien');
+                        Route::post('hapus', 'KunjunganController@delete');
                     }
                 );
 

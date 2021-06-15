@@ -163,7 +163,7 @@
 
     function hapus_data(idPendaftaran) {
         swal({
-            title: 'Hapus data',
+            title: 'Hapus Data Kunjungan',
             text: "Apakah anda yakin akan menghapus data ini ?",
             type: 'warning',
             icon: "warning",
@@ -181,37 +181,36 @@
             }
         }).then((Delete) => {
             if (Delete) {
-            //     $('#overlay').show();
-            //     $.ajax({
-            //         type: 'ajax',
-            //         method: 'post',
-            //         url: '{{ url("admin/obat-satuan/delete") }}' + '/' + $(this)
-            //             .data('id'),
-            //         data: {
-            //             "_token": "{{ csrf_token() }}",
-            //             "id": $(this).data('id')
-            //         },
-            //         async: true,
-            //         dataType: 'json',
-            //         success: function (response) {
-            //             tabel.ajax.reload();
-            //             swal({
-            //                 title: response.message,
-            //                 type: 'success',
-            //                 icon: 'success'
-            //             });
-            //             $('#overlay').hide();
-            //         },
-            //         error: function () {
-            //             tabel.ajax.reload();
-            //             swal({
-            //                 title: response.message,
-            //                 type: 'error',
-            //                 icon: 'error'
-            //             });
-            //             $('#overlay').hide();
-            //         }
-            //     });
+                $('#overlay').show();
+                $.ajax({
+                    type: 'ajax',
+                    method: 'post',
+                    url: '{{ action("KunjunganController@delete") }}',
+                    data: {
+                        "_token": "{{ csrf_token() }}",
+                        "id": idPendaftaran
+                    },
+                    async: true,
+                    dataType: 'json',
+                    success: function (response) {
+                        tabel.ajax.reload();
+                        swal({
+                            title: response.message,
+                            type: 'success',
+                            icon: 'success'
+                        });
+                        $('#overlay').hide();
+                    },
+                    error: function () {
+                        tabel.ajax.reload();
+                        swal({
+                            title: response.message,
+                            type: 'error',
+                            icon: 'error'
+                        });
+                        $('#overlay').hide();
+                    }
+                });
             } else {
                 swal.close();
             }

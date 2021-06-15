@@ -86,4 +86,29 @@ class KunjunganController extends Controller
             ->rawColumns(['action', 'instalasi'])
             ->make(true);
     }
+
+    public function delete(Request $request)
+    {
+        $this->validate(
+            $request,
+            [
+                'id'=> 'required'
+            ]
+        );
+
+        $resultDelete = LogPendaftaran::where('id', $request->id)->delete();
+
+        if ($resultDelete) {
+            $response   = array(
+                'status'    => true,
+                'message'   => 'Hapus data sukses.'
+            );
+        } else {
+            $response   = array(
+                'status'    => false,
+                'message'   => 'Hapus data gagal.'
+            );
+        }
+        return response()->json($response);
+    }
 }
