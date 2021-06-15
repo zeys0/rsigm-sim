@@ -47,7 +47,7 @@ class FaskesEksternalController extends Controller
             [
                 'nama' => 'required',
                 'alamat' => 'required',
-                'telepon' => 'required|numeric',
+                'telepon' => 'required',
             ]
         );
 
@@ -82,7 +82,7 @@ class FaskesEksternalController extends Controller
                 'id' => 'required',
                 'nama' => 'required',
                 'alamat' => 'required',
-                'telepon' => 'required|numeric',
+                'telepon' => 'required',
             ]
         );
 
