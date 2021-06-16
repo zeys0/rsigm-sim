@@ -8,6 +8,7 @@ use App\Repositories\MahasiswaRepository;
 use App\Repositories\LogRadiologiRepository;
 use App\Repositories\MasterDataRepository;
 use App\Repositories\MasterObatRepository;
+use App\Repositories\MasterUnitRepository;
 use App\Repositories\MasterJenisTarifRepository;
 use Illuminate\Support\ServiceProvider;
 use App\Services\MasterDataService;
@@ -26,6 +27,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(
         KaryawanRepository $karyawanRepository, 
+        MasterUnitRepository $masterUnitRepository, 
         MahasiswaRepository $mahasiswaRepository,
         LogRadiologiRepository $logRadiologiRepository, 
         MasterDataService $masterDataService, 
@@ -38,6 +40,13 @@ class AppServiceProvider extends ServiceProvider
             'components.forms.selects.dokter',
             function ($view) use ($karyawanRepository) {
                 $view->with('dokterList', $karyawanRepository->getAllDokterAsOptions());
+            }
+        );
+
+        View::composer(
+            'components.forms.selects.unit',
+            function ($view) use ($masterUnitRepository) {
+                $view->with('unitList', $masterUnitRepository->getAllUnitAsOptions());
             }
         );
 

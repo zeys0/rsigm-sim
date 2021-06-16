@@ -16,21 +16,6 @@ class MasterUnitController extends Controller
         return view('pages.master_unit.data_master_unit', compact('tarifJenis', 'masterUnit'));
     }
 
-    public function getUnit(Request $request)
-    {
-        $data = [];
-        $MasterUnit = MasterUnit::with('master_departemen.master_instalasi')
-            ->with('masterJenisTarif') 
-            ->get()->toArray();
-        foreach ($MasterUnit as $dataMasterUnit) {
-            $data[] = [
-                'id' => $dataMasterUnit['id'],
-                'text' => $dataMasterUnit['unit'],
-            ];
-        }
-        return response()->json($data);
-    }
-
     public function data(Request $request)
     {
         $dataMasterUnit = MasterUnit::with('master_departemen.master_instalasi')

@@ -84,8 +84,7 @@
                                 </div>
                                 <div class="form-group">
                                     <label for="unit_id" class="form-label" style="text-align: left;">Poli/Unit</label>
-                                    <select id="unit_id" name="unit_id" class="form-control select2">
-                                    </select>
+                                    @include('components.forms.selects.unit', ['name' => 'unit_id', 'value' => ''])
                                 </div>
                                 <div class="form-group">
                                     <button type="button" id="btn-refresh" class="btn form-control btn-default btn-border btn-round" onclick="refresh_data();">
@@ -138,24 +137,7 @@
                 $('#tanggal_akhir').val("{{ $tanggalAkhir }}");
             @endif
             refresh_data();
-            $('#unit_id').select2({
-                ajax: {
-                    url: "{{ url('masterUnit/get') }}",
-                    dataType: 'JSON',
-                    method: 'GET',
-                    delay: 250,
-                    data: function (params) {
-                        return {
-                            q: params.term,
-                        }
-                    },
-                    processResults: function (data) {
-                        return {
-                            results: data
-                        }
-                    },
-                    cache: true
-                },
+            $('.select2').select2({
                 placeholder: '-- Tampil semua --',
                 minimumInputLength: 0,
                 allowClear: true
