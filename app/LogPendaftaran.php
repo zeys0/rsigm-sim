@@ -3,14 +3,16 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+
 
 class LogPendaftaran extends Model
 {
+    use SoftDeletes;
+
     protected $connection = 'mysql';
     protected $table = 'log_pendaftaran';
-    protected $softDelete = true;
 
     protected $fillable = [
         'id',
