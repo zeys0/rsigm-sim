@@ -10,7 +10,6 @@ use Carbon\Carbon;
 class LogPendaftaran extends Model
 {
     use SoftDeletes;
-
     protected $connection = 'mysql';
     protected $table = 'log_pendaftaran';
 

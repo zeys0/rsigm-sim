@@ -5,12 +5,13 @@ namespace App;
 use DB;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class RiwayatPasien extends Model
 {
+    use SoftDeletes;
     protected $connection = 'mysql';
     protected $table = 'riwayat_pasien';
-    protected $softDelete = true;
 
     protected $fillable = [
         'id',
