@@ -9,7 +9,7 @@ class MasterUnitRepository
 {
     public function getAllUnit()
     {
-        return MasterUnit::all();
+        return MasterUnit::where('unit', '!=', 'Klinik Integrasi')->get();
     }
 
     public function getAllUnitAsOptions()
