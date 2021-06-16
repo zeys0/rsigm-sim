@@ -473,7 +473,8 @@ class PendaftaranController extends Controller
         LogKlinikIntegrasiRepository $logKlinikIntegrasiRepository,
         LogOralScreeningRepository $logOralScreeningRepository,
         LogFarmasiRepository $logFarmasiRepository,
-        MasterDataService $masterDataService
+        MasterDataService $masterDataService,
+        $tipe=null
     ) {
         $logPendaftaran     = LogPendaftaran::where('id', '=', $id)->firstOrFail();
         $logFarmasi         = LogFarmasi::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->first();
@@ -482,6 +483,7 @@ class PendaftaranController extends Controller
         $dataLogId          = array();
         $dataLog[$id]       = 'Pendaftaran';
         $dataLogId[]        = $id;
+        $tipe               = !empty($tipe) ? $tipe : null;
 
         $checkUnitTerpakai  = RiwayatPasien::where('log_pendaftaran_id', '=', $id)->get('unit_id')->pluck('unit_id');
         $unitList           = MasterUnit::where('deleted_at', '=', null)->whereNotIn('id', $checkUnitTerpakai)->where('rujukan', '=', 'Aktif')->get();
@@ -608,19 +610,7 @@ class PendaftaranController extends Controller
             }
         }
 
-        return view('pages.pasien.form_kunjungan_pasien', compact('form', 'riwayatPasienList', 'unitList', 'logPendaftaran', 'teknikRadiologiList', 'logFarmasi', 'logBilling'));
-    }
-
-    public function subInstalasi(Request $request)
-    {
-        $response = array(
-            'status' => true,
-            'message' => 'Test Response',
-            'note' => $request->id,
-            'data' => '',
-        );
-
-        return response()->json($response);
+        return view('pages.pasien.form_kunjungan_pasien', compact('form', 'riwayatPasienList', 'unitList', 'logPendaftaran', 'teknikRadiologiList', 'logFarmasi', 'logBilling', 'tipe'));
     }
 
     public function pdfFormulir(Request $request, $id, $temp = null)
@@ -679,7 +669,7 @@ class PendaftaranController extends Controller
         return view('pages.pendaftaran.report_kunjungan');
     }
 
-    public function dataLaporanKunjungan(Request $request, LogPendaftaranRepository $logPendaftaranRepository, DatatableService $datatableService)
+    public function dataLaporanKunjungan(Request $request, LogPendaftaranRepository $logPendaftaranRepository)
     {
         $data = $logPendaftaranRepository->getInRangeWithStatus($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $request->status_finalisasi);
         return Datatables::of($data)

@@ -54,17 +54,17 @@
         }
 
         .input-table {
-          padding: 8px 2px;
-          background: transparent !important;
-          border: transparent !important;
-          opacity: 1 !important;
+            padding: 8px 2px;
+            background: transparent !important;
+            border: transparent !important;
+            opacity: 1 !important;
         }
 
         .input-table:disabled{
-          padding: 8px 2px;
-          background: transparent !important;
-          border: transparent !important;
-          opacity: 1 !important;
+            padding: 8px 2px;
+            background: transparent !important;
+            border: transparent !important;
+            opacity: 1 !important;
         }
 
         .rupiah {
@@ -100,6 +100,15 @@
             color: white !important;
         }
 
+        .btn-grey {
+            color: #6c757d;
+            background: rgb(108 117 125 0.2) !important;
+            border: solid 1px #6c757d !important;
+        }
+
+        .hidden {
+            display: none;
+        }
     </style>
     @yield("css")
 </head>
@@ -225,9 +234,9 @@
     <script src="{{ asset('atlantis/js/atlantis.min.js') }}"></script>
     <script>
         $('.rupiah').on('keyup',function(){
-          var awal 	  = numeral($(this).val()).value();
-          $(this).val(numeral(awal).format());
-          $('#' + $(this).attr('id') + '_asli').val(awal);
+            var awal 	  = numeral($(this).val()).value();
+            $(this).val(numeral(awal).format());
+            $('#' + $(this).attr('id') + '_asli').val(awal);
         });
 
         $('.tanggal').datepicker({
