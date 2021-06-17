@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\LogPendaftaran;
+use App\LogTindakan;
+use App\RiwayatPasien;
 
 use Datatables;
 use Carbon\Carbon;
@@ -96,6 +98,8 @@ class KunjunganController extends Controller
             ]
         );
 
+        LogTindakan::where('log_pendaftaran_id', $request->id)->delete();
+        RiwayatPasien::where('log_pendaftaran_id', $request->id)->delete();
         $resultDelete = LogPendaftaran::where('id', $request->id)->delete();
 
         if ($resultDelete) {

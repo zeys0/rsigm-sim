@@ -74,6 +74,7 @@ Route::group(
         Route::get('getMahasiswa', 'MahasiswaController@getMahasiswa');
         Route::post('deleteTindakan', 'RawatInapController@deleteTindakan');
         Route::get('getInfoTarifTindakan', 'SpesialisController@dataTindakanSpesialis');
+        Route::get('pendaftaran/billing/cetakPdf', 'BillingController@cetakBilling');
 
         Route::prefix('dokterEksternal')->group(
             function () {
@@ -418,7 +419,6 @@ Route::group(
                         Route::get('laporan/excel', 'MasterPrintLaporanController@excelLaporanKunjungan');
                         Route::get('{id}/{tipe?}', 'PendaftaranController@detailKunjunganPasien');
                         Route::post('billing/update', 'BillingController@saveBillingData');
-                        Route::get('billing/cetakPdf', 'BillingController@cetakBilling');
                         Route::post('getDataPendaftaranOnline', 'PendaftaranTmpController@getDataPendaftaranOnline');
                         Route::post('importData', 'PendaftaranTmpController@importDataToPendaftaran');
                         Route::post('laporanData', 'PendaftaranController@dataLaporanKunjungan');
