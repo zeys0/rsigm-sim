@@ -33,14 +33,14 @@ class RujukanController extends Controller
         try {
             switch ($request->unit_id) {
                 case MasterUnit::IGD_ID:
-                    $riwayatPasien = $igdService->createLogIgd
-                    (
+                    $riwayatPasien = $igdService->createLogIgd 
+                    ( 
                         $request->log_pendaftaran_id,
                         'Dental',
                         Auth::user()->id,
                         $request->pasien_id,
                         ''
-                    );
+                    ); 
                     break;
                 case MasterUnit::ORAL_SCREENING_ID:
                     $riwayatPasien = $oralScreeningService->createOralScreening
@@ -62,7 +62,7 @@ class RujukanController extends Controller
                     
                     // $masterTarif  = MasterTindakan::findOrFail($request->teknik_radiologi_id);
                     $masterTarif = MasterTarif::where('tindakan_id', '=', $request->teknik_radiologi_id)
-                        ->where('tarif_jenis_id', '=', $request->rujukan_dari_unit_id)
+                        ->where('tarif_jenis_id', '=', 1)
                         ->with('masterTindakan')->first();
                     
                     if ($masterTarif != null) {
@@ -74,7 +74,7 @@ class RujukanController extends Controller
                                 'tindakan_id'       => $request->teknik_radiologi_id,
                                 'log_id'            => $riwayatPasien->log_id,
                                 'pasien_id'         => $request->pasien_id,
-                                'tarif_jenis_id'    => 5,
+                                'tarif_jenis_id'    => 1,
                                 'keterangan'        => $request->description,
                                 'kode_tindakan'     => $masterTarif->masterTindakan->kode_tindakan, 
                                 'nama_tindakan'     => $masterTarif->masterTindakan->tindakan, 
