@@ -174,8 +174,12 @@
                                                             @foreach($riwayatFarmasi as $farmasi)
                                                                 <tr>
                                                                     @php
-                                                                    $satuan         = $farmasi->harga_jual / $farmasi->jumlah;
-                                                                    $totalFarmasi[] = $farmasi->harga_jual;
+                                                                        if ($farmasi->harga_jual>0) {
+                                                                            $satuan     = $farmasi->harga_jual / $farmasi->jumlah;
+                                                                        } else {
+                                                                            $satuan     = 0;
+                                                                        }
+                                                                        $totalFarmasi[] = $farmasi->harga_jual;
                                                                     @endphp
                                                                     <td class="text-center">{{ $loop->iteration }}</td>
                                                                     <td>{{ $farmasi->nama_obat }}</td>
