@@ -6,14 +6,14 @@ staging:
   image: alpine:latest
   before_script:
     - which ssh-agent || ( apk update && apk add --no-cache openssh )
-  #   - mkdir -p ~/.ssh
-  #   - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
-  #   - chmod 700 ~/.ssh/id_rsa
-  #   - eval "$(ssh-agent -s)"
-  #   - ssh-add ~/.ssh/id_rsa
-  #   - '[[ -f /.dockerenv ]] && echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config'
+    - mkdir -p ~/.ssh
+    - echo "$SSH_PEM_FILE" | tr -d '\r' > ~/.ssh/id_rsa
+    - chmod 700 ~/.ssh/id_rsa
+    - eval "$(ssh-agent -s)"
+    - ssh-add ~/.ssh/id_rsa
+    - '[[ -f /.dockerenv ]] && echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config'
   script:
-    - chmod 600 $SSH_PEM_FILE
+    # - chmod 600 $SSH_PEM_FILE
     - ssh -o StrictHostKeyChecking=no $USER_SERVER_DEV@$HOST_SERVER_DEV -i $SSH_PEM_FILE "echo 'test deploy'"
     # - ssh -o StrictHostKeyChecking=no $USER_SERVER_DEV@$HOST_SERVER_DEV -i $SSH_PEM_FILE "cd ~/rsigm-sim && git checkout develop && git pull"
     # - ssh -o StrictHostKeyChecking=no $USER_SERVER_DEV@$HOST_SERVER_DEV -i $SSH_PEM_FILE "docker exec -t rsigm-php-apache sh -c 'php artisan config:clear && php artisan cache:clear && composer dump-autoload && php artisan view:clear && php artisan route:clear'"
