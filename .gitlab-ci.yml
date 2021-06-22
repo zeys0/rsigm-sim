@@ -4,8 +4,8 @@ stages:
 staging:
   stage: deploy
   image: alpine:latest
-  # before_script:
-  #   - which ssh-agent || ( apk update && apk add --no-cache openssh )
+  before_script:
+    - which ssh-agent || ( apk update && apk add --no-cache openssh )
   #   - mkdir -p ~/.ssh
   #   - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
   #   - chmod 700 ~/.ssh/id_rsa
