@@ -1,7 +1,5 @@
 <?php
 
-use Illuminate\Support\Facades\Schema;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
 class UpdatePasienWilayah extends Migration
@@ -13,45 +11,40 @@ class UpdatePasienWilayah extends Migration
      */
     public function up()
     {
-        $results = DB::table('pasien')->select('id', 'kelurahan_id')->get();
-        foreach ($results as $result) {
-            // $kelurahan = DB::table('wilayah_kelurahan')->where('id', $result->kelurahan_id)->whereNotNull('kecamatan_id')->first();
-            // if (!empty($kelurahan)) {
-            //     $kecamatan = DB::table('wilayah_kecamatan')->where('id', $kelurahan->kecamatan_id)->first();
-            //     $kota = DB::table('wilayah_kota')->where('id', $kecamatan->kota_id)->first();
-            //     $provinsi = DB::table('wilayah_provinsi')->where('id', $kota->provinsi_id)->first();
-                
-            //     DB::table('pasien')
-            //         ->where('id', $result->id)
-            //         ->update(
-            //             [
-            //             "kecamatan_id" => $kecamatan->id,
-            //             "kota_id" => $kota->id,
-            //             "provinsi_id" => $provinsi->id,
-            //             "kelurahan_nama" => $kelurahan->nama,
-            //             "kecamatan_nama" => $kecamatan->nama,
-            //             "kota_nama" => $kota->nama,
-            //             "provinsi_nama" => $provinsi->nama,
-            //             ]
-            //         );
-            // }
-            DB::update(
-                'update
-                rsigm_new.pasien a 
-                inner join rsigm_new.wilayah_kelurahan b on a.kelurahan_id = b.id
-                inner join rsigm_new.wilayah_kecamatan c on substring(a.kelurahan_id, 1, 7) = c.id 
-                inner join rsigm_new.wilayah_kota d on substring(a.kelurahan_id, 1, 4) = d.id 
-                inner join rsigm_new.wilayah_provinsi e on substring(a.kelurahan_id, 1, 2) = e.id 
-                set
+        DB::update(
+            "UPDATE pasien a
+                INNER JOIN wilayah_kelurahan b ON a.kelurahan_id = b.id
+            SET
                 a.kelurahan_nama = b.nama,
-                a.kecamatan_id = c.id,
-                a.kecamatan_nama = c.nama,
-                a.kota_id = d.id, 
-                a.kota_nama = d.nama, 
-                a.provinsi_id = e.id, 
-                a.provinsi_nama = e.nama
-                where a.id = '.$result->id);
-        }
+                a.kecamatan_id = b.kecamatan_id
+            WHERE a.kecamatan_id IS NULL;"
+        );
+
+        DB::update(
+            "UPDATE pasien a
+                INNER JOIN wilayah_kecamatan b ON a.kecamatan_id = b.id
+            SET
+                a.kecamatan_nama = b.nama,
+                a.kota_id = b.kota_id
+            WHERE a.kota_id IS NULL;"
+        );
+
+        DB::update(
+            "UPDATE pasien a
+                INNER JOIN wilayah_kota b ON a.kota_id = b.id
+            SET
+                a.kota_nama = b.nama,
+                a.provinsi_id = b.provinsi_id
+            WHERE a.provinsi_id IS NULL;"
+        );
+
+        DB::update(
+            "UPDATE pasien a
+                INNER JOIN wilayah_provinsi b ON a.provinsi_id = b.id
+            SET
+                a.provinsi_nama = b.nama
+            WHERE a.provinsi_nama IS NULL;"
+        );
     }
 
     /**
