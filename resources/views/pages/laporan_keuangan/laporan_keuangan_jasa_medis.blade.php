@@ -161,7 +161,7 @@
                 },
                 columns: [
                     { data: 'DT_RowIndex',          class: 'text-center', width: '20px', orderable: false, searchable: false },
-                    { data: 'name'                },
+                    { data: 'name'                  },
                     { data: 'tanggal',              class: 'text-center', width: '110px' },
                     { data: 'nomor_rm',      class: 'text-center', width: '100px' },
                     { data: 'nama_pasien'           },

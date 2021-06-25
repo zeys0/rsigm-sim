@@ -1,4 +1,4 @@
-@include('components.forms.select', [
+@include('components.forms.select_v2', [
   'label' => null,
   'name' => $name,
   'value' => ($value == null) ? null : $value,
