@@ -619,18 +619,48 @@ class LaporanKeuanganController extends Controller
         $html2pdf->output($filename);
     }
 
-    public function filterDataPenerimaanDanJasaMedis($type = null, $request) 
+    public function filterDataPenerimaanDanJasaMedis($type = null, $request, $klinikIntegrasi = false) 
     {
         $unit_id = $request->unit_id;
         $tanggal_awal = date('Y-m-d', strtotime($request->tanggal_awal));
         $tanggal_akhir = date('Y-m-d', strtotime($request->tanggal_akhir));
+        $addFilters = "";
+        if ($klinikIntegrasi == false) {
+            $addFilters .= " AND c.unit<>'Klinik Integrasi' ";
+        } else {
+            $addFilters .= " AND c.unit='Klinik Integrasi' ";
+        }
 
-        if ($unit_id==null) {
-            $dataPendapatan = DB::select(
-                "SELECT a.id, DATE_FORMAT(a.created_at, '%Y-%m-%d') AS tanggal, c.unit, e.nama, d.nomor_rm, d.nama, f.karyawan_id, g.name AS dokter,
-                    a.kode_tindakan, a.nama_tindakan, a.fixed_cost, a.variable_cost, a.total_cost, a.laba,
-                    a.diskon_laba_pr, a.diskon_laba_rp, a.jasa_medis, a.diskon_jasa_medis_pr, a.diskon_jasa_medis_rp,
-                    a.harga_jual, a.tarif, a.tarif_pembulatan
+        if ($unit_id != null) {
+            $addFilters .= " AND b.unit_id=$unit_id ";
+        }
+
+
+        $dataPendapatan = DB::select(
+            "SELECT a.id, DATE_FORMAT(a.created_at, '%Y-%m-%d') AS tanggal, c.unit, e.nama, d.nomor_rm, d.nama, f.karyawan_id, g.name AS dokter,
+                a.kode_tindakan, a.nama_tindakan, a.fixed_cost, a.variable_cost, a.total_cost, a.laba,
+                a.diskon_laba_pr, a.diskon_laba_rp, a.jasa_medis, a.diskon_jasa_medis_pr, a.diskon_jasa_medis_rp,
+                a.harga_jual, a.tarif, a.tarif_pembulatan
+            FROM log_tindakan a
+                INNER JOIN riwayat_pasien b ON a.log_pendaftaran_id=b.log_pendaftaran_id
+                    AND a.log_type=b.log_type AND a.log_table=b.log_table AND a.log_id=b.log_id
+                INNER JOIN master_unit c ON b.unit_id = c.id
+                INNER JOIN master_departemen e ON c.departemen_id = e.id
+                INNER JOIN pasien d ON a.pasien_id = d.id
+                LEFT JOIN (log_tindakan_karyawan f INNER JOIN users g ON f.karyawan_id = g.id)
+                    ON a.id = f.log_tindakan_id AND f.sebagai LIKE 'Dokter%'
+            WHERE LEFT(a.created_at, 10)>='$tanggal_awal' AND LEFT(a.created_at, 10)<='$tanggal_akhir' 
+            " . $addFilters . " ORDER BY a.log_pendaftaran_id;"
+        );
+
+        if ($type == 'datatable') {
+            $dataPendapatanSummary = DB::select(
+                "SELECT COUNT(a.kode_tindakan) AS sum_tindakan, SUM(a.fixed_cost) AS sum_fixed_cost, 
+                    SUM(a.variable_cost) AS sum_variable_cost, SUM(a.total_cost) AS sum_total_cost, 
+                    SUM(a.laba) AS sum_laba, SUM(a.diskon_laba_rp) AS sum_diskon_laba_rp, 
+                    SUM(a.jasa_medis) AS sum_jasa_medis, SUM(a.diskon_jasa_medis_rp) AS sum_diskon_jasa_medis,
+                    SUM(a.harga_jual) AS sum_harga_jual, SUM(a.tarif) AS sum_tarif, 
+                    SUM(a.tarif_pembulatan) AS sum_tarif_pembulatan
                 FROM log_tindakan a
                     INNER JOIN riwayat_pasien b ON a.log_pendaftaran_id=b.log_pendaftaran_id
                         AND a.log_type=b.log_type AND a.log_table=b.log_table AND a.log_id=b.log_id
@@ -640,67 +670,8 @@ class LaporanKeuanganController extends Controller
                     LEFT JOIN (log_tindakan_karyawan f INNER JOIN users g ON f.karyawan_id = g.id)
                         ON a.id = f.log_tindakan_id AND f.sebagai LIKE 'Dokter%'
                 WHERE LEFT(a.created_at, 10)>='$tanggal_awal' AND LEFT(a.created_at, 10)<='$tanggal_akhir'
-                ORDER BY a.log_pendaftaran_id;"
+                " . $addFilters . ";"
             );
-
-            if ($type == 'datatable') {
-                $dataPendapatanSummary = DB::select(
-                    "SELECT COUNT(a.kode_tindakan) AS sum_tindakan, SUM(a.fixed_cost) AS sum_fixed_cost, 
-                        SUM(a.variable_cost) AS sum_variable_cost, SUM(a.total_cost) AS sum_total_cost, 
-                        SUM(a.laba) AS sum_laba, SUM(a.diskon_laba_rp) AS sum_diskon_laba_rp, 
-                        SUM(a.jasa_medis) AS sum_jasa_medis, SUM(a.diskon_jasa_medis_rp) AS sum_diskon_jasa_medis,
-                        SUM(a.harga_jual) AS sum_harga_jual, SUM(a.tarif) AS sum_tarif, 
-                        SUM(a.tarif_pembulatan) AS sum_tarif_pembulatan
-                    FROM log_tindakan a
-                        INNER JOIN riwayat_pasien b ON a.log_pendaftaran_id=b.log_pendaftaran_id
-                            AND a.log_type=b.log_type AND a.log_table=b.log_table AND a.log_id=b.log_id
-                        INNER JOIN master_unit c ON b.unit_id = c.id
-                        INNER JOIN master_departemen e ON c.departemen_id = e.id
-                        INNER JOIN pasien d ON a.pasien_id = d.id
-                        LEFT JOIN (log_tindakan_karyawan f INNER JOIN users g ON f.karyawan_id = g.id)
-                            ON a.id = f.log_tindakan_id AND f.sebagai LIKE 'Dokter%'
-                    WHERE LEFT(a.created_at, 10)>='$tanggal_awal' AND LEFT(a.created_at, 10)<='$tanggal_akhir';"
-                );
-            }
-        } else {
-            $dataPendapatan = DB::select(
-                "SELECT a.id, DATE_FORMAT(a.created_at, '%Y-%m-%d') AS tanggal, c.unit, e.nama, d.nomor_rm, d.nama, f.karyawan_id, g.name AS dokter,
-                    a.kode_tindakan, a.nama_tindakan, a.fixed_cost, a.variable_cost, a.total_cost, a.laba,
-                    a.diskon_laba_pr, a.diskon_laba_rp, a.jasa_medis, a.diskon_jasa_medis_pr, a.diskon_jasa_medis_rp,
-                    a.harga_jual, a.tarif, a.tarif_pembulatan
-                FROM log_tindakan a
-                    INNER JOIN riwayat_pasien b ON a.log_pendaftaran_id=b.log_pendaftaran_id
-                        AND a.log_type=b.log_type AND a.log_table=b.log_table AND a.log_id=b.log_id
-                    INNER JOIN master_unit c ON b.unit_id = c.id
-                    INNER JOIN master_departemen e ON c.departemen_id = e.id
-                    INNER JOIN pasien d ON a.pasien_id = d.id
-                    LEFT JOIN (log_tindakan_karyawan f INNER JOIN users g ON f.karyawan_id = g.id)
-                        ON a.id = f.log_tindakan_id AND f.sebagai LIKE 'Dokter%'
-                WHERE LEFT(a.created_at, 10)>='$tanggal_awal' AND LEFT(a.created_at, 10)<='$tanggal_akhir' 
-                    AND b.unit_id=$unit_id
-                ORDER BY a.log_pendaftaran_id;"
-            );
-
-            if ($type == 'datatable') {
-                $dataPendapatanSummary = DB::select(
-                    "SELECT COUNT(a.kode_tindakan) AS sum_tindakan, SUM(a.fixed_cost) AS sum_fixed_cost, 
-                        SUM(a.variable_cost) AS sum_variable_cost, SUM(a.total_cost) AS sum_total_cost, 
-                        SUM(a.laba) AS sum_laba, SUM(a.diskon_laba_rp) AS sum_diskon_laba_rp, 
-                        SUM(a.jasa_medis) AS sum_jasa_medis, SUM(a.diskon_jasa_medis_rp) AS sum_diskon_jasa_medis,
-                        SUM(a.harga_jual) AS sum_harga_jual, SUM(a.tarif) AS sum_tarif, 
-                        SUM(a.tarif_pembulatan) AS sum_tarif_pembulatan
-                    FROM log_tindakan a
-                        INNER JOIN riwayat_pasien b ON a.log_pendaftaran_id=b.log_pendaftaran_id
-                            AND a.log_type=b.log_type AND a.log_table=b.log_table AND a.log_id=b.log_id
-                        INNER JOIN master_unit c ON b.unit_id = c.id
-                        INNER JOIN master_departemen e ON c.departemen_id = e.id
-                        INNER JOIN pasien d ON a.pasien_id = d.id
-                        LEFT JOIN (log_tindakan_karyawan f INNER JOIN users g ON f.karyawan_id = g.id)
-                            ON a.id = f.log_tindakan_id AND f.sebagai LIKE 'Dokter%'
-                    WHERE LEFT(a.created_at, 10)>='$tanggal_awal' AND LEFT(a.created_at, 10)<='$tanggal_akhir'
-                    AND b.unit_id=$unit_id;"
-                );
-            }
         }
 
         $result = array(
