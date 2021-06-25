@@ -153,43 +153,33 @@ class LaporanKeuanganController extends Controller
 
     public function jasaMedisData(Request $request)
     {
-        $tanggal_awal   = date('Y-m-d', strtotime($request->tanggal_awal));
-        $tanggal_akhir  = date('Y-m-d', strtotime($request->tanggal_akhir));
-        $dataJasaMedis  = DB::select(
-            "SELECT a.karyawan_id, b.name, c.*, d.nomor_rm, d.nama AS nama_pasien
-            FROM log_tindakan_karyawan a
-                INNER JOIN users b ON a.karyawan_id=b.id 
-                INNER JOIN log_tindakan c ON a.log_tindakan_id=c.id 
-                INNER JOIN pasien d ON c.pasien_id=d.id
-            WHERE a.sebagai LIKE 'Dokter%' AND LEFT(c.created_at,10)>='$tanggal_awal' AND
-                LEFT(c.created_at,10)<='$tanggal_akhir'
-            ORDER BY c.created_at DESC;"
-        );
+        $result =  $this->filterDataPenerimaanDanJasaMedis('datatable', $request, false, true);
 
-        $dataJasaMedisSum  = DB::select(
-            "SELECT sum(c.jasa_medis) AS total_jasa_medis
-            FROM log_tindakan_karyawan a
-                INNER JOIN users b ON a.karyawan_id=b.id 
-                INNER JOIN log_tindakan c ON a.log_tindakan_id=c.id 
-                INNER JOIN pasien d ON c.pasien_id=d.id
-            WHERE a.sebagai LIKE 'Dokter%' AND LEFT(c.created_at,10)>='$tanggal_awal' AND
-                LEFT(c.created_at,10)<='$tanggal_akhir';"
-        );
+        // $tanggal_awal   = date('Y-m-d', strtotime($request->tanggal_awal));
+        // $tanggal_akhir  = date('Y-m-d', strtotime($request->tanggal_akhir));
+        // $dataJasaMedis  = DB::select(
+        //     "SELECT a.karyawan_id, b.name, c.*, d.nomor_rm, d.nama AS nama_pasien
+        //     FROM log_tindakan_karyawan a
+        //         INNER JOIN users b ON a.karyawan_id=b.id 
+        //         INNER JOIN log_tindakan c ON a.log_tindakan_id=c.id 
+        //         INNER JOIN pasien d ON c.pasien_id=d.id
+        //     WHERE a.sebagai LIKE 'Dokter%' AND LEFT(c.created_at,10)>='$tanggal_awal' AND
+        //         LEFT(c.created_at,10)<='$tanggal_akhir'
+        //     ORDER BY c.created_at DESC;"
+        // );
 
-        return Datatables::of($dataJasaMedis)
-            ->with('total_sum', (count($dataJasaMedisSum) == 0 ? 0 : $dataJasaMedisSum[0]->total_jasa_medis))
-            ->addColumn(
-                'tanggal',
-                function ($dataJasaMedis) {
-                    return date('Y-m-d', strtotime($dataJasaMedis->created_at));
-                }
-            )
-            ->addColumn(
-                'jasa_medis',
-                function ($dataJasaMedis) {
-                    return number_format($dataJasaMedis->jasa_medis);
-                }
-            )
+        // $dataJasaMedisSum  = DB::select(
+        //     "SELECT sum(c.jasa_medis) AS total_jasa_medis
+        //     FROM log_tindakan_karyawan a
+        //         INNER JOIN users b ON a.karyawan_id=b.id 
+        //         INNER JOIN log_tindakan c ON a.log_tindakan_id=c.id 
+        //         INNER JOIN pasien d ON c.pasien_id=d.id
+        //     WHERE a.sebagai LIKE 'Dokter%' AND LEFT(c.created_at,10)>='$tanggal_awal' AND
+        //         LEFT(c.created_at,10)<='$tanggal_akhir';"
+        // );
+
+        return Datatables::of($result['data'])
+            ->with('total_sum', $result['summary'][0])
             ->addIndexColumn()
             ->make(true);
     }
@@ -619,7 +609,7 @@ class LaporanKeuanganController extends Controller
         $html2pdf->output($filename);
     }
 
-    public function filterDataPenerimaanDanJasaMedis($type = null, $request, $klinikIntegrasi = false) 
+    public function filterDataPenerimaanDanJasaMedis($type = null, $request, $klinikIntegrasi = false, $jasaMedis = false) 
     {
         $unit_id = $request->unit_id;
         $tanggal_awal = date('Y-m-d', strtotime($request->tanggal_awal));
@@ -635,6 +625,9 @@ class LaporanKeuanganController extends Controller
             $addFilters .= " AND b.unit_id=$unit_id ";
         }
 
+        if ($jasaMedis == true) {
+            $addFilters .= " AND f.sebagai LIKE 'Dokter%' ";
+        }
 
         $dataPendapatan = DB::select(
             "SELECT a.id, DATE_FORMAT(a.created_at, '%Y-%m-%d') AS tanggal, c.unit, e.nama, d.nomor_rm, d.nama, f.karyawan_id, g.name AS dokter,
