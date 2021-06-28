@@ -8,20 +8,11 @@ use Datatables;
 use Carbon\Carbon;
 use DB;
 
-use PhpOffice\PhpSpreadsheet\Spreadsheet;
-use PhpOffice\PhpSpreadsheet\Style;
-use PhpOffice\PhpSpreadsheet\Style\Border;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
 use Spipu\Html2Pdf\Html2Pdf;
 
-use App\Mail\TransaksiBillingEmail;
-use Illuminate\Support\Facades\Mail;
-
 use App\LogTindakan;
-use App\Karyawan;
-use App\Users;
-use PhpOffice\PhpSpreadsheet\Worksheet\Row;
 
 class LaporanKeuanganController extends Controller
 {
@@ -35,72 +26,17 @@ class LaporanKeuanganController extends Controller
 
     public function penerimaanData(Request $request)
     {
-        $dataPendapatan = LogTindakan::where(DB::raw('LEFT(created_at, 10)'), '>=', date('Y-m-d', strtotime($request->tanggal_awal)))
-            ->where(DB::raw('LEFT(created_at, 10)'), '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))
-            ->with('pasien:id,nama,nomor_rm')
-            ->with('tindakan_karyawan')
-            ->where('log_type', '!=', 'Klinik Integrasi')
-            ->get();
+        $result =  $this->filterDataPenerimaanDanJasaMedis('datatable', $request);
 
-        return Datatables::of($dataPendapatan)
-            ->with('total_sum', $dataPendapatan->sum('tarif_pembualatan'))
-            ->addColumn(
-                'tanggal',
-                function ($dataPendapatan) {
-                    return date('d-m-Y', strtotime($dataPendapatan->created_at));
-                }
-            )
-            ->addColumn(
-                'dokter',
-                function ($dataPendapatan) {
-                    $columnDokter = '';
-                    foreach ($dataPendapatan->tindakan_karyawan as $listDokter) {
-                        if (substr($listDokter->sebagai, 0, 6) == 'Dokter') {
-                            $columnDokter .= $listDokter->karyawan ? $listDokter->karyawan->name : "" . '<br>';
-                        }
-                    }
-                    return $columnDokter;
-                }
-            )
-            ->addColumn(
-                'tarif',
-                function ($dataPendapatan) {
-                    return number_format($dataPendapatan->tarif_pembulatan);
-                }
-            )
-            ->addColumn(
-                'jasa_medis',
-                function ($dataPendapatan) {
-                    return number_format($dataPendapatan->jasa_medis);
-                }
-            )
-            ->rawColumns(['dokter'])
+        return Datatables::of($result['data'])
+            ->with('total_sum', $result['summary'][0])
             ->addIndexColumn()
             ->make(true);
     }
 
     public function pendapatanDataExcel(Request $request)
     {
-        $dataPendapatan = LogTindakan::where(DB::raw('LEFT(created_at, 10)'), '>=', date('Y-m-d', strtotime($request->tanggal_awal)))
-            ->where(DB::raw('LEFT(created_at, 10)'), '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))
-            ->where('log_type', '!=', 'Klinik Integrasi')
-            ->get();
-
-        $dataPerProfitCenter = DB::select(
-            "SELECT
-            CASE
-                WHEN lt.log_type = 'Spesialis' THEN (SELECT md.nama FROM log_spesialis sp  JOIN master_unit mu ON sp.unit_id = mu.id LEFT JOIN master_departemen md ON mu.departemen_id = md.id  WHERE sp.id = lt.log_id)
-                WHEN lt.log_type = 'Rawat Inap' THEN 'Rawat Inap'
-                WHEN lt.log_type = 'IGD' THEN 'IGD'
-                ELSE 'Not found'
-            END as nama_unit,
-            SUM(lt.tarif_pembulatan) as total
-            FROM log_tindakan lt
-            WHERE
-                LEFT(lt.created_at, 10) >= '$request->tanggal_awal' AND
-                LEFT(lt.created_at, 10) <= '$request->tanggal_akhir'
-            GROUP BY nama_unit"
-        );
+        $result =  $this->filterDataPenerimaanDanJasaMedis('report', $request);
 
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         header('Content-Disposition: attachment; filename="laporan_keuangan_penerimaan_' . date('YmdHis') . '.xlsx"');
@@ -113,38 +49,27 @@ class LaporanKeuanganController extends Controller
         foreach ($spreadsheet->getActiveSheet()->getRowDimensions() as $rd) {
             $rd->setRowHeight(-1);
         }
-        foreach ($dataPendapatan as $content) {
+        foreach ($result['data'] as $content) {
             $row = 10 + $number;
             $sheet->setCellValue('A' . $row, $number);
-            $sheet->setCellValue('B' . $row, Carbon::parse($content->created_at)->locale('id')->isoFormat('Do MMMM YYYY'));
-            if ($content->pasien <> null) {
-                $sheet->setCellValue('C' . $row, $content->pasien->nama);
-            }
-            $namaDokter     = '';
-            foreach ($content->tindakan_karyawan as $listDokter) {
-                if (substr($listDokter->sebagai, 0, 6) == 'Dokter') {
-                    if ($namaDokter == '') {
-                        $namaDokter .= $listDokter->karyawan->name;
-                    } else {
-                        $namaDokter .= PHP_EOL . $listDokter->karyawan->name;
-                    }
-                }
-            }
-            $sheet->setCellValue('D' . $row, $namaDokter);
-            $sheet->setCellValue('E' . $row, $content->profit_center);
-            $sheet->setCellValue('F' . $row, $content->kode_tindakan);
-            $sheet->setCellValue('G' . $row, $content->nama_tindakan);
-            $sheet->setCellValue('H' . $row, $content->tarif_pembulatan);
+            $sheet->setCellValue('B' . $row, Carbon::parse($content->tanggal)->locale('id')->isoFormat('Do MMMM YYYY'));
+            $sheet->setCellValue('C' . $row, $content->unit);
+            $sheet->setCellValue('D' . $row, $content->nomor_rm);
+            $sheet->setCellValue('E' . $row, $content->nama);
+            $sheet->setCellValue('F' . $row, $content->dokter);
+            $sheet->setCellValue('G' . $row, $content->kode_tindakan);
+            $sheet->setCellValue('H' . $row, $content->nama_tindakan);
+            $sheet->setCellValue('I' . $row, $content->tarif_pembulatan);
             $number++;
             $total_biaya    = $total_biaya + $content->tarif_pembulatan;
         }
         $row = 10 + $number;
-        $sheet->mergeCells('A' . $row . ':G' . $row);
+        $sheet->mergeCells('A' . $row . ':H' . $row);
         $sheet->setCellValue('A' . $row, 'Total');
         $sheet->getStyle('A' . $row)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
-        $sheet->setCellValue('H' . $row, $total_biaya);
-        $sheet->getStyle('A' . $row . ':H' . $row)->getFont()->setBold(true);
-        $sheet->getStyle('A' . $row . ':H' . $row)->getFont()->setSize(11);
+        $sheet->setCellValue('I' . $row, $total_biaya);
+        $sheet->getStyle('A' . $row . ':I' . $row)->getFont()->setBold(true);
+        $sheet->getStyle('A' . $row . ':I' . $row)->getFont()->setSize(11);
 
         $styleArray = [
             'borders' => [
@@ -153,48 +78,47 @@ class LaporanKeuanganController extends Controller
                 ],
             ]
         ];
-        $sheet->getStyle('A11:H' . $row)->applyFromArray($styleArray);
+        $sheet->getStyle('A11:I' . $row)->applyFromArray($styleArray);
 
-        $profitRow = 13 + $number;
-        $initialProfitRow = $profitRow + 1;
-        $numRow = 1;
-        $sheet->mergeCells('A' . $profitRow . ':C' . $profitRow);
-        $sheet->setCellValue('A' . $profitRow, 'Detail per Profit Center');
-        $sheet->getStyle('A' . $profitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_LEFT);
-        $sheet->getStyle('A' . $profitRow . ':C' . $profitRow)->getFont()->setBold(true);
-        $sheet->getStyle('A' . $profitRow . ':C' . $profitRow)->getFont()->setSize(11);
+        // $profitRow = 13 + $number;
+        // $initialProfitRow = $profitRow + 1;
+        // $numRow = 1;
+        // $sheet->mergeCells('A' . $profitRow . ':C' . $profitRow);
+        // $sheet->setCellValue('A' . $profitRow, 'Detail per Profit Center');
+        // $sheet->getStyle('A' . $profitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_LEFT);
+        // $sheet->getStyle('A' . $profitRow . ':C' . $profitRow)->getFont()->setBold(true);
+        // $sheet->getStyle('A' . $profitRow . ':C' . $profitRow)->getFont()->setSize(11);
 
-        $sheet->setCellValue('A' . $initialProfitRow, "No");
-        $sheet->setCellValue('B' . $initialProfitRow, "Profit Center");
-        $sheet->setCellValue('C' . $initialProfitRow, "Total");
-        $sheet->getStyle('A' . $initialProfitRow)->getFont()->setBold(true);
-        $sheet->getStyle('A' . $initialProfitRow)->getFont()->setSize(11);
-        $sheet->getStyle('A' . $initialProfitRow)->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID);
-        $sheet->getStyle('A' . $initialProfitRow)->getFill()->getStartColor()->setRGB('CCCCCC');
-        $sheet->getStyle('A' . $initialProfitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
-        $sheet->getStyle('B' . $initialProfitRow)->getFont()->setBold(true);
-        $sheet->getStyle('B' . $initialProfitRow)->getFont()->setSize(11);
-        $sheet->getStyle('B' . $initialProfitRow)->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID);
-        $sheet->getStyle('B' . $initialProfitRow)->getFill()->getStartColor()->setRGB('CCCCCC');
-        $sheet->getStyle('B' . $initialProfitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
-        $sheet->getStyle('C' . $initialProfitRow)->getFont()->setBold(true);
-        $sheet->getStyle('C' . $initialProfitRow)->getFont()->setSize(11);
-        $sheet->getStyle('C' . $initialProfitRow)->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID);
-        $sheet->getStyle('C' . $initialProfitRow)->getFill()->getStartColor()->setRGB('CCCCCC');
-        $sheet->getStyle('C' . $initialProfitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
-        $profitRow = $initialProfitRow + 1;
+        // $sheet->setCellValue('A' . $initialProfitRow, "No");
+        // $sheet->setCellValue('B' . $initialProfitRow, "Profit Center");
+        // $sheet->setCellValue('C' . $initialProfitRow, "Total");
+        // $sheet->getStyle('A' . $initialProfitRow)->getFont()->setBold(true);
+        // $sheet->getStyle('A' . $initialProfitRow)->getFont()->setSize(11);
+        // $sheet->getStyle('A' . $initialProfitRow)->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID);
+        // $sheet->getStyle('A' . $initialProfitRow)->getFill()->getStartColor()->setRGB('CCCCCC');
+        // $sheet->getStyle('A' . $initialProfitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
+        // $sheet->getStyle('B' . $initialProfitRow)->getFont()->setBold(true);
+        // $sheet->getStyle('B' . $initialProfitRow)->getFont()->setSize(11);
+        // $sheet->getStyle('B' . $initialProfitRow)->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID);
+        // $sheet->getStyle('B' . $initialProfitRow)->getFill()->getStartColor()->setRGB('CCCCCC');
+        // $sheet->getStyle('B' . $initialProfitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
+        // $sheet->getStyle('C' . $initialProfitRow)->getFont()->setBold(true);
+        // $sheet->getStyle('C' . $initialProfitRow)->getFont()->setSize(11);
+        // $sheet->getStyle('C' . $initialProfitRow)->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID);
+        // $sheet->getStyle('C' . $initialProfitRow)->getFill()->getStartColor()->setRGB('CCCCCC');
+        // $sheet->getStyle('C' . $initialProfitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
+        // $profitRow = $initialProfitRow + 1;
 
-        foreach ($dataPerProfitCenter as $profit) {
-            $sheet->setCellValue('A' . $profitRow, $numRow++);
-            $sheet->setCellValue('B' . $profitRow, $profit->nama_unit);
-            $sheet->getStyle('B' . $profitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_LEFT);
-            $sheet->setCellValue('C' . $profitRow, number_format($profit->total));
-            $sheet->getStyle('C' . $profitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
-            $profitRow++;
-        }
+        // foreach ($dataPerProfitCenter as $profit) {
+        //     $sheet->setCellValue('A' . $profitRow, $numRow++);
+        //     $sheet->setCellValue('B' . $profitRow, $profit->nama_unit);
+        //     $sheet->getStyle('B' . $profitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_LEFT);
+        //     $sheet->setCellValue('C' . $profitRow, number_format($profit->total));
+        //     $sheet->getStyle('C' . $profitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
+        //     $profitRow++;
+        // }
 
-        $sheet->getStyle('A' . $initialProfitRow . ':C' . ($profitRow - 1))->applyFromArray($styleArray);
-
+        // $sheet->getStyle('A' . $initialProfitRow . ':C' . ($profitRow - 1))->applyFromArray($styleArray);
 
         ob_end_clean();
         $writer = new Xlsx($spreadsheet);
@@ -229,43 +153,10 @@ class LaporanKeuanganController extends Controller
 
     public function jasaMedisData(Request $request)
     {
-        $tanggal_awal   = date('Y-m-d', strtotime($request->tanggal_awal));
-        $tanggal_akhir  = date('Y-m-d', strtotime($request->tanggal_akhir));
-        $dataJasaMedis  = DB::select(
-            "SELECT a.karyawan_id, b.name, c.*, d.nomor_rm, d.nama AS nama_pasien
-            FROM log_tindakan_karyawan a
-                INNER JOIN users b ON a.karyawan_id=b.id 
-                INNER JOIN log_tindakan c ON a.log_tindakan_id=c.id 
-                INNER JOIN pasien d ON c.pasien_id=d.id
-            WHERE a.sebagai LIKE 'Dokter%' AND LEFT(c.created_at,10)>='$tanggal_awal' AND
-                LEFT(c.created_at,10)<='$tanggal_akhir'
-            ORDER BY c.created_at DESC;"
-        );
+        $result =  $this->filterDataPenerimaanDanJasaMedis('datatable', $request, false, true);
 
-        $dataJasaMedisSum  = DB::select(
-            "SELECT sum(c.jasa_medis) AS total_jasa_medis
-            FROM log_tindakan_karyawan a
-                INNER JOIN users b ON a.karyawan_id=b.id 
-                INNER JOIN log_tindakan c ON a.log_tindakan_id=c.id 
-                INNER JOIN pasien d ON c.pasien_id=d.id
-            WHERE a.sebagai LIKE 'Dokter%' AND LEFT(c.created_at,10)>='$tanggal_awal' AND
-                LEFT(c.created_at,10)<='$tanggal_akhir';"
-        );
-
-        return Datatables::of($dataJasaMedis)
-            ->with('total_sum', (count($dataJasaMedisSum) == 0 ? 0 : $dataJasaMedisSum[0]->total_jasa_medis))
-            ->addColumn(
-                'tanggal',
-                function ($dataJasaMedis) {
-                    return date('Y-m-d', strtotime($dataJasaMedis->created_at));
-                }
-            )
-            ->addColumn(
-                'jasa_medis',
-                function ($dataJasaMedis) {
-                    return number_format($dataJasaMedis->jasa_medis);
-                }
-            )
+        return Datatables::of($result['data'])
+            ->with('total_sum', $result['summary'][0])
             ->addIndexColumn()
             ->make(true);
     }
@@ -293,27 +184,11 @@ class LaporanKeuanganController extends Controller
 
     public function jasaMedisDataExcel(Request $request)
     {
-        $tanggal_awal   = date('Y-m-d', strtotime($request->tanggal_awal));
-        $tanggal_akhir  = date('Y-m-d', strtotime($request->tanggal_akhir));
-        $tanggal_sekarang = Carbon::parse(date('Y-m-d'))->locale('id')->isoFormat('Do MMMM YYYY');
-        $dataJasaMedis  = DB::select(
-            "SELECT a.karyawan_id, b.name, c.*, d.nomor_rm, d.nama AS nama_pasien,
-            CASE
-                WHEN c.log_table='log_igd' THEN (SELECT li.log_pendaftaran_id FROM log_igd li WHERE li.id=c.log_id)
-                WHEN c.log_table='log_spesialist' THEN (SELECT ls.log_pendaftaran_id FROM log_spesialis ls WHERE ls.id=c.log_id)
-                WHEN c.log_table='log_rawat_inap' THEN (SELECT lri.log_pendaftaran_id FROM log_rawat_inap lri WHERE lri.id=c.log_id)
-                ELSE 0
-            END AS pendaftaran_id
-            FROM log_tindakan_karyawan a
-                    INNER JOIN users b ON a.karyawan_id=b.id 
-                    INNER JOIN log_tindakan c ON a.log_tindakan_id=c.id 
-                    INNER JOIN pasien d ON c.pasien_id=d.id
-            WHERE a.sebagai LIKE 'Dokter%' AND LEFT(c.created_at,10)>='$tanggal_awal' AND
-                LEFT(c.created_at,10)<='$tanggal_akhir'
-            ORDER BY b.name,c.created_at,pendaftaran_id;"
-        );
-        $tanggal_awal   = Carbon::parse(date('d-m-Y', strtotime($request->tanggal_awal)))->locale('id')->isoFormat('Do MMMM YYYY');
-        $tanggal_akhir   = Carbon::parse(date('d-m-Y', strtotime($request->tanggal_akhir)))->locale('id')->isoFormat('Do MMMM YYYY');
+        $result =  $this->filterDataPenerimaanDanJasaMedis('report', $request, false, true);
+
+        $tanggal_awal       = Carbon::parse(date('d-m-Y', strtotime($request->tanggal_awal)))->locale('id')->isoFormat('Do MMMM YYYY');
+        $tanggal_akhir      = Carbon::parse(date('d-m-Y', strtotime($request->tanggal_akhir)))->locale('id')->isoFormat('Do MMMM YYYY');
+        $tanggal_sekarang   = Carbon::parse(date('Y-m-d'))->locale('id')->isoFormat('Do MMMM YYYY');
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         header('Content-Disposition: attachment; filename="laporan_keuangan_jasa_medis_' . date('YmdHis') . '.xlsx"');
         $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load(public_path('template/template_laporan_keuangan_jasa_medis.xlsx'));
@@ -335,16 +210,13 @@ class LaporanKeuanganController extends Controller
         $row = 14 ;
         $index = 0;
 
-
-
-
-        foreach ($dataJasaMedis as $data) {
+        foreach ($result['data'] as $data) {
 
             if ($dokter == '') {
 
-                $dokter = $data->name;
+                $dokter = $data->dokter;
                 $title = explode(" ", $dokter);
-                $periode = substr($data->created_at, 0, 7);
+                $periode = substr($data->tanggal, 0, 7);
 
                 $this->headerExcelJasaMedis($spreadsheet, $index, $tanggal_awal, $tanggal_akhir);
                 if (str_word_count($dokter) == 1) {
@@ -371,9 +243,9 @@ class LaporanKeuanganController extends Controller
                 $spreadsheet->getActiveSheet()->getStyle('A'.($row+2).':C'.($row+2))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
                 $spreadsheet->getActiveSheet()->getStyle('F'.($row+2))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
                 $spreadsheet->getActiveSheet()->setCellValue('A'.($row+2), $nomor);
-                $spreadsheet->getActiveSheet()->setCellValue('B'.($row+2), date('d-m-Y', strtotime($data->created_at)));
+                $spreadsheet->getActiveSheet()->setCellValue('B'.($row+2), date('d-m-Y', strtotime($data->tanggal)));
                 $spreadsheet->getActiveSheet()->setCellValue('C'.($row+2), $data->nomor_rm);
-                $spreadsheet->getActiveSheet()->setCellValue('D'.($row+2), $data->nama_pasien);
+                $spreadsheet->getActiveSheet()->setCellValue('D'.($row+2), $data->nama);
                 $spreadsheet->getActiveSheet()->setCellValue('E'.($row+2), $data->nama_tindakan);
                 $spreadsheet->getActiveSheet()->setCellValue('F'.($row+2), number_format($data->jasa_medis));//isi data
 
@@ -381,7 +253,7 @@ class LaporanKeuanganController extends Controller
                 $row = $row + 3;
                 $nomor++;
             
-            } elseif ($data->name != $dokter) {
+            } elseif ($data->dokter != $dokter) {
                 $total += $subTotal;
                 $spreadsheet->getActiveSheet()->getStyle('A'.$row.':F'.($row+1))->applyFromArray($borderArray);
                 $spreadsheet->getActiveSheet()->mergeCells('A'.$row.':E'.$row)->setCellValue('A'.$row, 'Sub Total');
@@ -400,13 +272,13 @@ class LaporanKeuanganController extends Controller
                 $spreadsheet->getActiveSheet()->mergeCells('B'.($row+4).':D'.($row+11))->setCellValue('B'.($row+4), $dokter);
                 $spreadsheet->getActiveSheet()->mergeCells('E'.($row+4).':F'.($row+11))->setCellValue('E'.($row+4), 'drg. H. Benni Benyamin, M. Biotech');
 
-                $dokter = $data->name;
+                $dokter = $data->dokter;
                 $title = explode(" ", $dokter);
                 $row = 14;
                 $nomor = 1; 
                 $total = 0; 
                 $subTotal = 0; 
-                $periode = substr($data->created_at, 0, 7);
+                $periode = substr($data->tanggal, 0, 7);
                 $index++;
 
                 $spreadsheet->createSheet();
@@ -436,9 +308,9 @@ class LaporanKeuanganController extends Controller
                 $spreadsheet->getActiveSheet()->getStyle('A'.($row+2).':C'.($row+2))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
                 $spreadsheet->getActiveSheet()->getStyle('F'.($row+2))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
                 $spreadsheet->getActiveSheet()->setCellValue('A'.($row+2), $nomor);
-                $spreadsheet->getActiveSheet()->setCellValue('B'.($row+2), date('d-m-Y', strtotime($data->created_at)));
+                $spreadsheet->getActiveSheet()->setCellValue('B'.($row+2), date('d-m-Y', strtotime($data->tanggal)));
                 $spreadsheet->getActiveSheet()->setCellValue('C'.($row+2), $data->nomor_rm);
-                $spreadsheet->getActiveSheet()->setCellValue('D'.($row+2), $data->nama_pasien);
+                $spreadsheet->getActiveSheet()->setCellValue('D'.($row+2), $data->nama);
                 $spreadsheet->getActiveSheet()->setCellValue('E'.($row+2), $data->nama_tindakan);
                 $spreadsheet->getActiveSheet()->setCellValue('F'.($row+2), number_format($data->jasa_medis));//isi data
                 
@@ -446,9 +318,9 @@ class LaporanKeuanganController extends Controller
                 $row = $row+3;
                 $nomor++;
             } else {
-                $dokter = $data->name;
-                if ($periode <> substr($data->created_at, 0, 7)) {
-                    $periode = substr($data->created_at, 0, 7);
+                $dokter = $data->dokter;
+                if ($periode <> substr($data->tanggal, 0, 7)) {
+                    $periode = substr($data->tanggal, 0, 7);
                     $spreadsheet->getActiveSheet()->getStyle('A'.$row.':F'.($row))->applyFromArray($borderArray);
                     $spreadsheet->getActiveSheet()->mergeCells('A'.$row.':E'.$row)->setCellValue('A'.$row, 'Sub Total');
                     $spreadsheet->getActiveSheet()->getStyle('A'.$row.':F'.($row+1))->getFont()->setBold(true);
@@ -475,9 +347,9 @@ class LaporanKeuanganController extends Controller
                     $spreadsheet->getActiveSheet()->getStyle('A'.($row+2).':C'.($row+2))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
                     $spreadsheet->getActiveSheet()->getStyle('F'.($row+2))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
                     $spreadsheet->getActiveSheet()->setCellValue('A'.($row+2), $nomor);
-                    $spreadsheet->getActiveSheet()->setCellValue('B'.($row+2), date('d-m-Y', strtotime($data->created_at)));
+                    $spreadsheet->getActiveSheet()->setCellValue('B'.($row+2), date('d-m-Y', strtotime($data->tanggal)));
                     $spreadsheet->getActiveSheet()->setCellValue('C'.($row+2), $data->nomor_rm);
-                    $spreadsheet->getActiveSheet()->setCellValue('D'.($row+2), $data->nama_pasien);
+                    $spreadsheet->getActiveSheet()->setCellValue('D'.($row+2), $data->nama);
                     $spreadsheet->getActiveSheet()->setCellValue('E'.($row+2), $data->nama_tindakan);
                     $spreadsheet->getActiveSheet()->setCellValue('F'.($row+2), number_format($data->jasa_medis));//isi data
 
@@ -486,14 +358,14 @@ class LaporanKeuanganController extends Controller
                     $nomor++;
                     $row = $row+2 ;
                 } else {
-                    $periode = substr($data->created_at, 0, 7);
+                    $periode = substr($data->tanggal, 0, 7);
                     $spreadsheet->getActiveSheet()->getStyle('A'.($row).':F'.($row))->applyFromArray($borderArray); //isi data
                     $spreadsheet->getActiveSheet()->getStyle('A'.($row).':C'.($row))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
                     $spreadsheet->getActiveSheet()->getStyle('F'.($row))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
                     $spreadsheet->getActiveSheet()->setCellValue('A'.($row), $nomor);
-                    $spreadsheet->getActiveSheet()->setCellValue('B'.($row), date('d-m-Y', strtotime($data->created_at)));
+                    $spreadsheet->getActiveSheet()->setCellValue('B'.($row), date('d-m-Y', strtotime($data->tanggal)));
                     $spreadsheet->getActiveSheet()->setCellValue('C'.($row), $data->nomor_rm);
-                    $spreadsheet->getActiveSheet()->setCellValue('D'.($row), $data->nama_pasien);
+                    $spreadsheet->getActiveSheet()->setCellValue('D'.($row), $data->nama);
                     $spreadsheet->getActiveSheet()->setCellValue('E'.($row), $data->nama_tindakan);
                     $spreadsheet->getActiveSheet()->setCellValue('F'.($row), number_format($data->jasa_medis));//isi data
 
@@ -695,5 +567,69 @@ class LaporanKeuanganController extends Controller
         $html2pdf->output($filename);
     }
 
-    
+    public function filterDataPenerimaanDanJasaMedis($type = null, $request, $klinikIntegrasi = false, $jasaMedis = false) 
+    {
+        $unit_id = $request->unit_id;
+        $tanggal_awal = date('Y-m-d', strtotime($request->tanggal_awal));
+        $tanggal_akhir = date('Y-m-d', strtotime($request->tanggal_akhir));
+        $addFilters = "";
+        if ($klinikIntegrasi == false) {
+            $addFilters .= " AND c.unit<>'Klinik Integrasi' ";
+        } else {
+            $addFilters .= " AND c.unit='Klinik Integrasi' ";
+        }
+
+        if ($unit_id != null) {
+            $addFilters .= " AND b.unit_id=$unit_id ";
+        }
+
+        if ($jasaMedis == true) {
+            $addFilters .= " AND f.sebagai LIKE 'Dokter%' ";
+        }
+
+        $dataPendapatan = DB::select(
+            "SELECT a.id, DATE_FORMAT(a.created_at, '%Y-%m-%d') AS tanggal, c.unit, e.nama, d.nomor_rm, d.nama, f.karyawan_id, g.name AS dokter,
+                a.kode_tindakan, a.nama_tindakan, a.fixed_cost, a.variable_cost, a.total_cost, a.laba,
+                a.diskon_laba_pr, a.diskon_laba_rp, a.jasa_medis, a.diskon_jasa_medis_pr, a.diskon_jasa_medis_rp,
+                a.harga_jual, a.tarif, a.tarif_pembulatan
+            FROM log_tindakan a
+                INNER JOIN riwayat_pasien b ON a.log_pendaftaran_id=b.log_pendaftaran_id
+                    AND a.log_type=b.log_type AND a.log_table=b.log_table AND a.log_id=b.log_id
+                INNER JOIN master_unit c ON b.unit_id = c.id
+                INNER JOIN master_departemen e ON c.departemen_id = e.id
+                INNER JOIN pasien d ON a.pasien_id = d.id
+                LEFT JOIN (log_tindakan_karyawan f INNER JOIN users g ON f.karyawan_id = g.id)
+                    ON a.id = f.log_tindakan_id AND f.sebagai LIKE 'Dokter%'
+            WHERE LEFT(a.created_at, 10)>='$tanggal_awal' AND LEFT(a.created_at, 10)<='$tanggal_akhir' 
+            " . $addFilters . " ORDER BY a.log_pendaftaran_id;"
+        );
+
+        if ($type == 'datatable') {
+            $dataPendapatanSummary = DB::select(
+                "SELECT COUNT(a.kode_tindakan) AS sum_tindakan, SUM(a.fixed_cost) AS sum_fixed_cost, 
+                    SUM(a.variable_cost) AS sum_variable_cost, SUM(a.total_cost) AS sum_total_cost, 
+                    SUM(a.laba) AS sum_laba, SUM(a.diskon_laba_rp) AS sum_diskon_laba_rp, 
+                    SUM(a.jasa_medis) AS sum_jasa_medis, SUM(a.diskon_jasa_medis_rp) AS sum_diskon_jasa_medis,
+                    SUM(a.harga_jual) AS sum_harga_jual, SUM(a.tarif) AS sum_tarif, 
+                    SUM(a.tarif_pembulatan) AS sum_tarif_pembulatan
+                FROM log_tindakan a
+                    INNER JOIN riwayat_pasien b ON a.log_pendaftaran_id=b.log_pendaftaran_id
+                        AND a.log_type=b.log_type AND a.log_table=b.log_table AND a.log_id=b.log_id
+                    INNER JOIN master_unit c ON b.unit_id = c.id
+                    INNER JOIN master_departemen e ON c.departemen_id = e.id
+                    INNER JOIN pasien d ON a.pasien_id = d.id
+                    LEFT JOIN (log_tindakan_karyawan f INNER JOIN users g ON f.karyawan_id = g.id)
+                        ON a.id = f.log_tindakan_id AND f.sebagai LIKE 'Dokter%'
+                WHERE LEFT(a.created_at, 10)>='$tanggal_awal' AND LEFT(a.created_at, 10)<='$tanggal_akhir'
+                " . $addFilters . ";"
+            );
+        }
+
+        $result = array(
+            'data' => $dataPendapatan,
+            'summary' => $type == 'datatable' ? $dataPendapatanSummary : []
+        );
+
+        return $result;
+    }
 }
