@@ -31,65 +31,72 @@
 <body style="font-size: 14px;">
     <table cellpadding="0" cellspacing="0" style="padding-left: 30px;">
       <tr>
-        <td style="width: 90px; ">
+        <td style="width: 100px;">
             <img src="assets/img/logo.png" style="width: 90px; margin: 10px;">
         </td>
-        <td style="width: 630px; "> 
+        <td style="width: 550px;"> 
             <table>
                 <tr>
-                    <td style="text-align: center; width: 630px; color:#af5088; font-weight: bold; font-size: 20px;">RUMAH SAKIT ISLAM GIGI DAN MULUT SULTAN AGUNG
+                    <td style="text-align: center; width: 550px; color:#af5088; font-weight: bold; font-size:18px;">RUMAH SAKIT ISLAM GIGI DAN MULUT SULTAN AGUNG
                     </td>
                 </tr>
                 <tr>
-                    <td style="text-align: center; width: 630px; font-weight: bold; color:#059555; font-size: 16px; ">UNIVERSITAS ISLAM SULTAN AGUNG (UNISSULA)
+                    <td style="text-align: center; width: 550px; font-weight: bold; color:#059555; font-size: 16px; ">UNIVERSITAS ISLAM SULTAN AGUNG (UNISSULA)
                     </td>
                 </tr>
                 <tr>
-                    <td style="text-align: center; width: 630px; font-size: 14px;">JL. Raya Kaligawe Km.4 50112 Telp. (024) 6581803</td>
+                    <td style="text-align: center; width: 550px; font-size: 14px;">JL. Raya Kaligawe Km.4 50112 Telp. (024) 6581803</td>
                 </tr>
                 <tr>
-                    <td style="text-align: center; width: 630px; font-size: 12px;"> <u style="color: blue;">email : rsigm@unissula.ac.id </u>  web : rsigm.unissula.ac.id</td>
+                    <td style="text-align: center; width: 550px; font-size: 12px;"> <u style="color: blue;">email : rsigm@unissula.ac.id </u>  web : rsigm.unissula.ac.id</td>
                 </tr>
             </table>
         </td>
       </tr>
       <tr>
         <td colspan="2">
-          <table style="margin-bottom: 10px;">
+          <table style="margin-bottom: 10px; width: 700px;">
             <tr> 
-                <td colspan="2" style="border-radius: 10px; border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; width: 720px; margin: 5px;"> <b style="margin-left: 10px;">a leading islamic dental education and service</b> </td>
+                <td colspan="2" style="border-radius: 10px; border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; width:660px; margin: 5px;"> <b style="margin-left: 10px;">a leading islamic dental education and service</b> </td>
             </tr>
           </table>
         </td>
       </tr>
       <tr>
-        <td colspan="2" style="border: 0px solid black; padding: 5px; color:black; font-size: 16px; font-weight: bold; text-align: center;">
+        <td colspan="2" style="padding: 5px; color:black; font-size: 16px; font-weight: bold; text-align: center;">
           FORMULIR PENDAFTARAN PASIEN
         </td>
       </tr>
       <tr> 
-        <td colspan="2" style="padding: 10px;"> 
+        <td colspan="2"> 
           <table>
                 <tr>
-                  <td style="width: 225px; text-align: center;">
+                  <td style="width: 165px; text-align: center; height: 40px;">
                         @if($data->instalasi_id == '2')
                           <img src="images/check.png" style="width: 15px; margin-right: 5px;"> Rawat Jalan
                         @else 
                         <img src="images/uncheck.png" style="width: 15px; margin-right: 5px;"> Rawat Jalan
                         @endif
                   </td>
-                  <td style="width: 225px; text-align: center;">
+                  <td style="width: 165px; text-align: center;">
                        @if($data->instalasi_id == '3')
                           <img src="images/check.png" style="width: 15px; margin-right: 5px;"> Rawat Inap
                        @else 
                          <img src="images/uncheck.png" style="width: 15px; margin-right: 5px;"> Rawat Inap
                        @endif
                   </td>
-                  <td style="width: 225px; text-align: center;">
+                  <td style="width: 165px; text-align: center;">
                     @if($data->instalasi_id == '1')
                         <img src="images/check.png" style="width: 15px; margin-right: 5px;"> IGD
                     @else 
                        <img src="images/uncheck.png" style="width: 15px; margin-right: 5px;"> IGD
+                    @endif
+                  </td>
+                  <td style="width: 165px; text-align: center;">
+                    @if($data->instalasi_id == '4')
+                        <img src="images/check.png" style="width: 15px; margin-right: 5px;"> Klinik Integrasi
+                    @else 
+                       <img src="images/uncheck.png" style="width: 15px; margin-right: 5px;"> Klinik Integrasi
                     @endif
                   </td>
                 </tr>
@@ -244,7 +251,7 @@
         <td colspan="2" style="padding-left: 10px; font-weight: bold; font-size: 14px;"> II. DATA PENDUKUNG </td>
       </tr>
       <tr>
-        <td colspan="2" style="padding: 20px;">
+        <td colspan="2" style="padding-left: 20px;">
           <table>
             <tr>
               <td style="width: 200px;">PENANGGUNG JAWAB</td>
@@ -307,14 +314,14 @@
         <td colspan="2">
           <table>
             <tr>
-              <td style="width: 240px; text-align: center;"></td>
-              <td style="width: 240px; text-align: center;"></td>
-              <td style="width: 240px; text-align: center;">SEMARANG, {{ Carbon\Carbon::create(date('Y-m-d', strtotime($data->created_at)))->locale('id')->isoFormat('Do MMMM YYYY') }}</td>
+              <td style="width: 225px; text-align: center;"></td>
+              <td style="width: 225px; text-align: center;"></td>
+              <td style="width: 225px; text-align: center;">SEMARANG, {{ Carbon\Carbon::create(date('Y-m-d', strtotime($data->created_at)))->locale('id')->isoFormat('Do MMMM YYYY') }}</td>
             </tr>
             <tr>
-              <td style="width: 240px; text-align: center;"></td>
-              <td style="width: 240px; text-align: center;"></td>
-              <td style="width: 240px; text-align: center;">TTD</td>
+              <td style="width: 225px; text-align: center;"></td>
+              <td style="width: 225px; text-align: center;"></td>
+              <td style="width: 225px; text-align: center;">TTD</td>
             </tr>
             <tr>
               <td style="height: 70px;"></td>
@@ -322,8 +329,8 @@
               <td style="height: 70px;"></td>
             </tr>
             <tr>
-              <td style="width: 240px; text-align: center;"></td>
-              <td style="width: 240px; text-align: center;"></td>
+              <td style="width: 225px; text-align: center;"></td>
+              <td style="width: 225px; text-align: center;"></td>
               <td><hr></td>
             </tr>
           </table>
@@ -333,12 +340,11 @@
   <page_footer>
     <table>
       <tr>
-        <td>
-          <p>Dicetak tanggal: {{ $data->printDate }}, Oleh:  {{ $data->printedBy }}</p>
+        <td style="width: 370px;">
+          Dicetak tanggal: {{ $data->printDate }}, Oleh:  {{ $data->printedBy }}
         </td>
-        <td style="width: 300px;"></td>
-        <td>
-          <p>Halaman [[page_cu]] Dari [[page_nb]]</p>
+        <td style="text-align: right; width: 370px;">
+          Halaman [[page_cu]] Dari [[page_nb]]
         </td>
       </tr>
     </table>
