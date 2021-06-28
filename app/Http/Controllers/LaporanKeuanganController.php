@@ -567,16 +567,108 @@ class LaporanKeuanganController extends Controller
         $html2pdf->output($filename);
     }
 
-    public function filterDataPenerimaanDanJasaMedis($type = null, $request, $klinikIntegrasi = false, $jasaMedis = false) 
+    public function bukuBesar($bulan = null, $tahun = null)
+    {
+        $tanggalAwal = ($bulan != null && $tahun != null) ? Carbon::createFromDate($tahun, $bulan)->firstOfMonth()->format('Y-m-d') : null;
+        $tanggalAkhir = ($bulan != null && $tahun != null) ? Carbon::createFromDate($tahun, $bulan)->lastOfMonth()->format('Y-m-d') : null;
+
+        return view('pages.laporan_keuangan.laporan_keuangan_buku_besar', compact('tanggalAwal', 'tanggalAkhir'));
+    }
+
+    public function bukuBesarData(Request $request)
+    {
+        $result =  $this->filterDataPenerimaanDanJasaMedis('datatable', $request, null);
+
+        return Datatables::of($result['data'])
+            ->with('total_sum', $result['summary'][0])
+            ->addIndexColumn()
+            ->make(true);
+    }
+
+    public function bukuBesarDataExcel(Request $request)
+    {
+        $result =  $this->filterDataPenerimaanDanJasaMedis('report', $request, null);
+
+        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        header('Content-Disposition: attachment; filename="laporan_keuangan_buku_besar_' . date('YmdHis') . '.xlsx"');
+        $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load(public_path('template/template_laporan_keuangan_buku_besar.xlsx'));
+
+        $sheet = $spreadsheet->setActiveSheetIndex(0);
+        $sheet->setCellValue('A9', 'Periode : ' . Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY') . " s.d " . Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY'));
+        $number                 = 1;
+        $sum_total_cost         = 0;
+        $sum_laba2              = 0;
+        $sum_jasa_medis2        = 0;
+        $sum_tarif              = 0;
+        $sum_tarif_pembulatan   = 0;
+        foreach ($spreadsheet->getActiveSheet()->getRowDimensions() as $rd) {
+            $rd->setRowHeight(-1);
+        }
+        foreach ($result['data'] as $content) {
+            $row = 10 + $number;
+            $sheet->setCellValue('A' . $row, $number);
+            $sheet->setCellValue('B' . $row, Carbon::parse($content->tanggal)->locale('id')->isoFormat('Do MMMM YYYY'));
+            $sheet->setCellValue('C' . $row, $content->unit);
+            $sheet->setCellValue('D' . $row, $content->nomor_rm);
+            $sheet->setCellValue('E' . $row, $content->nama);
+            $sheet->setCellValue('F' . $row, $content->dokter);
+            $sheet->setCellValue('G' . $row, $content->kode_tindakan);
+            $sheet->setCellValue('H' . $row, $content->nama_tindakan);
+            $sheet->setCellValue('I' . $row, $content->total_cost);
+            $sheet->setCellValue('J' . $row, $content->laba2);
+            $sheet->setCellValue('K' . $row, $content->jasa_medis2);
+            $sheet->setCellValue('L' . $row, $content->tarif);
+            $sheet->setCellValue('M' . $row, $content->tarif_pembulatan);
+            $number++;
+            $sum_total_cost         = $sum_total_cost + $content->total_cost;
+            $sum_laba2              = $sum_laba2 + $content->laba2;
+            $sum_jasa_medis2        = $sum_jasa_medis2 + $content->jasa_medis2;
+            $sum_tarif              = $sum_tarif + $content->tarif;
+            $sum_tarif_pembulatan   = $sum_tarif_pembulatan + $content->tarif_pembulatan;
+        }
+        $row = 10 + $number;
+        $sheet->mergeCells('A' . $row . ':H' . $row);
+        $sheet->setCellValue('A' . $row, 'Total');
+        $sheet->getStyle('A' . $row)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
+        $sheet->setCellValue('I' . $row, $sum_total_cost);
+        $sheet->setCellValue('J' . $row, $sum_laba2);
+        $sheet->setCellValue('K' . $row, $sum_jasa_medis2);
+        $sheet->setCellValue('L' . $row, $sum_tarif);
+        $sheet->setCellValue('M' . $row, $sum_tarif_pembulatan);
+        $sheet->getStyle('A' . $row . ':M' . $row)->getFont()->setBold(true);
+        $sheet->getStyle('A' . $row . ':M' . $row)->getFont()->setSize(11);
+
+        $styleArray = [
+            'borders' => [
+                'allBorders' => [
+                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN
+                ],
+            ]
+        ];
+        $sheet->getStyle('A11:M' . $row)->applyFromArray($styleArray);
+
+        ob_end_clean();
+        $writer = new Xlsx($spreadsheet);
+        $writer->save('php://output');
+        exit;
+    }
+
+    public function filterDataPenerimaanDanJasaMedis($type = null, $request, $klinikIntegrasi = null, $jasaMedis = false) 
     {
         $unit_id = $request->unit_id;
         $tanggal_awal = date('Y-m-d', strtotime($request->tanggal_awal));
         $tanggal_akhir = date('Y-m-d', strtotime($request->tanggal_akhir));
         $addFilters = "";
-        if ($klinikIntegrasi == false) {
-            $addFilters .= " AND c.unit<>'Klinik Integrasi' ";
-        } else {
-            $addFilters .= " AND c.unit='Klinik Integrasi' ";
+        switch ($klinikIntegrasi) {
+            case null:
+                // nothing
+                break;
+            case true:
+                $addFilters .= " AND c.unit='Klinik Integrasi' ";
+                break;
+            case false:
+                $addFilters .= " AND c.unit<>'Klinik Integrasi' ";
+                break;
         }
 
         if ($unit_id != null) {
@@ -591,7 +683,8 @@ class LaporanKeuanganController extends Controller
             "SELECT a.id, DATE_FORMAT(a.created_at, '%Y-%m-%d') AS tanggal, c.unit, e.nama, d.nomor_rm, d.nama, f.karyawan_id, g.name AS dokter,
                 a.kode_tindakan, a.nama_tindakan, a.fixed_cost, a.variable_cost, a.total_cost, a.laba,
                 a.diskon_laba_pr, a.diskon_laba_rp, a.jasa_medis, a.diskon_jasa_medis_pr, a.diskon_jasa_medis_rp,
-                a.harga_jual, a.tarif, a.tarif_pembulatan
+                a.harga_jual, a.tarif, a.tarif_pembulatan, (a.laba - a.diskon_laba_rp) AS laba2, 
+                (a.jasa_medis - a.diskon_jasa_medis_rp) AS jasa_medis2
             FROM log_tindakan a
                 INNER JOIN riwayat_pasien b ON a.log_pendaftaran_id=b.log_pendaftaran_id
                     AND a.log_type=b.log_type AND a.log_table=b.log_table AND a.log_id=b.log_id
@@ -611,7 +704,9 @@ class LaporanKeuanganController extends Controller
                     SUM(a.laba) AS sum_laba, SUM(a.diskon_laba_rp) AS sum_diskon_laba_rp, 
                     SUM(a.jasa_medis) AS sum_jasa_medis, SUM(a.diskon_jasa_medis_rp) AS sum_diskon_jasa_medis,
                     SUM(a.harga_jual) AS sum_harga_jual, SUM(a.tarif) AS sum_tarif, 
-                    SUM(a.tarif_pembulatan) AS sum_tarif_pembulatan
+                    SUM(a.tarif_pembulatan) AS sum_tarif_pembulatan,
+                    SUM(a.laba - a.diskon_laba_rp) AS sum_laba2, 
+                    SUM(a.jasa_medis - a.diskon_jasa_medis_rp) AS sum_jasa_medis2 
                 FROM log_tindakan a
                     INNER JOIN riwayat_pasien b ON a.log_pendaftaran_id=b.log_pendaftaran_id
                         AND a.log_type=b.log_type AND a.log_table=b.log_table AND a.log_id=b.log_id

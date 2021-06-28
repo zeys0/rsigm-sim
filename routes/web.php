@@ -510,6 +510,15 @@ Route::group(
                                 Route::get('/{bulan?}/{tahun?}', 'LaporanKeuanganController@klinikIntegrasi');
                             }
                         );
+
+                        Route::prefix('bukuBesar')->group(
+                            function () {
+                                Route::post('data', 'LaporanKeuanganController@bukuBesarData');
+                                Route::get('dataPdf', 'LaporanKeuanganController@bukuBesarDataPdf');
+                                Route::get('dataExcel', 'LaporanKeuanganController@bukuBesarDataExcel');
+                                Route::get('/{bulan?}/{tahun?}', 'LaporanKeuanganController@bukuBesar');
+                            }
+                        );
                     }
                 );
             }
