@@ -6,7 +6,7 @@ use App\LogTindakan;
 use Illuminate\Http\Request;
 use App\MasterTindakan;
 use App\MasterTarif;
-use DataTable;
+use App\RiwayatPasien;
 use DB;
 use Yajra\DataTables\Facades\DataTables;
 use App\Helpers\CustomHelpers;
@@ -330,19 +330,34 @@ class TindakanController extends Controller
     public function updateDiskonLogTindakanByID(Request $request) 
     {
         try {
-            $updateResult = LogTindakan::where('id', '=', $request->log_tindakan_id)
+            $updateResult = LogTindakan::where('id', '=', $request->log_tindakan_id);
+            $data = $updateResult->first();
+            $result = $updateResult->update(
+                [
+                    'diskon_laba_pr' => CustomHelpers::parseNumber($request->diskon_rsigm_pr),
+                    'diskon_laba_rp' => CustomHelpers::parseNumber($request->diskon_rsigm_rp),
+                    'diskon_jasa_medis_pr' => CustomHelpers::parseNumber($request->diskon_jasa_medis_pr),
+                    'diskon_jasa_medis_rp' => CustomHelpers::parseNumber($request->diskon_jasa_medis_rp),
+                    'tarif' => CustomHelpers::parseNumber($request->tarif_akhir),
+                    'tarif_pembulatan' => CustomHelpers::parseNumber($request->tarif_pembulatan)
+                ]
+            );
+            
+            // simpan data total cost
+            $total_cost = LogTindakan::where('log_type', '=', $data->log_type)
+                ->where('log_id', '=', $data->log_id)
+                ->where('log_pendaftaran_id', '=', $data->log_pendaftaran_id)
+                ->sum('tarif_pembulatan');
+            RiwayatPasien::where('log_pendaftaran_id', '=', $data->log_pendaftaran_id)
+                ->where('log_type', '=', $data->log_type)
+                ->where('log_id', '=',  $data->log_id)
                 ->update(
                     [
-                        'diskon_laba_pr' => CustomHelpers::parseNumber($request->diskon_rsigm_pr),
-                        'diskon_laba_rp' => CustomHelpers::parseNumber($request->diskon_rsigm_rp),
-                        'diskon_jasa_medis_pr' => CustomHelpers::parseNumber($request->diskon_jasa_medis_pr),
-                        'diskon_jasa_medis_rp' => CustomHelpers::parseNumber($request->diskon_jasa_medis_rp),
-                        'tarif' => CustomHelpers::parseNumber($request->tarif_akhir),
-                        'tarif_pembulatan' => CustomHelpers::parseNumber($request->tarif_pembulatan)
+                        'total_cost' => $total_cost
                     ]
                 );
 
-            if ($updateResult) {
+            if ($result) {
                 $response = [
                     'status' => true,
                     'message' => 'Request data sukses.',

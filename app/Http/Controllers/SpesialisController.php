@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Users;
-use App\LogSpesialis;
 use App\MasterTindakan;
 use App\MasterSpesialis;
 use App\MasterSpesialisTindakan;
@@ -18,8 +17,6 @@ use Illuminate\Http\Request;
 use App\Http\Responses\SpesialisFormResponse;
 use App\MasterTarif;
 use Illuminate\Support\Facades\DB;
-use Spipu\Html2Pdf\Tag\Svg\Rect;
-use Yajra\DataTables\Contracts\DataTable;
 use Yajra\DataTables\Facades\DataTables;
 
 class SpesialisController extends Controller
