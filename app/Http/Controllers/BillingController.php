@@ -47,15 +47,6 @@ use Yajra\DataTables\DataTables;
 
 class BillingController extends Controller
 {
-
-    public function testSendMail() 
-    {
-        $mail = [
-            'logDeposit' => '',
-            'user' => ''
-        ];
-        $test = SendEmailServices::sendMail('m.choeroni1988@gmail.com', $mail);
-    }
     
     /**
      * Fungsi untuk menyimpan data billing dan mengupdate total cost

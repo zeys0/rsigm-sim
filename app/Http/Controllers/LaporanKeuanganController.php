@@ -26,7 +26,7 @@ class LaporanKeuanganController extends Controller
 
     public function penerimaanData(Request $request)
     {
-        $result =  $this->filterDataPenerimaanDanJasaMedis('datatable', $request);
+        $result =  $this->filterDataPenerimaanDanJasaMedis('datatable', $request, 'Tidak', false);
 
         return Datatables::of($result['data'])
             ->with('total_sum', $result['summary'][0])
@@ -36,7 +36,7 @@ class LaporanKeuanganController extends Controller
 
     public function pendapatanDataExcel(Request $request)
     {
-        $result =  $this->filterDataPenerimaanDanJasaMedis('report', $request);
+        $result =  $this->filterDataPenerimaanDanJasaMedis('report', $request, 'Tidak', false);
 
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         header('Content-Disposition: attachment; filename="laporan_keuangan_penerimaan_' . date('YmdHis') . '.xlsx"');
@@ -153,7 +153,7 @@ class LaporanKeuanganController extends Controller
 
     public function jasaMedisData(Request $request)
     {
-        $result =  $this->filterDataPenerimaanDanJasaMedis('datatable', $request, false, true);
+        $result =  $this->filterDataPenerimaanDanJasaMedis('datatable', $request, 'Tidak', true);
 
         return Datatables::of($result['data'])
             ->with('total_sum', $result['summary'][0])
@@ -184,7 +184,7 @@ class LaporanKeuanganController extends Controller
 
     public function jasaMedisDataExcel(Request $request)
     {
-        $result =  $this->filterDataPenerimaanDanJasaMedis('report', $request, false, true);
+        $result =  $this->filterDataPenerimaanDanJasaMedis('report', $request, 'Tidak', true);
 
         $tanggal_awal       = Carbon::parse(date('d-m-Y', strtotime($request->tanggal_awal)))->locale('id')->isoFormat('Do MMMM YYYY');
         $tanggal_akhir      = Carbon::parse(date('d-m-Y', strtotime($request->tanggal_akhir)))->locale('id')->isoFormat('Do MMMM YYYY');
@@ -577,7 +577,7 @@ class LaporanKeuanganController extends Controller
 
     public function bukuBesarData(Request $request)
     {
-        $result =  $this->filterDataPenerimaanDanJasaMedis('datatable', $request, null);
+        $result =  $this->filterDataPenerimaanDanJasaMedis('datatable', $request, 'Semua');
 
         return Datatables::of($result['data'])
             ->with('total_sum', $result['summary'][0])
@@ -587,7 +587,7 @@ class LaporanKeuanganController extends Controller
 
     public function bukuBesarDataExcel(Request $request)
     {
-        $result =  $this->filterDataPenerimaanDanJasaMedis('report', $request, null);
+        $result =  $this->filterDataPenerimaanDanJasaMedis('report', $request, 'Semua');
 
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         header('Content-Disposition: attachment; filename="laporan_keuangan_buku_besar_' . date('YmdHis') . '.xlsx"');
@@ -653,20 +653,20 @@ class LaporanKeuanganController extends Controller
         exit;
     }
 
-    public function filterDataPenerimaanDanJasaMedis($type = null, $request, $klinikIntegrasi = null, $jasaMedis = false) 
+    public function filterDataPenerimaanDanJasaMedis($type = null, $request, $klinikIntegrasi = 'Tidak', $jasaMedis = false) 
     {
         $unit_id = $request->unit_id;
         $tanggal_awal = date('Y-m-d', strtotime($request->tanggal_awal));
         $tanggal_akhir = date('Y-m-d', strtotime($request->tanggal_akhir));
         $addFilters = "";
         switch ($klinikIntegrasi) {
-            case null:
+            case 'Semua':
                 // nothing
                 break;
-            case true:
+            case 'Ya':
                 $addFilters .= " AND c.unit='Klinik Integrasi' ";
                 break;
-            case false:
+            case 'Tidak':
                 $addFilters .= " AND c.unit<>'Klinik Integrasi' ";
                 break;
         }

@@ -11,8 +11,6 @@ Route::get(
     }
 );
 
-Route::get('/testSendMail', 'BillingController@testSendMail');
-
 Route::prefix('pendaftaranOnline')->group(
     function () {
         Route::get('/', 'PendaftaranTmpController@index');

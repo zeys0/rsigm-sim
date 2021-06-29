@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
 
 use App\Http\Requests\PendaftaranRequest;
 use App\Http\Requests\PendaftaranLuarRequest;
@@ -24,12 +23,9 @@ use App\Repositories\LogPendaftaranRepository;
 
 use App\Services\PendaftaranService;
 use App\Services\IgdService;
-use App\Services\RadiologiService;
 use App\Services\MasterDataService;
 use App\Helpers\CustomHelpers;
-use App\Services\DatatableService;
 
-use App\User;
 use App\Users;
 use App\Pasien;
 use App\LogPendaftaran;
@@ -138,7 +134,6 @@ class PendaftaranController extends Controller
                 }
             )
             ->first();
-
         $unitRadiologi        = MasterUnit::where('deleted_at', '=', null)
             ->whereHas(
                 'master_departemen',
@@ -181,13 +176,13 @@ class PendaftaranController extends Controller
 
         if ($pasienType != 'all') {
             $dataPendaftaranPasien = LogPendaftaran::whereDate('datetime', '>=', $tanggalAwal)
-                ->whereDate('datetime','<=', $tanggalAkhir)
+                ->whereDate('datetime', '<=', $tanggalAkhir)
                 ->where('pasien_type', $pasienType)
                 ->with(['pasien', 'pasien_luar'])
                 ->with('master_instalasi');
         } else {
             $dataPendaftaranPasien = LogPendaftaran::whereDate('datetime', '>=', $tanggalAwal)
-                ->whereDate('datetime','<=', $tanggalAkhir)
+                ->whereDate('datetime', '<=', $tanggalAkhir)
                 ->with(['pasien', 'pasien_luar'])
                 ->with('master_instalasi');
         }

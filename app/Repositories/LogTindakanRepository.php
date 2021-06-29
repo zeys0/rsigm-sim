@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use App\LogTindakan;
 use App\LogTindakanKaryawan;
+use App\RiwayatPasien;
 
 class LogTindakanRepository
 {
@@ -14,7 +15,7 @@ class LogTindakanRepository
             DB::beginTransaction();
             $LogTindakanId  = LogTindakan::create(
                 [ 
-                    'log_pendaftaran_id' => $dataTindakan['log_pendaftaran_id'],
+                    'log_pendaftaran_id'=> $dataTindakan['log_pendaftaran_id'],
                     'log_type'          => 'Radiologi',
                     'log_table'         => 'log_radiologi',
                     'tindakan_id'       => $dataTindakan['tindakan_id'],
@@ -37,12 +38,19 @@ class LogTindakanRepository
                 ]
             );
 
-            $response = array(
-                'status' => true,
-                'message' => 'insert data sukses.',
-                'note' => '',
-            );
-
+            if ($LogTindakanId) {
+                $response = array(
+                    'status' => true,
+                    'message' => 'insert data sukses.',
+                    'note' => '',
+                );
+            } else {
+                $response = array(
+                    'status' => false,
+                    'message' => 'insert data gagal.',
+                    'note' => ''
+                );
+            }
         } catch (\Exception $e) {
             DB::rollback();
 
@@ -88,14 +96,15 @@ class LogTindakanRepository
             )->id;
 
             // simpan data total cost
-            // $total_cost = LogTindakan::where('log_type', '=', 'Spesialis')->where('log_id', '=', $request->spesialis_id)->sum('tarif_pembulatan');
-            // RiwayatPasien::where('log_pendaftaran_id', '=', $request->log_pendaftaran_id)
-            //     ->where('log_id', '=', $request->spesialis_id)
-            //     ->update(
-            //         [
-            //             'total_cost' => $total_cost
-            //         ]
-            //     );
+            $total_cost = LogTindakan::where('log_type', '=', $log_type)->where('log_id', '=', $log_id)->sum('tarif_pembulatan');
+            RiwayatPasien::where('log_pendaftaran_id', '=', $request->log_pendaftaran_id)
+                ->where('log_type', '=', $log_type)
+                ->where('log_id', '=',  $log_id)
+                ->update(
+                    [
+                        'total_cost' => $total_cost
+                    ]
+                );
 
             if (!empty($request->tenaga_medis_id)) {
                 for ($i=0; $i < count($request->tenaga_medis_id); $i++) { 
