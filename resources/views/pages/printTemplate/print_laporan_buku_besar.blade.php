@@ -12,7 +12,7 @@
                 <td style="width: 120px; ">
                     <img src="assets/img/logo.png" style="width: 100px; margin-bottom: 10px;">
                 </td>
-                <td style="width: 925px;"> 
+                <td style="width: 925px;">
                     <table>
                         <tr>
                             <td style="text-align: center; width: 925px; color:#af5088; font-weight: bold; font-size: 20px;">RUMAH SAKIT ISLAM GIGI DAN MULUT SULTAN AGUNG</td>
@@ -28,15 +28,15 @@
                         </tr>
                     </table>
                 </td>
-            </tr> 
-            <tr> 
+            </tr>
+            <tr>
                 <td colspan="2" style="border-radius: 10px; border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; margin: 10px;"> <b style="margin-left: 10px;">a leading islamic dental education and service</b> </td>
             </tr>
         </table>
         <table cellpadding="0" cellspacing="0" style=" margin-top: 5px;">
             <tr>
                 <td style="padding: 5px; font-size: 14px; font-weight: bold; width: 1060px; text-align: center;">
-                    Laporan Penerimaan
+                    Laporan Buku Besar
                 </td>
             </tr>
         </table>
@@ -107,7 +107,7 @@
                 $sum_tarif_pembulatan   = $sum_tarif_pembulatan + $detail->tarif_pembulatan;
             @endphp
         </tr>
-        @endforeach        
+        @endforeach
         <tr>
             <td colspan="8" style="font-weight: bold; font-size: 12px; text-align: center; border: 1px solid black;">Total</td>
             <td style="font-weight: bold; font-size: 11px; text-align: right; border: 1px solid black;">{{ number_format($sum_total_cost) }}</td>
@@ -116,6 +116,6 @@
             <td style="font-weight: bold; font-size: 11px; text-align: right; border: 1px solid black;">{{ number_format($sum_tarif) }}</td>
             <td style="font-weight: bold; font-size: 11px; text-align: right; border: 1px solid black;">{{ number_format($sum_tarif_pembulatan) }}</td>
         </tr>
-        
+
     </table>
 </page>
