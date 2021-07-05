@@ -399,6 +399,7 @@ class LaporanKeuanganController extends Controller
 
     public function jasaMedisDataPdf(Request $request)
     {
+        $data =  $this->filterDataPenerimaanDanJasaMedis('report', $request, 'Tidak', true);
         $data['tanggal_awal']       = Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY');
         $data['tanggal_akhir']      = Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY');
         $data['printedBy']          = Auth::user()->name;
@@ -408,22 +409,22 @@ class LaporanKeuanganController extends Controller
         $tanggal_awal   = date('Y-m-d', strtotime($request->tanggal_awal));
         $tanggal_akhir  = date('Y-m-d', strtotime($request->tanggal_akhir));
 
-        $data['data']   =  DB::select(
-            "SELECT a.karyawan_id, b.name, c.*, d.nomor_rm, d.nama AS nama_pasien,
-            CASE
-                WHEN c.log_table='log_igd' THEN (SELECT li.log_pendaftaran_id FROM log_igd li WHERE li.id=c.log_id)
-                WHEN c.log_table='log_spesialist' THEN (SELECT ls.log_pendaftaran_id FROM log_spesialis ls WHERE ls.id=c.log_id)
-                WHEN c.log_table='log_rawat_inap' THEN (SELECT lri.log_pendaftaran_id FROM log_rawat_inap lri WHERE lri.id=c.log_id)
-                ELSE 0
-            END AS pendaftaran_id
-            FROM log_tindakan_karyawan a
-                    INNER JOIN users b ON a.karyawan_id=b.id 
-                    INNER JOIN log_tindakan c ON a.log_tindakan_id=c.id 
-                    INNER JOIN pasien d ON c.pasien_id=d.id
-            WHERE a.sebagai LIKE 'Dokter%' AND LEFT(c.created_at,10)>='$tanggal_awal' AND
-                LEFT(c.created_at,10)<='$tanggal_akhir'
-            ORDER BY b.name,c.id,pendaftaran_id;"
-        );
+        // $data['data']   =  DB::select(
+        //     "SELECT a.karyawan_id, b.name, c.*, d.nomor_rm, d.nama AS nama_pasien,
+        //     CASE
+        //         WHEN c.log_table='log_igd' THEN (SELECT li.log_pendaftaran_id FROM log_igd li WHERE li.id=c.log_id)
+        //         WHEN c.log_table='log_spesialist' THEN (SELECT ls.log_pendaftaran_id FROM log_spesialis ls WHERE ls.id=c.log_id)
+        //         WHEN c.log_table='log_rawat_inap' THEN (SELECT lri.log_pendaftaran_id FROM log_rawat_inap lri WHERE lri.id=c.log_id)
+        //         ELSE 0
+        //     END AS pendaftaran_id
+        //     FROM log_tindakan_karyawan a
+        //             INNER JOIN users b ON a.karyawan_id=b.id 
+        //             INNER JOIN log_tindakan c ON a.log_tindakan_id=c.id 
+        //             INNER JOIN pasien d ON c.pasien_id=d.id
+        //     WHERE a.sebagai LIKE 'Dokter%' AND LEFT(c.created_at,10)>='$tanggal_awal' AND
+        //         LEFT(c.created_at,10)<='$tanggal_akhir'
+        //     ORDER BY b.name,c.id,pendaftaran_id;"
+        // );
 
         $filename       = "laporan_keuangan_jasa_medis" . date('ymdHis') . ".pdf";
         $content        = view('pages.printTemplate.print_laporan_jasa_medis', $data)->render();

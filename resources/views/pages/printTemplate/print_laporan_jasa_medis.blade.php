@@ -15,8 +15,8 @@
 @foreach ($data as $data)
     @if ($dokter=='')
         @php 
-            $dokter         = $data->name;
-            $pendaftaran    = $data->pendaftaran_id;
+            $dokter         = $data->dokter;
+            $periode        = substr($data->tanggal, 0, 7);
             $nomor          = 1;
             $subTotal       = 0;
             $grandTotal     = 0;
@@ -59,17 +59,17 @@
                         <td>
                             <p>Dicetak tanggal : {{ $printDate }}, Oleh:  {{ $printedBy }}</p>
                         </td>
-                        <td style="width: 630px;"></td>
+                        <td style="width: 260px;"></td>
                         <td>
                             <p>Halaman [[page_cu]] Dari [[page_nb]]</p>
                         </td>
                     </tr>
                 </table>
             </page_footer>
-            <table cellpadding="0" cellspacing="0" style="margin-top: 5px;">
+            <table cellpadding="0" cellspacing="0" style="margin-top: 5px; margin-bottom: 20px;">
                 <tr>
                     <td style="font-size: 14px; font-weight: bold; width: 730px; text-align: center;">
-                        Laporan Jasa Medis
+                        Laporan Rincian Jasa Medis
                     </td>
                 </tr>
                 <tr>
@@ -83,53 +83,48 @@
                     </td>
                 </tr>
             </table>
-            
-            <table cellpadding="0" cellspacing="0" style="margin-bottom: 5px;">
-                <tr>
-                    <td style="width: 100px;">Nomor RM</td>
-                    <td style="width: 005px;">:</td>
-                    <td style="width: 200px;">{{ $pendaftaran }}</td>
-                    <td style="width: 130px;">Tanggal</td>
-                    <td style="width: 005px;">:</td>
-                    <td style="width: 200px;">{{ $data->nomor_rm }}</td>
-                </tr>
-                <tr>
-                    <td style="width: 100px;">Nama Pasien</td>
-                    <td style="width: 005px;">:</td>
-                    <td style="width: 200px;">{{ $data->nama_pasien }}</td>
-                    <td style="width: 130px;">Nomor Pendaftaran</td>
-                    <td style="width: 005px;">:</td>
-                    <td style="width: 200px;">{{ $pendaftaran }}</td>
-                </tr>
-            </table>
             <table cellpadding="0" cellspacing="0" style=" margin-bottom: 10px;">
                 <tr>
-                    <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:40px; background: #ddd;"> No </td>
-                    <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:500px; background: #ddd;"> Nama Tindakan </td>
-                    <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:150px; background: #ddd;"> Jasa Medis </td>
+                    <td colspan="6" style="font-weight: bold;">{{\Carbon\Carbon::parse(date('d-m-Y', strtotime($periode)))->locale('id')->isoFormat('MMMM YYYY')}}</td>
                 </tr>
                 <tr>
-                    <td style="text-align: center; border: 1px solid black;">{{ $nomor }}</td>
-                    <td style="border: 1px solid black;">{{ $data->nama_tindakan }}</td>
-                    <td style="text-align: right; border: 1px solid black;">{{ number_format($data->jasa_medis) }}</td>
-                </tr> 
-    @elseif ($dokter<>$data->name)
+                    <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:20px; background: #ddd;"> No </td>
+                    <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:60px; background: #ddd;"> Tanggal </td>
+                    <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:80px; background: #ddd;"> No. RM </td>
+                    <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:170; background: #ddd;"> Pasien </td>
+                    <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:230px; background: #ddd;"> Tindakan </td>
+                    <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:70px; background: #ddd;"> Jasa Medis </td>
+                </tr>
                 <tr>
-                    <td colspan="2" style="text-align: center; border: 1px solid black; background: #ddd; font-weight: bold;">GrandTotal</td>
+                    <td style="text-align: center; border: 1px solid black; width:20px;">{{ $nomor }}</td>
+                    <td style="text-align: center; border: 1px solid black; width: 60px;">{{ date('d-m-Y', strtotime($data->tanggal)) }}</td>
+                    <td style="text-align: center; border: 1px solid black; width:80px;">{{ $data->nomor_rm }}</td>
+                    <td style="border: 1px solid black; width:170px;">{{ $data->nama }}</td>
+                    <td style="border: 1px solid black; width:230px;">{{ $data->nama_tindakan }}</td>
+                    <td style="text-align: right; border: 1px solid black; width:70px;">{{ number_format($data->jasa_medis) }}</td>
+                </tr> 
+    @elseif ($dokter<>$data->dokter)
+                <tr>
+                    <td colspan="5" style="text-align: center; border: 1px solid black; background: #ddd; font-weight: bold;">Sub Total</td>
                     <td style="text-align: right; border: 1px solid black; background: #ddd; font-weight: bold;">{{ number_format($subTotal) }}</td>
+                </tr> 
+                <tr>
+                    <td colspan="5" style="text-align: center; border: 1px solid black; background: #ddd; font-weight: bold;">Total</td>
+                    <td style="text-align: right; border: 1px solid black; background: #ddd; font-weight: bold;">{{ number_format($grandTotal) }}</td>
                 </tr> 
             </table>
             <table cellpadding="0" cellspacing="0" style="padding-top: 10px;">
                 <tr>
-                    <td style="width: 355px; text-align: center; font-weight: bold; border: 1px solid black;">GrandTotal</td>
-                    <td style="width: 355px; text-align: center; font-weight: bold; border: 1px solid black;">Tanda Tangan</td>
+                    <td colspan="2" style="text-align: left;">
+                        Semarang, {{ $tanggal_sekarang }}
+                    </td>
                 </tr>
                 <tr>
-                    <td style="width: 355px; text-align: center; font-weight: bold; border: 1px solid black; height: 50px; vertical-align: bottom;">Rp. {{ number_format($grandTotal) }}</td>
-                    <td style="width: 355px; text-align: center; font-weight: bold; border: 1px solid black; height: 50px; vertical-align: bottom;">{{ $dokter }}</td>
+                    <td style="width: 355px; text-align: center; font-weight: bold; border: 1px solid black; height: 100px; vertical-align: bottom;">{{ $dokter }}</td>
+                    <td style="width: 355px; text-align: center; font-weight: bold; border: 1px solid black; height: 100px; vertical-align: bottom;">drg. H. Benni Benyamin, M. Biotech</td>
                 </tr>
             </table>
-            <table cellpadding="0" cellspacing="0" style="padding-top: 30px;">
+            <!-- <table cellpadding="0" cellspacing="0" style="padding-top: 30px;">
                 <tr>
                     <td style="width: 355px;"></td>
                     <td style="width: 355px; text-align: center;">
@@ -144,11 +139,11 @@
                         <b>drg. H. Benni Benyamin, M. Biotech</b>
                     </td>
                 </tr>
-            </table>
+            </table> -->
         </page>
         @php 
-            $dokter         = $data->name;
-            $pendaftaran    = $data->pendaftaran_id;
+            $dokter         = $data->dokter;
+            $periode    = substr($data->tanggal, 0, 7);
             $nomor          = 1;
             $subTotal       = 0;
             $grandTotal     = 0;
@@ -191,17 +186,17 @@
                         <td>
                             <p>Dicetak tanggal : {{ $printDate }}, Oleh:  {{ $printedBy }}</p>
                         </td>
-                        <td style="width: 630px;"></td>
+                        <td style="width: 260px;"></td>
                         <td>
                             <p>Halaman [[page_cu]] Dari [[page_nb]]</p>
                         </td>
                     </tr>
                 </table>
             </page_footer>
-            <table cellpadding="0" cellspacing="0" style="margin-top: 5px;">
+            <table cellpadding="0" cellspacing="0" style="margin-top: 5px; margin-bottom: 20px;">
                 <tr>
                     <td style="font-size: 14px; font-weight: bold; width: 730px; text-align: center;">
-                        Laporan Jasa Medis
+                        Laporan Rincian Jasa Medis
                     </td>
                 </tr>
                 <tr>
@@ -216,107 +211,97 @@
                 </tr>
             </table>
 
-            <table cellpadding="0" cellspacing="0" style="margin-bottom: 5px;">
-                <tr>
-                    <td style="width: 100px;">Nomor RM</td>
-                    <td style="width: 005px;">:</td>
-                    <td style="width: 200px;">{{ $pendaftaran }}</td>
-                    <td style="width: 100px;">Tanggal</td>
-                    <td style="width: 005px;">:</td>
-                    <td style="width: 200px;">{{ $data->nomor_rm }}</td>
-                </tr>
-                <tr>
-                    <td style="width: 100px;">Nama Pasien</td>
-                    <td style="width: 005px;">:</td>
-                    <td style="width: 200px;">{{ $data->nama_pasien }}</td>
-                    <td style="width: 130px;">Nomor Pendaftaran</td>
-                    <td style="width: 005px;">:</td>
-                    <td style="width: 200px;">{{ $pendaftaran }}</td>
-                </tr>
-            </table>
             <table cellpadding="0" cellspacing="0" style="margin-bottom: 10px;">
                 <tr>
-                    <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:40px; background: #ddd;"> No </td>
-                    <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:500px; background: #ddd;"> Nama Tindakan </td>
-                    <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:150px; background: #ddd;"> Jasa Medis </td>
+                    <td colspan="6" style="font-weight: bold;">{{\Carbon\Carbon::parse(date('d-m-Y', strtotime($periode)))->locale('id')->isoFormat('MMMM YYYY')}}</td>
                 </tr>
                 <tr>
-                    <td style="text-align: center; border: 1px solid black;">{{ $nomor }}</td>
-                    <td style="border: 1px solid black;">{{ $data->nama_tindakan }}</td>
-                    <td style="text-align: right; border: 1px solid black;">{{ number_format($data->jasa_medis) }}</td>
+                    <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:20px; background: #ddd;"> No </td>
+                    <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:60px; background: #ddd;"> Tanggal </td>
+                    <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:80px; background: #ddd;"> No. RM </td>
+                    <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:170; background: #ddd;"> Pasien </td>
+                    <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:230px; background: #ddd;"> Tindakan </td>
+                    <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:70px; background: #ddd;"> Jasa Medis </td>
+                </tr>
+                <tr>
+                    <td style="text-align: center; border: 1px solid black; width:20px;">{{ $nomor }}</td>
+                    <td style="text-align: center; border: 1px solid black; width: 60px;">{{ date('d-m-Y', strtotime($data->tanggal)) }}</td>
+                    <td style="text-align: center; border: 1px solid black; width:80px;">{{ $data->nomor_rm }}</td>
+                    <td style="border: 1px solid black; width:170px;">{{ $data->nama }}</td>
+                    <td style="border: 1px solid black; width:230px;">{{ $data->nama_tindakan }}</td>
+                    <td style="text-align: right; border: 1px solid black; width:70px;">{{ number_format($data->jasa_medis) }}</td>
                 </tr>
     @else 
         @php
             $nomor++;
             $grandTotal = $grandTotal + $data->jasa_medis;
         @endphp
-        @if ($data->pendaftaran_id <> $pendaftaran)
+        @if (substr($data->tanggal, 0, 7) <> $periode)
                 <tr>
                     <td colspan="2" style="text-align: center; border: 1px solid black; background: #ddd; font-weight: bold;">SubTotal</td>
                     <td style="text-align: right; border: 1px solid black; background: #ddd; font-weight: bold;">{{ number_format($subTotal) }}</td>
                 </tr> 
             </table>
             @php
-                $pendaftaran    = $data->pendaftaran_id;
+                $periode = substr($data->tanggal, 0, 7);
                 $subTotal       = $data->jasa_medis;
             @endphp
-            <table cellpadding="0" cellspacing="0" style="margin-bottom: 5px;">
-                <tr>
-                    <td style="width: 100px;">Nomor RM</td>
-                    <td style="width: 005px;">:</td>
-                    <td style="width: 200px;">{{ $pendaftaran }}</td>
-                    <td style="width: 100px;">Tanggal</td>
-                    <td style="width: 005px;">:</td>
-                    <td style="width: 200px;">{{ $data->nomor_rm }}</td>
-                </tr>
-                <tr>
-                    <td style="width: 100px;">Nama Pasien</td>
-                    <td style="width: 005px;">:</td>
-                    <td style="width: 200px;">{{ $data->nama_pasien }}</td>
-                    <td style="width: 130px;">Nomor Pendaftaran</td>
-                    <td style="width: 005px;">:</td>
-                    <td style="width: 200px;">{{ $pendaftaran }}</td>
-                </tr>
-            </table>
             <table cellpadding="0" cellspacing="0" style="margin-bottom: 10px;">
                 <tr>
-                    <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:40px; background: #ddd;"> No </td>
-                    <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:500px; background: #ddd;"> Nama Tindakan </td>
-                    <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:150px; background: #ddd;"> Jasa Medis </td>
+                    <td colspan="6" style="font-weight: bold;">{{\Carbon\Carbon::parse(date('d-m-Y', strtotime($periode)))->locale('id')->isoFormat('MMMM YYYY')}}</td>
                 </tr>
                 <tr>
-                    <td style="text-align: center; border: 1px solid black;">{{ $nomor }}</td>
-                    <td style="border: 1px solid black;">{{ $data->nama_tindakan }}</td>
-                    <td style="text-align: right; border: 1px solid black;">{{ number_format($data->jasa_medis) }}</td>
+                    <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:20px; background: #ddd;"> No </td>
+                    <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:60px; background: #ddd;"> Tanggal </td>
+                    <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:80px; background: #ddd;"> No. RM </td>
+                    <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:170; background: #ddd;"> Pasien </td>
+                    <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:230px; background: #ddd;"> Tindakan </td>
+                    <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:70px; background: #ddd;"> Jasa Medis </td>
+                </tr>
+                <tr>
+                    <td style="text-align: center; border: 1px solid black; width:20px;">{{ $nomor }}</td>
+                    <td style="text-align: center; border: 1px solid black; width: 60px;">{{ date('d-m-Y', strtotime($data->tanggal)) }}</td>
+                    <td style="text-align: center; border: 1px solid black; width:80px;">{{ $data->nomor_rm }}</td>
+                    <td style="border: 1px solid black; width:170px;">{{ $data->nama }}</td>
+                    <td style="border: 1px solid black; width:230px;">{{ $data->nama_tindakan }}</td>
+                    <td style="text-align: right; border: 1px solid black; width:70px;">{{ number_format($data->jasa_medis) }}</td>
                 </tr>
         @else
             @php
                 $subTotal       = $subTotal + $data->jasa_medis;
             @endphp
             <tr>
-                <td style="text-align: center; border: 1px solid black;">{{ $nomor }}</td>
-                <td style="border: 1px solid black;">{{ $data->nama_tindakan }}</td>
-                <td style="text-align: right; border: 1px solid black;">{{ number_format($data->jasa_medis) }}</td>
+                <td style="text-align: center; border: 1px solid black; width:20px;">{{ $nomor }}</td>
+                <td style="text-align: center; border: 1px solid black; width: 60px;">{{ date('d-m-Y', strtotime($data->tanggal)) }}</td>
+                <td style="text-align: center; border: 1px solid black; width:80px;">{{ $data->nomor_rm }}</td>
+                <td style="border: 1px solid black; width:170px;">{{ $data->nama }}</td>
+                <td style="border: 1px solid black; width:230px;">{{ $data->nama_tindakan }}</td>
+                <td style="text-align: right; border: 1px solid black; width:70px;">{{ number_format($data->jasa_medis) }}</td>
             </tr>  
         @endif
     @endif
 @endforeach
         <tr>
-            <td colspan="2" style="text-align: center; border: 1px solid black; background: #ddd; font-weight: bold;">GrandTotal</td>
+            <td colspan="5" style="text-align: center; border: 1px solid black; background: #ddd; font-weight: bold;">Sub Total</td>
             <td style="text-align: right; border: 1px solid black; background: #ddd; font-weight: bold;">{{ number_format($subTotal) }}</td>
+        </tr> 
+        <tr>
+            <td colspan="5" style="text-align: center; border: 1px solid black; background: #ddd; font-weight: bold;">Total</td>
+            <td style="text-align: right; border: 1px solid black; background: #ddd; font-weight: bold;">{{ number_format($grandTotal) }}</td>
         </tr> 
     </table>
     <table cellpadding="0" cellspacing="0" style="padding-top: 10px;">
         <tr>
-            <td style="width: 355px; text-align: center; font-weight: bold; border: 1px solid black;">GrandTotal</td>
-            <td style="width: 355px; text-align: center; font-weight: bold; border: 1px solid black;">Tanda Tangan</td>
+            <td colspan="2" style="text-align: left;">
+                Semarang, {{ $tanggal_sekarang }}
+            </td>
         </tr>
         <tr>
-            <td style="width: 355px; text-align: center; font-weight: bold; border: 1px solid black; height: 50px; vertical-align: bottom;">Rp. {{ number_format($grandTotal) }}</td>
-            <td style="width: 355px; text-align: center; font-weight: bold; border: 1px solid black; height: 50px; vertical-align: bottom;">{{ $dokter }}</td>
+            <td style="width: 355px; text-align: center; font-weight: bold; border: 1px solid black; height: 100px; vertical-align: bottom;">{{ $dokter }}</td>
+                    <td style="width: 355px; text-align: center; font-weight: bold; border: 1px solid black; height: 100px; vertical-align: bottom;">drg. H. Benni Benyamin, M. Biotech</td>
         </tr>
     </table>
-    <table cellpadding="0" cellspacing="0" style="padding-top: 30px;">
+    <!-- <table cellpadding="0" cellspacing="0" style="padding-top: 30px;">
         <tr>
             <td style="width: 355px;"></td>
             <td style="width: 355px; text-align: center;">
@@ -331,5 +316,5 @@
                 <b>drg. H. Benni Benyamin, M. Biotech</b>
             </td>
         </tr>
-    </table>
+    </table> -->
 </page>
