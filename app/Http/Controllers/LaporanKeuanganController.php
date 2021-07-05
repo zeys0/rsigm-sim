@@ -128,13 +128,11 @@ class LaporanKeuanganController extends Controller
 
     public function pendapatanDataPdf(Request $request)
     {
-        $data['data'] = LogTindakan::where(DB::raw('LEFT(created_at, 10)'), '>=', date('Y-m-d', strtotime($request->tanggal_awal)))
-            ->where(DB::raw('LEFT(created_at, 10)'), '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))
-            ->get();
-        $data['data']->tanggal_awal     = Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY');
-        $data['data']->tanggal_akhir    = Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY');
-        $data['data']->printedBy        = Auth::user()->name;
-        $data['data']->printDate        = date('d/m/Y H:i:s', strtotime(now()));
+        $data =  $this->filterDataPenerimaanDanJasaMedis('report', $request, 'Tidak', false);
+        $data['tanggal_awal']     = Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data['tanggal_akhir']    = Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data['printedBy']        = Auth::user()->name;
+        $data['printDate']        = date('d/m/Y H:i:s', strtotime(now()));
         $filename = "laporan_keuangan_penerimaan" . date('ymdHis') . ".pdf";
         $content        = view('pages.printTemplate.print_laporan_penerimaan', $data)->render();
         $html2pdf       = new Html2Pdf('L', 'A4', 'en');

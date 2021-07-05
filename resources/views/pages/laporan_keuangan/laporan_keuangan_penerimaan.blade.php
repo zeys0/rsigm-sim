@@ -203,26 +203,18 @@
         }
 
         function exportPdf() {
-            swal ('Informasi', 'Fitur Export PDF masih dalam perbaikan', 'warning');
-            // var tanggal_awal  = $('#tanggal_awal').val();
-            // var tanggal_akhir = $('#tanggal_akhir').val();
-            // var filter_pasien = $('#filter_pasien').val();
-            // var filter_dokter = $('#filter_dokter').val();
-            // if (filter_dokter == null){
-            //     filter_dokter = '';
-            // }
-            // if (filter_pasien == null ) {
-            //     filter_pasien = '';
-            // }
-            // var unit_id = $('#unit_id').val();
-            // if (unit_id == null) {
-            //     unit_id = '';
-            // }
+            // swal ('Informasi', 'Fitur Export PDF masih dalam perbaikan', 'warning');
+            var tanggal_awal  = $('#tanggal_awal').val();
+            var tanggal_akhir = $('#tanggal_akhir').val();
+            var unit_id = $('#unit_id').val();
+            if (unit_id == null) {
+                unit_id = '';
+            }
             
-            // var status_finalisasi = 'All';
+            var status_finalisasi = 'All';
 
-            // window.open ('{{ url("laporanKeuangan/penerimaan/dataPdf?") }}' +  
-            // 'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&status_finalisasi=' + status_finalisasi + '&filter_pasien='+ filter_pasien + '&unit_id=' + unit_id);
+            window.open ('{{ url("laporanKeuangan/penerimaan/dataPdf?") }}' +  
+            'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&status_finalisasi=' + status_finalisasi + '&unit_id=' + unit_id);
         }
     </script>
 @endpush

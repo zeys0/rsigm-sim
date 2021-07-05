@@ -7,7 +7,7 @@
 
 <page backbottom="7mm" backtop="50mm">
     <page_header >
-        <table cellpadding="0" cellspacing="0">
+        <table cellpadding="0" cellspacing="0" style="padding-bottom: 0px;">
             <tr>
                 <td style="width: 120px; ">
                     <img src="assets/img/logo.png" style="width: 100px; margin-bottom: 10px;">
@@ -33,39 +33,40 @@
                 <td colspan="2" style="border-radius: 10px; border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; margin: 10px;"> <b style="margin-left: 10px;">a leading islamic dental education and service</b> </td>
             </tr>
         </table>
-        <table cellpadding="0" cellspacing="0" style=" margin-top: 5px;">
-            <tr>
-                <td style="padding: 5px; font-size: 14px; font-weight: bold; width: 1060px; text-align: center;">
-                    Laporan Penerimaan
-                </td>
-            </tr>
-            <tr>
-                <td style="padding: 5px; font-size: 12px; font-weight: bold; width: 1060px;">
-                    Periode {{ $data->tanggal_awal }} s.d {{ $data->tanggal_akhir }}
-                </td>
-            </tr>
-        </table>
     </page_header>
     <page_footer>
         <table>
             <tr>
                 <td>
-                    <p>Dicetak tanggal: {{ $data->printDate }}, Oleh:  {{ $data->printedBy }}</p>
+                    <p>Dicetak tanggal: {{ $printDate }}, Oleh:  {{ $printedBy }}</p>
                 </td>
-                <td style="width: 630px;"></td>
+                <td style="width: 600px;"></td>
                 <td>
                     <p>Halaman [[page_cu]] Dari [[page_nb]]</p>
                 </td>
             </tr>
         </table>
     </page_footer>
+    <table cellpadding="0" cellspacing="0" style=" margin-top: 0px;">
+        <tr>
+            <td style="padding: 5px; font-size: 14px; font-weight: bold; width: 1060px; text-align: center;">
+                Laporan Penerimaan
+            </td>
+        </tr>
+        <tr>
+            <td style="padding: 5px; font-size: 12px; font-weight: bold; width: 1060px;">
+                Periode {{ $tanggal_awal }} s.d {{ $tanggal_akhir }}
+            </td>
+        </tr>
+    </table>
     <table cellpadding="0" cellspacing="0" style=" margin-top: 3em;">
         <tr>
             <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:20px; background: #ddd;"> No </td>
             <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px; background: #ddd;"> Tanggal </td>
+            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px; background: #ddd;"> Profit Center </td>
             <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px; background: #ddd;"> Nomor RM</td>
-            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:200px; background: #ddd;"> Nama Pasien </td>
-            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:220px; background: #ddd;"> Nama Dokter </td>
+            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:150px; background: #ddd;"> Nama Pasien </td>
+            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:150px; background: #ddd;"> Nama Dokter </td>
             <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:40px; background: #ddd;"> Kode </td>
             <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:150px; background: #ddd;"> Tindakan </td>
             <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;"> Biaya </td>
@@ -77,14 +78,13 @@
         <tr>
             <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:20px"> {{$loop->iteration}} </td>
             <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px">
-                {{ \Carbon\Carbon::parse($detail->datetime)->locale('id')->isoFormat('Do MMMM YYYY') }}
+                {{ \Carbon\Carbon::parse($detail->tanggal)->locale('id')->isoFormat('Do MMMM YYYY') }}
             </td>
-            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px"> {{ $detail->pasien->nomor_rm }} </td>
-            <td style="vertical-align: middle; border: 1px solid black; width:200px;"> {{ $detail->pasien->nama }} </td>
-            <td style="vertical-align: middle; border: 1px solid black; width:220px">
-                @foreach($detail->tindakan_karyawan as $dokterList)
-                    {{ $dokterList->karyawan->name }} <br>
-                @endforeach
+            <td style="vertical-align: middle; border: 1px solid black; width:90px"> {{ $detail->unit }} </td>
+            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px"> {{ $detail->nomor_rm }} </td>
+            <td style="vertical-align: middle; border: 1px solid black; width:150px;"> {{ $detail->nama }} </td>
+            <td style="vertical-align: middle; border: 1px solid black; width:150px">
+                {{ $detail->dokter }}
             </td>
             <td style="vertical-align: middle; border: 1px solid black; width:40px; text-align: center;">{{ $detail->kode_tindakan }} </td>
             <td style="vertical-align: middle; border: 1px solid black; width:170px"> {{ ($detail->nama_tindakan) }} </td>
@@ -95,7 +95,7 @@
         </tr>
         @endforeach        
         <tr>
-            <td colspan="7" style="font-weight: bold; font-size: 16px; text-align: center; border: 1px solid black;">Grand Total</td>
+            <td colspan="8" style="font-weight: bold; font-size: 16px; text-align: center; border: 1px solid black;">Grand Total</td>
             <td style="font-weight: bold; font-size: 16px; text-align: right; border: 1px solid black;">{{ number_format($total) }}</td>
         </tr>
         
