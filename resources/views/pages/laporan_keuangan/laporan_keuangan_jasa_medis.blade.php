@@ -172,9 +172,9 @@
                     { data: 'DT_RowIndex',  class: 'text-center', width: '20px', orderable: false, searchable: false },
                     { data: 'tanggal',      class: 'text-center', width: '110px' },
                     { data: 'unit',         class: 'text-center', width: '110px' },
-                    { data: 'dokter'        },
                     { data: 'nomor_rm',     class: 'text-center', width: '100px' },
                     { data: 'nama'          },
+                    { data: 'dokter'        },
                     { data: 'kode_tindakan' },
                     { data: 'nama_tindakan' },
                     { data: 'jasa_medis',   class: 'text-right', render: $.fn.dataTable.render.number(",", ".", 0) }
