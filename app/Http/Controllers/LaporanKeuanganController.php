@@ -652,6 +652,20 @@ class LaporanKeuanganController extends Controller
         exit;
     }
 
+    public function bukuBesarDataPdf(Request $request)
+    {
+        $data = $result =  $this->filterDataPenerimaanDanJasaMedis('report', $request, 'Semua');
+        $data['tanggal_awal']     = Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data['tanggal_akhir']    = Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data['printedBy']        = Auth::user()->name;
+        $data['printDate']        = date('d/m/Y H:i:s', strtotime(now()));
+        $filename = "laporan_keuangan_buku_besar" . date('ymdHis') . ".pdf";
+        $content        = view('pages.printTemplate.print_laporan_buku_besar', $data)->render();
+        $html2pdf       = new Html2Pdf('L', 'A4', 'en');
+        ob_end_clean();        $html2pdf->writeHTML($content);
+        $html2pdf->output($filename);
+    }
+
     public function filterDataPenerimaanDanJasaMedis($type = null, $request, $klinikIntegrasi = 'Tidak', $jasaMedis = false) 
     {
         $unit_id = $request->unit_id;
