@@ -707,6 +707,7 @@ class LaporanKeuanganController extends Controller
                 LEFT JOIN (log_tindakan_karyawan f INNER JOIN users g ON f.karyawan_id = g.id)
                     ON a.id = f.log_tindakan_id AND f.sebagai LIKE 'Dokter%'
             WHERE LEFT(a.created_at, 10)>='$tanggal_awal' AND LEFT(a.created_at, 10)<='$tanggal_akhir' 
+            AND a.deleted_at IS NULL 
             " . $addFilters . " ORDER BY a.log_pendaftaran_id;"
         );
 
@@ -729,6 +730,7 @@ class LaporanKeuanganController extends Controller
                     LEFT JOIN (log_tindakan_karyawan f INNER JOIN users g ON f.karyawan_id = g.id)
                         ON a.id = f.log_tindakan_id AND f.sebagai LIKE 'Dokter%'
                 WHERE LEFT(a.created_at, 10)>='$tanggal_awal' AND LEFT(a.created_at, 10)<='$tanggal_akhir'
+                AND a.deleted_at IS NULL
                 " . $addFilters . ";"
             );
         }
