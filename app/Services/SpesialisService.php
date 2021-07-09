@@ -91,7 +91,7 @@ class SpesialisService
                     return response()->json($response);
                 }
                 $logTindakanRepository = new LogTindakanRepository;
-                $logTindakanRepository->simpanTindakan($request, 'Spesialis', 'log_spesialist', $request->spesialis_id);
+                $logTindakanRepository->simpanTindakan($request, 'Spesialis', 'log_spesialis', $request->spesialis_id);
             }
 
             //Simpan data odontogram
