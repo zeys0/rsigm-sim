@@ -139,19 +139,19 @@ class DokterGigiMudaController extends Controller
                 CASE
                     WHEN a.log_table = 'log_igd' THEN (SELECT li.log_pendaftaran_id FROM log_igd li INNER JOIN log_pendaftaran lp ON  li.log_pendaftaran_id = lp.id  WHERE li.id = a.log_id AND li.deleted_at is NULL)
                     WHEN a.log_table = 'log_rawat_inap' THEN (SELECT lri.log_pendaftaran_id FROM log_rawat_inap lri INNER JOIN log_pendaftaran lp ON  lri.log_pendaftaran_id = lp.id  WHERE lri.id = a.log_id AND lri.deleted_at is NULL)
-                    WHEN a.log_table = 'log_spesialist' THEN (SELECT ls.log_pendaftaran_id FROM log_spesialis ls INNER JOIN log_pendaftaran lp ON  ls.log_pendaftaran_id = lp.id  WHERE ls.id = a.log_id AND ls.deleted_at is NULL)
+                    WHEN a.log_table = 'log_spesialis' THEN (SELECT ls.log_pendaftaran_id FROM log_spesialis ls INNER JOIN log_pendaftaran lp ON  ls.log_pendaftaran_id = lp.id  WHERE ls.id = a.log_id AND ls.deleted_at is NULL)
                     ELSE 0
                 END as pendaftaran_id,
                 CASE
                     WHEN a.log_table = 'log_igd' THEN (SELECT lp.nomor_pendaftaran FROM log_igd li INNER JOIN log_pendaftaran lp ON  li.log_pendaftaran_id = lp.id  WHERE li.id = a.log_id AND li.deleted_at is NULL)
                     WHEN a.log_table = 'log_rawat_inap' THEN (SELECT lp.nomor_pendaftaran FROM log_rawat_inap lri INNER JOIN log_pendaftaran lp ON  lri.log_pendaftaran_id = lp.id  WHERE lri.id = a.log_id AND lri.deleted_at is NULL)
-                    WHEN a.log_table = 'log_spesialist' THEN (SELECT lp.nomor_pendaftaran FROM log_spesialis ls INNER JOIN log_pendaftaran lp ON  ls.log_pendaftaran_id = lp.id  WHERE ls.id = a.log_id AND ls.deleted_at is NULL)
+                    WHEN a.log_table = 'log_spesialis' THEN (SELECT lp.nomor_pendaftaran FROM log_spesialis ls INNER JOIN log_pendaftaran lp ON  ls.log_pendaftaran_id = lp.id  WHERE ls.id = a.log_id AND ls.deleted_at is NULL)
                     ELSE 0
                 END as nomor_pendaftaran,
                 CASE
                     WHEN a.log_table = 'log_igd' THEN (SELECT lp.datetime FROM log_igd li INNER JOIN log_pendaftaran lp ON  li.log_pendaftaran_id = lp.id  WHERE li.id = a.log_id AND li.deleted_at is NULL)
                     WHEN a.log_table = 'log_rawat_inap' THEN (SELECT lp.datetime FROM log_rawat_inap lri INNER JOIN log_pendaftaran lp ON  lri.log_pendaftaran_id = lp.id  WHERE lri.id = a.log_id AND lri.deleted_at is NULL)
-                    WHEN a.log_table = 'log_spesialist' THEN (SELECT lp.datetime FROM log_spesialis ls INNER JOIN log_pendaftaran lp ON  ls.log_pendaftaran_id = lp.id  WHERE ls.id = a.log_id AND ls.deleted_at is NULL)
+                    WHEN a.log_table = 'log_spesialis' THEN (SELECT lp.datetime FROM log_spesialis ls INNER JOIN log_pendaftaran lp ON  ls.log_pendaftaran_id = lp.id  WHERE ls.id = a.log_id AND ls.deleted_at is NULL)
                     ELSE 0
                 END as tanggal,
                 CASE
