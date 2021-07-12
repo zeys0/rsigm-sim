@@ -1547,7 +1547,6 @@
         );
 
         $container.find(".select2-result-repository__title").text(repo.name);
-        $container.find(".select2-result-repository__username").append(repo.username);
 
         return $container;
     }
