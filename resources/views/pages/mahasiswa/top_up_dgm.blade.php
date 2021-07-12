@@ -120,7 +120,7 @@
     $('#nama_mahasiswa').select2({
         placeholder: "Pilih Nama Mahasiswa" ,
         ajax: {
-            url: '{{ url("/getMahasiswa") }}',
+            url: '{{ url("/master/optionMahasiswa") }}',
             dataType: 'json',
             delay: 500,
             data: function (params) {
