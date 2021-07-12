@@ -20,7 +20,7 @@ class MahasiswaRepository
     public function getMahasiswaByName(string $query = null, int $limit, int $offset = 0)
     {
         if ( $query ) {
-            return Karyawan::select('id', 'username', 'tipe', 'name', 'deposit')
+            return Karyawan::select('id', 'username', 'tipe', 'name', 'email', 'deposit')
                     ->where('users_groups_id', '=', '2')
                     ->where(DB::raw('UPPER(name)'), 'like', '%' . strtoupper($query) . '%')
                     ->orderBy('name', 'ASC')
