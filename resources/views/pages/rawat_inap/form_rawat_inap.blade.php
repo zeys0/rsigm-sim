@@ -146,8 +146,8 @@
                                                                             name="tenaga_medis_id[]"
                                                                             class="form-group input-full select2"
                                                                             style="width: 100%;display:block;">
-                                                                            @foreach($karyawanList as $dokter) 
-                                                                                <option value="{{ $dokter->id }}"> {{ $dokter->name ?? 'Tidak ada data' }}</option>
+                                                                            @foreach($dokterList as $dokter) 
+                                                                                <option value="{{ $dokter->id }}" {{$dataDetail->dokter->id == $dokter->id  ? 'selected' : ''}}> {{ $dokter->name ?? 'Tidak ada data' }}</option>
                                                                             @endforeach
                                                                         </select>
                                                                     </div>
