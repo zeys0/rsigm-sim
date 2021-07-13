@@ -97,7 +97,7 @@ class KlinikIntegrasiService
             $this->logKlinikIntegrasiRepository->update(
                 $spesialisId,
                 json_encode($information),
-                $request->dokter_id,
+                $request->supervisor_id,
                 isset($request->finalize) ? StatusTransaksi::DONE : StatusTransaksi::READY
             );
 
