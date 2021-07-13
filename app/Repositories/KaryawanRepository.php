@@ -24,6 +24,7 @@ class KaryawanRepository
             return Karyawan::select('id', 'username', 'tipe', 'name')
                         ->where('tipe', '=', 'Dokter')
                         ->where(DB::raw('UPPER(name)'), 'like', '%' . strtoupper($query) . '%')
+                        ->orderBy('name', 'ASC')
                         ->offset($offset)
                         ->limit($limit)
                         ->get();
