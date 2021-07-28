@@ -133,7 +133,6 @@ class PasienLuarController extends Controller
                                 data-telepon="' . $data->telepon   . '"
                                 data-ktp="' . $data->ktp   . '"
                                 ><i class="icon-note"></i></button>
-
                         </div>';
             }
         )
