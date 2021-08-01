@@ -257,13 +257,13 @@ class PendaftaranService
 
             case PendaftaranService::INSTALASI_RADIOLOGI:
                 $checkTarif = MasterTarif::where('tindakan_id', '=', $request->jenis_pemeriksaan_radiologi[0])
-                        ->where('tarif_jenis_id', '=', 1)
+                        ->where('tarif_jenis_id', '=', 2)
                         ->with('masterTindakan')
                         ->count();
                 if ($checkTarif>0) {
                     $log_id = $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->radiologi, $request, $request->pasienType);
                     for ($index = 0, $total = count($request->jenis_pemeriksaan_radiologi); $index < $total; $index++) {
-                        $this->createTindakanRadiologi($pendaftaranId, $request->jenis_pemeriksaan_radiologi[$index], $pasienId, $log_id);
+                        $this->createTindakanRadiologi($pendaftaranId, $request->jenis_pemeriksaan_radiologi[$index], $pasienId, $log_id->log_id);
                     }
                 } else {
                     dd('Tarif belum tersetting');
@@ -326,15 +326,19 @@ class PendaftaranService
             $logId = null;
             switch ($unitId) {
                 case MasterUnit::RADIOLOGI_ID:
+                    // print_r(count($request->teknik_radiologi_id));
+                    // die;
                     $log = $this->logRadiologiRepository->create(
                         $pendaftaranId,
                         $userId,
                         $pasienId,
                         [
-                            'teknik_radiologi_id' => ($pasienType == 'pasien_luar') ? $request->jenis_pemeriksaan_radiologi[0] : $request->teknik_radiologi_id
+                            'teknik_radiologi_id' => ($pasienType == 'pasien_luar') ? $request->jenis_pemeriksaan_radiologi[0] : $request->teknik_radiologi_id[0]
                         ],
                         $pasienType
                     );
+                    // print_r($log);
+                    // die;
                     $logId = (isset($log->id)) ? $log->id : null;
                     $logType = LogType::RADIOLOGI;
                     $logTable = 'log_radiologi';
@@ -634,7 +638,7 @@ class PendaftaranService
 
     public function createTindakanRadiologi($pendaftaran_id, $tindakan_id, $pasien_id, $log_id)
     {
-        $tarifSpesialis = 1;
+        $tarifSpesialis = 2;
         $masterTarif = MasterTarif::where('tindakan_id', '=', $tindakan_id)
                         ->where('tarif_jenis_id', '=', $tarifSpesialis)
                         ->with('masterTindakan')->first();
@@ -645,7 +649,7 @@ class PendaftaranService
                 'log_type'          => 'Radiologi',
                 'log_table'         => 'log_radiologi',
                 'tindakan_id'       => $tindakan_id,
-                'log_id'            => $log_id->log_id,
+                'log_id'            => $log_id,
                 'pasien_id'         => $pasien_id,
                 'tarif_jenis_id'    => 5,
                 'keterangan'        => '',

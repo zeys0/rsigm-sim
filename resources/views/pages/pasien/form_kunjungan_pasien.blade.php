@@ -181,14 +181,16 @@
                                             </div>
                                         </div>
                                         <div class="form-group form-inline" id="option_teknik_radiologi" style="display: none;">
-                                            <label for="agama" class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Jenis Pemeriksaan Radiologi</label>
-                                            <div class="col-md-7 col-12 p-0">
-                                                <select id="teknik_radiologi_id" name="teknik_radiologi_id" class="form-control input-full select2 required" style="width: 100%">
-                                                    @foreach ($teknikRadiologiList as $teknikRadiologi)
-                                                        <option value="{{ $teknikRadiologi->id }}">{{ $teknikRadiologi->tindakan }}</option>
-                                                    @endforeach
-                                                </select>
+                                            <div class="col-md-12" style="display:flex; padding-left: 0px;"> 
+                                                <label for="teknik_radiologi" class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Jenis Pemeriksaan Radiologi</label>
+                                                <div class="col-md-6 col-12 p-0" style="padding-left: 15px;">
+                                                    <select id="teknik_radiologi_id" name="teknik_radiologi_id[]" class="form-control input-full select2 teknik_radiologi required" style="width: 100%">
+                                                    </select>
+                                                </div>
+                                                <button id="btn-tambah-new-pemeriksaan-radiologi" type="button" class="btn btn-sm btn-success ml-2"  style="height: 42px;"><i class="fas fa-plus"></i></button>
                                             </div>
+                                        </div>
+                                        <div class="form-group form-inline" id="field-pemeriksaan-radiologi">
                                         </div>
                                         <div class="form-group form-inline" style="display: none;">
                                             <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Dokter yang Dirujuk</label>
@@ -545,6 +547,7 @@
 
     $(document).ready(function () {
         setFormAndButtonActive();
+        setListPemeriksaanRadiologi();
     });
 
     $(document).ready(function () {
@@ -582,5 +585,53 @@
         window.open("{{ url('oralScreening/print/pdf/oralscreening') }}/" + id);
     }
 
+    function setListPemeriksaanRadiologi() {
+        $('.teknik_radiologi').select2({
+            ajax: {
+                url: "{{ url('radiologi/list_tindakan') }}",
+                dataType: 'json',
+                delay: 500,
+                data: function (params) {
+                    return {
+                        q: params.term, // search term
+                        page: 30
+                    };
+                },
+                processResults: function (data, params) {
+                    params.page = params.page || 1;
+
+                    return {
+                        results: data.items,
+                        pagination: {
+                            more: (params.page * 30) < data.total_count
+                        }
+                    };
+                },
+                cache: false
+            },
+            placeholder: 'Select an Option',
+            allowClear: true,
+            minimumInputLength: 0,
+        })
+    }
+
+    $('#btn-tambah-new-pemeriksaan-radiologi').on('click', function() {
+        $('#field-pemeriksaan-radiologi').append(`
+        <div class="col-md-12" style="display:flex">    
+            <div class="col-md-5"></div>
+            <div class="col-md-6 col-12 p-0">
+                <select id="teknik_radiologi_id" name="teknik_radiologi_id[]" class="form-control select2 teknik_radiologi required" style="width: 100%">
+                </select>
+            </div>
+            <button type="button" class="btn btn-sm btn-danger ml-2 btn-delete-pemeriksaan-radiologi" style="height: 40px; margin-bottom: 10px;"><i class="fas fa-trash"></i></button>
+        </div>
+        `);
+        setListPemeriksaanRadiologi();
+    });
+
+    $(document).on('click', '.btn-delete-pemeriksaan-radiologi', function() {
+        console.log($(this).parent());
+        $(this).parent().remove();
+    })
 </script>
 @endpush

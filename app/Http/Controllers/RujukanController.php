@@ -61,35 +61,44 @@ class RujukanController extends Controller
                     );
                     
                     // $masterTarif  = MasterTindakan::findOrFail($request->teknik_radiologi_id);
-                    $masterTarif = MasterTarif::where('tindakan_id', '=', $request->teknik_radiologi_id)
-                        ->where('tarif_jenis_id', '=', 1)
-                        ->with('masterTindakan')->first();
-                    
-                    if ($masterTarif != null) {
-                        $LogTindakanId  = LogTindakan::create(
-                            [ 
-                                'log_pendaftaran_id' => $request->log_pendaftaran_id,
-                                'log_type'          => 'Radiologi',
-                                'log_table'         => 'log_radiologi',
-                                'tindakan_id'       => $request->teknik_radiologi_id,
-                                'log_id'            => $riwayatPasien->log_id,
-                                'pasien_id'         => $request->pasien_id,
-                                'tarif_jenis_id'    => 1,
-                                'keterangan'        => $request->description,
-                                'kode_tindakan'     => $masterTarif->masterTindakan->kode_tindakan, 
-                                'nama_tindakan'     => $masterTarif->masterTindakan->tindakan, 
-                                'nama_tarif_jenis'  => 'Tarif Radiologi',
-                                'fixed_cost'        => $masterTarif->fixed_cost,
-                                'variable_cost'     => $masterTarif->variable_cost,
-                                'total_cost'        => $masterTarif->total_cost,  
-                                'laba'              => $masterTarif->laba, 
-                                'harga_jual'        => $masterTarif->harga_jual, 
-                                'jasa_medis'        => $masterTarif->jasa_medis,  
-                                'tarif'             => $masterTarif->tarif,
-                                'tarif_pembulatan'  => $masterTarif->tarif_pembulatan, 
-                                'user_id'           => Auth::user()->id
-                            ]
-                        );
+                    // $masterTarif = MasterTarif::where('tindakan_id', '=', $request->teknik_radiologi_id)
+                    //     ->where('tarif_jenis_id', '=', 1)
+                    //     ->with('masterTindakan')->first();
+                    // print_r($request->teknik_radiologi_id);
+                    // die();
+                    $checkTarif = MasterTarif::where('tindakan_id', '=', $request->teknik_radiologi_id[0])
+                        ->where('tarif_jenis_id', '=', 2)
+                        ->with('masterTindakan')
+                        ->count();
+                    if ($checkTarif>0) {
+                        for ($index = 0, $total = count($request->teknik_radiologi_id); $index < $total; $index++) {
+                            $pendaftaranService->createTindakanRadiologi($request->log_pendaftaran_id, $request->teknik_radiologi_id[$index], $request->pasien_id, $riwayatPasien->log_id);
+                        }
+                    // if ($masterTarif != null) {
+                    //     $LogTindakanId  = LogTindakan::create(
+                    //         [ 
+                    //             'log_pendaftaran_id' => $request->log_pendaftaran_id,
+                    //             'log_type'          => 'Radiologi',
+                    //             'log_table'         => 'log_radiologi',
+                    //             'tindakan_id'       => $request->teknik_radiologi_id,
+                    //             'log_id'            => $riwayatPasien->log_id,
+                    //             'pasien_id'         => $request->pasien_id,
+                    //             'tarif_jenis_id'    => 5,
+                    //             'keterangan'        => $request->description,
+                    //             'kode_tindakan'     => $masterTarif->masterTindakan->kode_tindakan, 
+                    //             'nama_tindakan'     => $masterTarif->masterTindakan->tindakan, 
+                    //             'nama_tarif_jenis'  => 'Tarif Radiologi',
+                    //             'fixed_cost'        => $masterTarif->fixed_cost,
+                    //             'variable_cost'     => $masterTarif->variable_cost,
+                    //             'total_cost'        => $masterTarif->total_cost,  
+                    //             'laba'              => $masterTarif->laba, 
+                    //             'harga_jual'        => $masterTarif->harga_jual, 
+                    //             'jasa_medis'        => $masterTarif->jasa_medis,  
+                    //             'tarif'             => $masterTarif->tarif,
+                    //             'tarif_pembulatan'  => $masterTarif->tarif_pembulatan, 
+                    //             'user_id'           => Auth::user()->id
+                    //         ]
+                    //     );
                     } else {
                         $response   = array(
                             'status'        => false,
