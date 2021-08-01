@@ -326,8 +326,6 @@ class PendaftaranService
             $logId = null;
             switch ($unitId) {
                 case MasterUnit::RADIOLOGI_ID:
-                    // print_r(count($request->teknik_radiologi_id));
-                    // die;
                     $log = $this->logRadiologiRepository->create(
                         $pendaftaranId,
                         $userId,
@@ -337,8 +335,6 @@ class PendaftaranService
                         ],
                         $pasienType
                     );
-                    // print_r($log);
-                    // die;
                     $logId = (isset($log->id)) ? $log->id : null;
                     $logType = LogType::RADIOLOGI;
                     $logTable = 'log_radiologi';
