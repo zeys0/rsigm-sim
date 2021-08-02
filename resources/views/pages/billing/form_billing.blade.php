@@ -318,25 +318,30 @@
                                                     <input type="hidden" name="isFromKlinikIntegrasi" value="{{ $mahasiswa == null ? 'false' : 'true' }}">
                                                 @endif
                                             </div>
+                                            @php
+                                                $grandTotal = array_sum($subTotal) + array_sum($totalFarmasi) + $subtotalBahan;
+                                                $diskon     = $grandTotal - $logBilling->pembayaran_diskon;
+                                                $kembalian  = $logBilling->pembayaran_bersih - $logBilling->pembayaran_diskon;
+                                            @endphp
                                             <div class="col-md-6">
                                                 <div class="form-group row">
                                                     <input type="hidden" id="grandTotalFarmasi" value="{{ array_sum($totalFarmasi) }}">
                                                     <label for="billingGrandTotal" class="col-sm-4 col-form-label">Grand Total (Rp)</label>
                                                     <div class="col-sm-8">
-                                                        <input type="text" class="form-control rupiah readonly" id="billingGrandTotal" readonly value="{{ number_format(array_sum($subTotal) + array_sum($totalFarmasi) + $subtotalBahan) }}">
-                                                        <input type="text" name="billingGrandtotal" class="form-control" id="billingGrandTotalAsli" hidden value="{{ array_sum($subTotal) + array_sum($totalFarmasi) + $subtotalBahan}}">
+                                                        <input type="text" class="form-control rupiah readonly" id="billingGrandTotal" readonly value="{{ number_format($grandTotal) }}">
+                                                        <input type="text" name="billingGrandtotal" class="form-control" id="billingGrandTotalAsli" hidden value="{{ $grandTotal }}">
                                                     </div>
                                                 </div>
                                                 <div class="form-group row">
                                                     <label for="billingDiskon" class="col-sm-4 col-form-label">Diskon (Rp)</label>
                                                     <div class="col-sm-8">
-                                                        <input type="text" name="billingDiskon" class="form-control rupiah" id="billingDiskon" min="0" value="0" @if(empty($riwayatBillingLogId)) disabled @endif onkeyup="updateTotalAkhir();">
+                                                        <input type="text" name="billingDiskon" class="form-control rupiah" id="billingDiskon" min="0" value="{{ number_format($dataBilling->pembayaran_diskon==$grandTotal ? $diskon : 0) }}" @if(empty($riwayatBillingLogId)) disabled @endif onkeyup="updateTotalAkhir();">
                                                     </div>
                                                 </div>
                                                 <div class="form-group row">
                                                     <label for="billingSetelahDiskon" class="col-sm-4 col-form-label">Setelah Diskon (Rp)</label>
                                                     <div class="col-sm-8">
-                                                        <input type="text" class="form-control rupiah" name="billingSetelahDiskon" id="billingSetelahDiskon" readonly value="{{ number_format($logBilling->pembayaran_bersih==0 ? (array_sum($subTotal) + array_sum($totalFarmasi) + $subtotalBahan) : $logBilling->pembayaran_bersih) }}">
+                                                        <input type="text" class="form-control rupiah" name="billingSetelahDiskon" id="billingSetelahDiskon" readonly value="{{ number_format($logBilling->pembayaran_diskon) }}">
                                                     </div>
                                                 </div>
                                                 <div class="form-group row bayar-non-tunai">
@@ -362,7 +367,7 @@
                                                 <div class="form-group row bayar-tunai">
                                                     <label for="billingKembalian" class="col-sm-4 col-form-label">Kembalian (Rp)</label>
                                                     <div class="col-sm-8">
-                                                        <input type="text" name="billingKembalian" class="form-control rupiah" readonly id="billingKembalian" min="0" value="0">
+                                                        <input type="text" name="billingKembalian" class="form-control rupiah" readonly id="billingKembalian" min="0" value="{{ $kembalian == 0 ? 0 : $kembalian }}">
                                                     </div>
                                                 </div>
                                             </div>
