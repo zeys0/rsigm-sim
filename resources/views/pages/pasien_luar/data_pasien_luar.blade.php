@@ -26,13 +26,14 @@
                             <thead>
                                 <tr>
                                     <th>No</th>
+                                    <th class="hidden">ID</th>
                                     <th>Nama</th>
                                     <th>KTP</th>
                                     <th>Kelamin</th>
                                     <th>Tanggal Lahir</th>
                                     <th>Alamat</th>
                                     <th>Telepon</th>
-                                    <th><i class="icon-grid"></i></th>
+                                    <th class="text-center"><i class="icon-grid"></i></th>
                                 </tr>
                             </thead>
                         </table>
@@ -58,7 +59,6 @@
                     <div class="row">
                         <div class="col-md-12">
                             <input id="id" name="id" type="hidden">
-
                             <div class="form-group form-inline">
                                 <label class="col-md-4 col-form-label" style="text-align: left;">Nama</label>
                                 <div class="col-md-8 p-0">
@@ -142,7 +142,7 @@
             sort: true,
             processing: true,
             serverSide: true,
-            order: [],
+            order: [[1, 'desc']],
             ajax: {
                 headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
                 url: "{{ action('PasienLuarController@data') }}",
@@ -150,12 +150,13 @@
             },
             columns: [
                 { data: 'DT_RowIndex', width: '40px', class: 'text-center', orderable: false, searchable: false },
+                { data: 'id', class: "hidden" },
                 { data: 'nama' },
                 { data: 'ktp' },
                 { data: 'kelamin' },
-                { data: 'tanggal_lahir', class: 'text-right' },
-                { data: 'alamat', class: 'text-right' },
-                { data: 'telepon', class: 'text-right' },
+                { data: 'tanggal_lahir', width: '100px', class: 'text-center' },
+                { data: 'alamat' },
+                { data: 'telepon' },
                 { data: 'action', width: '50px', class: 'text-center', orderable: false, searchable: false }
             ]
         });
