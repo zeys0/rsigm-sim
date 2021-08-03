@@ -36,7 +36,7 @@
                                                                 <th style="width: 020px; text-align: center; vertical-align: middle !important;">
                                                                     <i class="icon-grid"></i>
                                                                 </th>
-                                                                <th style="width: 100px; text-align: center; vertical-align: middle !important;">Kode</th>
+                                                                <th style="width: 80px; text-align: center; vertical-align: middle !important;">Kode</th>
                                                                 <th style="text-align: center; vertical-align: middle !important;">Nama Tindakan</th>
                                                                 @if(\Request::is('billingAdmin/*'))
                                                                     <th style="width: 80px; text-align: center; vertical-align: middle !important;">Jenis Tarif</th>
@@ -51,7 +51,7 @@
                                                                 @else
                                                                     <th style="width: 175px; text-align: center; vertical-align: middle !important;">Informasi Diskon</th>
                                                                     <th style="width: 125px; text-align: center; vertical-align: middle !important;">Total Diskon</th>
-                                                                    <th style="width: 125px; text-align: center; vertical-align: middle !important;">Tarif</th>
+                                                                    <th style="width: 150px; text-align: center; vertical-align: middle !important;">Tarif</th>
                                                                 @endif
                                                             </thead>
                                                             <tbody>
@@ -141,7 +141,7 @@
                                                                     @endif
                                                                 @endforeach
                                                                 <tr>
-                                                                    <td @if(\Request::is('billingAdmin/*')) colspan="10" @else colspan="3" @endif class="text-right"><span style="font-size: 20px;"><b>Sub Total</b></span></td>
+                                                                    <td @if(\Request::is('billingAdmin/*')) colspan="10" @else colspan="5" @endif class="text-right"><span style="font-size: 20px;"><b>Sub Total</b></span></td>
                                                                     <td @if(\Request::is('billingAdmin/*')) colspan="2" @endif  class="text-right">
                                                                         <span style="font-size: 20px;"
                                                                             id="subTotal-{{$log_id}}"><b>Rp. {{ number_format($subTotal[$log_id]) }}</b>
@@ -168,7 +168,7 @@
                                                             <th style="width: 137px;">Cara Pemberian</th>
                                                             <th style="width: 137px;">Waktu Pemberian</th>
                                                             <th style="width: 90px;">Harga Jual</th>
-                                                            <th style="width: 125px;">Total</th>
+                                                            <th style="width: 150px;">Total</th>
                                                         </thead>
                                                         <tbody>
                                                             @foreach($riwayatFarmasi as $farmasi)
@@ -241,7 +241,7 @@
                                                             <th style="width: 250px;">Bahan</th>
                                                             <th style="width: 75px;">Harga</th>
                                                             <th style="width: 75px;">Jumlah</th>
-                                                            <th style="width: 125px;">SubTotal</th>
+                                                            <th style="width: 150px;">SubTotal</th>
                                                         </thead>
                                                         <tbody>
                                                             @if($logBahan->isEmpty())
