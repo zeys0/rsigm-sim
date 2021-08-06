@@ -194,6 +194,7 @@ class BillingController extends Controller
                 $html2pdf->writeHTML($content);
                 $html2pdf->output(public_path('/pdf/'.$filename), 'F');
 
+                // Send mail kami off kan karena terkendala auth emailnya
                 // if (isset($request->isFromKlinikIntegrasi)) {
                 //     $user = Users::where('id', $request->mahasiswaid)->first();
                 //     if ($user != null) {
