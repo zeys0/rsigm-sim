@@ -1267,7 +1267,6 @@
                                 create_tanggal_indo(response.data['datetime']) + '</strong>' +
                                 '</div>';
                                 $('#oral_screening').removeAttr('checked');
-                                alert('xx');
                             }
 
                             $('#alert_oral_screening').html(alertMessage);
