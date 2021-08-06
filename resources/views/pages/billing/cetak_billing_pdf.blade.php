@@ -5,7 +5,7 @@
                 <td style="width: 90px; ">
                     <img src="assets/img/logo.png" style="width: 90px; margin: 10px;">
                 </td>
-                <td style="width: 630px; "> 
+                <td style="width: 630px; ">
                     <table>
                         <tr>
                             <td style="text-align: center; width: 630px; color:#af5088; font-weight: bold; font-size: 20px;">RUMAH SAKIT ISLAM GIGI DAN MULUT SULTAN AGUNG
@@ -23,10 +23,10 @@
                         </tr>
                     </table>
                 </td>
-            </tr>       
+            </tr>
         </table>
         <table style="margin-bottom: 10px;">
-            <tr> 
+            <tr>
                 <td colspan="2" style="border-radius: 10px; border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; width: 720px; margin: 5px;"> <b style="margin-left: 10px;">a leading islamic dental education and service</b> </td>
             </tr>
         </table>
@@ -171,7 +171,7 @@
     </page_footer>
 </page>
 
-@if(!empty($data->riwayatFarmasi))
+@if(count($data->riwayatFarmasi) > 0)
 <page backbottom="7mm" backtop="45mm" backleft="5mm">
     <page_header>
         <table cellpadding="0" cellspacing="0">
@@ -179,7 +179,7 @@
                 <td style="width: 90px; ">
                     <img src="assets/img/logo.png" style="width: 90px; margin: 10px;">
                 </td>
-                <td style="width: 630px; "> 
+                <td style="width: 630px; ">
                     <table>
                         <tr>
                             <td style="text-align: center; width: 630px; color:#af5088; font-weight: bold; font-size: 20px;">RUMAH SAKIT ISLAM GIGI DAN MULUT SULTAN AGUNG
@@ -197,10 +197,10 @@
                         </tr>
                     </table>
                 </td>
-            </tr>       
+            </tr>
         </table>
         <table style="margin-bottom: 10px;">
-            <tr> 
+            <tr>
                 <td colspan="2" style="border-radius: 10px; border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; width: 720px; margin: 5px;"> <b style="margin-left: 10px;">a leading islamic dental education and service</b> </td>
             </tr>
         </table>
@@ -298,11 +298,11 @@
             </tr>
         </table>
     @endif
-    @if(!empty($data->bahanList))
+    @if($data->bahanList!=null)
     <table cellpadding="0" cellspacing="0" border="1" style="margin-top:20px;">
         <tr>
             <td style="width: 20px;text-align: center; font-weight: bold; padding: 4px;">No</td>
-            <td style="width: 363px;  text-align: center; font-weight: bold; padding: 4px;">Nama Bahan</td>
+            <td style="width: 320px;  text-align: center; font-weight: bold; padding: 4px;">Nama Bahan</td>
             <td style="width: 90px;  text-align: center; font-weight: bold; padding: 4px;">Harga Jual</td>
             <td style="width: 90px;  text-align: center; font-weight: bold; padding: 4px;">Jumlah</td>
             <td style="width: 90px;  text-align: center; font-weight: bold; padding: 4px;">Harga</td>

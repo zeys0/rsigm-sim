@@ -47,17 +47,17 @@ use Yajra\DataTables\DataTables;
 
 class BillingController extends Controller
 {
-    
+
     /**
      * Fungsi untuk menyimpan data billing dan mengupdate total cost
-     * 
+     *
      * @param Request $request menerima data dari view
-     * 
+     *
      * @return mixed
      */
     public function saveBillingData(Request $request)
     {
-        if ($request->logtindakanid) { 
+        if ($request->logtindakanid) {
             try {
                 DB::beginTransaction();
                 $subTotalPerLog = 0;
@@ -65,7 +65,7 @@ class BillingController extends Controller
                     for ($i = 0; $i < count($request->logtindakanid); $i++) {
                         $totalCost = CustomHelpers::parseNumber($request->fixedCost[$i]) + CustomHelpers::parseNumber($request->variabelCost[$i]);
                         $hargaJual = $totalCost + CustomHelpers::parseNumber($request->laba[$i]);
-                        $tarif = $hargaJual + CustomHelpers::parseNumber($request->jasaMedis[$i]); 
+                        $tarif = $hargaJual + CustomHelpers::parseNumber($request->jasaMedis[$i]);
 
                         LogTindakan::where('id', '=', $request->logtindakanid[$i])
                             ->update(
@@ -112,7 +112,7 @@ class BillingController extends Controller
                                     'pembayaran_status' => 'Done'
                                 ]
                             );
-                            
+
                             LogDeposit::create(
                                 [
                                     'mahasiswa_id' => $request->mahasiswaid,
@@ -193,21 +193,22 @@ class BillingController extends Controller
                 $filename       = "invoice_billing" . date('ymdHis') . ".pdf";
                 $html2pdf->writeHTML($content);
                 $html2pdf->output(public_path('/pdf/'.$filename), 'F');
-                
-                if (isset($request->isFromKlinikIntegrasi)) {
-                    $user = Users::where('id', $request->mahasiswaid)->first();
-                    if ($user != null) {
-                        $mail = [
-                            'filename' => $filename,
-                            'user' => $user
-                        ];
 
-                        if (round($user->deposit) <= 500000) {
-                            SendEmailServices::sendMailLimitTopUp($user->email, $mail);
-                        }
-                        $emailResult = SendEmailServices::sendMailBilling($user->email, $mail);
-                    }
-                }
+                // Send mail kami off kan karena terkendala auth emailnya
+                // if (isset($request->isFromKlinikIntegrasi)) {
+                //     $user = Users::where('id', $request->mahasiswaid)->first();
+                //     if ($user != null) {
+                //         $mail = [
+                //             'filename' => $filename,
+                //             'user' => $user
+                //         ];
+
+                //         if (round($user->deposit) <= 500000) {
+                //             SendEmailServices::sendMailLimitTopUp($user->email, $mail);
+                //         }
+                //         $emailResult = SendEmailServices::sendMailBilling($user->email, $mail);
+                //     }
+                // }
                 DB::commit();
                 $response = [
                     'status'    => true,
@@ -336,9 +337,9 @@ class BillingController extends Controller
 
     /**
      * Fungsi untuk mencetak data billing
-     * 
+     *
      * @param Request $request menerima data request
-     * 
+     *
      * @return mixed
      */
     public function cetakPDF( $dataLogId, $dataPendaftaranId )
@@ -393,7 +394,7 @@ class BillingController extends Controller
         foreach ($data['data'] as $dataTindakan) {
             $totalHargaTindakan += $dataTindakan->tarif_pembulatan;
         }
-        
+
         if ($logFarmasiId <> null) {
             $data['data']->riwayatFarmasi = $riwayatFarmasi->getDataObat($logFarmasiId->id);
         }
@@ -425,9 +426,9 @@ class BillingController extends Controller
 
     /**
      * Fungsi untuk mencetak data billing
-     * 
+     *
      * @param Request $request menerima data request
-     * 
+     *
      * @return mixed
      */
     public function cetakBilling(Request $request)
@@ -441,7 +442,7 @@ class BillingController extends Controller
 
     /**
      * Menampilkan data billing
-     * 
+     *
      * @return mixed
      */
     public function index(BillingRepository $billingRepository)
@@ -451,11 +452,11 @@ class BillingController extends Controller
 
     /**
      * Get data billing
-     * 
+     *
      * @param DatatableService  $datatableService  men-generate datatable
      * @param BillingRepository $billingRepository men-generate data
      * @param Request           $request           menerima data
-     * 
+     *
      * @return datatable
      */
     public function getDataBilling(DatatableService $datatableService, BillingRepository $billingRepository, Request $request)
@@ -513,7 +514,7 @@ class BillingController extends Controller
 
     /**
      * Halaman billing admin
-     * 
+     *
      * @return datatable
      */
     public function billingAdmin()
@@ -523,7 +524,7 @@ class BillingController extends Controller
 
     /**
      * Menampilkan data report
-     * 
+     *
      * @return mixed
      */
     public function report()
@@ -533,11 +534,11 @@ class BillingController extends Controller
 
     /**
      * Mendapatkan data report
-     * 
+     *
      * @param Request           $request           menerima data request
      * @param DatatableService  $datatableService  men-generate datatable
      * @param BillingRepository $billingRepository repository billing
-     * 
+     *
      * @return mixed
      */
     public function getListReportData(Request $request, DatatableService $datatableService, BillingRepository $billingRepository)
@@ -570,7 +571,7 @@ class BillingController extends Controller
             $checkMahasiswa = User::where('username', '=', $rekamMedisResult['data']['username'])
                 ->orWhere('email', '=', $rekamMedisResult['data']['email'])
                 ->first();
-            
+
             if ($checkMahasiswa == null) {
                 $resultCreateMahasiswa  = user::create(
                     [
@@ -598,7 +599,7 @@ class BillingController extends Controller
                             $status_nikah = 'Belum Menikah';
                             break;
                     }
-        
+
                     Pasien::create(
                         [
                             'nama'              => $listRekamMedis['pasien'][0]['nama'],
@@ -638,10 +639,10 @@ class BillingController extends Controller
         return response()->json($response);
     }
 
-    public function httpRequest($url) 
+    public function httpRequest($url)
     {
         $ch = curl_init();
-        curl_setopt($ch, CURLOPT_URL, $url); 
+        curl_setopt($ch, CURLOPT_URL, $url);
         curl_setopt($ch, CURLOPT_USERAGENT, 'Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.13) Gecko/20080311 Firefox/2.0.0.13');
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
         $output = curl_exec($ch);
@@ -669,7 +670,7 @@ class BillingController extends Controller
     {
         $idodontogram    = $request->idodontogram;
         $this->LogPendaftaranRepository = new LogPendaftaranRepository;
-        
+
         if ($this->LogPendaftaranRepository->checkReferensiId($idodontogram) == false) {
             $response = [
                 'status' => false,
@@ -719,7 +720,7 @@ class BillingController extends Controller
                     array(),                                // Array kosong
                     $dataKlinikIntegrasi[1]->idodontogram   // referensi id
                 )->id;
-                
+
                 $this->RiwayatPasienRepository->create(
                     $pendaftaranId,
                     17,

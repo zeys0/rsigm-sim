@@ -143,7 +143,7 @@ class PendaftaranService
             } else if ($request->klinik_integrasi) {
                 $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->klinik_integrasi, $information, $userId, $request->pasienType);
                 $unitId = $request->klinik_integrasi;
-            } 
+            }
         } else {
             if ($request->radiologi) {
                 $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->radiologi, $information, $userId, $request->pasienType, $request->dokter_perujuk, $request->faskes_perujuk);
@@ -198,6 +198,7 @@ class PendaftaranService
                     if ($request->oral_screening == 'on') {
                         $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
                             ->orderBy('id', 'desc')->first();
+                        dd($oralScreeaningGetLastId);
                         if ($oralScreeaningGetLastId != null) {
                             $information = $oralScreeaningGetLastId->information;
                             $informationDecode = json_decode($information, true);
@@ -640,7 +641,7 @@ class PendaftaranService
                         ->with('masterTindakan')->first();
 
         LogTindakan::create(
-            [ 
+            [
                 'log_pendaftaran_id' => $pendaftaran_id,
                 'log_type'          => 'Radiologi',
                 'log_table'         => 'log_radiologi',
@@ -649,17 +650,17 @@ class PendaftaranService
                 'pasien_id'         => $pasien_id,
                 'tarif_jenis_id'    => 5,
                 'keterangan'        => '',
-                'kode_tindakan'     => $masterTarif->masterTindakan->kode_tindakan, 
-                'nama_tindakan'     => $masterTarif->masterTindakan->tindakan, 
+                'kode_tindakan'     => $masterTarif->masterTindakan->kode_tindakan,
+                'nama_tindakan'     => $masterTarif->masterTindakan->tindakan,
                 'nama_tarif_jenis'  => 'Tarif Radiologi',
                 'fixed_cost'        => $masterTarif->fixed_cost,
                 'variable_cost'     => $masterTarif->variable_cost,
-                'total_cost'        => $masterTarif->total_cost,  
-                'laba'              => $masterTarif->laba, 
-                'harga_jual'        => $masterTarif->harga_jual, 
-                'jasa_medis'        => $masterTarif->jasa_medis,  
+                'total_cost'        => $masterTarif->total_cost,
+                'laba'              => $masterTarif->laba,
+                'harga_jual'        => $masterTarif->harga_jual,
+                'jasa_medis'        => $masterTarif->jasa_medis,
                 'tarif'             => $masterTarif->tarif,
-                'tarif_pembulatan'  => $masterTarif->tarif_pembulatan, 
+                'tarif_pembulatan'  => $masterTarif->tarif_pembulatan,
                 'user_id'           => Auth::user()->id
             ]
         );
