@@ -221,7 +221,18 @@
                         }
                     }
                 },
-                { data: 'pasien.kelamin' },
+                { data: 'pasien.kelamin', render: function (data, type, row) {
+                        if (typeof row.pasien_type !== 'undefined') {
+                            if (row.pasien_type == 'pasien') {
+                                return row.pasien.kelamin;
+                            } else {
+                                return row.pasien_luar.kelamin;
+                            }
+                        } else {
+                            return row.pasien.kelamin;
+                        }
+                    }
+                },
                 { data: 'action',                        class: 'text-center', width: '20px', orderable: false, searchable: false }
             ]
         });
