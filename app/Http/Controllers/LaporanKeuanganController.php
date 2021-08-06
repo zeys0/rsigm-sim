@@ -693,7 +693,7 @@ class LaporanKeuanganController extends Controller
         }
 
         $dataPendapatan = DB::select(
-            "SELECT a.id, DATE_FORMAT(a.created_at, '%Y-%m-%d') AS tanggal, c.unit, e.nama, d.nomor_rm, d.nama, f.karyawan_id, g.name AS dokter,
+            "SELECT a.id, DATE_FORMAT(a.created_at, '%Y-%m-%d') AS tanggal, c.unit, e.nama, b.pasien_type, d.nomor_rm, d.nama AS nama_pasien, h.nama AS nama_pasien_luar, f.karyawan_id, g.name AS dokter,
                 a.kode_tindakan, a.nama_tindakan, a.fixed_cost, a.variable_cost, a.total_cost, a.laba,
                 a.diskon_laba_pr, a.diskon_laba_rp, a.jasa_medis, a.diskon_jasa_medis_pr, a.diskon_jasa_medis_rp,
                 a.harga_jual, a.tarif, a.tarif_pembulatan, (a.laba - a.diskon_laba_rp) AS laba2, 
@@ -704,6 +704,7 @@ class LaporanKeuanganController extends Controller
                 INNER JOIN master_unit c ON b.unit_id = c.id
                 INNER JOIN master_departemen e ON c.departemen_id = e.id
                 INNER JOIN pasien d ON a.pasien_id = d.id
+                LEFT JOIN master_pasien_luar h ON a.pasien_id = h.id
                 LEFT JOIN (log_tindakan_karyawan f INNER JOIN users g ON f.karyawan_id = g.id)
                     ON a.id = f.log_tindakan_id AND f.sebagai LIKE 'Dokter%'
             WHERE LEFT(a.created_at, 10)>='$tanggal_awal' AND LEFT(a.created_at, 10)<='$tanggal_akhir' 
