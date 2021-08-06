@@ -170,8 +170,7 @@
         </table>
     </page_footer>
 </page>
-
-@if(!empty($data->riwayatFarmasi))
+@if(count($data->riwayatFarmasi) > 0)
 <page backbottom="7mm" backtop="45mm" backleft="5mm">
     <page_header>
         <table cellpadding="0" cellspacing="0">

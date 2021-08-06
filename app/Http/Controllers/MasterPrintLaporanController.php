@@ -769,7 +769,7 @@ class MasterPrintLaporanController extends Controller
             $sheet->setCellValue('D' . $row, $content->pasien->nomor_rm)->getStyle('D' . $row)->getAlignment()->setHorizontal('center');
             $sheet->setCellValue('E' . $row, $content->pasien->nama);
             $sheet->setCellValue('F' . $row, $content->pasien->kelamin);
-            $sheet->setCellValue('G' . $row, number_format($content->pembayaran_bersih))->getStyle('G' . $row)->getAlignment()->setHorizontal('right');
+            $sheet->setCellValue('G' . $row, number_format($content->pembayaran_diskon))->getStyle('G' . $row)->getAlignment()->setHorizontal('right');
             $sheet->getStyle('A' . $row)->applyFromArray($setStyle);
             $sheet->getStyle('B' . $row)->applyFromArray($setStyle);
             $sheet->getStyle('C' . $row)->applyFromArray($setStyle);
@@ -778,7 +778,7 @@ class MasterPrintLaporanController extends Controller
             $sheet->getStyle('F' . $row)->applyFromArray($setStyle);
             $sheet->getStyle('G' . $row)->applyFromArray($setStyle);
             $number++;
-            $grandTotal += $content->pembayaran_bersih;
+            $grandTotal += $content->pembayaran_diskon;
         }
         $lastRow = 14 + $number;
         $sheet->setCellValue('F' . $lastRow, 'Grand Total');
