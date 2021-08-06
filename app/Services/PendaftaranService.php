@@ -198,7 +198,6 @@ class PendaftaranService
                     if ($request->oral_screening == 'on') {
                         $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
                             ->orderBy('id', 'desc')->first();
-                        dd($oralScreeaningGetLastId);
                         if ($oralScreeaningGetLastId != null) {
                             $information = $oralScreeaningGetLastId->information;
                             $informationDecode = json_decode($information, true);
@@ -258,13 +257,13 @@ class PendaftaranService
 
             case PendaftaranService::INSTALASI_RADIOLOGI:
                 $checkTarif = MasterTarif::where('tindakan_id', '=', $request->jenis_pemeriksaan_radiologi[0])
-                        ->where('tarif_jenis_id', '=', 2)
+                        ->where('tarif_jenis_id', '=', 1)
                         ->with('masterTindakan')
                         ->count();
                 if ($checkTarif>0) {
                     $log_id = $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->radiologi, $request, $request->pasienType);
                     for ($index = 0, $total = count($request->jenis_pemeriksaan_radiologi); $index < $total; $index++) {
-                        $this->createTindakanRadiologi($pendaftaranId, $request->jenis_pemeriksaan_radiologi[$index], $pasienId, $log_id->log_id);
+                        $this->createTindakanRadiologi($pendaftaranId, $request->jenis_pemeriksaan_radiologi[$index], $pasienId, $log_id);
                     }
                 } else {
                     dd('Tarif belum tersetting');
