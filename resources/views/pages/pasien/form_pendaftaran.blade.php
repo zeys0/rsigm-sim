@@ -989,7 +989,7 @@
                                 response.data.pasien.telp);
 
                             var isradiologi = (response.data.instalasi_id == 5) ? 'cetakformulirRadiologi' : 'cetakformulir';
-                            
+
                             if(kecamatan){
                               $(".alamat").html(
                                 "<i class='icon-map'></i> &nbsp;&nbsp;" +
@@ -1031,7 +1031,7 @@
                                   }
                                 });
                             }
-                              
+
                             $('.modal-footer').html("<div class='btn-group'> " +
                                 "<a href='/pendaftaran/cetaklabel/" + response.data.pasien.id +"' class='btn btn-info ml-auto' target='_blank'>" +
                                   "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Label</a>" +
@@ -1257,6 +1257,7 @@
                                     '<span data-notify="icon" class="fa fa-bell"></span>' +
                                     '<strong style="padding-left: 40px;">Pasien belum melakukan Oral Screening.</strong>' +
                                     '</div>';
+                                $('#oral_screening').attr('checked', 'checked');
                             } else {
                                 alertMessage =
                                 '<div class="alert alert-success" role="alert" style="width: 100%;"> ' +
@@ -1265,10 +1266,10 @@
                                     '<p style="padding-left:40px;">tanggal : ' +
                                 create_tanggal_indo(response.data['datetime']) + '</strong>' +
                                 '</div>';
+                                $('#oral_screening').removeAttr('checked');
                             }
 
                             $('#alert_oral_screening').html(alertMessage);
-                            $('#oral_screening').attr('checked', 'checked');
                         } else {
                             alertMessage =
                                 '<div class="alert alert-success" role="alert" style="width: 100%;"> ' +
@@ -2176,7 +2177,7 @@
           <div class="col-md-4" style="margin-bottom: 10px;"></div>
           <div class="col-md-6 p-0" id="" style="margin-bottom: 10px;">
             <select id="jenis_pemeriksaan_radiologi" name="jenis_pemeriksaan_radiologi[]" class="form-control-sm select2 jenis_pemeriksaan_radiologi" style="width: 100%">
-            </select>  
+            </select>
           </div>
           <button type="button" class="btn btn-sm btn-danger ml-2 btn-delete-pemeriksaan-radiologi" style="height: 40px; margin-bottom: 10px;"><i class="fas fa-trash"></i></button>
         `);
