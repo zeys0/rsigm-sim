@@ -36,7 +36,7 @@
                                                                 <th style="width: 020px; text-align: center; vertical-align: middle !important;">
                                                                     <i class="icon-grid"></i>
                                                                 </th>
-                                                                <th style="width: 100px; text-align: center; vertical-align: middle !important;">Kode</th>
+                                                                <th style="width: 80px; text-align: center; vertical-align: middle !important;">Kode</th>
                                                                 <th style="text-align: center; vertical-align: middle !important;">Nama Tindakan</th>
                                                                 @if(\Request::is('billingAdmin/*'))
                                                                     <th style="width: 80px; text-align: center; vertical-align: middle !important;">Jenis Tarif</th>
@@ -51,7 +51,7 @@
                                                                 @else
                                                                     <th style="width: 175px; text-align: center; vertical-align: middle !important;">Informasi Diskon</th>
                                                                     <th style="width: 125px; text-align: center; vertical-align: middle !important;">Total Diskon</th>
-                                                                    <th style="width: 125px; text-align: center; vertical-align: middle !important;">Tarif</th>
+                                                                    <th style="width: 150px; text-align: center; vertical-align: middle !important;">Tarif</th>
                                                                 @endif
                                                             </thead>
                                                             <tbody>
@@ -141,7 +141,7 @@
                                                                     @endif
                                                                 @endforeach
                                                                 <tr>
-                                                                    <td @if(\Request::is('billingAdmin/*')) colspan="10" @else colspan="3" @endif class="text-right"><span style="font-size: 20px;"><b>Sub Total</b></span></td>
+                                                                    <td @if(\Request::is('billingAdmin/*')) colspan="10" @else colspan="5" @endif class="text-right"><span style="font-size: 20px;"><b>Sub Total</b></span></td>
                                                                     <td @if(\Request::is('billingAdmin/*')) colspan="2" @endif  class="text-right">
                                                                         <span style="font-size: 20px;"
                                                                             id="subTotal-{{$log_id}}"><b>Rp. {{ number_format($subTotal[$log_id]) }}</b>
@@ -168,7 +168,7 @@
                                                             <th style="width: 137px;">Cara Pemberian</th>
                                                             <th style="width: 137px;">Waktu Pemberian</th>
                                                             <th style="width: 90px;">Harga Jual</th>
-                                                            <th style="width: 125px;">Total</th>
+                                                            <th style="width: 150px;">Total</th>
                                                         </thead>
                                                         <tbody>
                                                             @foreach($riwayatFarmasi as $farmasi)
@@ -241,7 +241,7 @@
                                                             <th style="width: 250px;">Bahan</th>
                                                             <th style="width: 75px;">Harga</th>
                                                             <th style="width: 75px;">Jumlah</th>
-                                                            <th style="width: 125px;">SubTotal</th>
+                                                            <th style="width: 150px;">SubTotal</th>
                                                         </thead>
                                                         <tbody>
                                                             @if($logBahan->isEmpty())
@@ -318,25 +318,30 @@
                                                     <input type="hidden" name="isFromKlinikIntegrasi" value="{{ $mahasiswa == null ? 'false' : 'true' }}">
                                                 @endif
                                             </div>
+                                            @php
+                                                $grandTotal = array_sum($subTotal) + array_sum($totalFarmasi) + $subtotalBahan;
+                                                $diskon     = $grandTotal - $logBilling->pembayaran_diskon;
+                                                $kembalian  = $logBilling->pembayaran_bersih - $logBilling->pembayaran_diskon;
+                                            @endphp
                                             <div class="col-md-6">
                                                 <div class="form-group row">
                                                     <input type="hidden" id="grandTotalFarmasi" value="{{ array_sum($totalFarmasi) }}">
                                                     <label for="billingGrandTotal" class="col-sm-4 col-form-label">Grand Total (Rp)</label>
                                                     <div class="col-sm-8">
-                                                        <input type="text" class="form-control rupiah readonly" id="billingGrandTotal" readonly value="{{ number_format(array_sum($subTotal) + array_sum($totalFarmasi) + $subtotalBahan) }}">
-                                                        <input type="text" name="billingGrandtotal" class="form-control" id="billingGrandTotalAsli" hidden value="{{ array_sum($subTotal) + array_sum($totalFarmasi) + $subtotalBahan}}">
+                                                        <input type="text" class="form-control rupiah readonly" id="billingGrandTotal" readonly value="{{ number_format($grandTotal) }}">
+                                                        <input type="text" name="billingGrandtotal" class="form-control" id="billingGrandTotalAsli" hidden value="{{ $grandTotal }}">
                                                     </div>
                                                 </div>
                                                 <div class="form-group row">
                                                     <label for="billingDiskon" class="col-sm-4 col-form-label">Diskon (Rp)</label>
                                                     <div class="col-sm-8">
-                                                        <input type="text" name="billingDiskon" class="form-control rupiah" id="billingDiskon" min="0" value="0" @if(empty($riwayatBillingLogId)) disabled @endif onkeyup="updateTotalAkhir();">
+                                                        <input type="text" name="billingDiskon" class="form-control rupiah" id="billingDiskon" min="0" value="{{ number_format($dataBilling->pembayaran_diskon==$grandTotal ? $diskon : 0) }}" @if(empty($riwayatBillingLogId)) disabled @endif onkeyup="updateTotalAkhir();">
                                                     </div>
                                                 </div>
                                                 <div class="form-group row">
                                                     <label for="billingSetelahDiskon" class="col-sm-4 col-form-label">Setelah Diskon (Rp)</label>
                                                     <div class="col-sm-8">
-                                                        <input type="text" class="form-control rupiah" name="billingSetelahDiskon" id="billingSetelahDiskon" readonly value="{{ number_format($logBilling->pembayaran_bersih==0 ? (array_sum($subTotal) + array_sum($totalFarmasi) + $subtotalBahan) : $logBilling->pembayaran_bersih) }}">
+                                                        <input type="text" class="form-control rupiah" name="billingSetelahDiskon" id="billingSetelahDiskon" readonly value="{{ number_format($logBilling->pembayaran_diskon) }}">
                                                     </div>
                                                 </div>
                                                 <div class="form-group row bayar-non-tunai">
@@ -362,7 +367,7 @@
                                                 <div class="form-group row bayar-tunai">
                                                     <label for="billingKembalian" class="col-sm-4 col-form-label">Kembalian (Rp)</label>
                                                     <div class="col-sm-8">
-                                                        <input type="text" name="billingKembalian" class="form-control rupiah" readonly id="billingKembalian" min="0" value="0">
+                                                        <input type="text" name="billingKembalian" class="form-control rupiah" readonly id="billingKembalian" min="0" value="{{ $kembalian == 0 ? 0 : $kembalian }}">
                                                     </div>
                                                 </div>
                                             </div>

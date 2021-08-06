@@ -56,12 +56,12 @@
             </td>
             <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:120px; background: #ddd;">Tgl. Daftar
             </td>
-            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px; background: #ddd;">Nomor RM</td>
-            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;">Nama Pasien
+            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;">Nomor RM</td>
+            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:120px; background: #ddd;">Nama Pasien
             </td>
             <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;">Jenis Kelamin
             </td>
-            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:150px; background: #ddd;">Pembayaran Bersih
+            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;">Total
             </td>
         </tr>
         @php 
@@ -72,18 +72,18 @@
             <tr>
                 <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:40px">{{$loop->iteration}}</td>
                 <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">{{ $detail->logPendaftaran->nomor_pendaftaran }}</td>
-                <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:120px">{{ \Carbon\Carbon::parse($detail->logPendaftaran->datetime)->locale('id')->isoFormat('Do MMMM YYYY, H:m') }}
+                <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:120px">{{ \Carbon\Carbon::parse($detail->logPendaftaran->datetime)->locale('id')->isoFormat('Do MMMM YYYY') }}
                 </td>
-                <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px">{{ $detail->pasien->nomor_rm }}</td>
-                <td style="vertical-align: middle; border: 1px solid black; width:100px">{{ $detail->pasien->nama }}</td>
+                <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">{{ $detail->pasien->nomor_rm }}</td>
+                <td style="vertical-align: middle; border: 1px solid black; width:120px">{{ $detail->pasien->nama }}</td>
                 <td style="vertical-align: middle; border: 1px solid black; width:100px">{{ $detail->pasien->kelamin }}
                 </td>
-                <td style="vertical-align: middle; border: 1px solid black; width:150px; text-align:right">
-                    {{ number_format($detail->pembayaran_bersih) }}
+                <td style="vertical-align: middle; border: 1px solid black; width:100px; text-align:right">
+                    {{ number_format($detail->pembayaran_diskon) }}
                 </td>
             </tr>
             @php 
-                $grandTotal += $detail->pembayaran_bersih;
+                $grandTotal += $detail->pembayaran_diskon;
             @endphp
         @endforeach
     
