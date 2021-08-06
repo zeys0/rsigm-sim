@@ -200,7 +200,7 @@
                         { data: 'pasien.nomor_rm', class: 'text-center', width: '100px' },
                         { data: 'pasien.nama' },
                         { data: 'pasien.kelamin' },
-                        { data: 'grand_total', class: 'text-right'},
+                        { data: 'pembayaran_diskon', class: 'text-right', render: $.fn.dataTable.render.number(",", ".", 0) },
                         { data: 'action', class: 'text-center', width: '20px', orderable: false, searchable: false }
                     ]
                 });
