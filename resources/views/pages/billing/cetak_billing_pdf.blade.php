@@ -298,8 +298,7 @@
             </tr>
         </table>
     @endif
-
-    @if($data->bahanList->count()>0)
+    @if($data->bahanList!=null)
     <table cellpadding="0" cellspacing="0" border="1" style="margin-top:20px;">
         <tr>
             <td style="width: 20px;text-align: center; font-weight: bold; padding: 4px;">No</td>
