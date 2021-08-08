@@ -190,15 +190,15 @@
                             }
                         }
                     },
-                    { data: 'nama_pasien', render: function (data, type, row) {
+                    { data: 'nama', render: function (data, type, row) {
                             if (typeof row.pasien_type !== 'undefined') {
                                 if (row.pasien_type == 'pasien') {
-                                    return row.nama_pasien;
+                                    return row.nama;
                                 } else {
                                     return row.nama_pasien_luar;
                                 }
                             } else {
-                                return row.nama_pasien;
+                                return row.nama;
                             }
                         }
                     },
