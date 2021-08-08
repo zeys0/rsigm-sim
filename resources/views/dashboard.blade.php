@@ -124,12 +124,14 @@
             </thead>
             <tbody>
                 @foreach ($listPenyakit as $penyakit)
-                  <tr class="p-1">
-                    <td class="text-center">{{ $loop->iteration }}</td>
-                    <td class="text-center">{{ $penyakit->kode }}</td>
-                    <td>{{ $penyakit->diagnosa }}</td>
-                    <td class="text-center">{{ $penyakit->jumlah }}</td>
-                  </tr>
+                  @if ($loop->iteration <= 10)
+                    <tr class="p-1">
+                      <td class="text-center">{{ $loop->iteration }}</td>
+                      <td class="text-center">{{ $penyakit->kode }}</td>
+                      <td>{{ $penyakit->diagnosa }}</td>
+                      <td class="text-center">{{ $penyakit->jumlah }}</td>
+                    </tr>
+                  @endif
                 @endforeach
             </tbody>
           </table>
