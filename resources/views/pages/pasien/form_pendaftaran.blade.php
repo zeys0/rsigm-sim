@@ -516,7 +516,7 @@
                       </div>
                     </div>
                   </div>
-                  <div class="form-group form-inline" id="option_jenis_pemeriksaan_radiologi">
+                  <div class="form-group form-inline" id="option_jenis_pemeriksaan_radiologi" style="padding-bottom: 0px;">
                     <label for="jenis_pemeriksaan_radiologi" class="col-md-4 col-form-label" style="text-align: left;">Jenis Pemeriksaan Radiologi</label>
                     <div class="col-md-6 p-0">
                       <select id="jenis_pemeriksaan_radiologi" name="jenis_pemeriksaan_radiologi[]" class="form-control-sm select2 jenis_pemeriksaan_radiologi" style="width: 100%">
@@ -524,7 +524,7 @@
                     </div>
                     <button id="btn-tambah-new-pemeriksaan-radiologi" type="button" class="btn btn-sm btn-success ml-2"  style="height: 42px;"><i class="fas fa-plus"></i></button>
                   </div>
-                  <div class="form-group form-inline" id="field-pemeriksaan-radiologi">
+                  <div class="form-group form-inline" id="field-pemeriksaan-radiologi" style="padding-top : 0px">
                   </div>
                   <div class="form-group form-inline" id="option_unit_luar" style="display: none;">
                     <label for="rawat_jalan" class="col-md-4 col-form-label" style="text-align: left;">Pilihan Unit</label>
@@ -2174,12 +2174,14 @@
 
       $('#btn-tambah-new-pemeriksaan-radiologi').on('click', function() {
         $('#field-pemeriksaan-radiologi').append(`
-          <div class="col-md-4" style="margin-bottom: 10px;"></div>
-          <div class="col-md-6 p-0" id="" style="margin-bottom: 10px;">
-            <select id="jenis_pemeriksaan_radiologi" name="jenis_pemeriksaan_radiologi[]" class="form-control-sm select2 jenis_pemeriksaan_radiologi" style="width: 100%">
-            </select>
+          <div class="col-md-12 p-0" style="display:flex;">
+            <div class="col-md-4" style="margin-bottom: 10px;"></div>
+            <div class="col-md-6 p-0" id="" style="margin-bottom: 10px;">
+              <select id="jenis_pemeriksaan_radiologi" name="jenis_pemeriksaan_radiologi[]" class="form-control-sm select2 jenis_pemeriksaan_radiologi" style="width: 100%">
+              </select>
+            </div>
+            <button type="button" class="btn btn-sm btn-danger ml-2 btn-delete-pemeriksaan-radiologi" style="height: 40px; margin-bottom: 10px;"><i class="fas fa-trash"></i></button>
           </div>
-          <button type="button" class="btn btn-sm btn-danger ml-2 btn-delete-pemeriksaan-radiologi" style="height: 40px; margin-bottom: 10px;"><i class="fas fa-trash"></i></button>
         `);
         setListPemeriksaanRadiologi();
       });
