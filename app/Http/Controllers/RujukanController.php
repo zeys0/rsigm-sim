@@ -9,7 +9,7 @@ use App\Services\IgdService;
 use App\Services\OralScreeningService;
 use App\Services\PendaftaranService;
 use App\Services\RawatInapService;
-use App\Repositories\LogTindakanRepository; 
+use App\Repositories\LogTindakanRepository;
 use App\MasterTindakan;
 use App\LogTindakan;
 use Auth;
@@ -26,21 +26,21 @@ class RujukanController extends Controller
         OralScreeningService $oralScreeningService,
         PendaftaranService $pendaftaranService,
         RujukanRepository $rujukanRepository,
-        RawatInapService $rawatInapService, 
+        RawatInapService $rawatInapService,
         LogTindakanRepository $LogTindakanRepository
     ) {
         DB::beginTransaction();
         try {
             switch ($request->unit_id) {
                 case MasterUnit::IGD_ID:
-                    $riwayatPasien = $igdService->createLogIgd 
-                    ( 
+                    $riwayatPasien = $igdService->createLogIgd
+                    (
                         $request->log_pendaftaran_id,
                         'Dental',
                         Auth::user()->id,
                         $request->pasien_id,
                         ''
-                    ); 
+                    );
                     break;
                 case MasterUnit::ORAL_SCREENING_ID:
                     $riwayatPasien = $oralScreeningService->createOralScreening
@@ -57,10 +57,10 @@ class RujukanController extends Controller
                         Auth::user()->id,
                         $request->pasien_id,
                         MasterUnit::RADIOLOGI_ID,
-                        $request 
+                        $request
                     );
                     $checkTarif = MasterTarif::where('tindakan_id', '=', $request->teknik_radiologi_id[0])
-                        ->where('tarif_jenis_id', '=', 2)
+                        ->where('tarif_jenis_id', '=', 1)
                         ->with('masterTindakan')
                         ->count();
                     if ($checkTarif>0) {
@@ -104,7 +104,7 @@ class RujukanController extends Controller
                     $request->description
                 );
             }
-            
+
             DB::commit();
             $response   = array(
                 'status'        => true,
