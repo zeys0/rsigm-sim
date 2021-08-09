@@ -55,6 +55,7 @@ class BillingRepository
             ->whereIn('log_pendaftaran_id', $listDataDone)
             ->where(DB::raw('CONVERT(log_billing.pasien_id, CHAR(10))'), 'like', '%' . $pasienId . '%')
             ->with('pasien:id,nomor_rm,nama,kelamin')
+            ->with('pasien_luar:id,nama,kelamin')
             ->with('logPendaftaran:id,nomor_pendaftaran,datetime')
             ->orderBy('log_billing.created_at', 'desc');
     }
