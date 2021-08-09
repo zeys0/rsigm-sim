@@ -200,26 +200,62 @@
                         {
                             data: 'pendaftaran.nomor_pendaftaran',
                             class: 'text-center',
-                            width: '110px'
+                            width: '110px',
+                            searchable: false
                         },
                         {
                             data: 'created_at',
                             class: 'text-center',
-                            width: '100px'
+                            width: '100px',
+                            searchable: false
                         },
                         {
                             data: 'pasien.nomor_rm',
                             class: 'text-center',
-                            width: '100px'
+                            width: '100px',
+                            render: function (data, type, row) {
+                                if (typeof row.pasien_type !== 'undefined') {
+                                    if (row.pasien_type == 'pasien') {
+                                        return row.pasien.nomor_rm;
+                                    } else {
+                                        return "Pasien Luar";
+                                    }
+                                } else {
+                                    return row.pasien.nomor_rm;
+                                }
+                            }
                         },
                         {
-                            data: 'pasien.nama'
+                            data: 'pasien.nama',
+                            render: function (data, type, row) {
+                                if (typeof row.pasien_type !== 'undefined') {
+                                    if (row.pasien_type == 'pasien') {
+                                        return row.pasien.nama;
+                                    } else {
+                                        return row.pasien_luar.nama;
+                                    }
+                                } else {
+                                    return row.pasien.nama;
+                                }
+                            }
                         },
                         {
-                            data: 'pasien.kelamin'
+                            data: 'pasien.kelamin',
+                            searchable: false,
+                            render: function (data, type, row) {
+                                if (typeof row.pasien_type !== 'undefined') {
+                                    if (row.pasien_type == 'pasien') {
+                                        return row.pasien.kelamin;
+                                    } else {
+                                        return row.pasien_luar.kelamin;
+                                    }
+                                } else {
+                                    return row.pasien.kelamin;
+                                }
+                            }
                         },
                         {
-                            data: 'dokter.nama',
+                            data: 'dokter.name',
                             defaultContent: 'Belum ditentukan'
                         },
                         {

@@ -198,7 +198,6 @@ class PendaftaranService
                     if ($request->oral_screening == 'on') {
                         $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
                             ->orderBy('id', 'desc')->first();
-                        dd($oralScreeaningGetLastId);
                         if ($oralScreeaningGetLastId != null) {
                             $information = $oralScreeaningGetLastId->information;
                             $informationDecode = json_decode($information, true);
@@ -332,7 +331,7 @@ class PendaftaranService
                         $userId,
                         $pasienId,
                         [
-                            'teknik_radiologi_id' => ($pasienType == 'pasien_luar') ? $request->jenis_pemeriksaan_radiologi[0] : $request->teknik_radiologi_id
+                            'teknik_radiologi_id' => ($pasienType == 'pasien_luar') ? $request->jenis_pemeriksaan_radiologi[0] : $request->teknik_radiologi_id[0]
                         ],
                         $pasienType
                     );
@@ -646,7 +645,7 @@ class PendaftaranService
                 'log_type'          => 'Radiologi',
                 'log_table'         => 'log_radiologi',
                 'tindakan_id'       => $tindakan_id,
-                'log_id'            => $log_id->log_id,
+                'log_id'            => $log_id,
                 'pasien_id'         => $pasien_id,
                 'tarif_jenis_id'    => 5,
                 'keterangan'        => '',
