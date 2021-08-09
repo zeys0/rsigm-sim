@@ -81,8 +81,8 @@
                 {{ \Carbon\Carbon::parse($detail->tanggal)->locale('id')->isoFormat('Do MMMM YYYY') }}
             </td>
             <td style="vertical-align: middle; border: 1px solid black; width:90px"> {{ $detail->unit }} </td>
-            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px"> {{ $detail->nomor_rm }} </td>
-            <td style="vertical-align: middle; border: 1px solid black; width:150px;"> {{ $detail->nama }} </td>
+            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px"> {{ $detail->pasien_type == 'pasien' ? $detail->nomor_rm : "Pasien Luar" }} </td>
+            <td style="vertical-align: middle; border: 1px solid black; width:150px;"> {{ $detail->pasien_type == 'pasien' ? $detail->nama : $detail->nama_pasien_luar }} </td>
             <td style="vertical-align: middle; border: 1px solid black; width:150px">
                 {{ $detail->dokter }}
             </td>

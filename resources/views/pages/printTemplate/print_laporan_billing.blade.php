@@ -74,9 +74,9 @@
                 <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">{{ $detail->logPendaftaran->nomor_pendaftaran }}</td>
                 <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:120px">{{ \Carbon\Carbon::parse($detail->logPendaftaran->datetime)->locale('id')->isoFormat('Do MMMM YYYY') }}
                 </td>
-                <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">{{ $detail->pasien->nomor_rm }}</td>
-                <td style="vertical-align: middle; border: 1px solid black; width:120px">{{ $detail->pasien->nama }}</td>
-                <td style="vertical-align: middle; border: 1px solid black; width:100px">{{ $detail->pasien->kelamin }}
+                <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">{{ $detail->pasien_type == 'pasien' ? $detail->pasien->nomor_rm : 'Pasien Luar' }}</td>
+                <td style="vertical-align: middle; border: 1px solid black; width:120px">{{ $detail->pasien_type == 'pasien' ? $detail->pasien->nama : $detail->pasien_luar->nama }}</td>
+                <td style="vertical-align: middle; border: 1px solid black; width:100px">{{ $detail->pasien_type == 'pasien' ? $detail->pasien->kelamin : $detail->pasien_luar->kelamin}}
                 </td>
                 <td style="vertical-align: middle; border: 1px solid black; width:100px; text-align:right">
                     {{ number_format($detail->pembayaran_diskon) }}
