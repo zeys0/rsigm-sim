@@ -20,11 +20,13 @@
                 </div>
             </div>
         </div>
-        <div class="row d-flex align-items-center mt-2">
-            <div class="col-md-10 text-right">
+        <div class="row d-flex align-items-center text-right">
+            <div class="col-md-12" style="padding-right: 20px;">
                 <h4 id="detail-tarif-tindakan" class="mt-2" style="font-weight: bold;">Rp0</h4>
             </div>
-            <div class="col-md-2">
+        </div>
+        <div class="row mt-2">
+            <div class="col-md-12">
                 <button class="btn btn-success px-4 float-right mr-1" id="btn-simpan-tindakan-radiologi" type="button" @if($riwayatPasien->log_status == 'Done') disabled @endif>Simpan tindakan</button>
             </div>
         </div>
