@@ -183,7 +183,7 @@
                                         <div class="form-group form-inline" id="option_teknik_radiologi" style="display: none;">
                                             <div class="col-md-12" style="display:flex; padding-left: 0px;"> 
                                                 <label for="teknik_radiologi" class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Jenis Pemeriksaan Radiologi</label>
-                                                <div class="col-md-6 col-12 p-0" style="padding-left: 15px;">
+                                                <div class="col-md-6 col-12 p-0" style="margin-left: 6px;">
                                                     <select id="teknik_radiologi_id" name="teknik_radiologi_id[]" class="form-control input-full select2 teknik_radiologi required" style="width: 100%">
                                                     </select>
                                                 </div>
@@ -617,9 +617,9 @@
 
     $('#btn-tambah-new-pemeriksaan-radiologi').on('click', function() {
         $('#field-pemeriksaan-radiologi').append(`
-        <div class="col-md-12" style="display:flex">    
+        <div class="col-md-12" style="display:flex; padding-left: 0px;">    
             <div class="col-md-5"></div>
-            <div class="col-md-6 col-12 p-0">
+            <div class="col-md-6 col-12 p-0" style="margin-left: 6px;">
                 <select id="teknik_radiologi_id" name="teknik_radiologi_id[]" class="form-control select2 teknik_radiologi required" style="width: 100%">
                 </select>
             </div>
