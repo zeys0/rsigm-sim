@@ -34,6 +34,6 @@ class MasterTindakan extends Model
 
     public function masterTarif()
     {
-        return $this->hasMany('App\MasterTarif', 'tindakan_id', 'id');
+        return $this->belongsTo('App\MasterTarif', 'id', 'tindakan_id');
     }
 }
