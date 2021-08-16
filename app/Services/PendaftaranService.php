@@ -645,7 +645,7 @@ class PendaftaranService
                 'log_type'          => 'Radiologi',
                 'log_table'         => 'log_radiologi',
                 'tindakan_id'       => $tindakan_id,
-                'log_id'            => $log_id,
+                'log_id'            => $log_id->log_id,
                 'pasien_id'         => $pasien_id,
                 'tarif_jenis_id'    => 5,
                 'keterangan'        => '',
