@@ -407,6 +407,7 @@ class RadiologiController extends Controller
     public function getList(Request $request)
     {
         $data = MasterTindakan::select('id', 'tindakan', 'tindakan as text')
+            ->with('masterTarif')
             ->where(DB::raw('UPPER(tindakan)'), 'like', '%' . strtoupper($request->q) . '%')
             ->where('type', '=', 'Radiologi')
             ->offset(0)
