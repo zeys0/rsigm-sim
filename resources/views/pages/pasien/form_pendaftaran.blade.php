@@ -2077,8 +2077,8 @@
         );
 
         $container.find(".select2-result-repository__title").text(repo.tindakan);
-        $container.find(".select2-result-repository__address").append(' Tarif Umum : Rp ' + numeral(repo.master_tarif.tarif_jenis_id == 1 ? repo.master_tarif.tarif_pembulatan : 0).format('0,0'));
-        $container.find(".select2-result-repository__birthday").append(' Tarif Spesialis : Rp ' + numeral(repo.master_tarif.tarif_jenis_id == 2 ? repo.master_tarif.tarif_pembulatan : 0).format('0,0'));
+        $container.find(".select2-result-repository__address").append(' Tarif Umum : Rp ' + numeral(repo.select_master_tarif.tarif_jenis_id == 1 ? repo.select_master_tarif.tarif_pembulatan : 0).format('0,0'));
+        $container.find(".select2-result-repository__birthday").append(' Tarif Spesialis : Rp ' + numeral(repo.select_master_tarif.tarif_jenis_id == 2 ? repo.select_master_tarif.tarif_pembulatan : 0).format('0,0'));
 
         return $container;
       }
