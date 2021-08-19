@@ -397,6 +397,8 @@ class BillingController extends Controller
 
         if ($logFarmasiId <> null) {
             $data['data']->riwayatFarmasi = $riwayatFarmasi->getDataObat($logFarmasiId->id);
+        } else {
+            $data['data']->riwayatFarmasi = [];
         }
 
         if ($logFarmasiId <> null) {
