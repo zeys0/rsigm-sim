@@ -357,6 +357,8 @@ class BillingController extends Controller
         $totalHargaFarmasi = 0;
         $dokterid = [];
         $dokterName = [];
+        $mahasiswaid = [];
+        $mahasiswaName = [];
 
         if ($data['data'] == null) {
             return redirect()->back();
@@ -364,6 +366,7 @@ class BillingController extends Controller
 
         if ($klinikIntegrasiId != null) {
             $dokterid = LogKlinikIntegrasi::where('log_pendaftaran_id', $dataPendaftaranId)->pluck('supervisor_id');
+            $mahasiswaid = LogKlinikIntegrasi::where('log_pendaftaran_id', $dataPendaftaranId)->pluck('mahasiswa_id');
         } else {
             $listRiwayatPasien = RiwayatPasien::where('log_pendaftaran_id', $dataPendaftaranId)
                 ->where(
@@ -411,6 +414,10 @@ class BillingController extends Controller
             $dokterName[] = Karyawan::where('id', '=', $idDokter)->pluck('name');
         }
 
+        foreach ($mahasiswaid as $idMahasiswa) {
+            $mahasiswaName[] = Karyawan::where('id', '=', $idMahasiswa)->pluck('name');
+        }
+
         $hargaSetelahDiskon = $totalHargaTindakan - ($totalHargaTindakan - $data['data']->logBilling->pembayaran_diskon);
 
         $data['data']->totalTindakan = $totalHargaTindakan;
@@ -421,6 +428,7 @@ class BillingController extends Controller
         $data['data']->hargaTerbilang = $terbilang->make($hargaSetelahDiskon);
         $data['data']->namaKasir = Auth::user()->name;
         $data['data']->namaDokter =  str_replace(['[', '"', ']'], '', implode(',', $dokterName));
+        $data['data']->namaMahasiswa =  str_replace(['[', '"', ']'], '', implode(',', $mahasiswaName));
         $data['dataDetail'] = json_decode($data['data']);
 
         return $data;
