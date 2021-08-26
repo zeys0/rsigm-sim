@@ -32,6 +32,11 @@ class MasterTindakan extends Model
         'deleted_at',
     ];
 
+    public function selectMasterTarif()
+    {
+        return $this->belongsTo('App\MasterTarif', 'id', 'tindakan_id');
+    }
+
     public function masterTarif()
     {
         return $this->hasMany('App\MasterTarif', 'tindakan_id', 'id');
