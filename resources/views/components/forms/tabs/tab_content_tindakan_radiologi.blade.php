@@ -49,7 +49,7 @@
                             <td>{{ $tindakanList->tarifJenis==null ? '' : $tindakanList->tarifJenis->nama_tarif_jenis }}</td>
                             <td class="text-right">{{ number_format($tindakanList->tarif_pembulatan) }}</td>
                             <td>
-                                <button class="btn btn-xs btn-danger btn-delete-tindakan-radiologi" data-id="{{ $tindakanList->id }}" type="button" @if($data['teknik_radiologi_id'] == $tindakanList->tindakan_id || $riwayatPasien->log_status == 'Done') disabled @endif><i class="fas fa-trash"></i></button>
+                                <button class="btn btn-xs btn-danger btn-delete-tindakan-radiologi" data-id="{{ $tindakanList->id }}" type="button" @if($riwayatPasien->log_status == 'Done') disabled @endif><i class="fas fa-trash"></i></button>
                             </td>
                         </tr>
                         @php $grandTotalTindakanRadiologi += $tindakanList->tarif_pembulatan @endphp
@@ -204,4 +204,4 @@
     })
 </script>
 @endpush
-    
+
