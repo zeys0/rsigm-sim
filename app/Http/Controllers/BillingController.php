@@ -365,7 +365,6 @@ class BillingController extends Controller
         }
 
         if ($klinikIntegrasiId != null) {
-            $dokterid = LogKlinikIntegrasi::where('log_pendaftaran_id', $dataPendaftaranId)->pluck('supervisor_id');
             $mahasiswaid = LogKlinikIntegrasi::where('log_pendaftaran_id', $dataPendaftaranId)->pluck('mahasiswa_id');
         } else {
             $listRiwayatPasien = RiwayatPasien::where('log_pendaftaran_id', $dataPendaftaranId)
