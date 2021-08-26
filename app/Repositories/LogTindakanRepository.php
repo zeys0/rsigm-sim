@@ -91,6 +91,8 @@ class LogTindakanRepository
                     'jasa_medis'        => $infoTindakan->jasa_medis,  
                     'tarif'             => $infoTindakan->tarif,
                     'tarif_pembulatan'  => $infoTindakan->tarif_pembulatan, 
+                    'jumlah'            => $request->jumlah, 
+                    'total_tarif'       => $request->biaya_tindakan, 
                     'user_id'           => Auth::user()->id
                 ]
             )->id;

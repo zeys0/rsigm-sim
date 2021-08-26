@@ -62,7 +62,7 @@
     <div class="form-group form-inline">
         <label class="col-form-label col-md-3 col-12" style="text-align: left;">Jumlah</label>
         <div class="col-md-9 col-12">
-            <input type="number" id="jumlah-tindakan-{{ $RiwayatId }}" name="jumlah_tindakan" class="form-control input-full required" placeholder="Jumlah"  min="1" value="1" onchange="spesialis{{$RiwayatId}}()" />
+            <input type="number" id="jumlah-tindakan-{{ $RiwayatId }}" name="jumlah" class="form-control input-full required" placeholder="Jumlah"  min="1" value="1" onchange="spesialis{{$RiwayatId}}()" />
         </div>
     </div>
     <div class="form-group form-inline">
@@ -149,8 +149,6 @@
                     } else {
                         let jumlah = $('#jumlah-tindakan-{{ $RiwayatId }}').val();
                         var biaya = parseInt(jumlah) * parseInt(response.listTarifTindakan.tarif_pembulatan);
-                        console.log(parseInt(response.listTarifTindakan.tarif_pembulatan));
-                        console.log(jumlah);
                         $('#biaya-tindakan-{{ $RiwayatId }}').val(biaya);
                         $('#informasi-biaya-tindakan-{{ $RiwayatId }}').val(JSON.stringify(response.listTarifTindakan));
                         $('#sebagai-{{$riwayatPasien->id}}').val(response.listTarifTindakan.jenis_tarif.nama_alias).trigger('change');
