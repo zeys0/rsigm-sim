@@ -6,10 +6,10 @@
     <title>Cetak Label</title>
 </head>
 
-<body style="font-size: 12px;">
+<body style="font-size: 11px;">
     <table cellpadding="0" cellspacing="0" rowspacing="0" width="150">
         <tr>
-            <td colspan="3"><b>{{ strtoupper($data->nama) }}</b></td>
+            <td colspan="3"><b>{{ strtoupper(substr($data->nama, 0,22)) }}</b></td>
         </tr>
         <tr>
             <td><b>{{ $data->nomor_rm }}</b></td>
@@ -25,7 +25,7 @@
             </td>
         </tr>
         <tr>
-            <td colspan="3" style="font-size: 10px;">{{ $data->alamat }}</td>
+            <td colspan="3" style="font-size: 9px;">{{ substr($data->alamat,0,70) }}</td>
         </tr>
         <tr>
             <td colspan="3">
