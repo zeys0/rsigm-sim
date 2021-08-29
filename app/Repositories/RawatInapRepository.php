@@ -113,7 +113,6 @@ class RawatInapRepository implements LogRepository
     {
         DB::beginTransaction();
         try {
-
             $LogTindakanId  = LogTindakan::create(
                 [ 
                     'log_type'          => 'Rawat Inap',
@@ -124,9 +123,9 @@ class RawatInapRepository implements LogRepository
                     'pasien_id'         => $dataTindakan['pasien_id'],
                     'tarif_jenis_id'    => $tarif_jenis_id,
                     'keterangan'        => $dataTindakan['keterangan_tindakan'],
-                    'kode_tindakan'     => $masterTarif->masterTindakan->kode_tindakan, 
-                    'nama_tindakan'     => $masterTarif->masterTindakan->tindakan, 
-                    'nama_tarif_jenis'  => $masterTarif->jenisTarif->nama_tarif_jenis,
+                    'kode_tindakan'     => $masterTarif->master_tindakan->kode_tindakan, 
+                    'nama_tindakan'     => $masterTarif->master_tindakan->tindakan, 
+                    'nama_tarif_jenis'  => $masterTarif->jenis_tarif->nama_tarif_jenis,
                     'fixed_cost'        => $masterTarif->fixed_cost,
                     'variable_cost'     => $masterTarif->variable_cost ,
                     'total_cost'        => $masterTarif->total_cost,  
@@ -135,6 +134,8 @@ class RawatInapRepository implements LogRepository
                     'jasa_medis'        => $masterTarif->jasa_medis,  
                     'tarif'             => $masterTarif->tarif,
                     'tarif_pembulatan'  => $masterTarif->tarif_pembulatan, 
+                    'jumlah'            => $dataTindakan['jumlah'], 
+                    'total_tarif'       => $dataTindakan['biaya_tindakan'], 
                     'user_id'           => Auth::user()->id
 
                 ]

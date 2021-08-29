@@ -121,7 +121,8 @@
                                                                 <select id="tindakan_id-{{$riwayatPasien->id}}"
                                                                     name="tindakan_id"
                                                                     class="form-group input-full required select2"
-                                                                    style="width: 100%;">
+                                                                    style="width: 100%;"
+                                                                    onchange="rawatInap{{$riwayatPasien->id}}()">
                                                                     @foreach($tindakanList as $tindakan)
                                                                         <option value="{{ $tindakan->id }}"> {{ $tindakan->tindakan }}</option>
                                                                     @endforeach
@@ -167,6 +168,23 @@
                                                             </div>
                                                         </div>
                                                         <div class="form-group form-inline row">
+                                                            <label class="col-form-label col-md-2 col-12" style="text-align: left;">Jumlah</label>
+                                                            <div class="col-md-10 col-12">
+                                                                <input type="number" id="jumlah-tindakan-{{ $riwayatPasien->id }}" name="jumlah"
+                                                                    class="form-control input-full required" placeholder="Jumlah" min="1" value="1"
+                                                                    onchange="rawatInap{{$riwayatPasien->id}}()" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group form-inline row">
+                                                            <label class="col-form-label col-md-2 col-12" style="text-align: left;">Total Biaya</label>
+                                                            <div class="col-md-10 col-12">
+                                                                <input type="text" id="biaya-tindakan-{{ $riwayatPasien->id }}" name="biaya_tindakan"
+                                                                    class="form-control input-full required" placeholder="Biaya" value="0" style="font-weight: bold;"
+                                                                    readonly />
+                                                                <input type="hidden" id="informasi-biaya-tindakan-{{ $riwayatPasien->id }}" name="informasi_biaya_tindakan" value="" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group form-inline row">
                                                             <label class="col-form-label col-md-2 col-12"
                                                                 style="text-align: left;">Keterangan</label>
                                                             <div class="col-md-10 col-12">
@@ -207,7 +225,7 @@
                                                         @foreach ($dataDetail->rawat_inap_layanan as $rawatInapTindakan)
                                                         <tr>
                                                             <td>{{ $rawatInapTindakan->created_at }}</td>
-                                                            <td>{{ $rawatInapTindakan->layanan->tindakan }}</td>
+                                                            <td>{{ $rawatInapTindakan->layanan->tindakan }} (*{{ $rawatInapTindakan->jumlah }})</td>
                                                             <td>
                                                                 @foreach ($rawatInapTindakan->tenaga_medis as
                                                                 $rawatInapTenagaMedis)
@@ -216,7 +234,7 @@
                                                                 @endforeach
                                                             </td>
                                                             <td style="text-align: right;">
-                                                                {{ number_format($rawatInapTindakan->tarif_pembulatan) }}
+                                                                {{ number_format($rawatInapTindakan->total_tarif != 0 ? $rawatInapTindakan->total_tarif : $rawatInapTindakan->tarif_pembulatan) }}
                                                             </td>
                                                             <td class="text-center">
                                                                 <!-- Delete Tindakan Button -->
@@ -224,14 +242,18 @@
                                                             </td>
                                                         </tr>
                                                         @php
-                                                        $total += $rawatInapTindakan->tarif_pembulatan
+                                                        if($rawatInapTindakan->total_tarif == 0){
+                                                            $total += $rawatInapTindakan->tarif_pembulatan;
+                                                        } else {
+                                                            $total += $rawatInapTindakan->total_tarif;
+                                                        }
                                                         @endphp
                                                         @endforeach
                                                         <tr>
                                                             <td colspan="3"
                                                                 style="text-align: right; font-weight: bold; font-size: 18px;">
                                                                 Total :</td>
-                                                            <td
+                                                            <td colspan="2"
                                                                 style="text-align: right; font-weight: bold; font-size: 18px;">
                                                                 <strong> Rp. {{ number_format($total) }} </strong></td>
                                                         </tr>
@@ -347,6 +369,38 @@
             }
         });
         $('.select2').trigger('change');
+    }
+
+    function rawatInap{{$riwayatPasien->id}}()
+    {
+        let tindakan = $('#tindakan_id-{{ $riwayatPasien->id }}').val();
+        $.ajax({
+            type: "ajax",
+            url: "{{ url('rawatInap/detailTindakan') }}",
+            method: "POST",
+            data: {
+                'tindakanId' : tindakan,
+            },
+            headers: {
+                "X-CSRF-TOKEN": "{{ csrf_token() }}"
+            },
+            success: function (data) {
+                let jumlah = $('#jumlah-tindakan-{{ $riwayatPasien->id }}').val();
+                var biaya = parseInt(jumlah) * parseInt(data.tarif_pembulatan);
+                $('#biaya-tindakan-{{ $riwayatPasien->id }}').val(biaya);
+                $('#informasi-biaya-tindakan-{{ $riwayatPasien->id }}').val(JSON.stringify(data));
+                $('#sebagai-{{$riwayatPasien->id}}').val(data.jenis_tarif.nama_alias).trigger('change');
+            },
+            error: function (data) {
+                swal({
+                    title: 'Tarif tindakan belum disetting!',
+                    type: 'warning',
+                    icon: 'warning'
+                });
+                $('#biaya-tindakan-{{ $riwayatPasien->id }}').val(0);
+                $('#informasi-biaya-tindakan-{{ $riwayatPasien->id }}').val('');
+            }
+        });
     }
 
     function addItemIntoTableRawatInap(riwayatId) {

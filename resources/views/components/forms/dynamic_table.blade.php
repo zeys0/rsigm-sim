@@ -23,13 +23,17 @@
                   {{ $tenagaMedis->karyawan->name ?? 'Data belum tersedia' }}  ({{ $tenagaMedis->sebagai }})<br>
                 @endforeach
               </td>
-              <td style="text-align: right;">{{ number_format($dataDetail->total_tarif, 0, ',', '.') }}</td>
+              <td style="text-align: right;">{{ number_format($dataDetail->total_tarif != 0 ? $dataDetail->total_tarif : $dataDetail->tarif_pembulatan, 0, ',', '.') }}</td>
               <td class="text-center">
                 <!-- delete tindakan button -->
                 <button type="button" onclick="deleteTindakan({{$dataDetail->id}})" class="btn btn-danger btn-xs" @if(strtolower($status) == 'done') disabled='disabled' @endif><i class="icon-trash"></i></button>
               </td>
               @php
-              $total += $dataDetail->total_tarif
+              if($dataDetail->total_tarif == 0){
+                $total += $dataDetail->tarif_pembulatan;
+              } else {
+                $total += $dataDetail->total_tarif;
+              }
               @endphp
             </tr>
             @endforeach

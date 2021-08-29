@@ -18,7 +18,7 @@ class LogTindakanAddColumns extends Migration
             function (Blueprint $table) {
                 $table->decimal('pph_pr', 5, 2)->after('diskon_jasa_medis_rp')->default(0);
                 $table->decimal('pph_rp', 12, 0)->after('pph_pr')->default(0);
-                $table->decimal('jumlah', 2, 0)->after('tarif_pembulatan')->default(0);
+                $table->decimal('jumlah', 2, 0)->after('tarif_pembulatan')->default(1);
                 $table->decimal('total_tarif', 12, 0)->after('jumlah')->default(0);
             }
         );
