@@ -142,7 +142,7 @@ class RawatInapRepository implements LogRepository
             )->id;
 
             // simpan data total cost
-            $total_cost = LogTindakan::where('log_type', '=', 'Rawat Inap')->where('log_id', '=', $dataTindakan['log_id'])->sum('tarif_pembulatan');
+            $total_cost = LogTindakan::where('log_type', '=', 'Rawat Inap')->where('log_id', '=', $dataTindakan['log_id'])->sum('total_tarif');
             RiwayatPasien::where('log_pendaftaran_id', '=', $dataTindakan['log_pendaftaran_id'])
                 ->where('log_id', '=', $dataTindakan['log_id'])
                 ->update(

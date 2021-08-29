@@ -98,7 +98,7 @@ class LogTindakanRepository
             )->id;
 
             // simpan data total cost
-            $total_cost = LogTindakan::where('log_type', '=', $log_type)->where('log_id', '=', $log_id)->sum('tarif_pembulatan');
+            $total_cost = LogTindakan::where('log_type', '=', $log_type)->where('log_id', '=', $log_id)->sum('total_tarif');
             RiwayatPasien::where('log_pendaftaran_id', '=', $request->log_pendaftaran_id)
                 ->where('log_type', '=', $log_type)
                 ->where('log_id', '=',  $log_id)
