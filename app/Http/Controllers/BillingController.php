@@ -365,7 +365,7 @@ class BillingController extends Controller
         }
 
         if ($klinikIntegrasiId != null) {
-            $mahasiswaid = LogKlinikIntegrasi::where('log_pendaftaran_id', $dataPendaftaranId)->pluck('mahasiswa_id');
+            $dokterid[] = LogKlinikIntegrasi::where('log_pendaftaran_id', $dataPendaftaranId)->pluck('supervisor_id', 'mahasiswa_id');
         } else {
             $listRiwayatPasien = RiwayatPasien::where('log_pendaftaran_id', $dataPendaftaranId)
                 ->where(
@@ -409,12 +409,14 @@ class BillingController extends Controller
             }
         }
 
-        foreach ($dokterid as $idDokter) {
-            $dokterName[] = Karyawan::where('id', '=', $idDokter)->pluck('name');
-        }
-
-        foreach ($mahasiswaid as $idMahasiswa) {
-            $mahasiswaName[] = Karyawan::where('id', '=', $idMahasiswa)->pluck('name');
+        foreach ($dokterid as $dokter) {
+            foreach ($dokter as $idMahasiswa=>$idDokter){
+                if ($idMahasiswa != 0)
+                {
+                    $mahasiswaName[] = Karyawan::where('id', '=', $idMahasiswa)->pluck('name');
+                }
+                $dokterName[] = Karyawan::where('id', '=', $idDokter)->pluck('name');
+            }
         }
 
         $hargaSetelahDiskon = $totalHargaTindakan - ($totalHargaTindakan - $data['data']->logBilling->pembayaran_diskon);

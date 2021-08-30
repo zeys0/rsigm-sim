@@ -75,6 +75,11 @@
                             <td style="width: 10px;">:</td>
                             <td style="width: 250px">{{ $data->namaMahasiswa }}</td>
                         </tr>
+                        <tr>
+                            <td style="width: 110px;">Nama Supervisor</td>
+                            <td style="width: 10px;">:</td>
+                            <td style="width: 250px">{{ $data->namaDokter }}</td>
+                        </tr>
                     @else
                         <tr>
                             <td style="width: 110px;">Nama Dokter</td>
