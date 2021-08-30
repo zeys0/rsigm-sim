@@ -395,7 +395,7 @@ class BillingController extends Controller
         }
 
         foreach ($data['data'] as $dataTindakan) {
-            $totalHargaTindakan += $dataTindakan->tarif_pembulatan;
+            $totalHargaTindakan += $dataTindakan->total_tarif;
         }
 
         if ($logFarmasiId <> null) {
