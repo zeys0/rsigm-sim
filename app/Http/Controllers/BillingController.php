@@ -66,7 +66,8 @@ class BillingController extends Controller
                         $totalCost = CustomHelpers::parseNumber($request->fixedCost[$i]) + CustomHelpers::parseNumber($request->variabelCost[$i]);
                         $hargaJual = $totalCost + CustomHelpers::parseNumber($request->laba[$i]);
                         $tarif = $hargaJual + CustomHelpers::parseNumber($request->jasaMedis[$i]);
-
+                        $tarifPembulatan = ceil($tarif / 1000) * 1000;
+                        $totalTarif = $tarifPembulatan * CustomHelpers::parseNumber($request->jumlah[$i]);
                         LogTindakan::where('id', '=', $request->logtindakanid[$i])
                             ->update(
                                 [
@@ -77,11 +78,13 @@ class BillingController extends Controller
                                     'harga_jual'        => CustomHelpers::parseNumber($hargaJual),
                                     'jasa_medis'        => CustomHelpers::parseNumber($request->jasaMedis[$i]),
                                     'tarif'             => CustomHelpers::parseNumber($tarif),
-                                    'tarif_pembulatan'  => ceil($tarif / 1000) * 1000,
+                                    'tarif_pembulatan'  => CustomHelpers::parseNumber($tarifPembulatan),
+                                    'jumlah'            => CustomHelpers::parseNumber($request->jumlah[$i]),
+                                    'total_tarif'       => CustomHelpers::parseNumber($totalTarif),
                                     'user_id'           => Auth::user()->id
                                 ]
                             );
-                        $subTotalPerLog += ceil($tarif / 1000) * 1000;
+                        $subTotalPerLog += $totalTarif;
                         RiwayatPasienRepository::insertTotalCost($request->logPendaftaranId, $request->logidpasien[$i], CustomHelpers::parseNumber($subTotalPerLog));
                     }
                 } else {

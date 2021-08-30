@@ -660,6 +660,7 @@ class PendaftaranService
                 'jasa_medis'        => $masterTarif->jasa_medis,
                 'tarif'             => $masterTarif->tarif,
                 'tarif_pembulatan'  => $masterTarif->tarif_pembulatan,
+                'total_tarif'       => $masterTarif->tarif_pembulatan,
                 'user_id'           => Auth::user()->id
             ]
         );

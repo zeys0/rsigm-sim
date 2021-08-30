@@ -135,7 +135,7 @@ class RadiologiService
     public function deleteTindakan($tindakan_id, $pendaftaran_id)
     {
         LogTindakan::where('id', $tindakan_id)->delete();
-        $totalCostRadiologi = LogTindakan::where('log_pendaftaran_id', $pendaftaran_id)->where('log_type', 'Radiologi')->sum('tarif_pembulatan');
+        $totalCostRadiologi = LogTindakan::where('log_pendaftaran_id', $pendaftaran_id)->where('log_type', 'Radiologi')->sum('total_tarif');
 
         return RiwayatPasien::where('log_pendaftaran_id', $pendaftaran_id)->where('log_type', 'Radiologi')->update(
             [

@@ -30,28 +30,34 @@
                                                 @if(in_array($log_id, $riwayatBillingLogId))
                                                     <span style="font-size: 20px;"><b>{{ $log_type }}</b></span>
                                                     <hr class="mb-3" style="margin-top: -1px;">
-                                                    <div class="table-responsive mb-3">
+                                                    <div id="billingDataTable" class="table-responsive mb-3 text-nowrap" style="overflow-x: auto; width: 100%;">
                                                         <table class="table table-striped table-bordered">
                                                             <thead>
-                                                                <th style="width: 020px; text-align: center; vertical-align: middle !important;">
+                                                                <th style="width: 20px; text-align: center; vertical-align: middle !important;">
                                                                     <i class="icon-grid"></i>
                                                                 </th>
                                                                 <th style="width: 80px; text-align: center; vertical-align: middle !important;">Kode</th>
-                                                                <th style="text-align: center; vertical-align: middle !important;">Nama Tindakan</th>
+                                                                <th style="width: 150px; text-align: center; vertical-align: middle !important;">Nama Tindakan</th>
                                                                 @if(\Request::is('billingAdmin/*'))
                                                                     <th style="width: 80px; text-align: center; vertical-align: middle !important;">Jenis Tarif</th>
                                                                     <th style="width: 80px; text-align: center; vertical-align: middle !important;">Fixed Cost</th>
                                                                     <th style="width: 80px; text-align: center; vertical-align: middle !important;">Variabel Cost</th>
                                                                     <th style="width: 80px; text-align: center; vertical-align: middle !important;">Total Cost</th>
-                                                                    <th style="width: 80px; text-align: center; vertical-align: middle !important;">Laba</th>
+                                                                    <th style="min-width: 80px; text-align: center; vertical-align: middle !important;">Laba</th>
                                                                     <th style="width: 80px; text-align: center; vertical-align: middle !important;">Harga Jual</th>
                                                                     <th style="width: 80px; text-align: center; vertical-align: middle !important;">Jasa Medis</th>
-                                                                    <th style="width: 80px; text-align: center; vertical-align: middle !important;">Tarif</th>
+                                                                    <th style="min-width: 80px; text-align: center; vertical-align: middle !important;">Tarif</th>
                                                                     <th style="width: 80px; text-align: center; vertical-align: middle !important;">Pembulatan</th>
+                                                                    <th style="width: 30px; text-align: center; vertical-align: middle !important;">Qty</th>
+                                                                    <th style="width: 100px; text-align: center; vertical-align: middle !important;">Total Tarif</th>
                                                                 @else
+                                                                    @if($log_type != 'Pendaftaran')
+                                                                        <th style="width: 80px; text-align: center; vertical-align: middle !important;">Tarif</th>
+                                                                        <th style="width: 30px; text-align: center; vertical-align: middle !important;">Qty</th>
+                                                                    @endif
                                                                     <th style="width: 175px; text-align: center; vertical-align: middle !important;">Informasi Diskon</th>
                                                                     <th style="width: 125px; text-align: center; vertical-align: middle !important;">Total Diskon</th>
-                                                                    <th style="width: 150px; text-align: center; vertical-align: middle !important;">Tarif</th>
+                                                                    <th style="width: 150px; text-align: center; vertical-align: middle !important;">Total Tarif</th>
                                                                 @endif
                                                             </thead>
                                                             <tbody>
@@ -63,11 +69,11 @@
                                                                         <input type="hidden" name="logtindakanid[]" value="{{$dataBilling->id}}">
                                                                         <input type="hidden" name="logidpasien[]" value="{{$dataBilling->log_id}}">
                                                                         <tr>
-                                                                            <td class="text-center">
+                                                                            <td class="text-center" style="width: 20px;">
                                                                                 <button type="button" class="btn btn-xs btn-grey" onclick="getDetailTindakan('{{ $dataBilling->id }}');"><i class="fas fa-edit"></i></button>
                                                                             </td>
-                                                                            <td>{{ $dataBilling->kode_tindakan }}</td>
-                                                                            <td>{{ $dataBilling->nama_tindakan }}</td>
+                                                                            <td style="width: 80px;" class="text-nowrap">{{ $dataBilling->kode_tindakan }}</td>
+                                                                            <td style="width: 150px; white-space: normal;">{{ $dataBilling->nama_tindakan }}</td>
                                                                             @if(\Request::is('billingAdmin/*'))
                                                                                 <td>{{ $dataBilling->nama_tarif_jenis }}
                                                                                 </td>
@@ -90,7 +96,7 @@
                                                                                         name="totalCost[]" id="totalCost-{{ $dataBilling->id }}"
                                                                                         value="{{ number_format($dataBilling->total_cost) }}">
                                                                                 </td>
-                                                                                <td>
+                                                                                <td style="min-width: 80px;">
                                                                                     <input type="text" min="0"
                                                                                         class="form-control input-table rupiah" name="laba[]"
                                                                                         id="laba-{{ $dataBilling->id }}"
@@ -108,7 +114,7 @@
                                                                                         name="jasaMedis[]" id="jasaMedis-{{ $dataBilling->id }}"
                                                                                         value="{{ number_format($dataBilling->jasa_medis) }}">
                                                                                 </td>
-                                                                                <td>
+                                                                                <td style="min-width: 80px;">
                                                                                     <input type="text" min="0"
                                                                                         class="form-control input-table rupiah"
                                                                                         id="tarif-{{ $dataBilling->id }}" name="tarif[]"
@@ -121,27 +127,49 @@
                                                                                     id="tarifPembulatan-{{ $dataBilling->id }}-{{ $dataBilling->log_id }}"
                                                                                     value="{{ number_format($dataBilling->tarif_pembulatan) }}">
                                                                                 </td>
-                                                                            @else
-                                                                                <td>
+                                                                                <td style="text-align: center;">
+                                                                                    <input type="text" min="0"
+                                                                                    class="form-control input-table text-center"
+                                                                                    name="jumlah[]"
+                                                                                    id="jumlah-{{ $dataBilling->id }}"
+                                                                                    value="{{ number_format($dataBilling->jumlah) }}">
+                                                                                </td>
+                                                                                <td style="text-align: right;">
+                                                                                    <input type="text" min="0" readonly
+                                                                                    class="form-control input-table rupiah"
+                                                                                    name="totalTarif[]"
+                                                                                    id="totalTarif-{{ $dataBilling->id }}-{{ $dataBilling->log_id }}"
+                                                                                    value="{{ number_format($dataBilling->total_tarif) }}">
+                                                                                </td>
+                                                                                @else
+                                                                                @if($log_type != 'Pendaftaran')
+                                                                                    <td style="text-align: right; width: 80px;">
+                                                                                        {{ number_format($dataBilling->tarif_pembulatan) }}
+                                                                                    </td>
+                                                                                    <td style="text-align: center; width: 30px;">
+                                                                                        {{ $dataBilling->jumlah }}
+                                                                                    </td>
+                                                                                @endif
+                                                                                <td style="width: 175px;">
                                                                                     {!! $dataBilling->diskon_laba_rp>0 ? 'Diskon RSIGM ' . $dataBilling->diskon_laba_pr . '%<br>' : '' !!}
                                                                                     {{ $dataBilling->diskon_jasa_medis_rp>0 ? 'Diskon Jasa Medis ' . $dataBilling->diskon_jasa_medis_pr . '%' : '' }}
                                                                                 </td>
-                                                                                <td style="text-align: right;">
+                                                                                <td style="text-align: right; width: 125px;">
                                                                                     {{ number_format($dataBilling->diskon_laba_rp + $dataBilling->diskon_jasa_medis_rp) }}
                                                                                 </td>
-                                                                                <td style="text-align: right;">
-                                                                                    {{ number_format($dataBilling->tarif_pembulatan) }}
+                                                                                <td style="text-align: right; width: 150px;">
+                                                                                    {{ number_format($dataBilling->total_tarif) }}
                                                                                 </td>
                                                                             @endif
                                                                         </tr>
                                                                         @php
-                                                                            $subTotal[$log_id] += $dataBilling->tarif_pembulatan;
+                                                                            $subTotal[$log_id] += $dataBilling->total_tarif;
                                                                         @endphp
                                                                         <input type="hidden" name="subTotalPerLog[]" value="{{ $subTotal[$log_id] }}">
                                                                     @endif
                                                                 @endforeach
                                                                 <tr>
-                                                                    <td @if(\Request::is('billingAdmin/*')) colspan="10" @else colspan="5" @endif class="text-right"><span style="font-size: 20px;"><b>Sub Total</b></span></td>
+                                                                    <td @if(\Request::is('billingAdmin/*')) colspan="12" @else colspan="{{ $log_type != 'Pendaftaran' ? 7 : 5 }}" @endif class="text-right"><span style="font-size: 20px;"><b>Sub Total</b></span></td>
                                                                     <td @if(\Request::is('billingAdmin/*')) colspan="2" @endif  class="text-right">
                                                                         <span style="font-size: 20px;"
                                                                             id="subTotal-{{$log_id}}"><b>Rp. {{ number_format($subTotal[$log_id]) }}</b>
@@ -533,6 +561,18 @@
                                     <input type="text" id="tarif_pembulatan" name="tarif_pembulatan" class="form-control input-full rupiah readonly" placeholder="" value="0" disabled required data-parsley-errors-messages-disabled>
                                 </div>
                             </div>
+                            <div class="form-group form-inline">
+                                <label class="col-md-4 col-form-label" style="text-align: left;">Jumlah</label>
+                                <div class="col-md-8 p-0">
+                                    <input type="text" id="jumlah" name="jumlah" class="form-control input-full readonly text-right" placeholder="" value="0" disabled required data-parsley-errors-messages-disabled>
+                                </div>
+                            </div>
+                            <div class="form-group form-inline">
+                                <label class="col-md-4 col-form-label" style="text-align: left;">Total Tarif</label>
+                                <div class="col-md-8 p-0">
+                                    <input type="text" id="total_tarif" name="total_tarif" class="form-control input-full rupiah readonly" placeholder="" value="0" disabled required data-parsley-errors-messages-disabled>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </form>
@@ -585,6 +625,8 @@
                     $('#diskon_jasa_medis_rp').val(numeral(parseInt(response.data.diskon_jasa_medis_rp)).format());
                     $('#tarif_akhir').val(numeral(parseInt(response.data.tarif)).format());
                     $('#tarif_pembulatan').val(numeral(parseInt(response.data.tarif_pembulatan)).format());
+                    $('#jumlah').val(numeral(parseInt(response.data.jumlah)).format());
+                    $('#total_tarif').val(numeral(parseInt(response.data.total_tarif)).format());
                 },
                 error: function(response){
                     swal({
@@ -630,9 +672,13 @@
                 }
             }
             var total_tarif_akhir = variable_cost + fixed_cost + laba + jasa_medis - diskon_rsigm_rp - diskon_jasa_medis_rp;
+            var tarif_pembulatan = Math.ceil(total_tarif_akhir / 1000) * 1000;
+            var jumlah = numeral($('#jumlah').val()).value();
+            var total_tarif = jumlah * tarif_pembulatan;
             
             $('#tarif_akhir').val(numeral(total_tarif_akhir).format());
-            $('#tarif_pembulatan').val(numeral(Math.ceil(total_tarif_akhir / 1000) * 1000).format());
+            $('#tarif_pembulatan').val(numeral(tarif_pembulatan).format());
+            $('#total_tarif').val(numeral(total_tarif).format());
         }
 
         $('#btn-simpan-tindakan-edit').on('click', function() {
@@ -670,7 +716,7 @@
             var billingGrandTotal = 0;
             var grandTotalFarmasi = $('#grandTotalFarmasi').val();
             @foreach($riwayatBilling as $dataBillingJs)
-                billingGrandTotal += numeral($('#tarifPembulatan-{{$dataBillingJs->id}}-{{$dataBillingJs->log_id}}').val()).value();
+                billingGrandTotal += numeral($('#totalTarif-{{$dataBillingJs->id}}-{{$dataBillingJs->log_id}}').val()).value();
             @endforeach
             $('#billingGrandTotal').val(numeral(parseInt(billingGrandTotal) + parseInt(grandTotalFarmasi)).format('0,0'));
             $('#billingGrandTotalAsli').val(parseInt(billingGrandTotal) + parseInt(grandTotalFarmasi));
@@ -679,7 +725,7 @@
         function updateSubTotal(log_id) {
             var subTotal = 0;
             @foreach($riwayatBilling as $dataBillingSubTotal)
-                subTotal += numeral($('#tarifPembulatan-{{$dataBillingSubTotal->id}}-' + log_id).val()).value();
+                subTotal += numeral($('#totalTarif-{{$dataBillingSubTotal->id}}-' + log_id).val()).value();
             @endforeach
             $('#subTotal-' + log_id).html('<b>Rp' + numeral(subTotal).format('0,0') + '</b>');
             $('#subTotalAsli-' + log_id).val(subTotal);
@@ -691,7 +737,9 @@
             $('#tarif-' + id).val(numeral(numeral($('#hargaJual-' + id).val()).value() + numeral($('#jasaMedis-' + id).val()).value()).format('0,0'));
             var tarif = numeral($('#tarif-' + id).val()).value();
             $('#tarifPembulatan-' + id + '-' + log_id).val(numeral(Math.ceil(tarif / 1000) * 1000).format('0,0'));
+            $('#totalTarif-' + id + '-' + log_id).val(numeral(numeral($('#jumlah-' + id).val()).value() * numeral($('#tarifPembulatan-' + id + '-' + log_id).val()).value()).format('0,0'));
             checkAllGrandTotal();
+            updateTotalAkhir();
             updateSubTotal(log_id);
         }
 
@@ -736,6 +784,10 @@
             });
 
             $('#jasaMedis-{{$dataBillingJs->id}}').on('keyup', function () {
+                updateTarif("{{ $dataBillingJs->id }}", "{{ $dataBillingJs->log_id }}");
+            });
+
+            $('#jumlah-{{$dataBillingJs->id}}').on('keyup', function () {
                 updateTarif("{{ $dataBillingJs->id }}", "{{ $dataBillingJs->log_id }}");
             });
         @endforeach
