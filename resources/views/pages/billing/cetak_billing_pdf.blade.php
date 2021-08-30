@@ -71,14 +71,14 @@
                     </tr>
                     @if($data->namaMahasiswa != "")
                         <tr>
-                            <td style="width: 110px;">Nama Mahasiswa</td>
-                            <td style="width: 10px;">:</td>
-                            <td style="width: 250px">{{ $data->namaMahasiswa }}</td>
-                        </tr>
-                        <tr>
-                            <td style="width: 110px;">Nama Supervisor</td>
+                            <td style="width: 110px;">Dokter</td>
                             <td style="width: 10px;">:</td>
                             <td style="width: 250px">{{ $data->namaDokter }}</td>
+                        </tr>
+                        <tr>
+                            <td style="width: 110px;">DGM</td>
+                            <td style="width: 10px;">:</td>
+                            <td style="width: 250px">{{ $data->namaMahasiswa }}</td>
                         </tr>
                     @else
                         <tr>
