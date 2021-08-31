@@ -142,6 +142,15 @@ class BillingController extends Controller
                             );
                         }
                     } else {
+                        if (isset($request->cekDokterInterpretasi)) {
+                            if($request->cekDokterInterpretasi == 'false') {
+                                $response = [
+                                    'status' => false,
+                                    'message' => 'Dokter interpretasi pada radiologi belum diisi'
+                                ];
+                                return response()->json($response);
+                            }
+                        }
                         LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
                             [
                                 'pembayaran_total' => CustomHelpers::parseNumber($request->billingGrandtotal),
