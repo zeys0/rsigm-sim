@@ -172,7 +172,7 @@
                                                             <div class="col-md-10 col-12">
                                                                 <input type="number" id="jumlah-tindakan-{{ $riwayatPasien->id }}" name="jumlah"
                                                                     class="form-control input-full required" placeholder="Jumlah" min="1" value="1"
-                                                                    onchange="rawatInap{{$riwayatPasien->id}}()" />
+                                                                    onkeyup="rawatInap{{$riwayatPasien->id}}()" />
                                                             </div>
                                                         </div>
                                                         <div class="form-group form-inline row">

@@ -29,7 +29,7 @@
             <div class="col-md-8">
                 <div class="form-group">
                     <input type="number" id="jumlah-tindakan" name="jumlah" class="form-control"
-                        placeholder="Jumlah" min="1" value="1" onchange="tarifRadiologi()" />
+                        placeholder="Jumlah" min="1" value="1" onkeyup="tarifRadiologi()" />
                 </div>
             </div>
         </div>
