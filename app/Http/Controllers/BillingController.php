@@ -352,7 +352,6 @@ class BillingController extends Controller
         $data['data']->riwayatBillingLogId = LogTindakan::select('log_id')->whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->pluck('log_id')->toArray();
         $data['data']->logBilling = LogBilling::where('log_pendaftaran_id', '=', $dataPendaftaranId)->with(['pasien', 'pasien_luar'])->with('logPendaftaran')->first();
         $klinikIntegrasiId = LogKlinikIntegrasi::where('log_pendaftaran_id', $dataPendaftaranId)->where('deleted_at', null)->first();
-        $radiologiId = LogRadiologi::where('log_pendaftaran_id', $dataPendaftaranId)->where('deleted_at', null)->first();
         $data['data']->bahanList = ($klinikIntegrasiId != null) ? LogBahan::where('log_id', $klinikIntegrasiId->id)->where('deleted_at', null)->get() : null;
         $data['data']->dataLogId = $dataLogId;
         $totalHargaTindakan = 0;
@@ -366,12 +365,6 @@ class BillingController extends Controller
 
         if ($klinikIntegrasiId != null) {
             $dokterid = LogKlinikIntegrasi::where('log_pendaftaran_id', $dataPendaftaranId)->pluck('supervisor_id');
-        } elseif ($radiologiId != null) {
-            $dokterid = LogRadiologi::where('log_pendaftaran_id', $dataPendaftaranId)->pluck('dokter_id');
-            if($dokterid[0] == null){
-                $information = LogRadiologi::where('log_pendaftaran_id', $dataPendaftaranId)->pluck('information');
-                $dokterid[0] = json_decode($information[0])->dokter_interpretasi;
-            }
         } else {
             $listRiwayatPasien = RiwayatPasien::where('log_pendaftaran_id', $dataPendaftaranId)
                 ->where(
@@ -379,6 +372,7 @@ class BillingController extends Controller
                         $queryOfLogType->orWhere('log_type', '=', 'IGD');
                         $queryOfLogType->orWhere('log_type', '=', 'Spesialis');
                         $queryOfLogType->orWhere('log_type', '=', 'Rawat Inap');
+                        $queryOfLogType->orWhere('log_type', '=', 'Radiologi');
                     }
                 )
                 ->get();
@@ -393,10 +387,21 @@ class BillingController extends Controller
                     case 'Rawat Inap':
                         $dokterid[] = LogRawatInap::where('log_pendaftaran_id', '=', $dataPendaftaranId)->pluck('dokter_id');
                         break;
+                    case 'Radiologi':
+                        $dokter_interpretasi = LogRadiologi::where('log_pendaftaran_id', $dataPendaftaranId)->pluck('dokter_id');
+                        if($dokter_interpretasi == null){
+                            $information = LogRadiologi::where('log_pendaftaran_id', $dataPendaftaranId)->pluck('information');
+                            try {
+                                $dokterid[] = json_decode($information[0])->dokter_interpretasi;
+                            } catch (\Exception $e) {
+                            }
+                        } else {
+                            $dokterid[] = $dokter_interpretasi;
+                        }
+                        break;
                     default:
                         $dokterid[] = 'Belum ditentukan';
                 }
-                dd($listRiwayatPasien->log_type, $dokterid);
             }
         }
 
@@ -429,7 +434,7 @@ class BillingController extends Controller
         $terbilang = new Terbilang;
         $data['data']->hargaTerbilang = $terbilang->make($hargaSetelahDiskon);
         $data['data']->namaKasir = Auth::user()->name;
-        $data['data']->namaDokter =  str_replace(['[', '"', ']'], '', implode(',', $dokterName));
+        $data['data']->namaDokter =  str_replace(['[', '"', ']'], '', implode(', ', $dokterName));
         $data['dataDetail'] = json_decode($data['data']);
 
         return $data;
