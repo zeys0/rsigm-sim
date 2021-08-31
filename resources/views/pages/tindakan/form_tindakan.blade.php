@@ -90,6 +90,10 @@
 </div>
 
 <script>
+    $(document).ready(function () {
+        $('#tindakan_id-{{ $RiwayatId }}').val("{{ $tindakanList[0]->id }}").trigger('change');
+    });
+
     function addKaryawanList(targetAppend) {
         var action = "addKaryawanList('tenaga_medis-{{$riwayatPasien->id}}')";
         var karyawanList =  '<div class="input-group layanan" style="display:flex; margin-top: 10px;">' +

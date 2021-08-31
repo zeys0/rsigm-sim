@@ -433,6 +433,7 @@
         @if($dataDetail->kamar_id != null)
             $('#kamar_id-{{$riwayatPasien->id}}').val("{{ $dataDetail->kamar_id }}").trigger('change');
         @endif
+        $('#tindakan_id-{{$riwayatPasien->id}}').val("{{ $tindakanList[0]->id }}").trigger('change');
     })
 
     @if(strtolower($riwayatPasien->log_status) != 'done')
