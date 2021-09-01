@@ -53,17 +53,15 @@ class RadiologiService
         //Upload Image Multiple
         if ($request->hasFile('radiologi_image')) {
             $gImgs = $request->radiologi_image;
-
             foreach ($gImgs as $gImg) {
                 $filename = $radiologiId . '_' . time() . '.' . $gImg->getClientOriginalExtension();
 
-                Image::make($gImg)->resize(1280, 720)->save('images/radiologi/big/big-' . $filename);
-                Image::make($gImg)->fit(320, 240)->save('images/radiologi/small/small-' . $filename);
-                Image::make($gImg)->save('images/radiologi/full/full-' . $filename);
-
+                $gImg->storeAs('radiologi/full/', 'full-'.$filename, 'public_images');
                 $dcoImg = new RadiologiImage();
                 $dcoImg->image = $filename;
                 $dcoImg->log_radiologi_id = $radiologiId;
+                $dcoImg->file_type = $gImg->getClientOriginalExtension();
+                $dcoImg->file_size = $gImg->getSize();
 
                 $dcoImg->save();
             }
@@ -82,9 +80,9 @@ class RadiologiService
         if ($masterTarif == null) {
             return false;
         }
-        
+
         LogTindakan::create(
-            [ 
+            [
                 'log_pendaftaran_id' => $pendaftaran_id,
                 'log_type'          => 'Radiologi',
                 'log_table'         => 'log_radiologi',
@@ -93,17 +91,17 @@ class RadiologiService
                 'pasien_id'         => $pasien_id,
                 'tarif_jenis_id'    => 5,
                 'keterangan'        => '',
-                'kode_tindakan'     => $masterTarif->masterTindakan->kode_tindakan, 
-                'nama_tindakan'     => $masterTarif->masterTindakan->tindakan, 
+                'kode_tindakan'     => $masterTarif->masterTindakan->kode_tindakan,
+                'nama_tindakan'     => $masterTarif->masterTindakan->tindakan,
                 'nama_tarif_jenis'  => $masterTarif->jenisTarif->nama_tarif_jenis,
                 'fixed_cost'        => $masterTarif->fixed_cost,
                 'variable_cost'     => $masterTarif->variable_cost,
-                'total_cost'        => $masterTarif->total_cost,  
-                'laba'              => $masterTarif->laba, 
-                'harga_jual'        => $masterTarif->harga_jual, 
-                'jasa_medis'        => $masterTarif->jasa_medis,  
+                'total_cost'        => $masterTarif->total_cost,
+                'laba'              => $masterTarif->laba,
+                'harga_jual'        => $masterTarif->harga_jual,
+                'jasa_medis'        => $masterTarif->jasa_medis,
                 'tarif'             => $masterTarif->tarif,
-                'tarif_pembulatan'  => $masterTarif->tarif_pembulatan, 
+                'tarif_pembulatan'  => $masterTarif->tarif_pembulatan,
                 'user_id'           => Auth()->user()->id
             ]
         );

@@ -1,26 +1,40 @@
-<br><br><br>
-<div class="col-md-6 ml-auto mr-auto">
-    <div class="row image-gallery">
-        @if($radiologiImage->isEmpty())
-        <h2>Foto Radiologi Belum Di Upload</h2>
-        @else
-        @foreach ($radiologiImage as $item)
-        <div class="row row-cols-1 row-cols-md-4">
-            <div class="col clearfix">
-                @if($item->log_radiologi->status == 'Ready')
-                <button type="button" data-id="{{ $item->id }}" name="btn-hapus"
-                    style="top:-5px; right:15px; color:red; background-color: transparent !important; border: none;"
-                    class=" btn btn-hapus btn-sm btn-danger position-absolute float-right"><i
-                        class="fas fa-trash"></i></button>
-                @endif
-                <a href="{{ asset('images/radiologi/big/big-') }}{{ $item->image }}" data-fancybox="images">
-                    <img src="{{ asset('images/radiologi/small/small-') }}{{ $item->image }}"
-                        class="img-fluid card-img-top mr-2" style="width:120px !important" />
-                </a>
-            </div>
-        </div>
-        @endforeach
-        @endif
+<br><br>
+<div class="col-md-11 mx-auto">
+    <div class="row">
+        <table id="tabel-data" class="table table-responsive-sm table-striped" width="100%">
+            <thead>
+                <tr>
+                    <th style="text-align: left; vertical-align: middle;">Nama File</th>
+                    <th style="text-align: left; vertical-align: middle;">Size</th>
+                    <th style="text-align: center; vertical-align: middle;">Tanggal Upload</th>
+                    <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i></th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse ($radiologiImage as $item)
+                <tr>
+                    <td>{{$item->image}}</td>
+                    <td>{{number_format($item->file_size / 1048576, 2)}} MB</td>
+                    <td style="text-align: center;">{{$item->created_at->format('d M Y')}}</td>
+                    <td style="text-align: center;">
+                        <div class="btn-group">
+                            <button onclick="window.open(`{{ asset('images/radiologi/full/full-') }}{{ $item->image }}`)" type="button" class="btn btn-primary btn-xs"><i class="icon-note"></i></button>
+                            @if($item->log_radiologi->status == 'Ready')
+                            <button type="button" data-id="{{ $item->id }}" name="btn-hapus" class="btn btn-danger btn-xs btn-hapus">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                            @endif
+                        </div>
+                    </td>
+                </tr>
+                @empty
+                    <tr>
+                        <td colspan="4" class="text-center"> Foto Radiologi Belum Di Upload </td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+
     </div>
 </div>
 
