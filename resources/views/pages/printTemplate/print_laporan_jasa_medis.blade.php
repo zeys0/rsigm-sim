@@ -98,8 +98,8 @@
                 <tr>
                     <td style="text-align: center; border: 1px solid black; width:20px;">{{ $nomor }}</td>
                     <td style="text-align: center; border: 1px solid black; width: 60px;">{{ date('d-m-Y', strtotime($data->tanggal)) }}</td>
-                    <td style="text-align: center; border: 1px solid black; width:80px;">{{ $data->nomor_rm }}</td>
-                    <td style="border: 1px solid black; width:170px;">{{ $data->nama }}</td>
+                    <td style="text-align: center; border: 1px solid black; width:80px;">{{ ($data->pasien_type == 'pasien' ? $data->nomor_rm : 'Pasien Luar') }}</td>
+                    <td style="border: 1px solid black; width:170px;">{{ $data->pasien_type == 'pasien' ? $data->nama : $data->nama_pasien_luar }}</td>
                     <td style="border: 1px solid black; width:230px;">{{ $data->nama_tindakan }}</td>
                     <td style="text-align: right; border: 1px solid black; width:70px;">{{ number_format($data->jasa_medis) }}</td>
                 </tr> 
@@ -226,8 +226,8 @@
                 <tr>
                     <td style="text-align: center; border: 1px solid black; width:20px;">{{ $nomor }}</td>
                     <td style="text-align: center; border: 1px solid black; width: 60px;">{{ date('d-m-Y', strtotime($data->tanggal)) }}</td>
-                    <td style="text-align: center; border: 1px solid black; width:80px;">{{ $data->nomor_rm }}</td>
-                    <td style="border: 1px solid black; width:170px;">{{ $data->nama }}</td>
+                    <td style="text-align: center; border: 1px solid black; width:80px;">{{ ($data->pasien_type == 'pasien' ? $data->nomor_rm : 'Pasien Luar') }}</td>
+                    <td style="border: 1px solid black; width:170px;">{{ $data->pasien_type == 'pasien' ? $data->nama : $data->nama_pasien_luar }}</td>
                     <td style="border: 1px solid black; width:230px;">{{ $data->nama_tindakan }}</td>
                     <td style="text-align: right; border: 1px solid black; width:70px;">{{ number_format($data->jasa_medis) }}</td>
                 </tr>
@@ -238,7 +238,7 @@
         @endphp
         @if (substr($data->tanggal, 0, 7) <> $periode)
                 <tr>
-                    <td colspan="2" style="text-align: center; border: 1px solid black; background: #ddd; font-weight: bold;">SubTotal</td>
+                    <td colspan="5" style="text-align: center; border: 1px solid black; background: #ddd; font-weight: bold;">SubTotal</td>
                     <td style="text-align: right; border: 1px solid black; background: #ddd; font-weight: bold;">{{ number_format($subTotal) }}</td>
                 </tr> 
             </table>
@@ -261,8 +261,8 @@
                 <tr>
                     <td style="text-align: center; border: 1px solid black; width:20px;">{{ $nomor }}</td>
                     <td style="text-align: center; border: 1px solid black; width: 60px;">{{ date('d-m-Y', strtotime($data->tanggal)) }}</td>
-                    <td style="text-align: center; border: 1px solid black; width:80px;">{{ $data->nomor_rm }}</td>
-                    <td style="border: 1px solid black; width:170px;">{{ $data->nama }}</td>
+                    <td style="text-align: center; border: 1px solid black; width:80px;">{{ ($data->pasien_type == 'pasien' ? $data->nomor_rm : 'Pasien Luar') }}</td>
+                    <td style="border: 1px solid black; width:170px;">{{ $data->pasien_type == 'pasien' ? $data->nama : $data->nama_pasien_luar }}</td>
                     <td style="border: 1px solid black; width:230px;">{{ $data->nama_tindakan }}</td>
                     <td style="text-align: right; border: 1px solid black; width:70px;">{{ number_format($data->jasa_medis) }}</td>
                 </tr>
@@ -273,8 +273,8 @@
             <tr>
                 <td style="text-align: center; border: 1px solid black; width:20px;">{{ $nomor }}</td>
                 <td style="text-align: center; border: 1px solid black; width: 60px;">{{ date('d-m-Y', strtotime($data->tanggal)) }}</td>
-                <td style="text-align: center; border: 1px solid black; width:80px;">{{ $data->nomor_rm }}</td>
-                <td style="border: 1px solid black; width:170px;">{{ $data->nama }}</td>
+                <td style="text-align: center; border: 1px solid black; width:80px;">{{ ($data->pasien_type == 'pasien' ? $data->nomor_rm : 'Pasien Luar') }}</td>
+                <td style="border: 1px solid black; width:170px;">{{ $data->pasien_type == 'pasien' ? $data->nama : $data->nama_pasien_luar }}</td>
                 <td style="border: 1px solid black; width:230px;">{{ $data->nama_tindakan }}</td>
                 <td style="text-align: right; border: 1px solid black; width:70px;">{{ number_format($data->jasa_medis) }}</td>
             </tr>  

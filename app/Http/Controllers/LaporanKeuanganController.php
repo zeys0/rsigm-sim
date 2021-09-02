@@ -242,8 +242,8 @@ class LaporanKeuanganController extends Controller
                 $spreadsheet->getActiveSheet()->getStyle('F'.($row+2))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
                 $spreadsheet->getActiveSheet()->setCellValue('A'.($row+2), $nomor);
                 $spreadsheet->getActiveSheet()->setCellValue('B'.($row+2), date('d-m-Y', strtotime($data->tanggal)));
-                $spreadsheet->getActiveSheet()->setCellValue('C'.($row+2), $data->nomor_rm);
-                $spreadsheet->getActiveSheet()->setCellValue('D'.($row+2), $data->nama);
+                $spreadsheet->getActiveSheet()->setCellValue('C'.($row+2), $data->pasien_type == 'pasien' ? $data->nomor_rm : 'Pasien Luar');
+                $spreadsheet->getActiveSheet()->setCellValue('D'.($row+2), $data->pasien_type == 'pasien' ? $data->nama : $data->nama_pasien_luar);
                 $spreadsheet->getActiveSheet()->setCellValue('E'.($row+2), $data->nama_tindakan);
                 $spreadsheet->getActiveSheet()->setCellValue('F'.($row+2), number_format($data->jasa_medis));//isi data
 
@@ -307,8 +307,8 @@ class LaporanKeuanganController extends Controller
                 $spreadsheet->getActiveSheet()->getStyle('F'.($row+2))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
                 $spreadsheet->getActiveSheet()->setCellValue('A'.($row+2), $nomor);
                 $spreadsheet->getActiveSheet()->setCellValue('B'.($row+2), date('d-m-Y', strtotime($data->tanggal)));
-                $spreadsheet->getActiveSheet()->setCellValue('C'.($row+2), $data->nomor_rm);
-                $spreadsheet->getActiveSheet()->setCellValue('D'.($row+2), $data->nama);
+                $spreadsheet->getActiveSheet()->setCellValue('C'.($row+2), $data->pasien_type == 'pasien' ? $data->nomor_rm : 'Pasien Luar');
+                $spreadsheet->getActiveSheet()->setCellValue('D'.($row+2), $data->pasien_type == 'pasien' ? $data->nama : $data->nama_pasien_luar);
                 $spreadsheet->getActiveSheet()->setCellValue('E'.($row+2), $data->nama_tindakan);
                 $spreadsheet->getActiveSheet()->setCellValue('F'.($row+2), number_format($data->jasa_medis));//isi data
                 
@@ -346,15 +346,15 @@ class LaporanKeuanganController extends Controller
                     $spreadsheet->getActiveSheet()->getStyle('F'.($row+2))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
                     $spreadsheet->getActiveSheet()->setCellValue('A'.($row+2), $nomor);
                     $spreadsheet->getActiveSheet()->setCellValue('B'.($row+2), date('d-m-Y', strtotime($data->tanggal)));
-                    $spreadsheet->getActiveSheet()->setCellValue('C'.($row+2), $data->nomor_rm);
-                    $spreadsheet->getActiveSheet()->setCellValue('D'.($row+2), $data->nama);
+                    $spreadsheet->getActiveSheet()->setCellValue('C'.($row+2), $data->pasien_type == 'pasien' ? $data->nomor_rm : 'Pasien Luar');
+                    $spreadsheet->getActiveSheet()->setCellValue('D'.($row+2), $data->pasien_type == 'pasien' ? $data->nama : $data->nama_pasien_luar);
                     $spreadsheet->getActiveSheet()->setCellValue('E'.($row+2), $data->nama_tindakan);
                     $spreadsheet->getActiveSheet()->setCellValue('F'.($row+2), number_format($data->jasa_medis));//isi data
 
                     $subTotal = $subTotal + $data->jasa_medis;
                     $nomor = 0;
                     $nomor++;
-                    $row = $row+2 ;
+                    $row = $row+3 ;
                 } else {
                     $periode = substr($data->tanggal, 0, 7);
                     $spreadsheet->getActiveSheet()->getStyle('A'.($row).':F'.($row))->applyFromArray($borderArray); //isi data
@@ -362,8 +362,8 @@ class LaporanKeuanganController extends Controller
                     $spreadsheet->getActiveSheet()->getStyle('F'.($row))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
                     $spreadsheet->getActiveSheet()->setCellValue('A'.($row), $nomor);
                     $spreadsheet->getActiveSheet()->setCellValue('B'.($row), date('d-m-Y', strtotime($data->tanggal)));
-                    $spreadsheet->getActiveSheet()->setCellValue('C'.($row), $data->nomor_rm);
-                    $spreadsheet->getActiveSheet()->setCellValue('D'.($row), $data->nama);
+                    $spreadsheet->getActiveSheet()->setCellValue('C'.($row), $data->pasien_type == 'pasien' ? $data->nomor_rm : 'Pasien Luar');
+                    $spreadsheet->getActiveSheet()->setCellValue('D'.($row), $data->pasien_type == 'pasien' ? $data->nama : $data->nama_pasien_luar);
                     $spreadsheet->getActiveSheet()->setCellValue('E'.($row), $data->nama_tindakan);
                     $spreadsheet->getActiveSheet()->setCellValue('F'.($row), number_format($data->jasa_medis));//isi data
 
@@ -672,6 +672,7 @@ class LaporanKeuanganController extends Controller
         $tanggal_awal = date('Y-m-d', strtotime($request->tanggal_awal));
         $tanggal_akhir = date('Y-m-d', strtotime($request->tanggal_akhir));
         $addFilters = "";
+        $orderBy = "ORDER BY a.log_pendaftaran_id;";
         switch ($klinikIntegrasi) {
             case 'Semua':
                 // nothing
@@ -689,14 +690,15 @@ class LaporanKeuanganController extends Controller
         }
 
         if ($jasaMedis == true) {
-            $addFilters .= " AND f.sebagai LIKE 'Dokter%' ";
+            $addFilters .= " AND f.sebagai LIKE 'Dokter%' AND a.jasa_medis != 0 ";
+            $orderBy = "ORDER BY f.karyawan_id, tanggal;";
         }
 
         $dataPendapatan = DB::select(
-            "SELECT a.id, DATE_FORMAT(a.created_at, '%Y-%m-%d') AS tanggal, c.unit, e.nama, b.pasien_type, d.nomor_rm, d.nama, h.nama AS nama_pasien_luar, f.karyawan_id, g.name AS dokter,
+            "SELECT a.id, DATE_FORMAT(a.created_at, '%Y-%m-%d') AS tanggal, c.unit, e.nama AS nama_dep, b.pasien_type, d.nomor_rm, d.nama, h.nama AS nama_pasien_luar, f.karyawan_id, g.name AS dokter,
                 a.kode_tindakan, a.nama_tindakan, a.fixed_cost, a.variable_cost, a.total_cost, a.laba,
                 a.diskon_laba_pr, a.diskon_laba_rp, a.jasa_medis, a.diskon_jasa_medis_pr, a.diskon_jasa_medis_rp,
-                a.harga_jual, a.tarif, a.tarif_pembulatan, (a.laba - a.diskon_laba_rp) AS laba2, 
+                a.harga_jual, a.tarif, a.tarif_pembulatan, a.jumlah, (a.laba - a.diskon_laba_rp) AS laba2, 
                 (a.jasa_medis - a.diskon_jasa_medis_rp) AS jasa_medis2
             FROM log_tindakan a
                 INNER JOIN riwayat_pasien b ON a.log_pendaftaran_id=b.log_pendaftaran_id
@@ -709,7 +711,7 @@ class LaporanKeuanganController extends Controller
                     ON a.id = f.log_tindakan_id AND f.sebagai LIKE 'Dokter%'
             WHERE LEFT(a.created_at, 10)>='$tanggal_awal' AND LEFT(a.created_at, 10)<='$tanggal_akhir' 
             AND a.deleted_at IS NULL 
-            " . $addFilters . " ORDER BY a.log_pendaftaran_id;"
+            " . $addFilters . " " . $orderBy
         );
 
         if ($type == 'datatable') {
