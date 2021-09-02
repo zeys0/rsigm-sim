@@ -11,6 +11,7 @@
                 <input type="hidden" name="rad_pasien_id" id="rad_pasien_id" value="{{ $riwayatPasien->pasien_id }}">
                 <input type="hidden" name="rad_log_id" id="rad_log_id" value="{{ $riwayatPasien->log_id }}">
                 <input type="hidden" name="informasi_biaya_tindakan" id="informasi-biaya-tindakan" value="" />
+                <input type="hidden" name="dokter_id" id="dokter_id" value="{{ $data['dokter_id'] }}" />
                 <div class="form-group">
                     <select name="tindakan_radiologi_id" id="tindakan_radiologi_id" class="form-control select2" style="width: 100%;" onchange="tarifRadiologi()">
                     @foreach($teknikRadiologiList as $tindakanradiologi)
@@ -123,6 +124,7 @@
                         rad_log_pendaftaran_id: "{{ $riwayatPasien->log_pendaftaran_id }}",
                         rad_pasien_id: "{{ $riwayatPasien->pasien_id }}",
                         rad_log_id: "{{ $riwayatPasien->log_id }}",
+                        dokter_id: "{{ $data['dokter_id'] }}",
                         tindakan_radiologi_id: $('#tindakan_radiologi_id').val(),
                         informasi_biaya_tindakan: $('#informasi-biaya-tindakan').val(),
                         jumlah: $('#jumlah-tindakan').val(),

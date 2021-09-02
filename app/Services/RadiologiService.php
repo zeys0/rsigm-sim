@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\LogTindakan;
 use App\MasterTarif;
+use App\LogTindakanKaryawan;
 use App\Repositories\LogRadiologiRepository;
 use Illuminate\Http\Request;
 use App\RadiologiImage;
@@ -78,7 +79,7 @@ class RadiologiService
         $pasien_id      = $request->rad_pasien_id;
         $log_id         = $request->rad_log_id;
         try {
-            LogTindakan::create(
+            $logTindakan = LogTindakan::create(
                 [ 
                     'log_pendaftaran_id' => $pendaftaran_id,
                     'log_type'          => 'Radiologi',
@@ -104,7 +105,15 @@ class RadiologiService
                     'user_id'           => Auth()->user()->id
                 ]
             );
-    
+            
+            LogTindakanKaryawan::create(
+                [
+                    'log_tindakan_id'   => $logTindakan->id,
+                    'karyawan_id'       => $request->dokter_id,
+                    'sebagai'           => 'Dokter Umum'
+                ]
+            );
+
             $totalCostRadiologi = LogTindakan::where('log_pendaftaran_id', $pendaftaran_id)->where('log_type', 'Radiologi')->sum('total_tarif');
     
             RiwayatPasien::where('log_pendaftaran_id', $pendaftaran_id)->where('log_type', 'Radiologi')->update(

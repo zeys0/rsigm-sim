@@ -6,6 +6,7 @@ use App\LogOralScreening;
 use App\MasterUnit;
 use App\LogPendaftaran;
 use App\LogTindakan;
+use App\LogTindakanKaryawan;
 use App\MasterPasienLuar;
 use App\MasterTarif;
 use App\MasterTindakan;
@@ -639,7 +640,7 @@ class PendaftaranService
                         ->where('tarif_jenis_id', '=', $tarifSpesialis)
                         ->with('masterTindakan')->first();
 
-        LogTindakan::create(
+        $logTindakan = LogTindakan::create(
             [
                 'log_pendaftaran_id' => $pendaftaran_id,
                 'log_type'          => 'Radiologi',
@@ -662,6 +663,14 @@ class PendaftaranService
                 'tarif_pembulatan'  => $masterTarif->tarif_pembulatan,
                 'total_tarif'       => $masterTarif->tarif_pembulatan,
                 'user_id'           => Auth::user()->id
+            ]
+        );
+
+        LogTindakanKaryawan::create(
+            [
+                'log_tindakan_id'   => $logTindakan->id,
+                'karyawan_id'       => null,
+                'sebagai'           => 'Dokter Umum'
             ]
         );
 
