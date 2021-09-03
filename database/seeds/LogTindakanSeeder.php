@@ -16,5 +16,11 @@ class LogTindakanSeeder extends Seeder
             ->update([
                 'total_tarif' => DB::raw('tarif_pembulatan'),
             ]);
+
+        DB::table('log_tindakan')->where('jasa_medis', '>', 0)
+            ->update([
+                'pph_pr' => 0.05,
+                'pph_rp' => DB::raw('((`jasa_medis` - `diskon_jasa_medis_rp`) / 2) * 0.05'),
+            ]);
     }
 }
