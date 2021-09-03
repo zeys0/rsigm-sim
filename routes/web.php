@@ -682,6 +682,7 @@ Route::group(
                 Route::post('list', 'SpesialisController@list');
                 Route::get('{id}', 'SpesialisController@show');
                 Route::post('update', 'SpesialisController@update');
+                Route::post('delete_resep', 'SpesialisController@deleteResep');
             }
         );
 

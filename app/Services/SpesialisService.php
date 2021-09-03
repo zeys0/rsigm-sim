@@ -362,4 +362,48 @@ class SpesialisService
         }
         return response()->json($response);
     }
+
+    public function deleteResep(Request $request)
+    {
+        $pendaftaran_id = $request->pendaftaran_id;
+        $farmasi = LogFarmasi::where('log_pendaftaran_id', $pendaftaran_id)->first();
+        $resep = LogResep::find($farmasi->log_resep_id);
+        DB::beginTransaction();
+        try {
+            LogResepDetail::where(
+                [
+                    'id' => $request->id,
+                    'log_resep_id' => $resep->id,
+                ]
+            )->delete();
+            LogFarmasiDetail::where(
+                [
+                    'id' => $request->id,
+                    'log_farmasi_id' => $farmasi->id,
+                ]
+            )->forceDelete();
+
+            if ($resep->resep_detail->count() == 0) {
+                $resep->delete();
+                $farmasi->update(
+                    [
+                        'log_resep_id' => 0
+                    ]
+                );
+            }
+            DB::commit();
+            $response   = array(
+                'status'        => true,
+                'message'       => 'Hapus Data Sukses',
+            );
+        } catch (\Exception $e) {
+            DB::rollback();
+            $response   = array(
+                'status'        => false,
+                'message'       => $e->getMessage(),
+            );
+        }
+
+        return response()->json($response);
+    }
 }

@@ -275,4 +275,9 @@ class SpesialisController extends Controller
         ];
         return response()->json($response);
     }
+
+    public function deleteResep(Request $request, SpesialisService $spesialisService)
+    {
+        return $spesialisService->deleteResep($request);
+    }
 }
