@@ -69,15 +69,28 @@
                         <td style="width: 10px;">:</td>
                         <td style="width: 250px;">{{ $data->logBilling->logPendaftaran->nomor_pendaftaran }}</td>
                     </tr>
-                    <tr>
-                        <td style="width: 110px;">Nama Dokter</td>
-                        <td style="width: 10px;">:</td>
-                        @if($data->namaDokter != null)
-                            <td style="width: 250px;">{{ $data->namaDokter }}</td>
-                        @else
-                            <td style="width: 250px;">Belum ditentukan</td>
-                        @endif
-                    </tr>
+                    @if($data->namaMahasiswa != "")
+                        <tr>
+                            <td style="width: 110px;">Dokter</td>
+                            <td style="width: 10px;">:</td>
+                            <td style="width: 250px">{{ $data->namaDokter }}</td>
+                        </tr>
+                        <tr>
+                            <td style="width: 110px;">DGM</td>
+                            <td style="width: 10px;">:</td>
+                            <td style="width: 250px">{{ $data->namaMahasiswa }}</td>
+                        </tr>
+                    @else
+                        <tr>
+                            <td style="width: 110px;">Nama Dokter</td>
+                            <td style="width: 10px;">:</td>
+                            @if($data->namaDokter != null)
+                                <td style="width: 250px;">{{ $data->namaDokter }}</td>
+                            @else
+                                <td style="width: 250px;">Belum ditentukan</td>
+                            @endif
+                        </tr>
+                    @endif
                     <tr>
                         <td style="width: 110px;">Tanggal</td>
                         <td style="width: 10px;">:</td>
