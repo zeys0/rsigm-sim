@@ -90,8 +90,8 @@ class RadiologiController extends Controller
                 $request->all(), [
                     'radiologi_image.*'  => 'mimes:jpeg,jpg,png,doc,docx,pdf,zip,rar|max:8192',
                 ], [
-                    'radiologi_image.*.mimes' => 'Only image, document, zip, rar, and pdf file are allowed',
-                    'radiologi_image.*.max' => 'Sorry! Maximum allowed file size is 8MB',
+                    'radiologi_image.*.mimes' => 'Hanya file gambar, dokumen, zip, rar, dan pdf yang diperbolehkan',
+                    'radiologi_image.*.max' => 'Ukuran maksimum file adalah 8MB',
                 ]
             );
 
