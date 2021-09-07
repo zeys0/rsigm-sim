@@ -381,7 +381,7 @@ class SpesialisService
                     'id' => $request->id,
                     'log_farmasi_id' => $farmasi->id,
                 ]
-            )->forceDelete();
+            )->delete();
 
             if ($resep->resep_detail->count() == 0) {
                 $resep->delete();
