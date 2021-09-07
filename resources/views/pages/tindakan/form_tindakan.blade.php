@@ -62,7 +62,7 @@
     <div class="form-group form-inline">
         <label class="col-form-label col-md-3 col-12" style="text-align: left;">Jumlah</label>
         <div class="col-md-9 col-12">
-            <input type="number" id="jumlah-tindakan-{{ $RiwayatId }}" name="jumlah" class="form-control input-full required" placeholder="Jumlah"  min="1" value="1" onkeyup="spesialis{{$RiwayatId}}()" />
+            <input type="number" id="jumlah-tindakan-{{ $RiwayatId }}" name="jumlah" class="form-control input-full required" placeholder="Jumlah"  min="1" value="1" onkeyup="spesialis{{$RiwayatId}}()" onclick="spesialis{{$RiwayatId}}()" />
         </div>
     </div>
     <div class="form-group form-inline">
