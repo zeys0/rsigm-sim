@@ -1047,8 +1047,11 @@
                                 backdrop: 'static',
                                 keyboard: false
                             }, 'show');
-
-                            window.open("{{ url('pendaftaran/cetaknorm') }}/" + response.data.id);
+                            if ($('#pills-home-tab').hasClass("active")) {
+                                window.open("{{ url('pendaftaran') }}/" + isradiologi + "/" + response.data.id);
+                            } else {
+                                window.open("{{ url('pendaftaran/cetaknorm') }}/" + response.data.id);
+                            }
                         } else {
                             $('#overlay').hide();
                             swal({
