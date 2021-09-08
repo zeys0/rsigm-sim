@@ -593,10 +593,22 @@ class PendaftaranController extends Controller
                     } else {
                         $mahasiswa          = (isset($dokterId->logTindakanOne->dokterOne)) ? Users::where('id', '=', $dokterId->logTindakanOne->dokterOne->karyawan_id)->first() : null;
                     }
+                    $idDokterInterpretasi = null;
+                    foreach ($riwayatPasienList as $listRiwayat) {
+                        if ($listRiwayat->log_type == "Radiologi") {
+                            $logRadiologi = $logRadiologiRepository->get($listRiwayat->log_id);
+                            $information  = json_decode($logRadiologi->information);
+                            try {
+                                $idDokterInterpretasi = $information->dokter_interpretasi;
+                            } catch (\Exception $e) {
+                                $idDokterInterpretasi = null;
+                            }
+                        }
+                    }
                     $logBahan               = ($mahasiswa != null) ? LogBahan::where('dokter_id', '=', $mahasiswa->id)->whereIn('log_id', $dataLogId)->get() : null;
                     $klinikIntegrasiId      = LogKlinikIntegrasi::where('log_pendaftaran_id', $id)->where('deleted_at', null)->first();
                     $bahanList              = ($klinikIntegrasiId != null) ? LogBahan::where('log_id', $klinikIntegrasiId->id)->where('deleted_at', null)->get() : null;
-                    $form[]                 = View::make('pages.billing.form_billing', compact('dokterId', 'mahasiswa', 'riwayatPasien', 'riwayatBilling', 'dataLog', 'riwayatBillingLogId', 'id', 'logBilling', 'riwayatFarmasi', 'logBahan', 'bahanList'));
+                    $form[]                 = View::make('pages.billing.form_billing', compact('dokterId', 'mahasiswa', 'idDokterInterpretasi', 'riwayatPasien', 'riwayatBilling', 'dataLog', 'riwayatBillingLogId', 'id', 'logBilling', 'riwayatFarmasi', 'logBahan', 'bahanList'));
                     $riwayatPasienList[]    = $riwayatPasien;
 
                 default:

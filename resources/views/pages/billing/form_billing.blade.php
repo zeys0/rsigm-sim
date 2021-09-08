@@ -28,6 +28,9 @@
                                                     $subTotal[$log_id] = 0;
                                                 @endphp
                                                 @if(in_array($log_id, $riwayatBillingLogId))
+                                                    @if($log_type == 'Radiologi')
+                                                        <input type="hidden" name="cekDokterInterpretasi" value="{{ $idDokterInterpretasi == null ? 'false' : 'true' }}">
+                                                    @endif
                                                     <span style="font-size: 20px;"><b>{{ $log_type }}</b></span>
                                                     <hr class="mb-3" style="margin-top: -1px;">
                                                     <div id="billingDataTable" class="table-responsive mb-3 text-nowrap" style="overflow-x: auto; width: 100%;">
