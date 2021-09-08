@@ -69,15 +69,28 @@
                         <td style="width: 10px;">:</td>
                         <td style="width: 250px;">{{ $data->logBilling->logPendaftaran->nomor_pendaftaran }}</td>
                     </tr>
-                    <tr>
-                        <td style="width: 110px;">Nama Dokter</td>
-                        <td style="width: 10px;">:</td>
-                        @if($data->namaDokter != null)
-                            <td style="width: 250px;">{{ $data->namaDokter }}</td>
-                        @else
-                            <td style="width: 250px;">Belum ditentukan</td>
-                        @endif
-                    </tr>
+                    @if($data->namaMahasiswa != "")
+                        <tr>
+                            <td style="width: 110px;">Dokter</td>
+                            <td style="width: 10px;">:</td>
+                            <td style="width: 250px">{{ $data->namaDokter }}</td>
+                        </tr>
+                        <tr>
+                            <td style="width: 110px;">DGM</td>
+                            <td style="width: 10px;">:</td>
+                            <td style="width: 250px">{{ $data->namaMahasiswa }}</td>
+                        </tr>
+                    @else
+                        <tr>
+                            <td style="width: 110px;">Nama Dokter</td>
+                            <td style="width: 10px;">:</td>
+                            @if($data->namaDokter != null)
+                                <td style="width: 250px;">{{ $data->namaDokter }}</td>
+                            @else
+                                <td style="width: 250px;">Belum ditentukan</td>
+                            @endif
+                        </tr>
+                    @endif
                     <tr>
                         <td style="width: 110px;">Tanggal</td>
                         <td style="width: 10px;">:</td>
@@ -90,8 +103,10 @@
     <table cellpadding="0" cellspacing="0" border="1" style="margin-top:20px;">
         <tr>
             <td style="width: 20px;text-align: center; font-weight: bold; padding: 4px;">No</td>
-            <td style="width: 550px;text-align: left; font-weight: bold; padding: 4px;">Nama Tindakan</td>
+            <td style="width: 380px;text-align: left; font-weight: bold; padding: 4px;">Nama Tindakan</td>
             <td style="width: 90px;text-align: right; font-weight: bold; padding: 4px;">Harga</td>
+            <td style="width: 30px;text-align: right; font-weight: bold; padding: 4px;">Qty</td>
+            <td style="width: 90px;text-align: right; font-weight: bold; padding: 4px;">Total</td>
         </tr>
         @php
         $subTotal = 0;
@@ -101,13 +116,15 @@
             <td style="text-align: center; padding: 5px;">{{ $loop->iteration }}</td>
             <td style="padding: 5px;">{{ $dataTindakan->nama_tindakan }}</td>
             <td style="text-align: right; padding: 5px;">{{ number_format($dataTindakan->tarif_pembulatan) }}</td>
+            <td style="text-align: right; padding: 5px;">{{ number_format($dataTindakan->jumlah) }}</td>
+            <td style="text-align: right; padding: 5px;">{{ number_format($dataTindakan->total_tarif) }}</td>
         </tr>
         @php
-        $subTotal += $dataTindakan->tarif_pembulatan;
+        $subTotal += $dataTindakan->total_tarif
         @endphp
         @endforeach
         <tr>
-            <td colspan="2" style="text-align: center; font-weight: bold; padding: 5px;">SubTotal </td>
+            <td colspan="4" style="text-align: center; font-weight: bold; padding: 5px;">SubTotal </td>
             <td style="text-align: right; font-weight: bold; padding: 5px;">{{ number_format($subTotal) }}</td>
         </tr>
     </table>
