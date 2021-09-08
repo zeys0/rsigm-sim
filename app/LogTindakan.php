@@ -38,7 +38,11 @@ class LogTindakan extends Model
         'diskon_laba_pr',
         'diskon_laba_rp',
         'diskon_jasa_medis_pr',
-        'diskon_jasa_medis_rp'
+        'diskon_jasa_medis_rp',
+        'pph_pr',
+        'pph_rp',
+        'jumlah',
+        'total_tarif'
     ];
 
     protected $appends = ['profit_center', 'dokter_id'];

@@ -10,9 +10,10 @@
                 <input type="hidden" name="rad_log_pendaftaran_id" id="rad_log_pendaftaran_id" value="{{ $riwayatPasien->log_pendaftaran_id }}">
                 <input type="hidden" name="rad_pasien_id" id="rad_pasien_id" value="{{ $riwayatPasien->pasien_id }}">
                 <input type="hidden" name="rad_log_id" id="rad_log_id" value="{{ $riwayatPasien->log_id }}">
-
+                <input type="hidden" name="informasi_biaya_tindakan" id="informasi-biaya-tindakan" value="" />
+                <input type="hidden" name="dokter_id" id="dokter_id" value="{{ $data['dokter_id'] }}" />
                 <div class="form-group">
-                    <select name="tindakan_radiologi_id" id="tindakan_radiologi_id" class="form-control select2" style="width: 100%;">
+                    <select name="tindakan_radiologi_id" id="tindakan_radiologi_id" class="form-control select2" style="width: 100%;" onchange="tarifRadiologi()">
                     @foreach($teknikRadiologiList as $tindakanradiologi)
                         <option value="{{ $tindakanradiologi->id }}">{{ $tindakanradiologi->tindakan }}</option>
                     @endforeach
@@ -20,8 +21,22 @@
                 </div>
             </div>
         </div>
+        <div class="row d-flex align-items-center">
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label for="jumlah_tindakan">Jumlah</label>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <div class="form-group">
+                    <input type="number" id="jumlah-tindakan" name="jumlah" class="form-control"
+                        placeholder="Jumlah" min="1" value="1" onkeyup="tarifRadiologi()" onclick="tarifRadiologi()" />
+                </div>
+            </div>
+        </div>
         <div class="row d-flex align-items-center text-right">
             <div class="col-md-12" style="padding-right: 20px;">
+                <input type="hidden" name="biaya_tindakan" id="biaya-tindakan" value="" />
                 <h4 id="detail-tarif-tindakan" class="mt-2" style="font-weight: bold;">Rp0</h4>
             </div>
         </div>
@@ -45,14 +60,20 @@
                         @forelse($tindakanRadiologiPasien as $tindakanList)
                         <tr>
                             <td class="text-center">{{ $loop->iteration }}</td>
-                            <td>{{ $tindakanList->nama_tindakan }}</td>
-                            <td>{{ $tindakanList->tarifJenis==null ? '' : $tindakanList->tarifJenis->nama_tarif_jenis }}</td>
-                            <td class="text-right">{{ number_format($tindakanList->tarif_pembulatan) }}</td>
+                            <td>{{ $tindakanList->nama_tindakan }} (*{{ $tindakanList->jumlah }})</td>
+                            <td>{{ $tindakanList->nama_tarif_jenis==null ? '' : $tindakanList->nama_tarif_jenis }}</td>
+                            <td class="text-right">{{ number_format($tindakanList->total_tarif != 0 ? $tindakanList->total_tarif : $tindakanList->tarif_pembulatan) }}</td>
                             <td>
                                 <button class="btn btn-xs btn-danger btn-delete-tindakan-radiologi" data-id="{{ $tindakanList->id }}" type="button" @if($riwayatPasien->log_status == 'Done') disabled @endif><i class="fas fa-trash"></i></button>
                             </td>
                         </tr>
-                        @php $grandTotalTindakanRadiologi += $tindakanList->tarif_pembulatan @endphp
+                        @php 
+                            if($tindakanList->total_tarif != 0){
+                                $grandTotalTindakanRadiologi += $tindakanList->total_tarif;
+                            } else {
+                                $grandTotalTindakanRadiologi += $tindakanList->tarif_pembulatan; 
+                            }
+                        @endphp
                         @empty
                         <tr>
                             <td colspan="4" class="text-center">Tidak ada data</td>
@@ -71,6 +92,10 @@
 
 @push("javascript")
 <script>
+    $(document).ready(function () {
+        $('#tindakan_radiologi_id').val("{{ $teknikRadiologiList[0]->id }}").trigger('change');
+    });
+
     $("#btn-simpan-tindakan-radiologi").on('click', function() {
 
         swal({
@@ -99,7 +124,11 @@
                         rad_log_pendaftaran_id: "{{ $riwayatPasien->log_pendaftaran_id }}",
                         rad_pasien_id: "{{ $riwayatPasien->pasien_id }}",
                         rad_log_id: "{{ $riwayatPasien->log_id }}",
-                        tindakan_radiologi_id: $('#tindakan_radiologi_id').val()
+                        dokter_id: "{{ $data['dokter_id'] }}",
+                        tindakan_radiologi_id: $('#tindakan_radiologi_id').val(),
+                        informasi_biaya_tindakan: $('#informasi-biaya-tindakan').val(),
+                        jumlah: $('#jumlah-tindakan').val(),
+                        biaya_tindakan: $('#biaya-tindakan').val(),
                     },
                     headers: {
                         "X-CSRF-TOKEN": "{{ csrf_token() }}"
@@ -120,8 +149,6 @@
                                 text: data.notes,
                                 type: "error",
                                 icon: "error",
-                            }).then((Confirm) => {
-                                window.location.reload();
                             })
                         }
                     }
@@ -187,21 +214,37 @@
         })
     })
 
-    $('#tindakan_radiologi_id').on('change', function() {
+    function tarifRadiologi()
+    {
+        let tindakanId = $('#tindakan_radiologi_id').val();
+        let jumlah = $('#jumlah-tindakan').val();
         $.ajax({
             url: "{{ url('radiologi/detail_tindakan') }}",
             method: "POST",
             data: {
-                id: $(this).val(),
+                id: tindakanId,
             },
             headers: {
                 "X-CSRF-TOKEN": "{{ csrf_token() }}"
             },
             success: function(data) {
-                $('#detail-tarif-tindakan').html('Rp' + numeral(data.tarif_pembulatan).format())
+                var biaya = parseInt(jumlah) * parseInt(data.tarif_pembulatan);
+                $('#informasi-biaya-tindakan').val(JSON.stringify(data));
+                $('#biaya-tindakan').val(biaya);
+                $('#detail-tarif-tindakan').html('Rp' + numeral(biaya).format())
+            },
+            error: function (data) {
+                swal({
+                    title: 'Tarif tindakan belum disetting!',
+                    type: 'warning',
+                    icon: 'warning'
+                });
+                $('#detail-tarif-tindakan').val(0);
+                $('#informasi-biaya-tindakan').val('');
+                $('#jumlah-tindakan').val(1);
             }
         });
-    })
+    }
 </script>
 @endpush
 

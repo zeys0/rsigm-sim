@@ -339,7 +339,9 @@ class TindakanController extends Controller
                     'diskon_jasa_medis_pr' => CustomHelpers::parseNumber($request->diskon_jasa_medis_pr),
                     'diskon_jasa_medis_rp' => CustomHelpers::parseNumber($request->diskon_jasa_medis_rp),
                     'tarif' => CustomHelpers::parseNumber($request->tarif_akhir),
-                    'tarif_pembulatan' => CustomHelpers::parseNumber($request->tarif_pembulatan)
+                    'tarif_pembulatan' => CustomHelpers::parseNumber($request->tarif_pembulatan),
+                    'jumlah' => CustomHelpers::parseNumber($request->jumlah),
+                    'total_tarif' => CustomHelpers::parseNumber($request->total_tarif)
                 ]
             );
             
@@ -347,7 +349,7 @@ class TindakanController extends Controller
             $total_cost = LogTindakan::where('log_type', '=', $data->log_type)
                 ->where('log_id', '=', $data->log_id)
                 ->where('log_pendaftaran_id', '=', $data->log_pendaftaran_id)
-                ->sum('tarif_pembulatan');
+                ->sum('total_tarif');
             RiwayatPasien::where('log_pendaftaran_id', '=', $data->log_pendaftaran_id)
                 ->where('log_type', '=', $data->log_type)
                 ->where('log_id', '=',  $data->log_id)
