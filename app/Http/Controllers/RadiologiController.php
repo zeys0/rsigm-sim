@@ -441,21 +441,8 @@ class RadiologiController extends Controller
 
     public function insertTindakan(Request $request, RadiologiService $radiologiService)
     {
-        $insert = $radiologiService->createTindakanRadiologi($request);
-
-        if ($insert) {
-            $response = [
-                'status' => true,
-                'message' => 'Simpan data sukses',
-                'notes' => ''
-            ];
-        } else {
-            $response = [
-                'status' => false,
-                'message' => 'Simpan data gagal',
-                'notes' => 'Tarif spesialis maupun umum belum ditentukan'
-            ];
-        }
+        $masterTarif = json_decode($request->informasi_biaya_tindakan);
+        $response = $radiologiService->createTindakanRadiologi($request, $masterTarif);
 
         return response()->json($response);
     }

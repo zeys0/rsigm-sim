@@ -15,6 +15,7 @@ use App\LogTindakan;
 use App\LogTindakanKaryawan;
 use App\LogBilling;
 use App\LogRawatInap;
+use App\LogRadiologi;
 use App\LogSpesialis;
 use App\LogIgd;
 use App\LogFarmasi;
@@ -66,7 +67,8 @@ class BillingController extends Controller
                         $totalCost = CustomHelpers::parseNumber($request->fixedCost[$i]) + CustomHelpers::parseNumber($request->variabelCost[$i]);
                         $hargaJual = $totalCost + CustomHelpers::parseNumber($request->laba[$i]);
                         $tarif = $hargaJual + CustomHelpers::parseNumber($request->jasaMedis[$i]);
-
+                        $tarifPembulatan = ceil($tarif / 1000) * 1000;
+                        $totalTarif = $tarifPembulatan * CustomHelpers::parseNumber($request->jumlah[$i]);
                         LogTindakan::where('id', '=', $request->logtindakanid[$i])
                             ->update(
                                 [
@@ -77,11 +79,13 @@ class BillingController extends Controller
                                     'harga_jual'        => CustomHelpers::parseNumber($hargaJual),
                                     'jasa_medis'        => CustomHelpers::parseNumber($request->jasaMedis[$i]),
                                     'tarif'             => CustomHelpers::parseNumber($tarif),
-                                    'tarif_pembulatan'  => ceil($tarif / 1000) * 1000,
+                                    'tarif_pembulatan'  => CustomHelpers::parseNumber($tarifPembulatan),
+                                    'jumlah'            => CustomHelpers::parseNumber($request->jumlah[$i]),
+                                    'total_tarif'       => CustomHelpers::parseNumber($totalTarif),
                                     'user_id'           => Auth::user()->id
                                 ]
                             );
-                        $subTotalPerLog += ceil($tarif / 1000) * 1000;
+                        $subTotalPerLog += $totalTarif;
                         RiwayatPasienRepository::insertTotalCost($request->logPendaftaranId, $request->logidpasien[$i], CustomHelpers::parseNumber($subTotalPerLog));
                     }
                 } else {
@@ -141,6 +145,15 @@ class BillingController extends Controller
                             );
                         }
                     } else {
+                        if (isset($request->cekDokterInterpretasi)) {
+                            if($request->cekDokterInterpretasi == 'false') {
+                                $response = [
+                                    'status' => false,
+                                    'message' => 'Dokter interpretasi pada radiologi belum diisi'
+                                ];
+                                return response()->json($response);
+                            }
+                        }
                         LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
                             [
                                 'pembayaran_total' => CustomHelpers::parseNumber($request->billingGrandtotal),
@@ -373,6 +386,7 @@ class BillingController extends Controller
                         $queryOfLogType->orWhere('log_type', '=', 'IGD');
                         $queryOfLogType->orWhere('log_type', '=', 'Spesialis');
                         $queryOfLogType->orWhere('log_type', '=', 'Rawat Inap');
+                        $queryOfLogType->orWhere('log_type', '=', 'Radiologi');
                     }
                 )
                 ->get();
@@ -387,6 +401,18 @@ class BillingController extends Controller
                     case 'Rawat Inap':
                         $dokterid[] = LogRawatInap::where('log_pendaftaran_id', '=', $dataPendaftaranId)->pluck('dokter_id');
                         break;
+                    case 'Radiologi':
+                        $dokter_interpretasi = LogRadiologi::where('log_pendaftaran_id', $dataPendaftaranId)->pluck('dokter_id');
+                        if($dokter_interpretasi == null){
+                            $information = LogRadiologi::where('log_pendaftaran_id', $dataPendaftaranId)->pluck('information');
+                            try {
+                                $dokterid[] = json_decode($information[0])->dokter_interpretasi;
+                            } catch (\Exception $e) {
+                            }
+                        } else {
+                            $dokterid[] = $dokter_interpretasi;
+                        }
+                        break;
                     default:
                         $dokterid[] = 'Belum ditentukan';
                 }
@@ -394,7 +420,7 @@ class BillingController extends Controller
         }
 
         foreach ($data['data'] as $dataTindakan) {
-            $totalHargaTindakan += $dataTindakan->tarif_pembulatan;
+            $totalHargaTindakan += $dataTindakan->total_tarif;
         }
 
         if ($logFarmasiId <> null) {

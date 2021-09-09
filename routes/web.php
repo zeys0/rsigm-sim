@@ -535,6 +535,7 @@ Route::group(
                 Route::get('', 'RawatInapController@index');
                 Route::post('update', 'RawatInapController@updateRawatInap');
                 Route::post('insertTindakan', 'RawatInapController@insertTindakanRawatInap');
+                Route::post('detailTindakan', 'RawatInapController@getDetailTarif');
                 Route::post('store', 'RawatInapController@dataRawatInap');
                 Route::get('getKamarType', 'RawatInapController@getKamarType')->name('rawatInap.getKamarType');
                 Route::get('dataDetailRawatInap', 'RawatInapController@formRawatInap');
