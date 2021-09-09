@@ -372,6 +372,14 @@ class KlinikIntegrasiService
                         );
                     }
                 }
+
+                RiwayatPasien::where('log_pendaftaran_id', $request->log_pendaftaran_id)
+                    ->where('log_type', '=', 'Farmasi')
+                    ->update(
+                        [
+                            'total_cost' => array_sum($request->harga_obat)
+                        ]
+                    );
             }
 
             DB::commit();
