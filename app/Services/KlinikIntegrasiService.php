@@ -20,6 +20,7 @@ use App\Models\LogType;
 use App\Models\StatusTransaksi;
 
 use App\Helpers\CustomHelpers;
+use App\RiwayatPasien;
 use App\User;
 use Illuminate\Http\Request;
 use Auth;
@@ -386,6 +387,61 @@ class KlinikIntegrasiService
                 'message'       => $e->getMessage(),
             );
         }
+        return response()->json($response);
+    }
+
+    public function deleteResep(Request $request)
+    {
+        $pendaftaran_id = $request->pendaftaran_id;
+        $farmasi = LogFarmasi::where('log_pendaftaran_id', $pendaftaran_id)->first();
+        $resep = LogResep::find($farmasi->log_resep_id);
+        $farmasiDetail = LogFarmasiDetail::where(
+            [
+                'id' => $request->id,
+                'log_farmasi_id' => $farmasi->id,
+            ]
+        )->first();
+        DB::beginTransaction();
+        try {
+            $riwayatPasien = RiwayatPasien::where('log_pendaftaran_id', $pendaftaran_id)
+                ->where('log_type', '=', 'Farmasi')
+                ->first();
+            $riwayatPasien->update(
+                [
+                    'total_cost' => $riwayatPasien->total_cost - $farmasiDetail->harga_jual,
+                ]
+            );
+            LogResepDetail::where(
+                [
+                    'id' => $request->id,
+                    'log_resep_id' => $resep->id,
+                ]
+            )->delete();
+            $farmasiDetail->delete();
+
+            if ($resep->resep_detail->count() == 0) {
+                $resep->delete();
+                $farmasi->update(
+                    [
+                        'log_resep_id' => 0
+                    ]
+                );
+            }
+
+            
+            DB::commit();
+            $response   = array(
+                'status'        => true,
+                'message'       => 'Hapus Data Sukses',
+            );
+        } catch (\Exception $e) {
+            DB::rollback();
+            $response   = array(
+                'status'        => false,
+                'message'       => $e->getMessage(),
+            );
+        }
+
         return response()->json($response);
     }
 }

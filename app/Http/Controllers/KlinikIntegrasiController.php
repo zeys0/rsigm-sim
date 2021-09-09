@@ -228,4 +228,9 @@ class KlinikIntegrasiController extends Controller
 
         return response()->json($response);
     }
+
+    public function deleteResep(Request $request, KlinikIntegrasiService $klinikIntegrasiService)
+    {
+        return $klinikIntegrasiService->deleteResep($request);
+    }
 }
