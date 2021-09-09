@@ -145,7 +145,7 @@
         .then((Confirm) => {
           if (Confirm) {
             $.ajax({
-                url: "{{ url('spesialis/delete_resep') }}",
+                url: "{{ url('/') }}/" + deleteResepUrl{{ $riwayatPasien->id }}() + "/delete_resep",
                 method: "POST",
                 data: {
                   id: resep_detail_id,
@@ -227,6 +227,16 @@
     //.toFixed() method will roundoff the final sum to 2 decimal places
     $("#subtotal{{ $riwayatPasien->id }}").html((sum).toLocaleString());
 	}
+
+  function deleteResepUrl{{ $riwayatPasien->id }}() {
+    if ('{{$riwayatPasien->log_type}}' == 'IGD') {
+      return 'igd';
+    } else if ('{{$riwayatPasien->log_type}}' == 'Klinik Integrasi') {
+      return 'klinikIntegrasi';
+    } else {
+      return 'spesialis';
+    }
+  }
 
   $(document).ready(function(e){
     calculateSum{{ $riwayatPasien->id }}();

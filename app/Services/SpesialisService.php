@@ -368,20 +368,29 @@ class SpesialisService
         $pendaftaran_id = $request->pendaftaran_id;
         $farmasi = LogFarmasi::where('log_pendaftaran_id', $pendaftaran_id)->first();
         $resep = LogResep::find($farmasi->log_resep_id);
+        $farmasiDetail = LogFarmasiDetail::where(
+            [
+                'id' => $request->id,
+                'log_farmasi_id' => $farmasi->id,
+            ]
+        )->first();
         DB::beginTransaction();
         try {
+            $riwayatPasien = RiwayatPasien::where('log_pendaftaran_id', $pendaftaran_id)
+                ->where('log_type', '=', 'Farmasi')
+                ->first();
+            $riwayatPasien->update(
+                [
+                    'total_cost' => $riwayatPasien->total_cost - $farmasiDetail->harga_jual,
+                ]
+            );
             LogResepDetail::where(
                 [
                     'id' => $request->id,
                     'log_resep_id' => $resep->id,
                 ]
             )->delete();
-            LogFarmasiDetail::where(
-                [
-                    'id' => $request->id,
-                    'log_farmasi_id' => $farmasi->id,
-                ]
-            )->delete();
+            $farmasiDetail->delete();
 
             if ($resep->resep_detail->count() == 0) {
                 $resep->delete();
@@ -391,6 +400,8 @@ class SpesialisService
                     ]
                 );
             }
+
+            
             DB::commit();
             $response   = array(
                 'status'        => true,
