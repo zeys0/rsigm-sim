@@ -170,8 +170,7 @@
         }
     }
 
-    @if(strtolower($riwayatPasien->log_status) != 'done')
-        function deleteTindakan(id)
+    function deleteTindakan(id)
         {
             swal({
                 title: 'Hapus data',
@@ -229,5 +228,4 @@
                 }
             })
         }
-    @endif
 </script>

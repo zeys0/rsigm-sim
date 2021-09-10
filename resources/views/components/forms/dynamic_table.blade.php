@@ -26,7 +26,7 @@
               <td style="text-align: right;">{{ number_format($dataDetail->total_tarif != 0 ? $dataDetail->total_tarif : $dataDetail->tarif_pembulatan, 0, ',', '.') }}</td>
               <td class="text-center">
                 <!-- delete tindakan button -->
-                <button type="button" onclick="deleteTindakan({{$dataDetail->id}})" class="btn btn-danger btn-xs" @if(strtolower($status) == 'done') disabled='disabled' @endif><i class="icon-trash"></i></button>
+                <button type="button" @if(strtolower($status) != 'done') onclick="deleteTindakan({{$dataDetail->id}})" @endif class="btn btn-danger btn-xs" @if(strtolower($status) == 'done') disabled='disabled' @endif><i class="icon-trash"></i></button>
               </td>
               @php
               if($dataDetail->total_tarif == 0){
