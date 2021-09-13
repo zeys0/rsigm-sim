@@ -91,7 +91,7 @@
 
 <script>
     $(document).ready(function () {
-        $('#tindakan_id-{{ $RiwayatId }}').val("{{ $tindakanList[0]->id }}").trigger('change');
+        $('#tindakan_id-{{ $RiwayatId }}').val('').trigger('change');
     });
 
     function addKaryawanList(targetAppend) {
