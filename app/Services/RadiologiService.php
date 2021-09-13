@@ -54,17 +54,15 @@ class RadiologiService
         //Upload Image Multiple
         if ($request->hasFile('radiologi_image')) {
             $gImgs = $request->radiologi_image;
-
             foreach ($gImgs as $gImg) {
                 $filename = $radiologiId . '_' . time() . '.' . $gImg->getClientOriginalExtension();
 
-                Image::make($gImg)->resize(1280, 720)->save('images/radiologi/big/big-' . $filename);
-                Image::make($gImg)->fit(320, 240)->save('images/radiologi/small/small-' . $filename);
-                Image::make($gImg)->save('images/radiologi/full/full-' . $filename);
-
+                $gImg->storeAs('radiologi/full/', 'full-'.$filename, 'public_images');
                 $dcoImg = new RadiologiImage();
                 $dcoImg->image = $filename;
                 $dcoImg->log_radiologi_id = $radiologiId;
+                $dcoImg->file_type = $gImg->getClientOriginalExtension();
+                $dcoImg->file_size = $gImg->getSize();
 
                 $dcoImg->save();
             }

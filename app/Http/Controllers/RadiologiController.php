@@ -15,6 +15,7 @@ use App\Http\Responses\SelectOptionResponse;
 use App\LogRadiologi;
 use App\MasterTarif;
 use DB;
+use Validator;
 
 class RadiologiController extends Controller
 {
@@ -84,6 +85,26 @@ class RadiologiController extends Controller
      */
     public function update(Request $request, RadiologiService $radiologiService)
     {
+        if ($request->hasFile('radiologi_image')) {
+            $validator = Validator::make(
+                $request->all(), [
+                    'radiologi_image.*'  => 'mimes:jpeg,jpg,png,doc,docx,pdf,zip,rar|max:8192',
+                ], [
+                    'radiologi_image.*.mimes' => 'Hanya file gambar, dokumen, zip, rar, dan pdf yang diperbolehkan',
+                    'radiologi_image.*.max' => 'Ukuran maksimum file adalah 8MB',
+                ]
+            );
+
+            if ($validator->fails()) {
+                return response()
+                    ->json(
+                        [
+                            'status' => false,
+                            'message'   => $validator->messages()->first()
+                        ]
+                    );
+            }
+        }
         $radiologiService->update($request);
 
         $response = array(
