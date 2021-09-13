@@ -36,10 +36,11 @@ class RujukanController extends Controller
                     $riwayatPasien = $igdService->createLogIgd
                     (
                         $request->log_pendaftaran_id,
-                        'Dental',
+                        $request->unit_id,
                         Auth::user()->id,
                         $request->pasien_id,
-                        ''
+                        '',
+                        $request->unit_id
                     );
                     break;
                 case MasterUnit::ORAL_SCREENING_ID:
