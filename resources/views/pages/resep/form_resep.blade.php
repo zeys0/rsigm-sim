@@ -2,8 +2,9 @@
 <div class="col-md-12">
   <div class="form-group">
     <div class="col-md-12">
-      <h5 class="text-warning" id="catatan-belum-memilih-dokter">Catatan : Pastikan sudah mengisi informasi dokter.</h5>
-      <h5 class="text-warning" id="catatan-belum-memilih-dokter">Hapus data resep akan otomatis meskipun belum ditekan tombol simpan</h5>
+        <h5 class="text-warning" id="catatan-belum-memilih-dokter" style="font-weight: bold;">Catatan : </h5>
+        <h5 class="text-warning" id="catatan-belum-memilih-dokter">* Pastikan sudah mengisi informasi dokter.</h5>
+        <h5 class="text-warning" id="catatan-belum-memilih-dokter">* Hapus data resep akan otomatis meskipun belum ditekan tombol simpan</h5>
       <div class="table-responsive">
         <table id="tabel-data-obat-{{$riwayatPasien->id}}" class="display table" width="100%">
           <thead>
@@ -60,7 +61,7 @@
             @endforeach
               <tr>
                 <th colspan="5" style="text-align: right; padding-right: 23px !important; font-size: 18px;">
-                  Total : 
+                  Total :
                 </th>
                 <th id="subtotal{{$riwayatPasien->id}}" style="text-align: right; padding-right: 10px !important; font-size: 18px;"></th>
                 <th></th>
@@ -82,7 +83,7 @@
   });
 
   var listObat{{$riwayatPasien->id}} = '';
-  
+
   @foreach($obatList as $obatList2)
     listObat{{$riwayatPasien->id}} += "<option value='{{ $obatList2->id }}' data-harga='{{ $obatList2->harga_jual ?? 'Data belum tersedia' }}'>{{ $obatList2->nama_obat }}</option>";
   @endforeach ;
@@ -92,7 +93,7 @@
     listObat{{ $riwayatPasien->id }} +
     '</select>';
 
-  function addIntoTableResep{{ $riwayatPasien->id }}(riwayatId) { 
+  function addIntoTableResep{{ $riwayatPasien->id }}(riwayatId) {
     var rows        = document.getElementById("tabel-data-obat-{{$riwayatPasien->id}}").rows.length;
     var action  =   "hapus_row_obat" + riwayatId + "(this, 'tabel-data-obat-" + riwayatId + "')";
     var tambah 	=   '<tr>' +
@@ -188,7 +189,7 @@
   function addHarga{{ $riwayatPasien->id }}(select){
     var hargaSatuan = $(select).find(':selected').data('harga');
     var jumlahObat = $(select).closest("tr").find("input.jumlah-obat").val();
-    var namaObat =  $(select).find(':selected').html(); 
+    var namaObat =  $(select).find(':selected').html();
     var hargaTotal = ( hargaSatuan * jumlahObat );
     var hargaRibuan = numeral(hargaTotal).format('0,0');
     $(select).closest("tr").find("input.harga{{ $riwayatPasien->id }}").val(hargaRibuan);
