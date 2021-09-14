@@ -72,4 +72,9 @@ class IgdController extends Controller
         $pasienList = Pasien::whereIn('id', $pasienListId)->get();
         return view('pages.igd.report_igd', compact('dokterList', 'pasienList'));
     }
+
+    public function deleteResep(Request $request, IgdService $igdService)
+    {
+        return $igdService->deleteResep($request);
+    }
 }
