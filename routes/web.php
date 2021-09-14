@@ -454,6 +454,7 @@ Route::group(
                         Route::get('dataDetailIgd', 'IgdController@show');
                         Route::post('update', 'IgdController@update');
                         Route::post('store', 'IgdController@getLogIgd');
+                        Route::post('delete_resep', 'IgdController@deleteResep');
                         Route::post('listReport', 'IgdController@getLogReport');
                         Route::get('report', 'IgdController@report');
                         Route::get('print/pdf', 'MasterPrintLaporanController@lapIgdToPdf');
@@ -683,6 +684,7 @@ Route::group(
                 Route::post('list', 'SpesialisController@list');
                 Route::get('{id}', 'SpesialisController@show');
                 Route::post('update', 'SpesialisController@update');
+                Route::post('delete_resep', 'SpesialisController@deleteResep');
             }
         );
 
@@ -691,6 +693,7 @@ Route::group(
                 Route::get('', 'KlinikIntegrasiController@index');
                 Route::post('store', 'KlinikIntegrasiController@getLogKlinikIntegrasi');
                 Route::post('update', 'KlinikIntegrasiController@update');
+                Route::post('delete_resep', 'KlinikIntegrasiController@deleteResep');
 
                 // Route::get('report', 'KlinikIntegrasiController@report');
                 // Route::post('list', 'KlinikIntegrasiController@list');

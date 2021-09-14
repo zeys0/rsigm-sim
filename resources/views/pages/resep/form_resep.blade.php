@@ -2,7 +2,9 @@
 <div class="col-md-12">
   <div class="form-group">
     <div class="col-md-12">
-      <h5 class="text-warning" id="catatan-belum-memilih-dokter">Catatan : Pastikan sudah mengisi informasi dokter.</h5>
+        <h5 class="text-warning" id="catatan-belum-memilih-dokter" style="font-weight: bold;">Catatan : </h5>
+        <h5 class="text-warning" id="catatan-belum-memilih-dokter">* Pastikan sudah mengisi informasi dokter.</h5>
+        <h5 class="text-warning" id="catatan-belum-memilih-dokter">* Hapus data resep akan otomatis meskipun belum ditekan tombol simpan</h5>
       <div class="table-responsive">
         <table id="tabel-data-obat-{{$riwayatPasien->id}}" class="display table" width="100%">
           <thead>
@@ -51,7 +53,7 @@
                     {{ number_format($dataResep1->harga_jual) ?? 'Data belum tersedia' }}
                 </td>
                 <td style="text-align: center;" class="align-middle">
-                  <button type="button" class="btn btn-danger btn-xs btn-round" onclick="hapus_row_obat{{ $riwayatPasien->id }}(this, 'tabel-data-obat-{{$riwayatPasien->id}}');">
+                  <button type="button" class="btn btn-danger btn-delete-obat btn-xs btn-round" onclick="hapus_row_obat{{ $riwayatPasien->id }}(this, 'tabel-data-obat-{{$riwayatPasien->id}}', {{$dataResep1->id}});">
                     <i class="icon-trash"></i>
                   </button>
                 </td>
@@ -59,7 +61,7 @@
             @endforeach
               <tr>
                 <th colspan="5" style="text-align: right; padding-right: 23px !important; font-size: 18px;">
-                  Total : 
+                  Total :
                 </th>
                 <th id="subtotal{{$riwayatPasien->id}}" style="text-align: right; padding-right: 10px !important; font-size: 18px;"></th>
                 <th></th>
@@ -67,7 +69,9 @@
           </tbody>
         </table>
       </div>
-      <button type="button"  id="btn-tambah{{$riwayatPasien->id}}" class="btn btn-success btn-border btn-round btn-md float-center">Tambah Obat</button>
+      @if ($riwayatPasien->log_status == 'Ready')
+        <button type="button"  id="btn-tambah{{$riwayatPasien->id}}" class="btn btn-success btn-border float-center">Tambah Obat</button>
+      @endif
     </div>
   </div>
 </div>
@@ -79,7 +83,7 @@
   });
 
   var listObat{{$riwayatPasien->id}} = '';
-  
+
   @foreach($obatList as $obatList2)
     listObat{{$riwayatPasien->id}} += "<option value='{{ $obatList2->id }}' data-harga='{{ $obatList2->harga_jual ?? 'Data belum tersedia' }}'>{{ $obatList2->nama_obat }}</option>";
   @endforeach ;
@@ -89,7 +93,7 @@
     listObat{{ $riwayatPasien->id }} +
     '</select>';
 
-  function addIntoTableResep{{ $riwayatPasien->id }}(riwayatId) { 
+  function addIntoTableResep{{ $riwayatPasien->id }}(riwayatId) {
     var rows        = document.getElementById("tabel-data-obat-{{$riwayatPasien->id}}").rows.length;
     var action  =   "hapus_row_obat" + riwayatId + "(this, 'tabel-data-obat-" + riwayatId + "')";
     var tambah 	=   '<tr>' +
@@ -112,24 +116,80 @@
                       '<input type="hidden" name="nama_obat[]" class="nama-obat">' +
                       '</td>'+
                       '<td style="text-align: center;">'+
-                        '<button type="button" class="btn btn-danger btn-xs btn-round" onclick="' + action +';">' +
-                          '<i class="icon-trash"></i>'+		
+                        '<button type="button" class="btn btn-danger btn-delete-obat btn-xs btn-round" onclick="' + action +';">' +
+                          '<i class="icon-trash"></i>'+
                         '</button>'+
                       '</td>'+
                     '</tr>';
     $('#tabel-data-obat-' + riwayatId + ' tr:last').before(tambah);
   }
 
-  function hapus_row_obat{{ $riwayatPasien->id }}(r, tableNameId) {
-    var i           = r.parentNode.parentNode.rowIndex;
-    document.getElementById(tableNameId).deleteRow(i);
-    calculateSum{{ $riwayatPasien->id }}();
-  };
+    function hapus_row_obat{{ $riwayatPasien->id }}(r, tableNameId, resep_detail_id = null) {
+      if (resep_detail_id !== null) {
+        swal({
+          title: "Hapus Obat?",
+          icon: "info",
+          showCancelButton: true,
+          showLoaderOnConfirm: true,
+          buttons: {
+            cancel: {
+              visible: true,
+              text: 'Tidak',
+              className: 'btn btn-warning'
+            },
+            confirm: {
+              text: 'Hapus',
+              className: 'btn btn-danger'
+            }
+          }
+        })
+        .then((Confirm) => {
+          if (Confirm) {
+            $.ajax({
+                url: "{{ url('/') }}/" + deleteResepUrl{{ $riwayatPasien->id }}() + "/delete_resep",
+                method: "POST",
+                data: {
+                  id: resep_detail_id,
+                  pendaftaran_id: "{{ $riwayatPasien->log_pendaftaran_id }}"
+                },
+                headers: {
+                  "X-CSRF-TOKEN": "{{ csrf_token() }}"
+                },
+                success: function(data) {
+                  if (data.status) {
+                    swal({
+                      title: data.message,
+                      text: data.notes,
+                      type: "success",
+                      icon: "success",
+                    }).then((Confirm) => {
+                      window.location.reload();
+                    })
+                  } else {
+                    swal({
+                      title: data.message,
+                      text: data.notes,
+                      type: "error",
+                      icon: "error",
+                    }).then((Confirm) => {
+                      window.location.reload();
+                    })
+                  }
+                }
+            });
+          }
+        })
+      } else {
+        var i           = r.parentNode.parentNode.rowIndex;
+        document.getElementById(tableNameId).deleteRow(i);
+        calculateSum{{ $riwayatPasien->id }}();
+      }
+    };
 
   function addHarga{{ $riwayatPasien->id }}(select){
     var hargaSatuan = $(select).find(':selected').data('harga');
     var jumlahObat = $(select).closest("tr").find("input.jumlah-obat").val();
-    var namaObat =  $(select).find(':selected').html(); 
+    var namaObat =  $(select).find(':selected').html();
     var hargaTotal = ( hargaSatuan * jumlahObat );
     var hargaRibuan = numeral(hargaTotal).format('0,0');
     $(select).closest("tr").find("input.harga{{ $riwayatPasien->id }}").val(hargaRibuan);
@@ -169,8 +229,21 @@
     $("#subtotal{{ $riwayatPasien->id }}").html((sum).toLocaleString());
 	}
 
+  function deleteResepUrl{{ $riwayatPasien->id }}() {
+    if ('{{$riwayatPasien->log_type}}' == 'IGD') {
+      return 'igd';
+    } else if ('{{$riwayatPasien->log_type}}' == 'Klinik Integrasi') {
+      return 'klinikIntegrasi';
+    } else {
+      return 'spesialis';
+    }
+  }
+
   $(document).ready(function(e){
     calculateSum{{ $riwayatPasien->id }}();
+    if('{{ $riwayatPasien->log_status }}' == 'Done') {
+      $('.btn-delete-obat').attr('disabled', true);
+    }
   });
 
 </script>
