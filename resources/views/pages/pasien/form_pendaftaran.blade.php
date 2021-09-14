@@ -465,7 +465,7 @@
                   <div class="form-group form-inline" id="option_teknik_radiologi">
                     <label for="teknik_radiologi_id" class="col-md-4 col-form-label" style="text-align: left;">Jenis Pemeriksaan Radiologi</label>
                     <div class="col-md-8 p-0">
-                      <select id="teknik_radiologi_id" name="teknik_radiologi_id" class="form-control" style="width: 100%">
+                      <select id="teknik_radiologi_id" name="teknik_radiologi_id" class="form-control" style="width: 100%;">
                         @foreach ($teknikRadiologiList as $teknikRadiologi)
                           <option value="{{ $teknikRadiologi->id }}">{{ $teknikRadiologi->tindakan }}</option>
                         @endforeach
@@ -516,10 +516,10 @@
                       </div>
                     </div>
                   </div>
-                  <div class="form-group form-inline" id="option_jenis_pemeriksaan_radiologi" style="padding-bottom: 0px;">
+                  <div class="form-group form-inline" id="option_jenis_pemeriksaan_radiologi" style="padding-bottom: 10px;">
                     <label for="jenis_pemeriksaan_radiologi" class="col-md-4 col-form-label" style="text-align: left;">Jenis Pemeriksaan Radiologi</label>
                     <div class="col-md-6 p-0">
-                      <select id="jenis_pemeriksaan_radiologi" name="jenis_pemeriksaan_radiologi[]" class="form-control-sm input-full select2 required jenis_pemeriksaan_radiologi" style="width: 100%">
+                      <select id="jenis_pemeriksaan_radiologi" name="jenis_pemeriksaan_radiologi[]" class="form-control-sm input-full select2 required jenis_pemeriksaan_radiologi" style="width: 100%;">
                       </select>
                     </div>
                     <button id="btn-tambah-new-pemeriksaan-radiologi" type="button" class="btn btn-sm btn-success ml-2"  style="height: 42px;"><i class="fas fa-plus"></i></button>
