@@ -2052,10 +2052,9 @@
             },
             cache: true
         },
-        placeholder: '-- Jenis Pemeriksaan Readiologi --',
+        placeholder: '-- Jenis Pemeriksaan Radiologi --',
         minimumInputLength: 0,
         templateResult: formatRepoRadiologi,
-        templateSelection: formatRepoRadiologiSelection
       }).on('change', function () {
         var data = $(this).find('option:selected').text();
         $('#radiologi_nama').val(data);
@@ -2084,10 +2083,6 @@
         $container.find(".select2-result-repository__birthday").append(' Tarif Spesialis : Rp ' + numeral(repo.select_master_tarif.tarif_jenis_id == 2 ? repo.select_master_tarif.tarif_pembulatan : 0).format('0,0'));
 
         return $container;
-      }
-
-      function formatRepoRadiologiSelection(repo) {
-        return repo.tindakan || repo.tindakan;
       }
     }
 
