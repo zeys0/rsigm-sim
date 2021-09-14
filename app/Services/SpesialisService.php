@@ -356,8 +356,8 @@ class SpesialisService
             DB::rollback();
             $response   = array(
                 'status'        => false,
-                // 'message'       => 'Simpan Data Gagal',
-                'message'       => $e->getMessage(),
+                'message'       => 'Simpan Data Gagal',
+                // 'message'       => $e->getMessage(),
             );
         }
         return response()->json($response);
