@@ -168,22 +168,6 @@
                     </td>
                 </tr>
             </table>
-            <!-- <table cellpadding="0" cellspacing="0" style="padding-top: 30px;">
-                <tr>
-                    <td style="width: 355px;"></td>
-                    <td style="width: 355px; text-align: center;">
-                        Semarang, {{ $tanggal_sekarang }}
-                        <br>
-                        <b>DIREKTUR</b>
-                        <br>
-                        <br>
-                        <br>
-                        <br>
-                        <br>
-                        <b>drg. H. Benni Benyamin, M. Biotech</b>
-                    </td>
-                </tr>
-            </table> -->
         </page>
         @php 
             $dokter         = $data->dokter;
@@ -390,20 +374,4 @@
             </td>
         </tr>
     </table>
-    <!-- <table cellpadding="0" cellspacing="0" style="padding-top: 30px;">
-        <tr>
-            <td style="width: 355px;"></td>
-            <td style="width: 355px; text-align: center;">
-                Semarang, {{ $tanggal_sekarang }}
-                <br>
-                <b>DIREKTUR</b>
-                <br>
-                <br>
-                <br>
-                <br>
-                <br>
-                <b>drg. H. Benni Benyamin, M. Biotech</b>
-            </td>
-        </tr>
-    </table> -->
 </page>
