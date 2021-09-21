@@ -1,0 +1,128 @@
+{
+    "1. Informasi Umum": {
+        "type": "normal",
+        "content": [
+            [
+                {
+                    "type": "input",
+                    "label": "Oral Screening Terakhir",
+                    "name": "created_at",
+                    "value": "Tes",
+                    "readonly": true,
+                    "class": "form-control-plaintext"
+                },
+                {
+                    "type": "selects.dokter",
+                    "label": "Nama Dokter",
+                    "name": "dokter_id"
+                },
+                {
+                    "type": "textarea",
+                    "label": "Keluhan Utama",
+                    "name": "keluhan_utama"
+                },
+                {
+                    "type": "textarea",
+                    "label": "Alloanamnesa",
+                    "name": "alloanamnesa"
+                },
+                {
+                    "type": "textarea",
+                    "label": "Riwayat Kesehatan",
+                    "name": "riwayat_kesehatan"
+                },
+                {
+                    "type": "textarea",
+                    "label": "Riwayat Penggunaan Obat",
+                    "name": "riwayat_penggunaan_obat"
+                }
+            ]
+        ]
+    },
+    "2. Form Order": {
+        "type": "normal",
+        "content": [
+            [
+                {
+                    "type": "input",
+                    "label": "No. kode",
+                    "name": "no_kode"
+                },
+                {
+                    "type": "input",
+                    "label": "DRG",
+                    "name": "drg"
+                },
+                {
+                    "type": "input",
+                    "label": "Klinik",
+                    "name": "klinik"
+                },
+                {
+                    "type": "input",
+                    "label": "Phone",
+                    "name": "phone"
+                },
+                {
+                    "type": "input",
+                    "label": "Pasien",
+                    "name": "pasien.nama"
+                },
+                {
+                    "type": "input",
+                    "label": "Alamat",
+                    "name": "form_order_alamat"
+                },
+                {
+                    "type": "input",
+                    "label": "Tanggal Masuk",
+                    "name": "tanggal_masuk",
+                    "class": "tanggal"
+                },
+                {
+                    "type": "input",
+                    "label": "Tanggal Selesai",
+                    "name": "tanggal_selesai",
+                    "class": "tanggal"
+                },
+                {
+                    "label": "Jenis Pekerjaan",
+                    "type": "radio",
+                    "name": "form_order_jenis_pekerjaan",
+                    "options": [
+                        {
+                            "label": "Hawley Retainer",
+                            "value": "Hawley Retainer"
+                        },
+                        {
+                            "label": "Palatal Expation",
+                            "value": "Palatal Expation"
+                        },
+                        {
+                            "label": "Lower Holding",
+                            "value": "Lower Holding"
+                        },
+                        {
+                            "label": "OSSIX",
+                            "value": "OSSIX"
+                        },
+                        {
+                            "label": "Lainnya",
+                            "value": "Lainnya"
+                        }
+                    ]
+                },
+                {
+                    "label": "Catatan Lainnya Khusus Jenis Pekerjaan",
+                    "type": "input",
+                    "name": "jenis_pekerjaan_lainnya"
+                },
+                {
+                    "type": "textarea",
+                    "label": "Instruksi Khusus",
+                    "name": "form_order_instruksi_khusus"
+                }
+            ]
+        ]
+    }
+}

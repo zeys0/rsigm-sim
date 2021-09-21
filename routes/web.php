@@ -705,6 +705,15 @@ Route::group(
             }
         );
 
+        Route::prefix('labDental')->group(
+            function () {
+                Route::get('', 'LabDentalController@index');
+                Route::post('store', 'LabDentalController@getLogLabDental');
+                Route::post('update', 'LabDentalController@update');
+                Route::post('delete_resep', 'LabDentalController@deleteResep');
+            }
+        );
+
         Route::group(
             ['prefix' => 'dgm'],
             function () {

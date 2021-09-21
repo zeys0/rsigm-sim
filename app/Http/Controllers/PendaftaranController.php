@@ -25,7 +25,7 @@ use App\Services\PendaftaranService;
 use App\Services\IgdService;
 use App\Services\MasterDataService;
 use App\Helpers\CustomHelpers;
-
+use App\Http\Responses\LabDentalFormResponse;
 use App\Users;
 use App\Pasien;
 use App\LogPendaftaran;
@@ -569,6 +569,19 @@ class PendaftaranController extends Controller
                     $dataLogId[] = $riwayatPasien->log_id;
                     $form[] = $response->toView();
                     $riwayatPasienList[] = $riwayatPasien;
+                    break;
+
+                case LogType::LAB_DENTAL:
+                    $dataSpesialis['nama']  = null;
+                    $log                    = $logRadiologiRepository->get($riwayatPasien->log_id);
+                    $response = new LabDentalFormResponse(
+                        $log,
+                        $riwayatPasien,
+                    );
+                    $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type;
+                    $dataLogId[]            = $riwayatPasien->log_id;
+                    $form[]                 = $response->toView();
+                    $riwayatPasienList[]    = $riwayatPasien;
                     break;
 
                 case LogType::FARMASI:
