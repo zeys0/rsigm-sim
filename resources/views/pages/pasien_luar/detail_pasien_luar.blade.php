@@ -70,7 +70,7 @@
                             @endif
                         </div>
                         <div class="col-md-4 col-12">
-                            <span><i class="icon-phone"></i>&nbsp;&nbsp;{{ $data->telepon }}</span><br />
+                            <span><i class="icon-phone"></i>&nbsp;&nbsp;{{ $data->telp }}</span><br />
                             <span><i class="icon-map"></i>&nbsp;&nbsp;{{ $data->alamat }}<br />
                                 <span id="alamat"></span></span>
                         </div>

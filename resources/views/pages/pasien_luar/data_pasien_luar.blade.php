@@ -156,7 +156,7 @@
                 { data: 'kelamin' },
                 { data: 'tanggal_lahir', width: '100px', class: 'text-center' },
                 { data: 'alamat' },
-                { data: 'telepon' },
+                { data: 'telp' },
                 { data: 'action', width: '50px', class: 'text-center', orderable: false, searchable: false }
             ]
         });
