@@ -75,7 +75,8 @@ class SelectOptionController extends Controller
 
     public function dataPasienLuarSelectOption(Request $request)
     {
-        $pasienLuar = MasterPasienLuar::where(DB::raw('UPPER(nama)'), 'like', '%' . strtoupper($request->q) . '%')
+        $pasienLuar = Pasien::where(DB::raw('UPPER(nama)'), 'like', '%' . strtoupper($request->q) . '%')
+            ->where('pasien_type', '=', 'pasien_luar')
             ->limit($request->page)
             ->get();
         return new SelectOptionResponse($pasienLuar);
@@ -83,7 +84,7 @@ class SelectOptionController extends Controller
 
     public function dataDetailPasienLuar(Request $request)
     {
-        $dataDetailPasienLuar = MasterPasienLuar::where('id', '=', $request->id)->first();
+        $dataDetailPasienLuar = Pasien::where('id', '=', $request->id)->first();
         return response()->json($dataDetailPasienLuar);
     }
 

@@ -402,6 +402,7 @@ class PendaftaranService
         try {
             $logPendaftaranRepository = new LogPendaftaranRepository;
             $riwayatPasienRepository = new RiwayatPasienRepository;
+            $pasienRepository = new PasienRepository;
             $pendaftaranId = $logPendaftaranRepository->create(
                 $pasienId,
                 $instalasiId,
@@ -430,7 +431,14 @@ class PendaftaranService
                 $faskesEksternal,
             );
 
-            $checkPasien = ($pasienType == 'pasien') ? LogPendaftaran::where('pasien_id', $pasienId)->where('pasien_type', 'pasien')->count() : LogPendaftaran::where('pasien_id', $pasienId)->where('pasien_type', 'pasien_luar')->count();
+            $checkOldId = $pasienRepository->checkOldPasienLuar($pasienId);
+
+            if(!empty($checkOldId)) {
+                $checkPasien = LogPendaftaran::where('pasien_id', $checkOldId)->where('pasien_type', 'pasien_luar')->count();
+            } else {
+                $checkPasien = LogPendaftaran::where('pasien_id', $pasienId)->count();
+            }
+
             if ($checkPasien > 1) {
                 $tarifPendaftaran = MasterTindakan::where('id', PendaftaranService::TARIF_PASIEN_LAMA_ID)->first();
                 $logPendaftaranRepository->tarifPendaftaran($pendaftaranId, $pasienId, $tarifPendaftaran, $userId);
@@ -696,7 +704,7 @@ class PendaftaranService
         if (empty($request->ktp)) {
             throw new \Exception('Setidaknya harus memiliki satu Tanda Pengenal (KTP/SIM/Passport).');
         } else {
-            if (MasterPasienLuar::where('ktp', $request->ktp)->count() != 0) {
+            if (Pasien::where('ktp', $request->ktp)->where('pasien_type', 'pasien_luar')->count() != 0) {
                 throw new \Exception('Pasien sudah terdaftar');
             }
         }

@@ -39,6 +39,7 @@ class PasienRepository
         return Pasien::create(
             [
                 'nama' => $request->nama,
+                'pasien_type' => $request->pasienType,
                 'nomor_rm' => $this->createNewNomorRm(),
                 'alamat' => $request->alamat,
                 'agama' => $request->agama,
@@ -110,6 +111,7 @@ class PasienRepository
         return Pasien::create(
             [
                 'nama' => $request->nama,
+                'pasien_type' => $request->pasienType,
                 'nomor_rm' => $this->createNewNomorRm(),
                 'alamat' => $request->alamat,
                 'agama' => $request->agama,
@@ -157,6 +159,7 @@ class PasienRepository
         $ktp = ($pasienLama->jn_idn == 'ktp') ? abs($pasienLama->no_idn) : '0';
         return Pasien::create(
             [
+                'pasien_type' => $request->pasienType,
                 'nama' => $pasienLama->nm,
                 'nomor_rm' => $pasienLama->kd,
                 'alamat' => $pasienLama->almt,
@@ -181,15 +184,31 @@ class PasienRepository
 
     public function createPasienLuar($request)
     {
-        return MasterPasienLuar::create(
+        return Pasien::create(
             [
                 'nama' => $request->nama,
+                'pasien_type' => $request->pasienType,
+                'nomor_rm' => 'Pasien Luar',
                 'kelamin' => $request->kelamin,
                 'tanggal_lahir' => date('Y-m-d', strtotime($request->tanggal_lahir)),
                 'alamat' => $request->alamat,
-                'telepon' => $request->telp,
+                'telp' => $request->telp,
                 'ktp' => $request->ktp
             ]
         );
+    }
+
+    public function checkOldPasienLuar($id)
+    {
+        try {
+            $data = Pasien::where('pasien_type', 'pasien_luar')
+                ->where('id', $id)
+                ->pluck('old_id');
+
+            return $data['0'];
+        }
+        catch (\Exception $e) {
+            return;
+        }
     }
 }
