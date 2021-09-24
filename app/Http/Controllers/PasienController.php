@@ -166,7 +166,7 @@ class PasienController extends Controller
         // QR Menggunakan nomor_pendaftaran dari log_pendaftaran terakhir (latest)
         if ($temp != null) {
             if ($temp == 'luar') {
-                $data['data']       = MasterPasienLuar::find($id);
+                $data['data']       = Pasien::find($id);
                 $nomor_pendaftaran  = LogPendaftaran::where('pasien_id', '=', $id)->where('pasien_type', 'pasien_luar')->orderBy('created_at', 'desc')->first();
             } else {
                 $data['data']       = PasienTemp::find($id);
@@ -199,7 +199,7 @@ class PasienController extends Controller
     {
         if ($temp != null) {
             if ($temp == 'luar') {
-                $data['data'] = MasterPasienLuar::find($id);
+                $data['data'] = Pasien::find($id);
             } else {
                 $data['data'] = PasienTemp::find($id);
             }
