@@ -28,6 +28,11 @@
             'tabIndex' => $loop->index,
             'data' => $dataOdontogram
           ])
+        @elseif ($tab['type'] == 'odontogram_lab_dental')
+          @include('components.forms.tabs.tab_content_odontogram_lab_dental', [
+            'tab' => $tab['content'],
+            'tabIndex' => $loop->index,
+          ])
         @elseif ($tab['type'] == 'mukosa')
           @include('components.forms.tabs.tab_content_mukosa', [
             'tab' => $tab['content'],

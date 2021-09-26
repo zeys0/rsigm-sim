@@ -178,14 +178,14 @@
                             "value": "other_wax_rim"
                         },
                         {
-                            "label": "Sleep apnoe",
+                            "label": "Sleep apnoe device",
                             "name": "other_sleep_apnoe",
                             "value": "other_sleep_apnoe"
                         },
                         {
-                            "label": "Location",
-                            "name": "other_location",
-                            "value": "other_location"
+                            "label": "Locator incorporation",
+                            "name": "other_locator",
+                            "value": "other_locator"
                         },
                         {
                             "label": "Lainnya",
@@ -200,43 +200,49 @@
                     "name": "type_of_work_other"
                 },
                 {
-                    "label": "Framework Abutment",
+                    "label": "Framework Selection",
                     "type": "checkbox",
                     "options": [
                         {
-                            "label": "CrCo(frame)",
+                            "label": "CrCo(frame work)",
                             "name": "framework_crco",
                             "value": "framework_crco"
                         },
                         {
-                            "label": "Fiber glass",
-                            "name": "framework_fiber_glass",
-                            "value": "framework_fiber_glass"
+                            "label": "Fiberglass",
+                            "name": "framework_fiberglass",
+                            "value": "framework_fiberglass"
                         },
                         {
-                            "label": "Closed",
+                            "label": "Titanium",
                             "name": "framework_titanium",
                             "value": "framework_titanium"
-                        },
+                        }
+                    ]
+                },
+                {
+                    "label": "Abutment/Retention Selection",
+                    "type": "checkbox",
+                    "options": [
                         {
                             "label": "Locators",
-                            "name": "framework_locators",
-                            "value": "framework_locators"
+                            "name": "abutment_locators",
+                            "value": "abutment_locators"
                         },
                         {
                             "label": "Ball Anchors",
-                            "name": "framework_ball_anchors",
-                            "value": "framework_ball_anchors"
+                            "name": "abutment_ball_anchors",
+                            "value": "abutment_ball_anchors"
                         },
                         {
-                            "label": "Telescopes",
-                            "name": "framework_telescopes",
-                            "value": "framework_telescopes"
+                            "label": "Telescopes (Zr)",
+                            "name": "abutment_telescopes",
+                            "value": "abutment_telescopes"
                         },
                         {
                             "label": "Bar/klamer",
-                            "name": "framework_bar",
-                            "value": "framework_bar"
+                            "name": "abutment_bar",
+                            "value": "abutment_bar"
                         }
                     ]
                 },
@@ -258,13 +264,36 @@
                             "label": "Bite index",
                             "name": "attached_bite_index",
                             "value": "attached_bite_index"
+                        },
+                        {
+                            "label": "Lainnya",
+                            "name": "atached_lainnya",
+                            "value": "attached_lainnya"
                         }
                     ]
+                },
+                {
+                    "type": "input",
+                    "label": "Catatan Lainnya Khusus Attached",
+                    "placeholder": "Pisahkan dengan tanda koma (,)",
+                    "name": "form_order_instruksi"
                 },
                 {
                     "type": "textarea",
                     "label": "Instruksi",
                     "name": "form_order_instruksi"
+                }
+            ]
+        ]
+    },
+    "3. Odontogram": {
+        "type": "odontogram_lab_dental",
+        "content": [
+            [
+                {
+                    "type": "textarea",
+                    "label": "Tindakan",
+                    "name": "tindakan"
                 }
             ]
         ]
