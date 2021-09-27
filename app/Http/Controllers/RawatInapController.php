@@ -110,24 +110,23 @@ class RawatInapController extends Controller
     {
         if (!empty($request->tindakan_id)) {
             $tarif_jenis_id = MasterUnit::where('id', '=', '19')->value('tarif_jenis_id');
-            $masterTarif = MasterTarif::with('masterTindakan', 'jenisTarif')
-                ->where('tindakan_id', $request->tindakan_id)
-                ->where('tarif_jenis_id', $tarif_jenis_id)
-                ->first(); 
-
-            if ($masterTarif == null) {
-                $response = array(
-                    'status' => false,
-                    'message' => 'Jenis Tarif masih kosong, Harap isi tindakan',
-                    'note' => ''
-                );
-                return response()->json($response); 
-            }
+            $masterTarif = json_decode($request->informasi_biaya_tindakan);
             $dataTindakan = $request->all();
             $response = $rawatInapRepository->insertTindakan($dataTindakan, $masterTarif, $tarif_jenis_id);
             return response()->json($response);
         }
         
+    }
+
+    public function getDetailTarif(Request $request)
+    {
+        $tarif_jenis_id = MasterUnit::where('id', '=', '19')->value('tarif_jenis_id');
+        $data = MasterTarif::with('masterTindakan', 'jenisTarif')
+            ->where('tindakan_id', $request->tindakanId)
+            ->where('tarif_jenis_id', $tarif_jenis_id)
+            ->first();
+        
+        return response()->json($data);
     }
 
     public function dataPasienSelectOption(Request $request)

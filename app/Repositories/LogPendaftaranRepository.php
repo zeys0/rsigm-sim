@@ -110,6 +110,8 @@ class LogPendaftaranRepository
                     'tarif' => $tarifPendaftaran->harga,
                     'jasa_medis' => 0,
                     'tarif_pembulatan' => $tarifPendaftaran->harga,
+                    'jumlah' => 1,
+                    'total_tarif' => $tarifPendaftaran->harga,
                     'user_id' => $userId
                 ]
             );

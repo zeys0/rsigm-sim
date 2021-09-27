@@ -60,7 +60,13 @@
         </div>
     @endif
     <div class="form-group form-inline">
-        <label class="col-form-label col-md-3 col-12" style="text-align: left;">Biaya</label>
+        <label class="col-form-label col-md-3 col-12" style="text-align: left;">Jumlah</label>
+        <div class="col-md-9 col-12">
+            <input type="number" id="jumlah-tindakan-{{ $RiwayatId }}" name="jumlah" class="form-control input-full required" placeholder="Jumlah"  min="1" value="1" onkeyup="spesialis{{$RiwayatId}}()" onclick="spesialis{{$RiwayatId}}()" />
+        </div>
+    </div>
+    <div class="form-group form-inline">
+        <label class="col-form-label col-md-3 col-12" style="text-align: left;">Total Biaya</label>
         <div class="col-md-9 col-12">
             <input type="text" id="biaya-tindakan-{{ $RiwayatId }}" name="biaya_tindakan" class="form-control input-full required" placeholder="Biaya" value="0" style="font-weight: bold;" readonly/>
             <input type="hidden" id="informasi-biaya-tindakan-{{ $RiwayatId }}" name="informasi_biaya_tindakan" value=""/>
@@ -84,6 +90,10 @@
 </div>
 
 <script>
+    $(document).ready(function () {
+        $('#tindakan_id-{{ $RiwayatId }}').val('').trigger('change');
+    });
+
     function addKaryawanList(targetAppend) {
         var action = "addKaryawanList('tenaga_medis-{{$riwayatPasien->id}}')";
         var karyawanList =  '<div class="input-group layanan" style="display:flex; margin-top: 10px;">' +
@@ -141,7 +151,9 @@
                         $('#biaya-tindakan-{{ $RiwayatId }}').val(0);
                         $('#informasi-biaya-tindakan-{{ $RiwayatId }}').val('');
                     } else {
-                        $('#biaya-tindakan-{{ $RiwayatId }}').val(numeral(response.listTarifTindakan.tarif_pembulatan).format());
+                        let jumlah = $('#jumlah-tindakan-{{ $RiwayatId }}').val();
+                        var biaya = parseInt(jumlah) * parseInt(response.listTarifTindakan.tarif_pembulatan);
+                        $('#biaya-tindakan-{{ $RiwayatId }}').val(biaya);
                         $('#informasi-biaya-tindakan-{{ $RiwayatId }}').val(JSON.stringify(response.listTarifTindakan));
                         $('#sebagai-{{$riwayatPasien->id}}').val(response.listTarifTindakan.jenis_tarif.nama_alias).trigger('change');
                     }
@@ -158,8 +170,7 @@
         }
     }
 
-    @if(strtolower($riwayatPasien->log_status) != 'done')
-        function deleteTindakan(id)
+    function deleteTindakan(id)
         {
             swal({
                 title: 'Hapus data',
@@ -217,5 +228,4 @@
                 }
             })
         }
-    @endif
 </script>

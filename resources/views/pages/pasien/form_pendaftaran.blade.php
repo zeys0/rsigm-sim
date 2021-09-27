@@ -482,7 +482,7 @@
                   <div class="form-group form-inline" id="option_teknik_radiologi">
                     <label for="teknik_radiologi_id" class="col-md-4 col-form-label" style="text-align: left;">Jenis Pemeriksaan Radiologi</label>
                     <div class="col-md-8 p-0">
-                      <select id="teknik_radiologi_id" name="teknik_radiologi_id" class="form-control" style="width: 100%">
+                      <select id="teknik_radiologi_id" name="teknik_radiologi_id" class="form-control" style="width: 100%;">
                         @foreach ($teknikRadiologiList as $teknikRadiologi)
                           <option value="{{ $teknikRadiologi->id }}">{{ $teknikRadiologi->tindakan }}</option>
                         @endforeach
@@ -533,10 +533,10 @@
                       </div>
                     </div>
                   </div>
-                  <div class="form-group form-inline" id="option_jenis_pemeriksaan_radiologi" style="padding-bottom: 0px;">
+                  <div class="form-group form-inline" id="option_jenis_pemeriksaan_radiologi" style="padding-bottom: 10px;">
                     <label for="jenis_pemeriksaan_radiologi" class="col-md-4 col-form-label" style="text-align: left;">Jenis Pemeriksaan Radiologi</label>
                     <div class="col-md-6 p-0">
-                      <select id="jenis_pemeriksaan_radiologi" name="jenis_pemeriksaan_radiologi[]" class="form-control-sm input-full select2 required jenis_pemeriksaan_radiologi" style="width: 100%">
+                      <select id="jenis_pemeriksaan_radiologi" name="jenis_pemeriksaan_radiologi[]" class="form-control-sm input-full select2 required jenis_pemeriksaan_radiologi" style="width: 100%;">
                       </select>
                     </div>
                     <button id="btn-tambah-new-pemeriksaan-radiologi" type="button" class="btn btn-sm btn-success ml-2"  style="height: 42px;"><i class="fas fa-plus"></i></button>
@@ -1431,8 +1431,11 @@ $('#provinsi_id').on('change', function(){
                                 backdrop: 'static',
                                 keyboard: false
                             }, 'show');
-
-                            window.open("{{ url('pendaftaran/cetaknorm') }}/" + response.data.id);
+                            if ($('#pills-home-tab').hasClass("active")) {
+                                window.open("{{ url('pendaftaran') }}/" + isradiologi + "/" + response.data.id);
+                            } else {
+                                window.open("{{ url('pendaftaran/cetaknorm') }}/" + response.data.id);
+                            }
                         } else {
                             $('#overlay').hide();
                             swal({
@@ -2433,10 +2436,9 @@ $('#provinsi_id').on('change', function(){
             },
             cache: true
         },
-        placeholder: '-- Jenis Pemeriksaan Readiologi --',
+        placeholder: '-- Jenis Pemeriksaan Radiologi --',
         minimumInputLength: 0,
         templateResult: formatRepoRadiologi,
-        templateSelection: formatRepoRadiologiSelection
       }).on('change', function () {
         var data = $(this).find('option:selected').text();
         $('#radiologi_nama').val(data);
@@ -2465,10 +2467,6 @@ $('#provinsi_id').on('change', function(){
         $container.find(".select2-result-repository__birthday").append(' Tarif Spesialis : Rp ' + numeral(repo.select_master_tarif.tarif_jenis_id == 2 ? repo.select_master_tarif.tarif_pembulatan : 0).format('0,0'));
 
         return $container;
-      }
-
-      function formatRepoRadiologiSelection(repo) {
-        return repo.tindakan || repo.tindakan;
       }
     }
 

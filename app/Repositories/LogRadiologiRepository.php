@@ -3,6 +3,8 @@
 namespace App\Repositories;
 
 use App\LogRadiologi;
+use App\LogTindakan;
+use App\LogTindakanKaryawan;
 use App\RadiologiImage;
 use App\Models\StatusTransaksi;
 use Illuminate\Support\Facades\DB;
@@ -159,7 +161,7 @@ class LogRadiologiRepository implements LogRepository
      * @param string|null $information    Berisi informasi tambahan dari radiologi
      * @param int|null    $dokterId       Id Dokter
      * @param string|null $status         Status dari radiologi
-     * 
+     *
      * @return mixed
      */
     public function update(int $logRadiologiId, ?string $information, ?int $dokterId, ?string $status)
@@ -172,6 +174,18 @@ class LogRadiologiRepository implements LogRepository
                     'status' => $status,
                 ]
             );
+
+        $idLogTindakan = LogTindakan::where('log_id', '=', $logRadiologiId)
+            ->where('log_type', '=', 'Radiologi')->pluck('id');
+        
+        foreach ($idLogTindakan as $log_tindakan_id) {
+            LogTindakanKaryawan::where('log_tindakan_id', '=', $log_tindakan_id)
+                ->update(
+                    [
+                        'karyawan_id' => $dokterId
+                    ]
+                );
+        }
     }
 
     /**
@@ -185,6 +199,6 @@ class LogRadiologiRepository implements LogRepository
     {
         return RadiologiImage::where('log_radiologi_id', '=', $radiologiId)
             ->with('log_radiologi:id,status')
-            ->latest()->take(3)->get();
+            ->latest()->get();
     }
 }
