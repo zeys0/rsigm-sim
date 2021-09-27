@@ -761,7 +761,7 @@
           <input id="id" name="id" type="hidden">
             <div class="form-group form-inline">
               <label class="col-md-4" for="provinsi">Provinsi</label>
-                <input type="text" id="provinsi" name="provinsi" class="col-md-8 form-control input-full required" required data-parsley-errors-messages-disabled>
+                <input type="text" id="provinsi" name="provinsi" onkeyup="this.value = this.value.toUpperCase()" class="col-md-8 form-control input-full required" required data-parsley-errors-messages-disabled>
             </div>
         </form>
       </div>
@@ -789,11 +789,12 @@
           <input id="id" name="id" type="hidden">
             <div class="form-group form-inline">
               <label class="col-md-4" for="provinsi">Provinsi</label>
-                <input type="text" readonly id="provinsiKota" name="provinsiKota" value="12" class="col-md-8 form-control input-full required"  data-parsley-errors-messages-disabled>
+                <input type="hidden" id="provinsiKota" name="provinsiKota" class="col-md-8 form-control input-full required"  data-parsley-errors-messages-disabled>
+                <input type="text" readonly id="provinsiKotaNama" name="provinsiKotaNama" class="col-md-8 form-control input-full required"  data-parsley-errors-messages-disabled>
             </div>
             <div class="form-group form-inline">
               <label class="col-md-4" for="kota">Kota</label>
-                <input type="text" id="kota" name="kota" class="col-md-8 form-control input-full required" required data-parsley-errors-messages-disabled>
+                <input type="text" id="kota" name="kota" onkeyup="this.value = this.value.toUpperCase()" class="col-md-8 form-control input-full required" required data-parsley-errors-messages-disabled>
             </div>
         </form>
       </div>
@@ -821,15 +822,16 @@
           <input id="id" name="id" type="hidden">
             <div class="form-group form-inline">
               <label class="col-md-4" for="provinsi">Provinsi</label>
-                <input type="text" disabled id="provinsiKota" name="provinsiKota" value="aceh" class="col-md-8 form-control input-full required" data-parsley-errors-messages-disabled>
+                <input type="text" readonly id="provinsiKotaNama2" name="provinsiKotaNama2" class="col-md-8 form-control input-full required" data-parsley-errors-messages-disabled>
             </div>
             <div class="form-group form-inline">
               <label class="col-md-4" for="kota">Kota</label>
-                <input type="text" readonly id="kotaKecamatan" name="kotaKecamatan" value="1101" class="col-md-8 form-control input-full required" data-parsley-errors-messages-disabled>
+                <input type="hidden" readonly id="kotaKecamatan" name="kotaKecamatan" class="col-md-8 form-control input-full required" data-parsley-errors-messages-disabled>
+                <input type="text" readonly id="kotaKecamatanNama" name="kotaKecamatanNama" class="col-md-8 form-control input-full required" data-parsley-errors-messages-disabled>
             </div>
             <div class="form-group form-inline">
               <label class="col-md-4" for="kecamatan">Kecamatan</label>
-                <input type="text" id="kecamatan" name="kecamatan" class="col-md-8 form-control input-full required" required data-parsley-errors-messages-disabled>
+                <input type="text" id="kecamatan" name="kecamatan" onkeyup="this.value = this.value.toUpperCase()" class="col-md-8 form-control input-full required" required data-parsley-errors-messages-disabled>
             </div>
         </form>
       </div>
@@ -857,19 +859,20 @@
           <input id="id" name="id" type="hidden">
             <div class="form-group form-inline">
               <label class="col-md-4" for="provinsi">Provinsi</label>
-                <input type="text"disabled id="provinsiKota" name="provinsi" class="col-md-8 form-control input-full required" data-parsley-errors-messages-disabled>
+                <input type="text" readonly id="provinsiKotaNama3" name="provinsiKotaNama3" class="col-md-8 form-control input-full required" data-parsley-errors-messages-disabled>
             </div>
             <div class="form-group form-inline">
               <label class="col-md-4" for="kota">Kota</label>
-                <input type="text" disabled id="kotaKecamatan" name="kotaKecamatan" class="col-md-8 form-control input-full required" data-parsley-errors-messages-disabled>
+                <input type="text" readonly id="kotaKecamatanNama2" name="kotaKecamatanNama2" class="col-md-8 form-control input-full required" data-parsley-errors-messages-disabled>
             </div>
             <div class="form-group form-inline">
               <label class="col-md-4" for="kecamatan">Kecamatan</label>
-                <input type="text" readonly id="kecamatanKelurahan" name="kecamatanKelurahan" value="1101010" class="col-md-8 form-control input-full required" required data-parsley-errors-messages-disabled>
+                <input type="hidden" readonly id="kecamatanKelurahan" name="kecamatanKelurahan" value="1101010" class="col-md-8 form-control input-full required" required data-parsley-errors-messages-disabled>
+                <input type="text" readonly id="kecamatanKelurahanNama" name="kecamatanKelurahanNama" value="1101010" class="col-md-8 form-control input-full required" required data-parsley-errors-messages-disabled>
             </div>
             <div class="form-group form-inline">
               <label class="col-md-4" for="kelurahan">Kelurahan</label>
-                <input type="text" id="kelurahan" name="kelurahan" class="col-md-8 form-control input-full required" required data-parsley-errors-messages-disabled>
+                <input type="text" id="kelurahan" name="kelurahan" onkeyup="this.value = this.value.toUpperCase()" class="col-md-8 form-control input-full required" required data-parsley-errors-messages-disabled>
             </div>
         </form>
       </div>
@@ -1069,6 +1072,9 @@ $('#provinsi_id').on('change', function(){
         $('#btn-simpan').html('Simpan');
         $('#btn-simpan').attr('class', 'btn btn-success');
         $('#form-tambahKota')[0].reset();
+        var data = $('#provinsi_id').select2('data')
+        $('#provinsiKota').val(data[0].id);
+        $('#provinsiKotaNama').val(data[0].text);
         $('#form-tambahKota').parsley().validate();
         $('#btn-simpan').attr('disabled', 'disabled');
         $('#kotaModal').modal('show');
@@ -1082,6 +1088,11 @@ $('#provinsi_id').on('change', function(){
         $('#btn-simpan').html('Simpan');
         $('#btn-simpan').attr('class', 'btn btn-success');
         $('#form-tambahKecamatan')[0].reset();
+        var data = $('#provinsi_id').select2('data')
+        var data2 = $('#kota_id').select2('data')
+        $('#provinsiKotaNama2').val(data[0].text);
+        $('#kotaKecamatan').val(data2[0].id);
+        $('#kotaKecamatanNama').val(data2[0].text);
         $('#form-tambahKecamatan').parsley().validate();
         $('#btn-simpan').attr('disabled', 'disabled');
         $('#kecamatanModal').modal('show');
@@ -1095,6 +1106,13 @@ $('#provinsi_id').on('change', function(){
         $('#btn-simpan').html('Simpan');
         $('#btn-simpan').attr('class', 'btn btn-success');
         $('#form-tambahKelurahan')[0].reset();
+        var data = $('#provinsi_id').select2('data')
+        var data2 = $('#kota_id').select2('data')
+        var data3 = $('#kecamatan_id').select2('data')
+        $('#provinsiKotaNama3').val(data[0].text);
+        $('#kotaKecamatanNama2').val(data2[0].text);
+        $('#kecamatanKelurahan').val(data3[0].id);
+        $('#kecamatanKelurahanNama').val(data3[0].text);
         $('#form-tambahKelurahan').parsley().validate();
         $('#btn-simpan').attr('disabled', 'disabled');
         $('#kelurahanModal').modal('show');
