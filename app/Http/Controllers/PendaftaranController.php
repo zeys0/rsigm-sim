@@ -158,49 +158,6 @@ class PendaftaranController extends Controller
         return view('pages.pasien.form_pendaftaran', compact('instalasi', 'unitIgd', 'unitRawatJalan', 'unitRawatInap', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id', 'unitKlinikIntegrasi', 'unitRadiologi', 'rasList'));
     }
 
-    // public function showProvinsi(WilayahProvinsi $provinsi){
-    //     return view('pages/pasien/form_pendaftaran', compact('provinsi'));
-    // }
-    // public function tambahWilayah(Request $request){
-    //     if(isset($_POST['provinsi'])){
-    //         $request -> validate([
-    //             'provinsi' => 'required'
-    //         ]);
-    //         WilayahProvinsi::create([
-    //             'nama' => $request->provinsi
-    //         ]);
-    //         return redirect('/pendaftaran/form/{id}');
-    //     }
-        // else if(isset($_POST['kota'])){
-        //     // $request -> validate([
-        //     //     'kota' => 'required'
-        //     // ]);
-        //     WilayahKota::create([
-        //         'nama' => $request->kota
-        //     ]);
-        //     return redirect('/pendaftaran/form/{id}');
-        // }
-        // else if(isset($_POST['kecamatan'])){
-        //     // $request -> validate([
-        //     //     'kecamatan' => 'required'
-        //     // ]);
-        //     WilayahKecamatan::create([
-        //         'nama' => $request->kecamatan
-        //     ]);
-        //     return redirect('/pendaftaran/form/{id}');
-        // }
-        // else(isset($_POST['kelurahan'])){
-        //     // $request -> validate([
-        //     //     'kelurahan' => 'required',
-        //     // ]);
-        //     WilayahKelurahan::create([
-        //         'nama' => $request->kelurahan
-        //     ]);
-        //     return redirect('/pendaftaran/form/{id}');
-        // }
-
-    // }
-
     public function showFormDetailPasien(Request $request)
     {
         $data['instalasi']    = MasterInstalasi::get();
