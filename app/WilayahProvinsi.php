@@ -13,6 +13,7 @@ class WilayahProvinsi extends Model
         'id',
         'nama'
     ];
+    public $timestamps = false;
 
     protected $hidden = [
     ];

@@ -264,35 +264,52 @@
                     </div>
                     <div class="col-md-6">
                       <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Provinsi</label>
-                        <div class="col-md-8 p-0">
+                        <label class="col-md-3 col-form-label" style="text-align: left;">Provinsi</label>
+                        <div class="col-md-7 p-0">
                           <select id="provinsi_id" name="provinsi_id" class="form-group input-full required" style="width: 100%;">
                           </select>
                           <input type="hidden" id="provinsi_nama" name="provinsi_nama" class="form-control input-full" value="">
                         </div>
+                        <!-- Button trigger modal -->
+                        <div class="col-md-2">
+                          <button id="btn-tambahProvinsi" type="button" class="btn btn-sm btn-success ml-2" style="height: 42px;"><i class="fas fa-plus"></i></button>
+                        </div>
+                        
                       </div>
                       <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Kota</label>
-                        <div class="col-md-8 p-0">
+                        <label class="col-md-3 col-form-label" style="text-align: left;">Kota</label>
+                        <div class="col-md-7 p-0">
                           <select id="kota_id" name="kota_id" class="form-group input-full required" style="width: 100%;">
                           </select>
                           <input type="hidden" id="kota_nama" name="kota_nama" class="form-control input-full" value="">
                         </div>
+                        <!-- Button trigger modal -->
+                        <div class="col-md-2">
+                          <button id="btn-tambahKota" type="button" class="btn btn-sm btn-success ml-2" style="height: 42px;"><i class="fas fa-plus"></i></button>
+                        </div>
                       </div>
                       <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Kecamatan</label>
-                        <div class="col-md-8 p-0">
+                        <label class="col-md-3 col-form-label" style="text-align: left;">Kecamatan</label>
+                        <div class="col-md-7 p-0">
                           <select id="kecamatan_id" name="kecamatan_id" class="form-group input-full required" style="width: 100%;">
                           </select>
                           <input type="hidden" id="kecamatan_nama" name="kecamatan_nama" class="form-control input-full" value="">
                         </div>
+                        <!-- Button trigger modal -->
+                        <div class="col-md-2">
+                          <button id="btn-tambahKecamatan" type="button" class="btn btn-sm btn-success ml-2" style="height: 42px;"><i class="fas fa-plus"></i></button>
+                        </div>
                       </div>
                       <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Kelurahan</label>
-                        <div class="col-md-8 p-0">
+                        <label class="col-md-3 col-form-label" style="text-align: left;">Kelurahan</label>
+                        <div class="col-md-7 p-0">
                           <select id="kelurahan_id" name="kelurahan_id" class="form-group input-full required" style="width: 100%;">
                           </select>
                           <input type="hidden" id="kelurahan_nama" name="kelurahan_nama" class="form-control input-full" value="">
+                        </div>
+                        <!-- Button trigger modal -->
+                        <div class="col-md-2">
+                          <button id="btn-tambahKelurahan" type="button" class="btn btn-sm btn-success ml-2" style="height: 42px;"><i class="fas fa-plus"></i></button>
                         </div>
                       </div>
                       <div class="form-group form-inline">
@@ -728,12 +745,361 @@
       </div>
   </div>
 </div>
+<!-- Modal tambah provinsi -->
+<div class="modal" id="provinsiModal" >
+  <div class="modal-dialog" >
+    <div class="modal-content">
+      <div id="header-modal" class="modal-header">
+        <h5 class="modal-title" id="modal-title">Tambah Data Provinsi</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+      </div>
+      <div class="modal-body">
+        <form id="form-tambahProvinsi" data-parsley-validate method="POST" action="{{ url('wilayah/addprovinsi') }}">
+          {{ csrf_field() }} {{ method_field('POST') }}
+          <input id="id" name="id" type="hidden">
+            <div class="form-group form-inline">
+              <label class="col-md-4" for="provinsi">Provinsi</label>
+                <input type="text" id="provinsi" name="provinsi" class="col-md-8 form-control input-full required" required data-parsley-errors-messages-disabled>
+            </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-warning" data-dismiss="modal">Batal</button>
+        <button id="btn-simpanProvinsi" type="button" class="btn btn-success">Simpan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal tambah kota -->
+<div class="modal" id="kotaModal" >
+  <div class="modal-dialog" >
+    <div class="modal-content">
+      <div id="header-modal" class="modal-header">
+        <h5 class="modal-title" id="modal-title">Tambah Data Kota</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+      </div>
+      <div class="modal-body">
+        <form id="form-tambahKota" data-parsley-validate method="POST" action="{{ url('wilayah/addkota') }}">
+          {{ csrf_field() }} {{ method_field('POST') }}
+          <input id="id" name="id" type="hidden">
+            <div class="form-group form-inline">
+              <label class="col-md-4" for="provinsi">Provinsi</label>
+                <input type="text" readonly id="provinsiKota" name="provinsiKota" value="12" class="col-md-8 form-control input-full required"  data-parsley-errors-messages-disabled>
+            </div>
+            <div class="form-group form-inline">
+              <label class="col-md-4" for="kota">Kota</label>
+                <input type="text" id="kota" name="kota" class="col-md-8 form-control input-full required" required data-parsley-errors-messages-disabled>
+            </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-warning" data-dismiss="modal">Batal</button>
+        <button id="btn-simpanKota" type="button" class="btn btn-success">Simpan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal tambah kecamatan -->
+<div class="modal" id="kecamatanModal" >
+  <div class="modal-dialog" >
+    <div class="modal-content">
+      <div id="header-modal" class="modal-header">
+        <h5 class="modal-title" id="modal-title">Tambah Data Kecamatan</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+      </div>
+      <div class="modal-body">
+        <form id="form-tambahKecamatan" data-parsley-validate method="POST" action="{{ url('wilayah/addkecamatan') }}">
+          {{ csrf_field() }} {{ method_field('POST') }}
+          <input id="id" name="id" type="hidden">
+            <div class="form-group form-inline">
+              <label class="col-md-4" for="provinsi">Provinsi</label>
+                <input type="text" disabled id="provinsiKota" name="provinsiKota" value="aceh" class="col-md-8 form-control input-full required" data-parsley-errors-messages-disabled>
+            </div>
+            <div class="form-group form-inline">
+              <label class="col-md-4" for="kota">Kota</label>
+                <input type="text" readonly id="kotaKecamatan" name="kotaKecamatan" value="1101" class="col-md-8 form-control input-full required" data-parsley-errors-messages-disabled>
+            </div>
+            <div class="form-group form-inline">
+              <label class="col-md-4" for="kecamatan">Kecamatan</label>
+                <input type="text" id="kecamatan" name="kecamatan" class="col-md-8 form-control input-full required" required data-parsley-errors-messages-disabled>
+            </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-warning" data-dismiss="modal">Batal</button>
+        <button id="btn-simpanKecamatan" type="button" class="btn btn-success">Simpan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal tambah kelurahan -->
+<div class="modal" id="kelurahanModal" >
+  <div class="modal-dialog" >
+    <div class="modal-content">
+      <div id="header-modal" class="modal-header">
+        <h5 class="modal-title" id="modal-title">Tambah Data Kelurahan</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+      </div>
+      <div class="modal-body">
+        <form id="form-tambahKelurahan" data-parsley-validate method="POST" action="{{ url('wilayah/addkelurahan') }}">
+          {{ csrf_field() }} {{ method_field('POST') }}
+          <input id="id" name="id" type="hidden">
+            <div class="form-group form-inline">
+              <label class="col-md-4" for="provinsi">Provinsi</label>
+                <input type="text"disabled id="provinsiKota" name="provinsi" class="col-md-8 form-control input-full required" data-parsley-errors-messages-disabled>
+            </div>
+            <div class="form-group form-inline">
+              <label class="col-md-4" for="kota">Kota</label>
+                <input type="text" disabled id="kotaKecamatan" name="kotaKecamatan" class="col-md-8 form-control input-full required" data-parsley-errors-messages-disabled>
+            </div>
+            <div class="form-group form-inline">
+              <label class="col-md-4" for="kecamatan">Kecamatan</label>
+                <input type="text" readonly id="kecamatanKelurahan" name="kecamatanKelurahan" value="1101010" class="col-md-8 form-control input-full required" required data-parsley-errors-messages-disabled>
+            </div>
+            <div class="form-group form-inline">
+              <label class="col-md-4" for="kelurahan">Kelurahan</label>
+                <input type="text" id="kelurahan" name="kelurahan" class="col-md-8 form-control input-full required" required data-parsley-errors-messages-disabled>
+            </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-warning" data-dismiss="modal">Batal</button>
+        <button id="btn-simpanKelurahan" type="button" class="btn btn-success">Simpan</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 @endsection
 @push('javascript')
 <!-- javascript body here -->
 
 <script type="text/javascript">
+$('#provinsi_id').on('change', function(){
+      if ($(this).val() != null) {
+        console.log($(this).val());
+        if($('#provinsi_nama').val() != null){
+          console.log($('#provinsi_nama').val());
+        }
+      }
+    });
+
+// btn simpanProvinsi
+  $('#btn-simpanProvinsi').on('click', function(){
+    if ($('#form-tambahProvinsi').parsley().validate() == true) {
+    $('#overlay').show();
+    $('#form-tambahProvinsi').ajaxForm({
+      success: function (response) {
+        if(response.status == true) {
+          swal({
+            title: response.message,
+            type: 'success',
+            icon: 'success'
+          });
+          $('#form-tambahProvinsi')[0].reset();
+          $('#provinsiModal').modal('hide');
+        } else {
+          swal({
+            title: response.message,
+            type: 'error',
+            icon: 'error'
+          });
+        }
+        $('#overlay').hide();
+      },
+      error: function (jqXHR, textStatus, errorThrown) {
+                if (jqXHR.status == 422) {
+                    swal({
+                        title: jqXHR.responseJSON.message,
+                        text: Object.values(jqXHR.responseJSON.errors).map(
+                            error => error[0]).join('\n'),
+                        type: 'error',
+                        icon: 'error'
+                    });
+                  }
+                $('#overlay').hide();
+            }
+        }).submit();
+      }
+    });
+// btn simpanKota 
+    $('#btn-simpanKota').on('click', function(){
+    if ($('#form-tambahKota').parsley().validate() == true) {
+    $('#overlay').show();
+    $('#form-tambahKota').ajaxForm({
+      success: function (response) {
+        if(response.status == true) {
+          swal({
+            title: response.message,
+            type: 'success',
+            icon: 'success'
+          });
+          $('#form-tambahKota')[0].reset();
+          $('#kotaModal').modal('hide');
+        } else {
+          swal({
+            title: response.message,
+            type: 'error',
+            icon: 'error'
+          });
+        }
+        $('#overlay').hide();
+      },
+      error: function (jqXHR, textStatus, errorThrown) {
+                if (jqXHR.status == 422) {
+                    swal({
+                        title: jqXHR.responseJSON.message,
+                        text: Object.values(jqXHR.responseJSON.errors).map(
+                            error => error[0]).join('\n'),
+                        type: 'error',
+                        icon: 'error'
+                    });
+                  }
+                $('#overlay').hide();
+            }
+        }).submit();
+      }
+    });
+// btn simpanKecamatan 
+    $('#btn-simpanKecamatan').on('click', function(){
+    if ($('#form-tambahKecamatan').parsley().validate() == true) {
+    $('#overlay').show();
+    $('#form-tambahKecamatan').ajaxForm({
+      success: function (response) {
+        if(response.status == true) {
+          swal({
+            title: response.message,
+            type: 'success',
+            icon: 'success'
+          });
+          $('#form-tambahKecamatan')[0].reset();
+          $('#kecamatanModal').modal('hide');
+        } else {
+          swal({
+            title: response.message,
+            type: 'error',
+            icon: 'error'
+          });
+        }
+        $('#overlay').hide();
+      },
+      error: function (jqXHR, textStatus, errorThrown) {
+                if (jqXHR.status == 422) {
+                    swal({
+                        title: jqXHR.responseJSON.message,
+                        text: Object.values(jqXHR.responseJSON.errors).map(
+                            error => error[0]).join('\n'),
+                        type: 'error',
+                        icon: 'error'
+                    });
+                  }
+                $('#overlay').hide();
+            }
+        }).submit();
+      }
+    });
+// btn simpanKelurahan 
+    $('#btn-simpanKelurahan').on('click', function(){
+    if ($('#form-tambahKelurahan').parsley().validate() == true) {
+    $('#overlay').show();
+    $('#form-tambahKelurahan').ajaxForm({
+      success: function (response) {
+        if(response.status == true) {
+          swal({
+            title: response.message,
+            type: 'success',
+            icon: 'success'
+          });
+          $('#form-tambahKelurahan')[0].reset();
+          $('#kelurahanModal').modal('hide');
+        } else {
+          swal({
+            title: response.message,
+            type: 'error',
+            icon: 'error'
+          });
+        }
+        $('#overlay').hide();
+      },
+      error: function (jqXHR, textStatus, errorThrown) {
+                if (jqXHR.status == 422) {
+                    swal({
+                        title: jqXHR.responseJSON.message,
+                        text: Object.values(jqXHR.responseJSON.errors).map(
+                            error => error[0]).join('\n'),
+                        type: 'error',
+                        icon: 'error'
+                    });
+                  }
+                $('#overlay').hide();
+            }
+        }).submit();
+      }
+    });
+
+  //button tambah provinsi, menampilkan modal
+  $('#btn-tambahProvinsi').on('click', function () {
+        $('#header-modal').css('background-color', '#31CE36');
+        $('#header-modal').css('color', '#fff');
+        $('#modal-title').html('Tambah Provinsi');
+        $('#btn-simpan').html('Simpan');
+        $('#btn-simpan').attr('class', 'btn btn-success');
+        $('#form-tambahProvinsi')[0].reset();
+        $('#form-tambahProvinsi').parsley().validate();
+        $('#btn-simpan').attr('disabled', 'disabled');
+        $('#provinsiModal').modal('show');
+    });
+  
+  //button tambah kota, menampilkan modal
+  $('#btn-tambahKota').on('click', function () {
+        $('#header-modal').css('background-color', '#31CE36');
+        $('#header-modal').css('color', '#fff');
+        $('#modal-title').html('Tambah Kota');
+        $('#btn-simpan').html('Simpan');
+        $('#btn-simpan').attr('class', 'btn btn-success');
+        $('#form-tambahKota')[0].reset();
+        $('#form-tambahKota').parsley().validate();
+        $('#btn-simpan').attr('disabled', 'disabled');
+        $('#kotaModal').modal('show');
+    });
+  
+  //button tambah kecamatan, menampilkan modal
+  $('#btn-tambahKecamatan').on('click', function () {
+        $('#header-modal').css('background-color', '#31CE36');
+        $('#header-modal').css('color', '#fff');
+        $('#modal-title').html('Tambah Kecamatan');
+        $('#btn-simpan').html('Simpan');
+        $('#btn-simpan').attr('class', 'btn btn-success');
+        $('#form-tambahKecamatan')[0].reset();
+        $('#form-tambahKecamatan').parsley().validate();
+        $('#btn-simpan').attr('disabled', 'disabled');
+        $('#kecamatanModal').modal('show');
+    });
+
+  //button tambah kelurahan, menampilkan modal
+  $('#btn-tambahKelurahan').on('click', function () {
+        $('#header-modal').css('background-color', '#31CE36');
+        $('#header-modal').css('color', '#fff');
+        $('#modal-title').html('Tambah Kelurahan');
+        $('#btn-simpan').html('Simpan');
+        $('#btn-simpan').attr('class', 'btn btn-success');
+        $('#form-tambahKelurahan')[0].reset();
+        $('#form-tambahKelurahan').parsley().validate();
+        $('#btn-simpan').attr('disabled', 'disabled');
+        $('#kelurahanModal').modal('show');
+    });
+
     $('.tanggal').datepicker({
         format: "dd-mm-yyyy",
         autoclose: true

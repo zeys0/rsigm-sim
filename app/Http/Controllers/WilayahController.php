@@ -96,4 +96,138 @@ class WilayahController extends Controller
 
         return response()->json($response);
     }
+
+    // tambah data provinsi
+    public function tambahProvinsi(Request $request){
+        $id = WilayahProvinsi::orderBy('id', 'DESC')->first()->id + 1;
+        $this->validate(
+            $request,
+            [
+                'provinsi' => 'required',
+            ]
+        );
+        $resultCreate = WilayahProvinsi::create(
+            [
+                'id'   => $id,
+                'nama' => $request->provinsi,
+            ]
+        );
+
+        if ($resultCreate) {
+            $response = array(
+                'status' => true,
+                'message' => 'Simpan data sukses.'
+            );
+        } else {
+            $response = array(
+                'status' => false,
+                'message' => 'Simpan data gagal.'
+            );
+        }
+        return response()->json($response);
+    }
+
+    // tambah data kota
+    public function tambahKota(Request $request){
+        $id = WilayahKota::orderBy('id', 'DESC')->where('id', 'like', $request->provinsiKota.'%')->first()->id+1;
+        $this->validate(
+            $request,
+            [
+                'provinsiKota' => 'required',
+                'kota' => 'required',
+            ]
+        );
+
+        $resultCreate = WilayahKota::create(
+            [
+                'id'   => $id,
+                'provinsi_id' => $request->provinsiKota,
+                'nama' => $request->kota,
+            ]
+        );
+
+        if ($resultCreate) {
+            $response = array(
+                'status' => true,
+                'message' => 'Simpan data sukses.'
+            );
+        } else {
+            $response = array(
+                'status' => false,
+                'message' => 'Simpan data gagal.'
+            );
+        }
+
+        return response()->json($response);
+    }
+
+    // tambah data kecamatan
+    public function tambahKecamatan(Request $request){
+        $id = WilayahKecamatan::orderBy('id', 'DESC')->where('id', 'like', $request->kotaKecamatan.'%')->first()->id+1;
+        $this->validate(
+            $request,
+            [
+                'kotaKecamatan' => 'required',
+                'kecamatan' => 'required',
+            ]
+        );
+
+        // dd($id);
+        $resultCreate = WilayahKecamatan::create(
+            [
+                'id'   => $id,
+                'kota_id' => $request->kotaKecamatan,
+                'nama' => $request->kecamatan,
+            ]
+        );
+
+        if ($resultCreate) {
+            $response = array(
+                'status' => true,
+                'message' => 'Simpan data sukses.'
+            );
+        } else {
+            $response = array(
+                'status' => false,
+                'message' => 'Simpan data gagal.'
+            );
+        }
+
+        return response()->json($response);
+    }
+
+    // tambah data kelurahan
+    public function tambahKelurahan(Request $request){
+        $id = WilayahKelurahan::orderBy('id', 'DESC')->where('id', 'like', $request->kecamatanKelurahan.'%')->first()->id+1;
+        $this->validate(
+            $request,
+            [
+                'kecamatanKelurahan' => 'required',
+                'kelurahan' => 'required',
+            ]
+        );
+
+        // dd($id);
+        $resultCreate = WilayahKelurahan::create(
+            [
+                'id'   => $id,
+                'kecamatan_id' => $request->kecamatanKelurahan,
+                'nama' => $request->kelurahan,
+            ]
+        );
+
+        if ($resultCreate) {
+            $response = array(
+                'status' => true,
+                'message' => 'Simpan data sukses.'
+            );
+        } else {
+            $response = array(
+                'status' => false,
+                'message' => 'Simpan data gagal.'
+            );
+        }
+
+        return response()->json($response);
+    }
 }
