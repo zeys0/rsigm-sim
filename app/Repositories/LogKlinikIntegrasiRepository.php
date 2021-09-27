@@ -22,11 +22,20 @@ class LogKlinikIntegrasiRepository implements LogRepository
 
     public function getLog()
     {
-        return LogKlinikIntegrasi::select('log_klinik_integrasi.id','log_klinik_integrasi.created_at','log_pendaftaran_id','user_id','mahasiswa_id','pasien_id')
-            ->with('pasien:id,nama,nomor_rm,kelamin')
-            ->with('pendaftaran:id,nomor_pendaftaran')
-            ->with('mahasiswa:id,name,username')
-            ->where('status', '=', 'Ready')->get();
+        if(Auth()->user()->tipe == 'Mahasiswa') {
+            return LogKlinikIntegrasi::select('log_klinik_integrasi.id','log_klinik_integrasi.created_at','log_pendaftaran_id','user_id','mahasiswa_id','pasien_id')
+                ->with('pasien:id,nama,nomor_rm,kelamin')
+                ->with('pendaftaran:id,nomor_pendaftaran')
+                ->with('mahasiswa:id,name,username')
+                ->where('mahasiswa_id', '=', Auth()->user()->id)
+                ->where('status', '=', 'Ready')->get();
+        } else {
+            return LogKlinikIntegrasi::select('log_klinik_integrasi.id','log_klinik_integrasi.created_at','log_pendaftaran_id','user_id','mahasiswa_id','pasien_id')
+                ->with('pasien:id,nama,nomor_rm,kelamin')
+                ->with('pendaftaran:id,nomor_pendaftaran')
+                ->with('mahasiswa:id,name,username')
+                ->where('status', '=', 'Ready')->get();
+        }
     }
 
     /**
