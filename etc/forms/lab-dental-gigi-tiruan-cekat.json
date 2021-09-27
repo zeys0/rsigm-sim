@@ -136,14 +136,114 @@
                             "value": "attached_impression"
                         },
                         {
-                            "label": "Model",
-                            "name": "attached_model",
-                            "value": "attached_model"
+                            "label": "Lainnya",
+                            "name": "atached_lainnya",
+                            "value": "attached_lainnya"
+                        }
+                    ]
+                },
+                {
+                    "type": "input",
+                    "label": "Catatan Lainnya Khusus Attached",
+                    "placeholder": "Pisahkan dengan tanda koma (,)",
+                    "name": "form_order_instruksi"
+                },
+                {
+                    "label": "Temporary Reconstruction PMMA",
+                    "type": "checkbox",
+                    "options": [
+                        {
+                            "label": "Acryl Crown/Bridge",
+                            "name": "temporary_acryl_crown",
+                            "value": "temporary_acryl_crown"
+                        }
+                    ]
+                },
+                {
+                    "label": "Reconstruction",
+                    "type": "checkbox",
+                    "options": [
+                        {
+                            "label": "Full Contour Zirconia",
+                            "name": "reconstruction_full_contour",
+                            "value": "reconstruction_full_contour"
                         },
                         {
-                            "label": "Bite index",
-                            "name": "attached_bite_index",
-                            "value": "attached_bite_index"
+                            "label": "Zirconia Inlay/Onlay",
+                            "name": "reconstruction_zirconia_inlay",
+                            "value": "reconstruction_zirconia_inlay"
+                        },
+                        {
+                            "label": "Zirconia Maryland Bridge",
+                            "name": "reconstruction_zirconia_maryland",
+                            "value": "reconstruction_zirconia_maryland"
+                        },
+                        {
+                            "label": "Porcelain Fused to Zirconia",
+                            "name": "reconstruction_porcelain_fused_zirconia",
+                            "value": "reconstruction_porcelain_fused_zirconia"
+                        },
+                        {
+                            "label": "Porcelain Fused to Titanium",
+                            "name": "reconstruction_porcelain_fused_titanium",
+                            "value": "reconstruction_porcelain_fused_titanium"
+                        },
+                        {
+                            "label": "E-Max Inlay/Onlay",
+                            "name": "reconstruction_emax_inlay",
+                            "value": "reconstruction_emax_inlay"
+                        },
+                        {
+                            "label": "E-Max Crown",
+                            "name": "reconstruction_emax_crown",
+                            "value": "reconstruction_emax_crown"
+                        },
+                        {
+                            "label": "E-Max Veneer",
+                            "name": "reconstruction_emax_veneer",
+                            "value": "reconstruction_emax_veneer"
+                        }
+                    ]
+                },
+                {
+                    "label": "Value",
+                    "type": "checkbox",
+                    "options": [
+                        {
+                            "label": "High",
+                            "name": "value_high",
+                            "value": "value_high"
+                        },
+                        {
+                            "label": "Medium",
+                            "name": "value_medium",
+                            "value": "value_medium"
+                        },
+                        {
+                            "label": "Low",
+                            "name": "value_low",
+                            "value": "value_low"
+                        }
+                    ]
+                },
+                {
+                    "label": "Occlusal Staining",
+                    "type": "checkbox",
+                    "options": [
+                        {
+                            "label": "None",
+                            "name": "occlusal_high",
+                            "value": "occlusal_high"
+                        },
+                        {
+                            "label": "Light",
+                            "name": "occlusal_medium",
+                            "value": "occlusal_medium"
+                        },
+                        {
+                            "label": "Medium",
+                            "name": "occlusal_low",
+                            "value": "occlusal_low"
                         }
                     ]
                 },
