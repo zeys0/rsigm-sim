@@ -274,7 +274,7 @@
                         <div class="col-md-2">
                           <button id="btn-tambahProvinsi" type="button" class="btn btn-sm btn-success ml-2" style="height: 42px;"><i class="fas fa-plus"></i></button>
                         </div>
-                        
+
                       </div>
                       <div class="form-group form-inline">
                         <label class="col-md-3 col-form-label" style="text-align: left;">Kota</label>
@@ -789,8 +789,13 @@
           <input id="id" name="id" type="hidden">
             <div class="form-group form-inline">
               <label class="col-md-4" for="provinsi">Provinsi</label>
+<<<<<<< HEAD
                 <input type="hidden" id="provinsiKota" name="provinsiKota" class="col-md-8 form-control input-full required"  data-parsley-errors-messages-disabled>
                 <input type="text" readonly id="provinsiKotaNama" name="provinsiKotaNama" class="col-md-8 form-control input-full required"  data-parsley-errors-messages-disabled>
+=======
+              <input type="hidden" id="provinsiKota" name="provinsiKota" value="" class="col-md-8 form-control input-full required"  data-parsley-errors-messages-disabled>
+              <input type="text" readonly id="provinsiKotaNama" name="provinsiKotaNama" value="" class="col-md-8 form-control input-full required"  data-parsley-errors-messages-disabled>
+>>>>>>> 9589f6bacd3d18a7cdd301088513f99bbd668a7e
             </div>
             <div class="form-group form-inline">
               <label class="col-md-4" for="kota">Kota</label>
@@ -936,7 +941,7 @@ $('#provinsi_id').on('change', function(){
         }).submit();
       }
     });
-// btn simpanKota 
+// btn simpanKota
     $('#btn-simpanKota').on('click', function(){
     if ($('#form-tambahKota').parsley().validate() == true) {
     $('#overlay').show();
@@ -974,7 +979,7 @@ $('#provinsi_id').on('change', function(){
         }).submit();
       }
     });
-// btn simpanKecamatan 
+// btn simpanKecamatan
     $('#btn-simpanKecamatan').on('click', function(){
     if ($('#form-tambahKecamatan').parsley().validate() == true) {
     $('#overlay').show();
@@ -1012,7 +1017,7 @@ $('#provinsi_id').on('change', function(){
         }).submit();
       }
     });
-// btn simpanKelurahan 
+// btn simpanKelurahan
     $('#btn-simpanKelurahan').on('click', function(){
     if ($('#form-tambahKelurahan').parsley().validate() == true) {
     $('#overlay').show();
@@ -1063,7 +1068,7 @@ $('#provinsi_id').on('change', function(){
         $('#btn-simpan').attr('disabled', 'disabled');
         $('#provinsiModal').modal('show');
     });
-  
+
   //button tambah kota, menampilkan modal
   $('#btn-tambahKota').on('click', function () {
         $('#header-modal').css('background-color', '#31CE36');
@@ -1079,7 +1084,7 @@ $('#provinsi_id').on('change', function(){
         $('#btn-simpan').attr('disabled', 'disabled');
         $('#kotaModal').modal('show');
     });
-  
+
   //button tambah kecamatan, menampilkan modal
   $('#btn-tambahKecamatan').on('click', function () {
         $('#header-modal').css('background-color', '#31CE36');
