@@ -148,22 +148,70 @@
   </center>
 </div style="margin-bottom: 20px;">
 <div class="col-12">
-  <div class="col-md-12 form-group form-inline form-check">
-    <label class="col-md-4 col-form-label" style="text-align: left;">Keterangan</label>
-    <div class="col-md-8">
-      <textarea id="keterangan_odontogram" name="keterangan_odontogram" rows="3" class="form-control input-full" placeholder="Keterangan"></textarea>
-      <div class="mt-2">
-        <label class="form-check-label float-left col-12 row">
+  @if($type_lab_dental == "odontogram_lepasan_sebagian")
+    <div class="col-md-12 form-group form-inline form-check">
+      <label class="col-md-4 col-form-label" style="text-align: left;">Keterangan</label>
+      <div class="col-md-8">
+        <textarea id="keterangan_odontogram" name="keterangan_odontogram" rows="3" class="form-control input-full" placeholder="Keterangan"></textarea>
+        <div class="mt-2">
+          <label class="form-check-label float-left col-12 row">
+            <input type="checkbox" id="set_up_only" name="set_up_only" class="form-check-input">
+          <span class="form-check-sign">Set up only</span>
+          </label>
+          <label class="form-check-label float-left col-12 row">
+            <input type="checkbox" id="finish" name="finish" class="form-check-input">
+          <span class="form-check-sign">Finish</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  @elseif($type_lab_dental == "odontogram_cekat")
+    <div class="col-md-12 form-group form-inline form-check">
+      <label class="col-md-4 col-form-label" style="text-align: left;">Pontic design</label>
+      <div class="col-md-8">
+        <label class="form-check-label float-left">
           <input type="checkbox" id="set_up_only" name="set_up_only" class="form-check-input">
-        <span class="form-check-sign">Set up only</span>
+          <span class="form-check-sign"><img width="43px" src="{{ asset('atlantis/img/doctor_male.png') }}" alt="Gambar gigi"></span>
         </label>
-        <label class="form-check-label float-left col-12 row">
+        <label class="form-check-label float-left">
           <input type="checkbox" id="finish" name="finish" class="form-check-input">
-        <span class="form-check-sign">Finish</span>
+          <span class="form-check-sign"><img width="43px" src="{{ asset('atlantis/img/doctor_male.png') }}" alt="Gambar gigi"></span>
+        </label>
+        <label class="form-check-label float-left">
+          <input type="checkbox" id="finish" name="finish" class="form-check-input">
+          <span class="form-check-sign"><img width="43px" src="{{ asset('atlantis/img/doctor_male.png') }}" alt="Gambar gigi"></span>
+        </label>
+        <label class="form-check-label float-left">
+          <input type="checkbox" id="finish" name="finish" class="form-check-input">
+          <span class="form-check-sign"><img width="43px" src="{{ asset('atlantis/img/doctor_male.png') }}" alt="Gambar gigi"></span>
         </label>
       </div>
     </div>
-  </div>
+    <div class="col-md-12 form-group form-inline form-check mt-2">
+      <label class="col-md-4 col-form-label" style="text-align: left;">Porcelain design</label>
+      <div class="col-md-8">
+        <div class="mb-2">
+          Porcelain shoulder
+        </div>
+        <label class="form-check-label float-left">
+          <input type="checkbox" id="set_up_only" name="set_up_only" class="form-check-input">
+          <span class="form-check-sign"><img width="43px" src="{{ asset('atlantis/img/productimg/product1.jpeg') }}" alt="Gambar gigi"></span>
+        </label>
+        <label class="form-check-label float-left">
+          <input type="checkbox" id="finish" name="finish" class="form-check-input">
+          <span class="form-check-sign"><img width="43px" src="{{ asset('atlantis/img/productimg/product2.jpeg') }}" alt="Gambar gigi"></span>
+        </label>
+        <label class="form-check-label float-left">
+          <input type="checkbox" id="finish" name="finish" class="form-check-input">
+          <span class="form-check-sign"><img width="43px" src="{{ asset('atlantis/img/productimg/product3.jpeg') }}" alt="Gambar gigi"></span>
+        </label>
+        <label class="form-check-label float-left">
+          <input type="checkbox" id="finish" name="finish" class="form-check-input">
+          <span class="form-check-sign"><img width="43px" src="{{ asset('atlantis/img/productimg/product4.jpeg') }}" alt="Gambar gigi"></span>
+        </label>
+      </div>
+    </div>
+  @endif
   <div class="dropdown-divider"></div>
 </div>
 

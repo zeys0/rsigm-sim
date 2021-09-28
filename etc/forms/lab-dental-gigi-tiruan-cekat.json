@@ -254,5 +254,15 @@
                 }
             ]
         ]
+    },
+    "3. Odontogram": {
+        "type": "odontogram_lab_dental",
+        "content": [
+            [
+                {
+                    "type": "odontogram_cekat"
+                }
+            ]
+        ]
     }
 }

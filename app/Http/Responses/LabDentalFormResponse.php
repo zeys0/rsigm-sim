@@ -51,7 +51,7 @@ class LabDentalFormResponse implements Responsable
         
 
         $data = $this->getMergedData();
-        $jsonFile = file_get_contents(base_path("etc/forms/lab-dental-gigi-tiruan-sebagian-lepasan.json"));
+        $jsonFile = file_get_contents(base_path("etc/forms/lab-dental-gigi-tiruan-cekat.json"));
         $form = json_decode($jsonFile, true);
         $riwayatPasien = $this->riwayatPasien;
         $data['status'] = 'Ready';

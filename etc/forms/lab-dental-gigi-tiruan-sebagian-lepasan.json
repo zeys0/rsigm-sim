@@ -291,9 +291,7 @@
         "content": [
             [
                 {
-                    "type": "textarea",
-                    "label": "Tindakan",
-                    "name": "tindakan"
+                    "type": "odontogram_lepasan_sebagian"
                 }
             ]
         ]
