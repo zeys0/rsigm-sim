@@ -336,7 +336,7 @@ class PendaftaranController extends Controller
 
     public function validasiKtp(Request $request)
     {
-        $checkValidasiKtp = Pasien::where('ktp', '=', $request->id)->first();
+        $checkValidasiKtp = Pasien::where('ktp', '=', $request->id)->where('pasien_type', 'pasien')->first();
 
         if ($checkValidasiKtp) {
             $response = array(

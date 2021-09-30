@@ -90,7 +90,9 @@ class PasienRepository
                     $query->orWhere('passport', '=', $passport);
                 }
             }
-        )->where('deleted_at', '=', null)->get();
+        )->where('deleted_at', '=', null)
+        ->where('pasien_type', 'pasien')
+        ->get();
 
         return count($pasienList) > 0;
     }
