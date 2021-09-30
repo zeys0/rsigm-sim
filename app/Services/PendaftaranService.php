@@ -227,7 +227,7 @@ class PendaftaranService
 
                     $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->unit_id, $request);
                 } else {
-                    $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->unit_id_luar, $request);
+                    $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->unit_id_luar, $request, $request->pasienType);
                 }
                 break;
 
@@ -357,8 +357,9 @@ class PendaftaranService
                         $userId,
                         $pasienId,
                         [
-                            'unit_id' => $unitId
-                        ]
+                            'unit_id' => $unitId,
+                            'pasien_type' => $pasienType
+                        ],
                     );
                     $logId = (isset($log->id)) ? $log->id : null;
                     $logType = LogType::SPESIALIS;
