@@ -95,8 +95,8 @@
                             "value": "Hawley Retainer"
                         },
                         {
-                            "label": "Palatal Expation",
-                            "value": "Palatal Expation"
+                            "label": "Palatal Expantion",
+                            "value": "Palatal Expantion"
                         },
                         {
                             "label": "Lower Holding",
@@ -121,6 +121,16 @@
                     "type": "textarea",
                     "label": "Instruksi Khusus",
                     "name": "form_order_instruksi_khusus"
+                }
+            ]
+        ]
+    },
+    "3. Odontogram": {
+        "type": "odontogram_lab_dental",
+        "content": [
+            [
+                {
+                    "type": "odontogram_othododonik"
                 }
             ]
         ]
