@@ -28,11 +28,11 @@ class KunjunganController extends Controller
             $dataPendaftaranPasien = LogPendaftaran::whereDate('datetime', '>=', $tanggalAwal)
                 ->whereDate('datetime','<=', $tanggalAkhir)
                 ->where('pasien_type', $pasienType)
-                ->with(['pasien', 'pasien_luar', 'master_instalasi']);
+                ->with(['pasien', 'master_instalasi']);
         } else {
             $dataPendaftaranPasien = LogPendaftaran::whereDate('datetime', '>=', $tanggalAwal)
                 ->whereDate('datetime','<=', $tanggalAkhir)
-                ->with(['pasien', 'pasien_luar', 'master_instalasi']);
+                ->with(['pasien', 'master_instalasi']);
         }
 
         return Datatables::of($dataPendaftaranPasien)
@@ -45,11 +45,7 @@ class KunjunganController extends Controller
             ->addColumn(
                 'namaPasien',
                 function ($dataPendaftaranPasien) {
-                    if ($dataPendaftaranPasien->pasien_type == 'pasien_luar') {
-                        return (isset($dataPendaftaranPasien->pasien_luar->nama)) ? $dataPendaftaranPasien->pasien_luar->nama :  '';
-                    } else {
-                        return (isset($dataPendaftaranPasien->pasien->nama)) ? $dataPendaftaranPasien->pasien->nama :  '';
-                    }
+                    return (isset($dataPendaftaranPasien->pasien->nama)) ? $dataPendaftaranPasien->pasien->nama :  '';
                 }
             )
             ->addColumn(
@@ -81,7 +77,7 @@ class KunjunganController extends Controller
             ->addColumn(
                 'nomor_rm',
                 function ($dataPendaftaranPasien) {
-                    return ($dataPendaftaranPasien->pasien_type == 'pasien_luar') ? 'Pasien Luar' : $dataPendaftaranPasien->pasien->nomor_rm;
+                    return $dataPendaftaranPasien->pasien->nomor_rm;
                 }
             )
             ->addIndexColumn()
