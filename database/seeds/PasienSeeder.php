@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Eloquent\Model;
 use App\Pasien;
 use App\MasterPasienLuar;
+use App\LogPendaftaran;
 
 class PasienSeeder extends Seeder
 {
@@ -27,6 +28,50 @@ class PasienSeeder extends Seeder
             $pasien->telp = $pasienLuar->telepon;
             $pasien->old_id = $pasienLuar->id;
             $pasien->save();
+        });
+
+        $logPendaftaran = LogPendaftaran::where('pasien_type', 'pasien_luar')->get();
+        foreach($logPendaftaran as $logPendaftaran) {
+            $pasien = Pasien::where([
+                ['old_id', $logPendaftaran->pasien_id],
+                ['pasien_type', 'pasien_luar']
+            ])->first();
+            
+            DB::table('log_pendaftaran')->where([
+                ['pasien_id', $pasien->old_id],
+                ['pasien_type', 'pasien_luar']
+            ])->update([
+                'pasien_id' => $pasien->id
+            ]);
+        }
+
+        LogPendaftaran::where('pasien_type', 'pasien_luar')->get()->each(function($logPendaftaran) {
+            DB::table('log_radiologi')->where('log_pendaftaran_id', $logPendaftaran->id)
+            ->update([
+                'pasien_id' => $logPendaftaran->pasien_id
+            ]);
+
+            DB::table('riwayat_pasien')->where('log_pendaftaran_id', $logPendaftaran->id)
+            ->update([
+                'pasien_id' => $logPendaftaran->pasien_id
+            ]);
+
+            DB::table('log_spesialis')->where('log_pendaftaran_id', $logPendaftaran->id)
+            ->update([
+                'pasien_id' => $logPendaftaran->pasien_id,
+                'information->pasien_id' => $logPendaftaran->pasien_id,
+                'pasien_type' => 'pasien_luar'
+            ]);
+            
+            DB::table('log_billing')->where('log_pendaftaran_id', $logPendaftaran->id)
+            ->update([
+                'pasien_id' => $logPendaftaran->pasien_id,
+            ]);
+
+            DB::table('log_tindakan')->where('log_pendaftaran_id', $logPendaftaran->id)
+            ->update([
+                'pasien_id' => $logPendaftaran->pasien_id
+            ]);
         });
     }
 }
