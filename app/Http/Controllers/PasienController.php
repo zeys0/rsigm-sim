@@ -36,6 +36,7 @@ class PasienController extends Controller
         $pasien = DB::table('pasien')->select('id', 'nomor_rm', 'nama', 'alamat', 'tanggal_lahir', 'alergi', 'kelamin')
         ->selectRaw('ROUND(DATEDIFF(CURDATE(), tanggal_lahir) / 365) AS usia')
         ->where('deleted_at', '=', null)
+        ->where('pasien_type', 'pasien')
         ->orderByDesc(DB::raw('RIGHT(nomor_rm,6)'));
 
         return DataTables::of($pasien)
