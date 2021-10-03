@@ -16,18 +16,22 @@ class PasienSeeder extends Seeder
      */
     public function run()
     {
+        // update agar pasien luar tidak ditambah lagi ke table pasien apabila seeder dijalankan ulang 
         MasterPasienLuar::all()->each(function($pasienLuar) {
-            $pasien = new Pasien;
-            $pasien->pasien_type = 'pasien_luar';
-            $pasien->nomor_rm = 'Pasien Luar';
-            $pasien->nama = $pasienLuar->nama;
-            $pasien->ktp = $pasienLuar->ktp;
-            $pasien->kelamin = $pasienLuar->kelamin;
-            $pasien->tanggal_lahir = $pasienLuar->tanggal_lahir;
-            $pasien->alamat = $pasienLuar->alamat;
-            $pasien->telp = $pasienLuar->telepon;
-            $pasien->old_id = $pasienLuar->id;
-            $pasien->save();
+            $cekPasienLuar = Pasien::where([['pasien_type', 'pasien_luar'],['old_id', $pasienLuar->id]])->get();
+            if (count($cekPasienLuar) == 0) {
+                $pasien = new Pasien;
+                $pasien->pasien_type = 'pasien_luar';
+                $pasien->nomor_rm = 'Pasien Luar';
+                $pasien->nama = $pasienLuar->nama;
+                $pasien->ktp = $pasienLuar->ktp;
+                $pasien->kelamin = $pasienLuar->kelamin;
+                $pasien->tanggal_lahir = $pasienLuar->tanggal_lahir;
+                $pasien->alamat = $pasienLuar->alamat;
+                $pasien->telp = $pasienLuar->telepon;
+                $pasien->old_id = $pasienLuar->id;
+                $pasien->save();
+            }
         });
 
         $logPendaftaran = LogPendaftaran::where('pasien_type', 'pasien_luar')->get();
@@ -36,13 +40,14 @@ class PasienSeeder extends Seeder
                 ['old_id', $logPendaftaran->pasien_id],
                 ['pasien_type', 'pasien_luar']
             ])->first();
-            
-            DB::table('log_pendaftaran')->where([
-                ['pasien_id', $pasien->old_id],
-                ['pasien_type', 'pasien_luar']
-            ])->update([
-                'pasien_id' => $pasien->id
-            ]);
+            if($pasien != null) {
+                DB::table('log_pendaftaran')->where([
+                    ['pasien_id', $pasien->old_id],
+                    ['pasien_type', 'pasien_luar']
+                ])->update([
+                    'pasien_id' => $pasien->id
+                ]);
+            }
         }
 
         LogPendaftaran::where('pasien_type', 'pasien_luar')->get()->each(function($logPendaftaran) {
