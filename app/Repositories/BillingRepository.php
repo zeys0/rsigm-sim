@@ -55,7 +55,6 @@ class BillingRepository
             ->whereIn('log_pendaftaran_id', $listDataDone)
             ->where(DB::raw('CONVERT(log_billing.pasien_id, CHAR(10))'), 'like', '%' . $pasienId . '%')
             ->with('pasien:id,nomor_rm,nama,kelamin')
-            ->with('pasien_luar:id,nama,kelamin')
             ->with('logPendaftaran:id,nomor_pendaftaran,datetime')
             ->orderBy('log_billing.created_at', 'desc');
     }
@@ -72,7 +71,6 @@ class BillingRepository
         return LogBilling::where('deleted_at', '=', null)
             ->whereIn('log_pendaftaran_id', $logPendaftaranId)
             ->with('pasien:id,nomor_rm,nama,kelamin')
-            ->with('pasien_luar')
             ->with('logPendaftaran:id,datetime,nomor_pendaftaran')
             ->with('riwayat_pasien:log_id');
     }
@@ -122,16 +120,14 @@ class BillingRepository
     {
         return DB::select(
             "SELECT lb.log_pendaftaran_id, lp.nomor_pendaftaran, lp.datetime, lb.pasien_type, p.nomor_rm, 
-                p.nama, p.kelamin, mpl.nama AS nama_pasien_luar, mpl.kelamin AS kelamin_pasien_luar,
-                sum(rp3.total_cost) AS grand_total
+                p.nama, p.kelamin, sum(rp3.total_cost) AS grand_total
             FROM log_billing lb
                 JOIN riwayat_pasien rp ON lb.log_pendaftaran_id = rp.log_pendaftaran_id 
                 AND rp.log_type = 'Billing' AND rp.log_status = 'Ready'
                 JOIN riwayat_pasien rp3 ON lb.log_pendaftaran_id = rp3.log_pendaftaran_id AND rp3.log_type <> 'Billing'
                 JOIN log_pendaftaran lp ON lp.id = lb.log_pendaftaran_id
                 JOIN pasien p ON p.id = lp.pasien_id
-                LEFT JOIN master_pasien_luar mpl ON mpl.id = lp.pasien_id
-            GROUP BY lb.log_pendaftaran_id, lp.nomor_pendaftaran, lp.datetime, lb.pasien_type, p.nomor_rm, p.nama, p.kelamin, mpl.nama, mpl.kelamin"
+            GROUP BY lb.log_pendaftaran_id, lp.nomor_pendaftaran, lp.datetime, lb.pasien_type, p.nomor_rm, p.nama, p.kelamin"
         );
     }
 
@@ -149,8 +145,7 @@ class BillingRepository
             and not exists (select id from riwayat_pasien rp2 where rp2.log_pendaftaran_id = rp.log_pendaftaran_id and rp2.log_type not in ('Billing', 'Farmasi', 'Pendaftaran', 'Radiologi', 'Oral Screening')
             and rp2.log_status = 'Ready')
             join log_pendaftaran lp ON lp.id = lb.log_pendaftaran_id
-            join pasien p ON p.id = lp.pasien_id
-            left join master_pasien_luar mpl ON mpl.id = lp.pasien_id"
+            join pasien p ON p.id = lp.pasien_id"
         );
     }
 }

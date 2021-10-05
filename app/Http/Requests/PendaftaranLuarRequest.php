@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class PendaftaranLuarRequest extends FormRequest
 {
@@ -33,7 +34,10 @@ class PendaftaranLuarRequest extends FormRequest
             'dokter_perujuk'    => 'required',
             'jenis_pemeriksaan_radiologi' => 'required_if:jenis_instalasi_luar,Radiologi',
             'unit_id_luar' => 'required_if:jenis_instalasi_luar,RawatJalan',
-            'ktp'               => ['required_without:pasien_id', 'unique:master_pasien_luar,ktp']
+            'ktp'               => ['required_without:pasien_id',
+                                    Rule::unique('pasien','ktp')->where(function ($query) {
+                                        return $query->where('pasien_type', 'pasien_luar');
+                                    })]
         ];
     }
 

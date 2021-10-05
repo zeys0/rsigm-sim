@@ -35,11 +35,7 @@ class LogPendaftaran extends Model
 
     public function pasien()
     {
-        if ($this->pasien_type == 'pasien_luar') {
-            return $this->belongsTo('App\MasterPasienLuar', 'pasien_id', 'id');
-        } else {
-            return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
-        }
+        return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
     }
 
     public function master_instalasi()
@@ -101,10 +97,4 @@ class LogPendaftaran extends Model
     {
         return Carbon::parse($this->datetime)->locale('id')->isoFormat('Do MMMM YYYY');
     }
-
-    public function pasien_luar()
-    {
-        return $this->belongsTo('App\MasterPasienLuar', 'pasien_id', 'id');
-    }
-
 }

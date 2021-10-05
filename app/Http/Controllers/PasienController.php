@@ -36,6 +36,7 @@ class PasienController extends Controller
         $pasien = DB::table('pasien')->select('id', 'nomor_rm', 'nama', 'alamat', 'tanggal_lahir', 'alergi', 'kelamin')
         ->selectRaw('ROUND(DATEDIFF(CURDATE(), tanggal_lahir) / 365) AS usia')
         ->where('deleted_at', '=', null)
+        ->where('pasien_type', 'pasien')
         ->orderByDesc(DB::raw('RIGHT(nomor_rm,6)'));
 
         return DataTables::of($pasien)
@@ -166,7 +167,7 @@ class PasienController extends Controller
         // QR Menggunakan nomor_pendaftaran dari log_pendaftaran terakhir (latest)
         if ($temp != null) {
             if ($temp == 'luar') {
-                $data['data']       = MasterPasienLuar::find($id);
+                $data['data']       = Pasien::find($id);
                 $nomor_pendaftaran  = LogPendaftaran::where('pasien_id', '=', $id)->where('pasien_type', 'pasien_luar')->orderBy('created_at', 'desc')->first();
             } else {
                 $data['data']       = PasienTemp::find($id);
@@ -199,7 +200,7 @@ class PasienController extends Controller
     {
         if ($temp != null) {
             if ($temp == 'luar') {
-                $data['data'] = MasterPasienLuar::find($id);
+                $data['data'] = Pasien::find($id);
             } else {
                 $data['data'] = PasienTemp::find($id);
             }
