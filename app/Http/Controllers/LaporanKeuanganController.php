@@ -159,7 +159,7 @@ class LaporanKeuanganController extends Controller
             ->make(true);
     }
 
-    public function headerExcelJasaMedis($spreadsheet, $index, $tanggal_awal, $tanggal_akhir) 
+    public function headerExcelJasaMedis($spreadsheet, $index, $tanggal_awal, $tanggal_akhir, $dokter) 
     {
         $drawing = new Drawing;
         $drawing->setName('Logo');
@@ -174,7 +174,7 @@ class LaporanKeuanganController extends Controller
         $spreadsheet->getActiveSheet()->getColumnDimension('E')->setWidth(30);
         $spreadsheet->getActiveSheet()->getColumnDimension('F')->setWidth(18);
         $spreadsheet->getActiveSheet()->getStyle('A11:A12')->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
-        $spreadsheet->getActiveSheet()->mergeCells('A11:F11')->setCellValue('A11', 'Laporan Rincian Jasa Medis');
+        $spreadsheet->getActiveSheet()->mergeCells('A11:F11')->setCellValue('A11', 'LAPORAN RINCIAN JASA MEDIS '.$dokter);
         $spreadsheet->getActiveSheet()->getStyle('A11')->getFont()->setSize(12)->setBold(true);
         $spreadsheet->getActiveSheet()->mergeCells('A12:F12')->setCellValue('A12', 'Periode '.$tanggal_awal.' s.d. '.$tanggal_akhir);
         $spreadsheet->getActiveSheet()->getStyle('A12')->getFont()->setBold(true);
@@ -218,7 +218,7 @@ class LaporanKeuanganController extends Controller
                 $title = explode(" ", $dokter);
                 $periode = substr($data->tanggal, 0, 7);
 
-                $this->headerExcelJasaMedis($spreadsheet, $index, $tanggal_awal, $tanggal_akhir);
+                $this->headerExcelJasaMedis($spreadsheet, $index, $tanggal_awal, $tanggal_akhir, $dokter);
                 if (str_word_count($dokter) == 1) {
                     $spreadsheet->setActiveSheetIndex($index)->setTitle($dokter);
                 } elseif (str_word_count($dokter) == 2) {
@@ -248,7 +248,8 @@ class LaporanKeuanganController extends Controller
                 $spreadsheet->getActiveSheet()->setCellValue('D'.($row+2), $data->nama);
                 $spreadsheet->getActiveSheet()->setCellValue('E'.($row+2), $data->nama_tindakan.' (*'. $data->jumlah .')');
                 $spreadsheet->getActiveSheet()->getStyle('E'.($row+2))->getAlignment()->setWrapText(true);
-                $spreadsheet->getActiveSheet()->setCellValue('F'.($row+2), number_format($data->jasa_medis2));//isi data
+                $spreadsheet->getActiveSheet()->setCellValue('F'.($row+2), $data->jasa_medis2);//isi data
+                $spreadsheet->getActiveSheet()->getStyle('F'.($row+2))->getNumberFormat()->setFormatCode('#,##0');
 
                 $subTotal = $subTotal + $data->jasa_medis2;
                 $PPh      = $PPh + $data->pph_rp;
@@ -270,20 +271,23 @@ class LaporanKeuanganController extends Controller
                 $spreadsheet->getActiveSheet()->getStyle('A'.($row))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
                 $spreadsheet->getActiveSheet()->getStyle('E'.($row+1).':E'.($row+5))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_LEFT);
                 $spreadsheet->getActiveSheet()->getStyle('F'.($row).':F'.($row+5))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
+                $spreadsheet->getActiveSheet()->getStyle('F'.($row).':F'.($row+5))->getNumberFormat()->setFormatCode('"Rp" #,##0');
                 $spreadsheet->getActiveSheet()->getStyle('A'.($row+1))->getFont()->getSize(12);
-                $spreadsheet->getActiveSheet()->setCellValue('F'.$row, 'Rp. '.number_format($subTotal));
-                $spreadsheet->getActiveSheet()->setCellValue('F'.($row+1), 'Rp. '.number_format($totalSebelumPPh));
-                $spreadsheet->getActiveSheet()->setCellValue('F'.($row+2), 'Rp. '.number_format($DPP));
+                $spreadsheet->getActiveSheet()->setCellValue('F'.$row, $subTotal);
+                $spreadsheet->getActiveSheet()->setCellValue('F'.($row+1), $totalSebelumPPh);
+                $spreadsheet->getActiveSheet()->setCellValue('F'.($row+2), $DPP);
                 $spreadsheet->getActiveSheet()->setCellValue('F'.($row+3), '5%');
-                $spreadsheet->getActiveSheet()->setCellValue('F'.($row+4), 'Rp. '.number_format($PPh));
-                $spreadsheet->getActiveSheet()->setCellValue('F'.($row+5), 'Rp. '.number_format($total));
+                $spreadsheet->getActiveSheet()->setCellValue('F'.($row+4), $PPh);
+                $spreadsheet->getActiveSheet()->setCellValue('F'.($row+5), $total);
                 $spreadsheet->getActiveSheet()->getStyle('A'.($row+7).':F'.($row+15))->getFont()->setBold(true);
                 $spreadsheet->getActiveSheet()->getStyle('E'.($row+7))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
                 $spreadsheet->getActiveSheet()->mergeCells('E'.($row+7).':F'.($row+7))->setCellValue('E'.($row+7), 'Semarang, '.$tanggal_sekarang);
-                $spreadsheet->getActiveSheet()->getStyle('A'.($row+8).':F'.($row+8))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
-                $spreadsheet->getActiveSheet()->getStyle('A'.($row+8).':F'.($row+8))->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_BOTTOM);
-                $spreadsheet->getActiveSheet()->mergeCells('B'.($row+8).':D'.($row+15))->setCellValue('B'.($row+8), $dokter);
-                $spreadsheet->getActiveSheet()->mergeCells('E'.($row+8).':F'.($row+15))->setCellValue('E'.($row+8), 'drg. H. Benni Benyamin, M. Biotech');
+                $spreadsheet->getActiveSheet()->getStyle('A'.($row+8).':F'.($row+9))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
+                $spreadsheet->getActiveSheet()->getStyle('A'.($row+8).':F'.($row+9))->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_BOTTOM);
+                $spreadsheet->getActiveSheet()->mergeCells('B'.($row+8).':D'.($row+8))->setCellValue('B'.($row+8), 'Mengetahui Direktur,');
+                $spreadsheet->getActiveSheet()->mergeCells('E'.($row+8).':F'.($row+8))->setCellValue('E'.($row+8), 'Dokter,');
+                $spreadsheet->getActiveSheet()->mergeCells('B'.($row+9).':D'.($row+14))->setCellValue('B'.($row+9), 'drg. H. Benni Benyamin, M. Biotech');
+                $spreadsheet->getActiveSheet()->mergeCells('E'.($row+9).':F'.($row+14))->setCellValue('E'.($row+9), $dokter);
 
                 $dokter = $data->dokter;
                 $title = explode(" ", $dokter);
@@ -298,7 +302,7 @@ class LaporanKeuanganController extends Controller
 
                 $spreadsheet->createSheet();
                 $spreadsheet->setActiveSheetIndex($index);
-                $this->headerExcelJasaMedis($spreadsheet, $index, $tanggal_awal, $tanggal_akhir);
+                $this->headerExcelJasaMedis($spreadsheet, $index, $tanggal_awal, $tanggal_akhir, $dokter);
                 if (str_word_count($dokter) == 1) {
                     $spreadsheet->setActiveSheetIndex($index)->setTitle($dokter);
                 } elseif (str_word_count($dokter) == 2) {
@@ -328,7 +332,8 @@ class LaporanKeuanganController extends Controller
                 $spreadsheet->getActiveSheet()->setCellValue('D'.($row+2), $data->nama);
                 $spreadsheet->getActiveSheet()->setCellValue('E'.($row+2), $data->nama_tindakan.' (*'. $data->jumlah .')');
                 $spreadsheet->getActiveSheet()->getStyle('E'.($row+2))->getAlignment()->setWrapText(true);
-                $spreadsheet->getActiveSheet()->setCellValue('F'.($row+2), number_format($data->jasa_medis2));//isi data
+                $spreadsheet->getActiveSheet()->setCellValue('F'.($row+2), $data->jasa_medis2);//isi data
+                $spreadsheet->getActiveSheet()->getStyle('F'.($row+2))->getNumberFormat()->setFormatCode('#,##0');
                 
                 $subTotal = $subTotal + $data->jasa_medis2;
                 $PPh      = $PPh + $data->pph_rp;
@@ -343,7 +348,8 @@ class LaporanKeuanganController extends Controller
                     $spreadsheet->getActiveSheet()->getStyle('A'.$row.':F'.($row+1))->getFont()->setBold(true);
                     $spreadsheet->getActiveSheet()->getStyle('A'.($row).':A'.($row))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
                     $spreadsheet->getActiveSheet()->getStyle('F'.($row).':F'.($row))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
-                    $spreadsheet->getActiveSheet()->setCellValue('F'.$row, 'Rp. '.number_format($subTotal));
+                    $spreadsheet->getActiveSheet()->getStyle('F'.($row))->getNumberFormat()->setFormatCode('"Rp" #,##0');
+                    $spreadsheet->getActiveSheet()->setCellValue('F'.$row, $subTotal);
                     $totalSebelumPPh += $subTotal;
                     $DPP            = $totalSebelumPPh / 2;
                     $total = $totalSebelumPPh -$PPh;
@@ -371,7 +377,8 @@ class LaporanKeuanganController extends Controller
                     $spreadsheet->getActiveSheet()->setCellValue('D'.($row+2), $data->nama);
                     $spreadsheet->getActiveSheet()->setCellValue('E'.($row+2), $data->nama_tindakan.' (*'. $data->jumlah .')');
                     $spreadsheet->getActiveSheet()->getStyle('E'.($row+2))->getAlignment()->setWrapText(true);
-                    $spreadsheet->getActiveSheet()->setCellValue('F'.($row+2), number_format($data->jasa_medis2));//isi data
+                    $spreadsheet->getActiveSheet()->setCellValue('F'.($row+2), $data->jasa_medis2);//isi data
+                    $spreadsheet->getActiveSheet()->getStyle('F'.($row+2))->getNumberFormat()->setFormatCode('#,##0');
 
                     $subTotal = $subTotal + $data->jasa_medis2;
                     $PPh      = $PPh + $data->pph_rp;
@@ -389,7 +396,8 @@ class LaporanKeuanganController extends Controller
                     $spreadsheet->getActiveSheet()->setCellValue('D'.($row), $data->nama);
                     $spreadsheet->getActiveSheet()->setCellValue('E'.($row), $data->nama_tindakan.' (*'. $data->jumlah .')');
                     $spreadsheet->getActiveSheet()->getStyle('E'.($row))->getAlignment()->setWrapText(true);
-                    $spreadsheet->getActiveSheet()->setCellValue('F'.($row), number_format($data->jasa_medis2));//isi data
+                    $spreadsheet->getActiveSheet()->setCellValue('F'.($row), $data->jasa_medis2);//isi data
+                    $spreadsheet->getActiveSheet()->getStyle('F'.($row))->getNumberFormat()->setFormatCode('#,##0');
 
                     $subTotal = $subTotal + $data->jasa_medis2;
                     $PPh      = $PPh + $data->pph_rp;
@@ -413,19 +421,22 @@ class LaporanKeuanganController extends Controller
         $spreadsheet->getActiveSheet()->getStyle('E'.($row+1).':E'.($row+5))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_LEFT);
         $spreadsheet->getActiveSheet()->getStyle('F'.($row).':F'.($row+5))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
         $spreadsheet->getActiveSheet()->getStyle('A'.($row+1))->getFont()->getSize(12);
-        $spreadsheet->getActiveSheet()->setCellValue('F'.$row, 'Rp. '.number_format($subTotal));
-        $spreadsheet->getActiveSheet()->setCellValue('F'.($row+1), 'Rp. '.number_format($totalSebelumPPh));
-        $spreadsheet->getActiveSheet()->setCellValue('F'.($row+2), 'Rp. '.number_format($DPP));
+        $spreadsheet->getActiveSheet()->getStyle('F'.($row).':F'.($row+5))->getNumberFormat()->setFormatCode('"Rp" #,##0');
+        $spreadsheet->getActiveSheet()->setCellValue('F'.$row, $subTotal);
+        $spreadsheet->getActiveSheet()->setCellValue('F'.($row+1), $totalSebelumPPh);
+        $spreadsheet->getActiveSheet()->setCellValue('F'.($row+2), $DPP);
         $spreadsheet->getActiveSheet()->setCellValue('F'.($row+3), '5%');
-        $spreadsheet->getActiveSheet()->setCellValue('F'.($row+4), 'Rp. '.number_format($PPh));
-        $spreadsheet->getActiveSheet()->setCellValue('F'.($row+5), 'Rp. '.number_format($total));
+        $spreadsheet->getActiveSheet()->setCellValue('F'.($row+4), $PPh);
+        $spreadsheet->getActiveSheet()->setCellValue('F'.($row+5), $total);
         $spreadsheet->getActiveSheet()->getStyle('A'.($row+6).':F'.($row+15))->getFont()->setBold(true);
         $spreadsheet->getActiveSheet()->getStyle('E'.($row+7))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
         $spreadsheet->getActiveSheet()->mergeCells('E'.($row+7).':F'.($row+7))->setCellValue('E'.($row+7), 'Semarang, '.$tanggal_sekarang);
-        $spreadsheet->getActiveSheet()->getStyle('A'.($row+8).':F'.($row+8))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
-        $spreadsheet->getActiveSheet()->getStyle('A'.($row+8).':F'.($row+8))->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_BOTTOM);
-        $spreadsheet->getActiveSheet()->mergeCells('B'.($row+8).':D'.($row+15))->setCellValue('B'.($row+8), $dokter);
-        $spreadsheet->getActiveSheet()->mergeCells('E'.($row+8).':F'.($row+15))->setCellValue('E'.($row+8), 'drg. H. Benni Benyamin, M. Biotech');
+        $spreadsheet->getActiveSheet()->getStyle('A'.($row+8).':F'.($row+9))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
+        $spreadsheet->getActiveSheet()->getStyle('A'.($row+8).':F'.($row+9))->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_BOTTOM);
+        $spreadsheet->getActiveSheet()->mergeCells('B'.($row+8).':D'.($row+8))->setCellValue('B'.($row+8), 'Mengetahui Direktur,');
+        $spreadsheet->getActiveSheet()->mergeCells('E'.($row+8).':F'.($row+8))->setCellValue('E'.($row+8), 'Dokter,');
+        $spreadsheet->getActiveSheet()->mergeCells('B'.($row+9).':D'.($row+14))->setCellValue('B'.($row+9), 'drg. H. Benni Benyamin, M. Biotech');
+        $spreadsheet->getActiveSheet()->mergeCells('E'.($row+9).':F'.($row+14))->setCellValue('E'.($row+9), $dokter);
 
         ob_end_clean();
         $writer = new Xlsx($spreadsheet);
