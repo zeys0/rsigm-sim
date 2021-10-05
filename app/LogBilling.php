@@ -37,11 +37,7 @@ class LogBilling extends Model
 
     public function pasien()
     {
-        if ($this->pasien_type == 'pasien_luar') {
-            return $this->belongsTo('App\MasterPasienLuar', 'pasien_id', 'id');
-        } else {
-            return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
-        }
+        return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
     }
 
     public function riwayat_pasien()
@@ -88,10 +84,4 @@ class LogBilling extends Model
             return number_format($this->get_total_billing->sum('total_cost'));
         }
     }
-
-    public function pasien_luar()
-    {
-        return $this->belongsTo('App\MasterPasienLuar', 'pasien_id', 'id');
-    }
-
 }

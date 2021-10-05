@@ -13,6 +13,7 @@ class Pasien extends Model
 
     protected $fillable = [
         'id',
+        'pasien_type',
         'nomor_rm',
         'nama',
         'alamat',
