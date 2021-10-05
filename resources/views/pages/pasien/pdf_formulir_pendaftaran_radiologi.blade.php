@@ -90,7 +90,7 @@
         <tr>
             <td>NO. TELP</td>
             <td style="width: 10px;">:</td>
-            <td>{{ ($data->pasien->telepon) ? strtoupper($data->pasien->telepon) : '-' }}</td>
+            <td>{{ ($data->pasien->telp) ? strtoupper($data->pasien->telp) : '-' }}</td>
             <td style="width: 130px;">JENIS KELAMIN</td>
             <td style="width: 10px;">:</td>
             <td>{{ strtoupper($data->pasien->kelamin) }}</td>

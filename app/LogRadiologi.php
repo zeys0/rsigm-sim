@@ -30,11 +30,7 @@ class LogRadiologi extends Model
 
     public function pasien()
     {
-        if ($this->pasien_type == 'pasien_luar') {
-            return $this->belongsTo('App\MasterPasienLuar', 'pasien_id', 'id');
-        } else {
-            return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
-        }
+        return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
     }
 
     public function dokter()
@@ -55,11 +51,6 @@ class LogRadiologi extends Model
     public function getDatetime()
     {
         return $this->datetime->format('d M Y');
-    }
-
-    public function pasien_luar()
-    {
-        return $this->belongsTo('App\MasterPasienLuar', 'pasien_id', 'id');
     }
 }
 

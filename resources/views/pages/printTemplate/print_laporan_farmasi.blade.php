@@ -76,8 +76,8 @@
             <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:60px">
                 {{ \Carbon\Carbon::parse($detail->created_at)->locale('id')->isoFormat('DD-MM-YYYY') }}
             </td>
-            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px"> {{ ($detail->pendaftaran->pasien_type == 'pasien_luar') ? 'Pasien Luar' : $detail->pendaftaran->pasien->nomor_rm }} </td>
-            <td style="vertical-align: middle; border: 1px solid black; width:170px;"> {{ ($detail->pendaftaran->pasien_type == 'pasien_luar') ? $detail->pendaftaran->pasien_luar->nama : $detail->pendaftaran->pasien->nama }} </td>
+            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px"> {{ $detail->pendaftaran->pasien->nomor_rm }} </td>
+            <td style="vertical-align: middle; border: 1px solid black; width:170px;"> {{ $detail->pendaftaran->pasien->nama }} </td>
             <td style="text-align: left; align-items: center; vertical-align: middle; border: 1px solid black; width:100px"> 
                 @foreach($detail->logFarmasiDetail as $obat)
                     {{$obat->nama_obat}}
