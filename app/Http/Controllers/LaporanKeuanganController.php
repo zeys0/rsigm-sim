@@ -348,8 +348,8 @@ class LaporanKeuanganController extends Controller
                     $spreadsheet->getActiveSheet()->getStyle('A'.$row.':F'.($row+1))->getFont()->setBold(true);
                     $spreadsheet->getActiveSheet()->getStyle('A'.($row).':A'.($row))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
                     $spreadsheet->getActiveSheet()->getStyle('F'.($row).':F'.($row))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
-                    $spreadsheet->getActiveSheet()->getStyle('F'.($row).':F'.($row))->getNumberFormat()->setFormatCode('"Rp" #,##0');
-                    $spreadsheet->getActiveSheet()->setCellValue('F'.$row, 'Rp. '.$subTotal);
+                    $spreadsheet->getActiveSheet()->getStyle('F'.($row))->getNumberFormat()->setFormatCode('"Rp" #,##0');
+                    $spreadsheet->getActiveSheet()->setCellValue('F'.$row, $subTotal);
                     $totalSebelumPPh += $subTotal;
                     $DPP            = $totalSebelumPPh / 2;
                     $total = $totalSebelumPPh -$PPh;
@@ -422,12 +422,12 @@ class LaporanKeuanganController extends Controller
         $spreadsheet->getActiveSheet()->getStyle('F'.($row).':F'.($row+5))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
         $spreadsheet->getActiveSheet()->getStyle('A'.($row+1))->getFont()->getSize(12);
         $spreadsheet->getActiveSheet()->getStyle('F'.($row).':F'.($row+5))->getNumberFormat()->setFormatCode('"Rp" #,##0');
-        $spreadsheet->getActiveSheet()->setCellValue('F'.$row, 'Rp. '.$subTotal);
-        $spreadsheet->getActiveSheet()->setCellValue('F'.($row+1), 'Rp. '.$totalSebelumPPh);
-        $spreadsheet->getActiveSheet()->setCellValue('F'.($row+2), 'Rp. '.$DPP);
+        $spreadsheet->getActiveSheet()->setCellValue('F'.$row, $subTotal);
+        $spreadsheet->getActiveSheet()->setCellValue('F'.($row+1), $totalSebelumPPh);
+        $spreadsheet->getActiveSheet()->setCellValue('F'.($row+2), $DPP);
         $spreadsheet->getActiveSheet()->setCellValue('F'.($row+3), '5%');
-        $spreadsheet->getActiveSheet()->setCellValue('F'.($row+4), 'Rp. '.$PPh);
-        $spreadsheet->getActiveSheet()->setCellValue('F'.($row+5), 'Rp. '.$total);
+        $spreadsheet->getActiveSheet()->setCellValue('F'.($row+4), $PPh);
+        $spreadsheet->getActiveSheet()->setCellValue('F'.($row+5), $total);
         $spreadsheet->getActiveSheet()->getStyle('A'.($row+6).':F'.($row+15))->getFont()->setBold(true);
         $spreadsheet->getActiveSheet()->getStyle('E'.($row+7))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
         $spreadsheet->getActiveSheet()->mergeCells('E'.($row+7).':F'.($row+7))->setCellValue('E'.($row+7), 'Semarang, '.$tanggal_sekarang);
