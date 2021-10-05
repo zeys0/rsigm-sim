@@ -149,7 +149,7 @@ class LogRadiologiRepository implements LogRepository
             )
             ->where('teknik_radiologi_id', $jenis_pemeriksaan)
             ->orderBy('log_radiologi.datetime', 'desc')
-            ->with(['pasien', 'pasien_type'])
+            ->with('pasien')
             ->with('pendaftaran:id,nomor_pendaftaran,datetime')
             ->with('teknik_radiologi:id,tindakan');
     }
