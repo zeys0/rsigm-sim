@@ -229,7 +229,7 @@
                     <tr>
                         <td style="width: 110px;">No Rekam Medis</td>
                         <td style="width: 10px;">:</td>
-                        <td style="width: 250px;">{{ $data->logBilling->pasien->nomor_rm : '-' }}</td>
+                        <td style="width: 250px;">{{ $data->logBilling->pasien->nomor_rm }}</td>
                     </tr>
                     <tr>
                         <td style="width: 110px;">Nama</td>
