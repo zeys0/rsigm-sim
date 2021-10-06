@@ -76,7 +76,7 @@ class RadiologiService
         $tindakan_id    = $request->tindakan_radiologi_id;
         $pasien_id      = $request->rad_pasien_id;
         $log_id         = $request->rad_log_id;
-        $pph = ($masterTarif->jasa_medis * $request->jumlah) * 0.05;
+        $pph = ($masterTarif->jasa_medis * $request->jumlah) / 2 * 0.05;
         try {
             $logTindakan = LogTindakan::create(
                 [ 
