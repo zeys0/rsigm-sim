@@ -630,6 +630,14 @@
                     $('#tarif_pembulatan').val(numeral(parseInt(response.data.tarif_pembulatan)).format());
                     $('#jumlah').val(numeral(parseInt(response.data.jumlah)).format());
                     $('#total_tarif').val(numeral(parseInt(response.data.total_tarif)).format());
+                    if (response.data.laba == 0) {
+                        $('#diskon_rsigm_pr').attr('disabled', 'disabled');
+                        $('#diskon_rsigm_rp').attr('disabled', 'disabled');
+                    }
+                    if (response.data.jasa_medis == 0) {
+                        $('#diskon_jasa_medis_pr').attr('disabled', 'disabled');
+                        $('#diskon_jasa_medis_rp').attr('disabled', 'disabled');
+                    }
                 },
                 error: function(response){
                     swal({
