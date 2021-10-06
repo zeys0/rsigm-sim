@@ -38,27 +38,27 @@
                     <tr>
                         <td style="width: 110px;">No Rekam Medis</td>
                         <td style="width: 10px;">:</td>
-                        <td style="width: 250px;">{{ ($data->logBilling->pasien_type == 'pasien') ? $data->logBilling->pasien->nomor_rm : '-' }}</td>
+                        <td style="width: 250px;">{{ $data->logBilling->pasien->nomor_rm }}</td>
                     </tr>
                     <tr>
                         <td style="width: 110px;">Nama</td>
                         <td style="width: 10px;">:</td>
-                        <td style="width: 250px;">{{ ($data->logBilling->pasien_type == 'pasien') ? $data->logBilling->pasien->nama : $data->logBilling->pasien_luar->nama }}</td>
+                        <td style="width: 250px;">{{ $data->logBilling->pasien->nama }}</td>
                     </tr>
                     <tr>
                         <td style="width: 110px;">Alamat</td>
                         <td style="width: 10px;">:</td>
-                        <td style="width: 250px;">{{ ($data->logBilling->pasien_type == 'pasien') ? $data->logBilling->pasien->alamat : $data->logBilling->pasien_luar->alamat }}</td>
+                        <td style="width: 250px;">{{ $data->logBilling->pasien->alamat }}</td>
                     </tr>
                     <tr>
                         <td style="width: 110px;">Tanggal Lahir</td>
                         <td style="width: 10px;">:</td>
-                        <td style="width: 250px;">{{ ($data->logBilling->pasien_type == 'pasien') ? Carbon\Carbon::create(date('Y-m-d', strtotime($data->logBilling->pasien->tanggal_lahir)))->locale('id')->isoFormat('Do MMMM YYYY') : Carbon\Carbon::create(date('Y-m-d', strtotime($data->logBilling->pasien_luar->tanggal_lahir)))->locale('id')->isoFormat('Do MMMM YYYY') }}</td>
+                        <td style="width: 250px;">{{ Carbon\Carbon::create(date('Y-m-d', strtotime($data->logBilling->pasien->tanggal_lahir)))->locale('id')->isoFormat('Do MMMM YYYY') }}</td>
                     </tr>
                     <tr>
                         <td style="width: 110px;">Jenis Kelamin</td>
                         <td style="width: 10px;">:</td>
-                        <td style="width: 250px;">{{ ($data->logBilling->pasien_type == 'pasien') ? $data->logBilling->pasien->kelamin : $data->logBilling->pasien_luar->kelamin }}</td>
+                        <td style="width: 250px;">{{ $data->logBilling->pasien->kelamin }}</td>
                     </tr>
                 </table>
             </td>
@@ -229,27 +229,27 @@
                     <tr>
                         <td style="width: 110px;">No Rekam Medis</td>
                         <td style="width: 10px;">:</td>
-                        <td style="width: 250px;">{{ ($data->logBilling->pasien_type == 'pasien') ? $data->logBilling->pasien->nomor_rm : '-' }}</td>
+                        <td style="width: 250px;">{{ $data->logBilling->pasien->nomor_rm }}</td>
                     </tr>
                     <tr>
                         <td style="width: 110px;">Nama</td>
                         <td style="width: 10px;">:</td>
-                        <td style="width: 250px;">{{ ($data->logBilling->pasien_type == 'pasien') ? $data->logBilling->pasien->nama : $data->logBilling->pasien_luar->nama }}</td>
+                        <td style="width: 250px;">{{ $data->logBilling->pasien->nama }}</td>
                     </tr>
                     <tr>
                         <td style="width: 110px;">Alamat</td>
                         <td style="width: 10px;">:</td>
-                        <td style="width: 250px;">{{ ($data->logBilling->pasien_type == 'pasien') ? $data->logBilling->pasien->alamat : $data->logBilling->pasien_luar->alamat }}</td>
+                        <td style="width: 250px;">{{ $data->logBilling->pasien->alamat }}</td>
                     </tr>
                     <tr>
                         <td style="width: 110px;">Tanggal Lahir</td>
                         <td style="width: 10px;">:</td>
-                        <td style="width: 250px;">{{ ($data->logBilling->pasien_type == 'pasien') ? Carbon\Carbon::create(date('Y-m-d', strtotime($data->logBilling->pasien->tanggal_lahir)))->locale('id')->isoFormat('Do MMMM YYYY') : Carbon\Carbon::create(date('Y-m-d', strtotime($data->logBilling->pasien_luar->tanggal_lahir)))->locale('id')->isoFormat('Do MMMM YYYY') }}</td>
+                        <td style="width: 250px;">{{ Carbon\Carbon::create(date('Y-m-d', strtotime($data->logBilling->pasien->tanggal_lahir)))->locale('id')->isoFormat('Do MMMM YYYY') }}</td>
                     </tr>
                     <tr>
                         <td style="width: 110px;">Jenis Kelamin</td>
                         <td style="width: 10px;">:</td>
-                        <td style="width: 250px;">{{ ($data->logBilling->pasien_type == 'pasien') ? $data->logBilling->pasien->kelamin : $data->logBilling->pasien_luar->kelamin }}</td>
+                        <td style="width: 250px;">{{ $data->logBilling->pasien->kelamin }}</td>
                     </tr>
                 </table>
             </td>

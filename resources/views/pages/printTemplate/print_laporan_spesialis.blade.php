@@ -89,9 +89,9 @@
                 {{ \Carbon\Carbon::parse($detail->datetime)->locale('id')->isoFormat('Do MMMM YYYY, H:m') }}
             </td>
             <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px">
-                {{ ($detail->pasien_type == 'pasien_luar') ? 'Pasien Luar' : $detail->pasien->nomor_rm }}</td>
+                {{ $detail->pasien->nomor_rm }}</td>
             <td style="vertical-align: middle; border: 1px solid black; width:100px">
-                {{ ($detail->pasien_type == 'pasien_luar') ? $detail->pasien_luar->nama : $detail->pasien->nama }}</td>
+                {{ $detail->pasien->nama }}</td>
             <td style="vertical-align: middle; border: 1px solid black; width:100px">
                 {{ $detail->pasien->kelamin }}
             </td>

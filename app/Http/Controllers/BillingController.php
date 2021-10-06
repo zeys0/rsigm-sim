@@ -362,7 +362,7 @@ class BillingController extends Controller
         $riwayatFarmasi = new LogFarmasiRepository();
         $data['data'] = LogTindakan::whereIn('log_id', $dataLogId)->where('log_pendaftaran_id', $dataPendaftaranId)->where('deleted_at', '=', null)->get();
         $data['data']->riwayatBillingLogId = LogTindakan::select('log_id')->whereIn('log_id', $dataLogId)->where('deleted_at', '=', null)->pluck('log_id')->toArray();
-        $data['data']->logBilling = LogBilling::where('log_pendaftaran_id', '=', $dataPendaftaranId)->with(['pasien', 'pasien_luar'])->with('logPendaftaran')->first();
+        $data['data']->logBilling = LogBilling::where('log_pendaftaran_id', '=', $dataPendaftaranId)->with('pasien')->with('logPendaftaran')->first();
         $klinikIntegrasiId = LogKlinikIntegrasi::where('log_pendaftaran_id', $dataPendaftaranId)->where('deleted_at', null)->first();
         $data['data']->bahanList = ($klinikIntegrasiId != null) ? LogBahan::where('log_id', $klinikIntegrasiId->id)->where('deleted_at', null)->get() : null;
         $data['data']->dataLogId = $dataLogId;
@@ -504,19 +504,19 @@ class BillingController extends Controller
             ->addColumn(
                 'no_rm',
                 function ($listDataBilling) {
-                    return ($listDataBilling->pasien_type == 'pasien_luar') ? 'Pasien Luar' : $listDataBilling->nomor_rm;
+                    return $listDataBilling->nomor_rm;
                 }
             )
             ->addColumn(
                 'nama',
                 function ($listDataBilling) {
-                    return ($listDataBilling->pasien_type == 'pasien_luar') ? $listDataBilling->nama_pasien_luar : $listDataBilling->nama;
+                    return $listDataBilling->nama;
                 }
             )
             ->addColumn(
                 'kelamin',
                 function ($listDataBilling) {
-                    return ($listDataBilling->pasien_type == 'pasien_luar') ? $listDataBilling->kelamin_pasien_luar : $listDataBilling->kelamin;
+                    return $listDataBilling->kelamin;
                 }
             )
             ->addColumn(

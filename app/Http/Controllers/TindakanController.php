@@ -332,12 +332,14 @@ class TindakanController extends Controller
         try {
             $updateResult = LogTindakan::where('id', '=', $request->log_tindakan_id);
             $data = $updateResult->first();
+            $pph = (($data->jasa_medis - $request->diskon_jasa_medis_rp) * CustomHelpers::parseNumber($request->jumlah)) * 0.05;
             $result = $updateResult->update(
                 [
                     'diskon_laba_pr' => CustomHelpers::parseNumber($request->diskon_rsigm_pr),
                     'diskon_laba_rp' => CustomHelpers::parseNumber($request->diskon_rsigm_rp),
                     'diskon_jasa_medis_pr' => CustomHelpers::parseNumber($request->diskon_jasa_medis_pr),
                     'diskon_jasa_medis_rp' => CustomHelpers::parseNumber($request->diskon_jasa_medis_rp),
+                    'pph_rp' => $pph,
                     'tarif' => CustomHelpers::parseNumber($request->tarif_akhir),
                     'tarif_pembulatan' => CustomHelpers::parseNumber($request->tarif_pembulatan),
                     'jumlah' => CustomHelpers::parseNumber($request->jumlah),
