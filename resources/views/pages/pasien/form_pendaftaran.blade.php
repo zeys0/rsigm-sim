@@ -264,51 +264,51 @@
                     </div>
                     <div class="col-md-6">
                       <div class="form-group form-inline">
-                        <label class="col-md-3 col-form-label" style="text-align: left;">Provinsi</label>
-                        <div class="col-md-7 p-0">
+                        <label class="col-md-4 col-form-label" style="text-align: left;">Provinsi</label>
+                        <div class="col-md-6 p-0">
                           <select id="provinsi_id" name="provinsi_id" class="form-group input-full required" style="width: 100%;">
                           </select>
                           <input type="hidden" id="provinsi_nama" name="provinsi_nama" class="form-control input-full" value="">
                         </div>
                         <!-- Button trigger modal -->
-                        <div class="col-md-2">
+                        <div class="col-md-1">
                           <button id="btn-tambahProvinsi" type="button" class="btn btn-sm btn-success ml-2" style="height: 42px;"><i class="fas fa-plus"></i></button>
                         </div>
 
                       </div>
                       <div class="form-group form-inline">
-                        <label class="col-md-3 col-form-label" style="text-align: left;">Kota</label>
-                        <div class="col-md-7 p-0">
+                        <label class="col-md-4 col-form-label" style="text-align: left;">Kota</label>
+                        <div class="col-md-6 p-0">
                           <select id="kota_id" name="kota_id" class="form-group input-full required" style="width: 100%;">
                           </select>
                           <input type="hidden" id="kota_nama" name="kota_nama" class="form-control input-full" value="">
                         </div>
                         <!-- Button trigger modal -->
-                        <div class="col-md-2">
+                        <div class="col-md-1">
                           <button id="btn-tambahKota" type="button" class="btn btn-sm btn-success ml-2" style="height: 42px;"><i class="fas fa-plus"></i></button>
                         </div>
                       </div>
                       <div class="form-group form-inline">
-                        <label class="col-md-3 col-form-label" style="text-align: left;">Kecamatan</label>
-                        <div class="col-md-7 p-0">
+                        <label class="col-md-4 col-form-label" style="text-align: left;">Kecamatan</label>
+                        <div class="col-md-6 p-0">
                           <select id="kecamatan_id" name="kecamatan_id" class="form-group input-full required" style="width: 100%;">
                           </select>
                           <input type="hidden" id="kecamatan_nama" name="kecamatan_nama" class="form-control input-full" value="">
                         </div>
                         <!-- Button trigger modal -->
-                        <div class="col-md-2">
+                        <div class="col-md-1">
                           <button id="btn-tambahKecamatan" type="button" class="btn btn-sm btn-success ml-2" style="height: 42px;"><i class="fas fa-plus"></i></button>
                         </div>
                       </div>
                       <div class="form-group form-inline">
-                        <label class="col-md-3 col-form-label" style="text-align: left;">Kelurahan</label>
-                        <div class="col-md-7 p-0">
+                        <label class="col-md-4 col-form-label" style="text-align: left;">Kelurahan</label>
+                        <div class="col-md-6 p-0">
                           <select id="kelurahan_id" name="kelurahan_id" class="form-group input-full required" style="width: 100%;">
                           </select>
                           <input type="hidden" id="kelurahan_nama" name="kelurahan_nama" class="form-control input-full" value="">
                         </div>
                         <!-- Button trigger modal -->
-                        <div class="col-md-2">
+                        <div class="col-md-1">
                           <button id="btn-tambahKelurahan" type="button" class="btn btn-sm btn-success ml-2" style="height: 42px;"><i class="fas fa-plus"></i></button>
                         </div>
                       </div>
@@ -500,7 +500,7 @@
                   </div>
                 </div>
 
-                <div class="col-md-7 col-12" id='field-pendaftaran-radiologi'>
+                <div class="col-md-6 col-12" id='field-pendaftaran-radiologi'>
                   <div class="form-group form-inline" id="option_faskes_perujuk">
                     <label for="faskes_perujuk" class="col-md-4 col-form-label" style="text-align: left;">Faskes Perujuk</label>
                     <div class="col-md-6 p-0">
