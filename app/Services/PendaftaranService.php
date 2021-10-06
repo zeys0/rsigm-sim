@@ -648,7 +648,7 @@ class PendaftaranService
         $masterTarif = MasterTarif::where('tindakan_id', '=', $tindakan_id)
                         ->where('tarif_jenis_id', '=', $tarifSpesialis)
                         ->with('masterTindakan')->first();
-        $pph = $masterTarif->jasa_medis * 0.05;
+        $pph = $masterTarif->jasa_medis / 2 * 0.05;
         $logTindakan = LogTindakan::create(
             [
                 'log_pendaftaran_id' => $pendaftaran_id,
