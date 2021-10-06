@@ -761,7 +761,7 @@
           <input id="id" name="id" type="hidden">
             <div class="form-group form-inline">
               <label class="col-md-4" for="provinsi">Provinsi</label>
-                <input type="text" id="provinsi" name="provinsi" onkeyup="this.value = this.value.toUpperCase()" class="col-md-8 form-control input-full required" required data-parsley-errors-messages-disabled>
+                <input type="text" id="provinsi" name="provinsi" onkeyup="this.value = this.value.toUpperCase()" class="col-md-8 form-control input-full required"  data-parsley-errors-messages-disabled>
             </div>
         </form>
       </div>
@@ -789,17 +789,12 @@
           <input id="id" name="id" type="hidden">
             <div class="form-group form-inline">
               <label class="col-md-4" for="provinsi">Provinsi</label>
-<<<<<<< HEAD
-                <input type="hidden" id="provinsiKota" name="provinsiKota" class="col-md-8 form-control input-full required"  data-parsley-errors-messages-disabled>
-                <input type="text" readonly id="provinsiKotaNama" name="provinsiKotaNama" class="col-md-8 form-control input-full required"  data-parsley-errors-messages-disabled>
-=======
-              <input type="hidden" id="provinsiKota" name="provinsiKota" value="" class="col-md-8 form-control input-full required"  data-parsley-errors-messages-disabled>
-              <input type="text" readonly id="provinsiKotaNama" name="provinsiKotaNama" value="" class="col-md-8 form-control input-full required"  data-parsley-errors-messages-disabled>
->>>>>>> 9589f6bacd3d18a7cdd301088513f99bbd668a7e
+              <input type="hidden" id="provinsiKota" name="provinsiKota" class="col-md-8 form-control input-full"  data-parsley-errors-messages-disabled>
+              <input type="text" readonly id="provinsiKotaNama" name="provinsiKotaNama" class="col-md-8 form-control input-full"  data-parsley-errors-messages-disabled>
             </div>
             <div class="form-group form-inline">
               <label class="col-md-4" for="kota">Kota</label>
-                <input type="text" id="kota" name="kota" onkeyup="this.value = this.value.toUpperCase()" class="col-md-8 form-control input-full required" required data-parsley-errors-messages-disabled>
+                <input type="text" id="kota" name="kota" onkeyup="this.value = this.value.toUpperCase()" class="col-md-8 form-control input-full" data-parsley-errors-messages-disabled>
             </div>
         </form>
       </div>
@@ -836,7 +831,7 @@
             </div>
             <div class="form-group form-inline">
               <label class="col-md-4" for="kecamatan">Kecamatan</label>
-                <input type="text" id="kecamatan" name="kecamatan" onkeyup="this.value = this.value.toUpperCase()" class="col-md-8 form-control input-full required" required data-parsley-errors-messages-disabled>
+                <input type="text" id="kecamatan" name="kecamatan" onkeyup="this.value = this.value.toUpperCase()" class="col-md-8 form-control input-full required" data-parsley-errors-messages-disabled>
             </div>
         </form>
       </div>
@@ -877,7 +872,7 @@
             </div>
             <div class="form-group form-inline">
               <label class="col-md-4" for="kelurahan">Kelurahan</label>
-                <input type="text" id="kelurahan" name="kelurahan" onkeyup="this.value = this.value.toUpperCase()" class="col-md-8 form-control input-full required" required data-parsley-errors-messages-disabled>
+                <input type="text" id="kelurahan" name="kelurahan" onkeyup="this.value = this.value.toUpperCase()" class="col-md-8 form-control input-full required" data-parsley-errors-messages-disabled>
             </div>
         </form>
       </div>
@@ -894,15 +889,6 @@
 <!-- javascript body here -->
 
 <script type="text/javascript">
-$('#provinsi_id').on('change', function(){
-      if ($(this).val() != null) {
-        console.log($(this).val());
-        if($('#provinsi_nama').val() != null){
-          console.log($('#provinsi_nama').val());
-        }
-      }
-    });
-
 // btn simpanProvinsi
   $('#btn-simpanProvinsi').on('click', function(){
     if ($('#form-tambahProvinsi').parsley().validate() == true) {
@@ -1061,11 +1047,8 @@ $('#provinsi_id').on('change', function(){
         $('#header-modal').css('background-color', '#31CE36');
         $('#header-modal').css('color', '#fff');
         $('#modal-title').html('Tambah Provinsi');
-        $('#btn-simpan').html('Simpan');
-        $('#btn-simpan').attr('class', 'btn btn-success');
         $('#form-tambahProvinsi')[0].reset();
         $('#form-tambahProvinsi').parsley().validate();
-        $('#btn-simpan').attr('disabled', 'disabled');
         $('#provinsiModal').modal('show');
     });
 
@@ -1074,15 +1057,20 @@ $('#provinsi_id').on('change', function(){
         $('#header-modal').css('background-color', '#31CE36');
         $('#header-modal').css('color', '#fff');
         $('#modal-title').html('Tambah Kota');
-        $('#btn-simpan').html('Simpan');
-        $('#btn-simpan').attr('class', 'btn btn-success');
         $('#form-tambahKota')[0].reset();
         var data = $('#provinsi_id').select2('data')
-        $('#provinsiKota').val(data[0].id);
-        $('#provinsiKotaNama').val(data[0].text);
-        $('#form-tambahKota').parsley().validate();
-        $('#btn-simpan').attr('disabled', 'disabled');
-        $('#kotaModal').modal('show');
+        if(data.length > 0){
+          $('#provinsiKota').val(data[0].id);
+          $('#provinsiKotaNama').val(data[0].text);
+          $('#form-tambahKota').parsley().validate();
+          $('#kotaModal').modal('show');
+        } else {
+          swal({
+            title: "Silakan Pilih Provinsi Dulu",
+            type: 'error',
+            icon: 'error',
+        });
+      }
     });
 
   //button tambah kecamatan, menampilkan modal
@@ -1090,17 +1078,22 @@ $('#provinsi_id').on('change', function(){
         $('#header-modal').css('background-color', '#31CE36');
         $('#header-modal').css('color', '#fff');
         $('#modal-title').html('Tambah Kecamatan');
-        $('#btn-simpan').html('Simpan');
-        $('#btn-simpan').attr('class', 'btn btn-success');
         $('#form-tambahKecamatan')[0].reset();
         var data = $('#provinsi_id').select2('data')
         var data2 = $('#kota_id').select2('data')
-        $('#provinsiKotaNama2').val(data[0].text);
-        $('#kotaKecamatan').val(data2[0].id);
-        $('#kotaKecamatanNama').val(data2[0].text);
-        $('#form-tambahKecamatan').parsley().validate();
-        $('#btn-simpan').attr('disabled', 'disabled');
-        $('#kecamatanModal').modal('show');
+        if (data.length > 0 && data2.length > 0){
+          $('#provinsiKotaNama2').val(data[0].text);
+          $('#kotaKecamatan').val(data2[0].id);
+          $('#kotaKecamatanNama').val(data2[0].text);
+          $('#form-tambahKecamatan').parsley().validate();
+          $('#kecamatanModal').modal('show');
+        }  else {
+          swal({
+            title: "Silakan pilih provinsi dan kota dulu",
+            type: 'error',
+            icon: 'error',
+          });
+        }
     });
 
   //button tambah kelurahan, menampilkan modal
@@ -1108,19 +1101,24 @@ $('#provinsi_id').on('change', function(){
         $('#header-modal').css('background-color', '#31CE36');
         $('#header-modal').css('color', '#fff');
         $('#modal-title').html('Tambah Kelurahan');
-        $('#btn-simpan').html('Simpan');
-        $('#btn-simpan').attr('class', 'btn btn-success');
         $('#form-tambahKelurahan')[0].reset();
         var data = $('#provinsi_id').select2('data')
         var data2 = $('#kota_id').select2('data')
         var data3 = $('#kecamatan_id').select2('data')
-        $('#provinsiKotaNama3').val(data[0].text);
-        $('#kotaKecamatanNama2').val(data2[0].text);
-        $('#kecamatanKelurahan').val(data3[0].id);
-        $('#kecamatanKelurahanNama').val(data3[0].text);
-        $('#form-tambahKelurahan').parsley().validate();
-        $('#btn-simpan').attr('disabled', 'disabled');
-        $('#kelurahanModal').modal('show');
+        if (data.length > 0 && data2.length > 0 && data3.length > 0){
+          $('#provinsiKotaNama3').val(data[0].text);
+          $('#kotaKecamatanNama2').val(data2[0].text);
+          $('#kecamatanKelurahan').val(data3[0].id);
+          $('#kecamatanKelurahanNama').val(data3[0].text);
+          $('#form-tambahKelurahan').parsley().validate();
+          $('#kelurahanModal').modal('show');
+        } else {
+          swal({
+            title: "Silakan pilih provinsi, kota, dan kecamatan dulu",
+            type: 'error',
+            icon: 'error',
+          });
+        }
     });
 
     $('.tanggal').datepicker({
