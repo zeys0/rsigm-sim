@@ -113,11 +113,11 @@
         @endphp
         @foreach($data as $dataTindakan)
         <tr>
-            <td style="text-align: center; padding: 5px;">{{ $loop->iteration }}</td>
-            <td style="padding: 5px;">{{ $dataTindakan->nama_tindakan }}</td>
-            <td style="text-align: right; padding: 5px;">{{ number_format($dataTindakan->tarif_pembulatan) }}</td>
-            <td style="text-align: right; padding: 5px;">{{ number_format($dataTindakan->jumlah) }}</td>
-            <td style="text-align: right; padding: 5px;">{{ number_format($dataTindakan->total_tarif) }}</td>
+            <td style="width: 20px; text-align: center; padding: 5px;">{{ $loop->iteration }}</td>
+            <td style="width: 380px; padding: 5px;">{{ $dataTindakan->nama_tindakan }}</td>
+            <td style="width: 90px; text-align: right; padding: 5px;">{{ number_format($dataTindakan->tarif_pembulatan) }}</td>
+            <td style="width: 30px; text-align: right; padding: 5px;">{{ number_format($dataTindakan->jumlah) }}</td>
+            <td style="width: 90px; text-align: right; padding: 5px;">{{ number_format($dataTindakan->total_tarif) }}</td>
         </tr>
         @php
         $subTotal += $dataTindakan->total_tarif
@@ -229,7 +229,7 @@
                     <tr>
                         <td style="width: 110px;">No Rekam Medis</td>
                         <td style="width: 10px;">:</td>
-                        <td style="width: 250px;">{{ $data->logBilling->pasien->nomor_rm : '-' }}</td>
+                        <td style="width: 250px;">{{ $data->logBilling->pasien->nomor_rm }}</td>
                     </tr>
                     <tr>
                         <td style="width: 110px;">Nama</td>

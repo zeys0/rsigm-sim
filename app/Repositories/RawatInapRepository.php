@@ -112,7 +112,7 @@ class RawatInapRepository implements LogRepository
     public function insertTindakan($dataTindakan ,$masterTarif, $tarif_jenis_id)
     {
         DB::beginTransaction();
-        $pph = ($masterTarif->jasa_medis * $dataTindakan['jumlah']) * 0.05;
+        $pph = ($masterTarif->jasa_medis * $dataTindakan['jumlah']) / 2 * 0.05;
         try {
             $LogTindakanId  = LogTindakan::create(
                 [ 

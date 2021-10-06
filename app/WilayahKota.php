@@ -14,6 +14,7 @@ class WilayahKota extends Model
         'provinsi_id',
         'nama'
     ];
+    public $timestamps = false;
 
     protected $hidden = [
     ];
