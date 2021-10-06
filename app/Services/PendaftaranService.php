@@ -432,13 +432,7 @@ class PendaftaranService
                 $faskesEksternal,
             );
 
-            $checkOldId = $pasienRepository->checkOldPasienLuar($pasienId);
-
-            if(!empty($checkOldId)) {
-                $checkPasien = LogPendaftaran::where('pasien_id', $checkOldId)->where('pasien_type', 'pasien_luar')->count();
-            } else {
-                $checkPasien = LogPendaftaran::where('pasien_id', $pasienId)->count();
-            }
+            $checkPasien = LogPendaftaran::where('pasien_id', $pasienId)->count();
 
             if ($checkPasien > 1) {
                 $tarifPendaftaran = MasterTindakan::where('id', PendaftaranService::TARIF_PASIEN_LAMA_ID)->first();

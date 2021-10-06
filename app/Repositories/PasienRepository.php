@@ -199,18 +199,4 @@ class PasienRepository
             ]
         );
     }
-
-    public function checkOldPasienLuar($id)
-    {
-        try {
-            $data = Pasien::where('pasien_type', 'pasien_luar')
-                ->where('id', $id)
-                ->pluck('old_id');
-
-            return $data['0'];
-        }
-        catch (\Exception $e) {
-            return;
-        }
-    }
 }
