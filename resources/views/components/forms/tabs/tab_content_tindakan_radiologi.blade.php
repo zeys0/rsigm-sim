@@ -93,7 +93,7 @@
 @push("javascript")
 <script>
     $(document).ready(function () {
-        $('#tindakan_radiologi_id').val("{{ $teknikRadiologiList[0]->id }}").trigger('change');
+        $('#tindakan_radiologi_id').val("").trigger('change');
     });
 
     $("#btn-simpan-tindakan-radiologi").on('click', function() {
