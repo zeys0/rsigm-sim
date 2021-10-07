@@ -101,8 +101,8 @@ class PasienRepository
     {
         $defaultFormat = date('y-m-');
         $getLastNomorRm = DB::select(
-            "SELECT IFNULL(MAX(RIGHT(nomor_rm,6)),0) AS id_max 
-            FROM pasien;");
+            "SELECT IFNULL(MAX(RIGHT(nomor_rm,6)),0) AS id_max
+            FROM pasien WHERE pasien_type='pasien';");
         $resultNewNomorRm = $defaultFormat.str_pad(((int) (substr($getLastNomorRm[0]->id_max, -5)) + 1), 6, '0', STR_PAD_LEFT);
 
         return $resultNewNomorRm;
