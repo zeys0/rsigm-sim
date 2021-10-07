@@ -297,6 +297,7 @@ Route::group(
                             function () {
                                 Route::get('/', 'RekamMedisController@index');
                                 Route::get('/{id}', 'RekamMedisController@show');
+                                Route::post('/listData', 'RekamMedisController@listRekamMedis');
                                 Route::post('/dataRekamMedis', 'RekamMedisController@dataRekamMedis');
                                 Route::post('/dataRiwayatOdontogram', 'RekamMedisController@dataRiwayatOdontogram');
                             }
