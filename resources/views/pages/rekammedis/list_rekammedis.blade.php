@@ -113,8 +113,8 @@
             ],
             ajax:     {
                         headers: { "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content") },
-                        url: "{{ url('admin/rekammedis') }}",
-                        method: "GET"
+                        url: "{{ url('admin/rekammedis/listData') }}",
+                        method: "POST"
                       },
             columns:  [
                         {data: "DT_RowIndex", class: "text-center", width: "20px",  orderable: false, searchable: false },
