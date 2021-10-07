@@ -72,7 +72,9 @@
                             <span><i class="icon-user"></i>&nbsp;&nbsp;Passport :
                                 <b>{{ $pasien->passport}}</b></span><br />
                             @endif
+                            @if(isset($pekerjaan->pekerjaan))
                             <span><i class="icon-drawer"></i>&nbsp;&nbsp;{{ $pekerjaan->pekerjaan}}</span><br />
+                            @endif
                             <span><i class="icon-present"></i>&nbsp;&nbsp;{{ $pasien->tanggal_lahir}} (<span id="usia">0
                                     Tahun</span>)</span><br />
                             @if($pasien->kelamin == 'Laki-laki')
