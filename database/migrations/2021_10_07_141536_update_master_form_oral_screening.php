@@ -13,6 +13,9 @@ class UpdateMasterFormOralScreening extends Migration
      */
     public function up()
     {
+        // Ubah Type data menjadi long text
+        DB::update('ALTER TABLE `master_form` MODIFY COLUMN `fields` LONGTEXT;');
+
         // Oral Screening Umum
         DB::update(
             'update master_form set fields = ? where id = ?',
