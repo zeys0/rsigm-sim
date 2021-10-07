@@ -9,6 +9,7 @@ use App\Models\LogType;
 use App\Models\StatusTransaksi;
 use App\Repositories\LogOralScreeningRepository;
 use App\Repositories\RiwayatPasienRepository;
+use App\Repositories\LogTindakanRepository;
 use Illuminate\Http\Request;
 use Auth;
 use DB;
@@ -18,10 +19,11 @@ class OralScreeningService
     protected $riwayatPasienRepository;
     protected $logOralScreeningRepository;
 
-    public function __construct(RiwayatPasienRepository $riwayatPasienRepository, LogOralScreeningRepository $logOralScreeningRepository)
+    public function __construct(RiwayatPasienRepository $riwayatPasienRepository, LogOralScreeningRepository $logOralScreeningRepository, LogTindakanRepository $logTindakanRepository)
     {
         $this->riwayatPasienRepository = $riwayatPasienRepository;
         $this->logOralScreeningRepository = $logOralScreeningRepository;
+        $this->logTindakanRepository = $logTindakanRepository;
     }
 
     /**
@@ -125,9 +127,22 @@ class OralScreeningService
 
         if (isset($request->finalize)) {
             DB::update(
-                "UPDATE riwayat_pasien SET log_status='Done' 
+                "UPDATE riwayat_pasien SET log_status='Done'
                 WHERE log_type='Oral Screening' AND log_table='log_oral_screening' AND log_id=$logOralScreeningId;"
             );
+        }
+
+        // Simpan Tindakan
+        if (isset($request->tindakan_id) && $request->biaya_tindakan>0) {
+            if (empty($request->tenaga_medis_id) || empty($request->sebagai)) {
+                $response   = array(
+                    'status'        => false,
+                    'message'       => 'Mohon, masukan nama atau status tenaga medis',
+                );
+                return response()->json($response);
+            }
+            $logTindakanRepository = new LogTindakanRepository;
+            $logTindakanRepository->simpanTindakan($request, 'Oral Screening', 'log_oral_screening', $request->oral_screening_id);
         }
 
         if (isset($request->diagnosa_id)) {
@@ -135,10 +150,10 @@ class OralScreeningService
             $diagnosaId     = $request->diagnosa_id;
 
             DB::delete(
-                "DELETE FROM log_odontogram_detail 
+                "DELETE FROM log_odontogram_detail
                 WHERE log_odontogram_id IN (
-                    SELECT id FROM log_odontogram 
-                    WHERE log_type='Oral Screening' 
+                    SELECT id FROM log_odontogram
+                    WHERE log_type='Oral Screening'
                     AND log_id=$logOralScreeningId
                     AND keterangan='Odontogram'
                 );
@@ -168,10 +183,10 @@ class OralScreeningService
             $keteranganMukosa   = $request->keterangan_mukosa;
 
             DB::delete(
-                "DELETE FROM log_odontogram_detail 
+                "DELETE FROM log_odontogram_detail
                 WHERE log_odontogram_id IN (
-                    SELECT id FROM log_odontogram 
-                    WHERE log_type='Oral Screening' 
+                    SELECT id FROM log_odontogram
+                    WHERE log_type='Oral Screening'
                     AND log_id=$logOralScreeningId
                     AND keterangan='Mukosa'
                 );
