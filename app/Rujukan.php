@@ -11,6 +11,7 @@ class Rujukan extends Model
 
     protected $fillable = [
         'id',
+        'dokter_asal_id',
         'riwayat_pasien_asal_id',
         'riwayat_pasien_rujukan_id',
         'dokter_id',
@@ -26,6 +27,11 @@ class Rujukan extends Model
     public function riwayat_pasien_rujukan()
     {
         return $this->belongsTo('App\RiwayatPasien', 'riwayat_pasien_rujukan_id', 'id');
+    }
+
+    public function dokter_asal()
+    {
+        return $this->belongsTo('App\Karyawan', 'dokter_asal_id', 'id');
     }
 
     public function dokter()

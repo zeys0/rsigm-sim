@@ -1,0 +1,283 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Users;
+use App\MasterTindakan;
+use App\MasterSpesialis;
+use App\MasterSpesialisTindakan;
+
+use App\Repositories\RiwayatPasienRepository;
+use App\Repositories\LogSpesialisRepository;
+
+use App\Services\DatatableService;
+use App\Services\SpesialisService;
+
+use Illuminate\Http\Request;
+use App\Http\Responses\SpesialisFormResponse;
+use App\MasterTarif;
+use Illuminate\Support\Facades\DB;
+use Yajra\DataTables\Facades\DataTables;
+
+class SpesialisController extends Controller
+{
+    public function index()
+    {
+        return view('pages.spesialis.spesialis_list');
+    }
+
+    public function list(Request $request, DatatableService $datatableService, LogSpesialisRepository $logSpesialisRepository)
+    {
+        $data = $logSpesialisRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir);
+        return $datatableService->logTransaction(
+            $data,
+            function ($datum) {
+                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
+            }
+        );
+    }
+
+    public function show($id, LogSpesialisRepository $logSpesialisRepository, RiwayatPasienRepository $riwayatPasienRepository)
+    {
+        $spesialis = $logSpesialisRepository->get($id);
+
+        return new SpesialisFormResponse(
+            $spesialis,
+            $riwayatPasienRepository->get('Spesialis', $id)
+        );
+    }
+
+    /**
+     * Update data spesialis.
+     *
+     * @param Request $request
+     * @param SpesialisService $spesialisService
+     *
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function update(Request $request, SpesialisService $spesialisService)
+    {
+        return $spesialisService->update($request);
+    }
+
+    public function indexHalaman()
+    {
+        $tindakanList = MasterTindakan::get(['id', 'type', 'tindakan']);
+        return view('pages.spesialis.halaman_spesialis', compact('tindakanList'));
+    }
+
+    public function dataHalaman()
+    {
+        $dataHalamanSpesialis = MasterSpesialis::withCount('masterSpesialisTindakan')
+            ->with('masterSpesialisTindakan.masterTindakan')->get();
+        return DataTables::of($dataHalamanSpesialis)
+            ->addColumn(
+                'action', 
+                function ($data) {
+                    return     '<div class="btn-group">
+                                <button type="button" id="btn-ubah" class="btn btn-xs btn-warning" 
+                                    data-id="'      . $data->id               . '" 
+                                    data-kode="'      . $data->kode               . '" 
+                                    data-nama="'      . $data->nama               . '" 
+                                    data-namatindakan="'      . $data->nama_tindakan               . '" 
+                                    ><i class="icon-note"></i></button> 
+                                <button id="btn-hapus" class="btn btn-xs btn-danger" 
+                                    data-id="'      . $data->id               . '" 
+                                    ><i class="icon-trash"></i></button>  
+                            </div>';
+                }
+            ) 
+            ->addIndexColumn()
+            ->make(true);
+    }
+
+    public function storeHalaman(Request $request)
+    {  
+        $this->validate(
+            $request, 
+            [
+                'kode' => 'required|unique:master_spesialis,kode',
+                'nama' => 'required',        
+            ]
+        );
+
+        try {
+            
+            DB::beginTransaction(); 
+            $masterSpesialisId = MasterSpesialis::create(
+                [
+                    'kode'       => $request->kode,
+                    'nama'       => $request->nama,
+                    'keterangan' => 'Keterangan'
+                ]
+            )->id;
+
+            for ($i=0; $i<count($request->tindakanList); $i++) { 
+                MasterSpesialisTindakan::create(
+                    [
+                        'master_spesialis_id' => $masterSpesialisId,
+                        'master_tindakan_id'  => $request->tindakanid[$i],
+                    ]
+                );
+            }
+            DB::commit();
+            $response = [
+                'status' => true,
+                'message' => 'Berhasil menyimpan data'
+            ];
+        } catch(\Exception $e) {            
+            DB::rollback();
+            $response = [
+                'status' => false,
+                'message' => 'Gagal menyimpan data'
+            ];
+            throw $e;
+        }
+
+        return response()->json($response);
+
+    }
+
+    public function updateHalaman(Request $request)
+    {
+        try {
+
+            DB::beginTransaction();
+            MasterSpesialisTindakan::where('master_spesialis_id', $request->id)->delete();
+            MasterSpesialis::where('id', $request->id)->update(
+                [
+                    'kode' => $request->kode, 
+                    'nama' => $request->nama
+                ]
+            );
+            for ($i=0; $i<count($request->tindakanList); $i++) { 
+                MasterSpesialisTindakan::create(
+                    [
+                        'master_spesialis_id' => $request->id,
+                        'master_tindakan_id'  => $request->tindakanid[$i],
+                    ]
+                );
+            }
+            DB::commit();
+            $response = [
+                'status' => true,
+                'message' => 'Berhasil menyimpan data'
+            ];
+        }catch(\Exception $e) {
+            DB::rollback();
+            $response = [
+                'status' => false,
+                'message' => 'Gagal menyimpan data'
+            ];
+            throw $e;
+        }
+
+        return response()->json($response);
+    }
+
+    public function getDataHalaman(Request $request)
+    {
+        $data = MasterSpesialisTindakan::where('master_spesialis_id', $request->id)->with('masterTindakan')->get('master_tindakan_id');
+        $result = [
+            'data' => $data
+        ]; 
+
+        return response()->json($result);
+    }
+
+    public function deleteHalaman(Request $request)
+    {
+        try {
+            
+            DB::beginTransaction(); 
+            $checkDataRelasi = Users::where('spesialis_id', $request->id)->count();
+            if ($checkDataRelasi > 0) {
+                $response = [
+                    'status'  => false, 
+                    'message' => 'Data yang akan terhapus telah teralasi dengan data lain'
+                ];
+                return response()->json($response);
+            }
+            MasterSpesialis::where('id', $request->id)->delete();
+            MasterSpesialisTindakan::where('master_spesialis_id', $request->id)->delete();
+
+            DB::commit();
+            $response = [
+                'status' => true,
+                'message' => 'Berhasil menghapus data'
+            ];
+        } catch(\Exception $e) {            
+            DB::rollback();
+            $response = [
+                'status' => false,
+                'message' => 'Gagal menghapus data'
+            ];
+            throw $e;
+        }
+
+        return response()->json($response);
+    }
+
+    public function dataTindakanSpesialis(Request $request)
+    {
+        $dokterInfo  = Users::where('id', $request->tenagaMedisId)->first();
+        $isDokterSpesialist = DB::select(
+            "SELECT mst.master_spesialis_id
+            FROM users u 
+                INNER JOIN master_spesialis ms ON u.spesialis_id=ms.id 
+                INNER JOIN master_spesialis_tindakan mst ON mst.master_spesialis_id=ms.id
+            WHERE u.id=$request->tenagaMedisId AND mst.master_tindakan_id=$request->tindakanId 
+                AND mst.deleted_at IS NULL;"
+        );
+        $isUnitSpesialist = DB::select(
+            "SELECT id FROM master_unit WHERE tarif_jenis_id = 2 AND deleted_at IS NULL;"
+        );
+
+        // Pengecekan syarat spesialis
+        if ($dokterInfo->tipe == 'Mahasiswa') {
+            $listTarifTindakan = MasterTarif::where('tindakan_id', $request->tindakanId)
+                ->where('tarif_jenis_id', 3) // Jenis Tarif untuk DGM adalah 3
+                ->where('deleted_at', null)
+                ->with(['jenisTarif', 'masterTindakan'])
+                ->first();
+        } else {
+            if ($dokterInfo->spesialis_id == null) {
+                $listTarifTindakan = MasterTarif::where('tindakan_id', $request->tindakanId)
+                    ->where('tarif_jenis_id', 1) // Jenis Tarif untuk Umum adalah 1
+                    ->where('deleted_at', null)
+                    ->with(['jenisTarif', 'masterTindakan'])
+                    ->first();
+            } else {
+                if (count($isDokterSpesialist)>0 && count($isUnitSpesialist)>0) {
+                    // kedua syarat terpenuhi maka spesialist
+                    $listTarifTindakan = MasterTarif::where('tindakan_id', $request->tindakanId)
+                        ->where('tarif_jenis_id', 2) // Jenis Tarif untuk Spesialis adalah 1
+                        ->where('deleted_at', null)
+                        ->with(['jenisTarif', 'masterTindakan'])
+                        ->first();
+                } else {
+                    $listTarifTindakan = MasterTarif::where('tindakan_id', $request->tindakanId)
+                        ->where('tarif_jenis_id', 1) // Jenis Tarif untuk Umum adalah 1
+                        ->where('deleted_at', null)
+                        ->with(['jenisTarif', 'masterTindakan'])
+                        ->first();
+                }
+            }
+        }
+        
+        $response = [
+            'isDokterSpesialis' => count($isDokterSpesialist)>0 ? TRUE : FALSE,
+            'checkDokterSpesialis' => $isDokterSpesialist,
+            'isUnitSpesialis' => count($isUnitSpesialist)>0 ? TRUE : FALSE,
+            'checkUnitSpesialis' => $isUnitSpesialist,
+            'dokterInfo' => $dokterInfo,
+            'listTarifTindakan' => $listTarifTindakan
+        ];
+        return response()->json($response);
+    }
+
+    public function deleteResep(Request $request, SpesialisService $spesialisService)
+    {
+        return $spesialisService->deleteResep($request);
+    }
+}

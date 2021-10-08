@@ -33,24 +33,21 @@
     <link rel="stylesheet" href="{{ asset('atlantis/css/atlantis.css') }}">
 
     <style type="text/css">
-        .login_page {
-            background-image: url("{{ asset('atlantis/img/bg-3.jpg') }}");
-            background-repeat: no-repeat;
-            background-size: cover;
-            height: auto;
-        }
+      .login_page {
+        background-image: url("{{ asset('atlantis/img/bg-3.jpg') }}");
+        background-repeat: no-repeat;
+        background-size: cover;
+        height: auto;
+      }
 
-        .box_login {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            width: 30em;
-            height: 18em;
-            margin-top: -18em;
-            /*set to a negative number 1/2 of your height*/
-            margin-left: -15em;
-            /*set to a negative number 1/2 of your width*/
-        }
+      .box_login {
+        position: fixed;
+        top: 15%;
+        left: 50%;
+        width: 30em;
+        height: 18em;
+        margin-left: -15em;
+      }
     </style>
 </head>
 
@@ -58,17 +55,17 @@
     <div class="wrapper">
         <div id="overlay"></div>
         <center>
-            <div class="box_login" style="max-width: 400px;">
+            <div class="box_login" style="max-width: 350px;">
                 <form id="form-login" method="post" action="{{ url('login') }}">
                     {{ csrf_field() }} {{ method_field('POST') }}
                     <div>
                         <center>
                             <img src="{{ asset('assets\img\logo.png') }}" style="height: 100px; width: 100px;">
-                            <br><br>
+                            <br>
                             <span style="font-size: 20px;">RSIGM Sultan Agung</span>
-                            <br><br>
+                            <br>
                             <span>Silahkan login untuk mengakses aplikasi</span>
-                            <br><br>
+                            <br>
                         </center>
                     </div>
                     <div class="form-group">
@@ -89,7 +86,7 @@
                                 placeholder="Password" autocomplete="off">
                         </div>
                     </div>
-                    <div class="form-group" style="font-size: 14px; font-weight: bold; margin-bottom: 15px;">
+                    <div class="form-group" style="font-size: 14px; font-weight: bold; margin-bottom: 10px;">
                         <div class="form-check">
                             <label class="form-check-label float-left">
                                 <input class="form-check-input" type="checkbox" value="">

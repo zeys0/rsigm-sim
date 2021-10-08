@@ -4,19 +4,21 @@ namespace App\Http\Controllers;
 
 use App\Repositories\LogIgdRepository;
 use App\Repositories\KaryawanRepository;
+use App\Repositories\MahasiswaRepository;
 use App\Repositories\PasienRepository;
 use App\Repositories\RiwayatPasienRepository;
 use App\Services\DatatableService;
 use Illuminate\Http\Request;
 use App\Http\Responses\SelectOptionResponse;
 use App\Http\Responses\IgdFormResponse;
+use App\Karyawan;
 use App\Services\IgdService;
 use App\Pasien;
 use App\LogIgd;
 
 class IgdController extends Controller
 {
-    public function index()
+    public function index() 
     {
         $data['app'] = $this->app;
 
@@ -33,38 +35,46 @@ class IgdController extends Controller
 
     public function getLogIgd(Request $request, LogIgdRepository $igdRepository, DatatableService $datatableService)
     {
-        $logIgdList = $igdRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir);
-
-        return $datatableService->logTransaction($logIgdList, function ($datum) {
-            return url('/pendaftaran/'.$datum->log_pendaftaran_id);
-        });
+        if ($request->status_finalisasi == "All") {
+            $logIgdList = $igdRepository->getByDate();
+        } else {
+            $logIgdList = $igdRepository->getByDateWithStatus($request->status_finalisasi);
+        }
+        return $datatableService->logTransaction(
+            $logIgdList,
+            function ($datum) {
+                return url('/pendaftaran/' . $datum->log_pendaftaran_id); 
+            }
+        );
     }
 
     public function update(Request $request, IgdService $igdService)
     {
-        $response = $igdService->updateLogIgd($request);
-
-        return redirect('igd')->with('info', $response);
+        return $igdService->update($request);
     }
 
-    public function dataDetailPasien(Request $request)
+    public function getLogReport(Request $request, LogIgdRepository $igdRepository, DatatableService $datatableService)
     {
-        $dataDetailPasien = Pasien::where('id', '=', $request->id)->first();
+        $logIgdList = $igdRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->pasien_id, $request->status_finalisasi);
 
-        return response()->json($dataDetailPasien);
+        return $datatableService->logTransaction(
+            $logIgdList,
+            function ($datum) {
+                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
+            }
+        );
+    } 
+
+    public function report()
+    {
+        $dokterList = Karyawan::where('tipe', '=', 'Dokter')->get();
+        $pasienListId = logIgd::distinct()->get('pasien_id');
+        $pasienList = Pasien::whereIn('id', $pasienListId)->get();
+        return view('pages.igd.report_igd', compact('dokterList', 'pasienList'));
     }
 
-    public function dataPasienSelectOption(Request $request, PasienRepository $pasienRepository)
+    public function deleteResep(Request $request, IgdService $igdService)
     {
-        $dataPasienSelectOption = $pasienRepository->getPasienByName($request->q, $request->page);
-
-        return new SelectOptionResponse($dataPasienSelectOption);
-    }
-
-    public function dataDokterSelectOption(Request $request, KaryawanRepository $karyawanRepository)
-    {
-        $dataDokterSelectOption = $karyawanRepository->getDokterByName($request->q, $request->page);
-
-        return new SelectOptionResponse($dataDokterSelectOption);
+        return $igdService->deleteResep($request);
     }
 }

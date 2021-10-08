@@ -4,18 +4,32 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Pasien;
+use DB;
 
 class HomeController extends Controller
 {
     public function index()
     {
-        return view('dashboard');
+        $data['kamar']  = DB::select(
+            "SELECT a.`type`,b.nomor,IFNULL(c.`status`,'Tersedia') as status_ketersediaan FROM kamar_type a 
+            INNER JOIN kamar b ON a.id=b.kamar_type_id
+            LEFT JOIN log_rawat_inap c ON b.id=c.kamar_id AND c.`status`='Ready'
+            ORDER BY a.`type`,b.nomor;"
+        );
+
+        $data['listPenyakit'] = DB::select(
+            "SELECT count(a.diagnosa_id) as jumlah, c.diagnosa as diagnosa, c.kode_diagnosa as kode FROM log_odontogram_detail a
+            INNER JOIN log_odontogram b ON a.log_odontogram_id = b.id
+            RIGHT JOIN master_diagnosa c ON a.diagnosa_id = c.id WHERE b.keterangan = 'Odontogram' GROUP BY diagnosa, kode ORDER BY jumlah DESC
+            LIMIT 10;"
+        );
+        return view('dashboard', $data);
     }
 
     public function testForm(Request $request)
     {
         $data['pasien'] = Pasien::where('id', '=', $request->id)->first();
-
+        
         return view('pages.pasien.form_kunjungan_pasien', $data);
     }
 }

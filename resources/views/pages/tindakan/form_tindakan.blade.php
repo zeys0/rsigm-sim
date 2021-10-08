@@ -1,0 +1,231 @@
+<div class="col-12">
+    <input type="hidden" name="log_id" value="{{$riwayatPasien->log_id}}">
+    <input type="hidden" name="unit_id" value="{{$riwayatPasien->unit_id}}">
+    <div class="form-group form-inline">
+        <label class="col-form-label col-md-3 col-12" style="text-align: left;">Layanan / Tindakan</label>
+        <div class="col-md-9 col-12">
+            <select id="tindakan_id-{{ $RiwayatId }}" name="tindakan_id"
+                class="form-control input-full required select2" style="width: 100%;" 
+                onchange="spesialis{{$RiwayatId}}()">
+                @foreach($tindakanList as $tindakanList1)
+                <option value="{{ $tindakanList1->id }}">{{ $tindakanList1->tindakan }}</option>
+                @endforeach
+            </select>
+        </div>
+    </div> 
+    @if ($riwayatPasien->unit_id==20)
+        <div class="form-group form-inline">
+            <label class="col-form-label col-md-3 col-12" style="text-align: left;">Tenaga Medis</label>
+            <div class="col-md-9 col-12" id="tenaga_medis-{{ $RiwayatId }}">
+            <div class="input-group layanan" style="display: flex;">
+                <div style="flex-grow: 2; padding-right: 5px;">
+                    <input type="hidden" name="tenaga_medis_id[]" class="tenaga-medis-utama-{{$riwayatPasien->id}}"" value="{{$finalisasi->mahasiswa_id}}"/>
+                    <input type="text" class="form-control input-full tindakan style="width: 100%;" value="{{$finalisasi->mahasiswa->name}}" readonly/>
+                </div>
+                <div style="flex-grow: 2; padding-left: 5px;">
+                    <input type="hidden" name="sebagai[]" value="Dokter Gigi Muda"/>
+                    <input type="text" class="form-control input-full sebagai" style="width: 100%;" value="Dokter Gigi Muda" readonly/>
+                </div>
+            </div>
+            </div>
+        </div>
+    @else 
+        <div class="form-group form-inline">
+            <label class="col-form-label col-md-3 col-12" style="text-align: left;">Tenaga Medis</label>
+            <div class="col-md-9 col-12" id="tenaga_medis-{{ $RiwayatId }}">
+            <div class="input-group layanan" style="display: flex;">
+                <div class="input-group-prepend">
+                    <button class="btn btn-default btn-border"
+                        type="button"
+                        onclick="addKaryawanList('tenaga_medis-{{$riwayatPasien->id}}');">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                <div style="flex-grow: 2; flex-basis: 5em; padding-right: 5px;">
+                    <select id="tenaga_medis_id-{{$riwayatPasien->id}}" name="tenaga_medis_id[]" class="form-control input-full select2 tindakan tenaga-medis-utama-{{$riwayatPasien->id}}" style="width: 100%;display:block;" required onchange="spesialis{{$RiwayatId}}(this);">
+                        @foreach($tenagaMedisList as $medis)
+                            <option value="{{ $medis->id }}" {{$finalisasi->dokter_id == $medis->id  ? 'selected' : ''}}> {{ $medis->name }} </option> 
+                        @endforeach
+                    </select>
+                </div>
+                <div style="flex-grow: 2; flex-basis: 5em; padding-left: 5px;">
+                    <select id="sebagai-{{$riwayatPasien->id}}" name="sebagai[]" class="form-control input-full select2 sebagai" style="width: 100%;display:block;" required>
+                        <option value="Dokter Umum" {{$finalisasi->sebagai == "Dokter Umum"  ? 'selected' : ''}}>Dokter Umum </option>
+                        <option value="Dokter Spesialis" {{$finalisasi->sebagai == "Dokter Spesialis"  ? 'selected' : ''}}>Dokter Spesialis</option> 
+                        <option value="Perawat" {{$finalisasi->sebagai == "Perawat"  ? 'selected' : ''}}>Perawat</option>
+                    </select>
+                </div>
+            </div>
+            </div>
+        </div>
+    @endif
+    <div class="form-group form-inline">
+        <label class="col-form-label col-md-3 col-12" style="text-align: left;">Jumlah</label>
+        <div class="col-md-9 col-12">
+            <input type="number" id="jumlah-tindakan-{{ $RiwayatId }}" name="jumlah" class="form-control input-full required" placeholder="Jumlah"  min="1" value="1" onkeyup="spesialis{{$RiwayatId}}()" onclick="spesialis{{$RiwayatId}}()" />
+        </div>
+    </div>
+    <div class="form-group form-inline">
+        <label class="col-form-label col-md-3 col-12" style="text-align: left;">Total Biaya</label>
+        <div class="col-md-9 col-12">
+            <input type="text" id="biaya-tindakan-{{ $RiwayatId }}" name="biaya_tindakan" class="form-control input-full required" placeholder="Biaya" value="0" style="font-weight: bold;" readonly/>
+            <input type="hidden" id="informasi-biaya-tindakan-{{ $RiwayatId }}" name="informasi_biaya_tindakan" value=""/>
+        </div>
+    </div>
+    <div class="form-group form-inline">
+        <label class="col-form-label col-md-3 col-12" style="text-align: left;">Keterangan</label>
+        <div class="col-md-9 col-12">
+            <textarea id="keterangan-tindakan-{{ $RiwayatId }}" name="keterangan_tindakan"
+                class="form-control input-full required" placeholder="Keterangan" rows="3"
+                style="width: 100%;"></textarea>
+        </div>
+    </div>
+</div>
+<div class="col-12">
+    <button type="button" class="btn btn-success float-right" onclick="submit_form('form-{{ $RiwayatId }}');"
+        style="margin-right: 20px;" @if($status == 'Done') disabled="disabled" @endif>Simpan Tindakan</button>
+</div>
+<div class="col-12">
+    <div class="dropdown-divider"></div> 
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('#tindakan_id-{{ $RiwayatId }}').val('').trigger('change');
+    });
+
+    function addKaryawanList(targetAppend) {
+        var action = "addKaryawanList('tenaga_medis-{{$riwayatPasien->id}}')";
+        var karyawanList =  '<div class="input-group layanan" style="display:flex; margin-top: 10px;">' +
+                                '<div class="input-group-prepend">' +
+                                    '<button class="btn btn-default btn-border" type="button" onclick="$(this).parent(\'div\').parent(\'div\').remove();">' +
+                                        '<i class="fas fa-minus"></i>' +
+                                    '</button>' +
+                                '</div>' +
+                                '<div style="flex-grow:2;flex-basis: 5em; padding-right: 5px;">' +
+                                    '<select name="tenaga_medis_id[]" class="form-control input-full select2 tindakan" style="width: 100%;" required onchange="spesialis{{$RiwayatId}}(this);">' +
+                                        '@foreach($tenagaMedisList as $medis)' +
+                                            '<option value="{{ $medis->id }}">{{ $medis->name }}</option>' +
+                                        '@endforeach' +
+                                    '</select>' +
+                                '</div>' +
+                                    '<div style="flex-grow:2;flex-basis: 5em; padding-left: 5px;">' +
+                                        '<select name="sebagai[]" class="form-control input-full select2 sebagai" style="width: 100%;" required>' +
+                                            '<option value="Dokter Umum">Dokter Umum</option>' +
+                                            '<option value="Dokter Spesialis">Dokter Spesialis</option>' +
+                                            '<option value="Perawat">Perawat</option>' +
+                                        '</select>' +
+                                    '</div>' +
+                                '</div>' +
+                            '</div>';
+        $('#' + targetAppend).append(karyawanList);
+        $('.select2').select2({
+            placeholder: {
+                text: 'Select an option',
+                allowClear: true,
+            }, 
+        });
+        $('.select2').trigger('change');
+    };
+
+    function spesialis{{$RiwayatId}}() {
+        let tindakan = $('#tindakan_id-{{ $RiwayatId }}').val();
+        let tenagaMedis = $('.tenaga-medis-utama-{{$riwayatPasien->id}}').val();
+        if(tindakan == null || tenagaMedis == null) {
+            // nothing
+        } else {
+            $.ajax({
+                type: 'ajax',
+                method: 'GET',
+                url: '{{ action("SpesialisController@dataTindakanSpesialis") }}',
+                data: {
+                    "_token"     : "{{ csrf_token() }}",
+                    "tindakanId"   : tindakan, 
+                    "tenagaMedisId": tenagaMedis 
+                },
+                async: true,
+                dataType: 'json',
+                success: function (response) {
+                    if (response.listTarifTindakan==null) {
+                        swal('Tarif tindakan belum disetting!', '', 'warning');
+                        $('#biaya-tindakan-{{ $RiwayatId }}').val(0);
+                        $('#informasi-biaya-tindakan-{{ $RiwayatId }}').val('');
+                    } else {
+                        let jumlah = $('#jumlah-tindakan-{{ $RiwayatId }}').val();
+                        var biaya = parseInt(jumlah) * parseInt(response.listTarifTindakan.tarif_pembulatan);
+                        $('#biaya-tindakan-{{ $RiwayatId }}').val(biaya);
+                        $('#informasi-biaya-tindakan-{{ $RiwayatId }}').val(JSON.stringify(response.listTarifTindakan));
+                        $('#sebagai-{{$riwayatPasien->id}}').val(response.listTarifTindakan.jenis_tarif.nama_alias).trigger('change');
+                    }
+                    
+                },
+                error: function (response) {
+                    swal({
+                        title: response.message,
+                        type: 'error',
+                        icon: 'error'
+                    });
+                }
+            });
+        }
+    }
+
+    function deleteTindakan(id)
+        {
+            swal({
+                title: 'Hapus data',
+                text: "Apakah anda yakin akan menghapus data ini ?",
+                type: 'warning',
+                icon: "warning",
+                showLoaderOnConfirm: true,
+                buttons: {
+                    cancel: {
+                        visible: true,
+                        text: 'Batal',
+                        className: 'btn btn-warning'
+                    },
+                    confirm: {
+                        text: 'Hapus',
+                        className: 'btn btn-danger'
+                    }
+                }
+            }).then((Delete) => {
+                if(Delete) {
+                    $.ajax({
+                        type: 'ajax',
+                        method: 'POST',
+                        url: '{{ url("deleteTindakan") }}',
+                        data: {
+                            "_token" : "{{ csrf_token() }}",
+                            "id"     : id, 
+                        },
+                        async: true,
+                        dataType: 'json',
+                        success: function (response) {
+                            if (response.status) {
+                                swal({
+                                    title: response.message,
+                                    type: 'success',
+                                    icon: 'success'
+                                });
+                            } else {
+                                swal({
+                                    title: response.message,
+                                    type: 'error',
+                                    icon: 'error'
+                                });
+                            }
+                            window.location.reload();                        
+                        },
+                        error: function (response) {
+                            swal({
+                                title: response.message,
+                                type: 'error',
+                                icon: 'error'
+                            });
+                        }
+                    });
+                }
+            })
+        }
+</script>

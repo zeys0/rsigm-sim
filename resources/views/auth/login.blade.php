@@ -33,24 +33,32 @@
     <link rel="stylesheet" href="{{ asset('atlantis/css/atlantis.css') }}">
 
     <style type="text/css">
-        .login_page {
-            background-image: url("{{ asset('atlantis/img/bg-3.jpg') }}");
-            background-repeat: no-repeat;
-            background-size: cover;
-            height: auto;
-        }
+    .login_page {
+        background-image: url("{{ asset('atlantis/img/bg-3.jpg') }}");
+        background-repeat: no-repeat;
+        background-size: cover;
+        height: auto;
+    }
 
-        .box_login {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            width: 30em;
-            height: 18em;
-            margin-top: -18em;
-            /*set to a negative number 1/2 of your height*/
-            margin-left: -15em;
-            /*set to a negative number 1/2 of your width*/
-        }
+    .box_login {
+        position: fixed;
+        top: 15%;
+        left: 50%;
+        width: 30em;
+        height: 18em;
+        margin-left: -15em;
+    }
+
+    @media only screen and (max-width: 726px) {
+    .box_login {
+        position: absolute;
+        top: 15%;
+        left: 50%;
+        width: 24em;
+        height: 10em;
+        margin-left: -12em;
+    }
+    }
     </style>
 </head>
 
@@ -58,17 +66,17 @@
     <div class="wrapper">
         <div id="overlay"></div>
         <center>
-            <div class="box_login" style="max-width: 400px;">
+            <div class="box_login" style="max-width: 350px;">
                 <form id="form-login" method="post" action="{{ url('login') }}">
                     {{ csrf_field() }}
                     <div>
-                        <center>
-                            <img src="{{ asset('assets\img\logo.png') }}" style="height: 100px; width: 100px;">
-                            <br><br>
-                            <span style="font-size: 20px;">RSIGM Sultan Agung</span>
-                            <br><br>
-                            <span>Silahkan login untuk mengakses aplikasi</span>
-                            <br><br>
+                      <center>
+                        <img src="{{ asset('assets\img\logo.png') }}" style="height: 100px; width: 100px;">
+                        <br>
+                        <span style="font-size: 20px;">RSIGM Sultan Agung</span>
+                        <br>
+                        <span>Silahkan login untuk mengakses aplikasi</span>
+                        <br>
                         </center>
                     </div>
                     <div class="form-group">
@@ -76,12 +84,12 @@
                             <span class="input-icon-addon">
                                 <i class="icon-user"></i>
                             </span>
-                            <input id="email" type="text"
-                                class="form-control{{ $errors->has('email') ? ' is-invalid' : '' }}" name="email"
-                                value="{{ old('email') }}" placeholder="Email" required autofocus>
-                            @if ($errors->has('email'))
+                            <input id="username" type="text"
+                                class="form-control{{ $errors->has('username') ? ' is-invalid' : '' }}" name="username"
+                                value="{{ old('username') }}" placeholder="Username" required autofocus>
+                            @if ($errors->has('username'))
                             <span class="invalid-feedback" role="alert">
-                                <strong>{{ $errors->first('email') }}</strong>
+                                <strong>{{ $errors->first('username') }}</strong>
                             </span>
                             @endif
                         </div>
@@ -101,7 +109,7 @@
                             @endif
                         </div>
                     </div>
-                    <div class="form-group" style="font-size: 14px; font-weight: bold; margin-bottom: 15px;">
+                    <div class="form-group" style="font-size: 14px; font-weight: bold; margin-bottom: 10px;">
                         <div class="form-check">
                             <label class="form-check-label float-left">
                                 <input class="form-check-input" id="remember" type="checkbox"
@@ -119,15 +127,13 @@
                     </div>
                     <div>
                         <div>SIM RSIGM Sultan Agung - © 2019</div>
-                        <div>Version 0.2.0</div>
+                        <div>Version 0.4.4</div>
                         <div>Tampilan Terbaik Gunakan 
-                        <a style="color:#536c79;text-decoration: underline;" href="https://www.google.com/chrome/browser/desktop/" target="blank">Google Chrome</a> 
-                        Terbaru
+                            <a style="color:#536c79;text-decoration: underline;" href="https://www.google.com/chrome/browser/desktop/" target="blank">Google Chrome</a> 
+                            Terbaru
                         </div>
                     </div>
-
             </div>
-
             </form>
         </center>
     </div>

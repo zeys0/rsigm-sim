@@ -3,7 +3,9 @@
 
 namespace App\Repositories;
 
+use DB;
 use App\Karyawan;
+use App\Users;
 use Illuminate\Http\Request;
 
 class KaryawanRepository
@@ -16,14 +18,18 @@ class KaryawanRepository
      * @param int $offset
      * @return mixed
      */
-    public function getDokterByName(string $query, int $limit, int $offset = 0)
+    public function getDokterByName(string $query = null, int $limit, int $offset = 0)
     {
-        return Karyawan::select('id', 'nomor_induk', 'tipe', 'nama')
-            ->where('tipe', '=', 'Dokter')
-            ->where(DB::raw('UPPER(nama)'), 'like', '%'.strtoupper($query).'%')
-            ->offset($offset)
-            ->limit($limit)
-            ->get();
+        if ( $query ) {
+            return Karyawan::select('id', 'username', 'tipe', 'name')
+                        ->where('tipe', '=', 'Dokter')
+                        ->where(DB::raw('UPPER(name)'), 'like', '%' . strtoupper($query) . '%')
+                        ->orderBy('name', 'ASC')
+                        ->offset($offset)
+                        ->limit($limit)
+                        ->get();
+        }
+        
     }
 
     public function getAllDokter()
@@ -36,9 +42,48 @@ class KaryawanRepository
         $optionsMapper = function ($dokter) {
             return [
                 'value' => $dokter['id'],
-                'label' => $dokter['nama'],
+                'label' => $dokter['name'],
             ];
         };
         return array_map($optionsMapper, $this->getAllDokter()->toArray());
+    }
+
+    public function getAllPerawat()
+    {
+        return Karyawan::where('tipe', '=', 'Perawat')->get();
+    }
+
+    public function getPerawatbyName(string $query, int $limit, int $offset = 0)
+    {
+        return Karyawan::select('id', 'username', 'tipe', 'name')
+            ->where('tipe', '=', 'Perawat')
+            ->where(DB::raw('UPPER(name)'), 'like', '%' . strtoupper($query) . '%')
+            ->offset($offset)
+            ->limit($limit)
+            ->get();
+    }
+
+    public function getAllPerawatAsOptions()
+    {
+        $optionsMapper = function ($perawat) {
+            return [
+                'value' => $perawat['id'],
+                'label' => $perawat['name']
+            ];
+        };
+        return array_map($optionsMapper, $this->getAllPerawat()->toArray());
+    }
+
+    /**
+     * Get semua tenaga medis
+     * 
+     * @param none
+     * 
+     * @return mixed
+     */
+    public function getTenagaMedis()
+    {
+        return Users::where('deleted_at', '=', null)
+            ->where('tipe', '!=', 'Karyawan')->where('tipe', '<>', 'Mahasiswa')->get();
     }
 }

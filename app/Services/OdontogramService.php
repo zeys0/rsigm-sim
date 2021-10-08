@@ -1,0 +1,70 @@
+<?php
+
+namespace App\Services;
+
+use App\LogOdontogram;
+use App\Models\LogType;
+use App\Models\StatusTransaksi;
+use App\Repositories\LogOralScreeningRepository;
+use App\Repositories\RiwayatPasienRepository;
+use Illuminate\Http\Request;
+
+class OdontogramService
+{
+    protected $riwayatPasienRepository;
+    protected $logOralScreeningRepository;
+
+    public function __construct(RiwayatPasienRepository $riwayatPasienRepository, LogOralScreeningRepository $logOralScreeningRepository)
+    {
+        $this->riwayatPasienRepository = $riwayatPasienRepository;
+        $this->logOralScreeningRepository = $logOralScreeningRepository;
+    }
+
+    /**
+     * @param int $pendaftaranId
+     * @param int $userId
+     * @param int $pasienId
+     * @param $referensi
+     */
+    public function createOralScreening(int $pendaftaranId, int $userId, int $pasienId, String $tipePasien, ?int $unitId)
+    {
+        $logId = LogOralScreening::create(
+            [
+                'log_pendaftaran_id'    => $pendaftaranId,
+                'tipe_pasien'           => $tipePasien,
+                'datetime'              => date('Y-m-d H:i:s'),
+                'user_id'               => $userId,
+                'pasien_id'             => $pasienId,
+                'information'           => '[]',
+                'status'                => StatusTransaksi::READY,
+            ]
+        )->id;
+        
+        return  $this->riwayatPasienRepository->create(
+            $pendaftaranId,
+            $unitId,
+            $pasienId,
+            '',
+            LogType::ORAL_SCREENING,
+            'log_oral_screening',
+            $logId,
+            ''
+        );
+    }
+
+    /**
+     * @param Request $request
+     */
+    public function update(Request $request)
+    {
+        $information = array_filter($request->all());
+        unset($information['_token']);
+        unset($information['_method']);
+        
+        $this->logOralScreeningRepository->update(
+            $request->oral_screening_id,
+            json_encode($information)
+        );
+    }
+
+}

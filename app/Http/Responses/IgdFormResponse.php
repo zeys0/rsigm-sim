@@ -6,6 +6,8 @@ use App\RiwayatPasien;
 use Illuminate\Contracts\Support\Responsable;
 use App\LogIgd;
 use App\MasterForm;
+use App\LogOdontogram;
+use App\LogOdontogramDetail;
 
 class IgdFormResponse implements Responsable
 {
@@ -44,20 +46,47 @@ class IgdFormResponse implements Responsable
 
     protected function getData()
     {
-        $data = $this->getMergedData();
-        $form = json_decode(MasterForm::find($this->igd->form_type)->fields, true);
-        $riwayatPasien = $this->riwayatPasien;
+        $data           = $this->getMergedData();
+        $form           = json_decode(MasterForm::find($this->igd->form_type)->fields, true);
+        $riwayatPasien  = $this->riwayatPasien;
+        $dataTindakan   = $this->igd->tindakan;
+        if ($dataOdontogram = $this->igd->odontogram!=null) {
+            $dataOdontogram = $this->igd->odontogram->odontogram_detail;
+        } else {
+            $lastOdontogram = LogOdontogram::where('keterangan', '=', 'Odontogram')
+                ->where('pasien_id', '=', $this->igd->pasien_id)
+                ->orderBy('id', 'desc')->first();
+            if ($lastOdontogram==null) {
+                $dataOdontogram = [];
+            } else {
+                $dataOdontogram = $lastOdontogram->odontogram_detail;
+            }
+        }
 
-        return compact('data', 'form', 'riwayatPasien');
+        if ($dataMukosa     = $this->igd->mukosa!=null) {
+            $dataMukosa     = $this->igd->mukosa->odontogram_detail;
+        } else {
+            $dataMukosa     = [];
+        }
+
+        if ($dataResep     = $this->igd->resep!=null) {
+            $dataResep     = $this->igd->resep->resep_detail;
+        } else {
+            $dataResep     = [];
+        }
+
+        $finalisasi  = LogIgd::with('dokter:id,name')->where('log_pendaftaran_id', '=', $data['log_pendaftaran_id'])->first();
+
+        return compact('data', 'form', 'riwayatPasien', 'dataTindakan', 'dataOdontogram', 'dataMukosa', 'finalisasi', 'dataResep');
     }
 
     protected function getMergedData()
     {
         $data = [];
         $data = array_merge($data, json_decode(json_encode($this->igd->pasien), true));
+        $data = array_merge($data, json_decode(json_encode($this->igd->tindakan), true));
         $data = array_merge($data, json_decode(json_encode($this->igd), true));
         $data = array_merge($data, json_decode(json_encode($this->information), true));
-
         return $data;
     }
 }

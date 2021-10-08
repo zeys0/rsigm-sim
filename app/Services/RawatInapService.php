@@ -1,12 +1,16 @@
 <?php
+
 namespace App\Services;
 
 use App\LogRawatInap;
+use App\Models\LogType;
+use App\Models\StatusTransaksi;
 use App\Repositories\RiwayatPasienRepository;
 
 class RawatInapService
 {
     protected $riwayatPasienRepository;
+
     public function __construct(RiwayatPasienRepository $riwayatPasienRepository)
     {
         $this->riwayatPasienRepository = $riwayatPasienRepository;
@@ -16,32 +20,29 @@ class RawatInapService
      * @param int $pendaftaranId
      * @param int $userId
      * @param int $pasienId
-     * @param $referensi
      */
-    public function createRawatInap(int $pendaftaranId, int $userId, int $pasienId)
+    public function createRawatInap(int $pendaftaranId, int $userId, int $pasienId, int $unitId)
     {
-        $information = array();
-
         $logId = LogRawatInap::create(
             [
-                'log_pendaftaran_id'    => $pendaftaranId,
-                'datetime'              => date('Y-m-d H:i:s'),
-                'user_id'               => $userId,
-                'pasien_id'             => $pasienId,
-                'information'           => '[]',
-                'status'                => 'Ready',
+                'log_pendaftaran_id' => $pendaftaranId,
+                'datetime' => date('Y-m-d H:i:s'),
+                'user_id' => $userId,
+                'pasien_id' => $pasienId,
+                'information' => '',
+                'status' => StatusTransaksi::READY,
             ]
         )->id;
 
-        $this->riwayatPasienRepository->createRiwayatPasien(
+        return $this->riwayatPasienRepository->create(
             $pendaftaranId,
+            $unitId,
             $pasienId,
             '',
-            'Rawat Inap',
+            LogType::RAWAT_INAP,
             'log_rawat_inap',
             $logId,
             ''
         );
     }
-
 }

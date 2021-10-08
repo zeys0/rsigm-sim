@@ -22,7 +22,7 @@ class CreateTableRadiologiImage extends Migration
                 $table->timestamps();
                 $table->softDeletes();
 
-                $table->foreign('log_radiologi_id')->references('id')->on('log_radiologi');
+                // $table->foreign('log_radiologi_id')->references('id')->on('log_radiologi');
             }
         );
     }

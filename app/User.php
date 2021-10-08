@@ -24,7 +24,16 @@ class User extends Authenticatable
      */
     protected $dates = ['deleted_at'];
 
-    protected $fillable = ['name', 'email', 'password', 'username'];
+    protected $fillable = [
+        'name', 
+        'email', 
+        'password', 
+        'username', 
+        'users_groups_id', 
+        'deposit', 
+        'tipe', 
+        'spesialis_id'
+    ];
 
     protected $hidden = [
         'password',
@@ -38,7 +47,7 @@ class User extends Authenticatable
         'active',
         'api_key',
         'remember_token',
-        'api_token',
+        'api_token'
     ];
 
     /**
@@ -49,5 +58,15 @@ class User extends Authenticatable
     public function sendPasswordResetNotification($token)
     {
         $this->notify(new MailResetPasswordNotification($token));
+    }
+
+    public function users_groups()
+    {
+        return $this->belongsTo('App\UsersGroups', 'users_groups_id', 'id');
+    }
+
+    public function kelompok_mahasisw()
+    {
+        return $this->belongsTo('App\KelompokMahasiswa', 'kelompok_mahasiswa_id', 'id');
     }
 }
