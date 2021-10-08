@@ -2,6 +2,7 @@
 
 namespace App;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 
 class LogRadiologi extends Model
@@ -19,6 +20,12 @@ class LogRadiologi extends Model
         'keluhan_utama',
         'information',
         'teknik_radiologi_id',
+        'status',
+        'pasien_type'
+    ];
+
+    protected $dates = [
+        'datetime',
     ];
 
     public function pasien()
@@ -36,9 +43,14 @@ class LogRadiologi extends Model
         return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');
     }
 
-    public function teknikRadiologi()
+    public function teknik_radiologi()
     {
-        return $this->belongsTo('App\MasterTeknikRadiologi', 'teknik_radiologi_id', 'id');
+        return $this->belongsTo('App\MasterTindakan', 'teknik_radiologi_id', 'id');
+    }
+
+    public function getDatetime()
+    {
+        return $this->datetime->format('d M Y');
     }
 }
 

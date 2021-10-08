@@ -5,24 +5,29 @@ namespace App\Http\Responses;
 use App\RiwayatPasien;
 use Illuminate\Contracts\Support\Responsable;
 use App\LogRadiologi;
+use App\LogTindakan;
 use App\MasterForm;
+use App\MasterTindakan;
+use Illuminate\Support\Collection;
 
 class RadiologiFormResponse implements Responsable
 {
     private $radiologi;
     private $riwayatPasien;
     private $information;
+    public $radiologiImage;
 
     /**
      * Create new instances for dependencies.
      *
      * @param $radiologi
      */
-    public function __construct(LogRadiologi $radiologi, RiwayatPasien $riwayatPasien)
+    public function __construct(LogRadiologi $radiologi, RiwayatPasien $riwayatPasien, Collection $radiologiImage)
     {
-        $this->riwayatPasien = $riwayatPasien;
         $this->radiologi = $radiologi;
         $this->information = json_decode($radiologi->information);
+        $this->riwayatPasien = $riwayatPasien;
+        $this->radiologiImage = $radiologiImage;
     }
 
     /**
@@ -44,20 +49,26 @@ class RadiologiFormResponse implements Responsable
 
     protected function getData()
     {
-        $tipe = $this->radiologi->teknikRadiologi->tipe;
+        
+        $tipe = $this->radiologi->teknik_radiologi->tipe ?? 'Tidak ada data';
         $data = $this->getMergedData();
         $form = json_decode(MasterForm::find($this->radiologiForm($tipe))->fields, true);
         $riwayatPasien = $this->riwayatPasien;
+        $radiologiImage = $this->radiologiImage;
+        $teknikRadiologiList = MasterTindakan::where('type', '=', 'Radiologi')->where('id', '!=', $data['teknik_radiologi_id'])->get();
+        $tindakanRadiologiPasien = $this->getTindakanRadiologi($riwayatPasien->log_pendaftaran_id);
 
-        return compact('data', 'form', 'riwayatPasien');
+        $finalisasi  = LogRadiologi::with('dokter:id,name')->where('log_pendaftaran_id', '=', $data['log_pendaftaran_id'])->first();
+
+        return compact('data', 'form', 'riwayatPasien', 'radiologiImage', 'finalisasi', 'teknikRadiologiList', 'tindakanRadiologiPasien');
     }
 
     protected function radiologiForm($tipe)
     {
         switch ($tipe) {
-            case 'normal':
+            case 'normal' || 'Normal':
                 return 'Radiologi-Normal-1';
-            case 'cbct':
+            case 'cbct' || 'CBCT':
                 return 'Radiologi-CBCT-1';
             default:
                 return '';
@@ -74,14 +85,20 @@ class RadiologiFormResponse implements Responsable
             json_decode(
                 json_encode(
                     [
-                    'teknik_radiologi_nama' => $this->radiologi->teknikRadiologi->nama,
+                    'teknik_radiologi_nama' => $this->radiologi->teknik_radiologi->tindakan ?? 'Tidak ada data',
                     ]
                 ),
                 true
             )
         );
+        
         $data = array_merge($data, json_decode(json_encode($this->information), true));
 
         return $data;
+    }
+
+    protected function getTindakanRadiologi($pendaftaran_id)
+    {
+        return LogTindakan::where('log_pendaftaran_id', $pendaftaran_id)->where('log_type', 'Radiologi')->get();
     }
 }

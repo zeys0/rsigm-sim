@@ -2,24 +2,34 @@
 
 namespace App;
 
+use DB;
+
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class RiwayatPasien extends Model
 {
+    use SoftDeletes;
     protected $connection = 'mysql';
     protected $table = 'riwayat_pasien';
-    protected $softDelete = true;
 
     protected $fillable = [
         'id',
         'log_pendaftaran_id',
+        'unit_id',
+        'pasien_type',
         'pasien_id',
         'nomor_rm',
         'log_type',
         'log_table',
         'log_id',
+        'log_status',
         'nomor_referensi',
         'datetime',
+        'total_cost',
+        'sort_riwayat_pasien',
+        'dokter_eksternal_id',
+        'faskes_eksternal_id'
     ];
 
     protected $hidden = [
@@ -41,5 +51,15 @@ class RiwayatPasien extends Model
     public function rujukan_ke()
     {
         return $this->belongsTo('App\Rujukan', 'id', 'riwayat_pasien_rujukan_id');
+    }
+
+    public function master_unit()
+    {
+        return $this->belongsTo('App\MasterUnit', 'unit_id', 'id');
+    }
+
+    public function pendaftaran()
+    {
+        return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');
     }
 }

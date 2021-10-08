@@ -3,18 +3,23 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Users extends Model
 {
+    use SoftDeletes;
     protected $connection = 'mysql';
     protected $table = 'users';
     public $timestamps = false;
+
+    protected $appends = ['deposit_format'];
 
     protected $fillable = [
         'id',
         'ip_address',
         'username',
         'password',
+        'tipe',
         'salt',
         'email',
         'activation_code',
@@ -30,6 +35,9 @@ class Users extends Model
         'remember_token',
         'api_token',
         'name',
+        'users_groups_id',
+        'deposit', 
+        'spesialis_id'
     ];
 
     protected $hidden = [
@@ -45,5 +53,24 @@ class Users extends Model
         'api_key',
         'remember_token',
         'api_token',
+        'created_at',
+        'updated_at',
+        'deleted_at'
     ];
+
+    public function users_groups()
+    {
+        return $this->belongsTo('App\UsersGroups', 'users_groups_id', 'id');
+    }
+
+    public function getDepositFormatAttribute()
+    {
+        return number_format($this->deposit);
+    }
+
+    public function masterSpesialis()
+    {
+        return $this->hasMany('App\MasterSpesialisTindakan', 'master_spesialis_id', 'spesialis_id'); 
+    }
+
 }

@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use DB;
 use App\LogIgd;
+use App\Models\StatusTransaksi;
 
 class LogIgdRepository implements LogRepository
 {
@@ -15,13 +16,62 @@ class LogIgdRepository implements LogRepository
      *
      * @return mixed
      */
-    public function getInRange(string $startDate, string $endDate)
+    public function getInRangeWithStatus($startDate, $endDate, $status_finalisasi)
     {
         return LogIgd::where(
-            DB::raw('LEFT(datetime,10)'), '>=', date('Y-m-d', strtotime($startDate))
+            DB::raw('LEFT(log_igd.datetime,10)'),
+            '>=',
+            date('Y-m-d', strtotime($startDate))
         )
-            ->where(DB::raw('LEFT(datetime,10)'), '<=', date('Y-m-d', strtotime($endDate)))
-            ->with('pasien');
+            ->where(DB::raw('LEFT(log_igd.datetime,10)'), '<=', date('Y-m-d', strtotime($endDate)))
+            ->where('log_igd.status', $status_finalisasi)
+            ->with('pasien')
+            ->with('pendaftaran')
+            ->with('dokter');
+    }
+
+    public function getInRangeWithDokterAndPasien($startDate, $endDate, $pasienId, $status_finalisasi)
+    {
+
+        if ($status_finalisasi == 'All') {
+            return LogIgd::where(DB::raw('LEFT(log_igd.datetime,10)'), '>=', date('Y-m-d', strtotime($startDate)))
+                ->where(DB::raw('LEFT(log_igd.datetime,10)'), '<=', date('Y-m-d', strtotime($endDate)))
+                ->where(DB::raw('CONVERT(log_igd.pasien_id, CHAR(10))'), 'like', '%' . $pasienId . '%')
+                ->with('pasien:id,nomor_rm,nama,kelamin')
+                ->with('pendaftaran:id,nomor_pendaftaran')
+                ->with('dokter:id,name');
+        }
+    }
+
+    public function getInRange($startDate,  $endDate)
+    {
+        
+        return LogIgd::where(
+            DB::raw('LEFT(log_igd.datetime,10)'),
+            '>=',
+            date('Y-m-d', strtotime($startDate))
+        )
+            ->where(DB::raw('LEFT(log_igd.datetime,10)'), '<=', date('Y-m-d', strtotime($endDate)))
+            ->with('pasien')
+            ->with('pendaftaran')
+            ->with('dokter');
+    }
+
+    public function getByDate()
+    {
+        return LogIgd::orderBy('log_igd.datetime', 'desc')
+            ->with('pasien')
+            ->with('pendaftaran')
+            ->with('dokter');
+    }
+
+    public function getByDateWithStatus($status_finalisasi)
+    {
+        return LogIgd::where('status', $status_finalisasi)
+            ->with('pendaftaran')
+            ->with('pasien')
+            ->with('dokter')
+            ->orderBy('log_igd.id', 'desc');
     }
 
     /**
@@ -43,7 +93,7 @@ class LogIgdRepository implements LogRepository
                 'user_id' => $userId,
                 'pasien_id' => $pasienId,
                 'information' => json_encode(array()),
-                'status_igd' => 'Ready',
+                'status' => StatusTransaksi::READY,
             ], $detail)
         );
     }
@@ -55,8 +105,9 @@ class LogIgdRepository implements LogRepository
      * @param string|null $information
      * @param int|null    $dokterId
      * @param string|null $keluhanUtama
+     * @param string|null $status
      */
-    public function update(int $igdId, ?string $information, ?int $dokterId, ?string $keluhanUtama)
+    public function update(int $igdId, ?string $information, ?int $dokterId, ?string $keluhanUtama, ?string $status)
     {
         LogIgd::where('id', '=', $igdId)
             ->update(
@@ -64,6 +115,7 @@ class LogIgdRepository implements LogRepository
                     'information' => $information,
                     'dokter_id' => $dokterId,
                     'keluhan_utama' => $keluhanUtama,
+                    'status' => $status,
                 ]
             );
     }

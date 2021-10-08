@@ -1,0 +1,123 @@
+{
+  "1. Informasi Umum": {
+    "type": "normal",
+    "content": [
+        [
+            {
+                "type": "selects.mahasiswa",
+                "label": "Mahasiswa",
+                "name": "mahasiswa_id",
+                "readonly": true
+            },
+            {
+                "type": "selects.dokter",
+                "label": "Supervisor",
+                "name": "supervisor_id"
+            },
+            {
+                "type": "textarea",
+                "label": "Keluhan Utama",
+                "name": "keluhan_utama"
+            }
+        ]
+    ]
+},
+  "2. Mukosa Mulut": {
+      "type": "mukosa",
+      "content": [
+      ]
+  },
+  "3. Odontogram": {
+      "type": "odontogram",
+      "content": [
+      ]
+  },
+  "4. Subjective": {
+    "type": "normal",
+    "content":[
+      [
+        {
+        "type": "textarea",
+        "label": "Subjective",
+        "name": "subjective"
+        }
+      ]
+    ]
+  },
+  "5. Objective": {
+    "type": "normal",
+    "content":[
+      [
+        {
+          "type": "textarea",
+          "label": "Objective",
+          "name": "objective"
+        }
+      ]
+    ]
+  },
+  "5. Assesment": {
+    "type": "normal",
+    "content":[
+      [
+        {
+          "type": "textarea",
+          "label": "Assesment",
+          "name": "assesment"
+        }
+      ]
+    ]
+  },
+  "5. DD": {
+    "type": "normal",
+    "content":[
+      [
+        {
+          "type": "textarea",
+          "label": "DD",
+          "name": "dd"
+        }
+      ]
+    ]
+  },
+  "6. Planning": {
+    "type": "table",
+    "content": [
+        [
+            {
+                "type": "textarea",
+                "label": "Tindakan",
+                "name": "tindakan"
+            }
+        ]
+    ]
+  },
+  "7. Resep": {
+      "type": "resep",
+      "content": []
+  },
+  "8. Kontrol": {
+      "type": "normal",
+      "content": [
+          [
+              {
+                  "type": "input",
+                  "label": "Tanggal Kontrol",
+                  "name": "tanggal_kontrol",
+                  "class": "tanggal"
+              },
+              {
+                  "type": "input",
+                  "label": "Jam Kontrol",
+                  "name": "jam_kontrol",
+                  "class": ""
+              },
+              {
+                  "type": "textarea",
+                  "label": "Keterangan",
+                  "name": "kontrol_keterangan"
+              }
+          ]
+      ]
+  }
+}

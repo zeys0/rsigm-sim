@@ -14,8 +14,10 @@ class MasterTeknikRadiologi extends Model
 
     protected $fillable = [
         'id',
+        'kode',
         'nama',
         'tipe',
+        'tarif'
     ];
 
     protected $hidden = [

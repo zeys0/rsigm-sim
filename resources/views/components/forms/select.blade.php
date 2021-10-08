@@ -1,10 +1,12 @@
-@component('components.forms.base', ['label' => $label])
+@component('components.forms.base', ['label' => $label, 'style' => $style])
   <select
     id="{{ $name }}" 
     name="{{ $name }}"
-    class="form-group input-full required select2" 
+    class="form-control {{ $class ?? '' }}" 
+    {{ isset($multiple) ? 'multiple="multiple"' : '' }}
     style="width: 100%;"
     {{ isset($readonly) && $readonly ? 'disabled' : '' }}>
+    <option value="">Select an options</option>
       @foreach($options as $option)
         <option
           value="{{ $option['value'] }}"

@@ -5,7 +5,8 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 
 class LogIgd extends Model
-{
+{ 
+
     protected $connection = 'mysql';
     protected $table = 'log_igd';
 
@@ -20,7 +21,7 @@ class LogIgd extends Model
         'pasien_id',
         'keluhan_utama',
         'information',
-        'status_igd',
+        'status',
     ];
 
     public function pasien()
@@ -37,4 +38,34 @@ class LogIgd extends Model
     {
         return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');
     }
+
+    public function tindakan() 
+    {
+        return $this->hasMany('App\LogTindakan', 'log_id', 'id')->where('log_type', 'IGD');
+    }
+
+    public function odontogram() 
+    {
+        return $this->belongsTo('App\LogOdontogram', 'id', 'log_id')
+            ->where('log_type', '=', 'IGD')
+            ->where('keterangan', '=', 'Odontogram')
+            ->orderBy('id', 'DESC');
+    }
+
+    public function mukosa() 
+    {
+        return $this->belongsTo('App\LogOdontogram', 'id', 'log_id')
+            ->where('log_type', '=', 'IGD')
+            ->where('keterangan', '=', 'Mukosa')
+            ->orderBy('id', 'DESC');
+    }
+
+    public function resep()
+    {
+        return $this->belongsTo('App\LogResep', 'id', 'log_id')
+            ->where('log_type', '=', 'IGD')
+            ->where('log_table', '=', 'log_igd')
+            ->orderBy('id', 'DESC');
+    }
+    
 }

@@ -3,20 +3,29 @@
 
 namespace App\Services;
 
+use Carbon\Carbon;
+
 use Datatables;
 use Closure;
 
 class DatatableService
 {
     /**
-     * @param $data
-     * @param Closure $urlClosure
+     * @param  $data
+     * @param  Closure $urlClosure
      * @return mixed
      */
     public function logTransaction($data, Closure $urlClosure)
     {
         $datatable = Datatables::of($data);
+        
         return $datatable
+            ->addColumn(
+                'created_at',
+                function ($datum) {
+                    return Carbon::parse($datum->created_at)->locale('id')->isoFormat('Do MMMM YYYY');
+                }
+            )
             ->addColumn(
                 'action',
                 function ($datum) use ($urlClosure) {

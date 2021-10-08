@@ -6,7 +6,7 @@
 
 @section('body')
 	<!-- code body here -->
-	Blank Page.....
+	Blank Page......
 @endsection
 
 @push('javascript')

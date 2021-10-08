@@ -18,6 +18,7 @@ class CreateTableRujukan extends Migration
             function (Blueprint $table) {
                 $table->bigIncrements('id');
                 $table->bigInteger('riwayat_pasien_asal_id')->unsigned();
+                $table->bigInteger('dokter_asal_id')->nullable();
                 $table->bigInteger('riwayat_pasien_rujukan_id')->unsigned();
                 $table->bigInteger('dokter_id')->unsigned()->nullable();
                 $table->string('description')->nullable();

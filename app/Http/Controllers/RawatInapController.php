@@ -2,87 +2,95 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Pasien;
-use App\LogRawatInap;
-use App\MasterInstalasi;
+use App\Kamar;
 use DB;
-use Datatables;
+use Auth;
+use App\LogRawatInap;
+use App\Pasien;
+use App\Karyawan;
+use App\MasterUnit;
+use App\LogTindakan;
+use App\MasterTarif;
+use App\LogTindakanKaryawan;
+use App\Repositories\RawatInapRepository; 
+use Illuminate\Http\Request;
+use App\Models\StatusTransaksi;
+use App\Services\DatatableService;
 
 class RawatInapController extends Controller
 {
     public function index()
     {
         $data['app'] = $this->app;
-
         return view('pages.rawat_inap.transaction_rawat_inap', $data);
     }
 
-    public function formRawatInap(Request $request)
+    public function report()
     {
-        $data['instalasi']      = MasterInstalasi::get();
-        $data['dataRawatInap']  = LogRawatInap::where('id', '=', $request->id)->first();
-        $data['information']    = json_decode($data['dataRawatInap']->information);
-
-        return view('pages.rawat_inap.form_rawat_inap', $data);
+        return view('pages.rawat_inap.report_rawat_inap'); 
     }
+
+    public function list(Request $request, DatatableService $datatableService, RawatInapRepository $RawatInapRepository)
+    {
+        
+        $data = $RawatInapRepository->getInRangeWithStatusFilter($request->tanggal_awal, $request->tanggal_akhir, $request->status_finalisasi, $request->filter_pasien);
+        
+        return $datatableService->logTransaction(
+            $data,
+            function ($datum) {
+                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
+            }
+        );
+    }
+
 
     public function dataRawatInap(Request $request, DatatableService $datatableService)
     {
-        $data = LogRawatInap::where(
-            DB::raw('LEFT(`log_oral_screening`.`datetime`, 10)'),
-            '>=',
-            date(
-                'Y-m-d',
-                strtotime($request->tanggal_awal)
-            )
-        )
-        ->where(
-            DB::raw('LEFT(`log_oral_screening`.`datetime`, 10)'),
-            '<=',
-            date(
-                'Y-m-d',
-                strtotime($request->tanggal_akhir)
-            )
-        )
-        ->with('pasien')
-        ->with('pendaftaran:id,nomor_pendaftaran');
-
-        return $datatableService->logTransaction($data, function($datum) {
-            return url('/pendaftaran/'.$datum->log_pendaftaran_id);
-        });
+        $data = LogRawatInap::with('pasien')
+            ->with('pendaftaran:id,nomor_pendaftaran')
+            ->with('kamar.kamar_type')
+            ->orderby('log_rawat_inap.id', 'desc');
+        
+        return $datatableService->logTransaction(
+            $data, function ($datum) {
+                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
+            }
+        );
     }
 
-    public function updateRawatInap(Request $request)
+    public function updateRawatInap(Request $request, RawatInapRepository $rawatInapRepository)
     {
         DB::beginTransaction();
         try {
-            $oralScreeningInformation = array();
-            $element    = $request->element;
-            $sisi       = $request->sisi;
-            $diagnosa   = $request->diagnosa;
-            $tindakan   = $request->tindakan;
+            // $element    = $request->element;
+            // $sisi       = $request->sisi;
+            // $diagnosa   = $request->diagnosa;
+            // $tindakan   = $request->tindakan;
 
-            for ($i=0; $i < count($element); $i++) { 
-                $oralScreeningInformation[] = array(
-                    'element'   => $element[$i],
-                    'sisi'      => $sisi[$i],
-                    'diagnosa'  => $diagnosa[$i],
-                    'tindakan'  => $tindakan[$i]
-                );
-            }
+            // Cek jika ganti kamar, kamar sebelumnya diset ready dulu baru di set ready lagi (jika kamar tidak berubah tetap sama)
+            $checkIfChangeKamar = Kamar::where('id', LogRawatInap::where('id', $request->log_id)->first()->kamar_id)->update(['status_kamar' => 'Ready']);
 
             LogRawatInap::where('id', '=', $request->log_id)
                 ->update(
                     [
-                        'information' => json_encode($oralScreeningInformation),
+                        'kamar_id'    => $request->kamar_id,
+                        'dokter_id'   => $request->dokter_id,
+                        'information' => $request->keterangan,
+                        'status'      => isset($request->finalize) ? StatusTransaksi::DONE : StatusTransaksi::READY,
                     ]
                 );
+            if (isset($request->finalize)) {
+                DB::update(
+                    "UPDATE riwayat_pasien SET log_status='Done' 
+                    WHERE log_type='Rawat Inap' AND log_table='log_rawat_inap' AND log_id=$request->log_id;"
+                );
+            }
+            $rawatInapRepository->updateKetersediaanKamar();
             DB::commit();
             // all good
             $response = array(
                 'status' => true,
-                'message' => 'Create data sukses.',
+                'message' => 'Update data sukses.',
                 'note' => '',
             );
         } catch (\Exception $e) {
@@ -90,7 +98,7 @@ class RawatInapController extends Controller
             // something went wrong
             $response = array(
                 'status' => false,
-                'message' => 'Create data gagal.',
+                'message' => 'Update data gagal.',
                 'note' => $e->getMessage(),
             );
         }
@@ -98,45 +106,86 @@ class RawatInapController extends Controller
         return response()->json($response);
     }
 
-    public function dataDetailPasien(Request $request)
+    public function insertTindakanRawatInap(Request $request, RawatInapRepository $rawatInapRepository)
     {
-        $dataDetailPasien = Pasien::where('id', '=', $request->id)->first();
+        if (!empty($request->tindakan_id)) {
+            $tarif_jenis_id = MasterUnit::where('id', '=', '19')->value('tarif_jenis_id');
+            $masterTarif = json_decode($request->informasi_biaya_tindakan);
+            $dataTindakan = $request->all();
+            $response = $rawatInapRepository->insertTindakan($dataTindakan, $masterTarif, $tarif_jenis_id);
+            return response()->json($response);
+        }
+        
+    }
 
-        return response()->json($dataDetailPasien);
+    public function getDetailTarif(Request $request)
+    {
+        $tarif_jenis_id = MasterUnit::where('id', '=', '19')->value('tarif_jenis_id');
+        $data = MasterTarif::with('masterTindakan', 'jenisTarif')
+            ->where('tindakan_id', $request->tindakanId)
+            ->where('tarif_jenis_id', $tarif_jenis_id)
+            ->first();
+        
+        return response()->json($data);
     }
 
     public function dataPasienSelectOption(Request $request)
     {
-        $dataPasienSelectOption = Pasien::select('id', 'nama', 'alamat', 'tanggal_lahir', 'telp', 'nomor_rm')
-            ->where('deleted_at', '=', null)
-            ->where(DB::raw('UPPER(nama)'), 'like', '%'.strtoupper($request->q).'%')
-            ->offset(0)
+        $data_pasien = Pasien::select('id', 'nama')                 
+            ->where('deleted_at', '=', null) 
+            ->where(DB::raw('UPPER(nama)'), 'like', '%' . strtoupper($request->q) . '%')
             ->limit($request->page)
-            ->get();
+            ->get()
+            ->toArray();
 
-        $resultPasienSelectOption = array(
-            'total_count' => 0,
-            'incomplete_results' => true,
-            'items' => $dataPasienSelectOption,
-        );
+        foreach ($data_pasien as $option) {
+            $data[] = [
+                'id' => $option['id'], 
+                'text' => $option['nama'],
+            ];
+        }
 
-        return response()->json($resultPasienSelectOption);
+        return response()->json($data);
     }
 
     public function dataDokterSelectOption(Request $request)
     {
-        $data_dokter_select_option = M_peg::select('id', 'nm')
-            ->where('del', '=', false)
-            ->where(DB::raw('UPPER(nm)'), 'like', '%'.strtoupper($request->q).'%')
-            ->offset(0)
-            ->limit($request->page)
-            ->get();
-        $result_dokter_select_option = array(
-          'total_count' => 0,
-          'incomplete_results' => true,
-          'items' => $data_dokter_select_option,
-        );
+        $data_dokter_select_option = Karyawan::select('id', 'name')                 
+            ->where('deleted_at', '=', null) 
+            ->where(DB::raw('UPPER(name)'), 'like', '%' . strtoupper($request->q) . '%')
+            ->where('tipe', 'dokter')
+            ->limit($request->page) 
+            ->get()
+            ->toArray();
 
-        return response()->json($result_dokter_select_option);
+        foreach ($data_dokter_select_option as $option) {
+            $data[] = [
+                'id' => $option['id'], 
+                'text' => $option['name'],
+            ];
+        }
+
+        return response()->json($data);
+    }
+
+    public function deleteTindakan(Request $request, RawatInapRepository $rawatInapRepository)
+    {
+        $deleteTindakan = $rawatInapRepository->deleteTindakan($request->id);
+
+        if ($deleteTindakan) {
+            $response = [
+                'status' => true,
+                'message' => 'Tindakan berhasil dihapus',
+                'note' => '',
+            ];
+        } else {
+            $response = [
+                'status' => false,
+                'message' => 'Tindakan gagal dihapus',
+                'note' => '',
+            ];
+        }
+
+        return response()->json($response);
     }
 }

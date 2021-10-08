@@ -1,0 +1,38 @@
+<div class="tab-pane fade {{ $tabIndex == 0 ? 'show active' : '' }}" id="area-tab-{{ $tabIndex }}-{{ $riwayatPasien->id }}" role="tabpanel" style="min-height: 300px;">
+  <div class="row">
+    @include('pages.tindakan.form_tindakan', 
+      [
+        'log_type'        => $riwayatPasien->log_type, 
+        'RiwayatId'       => $riwayatPasien->id,
+        'master_tarif_id' => $riwayatPasien->master_unit->tarif_jenis_id,
+        'status'          => $status
+      ]
+    )
+    @include('components.forms.dynamic_table', 
+      [
+        'headerTable' => array(
+          [
+            'name'    => 'Tanggal',
+            'align'   => 'left',
+            'source'  => 'created_at',
+            'type'    => 'date'
+          ],[
+            'name'    => 'Tindakan',
+            'align'   => 'left'
+          ],[
+            'name'    => 'Tenaga Medis',
+            'align'   => 'left'
+          ],[ 
+            'name'    => 'Harga',
+            'align'   => 'right'
+          ], [
+            'name'    => "<i class='icon-grid'></i>",
+            'align'   => 'center'
+          ]
+        ),
+        'data' => $data,
+        'status' => $status
+      ]
+    )
+  </div>
+</div>
