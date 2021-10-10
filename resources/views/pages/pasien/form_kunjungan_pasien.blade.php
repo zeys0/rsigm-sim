@@ -103,7 +103,7 @@
                             </div>
                             <div class="col-md-4 col-12">
                                 <span>
-                                    <i class="icon-phone"></i>&nbsp;&nbsp;{{($logPendaftaran->pasien_type == 'pasien') ? $logPendaftaran->pasien->telp : $logPendaftaran->pasien->telepon }}
+                                    <i class="icon-phone"></i>&nbsp;&nbsp;{{ $logPendaftaran->pasien->telp }}
                                 </span>
                                 <br>
                                 <span>
