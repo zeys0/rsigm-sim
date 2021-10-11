@@ -612,7 +612,36 @@
             placeholder: 'Pilih Tindakan Radiologi',
             allowClear: true,
             minimumInputLength: 0,
-        })
+            templateResult: formatRepoRadiologi,
+        }).on('click', function () {
+        var data = $(this).find('option:selected').text();
+        $('#radiologi_nama').val(data);
+      });
+
+      function formatRepoRadiologi(repo) {
+        if (repo.loading) {
+          console.log(repo.text);
+          return repo.text;
+        }
+
+        var $container = $(
+          "<div class='select2-result-repository clearfix'>" +
+          "<div class='select2-result-repository__meta'>" +
+          "<div class='select2-result-repository__title' style='font-weight: bold;'></div>" +
+          "<div class='select2-result-repository__address'></div>" +
+          "<div class='select2-result-repository__birthday'></div>" +
+          "<div class='select2-result-repository__phone'></div>" +
+          "</div>" +
+          "</div>" +
+          "</div>"
+        );
+
+        $container.find(".select2-result-repository__title").text(repo.tindakan);
+        $container.find(".select2-result-repository__address").append(' Tarif Umum : Rp ' + numeral(repo.select_master_tarif.tarif_jenis_id == 1 ? repo.select_master_tarif.tarif_pembulatan : 0).format('0,0'));
+        $container.find(".select2-result-repository__birthday").append(' Tarif Spesialis : Rp ' + numeral(repo.select_master_tarif.tarif_jenis_id == 2 ? repo.select_master_tarif.tarif_pembulatan : 0).format('0,0'));
+
+        return $container;
+      }
     }
 
     $('#btn-tambah-new-pemeriksaan-radiologi').on('click', function() {
