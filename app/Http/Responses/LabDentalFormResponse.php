@@ -48,10 +48,8 @@ class LabDentalFormResponse implements Responsable
 
     protected function getData()
     {
-        
-
         $data = $this->getMergedData();
-        $jsonFile = file_get_contents(base_path("etc/forms/lab-dental-orthodontik-lepasan.json"));
+        $jsonFile = file_get_contents(base_path("etc/forms/". $this->labDentalFormType('cekat') .".json"));
         $form = json_decode($jsonFile, true);
         $riwayatPasien = $this->riwayatPasien;
         $data['status'] = 'Ready';
@@ -62,6 +60,7 @@ class LabDentalFormResponse implements Responsable
 
     protected function getMergedData()
     {
+        // dd($this->radiologi->pasien);
         $data = [];
         $data = array_merge($data, json_decode(json_encode($this->radiologi->pasien), true));
         $data = array_merge($data, json_decode(json_encode($this->radiologi), true));
@@ -80,6 +79,18 @@ class LabDentalFormResponse implements Responsable
         $data = array_merge($data, json_decode(json_encode($this->information), true));
 
         return $data;
+    }
+
+    private function labDentalFormType(String $formType)
+    {
+        switch ($formType) {
+            case 'cekat':
+                return 'lab-dental-gigi-tiruan-cekat.json';
+            case 'sebagian':
+                return 'lab-dental-gigi-tiruan-sebagian-lepasan';
+            case 'ortho':
+                return 'lab-dental-orthodontik-lepasan';
+        }
     }
 
     protected function getTindakanRadiologi($pendaftaran_id)
