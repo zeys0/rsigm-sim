@@ -76,12 +76,7 @@
             <table cellpadding="0" cellspacing="0" style="margin-top: 5px; margin-bottom: 20px;">
                 <tr>
                     <td style="font-size: 14px; font-weight: bold; width: 730px; text-align: center;">
-                        Laporan Rincian Jasa Medis
-                    </td>
-                </tr>
-                <tr>
-                    <td style="font-size: 14px; font-weight: bold; width: 730px; text-align: center;">
-                        Nama : {{ $dokter }}
+                        Laporan Rincian Jasa Medis {{ $dokter }}
                     </td>
                 </tr>
                 <tr>
@@ -105,8 +100,8 @@
                 <tr>
                     <td style="text-align: center; border: 1px solid black; width:20px;">{{ $nomor }}</td>
                     <td style="text-align: center; border: 1px solid black; width: 60px;">{{ date('d-m-Y', strtotime($data->tanggal)) }}</td>
-                    <td style="text-align: center; border: 1px solid black; width:80px;">{{ ($data->pasien_type == 'pasien' ? $data->nomor_rm : 'Pasien Luar') }}</td>
-                    <td style="border: 1px solid black; width:165px;">{{ $data->pasien_type == 'pasien' ? $data->nama : $data->nama_pasien_luar }}</td>
+                    <td style="text-align: center; border: 1px solid black; width:80px;">{{ $data->nomor_rm }}</td>
+                    <td style="border: 1px solid black; width:165px;">{{ $data->nama }}</td>
                     <td style="border: 1px solid black; width:235px;;">{{ $data->nama_tindakan }} (*{{ $data->jumlah }})</td>
                     <td style="text-align: right; border: 1px solid black; width:70px;">{{ number_format($data->jasa_medis2) }}</td>
                 </tr> 
@@ -150,31 +145,29 @@
             </table>
             <table cellpadding="0" cellspacing="0" style="padding-top: 10px;">
                 <tr>
-                    <td colspan="2" style="text-align: left;">
+                    <td colspan="2" style="text-align: right;">
                         Semarang, {{ $tanggal_sekarang }}
                     </td>
                 </tr>
                 <tr>
-                    <td style="width: 355px; text-align: center; font-weight: bold; border: 1px solid black; height: 100px; vertical-align: bottom;">{{ $dokter }}</td>
-                    <td style="width: 355px; text-align: center; font-weight: bold; border: 1px solid black; height: 100px; vertical-align: bottom;">drg. H. Benni Benyamin, M. Biotech</td>
+                    <td style="width: 355px; font-weight: bold; height: 100px; border: 1px solid black;">
+                        <div style="position:relative; height:100%; text-align: center; width: 100%;">
+                            Mengetahui Direktur,
+                            <div style="position:absolute; bottom:0; width: 100%;">
+                                drg. H. Benni Benyamin, M. Biotech
+                            </div>
+                        </div>
+                    </td>
+                    <td style="width: 355px; font-weight: bold; height: 100px; border: 1px solid black;">
+                        <div style="position:relative; height:100%; text-align: center; width: 100%;">
+                            Dokter,
+                            <div style="position:absolute; bottom:0; width: 100%;">
+                                {{ $dokter }}
+                            </div>
+                        </div>
+                    </td>
                 </tr>
             </table>
-            <!-- <table cellpadding="0" cellspacing="0" style="padding-top: 30px;">
-                <tr>
-                    <td style="width: 355px;"></td>
-                    <td style="width: 355px; text-align: center;">
-                        Semarang, {{ $tanggal_sekarang }}
-                        <br>
-                        <b>DIREKTUR</b>
-                        <br>
-                        <br>
-                        <br>
-                        <br>
-                        <br>
-                        <b>drg. H. Benni Benyamin, M. Biotech</b>
-                    </td>
-                </tr>
-            </table> -->
         </page>
         @php 
             $dokter         = $data->dokter;
@@ -236,12 +229,7 @@
             <table cellpadding="0" cellspacing="0" style="margin-top: 5px; margin-bottom: 20px;">
                 <tr>
                     <td style="font-size: 14px; font-weight: bold; width: 730px; text-align: center;">
-                        Laporan Rincian Jasa Medis
-                    </td>
-                </tr>
-                <tr>
-                    <td style="font-size: 14px; font-weight: bold; width: 730px; text-align: center;">
-                        Nama : {{ $dokter }}
+                        Laporan Rincian Jasa Medis {{ $dokter }}
                     </td>
                 </tr>
                 <tr>
@@ -266,8 +254,8 @@
                 <tr>
                     <td style="text-align: center; border: 1px solid black; width:20px;">{{ $nomor }}</td>
                     <td style="text-align: center; border: 1px solid black; width: 60px;">{{ date('d-m-Y', strtotime($data->tanggal)) }}</td>
-                    <td style="text-align: center; border: 1px solid black; width:80px;">{{ ($data->pasien_type == 'pasien' ? $data->nomor_rm : 'Pasien Luar') }}</td>
-                    <td style="border: 1px solid black; width:165px;">{{ $data->pasien_type == 'pasien' ? $data->nama : $data->nama_pasien_luar }}</td>
+                    <td style="text-align: center; border: 1px solid black; width:80px;">{{ $data->nomor_rm }}</td>
+                    <td style="border: 1px solid black; width:165px;">{{ $data->nama }}</td>
                     <td style="border: 1px solid black; width:235px;;">{{ $data->nama_tindakan }} (*{{ $data->jumlah }})</td>
                     <td style="text-align: right; border: 1px solid black; width:70px;">{{ number_format($data->jasa_medis2) }}</td>
                 </tr>
@@ -304,8 +292,8 @@
                 <tr>
                     <td style="text-align: center; border: 1px solid black; width:20px;">{{ $nomor }}</td>
                     <td style="text-align: center; border: 1px solid black; width: 60px;">{{ date('d-m-Y', strtotime($data->tanggal)) }}</td>
-                    <td style="text-align: center; border: 1px solid black; width:80px;">{{ ($data->pasien_type == 'pasien' ? $data->nomor_rm : 'Pasien Luar') }}</td>
-                    <td style="border: 1px solid black; width:165px;">{{ $data->pasien_type == 'pasien' ? $data->nama : $data->nama_pasien_luar }}</td>
+                    <td style="text-align: center; border: 1px solid black; width:80px;">{{ $data->nomor_rm }}</td>
+                    <td style="border: 1px solid black; width:165px;">{{ $data->nama }}</td>
                     <td style="border: 1px solid black; width:235px;;">{{ $data->nama_tindakan }} (*{{ $data->jumlah }})</td>
                     <td style="text-align: right; border: 1px solid black; width:70px;">{{ number_format($data->jasa_medis2) }}</td>
                 </tr>
@@ -316,8 +304,8 @@
             <tr>
                 <td style="text-align: center; border: 1px solid black; width:20px;">{{ $nomor }}</td>
                 <td style="text-align: center; border: 1px solid black; width: 60px;">{{ date('d-m-Y', strtotime($data->tanggal)) }}</td>
-                <td style="text-align: center; border: 1px solid black; width:80px;">{{ ($data->pasien_type == 'pasien' ? $data->nomor_rm : 'Pasien Luar') }}</td>
-                <td style="border: 1px solid black; width:165px;">{{ $data->pasien_type == 'pasien' ? $data->nama : $data->nama_pasien_luar }}</td>
+                <td style="text-align: center; border: 1px solid black; width:80px;">{{ $data->nomor_rm }}</td>
+                <td style="border: 1px solid black; width:165px;">{{ $data->nama }}</td>
                 <td style="border: 1px solid black; width:235px;;">{{ $data->nama_tindakan }} (*{{ $data->jumlah }})</td>
                 <td style="text-align: right; border: 1px solid black; width:70px;">{{ number_format($data->jasa_medis2) }}</td>
             </tr>  
@@ -363,29 +351,27 @@
     </table>
     <table cellpadding="0" cellspacing="0" style="padding-top: 10px;">
         <tr>
-            <td colspan="2" style="text-align: left;">
+            <td colspan="2" style="text-align: right;">
                 Semarang, {{ $tanggal_sekarang }}
             </td>
         </tr>
         <tr>
-            <td style="width: 355px; text-align: center; font-weight: bold; border: 1px solid black; height: 100px; vertical-align: bottom;">{{ $dokter }}</td>
-                    <td style="width: 355px; text-align: center; font-weight: bold; border: 1px solid black; height: 100px; vertical-align: bottom;">drg. H. Benni Benyamin, M. Biotech</td>
+            <td style="width: 355px; font-weight: bold; height: 100px;">
+                <div style="position:relative; height:100%; text-align: center; width: 100%;">
+                    Mengetahui Direktur,
+                    <div style="position:absolute; bottom:0; width: 100%;">
+                        drg. H. Benni Benyamin, M. Biotech
+                    </div>
+                </div>
+            </td>
+            <td style="width: 355px; font-weight: bold; height: 100px;">
+                <div style="position:relative; height:100%; text-align: center; width: 100%;">
+                    Dokter,
+                    <div style="position:absolute; bottom:0; width: 100%;">
+                        {{ $dokter }}
+                    </div>
+                </div>
+            </td>
         </tr>
     </table>
-    <!-- <table cellpadding="0" cellspacing="0" style="padding-top: 30px;">
-        <tr>
-            <td style="width: 355px;"></td>
-            <td style="width: 355px; text-align: center;">
-                Semarang, {{ $tanggal_sekarang }}
-                <br>
-                <b>DIREKTUR</b>
-                <br>
-                <br>
-                <br>
-                <br>
-                <br>
-                <b>drg. H. Benni Benyamin, M. Biotech</b>
-            </td>
-        </tr>
-    </table> -->
 </page>

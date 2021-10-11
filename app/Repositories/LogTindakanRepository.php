@@ -69,6 +69,7 @@ class LogTindakanRepository
     {
         DB::beginTransaction();
         $infoTindakan = json_decode($request->informasi_biaya_tindakan);
+        $pph = ($infoTindakan->jasa_medis * $request->jumlah) / 2 * 0.05;
         try {
             $LogTindakanId = LogTindakan::create( 
                 [
@@ -88,7 +89,9 @@ class LogTindakanRepository
                     'total_cost'        => $infoTindakan->total_cost,  
                     'laba'              => $infoTindakan->laba, 
                     'harga_jual'        => $infoTindakan->harga_jual, 
-                    'jasa_medis'        => $infoTindakan->jasa_medis,  
+                    'jasa_medis'        => $infoTindakan->jasa_medis,
+                    'pph_pr'            => 0.05,
+                    'pph_rp'            => $pph,  
                     'tarif'             => $infoTindakan->tarif,
                     'tarif_pembulatan'  => $infoTindakan->tarif_pembulatan, 
                     'jumlah'            => $request->jumlah, 

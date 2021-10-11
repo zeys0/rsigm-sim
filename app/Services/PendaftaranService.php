@@ -227,7 +227,7 @@ class PendaftaranService
 
                     $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->unit_id, $request);
                 } else {
-                    $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->unit_id_luar, $request);
+                    $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->unit_id_luar, $request, $request->pasienType);
                 }
                 break;
 
@@ -357,8 +357,9 @@ class PendaftaranService
                         $userId,
                         $pasienId,
                         [
-                            'unit_id' => $unitId
-                        ]
+                            'unit_id' => $unitId,
+                            'pasien_type' => $pasienType
+                        ],
                     );
                     $logId = (isset($log->id)) ? $log->id : null;
                     $logType = LogType::SPESIALIS;
@@ -402,6 +403,7 @@ class PendaftaranService
         try {
             $logPendaftaranRepository = new LogPendaftaranRepository;
             $riwayatPasienRepository = new RiwayatPasienRepository;
+            $pasienRepository = new PasienRepository;
             $pendaftaranId = $logPendaftaranRepository->create(
                 $pasienId,
                 $instalasiId,
@@ -430,7 +432,8 @@ class PendaftaranService
                 $faskesEksternal,
             );
 
-            $checkPasien = ($pasienType == 'pasien') ? LogPendaftaran::where('pasien_id', $pasienId)->where('pasien_type', 'pasien')->count() : LogPendaftaran::where('pasien_id', $pasienId)->where('pasien_type', 'pasien_luar')->count();
+            $checkPasien = LogPendaftaran::where('pasien_id', $pasienId)->count();
+
             if ($checkPasien > 1) {
                 $tarifPendaftaran = MasterTindakan::where('id', PendaftaranService::TARIF_PASIEN_LAMA_ID)->first();
                 $logPendaftaranRepository->tarifPendaftaran($pendaftaranId, $pasienId, $tarifPendaftaran, $userId);
@@ -639,7 +642,7 @@ class PendaftaranService
         $masterTarif = MasterTarif::where('tindakan_id', '=', $tindakan_id)
                         ->where('tarif_jenis_id', '=', $tarifSpesialis)
                         ->with('masterTindakan')->first();
-
+        $pph = $masterTarif->jasa_medis / 2 * 0.05;
         $logTindakan = LogTindakan::create(
             [
                 'log_pendaftaran_id' => $pendaftaran_id,
@@ -659,6 +662,8 @@ class PendaftaranService
                 'laba'              => $masterTarif->laba,
                 'harga_jual'        => $masterTarif->harga_jual,
                 'jasa_medis'        => $masterTarif->jasa_medis,
+                'pph_pr'            => 0.05,
+                'pph_rp'            => $pph,
                 'tarif'             => $masterTarif->tarif,
                 'tarif_pembulatan'  => $masterTarif->tarif_pembulatan,
                 'total_tarif'       => $masterTarif->tarif_pembulatan,
@@ -696,7 +701,7 @@ class PendaftaranService
         if (empty($request->ktp)) {
             throw new \Exception('Setidaknya harus memiliki satu Tanda Pengenal (KTP/SIM/Passport).');
         } else {
-            if (MasterPasienLuar::where('ktp', $request->ktp)->count() != 0) {
+            if (Pasien::where('ktp', $request->ktp)->where('pasien_type', 'pasien_luar')->count() != 0) {
                 throw new \Exception('Pasien sudah terdaftar');
             }
         }

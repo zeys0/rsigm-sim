@@ -112,6 +112,7 @@ class RawatInapRepository implements LogRepository
     public function insertTindakan($dataTindakan ,$masterTarif, $tarif_jenis_id)
     {
         DB::beginTransaction();
+        $pph = ($masterTarif->jasa_medis * $dataTindakan['jumlah']) / 2 * 0.05;
         try {
             $LogTindakanId  = LogTindakan::create(
                 [ 
@@ -131,7 +132,9 @@ class RawatInapRepository implements LogRepository
                     'total_cost'        => $masterTarif->total_cost,  
                     'laba'              => $masterTarif->laba, 
                     'harga_jual'        => $masterTarif->harga_jual, 
-                    'jasa_medis'        => $masterTarif->jasa_medis,  
+                    'jasa_medis'        => $masterTarif->jasa_medis, 
+                    'pph_pr'            => 0.05,
+                    'pph_rp'            => $pph, 
                     'tarif'             => $masterTarif->tarif,
                     'tarif_pembulatan'  => $masterTarif->tarif_pembulatan, 
                     'jumlah'            => $dataTindakan['jumlah'], 

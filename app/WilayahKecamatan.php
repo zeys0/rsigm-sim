@@ -14,6 +14,7 @@ class WilayahKecamatan extends Model
         'kota_id',
         'nama'
     ];
+    public $timestamps = false;
 
     protected $hidden = [
     ];

@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Helpers\CustomHelpers;
-use App\MasterPasienLuar;
+use App\Pasien;
 use DataTables;
 use DB;
 
@@ -25,17 +25,17 @@ class PasienLuarController extends Controller
                 'tanggal_lahir' => 'required',
                 'alamat' => 'required',
                 'telepon' => 'required|numeric',
-                'ktp' => 'required|unique:master_pasien_luar,ktp'
+                'ktp' => 'required|unique:pasien,ktp'
             ]
         );
 
-        $resultCreate = MasterPasienLuar::create(
+        $resultCreate = Pasien::create(
             [
                 'nama' => $request->nama,
                 'kelamin' => $request->kelamin,
                 'tanggal_lahir' => $request->tanggal_lahir,
                 'alamat' => $request->alamat,
-                'telepon' => $request->telepon,
+                'telp' => $request->telepon,
                 'ktp' => $request->ktp,
             ]
         );
@@ -66,17 +66,17 @@ class PasienLuarController extends Controller
                 'tanggal_lahir' => 'required',
                 'alamat' => 'required',
                 'telepon' => 'required|numeric',
-                'ktp' => 'required|unique:master_pasien_luar,ktp,' . $request->id . ',id'
+                'ktp' => 'required|unique:pasien,ktp,' . $request->id . ',id'
             ]
         );
 
-        $resultUpdate = MasterPasienLuar::find($request->id)->update(
+        $resultUpdate = Pasien::find($request->id)->update(
             [
                 'nama' => $request->nama,
                 'kelamin' => $request->kelamin,
                 'tanggal_lahir' => $request->tanggal_lahir,
                 'alamat' => $request->alamat,
-                'telepon' => $request->telepon,
+                'telp' => $request->telepon,
                 'ktp' => $request->ktp,
             ]
         );
@@ -98,7 +98,7 @@ class PasienLuarController extends Controller
 
     public function delete(Request $request, $id)
     {
-        $resultDelete = MasterPasienLuar::find($id)->delete();
+        $resultDelete = Pasien::find($id)->delete();
 
         if ($resultDelete) {
             $response   = array(
@@ -117,9 +117,9 @@ class PasienLuarController extends Controller
 
     public function data(Request $request)
     {
-        $dataMasterPasienLuar = MasterPasienLuar::query();
+        $dataPasien = Pasien::where('pasien_type', '=', 'pasien_luar');
 
-        return Datatables::of($dataMasterPasienLuar)->addColumn(
+        return Datatables::of($dataPasien)->addColumn(
             'action',
             function ($data) {
                 return '<div class="btn-group">
@@ -130,7 +130,7 @@ class PasienLuarController extends Controller
                                 data-kelamin="'    . $data->kelamin   . '"
                                 data-tanggal_lahir="'   . $data->tanggal_lahir   . '"
                                 data-alamat="' . $data->alamat  . '"
-                                data-telepon="' . $data->telepon   . '"
+                                data-telepon="' . $data->telp   . '"
                                 data-ktp="' . $data->ktp   . '"
                                 ><i class="icon-note"></i></button>
                         </div>';
@@ -143,7 +143,7 @@ class PasienLuarController extends Controller
 
     public function detail($id)
     {
-        $data = MasterPasienLuar::where('id', $id)->first();
+        $data = Pasien::where('id', $id)->first();
 
         return view('pages.pasien_luar.detail_pasien_luar', compact('data'));
     }

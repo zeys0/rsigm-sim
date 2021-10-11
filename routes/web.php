@@ -30,6 +30,10 @@ Route::prefix('wilayah')->group(
         Route::get('kecamatan', 'WilayahController@selectKecamatan');
         Route::get('kelurahan', 'WilayahController@selectKelurahan');
         Route::get('get', 'WilayahController@getAlamat');
+        Route::post('addprovinsi', 'WilayahController@tambahProvinsi');
+        Route::post('addkota', 'WilayahController@tambahKota');
+        Route::post('addkecamatan', 'WilayahController@tambahKecamatan');
+        Route::post('addkelurahan', 'WilayahController@tambahKelurahan');
     }
 );
 
@@ -293,6 +297,7 @@ Route::group(
                             function () {
                                 Route::get('/', 'RekamMedisController@index');
                                 Route::get('/{id}', 'RekamMedisController@show');
+                                Route::post('/listData', 'RekamMedisController@listRekamMedis');
                                 Route::post('/dataRekamMedis', 'RekamMedisController@dataRekamMedis');
                                 Route::post('/dataRiwayatOdontogram', 'RekamMedisController@dataRiwayatOdontogram');
                             }

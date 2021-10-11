@@ -266,11 +266,11 @@
                             "name": "diastema",
                             "options": [
                                 {
-                                
+
                                     "value": "Tidak Ada"
                                 },
                                 {
-                                
+
                                     "value": "Ada"
                                 }
                             ]
@@ -607,7 +607,7 @@
                 },
                 {
                     "type": "input",
-                    "label": "Catatan Status Fungsional (isi jika anda memilih 'Perlu bantuan, Sebutkan')",
+                    "label": "Catatan Status Fungsional (isi jika anda memilih Perlu bantuan, Sebutkan)",
                     "name": "status_fungsional_catatan"
                 },
                 {
@@ -1357,6 +1357,18 @@
                     "type": "textarea",
                     "label": "Rencana Asuhan",
                     "name": "rencana_asuhan"
+                }
+            ]
+        ]
+    },
+    "10. Tindakan": {
+        "type": "table",
+        "content": [
+            [
+                {
+                    "type": "textarea",
+                    "label": "Tindakan",
+                    "name": "tindakan"
                 }
             ]
         ]

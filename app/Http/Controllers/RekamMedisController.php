@@ -15,8 +15,16 @@ class RekamMedisController extends Controller
 {
     public function index(Request $request)
     {
-        if ($request->ajax()) {
-            $pasien     = DB::select("SELECT id, nomor_rm, nama, alamat, tanggal_lahir, alergi, kelamin, ROUND(DATEDIFF(CURDATE(), tanggal_lahir) / 365) as usia FROM pasien WHERE deleted_at is Null;");
+        $data['app'] = $this->app;
+        return view('pages.rekammedis.list_rekammedis', $data);
+    }
+    
+    public function listRekamMedis(Request $request)
+    {
+        $pasien = Pasien::select('id', 'nomor_rm', 'nama', 'alamat', 'tanggal_lahir', 'alergi', 'kelamin')
+            ->selectRaw('ROUND(DATEDIFF(CURDATE(), `tanggal_lahir`) / 365) AS usia')
+            ->where('deleted_at', null)
+            ->orderBy('nama', 'asc');
             return DataTables::of($pasien)
                 ->addColumn(
                     'action',
@@ -29,10 +37,8 @@ class RekamMedisController extends Controller
                     }
                 )
                 ->addIndexColumn()
-                ->rawColumns(['action', 'usia'])
+            ->rawColumns(['action'])
                 ->make(true);
-        }
-        return view('pages.rekammedis.list_rekammedis');
     }
 
     public function show($id)

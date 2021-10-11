@@ -62,7 +62,7 @@ class LogRadiologiRepository implements LogRepository
                 )
             )
             ->orderBy('log_radiologi.datetime', 'desc')
-            ->with(['pasien', 'pasien_luar'])
+            ->with('pasien')
             ->with('pendaftaran:id,nomor_pendaftaran,datetime')
             ->with('teknik_radiologi:id,tindakan');
     }
@@ -95,7 +95,7 @@ class LogRadiologiRepository implements LogRepository
     public function getByDate()
     {
         return LogRadiologi::orderBy('log_radiologi.datetime', 'desc')
-            ->with(['pasien', 'pasien_luar'])
+            ->with('pasien')
             ->with('pendaftaran:id,nomor_pendaftaran,datetime')
             ->with('teknik_radiologi:id,tindakan')->get();
     }
@@ -104,7 +104,7 @@ class LogRadiologiRepository implements LogRepository
     {
         return LogRadiologi::where('status', $status_finalisasi)
             ->orderBy('log_radiologi.datetime', 'desc')
-            ->with(['pasien', 'pasien_luar'])
+            ->with('pasien')
             ->with('pendaftaran:id,nomor_pendaftaran,datetime')
             ->with('teknik_radiologi:id,tindakan')->get();
     }
@@ -149,7 +149,7 @@ class LogRadiologiRepository implements LogRepository
             )
             ->where('teknik_radiologi_id', $jenis_pemeriksaan)
             ->orderBy('log_radiologi.datetime', 'desc')
-            ->with(['pasien', 'pasien_type'])
+            ->with('pasien')
             ->with('pendaftaran:id,nomor_pendaftaran,datetime')
             ->with('teknik_radiologi:id,tindakan');
     }

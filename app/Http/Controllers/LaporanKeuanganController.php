@@ -54,8 +54,8 @@ class LaporanKeuanganController extends Controller
             $sheet->setCellValue('A' . $row, $number);
             $sheet->setCellValue('B' . $row, Carbon::parse($content->tanggal)->locale('id')->isoFormat('Do MMMM YYYY'));
             $sheet->setCellValue('C' . $row, $content->unit);
-            $sheet->setCellValue('D' . $row, $content->pasien_type == 'pasien' ? $content->nomor_rm : "Pasien Luar");
-            $sheet->setCellValue('E' . $row, $content->pasien_type == 'pasien' ? $content->nama : $content->nama_pasien_luar);
+            $sheet->setCellValue('D' . $row, $content->nomor_rm);
+            $sheet->setCellValue('E' . $row, $content->nama);
             $sheet->setCellValue('F' . $row, $content->dokter);
             $sheet->setCellValue('G' . $row, $content->kode_tindakan);
             $sheet->setCellValue('H' . $row, $content->nama_tindakan);
@@ -159,7 +159,7 @@ class LaporanKeuanganController extends Controller
             ->make(true);
     }
 
-    public function headerExcelJasaMedis($spreadsheet, $index, $tanggal_awal, $tanggal_akhir) 
+    public function headerExcelJasaMedis($spreadsheet, $index, $tanggal_awal, $tanggal_akhir, $dokter) 
     {
         $drawing = new Drawing;
         $drawing->setName('Logo');
@@ -174,7 +174,7 @@ class LaporanKeuanganController extends Controller
         $spreadsheet->getActiveSheet()->getColumnDimension('E')->setWidth(30);
         $spreadsheet->getActiveSheet()->getColumnDimension('F')->setWidth(18);
         $spreadsheet->getActiveSheet()->getStyle('A11:A12')->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
-        $spreadsheet->getActiveSheet()->mergeCells('A11:F11')->setCellValue('A11', 'Laporan Rincian Jasa Medis');
+        $spreadsheet->getActiveSheet()->mergeCells('A11:F11')->setCellValue('A11', 'LAPORAN RINCIAN JASA MEDIS '.$dokter);
         $spreadsheet->getActiveSheet()->getStyle('A11')->getFont()->setSize(12)->setBold(true);
         $spreadsheet->getActiveSheet()->mergeCells('A12:F12')->setCellValue('A12', 'Periode '.$tanggal_awal.' s.d. '.$tanggal_akhir);
         $spreadsheet->getActiveSheet()->getStyle('A12')->getFont()->setBold(true);
@@ -218,7 +218,7 @@ class LaporanKeuanganController extends Controller
                 $title = explode(" ", $dokter);
                 $periode = substr($data->tanggal, 0, 7);
 
-                $this->headerExcelJasaMedis($spreadsheet, $index, $tanggal_awal, $tanggal_akhir);
+                $this->headerExcelJasaMedis($spreadsheet, $index, $tanggal_awal, $tanggal_akhir, $dokter);
                 if (str_word_count($dokter) == 1) {
                     $spreadsheet->setActiveSheetIndex($index)->setTitle($dokter);
                 } elseif (str_word_count($dokter) == 2) {
@@ -244,11 +244,12 @@ class LaporanKeuanganController extends Controller
                 $spreadsheet->getActiveSheet()->getStyle('F'.($row+2))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
                 $spreadsheet->getActiveSheet()->setCellValue('A'.($row+2), $nomor);
                 $spreadsheet->getActiveSheet()->setCellValue('B'.($row+2), date('d-m-Y', strtotime($data->tanggal)));
-                $spreadsheet->getActiveSheet()->setCellValue('C'.($row+2), $data->pasien_type == 'pasien' ? $data->nomor_rm : 'Pasien Luar');
-                $spreadsheet->getActiveSheet()->setCellValue('D'.($row+2), $data->pasien_type == 'pasien' ? $data->nama : $data->nama_pasien_luar);
+                $spreadsheet->getActiveSheet()->setCellValue('C'.($row+2), $data->nomor_rm);
+                $spreadsheet->getActiveSheet()->setCellValue('D'.($row+2), $data->nama);
                 $spreadsheet->getActiveSheet()->setCellValue('E'.($row+2), $data->nama_tindakan.' (*'. $data->jumlah .')');
                 $spreadsheet->getActiveSheet()->getStyle('E'.($row+2))->getAlignment()->setWrapText(true);
-                $spreadsheet->getActiveSheet()->setCellValue('F'.($row+2), number_format($data->jasa_medis2));//isi data
+                $spreadsheet->getActiveSheet()->setCellValue('F'.($row+2), $data->jasa_medis2);//isi data
+                $spreadsheet->getActiveSheet()->getStyle('F'.($row+2))->getNumberFormat()->setFormatCode('#,##0');
 
                 $subTotal = $subTotal + $data->jasa_medis2;
                 $PPh      = $PPh + $data->pph_rp;
@@ -270,20 +271,23 @@ class LaporanKeuanganController extends Controller
                 $spreadsheet->getActiveSheet()->getStyle('A'.($row))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
                 $spreadsheet->getActiveSheet()->getStyle('E'.($row+1).':E'.($row+5))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_LEFT);
                 $spreadsheet->getActiveSheet()->getStyle('F'.($row).':F'.($row+5))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
+                $spreadsheet->getActiveSheet()->getStyle('F'.($row).':F'.($row+5))->getNumberFormat()->setFormatCode('"Rp" #,##0');
                 $spreadsheet->getActiveSheet()->getStyle('A'.($row+1))->getFont()->getSize(12);
-                $spreadsheet->getActiveSheet()->setCellValue('F'.$row, 'Rp. '.number_format($subTotal));
-                $spreadsheet->getActiveSheet()->setCellValue('F'.($row+1), 'Rp. '.number_format($totalSebelumPPh));
-                $spreadsheet->getActiveSheet()->setCellValue('F'.($row+2), 'Rp. '.number_format($DPP));
+                $spreadsheet->getActiveSheet()->setCellValue('F'.$row, $subTotal);
+                $spreadsheet->getActiveSheet()->setCellValue('F'.($row+1), $totalSebelumPPh);
+                $spreadsheet->getActiveSheet()->setCellValue('F'.($row+2), $DPP);
                 $spreadsheet->getActiveSheet()->setCellValue('F'.($row+3), '5%');
-                $spreadsheet->getActiveSheet()->setCellValue('F'.($row+4), 'Rp. '.number_format($PPh));
-                $spreadsheet->getActiveSheet()->setCellValue('F'.($row+5), 'Rp. '.number_format($total));
+                $spreadsheet->getActiveSheet()->setCellValue('F'.($row+4), $PPh);
+                $spreadsheet->getActiveSheet()->setCellValue('F'.($row+5), $total);
                 $spreadsheet->getActiveSheet()->getStyle('A'.($row+7).':F'.($row+15))->getFont()->setBold(true);
                 $spreadsheet->getActiveSheet()->getStyle('E'.($row+7))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
                 $spreadsheet->getActiveSheet()->mergeCells('E'.($row+7).':F'.($row+7))->setCellValue('E'.($row+7), 'Semarang, '.$tanggal_sekarang);
-                $spreadsheet->getActiveSheet()->getStyle('A'.($row+8).':F'.($row+8))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
-                $spreadsheet->getActiveSheet()->getStyle('A'.($row+8).':F'.($row+8))->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_BOTTOM);
-                $spreadsheet->getActiveSheet()->mergeCells('B'.($row+8).':D'.($row+15))->setCellValue('B'.($row+8), $dokter);
-                $spreadsheet->getActiveSheet()->mergeCells('E'.($row+8).':F'.($row+15))->setCellValue('E'.($row+8), 'drg. H. Benni Benyamin, M. Biotech');
+                $spreadsheet->getActiveSheet()->getStyle('A'.($row+8).':F'.($row+9))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
+                $spreadsheet->getActiveSheet()->getStyle('A'.($row+8).':F'.($row+9))->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_BOTTOM);
+                $spreadsheet->getActiveSheet()->mergeCells('B'.($row+8).':D'.($row+8))->setCellValue('B'.($row+8), 'Mengetahui Direktur,');
+                $spreadsheet->getActiveSheet()->mergeCells('E'.($row+8).':F'.($row+8))->setCellValue('E'.($row+8), 'Dokter,');
+                $spreadsheet->getActiveSheet()->mergeCells('B'.($row+9).':D'.($row+14))->setCellValue('B'.($row+9), 'drg. H. Benni Benyamin, M. Biotech');
+                $spreadsheet->getActiveSheet()->mergeCells('E'.($row+9).':F'.($row+14))->setCellValue('E'.($row+9), $dokter);
 
                 $dokter = $data->dokter;
                 $title = explode(" ", $dokter);
@@ -298,7 +302,7 @@ class LaporanKeuanganController extends Controller
 
                 $spreadsheet->createSheet();
                 $spreadsheet->setActiveSheetIndex($index);
-                $this->headerExcelJasaMedis($spreadsheet, $index, $tanggal_awal, $tanggal_akhir);
+                $this->headerExcelJasaMedis($spreadsheet, $index, $tanggal_awal, $tanggal_akhir, $dokter);
                 if (str_word_count($dokter) == 1) {
                     $spreadsheet->setActiveSheetIndex($index)->setTitle($dokter);
                 } elseif (str_word_count($dokter) == 2) {
@@ -324,11 +328,12 @@ class LaporanKeuanganController extends Controller
                 $spreadsheet->getActiveSheet()->getStyle('F'.($row+2))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
                 $spreadsheet->getActiveSheet()->setCellValue('A'.($row+2), $nomor);
                 $spreadsheet->getActiveSheet()->setCellValue('B'.($row+2), date('d-m-Y', strtotime($data->tanggal)));
-                $spreadsheet->getActiveSheet()->setCellValue('C'.($row+2), $data->pasien_type == 'pasien' ? $data->nomor_rm : 'Pasien Luar');
-                $spreadsheet->getActiveSheet()->setCellValue('D'.($row+2), $data->pasien_type == 'pasien' ? $data->nama : $data->nama_pasien_luar);
+                $spreadsheet->getActiveSheet()->setCellValue('C'.($row+2), $data->nomor_rm);
+                $spreadsheet->getActiveSheet()->setCellValue('D'.($row+2), $data->nama);
                 $spreadsheet->getActiveSheet()->setCellValue('E'.($row+2), $data->nama_tindakan.' (*'. $data->jumlah .')');
                 $spreadsheet->getActiveSheet()->getStyle('E'.($row+2))->getAlignment()->setWrapText(true);
-                $spreadsheet->getActiveSheet()->setCellValue('F'.($row+2), number_format($data->jasa_medis2));//isi data
+                $spreadsheet->getActiveSheet()->setCellValue('F'.($row+2), $data->jasa_medis2);//isi data
+                $spreadsheet->getActiveSheet()->getStyle('F'.($row+2))->getNumberFormat()->setFormatCode('#,##0');
                 
                 $subTotal = $subTotal + $data->jasa_medis2;
                 $PPh      = $PPh + $data->pph_rp;
@@ -343,7 +348,8 @@ class LaporanKeuanganController extends Controller
                     $spreadsheet->getActiveSheet()->getStyle('A'.$row.':F'.($row+1))->getFont()->setBold(true);
                     $spreadsheet->getActiveSheet()->getStyle('A'.($row).':A'.($row))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
                     $spreadsheet->getActiveSheet()->getStyle('F'.($row).':F'.($row))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
-                    $spreadsheet->getActiveSheet()->setCellValue('F'.$row, 'Rp. '.number_format($subTotal));
+                    $spreadsheet->getActiveSheet()->getStyle('F'.($row))->getNumberFormat()->setFormatCode('"Rp" #,##0');
+                    $spreadsheet->getActiveSheet()->setCellValue('F'.$row, $subTotal);
                     $totalSebelumPPh += $subTotal;
                     $DPP            = $totalSebelumPPh / 2;
                     $total = $totalSebelumPPh -$PPh;
@@ -367,11 +373,12 @@ class LaporanKeuanganController extends Controller
                     $spreadsheet->getActiveSheet()->getStyle('F'.($row+2))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
                     $spreadsheet->getActiveSheet()->setCellValue('A'.($row+2), $nomor);
                     $spreadsheet->getActiveSheet()->setCellValue('B'.($row+2), date('d-m-Y', strtotime($data->tanggal)));
-                    $spreadsheet->getActiveSheet()->setCellValue('C'.($row+2), $data->pasien_type == 'pasien' ? $data->nomor_rm : 'Pasien Luar');
-                    $spreadsheet->getActiveSheet()->setCellValue('D'.($row+2), $data->pasien_type == 'pasien' ? $data->nama : $data->nama_pasien_luar);
+                    $spreadsheet->getActiveSheet()->setCellValue('C'.($row+2), $data->nomor_rm);
+                    $spreadsheet->getActiveSheet()->setCellValue('D'.($row+2), $data->nama);
                     $spreadsheet->getActiveSheet()->setCellValue('E'.($row+2), $data->nama_tindakan.' (*'. $data->jumlah .')');
                     $spreadsheet->getActiveSheet()->getStyle('E'.($row+2))->getAlignment()->setWrapText(true);
-                    $spreadsheet->getActiveSheet()->setCellValue('F'.($row+2), number_format($data->jasa_medis2));//isi data
+                    $spreadsheet->getActiveSheet()->setCellValue('F'.($row+2), $data->jasa_medis2);//isi data
+                    $spreadsheet->getActiveSheet()->getStyle('F'.($row+2))->getNumberFormat()->setFormatCode('#,##0');
 
                     $subTotal = $subTotal + $data->jasa_medis2;
                     $PPh      = $PPh + $data->pph_rp;
@@ -385,11 +392,12 @@ class LaporanKeuanganController extends Controller
                     $spreadsheet->getActiveSheet()->getStyle('F'.($row))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
                     $spreadsheet->getActiveSheet()->setCellValue('A'.($row), $nomor);
                     $spreadsheet->getActiveSheet()->setCellValue('B'.($row), date('d-m-Y', strtotime($data->tanggal)));
-                    $spreadsheet->getActiveSheet()->setCellValue('C'.($row), $data->pasien_type == 'pasien' ? $data->nomor_rm : 'Pasien Luar');
-                    $spreadsheet->getActiveSheet()->setCellValue('D'.($row), $data->pasien_type == 'pasien' ? $data->nama : $data->nama_pasien_luar);
+                    $spreadsheet->getActiveSheet()->setCellValue('C'.($row), $data->nomor_rm);
+                    $spreadsheet->getActiveSheet()->setCellValue('D'.($row), $data->nama);
                     $spreadsheet->getActiveSheet()->setCellValue('E'.($row), $data->nama_tindakan.' (*'. $data->jumlah .')');
                     $spreadsheet->getActiveSheet()->getStyle('E'.($row))->getAlignment()->setWrapText(true);
-                    $spreadsheet->getActiveSheet()->setCellValue('F'.($row), number_format($data->jasa_medis2));//isi data
+                    $spreadsheet->getActiveSheet()->setCellValue('F'.($row), $data->jasa_medis2);//isi data
+                    $spreadsheet->getActiveSheet()->getStyle('F'.($row))->getNumberFormat()->setFormatCode('#,##0');
 
                     $subTotal = $subTotal + $data->jasa_medis2;
                     $PPh      = $PPh + $data->pph_rp;
@@ -413,19 +421,22 @@ class LaporanKeuanganController extends Controller
         $spreadsheet->getActiveSheet()->getStyle('E'.($row+1).':E'.($row+5))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_LEFT);
         $spreadsheet->getActiveSheet()->getStyle('F'.($row).':F'.($row+5))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
         $spreadsheet->getActiveSheet()->getStyle('A'.($row+1))->getFont()->getSize(12);
-        $spreadsheet->getActiveSheet()->setCellValue('F'.$row, 'Rp. '.number_format($subTotal));
-        $spreadsheet->getActiveSheet()->setCellValue('F'.($row+1), 'Rp. '.number_format($totalSebelumPPh));
-        $spreadsheet->getActiveSheet()->setCellValue('F'.($row+2), 'Rp. '.number_format($DPP));
+        $spreadsheet->getActiveSheet()->getStyle('F'.($row).':F'.($row+5))->getNumberFormat()->setFormatCode('"Rp" #,##0');
+        $spreadsheet->getActiveSheet()->setCellValue('F'.$row, $subTotal);
+        $spreadsheet->getActiveSheet()->setCellValue('F'.($row+1), $totalSebelumPPh);
+        $spreadsheet->getActiveSheet()->setCellValue('F'.($row+2), $DPP);
         $spreadsheet->getActiveSheet()->setCellValue('F'.($row+3), '5%');
-        $spreadsheet->getActiveSheet()->setCellValue('F'.($row+4), 'Rp. '.number_format($PPh));
-        $spreadsheet->getActiveSheet()->setCellValue('F'.($row+5), 'Rp. '.number_format($total));
+        $spreadsheet->getActiveSheet()->setCellValue('F'.($row+4), $PPh);
+        $spreadsheet->getActiveSheet()->setCellValue('F'.($row+5), $total);
         $spreadsheet->getActiveSheet()->getStyle('A'.($row+6).':F'.($row+15))->getFont()->setBold(true);
         $spreadsheet->getActiveSheet()->getStyle('E'.($row+7))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
         $spreadsheet->getActiveSheet()->mergeCells('E'.($row+7).':F'.($row+7))->setCellValue('E'.($row+7), 'Semarang, '.$tanggal_sekarang);
-        $spreadsheet->getActiveSheet()->getStyle('A'.($row+8).':F'.($row+8))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
-        $spreadsheet->getActiveSheet()->getStyle('A'.($row+8).':F'.($row+8))->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_BOTTOM);
-        $spreadsheet->getActiveSheet()->mergeCells('B'.($row+8).':D'.($row+15))->setCellValue('B'.($row+8), $dokter);
-        $spreadsheet->getActiveSheet()->mergeCells('E'.($row+8).':F'.($row+15))->setCellValue('E'.($row+8), 'drg. H. Benni Benyamin, M. Biotech');
+        $spreadsheet->getActiveSheet()->getStyle('A'.($row+8).':F'.($row+9))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
+        $spreadsheet->getActiveSheet()->getStyle('A'.($row+8).':F'.($row+9))->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_BOTTOM);
+        $spreadsheet->getActiveSheet()->mergeCells('B'.($row+8).':D'.($row+8))->setCellValue('B'.($row+8), 'Mengetahui Direktur,');
+        $spreadsheet->getActiveSheet()->mergeCells('E'.($row+8).':F'.($row+8))->setCellValue('E'.($row+8), 'Dokter,');
+        $spreadsheet->getActiveSheet()->mergeCells('B'.($row+9).':D'.($row+14))->setCellValue('B'.($row+9), 'drg. H. Benni Benyamin, M. Biotech');
+        $spreadsheet->getActiveSheet()->mergeCells('E'.($row+9).':F'.($row+14))->setCellValue('E'.($row+9), $dokter);
 
         ob_end_clean();
         $writer = new Xlsx($spreadsheet);
@@ -644,8 +655,8 @@ class LaporanKeuanganController extends Controller
             $sheet->setCellValue('A' . $row, $number);
             $sheet->setCellValue('B' . $row, Carbon::parse($content->tanggal)->locale('id')->isoFormat('Do MMMM YYYY'));
             $sheet->setCellValue('C' . $row, $content->unit);
-            $sheet->setCellValue('D' . $row, $content->pasien_type == 'pasien' ? $content->nomor_rm : "Pasien Luar");
-            $sheet->setCellValue('E' . $row, $content->pasien_type == 'pasien' ? $content->nama : $content->nama_pasien_luar);
+            $sheet->setCellValue('D' . $row, $content->nomor_rm);
+            $sheet->setCellValue('E' . $row, $content->nama);
             $sheet->setCellValue('F' . $row, $content->dokter);
             $sheet->setCellValue('G' . $row, $content->kode_tindakan);
             $sheet->setCellValue('H' . $row, $content->nama_tindakan);
@@ -731,7 +742,7 @@ class LaporanKeuanganController extends Controller
         }
 
         $dataPendapatan = DB::select(
-            "SELECT a.id, DATE_FORMAT(a.created_at, '%Y-%m-%d') AS tanggal, c.unit, e.nama AS nama_dep, b.pasien_type, d.nomor_rm, d.nama, h.nama AS nama_pasien_luar, f.karyawan_id, g.name AS dokter,
+            "SELECT a.id, DATE_FORMAT(a.created_at, '%Y-%m-%d') AS tanggal, c.unit, e.nama AS nama_dep, b.pasien_type, d.nomor_rm, d.nama, f.karyawan_id, g.name AS dokter,
                 a.kode_tindakan, a.nama_tindakan, a.fixed_cost, a.variable_cost, a.total_cost, a.laba,
                 a.diskon_laba_pr, a.diskon_laba_rp, a.jasa_medis, a.diskon_jasa_medis_pr, a.diskon_jasa_medis_rp, a.pph_pr, a.pph_rp * a.jumlah AS pph_rp,
                 a.harga_jual, a.tarif, a.tarif_pembulatan, a.jumlah, (a.laba - a.diskon_laba_rp) AS laba2, 
@@ -742,7 +753,6 @@ class LaporanKeuanganController extends Controller
                 INNER JOIN master_unit c ON b.unit_id = c.id
                 INNER JOIN master_departemen e ON c.departemen_id = e.id
                 INNER JOIN pasien d ON a.pasien_id = d.id
-                LEFT JOIN master_pasien_luar h ON a.pasien_id = h.id
                 LEFT JOIN (log_tindakan_karyawan f INNER JOIN users g ON f.karyawan_id = g.id)
                     ON a.id = f.log_tindakan_id AND f.sebagai LIKE 'Dokter%'
             WHERE LEFT(a.created_at, 10)>='$tanggal_awal' AND LEFT(a.created_at, 10)<='$tanggal_akhir' 
