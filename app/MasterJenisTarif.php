@@ -12,7 +12,8 @@ class MasterJenisTarif extends Model
 
     protected $fillable = [
         'id',
-        'nama_tarif_jenis'
+        'nama_tarif_jenis',
+        'nama_alias'
     ];
 
     protected $hidden = [
