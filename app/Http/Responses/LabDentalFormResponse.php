@@ -85,7 +85,7 @@ class LabDentalFormResponse implements Responsable
     {
         switch ($formType) {
             case 'cekat':
-                return 'lab-dental-gigi-tiruan-cekat.json';
+                return 'lab-dental-gigi-tiruan-cekat';
             case 'sebagian':
                 return 'lab-dental-gigi-tiruan-sebagian-lepasan';
             case 'ortho':
