@@ -153,6 +153,27 @@
                     ]
                 },
                 {
+                    "type": "textarea",
+                    "label": "Keterangan",
+                    "name": "form_order_keterangan"
+                },
+                {
+                    "label": "",
+                    "type": "checkbox",
+                    "options": [
+                        {
+                            "label": "Set-up only",
+                            "name": "setup_only",
+                            "value": "setup_only"
+                        },
+                        {
+                            "label": "Finish",
+                            "name": "finish",
+                            "value": "finish"
+                        }
+                    ]
+                },
+                {
                     "type": "input",
                     "label": "Catatan Lainnya Khusus Other",
                     "name": "type_of_work_other"

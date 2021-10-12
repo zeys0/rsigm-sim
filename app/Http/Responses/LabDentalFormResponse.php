@@ -49,7 +49,7 @@ class LabDentalFormResponse implements Responsable
     protected function getData()
     {
         $data = $this->getMergedData();
-        $jsonFile = file_get_contents(base_path("etc/forms/". $this->labDentalFormType('cekat') .".json"));
+        $jsonFile = file_get_contents(base_path("etc/forms/". $this->labDentalFormType('ortho') .".json"));
         $form = json_decode($jsonFile, true);
         $riwayatPasien = $this->riwayatPasien;
         $data['status'] = 'Ready';

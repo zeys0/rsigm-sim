@@ -1,45 +1,5 @@
 {
-    "1. Informasi Umum": {
-        "type": "normal",
-        "content": [
-            [
-                {
-                    "type": "input",
-                    "label": "Oral Screening Terakhir",
-                    "name": "created_at",
-                    "value": "Tes",
-                    "readonly": true,
-                    "class": "form-control-plaintext"
-                },
-                {
-                    "type": "selects.dokter",
-                    "label": "Nama Dokter",
-                    "name": "dokter_id"
-                },
-                {
-                    "type": "textarea",
-                    "label": "Keluhan Utama",
-                    "name": "keluhan_utama"
-                },
-                {
-                    "type": "textarea",
-                    "label": "Alloanamnesa",
-                    "name": "alloanamnesa"
-                },
-                {
-                    "type": "textarea",
-                    "label": "Riwayat Kesehatan",
-                    "name": "riwayat_kesehatan"
-                },
-                {
-                    "type": "textarea",
-                    "label": "Riwayat Penggunaan Obat",
-                    "name": "riwayat_penggunaan_obat"
-                }
-            ]
-        ]
-    },
-    "2. Form Order": {
+    "1. Form Order": {
         "type": "normal",
         "content": [
             [
@@ -79,6 +39,66 @@
                     "type": "textarea",
                     "label": "Instruksi Khusus",
                     "name": "form_order_instruksi_khusus"
+                }
+            ]
+        ]
+    },
+    "2. Pengerjaan": {
+        "type": "normal",
+        "content": [
+            [
+                {
+                    "type": "textarea",
+                    "label": "Sesuatu yang dikerjakan",
+                    "name": "pengerjaan"
+                }
+            ]
+        ]
+    },
+    "3. Bahan": {
+        "type": "normal",
+        "content": [
+            [
+                {
+                    "type": "textarea",
+                    "label": "Sesuatu yang dikerjakan",
+                    "name": "pengerjaan"
+                }
+            ]
+        ]
+    },
+    "4. Tindakan": {
+        "type": "normal",
+        "content": [
+            [
+                {
+                    "type": "textarea",
+                    "label": "Sesuatu yang dikerjakan",
+                    "name": "pengerjaan"
+                }
+            ]
+        ]
+    },
+    "5. Pembayaran": {
+        "type": "normal",
+        "content": [
+            [
+                {
+                    "type": "textarea",
+                    "label": "Sesuatu yang dikerjakan",
+                    "name": "pengerjaan"
+                }
+            ]
+        ]
+    },
+    "6. Pengambilan": {
+        "type": "normal",
+        "content": [
+            [
+                {
+                    "type": "textarea",
+                    "label": "Sesuatu yang dikerjakan",
+                    "name": "pengerjaan"
                 }
             ]
         ]
