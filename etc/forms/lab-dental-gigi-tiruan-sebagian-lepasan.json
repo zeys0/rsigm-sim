@@ -44,48 +44,6 @@
         "content": [
             [
                 {
-                    "type": "input",
-                    "label": "No. kode",
-                    "name": "no_kode"
-                },
-                {
-                    "type": "input",
-                    "label": "DRG",
-                    "name": "drg"
-                },
-                {
-                    "type": "input",
-                    "label": "Klinik",
-                    "name": "klinik"
-                },
-                {
-                    "type": "input",
-                    "label": "Phone",
-                    "name": "phone"
-                },
-                {
-                    "type": "input",
-                    "label": "Pasien",
-                    "name": "pasien.nama"
-                },
-                {
-                    "type": "input",
-                    "label": "Alamat",
-                    "name": "form_order_alamat"
-                },
-                {
-                    "type": "input",
-                    "label": "Tanggal Masuk",
-                    "name": "tanggal_masuk",
-                    "class": "tanggal"
-                },
-                {
-                    "type": "input",
-                    "label": "Tanggal Selesai",
-                    "name": "tanggal_selesai",
-                    "class": "tanggal"
-                },
-                {
                     "type": "column_title",
                     "label": "Type of work"
                 },

@@ -44,48 +44,6 @@
         "content": [
             [
                 {
-                    "type": "input",
-                    "label": "No. kode",
-                    "name": "no_kode"
-                },
-                {
-                    "type": "input",
-                    "label": "DRG",
-                    "name": "drg"
-                },
-                {
-                    "type": "input",
-                    "label": "Klinik",
-                    "name": "klinik"
-                },
-                {
-                    "type": "input",
-                    "label": "Phone",
-                    "name": "phone"
-                },
-                {
-                    "type": "input",
-                    "label": "Pasien",
-                    "name": "pasien.nama"
-                },
-                {
-                    "type": "input",
-                    "label": "Alamat",
-                    "name": "form_order_alamat"
-                },
-                {
-                    "type": "input",
-                    "label": "Tanggal Masuk",
-                    "name": "tanggal_masuk",
-                    "class": "tanggal"
-                },
-                {
-                    "type": "input",
-                    "label": "Tanggal Selesai",
-                    "name": "tanggal_selesai",
-                    "class": "tanggal"
-                },
-                {
                     "label": "Jenis Pekerjaan",
                     "type": "radio",
                     "name": "form_order_jenis_pekerjaan",
@@ -121,16 +79,6 @@
                     "type": "textarea",
                     "label": "Instruksi Khusus",
                     "name": "form_order_instruksi_khusus"
-                }
-            ]
-        ]
-    },
-    "3. Odontogram": {
-        "type": "odontogram_lab_dental",
-        "content": [
-            [
-                {
-                    "type": "odontogram_othododonik"
                 }
             ]
         ]

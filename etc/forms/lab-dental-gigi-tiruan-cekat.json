@@ -44,48 +44,6 @@
         "content": [
             [
                 {
-                    "type": "input",
-                    "label": "No. kode",
-                    "name": "no_kode"
-                },
-                {
-                    "type": "input",
-                    "label": "DRG",
-                    "name": "drg"
-                },
-                {
-                    "type": "input",
-                    "label": "Klinik",
-                    "name": "klinik"
-                },
-                {
-                    "type": "input",
-                    "label": "Phone",
-                    "name": "phone"
-                },
-                {
-                    "type": "input",
-                    "label": "Pasien",
-                    "name": "pasien.nama"
-                },
-                {
-                    "type": "input",
-                    "label": "Alamat",
-                    "name": "form_order_alamat"
-                },
-                {
-                    "type": "input",
-                    "label": "Tanggal Masuk",
-                    "name": "tanggal_masuk",
-                    "class": "tanggal"
-                },
-                {
-                    "type": "input",
-                    "label": "Tanggal Selesai",
-                    "name": "tanggal_selesai",
-                    "class": "tanggal"
-                },
-                {
                     "label": "Type of work",
                     "type": "checkbox",
                     "options": [
@@ -244,6 +202,58 @@
                             "label": "Medium",
                             "name": "occlusal_low",
                             "value": "occlusal_low"
+                        }
+                    ]
+                },
+                {
+                    "label": "Pontic Design",
+                    "type": "checkbox_image",
+                    "options": [
+                        {
+                            "src": "atlantis/img/doctor_male.png",
+                            "name": "pontic_design_1",
+                            "value": "pontic_design_1"
+                        },
+                        {
+                            "src": "atlantis/img/doctor_male.png",
+                            "name": "pontic_design_2",
+                            "value": "pontic_design_2"
+                        },
+                        {
+                            "src": "atlantis/img/doctor_male.png",
+                            "name": "pontic_design_3",
+                            "value": "pontic_design_3"
+                        },
+                        {
+                            "src": "atlantis/img/doctor_male.png",
+                            "name": "pontic_design_4",
+                            "value": "pontic_design_4"
+                        }
+                    ]
+                },
+                {
+                    "label": "Porcelain Design",
+                    "type": "checkbox_image",
+                    "options": [
+                        {
+                            "src": "atlantis/img/doctor_male.png",
+                            "name": "porcelain_design_1",
+                            "value": "porcelain_design_1"
+                        },
+                        {
+                            "src": "atlantis/img/doctor_male.png",
+                            "name": "porcelain_design_2",
+                            "value": "porcelain_design_2"
+                        },
+                        {
+                            "src": "atlantis/img/doctor_male.png",
+                            "name": "porcelain_design_3",
+                            "value": "porcelain_design_3"
+                        },
+                        {
+                            "src": "atlantis/img/doctor_male.png",
+                            "name": "porcelain_design_4",
+                            "value": "porcelain_design_4"
                         }
                     ]
                 },
