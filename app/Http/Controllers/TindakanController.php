@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\LogTindakan;
 use Illuminate\Http\Request;
 use App\MasterTindakan;
+use App\MasterSpesialisTindakan;
 use App\MasterTarif;
 use App\RiwayatPasien;
 use DB;
@@ -272,6 +273,7 @@ class TindakanController extends Controller
     {
         $tindakan = MasterTindakan::find($request->id);
         $delete = $tindakan->delete();
+        $deleteTindakanSpesialis = MasterSpesialisTindakan::where('master_tindakan_id', $request->id)->forceDelete(); //menghapus tindakan pada spesialis
 
         if ($delete) {
             $response = [
