@@ -45,7 +45,7 @@
     <div class="page-inner py-5">
         <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
             <div>
-                <h2 class="text-white pb-2 fw-bold">Form Kunjungan Pasien</h2>
+                <h2 class="text-white pb-2 fw-bold">Form Lab Dental</h2>
                 <h5 class="text-white op-7 mb-3">RSIGM Sultan Agung</h5>
             </div>
         </div>
@@ -124,7 +124,6 @@
                             </div>
                         </div>
                     </div>
-                    <div class="dropdown-divider"></div>
                     <div class="tab-content mb-3" id="pills-tabContent">
                         @for ($i = 0; $i < count($form); $i++)
                             <div class="tab-pane fade {{ $i == 0 ? 'show active' : '' }}" id="pills-kunjungan-{{ $riwayatPasienList[$i]->id }}" role="tabpanel" aria-labelledby="pills-tab-kunjungan-{{ $riwayatPasienList[$i]->id }}">
