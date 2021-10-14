@@ -17,6 +17,16 @@
                     ]
                 },
                 {
+                    "type": "textarea",
+                    "label": "Color for Upper",
+                    "name": "form_order_color_upper"
+                },
+                {
+                    "type": "textarea",
+                    "label": "Color for Lower",
+                    "name": "form_order_color_lower"
+                },
+                {
                     "label": "Jenis Pekerjaan",
                     "type": "radio",
                     "name": "form_order_jenis_pekerjaan",
