@@ -37,6 +37,10 @@
         -webkit-user-select: none;
     }
 
+    .table-lab-dental > tbody > tr > td {
+        border: none;
+    }
+
 </style>
 @endsection
 
@@ -58,68 +62,66 @@
                 <div class="card-body">
                     <div class="col-12">
                         <div class="row">
-                            <div class="col-12">
-                                <h4>
-                                    <strong>Data Pasien</strong> ( Nomor Pendaftaran : {{ $logPendaftaran->id }},
-                                    Tanggal Pendaftaran : {{ date('Y-m-d', strtotime($logPendaftaran->datetime)) }} )
-                                </h4>
+                            <div class="col-md-6 col-12">
+                                <table class="table table-lab-dental">
+                                    <tbody>
+                                        <tr>
+                                            <td>Nomor Pendaftaran</td>
+                                            <td>:</td>
+                                            <td>3322-ldgo</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Tanggal Order</td>
+                                            <td>:</td>
+                                            <td>2021-12-09</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Poli/Unit</td>
+                                            <td>:</td>
+                                            <td>Unit A</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Dokter</td>
+                                            <td>:</td>
+                                            <td>Dr. Joko Sastroamidjojo</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Pasien</td>
+                                            <td>:</td>
+                                            <td>Adies Qwarta Mahendra</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
                             </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-4 col-12">
-                                <span>
-                                    <strong>
-                                        Nomor Pendaftaran: 3322-ldgo
-                                    </strong>
-                                </span>
-                                <br>
-                                <span>
-                                    Tanggal Order: 17/01/2021</span><br>
-                                <span>
-                                    Poli/Unit: -
-                                </span>
-                                <br>
-                                <span>Dokter: Dr. Joko Sastroamidjojo</span>
-                                <br>
-                                <span>Pasien: Adies Qwarta Mahendra</span>
-                                <br>
-                            </div>
-                            <div class="col-md-4 col-12">
-                                <span>
-                                    No. Telepon : 081234567890
-                                </span>
-                                <br>
-                                <span>
-                                    No. HP: 085712347890
-                                </span>
-                                <span>
-                                   Estimasi: 7 hari
-                                </span>
-                                <span>
-                                    Tanggal Selesai: 24/01/2021
-                                </span>
-                                <span>
-                                    Type Order: Eksternal
-                                </span>
-                                <br>
-                            </div>
-                            <div class="col-md-4 col-12" style="display: none;">
-                                <table style="width: 100%; font-weight: bold;">
-                                    <tr>
-                                        <td>Biaya Layanan</td>
-                                        <td>:</td>
-                                        <td style="text-align: right;">0</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Biaya Farmasi</td>
-                                        <td>:</td>
-                                        <td style="text-align: right;">0</td>
-                                    </tr>
-                                    <tr>
-                                        <td style="border-top: solid 1px #575962; font-size: 20px;">Total Biaya</td>
-                                        <td style="border-top: solid 1px #575962; font-size: 20px;">:</td>
-                                        <td style="border-top: solid 1px #575962; font-size: 20px; text-align: right;">100,000,000</td>
-                                    </tr>
+                            <div class="col-md-6 col-12">
+                                <table class="table table-lab-dental">
+                                    <tbody>
+                                        <tr>
+                                            <td>Nomor Telepon</td>
+                                            <td>:</td>
+                                            <td>021940182</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Nomor HP</td>
+                                            <td>:</td>
+                                            <td>08123456789</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Estimasi</td>
+                                            <td>:</td>
+                                            <td>5 Hari</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Tanggal Selesai</td>
+                                            <td>:</td>
+                                            <td>2021-12-14</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Type Order</td>
+                                            <td>:</td>
+                                            <td>Gigi Tiruan Cekat</td>
+                                        </tr>
+                                    </tbody>
                                 </table>
                             </div>
                         </div>
