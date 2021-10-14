@@ -99,6 +99,12 @@ Route::group(
             }
         );
 
+        Route::prefix('dental')->group(
+            function () {
+                Route::get('', 'DentalController@list');
+            }
+        );
+
         Route::group(
             ['middleware' => 'aksesmenu'],
             function () {
