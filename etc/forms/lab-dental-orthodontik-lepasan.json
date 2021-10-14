@@ -4,6 +4,19 @@
         "content": [
             [
                 {
+                    "type": "description_image",
+                    "options": [
+                        {
+                            "src": "/images/othododonik_upper.png",
+                            "col": "6"
+                        },
+                        {
+                            "src": "/images/othododonik_lower.png",
+                            "col": "6"
+                        }
+                    ]
+                },
+                {
                     "label": "Jenis Pekerjaan",
                     "type": "radio",
                     "name": "form_order_jenis_pekerjaan",
