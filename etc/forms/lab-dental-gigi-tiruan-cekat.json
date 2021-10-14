@@ -1,48 +1,11 @@
 {
-    "1. Informasi Umum": {
+    "1. Form Order": {
         "type": "normal",
         "content": [
             [
                 {
-                    "type": "input",
-                    "label": "Oral Screening Terakhir",
-                    "name": "created_at",
-                    "value": "Tes",
-                    "readonly": true,
-                    "class": "form-control-plaintext"
+                    "type": "tabs.tab_content_odontogram_lab_dental"
                 },
-                {
-                    "type": "selects.dokter",
-                    "label": "Nama Dokter",
-                    "name": "dokter_id"
-                },
-                {
-                    "type": "textarea",
-                    "label": "Keluhan Utama",
-                    "name": "keluhan_utama"
-                },
-                {
-                    "type": "textarea",
-                    "label": "Alloanamnesa",
-                    "name": "alloanamnesa"
-                },
-                {
-                    "type": "textarea",
-                    "label": "Riwayat Kesehatan",
-                    "name": "riwayat_kesehatan"
-                },
-                {
-                    "type": "textarea",
-                    "label": "Riwayat Penggunaan Obat",
-                    "name": "riwayat_penggunaan_obat"
-                }
-            ]
-        ]
-    },
-    "2. Form Order": {
-        "type": "normal",
-        "content": [
-            [
                 {
                     "label": "Type of work",
                     "type": "checkbox",
@@ -83,28 +46,6 @@
                     "type": "textarea",
                     "label": "Deskripsi singkat",
                     "name": "type_of_work_deskripsi_singkat"
-                },
-                {
-                    "label": "Attached",
-                    "type": "checkbox",
-                    "options": [
-                        {
-                            "label": "Impression",
-                            "name": "attached_impression",
-                            "value": "attached_impression"
-                        },
-                        {
-                            "label": "Lainnya",
-                            "name": "atached_lainnya",
-                            "value": "attached_lainnya"
-                        }
-                    ]
-                },
-                {
-                    "type": "input",
-                    "label": "Catatan Lainnya Khusus Attached",
-                    "placeholder": "Pisahkan dengan tanda koma (,)",
-                    "name": "form_order_instruksi"
                 },
                 {
                     "label": "Temporary Reconstruction PMMA",
@@ -162,6 +103,11 @@
                             "value": "reconstruction_emax_veneer"
                         }
                     ]
+                },
+                {
+                    "type": "textarea",
+                    "label": "Instruksi",
+                    "name": "form_order_instruksi"
                 },
                 {
                     "label": "Value",
@@ -258,19 +204,146 @@
                     ]
                 },
                 {
-                    "type": "textarea",
-                    "label": "Instruksi",
+                    "label": "Attached",
+                    "type": "checkbox",
+                    "options": [
+                        {
+                            "label": "Impression",
+                            "name": "attached_impression",
+                            "value": "attached_impression"
+                        },
+                        {
+                            "label": "Lainnya",
+                            "name": "atached_lainnya",
+                            "value": "attached_lainnya"
+                        }
+                    ]
+                },
+                {
+                    "type": "input",
+                    "label": "Catatan Lainnya Khusus Attached",
                     "name": "form_order_instruksi"
                 }
             ]
         ]
     },
-    "3. Odontogram": {
-        "type": "odontogram_lab_dental",
+    "2. Pengerjaan": {
+        "type": "normal",
         "content": [
             [
                 {
-                    "type": "odontogram_cekat"
+                    "label": "",
+                    "type": "radio",
+                    "name": "pengerjaan",
+                    "options": [
+                        {
+                            "label": "Internal",
+                            "value": "Internal"
+                        }
+                    ]
+                },
+                {
+                    "type": "input",
+                    "label": "Tanggal Selesai",
+                    "name": "pengerjaan_in_tanggal_selesai",
+                    "class": "tanggal"
+                },
+                {
+                    "label": "",
+                    "type": "radio",
+                    "name": "pengerjaan",
+                    "options": [
+                        {
+                            "label": "Eksternal",
+                            "value": "Eksternal"
+                        }
+                    ]
+                },
+                {
+                    "type": "input",
+                    "label": "Tanggal Order",
+                    "name": "pengerjaan_tanggal_order",
+                    "class": "tanggal"
+                },
+                {
+                    "type": "input",
+                    "label": "Tanggal Selesai",
+                    "name": "pengerjaan_eks_tanggal_selesai",
+                    "class": "tanggal"
+                },
+                {
+                    "type": "input",
+                    "label": "Tanggal Pengambilan",
+                    "name": "pengerjaan_tanggal_pengambilan",
+                    "class": "tanggal"
+                },
+                {
+                    "type": "textarea",
+                    "label": "Keterangan",
+                    "name": "pengerjaan_keterangan"
+                }
+
+            ]
+        ]
+    },
+    "3. Bahan": {
+        "type": "bahan",
+        "content": [
+            [
+                {
+                    "data": "dataBahan"
+                }
+            ]
+        ]
+    },
+    "4. Tindakan": {
+        "type": "table",
+        "content": [
+            [
+                {
+                    "type": "textarea",
+                    "label": "Tindakan",
+                    "name": "tindakan"
+                }
+            ]
+        ]
+    },
+    "5. Pembayaran": {
+        "type": "normal",
+        "content": [
+            [
+                {
+                    "type": "textarea",
+                    "label": "Sesuatu yang dikerjakan",
+                    "name": "pengerjaan"
+                }
+            ]
+        ]
+    },
+    "6. Pengambilan": {
+        "type": "normal",
+        "content": [
+            [
+                {
+                    "type": "input",
+                    "label": "Tanggal Ambil",
+                    "name": "tanggal_ambil",
+                    "class":"tanggal"
+                },
+                {
+                    "type": "input",
+                    "label": "NIK Pengambil",
+                    "name": "nik_pengambil"
+                },
+                {
+                    "type": "input",
+                    "label": "Nama Pengambil",
+                    "name": "nama_pengambil"
+                },
+                {
+                    "type": "textarea",
+                    "label": "keterangan",
+                    "name": "pengambilan_keterangan"
                 }
             ]
         ]
