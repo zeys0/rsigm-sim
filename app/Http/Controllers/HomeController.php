@@ -5,13 +5,14 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Pasien;
 use DB;
+use Auth;
 
 class HomeController extends Controller
 {
     public function index()
     {
         $data['kamar']  = DB::select(
-            "SELECT a.`type`,b.nomor,IFNULL(c.`status`,'Tersedia') as status_ketersediaan FROM kamar_type a 
+            "SELECT a.`type`,b.nomor,IFNULL(c.`status`,'Tersedia') as status_ketersediaan FROM kamar_type a
             INNER JOIN kamar b ON a.id=b.kamar_type_id
             LEFT JOIN log_rawat_inap c ON b.id=c.kamar_id AND c.`status`='Ready'
             ORDER BY a.`type`,b.nomor;"
@@ -29,7 +30,16 @@ class HomeController extends Controller
     public function testForm(Request $request)
     {
         $data['pasien'] = Pasien::where('id', '=', $request->id)->first();
-        
+
         return view('pages.pasien.form_kunjungan_pasien', $data);
+    }
+
+    public function home()
+    {
+        if (Auth::check()) {
+            return redirect(Auth::user()->users_groups->users_groups_menu_default->users_menu->menu_link);
+        } else {
+            return view('auth.login');
+        }
     }
 }
