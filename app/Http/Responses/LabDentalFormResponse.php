@@ -2,17 +2,18 @@
 
 namespace App\Http\Responses;
 
+use App\LogKlinikIntegrasi;
 use App\RiwayatPasien;
 use Illuminate\Contracts\Support\Responsable;
-use App\LogRadiologi;
 use App\LogTindakan;
+use App\MasterBahan;
 use App\MasterForm;
 use App\MasterTindakan;
 use Illuminate\Support\Collection;
 
 class LabDentalFormResponse implements Responsable
 {
-    private $radiologi;
+    private $klinikIntegrasi;
     private $riwayatPasien;
     private $information;
     public $radiologiImage;
@@ -20,12 +21,12 @@ class LabDentalFormResponse implements Responsable
     /**
      * Create new instances for dependencies.
      *
-     * @param $radiologi
+     * @param $klinikIntegrasi
      */
-    public function __construct(LogRadiologi $radiologi, RiwayatPasien $riwayatPasien)
+    public function __construct(LogKlinikIntegrasi $klinikIntegrasi, RiwayatPasien $riwayatPasien)
     {
-        $this->radiologi = $radiologi;
-        $this->information = json_decode($radiologi->information);
+        $this->klinikIntegrasi = $klinikIntegrasi;
+        $this->information = json_decode($klinikIntegrasi->information);
         $this->riwayatPasien = $riwayatPasien;
     }
 
@@ -49,39 +50,46 @@ class LabDentalFormResponse implements Responsable
     protected function getData()
     {
         $data = $this->getMergedData();
-        $jsonFile = file_get_contents(base_path("etc/forms/". $this->labDentalFormType('ortho') .".json"));
+        $jsonFile = file_get_contents(base_path("etc/forms/". $this->labDentalFormType('cekat') .".json"));
         $form = json_decode($jsonFile, true);
         $riwayatPasien = $this->riwayatPasien;
         $data['status'] = 'Ready';
-        $finalisasi  = LogRadiologi::with('dokter:id,name')->where('log_pendaftaran_id', '=', $data['log_pendaftaran_id'])->first();
+        $finalisasi  = LogKlinikIntegrasi::with('dokter:id,name')->where('log_pendaftaran_id', '=', $data['log_pendaftaran_id'])->first();
+        $dataTindakan   = $this->klinikIntegrasi->tindakan;
+        $dataBahan = MasterBahan::all()
+            ->map(
+                function ($bahan) {
+                    $bahan->jumlah_bahan = 2;
+                    return $bahan;
+                }
+            );
 
-        return compact('data', 'form', 'riwayatPasien', 'finalisasi');
+        return compact('data', 'form', 'riwayatPasien', 'finalisasi', 'dataBahan', 'dataTindakan');
     }
 
     protected function getMergedData()
     {
-        // dd($this->radiologi->pasien);
         $data = [];
-        $data = array_merge($data, json_decode(json_encode($this->radiologi->pasien), true));
-        $data = array_merge($data, json_decode(json_encode($this->radiologi), true));
+        $data = array_merge($data, json_decode(json_encode($this->klinikIntegrasi->unit), true));
+        $data = array_merge($data, json_decode(json_encode($this->klinikIntegrasi->pasien), true));
+        $data = array_merge($data, json_decode(json_encode($this->klinikIntegrasi), true));
         $data = array_merge(
             $data,
             json_decode(
                 json_encode(
                     [
-                    'teknik_radiologi_nama' => $this->radiologi->teknik_radiologi->tindakan ?? 'Tidak ada data',
+                        'unit' => $this->klinikIntegrasi->unit->unit,
                     ]
                 ),
                 true
             )
         );
-        
         $data = array_merge($data, json_decode(json_encode($this->information), true));
 
         return $data;
     }
 
-    private function labDentalFormType(String $formType)
+    protected function labDentalFormType(String $formType)
     {
         switch ($formType) {
             case 'cekat':
@@ -91,10 +99,5 @@ class LabDentalFormResponse implements Responsable
             case 'ortho':
                 return 'lab-dental-orthodontik-lepasan';
         }
-    }
-
-    protected function getTindakanRadiologi($pendaftaran_id)
-    {
-        return LogTindakan::where('log_pendaftaran_id', $pendaftaran_id)->where('log_type', 'Radiologi')->get();
     }
 }

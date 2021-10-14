@@ -6,13 +6,14 @@ use App\Http\Responses\LabDentalFormResponse;
 use App\LogPendaftaran;
 use App\MasterUnit;
 use App\Models\LogType;
+use App\Repositories\LogKlinikIntegrasiRepository;
 use App\Repositories\LogRadiologiRepository;
 use App\RiwayatPasien;
 use Illuminate\Http\Request;
 
 class LabDentalController extends Controller
 {
-    public function detailLabDental(Request $request, LogRadiologiRepository $logRadiologiRepository)
+    public function detailLabDental(Request $request, LogKlinikIntegrasiRepository $logKlinikIntegrasiRepository)
     {
         $id = 1246;
         $logPendaftaran     = LogPendaftaran::where('id', '=', $id)->firstOrFail();
@@ -30,17 +31,15 @@ class LabDentalController extends Controller
         foreach ($logPendaftaran->riwayat_pasien as $riwayatPasien) {
             switch ($riwayatPasien->log_type) {
                 case LogType::LAB_DENTAL:
-                    $dataSpesialis['nama']  = null;
-                    $log                    = $logRadiologiRepository->get($riwayatPasien->log_id);
+                    $dataSpesialis['nama'] = $riwayatPasien->master_unit->unit;
                     $response = new LabDentalFormResponse(
-                        $log,
-                        $riwayatPasien,
+                        $logKlinikIntegrasiRepository->get($riwayatPasien->log_id),
+                        $riwayatPasien
                     );
-                    $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type;
-                    $dataLogId[]            = $riwayatPasien->log_id;
-                    $form[]                 = $response->toView();
-                    $riwayatPasienList[]    = $riwayatPasien;
-                    break;
+                    $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type . ' - ' . MasterUnit::where('id', '=', $riwayatPasien->unit_id)->first()->unit;
+                    $dataLogId[] = $riwayatPasien->log_id;
+                    $form[] = $response->toView();
+                    $riwayatPasienList[] = $riwayatPasien;
                 default:
                     // Nothing
             }
