@@ -39,6 +39,8 @@
 
     .table-lab-dental > tbody > tr > td {
         border: none;
+        padding: 2px !important;
+        font-size: 1rem;
     }
 
 </style>
