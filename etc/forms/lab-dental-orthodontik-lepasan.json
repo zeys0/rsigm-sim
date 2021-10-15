@@ -184,8 +184,36 @@
                 },
                 {
                     "type": "textarea",
-                    "label": "keterangan",
+                    "label": "Keterangan",
                     "name": "pengambilan_keterangan"
+                }
+            ]
+        ]
+    },
+    "7. Revisi": {
+        "type": "normal",
+        "content": [
+            [
+                {
+                    "type": "input",
+                    "label": "Tanggal Revisi",
+                    "name": "tanggal_revisi",
+                    "class":"tanggal"
+                },
+                {
+                    "type": "input",
+                    "label": "Keluhan Yang Dialami",
+                    "name": "keluhan_yang_dialami"
+                },
+                {
+                    "type": "input",
+                    "label": "Jenis Revisi",
+                    "name": "jenis_revisi"
+                },
+                {
+                    "type": "textarea",
+                    "label": "Keterangan",
+                    "name": "revisi_keterangan"
                 }
             ]
         ]
