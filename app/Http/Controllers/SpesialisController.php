@@ -74,8 +74,8 @@ class SpesialisController extends Controller
             ->join('master_spesialis_tindakan as mst', 'ms.id', '=', 'mst.master_spesialis_id')
             ->join('master_tindakan as mt', 'mt.id', '=', 'mst.master_tindakan_id')
             ->where('mt.deleted_at', null)
-            ->groupBy('ms.id', 'mst.master_spesialis_id');
-            
+            ->groupBy('ms.id', 'mst.master_spesialis_id', 'ms.kode', 'ms.nama');
+
         return DataTables::of($dataHalamanSpesialis)
             ->addColumn(
                 'action', 
