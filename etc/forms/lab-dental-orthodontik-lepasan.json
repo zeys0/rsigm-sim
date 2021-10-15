@@ -71,33 +71,78 @@
         "content": [
             [
                 {
+                    "label": "",
+                    "type": "radio",
+                    "name": "pengerjaan",
+                    "options": [
+                        {
+                            "label": "Internal",
+                            "value": "Internal"
+                        }
+                    ]
+                },
+                {
+                    "type": "input",
+                    "label": "Tanggal Selesai",
+                    "name": "pengerjaan_in_tanggal_selesai",
+                    "class": "tanggal"
+                },
+                {
+                    "label": "",
+                    "type": "radio",
+                    "name": "pengerjaan",
+                    "options": [
+                        {
+                            "label": "Eksternal",
+                            "value": "Eksternal"
+                        }
+                    ]
+                },
+                {
+                    "type": "input",
+                    "label": "Tanggal Order",
+                    "name": "pengerjaan_tanggal_order",
+                    "class": "tanggal"
+                },
+                {
+                    "type": "input",
+                    "label": "Tanggal Selesai",
+                    "name": "pengerjaan_eks_tanggal_selesai",
+                    "class": "tanggal"
+                },
+                {
+                    "type": "input",
+                    "label": "Tanggal Pengambilan",
+                    "name": "pengerjaan_tanggal_pengambilan",
+                    "class": "tanggal"
+                },
+                {
                     "type": "textarea",
-                    "label": "Sesuatu yang dikerjakan",
-                    "name": "pengerjaan"
+                    "label": "Keterangan",
+                    "name": "pengerjaan_keterangan"
                 }
+
             ]
         ]
     },
     "3. Bahan": {
-        "type": "normal",
+        "type": "bahan",
         "content": [
             [
                 {
-                    "type": "textarea",
-                    "label": "Sesuatu yang dikerjakan",
-                    "name": "pengerjaan"
+                    "data": "dataBahan"
                 }
             ]
         ]
     },
     "4. Tindakan": {
-        "type": "normal",
+        "type": "table",
         "content": [
             [
                 {
                     "type": "textarea",
-                    "label": "Sesuatu yang dikerjakan",
-                    "name": "pengerjaan"
+                    "label": "Tindakan",
+                    "name": "tindakan"
                 }
             ]
         ]
@@ -119,9 +164,25 @@
         "content": [
             [
                 {
+                    "type": "input",
+                    "label": "Tanggal Ambil",
+                    "name": "tanggal_ambil",
+                    "class":"tanggal"
+                },
+                {
+                    "type": "input",
+                    "label": "NIK Pengambil",
+                    "name": "nik_pengambil"
+                },
+                {
+                    "type": "input",
+                    "label": "Nama Pengambil",
+                    "name": "nama_pengambil"
+                },
+                {
                     "type": "textarea",
-                    "label": "Sesuatu yang dikerjakan",
-                    "name": "pengerjaan"
+                    "label": "keterangan",
+                    "name": "pengambilan_keterangan"
                 }
             ]
         ]
