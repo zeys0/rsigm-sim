@@ -313,9 +313,12 @@
         "content": [
             [
                 {
-                    "type": "textarea",
-                    "label": "Sesuatu yang dikerjakan",
-                    "name": "pengerjaan"
+                    "type": "image",
+                    "label": "Gambar Radiologi (Max 8MB)",
+                    "name": "lab_dental_image"
+                },
+                {
+                    "type": "lists.image_list_radiologi"
                 }
             ]
         ]
