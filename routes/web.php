@@ -83,6 +83,16 @@ Route::group(
             }
         );
 
+        Route::prefix('rekanan')->group(
+            function () {
+                Route::get('/', 'RekananDentalController@index');
+                Route::post('create', 'RekananDentalController@create');
+                Route::post('update', 'RekananDentalController@update');
+                Route::post('delete', 'RekananDentalController@destroy');
+                Route::post('data', 'RekananDentalController@data');
+            }
+        );
+
         Route::prefix('dashboard')->group(
             function () {
                 Route::get('countData', 'DashboardController@headerCount');
