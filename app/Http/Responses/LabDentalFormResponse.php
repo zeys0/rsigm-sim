@@ -3,6 +3,7 @@
 namespace App\Http\Responses;
 
 use App\LogKlinikIntegrasi;
+use App\LogLabDental;
 use App\RiwayatPasien;
 use Illuminate\Contracts\Support\Responsable;
 use App\LogTindakan;
@@ -14,6 +15,7 @@ use Illuminate\Support\Collection;
 class LabDentalFormResponse implements Responsable
 {
     private $klinikIntegrasi;
+    private $labDental;
     private $riwayatPasien;
     private $information;
     public $radiologiImage;
@@ -21,13 +23,14 @@ class LabDentalFormResponse implements Responsable
     /**
      * Create new instances for dependencies.
      *
-     * @param $klinikIntegrasi
+     * @param $labDental
      */
-    public function __construct(LogKlinikIntegrasi $klinikIntegrasi, RiwayatPasien $riwayatPasien)
+    public function __construct(LogLabDental $labDental, RiwayatPasien $riwayatPasien)
     {
-        $this->klinikIntegrasi = $klinikIntegrasi;
-        $this->information = json_decode($klinikIntegrasi->information);
+        $this->labDental = $labDental;
+        $this->information = json_decode($labDental->information);
         $this->riwayatPasien = $riwayatPasien;
+        $this->klinikIntegrasi = LogKlinikIntegrasi::find(298);
     }
 
     /**
@@ -50,12 +53,12 @@ class LabDentalFormResponse implements Responsable
     protected function getData()
     {
         $data = $this->getMergedData();
-        $jsonFile = file_get_contents(base_path("etc/forms/". $this->labDentalFormType('cekat') .".json"));
-        $form = json_decode($jsonFile, true);
+        $form = json_decode(MasterForm::find($this->labDental->lab_dental_type)->fields, true);
         $riwayatPasien = $this->riwayatPasien;
         $data['status'] = 'Ready';
         $finalisasi  = LogKlinikIntegrasi::with('dokter:id,name')->where('log_pendaftaran_id', '=', $data['log_pendaftaran_id'])->first();
-        $dataTindakan   = $this->klinikIntegrasi->tindakan;
+        $dataTindakan   = LogTindakan::all()->take(3);
+        $radiologiImage = [];
         $dataBahan = MasterBahan::all()
             ->map(
                 function ($bahan) {
@@ -64,7 +67,7 @@ class LabDentalFormResponse implements Responsable
                 }
             );
 
-        return compact('data', 'form', 'riwayatPasien', 'finalisasi', 'dataBahan', 'dataTindakan');
+        return compact('data', 'form', 'riwayatPasien', 'finalisasi', 'dataBahan', 'dataTindakan', 'radiologiImage');
     }
 
     protected function getMergedData()
@@ -84,20 +87,8 @@ class LabDentalFormResponse implements Responsable
                 true
             )
         );
-        $data = array_merge($data, json_decode(json_encode($this->information), true));
+        $data = array_merge($data, json_decode(json_encode($this->information ?? []), true));
 
         return $data;
-    }
-
-    protected function labDentalFormType(String $formType)
-    {
-        switch ($formType) {
-            case 'cekat':
-                return 'lab-dental-gigi-tiruan-cekat';
-            case 'sebagian':
-                return 'lab-dental-gigi-tiruan-sebagian-lepasan';
-            case 'ortho':
-                return 'lab-dental-orthodontik-lepasan';
-        }
     }
 }
