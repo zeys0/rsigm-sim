@@ -43,7 +43,7 @@
           <div class="card-body">
             <form class="m-form m-form--label-align-left- m-form--state-" id="form_pendaftaran" method="POST" action="{{ url('pendaftaran/create') }}">
               {{ csrf_field() }} {{ method_field('POST') }}
-              <div class="container">
+              <div class="tab-content mt-2 mb-3" id="pills-tabContent" style="border: 1px solid #ebedf2; margin-top: 10px !important; padding-top: 20px !important; padding-bottom: 10px !important; padding-left: 0px !important; padding-right: 10px !important; box-shadow: 0px 5px 10px 0px rgba(69,65,78,0.1)">
                 <div class="row">
                   <div class="col-md-6">
                     <div class="form-group form-inline">
@@ -90,15 +90,11 @@
                       </div>
                       <div class="form-group form-inline">
                         <label class="col-md-4 col-form-label" style="text-align: left;">Estimasi</label>
-                        <div class="col-md-8 p-0">
-                            <select name="estimasi">
-                                <option value="1">1</option>
-                                <option value="2">2</option>
-                                <option value="3">3</option>
-                                <option value="4">4</option>
-                                <option value="5">5</option>
-                            </select>
-                            &nbsp; Hari
+                        <div class="col-md-7 p-0">
+                            <input type="number" id="estimasi" name="estimasi" class="form-control input-full" placeholder="Estimasi Jumlah Hari">
+                        </div>
+                        <div class="col-md-1 p-0">
+                          &nbsp; Hari
                         </div>
                       </div>
                       <div class="form-group form-inline">
@@ -109,6 +105,7 @@
                       </div>
                     </div>
                 </div>
+              </div>
                 <div class="row">
                     <div class="col-md-6">
                         <div class="form-group form-inline">
@@ -142,7 +139,6 @@
                         </div>
                     </div>
                 </div>
-              </div>
             </form>
           </div>
         </div>
