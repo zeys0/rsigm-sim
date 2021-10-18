@@ -68,8 +68,14 @@ class SpesialisController extends Controller
 
     public function dataHalaman()
     {
-        $dataHalamanSpesialis = MasterSpesialis::withCount('masterSpesialisTindakan')
-            ->with('masterSpesialisTindakan.masterTindakan')->get();
+        $dataHalamanSpesialis = DB::table('master_spesialis as ms')
+            ->select('ms.id', 'ms.kode', 'ms.nama')
+            ->selectRaw('COUNT(mst.master_spesialis_id) as master_spesialis_tindakan_count')
+            ->join('master_spesialis_tindakan as mst', 'ms.id', '=', 'mst.master_spesialis_id')
+            ->join('master_tindakan as mt', 'mt.id', '=', 'mst.master_tindakan_id')
+            ->where('mt.deleted_at', null)
+            ->groupBy('ms.id', 'mst.master_spesialis_id', 'ms.kode', 'ms.nama');
+
         return DataTables::of($dataHalamanSpesialis)
             ->addColumn(
                 'action', 
@@ -79,7 +85,6 @@ class SpesialisController extends Controller
                                     data-id="'      . $data->id               . '" 
                                     data-kode="'      . $data->kode               . '" 
                                     data-nama="'      . $data->nama               . '" 
-                                    data-namatindakan="'      . $data->nama_tindakan               . '" 
                                     ><i class="icon-note"></i></button> 
                                 <button id="btn-hapus" class="btn btn-xs btn-danger" 
                                     data-id="'      . $data->id               . '" 
