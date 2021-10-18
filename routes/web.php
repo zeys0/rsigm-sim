@@ -40,7 +40,7 @@ Route::post('readNotification', 'NotificationController@read');
 Route::group(
     ['middleware' => 'auth'],
     function () {
-        Route::get('labDental/1', 'LabDentalController@detailLabDental');
+        Route::get('labDental/{id}', 'LabDentalController@detailLabDental');
 
         Route::prefix('master')->group(
             function () {
