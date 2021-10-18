@@ -1,0 +1,122 @@
+@extends('layouts.master')
+
+@section('css')
+<!-- code css here -->
+@endsection
+
+@section('body')
+<!-- code body here -->
+<div class="panel-header bg-primary-gradient">
+    <div class="page-inner py-5">
+        <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
+            <div>
+                <h2 class="text-white pb-2 fw-bold">Data Rekanan</h2>
+            </div>
+            <div class="ml-md-auto py-2 py-md-0">
+                <button type="button" id="btn-tambah" class="btn btn-white btn-border btn-round mr-2" style="border: 2px solid white !important; margin-bottom: 10px;">
+                Tambah Data
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="page-inner mt--5">
+    <div class="row mt--2">
+        <div class="col-md-12">
+            <div class="card full-height">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table id="tabel-data" class="display table table-striped" width="100%">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Nama Rekanan</th>
+                                    <th>Alamat</th> 
+                                    <th>Telepon</th>
+                                    <th>Email</th>
+                                    <th><i class="icon-grid"></i></th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="modal-detail">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div id="header-modal" class="modal-header">
+                <h4 class="modal-title" id="modal-title">Data Detail</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="form-detail" data-parsley-validate method="POST" action="">
+                    {{ csrf_field() }}
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group form-inline">
+                                <label class="col-md-5 col-form-label" style="text-align: left;">Nama Rekanan</label>
+                                <div class="col-md-7 p-0">
+                                    <input type="hidden" name="_method" value="POST" id="ajax-method">
+                                    <input id="id" name="id" type="hidden">
+                                    <input type="text" id="nama" name="nama" class="form-control input-full required" placeholder="Masukkan Nama" required data-parsley-errors-messages-disabled>
+                                </div>
+                            </div>
+                            <div class="form-group form-inline">
+                                <label class="col-md-5 col-form-label" style="text-align: left;">Alamat</label>
+                                <div class="col-md-7 p-0">
+                                    <input type="text" id="alamat" name="alamat" class="form-control input-full required" placeholder="Masukkan Alamat" required data-parsley-errors-messages-disabled>
+                                </div>
+                            </div>
+                            <div class="form-group form-inline">
+                                <label class="col-md-5 col-form-label" style="text-align: left;">Telepon</label>
+                                <div class="col-md-7 p-0">
+                                    <input type="text" id="telepon" name="telepon" class="form-control input-full required" placeholder="Masukkan Nomor Telepon" required data-parsley-errors-messages-disabled>
+                                 </div>
+                            </div>
+                            <div class="form-group form-inline">
+                                <label class="col-md-5 col-form-label" style="text-align: left;">Email</label>
+                                <div class="col-md-7 p-0">
+                                    <input type="text" id="email" name="email" class="form-control input-full required" placeholder="Masukkan Email" required data-parsley-errors-messages-disabled>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Batal</button>
+                <button id="btn-simpan" type="button" class="btn btn-primary">Simpan</button>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
+
+@push('javascript')
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('#btn-tambah').click(function () {
+            $('#header-modal').css('background-color', '#31CE36');
+            $('#header-modal').css('color', '#fff');
+            $('#modal-title').html('Tambah Data');
+            $('#btn-simpan').html('Simpan');
+            $('#btn-simpan').attr('class', 'btn btn-success');
+            $('#form-detail').attr('action', '{{ url("admin/mahasiswa/create") }}')
+            $('#form-detail')[0].reset();
+            $('#ajax-method').val('POST')
+            $('#form-detail').parsley().validate();
+            $('#btn-simpan').attr('disabled', 'disabled');
+            $('#modal-detail').modal('show');
+            $('#nama').select();
+            $('#nama').focus();
+        });
+    });
+</script>
+@endpush
