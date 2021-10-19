@@ -164,33 +164,6 @@
 </div>
 <!-- Kunjungan Reset Modal -->
 
-<!-- Edit Alergi Modal -->
-<div class="modal fade" id="edit-alergi-modal">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content">
-      <form id="form-alergi" method="POST" action="{{ url('admin/pasien/updateAlergi')}}" data-parsley-validate>
-        {{ csrf_field() }} {{ method_field('POST') }}
-        <div class="modal-header card-success text-center" style="font-size: 20px;">
-          <div class="modal-title" style="font-size: 20px;">Edit Data Alergi</div>
-        </div>
-        <div class="modal-body">
-          <div class="form-group form-inline">
-            <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Alergi Pasien</label>
-            <div class="col-md-7 col-12 p-0">
-              <textarea id="alergi" name="alergi" rows="2" class="form-control input-full" placeholder="Masukkan alergi pasien">{{$logPendaftaran->pasien->alergi}}</textarea>
-              <input type="text" id="id" name="id" class="form-control input-full" placeholder="Alergi" value="{{$logPendaftaran->pasien->id}}" hidden>
-            </div>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Batal</button>
-          <button id="btn-simpan" type="button" class="btn btn-success">Simpan</button>
-        </div>
-      </form>
-    </div>
-  </div>
-</div>
-<!-- Edit Alergi Modal -->
 @endsection
 
 @push('javascript')
