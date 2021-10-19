@@ -90,8 +90,8 @@
                       </div>
                       <div class="form-group form-inline">
                         <label class="col-md-4 col-form-label" style="text-align: left;">Estimasi</label>
-                        <div class="col-md-7 p-0">
-                            <input type="number" id="estimasi" name="estimasi" class="form-control input-full" placeholder="Estimasi Jumlah Hari">
+                        <div class="col-md-3 p-0">
+                            <input type="text" id="estimasi" name="estimasi" class="form-control input-full rupiah" value="0" placeholder="Estimasi Jumlah Hari">
                         </div>
                         <div class="col-md-1 p-0">
                           &nbsp; Hari
@@ -162,7 +162,7 @@
                     <div class="row">
                       <div class="col-md-12">
                           <input id="id" name="id" type="hidden">
-  
+
                           <div class="form-group form-inline">
                               <label class="col-md-4 col-form-label" style="text-align: left;">Nama</label>
                               <div class="col-md-8 p-0">
@@ -214,7 +214,7 @@
                     <div class="row">
                       <div class="col-md-12">
                           <input id="id" name="id" type="hidden">
-  
+
                           <div class="form-group form-inline">
                               <label class="col-md-4 col-form-label" style="text-align: left;">Nama</label>
                               <div class="col-md-8 p-0">
