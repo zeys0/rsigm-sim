@@ -71,7 +71,7 @@
                             <div class="form-group form-inline">
                                 <label class="col-md-5 col-form-label" style="text-align: left;">Alamat</label>
                                 <div class="col-md-7 p-0">
-                                    <input type="text" id="alamat" name="alamat" class="form-control input-full required" placeholder="Masukkan Alamat" required data-parsley-errors-messages-disabled>
+                                    <textarea id="alamat" name="alamat" class="form-control input-full required" placeholder="Masukkan Alamat" required data-parsley-errors-messages-disabled></textarea>
                                 </div>
                             </div>
                             <div class="form-group form-inline">
