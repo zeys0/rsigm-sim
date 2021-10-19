@@ -491,12 +491,7 @@ class LaporanKeuanganController extends Controller
 
     public function klinikIntegrasiData(Request $request)
     {
-        $dataKlinikIntegrasi = LogTindakan::where(DB::raw('LEFT(created_at, 10)'), '>=', date('Y-m-d', strtotime($request->tanggal_awal)))
-            ->where(DB::raw('LEFT(created_at, 10)'), '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))
-            ->where('log_type', '=', 'Klinik Integrasi')
-            ->with('pasien:id,nama,nomor_rm')
-            ->with('tindakan_karyawan')
-            ->get();
+        $dataKlinikIntegrasi = $this->dataKlinikIntegrasi($request);
 
         return Datatables::of($dataKlinikIntegrasi)
             ->with('total_sum', $dataKlinikIntegrasi->sum('tarif_pembualatan'))
@@ -535,10 +530,7 @@ class LaporanKeuanganController extends Controller
 
     public function klinikIntegrasiDataExcel(Request $request)
     {
-        $dataKlinikIntegrasi = LogTindakan::where(DB::raw('LEFT(created_at, 10)'), '>=', date('Y-m-d', strtotime($request->tanggal_awal)))
-            ->where(DB::raw('LEFT(created_at, 10)'), '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))
-            ->where('log_type', '=', 'Klinik Integrasi')
-            ->get();
+        $dataKlinikIntegrasi = $this->dataKlinikIntegrasi($request);
         
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         header('Content-Disposition: attachment; filename="laporan_keuangan_klinik_integrasi_' . date('YmdHis') . '.xlsx"');
@@ -562,7 +554,7 @@ class LaporanKeuanganController extends Controller
 
             $namaDokter     = '';
             foreach ($content->tindakan_karyawan as $listDokter) {
-                $namaDokter .= $listDokter->karyawan->name;
+                $namaDokter .= $listDokter->karyawan ? $listDokter->karyawan->name : '';
             }
             
             $sheet->setCellValue('E' . $row, $namaDokter);
@@ -597,10 +589,7 @@ class LaporanKeuanganController extends Controller
 
     public function klinikIntegrasiDataPdf(Request $request)
     {
-        $data['data'] = LogTindakan::where(DB::raw('LEFT(created_at, 10)'), '>=', date('Y-m-d', strtotime($request->tanggal_awal)))
-            ->where(DB::raw('LEFT(created_at, 10)'), '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))
-            ->where('log_type', '=', 'Klinik Integrasi')
-            ->get();
+        $data['data'] = $this->dataKlinikIntegrasi($request);
         $data['data']->tanggal_awal     = Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY');
         $data['data']->tanggal_akhir    = Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY');
         $data['data']->printedBy        = Auth::user()->name;
@@ -790,5 +779,22 @@ class LaporanKeuanganController extends Controller
         );
 
         return $result;
+    }
+
+    public function dataKlinikIntegrasi($request) {
+        return LogTindakan::where(DB::raw('LEFT(created_at, 10)'), '>=', date('Y-m-d', strtotime($request->tanggal_awal)))
+            ->where(DB::raw('LEFT(created_at, 10)'), '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))
+            ->where('deleted_at', null)
+            ->where(function ($q) {
+                $q->where('log_type', 'Pendaftaran')
+                    ->orWhere('log_type', 'Klinik Integrasi');
+            })
+            ->with(['riwayat_pasien' => function ($query) {
+                return $query->where('unit_id', 20);
+            }])
+            ->with('pasien:id,nama,nomor_rm')
+            ->with('tindakan_karyawan')
+            ->orderBy('log_pendaftaran_id', 'DESC')
+            ->get();
     }
 }
