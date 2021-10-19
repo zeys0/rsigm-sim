@@ -329,7 +329,7 @@ class TindakanController extends Controller
         return response()->json($response);
     }
 
-    public function updateDiskonLogTindakanByID(Request $request) 
+    public function updateDiskonLogTindakanByID(Request $request)
     {
         try {
             $updateResult = LogTindakan::where('id', '=', $request->log_tindakan_id);
@@ -348,7 +348,7 @@ class TindakanController extends Controller
                     'total_tarif' => CustomHelpers::parseNumber($request->total_tarif)
                 ]
             );
-            
+
             // simpan data total cost
             $total_cost = LogTindakan::where('log_type', '=', $data->log_type)
                 ->where('log_id', '=', $data->log_id)

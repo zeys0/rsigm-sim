@@ -78,37 +78,37 @@ class SpesialisController extends Controller
 
         return DataTables::of($dataHalamanSpesialis)
             ->addColumn(
-                'action', 
+                'action',
                 function ($data) {
-                    return     '<div class="btn-group">
-                                <button type="button" id="btn-ubah" class="btn btn-xs btn-warning" 
-                                    data-id="'      . $data->id               . '" 
-                                    data-kode="'      . $data->kode               . '" 
-                                    data-nama="'      . $data->nama               . '" 
-                                    ><i class="icon-note"></i></button> 
-                                <button id="btn-hapus" class="btn btn-xs btn-danger" 
-                                    data-id="'      . $data->id               . '" 
-                                    ><i class="icon-trash"></i></button>  
+                    return  '<div class="btn-group">
+                                <button type="button" id="btn-ubah" class="btn btn-xs btn-warning"
+                                    data-id="' . $data->id . '"
+                                    data-kode="' . $data->kode . '"
+                                    data-nama="' . $data->nama . '"
+                                    ><i class="icon-note"></i></button>
+                                <button id="btn-hapus" class="btn btn-xs btn-danger"
+                                    data-id="' . $data->id . '"
+                                    ><i class="icon-trash"></i></button>
                             </div>';
                 }
-            ) 
+            )
             ->addIndexColumn()
             ->make(true);
     }
 
     public function storeHalaman(Request $request)
-    {  
+    {
         $this->validate(
-            $request, 
+            $request,
             [
                 'kode' => 'required|unique:master_spesialis,kode',
-                'nama' => 'required',        
+                'nama' => 'required',
             ]
         );
 
         try {
-            
-            DB::beginTransaction(); 
+
+            DB::beginTransaction();
             $masterSpesialisId = MasterSpesialis::create(
                 [
                     'kode'       => $request->kode,
@@ -117,7 +117,7 @@ class SpesialisController extends Controller
                 ]
             )->id;
 
-            for ($i=0; $i<count($request->tindakanList); $i++) { 
+            for ($i=0; $i<count($request->tindakanList); $i++) {
                 MasterSpesialisTindakan::create(
                     [
                         'master_spesialis_id' => $masterSpesialisId,
@@ -130,7 +130,7 @@ class SpesialisController extends Controller
                 'status' => true,
                 'message' => 'Berhasil menyimpan data'
             ];
-        } catch(\Exception $e) {            
+        } catch(\Exception $e) {
             DB::rollback();
             $response = [
                 'status' => false,
@@ -151,11 +151,11 @@ class SpesialisController extends Controller
             MasterSpesialisTindakan::where('master_spesialis_id', $request->id)->delete();
             MasterSpesialis::where('id', $request->id)->update(
                 [
-                    'kode' => $request->kode, 
+                    'kode' => $request->kode,
                     'nama' => $request->nama
                 ]
             );
-            for ($i=0; $i<count($request->tindakanList); $i++) { 
+            for ($i=0; $i<count($request->tindakanList); $i++) {
                 MasterSpesialisTindakan::create(
                     [
                         'master_spesialis_id' => $request->id,
@@ -185,7 +185,7 @@ class SpesialisController extends Controller
         $data = MasterSpesialisTindakan::where('master_spesialis_id', $request->id)->with('masterTindakan')->get('master_tindakan_id');
         $result = [
             'data' => $data
-        ]; 
+        ];
 
         return response()->json($result);
     }
@@ -193,12 +193,12 @@ class SpesialisController extends Controller
     public function deleteHalaman(Request $request)
     {
         try {
-            
-            DB::beginTransaction(); 
+
+            DB::beginTransaction();
             $checkDataRelasi = Users::where('spesialis_id', $request->id)->count();
             if ($checkDataRelasi > 0) {
                 $response = [
-                    'status'  => false, 
+                    'status'  => false,
                     'message' => 'Data yang akan terhapus telah teralasi dengan data lain'
                 ];
                 return response()->json($response);
@@ -211,7 +211,7 @@ class SpesialisController extends Controller
                 'status' => true,
                 'message' => 'Berhasil menghapus data'
             ];
-        } catch(\Exception $e) {            
+        } catch(\Exception $e) {
             DB::rollback();
             $response = [
                 'status' => false,
@@ -228,10 +228,10 @@ class SpesialisController extends Controller
         $dokterInfo  = Users::where('id', $request->tenagaMedisId)->first();
         $isDokterSpesialist = DB::select(
             "SELECT mst.master_spesialis_id
-            FROM users u 
-                INNER JOIN master_spesialis ms ON u.spesialis_id=ms.id 
+            FROM users u
+                INNER JOIN master_spesialis ms ON u.spesialis_id=ms.id
                 INNER JOIN master_spesialis_tindakan mst ON mst.master_spesialis_id=ms.id
-            WHERE u.id=$request->tenagaMedisId AND mst.master_tindakan_id=$request->tindakanId 
+            WHERE u.id=$request->tenagaMedisId AND mst.master_tindakan_id=$request->tindakanId
                 AND mst.deleted_at IS NULL;"
         );
         $isUnitSpesialist = DB::select(
@@ -269,7 +269,7 @@ class SpesialisController extends Controller
                 }
             }
         }
-        
+
         $response = [
             'isDokterSpesialis' => count($isDokterSpesialist)>0 ? TRUE : FALSE,
             'checkDokterSpesialis' => $isDokterSpesialist,
