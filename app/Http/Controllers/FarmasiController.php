@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\LogFarmasi;
 use App\LogFarmasiDetail;
 use App\RiwayatPasien;
+use App\MasterObat;
 use App\Services\DatatableService;
 use App\Repositories\LogFarmasiRepository;
 
