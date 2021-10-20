@@ -3,6 +3,10 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+use App\MasterRekanan;
+use Yajra\Datatables\Facades\DataTables;
 
 class RekananDentalController extends Controller
 {
@@ -14,6 +18,48 @@ class RekananDentalController extends Controller
     public function index()
     {
         return view('pages.rekanan_dental.data_rekanan');
+    }
+
+    /**
+     * FUngsi untuk get data rekanan
+     * 
+     * @param $request menerima data request
+     * 
+     * @return datatables
+     */
+    public function data(Request $request)
+    {
+        if ($request->ajax()) {
+            $dataRekanan = MasterRekanan::all();
+            return Datatables::of($dataRekanan)
+                ->addColumn(
+                    'action',
+                    function ($data) {
+                        return '<div class="btn-group">
+                                <button id="btn-ubah" class="btn btn-xs btn-warning" 
+                                    data-id="'        . $data->id                   . '" 
+                                    data-nama="'      . $data->nama                 . '" 
+                                    data-alamat="'    . $data->alamat               . '"
+                                    data-email="'     . $data->email                . '"
+                                    data-telepon="'   . $data->telepon              . '"
+                                    data-status="'    . $data->status               . '"
+                                    ><i class="icon-note"></i>
+                                </button>
+                                <button id="btn-hapus" class="btn btn-xs btn-danger" 
+                                    data-id="'        . $data->id                   . '" 
+                                    data-nama="'      . $data->nama                 . '" 
+                                    data-alamat="'    . $data->alamat               . '"
+                                    data-email="'     . $data->email                . '"
+                                    data-telepon="'   . $data->telepon              . '"
+                                    data-status="'    . $data->status               . '"
+                                    ><i class="icon-trash"></i>
+                                </button>
+                            </div>';
+                    }
+                )
+                ->addIndexColumn()
+                ->make(true);
+        }
     }
 
     /**
