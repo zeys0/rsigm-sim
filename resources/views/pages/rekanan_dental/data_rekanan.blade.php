@@ -33,8 +33,9 @@
                                     <th>No</th>
                                     <th>Nama Rekanan</th>
                                     <th>Alamat</th> 
-                                    <th>Telepon</th>
                                     <th>Email</th>
+                                    <th>Telepon</th>
+                                    <th>Status</th>
                                     <th><i class="icon-grid"></i></th>
                                 </tr>
                             </thead>
@@ -116,6 +117,31 @@
             $('#modal-detail').modal('show');
             $('#nama').select();
             $('#nama').focus();
+        });
+    
+        var tabel = $('#tabel-data').DataTable({
+            paginate:   true,
+            info:       true,
+            sort:       true,
+            processing: true,
+            serverSide: true,
+            order:      [],
+            ajax: {
+            headers:  {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            url: "{{ url('rekanan/data') }}",
+            method: 'POST',
+            },
+            columns: [  
+            { data: 'DT_RowIndex',      width: '40px',  class: 'text-center', },
+            { data: 'nama' },
+            { data: 'alamat'},
+            { data: 'email'},
+            { data: 'telepon'},
+            { data: 'status'},
+            { data: 'action',           width: '50px',  class: 'text-center', }
+            ]
         });
     });
 </script>

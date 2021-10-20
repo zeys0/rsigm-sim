@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 use App\MasterRekanan;
-use Yajra\Datatables\Facades\DataTables;
+use Yajra\DataTables\Facades\DataTables;
 
 class RekananDentalController extends Controller
 {
@@ -31,7 +31,7 @@ class RekananDentalController extends Controller
     {
         if ($request->ajax()) {
             $dataRekanan = MasterRekanan::all();
-            return Datatables::of($dataRekanan)
+            return DataTables::of($dataRekanan)
                 ->addColumn(
                     'action',
                     function ($data) {
