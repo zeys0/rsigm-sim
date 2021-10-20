@@ -20,7 +20,8 @@ class MasterJenisTarifRepository
         if (MasterJenisTarif::where('nama_tarif_jenis', $request->nama_tarif_jenis)->count() == 0) {
             $action = MasterJenisTarif::create(
                 [
-                    'nama_tarif_jenis' => $request->nama_tarif_jenis
+                    'nama_tarif_jenis' => $request->nama_tarif_jenis,
+                    'nama_alias' => $request->nama_alias
                 ]
             );
             if ($action) {
@@ -56,7 +57,8 @@ class MasterJenisTarifRepository
             $action = MasterJenisTarif::where('id', '=', $request->id)
                 ->update(
                     [
-                        'nama_tarif_jenis' => $request->nama_tarif_jenis
+                        'nama_tarif_jenis' => $request->nama_tarif_jenis,
+                        'nama_alias' => $request->nama_alias
                     ]
                 );
             if ($action) {
@@ -115,15 +117,21 @@ class MasterJenisTarifRepository
             ->addColumn(
                 'action',
                 function ($data) {
-                    return '<div class="btn-group">
-                    <button id="btn-ubah" class="btn btn-xs btn-warning btn-ubah"
-                        data-id="'              . $data->id           . '"
-                        data-nama="'              . $data->nama_tarif_jenis . '"
-                        ><i class="icon-note"></i></button>
-                    <button id="btn-hapus" class="btn btn-xs btn-danger btn-hapus"
-                        data-id="'              . $data->id . '"
-                        ><i class="icon-trash"></i></button>
-                </div>';
+                    $disabled = '';
+                    if ($data->id <= 6) {
+                        $disabled = 'disabled';
+                    };
+                    return '
+                    <div class="btn-group">
+                        <button id="btn-ubah" class="btn btn-xs btn-warning btn-ubah"
+                            data-id="'              . $data->id           . '"
+                            data-nama="'              . $data->nama_tarif_jenis . '"
+                            data-alias="'              . $data->nama_alias . '"
+                            ><i class="icon-note"></i></button>
+                        <button id="btn-hapus" class="btn btn-xs btn-danger btn-hapus"'.$disabled.'
+                            data-id="'              . $data->id . '"
+                            ><i class="icon-trash"></i></button>
+                    </div>';
                 }
 
             )
