@@ -175,6 +175,59 @@
             }).submit();
             }
         });
+
+        $('#tabel-data').on('click', '#btn-hapus', function () {
+            swal({
+            title: "Hapus data",
+            text: "Apakah anda yakin akan menghapus data ini ?",
+            type: 'warning',
+            icon: "warning",
+            showLoaderOnConfirm: true,
+            buttons: {
+                cancel: {
+                visible: true,
+                text: 'Batal',
+                className: 'btn btn-warning'
+                },
+                confirm: {
+                text: 'Hapus',
+                className: 'btn btn-danger'
+                }
+            }
+            }).then((Delete) => {
+            if (Delete) {
+                $.ajax({
+                type: 'ajax',
+                method: 'post',
+                url: '{{ url("rekanan/delete") }}',
+                data: {
+                    "_token": "{{ csrf_token() }}",
+                    "id": $(this).data('id')
+                },
+                async: true,
+                dataType: 'json',
+                success: function (response) {
+                    tabel.ajax.reload();
+                    swal({
+                    title: response.message,
+                    type: 'success',
+                    icon: 'success'
+                    });
+                },
+                error: function (response) {
+                    tabel.ajax.reload();
+                    swal({
+                    title: response.message,
+                    type: 'error',
+                    icon: 'error'
+                    });
+                }
+                });
+            } else {
+                swal.close();
+            }
+            });
+        });
     });
 </script>
 @endpush

@@ -162,8 +162,28 @@ class RekananDentalController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public function destroy(Request $request)
     {
-        //
+        $this->validate(
+            $request,
+            [
+                'id'        => 'required'
+            ]
+        );
+
+        $resultDelete = MasterRekanan::where('id', $request->id)->delete();
+
+        if ($resultDelete) {
+            $response   = array(
+                'status'    => true,
+                'message'   => 'Hapus data sukses.'
+            );
+        } else {
+            $response   = array(
+                'status'    => false,
+                'message'   => 'Hapus data gagal.'
+            );
+        }
+        return response()->json($response);  
     }
 }
