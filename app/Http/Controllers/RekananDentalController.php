@@ -64,16 +64,6 @@ class RekananDentalController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
      * Store a newly created resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
@@ -123,37 +113,55 @@ class RekananDentalController extends Controller
     }
 
     /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show($id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($id)
-    {
-        //
-    }
-
-    /**
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request)
     {
-        //
+        $validasi = Validator::make($request->all(),
+            [
+                'nama' => 'required',
+                'alamat' => 'required',
+                'email' => 'required',
+                'telepon' => 'required',
+            ]
+        );
+
+        if ($validasi->fails()) {
+            return response()
+                ->json(
+                    [
+                        'status' => false,
+                        'message'   => 'Pastikan semua form terisi!'
+                    ]
+                );
+        }
+
+        $resultUpdate = MasterRekanan::where('id', '=', $request->id)
+            ->update(
+                [
+                    'nama'      => $request->nama,
+                    'alamat'      => $request->alamat,
+                    'email'     => $request->email,
+                    'telepon'      => $request->telepon
+                ]
+            );
+
+        if ($resultUpdate) {
+            $response   = array(
+                'status'    => true,
+                'message'   => 'Update data sukses.'
+            );
+        } else {
+            $response   = array(
+                'status'    => false,
+                'message'   => 'Update data gagal.'
+            );
+        }
+        return response()->json($response);
     }
 
     /**

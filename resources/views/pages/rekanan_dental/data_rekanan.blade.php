@@ -65,25 +65,25 @@
                                 <div class="col-md-7 p-0">
                                     <input type="hidden" name="_method" value="POST" id="ajax-method">
                                     <input id="id" name="id" type="hidden">
-                                    <input type="text" id="nama" name="nama" class="form-control input-full required" placeholder="Masukkan Nama" required data-parsley-errors-messages-disabled>
+                                    <input type="text" id="nama" name="nama" class="form-control input-full required" placeholder="Masukkan Nama" data-parsley-errors-messages-disabled>
                                 </div>
                             </div>
                             <div class="form-group form-inline">
                                 <label class="col-md-5 col-form-label" style="text-align: left;">Alamat</label>
                                 <div class="col-md-7 p-0">
-                                    <textarea id="alamat" name="alamat" class="form-control input-full required" placeholder="Masukkan Alamat" required data-parsley-errors-messages-disabled></textarea>
+                                    <textarea id="alamat" name="alamat" class="form-control input-full required" placeholder="Masukkan Alamat" data-parsley-errors-messages-disabled></textarea>
                                 </div>
                             </div>
                             <div class="form-group form-inline">
                                 <label class="col-md-5 col-form-label" style="text-align: left;">Telepon</label>
                                 <div class="col-md-7 p-0">
-                                    <input type="text" id="telepon" name="telepon" class="form-control input-full required" placeholder="Masukkan Nomor Telepon" required data-parsley-errors-messages-disabled>
+                                    <input type="text" id="telepon" name="telepon" class="form-control input-full required" placeholder="Masukkan Nomor Telepon" data-parsley-errors-messages-disabled>
                                  </div>
                             </div>
                             <div class="form-group form-inline">
                                 <label class="col-md-5 col-form-label" style="text-align: left;">Email</label>
                                 <div class="col-md-7 p-0">
-                                    <input type="text" id="email" name="email" class="form-control input-full required" placeholder="Masukkan Email" required data-parsley-errors-messages-disabled>
+                                    <input type="text" id="email" name="email" class="form-control input-full required" placeholder="Masukkan Email" data-parsley-errors-messages-disabled>
                                 </div>
                             </div>
                         </div>
@@ -113,8 +113,6 @@
             $('#ajax-method').val('POST')
             $('#form-detail').parsley().validate();
             $('#modal-detail').modal('show');
-            $('#nama').select();
-            $('#nama').focus();
         });
     
         var tabel = $('#tabel-data').DataTable({
@@ -227,6 +225,22 @@
                 swal.close();
             }
             });
+        });
+
+        $('#tabel-data').on('click', '#btn-ubah', function () {
+            $('#header-modal').css('background-color', '#FFAD46');
+            $('#header-modal').css('color', '#fff');
+            $('#modal-title').html('Edit Data');
+            $('#btn-simpan').html('Simpan');
+            $('#btn-simpan').attr('class', 'btn btn-warning');
+            $('#form-detail').attr('action', '{{ url("rekanan/update") }}');
+            $('#id').val($(this).data('id'));
+            $('#nama').val($(this).data('nama'));
+            $('#alamat').val($(this).data('alamat'));
+            $('#telepon').val($(this).data('telepon'));
+            $('#email').val($(this).data('email'));
+            $('#form-detail').parsley().validate();
+            $('#modal-detail').modal('show');
         });
     });
 </script>
