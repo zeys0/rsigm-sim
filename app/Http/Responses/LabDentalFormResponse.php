@@ -53,7 +53,7 @@ class LabDentalFormResponse implements Responsable
     protected function getData()
     {
         $data = $this->getMergedData();
-        $form = json_decode(MasterForm::find($this->labDental->lab_dental_type)->fields, true);
+        $form = json_decode(MasterForm::find($this->labDental->form_type)->fields, true);
         $riwayatPasien = $this->riwayatPasien;
         $data['status'] = 'Ready';
         $finalisasi  = LogKlinikIntegrasi::with('dokter:id,name')->where('log_pendaftaran_id', '=', $data['log_pendaftaran_id'])->first();
@@ -66,7 +66,7 @@ class LabDentalFormResponse implements Responsable
                     return $bahan;
                 }
             );
-
+        
         return compact('data', 'form', 'riwayatPasien', 'finalisasi', 'dataBahan', 'dataTindakan', 'radiologiImage');
     }
 
