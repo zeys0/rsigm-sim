@@ -35,7 +35,6 @@
                                     <th>Alamat</th> 
                                     <th>Email</th>
                                     <th>Telepon</th>
-                                    <th>Status</th>
                                     <th><i class="icon-grid"></i></th>
                                 </tr>
                             </thead>
@@ -109,11 +108,10 @@
             $('#modal-title').html('Tambah Data');
             $('#btn-simpan').html('Simpan');
             $('#btn-simpan').attr('class', 'btn btn-success');
-            $('#form-detail').attr('action', '{{ url("admin/mahasiswa/create") }}')
+            $('#form-detail').attr('action', '{{ url("rekanan/store") }}')
             $('#form-detail')[0].reset();
             $('#ajax-method').val('POST')
             $('#form-detail').parsley().validate();
-            $('#btn-simpan').attr('disabled', 'disabled');
             $('#modal-detail').modal('show');
             $('#nama').select();
             $('#nama').focus();
@@ -139,9 +137,43 @@
             { data: 'alamat'},
             { data: 'email'},
             { data: 'telepon'},
-            { data: 'status'},
             { data: 'action',           width: '50px',  class: 'text-center', }
             ]
+        });
+    
+        $('#btn-simpan').on('click', function () {
+            if ($('#form-detail').parsley().validate() == true) {
+            $('#overlay').show();
+            $('#form-detail').ajaxForm({
+                success: function (response) {
+                if (response.status == true) {
+                    tabel.ajax.reload();
+                    swal({
+                    title: response.message,
+                    type: 'success',
+                    icon: 'success'
+                    });
+                    $('#form-detail')[0].reset();
+                    $('#modal-detail').modal('hide');
+                } else {
+                    swal({
+                    title: response.message,
+                    type: 'error',
+                    icon: 'error'
+                    });
+                }
+                $('#overlay').hide();
+                },
+                error: function () {
+                swal({
+                    title: $('.modal-title').html(),
+                    type: 'error',
+                    icon: 'error'
+                });
+                $('#overlay').hide();
+                }
+            }).submit();
+            }
         });
     });
 </script>

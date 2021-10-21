@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
 
 use App\MasterRekanan;
 use Yajra\DataTables\Facades\DataTables;
@@ -80,7 +81,45 @@ class RekananDentalController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $resultValidation = Validator::make(
+            $request->all(),
+            [
+                'nama' => 'required',
+                'alamat' => 'required',
+                'email' => 'required',
+                'telepon' => 'required',
+            ]
+        );
+        if ($resultValidation->fails()) {
+            $response   = array(
+                'status'    => false,
+                'message'   => 'Pastikan semua form terisi.',
+                'note'      => $resultValidation->errors()
+            );
+        } else {
+            $resultCreate = MasterRekanan::create(
+                [
+                    'nama' => $request->nama,
+                    'alamat' => $request->alamat,
+                    'email' => $request->email,
+                    'telepon' => $request->telepon,
+                    'status' => $request->status,
+                ]
+            );
+
+            if ($resultCreate) {
+                $response = array(
+                    'status' => true,
+                    'message' => 'Simpan data sukses.'
+                );
+            } else {
+                $response = array(
+                    'status' => false,
+                    'message' => 'Simpan data gagal.'
+                );
+            }
+        }
+        return response()->json($response);
     }
 
     /**
