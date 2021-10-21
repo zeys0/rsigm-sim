@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\LogTindakan;
 use Illuminate\Http\Request;
 use App\MasterTindakan;
+use App\MasterSpesialisTindakan;
 use App\MasterTarif;
 use App\RiwayatPasien;
 use DB;
@@ -272,6 +273,7 @@ class TindakanController extends Controller
     {
         $tindakan = MasterTindakan::find($request->id);
         $delete = $tindakan->delete();
+        $deleteTindakanSpesialis = MasterSpesialisTindakan::where('master_tindakan_id', $request->id)->forceDelete(); //menghapus tindakan pada spesialis
 
         if ($delete) {
             $response = [
@@ -327,7 +329,7 @@ class TindakanController extends Controller
         return response()->json($response);
     }
 
-    public function updateDiskonLogTindakanByID(Request $request) 
+    public function updateDiskonLogTindakanByID(Request $request)
     {
         try {
             $updateResult = LogTindakan::where('id', '=', $request->log_tindakan_id);
@@ -346,7 +348,7 @@ class TindakanController extends Controller
                     'total_tarif' => CustomHelpers::parseNumber($request->total_tarif)
                 ]
             );
-            
+
             // simpan data total cost
             $total_cost = LogTindakan::where('log_type', '=', $data->log_type)
                 ->where('log_id', '=', $data->log_id)
