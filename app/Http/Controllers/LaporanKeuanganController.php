@@ -60,16 +60,18 @@ class LaporanKeuanganController extends Controller
             $sheet->setCellValue('G' . $row, $content->kode_tindakan);
             $sheet->setCellValue('H' . $row, $content->nama_tindakan);
             $sheet->setCellValue('I' . $row, $content->tarif_pembulatan);
+            $sheet->setCellValue('J' . $row, $content->jumlah);
+            $sheet->setCellValue('K' . $row, $content->total_tarif);
             $number++;
-            $total_biaya    = $total_biaya + $content->tarif_pembulatan;
+            $total_biaya    = $total_biaya + $content->total_tarif;
         }
         $row = 10 + $number;
-        $sheet->mergeCells('A' . $row . ':H' . $row);
+        $sheet->mergeCells('A' . $row . ':J' . $row);
         $sheet->setCellValue('A' . $row, 'Total');
         $sheet->getStyle('A' . $row)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
-        $sheet->setCellValue('I' . $row, $total_biaya);
-        $sheet->getStyle('A' . $row . ':I' . $row)->getFont()->setBold(true);
-        $sheet->getStyle('A' . $row . ':I' . $row)->getFont()->setSize(11);
+        $sheet->setCellValue('K' . $row, $total_biaya);
+        $sheet->getStyle('A' . $row . ':J' . $row)->getFont()->setBold(true);
+        $sheet->getStyle('A' . $row . ':J' . $row)->getFont()->setSize(11);
 
         $styleArray = [
             'borders' => [
@@ -78,7 +80,7 @@ class LaporanKeuanganController extends Controller
                 ],
             ]
         ];
-        $sheet->getStyle('A11:I' . $row)->applyFromArray($styleArray);
+        $sheet->getStyle('A11:J' . $row)->applyFromArray($styleArray);
 
         // $profitRow = 13 + $number;
         // $initialProfitRow = $profitRow + 1;
@@ -494,7 +496,11 @@ class LaporanKeuanganController extends Controller
         $dataKlinikIntegrasi = $this->dataKlinikIntegrasi($request);
 
         return Datatables::of($dataKlinikIntegrasi)
-            ->with('total_sum', $dataKlinikIntegrasi->sum('tarif_pembualatan'))
+            ->with('total_sum', [
+                'sum_tarif_pembulatan' => $dataKlinikIntegrasi->sum('tarif_pembulatan'), 
+                'sum_jumlah' => $dataKlinikIntegrasi->sum('jumlah'), 
+                'sum_total_tarif' => $dataKlinikIntegrasi->sum('total_tarif')
+            ])
             ->addColumn(
                 'tanggal',
                 function ($dataKlinikIntegrasi) {
@@ -515,12 +521,6 @@ class LaporanKeuanganController extends Controller
                 'tarif',
                 function ($dataKlinikIntegrasi) {
                     return number_format($dataKlinikIntegrasi->tarif_pembulatan);
-                }
-            )
-            ->addColumn(
-                'jasa_medis',
-                function ($dataKlinikIntegrasi) {
-                    return number_format($dataKlinikIntegrasi->jasa_medis);
                 }
             )
             ->rawColumns(['dokter'])
@@ -561,16 +561,18 @@ class LaporanKeuanganController extends Controller
             $sheet->setCellValue('F' . $row, $content->kode_tindakan);
             $sheet->setCellValue('G' . $row, $content->nama_tindakan);
             $sheet->setCellValue('H' . $row, $content->tarif_pembulatan);
+            $sheet->setCellValue('I' . $row, $content->jumlah);
+            $sheet->setCellValue('J' . $row, $content->total_tarif);
             $number++;
-            $total_biaya    = $total_biaya + $content->tarif_pembulatan;
+            $total_biaya    = $total_biaya + $content->total_tarif;
         }
         $row = 10 + $number;
-        $sheet->mergeCells('A' . $row . ':G' . $row);
+        $sheet->mergeCells('A' . $row . ':I' . $row);
         $sheet->setCellValue('A' . $row, 'Total');
         $sheet->getStyle('A' . $row)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
-        $sheet->setCellValue('H' . $row, $total_biaya);
-        $sheet->getStyle('A' . $row . ':H' . $row)->getFont()->setBold(true);
-        $sheet->getStyle('A' . $row . ':H' . $row)->getFont()->setSize(11);
+        $sheet->setCellValue('J' . $row, $total_biaya);
+        $sheet->getStyle('A' . $row . ':J' . $row)->getFont()->setBold(true);
+        $sheet->getStyle('A' . $row . ':J' . $row)->getFont()->setSize(11);
 
         $styleArray = [
             'borders' => [
@@ -579,7 +581,7 @@ class LaporanKeuanganController extends Controller
                 ],
             ]
         ];
-        $sheet->getStyle('A11:H' . $row)->applyFromArray($styleArray);
+        $sheet->getStyle('A11:J' . $row)->applyFromArray($styleArray);
 
         ob_end_clean();
         $writer = new Xlsx($spreadsheet);
@@ -636,6 +638,8 @@ class LaporanKeuanganController extends Controller
         $sum_jasa_medis2        = 0;
         $sum_tarif              = 0;
         $sum_tarif_pembulatan   = 0;
+        $sum_jumlah             = 0;
+        $sum_total_tarif        = 0;
         foreach ($spreadsheet->getActiveSheet()->getRowDimensions() as $rd) {
             $rd->setRowHeight(-1);
         }
@@ -654,12 +658,16 @@ class LaporanKeuanganController extends Controller
             $sheet->setCellValue('K' . $row, $content->jasa_medis2);
             $sheet->setCellValue('L' . $row, $content->tarif);
             $sheet->setCellValue('M' . $row, $content->tarif_pembulatan);
+            $sheet->setCellValue('N' . $row, $content->jumlah);
+            $sheet->setCellValue('O' . $row, $content->total_tarif);
             $number++;
             $sum_total_cost         = $sum_total_cost + $content->total_cost;
             $sum_laba2              = $sum_laba2 + $content->laba2;
             $sum_jasa_medis2        = $sum_jasa_medis2 + $content->jasa_medis2;
             $sum_tarif              = $sum_tarif + $content->tarif;
             $sum_tarif_pembulatan   = $sum_tarif_pembulatan + $content->tarif_pembulatan;
+            $sum_jumlah   = $sum_jumlah + $content->jumlah;
+            $sum_total_tarif   = $sum_total_tarif + $content->total_tarif;
         }
         $row = 10 + $number;
         $sheet->mergeCells('A' . $row . ':H' . $row);
@@ -670,8 +678,10 @@ class LaporanKeuanganController extends Controller
         $sheet->setCellValue('K' . $row, $sum_jasa_medis2);
         $sheet->setCellValue('L' . $row, $sum_tarif);
         $sheet->setCellValue('M' . $row, $sum_tarif_pembulatan);
-        $sheet->getStyle('A' . $row . ':M' . $row)->getFont()->setBold(true);
-        $sheet->getStyle('A' . $row . ':M' . $row)->getFont()->setSize(11);
+        $sheet->setCellValue('N' . $row, $sum_jumlah);
+        $sheet->setCellValue('O' . $row, $sum_total_tarif);
+        $sheet->getStyle('A' . $row . ':O' . $row)->getFont()->setBold(true);
+        $sheet->getStyle('A' . $row . ':O' . $row)->getFont()->setSize(11);
 
         $styleArray = [
             'borders' => [
@@ -680,7 +690,7 @@ class LaporanKeuanganController extends Controller
                 ],
             ]
         ];
-        $sheet->getStyle('A11:M' . $row)->applyFromArray($styleArray);
+        $sheet->getStyle('A11:O' . $row)->applyFromArray($styleArray);
 
         ob_end_clean();
         $writer = new Xlsx($spreadsheet);
@@ -734,7 +744,7 @@ class LaporanKeuanganController extends Controller
             "SELECT a.id, DATE_FORMAT(a.created_at, '%Y-%m-%d') AS tanggal, c.unit, e.nama AS nama_dep, b.pasien_type, d.nomor_rm, d.nama, f.karyawan_id, g.name AS dokter,
                 a.kode_tindakan, a.nama_tindakan, a.fixed_cost, a.variable_cost, a.total_cost, a.laba,
                 a.diskon_laba_pr, a.diskon_laba_rp, a.jasa_medis, a.diskon_jasa_medis_pr, a.diskon_jasa_medis_rp, a.pph_pr, a.pph_rp * a.jumlah AS pph_rp,
-                a.harga_jual, a.tarif, a.tarif_pembulatan, a.jumlah, (a.laba - a.diskon_laba_rp) AS laba2, 
+                a.harga_jual, a.tarif, a.tarif_pembulatan, a.jumlah, a.total_tarif, (a.laba - a.diskon_laba_rp) AS laba2, 
                 (a.jasa_medis - a.diskon_jasa_medis_rp) * a.jumlah AS jasa_medis2
             FROM log_tindakan a
                 INNER JOIN riwayat_pasien b ON a.log_pendaftaran_id=b.log_pendaftaran_id
@@ -757,6 +767,8 @@ class LaporanKeuanganController extends Controller
                     SUM(a.jasa_medis) AS sum_jasa_medis, SUM(a.diskon_jasa_medis_rp) AS sum_diskon_jasa_medis,
                     SUM(a.harga_jual) AS sum_harga_jual, SUM(a.tarif) AS sum_tarif, 
                     SUM(a.tarif_pembulatan) AS sum_tarif_pembulatan,
+                    SUM(a.jumlah) AS sum_jumlah,
+                    SUM(a.total_tarif) AS sum_total_tarif,
                     SUM(a.laba - a.diskon_laba_rp) AS sum_laba2, 
                     SUM(a.jasa_medis - a.diskon_jasa_medis_rp) AS sum_jasa_medis2 
                 FROM log_tindakan a

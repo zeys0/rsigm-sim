@@ -119,11 +119,15 @@
                                                 <th style="text-align: center; vertical-align: middle;">Kode</th>
                                                 <th style="text-align: center; vertical-align: middle;">Tindakan</th>
                                                 <th style="text-align: center; vertical-align: middle;">Jasa Medis</th>
+                                                <th style="text-align: center; vertical-align: middle;">Jumlah</th>
+                                                <th style="text-align: center; vertical-align: middle;">Total</th>
                                             </tr>
                                         </thead>
                                         <tbody></tbody>
                                         <tfoot>
                                             <th colspan="8" style="text-align: center; vertical-align: middle; background-color: #d6d6d6;">GrandTotal</th>
+                                            <th style="text-align: right; vertical-align: middle; background-color: #d6d6d6;">0</th>
+                                            <th style="text-align: right; vertical-align: middle; background-color: #d6d6d6;">0</th>
                                             <th style="text-align: right; vertical-align: middle; background-color: #d6d6d6;">0</th>
                                         </tfoot>
                                     </table>
@@ -177,11 +181,15 @@
                     { data: 'dokter'        },
                     { data: 'kode_tindakan' },
                     { data: 'nama_tindakan' },
-                    { data: 'jasa_medis',   class: 'text-right', render: $.fn.dataTable.render.number(",", ".", 0) }
+                    { data: 'jasa_medis',   class: 'text-right', render: $.fn.dataTable.render.number(",", ".", 0) },
+                    { data: 'jumlah',   class: 'text-right' },
+                    { data: 'total_cost',   class: 'text-right', render: $.fn.dataTable.render.number(",", ".", 0) }
                 ],
                 fnInitComplete: function(oSettings, json) {
                     var api = this.api();
                     $(api.column(8).footer()).html(numeral(json.total_sum.sum_jasa_medis).format());
+                    $(api.column(9).footer()).html(numeral(json.total_sum.sum_jumlah).format());
+                    $(api.column(10).footer()).html(numeral(json.total_sum.sum_total_tarif).format());
                 }
             });
         }
