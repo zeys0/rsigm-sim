@@ -686,7 +686,6 @@ Route::group(
                 Route::post('poli-umum/list', 'Antrian\PoliUmumController@list');
 
                 Route::get('', 'SpesialisController@index');
-
                 Route::post('list', 'SpesialisController@list');
                 Route::get('{id}', 'SpesialisController@show');
                 Route::post('update', 'SpesialisController@update');
