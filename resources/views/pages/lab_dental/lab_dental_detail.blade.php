@@ -70,27 +70,27 @@
                                         <tr>
                                             <td>Nomor Pendaftaran</td>
                                             <td>:</td>
-                                            <td>3322-ldgo</td>
+                                            <td>{{ $logLabDental->log_pendaftaran_id }}</td>
                                         </tr>
                                         <tr>
                                             <td>Tanggal Order</td>
                                             <td>:</td>
-                                            <td>2021-12-09</td>
+                                            <td>{{ $logLabDental->tanggal_masuk }}</td>
                                         </tr>
                                         <tr>
                                             <td>Poli/Unit</td>
                                             <td>:</td>
-                                            <td>Unit A</td>
+                                            <td>{{ $logLabDental->unit ?? '-' }}</td>
                                         </tr>
                                         <tr>
                                             <td>Dokter</td>
                                             <td>:</td>
-                                            <td>Dr. Joko Sastroamidjojo</td>
+                                            <td>{{ $logLabDental->dokter ?? '-' }}</td>
                                         </tr>
                                         <tr>
                                             <td>Pasien</td>
                                             <td>:</td>
-                                            <td>Adies Qwarta Mahendra</td>
+                                            <td>{{ $logLabDental->pasien }}</td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -101,27 +101,27 @@
                                         <tr>
                                             <td>Nomor Telepon</td>
                                             <td>:</td>
-                                            <td>021940182</td>
+                                            <td>{{ $logLabDental->telepon ?? '-' }}</td>
                                         </tr>
                                         <tr>
                                             <td>Nomor HP</td>
                                             <td>:</td>
-                                            <td>08123456789</td>
+                                            <td>{{ $logLabDental->handphone ?? '-' }}</td>
                                         </tr>
                                         <tr>
                                             <td>Estimasi</td>
                                             <td>:</td>
-                                            <td>5 Hari</td>
+                                            <td>{{ $logLabDental->estimasi ?? '-' }} Hari</td>
                                         </tr>
                                         <tr>
                                             <td>Tanggal Selesai</td>
                                             <td>:</td>
-                                            <td>2021-12-14</td>
+                                            <td>{{ $logLabDental->tanggal_selesai ?? '-' }}</td>
                                         </tr>
                                         <tr>
                                             <td>Type Order</td>
                                             <td>:</td>
-                                            <td>Gigi Tiruan Cekat</td>
+                                            <td>{{ $logLabDental->lab_dental_type ?? '-' }}</td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -130,7 +130,7 @@
                     </div>
                     <div class="tab-content mb-3" id="pills-tabContent">
                         @for ($i = 0; $i < count($form); $i++)
-                            <div class="tab-pane fade {{ $i == 0 ? 'show active' : '' }}" id="pills-kunjungan-{{ $riwayatPasienList[$i]->id }}" role="tabpanel" aria-labelledby="pills-tab-kunjungan-{{ $riwayatPasienList[$i]->id }}">
+                            <div class="tab-pane fade {{ $i == 0 ? 'show active' : '' }}" id="pills-kunjungan-{{ $riwayatPasien->id }}" role="tabpanel" aria-labelledby="pills-tab-kunjungan-{{ $riwayatPasien->id }}">
                                 {!! $form[$i] !!}
                             </div>
                         @endfor
