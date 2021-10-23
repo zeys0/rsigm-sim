@@ -159,9 +159,6 @@
             sort: true,
             processing: true,
             serverSide: true,
-            order: [
-                [1, 'desc']
-            ],
             ajax: {
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -176,12 +173,19 @@
             columns: [
                 { data: 'DT_RowIndex', class: 'text-center', width: '20px', orderable: false, searchable: false },
                 { data: 'tanggal', class: 'text-center', width: '110px' },
-                { data: 'pasien.nomor_rm', class: 'text-center', width: '100px' },
-                { data: 'pasien.nama' },
-                { data: 'dgm' },
+                { data: 'nomor_rm', class: 'text-center', width: '100px' },
+                { data: 'nama' },
+                { data: 'dokter', render: function( data, type, row, meta ){
+                        if (row.dokter == null) {
+                            return row.dokter2;
+                        } else {
+                            return row.dokter;
+                        }
+                    }
+                },
                 { data: 'kode_tindakan' },
                 { data: 'nama_tindakan' },
-                { data: 'tarif', class: 'text-right' },
+                { data: 'tarif_pembulatan', class: 'text-right' },
                 { data: 'jumlah', class: 'text-right' },
                 { data: 'total_tarif', class: 'text-right', render: $.fn.dataTable.render.number(",", ".", 0) }
             ],
