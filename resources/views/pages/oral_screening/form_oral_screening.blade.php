@@ -3,6 +3,8 @@ $riwayatPasien, 'data' => $data ])
     <form id="form-{{$riwayatPasien->id}}" method="POST" action="{{ url('oralScreening/update') }}" enctype="multipart/form-data">
         {{ csrf_field() }} {{ method_field('POST') }}
         <input type="hidden" id="oral_screening_id" name="oral_screening_id" value="{{ $data['id'] }}" />
+        <input type="hidden" id="pasien_id" name="pasien_id" value="{{ $data['pasien']['id'] }}" />
+        <input type="hidden" id="log_pendaftaran_id" name="log_pendaftaran_id" value="{{ $data['log_pendaftaran_id'] }}" />
         @include('components.forms.tab', ['form' => $form, 'data' => $data])
         @if($riwayatPasien->log_pendaftaran_id==$data['log_pendaftaran_id'] && $data['status'] !== 'Done')
             @if(!is_object($finalisasi->dokter) || $finalisasi->dokter == null)

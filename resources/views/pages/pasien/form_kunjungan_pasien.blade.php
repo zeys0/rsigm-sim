@@ -103,7 +103,7 @@
                             </div>
                             <div class="col-md-4 col-12">
                                 <span>
-                                    <i class="icon-phone"></i>&nbsp;&nbsp;{{($logPendaftaran->pasien_type == 'pasien') ? $logPendaftaran->pasien->telp : $logPendaftaran->pasien->telepon }}
+                                    <i class="icon-phone"></i>&nbsp;&nbsp;{{ $logPendaftaran->pasien->telp }}
                                 </span>
                                 <br>
                                 <span>
@@ -181,7 +181,7 @@
                                             </div>
                                         </div>
                                         <div class="form-group form-inline" id="option_teknik_radiologi" style="display: none;">
-                                            <div class="col-md-12" style="display:flex; padding-left: 0px;"> 
+                                            <div class="col-md-12" style="display:flex; padding-left: 0px;">
                                                 <label for="teknik_radiologi" class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Jenis Pemeriksaan Radiologi</label>
                                                 <div class="col-md-6 col-12 p-0" style="margin-left: 6px;">
                                                     <select id="teknik_radiologi_id" name="teknik_radiologi_id[]" class="form-control input-full select2 teknik_radiologi required" style="width: 100%">
@@ -291,7 +291,7 @@
                             @endif
                         @endforeach
                     </ul>
-                    
+
                     <div class="tab-content mb-3" id="pills-tabContent">
                         @for ($i = 0; $i < count($form); $i++)
                             @if(strpos(str_replace(url('/'), '', url()->previous()), '/billing') !== false || \Request::is('billingAdmin/*') || $tipe=='billing')
@@ -612,12 +612,41 @@
             placeholder: 'Pilih Tindakan Radiologi',
             allowClear: true,
             minimumInputLength: 0,
-        })
+            templateResult: formatRepoRadiologi,
+        }).on('click', function () {
+        var data = $(this).find('option:selected').text();
+        $('#radiologi_nama').val(data);
+      });
+
+      function formatRepoRadiologi(repo) {
+        if (repo.loading) {
+          console.log(repo.text);
+          return repo.text;
+        }
+
+        var $container = $(
+          "<div class='select2-result-repository clearfix'>" +
+          "<div class='select2-result-repository__meta'>" +
+          "<div class='select2-result-repository__title' style='font-weight: bold;'></div>" +
+          "<div class='select2-result-repository__address'></div>" +
+          "<div class='select2-result-repository__birthday'></div>" +
+          "<div class='select2-result-repository__phone'></div>" +
+          "</div>" +
+          "</div>" +
+          "</div>"
+        );
+
+        $container.find(".select2-result-repository__title").text(repo.tindakan);
+        $container.find(".select2-result-repository__address").append(' Tarif Umum : Rp ' + numeral(repo.select_master_tarif.tarif_jenis_id == 1 ? repo.select_master_tarif.tarif_pembulatan : 0).format('0,0'));
+        $container.find(".select2-result-repository__birthday").append(' Tarif Spesialis : Rp ' + numeral(repo.select_master_tarif.tarif_jenis_id == 2 ? repo.select_master_tarif.tarif_pembulatan : 0).format('0,0'));
+
+        return $container;
+      }
     }
 
     $('#btn-tambah-new-pemeriksaan-radiologi').on('click', function() {
         $('#field-pemeriksaan-radiologi').append(`
-        <div class="col-md-12" style="display:flex; padding-left: 0px;">    
+        <div class="col-md-12" style="display:flex; padding-left: 0px;">
             <div class="col-md-5"></div>
             <div class="col-md-6 col-12 p-0" style="margin-left: 6px;">
                 <select id="teknik_radiologi_id" name="teknik_radiologi_id[]" class="form-control select2 teknik_radiologi required" style="width: 100%">

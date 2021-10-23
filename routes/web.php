@@ -1,15 +1,6 @@
 <?php
 
-Route::get(
-    '/',
-    function () {
-        if (Auth::check()) {
-            return redirect(Auth::user()->users_groups->users_groups_menu_default->users_menu->menu_link);
-        } else {
-            return view('auth.login');
-        }
-    }
-);
+Route::get('/', 'HomeController@home');
 
 Route::prefix('pendaftaranOnline')->group(
     function () {
@@ -91,7 +82,7 @@ Route::group(
                 Route::get('get_list', 'FaskesEksternalController@getList');
             }
         );
-        
+
         Route::prefix('dashboard')->group(
             function () {
                 Route::get('countData', 'DashboardController@headerCount');
@@ -685,7 +676,6 @@ Route::group(
                 Route::post('poli-umum/list', 'Antrian\PoliUmumController@list');
 
                 Route::get('', 'SpesialisController@index');
-                
                 Route::post('list', 'SpesialisController@list');
                 Route::get('{id}', 'SpesialisController@show');
                 Route::post('update', 'SpesialisController@update');

@@ -9,7 +9,7 @@
     <div class="page-inner py-5">
         <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
             <div>
-                <h2 class="text-white pb-2 fw-bold">Tarif Jenis</h2>
+                <h2 class="text-white pb-2 fw-bold">Jenis Tarif</h2>
             </div>
             <div class="ml-md-auto py-2 py-md-0">
                 <button type="button" id="btn-tambah" class="btn btn-white btn-border btn-round mr-2" style="border: 2px solid white !important; margin-bottom: 10px;">Tambah Data
@@ -29,7 +29,8 @@
                             <thead>
                                 <tr>
                                     <th style="width: 20px; text-align: center;">No</th>
-                                    <th>Nama Tarif Jenis</th>
+                                    <th>Nama Jenis Tarif</th>
+                                    <th>Nama Alias</th>
                                     <th><i class="icon-grid"></i></th>
                                 </tr>
                             </thead>
@@ -57,6 +58,10 @@
                     <div class="form-group">
                         <label for="nama_tarif_jenis">Nama Tarif Jenis</label>
                         <input type="text" name="nama_tarif_jenis" id="nama_tarif_jenis" placeholder="Nama Tarif Jenis" class='form-control'>
+                    </div>
+                    <div class="form-group">
+                        <label for="nama_alias">Nama Alias</label>
+                        <input type="text" name="nama_alias" id="nama_alias" placeholder="Nama Alias" class='form-control'>
                     </div>
                 </form>
             </div>
@@ -92,6 +97,7 @@
             columns: [
                 { data: 'DT_RowIndex', width: '40px', class: 'text-center', orderable: false, searchable: false },
                 { data: 'nama_tarif_jenis' },
+                { data: 'nama_alias' },
                 { data: 'action', width: '50px', class: 'text-center', orderable: false, searchable: false }
             ]
         });
@@ -128,6 +134,7 @@
         $('#btn-simpan').html('Simpan Data');
         $('#id_tarif').val($(this).data('id'));
         $('#nama_tarif_jenis').val($(this).data('nama'));
+        $('#nama_alias').val($(this).data('alias'));
         $('#formdata').attr('action', "{{ url('admin/jenistarif/editData') }}");
         $('#nama_tarif_jenis').focus();
     });

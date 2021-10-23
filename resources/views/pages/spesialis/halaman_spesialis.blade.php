@@ -127,17 +127,17 @@
         let idTindakan = $('#tindakan').val();
         let namaTindakan = $('#tindakan').find('option:selected').text();
         let action = 'hapusRow(this)';
-        let tambah = '<tr>'+ 
+        let tambah = '<tr>'+
                             '<td style="text-align: center; width: 50px" padding-right:10px >'+
                                 '<button type="button" data-toggle="tooltip" title="Hapus List Tindakan!" class="btn btn-danger btn-sm btn-border btn-round" onclick="'+action+';">'+
                                     '<i class="icon-trash"></i>'+
                                 '</button>'+
                             '</td>'+
-                            '<td style="width:100%" class="input-full">'+ 
+                            '<td style="width:100%" class="input-full">'+
                                 '<input type="hidden" name="tindakanid[]" value="'+idTindakan+'">'+
                                 '<input type="text" class="form-control input-full" name="tindakanList[]" readonly value="'+namaTindakan+'" style="background: transparent !important; border: transparent; color: black; font-weight: bold; padding: 0px;">'+
                             '</td>'+
-                    '</tr>';                    
+                    '</tr>';
         $('#listTindakanSpesialis').append(tambah);
         $('#tindakan').val('').trigger('change');
     }
@@ -159,7 +159,7 @@
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
-                url: "{{ action('SpesialisController@dataHalaman') }}", 
+                url: "{{ action('SpesialisController@dataHalaman') }}",
                 method: 'POST',
             },
             columns: [
@@ -187,7 +187,7 @@
             $('#nama').select();
             $('#nama').focus();
         });
-        
+
         $('#tabel-data').on('click', '#btn-ubah', function () {
             $('#listTindakanSpesialis tbody').empty();
             let id = $(this).data('id');
@@ -204,18 +204,20 @@
                         async: true,
                         dataType: 'json',
                         success: function (response) {
-                            response.data.forEach(function (data) {                                
-                                tambah += '<tr>'+ 
-                                            '<td style="text-align: center; width: 50px" padding-right:10px >'+
-                                                '<button type="button" data-toggle="tooltip" title="Hapus List Tindakan!" class="btn btn-danger btn-sm btn-border btn-round" onclick="'+action+';">'+
-                                                    '<i class="icon-trash"></i>'+
-                                                '</button>'+
-                                            '</td>'+
-                                            '<td style="width:100%" class="input-full">'+ 
-                                                '<input type="hidden" name="tindakanid[]" value="'+data.master_tindakan_id+'">'+
-                                                '<input type="text" class="form-control input-full" name="tindakanList[]" readonly value="'+data.master_tindakan.tindakan+'"  style="background: transparent !important; border: transparent; color: black; font-weight: bold; padding: 0px;">'+
-                                            '</td>'+
-                                        '</tr>'; 
+                            response.data.forEach(function (data) {
+                                if(data.master_tindakan != null) {
+                                    tambah += '<tr>'+
+                                                '<td style="text-align: center; width: 50px" padding-right:10px >'+
+                                                    '<button type="button" data-toggle="tooltip" title="Hapus List Tindakan!" class="btn btn-danger btn-sm btn-border btn-round" onclick="'+action+';">'+
+                                                        '<i class="icon-trash"></i>'+
+                                                    '</button>'+
+                                                '</td>'+
+                                                '<td style="width:100%" class="input-full">'+
+                                                    '<input type="hidden" name="tindakanid[]" value="'+data.master_tindakan_id+'">'+
+                                                    '<input type="text" class="form-control input-full" name="tindakanList[]" readonly value="'+data.master_tindakan.tindakan+'"  style="background: transparent !important; border: transparent; color: black; font-weight: bold; padding: 0px;">'+
+                                                '</td>'+
+                                            '</tr>';
+                                }
                             });
                             $('#listTindakanSpesialis').append(tambah);
                         },
@@ -240,7 +242,7 @@
             $('#btn-simpan').removeAttr('disabled');
             $('#form-detail').parsley().validate();
             $('#modal-detail').modal('show');
-            
+
         });
 
         $('#tabel-data').on('click', '#btn-hapus', function () {
