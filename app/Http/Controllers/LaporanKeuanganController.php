@@ -70,8 +70,8 @@ class LaporanKeuanganController extends Controller
         $sheet->setCellValue('A' . $row, 'Total');
         $sheet->getStyle('A' . $row)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
         $sheet->setCellValue('K' . $row, $total_biaya);
-        $sheet->getStyle('A' . $row . ':J' . $row)->getFont()->setBold(true);
-        $sheet->getStyle('A' . $row . ':J' . $row)->getFont()->setSize(11);
+        $sheet->getStyle('A' . $row . ':K' . $row)->getFont()->setBold(true);
+        $sheet->getStyle('A' . $row . ':K' . $row)->getFont()->setSize(11);
 
         $styleArray = [
             'borders' => [
@@ -80,7 +80,7 @@ class LaporanKeuanganController extends Controller
                 ],
             ]
         ];
-        $sheet->getStyle('A11:J' . $row)->applyFromArray($styleArray);
+        $sheet->getStyle('A11:K' . $row)->applyFromArray($styleArray);
 
         // $profitRow = 13 + $number;
         // $initialProfitRow = $profitRow + 1;
