@@ -713,6 +713,8 @@ class LaporanKeuanganController extends Controller
                 a.harga_jual, a.tarif, a.tarif_pembulatan, a.jumlah, a.total_tarif, (a.laba - a.diskon_laba_rp) AS laba2, 
                 (a.jasa_medis - a.diskon_jasa_medis_rp) * a.jumlah AS jasa_medis2
             FROM log_tindakan a
+                JOIN riwayat_pasien rp ON a.log_pendaftaran_id = rp.log_pendaftaran_id 
+                    AND rp.log_type = 'Billing' AND rp.log_status = 'Done'
                 INNER JOIN riwayat_pasien b ON a.log_pendaftaran_id=b.log_pendaftaran_id
                     AND a.log_type=b.log_type AND a.log_table=b.log_table AND a.log_id=b.log_id
                 INNER JOIN master_unit c ON b.unit_id = c.id
@@ -740,6 +742,8 @@ class LaporanKeuanganController extends Controller
                     SUM(a.laba - a.diskon_laba_rp) AS sum_laba2, 
                     SUM(a.jasa_medis - a.diskon_jasa_medis_rp) AS sum_jasa_medis2 
                 FROM log_tindakan a
+                    JOIN riwayat_pasien rp ON a.log_pendaftaran_id = rp.log_pendaftaran_id 
+                        AND rp.log_type = 'Billing' AND rp.log_status = 'Done'
                     INNER JOIN riwayat_pasien b ON a.log_pendaftaran_id=b.log_pendaftaran_id
                         AND a.log_type=b.log_type AND a.log_table=b.log_table AND a.log_id=b.log_id
                     INNER JOIN master_unit c ON b.unit_id = c.id
