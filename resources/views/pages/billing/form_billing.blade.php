@@ -20,6 +20,7 @@
                                             <hr>
                                             @php
                                                 $subTotal[0] = 0;
+                                                $subTotalTindakan[0] = 0;
                                                 $totalDiskon[0] = 0;
                                             @endphp
                                         @else
@@ -27,6 +28,7 @@
                                             @foreach($dataLog as $log_id => $log_type)
                                                 @php
                                                     $subTotal[$log_id] = 0;
+                                                    $subTotalTindakan[$log_id] = 0;
                                                     $totalDiskon[$log_id] = 0;
                                                 @endphp
                                                 @if(in_array($log_id, $riwayatBillingLogId))
@@ -71,6 +73,9 @@
                                                                 @endphp
                                                                 @foreach($riwayatBilling as $dataBilling)
                                                                     @if($dataBilling->log_id == $log_id)
+                                                                        @php
+                                                                            $tarifAwal = ceil(($dataBilling->harga_jual + $dataBilling->jasa_medis) / 1000) * 1000;
+                                                                        @endphp
                                                                         <input type="hidden" name="logtindakanid[]" value="{{$dataBilling->id}}">
                                                                         <input type="hidden" name="logidpasien[]" value="{{$dataBilling->log_id}}">
                                                                         <tr>
@@ -149,7 +154,7 @@
                                                                                 @else
                                                                                 @if($log_type != 'Pendaftaran')
                                                                                     <td style="text-align: right; width: 80px;">
-                                                                                        {{ number_format(ceil(($dataBilling->harga_jual + $dataBilling->jasa_medis) / 1000) * 1000) }}
+                                                                                        {{ number_format($tarifAwal) }}
                                                                                     </td>
                                                                                     <td style="text-align: center; width: 30px;">
                                                                                         {{ $dataBilling->jumlah }}
@@ -168,6 +173,7 @@
                                                                             @endif
                                                                         </tr>
                                                                         @php
+                                                                            $subTotalTindakan[$log_id] += $tarifAwal;
                                                                             $subTotal[$log_id] += $dataBilling->total_tarif;
                                                                             $totalDiskon[$log_id] += $dataBilling->diskon_jasa_medis_rp + $dataBilling->diskon_laba_rp;
                                                                         @endphp
@@ -353,7 +359,7 @@
                                                 @endif
                                             </div>
                                             @php
-                                                $grandTotal = array_sum($subTotal) + array_sum($totalFarmasi) + $subtotalBahan;
+                                                $grandTotal = array_sum($subTotalTindakan) + array_sum($totalFarmasi) + $subtotalBahan;
                                                 $diskon     = array_sum($totalDiskon);
                                                 $kembalian  = $logBilling->pembayaran_bersih - $logBilling->pembayaran_diskon;
                                             @endphp
@@ -759,7 +765,7 @@
         function updateTotalAkhir() {
             var billingGrandTotal   = numeral($('#billingGrandTotalAsli').val()).value();
             var billingDiskon       = numeral($('#billingDiskon').val()).value();
-            var hasilDiskon         = billingGrandTotal - billingDiskon;
+            var hasilDiskon         = Math.ceil((billingGrandTotal - billingDiskon) / 1000) * 1000;
             $('#billingSetelahDiskon').val(numeral(hasilDiskon).format('0,0'));
             var bayar               = $('#billingBayar').val();
             var kembalian = numeral(bayar).value() - (hasilDiskon);

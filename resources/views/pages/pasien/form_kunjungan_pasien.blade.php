@@ -561,7 +561,7 @@
             var hargaSetelahDiskon = grandTotal - diskon;
             $('#billingSetelahDiskon').val(numeral(hargaSetelahDiskon).format('0,0'));
         }
-        var kembalian = numeral(bayar).value() - (grandTotal - diskon);
+        var kembalian = numeral(bayar).value() - (Math.ceil((grandTotal - diskon) / 1000) * 1000);
         if (kembalian < 0) {
             $('#billingKembalian').val(numeral(kembalian).format('0,0'));
             $('#btn-simpan-billing').prop('disabled', true);
