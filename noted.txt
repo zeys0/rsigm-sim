@@ -1,1 +1,16 @@
 delete table log_rawat_inap_layanan karena sudah diganti dengan log_tindakan
+
+
+insert into log_rekam_medis (
+  log_pendaftaran_id, tipe, tanggal_mulai, instalasi_id, unit_id,
+  dokter_id, pasien_id, information, total, `status`,
+  sort, user_id, referensi_id, created_at, updated_at, deleted_at
+)
+(select
+    a.log_pendaftaran_id, 'Spesialis', a.`datetime`, c.instalasi_id, c.unit_id,
+    a.dokter_id, a.pasien_id, a.information, b.total_cost, a.`status`,
+    b.sort_riwayat_pasien, a.user_id, a.id, a.created_at, a.updated_at, a.deleted_at
+  from log_spesialis a
+    inner join riwayat_pasien b on a.id=b.log_id and b.log_table='log_spesialis'
+    inner join log_pendaftaran c on a.log_pendaftaran_id=c.id
+);
