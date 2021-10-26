@@ -40,6 +40,12 @@ Route::post('readNotification', 'NotificationController@read');
 Route::group(
     ['middleware' => 'auth'],
     function () {
+        Route::prefix('logRekamMedis')->group(
+            function () {
+                Route::get('/', 'LogRekamMedisController@index');
+                Route::get('detail', 'LogRekamMedisController@getList');
+            }
+        );
 
         Route::prefix('master')->group(
             function () {

@@ -1,0 +1,85 @@
+<?php
+
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+class LogRekamMedis extends Model
+{
+    protected $connection = 'mysql';
+    protected $table = 'log_rekam_medis';
+
+    protected $fillable = [
+        'id',
+        'log_pendaftaran_id',
+        'tipe',
+        'tanggal_mulai',
+        'tanggal_selesai',
+        'instalasi_id',
+        'unit_id',
+        'kamar_id',
+        'dokter_id',
+        'pasien_id',
+        'keluhan_utama',
+        'information',
+        'total',
+        'status',
+        'user_id',
+        'sort',
+        'referensi_id'
+    ];
+
+    public function pasien()
+    {
+        return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
+    }
+
+    public function dokter()
+    {
+        return $this->belongsTo('App\Karyawan', 'dokter_id', 'id');
+    }
+
+    public function pendaftaran()
+    {
+        return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');
+    }
+
+    public function unit()
+    {
+        return $this->belongsTo('App\MasterUnit', 'unit_id', 'id');
+    }
+
+    // public function tindakan()
+    // {
+    //     return $this->hasMany('App\LogTindakan', 'log_id', 'id')->where('log_type', 'Spesialis');
+    // }
+
+    // public function odontogram()
+    // {
+    //     return $this->belongsTo('App\LogOdontogram', 'id', 'log_id')
+    //         ->where('log_type', '=', 'Spesialis')
+    //         ->where('keterangan', '=', 'Odontogram')
+    //         ->orderBy('id', 'DESC');
+    // }
+
+    // public function mukosa()
+    // {
+    //     return $this->belongsTo('App\LogOdontogram', 'id', 'log_id')
+    //         ->where('log_type', '=', 'Spesialis')
+    //         ->where('keterangan', '=', 'Mukosa')
+    //         ->orderBy('id', 'DESC');
+    // }
+
+    // public function bahan()
+    // {
+    //     return $this->hasMany('App\LogBahan', 'log_pendaftaran_id', 'id');
+    // }
+
+    // public function resep()
+    // {
+    //     return $this->belongsTo('App\LogResep', 'id', 'log_id')
+    //         ->where('log_type', '=', 'Spesialis')
+    //         ->where('log_table', '=', 'log_spesialis')
+    //         ->orderBy('id', 'DESC');
+    // }
+}
