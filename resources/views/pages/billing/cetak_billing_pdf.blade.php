@@ -128,6 +128,7 @@
             <td style="text-align: right; font-weight: bold; padding: 5px;">{{ number_format($subTotal) }}</td>
         </tr>
     </table>
+    @if(count($data->riwayatFarmasi) == 0)
     <table cellpadding="0" cellspacing="0" style="margin-top: 20px; border: 0;">
         <tr>
             <td rowspan="6" style="width: 418px; vertical-align: top;">
@@ -173,6 +174,7 @@
             </td>
         </tr>
     </table>
+    @endif
     <page_footer>
         <table>
             <tr>
@@ -315,7 +317,7 @@
             </tr>
         </table>
     @endif
-    @if($data->bahanList!=null)
+    @if(count($data->bahanList) > 0)
     <table cellpadding="0" cellspacing="0" border="1" style="margin-top:20px;">
         <tr>
             <td style="width: 20px;text-align: center; font-weight: bold; padding: 4px;">No</td>
