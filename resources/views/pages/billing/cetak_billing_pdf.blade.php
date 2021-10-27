@@ -144,32 +144,32 @@
             <td style="width: 150px; text-align: right; padding: 4px;">Total</td>
             <td style="width: 6px; text-align: right; padding: 4px;">:</td>
             <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
-                {{ number_format($data->totalTindakan + $data->totalFarmasi) }}
+                {{ number_format($data->logBilling->pembayaran_total) }}
             </td>
         </tr>
         <tr>
             <td style="width: 150px; text-align: right; padding: 4px;">Diskon</td>
             <td style="width: 6px; text-align: right; padding: 4px;">:</td>
             <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
-                {{ number_format(($data->totalTindakan + $data->totalFarmasi) - $data->logBilling->pembayaran_diskon) }}</td>
+                {{ number_format($data->logBilling->pembayaran_diskon) }}</td>
         </tr>
         <tr>
             <td style="width: 150px; text-align: right; padding: 4px;">Grand Total</td>
             <td style="width: 6px; text-align: right; padding: 4px;">:</td>
             <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
-                {{ number_format($data->totalSetelahDiskon) }}</td>
+                {{ number_format($data->logBilling->pembayaran_bersih) }}</td>
         </tr>
         <tr>
             <td style="width: 150px; text-align: right; padding: 4px;">Bayar</td>
             <td style="width: 6px; text-align: right; padding: 4px;">:</td>
             <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
-                {{ number_format($data->logBilling->pembayaran_bersih) }}</td>
+                {{ number_format($data->logBilling->pembayaran_tunai) }}</td>
         </tr>
         <tr>
             <td style="width: 150px; text-align: right; padding: 4px;">Kembali</td>
             <td style="width: 6px; text-align: right; padding: 4px;">:</td>
             <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
-                {{ number_format($data->logBilling->pembayaran_bersih - ($data->totalSetelahDiskon - ($data->totalSetelahDiskon - $data->logBilling->pembayaran_diskon))) }}
+                {{ number_format($data->logBilling->pembayaran_tunai - $data->logBilling->pembayaran_bersih) }}
             </td>
         </tr>
     </table>
@@ -363,32 +363,32 @@
             <td style="width: 150px; text-align: right; padding: 4px;">Total</td>
             <td style="width: 6px; text-align: right; padding: 4px;">:</td>
             <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
-                {{ number_format($totalBiaya) }}
+                {{ number_format($data->logBilling->pembayaran_total) }}
             </td>
         </tr>
         <tr>
             <td style="width: 150px; text-align: right; padding: 4px;">Diskon</td>
             <td style="width: 6px; text-align: right; padding: 4px;">:</td>
             <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
-                {{ number_format($totalBiaya - $data->logBilling->pembayaran_diskon) }}</td>
+                {{ number_format($data->logBilling->pembayaran_diskon) }}</td>
         </tr>
         <tr>
             <td style="width: 150px; text-align: right; padding: 4px;">Grand Total</td>
             <td style="width: 6px; text-align: right; padding: 4px;">:</td>
             <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
-                {{ number_format($totalBiaya - ($totalBiaya - $data->logBilling->pembayaran_diskon)) }}</td>
+                {{ number_format($data->logBilling->pembayaran_bersih) }}</td>
         </tr>
         <tr>
             <td style="width: 150px; text-align: right; padding: 4px;">Bayar</td>
             <td style="width: 6px; text-align: right; padding: 4px;">:</td>
             <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
-                {{ number_format($data->logBilling->pembayaran_bersih) }}</td>
+                {{ number_format($data->logBilling->pembayaran_tunai) }}</td>
         </tr>
         <tr>
             <td style="width: 150px; text-align: right; padding: 4px;">Kembali</td>
             <td style="width: 6px; text-align: right; padding: 4px;">:</td>
             <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
-                {{ number_format($data->logBilling->pembayaran_bersih - ($totalBiaya - ($totalBiaya - $data->logBilling->pembayaran_diskon))) }}
+                {{ number_format($data->logBilling->pembayaran_tunai - $data->logBilling->pembayaran_bersih) }}
             </td>
         </tr>
     </table>
