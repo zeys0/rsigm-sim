@@ -445,7 +445,7 @@ class BillingController extends Controller
             }
         }
 
-        $hargaSetelahDiskon = $totalHargaTindakan - ($totalHargaTindakan - $data['data']->logBilling->pembayaran_diskon);
+        $hargaSetelahDiskon = $data['data']->logBilling->pembayaran_bersih;
 
         $data['data']->totalTindakan = $totalHargaTindakan;
         $data['data']->totalFarmasi = $totalHargaFarmasi;
