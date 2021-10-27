@@ -13,6 +13,7 @@ class LogRekamMedis extends Model
         'id',
         'log_pendaftaran_id',
         'tipe',
+        'master_form',
         'tanggal_mulai',
         'tanggal_selesai',
         'instalasi_id',
@@ -49,10 +50,15 @@ class LogRekamMedis extends Model
         return $this->belongsTo('App\MasterUnit', 'unit_id', 'id');
     }
 
-    // public function tindakan()
-    // {
-    //     return $this->hasMany('App\LogTindakan', 'log_id', 'id')->where('log_type', 'Spesialis');
-    // }
+    public function master_unit()
+    {
+        return $this->belongsTo('App\MasterUnit', 'unit_id', 'id');
+    }
+
+    public function tindakan()
+    {
+        return $this->hasMany('App\LogTindakan', 'log_id', 'id')->where('log_type', 'Spesialis');
+    }
 
     // public function odontogram()
     // {

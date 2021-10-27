@@ -4,51 +4,28 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
-use App\Http\Requests\PendaftaranRequest;
-use App\Http\Requests\PendaftaranLuarRequest;
 use App\Http\Responses\IgdFormResponse;
 use App\Http\Responses\RadiologiFormResponse;
-use App\Http\Responses\SelectOptionResponse;
 use App\Http\Responses\SpesialisFormResponse;
 use App\Http\Responses\KlinikIntegrasiFormResponse;
 use App\Http\Responses\OralScreeningFormResponse;
 
-use App\Repositories\LogRadiologiRepository;
-use App\Repositories\LogIgdRepository;
-use App\Repositories\LogFarmasiRepository;
-use App\Repositories\LogOralScreeningRepository;
-use App\Repositories\LogSpesialisRepository;
-use App\Repositories\LogKlinikIntegrasiRepository;
-use App\Repositories\LogPendaftaranRepository;
-
-use App\Services\PendaftaranService;
-use App\Services\IgdService;
-use App\Services\MasterDataService;
-use App\Helpers\CustomHelpers;
 
 use App\Users;
-use App\Pasien;
 use App\LogPendaftaran;
-use App\LogPendaftaranTemp;
-use App\MasterInstalasi;
+use App\LogRekamMedis;
+
 use App\MasterUnit;
 use App\RiwayatPasien;
 use App\MasterTindakan;
-use App\LogOralScreening;
 use App\Kamar;
-use App\PasienPendidikan;
-use App\PasienPekerjaan;
 use App\Karyawan;
 use App\LogBahan;
 use App\LogRawatInap;
 use App\LogFarmasi;
 use App\LogBilling;
 use App\LogKlinikIntegrasi;
-use App\LogRadiologi;
 use App\LogTindakan;
-use App\MasterDokterEksternal;
-use App\MasterPasienLuar;
-use App\MasterRas;
 use App\Models\LogType;
 
 use Datatables;
@@ -73,6 +50,14 @@ class LogRekamMedisController extends Controller
     {
         $logPendaftaran = LogPendaftaran::where('id', '=', $id)->firstOrFail();
         return view('pages.rekamMedisDetail', compact('logPendaftaran'));
+    }
+
+    public function detailRekamMedis(string $id)
+    {
+        $data['logRekamMedis']  = LogRekamMedis::where('id', '=', $id)->firstOrFail();
+        $masterForm             = file_get_contents(base_path("etc/forms/" . $data['logRekamMedis']->master_form . ".json"));
+        $data['formRekamMedis'] = json_decode( $masterForm, true);
+        return view('pages.formRekamMedis', $data);
     }
 
     public function detailKunjunganPasien(string $id)

@@ -5,14 +5,14 @@
         <label class="col-form-label col-md-3 col-12" style="text-align: left;">Layanan / Tindakan</label>
         <div class="col-md-9 col-12">
             <select id="tindakan_id-{{ $RiwayatId }}" name="tindakan_id"
-                class="form-control input-full required select2" style="width: 100%;" 
+                class="form-control input-full required select2" style="width: 100%;"
                 onchange="spesialis{{$RiwayatId}}()">
                 @foreach($tindakanList as $tindakanList1)
                 <option value="{{ $tindakanList1->id }}">{{ $tindakanList1->tindakan }}</option>
                 @endforeach
             </select>
         </div>
-    </div> 
+    </div>
     @if ($riwayatPasien->unit_id==20)
         <div class="form-group form-inline">
             <label class="col-form-label col-md-3 col-12" style="text-align: left;">Tenaga Medis</label>
@@ -29,7 +29,7 @@
             </div>
             </div>
         </div>
-    @else 
+    @else
         <div class="form-group form-inline">
             <label class="col-form-label col-md-3 col-12" style="text-align: left;">Tenaga Medis</label>
             <div class="col-md-9 col-12" id="tenaga_medis-{{ $RiwayatId }}">
@@ -44,14 +44,14 @@
                 <div style="flex-grow: 2; flex-basis: 5em; padding-right: 5px;">
                     <select id="tenaga_medis_id-{{$riwayatPasien->id}}" name="tenaga_medis_id[]" class="form-control input-full select2 tindakan tenaga-medis-utama-{{$riwayatPasien->id}}" style="width: 100%;display:block;" required onchange="spesialis{{$RiwayatId}}(this);">
                         @foreach($tenagaMedisList as $medis)
-                            <option value="{{ $medis->id }}" {{$finalisasi->dokter_id == $medis->id  ? 'selected' : ''}}> {{ $medis->name }} </option> 
+                            <option value="{{ $medis->id }}" {{$finalisasi->dokter_id == $medis->id  ? 'selected' : ''}}> {{ $medis->name }} </option>
                         @endforeach
                     </select>
                 </div>
                 <div style="flex-grow: 2; flex-basis: 5em; padding-left: 5px;">
                     <select id="sebagai-{{$riwayatPasien->id}}" name="sebagai[]" class="form-control input-full select2 sebagai" style="width: 100%;display:block;" required>
                         <option value="Dokter Umum" {{$finalisasi->sebagai == "Dokter Umum"  ? 'selected' : ''}}>Dokter Umum </option>
-                        <option value="Dokter Spesialis" {{$finalisasi->sebagai == "Dokter Spesialis"  ? 'selected' : ''}}>Dokter Spesialis</option> 
+                        <option value="Dokter Spesialis" {{$finalisasi->sebagai == "Dokter Spesialis"  ? 'selected' : ''}}>Dokter Spesialis</option>
                         <option value="Perawat" {{$finalisasi->sebagai == "Perawat"  ? 'selected' : ''}}>Perawat</option>
                     </select>
                 </div>
@@ -86,12 +86,12 @@
         style="margin-right: 20px;" @if($status == 'Done') disabled="disabled" @endif>Simpan Tindakan</button>
 </div>
 <div class="col-12">
-    <div class="dropdown-divider"></div> 
+    <div class="dropdown-divider"></div>
 </div>
 
 <script>
     $(document).ready(function () {
-        $('#tindakan_id-{{ $RiwayatId }}').val('').trigger('change');
+        $('#tindakan_id-{{ $RiwayatId }}').val(null).trigger('change');
     });
 
     function addKaryawanList(targetAppend) {
@@ -123,14 +123,17 @@
             placeholder: {
                 text: 'Select an option',
                 allowClear: true,
-            }, 
+            },
         });
         $('.select2').trigger('change');
     };
 
     function spesialis{{$RiwayatId}}() {
-        let tindakan = $('#tindakan_id-{{ $RiwayatId }}').val();
-        let tenagaMedis = $('.tenaga-medis-utama-{{$riwayatPasien->id}}').val();
+        // let tindakan = $('#tindakan_id-{{ $RiwayatId }}').val();
+        // let tenagaMedis = $('.tenaga-medis-utama-{{$riwayatPasien->id}}').val();
+
+        let tindakan = null;
+        let tenagaMedis = null;
         if(tindakan == null || tenagaMedis == null) {
             // nothing
         } else {
@@ -140,8 +143,8 @@
                 url: '{{ action("SpesialisController@dataTindakanSpesialis") }}',
                 data: {
                     "_token"     : "{{ csrf_token() }}",
-                    "tindakanId"   : tindakan, 
-                    "tenagaMedisId": tenagaMedis 
+                    "tindakanId"   : tindakan,
+                    "tenagaMedisId": tenagaMedis
                 },
                 async: true,
                 dataType: 'json',
@@ -157,7 +160,7 @@
                         $('#informasi-biaya-tindakan-{{ $RiwayatId }}').val(JSON.stringify(response.listTarifTindakan));
                         $('#sebagai-{{$riwayatPasien->id}}').val(response.listTarifTindakan.jenis_tarif.nama_alias).trigger('change');
                     }
-                    
+
                 },
                 error: function (response) {
                     swal({
@@ -197,7 +200,7 @@
                         url: '{{ url("deleteTindakan") }}',
                         data: {
                             "_token" : "{{ csrf_token() }}",
-                            "id"     : id, 
+                            "id"     : id,
                         },
                         async: true,
                         dataType: 'json',
@@ -215,7 +218,7 @@
                                     icon: 'error'
                                 });
                             }
-                            window.location.reload();                        
+                            window.location.reload();
                         },
                         error: function (response) {
                             swal({

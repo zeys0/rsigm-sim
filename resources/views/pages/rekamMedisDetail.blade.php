@@ -1,7 +1,42 @@
 @extends('layouts.master')
 
 @section('css')
-	<!-- code css here -->
+  <!-- code css here -->
+  <style>
+    .card-header-custom {
+      width: calc(100% - 30px);
+      margin-top: -25px;
+      margin-left: 15px !important;
+      padding: 10px 10px 10px 10px;
+      border-radius: 5px;
+      font-size: 20px;
+      font-weight: bold;
+      background: linear-gradient(-45deg, #57ca71, #28a745) !important;
+      color: white;
+      vertical-align: middle;
+    }
+
+    .btn-border.btn-white {
+      color: #fff !important;
+      border: 2px solid #fff !important;
+      font-size: 12px;
+    }
+
+    .select2-container--default .select2-selection--single {
+      background-color: #fff;
+      border: 1px solid #aaa;
+      border-radius: 0px;
+    }
+
+    .select2-container .select2-selection--single {
+      box-sizing: border-box;
+      cursor: pointer;
+      display: block;
+      height: 44px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+  </style>
 @endsection
 
 @section('body')
@@ -140,15 +175,16 @@
                   @foreach($logPendaftaran->log_rekam_medis as $rekamMedis)
                   <li class="nav-item">
                     <a class="nav-link"
-                        id="pills-tab-kunjungan-{{ $rekamMedis->id }}" data-toggle="pill"
-                        href="#pills-kunjungan-{{ $rekamMedis->id }}" role="tab"
-                        aria-controls="pills-home-nobd" aria-selected="true" onclick="setFormActive(this);">
+                        id="pills-tab-{{ $rekamMedis->id }}" data-toggle="pill" href="#" role="tab"
+                        aria-controls="pills-home-nobd" aria-selected="true"
+                        onclick="setFormActive(this); openRekamMedisDetail({{ $rekamMedis->id }});">
                         {{ $rekamMedis->tipe }}
                     </a>
                   </li>
                   @endforeach
               </ul>
             </div>
+            <div class="col-12" id="formDetailRekamMedis"></div>
           </div>
         </div>
       </div>
@@ -158,4 +194,46 @@
 
 @push('javascript')
 	<!-- javascript body here -->
+  <script>
+    $( document ).ready(function() {
+      setFormAndButtonActive();
+    });
+
+    function setFormAndButtonActive() {
+      $('#' + window.localStorage.getItem('FormActive')).click();
+      $('#' + window.localStorage.getItem('ButtonActive')).click();
+    }
+
+    function openRekamMedisDetail(a) {
+      $('#overlay').show();
+      $.ajax({
+        method: 'get',
+        url: '{{ url("/logRekamMedis/detail") }}/' + a,
+        data: {
+          "_token": "{{ csrf_token() }}"
+        },
+        async: true,
+        success: function (response) {
+          $('#formDetailRekamMedis').html(response);
+          $('#overlay').hide();
+        },
+        error: function () {
+          swal({
+            title: "Error buka halaman rekam medis detail",
+            type: 'error',
+            icon: 'error'
+          });
+          $('#overlay').hide();
+        }
+      });
+    }
+
+    function setFormActive(a) {
+      window.localStorage.setItem('FormActive', $(a).attr('id'));
+    };
+
+    function setButtonActive(a) {
+      window.localStorage.setItem('ButtonActive', $(a).attr('id'));
+    };
+  </script>
 @endpush

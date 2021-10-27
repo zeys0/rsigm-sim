@@ -291,7 +291,7 @@
         {
             $.ajax({
                 url: "{{ url('getNotification') }}",
-                method: 'POST',
+                method: 'GET',
                 headers: {
                     'X-CSRF-TOKEN': "{{ csrf_token() }}"
                 },
@@ -331,7 +331,7 @@
 
         $(document).ready(function() { getNotification() });
 
-        setInterval(function() { getNotification() }, 10000);
+        setInterval(function() { getNotification() }, 20000);
     </script>
     @stack("javascript")
 </body>
