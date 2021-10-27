@@ -40,6 +40,11 @@ class LogRekamMedis extends Model
         return $this->belongsTo('App\Karyawan', 'dokter_id', 'id');
     }
 
+    public function mahasiswa()
+    {
+        return $this->belongsTo('App\Karyawan', 'dokter_id', 'id');
+    }
+
     public function pendaftaran()
     {
         return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');
@@ -60,32 +65,32 @@ class LogRekamMedis extends Model
         return $this->hasMany('App\LogTindakan', 'log_id', 'id')->where('log_type', 'Spesialis');
     }
 
-    // public function odontogram()
-    // {
-    //     return $this->belongsTo('App\LogOdontogram', 'id', 'log_id')
-    //         ->where('log_type', '=', 'Spesialis')
-    //         ->where('keterangan', '=', 'Odontogram')
-    //         ->orderBy('id', 'DESC');
-    // }
+    public function odontogram()
+    {
+        return $this->hasMany('App\LogOdontogram', 'id', 'log_id')
+            ->where('log_type', '=', 'Spesialis')
+            ->where('keterangan', '=', 'Odontogram')
+            ->orderBy('id', 'DESC');
+    }
 
-    // public function mukosa()
-    // {
-    //     return $this->belongsTo('App\LogOdontogram', 'id', 'log_id')
-    //         ->where('log_type', '=', 'Spesialis')
-    //         ->where('keterangan', '=', 'Mukosa')
-    //         ->orderBy('id', 'DESC');
-    // }
+    public function mukosa()
+    {
+        return $this->hasMany('App\LogOdontogram', 'id', 'log_id')
+            ->where('log_type', '=', 'Spesialis')
+            ->where('keterangan', '=', 'Mukosa')
+            ->orderBy('id', 'DESC');
+    }
 
-    // public function bahan()
-    // {
-    //     return $this->hasMany('App\LogBahan', 'log_pendaftaran_id', 'id');
-    // }
+    public function bahan()
+    {
+        return $this->hasMany('App\LogBahan', 'log_pendaftaran_id', 'id');
+    }
 
-    // public function resep()
-    // {
-    //     return $this->belongsTo('App\LogResep', 'id', 'log_id')
-    //         ->where('log_type', '=', 'Spesialis')
-    //         ->where('log_table', '=', 'log_spesialis')
-    //         ->orderBy('id', 'DESC');
-    // }
+    public function resep()
+    {
+        return $this->hasMany('App\LogResep', 'id', 'log_id')
+            ->where('log_type', '=', 'Spesialis')
+            ->where('log_table', '=', 'log_spesialis')
+            ->orderBy('id', 'DESC');
+    }
 }

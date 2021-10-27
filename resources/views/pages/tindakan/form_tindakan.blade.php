@@ -19,8 +19,8 @@
             <div class="col-md-9 col-12" id="tenaga_medis-{{ $RiwayatId }}">
             <div class="input-group layanan" style="display: flex;">
                 <div style="flex-grow: 2; padding-right: 5px;">
-                    <input type="hidden" name="tenaga_medis_id[]" class="tenaga-medis-utama-{{$riwayatPasien->id}}"" value="{{$finalisasi->mahasiswa_id}}"/>
-                    <input type="text" class="form-control input-full tindakan style="width: 100%;" value="{{$finalisasi->mahasiswa->name}}" readonly/>
+                    <input type="hidden" name="tenaga_medis_id[]" class="tenaga-medis-utama-{{$riwayatPasien->id}}"" value=""/>
+                    <input type="text" class="form-control input-full tindakan style="width: 100%;" value="" readonly/>
                 </div>
                 <div style="flex-grow: 2; padding-left: 5px;">
                     <input type="hidden" name="sebagai[]" value="Dokter Gigi Muda"/>
@@ -44,15 +44,15 @@
                 <div style="flex-grow: 2; flex-basis: 5em; padding-right: 5px;">
                     <select id="tenaga_medis_id-{{$riwayatPasien->id}}" name="tenaga_medis_id[]" class="form-control input-full select2 tindakan tenaga-medis-utama-{{$riwayatPasien->id}}" style="width: 100%;display:block;" required onchange="spesialis{{$RiwayatId}}(this);">
                         @foreach($tenagaMedisList as $medis)
-                            <option value="{{ $medis->id }}" {{$finalisasi->dokter_id == $medis->id  ? 'selected' : ''}}> {{ $medis->name }} </option>
+                            <option value="{{ $medis->id }}"> {{ $medis->name }} </option>
                         @endforeach
                     </select>
                 </div>
                 <div style="flex-grow: 2; flex-basis: 5em; padding-left: 5px;">
                     <select id="sebagai-{{$riwayatPasien->id}}" name="sebagai[]" class="form-control input-full select2 sebagai" style="width: 100%;display:block;" required>
-                        <option value="Dokter Umum" {{$finalisasi->sebagai == "Dokter Umum"  ? 'selected' : ''}}>Dokter Umum </option>
-                        <option value="Dokter Spesialis" {{$finalisasi->sebagai == "Dokter Spesialis"  ? 'selected' : ''}}>Dokter Spesialis</option>
-                        <option value="Perawat" {{$finalisasi->sebagai == "Perawat"  ? 'selected' : ''}}>Perawat</option>
+                        <option value="Dokter Umum">Dokter Umum </option>
+                        <option value="Dokter Spesialis">Dokter Spesialis</option>
+                        <option value="Perawat">Perawat</option>
                     </select>
                 </div>
             </div>

@@ -13,66 +13,177 @@
         @endif
       </div>
       <div class="card-body">
-                <form id="form-{{$logRekamMedis->id}}" method="POST" action="{{ url('igd/update') }}">
-                  {{ csrf_field() }} {{ method_field('POST') }}
-                  <input type="hidden" name="igd_id" value="{{ $logRekamMedis->id }}">
-                  <input type="hidden" name="pasien_id" value="{{ $logRekamMedis->pasien_id }}">
-                  <input type="hidden" name="log_pendaftaran_id" value="{{ $logRekamMedis->log_pendaftaran_id }}">
-                  @include(
-                    'components.forms.tab',
-                    [
-                      'form' => $formRekamMedis,
-                      'data' => $logRekamMedis,
-                      'dataTindakan' => $logRekamMedis->tindakan,
-                      'riwayatPasien' => $logRekamMedis,
-                      'finalisasi' => $logRekamMedis,
-                      'dataTindakan' => [],
-                      'dataMukosa' => [],
-                      'dataResep' => [],
-                      'dataOdontogram' => []
-                    ]
-                  )
-                </form>
-                <div class="col-md-12 col-12">
-                    <div class="dropdown-divider"></div>
-                    <div class="row">
-                        <div class="col-md-6 col-12">
-                            <b>Rujukan Dari</b>
-                            <table>
-                                @if ($logRekamMedis->rujukan_ke !== null)
-                                    <tr>
-                                        <td>Poli/Unit</td>
-                                        <td>:</td>
-                                        <td>{{ $logRekamMedis->rujukan_ke->riwayat_pasien_asal->log_type }}</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Keterangan</td>
-                                        <td>:</td>
-                                        <td>{{ $logRekamMedis->rujukan_ke->description }}</td>
-                                    </tr>
-                                    @endif
-                            </table>
-                        </div>
-                        <div class="col-md-6 col-12">
-                            <b>Rujukan Ke</b>
-                            <table>
-                                @if ($logRekamMedis->rujukan_dari !== null)
-                                    <tr>
-                                        <td>Poli/Unit</td>
-                                        <td>:</td>
-                                        <td>{{ $logRekamMedis->rujukan_dari->riwayat_pasien_rujukan->log_type }}</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Keterangan</td>
-                                        <td>:</td>
-                                        <td>{{ $logRekamMedis->rujukan_dari->description }}</td>
-                                    </tr>
-                                    @endif
-                            </table>
-                        </div>
-                    </div>
-                </div>
+        <form id="form-{{$logRekamMedis->id}}" method="POST" action="{{ url('igd/update') }}">
+          {{ csrf_field() }} {{ method_field('POST') }}
+          <input type="hidden" name="igd_id" value="{{ $logRekamMedis->id }}">
+          <input type="hidden" name="pasien_id" value="{{ $logRekamMedis->pasien_id }}">
+          <input type="hidden" name="log_pendaftaran_id" value="{{ $logRekamMedis->log_pendaftaran_id }}">
+
+          <!--
+          [
+            'form'          => $formRekamMedis,
+            'data'          => json_decode($logRekamMedis->information, true),
+            'dataTindakan'  => $logRekamMedis->tindakan,
+            'logRekamMedis' => $logRekamMedis,
+            'finalisasi'    => $logRekamMedis,
+            'dataMukosa'    => [],
+            'dataResep'     => [],
+            'dataOdontogram'=> []
+          ]
+          -->
+
+          <div class="row">
+            <!-- tab-nav-side -->
+              <div class="col-md-2 col-12">
+                <ul class="nav flex-column nav-pills nav-secondary" id="pills-tab" role="tablist" aria-orientation="vertical">
+                  @foreach ($formRekamMedis as $tabName => $tab)
+                    <li class="nav-item" style="background-color: white;">
+                      <a
+                        class="nav-link {{ $loop->first ? 'active' : '' }}"
+                        id="btn-tab-{{ $loop->index }}-{{ $logRekamMedis->id }}"
+                        data-toggle="pill"
+                        href="#area-tab-{{ $loop->index }}-{{ $logRekamMedis->id }}"
+                        role="tab"
+                        style="text-align: left; padding-left: 5px;"
+                        onclick="setButtonActive(this);"
+                      >{{ $tabName }}
+                      </a>
+                    </li>
+                  @endforeach
+                </ul>
               </div>
+            <!-- tab-nav-side -->
+
+            <!-- tab-content -->
+            <div class="col-md-10 col-12">
+              <div class="tab-content" id="pills-tabContent" style="border: 1px solid #ebedf2; margin-top: 0px !important; padding-top: 10px !important; padding-bottom: 10px !important; box-shadow: 0px 5px 10px 0px rgba(69,65,78,0.1)">
+                  @foreach ($formRekamMedis as $tabName => $tab)
+                    @if ($tab['type'] == 'normal')
+                      <!-- [
+                        'tab' => $tab['content'],
+                        'tabIndex' => $loop->index,
+                        'data' => $information,
+                      ] -->
+                      <div class="tab-pane fade {{ $loop->index == 0 ? 'show active' : '' }}" id="area-tab-{{ $loop->index }}-{{ $logRekamMedis->id }}" role="tabpanel" style="min-height: 300px;">
+                        <div class="row">
+                          @foreach ($tab['content'] as $column)
+                            @include('components.forms.tabs.section_content_v2', [
+                              'tab' => $tab,
+                              'column' => $column,
+                              'data' => $information,
+                            ])
+                          @endforeach
+                        </div>
+                      </div>
+                    @elseif ($tab['type'] == 'section')
+                    <div class="tab-pane fade {{ $loop->index == 0 ? 'show active' : '' }}" id="area-tab-{{ $loop->index }}-{{ $logRekamMedis->id }}" role="tabpanel" style="min-height: 300px;">
+                      @foreach ($tab['content'] as $column)
+                        <div class="card-header">
+                          <div class="card-title">{{ $column['section'] }}</div>
+                        </div>
+                        <div class="card-body">
+                          <div class="row">
+                            @foreach ($column['content'] as $sectionedColumn)
+                              @include('components.forms.tabs.section_content_v2', [
+                                'tab' => $column['content'],
+                                'column' => $sectionedColumn,
+                                'data' => $information,
+                              ])
+                            @endforeach
+                          </div>
+                        </div>
+                      @endforeach
+                    </div>
+                      <!-- [
+                        'tab' => $tab['content'],
+                        'tabIndex' => $loop->index,
+                        'data' => $information,
+                      ] -->
+                    @elseif ($tab['type'] == 'table')
+                      @include('components.forms.tabs.tab_content_table', [
+                        'tab' => $tab['content'],
+                        'tabIndex' => $loop->index,
+                        'data' => $logRekamMedis->tindakan,
+                        'status' => $logRekamMedis['status']
+                      ])
+                    @elseif ($tab['type'] == 'odontogram')
+                      @include('components.forms.tabs.tab_content_odontogram', [
+                        'tab' => $tab['content'],
+                        'tabIndex' => $loop->index,
+                        'data' => $logRekamMedis->odontogram
+                      ])
+                    @elseif ($tab['type'] == 'mukosa')
+                      @include('components.forms.tabs.tab_content_mukosa', [
+                        'tab' => $tab['content'],
+                        'tabIndex' => $loop->index,
+                        'data' => $logRekamMedis->mukosa
+                      ])
+                    @elseif ($tab['type'] == 'bahan')
+                      @include('components.forms.tabs.tab_content_bahan', [
+                        'tab' => $tab['content'],
+                        'tabIndex' => $loop->index,
+                        'data' => $logRekamMedis->bahan
+                      ])
+                    @elseif ($tab['type'] == 'resep')
+                      @include('components.forms.tabs.tab_content_resep', [
+                        'tab' => $tab['content'],
+                        'tabIndex' => $loop->index,
+                        'data' => $logRekamMedis->resep
+                      ])
+                    @elseif ($tab['type'] == 'tindakanradiologi')
+                      @include('components.forms.tabs.tab_content_tindakan_radiologi', [
+                        'tab' => $tab['content'],
+                        'tabIndex' => $loop->index,
+                        'data' => $data
+                      ])
+                    @endif
+
+                  @endforeach
+                </div>
+            </div>
+            <!-- tab-content -->
+          </div>
+        </form>
+        <div class="col-md-12 col-12">
+          <div class="dropdown-divider"></div>
+          <div class="row">
+            <div class="col-md-6 col-12">
+              <b>Rujukan Dari</b>
+              <table>
+                @if ($logRekamMedis->rujukan_ke !== null)
+                  <tr>
+                    <td>Poli/Unit</td>
+                    <td>:</td>
+                    <td>{{ $logRekamMedis->rujukan_ke->riwayat_pasien_asal->log_type }}</td>
+                  </tr>
+                  <tr>
+                    <td>Keterangan</td>
+                    <td>:</td>
+                    <td>{{ $logRekamMedis->rujukan_ke->description }}</td>
+                  </tr>
+                @endif
+              </table>
+            </div>
+            <div class="col-md-6 col-12">
+              <b>Rujukan Ke</b>
+              <table>
+                @if ($logRekamMedis->rujukan_dari !== null)
+                  <tr>
+                    <td>Poli/Unit</td>
+                    <td>:</td>
+                    <td>{{ $logRekamMedis->rujukan_dari->riwayat_pasien_rujukan->log_type }}</td>
+                  </tr>
+                  <tr>
+                    <td>Keterangan</td>
+                    <td>:</td>
+                    <td>{{ $logRekamMedis->rujukan_dari->description }}</td>
+                  </tr>
+                @endif
+              </table>
+            </div>
+          </div>
         </div>
+      </div>
+    </div>
   </div>
 </div>

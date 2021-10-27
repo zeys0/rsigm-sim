@@ -57,6 +57,9 @@ class LogRekamMedisController extends Controller
         $data['logRekamMedis']  = LogRekamMedis::where('id', '=', $id)->firstOrFail();
         $masterForm             = file_get_contents(base_path("etc/forms/" . $data['logRekamMedis']->master_form . ".json"));
         $data['formRekamMedis'] = json_decode( $masterForm, true);
+        $data['information']    = json_decode( $data['logRekamMedis']->information, true);
+        $data['riwayatPasien']  = $data['logRekamMedis'];
+        $data['finalisasi']     = $data['logRekamMedis'];
         return view('pages.formRekamMedis', $data);
     }
 

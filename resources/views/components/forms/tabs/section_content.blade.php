@@ -6,7 +6,7 @@
       'name' => $formItem['name'] ?? null,
       'placeholder' => $formItem['placeholder'] ?? null,
       'value' => isset($formItem['name']) ? ($data[$formItem['name']] ?? '') : $data,
-      'readonly' => $data['status'] === 'Done' || isset($formItem['readonly']) ? true : false,
+      'readonly' => $riwayatPasien['status'] === 'Done' || isset($formItem['readonly']) ? true : false,
       'options' => $formItem['options'] ?? null,
       'unit' => $formItem['unit'] ?? null,
       'checkboxEtcName' => $formItem['checkboxEtcName'] ?? null,
