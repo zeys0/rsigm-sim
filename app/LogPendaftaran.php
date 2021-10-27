@@ -97,4 +97,9 @@ class LogPendaftaran extends Model
     {
         return Carbon::parse($this->datetime)->locale('id')->isoFormat('Do MMMM YYYY');
     }
+
+    public function log_rekam_medis()
+    {
+        return $this->hasMany('App\LogRekamMedis', 'log_pendaftaran_id', 'id')->orderBy('sort', 'asc');
+    }
 }

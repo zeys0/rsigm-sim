@@ -20,7 +20,135 @@
       <div class="col-md-12">
         <div class="card full-height">
           <div class="card-body">
+            <div class="col-12">
+              <div class="row">
+                <div class="col-12">
+                  <h4>
+                    <strong>Data Pasien</strong> ( Nomor Pendaftaran : {{ $logPendaftaran->id }},
+                    Tanggal Pendaftaran : {{ date('Y-m-d', strtotime($logPendaftaran->datetime)) }} )
+                  </h4>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-4 col-12">
+                  <span>
+                    <strong>
+                      @if($logPendaftaran->pasien_type == 'pasien')
+                        <i class="icon-notebook"></i>&nbsp;&nbsp;Nomor RM:
+                        {{$logPendaftaran->pasien->nomor_rm}}
+                      @else
+                        Pasien Luar
+                      @endif
+                    </strong>
+                  </span>
+                  <br>
+                  <span><i class="icon-user"></i>&nbsp;&nbsp;{{$logPendaftaran->pasien->nama}}</span>
+                  <br>
+                  <span>
+                      <i class="icon-present"></i>
+                      &nbsp;&nbsp;{{ Carbon\Carbon::create(date('Y-m-d', strtotime($logPendaftaran->pasien->tanggal_lahir)))->locale('id')->isoFormat('Do MMMM YYYY') }}
+                      ({{ Carbon\Carbon::parse(date('Y-m-d', strtotime($logPendaftaran->pasien->tanggal_lahir)))->age }} Tahun )
+                  </span>
+                  <br>
+                  @if($logPendaftaran->pasien->kelamin=='Laki-laki')
+                    <span><i class="icon-symbol-male"></i>&nbsp;&nbsp;Laki-laki</span>
+                  @else
+                    <span><i class="icon-symbol-female"></i>&nbsp;&nbsp;Perempuan</span>
+                  @endif
+                  <br>
+                  @if($logPendaftaran->pasien_type == 'pasien')
+                    @if($logPendaftaran->pasien->status_pernikahan=='Belum Menikah')
+                      <span><i class="flaticon-like-1"></i>&nbsp;&nbsp;Belum Menikah</span>
+                    @else
+                      <span><i class="fas fa-heart" style="color: red;"></i>&nbsp;&nbsp;Menikah</span>
+                    @endif
+                  @endif
+                  <br>
+                  </div>
+                  <div class="col-md-4 col-12">
+                    <span>
+                      <i class="icon-phone"></i>&nbsp;&nbsp;{{ $logPendaftaran->pasien->telp }}
+                    </span>
+                    <br>
+                    <span>
+                      <i class="icon-map"></i>&nbsp;&nbsp;
+                      {{$logPendaftaran->pasien->alamat}},&nbsp;
+                      @if($logPendaftaran->pasien->kelurahan_nama == null)
+                        {{$logPendaftaran->pasien->wilayah_kelurahan->nama ?? ''}},&nbsp;
+                        {{$logPendaftaran->pasien->wilayah_kelurahan->wilayah_kecamatan->nama ?? ''}},&nbsp;
+                        {{$logPendaftaran->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->nama ?? ''}},&nbsp;
+                        {{$logPendaftaran->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi->nama ?? ''}}
+                      @else
+                        {{$logPendaftaran->pasien->kelurahan_nama ?? ''}},&nbsp;
+                        {{$logPendaftaran->pasien->kecamatan_nama ?? ''}},&nbsp;
+                        {{$logPendaftaran->pasien->kota_nama ?? ''}},&nbsp;
+                        {{$logPendaftaran->pasien->provinsi_nama ?? ''}}
+                      @endif
+                    </span>
+                    <br>
+                  </div>
+                  <div class="col-md-4 col-12" style="display: none;">
+                    <table style="width: 100%; font-weight: bold;">
+                      <tr>
+                        <td>Biaya Layanan</td>
+                        <td>:</td>
+                        <td style="text-align: right;">0</td>
+                      </tr>
+                      <tr>
+                        <td>Biaya Farmasi</td>
+                        <td>:</td>
+                        <td style="text-align: right;">0</td>
+                      </tr>
+                      <tr>
+                        <td style="border-top: solid 1px #575962; font-size: 20px;">Total Biaya</td>
+                        <td style="border-top: solid 1px #575962; font-size: 20px;">:</td>
+                        <td style="border-top: solid 1px #575962; font-size: 20px; text-align: right;">100,000,000</td>
+                      </tr>
+                    </table>
+                  </div>
+                </div>
 
+                @if($logPendaftaran->pasien_type == 'pasien')
+                  <div class="alert alert-warning my-3" role="alert">
+                    <div class="row">
+                      <div class="col-auto mr-auto">
+                        @if($logPendaftaran->pasien->alergi=='-')
+                          <span>
+                            <strong>
+                              <i class="fas fa-exclamation-triangle" style="color:#ebb134"></i>&nbsp;&nbsp;Pasien Tidak Memiliki Alergi
+                            </strong>
+                          </span>
+                        @else
+                          <span>
+                            <strong>
+                              <i class="fas fa-exclamation-triangle" style="color:#ebb134"></i>&nbsp;&nbsp;Alergi :
+                            </strong>
+                            {{$logPendaftaran->pasien->alergi}}
+                          </span>
+                        @endif
+                      </div>
+                      <div class="col-auto ml-auto">
+                        <button type="button" class="btn btn-xs btn-warning" onclick="open_alergi_modal()"><i class="icon-note"></i></a>
+                      </div>
+                    </div>
+                  </div>
+                @endif
+
+                <div class="dropdown-divider"></div>
+
+                <ul class="nav nav-pills nav-secondary nav-pills-no-bd mb-1" id="pills-tab" role="tablist">
+                  @foreach($logPendaftaran->log_rekam_medis as $rekamMedis)
+                  <li class="nav-item">
+                    <a class="nav-link"
+                        id="pills-tab-kunjungan-{{ $rekamMedis->id }}" data-toggle="pill"
+                        href="#pills-kunjungan-{{ $rekamMedis->id }}" role="tab"
+                        aria-controls="pills-home-nobd" aria-selected="true" onclick="setFormActive(this);">
+                        {{ $rekamMedis->tipe }}
+                    </a>
+                  </li>
+                  @endforeach
+              </ul>
+            </div>
           </div>
         </div>
       </div>

@@ -42,8 +42,8 @@ Route::group(
     function () {
         Route::prefix('logRekamMedis')->group(
             function () {
-                Route::get('/', 'LogRekamMedisController@index');
-                Route::get('detail', 'LogRekamMedisController@getList');
+                Route::get('/{id}', 'LogRekamMedisController@index');
+                Route::get('detail/{id}', 'LogRekamMedisController@index');
             }
         );
 

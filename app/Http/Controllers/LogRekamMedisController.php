@@ -69,22 +69,14 @@ class LogRekamMedisController extends Controller
     //     $this->igdService = $igdService;
     // }
 
-    public function index()
+    public function index(string $id)
     {
-        return view('pages.rekamMedisDetail');
+        $logPendaftaran = LogPendaftaran::where('id', '=', $id)->firstOrFail();
+        return view('pages.rekamMedisDetail', compact('logPendaftaran'));
     }
 
-    public function detailKunjunganPasien(
-        string $id,
-        LogIgdRepository $logIgdRepository,
-        LogRadiologiRepository $logRadiologiRepository,
-        LogSpesialisRepository $logSpesialisRepository,
-        LogKlinikIntegrasiRepository $logKlinikIntegrasiRepository,
-        LogOralScreeningRepository $logOralScreeningRepository,
-        LogFarmasiRepository $logFarmasiRepository,
-        MasterDataService $masterDataService,
-        $tipe=null
-    ) {
+    public function detailKunjunganPasien(string $id)
+    {
         $logPendaftaran     = LogPendaftaran::where('id', '=', $id)->firstOrFail();
         $logFarmasi         = LogFarmasi::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->first();
         $dataSpesialis      = array();
