@@ -157,8 +157,9 @@ class BillingController extends Controller
                         LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
                             [
                                 'pembayaran_total' => CustomHelpers::parseNumber($request->billingGrandtotal),
-                                'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
-                                'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingBayar),
+                                'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingDiskon),
+                                'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
+                                'pembayaran_tunai' => CustomHelpers::parseNumber($request->billingBayar),
                                 'pembayaran_status' => 'Done'
                             ]
                         );

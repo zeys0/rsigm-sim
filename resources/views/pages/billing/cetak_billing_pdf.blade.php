@@ -103,28 +103,33 @@
     <table cellpadding="0" cellspacing="0" border="1" style="margin-top:20px;">
         <tr>
             <td style="width: 20px;text-align: center; font-weight: bold; padding: 4px;">No</td>
-            <td style="width: 380px;text-align: left; font-weight: bold; padding: 4px;">Nama Tindakan</td>
-            <td style="width: 90px;text-align: right; font-weight: bold; padding: 4px;">Harga</td>
-            <td style="width: 30px;text-align: right; font-weight: bold; padding: 4px;">Qty</td>
-            <td style="width: 90px;text-align: right; font-weight: bold; padding: 4px;">Total</td>
+            <td style="width: 300px;text-align: left; font-weight: bold; padding: 4px;">Nama Tindakan</td>
+            <td style="width: 80px;text-align: center; font-weight: bold; padding: 4px;">Harga</td>
+            <td style="width: 80px;text-align: center; font-weight: bold; padding: 4px;">Diskon</td>
+            <td style="width: 20px;text-align: center; font-weight: bold; padding: 4px;">Qty</td>
+            <td style="width: 80px;text-align: center; font-weight: bold; padding: 4px;">Total</td>
         </tr>
         @php
         $subTotal = 0;
         @endphp
         @foreach($data as $dataTindakan)
+        @php
+            $tarifAwal = ceil(($dataTindakan->harga_jual + $dataTindakan->jasa_medis) / 1000) * 1000;
+        @endphp
         <tr>
             <td style="width: 20px; text-align: center; padding: 5px;">{{ $loop->iteration }}</td>
-            <td style="width: 380px; padding: 5px;">{{ $dataTindakan->nama_tindakan }}</td>
-            <td style="width: 90px; text-align: right; padding: 5px;">{{ number_format($dataTindakan->tarif_pembulatan) }}</td>
-            <td style="width: 30px; text-align: right; padding: 5px;">{{ number_format($dataTindakan->jumlah) }}</td>
-            <td style="width: 90px; text-align: right; padding: 5px;">{{ number_format($dataTindakan->total_tarif) }}</td>
+            <td style="width: 300px; padding: 5px;">{{ $dataTindakan->nama_tindakan }}</td>
+            <td style="width: 80px; text-align: right; padding: 5px;">{{ number_format($tarifAwal) }}</td>
+            <td style="width: 80px; text-align: right; padding: 5px;">{{ number_format($dataTindakan->diskon_laba_rp + $dataTindakan->diskon_jasa_medis_rp) }}</td>
+            <td style="width: 20px; text-align: center; padding: 5px;">{{ number_format($dataTindakan->jumlah) }}</td>
+            <td style="width: 80px; text-align: right; padding: 5px;">{{ number_format($dataTindakan->total_tarif) }}</td>
         </tr>
         @php
-        $subTotal += $dataTindakan->total_tarif
+        $subTotal += $dataTindakan->total_tarif * $dataTindakan->jumlah;
         @endphp
         @endforeach
         <tr>
-            <td colspan="4" style="text-align: center; font-weight: bold; padding: 5px;">SubTotal </td>
+            <td colspan="5" style="text-align: center; font-weight: bold; padding: 5px;">SubTotal </td>
             <td style="text-align: right; font-weight: bold; padding: 5px;">{{ number_format($subTotal) }}</td>
         </tr>
     </table>

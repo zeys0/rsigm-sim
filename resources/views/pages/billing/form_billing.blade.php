@@ -173,7 +173,7 @@
                                                                             @endif
                                                                         </tr>
                                                                         @php
-                                                                            $subTotalTindakan[$log_id] += $tarifAwal;
+                                                                            $subTotalTindakan[$log_id] += $tarifAwal * $dataBilling->jumlah;
                                                                             $subTotal[$log_id] += $dataBilling->total_tarif;
                                                                             $totalDiskon[$log_id] += $dataBilling->diskon_jasa_medis_rp + $dataBilling->diskon_laba_rp;
                                                                         @endphp
