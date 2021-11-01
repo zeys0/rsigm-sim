@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
 use App\MasterRekanan;
@@ -23,9 +22,9 @@ class RekananDentalController extends Controller
 
     /**
      * FUngsi untuk get data rekanan
-     * 
+     *
      * @param $request menerima data request
-     * 
+     *
      * @return datatables
      */
     public function data(Request $request)
@@ -37,18 +36,18 @@ class RekananDentalController extends Controller
                     'action',
                     function ($data) {
                         return '<div class="btn-group">
-                                <button id="btn-ubah" class="btn btn-xs btn-warning" 
-                                    data-id="'        . $data->id                   . '" 
-                                    data-nama="'      . $data->nama                 . '" 
+                                <button id="btn-ubah" class="btn btn-xs btn-warning"
+                                    data-id="'        . $data->id                   . '"
+                                    data-nama="'      . $data->nama                 . '"
                                     data-alamat="'    . $data->alamat               . '"
                                     data-email="'     . $data->email                . '"
                                     data-telepon="'   . $data->telepon              . '"
                                     data-status="'    . $data->status               . '"
                                     ><i class="icon-note"></i>
                                 </button>
-                                <button id="btn-hapus" class="btn btn-xs btn-danger" 
-                                    data-id="'        . $data->id                   . '" 
-                                    data-nama="'      . $data->nama                 . '" 
+                                <button id="btn-hapus" class="btn btn-xs btn-danger"
+                                    data-id="'        . $data->id                   . '"
+                                    data-nama="'      . $data->nama                 . '"
                                     data-alamat="'    . $data->alamat               . '"
                                     data-email="'     . $data->email                . '"
                                     data-telepon="'   . $data->telepon              . '"
@@ -192,6 +191,6 @@ class RekananDentalController extends Controller
                 'message'   => 'Hapus data gagal.'
             );
         }
-        return response()->json($response);  
+        return response()->json($response);
     }
 }
