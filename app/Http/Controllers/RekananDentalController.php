@@ -73,10 +73,10 @@ class RekananDentalController extends Controller
         $resultValidation = Validator::make(
             $request->all(),
             [
-                'nama' => 'required',
-                'alamat' => 'required',
-                'email' => 'required',
-                'telepon' => 'required',
+                'nama'      => 'required',
+                'alamat'    => 'required',
+                'email'     => 'required',
+                'telepon'   => 'required',
             ]
         );
         if ($resultValidation->fails()) {
@@ -88,23 +88,23 @@ class RekananDentalController extends Controller
         } else {
             $resultCreate = MasterRekanan::create(
                 [
-                    'nama' => $request->nama,
-                    'alamat' => $request->alamat,
-                    'email' => $request->email,
-                    'telepon' => $request->telepon,
-                    'status' => $request->status,
+                    'nama'      => $request->nama,
+                    'alamat'    => $request->alamat,
+                    'email'     => $request->email,
+                    'telepon'   => $request->telepon,
+                    'status'    => $request->status,
                 ]
             );
 
             if ($resultCreate) {
                 $response = array(
-                    'status' => true,
-                    'message' => 'Simpan data sukses.'
+                    'status'    => true,
+                    'message'   => 'Simpan data sukses.'
                 );
             } else {
                 $response = array(
-                    'status' => false,
-                    'message' => 'Simpan data gagal.'
+                    'status'    => false,
+                    'message'   => 'Simpan data gagal.'
                 );
             }
         }
@@ -122,10 +122,10 @@ class RekananDentalController extends Controller
     {
         $validasi = Validator::make($request->all(),
             [
-                'nama' => 'required',
-                'alamat' => 'required',
-                'email' => 'required',
-                'telepon' => 'required',
+                'nama'      => 'required',
+                'alamat'    => 'required',
+                'email'     => 'required',
+                'telepon'   => 'required',
             ]
         );
 
@@ -134,7 +134,7 @@ class RekananDentalController extends Controller
                 ->json(
                     [
                         'status' => false,
-                        'message'   => 'Pastikan semua form terisi!'
+                        'message'=> 'Pastikan semua form terisi!'
                     ]
                 );
         }
@@ -143,9 +143,9 @@ class RekananDentalController extends Controller
             ->update(
                 [
                     'nama'      => $request->nama,
-                    'alamat'      => $request->alamat,
+                    'alamat'    => $request->alamat,
                     'email'     => $request->email,
-                    'telepon'      => $request->telepon
+                    'telepon'   => $request->telepon
                 ]
             );
 
