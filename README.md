@@ -17,3 +17,12 @@
 
 - git pull origin master
 - composer install
+
+## Rules Merge Request
+### 1. HOTFIX
+* Create branch dari `master`
+* Merge request nantinya akan ditujukan ke `master`
+
+### 2. Update Fitur
+* Create branch dari `develop`
+* Merge request nantinya akan ditujukan ke `develop`

@@ -181,7 +181,7 @@
                                             </div>
                                         </div>
                                         <div class="form-group form-inline" id="option_teknik_radiologi" style="display: none;">
-                                            <div class="col-md-12" style="display:flex; padding-left: 0px;"> 
+                                            <div class="col-md-12" style="display:flex; padding-left: 0px;">
                                                 <label for="teknik_radiologi" class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Jenis Pemeriksaan Radiologi</label>
                                                 <div class="col-md-6 col-12 p-0" style="margin-left: 6px;">
                                                     <select id="teknik_radiologi_id" name="teknik_radiologi_id[]" class="form-control input-full select2 teknik_radiologi required" style="width: 100%">
@@ -212,6 +212,80 @@
                                             <div class="btn-group">
                                                 <button type="button" class="btn btn-warning" data-dismiss="modal">Batal</button>
                                                 <button id="btn-tambah-kunjungan" type="button" class="btn btn-success" onclick="simpan_rujukan();">Simpan</button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- modal dental -->
+                    <div class="modal" id="modal-lab-dental">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header card-success">
+                                    <div class="modal-title" style="font-size: 20px;">
+                                        Lab Dental
+                                    </div>
+                                </div>
+                                <div id="modal-body" class="modal-body">
+                                    <form id="form-lab-dental" method="POST" action="{{ url('') }}" data-parsley-validate>
+                                        {{ csrf_field() }} {{ method_field('POST') }}
+                                        <div class="form-group form-inline">
+                                            <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Order</label>
+                                            <div class="col-md-8 p-0">
+                                              <input type="text" id="tanggal_order" name="tanggal_order" class="form-control input-full tanggal" placeholder="Tanggal Order" value="{{ date('d-m-Y') }}" onchange="getUmur(this);">
+                                            </div>
+                                        </div>
+                                        <div class="form-group form-inline">
+                                            <label class="col-md-4 col-form-label" style="text-align: left;">Nama Pasien</label>
+                                            <div class="col-md-8 p-0">
+                                              <input type="text" id="nama" name="nama" class="form-control input-full" value="" placeholder="Nama Pasien">
+                                            </div>
+                                        </div>
+                                        <div class="form-group form-inline">
+                                            <label class="col-md-4 col-form-label" style="text-align: left;">Form Order</label>
+                                            <div class="col-md-8 p-0">
+                                              <div class="form-check" style="justify-content: left;">
+                                                <label class="form-radio-label">
+                                                  <input class="form-radio-input" type="radio" id="form-order" name="form-order" value="Gigi-tiruan-sebagian-lepasan">
+                                                  <span class="form-radio-sign"> &nbsp;&nbsp;Gigi Tiruan Sebagian Lepasan</span>
+                                                </label>
+                                                <label class="form-radio-label">
+                                                  <input class="form-radio-input" type="radio" id="form-order" name="form-order" value="Orthodentik-lepasan">
+                                                  <span class="form-radio-sign"> &nbsp;&nbsp;Orthodentik Lepasan</span>
+                                                </label>
+                                                <label class="form-radio-label">
+                                                  <input class="form-radio-input" type="radio" id="form-order" name="form-order" value="Gigi-tiruan-cekat">
+                                                  <span class="form-radio-sign"> &nbsp;&nbsp;Gigi Tiruan Cekat</span>
+                                                </label>
+                                              </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group form-inline">
+                                            <label class="col-md-4 col-form-label" style="text-align: left;">Estimasi</label>
+                                            <div class="col-md-8 p-0">
+                                                <select name="estimasi">
+                                                    <option value="1">1</option>
+                                                    <option value="2">2</option>
+                                                    <option value="3">3</option>
+                                                    <option value="4">4</option>
+                                                    <option value="5">5</option>
+                                                </select>
+                                                &nbsp; Hari
+                                            </div>
+                                        </div>
+                                        <div class="form-group form-inline">
+                                            <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Selesai</label>
+                                            <div class="col-md-8 p-0">
+                                              <input type="text" id="tanggal_selesai" name="tanggal_selesai" class="form-control input-full tanggal" placeholder="Tanggal Selesai" value="{{ date('d-m-Y') }}" onchange="getUmur(this);">
+                                            </div>
+                                        </div>
+                                        <div class="form-group form-inline float-right">
+                                            <div class="btn-group">
+                                                <button type="button" class="btn btn-warning" data-dismiss="modal">Batal</button>
+                                                <button id="btn-tambah-dental" type="button" class="btn btn-success" onclick="simpan_rujukan();">Simpan</button>
                                             </div>
                                         </div>
                                     </form>
@@ -291,7 +365,7 @@
                             @endif
                         @endforeach
                     </ul>
-                    
+
                     <div class="tab-content mb-3" id="pills-tabContent">
                         @for ($i = 0; $i < count($form); $i++)
                             @if(strpos(str_replace(url('/'), '', url()->previous()), '/billing') !== false || \Request::is('billingAdmin/*') || $tipe=='billing')
@@ -411,6 +485,13 @@
       $('.modal-title').html('Rujukan Dari : ' + $(a).data('log_type'));
       $('#rujukan_riwayat_pasien_asal_id').val($(a).data('riwayat_pasien_id'));
       $('#modal-rujukan').modal('show');
+    };
+
+    // modal lab dental
+    function open_modal2(a) {
+      $('#form-lab-dental')[0].reset();
+      $('.modal-title').html('Lab Dental');
+      $('#modal-lab-dental').modal('show');
     };
 
     function simpan_rujukan() {
@@ -646,7 +727,7 @@
 
     $('#btn-tambah-new-pemeriksaan-radiologi').on('click', function() {
         $('#field-pemeriksaan-radiologi').append(`
-        <div class="col-md-12" style="display:flex; padding-left: 0px;">    
+        <div class="col-md-12" style="display:flex; padding-left: 0px;">
             <div class="col-md-5"></div>
             <div class="col-md-6 col-12 p-0" style="margin-left: 6px;">
                 <select id="teknik_radiologi_id" name="teknik_radiologi_id[]" class="form-control select2 teknik_radiologi required" style="width: 100%">
