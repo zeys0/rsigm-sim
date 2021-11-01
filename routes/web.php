@@ -102,6 +102,7 @@ Route::group(
 
         Route::prefix('dental')->group(
             function () {
+                Route::get('', 'DentalController@list');
                 Route::get('pendaftaran', 'DentalController@index');
                 Route::post('store', 'DentalController@store');
             }
