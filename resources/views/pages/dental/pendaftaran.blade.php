@@ -49,7 +49,7 @@
                     <div class="form-group form-inline">
                         <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Order</label>
                         <div class="col-md-8 p-0">
-                          <input type="text" id="tanggal_order" name="tanggal_order" class="form-control input-full tanggal" placeholder="Tanggal Order" value="{{ date('d-m-Y') }}" onchange="getUmur(this);">
+                          <input type="text" id="tanggal_order" name="tanggal_order" class="form-control input-full tanggal" placeholder="Tanggal Order" value="{{ date('d-m-Y') }}">
                         </div>
                       </div>
                     <div class="form-group form-inline" id="option_faskes_perujuk">
@@ -100,7 +100,7 @@
                       <div class="form-group form-inline">
                         <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Selesai</label>
                         <div class="col-md-8 p-0">
-                          <input type="text" id="tanggal_selesi" name="tanggal_selesai" class="form-control input-full tanggal" placeholder="Tanggal Selesai" value="{{ date('d-m-Y') }}" onchange="getUmur(this);">
+                          <input type="text" id="tanggal_selesi" name="tanggal_selesai" class="form-control input-full tanggal" placeholder="Tanggal Selesai" value="{{ date('d-m-Y') }}">
                         </div>
                       </div>
                     </div>
