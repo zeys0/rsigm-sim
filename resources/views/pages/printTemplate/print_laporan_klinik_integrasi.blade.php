@@ -83,7 +83,7 @@
             <td style="vertical-align: middle; border: 1px solid black; width:200px;"> {{ $detail->pasien->nama }} </td>
             <td style="vertical-align: middle; border: 1px solid black; width:220px">
                 @foreach($detail->tindakan_karyawan as $dokterList)
-                    {{ $dokterList->karyawan->name }} <br>
+                    {{ $dokterList->karyawan ? $dokterList->karyawan->name : '' }} <br>
                 @endforeach
             </td>
             <td style="vertical-align: middle; border: 1px solid black; width:40px; text-align: center;">{{ $detail->kode_tindakan }} </td>

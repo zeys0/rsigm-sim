@@ -60,16 +60,18 @@ class LaporanKeuanganController extends Controller
             $sheet->setCellValue('G' . $row, $content->kode_tindakan);
             $sheet->setCellValue('H' . $row, $content->nama_tindakan);
             $sheet->setCellValue('I' . $row, $content->tarif_pembulatan);
+            $sheet->setCellValue('J' . $row, $content->jumlah);
+            $sheet->setCellValue('K' . $row, $content->total_tarif);
             $number++;
-            $total_biaya    = $total_biaya + $content->tarif_pembulatan;
+            $total_biaya    = $total_biaya + $content->total_tarif;
         }
         $row = 10 + $number;
-        $sheet->mergeCells('A' . $row . ':H' . $row);
+        $sheet->mergeCells('A' . $row . ':J' . $row);
         $sheet->setCellValue('A' . $row, 'Total');
         $sheet->getStyle('A' . $row)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
-        $sheet->setCellValue('I' . $row, $total_biaya);
-        $sheet->getStyle('A' . $row . ':I' . $row)->getFont()->setBold(true);
-        $sheet->getStyle('A' . $row . ':I' . $row)->getFont()->setSize(11);
+        $sheet->setCellValue('K' . $row, $total_biaya);
+        $sheet->getStyle('A' . $row . ':K' . $row)->getFont()->setBold(true);
+        $sheet->getStyle('A' . $row . ':K' . $row)->getFont()->setSize(11);
 
         $styleArray = [
             'borders' => [
@@ -78,7 +80,7 @@ class LaporanKeuanganController extends Controller
                 ],
             ]
         ];
-        $sheet->getStyle('A11:I' . $row)->applyFromArray($styleArray);
+        $sheet->getStyle('A11:K' . $row)->applyFromArray($styleArray);
 
         // $profitRow = 13 + $number;
         // $initialProfitRow = $profitRow + 1;
@@ -491,54 +493,17 @@ class LaporanKeuanganController extends Controller
 
     public function klinikIntegrasiData(Request $request)
     {
-        $dataKlinikIntegrasi = LogTindakan::where(DB::raw('LEFT(created_at, 10)'), '>=', date('Y-m-d', strtotime($request->tanggal_awal)))
-            ->where(DB::raw('LEFT(created_at, 10)'), '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))
-            ->where('log_type', '=', 'Klinik Integrasi')
-            ->with('pasien:id,nama,nomor_rm')
-            ->with('tindakan_karyawan')
-            ->get();
+        $dataKlinikIntegrasi = $this->filterDataPenerimaanDanJasaMedis('datatable', $request, 'Ya', false);
 
-        return Datatables::of($dataKlinikIntegrasi)
-            ->with('total_sum', $dataKlinikIntegrasi->sum('tarif_pembualatan'))
-            ->addColumn(
-                'tanggal',
-                function ($dataKlinikIntegrasi) {
-                    return date('d-m-Y', strtotime($dataKlinikIntegrasi->created_at));
-                }
-            )
-            ->addColumn(
-                'dgm',
-                function ($dataKlinikIntegrasi) {
-                    $columnDokter = '';
-                    foreach ($dataKlinikIntegrasi->tindakan_karyawan as $listDokter) {
-                            $columnDokter .= $listDokter->karyawan ? $listDokter->karyawan->name : "" . '<br>';
-                    }
-                    return $columnDokter;
-                }
-            )
-            ->addColumn(
-                'tarif',
-                function ($dataKlinikIntegrasi) {
-                    return number_format($dataKlinikIntegrasi->tarif_pembulatan);
-                }
-            )
-            ->addColumn(
-                'jasa_medis',
-                function ($dataKlinikIntegrasi) {
-                    return number_format($dataKlinikIntegrasi->jasa_medis);
-                }
-            )
-            ->rawColumns(['dokter'])
+        return Datatables::of($dataKlinikIntegrasi['data'])
+            ->with('total_sum', $dataKlinikIntegrasi['summary'][0])
             ->addIndexColumn()
             ->make(true);
     }
 
     public function klinikIntegrasiDataExcel(Request $request)
     {
-        $dataKlinikIntegrasi = LogTindakan::where(DB::raw('LEFT(created_at, 10)'), '>=', date('Y-m-d', strtotime($request->tanggal_awal)))
-            ->where(DB::raw('LEFT(created_at, 10)'), '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))
-            ->where('log_type', '=', 'Klinik Integrasi')
-            ->get();
+        $dataKlinikIntegrasi = $this->filterDataPenerimaanDanJasaMedis('report', $request, 'Ya', false);
         
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         header('Content-Disposition: attachment; filename="laporan_keuangan_klinik_integrasi_' . date('YmdHis') . '.xlsx"');
@@ -551,34 +516,29 @@ class LaporanKeuanganController extends Controller
         foreach ($spreadsheet->getActiveSheet()->getRowDimensions() as $rd) {
             $rd->setRowHeight(-1);
         }
-        foreach ($dataKlinikIntegrasi as $content) {
+        foreach ($dataKlinikIntegrasi['data'] as $content) {
             $row = 10 + $number;
             $sheet->setCellValue('A' . $row, $number);
-            $sheet->setCellValue('B' . $row, Carbon::parse($content->created_at)->locale('id')->isoFormat('Do MMMM YYYY'));
-            if ($content->pasien <> null) {
-                $sheet->setCellValue('C' . $row, $content->pasien->nomor_rm);
-                $sheet->setCellValue('D' . $row, $content->pasien->nama);
-            }
-
-            $namaDokter     = '';
-            foreach ($content->tindakan_karyawan as $listDokter) {
-                $namaDokter .= $listDokter->karyawan->name;
-            }
+            $sheet->setCellValue('B' . $row, Carbon::parse($content->tanggal)->locale('id')->isoFormat('Do MMMM YYYY'));
+            $sheet->setCellValue('C' . $row, $content->nomor_rm);
+            $sheet->setCellValue('D' . $row, $content->nama);
             
-            $sheet->setCellValue('E' . $row, $namaDokter);
+            $sheet->setCellValue('E' . $row, $content->dokter ? $content->dokter : $content->dokter2);
             $sheet->setCellValue('F' . $row, $content->kode_tindakan);
             $sheet->setCellValue('G' . $row, $content->nama_tindakan);
             $sheet->setCellValue('H' . $row, $content->tarif_pembulatan);
+            $sheet->setCellValue('I' . $row, $content->jumlah);
+            $sheet->setCellValue('J' . $row, $content->total_tarif);
             $number++;
-            $total_biaya    = $total_biaya + $content->tarif_pembulatan;
+            $total_biaya    = $total_biaya + $content->total_tarif;
         }
         $row = 10 + $number;
-        $sheet->mergeCells('A' . $row . ':G' . $row);
+        $sheet->mergeCells('A' . $row . ':I' . $row);
         $sheet->setCellValue('A' . $row, 'Total');
         $sheet->getStyle('A' . $row)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
-        $sheet->setCellValue('H' . $row, $total_biaya);
-        $sheet->getStyle('A' . $row . ':H' . $row)->getFont()->setBold(true);
-        $sheet->getStyle('A' . $row . ':H' . $row)->getFont()->setSize(11);
+        $sheet->setCellValue('J' . $row, $total_biaya);
+        $sheet->getStyle('A' . $row . ':J' . $row)->getFont()->setBold(true);
+        $sheet->getStyle('A' . $row . ':J' . $row)->getFont()->setSize(11);
 
         $styleArray = [
             'borders' => [
@@ -587,7 +547,7 @@ class LaporanKeuanganController extends Controller
                 ],
             ]
         ];
-        $sheet->getStyle('A11:H' . $row)->applyFromArray($styleArray);
+        $sheet->getStyle('A11:J' . $row)->applyFromArray($styleArray);
 
         ob_end_clean();
         $writer = new Xlsx($spreadsheet);
@@ -597,10 +557,7 @@ class LaporanKeuanganController extends Controller
 
     public function klinikIntegrasiDataPdf(Request $request)
     {
-        $data['data'] = LogTindakan::where(DB::raw('LEFT(created_at, 10)'), '>=', date('Y-m-d', strtotime($request->tanggal_awal)))
-            ->where(DB::raw('LEFT(created_at, 10)'), '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))
-            ->where('log_type', '=', 'Klinik Integrasi')
-            ->get();
+        $data['data'] = $this->dataKlinikIntegrasi($request);
         $data['data']->tanggal_awal     = Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY');
         $data['data']->tanggal_akhir    = Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY');
         $data['data']->printedBy        = Auth::user()->name;
@@ -647,6 +604,8 @@ class LaporanKeuanganController extends Controller
         $sum_jasa_medis2        = 0;
         $sum_tarif              = 0;
         $sum_tarif_pembulatan   = 0;
+        $sum_jumlah             = 0;
+        $sum_total_tarif        = 0;
         foreach ($spreadsheet->getActiveSheet()->getRowDimensions() as $rd) {
             $rd->setRowHeight(-1);
         }
@@ -665,12 +624,16 @@ class LaporanKeuanganController extends Controller
             $sheet->setCellValue('K' . $row, $content->jasa_medis2);
             $sheet->setCellValue('L' . $row, $content->tarif);
             $sheet->setCellValue('M' . $row, $content->tarif_pembulatan);
+            $sheet->setCellValue('N' . $row, $content->jumlah);
+            $sheet->setCellValue('O' . $row, $content->total_tarif);
             $number++;
             $sum_total_cost         = $sum_total_cost + $content->total_cost;
             $sum_laba2              = $sum_laba2 + $content->laba2;
             $sum_jasa_medis2        = $sum_jasa_medis2 + $content->jasa_medis2;
             $sum_tarif              = $sum_tarif + $content->tarif;
             $sum_tarif_pembulatan   = $sum_tarif_pembulatan + $content->tarif_pembulatan;
+            $sum_jumlah   = $sum_jumlah + $content->jumlah;
+            $sum_total_tarif   = $sum_total_tarif + $content->total_tarif;
         }
         $row = 10 + $number;
         $sheet->mergeCells('A' . $row . ':H' . $row);
@@ -681,8 +644,10 @@ class LaporanKeuanganController extends Controller
         $sheet->setCellValue('K' . $row, $sum_jasa_medis2);
         $sheet->setCellValue('L' . $row, $sum_tarif);
         $sheet->setCellValue('M' . $row, $sum_tarif_pembulatan);
-        $sheet->getStyle('A' . $row . ':M' . $row)->getFont()->setBold(true);
-        $sheet->getStyle('A' . $row . ':M' . $row)->getFont()->setSize(11);
+        $sheet->setCellValue('N' . $row, $sum_jumlah);
+        $sheet->setCellValue('O' . $row, $sum_total_tarif);
+        $sheet->getStyle('A' . $row . ':O' . $row)->getFont()->setBold(true);
+        $sheet->getStyle('A' . $row . ':O' . $row)->getFont()->setSize(11);
 
         $styleArray = [
             'borders' => [
@@ -691,7 +656,7 @@ class LaporanKeuanganController extends Controller
                 ],
             ]
         ];
-        $sheet->getStyle('A11:M' . $row)->applyFromArray($styleArray);
+        $sheet->getStyle('A11:O' . $row)->applyFromArray($styleArray);
 
         ob_end_clean();
         $writer = new Xlsx($spreadsheet);
@@ -719,7 +684,7 @@ class LaporanKeuanganController extends Controller
         $tanggal_awal = date('Y-m-d', strtotime($request->tanggal_awal));
         $tanggal_akhir = date('Y-m-d', strtotime($request->tanggal_akhir));
         $addFilters = "";
-        $orderBy = "ORDER BY a.log_pendaftaran_id;";
+        $orderBy = "ORDER BY a.log_pendaftaran_id, tanggal;";
         switch ($klinikIntegrasi) {
             case 'Semua':
                 // nothing
@@ -742,12 +707,14 @@ class LaporanKeuanganController extends Controller
         }
 
         $dataPendapatan = DB::select(
-            "SELECT a.id, DATE_FORMAT(a.created_at, '%Y-%m-%d') AS tanggal, c.unit, e.nama AS nama_dep, b.pasien_type, d.nomor_rm, d.nama, f.karyawan_id, g.name AS dokter,
+            "SELECT a.id, DATE_FORMAT(a.created_at, '%Y-%m-%d') AS tanggal, c.unit, e.nama AS nama_dep, b.pasien_type, d.nomor_rm, d.nama, f.karyawan_id, g.name AS dokter, i.name AS dokter2,
                 a.kode_tindakan, a.nama_tindakan, a.fixed_cost, a.variable_cost, a.total_cost, a.laba,
                 a.diskon_laba_pr, a.diskon_laba_rp, a.jasa_medis, a.diskon_jasa_medis_pr, a.diskon_jasa_medis_rp, a.pph_pr, a.pph_rp * a.jumlah AS pph_rp,
-                a.harga_jual, a.tarif, a.tarif_pembulatan, a.jumlah, (a.laba - a.diskon_laba_rp) AS laba2, 
+                a.harga_jual, a.tarif, a.tarif_pembulatan, a.jumlah, a.total_tarif, (a.laba - a.diskon_laba_rp) AS laba2, 
                 (a.jasa_medis - a.diskon_jasa_medis_rp) * a.jumlah AS jasa_medis2
             FROM log_tindakan a
+                JOIN riwayat_pasien rp ON a.log_pendaftaran_id = rp.log_pendaftaran_id 
+                    AND rp.log_type = 'Billing' AND rp.log_status = 'Done'
                 INNER JOIN riwayat_pasien b ON a.log_pendaftaran_id=b.log_pendaftaran_id
                     AND a.log_type=b.log_type AND a.log_table=b.log_table AND a.log_id=b.log_id
                 INNER JOIN master_unit c ON b.unit_id = c.id
@@ -755,6 +722,8 @@ class LaporanKeuanganController extends Controller
                 INNER JOIN pasien d ON a.pasien_id = d.id
                 LEFT JOIN (log_tindakan_karyawan f INNER JOIN users g ON f.karyawan_id = g.id)
                     ON a.id = f.log_tindakan_id AND f.sebagai LIKE 'Dokter%'
+                LEFT JOIN (log_pendaftaran h INNER JOIN users i ON json_unquote(json_extract(h.information, '$.mahasiswa_id')) = i.id)
+                    ON a.log_pendaftaran_id = h.id
             WHERE LEFT(a.created_at, 10)>='$tanggal_awal' AND LEFT(a.created_at, 10)<='$tanggal_akhir' 
             AND a.deleted_at IS NULL 
             " . $addFilters . " " . $orderBy
@@ -768,9 +737,13 @@ class LaporanKeuanganController extends Controller
                     SUM(a.jasa_medis) AS sum_jasa_medis, SUM(a.diskon_jasa_medis_rp) AS sum_diskon_jasa_medis,
                     SUM(a.harga_jual) AS sum_harga_jual, SUM(a.tarif) AS sum_tarif, 
                     SUM(a.tarif_pembulatan) AS sum_tarif_pembulatan,
+                    SUM(a.jumlah) AS sum_jumlah,
+                    SUM(a.total_tarif) AS sum_total_tarif,
                     SUM(a.laba - a.diskon_laba_rp) AS sum_laba2, 
                     SUM(a.jasa_medis - a.diskon_jasa_medis_rp) AS sum_jasa_medis2 
                 FROM log_tindakan a
+                    JOIN riwayat_pasien rp ON a.log_pendaftaran_id = rp.log_pendaftaran_id 
+                        AND rp.log_type = 'Billing' AND rp.log_status = 'Done'
                     INNER JOIN riwayat_pasien b ON a.log_pendaftaran_id=b.log_pendaftaran_id
                         AND a.log_type=b.log_type AND a.log_table=b.log_table AND a.log_id=b.log_id
                     INNER JOIN master_unit c ON b.unit_id = c.id
@@ -790,5 +763,22 @@ class LaporanKeuanganController extends Controller
         );
 
         return $result;
+    }
+
+    public function dataKlinikIntegrasi($request) {
+        return LogTindakan::where(DB::raw('LEFT(created_at, 10)'), '>=', date('Y-m-d', strtotime($request->tanggal_awal)))
+            ->where(DB::raw('LEFT(created_at, 10)'), '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))
+            ->where('deleted_at', null)
+            ->where(function ($q) {
+                $q->where('log_type', 'Pendaftaran')
+                    ->orWhere('log_type', 'Klinik Integrasi');
+            })
+            ->with(['riwayat_pasien' => function ($query) {
+                return $query->where('unit_id', 20);
+            }])
+            ->with('pasien:id,nama,nomor_rm')
+            ->with('tindakan_karyawan')
+            ->orderBy('log_pendaftaran_id', 'DESC')
+            ->get();
     }
 }

@@ -296,11 +296,13 @@
             },
             success: function (response) {
                 $.each(response.data, function (index, value) {
-                    if (value.users_menu.menu_is_main != '0') {
-                        $('.submenuid-' + value.users_menu.id).prop('checked',
-                            true);
-                    } else {
-                        $('.menu-' + value.users_menu_id).prop('checked', true);
+                    if (value.users_menu!==null) {
+                        if (value.users_menu.menu_is_main != '0') {
+                            $('.submenuid-' + value.users_menu.id).prop('checked',
+                                true);
+                        } else {
+                            $('.menu-' + value.users_menu_id).prop('checked', true);
+                        }
                     }
                 });
                 $('#overlay').hide();
