@@ -1,10 +1,8 @@
 <?php
 
-use Illuminate\Support\Facades\Schema;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class UsersMenuAddLabDental extends Migration
+class UsersMenuAddLabDental2 extends Migration
 {
     /**
      * Run the migrations.
@@ -14,13 +12,13 @@ class UsersMenuAddLabDental extends Migration
     public function up()
     {
         DB::insert(
-            "INSERT INTO users_menu 
+            "INSERT INTO users_menu
             (menu_number, menu_name, menu_description, menu_icon, menu_link, menu_sort, menu_is_main, created_at, updated_at)
             VALUES
             (95, ' Lab Dental', 'Menu untuk list antrian dental', 'fas fa-microscope', '/dental', 10, 0, now(), now());"
         );
         DB::insert(
-            "INSERT INTO users_groups_get_menu 
+            "INSERT INTO users_groups_get_menu
             (users_groups_id, users_menu_id, created_at, updated_at)
             VALUES
             (1, 95, now(), now());"
