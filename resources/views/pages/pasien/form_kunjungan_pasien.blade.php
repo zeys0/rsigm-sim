@@ -160,7 +160,8 @@
                     <input type="hidden" id="rujukan_log_pendaftaran_id" name="log_pendaftaran_id" value="{{ $logPendaftaran->id }}">
                     <input type="hidden" id="rujukan_riwayat_pasien_asal_id" name="riwayat_pasien_asal_id" value="{{ $logPendaftaran->id }}">
                     <input type="hidden" id="rujukan_pasien_id" name="pasien_id" value="{{ $logPendaftaran->pasien->id }}">
-                    <input type="hidden" id="rujukan_dari_unit_id" name="rujukan_dari_unit_id">
+                    <input type="hidden" id="rujukan_dari_unit_id" name="rujukan_dari_unit_id" value="">
+                    <input type="hidden" id="rujukan_jenis_tarif_id" name="rujukan_jenis_tarif_id" value="">
                     <div class="form-group form-inline" style="display: none;">
                       <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Dokter yang Merujuk</label>
                       <div class="col-md-7 col-12 p-0">
@@ -405,8 +406,10 @@
     $('#teknik_radiologi_id').val(null).trigger('change');
     $('#dokter_id').val(null).trigger('change');
     $('#rujukan_dari_unit_id').val($(a).data('rujukan_dari_unit_id'));
+    $('#rujukan_jenis_tarif_id').val($(a).data('rujukan_jenis_tarif_id'));
     $('.modal-title').html('Rujukan Dari : ' + $(a).data('log_type'));
     $('#rujukan_riwayat_pasien_asal_id').val($(a).data('riwayat_pasien_id'));
+    setListPemeriksaanRadiologi();
     $('#modal-rujukan').modal('show');
   };
 
@@ -544,7 +547,6 @@
 
   $(document).ready(function () {
     setFormAndButtonActive();
-    setListPemeriksaanRadiologi();
   });
 
   $(document).ready(function () {
@@ -582,6 +584,7 @@
   }
 
   function setListPemeriksaanRadiologi() {
+    alert($('#rujukan_jenis_tarif_id').val());
     $('.teknik_radiologi').select2({
       ajax: {
         url: "{{ url('radiologi/list_tindakan') }}",
@@ -590,7 +593,8 @@
         data: function (params) {
           return {
             q: params.term, // search term
-            page: 30
+            page: 30,
+            tarif_jenis_id: $('#rujukan_jenis_tarif_id').val()
           };
         },
         processResults: function (data, params) {

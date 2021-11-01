@@ -91,7 +91,7 @@ class RadiologiController extends Controller
         $rulesMessage = [
             'dokter_interpretasi.required' => 'Dokter Interpretasi tidak boleh kosong',
         ];
-        
+
         if ($request->hasFile('radiologi_image')) {
             $rules = array_merge(
                 $rules, [
@@ -443,13 +443,23 @@ class RadiologiController extends Controller
 
     public function getList(Request $request)
     {
-        $data = MasterTindakan::select('id', 'tindakan', 'tindakan as text')
-            ->with('selectMasterTarif')
-            ->where(DB::raw('UPPER(tindakan)'), 'like', '%' . strtoupper($request->q) . '%')
-            ->where('type', '=', 'Radiologi')
-            ->offset(0)
-            ->limit($request->page)
-            ->get();
+        // $data = MasterTindakan::select('id', 'tindakan', 'tindakan as text')
+        //     ->with('selectMasterTarif')
+        //     ->where(DB::raw('UPPER(tindakan)'), 'like', '%' . strtoupper($request->q) . '%')
+        //     ->where('type', '=', 'Radiologi')
+        //     ->offset(0)
+        //     ->limit($request->page)
+        //     ->get();
+        $searchNama = strtoupper($request->q);
+        $searchJenisTarif = $request->tarif_jenis_id;
+        $data = DB::select(
+            "SELECT a.id, a.kode_tindakan, a.tindakan AS `text`, b.tarif_pembulatan,c.nama_tarif_jenis
+            FROM master_tindakan a
+                LEFT JOIN (master_tarif b
+                INNER JOIN master_tarif_jenis c ON b.tarif_jenis_id=c.id)
+                ON a.id=b.tindakan_id AND b.tarif_jenis_id=$searchJenisTarif
+            WHERE a.`type`='Radiologi' AND UPPER(a.tindakan) LIKE '%$searchNama%';"
+        );
 
         $result = new SelectOptionResponse($data);
         return $result->toResponse($request);
