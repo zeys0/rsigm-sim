@@ -698,7 +698,11 @@ class LaporanKeuanganController extends Controller
         }
 
         if ($unit_id != null) {
-            $addFilters .= " AND b.unit_id=$unit_id ";
+            if ($unit_id == 'DSC') {
+                $addFilters .= " AND e.id=3";
+            } else {
+                $addFilters .= " AND b.unit_id=$unit_id ";
+            }
         }
 
         if ($jasaMedis == true) {

@@ -20,7 +20,11 @@ class MasterUnitRepository
                 'label' => $unit['unit'],
             ];
         };
-
-        return array_map($optionsMapper, $this->getAllUnit()->toArray());
+        $unit = array_map($optionsMapper, $this->getAllUnit()->toArray());
+        $unit[] = [
+            'value' => 'DSC',
+            'label' => 'Dental Specialist Center'
+        ];
+        return $unit;
     }
 }
