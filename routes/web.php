@@ -90,6 +90,13 @@ Route::group(
             }
         );
 
+        Route::prefix('dental')->group(
+            function () {
+                Route::get('pendaftaran', 'DentalController@index');
+                Route::post('store', 'DentalController@store');
+            }
+        );
+
         Route::group(
             ['middleware' => 'aksesmenu'],
             function () {
