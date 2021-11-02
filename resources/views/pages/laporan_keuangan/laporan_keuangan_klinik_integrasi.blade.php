@@ -64,7 +64,7 @@
             <div class="card full-height">
                 <div class="card-body">
                     <div class="row">
-                        <div class="col-md-3 col-12">
+                        <div class="col-2">
                             <div class="form-group">
                                 <label for="nama" class="form-label" style="text-align: left;">Tanggal Awal</label>
                                 <div class="input-icon">
@@ -75,6 +75,8 @@
                                     </span>
                                 </div>
                             </div>
+                        </div>
+                        <div class="col-2">
                             <div class="form-group">
                                 <label for="nama" class="form-label" style="text-align: left;">Tanggal Akhir</label>
                                 <div class="input-icon">
@@ -85,26 +87,25 @@
                                     </span>
                                 </div>
                             </div>
-                            <div class="form-group">
-                                <button type="button" id="btn-refresh"
-                                    class="btn form-control btn-default btn-border btn-round" onclick="refresh_data();">
-                                    <i class="fas fa-search"></i> Cari
-                                </button>
-                            </div>
-                            <div class="form-group">
-                                <button type="button" id="btn-refresh"
-                                    class="btn form-control btn-success btn-border btn-round" onclick="exportExcel();">
-                                    <i class="fas fa-file-excel"></i> Export to Excel
-                                </button>
-                            </div>
-                            <div class="form-group">
-                                <button type="button" id="btn-refresh"
-                                    class="btn form-control btn-danger btn-border btn-round" onclick="exportPdf();">
-                                    <i class="fas fa-file-pdf"></i> Export to Pdf
-                                </button>
-                            </div>
                         </div>
-                        <div class="col-md-9 col-12">
+                        <div class="col-8" style="padding-top: 30px;">
+                            <button type="button" id="btn-refresh"
+                                class="btn btn-default btn-border btn-round" onclick="refresh_data();">
+                                <i class="fas fa-search"></i> Cari
+                            </button>
+                            <button type="button" id="btn-refresh"
+                                class="btn btn-success btn-border btn-round" onclick="exportExcel();">
+                                <i class="fas fa-file-excel"></i> Export to Excel
+                            </button>
+                            <button type="button" id="btn-refresh"
+                                class="btn btn-danger btn-border btn-round" onclick="exportPdf();">
+                                <i class="fas fa-file-pdf"></i> Export to Pdf
+                            </button>
+                        </div>
+                        <div class="col-12">
+                            <hr>
+                        </div>
+                        <div class="col-12">
                             <div class="table-responsive">
                                 <table id="tabel-data" class="display table table-striped" width="100%">
                                     <thead>
@@ -117,8 +118,17 @@
                                             <th style="text-align: center; vertical-align: middle;">Kode</th>
                                             <th style="text-align: center; vertical-align: middle;">Tindakan</th>
                                             <th style="text-align: center; vertical-align: middle;">Biaya</th>
+                                            <th style="text-align: center; vertical-align: middle;">Jumlah</th>
+                                            <th style="text-align: center; vertical-align: middle;">Total</th>
                                         </tr>
                                     </thead>
+                                    <tbody></tbody>
+                                    <tfoot>
+                                        <th colspan="7" style="text-align: center; vertical-align: middle; background-color: #d6d6d6;">GrandTotal</th>
+                                        <th style="text-align: right; vertical-align: middle; background-color: #d6d6d6;">0</th>
+                                        <th style="text-align: right; vertical-align: middle; background-color: #d6d6d6;">0</th>
+                                        <th style="text-align: right; vertical-align: middle; background-color: #d6d6d6;">0</th>
+                                    </tfoot>
                                 </table>
                             </div>
                         </div>
@@ -149,9 +159,6 @@
             sort: true,
             processing: true,
             serverSide: true,
-            order: [
-                [1, 'desc']
-            ],
             ajax: {
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -166,13 +173,28 @@
             columns: [
                 { data: 'DT_RowIndex', class: 'text-center', width: '20px', orderable: false, searchable: false },
                 { data: 'tanggal', class: 'text-center', width: '110px' },
-                { data: 'pasien.nomor_rm', class: 'text-center', width: '100px' },
-                { data: 'pasien.nama' },
-                { data: 'dgm' },
+                { data: 'nomor_rm', class: 'text-center', width: '100px' },
+                { data: 'nama' },
+                { data: 'dokter', render: function( data, type, row, meta ){
+                        if (row.dokter == null) {
+                            return row.dokter2;
+                        } else {
+                            return row.dokter;
+                        }
+                    }
+                },
                 { data: 'kode_tindakan' },
                 { data: 'nama_tindakan' },
-                { data: 'tarif', class: 'text-right' }
-            ]
+                { data: 'tarif_pembulatan', class: 'text-right' },
+                { data: 'jumlah', class: 'text-right' },
+                { data: 'total_tarif', class: 'text-right', render: $.fn.dataTable.render.number(",", ".", 0) }
+            ],
+            fnInitComplete: function (oSettings, json) {
+                var api = this.api();
+                $(api.column(7).footer()).html(numeral(json.total_sum.sum_tarif_pembulatan).format());
+                $(api.column(8).footer()).html(numeral(json.total_sum.sum_jumlah).format());
+                $(api.column(9).footer()).html(numeral(json.total_sum.sum_total_tarif).format());
+            }
         });
     }
 
