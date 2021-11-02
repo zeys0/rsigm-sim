@@ -636,12 +636,13 @@ class PendaftaranService
         }
     }
 
-    public function createTindakanRadiologi($pendaftaran_id, $tindakan_id, $pasien_id, $log_id)
+    public function createTindakanRadiologi($pendaftaran_id, $tindakan_id, $pasien_id, $log_id, $jenis_tarif_id, $jenis_tarif_nama)
     {
-        $tarifSpesialis = 1;
+        // $tarifSpesialis = 1;
         $masterTarif = MasterTarif::where('tindakan_id', '=', $tindakan_id)
-                        ->where('tarif_jenis_id', '=', $tarifSpesialis)
+                        ->where('tarif_jenis_id', '=', $jenis_tarif_id)
                         ->with('masterTindakan')->first();
+        // dd($masterTarif);
         $pph = $masterTarif->jasa_medis / 2 * 0.05;
         $logTindakan = LogTindakan::create(
             [
@@ -651,11 +652,11 @@ class PendaftaranService
                 'tindakan_id'       => $tindakan_id,
                 'log_id'            => $log_id,
                 'pasien_id'         => $pasien_id,
-                'tarif_jenis_id'    => 5,
+                'tarif_jenis_id'    => $jenis_tarif_id,
                 'keterangan'        => '',
                 'kode_tindakan'     => $masterTarif->masterTindakan->kode_tindakan,
                 'nama_tindakan'     => $masterTarif->masterTindakan->tindakan,
-                'nama_tarif_jenis'  => 'Tarif Radiologi',
+                'nama_tarif_jenis'  => $jenis_tarif_nama,
                 'fixed_cost'        => $masterTarif->fixed_cost,
                 'variable_cost'     => $masterTarif->variable_cost,
                 'total_cost'        => $masterTarif->total_cost,

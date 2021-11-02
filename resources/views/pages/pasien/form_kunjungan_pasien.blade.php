@@ -147,7 +147,7 @@
           </div>
 
           <div class="modal" id="modal-rujukan">
-            <div class="modal-dialog">
+            <div class="modal-dialog" style="min-width: 650px;">
               <div class="modal-content">
                 <div class="modal-header card-success">
                   <div class="modal-title" style="font-size: 20px;">
@@ -162,6 +162,7 @@
                     <input type="hidden" id="rujukan_pasien_id" name="pasien_id" value="{{ $logPendaftaran->pasien->id }}">
                     <input type="hidden" id="rujukan_dari_unit_id" name="rujukan_dari_unit_id" value="">
                     <input type="hidden" id="rujukan_jenis_tarif_id" name="rujukan_jenis_tarif_id" value="">
+                    <input type="hidden" id="rujukan_jenis_tarif_nama" name="rujukan_jenis_tarif_nama" value="">
                     <div class="form-group form-inline" style="display: none;">
                       <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Dokter yang Merujuk</label>
                       <div class="col-md-7 col-12 p-0">
@@ -335,7 +336,7 @@
                   <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Order</label>
                       <div class="col-md-8 p-0">
-                        <input type="text" id="tanggal_order" name="tanggal_order" class="form-control input-full tanggal" placeholder="Tanggal Order" value="{{ date('d-m-Y') }}" onchange="getUmur(this);">
+                        <input type="text" id="tanggal_order" name="tanggal_order" class="form-control input-full tanggal" placeholder="Tanggal Order" value="{{ date('d-m-Y') }}">
                       </div>
                   </div>
                   <div class="form-group form-inline">
@@ -379,13 +380,13 @@
                   <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Selesai</label>
                       <div class="col-md-8 p-0">
-                        <input type="text" id="tanggal_selesai" name="tanggal_selesai" class="form-control input-full tanggal" placeholder="Tanggal Selesai" value="{{ date('d-m-Y') }}" onchange="getUmur(this);">
+                        <input type="text" id="tanggal_selesai" name="tanggal_selesai" class="form-control input-full tanggal" placeholder="Tanggal Selesai" value="{{ date('d-m-Y') }}">
                       </div>
                   </div>
                   <div class="form-group form-inline float-right">
                       <div class="btn-group">
                           <button type="button" class="btn btn-warning" data-dismiss="modal">Batal</button>
-                          <button id="btn-tambah-dental" type="button" class="btn btn-success" onclick="simpan_rujukan();">Simpan</button>
+                          <button id="btn-tambah-dental" type="button" class="btn btn-success">Simpan</button>
                       </div>
                   </div>
               </form>
@@ -481,6 +482,7 @@
     $('#dokter_id').val(null).trigger('change');
     $('#rujukan_dari_unit_id').val($(a).data('rujukan_dari_unit_id'));
     $('#rujukan_jenis_tarif_id').val($(a).data('rujukan_jenis_tarif_id'));
+    $('#rujukan_jenis_tarif_nama').val($(a).data('rujukan_jenis_tarif_nama'));
     $('.modal-title').html('Rujukan Dari : ' + $(a).data('log_type'));
     $('#rujukan_riwayat_pasien_asal_id').val($(a).data('riwayat_pasien_id'));
     setListPemeriksaanRadiologi();
@@ -665,7 +667,6 @@
   }
 
   function setListPemeriksaanRadiologi() {
-    alert($('#rujukan_jenis_tarif_id').val());
     $('.teknik_radiologi').select2({
       ajax: {
         url: "{{ url('radiologi/list_tindakan') }}",
@@ -694,35 +695,31 @@
       allowClear: true,
       minimumInputLength: 0,
       templateResult: formatRepoRadiologi,
-    }).on('click', function () {
-      var data = $(this).find('option:selected').text();
-      $('#radiologi_nama').val(data);
     });
 
     function formatRepoRadiologi(repo) {
       if (repo.loading) {
-        console.log(repo.text);
         return repo.text;
       }
 
       var $container = $(
         "<div class='select2-result-repository clearfix'>" +
-        "<div class='select2-result-repository__meta'>" +
-        "<div class='select2-result-repository__title' style='font-weight: bold;'></div>" +
-        "<div class='select2-result-repository__address'></div>" +
-        "<div class='select2-result-repository__birthday'></div>" +
-        "<div class='select2-result-repository__phone'></div>" +
-        "</div>" +
-        "</div>" +
+          "<div class='select2-result-repository__meta'>" +
+            "<div class='select2-result-repository__title' style='font-weight: bold;'>" + repo.text + "</div>" +
+            "<div class='select2-result-repository__address'>Rp. " + numeral(repo.tarif_pembulatan).format() + "</div>" +
+          "</div>" +
         "</div>"
       );
-
-      $container.find(".select2-result-repository__title").text(repo.tindakan);
-      $container.find(".select2-result-repository__address").append(' Tarif Umum : Rp ' + numeral(repo.select_master_tarif.tarif_jenis_id == 1 ? repo.select_master_tarif.tarif_pembulatan : 0).format('0,0'));
-      $container.find(".select2-result-repository__birthday").append(' Tarif Spesialis : Rp ' + numeral(repo.select_master_tarif.tarif_jenis_id == 2 ? repo.select_master_tarif.tarif_pembulatan : 0).format('0,0'));
-
       return $container;
     }
+
+    $('.teknik_radiologi').on('select2:select', function (e) {
+      var data = e.params.data;
+      if (data.tarif_pembulatan==null) {
+        swal($('#rujukan_jenis_tarif_nama').val() + ' belum ditentukan pada tindakan ini!', 'Nama Tindakan : ' + data.text, 'error');
+        $(this).val(null).trigger('change');
+      }
+    });
   }
 
   $('#btn-tambah-new-pemeriksaan-radiologi').on('click', function() {
