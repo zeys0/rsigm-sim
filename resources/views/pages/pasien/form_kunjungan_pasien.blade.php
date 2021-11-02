@@ -485,7 +485,7 @@
     $('#rujukan_jenis_tarif_nama').val($(a).data('rujukan_jenis_tarif_nama'));
     $('.modal-title').html('Rujukan Dari : ' + $(a).data('log_type'));
     $('#rujukan_riwayat_pasien_asal_id').val($(a).data('riwayat_pasien_id'));
-    setListPemeriksaanRadiologi();
+    setListPemeriksaanRadiologi($('#rujukan_jenis_tarif_id').val());
     $('#modal-rujukan').modal('show');
   };
 
@@ -666,7 +666,7 @@
     window.open("{{ url('oralScreening/print/pdf/oralscreening') }}/" + id);
   }
 
-  function setListPemeriksaanRadiologi() {
+  function setListPemeriksaanRadiologi(tarifJenis) {
     $('.teknik_radiologi').select2({
       ajax: {
         url: "{{ url('radiologi/list_tindakan') }}",
@@ -676,7 +676,7 @@
           return {
             q: params.term, // search term
             page: 30,
-            tarif_jenis_id: $('#rujukan_jenis_tarif_id').val()
+            tarif_jenis_id: tarifJenis
           };
         },
         processResults: function (data, params) {
@@ -733,7 +733,7 @@
       <button type="button" class="btn btn-sm btn-danger ml-2 btn-delete-pemeriksaan-radiologi" style="height: 40px; margin-bottom: 10px;"><i class="fas fa-trash"></i></button>
     </div>
     `);
-    setListPemeriksaanRadiologi();
+    setListPemeriksaanRadiologi($('#rujukan_jenis_tarif_id').val());
   });
 
   $(document).on('click', '.btn-delete-pemeriksaan-radiologi', function() {

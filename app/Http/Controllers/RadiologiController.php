@@ -8,6 +8,7 @@ use App\Repositories\LogRadiologiRepository;
 use App\Repositories\RiwayatPasienRepository;
 use App\Services\DatatableService;
 use App\Services\RadiologiService;
+use App\Services\PendaftaranService;
 use Illuminate\Http\Request;
 use App\MasterTindakan;
 use Yajra\DataTables\Facades\DataTables;
@@ -460,10 +461,18 @@ class RadiologiController extends Controller
         return $result->toResponse($request);
     }
 
-    public function insertTindakan(Request $request, RadiologiService $radiologiService)
+    public function insertTindakan(Request $request, PendaftaranService $pendaftaranService)
     {
-        $masterTarif = json_decode($request->informasi_biaya_tindakan);
-        $response = $radiologiService->createTindakanRadiologi($request, $masterTarif);
+        dd($request);
+        // $masterTarif = json_decode($request->informasi_biaya_tindakan);
+        // $response = $pendaftaranService->createTindakanRadiologi(
+        //     $request->log_pendaftaran_id,
+        //     $request->teknik_radiologi_id[$index],
+        //     $request->pasien_id,
+        //     $riwayatPasien->log_id,
+        //     $request->rujukan_jenis_tarif_id,
+        //     $request->rujukan_jenis_tarif_nama
+        // );
 
         return response()->json($response);
     }

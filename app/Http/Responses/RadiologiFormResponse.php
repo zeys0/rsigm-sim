@@ -49,18 +49,16 @@ class RadiologiFormResponse implements Responsable
 
     protected function getData()
     {
-        
         $tipe = $this->radiologi->teknik_radiologi->tipe ?? 'Tidak ada data';
         $data = $this->getMergedData();
         $form = json_decode(MasterForm::find($this->radiologiForm($tipe))->fields, true);
         $riwayatPasien = $this->riwayatPasien;
         $radiologiImage = $this->radiologiImage;
-        $teknikRadiologiList = MasterTindakan::where('type', '=', 'Radiologi')->where('id', '!=', $data['teknik_radiologi_id'])->get();
         $tindakanRadiologiPasien = $this->getTindakanRadiologi($riwayatPasien->log_pendaftaran_id);
 
         $finalisasi  = LogRadiologi::with('dokter:id,name')->where('log_pendaftaran_id', '=', $data['log_pendaftaran_id'])->first();
 
-        return compact('data', 'form', 'riwayatPasien', 'radiologiImage', 'finalisasi', 'teknikRadiologiList', 'tindakanRadiologiPasien');
+        return compact('data', 'form', 'riwayatPasien', 'radiologiImage', 'finalisasi', 'tindakanRadiologiPasien');
     }
 
     protected function radiologiForm($tipe)
@@ -91,7 +89,7 @@ class RadiologiFormResponse implements Responsable
                 true
             )
         );
-        
+
         $data = array_merge($data, json_decode(json_encode($this->information), true));
 
         return $data;
