@@ -7,7 +7,6 @@ use App\MasterUnit;
 use App\LogPendaftaran;
 use App\LogTindakan;
 use App\LogTindakanKaryawan;
-use App\MasterPasienLuar;
 use App\MasterTarif;
 use App\MasterTindakan;
 use App\Pasien;
@@ -24,7 +23,6 @@ use Illuminate\Http\Request;
 use App\PasienSimLama;
 use App\RiwayatPasien;
 use Carbon\Carbon;
-use stdClass;
 
 class PendaftaranService
 {
@@ -320,7 +318,6 @@ class PendaftaranService
      */
     public function createUnitLog(int $pendaftaranId, int $userId, int $pasienId, int $unitId, $request, string $pasienType = 'pasien')
     {
-
         try {
             $logType = null;
             $logTable = null;
@@ -334,13 +331,15 @@ class PendaftaranService
                         [
                             'teknik_radiologi_id' => ($pasienType == 'pasien_luar') ? $request->jenis_pemeriksaan_radiologi[0] : $request->teknik_radiologi_id[0]
                         ],
-                        $pasienType
+                        $pasienType,
+                        $request->rujukan_jenis_tarif_id
                     );
                     $logId = (isset($log->id)) ? $log->id : null;
                     $logType = LogType::RADIOLOGI;
                     $logTable = 'log_radiologi';
                     break;
                 case MasterUnit::RAWAT_INAP:
+                    // TODO:: Coba validasi lagi untuk codingan ini
                     $log = $this->logRadiologiRepository->create(
                         $pendaftaranId,
                         $userId,
@@ -638,11 +637,9 @@ class PendaftaranService
 
     public function createTindakanRadiologi($pendaftaran_id, $tindakan_id, $pasien_id, $log_id, $jenis_tarif_id, $jenis_tarif_nama)
     {
-        // $tarifSpesialis = 1;
         $masterTarif = MasterTarif::where('tindakan_id', '=', $tindakan_id)
                         ->where('tarif_jenis_id', '=', $jenis_tarif_id)
                         ->with('masterTindakan')->first();
-        // dd($masterTarif);
         $pph = $masterTarif->jasa_medis / 2 * 0.05;
         $logTindakan = LogTindakan::create(
             [
