@@ -404,14 +404,17 @@
                                             </div>
                                             <div class="col-md-12 mt-4" id="btn-form-tindakan">
                                                 <div class="btn-group float-right">
-                                                    <button type="button" class="btn btn-warning btn-lg text-white" onclick="window.history.back();">Batal</button>
                                                     @if($logBilling->pembayaran_status == 'Done')
                                                         <a type="button" id="btn-cetak-billing" class="btn btn-info btn-lg text-white" onclick="cetakBilling()">
                                                             <i class='icon-printer'></i>&nbsp;&nbsp;Cetak
                                                         </a>
                                                         
                                                     @else
-                                                        <button class="btn btn-success btn-lg" type="button" id="btn-simpan-billing" onclick="simpanData();">Simpan</button>
+                                                    <div>
+                                                        <button type="button" class="btn btn-lg btn-warning" onclick="open_reset_modal();">Reset</button>
+                                                        <button class="btn btn-secondary btn-lg" type="button" id="btn-simpan-billing" onclick="simpanData('0');">Simpan</button>
+                                                        <button type="button" class="btn btn-lg btn-success" onclick="billing_finalize_modal();">Finalisasi</button>
+                                                    </div>
                                                     @endif
                                                 </div>
                                             </div>
@@ -588,6 +591,32 @@
     </div>
 </div>
 
+<div class="modal fade" id="billing-finalize-modal">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header card-success text-center" style="font-size: 20px;">
+                <div class="modal-title" style="font-size: 20px;">
+                    Finalisasi Data Billing
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="text-center">
+                    <div class="alert alert-warning" role="alert" style="font-size: 20px;">
+                        Setelah finalisasi, semua unit akan terfinalisasi. Data tidak dapat diubah lagi.
+                        <br>
+                        Apakah anda yakin untuk melakukan finalisasi?
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Batal</button>
+                <button type="button" class="btn btn-success" data-dismiss="modal"
+                    onclick="simpanData('1');">Finalisasi</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 @push('javascript')
     @if($logBilling->logPendaftaran->referensi_id != '' || $logBilling->logPendaftaran->referensi_id != null || $logBilling->logPendaftaran->instalasi_id == 4)
         <script>
@@ -600,6 +629,10 @@
     @endif
 
     <script>
+        function billing_finalize_modal() {
+            $('#billing-finalize-modal').modal('show');
+        };
+
         function getDetailTindakan(id_tindakan) {
             $.ajax({
                 type:     'ajax',
@@ -803,56 +836,36 @@
             });
         @endforeach
 
-        function simpanData(){
-            swal({
-                title: "Apakah Anda yakin menyimpan data?",
-                text: "Data yang sudah tersimpan sudah tidak bisa diedit lagi",
-                icon: "warning",
-                type: "warning",
-                showCancelButton: true,
-                showLoaderOnConfirm: true,
-                buttons: {
-                    cancel: {
-                        visible: true,
-                        text: 'Batal',
-                        className: 'btn btn-warning'
-                    },
-                    confirm: {
-                        text: 'Simpan',
-                        className: 'btn btn-success'
-                    }
-                }
-            }).then((Confirm) => {
-                if (Confirm) {
-                    $('#overlay').show();
-                    var form_data = $('#logTindakanForm').serialize();
-                    $.ajax({
-                        url: "{{ url('pendaftaran/billing/update') }}",
-                        type: "POST",
-                        data: form_data,
-                        success: function (response) {
-                            if (response.status) {
-                                $('#overlay').hide();
-                                swal({
-                                    title: response.message,
-                                    type: 'success',
-                                    icon: 'success'
-                                }).then((Confirm) => {
-                                    $( "#btn-form-tindakan" ).load(window.location.href + " #btn-form-tindakan" );
-                                    $('#logTindakanForm :input').prop('disabled', true);
-                                    $('#billingBayar').prop('disabled', true);
-                                    $('#billingDiskon').prop('disabled', true);
-                                });
-                            } else {
-                                $('#overlay').hide();
-                                swal({
-                                    title: response.message,
-                                    type: 'error',
-                                    icon: 'error'
-                                });
+        function simpanData(finalize){
+            $('#overlay').show();
+            var form_data = $('#logTindakanForm').serialize();
+            $.ajax({
+                url: "{{ url('pendaftaran/billing/update') }}",
+                type: "POST",
+                data: form_data+"&finalize="+finalize,
+                success: function (response) {
+                    if (response.status) {
+                        $('#overlay').hide();
+                        swal({
+                            title: response.message,
+                            type: 'success',
+                            icon: 'success'
+                        }).then((Confirm) => {
+                            $( "#btn-form-tindakan" ).load(window.location.href + " #btn-form-tindakan" );
+                            if(response.final) {
+                                $('#logTindakanForm :input').prop('disabled', true);
+                                $('#billingBayar').prop('disabled', true);
+                                $('#billingDiskon').prop('disabled', true);
                             }
-                        }
-                    })
+                        });
+                    } else {
+                        $('#overlay').hide();
+                        swal({
+                            title: response.message,
+                            type: 'error',
+                            icon: 'error'
+                        });
+                    }
                 }
             })
         }
@@ -901,15 +914,13 @@
         }
     </script>
 
-    @if($logBilling->pembayaran_total==0 && $logBilling->pembayaran_diskon==0 && $logBilling->pembayaran_bersih==0 )
+    @if($logBilling->pembayaran_status != 'Done')
         <script>
             $('#billingBayar').prop('disabled', false);
-            $('#billingDiskon').prop('disabled', false);
         </script>
     @else
         <script>
             $('#billingBayar').prop('disabled', true);
-            $('#billingDiskon').prop('disabled', true);
         </script>
     @endif
 @endpush
