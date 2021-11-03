@@ -636,18 +636,13 @@
     var grandTotal = $('#billingGrandTotalAsli').val();
     var hargaSetelahDiskon = $('#billingSetelahDiskon').val();
     var bayar = numeral($('#billingBayar').val()).value();
+    var diskon = numeral($('#billingDiskon').val()).value();
+    var kembalian = bayar - numeral(hargaSetelahDiskon).value();
     if (hargaSetelahDiskon == 0) {
-      var diskon = 0;
       var hargaSetelahDiskon = grandTotal - diskon;
-    } else {
-      var diskon = grandTotal - hargaSetelahDiskon;
-      var hargaSetelahDiskon = $('#billingSetelahDiskon').val();
+      $('#billingSetelahDiskon').val(numeral(hargaSetelahDiskon).format('0,0'));
     }
-    $('#billingBayar').val(numeral(bayar).format('0,0'));
-    $('#billingGrandTotal').val(numeral(grandTotal).format('0,0'));
-    $('#billingSetelahDiskon').val(numeral(hargaSetelahDiskon).format('0,0'));
-    $('#billingDiskon').val(numeral(diskon).format('0,0'));
-    var kembalian = numeral(bayar).value() - (grandTotal - diskon);
+    var kembalian = numeral(bayar).value() - (Math.ceil((grandTotal - diskon) / 1000) * 1000);
     if (kembalian < 0) {
       $('#billingKembalian').val(numeral(kembalian).format('0,0'));
       $('#btn-simpan-billing').prop('disabled', true);

@@ -20,12 +20,16 @@
                                             <hr>
                                             @php
                                                 $subTotal[0] = 0;
+                                                $subTotalTindakan[0] = 0;
+                                                $totalDiskon[0] = 0;
                                             @endphp
                                         @else
                                             <input type="hidden" name="logPendaftaranId" value="{{ $id }}">
                                             @foreach($dataLog as $log_id => $log_type)
                                                 @php
                                                     $subTotal[$log_id] = 0;
+                                                    $subTotalTindakan[$log_id] = 0;
+                                                    $totalDiskon[$log_id] = 0;
                                                 @endphp
                                                 @if(in_array($log_id, $riwayatBillingLogId))
                                                     @if($log_type == 'Radiologi')
@@ -65,10 +69,13 @@
                                                             </thead>
                                                             <tbody>
                                                                 @php
-                                                                    $iterationtindakan = 1
+                                                                    $iterationtindakan = 1;
                                                                 @endphp
                                                                 @foreach($riwayatBilling as $dataBilling)
                                                                     @if($dataBilling->log_id == $log_id)
+                                                                        @php
+                                                                            $tarifAwal = ceil(($dataBilling->harga_jual + $dataBilling->jasa_medis) / 1000) * 1000;
+                                                                        @endphp
                                                                         <input type="hidden" name="logtindakanid[]" value="{{$dataBilling->id}}">
                                                                         <input type="hidden" name="logidpasien[]" value="{{$dataBilling->log_id}}">
                                                                         <tr>
@@ -147,7 +154,7 @@
                                                                                 @else
                                                                                 @if($log_type != 'Pendaftaran')
                                                                                     <td style="text-align: right; width: 80px;">
-                                                                                        {{ number_format($dataBilling->tarif_pembulatan) }}
+                                                                                        {{ number_format($tarifAwal) }}
                                                                                     </td>
                                                                                     <td style="text-align: center; width: 30px;">
                                                                                         {{ $dataBilling->jumlah }}
@@ -166,7 +173,9 @@
                                                                             @endif
                                                                         </tr>
                                                                         @php
+                                                                            $subTotalTindakan[$log_id] += $tarifAwal * $dataBilling->jumlah;
                                                                             $subTotal[$log_id] += $dataBilling->total_tarif;
+                                                                            $totalDiskon[$log_id] += $dataBilling->diskon_jasa_medis_rp + $dataBilling->diskon_laba_rp;
                                                                         @endphp
                                                                         <input type="hidden" name="subTotalPerLog[]" value="{{ $subTotal[$log_id] }}">
                                                                     @endif
@@ -350,8 +359,8 @@
                                                 @endif
                                             </div>
                                             @php
-                                                $grandTotal = array_sum($subTotal) + array_sum($totalFarmasi) + $subtotalBahan;
-                                                $diskon     = $grandTotal - $logBilling->pembayaran_diskon;
+                                                $grandTotal = array_sum($subTotalTindakan) + array_sum($totalFarmasi) + $subtotalBahan;
+                                                $diskon     = array_sum($totalDiskon);
                                                 $kembalian  = $logBilling->pembayaran_bersih - $logBilling->pembayaran_diskon;
                                             @endphp
                                             <div class="col-md-6">
@@ -366,7 +375,7 @@
                                                 <div class="form-group row">
                                                     <label for="billingDiskon" class="col-sm-4 col-form-label">Diskon (Rp)</label>
                                                     <div class="col-sm-8">
-                                                        <input type="text" name="billingDiskon" class="form-control rupiah" id="billingDiskon" min="0" value="{{ number_format($dataBilling->pembayaran_diskon==$grandTotal ? $diskon : 0) }}" @if(empty($riwayatBillingLogId)) disabled @endif onkeyup="updateTotalAkhir();">
+                                                        <input type="text" name="billingDiskon" class="form-control rupiah readonly" id="billingDiskon" readonly value="{{ number_format($diskon) }}" >
                                                     </div>
                                                 </div>
                                                 <div class="form-group row">
@@ -389,7 +398,7 @@
                                                     <label class="col-sm-4 col-form-label">Bayar Tunai (Rp)</label>
                                                     <div class="col-sm-8">
                                                         @if($logBilling->pembayaran_status == 'Done')
-                                                            <input type="text" name="billingBayar" class="form-control rupiah" id="billingBayar" min="0" value="{{ number_format($logBilling->pembayaran_bersih) }}" {{ empty($riwayatBillingLogId) ? 'disabled' : '' }}>
+                                                            <input type="text" name="billingBayar" class="form-control rupiah" id="billingBayar" value="{{ number_format($logBilling->pembayaran_tunai) }}" {{ empty($riwayatBillingLogId) ? 'disabled' : '' }}>
                                                         @else
                                                             <input type="text" name="billingBayar" class="form-control rupiah" id="billingBayar" min="0" onkeyup="updateTotalAkhir();" value="0" {{ empty($riwayatBillingLogId) ? 'disabled' : '' }}>
                                                         @endif
@@ -653,8 +662,7 @@
                     $('#fixed_cost').val(numeral(parseInt(response.data.fixed_cost)).format());
                     $('#laba').val(numeral(parseInt(response.data.laba)).format());
                     $('#jasa_medis').val(numeral(parseInt(response.data.jasa_medis)).format());
-                    $('#tarif_awal').val(numeral(parseInt(response.data.tarif)).format());
-                    $('#tarif_awal').val(numeral(parseInt(response.data.tarif)).format());
+                    $('#tarif_awal').val(numeral(parseInt(response.data.harga_jual) + parseInt(response.data.jasa_medis)).format());
                     $('#diskon_rsigm_pr').val(numeral(parseInt(response.data.diskon_laba_pr)).format());
                     $('#diskon_rsigm_rp').val(numeral(parseInt(response.data.diskon_laba_rp)).format());
                     $('#diskon_jasa_medis_pr').val(numeral(parseInt(response.data.diskon_jasa_medis_pr)).format());
@@ -790,12 +798,9 @@
         function updateTotalAkhir() {
             var billingGrandTotal   = numeral($('#billingGrandTotalAsli').val()).value();
             var billingDiskon       = numeral($('#billingDiskon').val()).value();
-            var hasilDiskon         = billingGrandTotal - billingDiskon;
-            $('#billingDiskon').val(numeral(billingDiskon).format('0,0'));
-            console.log('check2')
+            var hasilDiskon         = Math.ceil((billingGrandTotal - billingDiskon) / 1000) * 1000;
             $('#billingSetelahDiskon').val(numeral(hasilDiskon).format('0,0'));
             var bayar               = $('#billingBayar').val();
-            $('#billingBayar').val(numeral(bayar).format('0,0'));
             var kembalian = numeral(bayar).value() - (hasilDiskon);
             if (kembalian < 0) {
                 $('#billingKembalian').val(numeral(kembalian).format('0,0'));
@@ -899,13 +904,17 @@
             var check = document.getElementById("dengan_deposit").checked;
             if (check) {
                 saldo = numeral($('#saldo-info-mahasiswa').val()).value();
-                $('#billingBayarDeposit').val($('#billingSetelahDiskon').val());
+                if(numeral($('#billingBayarDeposit').val()).value() == 0) {
+                    $('#billingBayarDeposit').val($('#billingSetelahDiskon').val());
+                }
                 $('#transaksi-info-mahasiswa').val(numeral(saldo - numeral($('#billingSetelahDiskon').val()).value()).format());
                 $('#billingBayar').val(0);
                 $('.bayar-non-tunai').show();
                 $('.bayar-tunai').hide();
             } else {
-                $('#billingBayar').val(numeral($('#billingSetelahDiskon').val()).format());
+                if(numeral($('#billingBayar').val()).value() == 0) {
+                    $('#billingBayar').val(numeral($('#billingSetelahDiskon').val()).format());
+                }
                 $('#transaksi-info-mahasiswa').val($('#saldo-info-mahasiswa').val());
                 $('#billingBayarDeposit').val(0);
                 $('.bayar-non-tunai').hide();
