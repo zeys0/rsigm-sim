@@ -2,6 +2,7 @@
 
 namespace App\Repositories;
 
+use App\MasterDepartemen;
 use App\MasterDiagnosa;
 use App\MasterTindakan; 
 use Illuminate\Http\Request;
@@ -35,9 +36,25 @@ class MasterDataRepository
             return [
                 'value' => $tindakan['id'],
                 'label' => $tindakan['tindakan'],
-
             ];
         };
         return array_map($optionsMapper, $this->getAllTindakan()->toArray());
+    }
+
+    public function getAllDepartments()
+    {
+        return MasterDepartemen::all();
+    }
+
+    public function getAllDepartmentsAsOptions()
+    {
+        $optionsMapper = function ($departemen) {
+            return [
+                'value' => $departemen['id'],
+                'label' => $departemen['nama']
+            ];
+        };
+
+        return array_map($optionsMapper, $this->getAllDepartments()->toArray());
     }
 }

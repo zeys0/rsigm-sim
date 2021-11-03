@@ -85,13 +85,19 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-3">
+                            <div class="col-2">
+                                <div class="form-group">
+                                    <label for="departemen_id" class="form-label" style="text-align: left;">Departemen</label>
+                                    @include('components.forms.selects.departemen', ['name' => 'departemen_id', 'value' => ''])
+                                </div>
+                            </div>
+                            <div class="col-2">
                                 <div class="form-group">
                                     <label for="unit_id" class="form-label" style="text-align: left;">Poli/Unit</label>
                                     @include('components.forms.selects.unit', ['name' => 'unit_id', 'value' => ''])
                                 </div>
                             </div>
-                            <div class="col-5" style="padding-top: 30px;">
+                            <div class="col-4" style="padding-top: 30px;">
                                 <div class="form-group">
                                     <button type="button" id="btn-refresh" class="btn btn-default btn-border btn-round" onclick="refresh_data();">
                                         <i class="fas fa-search"></i> Cari
@@ -177,7 +183,8 @@
                     data:     {
                         'tanggal_awal' : $('#tanggal_awal').val(),
                         'tanggal_akhir': $('#tanggal_akhir').val(),
-                        'unit_id'      : $('#unit_id').val()
+                        'unit_id'      : $('#unit_id').val(),
+                        'departemen_id': $('#departemen_id').val()
                     }
                 },
                 columns: [
