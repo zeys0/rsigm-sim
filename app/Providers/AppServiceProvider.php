@@ -51,6 +51,13 @@ class AppServiceProvider extends ServiceProvider
         );
 
         View::composer(
+            'components.forms.selects.departemen',
+            function ($view) use ($masterDataRepository) {
+                $view->with('departemenList', $masterDataRepository->getAllDepartmentsAsOptions());
+            }
+        );
+
+        View::composer(
             'components.forms.selects.perawat',
             function ($view) use ($karyawanRepository) {
                 $view->with('perawatList', $karyawanRepository->getAllPerawatAsOptions());

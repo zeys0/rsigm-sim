@@ -697,6 +697,10 @@ class LaporanKeuanganController extends Controller
                 break;
         }
 
+        if ($request->departemen_id != null) {
+            $addFilters .= " AND e.id = $request->departemen_id ";
+        }
+
         if ($unit_id != null) {
             $addFilters .= " AND b.unit_id=$unit_id ";
         }
