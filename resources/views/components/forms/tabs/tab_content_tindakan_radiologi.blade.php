@@ -11,7 +11,6 @@
         <input type="hidden" name="rad_pasien_id" id="rad_pasien_id" value="{{ $riwayatPasien->pasien_id }}">
         <input type="hidden" name="rad_log_id" id="rad_log_id" value="{{ $riwayatPasien->log_id }}">
         <input type="hidden" name="rad_tarif_jenis_id" id="rad_tarif_jenis_id" value="{{ $data['tarif_jenis_id'] }}">
-        <input type="hidden" name="informasi_biaya_tindakan" id="informasi-biaya-tindakan" value="" />
         <input type="hidden" name="dokter_id" id="dokter_id" value="{{ $data['dokter_id'] }}" />
         <div class="form-group">
           <select name="tindakan_radiologi_id" id="tindakan_radiologi_id" class="form-control select2 teknik_radiologi" style="width: 100%;">
@@ -27,14 +26,14 @@
       </div>
       <div class="col-md-8">
         <div class="form-group">
-          <input type="number" id="jumlah-tindakan" name="jumlah" class="form-control" placeholder="Jumlah" min="1" value="1" onkeyup="tarifRadiologi()" onclick="tarifRadiologi()" />
+          <input type="number" id="jumlah_tindakan" name="jumlah" class="form-control" placeholder="Jumlah" min="1" value="1" onkeyup="tarifRadiologi()" onclick="tarifRadiologi()" />
         </div>
       </div>
     </div>
     <div class="row d-flex align-items-center text-right">
       <div class="col-md-12" style="padding-right: 20px;">
-        <input type="hidden" name="biaya_tindakan" id="biaya-tindakan" value="" />
-        <h4 id="detail-tarif-tindakan" class="mt-2" style="font-weight: bold;">Rp0</h4>
+        <input type="hidden" name="biaya_tindakan" id="biaya_tindakan" value="0" />
+        <h4 id="detail_tarif_tindakan" class="mt-2" style="font-weight: bold;">Rp. 0</h4>
       </div>
     </div>
     <div class="row mt-2">
@@ -91,7 +90,7 @@
 <script>
   $(document).ready(function () {
     $('#tindakan_radiologi_id').val(null).trigger('change');
-    setListPemeriksaanRadiologi($('#rad_tarif_jenis_id').val())
+    setListPemeriksaanRadiologi($('#rad_tarif_jenis_id').val());
   });
 
   $("#btn-simpan-tindakan-radiologi").on('click', function() {
@@ -118,14 +117,14 @@
           url: "{{ url('radiologi/insert_tindakan') }}",
           method: "POST",
           data: {
-            rad_log_pendaftaran_id: "{{ $riwayatPasien->log_pendaftaran_id }}",
-            rad_pasien_id: "{{ $riwayatPasien->pasien_id }}",
-            rad_log_id: "{{ $riwayatPasien->log_id }}",
+            log_pendaftaran_id: "{{ $riwayatPasien->log_pendaftaran_id }}",
+            pasien_id: "{{ $riwayatPasien->pasien_id }}",
+            log_id: "{{ $riwayatPasien->log_id }}",
             dokter_id: "{{ $data['dokter_id'] }}",
             tindakan_radiologi_id: $('#tindakan_radiologi_id').val(),
-            informasi_biaya_tindakan: $('#informasi-biaya-tindakan').val(),
-            jumlah: $('#jumlah-tindakan').val(),
-            biaya_tindakan: $('#biaya-tindakan').val(),
+            jenis_tarif_id: $('#rad_tarif_jenis_id').val(),
+            jenis_tarif_nama: '',
+            jumlah: $('#jumlah_tindakan').val()
           },
           headers: {
             "X-CSRF-TOKEN": "{{ csrf_token() }}"
@@ -210,37 +209,24 @@
     })
   });
 
-  function tarifRadiologi()
-  {
-    let tindakanId = $('#tindakan_radiologi_id').val();
-    let jumlah = $('#jumlah-tindakan').val();
-    $.ajax({
-      url: "{{ url('radiologi/detail_tindakan') }}",
-      method: "POST",
-      data: {
-        id: tindakanId,
-      },
-      headers: {
-        "X-CSRF-TOKEN": "{{ csrf_token() }}"
-      },
-      success: function(data) {
-        var biaya = parseInt(jumlah) * parseInt(data.tarif_pembulatan);
-        $('#informasi-biaya-tindakan').val(JSON.stringify(data));
-        $('#biaya-tindakan').val(biaya);
-        $('#detail-tarif-tindakan').html('Rp' + numeral(biaya).format())
-      },
-      error: function (data) {
-        swal({
-          title: 'Tarif tindakan belum disetting!',
-          type: 'warning',
-          icon: 'warning'
-        });
-        $('#detail-tarif-tindakan').val(0);
-        $('#informasi-biaya-tindakan').val('');
-        $('#jumlah-tindakan').val(1);
-      }
-    });
+  function tarifRadiologi() {
+    var biaya = parseInt($('#jumlah_tindakan').val()) * parseInt($('#detail_tarif_tindakan').val());
+    $('#biaya_tindakan').val(biaya);
+    $('#detail_tarif_tindakan').html('Rp. ' + numeral(biaya).format());
   };
+
+  $('#tindakan_radiologi_id').on('select2:select', function (e) {
+    var data = e.params.data;
+    if (data.tarif_pembulatan==null) {
+      $(this).val(null).trigger('change');
+      $('#detail_tarif_tindakan').val(0);
+      $('#jumlah_tindakan').val(1);
+    } else {
+      $('#detail_tarif_tindakan').val(data.tarif_pembulatan);
+      $('#jumlah_tindakan').val(1);
+    }
+    tarifRadiologi();
+  });
 </script>
 @endpush
 

@@ -635,11 +635,11 @@ class PendaftaranService
         }
     }
 
-    public function createTindakanRadiologi($pendaftaran_id, $tindakan_id, $pasien_id, $log_id, $jenis_tarif_id, $jenis_tarif_nama)
+    public function createTindakanRadiologi($pendaftaran_id, $tindakan_id, $pasien_id, $log_id, $jenis_tarif_id, int $jumlah = 0)
     {
         $masterTarif = MasterTarif::where('tindakan_id', '=', $tindakan_id)
-                        ->where('tarif_jenis_id', '=', $jenis_tarif_id)
-                        ->with('masterTindakan')->first();
+            ->where('tarif_jenis_id', '=', $jenis_tarif_id)
+            ->with('masterTindakan')->first();
         $pph = $masterTarif->jasa_medis / 2 * 0.05;
         $logTindakan = LogTindakan::create(
             [
@@ -653,7 +653,7 @@ class PendaftaranService
                 'keterangan'        => '',
                 'kode_tindakan'     => $masterTarif->masterTindakan->kode_tindakan,
                 'nama_tindakan'     => $masterTarif->masterTindakan->tindakan,
-                'nama_tarif_jenis'  => $jenis_tarif_nama,
+                'nama_tarif_jenis'  => $masterTarif->jenisTarif->nama_tarif_jenis,
                 'fixed_cost'        => $masterTarif->fixed_cost,
                 'variable_cost'     => $masterTarif->variable_cost,
                 'total_cost'        => $masterTarif->total_cost,
@@ -664,7 +664,8 @@ class PendaftaranService
                 'pph_rp'            => $pph,
                 'tarif'             => $masterTarif->tarif,
                 'tarif_pembulatan'  => $masterTarif->tarif_pembulatan,
-                'total_tarif'       => $masterTarif->tarif_pembulatan,
+                'jumlah'            => $jumlah,
+                'total_tarif'       => $jumlah * $masterTarif->tarif_pembulatan,
                 'user_id'           => Auth::user()->id
             ]
         );
@@ -679,7 +680,7 @@ class PendaftaranService
 
         return RiwayatPasien::where('log_pendaftaran_id', $pendaftaran_id)->where('log_type', 'Radiologi')->update(
             [
-                'total_cost' => $masterTarif->tarif_pembulatan
+                'total_cost' => $jumlah * $masterTarif->tarif_pembulatan
             ]
         );
     }
