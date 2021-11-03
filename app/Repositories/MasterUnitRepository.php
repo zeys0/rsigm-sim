@@ -20,7 +20,6 @@ class MasterUnitRepository
                 'label' => $unit['unit'],
             ];
         };
-
         return array_map($optionsMapper, $this->getAllUnit()->toArray());
     }
 }

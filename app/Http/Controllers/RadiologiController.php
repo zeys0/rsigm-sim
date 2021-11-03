@@ -8,6 +8,7 @@ use App\Repositories\LogRadiologiRepository;
 use App\Repositories\RiwayatPasienRepository;
 use App\Services\DatatableService;
 use App\Services\RadiologiService;
+use App\Services\PendaftaranService;
 use Illuminate\Http\Request;
 use App\MasterTindakan;
 use Yajra\DataTables\Facades\DataTables;
@@ -91,7 +92,7 @@ class RadiologiController extends Controller
         $rulesMessage = [
             'dokter_interpretasi.required' => 'Dokter Interpretasi tidak boleh kosong',
         ];
-        
+
         if ($request->hasFile('radiologi_image')) {
             $rules = array_merge(
                 $rules, [
@@ -443,22 +444,47 @@ class RadiologiController extends Controller
 
     public function getList(Request $request)
     {
-        $data = MasterTindakan::select('id', 'tindakan', 'tindakan as text')
-            ->with('selectMasterTarif')
-            ->where(DB::raw('UPPER(tindakan)'), 'like', '%' . strtoupper($request->q) . '%')
-            ->where('type', '=', 'Radiologi')
-            ->offset(0)
-            ->limit($request->page)
-            ->get();
+        $searchNama = strtoupper($request->q);
+        $searchJenisTarif = $request->tarif_jenis_id;
+        $searchLimit = $request->page;
+        $data = DB::select(
+            "SELECT a.id, a.kode_tindakan, a.tindakan AS `text`, b.tarif_pembulatan,c.nama_tarif_jenis
+            FROM master_tindakan a
+                LEFT JOIN (master_tarif b
+                INNER JOIN master_tarif_jenis c ON b.tarif_jenis_id=c.id)
+                ON a.id=b.tindakan_id AND b.tarif_jenis_id=$searchJenisTarif
+            WHERE a.`type`='Radiologi' AND UPPER(a.tindakan) LIKE '%$searchNama%'
+            LIMIT $searchLimit;"
+        );
 
         $result = new SelectOptionResponse($data);
         return $result->toResponse($request);
     }
 
-    public function insertTindakan(Request $request, RadiologiService $radiologiService)
+    public function insertTindakan(Request $request, PendaftaranService $pendaftaranService)
     {
-        $masterTarif = json_decode($request->informasi_biaya_tindakan);
-        $response = $radiologiService->createTindakanRadiologi($request, $masterTarif);
+        $insertTindakan = $pendaftaranService->createTindakanRadiologi(
+            $request->log_pendaftaran_id,
+            $request->tindakan_radiologi_id,
+            $request->pasien_id,
+            $request->log_id,
+            $request->jenis_tarif_id,
+            $request->jumlah
+        );
+
+        if ($insertTindakan) {
+            $response = [
+                'status' => true,
+                'message' => 'Simpan data sukses',
+                'notes' => ''
+            ];
+        } else {
+            $response = [
+                'status' => false,
+                'message' => 'Simpan data gagal',
+                'notes' => ''
+            ];
+        }
 
         return response()->json($response);
     }
