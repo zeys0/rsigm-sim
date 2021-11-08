@@ -36,6 +36,16 @@
       user-select: none;
       -webkit-user-select: none;
     }
+
+    input::placeholder{
+      color: rgb(199, 198, 198) !important;
+      font-weight: normal !important;
+    }
+
+    textarea::placeholder{
+      color: rgb(199, 198, 198) !important;
+      font-weight: normal !important;
+    }
   </style>
 @endsection
 
@@ -173,15 +183,36 @@
 
                 <ul class="nav nav-pills nav-secondary nav-pills-no-bd mb-1" id="pills-tab" role="tablist">
                   @foreach($logPendaftaran->log_rekam_medis as $rekamMedis)
-                  <li class="nav-item">
-                    <a class="nav-link"
-                        id="pills-tab-{{ $rekamMedis->id }}" data-toggle="pill" href="#" role="tab"
-                        aria-controls="pills-home-nobd" aria-selected="true"
-                        onclick="setFormActive(this); openRekamMedisDetail({{ $rekamMedis->id }});">
-                        {{ $rekamMedis->tipe }}
-                    </a>
-                  </li>
+                    <li class="nav-item">
+                      <a class="nav-link"
+                          id="pills-tab-{{ $rekamMedis->id }}" data-toggle="pill" href="#" role="tab"
+                          aria-controls="pills-home-nobd" aria-selected="true"
+                          onclick="setFormActive(this); openRekamMedisDetail({{ $rekamMedis->id }});">
+                          {{ $rekamMedis->tipe }}
+                      </a>
+                    </li>
                   @endforeach
+                  @if($logPendaftaran->logFarmasi !== null)
+                    <li class="nav-item">
+                      <a class="nav-link"
+                          id="pills-tab-{{ $logPendaftaran->logFarmasi->id }}" data-toggle="pill" href="#" role="tab"
+                          aria-controls="pills-home-nobd" aria-selected="true"
+                          onclick="setFormActive(this); openRekamMedisDetail({{ $logPendaftaran->logFarmasi->id }});">
+                          Farmasi
+                      </a>
+                    </li>
+                  @endif
+
+                  @if($logPendaftaran->logBilling !== null)
+                    <li class="nav-item">
+                      <a class="nav-link"
+                          id="pills-tab-{{ $logPendaftaran->logBilling->id }}" data-toggle="pill" href="#" role="tab"
+                          aria-controls="pills-home-nobd" aria-selected="true"
+                          onclick="setFormActive(this); openRekamMedisDetail({{ $logPendaftaran->logBilling->id }});">
+                          Billing
+                      </a>
+                    </li>
+                  @endif
               </ul>
             </div>
             <div class="col-12" id="formDetailRekamMedis"></div>
@@ -195,7 +226,7 @@
 @push('javascript')
 	<!-- javascript body here -->
   <script>
-    $( document ).ready(function() {
+    $(document).ready(function() {
       setFormAndButtonActive();
     });
 
@@ -215,6 +246,8 @@
         async: true,
         success: function (response) {
           $('#formDetailRekamMedis').html(response);
+          $.getScript('{{ asset("atlantis/js/plugin/parsleyjs/dist/parsley.min.js") }}');
+          $.getScript('{{ asset("js/jquery.form.js") }}');
           $('#overlay').hide();
         },
         error: function () {
@@ -228,12 +261,62 @@
       });
     }
 
-    function setFormActive(a) {
+    async function setFormActive(a) {
       window.localStorage.setItem('FormActive', $(a).attr('id'));
     };
 
-    function setButtonActive(a) {
+    async function setButtonActive(a) {
       window.localStorage.setItem('ButtonActive', $(a).attr('id'));
     };
+
+    function simpanRekamMedis() {
+      swal({
+          title: 'Simpan Data',
+          showLoaderOnConfirm: true,
+          buttons: {
+              cancel: {
+                  visible: true,
+                  text: 'Batal',
+                  className: 'btn btn-warning'
+              },
+              confirm: {
+                  text: 'Simpan',
+                  className: 'btn btn-success'
+              }
+          }
+      }).then((Simpan) => {
+          if (Simpan) {
+            $('#overlay').show();
+            $('#form-rekam-medis').ajaxForm({
+              success: function (response) {
+                $('#overlay').hide();
+                if (response.status == true) {
+                  setFormAndButtonActive();
+                  swal({
+                    title: response.message,
+                    type: 'success',
+                    icon: 'success'
+                  });
+                } else {
+                  swal({
+                    title: response.message,
+                    type: 'error',
+                    icon: 'error'
+                  });
+                }
+              },
+              error: function () {
+                swal({
+                  title: 'Transaksi Error',
+                  type: 'error',
+                  icon: 'error'
+                });
+              }
+            }).submit();
+          } else {
+              swal.close();
+          }
+      });
+    }
   </script>
 @endpush

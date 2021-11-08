@@ -80,12 +80,12 @@ class LogPendaftaran extends Model
 
     public function logFarmasi()
     {
-        return $this->hasMany('App\LogFarmasi', 'log_pendaftaran_id', 'id');
+        return $this->belongsTo('App\LogFarmasi', 'id', 'log_pendaftaran_id');
     }
 
     public function logBilling()
     {
-        return $this->hasMany('App\LogBilling', 'log_pendaftaran_id', 'id');
+        return $this->belongsTo('App\LogBilling', 'id', 'log_pendaftaran_id');
     }
 
     public function logTindakanOne()
@@ -100,6 +100,6 @@ class LogPendaftaran extends Model
 
     public function log_rekam_medis()
     {
-        return $this->hasMany('App\LogRekamMedis', 'log_pendaftaran_id', 'id')->orderBy('sort', 'asc');
+        return $this->hasMany('App\LogRekamMedis', 'log_pendaftaran_id', 'id')->orderBy('id', 'asc');
     }
 }

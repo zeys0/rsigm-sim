@@ -42,7 +42,9 @@ Route::group(
     function () {
         Route::prefix('logRekamMedis')->group(
             function () {
-                Route::get('detail/{id}', 'LogRekamMedisController@detailRekamMedis');
+                Route::post('/update', 'LogRekamMedisController@update');
+                Route::post('/create', 'LogRekamMedisController@store');
+                Route::get('detail/{id}', 'LogRekamMedisController@show');
                 Route::get('/{id}', 'LogRekamMedisController@index');
             }
         );

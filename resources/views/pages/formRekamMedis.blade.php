@@ -13,24 +13,11 @@
         @endif
       </div>
       <div class="card-body">
-        <form id="form-{{$logRekamMedis->id}}" method="POST" action="{{ url('igd/update') }}">
+        <form id="form-rekam-medis" data-parsley-validate method="POST" action="{{ action('LogRekamMedisController@update') }}">
           {{ csrf_field() }} {{ method_field('POST') }}
-          <input type="hidden" name="igd_id" value="{{ $logRekamMedis->id }}">
+          <input type="hidden" name="rekam_medis_id" value="{{ $logRekamMedis->id }}">
           <input type="hidden" name="pasien_id" value="{{ $logRekamMedis->pasien_id }}">
           <input type="hidden" name="log_pendaftaran_id" value="{{ $logRekamMedis->log_pendaftaran_id }}">
-
-          <!--
-          [
-            'form'          => $formRekamMedis,
-            'data'          => json_decode($logRekamMedis->information, true),
-            'dataTindakan'  => $logRekamMedis->tindakan,
-            'logRekamMedis' => $logRekamMedis,
-            'finalisasi'    => $logRekamMedis,
-            'dataMukosa'    => [],
-            'dataResep'     => [],
-            'dataOdontogram'=> []
-          ]
-          -->
 
           <div class="row">
             <!-- tab-nav-side -->
@@ -59,11 +46,6 @@
               <div class="tab-content" id="pills-tabContent" style="border: 1px solid #ebedf2; margin-top: 0px !important; padding-top: 10px !important; padding-bottom: 10px !important; box-shadow: 0px 5px 10px 0px rgba(69,65,78,0.1)">
                   @foreach ($formRekamMedis as $tabName => $tab)
                     @if ($tab['type'] == 'normal')
-                      <!-- [
-                        'tab' => $tab['content'],
-                        'tabIndex' => $loop->index,
-                        'data' => $information,
-                      ] -->
                       <div class="tab-pane fade {{ $loop->index == 0 ? 'show active' : '' }}" id="area-tab-{{ $loop->index }}-{{ $logRekamMedis->id }}" role="tabpanel" style="min-height: 300px;">
                         <div class="row">
                           @foreach ($tab['content'] as $column)
@@ -94,11 +76,6 @@
                         </div>
                       @endforeach
                     </div>
-                      <!-- [
-                        'tab' => $tab['content'],
-                        'tabIndex' => $loop->index,
-                        'data' => $information,
-                      ] -->
                     @elseif ($tab['type'] == 'table')
                       @include('components.forms.tabs.tab_content_table', [
                         'tab' => $tab['content'],
@@ -142,6 +119,18 @@
                 </div>
             </div>
             <!-- tab-content -->
+          </div>
+
+          <div class="row">
+            <div class="col-md-12">
+              <div class="form-group form-inline" style="margin-top: 20px; justify-content: space-between;">
+                  <div>
+                    <button type="button" class="btn btn-lg btn-warning" onclick="">Reset</button>
+                    <button type="button" class="btn btn-lg btn-secondary" onclick="simpanRekamMedis();">Simpan</button>
+                  </div>
+                  <button type="button" class="btn btn-lg btn-success" onclick="">Finalisasi</button>
+              </div>
+            </div>
           </div>
         </form>
         <div class="col-md-12 col-12">
