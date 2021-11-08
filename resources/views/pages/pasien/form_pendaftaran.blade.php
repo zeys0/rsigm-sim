@@ -477,7 +477,7 @@
                   <input type="hidden" value="{{ $unitRawatInap->id ?? 0  }}" name="rawat_inap" id="rawat_inap" disabled>
                   <input type="hidden" value="{{ $unitKlinikIntegrasi->id ?? 0 }}" name="klinik_integrasi" id="klinik_integrasi" disabled>
                   <input type="hidden" value="{{ $unitRadiologi->id ?? 0 }}" name="radiologi" id="radiologi" disabled>
-                  <input type="hidden" id="rujukan_jenis_tarif_id" name="rujukan_jenis_tarif_id" value="1">
+                  <input type="hidden" value="{{ $unitRadiologi->tarif_jenis_id ?? 0 }}" id="radiologi_jenis_tarif_id" name="radiologi_jenis_tarif_id">
                   <input type="hidden" value="false" name="instalasi_pasien_luar" id="instalasi_pasien_luar">
 
                   <div class="form-group form-inline" id="option_teknik_radiologi">
@@ -1201,7 +1201,7 @@
 
     $(document).ready(function () {
         $('#instalasi_id').val("{{ $id }}");
-        setListPemeriksaanRadiologi($('#rujukan_jenis_tarif_id').val());
+        setListPemeriksaanRadiologi($('#radiologi_jenis_tarif_id').val());
     });
 
     $('#option_unit').hide();
@@ -2602,7 +2602,7 @@
             <button type="button" class="btn btn-sm btn-danger ml-2 btn-delete-pemeriksaan-radiologi" style="height: 40px; margin-bottom: 10px;"><i class="fas fa-trash"></i></button>
           </div>
         `);
-        setListPemeriksaanRadiologi($('#rujukan_jenis_tarif_id').val());
+        setListPemeriksaanRadiologi($('#radiologi_jenis_tarif_id').val());
       });
 
       $(document).on('click', '.btn-delete-pemeriksaan-radiologi', function() {
