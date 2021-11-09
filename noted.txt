@@ -9,7 +9,7 @@ insert into log_rekam_medis (
   sort, user_id, referensi_id, created_at, updated_at, deleted_at
 )
 (select
-    a.log_pendaftaran_id, concat('Oral Screening - ', a.tipe_pasien ) as tipe, a.`datetime`, c.instalasi_id, c.unit_id,
+    a.log_pendaftaran_id, concat('Oral Screening - ', a.tipe_pasien ) as tipe, a.`datetime`, c.instalasi_id, b.unit_id,
     a.dokter_id, a.pasien_id, a.information, b.total_cost, a.`status`,
     b.sort_riwayat_pasien, a.user_id, a.id, a.created_at, a.updated_at, a.deleted_at
   from log_oral_screening a
@@ -29,7 +29,7 @@ insert into log_rekam_medis (
   sort, user_id, referensi_id, created_at, updated_at, deleted_at
 )
 (select
-    a.log_pendaftaran_id, 'Spesialis', a.`datetime`, c.instalasi_id, c.unit_id,
+    a.log_pendaftaran_id, 'Spesialis', a.`datetime`, c.instalasi_id, b.unit_id,
     a.dokter_id, a.pasien_id, a.information, b.total_cost, a.`status`,
     b.sort_riwayat_pasien, a.user_id, a.id, a.created_at, a.updated_at, a.deleted_at
   from log_spesialis a

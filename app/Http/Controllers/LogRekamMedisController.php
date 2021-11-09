@@ -28,10 +28,13 @@ use App\LogKlinikIntegrasi;
 use App\LogTindakan;
 use App\Models\LogType;
 
+use Carbon\Carbon;
+
 use Datatables;
 use DB;
 use View;
 use Auth;
+
 
 class LogRekamMedisController extends Controller
 {
@@ -517,6 +520,97 @@ class LogRekamMedisController extends Controller
         }
 
         return view('pages.pasien.form_kunjungan_pasien', compact('form', 'riwayatPasienList', 'unitList', 'logPendaftaran', 'teknikRadiologiList', 'logFarmasi', 'logBilling', 'tipe'));
+    }
+
+    public function kunjungan(Request $request)
+    {
+        return view('pages.dataKunjunganPasien');
+    }
+
+    public function kunjunganData(Request $request)
+    {
+        $tanggalAwal    = date('Y-m-d', strtotime($request->tanggal_awal));
+        $tanggalAkhir   = date('Y-m-d', strtotime($request->tanggal_akhir));
+        $pasienType     = $request->pasien_type;
+
+        // $dataPendaftaranPasien = LogPendaftaran::whereDate('datetime', '>=', $tanggalAwal)
+        //     ->whereDate('datetime', '<=', $tanggalAkhir)
+        //     ->where(function ($query) use ($pasienType) {
+        //         if ($pasienType != 'all') {
+        //             $query->where('pasien_type', $pasienType);
+        //         }
+        //     })
+        //     ->with('pasien:id,pasien_type,nomor_rm,nama')
+        //     ->with('master_instalasi:id,nama');
+        $dataPendaftaranPasien = LogPendaftaran::where(function ($query) use ($pasienType) {
+                if ($pasienType != 'all') {
+                    $query->where('pasien_type', $pasienType);
+                }
+            })
+            ->with('pasien:id,pasien_type,nomor_rm,nama')
+            ->with('master_instalasi:id,nama');
+
+        return Datatables::of($dataPendaftaranPasien)
+            ->addColumn(
+                'tanggal_masuk',
+                function ($dataPendaftaranPasien) {
+                    return Carbon::parse($dataPendaftaranPasien->datetime)->locale('id')->isoFormat('Do MMMM YYYY');
+                }
+            )
+            ->addColumn(
+                'instalasi',
+                function ($dataPendaftaranPasien) {
+                    $resultList             = '<b><u>' . $dataPendaftaranPasien->master_instalasi->nama . '</u></b><br>';
+                    foreach ($dataPendaftaranPasien->log_rekam_medis as $riwayatPasienList) {
+                        if ($riwayatPasienList->log_type <> 'Pendaftaran') {
+                            if ($riwayatPasienList->log_status == 'Ready') {
+                                $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->master_unit->unit . '<br>';
+                            } else {
+                                $resultList .= '<i class="fas fa-check-square" style="color: #0b690b;"></i> ' . $riwayatPasienList->master_unit->unit . '<br>';
+                            }
+                        }
+                    }
+                    return $resultList;
+                }
+            )
+            ->addColumn(
+                'action',
+                function ($dataPendaftaranPasien) {
+                    // return  '<a class="btn btn-xs btn-round btn-success btn-trig"
+                    //                 data-id="'              . $dataPendaftaranPasien->pasien->id . '"
+                    //                 data-iddaftar= "'       . $dataPendaftaranPasien->id . '"
+                    //                 data-nopendaftaran="'   . $dataPendaftaranPasien->nomor_pendaftaran . '"
+                    //                 data-norm="'            . $dataPendaftaranPasien->pasien->nomor_rm . '"
+                    //                 data-tglpendaftaran="'  . $dataPendaftaranPasien->created_at . '"
+                    //                 data-tgllhr="'          . $dataPendaftaranPasien->pasien->tanggal_lahir . '"
+                    //                 data-nama="'            . $dataPendaftaranPasien->pasien->nama . '"
+                    //                 data-kelamin="'         . $dataPendaftaranPasien->pasien->kelamin . '"
+                    //                 data-nikah="'           . $dataPendaftaranPasien->pasien->status_pernikahan . '"
+                    //                 data-telp="'            . $dataPendaftaranPasien->pasien->telp . '"
+                    //                 data-alamat="'          . $dataPendaftaranPasien->pasien->alamat . '"
+                    //                 data-kelurahan="'       . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : $dataPendaftaranPasien->pasien->kelurahan_nama) . '"
+                    //                 data-kecamatan="'       . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : $dataPendaftaranPasien->pasien->kecamatan_nama) . '"
+                    //                 data-kota="'            . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : $dataPendaftaranPasien->pasien->kota_nama) . '"
+                    //                 data-provinsi="'        . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : $dataPendaftaranPasien->pasien->provinsi_nama) . '"
+                    //                 data-type="'            . $dataPendaftaranPasien->pasien_type . '"
+                    //                 data-instalasi="'       . strtolower($dataPendaftaranPasien->master_instalasi->nama) . '"
+                    //                 >
+                    //             <i class="la flaticon-search-2"></i>
+                    //         </a>';
+                    return  '<a class="btn btn-xs btn-round btn-success btn-trig" data-iddaftar= "' . $dataPendaftaranPasien->id . '">
+                                <i class="la flaticon-search-2"></i>
+                            </a>';
+                }
+            )
+            ->addColumn(
+                'nomor_rm',
+                function ($dataPendaftaranPasien) {
+                    return $dataPendaftaranPasien->pasien->nomor_rm;
+                }
+            )
+            ->addIndexColumn()
+            ->rawColumns(['action', 'instalasi'])
+            ->make(true);
     }
 
 }
