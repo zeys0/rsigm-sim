@@ -94,10 +94,28 @@ Route::group(
             }
         );
 
+        Route::prefix('rekanan')->group(
+            function () {
+                Route::get('/', 'RekananDentalController@index');
+                Route::post('store', 'RekananDentalController@store');
+                Route::post('update', 'RekananDentalController@update');
+                Route::post('delete', 'RekananDentalController@destroy');
+                Route::post('data', 'RekananDentalController@data');
+            }
+        );
+
         Route::prefix('dashboard')->group(
             function () {
                 Route::get('countData', 'DashboardController@headerCount');
                 Route::post('countPengunjung', 'DashboardController@pengunjungHarian');
+            }
+        );
+
+        Route::prefix('dental')->group(
+            function () {
+                Route::get('', 'DentalController@list');
+                Route::get('pendaftaran', 'DentalController@index');
+                Route::post('store', 'DentalController@store');
             }
         );
 

@@ -111,7 +111,7 @@ class LogRadiologiRepository implements LogRepository
 
 
 
-    public function create(int $pendaftaranId, int $userId, int $pasienId, ?array $detail, $pasienType = 'pasien')
+    public function create(int $pendaftaranId, int $userId, int $pasienId, ?array $detail, $pasienType = 'pasien', int $jenisTarifId = 1)
     {
         return LogRadiologi::create(
             array_merge(
@@ -122,7 +122,8 @@ class LogRadiologiRepository implements LogRepository
                     'pasien_id' => $pasienId,
                     'information' => json_encode(array()),
                     'status' => StatusTransaksi::READY,
-                    'pasien_type' => $pasienType
+                    'pasien_type' => $pasienType,
+                    'tarif_jenis_id' => $jenisTarifId
                 ],
                 $detail
             )
@@ -177,7 +178,7 @@ class LogRadiologiRepository implements LogRepository
 
         $idLogTindakan = LogTindakan::where('log_id', '=', $logRadiologiId)
             ->where('log_type', '=', 'Radiologi')->pluck('id');
-        
+
         foreach ($idLogTindakan as $log_tindakan_id) {
             LogTindakanKaryawan::where('log_tindakan_id', '=', $log_tindakan_id)
                 ->update(

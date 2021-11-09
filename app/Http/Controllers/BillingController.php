@@ -113,7 +113,7 @@ class BillingController extends Controller
                                     'pembayaran_debit_bank' => 'Deposit',
                                     'pembayaran_tunai' => CustomHelpers::parseNumber($request->billingBayar),
                                     'pembayaran_debit_nominal' => CustomHelpers::parseNumber($request->billingBayarDeposit),
-                                    'pembayaran_status' => 'Done'
+                                    'pembayaran_status' => $request->finalize == 1 ? 'Done' : 'Ready'
                                 ]
                             );
 
@@ -140,7 +140,7 @@ class BillingController extends Controller
                                     'pembayaran_debit_bank' => '',
                                     'pembayaran_tunai' => CustomHelpers::parseNumber($request->billingBayar),
                                     'pembayaran_debit_nominal' => CustomHelpers::parseNumber($request->billingBayarDeposit),
-                                    'pembayaran_status' => 'Done'
+                                    'pembayaran_status' => $request->finalize == 1 ? 'Done' : 'Ready'
                                 ]
                             );
                         }
@@ -157,45 +157,48 @@ class BillingController extends Controller
                         LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
                             [
                                 'pembayaran_total' => CustomHelpers::parseNumber($request->billingGrandtotal),
-                                'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
-                                'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingBayar),
-                                'pembayaran_status' => 'Done'
+                                'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingDiskon),
+                                'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
+                                'pembayaran_tunai' => CustomHelpers::parseNumber($request->billingBayar),
+                                'pembayaran_status' => $request->finalize == 1 ? 'Done' : 'Ready'
                             ]
                         );
                     }
 
-                    $logType = RiwayatPasien::select('log_type')->where('log_pendaftaran_id', '=', $request->logPendaftaranId)->get();
-                    foreach ($logType as $tipe_log) {
-                        switch ($tipe_log->log_type) {
-                            case "Rawat Inap":
-                                LogRawatInap::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-                                    [
-                                        'status' => 'Done'
-                                    ]
-                                );
-                                break;
-                            case "Spesialis":
-                                LogSpesialis::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-                                    [
-                                        'status' => 'Done'
-                                    ]
-                                );
-                                break;
-                            case "IGD":
-                                LogIgd::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-                                    [
-                                        'status' => 'Done'
-                                    ]
-                                );
-                                break;
-                            default:
+                    if($request->finalize == 1) {
+                        $logType = RiwayatPasien::select('log_type')->where('log_pendaftaran_id', '=', $request->logPendaftaranId)->get();
+                        foreach ($logType as $tipe_log) {
+                            switch ($tipe_log->log_type) {
+                                case "Rawat Inap":
+                                    LogRawatInap::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                                        [
+                                            'status' => 'Done'
+                                        ]
+                                    );
+                                    break;
+                                case "Spesialis":
+                                    LogSpesialis::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                                        [
+                                            'status' => 'Done'
+                                        ]
+                                    );
+                                    break;
+                                case "IGD":
+                                    LogIgd::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                                        [
+                                            'status' => 'Done'
+                                        ]
+                                    );
+                                    break;
+                                default:
+                            }
                         }
+                        RiwayatPasien::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->where('log_type', '!=', 'Radiologi')->where('log_type', '!=', 'Oral Screening')->update(
+                            [
+                                'log_status' => 'Done'
+                            ]
+                        );
                     }
-                    RiwayatPasien::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->where('log_type', '!=', 'Radiologi')->where('log_type', '!=', 'Oral Screening')->update(
-                        [
-                            'log_status' => 'Done'
-                        ]
-                    );
                 }
 
                 // invoice pdf
@@ -225,7 +228,8 @@ class BillingController extends Controller
                 DB::commit();
                 $response = [
                     'status'    => true,
-                    'message'   => 'Berhasil mengedit data'
+                    'message'   => 'Berhasil mengedit data',
+                    'final'     => $request->finalize == 1 ? true : false
                 ];
             } catch (\Exception $e) {
                 DB::rollback();
@@ -445,7 +449,7 @@ class BillingController extends Controller
             }
         }
 
-        $hargaSetelahDiskon = $totalHargaTindakan - ($totalHargaTindakan - $data['data']->logBilling->pembayaran_diskon);
+        $hargaSetelahDiskon = $data['data']->logBilling->pembayaran_bersih;
 
         $data['data']->totalTindakan = $totalHargaTindakan;
         $data['data']->totalFarmasi = $totalHargaFarmasi;
