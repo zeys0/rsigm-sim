@@ -453,7 +453,9 @@ class RadiologiController extends Controller
                 LEFT JOIN (master_tarif b
                 INNER JOIN master_tarif_jenis c ON b.tarif_jenis_id=c.id)
                 ON a.id=b.tindakan_id AND b.tarif_jenis_id=$searchJenisTarif
-            WHERE a.`type`='Radiologi' AND UPPER(a.tindakan) LIKE '%$searchNama%'
+            WHERE a.`type`='Radiologi' AND UPPER(a.tindakan) LIKE '%$searchNama%' AND
+                a.deleted_at is null
+            ORDER BY a.tindakan
             LIMIT $searchLimit;"
         );
 
