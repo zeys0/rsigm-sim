@@ -642,7 +642,7 @@ class PendaftaranService
         }
     }
 
-    public function createTindakanRadiologi($pendaftaran_id, $tindakan_id, $pasien_id, $log_id, $jenis_tarif_id, int $jumlah = 0)
+    public function createTindakanRadiologi($pendaftaran_id, $tindakan_id, $pasien_id, $log_id, $jenis_tarif_id, int $jumlah = 1)
     {
         $masterTarif = MasterTarif::where('tindakan_id', '=', $tindakan_id)
             ->where('tarif_jenis_id', '=', $jenis_tarif_id)
