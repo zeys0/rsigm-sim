@@ -262,7 +262,14 @@ class PendaftaranService
                 if ($checkTarif>0) {
                     $log_id = $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->radiologi, $request, $request->pasienType);
                     for ($index = 0, $total = count($request->jenis_pemeriksaan_radiologi); $index < $total; $index++) {
-                        $this->createTindakanRadiologi($pendaftaranId, $request->jenis_pemeriksaan_radiologi[$index], $pasienId, $log_id->log_id);
+                        $this->createTindakanRadiologi(
+                            $pendaftaranId,
+                            $request->jenis_pemeriksaan_radiologi[$index],
+                            $pasienId,
+                            $log_id->log_id,
+                            $request->rujukan_jenis_tarif_id,
+                            1
+                        );
                     }
                 } else {
                     dd('Tarif belum tersetting');
