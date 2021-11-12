@@ -173,7 +173,7 @@
                 sort:       true, 
                 processing: true,
                 serverSide: true,
-                order:      [],
+                order:      [1, 'DESC'],
                 ajax: {
                     headers:  {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
