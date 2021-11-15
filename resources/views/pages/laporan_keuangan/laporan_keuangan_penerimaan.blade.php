@@ -173,7 +173,7 @@
                 sort:       true, 
                 processing: true,
                 serverSide: true,
-                order:      [],
+                order:      [1, 'DESC'],
                 ajax: {
                     headers:  {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -213,10 +213,11 @@
             var tanggal_awal  = $('#tanggal_awal').val(); 
             var tanggal_akhir = $('#tanggal_akhir').val();
             var unit_id = $('#unit_id').val();
+            var departemen_id = $('#departemen_id').val();
             if (unit_id == null) {
                 unit_id = '';
             }
-            window.location = '{{ url("laporanKeuangan/penerimaan/dataExcel?") }}' + 'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&unit_id=' + unit_id;
+            window.location = '{{ url("laporanKeuangan/penerimaan/dataExcel?") }}' + 'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&unit_id=' + unit_id + '&departemen_id=' + departemen_id;
         }
 
         function exportPdf() {
@@ -224,6 +225,7 @@
             var tanggal_awal  = $('#tanggal_awal').val();
             var tanggal_akhir = $('#tanggal_akhir').val();
             var unit_id = $('#unit_id').val();
+            var departemen_id = $('#departemen_id').val();
             if (unit_id == null) {
                 unit_id = '';
             }
@@ -231,7 +233,7 @@
             var status_finalisasi = 'All';
 
             window.open ('{{ url("laporanKeuangan/penerimaan/dataPdf?") }}' +  
-            'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&status_finalisasi=' + status_finalisasi + '&unit_id=' + unit_id);
+            'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&status_finalisasi=' + status_finalisasi + '&unit_id=' + unit_id + '&departemen_id=' + departemen_id);
         }
     </script>
 @endpush
