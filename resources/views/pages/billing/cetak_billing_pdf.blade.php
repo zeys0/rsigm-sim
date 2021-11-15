@@ -125,7 +125,7 @@
             <td style="width: 80px; text-align: right; padding: 5px;">{{ number_format($dataTindakan->total_tarif) }}</td>
         </tr>
         @php
-        $subTotal += $dataTindakan->total_tarif * $dataTindakan->jumlah;
+        $subTotal += $dataTindakan->total_tarif;
         @endphp
         @endforeach
         <tr>
