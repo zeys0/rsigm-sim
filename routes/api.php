@@ -10,6 +10,6 @@ Route::group(
     function(){
         Route::post( 'login', 'AuthController@login' );
         route::get( 'home', 'ApiController@home' );
-        Route::get( 'getDataPasien', 'ApiPublicController@getDataPasien' );
+        Route::get( 'searchPatient', 'ApiPublicController@getDataPasien' );
     }
 );
