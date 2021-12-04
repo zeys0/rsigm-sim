@@ -25,10 +25,12 @@
             </td>
         </tr>
         <tr>
-            <td colspan="3" style="font-size: 9px;">{{ substr($data->alamat,0,70) }}</td>
+            <td colspan="3" style="font-size: 8px;">
+                {{ strlen($data->alamat) > 65 ? substr($data->alamat,0,65)."..." : $data->alamat}}
+            </td>
         </tr>
         <tr>
-            <td colspan="3">
+            <td colspan="3" style="font-size: 8px;">
                 <?php $bday = new DateTime($data->tanggal_lahir); // Your date of birth
                 $today = new Datetime(date('m.d.y'));
                 $diff = $today->diff($bday);

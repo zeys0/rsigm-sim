@@ -183,7 +183,7 @@ class PasienController extends Controller
         }
         if ($nomor_pendaftaran == null) {
             $data['data']->check_nomor_pendaftaran = false;
-            $data['data']->nomor_pendaftaran = "Nomor pendaftaran tidak terdaftar";
+            $data['data']->nomor_pendaftaran = "Tidak terdaftar";
         } else {
             $data['data']->check_nomor_pendaftaran = true;
             $data['data']->nomor_pendaftaran = $nomor_pendaftaran->nomor_pendaftaran;
