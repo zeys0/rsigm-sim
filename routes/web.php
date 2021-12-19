@@ -1,4 +1,6 @@
 <?php
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
 
 Route::get('/', 'HomeController@home');
 
@@ -178,6 +180,16 @@ Route::group(
                                 Route::post('data', 'PasienPekerjaanController@data');
                                 Route::put('update/{id}', 'PasienPekerjaanController@update');
                                 Route::delete('delete/{id}', 'PasienPekerjaanController@destroy');
+                            }
+                        );
+
+                        Route::prefix('pasienJenis')->group(
+                            function () {
+                                Route::get('/', 'PasienJenisController@index');
+                                Route::post('store', 'PasienJenisController@store');
+                                Route::post('data', 'PasienJenisController@data');
+                                Route::put('update/{id}', 'PasienJenisController@update');
+                                Route::delete('delete/{id}', 'PasienJenisController@destroy');
                             }
                         );
 
