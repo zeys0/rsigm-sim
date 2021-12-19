@@ -16,7 +16,7 @@ class PasienAddColumnPasienJenisId extends Migration
         Schema::table(
             'pasien',
             function (Blueprint $table) {
-                $table->bigInteger('pasien_jenis_id')->nullable()->index();
+                $table->bigInteger('pasien_jenis_id')->nullable()->index()->after('id');
             }
         );
     }

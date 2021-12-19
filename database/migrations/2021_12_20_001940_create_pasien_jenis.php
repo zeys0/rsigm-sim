@@ -18,6 +18,7 @@ class CreatePasienJenis extends Migration
             function (Blueprint $table) {
                 $table->bigIncrements('id');
                 $table->string('nama_pasien_jenis');
+                $table->text('keterangan_pasien_jenis')->nullable();
                 $table->timestamps();
                 $table->softDeletes();
             }
