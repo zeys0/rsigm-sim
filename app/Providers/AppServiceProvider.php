@@ -12,8 +12,10 @@ use App\Repositories\MasterUnitRepository;
 use App\Repositories\MasterJenisTarifRepository;
 use Illuminate\Support\ServiceProvider;
 use App\Services\MasterDataService;
-use View;
-use Auth;
+use Illuminate\Support\Facades\View;
+use Illuminate\Support\Facades\Auth;
+
+use App\PasienJenis;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -26,14 +28,14 @@ class AppServiceProvider extends ServiceProvider
      * Bootstrap any application services.
      */
     public function boot(
-        KaryawanRepository $karyawanRepository, 
-        MasterUnitRepository $masterUnitRepository, 
+        KaryawanRepository $karyawanRepository,
+        MasterUnitRepository $masterUnitRepository,
         MahasiswaRepository $mahasiswaRepository,
-        LogRadiologiRepository $logRadiologiRepository, 
-        MasterDataService $masterDataService, 
-        MasterDataRepository $masterDataRepository, 
-        MasterObatRepository $masterObatRepository, 
-        MasterJenisTarifRepository $masterJenisTarifRepository, 
+        LogRadiologiRepository $logRadiologiRepository,
+        MasterDataService $masterDataService,
+        MasterDataRepository $masterDataRepository,
+        MasterObatRepository $masterObatRepository,
+        MasterJenisTarifRepository $masterJenisTarifRepository,
         SidebarAuthRepository $sidebarAuthRepository)
     {
         View::composer(
@@ -210,6 +212,13 @@ class AppServiceProvider extends ServiceProvider
             'pages.radiologi.teknikRadiologi',
             function ($view) use ($masterJenisTarifRepository) {
                 $view->with('jenisTarifList', $masterJenisTarifRepository->getAllJenisTarif());
+            }
+        );
+
+        View::composer(
+            'pages.pasien.form_pendaftaran',
+            function ($view) {
+                $view->with('dataPasienJenis', PasienJenis::orderBy('nama_pasien_jenis')->get());
             }
         );
     }
