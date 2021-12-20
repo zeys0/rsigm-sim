@@ -161,6 +161,7 @@ class PasienRepository
         $ktp = ($pasienLama->jn_idn == 'ktp') ? abs($pasienLama->no_idn) : '0';
         return Pasien::create(
             [
+                'pasien_jenis_id' => $request->pasien_jenis_id,
                 'pasien_type' => $request->pasienType,
                 'nama' => $pasienLama->nm,
                 'nomor_rm' => $pasienLama->kd,
