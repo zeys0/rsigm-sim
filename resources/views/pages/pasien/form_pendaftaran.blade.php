@@ -1192,6 +1192,14 @@
                   var notification = checkSaldo(response.deposit);
 
                   $('#infoMahasiswa').html(infoMahasiswa + notification);
+                  if(response.tunggakan_kunjungan.length) {
+                    swal({
+                      title: "Masih ada data kunjungan yang belum lunas!",
+                      text: "Dokter Gigi Muda atas nama " + response.name + " masih ada kunjungan yang belum terbayarkan, sehingga tidak bisa melakukan pendaftaran lagi.",
+                      type: 'error',
+                      icon: 'error',
+                    });
+                  };
                 }
               });
       } else {
