@@ -1195,7 +1195,7 @@
                   if(response.tunggakan_kunjungan.length) {
                     swal({
                       title: "Masih ada data kunjungan yang belum lunas!",
-                      text: "Dokter Gigi Muda atas nama " + response.name + " masih ada kunjungan yang belum terbayarkan, sehingga tidak bisa melakukan pendaftaran lagi.",
+                      text: "Dokter Gigi Muda atas nama " + response.name + " Masih Ada Kunjungan yang Belum Terbayarkan, Mohon untuk Melakukan Pembayaran Terlebih Dahulu, Terima Kasih",
                       type: 'error',
                       icon: 'error',
                     });
