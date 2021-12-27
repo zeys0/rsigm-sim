@@ -89,8 +89,8 @@ class Karyawan extends Model
                 "SELECT a.id, a.username, a.name, a.email, a.tipe, a.deposit,
                     b.sebagai, c.total_tarif, d.log_status
                 FROM users a INNER JOIN log_tindakan_karyawan b ON a.id=b.karyawan_id
-                    INNER JOIN log_tindakan c ON b.log_tindakan_id=c.id
-                    INNER JOIN riwayat_pasien d ON d.log_type='Billing'
+                    INNER JOIN log_tindakan c ON b.log_tindakan_id=c.id AND c.created_at>='2021-12-23'
+                    INNER JOIN riwayat_pasien d ON d.log_type='Billing' AND d.created_at>='2021-12-23'
                         AND c.log_pendaftaran_id=d.log_pendaftaran_id
                         AND d.log_status='Ready'
                 WHERE a.tipe='Mahasiswa' AND a.id=$findId;"
