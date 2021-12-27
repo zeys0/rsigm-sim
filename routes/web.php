@@ -395,6 +395,8 @@ Route::group(
                     function () {
                         Route::get('/', 'BillingController@index');
                         Route::get('listdata', 'BillingController@getDataBilling');
+                        Route::get('checkTagihan', 'BillingController@checkTagihan');
+                        Route::get('getDataTagihanMahasiswa', 'BillingController@getDataTagihanMahasiswa');
                         Route::get('laporan', 'BillingController@report');
                         Route::post('getReportData', 'BillingController@getListReportData');
                         Route::get('print/pdf', 'MasterPrintLaporanController@lapBillingPdf');
