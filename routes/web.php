@@ -1,5 +1,8 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
+
 Route::get('/', 'HomeController@home');
 
 Route::prefix('pendaftaranOnline')->group(
