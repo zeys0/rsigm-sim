@@ -14,13 +14,14 @@ class UsersMenuAddMasterRekananDental extends Migration
     public function up()
     {
         DB::insert(
-            "INSERT INTO users_menu 
+            "INSERT INTO users_menu
             (menu_number, menu_name, menu_description, menu_icon, menu_link, menu_sort, menu_is_main, created_at, updated_at)
             VALUES
             (96, 'Rekanan', 'Data master rekanan', 'sub-item', '/rekanan', 20, 2, now(), now());"
         );
+
         DB::insert(
-            "INSERT INTO users_groups_get_menu 
+            "INSERT INTO users_groups_get_menu
             (users_groups_id, users_menu_id, created_at, updated_at)
             VALUES
             (1, 96, now(), now());"

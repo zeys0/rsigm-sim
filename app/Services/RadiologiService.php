@@ -79,7 +79,7 @@ class RadiologiService
         $pph = ($masterTarif->jasa_medis * $request->jumlah) / 2 * 0.05;
         try {
             $logTindakan = LogTindakan::create(
-                [ 
+                [
                     'log_pendaftaran_id' => $pendaftaran_id,
                     'log_type'          => 'Radiologi',
                     'log_table'         => 'log_radiologi',
@@ -88,25 +88,25 @@ class RadiologiService
                     'pasien_id'         => $pasien_id,
                     'tarif_jenis_id'    => 5,
                     'keterangan'        => '',
-                    'kode_tindakan'     => $masterTarif->master_tindakan->kode_tindakan, 
-                    'nama_tindakan'     => $masterTarif->master_tindakan->tindakan, 
+                    'kode_tindakan'     => $masterTarif->master_tindakan->kode_tindakan,
+                    'nama_tindakan'     => $masterTarif->master_tindakan->tindakan,
                     'nama_tarif_jenis'  => $masterTarif->jenis_tarif->nama_tarif_jenis,
                     'fixed_cost'        => $masterTarif->fixed_cost,
                     'variable_cost'     => $masterTarif->variable_cost,
-                    'total_cost'        => $masterTarif->total_cost,  
-                    'laba'              => $masterTarif->laba, 
-                    'harga_jual'        => $masterTarif->harga_jual, 
-                    'jasa_medis'        => $masterTarif->jasa_medis,  
+                    'total_cost'        => $masterTarif->total_cost,
+                    'laba'              => $masterTarif->laba,
+                    'harga_jual'        => $masterTarif->harga_jual,
+                    'jasa_medis'        => $masterTarif->jasa_medis,
                     'pph_pr'            => 0.05,
                     'pph_rp'            => $pph,
                     'tarif'             => $masterTarif->tarif,
-                    'tarif_pembulatan'  => $masterTarif->tarif_pembulatan, 
+                    'tarif_pembulatan'  => $masterTarif->tarif_pembulatan,
                     'jumlah'            => $request->jumlah,
                     'total_tarif'       => $request->biaya_tindakan,
                     'user_id'           => Auth()->user()->id
                 ]
             );
-            
+
             LogTindakanKaryawan::create(
                 [
                     'log_tindakan_id'   => $logTindakan->id,
@@ -116,7 +116,7 @@ class RadiologiService
             );
 
             $totalCostRadiologi = LogTindakan::where('log_pendaftaran_id', $pendaftaran_id)->where('log_type', 'Radiologi')->sum('total_tarif');
-    
+
             RiwayatPasien::where('log_pendaftaran_id', $pendaftaran_id)->where('log_type', 'Radiologi')->update(
                 [
                     'total_cost' => $totalCostRadiologi
@@ -138,7 +138,7 @@ class RadiologiService
                 'note' => $e->getMessage(),
             );
         }
-        
+
         return $response;
     }
 

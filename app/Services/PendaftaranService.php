@@ -262,7 +262,14 @@ class PendaftaranService
                 if ($checkTarif>0) {
                     $log_id = $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->radiologi, $request, $request->pasienType);
                     for ($index = 0, $total = count($request->jenis_pemeriksaan_radiologi); $index < $total; $index++) {
-                        $this->createTindakanRadiologi($pendaftaranId, $request->jenis_pemeriksaan_radiologi[$index], $pasienId, $log_id->log_id);
+                        $this->createTindakanRadiologi(
+                            $pendaftaranId,
+                            $request->jenis_pemeriksaan_radiologi[$index],
+                            $pasienId,
+                            $log_id->log_id,
+                            $request->rujukan_jenis_tarif_id,
+                            1
+                        );
                     }
                 } else {
                     dd('Tarif belum tersetting');
@@ -635,7 +642,7 @@ class PendaftaranService
         }
     }
 
-    public function createTindakanRadiologi($pendaftaran_id, $tindakan_id, $pasien_id, $log_id, $jenis_tarif_id, int $jumlah = 0)
+    public function createTindakanRadiologi($pendaftaran_id, $tindakan_id, $pasien_id, $log_id, $jenis_tarif_id, int $jumlah = 1)
     {
         $masterTarif = MasterTarif::where('tindakan_id', '=', $tindakan_id)
             ->where('tarif_jenis_id', '=', $jenis_tarif_id)

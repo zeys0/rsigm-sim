@@ -24,7 +24,7 @@ class MahasiswaController extends Controller
 {
     /**
      * Halaman index data mahasiswa
-     * 
+     *
      * @return view
      */
     public function index()
@@ -34,9 +34,9 @@ class MahasiswaController extends Controller
 
     /**
      * FUngsi untuk get data mahasiswa
-     * 
+     *
      * @param $request menerima data request
-     * 
+     *
      * @return datatables
      */
     public function data(Request $request)
@@ -48,16 +48,16 @@ class MahasiswaController extends Controller
                     'action',
                     function ($data) {
                         return '<div class="btn-group">
-                                <button id="btn-ubah" class="btn btn-xs btn-warning" 
-                                    data-id="'                  . $data->id                       . '" 
-                                    data-nama-mahasiswa="'      . $data->name                     . '" 
+                                <button id="btn-ubah" class="btn btn-xs btn-warning"
+                                    data-id="'                  . $data->id                       . '"
+                                    data-nama-mahasiswa="'      . $data->name                     . '"
                                     data-nomor-mahasiswa="'     . $data->username                        . '"
                                     data-email-mahasiswa="'     . $data->email                     . '"
                                     ><i class="icon-note"></i>
                                 </button>
-                                <button id="btn-hapus" class="btn btn-xs btn-danger" 
-                                    data-id=            "'      . $data->id                           . '" 
-                                    data-nama-mahasiswa="'      . $data->name                         . '" 
+                                <button id="btn-hapus" class="btn btn-xs btn-danger"
+                                    data-id=            "'      . $data->id                           . '"
+                                    data-nama-mahasiswa="'      . $data->name                         . '"
                                     data-nomor-mahasiswa="'     . $data->username                            . '"
                                     data-email-mahasiswa="'     . $data->email                         . '"
                                     ><i class="icon-trash"></i>
@@ -191,13 +191,13 @@ class MahasiswaController extends Controller
 
     public function getTransaksiTerakhir($id, LogDepositRepository $logDepositRepository)
     {
-        
+
         $LogDeposit = $logDepositRepository->getDepositHistoryUser($id)->limit(10)->orderBy('tanggal', 'DESC')->get();
-        
+
         foreach ($LogDeposit as $LogDeposits) {
-            
+
                 $LogDeposits->saldo = $logDepositRepository->getSaldo($LogDeposits->tanggal, $LogDeposits->mahasiswa_id);
-            
+
         }
 
         if ( !$LogDeposit->isEmpty() ) {
@@ -233,7 +233,7 @@ class MahasiswaController extends Controller
             ->offset(0)
             ->limit($request->page)
             ->get();
-            
+
         return new SelectOptionResponse($mahasiswaOption);
     }
 
@@ -281,7 +281,7 @@ class MahasiswaController extends Controller
                 'user' => $user
             ];
 
-            Mail::to($user->email)->send(new TransaksiTopUpEmail($mail));
+            // Mail::to($user->email)->send(new TransaksiTopUpEmail($mail));
 
             Users::where('id', $request->id)->increment('deposit', CustomHelpers::parseNumber($request->saldo));
 

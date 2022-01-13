@@ -61,7 +61,8 @@ class RujukanController extends Controller
                             $request->teknik_radiologi_id[$index],
                             $request->pasien_id,
                             $riwayatPasien->log_id,
-                            $request->rujukan_jenis_tarif_id
+                            $request->rujukan_jenis_tarif_id,
+                            1
                         );
                     }
                     break;

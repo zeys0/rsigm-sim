@@ -114,6 +114,9 @@
 </head>
 
 <body>
+  @if(config('app.env')!='production')
+    <div style="text-transform: uppercase; position: fixed; top: 20px; left: -40px; z-index: 9999; background-color: #ff0000a3; font-weight: bold; font-size: 16px; transform: rotate(314deg); color: #fdf503; border: solid 1px #fd0303; text-align: center; width: 150px;">{{ config('app.env', 'DEV') }}</div>
+  @endif
     <div id="overlay" style="display: none;"><img src="{{URL::asset('assets/img/favicon.png')}}" class="star"></div>
     <div class="wrapper">
         <div class="main-header">

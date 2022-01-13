@@ -1,4 +1,6 @@
 <?php
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
@@ -192,6 +194,16 @@ Route::group(
                                 Route::post('data', 'PasienPekerjaanController@data');
                                 Route::put('update/{id}', 'PasienPekerjaanController@update');
                                 Route::delete('delete/{id}', 'PasienPekerjaanController@destroy');
+                            }
+                        );
+
+                        Route::prefix('pasienJenis')->group(
+                            function () {
+                                Route::get('/', 'PasienJenisController@index');
+                                Route::post('store', 'PasienJenisController@store');
+                                Route::post('data', 'PasienJenisController@data');
+                                Route::put('update/{id}', 'PasienJenisController@update');
+                                Route::delete('delete/{id}', 'PasienJenisController@destroy');
                             }
                         );
 
@@ -397,6 +409,8 @@ Route::group(
                     function () {
                         Route::get('/', 'BillingController@index');
                         Route::get('listdata', 'BillingController@getDataBilling');
+                        Route::get('checkTagihan', 'BillingController@checkTagihan');
+                        Route::get('getDataTagihanMahasiswa', 'BillingController@getDataTagihanMahasiswa');
                         Route::get('laporan', 'BillingController@report');
                         Route::post('getReportData', 'BillingController@getListReportData');
                         Route::get('print/pdf', 'MasterPrintLaporanController@lapBillingPdf');
