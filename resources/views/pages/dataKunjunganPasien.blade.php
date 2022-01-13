@@ -53,11 +53,6 @@
             <div>
                 <h2 class="text-white pb-2 fw-bold">Data Kunjungan Pasien</h2>
             </div>
-            <div class="ml-md-auto py-2 py-md-0">
-                <button type="button" id="btn-pendaftaran-online" class="btn btn-white btn-border btn-round mr-2" style="border: 2px solid white !important; margin-bottom: 10px; font-weight: bold;">
-                    Data Pendaftaran Online
-                </button>
-            </div>
         </div>
     </div>
 </div>
@@ -257,40 +252,6 @@
         });
     });
 
-    function data_pendaftaran_online() {
-        table = $('#data-pendaftaran-online').DataTable({
-            destroy: true,
-            paginate: true,
-            info: true,
-            sort: true,
-            processing: true,
-            serverSide: true,
-            order: [
-                [1, 'desc']
-            ],
-            ajax: {
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                url: "{{ action('PendaftaranTmpController@getDataPendaftaranOnline') }}",
-                method: 'POST',
-                data: {
-                    tanggal_awal_online: $('#tanggal_awal_online').val(),
-                    tanggal_akhir_online: $('#tanggal_akhir_online').val(),
-                }
-            },
-            columns: [
-                { data: 'DT_RowIndex', class: 'text-center', width: '20px', orderable: false, searchable: false },
-                { data: 'nomor_pendaftaran', class: 'text-center', width: '120px' },
-                { data: 'pasien_ktp', defaultContent:'Belum terdaftar' },
-                { data: 'pasien_name' },
-                { data: 'poli_unit', class:'text-center',  width: '100px' },
-                { data: 'tanggal_kunjungan', class:'text-center', width: '150px'},
-                { data: 'action', class: 'text-center', width: '20px', orderable: false, searchable: false }
-            ]
-        });
-    }
-
     function refresh_data() {
         tabel = $('#tabel-data').DataTable({
             destroy: true,
@@ -300,18 +261,18 @@
             processing: true,
             serverSide: true,
             order: [
-                [1, 'desc']
+              [1, 'desc']
             ],
             ajax: {
                 headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                  'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
                 url: "{{ action('LogRekamMedisController@kunjunganData') }}",
                 method: 'POST',
                 data: {
-                    tanggal_awal: $('#tanggal_awal').val(),
-                    tanggal_akhir: $('#tanggal_akhir').val(),
-                    pasien_type: $('#pasien_type').val(),
+                  tanggal_awal: $('#tanggal_awal').val(),
+                  tanggal_akhir: $('#tanggal_akhir').val(),
+                  pasien_type: $('#pasien_type').val(),
                 }
             },
             columns: [
@@ -319,146 +280,12 @@
                 { data: 'nomor_pendaftaran',  class: 'text-center', width: '120px' },
                 { data: 'tanggal_masuk',      class: 'text-center', width: '140px' },
                 { data: 'pasien.nomor_rm',    class: 'text-center', width: '110px' },
-                { data: 'pasien.nama'},
+                { data: 'pasien.nama'         },
                 { data: 'instalasi',          width: '200px',       orderable: false, searchable: false },
-                { data: 'action',             class: 'text-center', width: '20px', orderable: false, searchable: false }
+                { data: 'action',             class: 'text-center', width: '75px', orderable: false, searchable: false }
             ]
         });
-
-        $('#tabel-data').on('click', '.btn-trig', function () {
-            $('#modal-detail').modal('show');
-            var element = $(this).data();
-
-            function getAge(dateString) {
-                var today = new Date();
-                var birthDate = new Date(dateString);
-                var age = today.getFullYear() - birthDate.getFullYear();
-                var m = today.getMonth() - birthDate.getMonth();
-                if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
-                    age--;
-                }
-                return age;
-            }
-            var idPasien = element.id;
-            var idPendaftaran = element.iddaftar;
-            var no_pendaftaran = element.nopendaftaran.slice(9, 13);
-            var tahun = element.tglpendaftaran.slice(0, 4);
-            var bulan = element.tglpendaftaran.slice(5, 7);
-            var hari = element.tglpendaftaran.slice(8, 10);
-            var tgl_pendaftaran = hari + "-" + bulan + "-" + tahun;
-
-            var jenis_kelamin = element.kelamin;
-            var icon_jenis_kelamin = "";
-            if (jenis_kelamin == "Laki-laki") {
-                icon_jenis_kelamin = "<i class='icon-symbol-male'> </i> &nbsp;&nbsp;";
-            } else {
-                icon_jenis_kelamin = "<i class='icon-symbol-female'> </i> &nbsp;&nbsp;";
-            }
-
-            var status_menikah = element.nikah;
-            var icon_nikah = "";
-            if (status_menikah == "Belum Menikah") {
-                icon_nikah = "<i class='flaticon-like-1'> </i> &nbsp;&nbsp;";
-            } else {
-                icon_nikah = "<i class='fas fa-heart' style='color: red;'> </i> &nbsp;&nbsp;";
-            }
-            var type = element.type;
-            var cetakdetail = (type == 'pasien_luar') ? '/luar' : '';
-            var isradiologi = (element.instalasi == 'radiologi') ? 'cetakformulirRadiologi' : 'cetakformulir';
-
-            $('.nomor-pendaftaran').html("<i class='fas fa-list-ol'></i>  &nbsp;&nbsp;" + no_pendaftaran);
-            $('.tanggal-pendaftaran').html("<i class='icon-calendar'></i> &nbsp;&nbsp;" + tgl_pendaftaran);
-            $('.no-rm').html("<strong> <i class='icon-notebook'></i>&nbsp;&nbsp;" + element.norm + "</strong>");
-            $('.nama-pasien').html("<i class='icon-user'></i> &nbsp;&nbsp;" + element.nama);
-            $('.umur').html("<i class='icon-present'></i> &nbsp;&nbsp;" + getAge(element.tgllhr) + " tahun");
-            $('.kelamin').html(icon_jenis_kelamin + "" + element.kelamin);
-            $('.status-nikah').html(icon_nikah + "" + element.nikah);
-            $('.telp').html("<i class='icon-phone'></i> &nbsp;&nbsp;" + element.telp);
-            if(element.kelurahan != '') {
-                $('.alamat').html("<i class='icon-map'></i> &nbsp;&nbsp;" + element.alamat + ", " + element
-                    .kelurahan + ", " + element.kecamatan + ", " + element.kota + ", " + element.provinsi);
-            } else {
-                $('.alamat').html("<i class='icon-map'></i> &nbsp;&nbsp;" + element.alamat);
-            }
-            $('.modal-footer').html("<div class='btn-group'> " +
-                "<a href='/pendaftaran/cetaklabel/" + idPasien + cetakdetail +"' class='btn btn-info' target='_blank'>" +
-                "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak label</a>" +
-                "<a href='/pendaftaran/cetakkartu/" + idPasien + cetakdetail +
-                "' class='btn btn-success' target='_blank'>" +
-                "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak kartu</a>" +
-                "<a href='/pendaftaran/" + isradiologi + "/" + idPendaftaran +
-                "' class='btn btn-warning' target='_blank'>" +
-                "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Formulir</a>" +
-                " </div>");
-        });
     }
-
-    $('#btn-pendaftaran-online').on('click', function() {
-        $('#cetakLabelonline').hide();
-        $('#cetakkartuonline').hide();
-        $('#cetakformulironline').hide();
-        data_pendaftaran_online();
-        $('#modal-data-pendaftaran').modal('show');
-    });
-
-    $(document).on('click', '.btn-import-data', function(){
-        swal({
-            title: 'Tambahkan data',
-            text: 'Apakah anda yakin menambahkan data ini?',
-            icon: 'warning',
-            type: 'warning',
-                icon: "warning",
-                showLoaderOnConfirm: true,
-                buttons: {
-                    cancel: {
-                        visible: true,
-                        text: 'Batal',
-                        className: 'btn btn-warning'
-                    },
-                    confirm: {
-                        text: 'Tambahkan',
-                        className: 'btn btn-success'
-                    }
-                }
-
-        }).then((Confirm) => {
-            if (Confirm) {
-                $('#overlay').show();
-                var id = $(this).data('id');
-                $.ajax({
-                    url: "{{ action('PendaftaranTmpController@importDataToPendaftaran') }}",
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                    data: {
-                        id: id
-                    },
-                    method: 'POST',
-                    success: function(response) {
-                        if (response.status) {
-                            $('#overlay').hide();
-                            swal({
-                                title: response.message,
-                                type: 'success',
-                                icon: 'success'
-                            }).then((Confirm) => {
-                                location.reload();
-                            });
-                        } else {
-                            $('#overlay').hide();
-                            swal({
-                                title: response.message,
-                                type: 'error',
-                                icon: 'error'
-                            }).then((Confirm) => {
-                                location.reload();
-                            });
-                        }
-                    }
-                });
-            }
-        })
-    });
 
     $('#filter_button').on('click', function() {
         refresh_data();

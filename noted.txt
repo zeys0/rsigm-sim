@@ -1,5 +1,32 @@
 delete table log_rawat_inap_layanan karena sudah diganti dengan log_tindakan
 
+## Log Rekam Medis
+DROP TABLE IF EXISTS log_rekam_medis;
+CREATE TABLE  log_rekam_medis (
+  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  log_pendaftaran_id varchar(45) NOT NULL DEFAULT '',
+  tipe varchar(45) DEFAULT NULL COMMENT 'IGD Dental / IGD Umum / Oral Screening Pediatrik / Oral Screening Geriatrik / DLL',
+  master_form varchar(45) DEFAULT NULL,
+  tanggal_mulai datetime DEFAULT NULL,
+  tanggal_selesai datetime DEFAULT NULL,
+  instalasi_id bigint(20) unsigned NOT NULL DEFAULT 0,
+  unit_id bigint(20) unsigned NOT NULL DEFAULT 0,
+  kamar_id bigint(20) unsigned DEFAULT NULL,
+  dokter_id bigint(20) unsigned DEFAULT NULL,
+  pasien_id bigint(20) unsigned NOT NULL DEFAULT 0,
+  keluhan_utama text DEFAULT NULL,
+  information longtext DEFAULT NULL,
+  total decimal(10,0) NOT NULL DEFAULT 0,
+  status varchar(45) NOT NULL DEFAULT 'Ready',
+  user_id bigint(20) unsigned NOT NULL DEFAULT 0,
+  sort int(10) unsigned NOT NULL DEFAULT 0,
+  referensi_id bigint(20) unsigned DEFAULT NULL,
+  created_at datetime DEFAULT NULL,
+  updated_at datetime DEFAULT NULL,
+  deleted_at datetime DEFAULT NULL,
+  PRIMARY KEY (id)
+) ENGINE=InnoDB;
+
 
 ## Oral Screening
 

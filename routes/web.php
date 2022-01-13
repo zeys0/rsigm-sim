@@ -2,8 +2,7 @@
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 
-use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Auth;
+Auth::routes();
 
 Route::get('/', 'HomeController@home');
 
@@ -36,8 +35,6 @@ Route::prefix('wilayah')->group(
 Route::get('ketersediaan_ruangan', 'ApiPublicController@ketersediaanRuangan');
 Route::get('layanan_rawat_inap', 'ApiPublicController@fotoRuanganRawatInap');
 
-Auth::routes();
-
 Route::get('test', 'OralScreeningController@testSvgPdf');
 Route::get('getNotification', 'NotificationController@getNotification');
 Route::post('readNotification', 'NotificationController@read');
@@ -47,12 +44,12 @@ Route::group(
     function () {
         Route::prefix('logRekamMedis')->group(
             function () {
-                Route::get('/kunjungan', 'LogRekamMedisController@kunjungan');
+                Route::get('/', 'LogRekamMedisController@kunjungan');
                 Route::post('/kunjunganData', 'LogRekamMedisController@kunjunganData');
                 Route::post('/update', 'LogRekamMedisController@update');
                 Route::post('/create', 'LogRekamMedisController@store');
                 Route::get('detail/{id}', 'LogRekamMedisController@show');
-                Route::get('antrianUnit/{id}', 'LogRekamMedisController@show');
+                // Route::get('antrianUnit/{id}', 'LogRekamMedisController@show');
                 Route::get('/{id}', 'LogRekamMedisController@index');
             }
         );
@@ -328,7 +325,7 @@ Route::group(
                             }
                         );
 
-                        Route::prefix('rekammedis')->group(
+                        Route::prefix('rekamedis')->group(
                             function () {
                                 Route::get('/', 'RekamMedisController@index');
                                 Route::get('/{id}', 'RekamMedisController@show');

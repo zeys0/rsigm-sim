@@ -599,6 +599,9 @@ class LogRekamMedisController extends Controller
                     //         </a>';
                     return  '<a class="btn btn-xs btn-round btn-success btn-trig" data-iddaftar= "' . $dataPendaftaranPasien->id . '">
                                 <i class="la flaticon-search-2"></i>
+                            </a>
+                            <a class="btn btn-xs btn-round btn-info" href= "' . url('/logRekamMedis/' . $dataPendaftaranPasien->id ) . '" target="_self">
+                                <i class="fas fa-paper-plane"></i>
                             </a>';
                 }
             )
