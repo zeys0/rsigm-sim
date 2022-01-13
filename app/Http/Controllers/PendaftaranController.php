@@ -25,7 +25,7 @@ use App\Services\PendaftaranService;
 use App\Services\IgdService;
 use App\Services\MasterDataService;
 use App\Helpers\CustomHelpers;
-
+use App\Http\Responses\LabDentalFormResponse;
 use App\Users;
 use App\Pasien;
 use App\LogPendaftaran;

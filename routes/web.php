@@ -42,6 +42,8 @@ Route::post('readNotification', 'NotificationController@read');
 Route::group(
     ['middleware' => 'auth'],
     function () {
+        Route::get('labDental/{id}', 'LabDentalController@detailLabDental');
+
         Route::prefix('logRekamMedis')->group(
             function () {
                 Route::get('/', 'LogRekamMedisController@kunjungan');
@@ -740,6 +742,15 @@ Route::group(
                 // Route::get('print/excel', 'MasterPrintLaporanController@lapRadiologiToExcel');
                 // Route::get('print/pdf', 'MasterPrintLaporanController@lapRadiologiToPdf');
                 // Route::get('{id}', 'KlinikIntegrasiController@show');
+            }
+        );
+
+        Route::prefix('labDental')->group(
+            function () {
+                Route::get('', 'LabDentalController@index');
+                Route::post('store', 'LabDentalController@getLogLabDental');
+                Route::post('update', 'LabDentalController@update');
+                Route::post('delete_resep', 'LabDentalController@deleteResep');
             }
         );
 
