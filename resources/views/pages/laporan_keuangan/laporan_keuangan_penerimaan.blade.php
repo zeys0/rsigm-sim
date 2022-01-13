@@ -44,7 +44,7 @@
         <div class="page-inner py-5">
             <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
                 <div>
-                    <h2 class="text-white pb-2 fw-bold">Laporan Penerimaan</h2>
+                    <h2 class="text-white pb-2 fw-bold">Laporan Penerimaan Unit</h2>
                 </div>
             </div>
         </div>
@@ -85,22 +85,30 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-3">
+                            <div class="col-2">
+                                <div class="form-group">
+                                    <label for="departemen_id" class="form-label" style="text-align: left;">Departemen</label>
+                                    @include('components.forms.selects.departemen', ['name' => 'departemen_id', 'value' => ''])
+                                </div>
+                            </div>
+                            <div class="col-2">
                                 <div class="form-group">
                                     <label for="unit_id" class="form-label" style="text-align: left;">Poli/Unit</label>
                                     @include('components.forms.selects.unit', ['name' => 'unit_id', 'value' => ''])
                                 </div>
                             </div>
-                            <div class="col-5" style="padding-top: 30px;">
-                                <button type="button" id="btn-refresh" class="btn btn-default btn-border btn-round" onclick="refresh_data();">
-                                    <i class="fas fa-search"></i> Cari
-                                </button>
-                                <button type="button" id="btn-refresh" class="btn btn-success btn-border btn-round" onclick="exportExcel();">
-                                    <i class="fas fa-file-excel"></i> Excel
-                                </button>
-                                <button type="button" id="btn-refresh" class="btn btn-danger btn-border btn-round" onclick="exportPdf();">
-                                    <i class="fas fa-file-pdf"></i> Pdf
-                                </button>
+                            <div class="col-4" style="padding-top: 30px;">
+                                <div class="form-group">
+                                    <button type="button" id="btn-refresh" class="btn btn-default btn-border btn-round" onclick="refresh_data();">
+                                        <i class="fas fa-search"></i> Cari
+                                    </button>
+                                    <button type="button" id="btn-refresh" class="btn btn-success btn-border btn-round" onclick="exportExcel();">
+                                        <i class="fas fa-file-excel"></i> Excel
+                                    </button>
+                                    <button type="button" id="btn-refresh" class="btn btn-danger btn-border btn-round" onclick="exportPdf();">
+                                        <i class="fas fa-file-pdf"></i> Pdf
+                                    </button>
+                                </div>
                             </div>
                             <div class="col-12">
                                 <hr>
@@ -119,11 +127,15 @@
                                                 <th style="text-align: center; vertical-align: middle;">Kode</th>
                                                 <th style="text-align: center; vertical-align: middle;">Tindakan</th>
                                                 <th style="text-align: center; vertical-align: middle;">Biaya</th>
+                                                <th style="text-align: center; vertical-align: middle;">Jumlah</th>
+                                                <th style="text-align: center; vertical-align: middle;">Total</th>
                                             </tr>
                                         </thead>
                                         <tbody></tbody>
                                         <tfoot>
                                             <th colspan="8" style="text-align: center; vertical-align: middle; background-color: #d6d6d6;">GrandTotal</th>
+                                            <th style="text-align: right; vertical-align: middle; background-color: #d6d6d6;">0</th>
+                                            <th style="text-align: right; vertical-align: middle; background-color: #d6d6d6;">0</th>
                                             <th style="text-align: right; vertical-align: middle; background-color: #d6d6d6;">0</th>
                                         </tfoot>
                                     </table>
@@ -161,7 +173,7 @@
                 sort:       true, 
                 processing: true,
                 serverSide: true,
-                order:      [],
+                order:      [1, 'DESC'],
                 ajax: {
                     headers:  {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -171,7 +183,8 @@
                     data:     {
                         'tanggal_awal' : $('#tanggal_awal').val(),
                         'tanggal_akhir': $('#tanggal_akhir').val(),
-                        'unit_id'      : $('#unit_id').val()
+                        'unit_id'      : $('#unit_id').val(),
+                        'departemen_id': $('#departemen_id').val()
                     }
                 },
                 columns: [
@@ -183,11 +196,15 @@
                     { data: 'dokter'        },
                     { data: 'kode_tindakan' },
                     { data: 'nama_tindakan' },
-                    { data: 'tarif',        class: 'text-right', render: $.fn.dataTable.render.number(",", ".", 0) }
+                    { data: 'tarif_pembulatan',        class: 'text-right', render: $.fn.dataTable.render.number(",", ".", 0) },
+                    { data: 'jumlah',        class: 'text-right' },
+                    { data: 'total_tarif',        class: 'text-right', render: $.fn.dataTable.render.number(",", ".", 0) }
                 ],
                 fnInitComplete: function(oSettings, json) {
                     var api = this.api();
                     $(api.column(8).footer()).html(numeral(json.total_sum.sum_tarif_pembulatan).format());
+                    $(api.column(9).footer()).html(numeral(json.total_sum.sum_jumlah).format());
+                    $(api.column(10).footer()).html(numeral(json.total_sum.sum_total_tarif).format());
                 }
             });
         }
@@ -196,10 +213,11 @@
             var tanggal_awal  = $('#tanggal_awal').val(); 
             var tanggal_akhir = $('#tanggal_akhir').val();
             var unit_id = $('#unit_id').val();
+            var departemen_id = $('#departemen_id').val();
             if (unit_id == null) {
                 unit_id = '';
             }
-            window.location = '{{ url("laporanKeuangan/penerimaan/dataExcel?") }}' + 'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&unit_id=' + unit_id;
+            window.location = '{{ url("laporanKeuangan/penerimaan/dataExcel?") }}' + 'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&unit_id=' + unit_id + '&departemen_id=' + departemen_id;
         }
 
         function exportPdf() {
@@ -207,6 +225,7 @@
             var tanggal_awal  = $('#tanggal_awal').val();
             var tanggal_akhir = $('#tanggal_akhir').val();
             var unit_id = $('#unit_id').val();
+            var departemen_id = $('#departemen_id').val();
             if (unit_id == null) {
                 unit_id = '';
             }
@@ -214,7 +233,7 @@
             var status_finalisasi = 'All';
 
             window.open ('{{ url("laporanKeuangan/penerimaan/dataPdf?") }}' +  
-            'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&status_finalisasi=' + status_finalisasi + '&unit_id=' + unit_id);
+            'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&status_finalisasi=' + status_finalisasi + '&unit_id=' + unit_id + '&departemen_id=' + departemen_id);
         }
     </script>
 @endpush

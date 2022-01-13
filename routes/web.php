@@ -1,4 +1,6 @@
 <?php
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
 
 Route::get('/', 'HomeController@home');
 
@@ -84,10 +86,28 @@ Route::group(
             }
         );
 
+        Route::prefix('rekanan')->group(
+            function () {
+                Route::get('/', 'RekananDentalController@index');
+                Route::post('store', 'RekananDentalController@store');
+                Route::post('update', 'RekananDentalController@update');
+                Route::post('delete', 'RekananDentalController@destroy');
+                Route::post('data', 'RekananDentalController@data');
+            }
+        );
+
         Route::prefix('dashboard')->group(
             function () {
                 Route::get('countData', 'DashboardController@headerCount');
                 Route::post('countPengunjung', 'DashboardController@pengunjungHarian');
+            }
+        );
+
+        Route::prefix('dental')->group(
+            function () {
+                Route::get('', 'DentalController@list');
+                Route::get('pendaftaran', 'DentalController@index');
+                Route::post('store', 'DentalController@store');
             }
         );
 
@@ -161,6 +181,16 @@ Route::group(
                                 Route::post('data', 'PasienPekerjaanController@data');
                                 Route::put('update/{id}', 'PasienPekerjaanController@update');
                                 Route::delete('delete/{id}', 'PasienPekerjaanController@destroy');
+                            }
+                        );
+
+                        Route::prefix('pasienJenis')->group(
+                            function () {
+                                Route::get('/', 'PasienJenisController@index');
+                                Route::post('store', 'PasienJenisController@store');
+                                Route::post('data', 'PasienJenisController@data');
+                                Route::put('update/{id}', 'PasienJenisController@update');
+                                Route::delete('delete/{id}', 'PasienJenisController@destroy');
                             }
                         );
 
@@ -366,6 +396,8 @@ Route::group(
                     function () {
                         Route::get('/', 'BillingController@index');
                         Route::get('listdata', 'BillingController@getDataBilling');
+                        Route::get('checkTagihan', 'BillingController@checkTagihan');
+                        Route::get('getDataTagihanMahasiswa', 'BillingController@getDataTagihanMahasiswa');
                         Route::get('laporan', 'BillingController@report');
                         Route::post('getReportData', 'BillingController@getListReportData');
                         Route::get('print/pdf', 'MasterPrintLaporanController@lapBillingPdf');

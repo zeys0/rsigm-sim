@@ -4,6 +4,7 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\DB;
 
 class Karyawan extends Model
 {
@@ -11,7 +12,11 @@ class Karyawan extends Model
     protected $connection   = 'mysql';
     protected $table        = 'users';
 
-    protected $appends = ['nama_spesialis', 'nama_hak_akses'];
+    protected $appends = [
+        'nama_spesialis',
+        'nama_hak_akses',
+        'tunggakan_kunjungan'
+    ];
 
     protected $fillable = [
         'id',
@@ -20,7 +25,7 @@ class Karyawan extends Model
         'name',
         'password',
         'users_groups_id',
-        'email', 
+        'email',
         'spesialis_id',
         'deposit'
     ];
@@ -56,7 +61,7 @@ class Karyawan extends Model
     {
         return $this->hasMany('App\LogBahan', 'karyawan_id', 'id');
     }
-    
+
     public function masterSpesialis()
     {
         return $this->belongsTo('App\MasterSpesialis', 'spesialis_id', 'id');
@@ -74,5 +79,26 @@ class Karyawan extends Model
     public function getNamaHakAksesAttribute()
     {
         return $this->hakAkses ? $this->hakAkses->groups_name : '';
+    }
+
+    public function getTunggakanKunjunganAttribute()
+    {
+        if ($this->tipe='Mahasiswa') {
+            $findId = $this->id;
+            $getTunggakan = DB::select(
+                "SELECT a.id, a.username, a.name, a.email, a.tipe, a.deposit,
+                    b.sebagai, c.total_tarif, d.log_status
+                FROM users a INNER JOIN log_tindakan_karyawan b ON a.id=b.karyawan_id
+                    INNER JOIN log_tindakan c ON b.log_tindakan_id=c.id AND c.created_at>='2021-12-23'
+                    INNER JOIN riwayat_pasien d ON d.log_type='Billing' AND d.created_at>='2021-12-23'
+                        AND c.log_pendaftaran_id=d.log_pendaftaran_id
+                        AND d.log_status='Ready'
+                WHERE a.tipe='Mahasiswa' AND a.id=$findId;"
+            );
+
+            return $getTunggakan;
+        }
+
+        return [];
     }
 }

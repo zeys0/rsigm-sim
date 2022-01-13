@@ -13,6 +13,7 @@ class Pasien extends Model
 
     protected $fillable = [
         'id',
+        'pasien_jenis_id',
         'pasien_type',
         'nomor_rm',
         'nama',
@@ -65,7 +66,7 @@ class Pasien extends Model
         return $this->belongsTo('App\PasienPendidikan', 'pendidikan_id', 'id');
     }
 
-    public function pasien_pekerjaan() 
+    public function pasien_pekerjaan()
     {
         return $this->belongsTo('App\PasienPekerjaan', 'pekerjaan_id', 'id');
     }
@@ -93,5 +94,10 @@ class Pasien extends Model
     public function ras()
     {
         return $this->belongsTo('App\MasterRas', 'ras_id', 'id');
+    }
+
+    public function pasien_jenis()
+    {
+        return $this->belongsTo('App\PasienJenis', 'pasien_jenis_id', 'id');
     }
 }

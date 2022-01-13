@@ -2,7 +2,6 @@
 
 namespace App;
 
-use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 
 class LogRadiologi extends Model
@@ -13,6 +12,7 @@ class LogRadiologi extends Model
     protected $fillable = [
         'id',
         'log_pendaftaran_id',
+        'tarif_jenis_id',
         'datetime',
         'user_id',
         'dokter_id',

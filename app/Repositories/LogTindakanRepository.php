@@ -9,61 +9,61 @@ use App\RiwayatPasien;
 
 class LogTindakanRepository
 {
-    public function insertTindakan($dataTindakan ,$masterTarif, $tarif_jenis_id)
-    {
-        try {
-            DB::beginTransaction();
-            $LogTindakanId  = LogTindakan::create(
-                [ 
-                    'log_pendaftaran_id'=> $dataTindakan['log_pendaftaran_id'],
-                    'log_type'          => 'Radiologi',
-                    'log_table'         => 'log_radiologi',
-                    'tindakan_id'       => $dataTindakan['tindakan_id'],
-                    'log_id'            => $dataTindakan['log_id'],
-                    'pasien_id'         => $dataTindakan['pasien_id'],
-                    'tarif_jenis_id'    => $tarif_jenis_id,
-                    'keterangan'        => $dataTindakan['keterangan_tindakan'],
-                    'kode_tindakan'     => $masterTarif->kode_tindakan, 
-                    'nama_tindakan'     => $masterTarif->tindakan, 
-                    'nama_tarif_jenis'  => $masterTarif->nama_tarif_jenis,
-                    'fixed_cost'        => $masterTarif->fixed_cost,
-                    'variable_cost'     => $masterTarif->variable_cost ,
-                    'total_cost'        => $masterTarif->total_cost,  
-                    'laba'              => $masterTarif->laba, 
-                    'harga_jual'        => $masterTarif->harga_jual, 
-                    'jasa_medis'        => $masterTarif->jasa_medis,  
-                    'tarif'             => $masterTarif->tarif,
-                    'tarif_pembulatan'  => $masterTarif->tarif_pembulatan, 
-                    'user_id'           => Auth::user()->id
-                ]
-            );
+    // public function insertTindakan($dataTindakan ,$masterTarif, $tarif_jenis_id)
+    // {
+    //     try {
+    //         DB::beginTransaction();
+    //         $LogTindakanId  = LogTindakan::create(
+    //             [
+    //                 'log_pendaftaran_id'=> $dataTindakan['log_pendaftaran_id'],
+    //                 'log_type'          => 'Radiologi',
+    //                 'log_table'         => 'log_radiologi',
+    //                 'tindakan_id'       => $dataTindakan['tindakan_id'],
+    //                 'log_id'            => $dataTindakan['log_id'],
+    //                 'pasien_id'         => $dataTindakan['pasien_id'],
+    //                 'tarif_jenis_id'    => $tarif_jenis_id,
+    //                 'keterangan'        => $dataTindakan['keterangan_tindakan'],
+    //                 'kode_tindakan'     => $masterTarif->kode_tindakan,
+    //                 'nama_tindakan'     => $masterTarif->tindakan,
+    //                 'nama_tarif_jenis'  => $masterTarif->nama_tarif_jenis,
+    //                 'fixed_cost'        => $masterTarif->fixed_cost,
+    //                 'variable_cost'     => $masterTarif->variable_cost ,
+    //                 'total_cost'        => $masterTarif->total_cost,
+    //                 'laba'              => $masterTarif->laba,
+    //                 'harga_jual'        => $masterTarif->harga_jual,
+    //                 'jasa_medis'        => $masterTarif->jasa_medis,
+    //                 'tarif'             => $masterTarif->tarif,
+    //                 'tarif_pembulatan'  => $masterTarif->tarif_pembulatan,
+    //                 'user_id'           => Auth::user()->id
+    //             ]
+    //         );
 
-            if ($LogTindakanId) {
-                $response = array(
-                    'status' => true,
-                    'message' => 'insert data sukses.',
-                    'note' => '',
-                );
-            } else {
-                $response = array(
-                    'status' => false,
-                    'message' => 'insert data gagal.',
-                    'note' => ''
-                );
-            }
-        } catch (\Exception $e) {
-            DB::rollback();
+    //         if ($LogTindakanId) {
+    //             $response = array(
+    //                 'status' => true,
+    //                 'message' => 'insert data sukses.',
+    //                 'note' => '',
+    //             );
+    //         } else {
+    //             $response = array(
+    //                 'status' => false,
+    //                 'message' => 'insert data gagal.',
+    //                 'note' => ''
+    //             );
+    //         }
+    //     } catch (\Exception $e) {
+    //         DB::rollback();
 
-            // something went wrong
-            $response = array(
-                'status' => false,
-                'message' => 'insert data gagal.',
-                'note' => $e->getMessage(),
-            );
-        }
+    //         // something went wrong
+    //         $response = array(
+    //             'status' => false,
+    //             'message' => 'insert data gagal.',
+    //             'note' => $e->getMessage(),
+    //         );
+    //     }
 
-        return $response;
-    }
+    //     return $response;
+    // }
 
     public function simpanTindakan($request, $log_type, $log_table, $log_id)
     {
@@ -71,7 +71,7 @@ class LogTindakanRepository
         $infoTindakan = json_decode($request->informasi_biaya_tindakan);
         $pph = ($infoTindakan->jasa_medis * $request->jumlah) / 2 * 0.05;
         try {
-            $LogTindakanId = LogTindakan::create( 
+            $LogTindakanId = LogTindakan::create(
                 [
                     'log_type'          => $log_type,
                     'log_table'         => $log_table,
@@ -81,21 +81,21 @@ class LogTindakanRepository
                     'tindakan_id'       => $request->tindakan_id,
                     'tarif_jenis_id'    => $infoTindakan->tarif_jenis_id,
                     'keterangan'        => $request->keterangan_tindakan,
-                    'kode_tindakan'     => $infoTindakan->master_tindakan->kode_tindakan, 
-                    'nama_tindakan'     => $infoTindakan->master_tindakan->tindakan, 
+                    'kode_tindakan'     => $infoTindakan->master_tindakan->kode_tindakan,
+                    'nama_tindakan'     => $infoTindakan->master_tindakan->tindakan,
                     'nama_tarif_jenis'  => $infoTindakan->jenis_tarif->nama_tarif_jenis,
                     'fixed_cost'        => $infoTindakan->fixed_cost,
                     'variable_cost'     => $infoTindakan->variable_cost ,
-                    'total_cost'        => $infoTindakan->total_cost,  
-                    'laba'              => $infoTindakan->laba, 
-                    'harga_jual'        => $infoTindakan->harga_jual, 
+                    'total_cost'        => $infoTindakan->total_cost,
+                    'laba'              => $infoTindakan->laba,
+                    'harga_jual'        => $infoTindakan->harga_jual,
                     'jasa_medis'        => $infoTindakan->jasa_medis,
                     'pph_pr'            => 0.05,
-                    'pph_rp'            => $pph,  
+                    'pph_rp'            => $pph,
                     'tarif'             => $infoTindakan->tarif,
-                    'tarif_pembulatan'  => $infoTindakan->tarif_pembulatan, 
-                    'jumlah'            => $request->jumlah, 
-                    'total_tarif'       => $request->biaya_tindakan, 
+                    'tarif_pembulatan'  => $infoTindakan->tarif_pembulatan,
+                    'jumlah'            => $request->jumlah,
+                    'total_tarif'       => $request->biaya_tindakan,
                     'user_id'           => Auth::user()->id
                 ]
             )->id;
@@ -112,7 +112,7 @@ class LogTindakanRepository
                 );
 
             if (!empty($request->tenaga_medis_id)) {
-                for ($i=0; $i < count($request->tenaga_medis_id); $i++) { 
+                for ($i=0; $i < count($request->tenaga_medis_id); $i++) {
                     LogTindakanKaryawan::create(
                         [
                             'log_tindakan_id'   => $LogTindakanId,
@@ -128,6 +128,5 @@ class LogTindakanRepository
             DB::rollback();
             return false;
         }
-        
     }
 }

@@ -12,10 +12,10 @@ class BillingRepository
 {
     /**
      * Fungsi untuk membuat log billing
-     * 
+     *
      * @param integer $idPendaftaran menerima id pendaftaran dari log pendaftaran
      * @param integer $pasienId       menerima id pasien
-     * 
+     *
      * @return mixed
      */
     public function create($idPendaftaran, $pasienId, $pasienType = 'pasien')
@@ -40,12 +40,12 @@ class BillingRepository
 
     /**
      * Men-generate data report
-     * 
+     *
      * @param String $startDate    menerima data tanggal awal
      * @param String $endDate      menerima data tanggal akhir
      * @param String $pasienId     menerima data pasien
      * @param Array  $listDataDone menerima data yang sudah bisa di eksport
-     * 
+     *
      * @return mixed
      */
     public function getListDataReport($startDate, $endDate, $pasienId, $listDataDone)
@@ -61,9 +61,9 @@ class BillingRepository
 
     /**
      * Generate data billing
-     * 
+     *
      * @param integer $logPendaftaranId Data id dari log pendaftaran
-     * 
+     *
      * @return mixed
      */
     public function getListBilling($logPendaftaranId)
@@ -77,9 +77,9 @@ class BillingRepository
 
     /**
      * Fungsi untuk mendapatkan log pendaftaran id
-     * 
+     *
      * @param $status Status data apakah done atau ready
-     * 
+     *
      * @return mixed
      */
     public function getLogPendaftaranIdFromBilling($status)
@@ -89,9 +89,9 @@ class BillingRepository
 
     /**
      * Fungsi untuk cek apakah data billing sudah done semua termasuk instalasi lainnya
-     * 
+     *
      * @param $logPendaftaranId data log pendaftaran id
-     * 
+     *
      * @return boolean
      */
     public function getReadyBillingId($logPendaftaranId)
@@ -101,9 +101,9 @@ class BillingRepository
 
     /**
      * Fungsi untuk cek apakah data billing sudah done
-     * 
+     *
      * @param $logPendaftaranId data log pendaftaran id
-     * 
+     *
      * @return boolean
      */
     public function getDoneBillingId($logPendaftaranId)
@@ -112,28 +112,31 @@ class BillingRepository
     }
 
     /**
-     * Fungsi untuk get data billing 
-     * 
+     * Fungsi untuk get data billing
+     *
      * @return array
      */
     public function getDataBilling()
     {
         return DB::select(
-            "SELECT lb.log_pendaftaran_id, lp.nomor_pendaftaran, lp.datetime, lb.pasien_type, p.nomor_rm, 
-                p.nama, p.kelamin, sum(rp3.total_cost) AS grand_total
+            "SELECT lb.log_pendaftaran_id, lp.nomor_pendaftaran, lp.datetime, lb.pasien_type,
+                p.nomor_rm, p.nama, p.kelamin, sum(rp3.total_cost) AS grand_total
             FROM log_billing lb
-                JOIN riwayat_pasien rp ON lb.log_pendaftaran_id = rp.log_pendaftaran_id 
-                AND rp.log_type = 'Billing' AND rp.log_status = 'Ready'
-                JOIN riwayat_pasien rp3 ON lb.log_pendaftaran_id = rp3.log_pendaftaran_id AND rp3.log_type <> 'Billing'
+                JOIN riwayat_pasien rp ON lb.log_pendaftaran_id = rp.log_pendaftaran_id
+                    AND rp.log_type = 'Billing' AND rp.log_status = 'Ready'
+                JOIN riwayat_pasien rp3 ON lb.log_pendaftaran_id = rp3.log_pendaftaran_id
+                    AND rp3.log_type <> 'Billing'
                 JOIN log_pendaftaran lp ON lp.id = lb.log_pendaftaran_id
                 JOIN pasien p ON p.id = lp.pasien_id
-            GROUP BY lb.log_pendaftaran_id, lp.nomor_pendaftaran, lp.datetime, lb.pasien_type, p.nomor_rm, p.nama, p.kelamin"
+            GROUP BY
+                lb.log_pendaftaran_id, lp.nomor_pendaftaran, lp.datetime,
+                lb.pasien_type, p.nomor_rm, p.nama, p.kelamin"
         );
     }
 
     /**
-     * Fungsi untuk get data billing 
-     * 
+     * Fungsi untuk get data billing
+     *
      * @return array
      */
     public function getDataIdBilling()

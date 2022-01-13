@@ -25,10 +25,12 @@
             </td>
         </tr>
         <tr>
-            <td colspan="3" style="font-size: 9px;">{{ substr($data->alamat,0,70) }}</td>
+            <td colspan="3" style="font-size: 8px;">
+                {{ strlen($data->alamat) > 65 ? substr($data->alamat,0,65)."..." : $data->alamat}}
+            </td>
         </tr>
         <tr>
-            <td colspan="3">
+            <td colspan="3" style="font-size: 8px;">
                 <?php $bday = new DateTime($data->tanggal_lahir); // Your date of birth
                 $today = new Datetime(date('m.d.y'));
                 $diff = $today->diff($bday);
@@ -39,12 +41,13 @@
             @if($data->check_nomor_pendaftaran == false)
             <td colspan="3">
                 <span style="text-align: center">NOREG: {{ $data->nomor_pendaftaran }}</span>
+                <span style="text-align: center; margin-top: 5px;">{{ $data->ktp ?? '' }}</span>
             </td>
             @else
             <td colspan="3">
                 <barcode dimension="1D" type="C128" value="{{ str_replace('-', '', $data->nomor_pendaftaran) }}"
                     label="none" style="width:100%; height:6mm; color: #000; font-size: 3mm; label: none"></barcode>
-                <span style="text-align: center; margin-top: 5px;">NOREG: {{ $data->nomor_pendaftaran }}</span>
+                <span style="text-align: center; margin-top: 5px;">{{ $data->ktp ?? '' }}</span>
             </td>
             @endif
         </tr>

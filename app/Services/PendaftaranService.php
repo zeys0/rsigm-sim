@@ -7,7 +7,6 @@ use App\MasterUnit;
 use App\LogPendaftaran;
 use App\LogTindakan;
 use App\LogTindakanKaryawan;
-use App\MasterPasienLuar;
 use App\MasterTarif;
 use App\MasterTindakan;
 use App\Pasien;
@@ -24,7 +23,6 @@ use Illuminate\Http\Request;
 use App\PasienSimLama;
 use App\RiwayatPasien;
 use Carbon\Carbon;
-use stdClass;
 
 class PendaftaranService
 {
@@ -264,7 +262,14 @@ class PendaftaranService
                 if ($checkTarif>0) {
                     $log_id = $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->radiologi, $request, $request->pasienType);
                     for ($index = 0, $total = count($request->jenis_pemeriksaan_radiologi); $index < $total; $index++) {
-                        $this->createTindakanRadiologi($pendaftaranId, $request->jenis_pemeriksaan_radiologi[$index], $pasienId, $log_id->log_id);
+                        $this->createTindakanRadiologi(
+                            $pendaftaranId,
+                            $request->jenis_pemeriksaan_radiologi[$index],
+                            $pasienId,
+                            $log_id->log_id,
+                            $request->rujukan_jenis_tarif_id,
+                            1
+                        );
                     }
                 } else {
                     dd('Tarif belum tersetting');
@@ -320,7 +325,6 @@ class PendaftaranService
      */
     public function createUnitLog(int $pendaftaranId, int $userId, int $pasienId, int $unitId, $request, string $pasienType = 'pasien')
     {
-
         try {
             $logType = null;
             $logTable = null;
@@ -334,13 +338,15 @@ class PendaftaranService
                         [
                             'teknik_radiologi_id' => ($pasienType == 'pasien_luar') ? $request->jenis_pemeriksaan_radiologi[0] : $request->teknik_radiologi_id[0]
                         ],
-                        $pasienType
+                        $pasienType,
+                        $request->rujukan_jenis_tarif_id
                     );
                     $logId = (isset($log->id)) ? $log->id : null;
                     $logType = LogType::RADIOLOGI;
                     $logTable = 'log_radiologi';
                     break;
                 case MasterUnit::RAWAT_INAP:
+                    // TODO:: Coba validasi lagi untuk codingan ini
                     $log = $this->logRadiologiRepository->create(
                         $pendaftaranId,
                         $userId,
@@ -636,12 +642,11 @@ class PendaftaranService
         }
     }
 
-    public function createTindakanRadiologi($pendaftaran_id, $tindakan_id, $pasien_id, $log_id)
+    public function createTindakanRadiologi($pendaftaran_id, $tindakan_id, $pasien_id, $log_id, $jenis_tarif_id, int $jumlah = 1)
     {
-        $tarifSpesialis = 1;
         $masterTarif = MasterTarif::where('tindakan_id', '=', $tindakan_id)
-                        ->where('tarif_jenis_id', '=', $tarifSpesialis)
-                        ->with('masterTindakan')->first();
+            ->where('tarif_jenis_id', '=', $jenis_tarif_id)
+            ->with('masterTindakan')->first();
         $pph = $masterTarif->jasa_medis / 2 * 0.05;
         $logTindakan = LogTindakan::create(
             [
@@ -651,11 +656,11 @@ class PendaftaranService
                 'tindakan_id'       => $tindakan_id,
                 'log_id'            => $log_id,
                 'pasien_id'         => $pasien_id,
-                'tarif_jenis_id'    => 5,
+                'tarif_jenis_id'    => $jenis_tarif_id,
                 'keterangan'        => '',
                 'kode_tindakan'     => $masterTarif->masterTindakan->kode_tindakan,
                 'nama_tindakan'     => $masterTarif->masterTindakan->tindakan,
-                'nama_tarif_jenis'  => 'Tarif Radiologi',
+                'nama_tarif_jenis'  => $masterTarif->jenisTarif->nama_tarif_jenis,
                 'fixed_cost'        => $masterTarif->fixed_cost,
                 'variable_cost'     => $masterTarif->variable_cost,
                 'total_cost'        => $masterTarif->total_cost,
@@ -666,7 +671,8 @@ class PendaftaranService
                 'pph_rp'            => $pph,
                 'tarif'             => $masterTarif->tarif,
                 'tarif_pembulatan'  => $masterTarif->tarif_pembulatan,
-                'total_tarif'       => $masterTarif->tarif_pembulatan,
+                'jumlah'            => $jumlah,
+                'total_tarif'       => $jumlah * $masterTarif->tarif_pembulatan,
                 'user_id'           => Auth::user()->id
             ]
         );
@@ -681,7 +687,7 @@ class PendaftaranService
 
         return RiwayatPasien::where('log_pendaftaran_id', $pendaftaran_id)->where('log_type', 'Radiologi')->update(
             [
-                'total_cost' => $masterTarif->tarif_pembulatan
+                'total_cost' => $jumlah * $masterTarif->tarif_pembulatan
             ]
         );
     }
