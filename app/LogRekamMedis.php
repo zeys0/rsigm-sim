@@ -3,6 +3,7 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use App\LogTindakan;
 
 class LogRekamMedis extends Model
 {
@@ -62,7 +63,8 @@ class LogRekamMedis extends Model
 
     public function tindakan()
     {
-        return $this->hasMany('App\LogTindakan', 'log_id', 'id')->where('log_type', 'Spesialis');
+        return $this->hasMany('App\LogTindakan', 'log_id', 'referensi_id')
+            ->where('log_pendaftaran_id', $this->log_pendaftaran_id);
     }
 
     public function odontogram()

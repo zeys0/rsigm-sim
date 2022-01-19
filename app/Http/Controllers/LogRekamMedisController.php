@@ -48,8 +48,10 @@ class LogRekamMedisController extends Controller
 
     public function index(string $id)
     {
-        $logPendaftaran = LogPendaftaran::where('id', '=', $id)->firstOrFail();
-        return view('pages.rekamMedisDetail', compact('logPendaftaran'));
+        $test = LogRekamMedis::where('log_pendaftaran_id', 2601)->with('tindakan')->get();
+        dd($test);
+        // $logPendaftaran = LogPendaftaran::where('id', '=', $id)->firstOrFail();
+        // return view('pages.rekamMedisDetail', compact('logPendaftaran'));
     }
 
     public function store(Request $request)
@@ -547,6 +549,8 @@ class LogRekamMedisController extends Controller
                     $query->where('pasien_type', $pasienType);
                 }
             })
+            ->where(DB::raw('LEFT(datetime,10)'), '>=', $tanggalAwal )
+            ->where(DB::raw('LEFT(datetime,10)'), '<=', $tanggalAkhir )
             ->with('pasien:id,pasien_type,nomor_rm,nama')
             ->with('master_instalasi:id,nama');
 
