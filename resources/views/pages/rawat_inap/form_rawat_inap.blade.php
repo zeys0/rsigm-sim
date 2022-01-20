@@ -63,7 +63,7 @@
                                                             </select>
                                                         @else
                                                             <input class="form-control input-full"
-                                                                value="{{$dataDetail->kamar->kamar_type->type}} | {{$dataDetail->kamar->nomor}}"
+                                                                value="{{ $dataDetail->kamar!=null ? $dataDetail->kamar->kamar_type->type : '~' }} | {{ $dataDetail->kamar!=null ? $dataDetail->kamar->nomor : '~'}}"
                                                                 readonly>
                                                         @endif
                                                     </div>
