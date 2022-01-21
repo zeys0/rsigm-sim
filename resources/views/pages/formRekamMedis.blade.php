@@ -58,24 +58,24 @@
                         </div>
                       </div>
                     @elseif ($tab['type'] == 'section')
-                    <div class="tab-pane fade {{ $loop->index == 0 ? 'show active' : '' }}" id="area-tab-{{ $loop->index }}-{{ $logRekamMedis->id }}" role="tabpanel" style="min-height: 300px;">
-                      @foreach ($tab['content'] as $column)
-                        <div class="card-header">
-                          <div class="card-title">{{ $column['section'] }}</div>
-                        </div>
-                        <div class="card-body">
-                          <div class="row">
-                            @foreach ($column['content'] as $sectionedColumn)
-                              @include('components.forms.tabs.section_content_v2', [
-                                'tab' => $column['content'],
-                                'column' => $sectionedColumn,
-                                'data' => $information,
-                              ])
-                            @endforeach
+                      <div class="tab-pane fade {{ $loop->index == 0 ? 'show active' : '' }}" id="area-tab-{{ $loop->index }}-{{ $logRekamMedis->id }}" role="tabpanel" style="min-height: 300px;">
+                        @foreach ($tab['content'] as $column)
+                          <div class="card-header">
+                            <div class="card-title">{{ $column['section'] }}</div>
                           </div>
-                        </div>
-                      @endforeach
-                    </div>
+                          <div class="card-body">
+                            <div class="row">
+                              @foreach ($column['content'] as $sectionedColumn)
+                                @include('components.forms.tabs.section_content_v2', [
+                                  'tab' => $column['content'],
+                                  'column' => $sectionedColumn,
+                                  'data' => $information,
+                                ])
+                              @endforeach
+                            </div>
+                          </div>
+                        @endforeach
+                      </div>
                     @elseif ($tab['type'] == 'table')
                       @include('components.forms.tabs.tab_content_table', [
                         'tab' => $tab['content'],
@@ -84,17 +84,17 @@
                         'status' => $logRekamMedis['status']
                       ])
                     @elseif ($tab['type'] == 'odontogram')
-                      @include('components.forms.tabs.tab_content_odontogram', [
-                        'tab' => $tab['content'],
-                        'tabIndex' => $loop->index,
-                        'data' => $logRekamMedis->odontogram
-                      ])
+                      <div class="tab-pane fade {{ $loop->index == 0 ? 'show active' : '' }}" id="area-tab-{{ $loop->index }}-{{ $logRekamMedis->id }}" role="tabpanel" style="min-height: 300px;">
+                        <div class="row">
+                          @include('pages.odontogram.form_odontogram_v2', ['log_type' => $logRekamMedis->tipe, 'dataOdontogram' => $logRekamMedis->odontogram ])
+                        </div>
+                      </div>
                     @elseif ($tab['type'] == 'mukosa')
-                      @include('components.forms.tabs.tab_content_mukosa', [
-                        'tab' => $tab['content'],
-                        'tabIndex' => $loop->index,
-                        'data' => $logRekamMedis->mukosa
-                      ])
+                      <div class="tab-pane fade {{ $loop->index == 0 ? 'show active' : '' }}" id="area-tab-{{ $loop->index }}-{{ $logRekamMedis->id }}" role="tabpanel" style="min-height: 300px;">
+                        <div class="row">
+                          @include('pages.odontogram.form_mukosa_v2', ['log_type' => $logRekamMedis->tipe, 'dataMukosa' => $logRekamMedis->mukosa ])
+                        </div>
+                      </div>
                     @elseif ($tab['type'] == 'bahan')
                       @include('components.forms.tabs.tab_content_bahan', [
                         'tab' => $tab['content'],
@@ -120,7 +120,7 @@
             </div>
             <!-- tab-content -->
           </div>
-
+          @if($logRekamMedis->status !== 'Done')
           <div class="row">
             <div class="col-md-12">
               <div class="form-group form-inline" style="margin-top: 20px; justify-content: space-between;">
@@ -132,6 +132,7 @@
               </div>
             </div>
           </div>
+          @endif
         </form>
         <div class="col-md-12 col-12">
           <div class="dropdown-divider"></div>

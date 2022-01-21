@@ -136,7 +136,21 @@ class AppServiceProvider extends ServiceProvider
         );
 
         View::composer(
+            'pages.odontogram.form_odontogram_v2',
+            function ($view) use ($masterDataService) {
+                $view->with('tindakanList', $masterDataService->getTindakan('IGD', '0'));
+            }
+        );
+
+        View::composer(
             'pages.odontogram.form_odontogram',
+            function ($view) use ($masterDataService) {
+                $view->with('diagnosaList', $masterDataService->getDiagnosa('odontogram'));
+            }
+        );
+
+        View::composer(
+            'pages.odontogram.form_odontogram_v2',
             function ($view) use ($masterDataService) {
                 $view->with('diagnosaList', $masterDataService->getDiagnosa('odontogram'));
             }

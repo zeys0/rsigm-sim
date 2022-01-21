@@ -26,14 +26,16 @@ use App\LogFarmasi;
 use App\LogBilling;
 use App\LogKlinikIntegrasi;
 use App\LogTindakan;
+use App\LogTindakanKaryawan;
+use App\LogOdontogram;
 use App\Models\LogType;
 
 use Carbon\Carbon;
 
 use Datatables;
-use DB;
+use Illuminate\Support\Facades\DB;
 use View;
-use Auth;
+use Illuminate\Support\Facades\Auth;
 
 
 class LogRekamMedisController extends Controller
@@ -48,10 +50,10 @@ class LogRekamMedisController extends Controller
 
     public function index(string $id)
     {
-        $test = LogRekamMedis::where('log_pendaftaran_id', 2601)->with('tindakan')->get();
-        dd($test);
-        // $logPendaftaran = LogPendaftaran::where('id', '=', $id)->firstOrFail();
-        // return view('pages.rekamMedisDetail', compact('logPendaftaran'));
+        // $test = LogRekamMedis::where('log_pendaftaran_id', 2601)->with('tindakan')->get();
+        // dd($test);
+        $logPendaftaran = LogPendaftaran::where('id', '=', $id)->firstOrFail();
+        return view('pages.rekamMedisDetail', compact('logPendaftaran'));
     }
 
     public function store(Request $request)
@@ -72,7 +74,6 @@ class LogRekamMedisController extends Controller
 
     public function update(Request $request)
     {
-        // dd($request->all());
         if (!isset($request->dokter_id) || $request->dokter_id == null) {
             $response = [
                 'status'    => false,
@@ -97,87 +98,118 @@ class LogRekamMedisController extends Controller
                         ]
                 );
 
-                // $validasiFarmasi = RiwayatPasien::where('log_pendaftaran_id', $request->log_pendaftaran_id)->count();
-
-                // if (isset($request->finalize)) {
-                //     DB::update(
-                //         "UPDATE riwayat_pasien SET log_status='Done'
-                //         WHERE log_type='IGD' AND log_table='log_igd' AND log_id=$request->igd_id;"
-                //     );
-
-                //     if ($validasiFarmasi == 4 ) {
-                //         RiwayatPasien::where('log_pendaftaran_id', $request->log_pendaftaran_id)
-                //             ->where('log_type', 'Farmasi')->update(
-                //                 [
-                //                     'log_status' => 'Done'
-                //                 ]
-                //             );
-                //     }
-
-                // }
 
                 // Simpan Tindakan
-                // if (isset($request->tindakan_id) && $request->biaya_tindakan>0) {
-                //     if (empty($request->tenaga_medis_id) || empty($request->sebagai)) {
-                //         $response   = array(
-                //             'status'        => false,
-                //             'message'       => 'Mohon, masukan nama atau status tenaga medis',
-                //         );
-                //         return response()->json($response);
-                //     }
-                //     $logTindakanRepository = new LogTindakanRepository;
-                //     $logTindakanRepository->simpanTindakan($request, 'IGD', 'log_igd', $request->igd_id);
-                // }
+                if (isset($request->tindakan_id) ) {
+                    if (empty($request->tenaga_medis_id) || empty($request->sebagai)) {
+                        $response   = array(
+                            'status'        => false,
+                            'message'       => 'Mohon, masukan nama atau status tenaga medis',
+                        );
+                        return response()->json($response);
+                    }
+                    $infoTindakan = json_decode($request->informasi_biaya_tindakan);
+                    $pph = ($infoTindakan->jasa_medis * $request->jumlah) / 2 * 0.05;
+                    $LogTindakanId = LogTindakan::create(
+                        [
+                            'log_type'          => 'Rekam Medis',
+                            'log_table'         => 'log_rekam_medis',
+                            'log_pendaftaran_id'=> $request->log_pendaftaran_id,
+                            'log_id'            => $request->rekam_medis_id,
+                            'pasien_id'         => $request->pasien_id,
+                            'tindakan_id'       => $request->tindakan_id,
+                            'tarif_jenis_id'    => $infoTindakan->tarif_jenis_id,
+                            'keterangan'        => $request->keterangan_tindakan,
+                            'kode_tindakan'     => $infoTindakan->master_tindakan->kode_tindakan,
+                            'nama_tindakan'     => $infoTindakan->master_tindakan->tindakan,
+                            'nama_tarif_jenis'  => $infoTindakan->jenis_tarif->nama_tarif_jenis,
+                            'fixed_cost'        => $infoTindakan->fixed_cost,
+                            'variable_cost'     => $infoTindakan->variable_cost ,
+                            'total_cost'        => $infoTindakan->total_cost,
+                            'laba'              => $infoTindakan->laba,
+                            'harga_jual'        => $infoTindakan->harga_jual,
+                            'jasa_medis'        => $infoTindakan->jasa_medis,
+                            'pph_pr'            => 0.05,
+                            'pph_rp'            => $pph,
+                            'tarif'             => $infoTindakan->tarif,
+                            'tarif_pembulatan'  => $infoTindakan->tarif_pembulatan,
+                            'jumlah'            => $request->jumlah,
+                            'total_tarif'       => $request->biaya_tindakan,
+                            'user_id'           => Auth::user()->id
+                        ]
+                    )->id;
 
-                // //Simpan Odontogram & Mukosa Mulut
-                // if (isset($request->diagnosa_id)) {
-                //     $posisiGigi     = $request->posisi_gigi;
-                //     $diagnosaId     = $request->diagnosa_id;
-                //     $terapiId       = $request->terapi_id;
+                    // simpan data total cost
+                    $total_cost = LogTindakan::where('log_type', '=', 'Rekam Medis')->where('log_id', '=', $request->rekam_medis_id)->sum('total_tarif');
+                    LogRekamMedis::where('id', '=', $request->rekam_medis_id)
+                        ->update(
+                            [
+                                'total' => $total_cost
+                            ]
+                        );
 
-                //     DB::delete(
-                //         "DELETE FROM log_odontogram_detail
-                //     WHERE log_odontogram_id IN (
-                //         SELECT id FROM log_odontogram
-                //         WHERE log_type='IGD'
-                //         AND log_id=$request->igd_id
-                //     );
-                //     "
-                //     );
+                        if (!empty($request->tenaga_medis_id)) {
+                            for ($i=0; $i < count($request->tenaga_medis_id); $i++) {
+                                LogTindakanKaryawan::create(
+                                    [
+                                        'log_tindakan_id'   => $LogTindakanId,
+                                        'karyawan_id'       => $request->tenaga_medis_id[$i],
+                                        'sebagai'           => $request->sebagai[$i]
+                                    ]
+                                );
+                            }
+                        }
+                }
 
-                //     $logOdontogram = LogOdontogram::where('log_type', '=', 'IGD')
-                //         ->where('log_id', '=', $request->igd_id)
-                //         ->where('keterangan', '=', 'Odontogram')
-                //         ->first();
+                //Simpan Odontogram & Mukosa Mulut
+                if (isset($request->diagnosa_id)) {
+                    $posisiGigi     = $request->posisi_gigi;
+                    $diagnosaId     = $request->diagnosa_id;
+                    $terapiId       = $request->terapi_id;
 
-                //     if ($logOdontogram == null) {
-                //         $logOdontogramId = LogOdontogram::create(
-                //             [
-                //                 'log_type'      => 'IGD',
-                //                 'log_table'     => 'log_igd',
-                //                 'log_id'        => $request->igd_id,
-                //                 'keterangan'    => 'Odontogram',                      //Odontogram atau Mukosa
-                //                 'user_id'       => Auth::user()->id,
-                //                 'pasien_id'     => $request->pasien_id
-                //             ]
-                //         )->id;
-                //     } else {
-                //         $logOdontogramId = $logOdontogram->id;
-                //     }
+                    DB::delete(
+                        "DELETE FROM log_odontogram_detail
+                    WHERE log_odontogram_id IN (
+                        SELECT id FROM log_odontogram
+                        WHERE log_type='Rekam Medis'
+                        AND log_id=$request->rekam_medis_id
+                    );
+                    "
+                    );
 
-                //     for ($i = 0; $i < count($diagnosaId); $i++) {
-                //         if ($diagnosaId[$i] <> null) {
-                //             LogOdontogramDetail::create(
-                //                 [
-                //                     'log_odontogram_id'     => $logOdontogramId,
-                //                     'posisi_gigi'           => $posisiGigi[$i],
-                //                     'diagnosa_id'           => $diagnosaId[$i],
-                //                     'tindakan_id'           => $terapiId[$i]
-                //                 ]
-                //             );
-                //         }
-                //     }
-                // }
+                    $logOdontogram = LogOdontogram::where('log_type', '=', 'Rekam Medis')
+                        ->where('log_id', '=', $request->igd_id)
+                        ->where('keterangan', '=', 'Odontogram')
+                        ->first();
+
+                    if ($logOdontogram == null) {
+                        $logOdontogramId = LogOdontogram::create(
+                            [
+                                'log_type'      => 'Rekam Medis',
+                                'log_table'     => 'log_rekam_medis',
+                                'log_id'        => $request->rekam_medis_id,
+                                'keterangan'    => 'Odontogram',  // Odontogram atau Mukosa
+                                'user_id'       => Auth::user()->id,
+                                'pasien_id'     => $request->pasien_id
+                            ]
+                        )->id;
+                    } else {
+                        $logOdontogramId = $logOdontogram->id;
+                    }
+
+                    for ($i = 0; $i < count($diagnosaId); $i++) {
+                        if ($diagnosaId[$i] <> null) {
+                            LogOdontogramDetail::create(
+                                [
+                                    'log_odontogram_id'     => $logOdontogramId,
+                                    'posisi_gigi'           => $posisiGigi[$i],
+                                    'diagnosa_id'           => $diagnosaId[$i],
+                                    'tindakan_id'           => $terapiId[$i]
+                                ]
+                            );
+                        }
+                    }
+                }
 
                 // if (isset($request->keterangan_mukosa)) {
                 //     $mukosaNomor        = $request->mukosa_nomor;
