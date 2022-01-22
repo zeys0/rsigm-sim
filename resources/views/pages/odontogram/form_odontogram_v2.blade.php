@@ -552,7 +552,7 @@
   $selectDiagnosa   .= '</select>';
 @endphp
 
-@if ($riwayatPasien->log_type<>"Oral Screening")
+@if (substr($riwayatPasien->tipe, 0, 14) != "Oral Screening")
   @php
     $selectTindakan   = '<td><select class="form-control" name="terapi_id[]">';
       $selectTindakan .= '<option value="" selected>-- Pilih Terapi --</option>';
@@ -576,7 +576,7 @@
           <thead>
             <th style="text-align: left; width: 200px;">Element - Lokasi</th>
             <th style="text-align: left;">Diagnosis</th>
-            @if ($riwayatPasien->log_type<>"Oral Screening")
+            @if (substr($riwayatPasien->tipe, 0, 14) != "Oral Screening")
               <th style="text-align: left;">Terapi</th>
             @endif
             <th style="text-align: center; width: 70px;">Action</th>
@@ -591,15 +591,16 @@
                   </td>
                   <td>
                     <input type="hidden" name="diagnosa_id[]" value="{{ $dataOdontogram1->diagnosa_id }}">
+                    {{ $dataOdontogram1->diagnosa->diagnosa }}
                   </td>
-                  @if ($riwayatPasien->log_type<>"Oral Screening")
-                    @if ($dataOdontogram1->tindakan <> null)
+                  @if (substr($riwayatPasien->tipe, 0, 14) != "Oral Screening")
+                    @if ($dataOdontogram1->tindakan != null)
                     <td>
                       <input type="hidden" name="terapi_id[]" value="{{ $dataOdontogram1->tindakan_id }}">
                       {{ $dataOdontogram1->tindakan->tindakan }}
                     </td>
                     @else
-                      {!! ($dataOdontogram1->tindakan <> null ? $dataOdontogram1->tindakan->tindakan : $selectTindakan ) !!}
+                      {!! ($dataOdontogram1->tindakan != null ? $dataOdontogram1->tindakan->tindakan : $selectTindakan ) !!}
                     @endif
                   @endif
                   <td style="text-align: center;">

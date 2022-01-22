@@ -28,6 +28,7 @@ use App\LogKlinikIntegrasi;
 use App\LogTindakan;
 use App\LogTindakanKaryawan;
 use App\LogOdontogram;
+use App\LogOdontogramDetail;
 use App\Models\LogType;
 
 use Carbon\Carbon;
@@ -178,7 +179,7 @@ class LogRekamMedisController extends Controller
                     );
 
                     $logOdontogram = LogOdontogram::where('log_type', '=', 'Rekam Medis')
-                        ->where('log_id', '=', $request->igd_id)
+                        ->where('log_id', '=', $request->rekam_medis_id)
                         ->where('keterangan', '=', 'Odontogram')
                         ->first();
 
@@ -211,42 +212,42 @@ class LogRekamMedisController extends Controller
                     }
                 }
 
-                // if (isset($request->keterangan_mukosa)) {
-                //     $mukosaNomor        = $request->mukosa_nomor;
-                //     $keteranganMukosa   = $request->keterangan_mukosa;
+                if (isset($request->keterangan_mukosa)) {
+                    $mukosaNomor        = $request->mukosa_nomor;
+                    $keteranganMukosa   = $request->keterangan_mukosa;
 
-                //     $logMukosa = LogOdontogram::where('log_type', '=', 'IGD')
-                //         ->where('log_id', '=', $request->igd_id)
-                //         ->where('keterangan', '=', 'Mukosa')
-                //         ->first();
+                    $logMukosa = LogOdontogram::where('log_type', '=', 'Rekam Medis')
+                        ->where('log_id', '=', $request->rekam_medis_id)
+                        ->where('keterangan', '=', 'Mukosa')
+                        ->first();
 
-                //     if ($logMukosa == null) {
-                //         $logMukosaId = LogOdontogram::create(
-                //             [
-                //                 'log_type'      => 'IGD',
-                //                 'log_table'     => 'log_igd',
-                //                 'log_id'        => $request->igd_id,
-                //                 'keterangan'    => 'Mukosa',                      //Odontogram atau Mukosa
-                //                 'user_id'       => Auth::user()->id,
-                //                 'pasien_id'     => $request->pasien_id
-                //             ]
-                //         )->id;
-                //     } else {
-                //         $logMukosaId = $logMukosa->id;
-                //     }
+                    if ($logMukosa == null) {
+                        $logMukosaId = LogOdontogram::create(
+                            [
+                                'log_type'      => 'Rekam Medis',
+                                'log_table'     => 'log_rekam_medis',
+                                'log_id'        => $request->rekam_medis_id,
+                                'keterangan'    => 'Mukosa',  //Odontogram atau Mukosa
+                                'user_id'       => Auth::user()->id,
+                                'pasien_id'     => $request->pasien_id
+                            ]
+                        )->id;
+                    } else {
+                        $logMukosaId = $logMukosa->id;
+                    }
 
-                //     for ($i = 0; $i < count($keteranganMukosa); $i++) {
-                //         if ($keteranganMukosa[$i] <> null) {
-                //             LogOdontogramDetail::create(
-                //                 [
-                //                     'log_odontogram_id'             => $logMukosaId,
-                //                     'posisi_gigi'                   => $mukosaNomor[$i],
-                //                     'keterangan_odontogram_detail'  => $keteranganMukosa[$i]
-                //                 ]
-                //             );
-                //         }
-                //     }
-                // }
+                    for ($i = 0; $i < count($keteranganMukosa); $i++) {
+                        if ($keteranganMukosa[$i] <> null) {
+                            LogOdontogramDetail::create(
+                                [
+                                    'log_odontogram_id'             => $logMukosaId,
+                                    'posisi_gigi'                   => $mukosaNomor[$i],
+                                    'keterangan_odontogram_detail'  => $keteranganMukosa[$i]
+                                ]
+                            );
+                        }
+                    }
+                }
 
                 // // Simpan data Resep Obat
                 // if (isset($request->id_obat)) {

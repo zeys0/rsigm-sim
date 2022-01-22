@@ -82,22 +82,24 @@
             <th style="text-align: center; width: 70px;">Action</th>
           </thead>
           <tbody>
-            @foreach($dataMukosa as $dataMukosa1)
-              <tr>
-                <td style="text-align: center;">
-                  <input type="hidden" name="mukosa_nomor[]" value="{{ $dataMukosa1->posisi_gigi }}">
-                  {{ $dataMukosa1->posisi_gigi }}
-                </td>
-                <td>
-                    <input type="hidden" name="keterangan_mukosa[]" value="{{ $dataMukosa1->keterangan_odontogram_detail }}">
-                    {{ $dataMukosa1->keterangan_odontogram_detail }}</td>
-                <td style="text-align: center;">
-                  <button id="M{{ $dataMukosa1->posisi_gigi }}" type="button" class="btn btn-danger btn-xs btn-round" onclick="hapus_row_mukosa(this, 'tabel-data-mukosa');">
-                    <i class="icon-trash"></i>
-                  </button>
-                </td>
-              </tr>
-            @endforeach
+            @if($dataMukosa!=null)
+              @foreach($dataMukosa->odontogram_detail as $dataMukosa1)
+                <tr>
+                  <td style="text-align: center;">
+                    <input type="hidden" name="mukosa_nomor[]" value="{{ $dataMukosa1->posisi_gigi }}">
+                    {{ $dataMukosa1->posisi_gigi }}
+                  </td>
+                  <td>
+                      <input type="hidden" name="keterangan_mukosa[]" value="{{ $dataMukosa1->keterangan_odontogram_detail }}">
+                      {{ $dataMukosa1->keterangan_odontogram_detail }}</td>
+                  <td style="text-align: center;">
+                    <button id="M{{ $dataMukosa1->posisi_gigi }}" type="button" class="btn btn-danger btn-xs btn-round" onclick="hapus_row_mukosa(this, 'tabel-data-mukosa');">
+                      <i class="icon-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+              @endforeach
+            @endif
           </tbody>
         </table>
       </div>
@@ -199,7 +201,8 @@
     $('#' + posisiGigi).attr('stroke', 'red');
   };
 </script>
-
-@foreach($dataMukosa as $dataMukosa2)
-  <script>tag_mukosa('M{{ $dataMukosa2->posisi_gigi }}');</script>
-@endforeach
+@if($dataMukosa!=null)
+  @foreach($dataMukosa->odontogram_detail as $dataMukosa2)
+    <script>tag_mukosa('M{{ $dataMukosa2->posisi_gigi }}');</script>
+  @endforeach
+@endif

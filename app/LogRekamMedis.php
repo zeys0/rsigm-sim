@@ -69,17 +69,20 @@ class LogRekamMedis extends Model
 
     public function odontogram()
     {
-        return $this->belongsTo('App\LogOdontogram', 'referensi_id', 'log_id')
-            ->where('keterangan', '=', 'Odontogram')
-            ->orderBy('id', 'DESC');
+        // return $this->belongsTo('App\LogOdontogram', 'referensi_id', 'log_id')
+        //     ->where('keterangan', '=', 'Odontogram')
+        //     ->orderBy('id', 'DESC');
+        return $this->belongsTo('App\LogOdontogram', 'id', 'log_id')
+            ->where('keterangan', '=', 'Odontogram');
     }
 
     public function mukosa()
     {
-        return $this->hasMany('App\LogOdontogram', 'referensi_id', 'log_id')
-            // ->where('log_type', '=', 'Spesialis')
-            ->where('keterangan', '=', 'Mukosa')
-            ->orderBy('id', 'DESC');
+        // return $this->hasMany('App\LogOdontogram', 'referensi_id', 'log_id')
+        //     ->where('keterangan', '=', 'Mukosa')
+        //     ->orderBy('id', 'DESC');
+        return $this->belongsTo('App\LogOdontogram', 'id', 'log_id')
+            ->where('keterangan', '=', 'Mukosa');
     }
 
     public function bahan()
