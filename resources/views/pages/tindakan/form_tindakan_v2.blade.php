@@ -1,0 +1,280 @@
+<div class="col-12">
+  <input type="hidden" name="log_id" value="{{$riwayatPasien->log_id}}">
+  <input type="hidden" name="unit_id" value="{{$riwayatPasien->unit_id}}">
+  <div class="form-group form-inline">
+    <label class="col-form-label col-md-3 col-12" style="text-align: left;">Layanan / Tindakan</label>
+    <div class="col-md-9 col-12">
+      <select id="tindakan_id" name="tindakan_id"
+        class="form-control input-full required select2" style="width: 100%;" onchange="spesialis()">
+        @foreach($tindakanList as $tindakanList1)
+          <option value="{{ $tindakanList1->id }}">{{ $tindakanList1->tindakan }}</option>
+        @endforeach
+      </select>
+    </div>
+  </div>
+  @if ($riwayatPasien->unit_id==20)
+    <div class="form-group form-inline">
+      <label class="col-form-label col-md-3 col-12" style="text-align: left;">Tenaga Medis</label>
+      <div class="col-md-9 col-12" id="tenaga_medis">
+        <div class="input-group layanan" style="display: flex;">
+          <div style="flex-grow: 2; padding-right: 5px;">
+            <input type="hidden" name="tenaga_medis_id[]" class="tenaga-medis-utama"" value=""/>
+            <input type="text" class="form-control input-full tindakan style="width: 100%;" value="" readonly/>
+          </div>
+          <div style="flex-grow: 2; padding-left: 5px;">
+            <input type="hidden" name="sebagai[]" value="Dokter Gigi Muda"/>
+            <input type="text" class="form-control input-full sebagai" style="width: 100%;" value="Dokter Gigi Muda" readonly/>
+          </div>
+        </div>
+      </div>
+    </div>
+  @else
+    <div class="form-group form-inline">
+      <label class="col-form-label col-md-3 col-12" style="text-align: left;">Tenaga Medis</label>
+      <div class="col-md-9 col-12" id="tenaga_medis">
+        <div class="input-group layanan" style="display: flex;">
+          <div class="input-group-prepend">
+            <button class="btn btn-default btn-border" type="button" onclick="addKaryawanList('tenaga_medis');">
+              <i class="fas fa-plus"></i>
+            </button>
+          </div>
+          <div style="flex-grow: 2; flex-basis: 5em; padding-right: 5px;">
+            <select id="tenaga_medis_id" name="tenaga_medis_id[]" class="form-control input-full select2 tindakan tenaga-medis-utama" style="width: 100%;display:block;" required onchange="spesialis(this);">
+              @foreach($tenagaMedisList as $medis)
+                <option value="{{ $medis->id }}"> {{ $medis->name }} </option>
+              @endforeach
+            </select>
+          </div>
+          <div style="flex-grow: 2; flex-basis: 5em; padding-left: 5px;">
+            <select id="sebagai" name="sebagai[]" class="form-control input-full select2 sebagai" style="width: 100%;display:block;" required>
+              <option value="Dokter Umum">Dokter Umum </option>
+              <option value="Dokter Spesialis">Dokter Spesialis</option>
+              <option value="Perawat">Perawat</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  @endif
+  <div class="form-group form-inline">
+    <label class="col-form-label col-md-3 col-12" style="text-align: left;">Jumlah</label>
+    <div class="col-md-9 col-12">
+      <input type="number" id="jumlah-tindakan" name="jumlah" class="form-control input-full required" placeholder="Jumlah"  min="1" value="1" onkeyup="spesialis()" onclick="spesialis()" />
+    </div>
+  </div>
+  <div class="form-group form-inline">
+    <label class="col-form-label col-md-3 col-12" style="text-align: left;">Total Biaya</label>
+    <div class="col-md-9 col-12">
+      <input type="text" id="biaya-tindakan" name="biaya_tindakan" class="form-control input-full required" placeholder="Biaya" value="0" style="font-weight: bold;" readonly/>
+      <input type="hidden" id="informasi-biaya-tindakan" name="informasi_biaya_tindakan" value=""/>
+    </div>
+  </div>
+  <div class="form-group form-inline">
+    <label class="col-form-label col-md-3 col-12" style="text-align: left;">Keterangan</label>
+    <div class="col-md-9 col-12">
+      <textarea id="keterangan-tindakan" name="keterangan_tindakan" class="form-control input-full required" placeholder="Keterangan" rows="3" style="width: 100%;"></textarea>
+    </div>
+  </div>
+</div>
+<div class="col-12">
+  <button type="button" class="btn btn-success float-right" onclick="submit_form('form');" style="margin-right: 20px;" @if($status == 'Done') disabled="disabled" @endif>Simpan Tindakan</button>
+</div>
+<div class="col-12">
+  <div class="dropdown-divider"></div>
+</div>
+
+<div class="col-md-12">
+  <div class="form-group">
+    <div class="col-md-12">
+      <div class="table-responsive">
+        <table id="tabel-data-{{$riwayatPasien->id}}" class="display table table-striped" width="100%">
+          <thead>
+            <th>Tanggal</th>
+            <th>Tindakan</th>
+            <th>Tenaga Medis</th>
+            <th>Biaya</th>
+            <th>
+              <i class="icon-grid"></i>
+            </th>
+          </thead>
+
+          <tbody>
+            @php
+            $total = 0;
+            @endphp
+
+            @foreach ($data as $dataDetail)
+            <tr>
+              <td style="width: 130px;">{{ date('Y-m-d H:i', strtotime($dataDetail->created_at)) }}</td>
+              <td>{{ $dataDetail->nama_tindakan }} (*{{ $dataDetail->jumlah }})</td>
+              <td>
+                @foreach ($dataDetail->tenaga_medis as $tenagaMedis)
+                  {{ $tenagaMedis->karyawan->name ?? 'Data belum tersedia' }}  ({{ $tenagaMedis->sebagai }})<br>
+                @endforeach
+              </td>
+              <td style="text-align: right;">{{ number_format($dataDetail->total_tarif != 0 ? $dataDetail->total_tarif : $dataDetail->tarif_pembulatan, 0, ',', '.') }}</td>
+              <td class="text-center">
+                <!-- delete tindakan button -->
+                <button type="button" @if(strtolower($status) != 'done') onclick="deleteTindakan({{$dataDetail->id}})" @endif class="btn btn-danger btn-xs" @if(strtolower($status) == 'done') disabled='disabled' @endif><i class="icon-trash"></i></button>
+              </td>
+              @php
+              if($dataDetail->total_tarif == 0){
+                $total += $dataDetail->tarif_pembulatan;
+              } else {
+                $total += $dataDetail->total_tarif;
+              }
+              @endphp
+            </tr>
+            @endforeach
+
+            <tr>
+              <td colspan="3" style="text-align: right; font-weight: bold; font-size: 18px;">Total :</td>
+              <td colspan="2" style="text-align: right; font-weight: bold; font-size: 18px; width: 220px;"> <strong>Rp. {{ number_format($total, 0 ,',', '.') }} </strong></td>
+            </tr>
+          </tbody>
+        </table>
+        ini Versi 2
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+  $(document).ready(function () {
+    $('#tindakan_id').val(null).trigger('change');
+  });
+
+  function addKaryawanList(targetAppend) {
+    var action = "addKaryawanList('tenaga_medis')";
+    var karyawanList =  '<div class="input-group layanan" style="display:flex; margin-top: 10px;">' +
+                          '<div class="input-group-prepend">' +
+                            '<button class="btn btn-default btn-border" type="button" onclick="$(this).parent(\'div\').parent(\'div\').remove();">' +
+                              '<i class="fas fa-minus"></i>' +
+                            '</button>' +
+                          '</div>' +
+                          '<div style="flex-grow:2;flex-basis: 5em; padding-right: 5px;">' +
+                            '<select name="tenaga_medis_id[]" class="form-control input-full select2 tindakan" style="width: 100%;" required onchange="spesialis(this);">' +
+                              '@foreach($tenagaMedisList as $medis)' +
+                                '<option value="{{ $medis->id }}">{{ $medis->name }}</option>' +
+                              '@endforeach' +
+                            '</select>' +
+                          '</div>' +
+                            '<div style="flex-grow:2;flex-basis: 5em; padding-left: 5px;">' +
+                              '<select name="sebagai[]" class="form-control input-full select2 sebagai" style="width: 100%;" required>' +
+                                '<option value="Dokter Umum">Dokter Umum</option>' +
+                                '<option value="Dokter Spesialis">Dokter Spesialis</option>' +
+                                '<option value="Perawat">Perawat</option>' +
+                              '</select>' +
+                            '</div>' +
+                          '</div>' +
+                        '</div>';
+    $('#' + targetAppend).append(karyawanList);
+    $('.select2').select2({
+      placeholder: {
+        text: 'Select an option',
+        allowClear: true,
+      },
+    });
+    $('.select2').trigger('change');
+  };
+
+  function spesialis() {
+    let tindakan = null;
+    let tenagaMedis = null;
+    if(tindakan == null || tenagaMedis == null) {
+      // nothing
+    } else {
+      $.ajax({
+        type: 'ajax',
+        method: 'GET',
+        url: '{{ action("SpesialisController@dataTindakanSpesialis") }}',
+        data: {
+          "_token"     : "{{ csrf_token() }}",
+          "tindakanId"   : tindakan,
+          "tenagaMedisId": tenagaMedis
+        },
+        async: true,
+        dataType: 'json',
+        success: function (response) {
+          if (response.listTarifTindakan==null) {
+            swal('Tarif tindakan belum disetting!', '', 'warning');
+            $('#biaya-tindakan').val(0);
+            $('#informasi-biaya-tindakan').val('');
+          } else {
+            let jumlah = $('#jumlah-tindakan').val();
+            var biaya = parseInt(jumlah) * parseInt(response.listTarifTindakan.tarif_pembulatan);
+            $('#biaya-tindakan').val(biaya);
+            $('#informasi-biaya-tindakan').val(JSON.stringify(response.listTarifTindakan));
+            $('#sebagai').val(response.listTarifTindakan.jenis_tarif.nama_alias).trigger('change');
+          }
+        },
+        error: function (response) {
+          swal({
+            title: response.message,
+            type: 'error',
+            icon: 'error'
+          });
+        }
+      });
+    }
+  }
+
+  function deleteTindakan(id){
+    swal({
+      title: 'Hapus data',
+      text: "Apakah anda yakin akan menghapus data ini ?",
+      type: 'warning',
+      icon: "warning",
+      showLoaderOnConfirm: true,
+      buttons: {
+        cancel: {
+          visible: true,
+          text: 'Batal',
+          className: 'btn btn-warning'
+        },
+        confirm: {
+          text: 'Hapus',
+          className: 'btn btn-danger'
+        }
+      }
+    }).then((Delete) => {
+      if(Delete) {
+        $.ajax({
+          type: 'ajax',
+          method: 'POST',
+          url: '{{ url("deleteTindakan") }}',
+          data: {
+            "_token" : "{{ csrf_token() }}",
+            "id"     : id,
+          },
+          async: true,
+          dataType: 'json',
+          success: function (response) {
+            if (response.status) {
+              swal({
+                title: response.message,
+                type: 'success',
+                icon: 'success'
+              });
+            } else {
+              swal({
+                title: response.message,
+                type: 'error',
+                icon: 'error'
+              });
+            }
+            window.location.reload();
+          },
+          error: function (response) {
+            swal({
+              title: response.message,
+              type: 'error',
+              icon: 'error'
+            });
+          }
+        });
+      }
+    })
+  }
+</script>
