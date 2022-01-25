@@ -123,6 +123,8 @@ Route::group(
             }
         );
 
+        Route::post('/labDental/pendaftaran', 'LogRekamMedisController@store');
+
         Route::group(
             ['middleware' => 'aksesmenu'],
             function () {

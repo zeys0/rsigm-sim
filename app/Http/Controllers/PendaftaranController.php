@@ -148,7 +148,7 @@ class PendaftaranController extends Controller
                 }
             )
             ->orderBy('unit', 'ASC')->first();
-        
+
         $teknikRadiologiList    = MasterTindakan::where('type', '=', 'Radiologi')->get();
         $pendidikanList         = PasienPendidikan::get();
         $pekerjaanList          = PasienPekerjaan::get();
@@ -257,8 +257,8 @@ class PendaftaranController extends Controller
 
     public function createPendaftaranPasien(PendaftaranRequest $request, PendaftaranService $pendaftaranService)
     {
+        DB::beginTransaction();
         try {
-            DB::beginTransaction();
             if ($request->source_data == 'lama') {
                 $pendaftaranId = $pendaftaranService->validatePasienFromOldSim($request);
                 if (!$pendaftaranId) {
@@ -313,7 +313,7 @@ class PendaftaranController extends Controller
                 $pendaftaranId = $pendaftaranService->createPendaftaran($request);
             }
             DB::commit();
-            
+
             $data = LogPendaftaran::with('pasien')->where('id', $pendaftaranId)->first();
             $response = array(
                 'status'        => true,
