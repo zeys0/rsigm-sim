@@ -84,7 +84,16 @@ class BillingRepository
      */
     public function getLogPendaftaranIdFromBilling($status)
     {
-        return DB::select("SELECT log_pendaftaran_id FROM log_billing WHERE log_pendaftaran_id IN (SELECT log_pendaftaran_id FROM riwayat_pasien WHERE log_status = '$status' and log_type = 'Billing')");
+        return DB::select(
+            "SELECT log_pendaftaran_id
+            FROM log_billing
+            WHERE log_pendaftaran_id IN (
+                SELECT log_pendaftaran_id
+                FROM riwayat_pasien
+                WHERE log_status ='$status' AND log_type = 'Billing'
+                AND deleted_at IS NULL
+            ) AND deleted_at IS NULL;"
+        );
     }
 
     /**

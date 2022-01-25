@@ -82,7 +82,7 @@ class LogSpesialisRepository implements LogRepository
         return LogSpesialis::where(DB::raw('LEFT(`log_spesialis`.`datetime`, 10)'), '>=', date('Y-m-d', strtotime($startDate)))
             ->where(DB::raw('LEFT(`log_spesialis`.`datetime`, 10)'), '<=', date('Y-m-d', strtotime($endDate)))
             ->where('log_spesialis.unit_id', $poli)
-            ->where('deleted_at', 'is not', null)
+            ->where('deleted_at', null)
             ->with('pasien:id,nomor_rm,nama,kelamin')
             ->with('dokter:id,name')
             ->with('pendaftaran:id,nomor_pendaftaran')
