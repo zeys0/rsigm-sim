@@ -41,7 +41,7 @@ class LogSpesialisRepository implements LogRepository
      * @param string|null $information
      * @param int|null    $dokterId
      * @param string|null $status
-     *  
+     *
      * @return none
      */
     public function update(int $logSpesialisId, ?string $information, ?int $dokterId, ?string $status = StatusTransaksi::READY)
@@ -60,7 +60,7 @@ class LogSpesialisRepository implements LogRepository
      * Ambil data log Spesialis
      *
      * @param int $logSpesialisId
-     * 
+     *
      * @return mixed
      */
     public function get(int $logSpesialisId)
@@ -79,7 +79,10 @@ class LogSpesialisRepository implements LogRepository
      */
     public function getInRange($startDate, $endDate, $poli)
     {
-        return LogSpesialis::where(DB::raw('LEFT(`log_spesialis`.`datetime`, 10)'), '>=', date('Y-m-d', strtotime($startDate)))->where(DB::raw('LEFT(`log_spesialis`.`datetime`, 10)'), '<=', date('Y-m-d', strtotime($endDate)))->where('log_spesialis.unit_id', $poli)
+        return LogSpesialis::where(DB::raw('LEFT(`log_spesialis`.`datetime`, 10)'), '>=', date('Y-m-d', strtotime($startDate)))
+            ->where(DB::raw('LEFT(`log_spesialis`.`datetime`, 10)'), '<=', date('Y-m-d', strtotime($endDate)))
+            ->where('log_spesialis.unit_id', $poli)
+            ->where('deleted_at', 'is not', null)
             ->with('pasien:id,nomor_rm,nama,kelamin')
             ->with('dokter:id,name')
             ->with('pendaftaran:id,nomor_pendaftaran')
