@@ -811,13 +811,27 @@ Route::group(
             }
         );
 
-        Route::prefix('demografi')->group(function () {
-            Route::get('/', 'DemografiController@index');
-            Route::get('/getSebaranJenisKelamin', 'DemografiController@getSebaranJenisKelamin');
-            Route::get('/getSebaranTipePasien', 'DemografiController@getSebaranTipePasien');
-            Route::get('/getSebaranUsiaPasien', 'DemografiController@getSebaranUsiaPasien');
-            Route::get('/getSebaranPendidikanPasien', 'DemografiController@getSebaranPendidikanPasien');
-            Route::get('/getSebaranPekerjaanPasien', 'DemografiController@getSebaranPekerjaanPasien');
-        });
+        Route::prefix('demografi')->group(
+            function () {
+                Route::get('/', 'DemografiController@index');
+                Route::get('/getSebaranJenisKelamin', 'DemografiController@getSebaranJenisKelamin');
+                Route::get('/getSebaranTipePasien', 'DemografiController@getSebaranTipePasien');
+                Route::get('/getSebaranUsiaPasien', 'DemografiController@getSebaranUsiaPasien');
+                Route::get('/getSebaranPendidikanPasien', 'DemografiController@getSebaranPendidikanPasien');
+                Route::get('/getSebaranPekerjaanPasien', 'DemografiController@getSebaranPekerjaanPasien');
+            }
+        );
+
+        Route::prefix('bpjsService')->group(
+            function () {
+                Route::get('cariSep/{param}', 'BpjsVclaimController@getCariSep');
+                Route::get('cariDiagnosa/{param}', 'BpjsVclaimController@getDiagnosa');
+                Route::get('cariPropinsi', 'BpjsVclaimController@getPropinsi');
+                Route::get('cariKabupaten/{param}', 'BpjsVclaimController@getKabupaten');
+                Route::get('cariKecamatan/{param}', 'BpjsVclaimController@getKecamatan');
+
+                Route::get('checkpengajuanSep', 'BpjsVclaimController@postPengajuanSep');
+            }
+        );
     }
 );

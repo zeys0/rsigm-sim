@@ -5,140 +5,139 @@
     width: 42px;
     text-align: center;
     padding: 10px 6px 10px;
-    /*   margin: 0 20px 0; */
   }
 
   .checkbox-gigi {
     display: block;
     margin: auto;
-    zoom: 2.2;
+    zoom: 2;
   }
 </style>
 
 <div class="col-md-12">
   <center>
-  <div id="svgselect_id{{$riwayatPasien->id}}" style="width: 610px; height: 165px;"> <!-- background-color:red -->
+  <div style="width: 610px; height: 165px;">
     <div class="mt-5">
         <div class="row">
           <div class="col-6 d-flex justify-content-end border-bottom border-right">
             <div class="gigi">
               <label for="17">17</label>
-              <input type="checkbox" class="checkbox-gigi" id="17" name="gigi[17]">
+              <input type="checkbox" class="checkbox-gigi" id="ld_gigi_17" name="ld_gigi_17">
             </div>
             <div class="gigi">
               <label for="16">16</label>
-              <input type="checkbox" class="checkbox-gigi" id="16" name="gigi[16]">
+              <input type="checkbox" class="checkbox-gigi" id="ld_gigi_16" name="ld_gigi_16">
             </div>
             <div class="gigi">
               <label for="15">15</label>
-              <input type="checkbox" class="checkbox-gigi" id="15" name="gigi[15]">
+              <input type="checkbox" class="checkbox-gigi" id="ld_gigi_15" name="ld_gigi_15">
             </div>
             <div class="gigi">
               <label for="14">14</label>
-              <input type="checkbox" class="checkbox-gigi" id="14" name="gigi[14]">
+              <input type="checkbox" class="checkbox-gigi" id="ld_gigi_14" name="ld_gigi_14">
             </div>
             <div class="gigi">
               <label for="13">13</label>
-              <input type="checkbox" class="checkbox-gigi" id="13" name="gigi[13]">
+              <input type="checkbox" class="checkbox-gigi" id="ld_gigi_13" name="ld_gigi_13">
             </div>
             <div class="gigi">
               <label for="12">12</label>
-              <input type="checkbox" class="checkbox-gigi" id="12" name="gigi[12]">
+              <input type="checkbox" class="checkbox-gigi" id="ld_gigi_12" name="ld_gigi_12">
             </div>
             <div class="gigi">
               <label for="11">11</label>
-              <input type="checkbox" class="checkbox-gigi" id="11" name="gigi[11]">
+              <input type="checkbox" class="checkbox-gigi" id="ld_gigi_11" name="ld_gigi_11">
             </div>
           </div>
           <div class="col-6 d-flex justify-content-start border-left border-bottom">
             <div class="gigi">
               <label for="21">21</label>
-              <input type="checkbox" class="checkbox-gigi" id="21" name="gigi[21]">
+              <input type="checkbox" class="checkbox-gigi" id="ld_gigi_21" name="ld_gigi_21">
             </div>
             <div class="gigi">
               <label for="22">22</label>
-              <input type="checkbox" class="checkbox-gigi" id="22" name="gigi[22]">
+              <input type="checkbox" class="checkbox-gigi" id="ld_gigi_22" name="ld_gigi_22">
             </div>
             <div class="gigi">
               <label for="23">23</label>
-              <input type="checkbox" class="checkbox-gigi" id="23" name="gigi[23]">
+              <input type="checkbox" class="checkbox-gigi" id="ld_gigi_23" name="ld_gigi_23">
             </div>
             <div class="gigi">
               <label for="24">24</label>
-              <input type="checkbox" class="checkbox-gigi" id="24" name="gigi[24]">
+              <input type="checkbox" class="checkbox-gigi" id="ld_gigi_24" name="ld_gigi_24">
             </div>
             <div class="gigi">
               <label for="25">25</label>
-              <input type="checkbox" class="checkbox-gigi" id="25" name="gigi[25]">
+              <input type="checkbox" class="checkbox-gigi" id="ld_gigi_25" name="ld_gigi_25">
             </div>
             <div class="gigi">
               <label for="26">26</label>
-              <input type="checkbox" class="checkbox-gigi" id="26" name="gigi[26]">
+              <input type="checkbox" class="checkbox-gigi" id="ld_gigi_26" name="ld_gigi_26">
             </div>
             <div class="gigi">
               <label for="27">27</label>
-              <input type="checkbox" class="checkbox-gigi" id="27" name="gigi[27]">
+              <input type="checkbox" class="checkbox-gigi" id="ld_gigi_27" name="ld_gigi_27">
             </div>
           </div>
         </div>
         <div class="row">
           <div class="col-6 d-flex justify-content-end border-top border-right">
             <div class="gigi">
-              <input type="checkbox" class="checkbox-gigi" id="47" name="gigi[47]">
+              <input type="checkbox" class="checkbox-gigi" id="ld_gigi_47" name="ld_gigi_47">
               <label for="47">47</label>
             </div>
             <div class="gigi">
-              <input type="checkbox" class="checkbox-gigi" id="46" name="gigi[46]">
+              <input type="checkbox" class="checkbox-gigi" id="ld_gigi_46" name="ld_gigi_46">
               <label for="46">46</label>
             </div>
             <div class="gigi">
-              <input type="checkbox" class="checkbox-gigi" id="45" name="gigi[45]">
+              <input type="checkbox" class="checkbox-gigi" id="ld_gigi_45" name="ld_gigi_45">
               <label for="45">45</label>
             </div>
             <div class="gigi">
-              <input type="checkbox" class="checkbox-gigi" id="44" name="gigi[44]">
+              <input type="checkbox" class="checkbox-gigi" id="ld_gigi_44" name="ld_gigi_44">
               <label for="44">44</label>
             </div>
             <div class="gigi">
-              <input type="checkbox" class="checkbox-gigi" id="43" name="gigi[43]">
+              <input type="checkbox" class="checkbox-gigi" id="ld_gigi_43" name="ld_gigi_43">
               <label for="43">43</label>
             </div>
             <div class="gigi">
-              <input type="checkbox" class="checkbox-gigi" id="42" name="gigi[42]">
+              <input type="checkbox" class="checkbox-gigi" id="ld_gigi_42" name="ld_gigi_42">
               <label for="42">42</label>
             </div>
             <div class="gigi">
-              <input type="checkbox" class="checkbox-gigi" id="41" name="gigi[41]">
+              <input type="checkbox" class="checkbox-gigi" id="ld_gigi_41" name="ld_gigi_41">
               <label for="41">41</label>
             </div>
           </div>
           <div class="col-6 d-flex justify-content-start border-top border-left">
             <div class="gigi">
-              <input type="checkbox" class="checkbox-gigi" id="31" name="gigi[31]">
+              <input type="checkbox" class="checkbox-gigi" id="ld_gigi_31" name="ld_gigi_31">
               <label for="31">31</label>
             </div>
             <div class="gigi">
-              <input type="checkbox" class="checkbox-gigi" id="32" name="gigi[32]">
+              <input type="checkbox" class="checkbox-gigi" id="ld_gigi_32" name="ld_gigi_32">
               <label for="32">32</label>
             </div>
             <div class="gigi">
-              <input type="checkbox" class="checkbox-gigi" id="33" name="gigi[33]">
+              <input type="checkbox" class="checkbox-gigi" id="ld_gigi_33" name="ld_gigi_33">
               <label for="33">33</label>
             </div>
             <div class="gigi">
-              <input type="checkbox" class="checkbox-gigi" id="34" name="gigi[34]">
+              <input type="checkbox" class="checkbox-gigi" id="ld_gigi_34" name="ld_gigi_34">
               <label for="34">34</label>
             </div>
             <div class="gigi">
-              <input type="checkbox" class="checkbox-gigi" id="35" name="gigi[35]">
+              <input type="checkbox" class="checkbox-gigi" id="ld_gigi_35" name="ld_gigi_35">
               <label for="35">35</label>
             </div>
             <div class="gigi">
-              <input type="checkbox" class="checkbox-gigi" id="36" name="gigi[36]">
+              <input type="checkbox" class="checkbox-gigi" id="ld_gigi_36" name="ld_gigi_36">
               <label for="36">36</label>
             </div>
             <div class="gigi">
-              <input type="checkbox" class="checkbox-gigi" id="37" name="gigi[37]">
+              <input type="checkbox" class="checkbox-gigi" id="ld_gigi_37" name="ld_gigi_37">
               <label for="37">37</label>
             </div>
           </div>

@@ -286,16 +286,7 @@
             ]
         ]
     },
-    "3. Bahan": {
-        "type": "bahan",
-        "content": [
-            [
-                {
-                    "data": "dataBahan"
-                }
-            ]
-        ]
-    },
+
     "4. Tindakan": {
         "type": "table",
         "content": [
@@ -316,9 +307,6 @@
                     "type": "image",
                     "label": "Gambar Radiologi (Max 8MB)",
                     "name": "lab_dental_image"
-                },
-                {
-                    "type": "lists.image_list_radiologi"
                 }
             ]
         ]

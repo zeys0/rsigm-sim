@@ -61,12 +61,13 @@ class LogRekamMedisController extends Controller
     {
         DB::beginTransaction();
         try {
-            $fulldate  = date('Y-m-d H:i:s');
+            $fulldate   = date('Y-m-d H:i:s');
+            $idPasien   = !empty($request->pasien_id) ? $request->pasien_id : env('ID_PASIEN_BLANK');
             $logPendaftaranCreated = LogPendaftaran::create(
                 [
                     'nomor_pendaftaran'     => $this->createNomorPendaftaran(),
                     'pasien_type'           => $request->pasien_type,
-                    'pasien_id'             => $request->pasien_id,
+                    'pasien_id'             => $idPasien,
                     'nomor_rm'              => $request->nomor_rm,
                     'datetime'              => $fulldate,
                     'user_id'               => Auth::user()->id,
@@ -82,7 +83,7 @@ class LogRekamMedisController extends Controller
             $logRekamMedisCreated = LogRekamMedis::create(
                 [
                     'log_pendaftaran_id'=> $logPendaftaranCreated->id,
-                    'tipe'              => '',
+                    'tipe'              => 'Lab Dental',
                     'master_form'       => $request->master_form,
                     'tanggal_mulai'     => date('Y-m-d H:i:s', strtotime($request->tanggal_order)),
                     'tanggal_selesai'   => null,
@@ -90,7 +91,7 @@ class LogRekamMedisController extends Controller
                     'unit_id'           => $request->unit_id,
                     'kamar_id'          => null,
                     'dokter_id'         => null,
-                    'pasien_id'         => $request->pasien_id,
+                    'pasien_id'         => $idPasien,
                     'keluhan_utama'     => '',
                     'information'       => '',
                     'total'             => 0,
@@ -132,7 +133,8 @@ class LogRekamMedisController extends Controller
 
     public function update(Request $request)
     {
-        if (!isset($request->dokter_id) || $request->dokter_id == null) {
+        // Note : UnitID (6) adalah Lab. Dental dimana tidak ada DokterID
+        if ((!isset($request->dokter_id) || $request->dokter_id == null) && $request->unit_id != 6) {
             $response = [
                 'status'    => false,
                 'message'   => 'Data Dokter tidak boleh kosong.',

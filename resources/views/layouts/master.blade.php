@@ -332,9 +332,9 @@
             });
         }
 
-        $(document).ready(function() { getNotification() });
+        // $(document).ready(function() { getNotification() });
 
-        setInterval(function() { getNotification() }, 20000);
+        // setInterval(function() { getNotification() }, 20000);
     </script>
     @stack("javascript")
 </body>

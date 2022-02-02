@@ -4,9 +4,6 @@
         "content": [
             [
                 {
-                    "type": "tabs.tab_content_odontogram_lab_dental"
-                },
-                {
                     "label": "Type of work",
                     "type": "checkbox",
                     "options": [
@@ -232,7 +229,6 @@
         "content": [
             [
                 {
-                    "label": "",
                     "type": "radio",
                     "name": "pengerjaan",
                     "options": [
@@ -249,7 +245,6 @@
                     "class": "tanggal"
                 },
                 {
-                    "label": "",
                     "type": "radio",
                     "name": "pengerjaan",
                     "options": [
@@ -286,16 +281,6 @@
             ]
         ]
     },
-    "3. Bahan": {
-        "type": "bahan",
-        "content": [
-            [
-                {
-                    "data": "dataBahan"
-                }
-            ]
-        ]
-    },
     "4. Tindakan": {
         "type": "table",
         "content": [
@@ -304,21 +289,6 @@
                     "type": "textarea",
                     "label": "Tindakan",
                     "name": "tindakan"
-                }
-            ]
-        ]
-    },
-    "5. Pembayaran": {
-        "type": "normal",
-        "content": [
-            [
-                {
-                    "type": "image",
-                    "label": "Gambar Radiologi (Max 8MB)",
-                    "name": "lab_dental_image"
-                },
-                {
-                    "type": "lists.image_list_radiologi"
                 }
             ]
         ]

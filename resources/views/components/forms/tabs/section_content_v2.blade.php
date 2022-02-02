@@ -11,7 +11,7 @@
       'unit' => $formItem['unit'] ?? null,
       'checkboxEtcName' => $formItem['checkboxEtcName'] ?? null,
       'multiple' => $formItem['multiple'] ?? null,
-      'class' => $formItem['class'] ?? null
+      'class' => $formItem['class'] ?? null,
     ])
   @endforeach
 </div>
