@@ -2,28 +2,15 @@
 
 namespace App\Http\Traits;
 
-use Illuminate\Support\Str;
-use Validator;
-use Illuminate\Validation\Rule;
-use Illuminate\Support\Facades\Http;
-use LZCompressor\LZString;
-
 trait BpjsTraits
 {
     public function requestGetBpjs($suburl)
     {
         try{
             $xTimestamp = $this->craeteTimestamp();
-            $res = Http::withHeaders([
-                'X-cons-id' => env('BPJS_CONS_ID'),
-                'X-timestamp' => $xTimestamp,
-                'X-signature' => $this->createSign($xTimestamp, env('BPJS_CONS_ID')),
-                'user_key' => env('BPJS_USER_KEY'),
-            ])->get(env('BPJS_BASE_URL').$suburl);
-
-            return $this->responseDataBpjs($res->json(), $xTimestamp);
+            $res = $this->httpRequestGet(env('BPJS_BASE_URL').$suburl);
+            return $this->responseDataBpjs(json_decode($res), $xTimestamp);
         } catch (\Exception $e) {
-
             $statusError['flag'] = 'RSUD Middleware Webservice';
             $statusError['result'] = 'Communication Errors With BPJS Kesehatan Webservice';
             $statusError['data'] = $e;
@@ -33,76 +20,77 @@ trait BpjsTraits
 
     public function requestPostBpjs($suburl, $request)
     {
-        try{
-            $data['request'] = $request->all();
-            $xTimestamp = $this->craeteTimestamp();
-            $res = Http::accept('application/json')->withHeaders([
-                'X-cons-id' => env('BPJS_CONS_ID'),
-                'X-timestamp' => $xTimestamp,
-                'X-signature' => $this->createSign($xTimestamp, env('BPJS_CONS_ID')),
-                'user_key' => env('BPJS_USER_KEY'),
-            ])->withBody(json_encode($data), 'json')->post(env('BPJS_BASE_URL').$suburl);
-            // return $res;
-            return $this->responseDataBpjs($res->json(), $xTimestamp);
-        } catch (\Exception $e) {
-            $statusError['flag'] = 'RSUD Middleware Webservice';
-            $statusError['result'] = 'Communication Errors With BPJS Kesehatan Webservice';
-            $statusError['data'] = $e;
-            return response()->json($statusError, 400);
-        }
+        // try{
+        //     $data['request'] = $request->all();
+        //     // $xTimestamp = $this->craeteTimestamp();
+        //     // $res = Http::accept('application/json')->withHeaders([
+        //     //     'X-cons-id' => env('BPJS_CONS_ID'),
+        //     //     'X-timestamp' => $xTimestamp,
+        //     //     'X-signature' => $this->createSign($xTimestamp, env('BPJS_CONS_ID')),
+        //     //     'user_key' => env('BPJS_USER_KEY'),
+        //     // ])->withBody(json_encode($data), 'json')->post(env('BPJS_BASE_URL').$suburl);
+        //     // return $res;
+        //     $res = $this->httpRequest(env('BPJS_BASE_URL').$suburl, $data['request'] = $request->all());
+        //     dd($res);
+        //     return $this->responseDataBpjs($res->json(), $xTimestamp);
+        // } catch (\Exception $e) {
+        //     $statusError['flag'] = 'RSUD Middleware Webservice';
+        //     $statusError['result'] = 'Communication Errors With BPJS Kesehatan Webservice';
+        //     $statusError['data'] = $e;
+        //     return response()->json($statusError, 400);
+        // }
     }
 
     public function requestPutBpjs($suburl, $request)
     {
-        try{
-            $data['request'] = $request->all();
-            $xTimestamp = $this->craeteTimestamp();
-            $res = Http::accept('application/json')->withHeaders([
-                'X-cons-id' => env('BPJS_CONS_ID'),
-                'X-timestamp' => $xTimestamp,
-                'X-signature' => $this->createSign($xTimestamp, env('BPJS_CONS_ID')),
-                'user_key' => env('BPJS_USER_KEY'),
-            ])->withBody(json_encode($data), 'json')->put(env('BPJS_BASE_URL').$suburl);
-            //return $res;
-            return $this->responseDataBpjs($res->json(), $xTimestamp);
-        } catch (\Exception $e) {
-            $statusError['flag'] = 'RSUD Middleware Webservice';
-            $statusError['result'] = 'Communication Errors With BPJS Kesehatan Webservice';
-            $statusError['data'] = $e;
-            return response()->json($statusError, 400);
-        }
+        // try{
+        //     $data['request'] = $request->all();
+        //     $xTimestamp = $this->craeteTimestamp();
+        //     $res = Http::accept('application/json')->withHeaders([
+        //         'X-cons-id' => env('BPJS_CONS_ID'),
+        //         'X-timestamp' => $xTimestamp,
+        //         'X-signature' => $this->createSign($xTimestamp, env('BPJS_CONS_ID')),
+        //         'user_key' => env('BPJS_USER_KEY'),
+        //     ])->withBody(json_encode($data), 'json')->put(env('BPJS_BASE_URL').$suburl);
+        //     //return $res;
+        //     return $this->responseDataBpjs($res->json(), $xTimestamp);
+        // } catch (\Exception $e) {
+        //     $statusError['flag'] = 'RSUD Middleware Webservice';
+        //     $statusError['result'] = 'Communication Errors With BPJS Kesehatan Webservice';
+        //     $statusError['data'] = $e;
+        //     return response()->json($statusError, 400);
+        // }
     }
 
     public function requestDeleteBpjs($suburl, $request)
     {
-        try{
-            $data['request'] = $request->all();
-            $xTimestamp = $this->craeteTimestamp();
-            $res = Http::accept('application/json')->withHeaders(
-                [
-                    'X-cons-id' => env('BPJS_CONS_ID'),
-                    'X-timestamp' => $xTimestamp,
-                    'X-signature' => $this->createSign($xTimestamp, env('BPJS_CONS_ID')),
-                    'user_key' => env('BPJS_USER_KEY'),
-                ]
-            )->withBody(json_encode($data), 'json')->delete(env('BPJS_BASE_URL').$suburl, 'json');
-            return $this->responseDataBpjs($res->json(), $xTimestamp);
-        } catch (\Exception $e) {
-            $statusError['flag'] = 'RSUD Middleware Webservice';
-            $statusError['result'] = 'Communication Errors With BPJS Kesehatan Webservice';
-            $statusError['data'] = $e;
-            return response()->json($statusError, 400);
-        }
+        // try{
+        //     $data['request'] = $request->all();
+        //     $xTimestamp = $this->craeteTimestamp();
+        //     $res = Http::accept('application/json')->withHeaders(
+        //         [
+        //             'X-cons-id' => env('BPJS_CONS_ID'),
+        //             'X-timestamp' => $xTimestamp,
+        //             'X-signature' => $this->createSign($xTimestamp, env('BPJS_CONS_ID')),
+        //             'user_key' => env('BPJS_USER_KEY'),
+        //         ]
+        //     )->withBody(json_encode($data), 'json')->delete(env('BPJS_BASE_URL').$suburl, 'json');
+        //     return $this->responseDataBpjs($res->json(), $xTimestamp);
+        // } catch (\Exception $e) {
+        //     $statusError['flag'] = 'RSUD Middleware Webservice';
+        //     $statusError['result'] = 'Communication Errors With BPJS Kesehatan Webservice';
+        //     $statusError['data'] = $e;
+        //     return response()->json($statusError, 400);
+        // }
     }
 
     private function responseDataBpjs($res, $xTimestamp)
     {
-        $statusResponse['flag'] = 'BPJS Kesehatan Webservice';
-        $statusResponse['code'] = $res['metaData']['code'];
-        $statusResponse['message'] = $res['metaData']['message'];
-        $statusResponse['data'] = ($res['response'] == null) ? $res['response']  : $this->decodeResponse($res['response'], $this->createKeyForDecode($xTimestamp));
+        $statusResponse['flag']     = 'BPJS Kesehatan Webservice';
+        $statusResponse['code']     = $res->metaData->code;
+        $statusResponse['message']  = $res->metaData->message;
+        $statusResponse['data']     = ($res->response == null) ? $res->response  : $this->decodeResponse($res->response, $this->createKeyForDecode($xTimestamp));
         return $statusResponse;
-        // return response()->json($statusResponse, 200);
     }
 
     private function craeteTimestamp()
@@ -150,17 +138,13 @@ trait BpjsTraits
         return \LZCompressor\LZString::decompressFromEncodedURIComponent($string);
     }
 
-    private function httpRequest($url, $parameter)
+    private function httpRequestGet($url)
     {
-        // persiapkan curl
+        $xTimestamp = $this->craeteTimestamp();
         $ch = curl_init();
-        // set url
         curl_setopt($ch, CURLOPT_URL, $url);
-        // set user agent
         curl_setopt($ch, CURLOPT_USERAGENT, 'Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.13) Gecko/20080311 Firefox/2.0.0.13');
-        // return the transfer as a string
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
-        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($parameter));
         curl_setopt($ch, CURLOPT_HTTPHEADER,
             [
                 'Content-Type: application/json',
@@ -171,11 +155,8 @@ trait BpjsTraits
                 'user_key:' .env('BPJS_USER_KEY')
             ]
         );
-        // $output contains the output string
         $output = curl_exec($ch);
-        // tutup curl
         curl_close($ch);
-        // mengembalikan hasil curl
         return $output;
     }
 
