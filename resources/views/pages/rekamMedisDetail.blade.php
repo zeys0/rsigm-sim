@@ -46,6 +46,10 @@
       color: rgb(199, 198, 198) !important;
       font-weight: normal !important;
     }
+
+    .form-inline {
+      align-items: flex-start;
+    }
   </style>
 @endsection
 
@@ -278,6 +282,7 @@
       }).then((Simpan) => {
         if (Simpan) {
           $('#overlay').show();
+          $('.readonly').removeAttr('readonly');
           $('#form-rekam-medis').ajaxForm({
             success: function (response) {
               $('#overlay').hide();
@@ -288,6 +293,7 @@
                   type: 'success',
                   icon: 'success'
                 });
+                $('.readonly').attr('readonly', 'readonly');
               } else {
                 swal({
                   title: response.message,

@@ -9,6 +9,7 @@ trait BpjsTraits
         try{
             $xTimestamp = $this->craeteTimestamp();
             $res = $this->httpRequestGet(env('BPJS_BASE_URL').$suburl);
+            // dd($res);
             return $this->responseDataBpjs(json_decode($res), $xTimestamp);
         } catch (\Exception $e) {
             $statusError['flag'] = 'RSUD Middleware Webservice';
@@ -155,6 +156,13 @@ trait BpjsTraits
                 'user_key:' .env('BPJS_USER_KEY')
             ]
         );
+        $check = [
+            "X-cons-id"     => env("BPJS_CONS_ID"),
+            "X-timestamp"   => $xTimestamp,
+            "X-signature"   => $this->createSign($xTimestamp, env("BPJS_CONS_ID")),
+            "user_key"      => env("BPJS_USER_KEY")
+        ];
+        // dd($check);
         $output = curl_exec($ch);
         curl_close($ch);
         return $output;

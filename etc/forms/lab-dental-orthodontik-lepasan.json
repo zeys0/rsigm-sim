@@ -4,6 +4,12 @@
         "content": [
             [
                 {
+                    "type": "input",
+                    "label": "Master From",
+                    "name": "master_form",
+                    "class": "readonly"
+                },
+                {
                     "type": "description_image",
                     "options": [
                         {
@@ -71,9 +77,9 @@
         "content": [
             [
                 {
-                    "label": "",
                     "type": "radio",
                     "name": "pengerjaan",
+                    "style": "padding-left: 15px; border-bottom: solid 1px #ebedf2; width: 100%; margin-bottom: 10px;",
                     "options": [
                         {
                             "label": "Internal",
@@ -88,9 +94,9 @@
                     "class": "tanggal"
                 },
                 {
-                    "label": "",
                     "type": "radio",
                     "name": "pengerjaan",
+                    "style": "padding-left: 15px; border-bottom: solid 1px #ebedf2; width: 100%; margin-bottom: 10px;",
                     "options": [
                         {
                             "label": "Eksternal",

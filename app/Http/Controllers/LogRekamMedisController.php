@@ -37,6 +37,7 @@ use Datatables;
 use Illuminate\Support\Facades\DB;
 use View;
 use Illuminate\Support\Facades\Auth;
+use Intervention\Image\Facades\Image;
 
 
 class LogRekamMedisController extends Controller
@@ -61,8 +62,11 @@ class LogRekamMedisController extends Controller
     {
         DB::beginTransaction();
         try {
-            $fulldate   = date('Y-m-d H:i:s');
-            $idPasien   = !empty($request->pasien_id) ? $request->pasien_id : env('ID_PASIEN_BLANK');
+            $fulldate       = date('Y-m-d H:i:s');
+            $idPasien       = !empty($request->pasien_id) ? $request->pasien_id : env('ID_PASIEN_BLANK');
+            $information    = array_filter($request->all());
+            unset($information['_token']);
+            unset($information['_method']);
             $logPendaftaranCreated = LogPendaftaran::create(
                 [
                     'nomor_pendaftaran'     => $this->createNomorPendaftaran(),
@@ -93,7 +97,7 @@ class LogRekamMedisController extends Controller
                     'dokter_id'         => null,
                     'pasien_id'         => $idPasien,
                     'keluhan_utama'     => '',
-                    'information'       => '',
+                    'information'       => json_encode($information),
                     'total'             => 0,
                     'status'            => 'Ready',
                     'user_id'           => Auth::user()->id,
@@ -144,8 +148,15 @@ class LogRekamMedisController extends Controller
             $information = array_filter($request->all());
             unset($information['_token']);
             unset($information['_method']);
-            unset($information['rekam_medis_id']);
-
+            foreach ($information as $checkObject => $value) {
+                if (is_object($value)) {
+                    $image      = $value;
+                    $filename   = $checkObject . $information['rekam_medis_id'] . '.jpg'; // . $image->getClientOriginalExtension();
+                    $path       = 'images/RekamMedisImages/' . $filename;
+                    Image::make($image->getRealPath())->widen(600)->save($path);
+                    unset($information[$checkObject]);
+                }
+            }
             DB::beginTransaction();
 
             try {
@@ -157,7 +168,6 @@ class LogRekamMedisController extends Controller
                             'information'   => json_encode($information)
                         ]
                 );
-
 
                 // Simpan Tindakan
                 if (isset($request->tindakan_id) ) {
@@ -525,7 +535,7 @@ class LogRekamMedisController extends Controller
                     return  '<a class="btn btn-xs btn-round btn-success btn-trig" data-iddaftar= "' . $dataPendaftaranPasien->id . '">
                                 <i class="la flaticon-search-2"></i>
                             </a>
-                            <a class="btn btn-xs btn-round btn-info" href= "' . url('/logRekamMedis/' . $dataPendaftaranPasien->id ) . '" target="_self">
+                            <a class="btn btn-xs btn-round btn-info" href= "' . url('/logRekamMedis/' . $dataPendaftaranPasien->id ) . '" target="_blank">
                                 <i class="fas fa-paper-plane"></i>
                             </a>';
                 }

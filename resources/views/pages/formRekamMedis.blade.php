@@ -219,4 +219,6 @@
     const tgl = new Date(tanggal);
     return tgl.getDate().toString().padStart(2, '0') + '-' + tgl.getMonth() + 1 + '-' + tgl.getFullYear();
   };
+
+  $('.readonly').attr('readonly', 'readonly');
 </script>

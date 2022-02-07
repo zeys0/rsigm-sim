@@ -10,7 +10,7 @@ class BpjsVclaimController extends Controller
 
     public function getCariSep($param)
     {
-        $getSep = $this->requestGetBpjs('SEP/' . $param);
+        $getSep = $this->requestGetBpjs('Rujukan/' . $param);
         dd($getSep);
     }
 
