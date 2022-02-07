@@ -148,7 +148,7 @@
         "content": [
             [
                 {
-                    "type": "image",
+                    "type": "image_v2",
                     "label": "Gambar Radiologi (Max 8MB)",
                     "name": "lab_dental_image"
                 }
