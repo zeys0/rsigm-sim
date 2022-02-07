@@ -1,14 +1,9 @@
-<script src="{{ asset('odontogram/odontogram-master/old/odontograma_archivos/jquery-1.js') }}" type="text/javascript"></script>
-<script src="{{ asset('odontogram/odontogram-master/old/odontograma_archivos/jquery.js') }}" type="text/javascript"></script>
-<script src="{{ asset('odontogram/odontogram-master/old/odontograma_archivos/jquery_002.js') }}" type="text/javascript"></script>
-<script src="{{ asset('odontogram/odontogram-master/old/odontograma_archivos/jquery_004.js') }}" type="text/javascript"></script>
-<script src="{{ asset('odontogram/odontogram-master/old/odontograma_archivos/jquery_003.js') }}" type="text/javascript"></script>
 <style>
   .track_id{{$riwayatPasien->id}} {
     fill: blueviolet;
     stroke-width: 1;
     cursor: pointer;
-    font-size: 8pt; 
+    font-size: 8pt;
     font-weight:normal;
   }
 </style>
@@ -153,7 +148,7 @@
     var removeIndex = 0;
 
     console.log(nomorMukosa);
-    
+
     for (i = 1; i < rows; i++) {
       if (nomorMukosa=='M' + document.getElementById("tabel-data-mukosa-{{$riwayatPasien->id}}").rows[i].cells[0].getElementsByTagName("input")[0].value){
         ketemu++;
@@ -164,15 +159,15 @@
     var resultMukosa  = ((nomorMukosa).replace('_id{{$riwayatPasien->id}}', '')).substr(1,4);
     if (ketemu==0) {
       var action  =   "hapus_row_mukosa_id{{$riwayatPasien->id}}(this, 'tabel-data-mukosa-" + riwayatId + "')";
-      var tambah 	=   '<tr>' + 
-                        '<td style="text-align: center;">' + 
+      var tambah 	=   '<tr>' +
+                        '<td style="text-align: center;">' +
                           '<input type="hidden" name="mukosa_nomor[]" value="' + resultMukosa + '">' + resultMukosa +
                         '</td>'+
                         '<td><input class="form-control input-full" name="keterangan_mukosa[]" rows="2" placeholder="Keterangan"></td>'+
                         '<td style="text-align: center;">'+
                           '<button id="' + nomorMukosa + '" type="button" class="btn btn-danger btn-xs btn-round" onclick="' + action +';">' +
-                            '<i class="icon-trash"></i>'+		
-                          '</button>'+ 
+                            '<i class="icon-trash"></i>'+
+                          '</button>'+
                         '</td>'+
                       '</tr>';
       $('#tabel-data-mukosa-' + riwayatId).append(tambah);

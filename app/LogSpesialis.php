@@ -10,6 +10,7 @@ class LogSpesialis extends Model
     use SoftDeletes;
     protected $connection = 'mysql';
     protected $table = 'log_spesialis';
+    protected $softDelete = true;
 
     protected $fillable = [
         'id',

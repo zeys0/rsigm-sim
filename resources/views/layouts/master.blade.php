@@ -174,7 +174,7 @@
                                             Password</a>
                                         <div class="dropdown-divider"></div>
                                         <a class="dropdown-item" href="{{ route('logout') }}" onclick="event.preventDefault();
-                                                     document.getElementById('logout-form').submit();">
+                                            document.getElementById('logout-form').submit();">
                                             {{ __('Logout') }}
                                         </a>
 
@@ -294,7 +294,7 @@
         {
             $.ajax({
                 url: "{{ url('getNotification') }}",
-                method: 'POST',
+                method: 'GET',
                 headers: {
                     'X-CSRF-TOKEN': "{{ csrf_token() }}"
                 },
@@ -332,9 +332,9 @@
             });
         }
 
-        $(document).ready(function() { getNotification() });
+        // $(document).ready(function() { getNotification() });
 
-        setInterval(function() { getNotification() }, 10000);
+        // setInterval(function() { getNotification() }, 20000);
     </script>
     @stack("javascript")
 </body>

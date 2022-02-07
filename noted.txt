@@ -1,1 +1,93 @@
 delete table log_rawat_inap_layanan karena sudah diganti dengan log_tindakan
+
+## Log Rekam Medis
+
+DROP TABLE IF EXISTS `log_rekam_medis`;
+CREATE TABLE  `log_rekam_medis` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `log_pendaftaran_id` varchar(45) NOT NULL DEFAULT '',
+  `tipe` varchar(45) DEFAULT NULL COMMENT 'IGD Dental / IGD Umum / Oral Screening Pediatrik / Oral Screening Geriatrik / DLL',
+  `tarif_jenis_id` bigint(20) unsigned DEFAULT NULL,
+  `master_form` varchar(45) DEFAULT NULL,
+  `tanggal_mulai` datetime DEFAULT NULL,
+  `tanggal_selesai` datetime DEFAULT NULL,
+  `instalasi_id` bigint(20) unsigned NOT NULL DEFAULT 0,
+  `unit_id` bigint(20) unsigned NOT NULL DEFAULT 0,
+  `kamar_id` bigint(20) unsigned DEFAULT NULL,
+  `dokter_id` bigint(20) unsigned DEFAULT NULL,
+  `pasien_id` bigint(20) unsigned NOT NULL DEFAULT 0,
+  `rekanan_id` bigint(20) DEFAULT NULL,
+  `keluhan_utama` text DEFAULT NULL,
+  `information` longtext DEFAULT NULL,
+  `total` decimal(10,0) NOT NULL DEFAULT 0,
+  `status` varchar(45) NOT NULL DEFAULT 'Ready',
+  `user_id` bigint(20) unsigned NOT NULL DEFAULT 0,
+  `sort` int(10) unsigned NOT NULL DEFAULT 0,
+  `referensi_id` bigint(20) unsigned DEFAULT NULL,
+  `pasien` varchar(255) DEFAULT NULL,
+  `telepon` varchar(255) DEFAULT NULL,
+  `estimasi` int(10) unsigned NOT NULL DEFAULT 0,
+  `tanggal_estimasi` date DEFAULT NULL,
+  `created_at` datetime DEFAULT NULL,
+  `updated_at` datetime DEFAULT NULL,
+  `deleted_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB;
+
+
+## Oral Screening
+
+insert into log_rekam_medis (
+  log_pendaftaran_id, tipe, tanggal_mulai, instalasi_id, unit_id,
+  dokter_id, pasien_id, information, total, `status`,
+  sort, user_id, referensi_id, created_at, updated_at, deleted_at
+)
+(select
+    a.log_pendaftaran_id, concat('Oral Screening - ', a.tipe_pasien ) as tipe, a.`datetime`, c.instalasi_id, b.unit_id,
+    a.dokter_id, a.pasien_id, a.information, b.total_cost, a.`status`,
+    b.sort_riwayat_pasien, a.user_id, a.id, a.created_at, a.updated_at, a.deleted_at
+  from log_oral_screening a
+    inner join riwayat_pasien b on a.id=b.log_id and b.log_table='log_oral_screening'
+    inner join log_pendaftaran c on a.log_pendaftaran_id=c.id
+);
+
+UPDATE log_rekam_medis SET master_form='oral-screening-2' WHERE tipe='Oral Screening - Dewasa';
+UPDATE log_rekam_medis SET master_form='oral-screening-pediatric' WHERE tipe='Oral Screening - Pediatric';
+UPDATE log_rekam_medis SET master_form='oral-screening-geriatri' WHERE tipe='Oral Screening - Geriatri';
+
+## Spesialist
+
+insert into log_rekam_medis (
+  log_pendaftaran_id, tipe, tanggal_mulai, instalasi_id, unit_id,
+  dokter_id, pasien_id, information, total, `status`,
+  sort, user_id, referensi_id, created_at, updated_at, deleted_at
+)
+(select
+    a.log_pendaftaran_id, 'Spesialis', a.`datetime`, c.instalasi_id, b.unit_id,
+    a.dokter_id, a.pasien_id, a.information, b.total_cost, a.`status`,
+    b.sort_riwayat_pasien, a.user_id, a.id, a.created_at, a.updated_at, a.deleted_at
+  from log_spesialis a
+    inner join riwayat_pasien b on a.id=b.log_id and b.log_table='log_spesialis'
+    inner join log_pendaftaran c on a.log_pendaftaran_id=c.id
+);
+
+UPDATE log_rekam_medis SET master_form='spesialis' WHERE tipe='Spesialis';
+
+## IGD
+
+insert into log_rekam_medis (
+  log_pendaftaran_id, tipe, tanggal_mulai, instalasi_id, unit_id,
+  dokter_id, pasien_id, information, total, `status`,
+  sort, user_id, referensi_id, created_at, updated_at, deleted_at
+)
+(select
+    a.log_pendaftaran_id, concat('IGD - ', a.igd_type ) as tipe, a.`datetime`, c.instalasi_id, b.unit_id,
+    a.dokter_id, a.pasien_id, a.information, b.total_cost, a.`status`,
+    b.sort_riwayat_pasien, a.user_id, a.id, a.created_at, a.updated_at, a.deleted_at
+  from log_igd a
+    inner join riwayat_pasien b on a.id=b.log_id and b.log_table='log_igd'
+    inner join log_pendaftaran c on a.log_pendaftaran_id=c.id
+);
+
+UPDATE log_rekam_medis SET master_form='igd-dental-3' WHERE tipe='IGD - Dental';
+UPDATE log_rekam_medis SET master_form='igd-umum-3' WHERE tipe='IGD - Umum';

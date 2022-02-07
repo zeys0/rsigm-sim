@@ -115,6 +115,13 @@ class AppServiceProvider extends ServiceProvider
         );
 
         View::composer(
+            'pages.tindakan.form_tindakan_v2',
+            function ($view) use ($karyawanRepository) {
+                $view->with('tenagaMedisList', $karyawanRepository->getTenagaMedis());
+            }
+        );
+
+        View::composer(
             'pages.rujukan.form_rujukan_eksternal',
             function ($view) use ($karyawanRepository) {
                 $view->with('dokterList', $karyawanRepository->getAllDokter());
@@ -136,7 +143,28 @@ class AppServiceProvider extends ServiceProvider
         );
 
         View::composer(
+            'pages.odontogram.form_odontogram_v2',
+            function ($view) use ($masterDataService) {
+                $view->with('tindakanList', $masterDataService->getTindakan('IGD', '0'));
+            }
+        );
+
+        View::composer(
+            'pages.tindakan.form_tindakan_v2',
+            function ($view) use ($masterDataService) {
+                $view->with('tindakanList', $masterDataService->getTindakan('IGD', '0'));
+            }
+        );
+
+        View::composer(
             'pages.odontogram.form_odontogram',
+            function ($view) use ($masterDataService) {
+                $view->with('diagnosaList', $masterDataService->getDiagnosa('odontogram'));
+            }
+        );
+
+        View::composer(
+            'pages.odontogram.form_odontogram_v2',
             function ($view) use ($masterDataService) {
                 $view->with('diagnosaList', $masterDataService->getDiagnosa('odontogram'));
             }
