@@ -118,13 +118,20 @@ class MahasiswaController extends Controller
     {
         $validator =  [
             'nama_mahasiswa'      => 'required',
-            'nomor_mahasiswa'     => 'required|unique:users,username,NULL,id,deleted_at,NULL',
-            'email_mahasiswa'      => 'required|unique:users,email,NULL,id,deleted_at,NULL',
+            'nomor_mahasiswa'     => 'required',
+            'email_mahasiswa'      => 'required',
         ];
 
-        $validasi = Validator::make($request->all(), $validator);
+        $nim    = $request->nomor_mahasiswa;
+        $email  = $request->email_mahasiswa;
+        $check  = DB::select(
+            "SELECT * FROM users
+            WHERE (username='$nim' OR email='$email' )AND deleted_at IS NULL;"
+        );
 
-        if ($validasi->fails()) {
+        // $validasi = Validator::make($request->all(), $validator);
+
+        if (count($check)>0) {
             return response()
                 ->json(
                     [
@@ -136,12 +143,12 @@ class MahasiswaController extends Controller
 
         $resultUpdate = Users::create(
             [
-                'name'      => $request->nama_mahasiswa,
-                'email'     => $request->email_mahasiswa,
-                'username'  => $request->nomor_mahasiswa,
-                'tipe'          => 'Mahasiswa',
-                'users_groups_id' => '2',
-                'password'  => bcrypt($request->nomor_mahasiswa),
+                'name'              => $request->nama_mahasiswa,
+                'email'             => $request->email_mahasiswa,
+                'username'          => $request->nomor_mahasiswa,
+                'tipe'              => 'Mahasiswa',
+                'users_groups_id'   => '2',
+                'password'          => bcrypt($request->nomor_mahasiswa),
             ]
         );
 
