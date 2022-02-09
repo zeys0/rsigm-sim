@@ -43,4 +43,10 @@ class BpjsVclaimController extends Controller
         $getSep = $this->requestPostBpjs('Sep/pengajuanSEP');
         dd($getSep);
     }
+
+    public function getSignature()
+    {
+        $getData = $this->checkIgnature();
+        dd($getData);
+    }
 }

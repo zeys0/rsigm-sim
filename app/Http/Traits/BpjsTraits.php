@@ -156,15 +156,29 @@ trait BpjsTraits
                 'user_key:' .env('BPJS_USER_KEY')
             ]
         );
-        $check = [
-            "X-cons-id"     => env("BPJS_CONS_ID"),
-            "X-timestamp"   => $xTimestamp,
-            "X-signature"   => $this->createSign($xTimestamp, env("BPJS_CONS_ID")),
-            "user_key"      => env("BPJS_USER_KEY")
-        ];
+        // $check = [
+        //     "X-cons-id"     => env("BPJS_CONS_ID"),
+        //     "X-timestamp"   => $xTimestamp,
+        //     "X-signature"   => $this->createSign($xTimestamp, env("BPJS_CONS_ID")),
+        //     "user_key"      => env("BPJS_USER_KEY")
+        // ];
         // dd($check);
         $output = curl_exec($ch);
         curl_close($ch);
+        return $output;
+    }
+
+    private function checkIgnature()
+    {
+        $xTimestamp = $this->craeteTimestamp();
+        $output = [
+            'Content-Type: application/json',
+            'Accept: application/json',
+            'X-cons-id:' . env('BPJS_CONS_ID'),
+            'X-timestamp:' . $xTimestamp,
+            'X-signature:' . $this->createSign($xTimestamp, env('BPJS_CONS_ID')),
+            'user_key:' .env('BPJS_USER_KEY')
+        ];
         return $output;
     }
 

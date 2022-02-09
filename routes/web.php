@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Auth;
 Auth::routes();
 
 Route::get('/', 'HomeController@home');
+Route::get('/createSignatureApiBpjs', 'BpjsVclaimController@getSignature');
 
 Route::prefix('pendaftaranOnline')->group(
     function () {
