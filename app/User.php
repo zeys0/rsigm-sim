@@ -13,25 +13,17 @@ class User extends Authenticatable
     use HasRoles;
     use SoftDeletes;
 
-    // protected $connection = 'mysql_rbac';
     protected $table = 'users';
-    //public $timestamps = false;
-
-    /**
-     * The attributes that should be mutated to dates.
-     *
-     * @var array
-     */
     protected $dates = ['deleted_at'];
 
     protected $fillable = [
-        'name', 
-        'email', 
-        'password', 
-        'username', 
-        'users_groups_id', 
-        'deposit', 
-        'tipe', 
+        'name',
+        'email',
+        'password',
+        'username',
+        'users_groups_id',
+        'deposit',
+        'tipe',
         'spesialis_id'
     ];
 
