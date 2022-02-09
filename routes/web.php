@@ -124,6 +124,7 @@ Route::group(
         );
 
         Route::post('/labDental/pendaftaran', 'LogRekamMedisController@store');
+        Route::view('labDentalDashboard', 'dashboard_lab_dental');
 
         Route::group(
             ['middleware' => 'aksesmenu'],
