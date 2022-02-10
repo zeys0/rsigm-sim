@@ -309,9 +309,20 @@
         "content": [
             [
                 {
+                    "type": "input",
+                    "label": "Tanggal Pembayaran",
+                    "name": "pembayaran_tanggal_pembayaran",
+                    "class": "tanggal"
+                },
+                {
+                    "type": "textarea",
+                    "label": "Keterangan Pembayaran",
+                    "name": "pembayaran_keterangan"
+                },
+                {
                     "type": "image_v2",
-                    "label": "Gambar Radiologi (Max 8MB)",
-                    "name": "lab_dental_image"
+                    "label": "Bukti Pembayaran (max 8MB)",
+                    "name": "pembayaran_image"
                 }
             ]
         ]

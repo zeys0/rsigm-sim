@@ -555,4 +555,51 @@ class LogRekamMedisController extends Controller
 
         return $resultNewNomorPendaftaran;
     }
+
+    public function kunjunganPerUnit(String $id_unit)
+    {
+        $data['unit'] = MasterUnit::where('id', $id_unit)->first();
+        return view('pages.dataKunjunganPerUnit', $data);
+    }
+
+    public function kunjunganDataPerUnit(Request $request)
+    {
+        $data = LogRekamMedis::where('log_rekam_medis.unit_id', '=', $request->unit_id)
+            ->with('pasien:id,pasien_type,nomor_rm,nama');
+        return Datatables::of($data)
+            ->addColumn(
+                'tanggal_masuk',
+                function ($data) {
+                    return Carbon::parse($data->created_at)->locale('id')->isoFormat('Do MMMM YYYY');
+                }
+            )
+            ->addColumn(
+                'nomor_pendaftaran',
+                function ($data) {
+                    return $data->pendaftaran->nomor_pendaftaran;
+                }
+            )
+            ->addColumn(
+                'action',
+                function ($data) {
+                    return  '<a class="btn btn-xs btn-round btn-info" href= "' . url('/logRekamMedis/unit/detail/' . $data->id ) . '" target="_blank">
+                                <i class="fas fa-paper-plane"></i>
+                            </a>';
+                }
+            )
+            ->addIndexColumn()
+            ->rawColumns(['action'])
+            ->make(true);
+    }
+
+    public function showUnit(int $id)
+    {
+        $data['logRekamMedis']  = LogRekamMedis::where('id', '=', $id)->firstOrFail();
+        $masterForm             = file_get_contents(base_path("etc/forms/" . $data['logRekamMedis']->master_form . ".json"));
+        $data['formRekamMedis'] = json_decode( $masterForm, true);
+        $data['information']    = json_decode( $data['logRekamMedis']->information, true);
+        $data['riwayatPasien']  = $data['logRekamMedis'];
+        $data['finalisasi']     = $data['logRekamMedis'];
+        return view('pages.rekamMedisDetailPerUnit', $data);
+    }
 }
