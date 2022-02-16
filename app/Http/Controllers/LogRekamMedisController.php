@@ -39,6 +39,8 @@ use View;
 use Illuminate\Support\Facades\Auth;
 use Intervention\Image\Facades\Image;
 
+use Illuminate\Support\Facades\Storage;
+
 
 class LogRekamMedisController extends Controller
 {
@@ -148,17 +150,7 @@ class LogRekamMedisController extends Controller
             $information = array_filter($request->all());
             unset($information['_token']);
             unset($information['_method']);
-            foreach ($information as $checkObject => $value) {
-                if (is_object($value)) {
-                    $image      = $value;
-                    $filename   = $checkObject . $information['rekam_medis_id'] . '.jpg'; // . $image->getClientOriginalExtension();
-                    $path       = 'images/RekamMedisImages/' . $filename;
-                    Image::make($image->getRealPath())->widen(600)->save($path);
-                    unset($information[$checkObject]);
-                }
-            }
             DB::beginTransaction();
-
             try {
                 $updateResult = LogRekamMedis::where('id', $request->rekam_medis_id)
                     ->update(
@@ -167,7 +159,7 @@ class LogRekamMedisController extends Controller
                             'keluhan_utama' => $request->keluhan_utama,
                             'information'   => json_encode($information)
                         ]
-                );
+                    );
 
                 // Simpan Tindakan
                 if (isset($request->tindakan_id) ) {

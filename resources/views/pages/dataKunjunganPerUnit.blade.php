@@ -64,6 +64,7 @@
               <thead>
                 <tr>
                   <th style="text-align: center; vertical-align: middle;">No</th>
+                  <th class="hidden">ID</th>
                   <th style="text-align: center; vertical-align: middle;">No Pendaftaran</th>
                   <th style="text-align: center; vertical-align: middle;">Tanggal</th>
                   <th style="text-align: center; vertical-align: middle;">Nomor RM</th>
@@ -117,6 +118,7 @@
         },
         columns: [
           { data: 'DT_RowIndex', class: 'text-center', width: '20px', orderable: false, searchable: false },
+          { data: 'id', class: 'hidden', width: '120px' },
           { data: 'nomor_pendaftaran', class: 'text-center', width: '120px' },
           { data: 'tanggal_masuk', class: 'text-center', width: '140px' },
           { data: 'pasien.nomor_rm', class: 'text-center', width: '110px' },
