@@ -86,6 +86,11 @@
                     <i class="icon-user"></i> Pasien Lama
                   </a>
                 </li>
+                <li class="nav-item" style="background-color: white;">
+                  <a class="nav-link" id="pills-profile-tab" data-toggle="pill" href="#pills-bpjs" role="tab" aria-controls="pills-profile" aria-selected="false">
+                    <i class="icon-user"></i> Pasien BPJS
+                  </a>
+                </li>
               </ul>
               <div class="tab-content mt-2 mb-3" id="pills-tabContent" style="border: 1px solid #ebedf2; margin-top: -24px !important; padding-top: 30px !important; padding-bottom: 10px !important; box-shadow: 0px 5px 10px 0px rgba(69,65,78,0.1)">
                 <!-- tab pasien baru -->
@@ -416,6 +421,11 @@
                       </div>
                     </div>
                   </div>
+                </div>
+
+                <!-- tab pasien BPJS -->
+                <div class="tab-pane fade" id="pills-bpjs" role="tabpanel" aria-labelledby="pills-bpjs" style="min-height: 150px;">
+                  @include('pages.pasien.form_pendaftaran_tab_pasien_bpjs')
                 </div>
               </div>
 
