@@ -2,12 +2,12 @@
   <div class="col-md-12 col-12 row">
     <div class="col-md-6">
       <div class="form-group form-inline">
-        <label class="col-md-4 col-form-label" style="text-align: left;">SEP/NIK/No.BPJS</label>
+        <label class="col-md-4 col-form-label" style="text-align: left;">Cari SEP</label>
         <div class="col-md-8 p-0">
           <div class="input-group">
-            <input type="text" id="cari_sep" name="cari_sep" class="form-control" placeholder="SEP/NIK/No.BPJS" aria-label="" aria-describedby="basic-addon1" value="0173B0300122P000026">
+            <input type="text" id="cari_sep" name="cari_sep" class="form-control" placeholder="Cari SEP" aria-label="" aria-describedby="basic-addon1" value="0173B0300122P000026">
             <div class="input-group-prepend">
-              <button class="btn btn-default btn-border" type="button" id="btn-cari-sep" style="border-radius: 0px 5px 5px 0px;">Cari</button>
+              <button class="btn btn-default btn-border" type="button" style="border-radius: 0px 5px 5px 0px;" onclick="cariSep();">Cari</button>
             </div>
           </div>
         </div>
@@ -123,7 +123,7 @@
     $('.readonly').attr('readonly', 'readonly');
   };
 
-  $('#btn-cari-sep').on('click', function () {
+  function cariSep() {
     if ($('#cari_sep').val() != '') {
       $.ajax({
         url: "{{ url('/bpjsService/cariSep') }}/" + $('#cari_sep').val(),
@@ -160,5 +160,5 @@
         }
       });
     }
-  });
+  };
 </script>
