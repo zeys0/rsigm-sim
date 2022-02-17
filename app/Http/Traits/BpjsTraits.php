@@ -9,7 +9,6 @@ trait BpjsTraits
         try{
             $xTimestamp = $this->craeteTimestamp();
             $res = $this->httpRequestGet(env('BPJS_BASE_URL').$suburl);
-            // dd($res);
             return $this->responseDataBpjs(json_decode($res), $xTimestamp);
         } catch (\Exception $e) {
             $statusError['flag'] = 'RSUD Middleware Webservice';
@@ -21,7 +20,32 @@ trait BpjsTraits
 
     public function requestPostBpjs($suburl, $request)
     {
-        // try{
+        try{
+            $xTimestamp = $this->craeteTimestamp();
+            $ch = curl_init();
+            $body = json_encode($request);
+            curl_setopt($ch, CURLOPT_URL, env('BPJS_BASE_URL').$suburl);
+            curl_setopt($ch, CURLOPT_USERAGENT, 'Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.13) Gecko/20080311 Firefox/2.0.0.13');
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt(
+                $ch,
+                CURLOPT_HTTPHEADER,
+                [
+                    'Content-Type: Application/x-www-form-urlencoded',
+                    'Accept: application/json',
+                    'X-cons-id:' . env('BPJS_CONS_ID'),
+                    'X-timestamp:' . $xTimestamp,
+                    'X-signature:' . $this->createSign($xTimestamp, env('BPJS_CONS_ID')),
+                    'user_key:' .env('BPJS_USER_KEY')
+                ]
+            );
+            curl_setopt($ch, CURLOPT_POST, true);
+            curl_setopt($ch, CURLOPT_POSTFIELDS, $body);
+            $output = curl_exec($ch);
+            // dd($output);
+            curl_close($ch);
+            return $this->responseDataBpjs(json_decode($output), $xTimestamp);
+            // return $output;
         //     $data['request'] = $request->all();
         //     // $xTimestamp = $this->craeteTimestamp();
         //     // $res = Http::accept('application/json')->withHeaders([
@@ -34,12 +58,12 @@ trait BpjsTraits
         //     $res = $this->httpRequest(env('BPJS_BASE_URL').$suburl, $data['request'] = $request->all());
         //     dd($res);
         //     return $this->responseDataBpjs($res->json(), $xTimestamp);
-        // } catch (\Exception $e) {
-        //     $statusError['flag'] = 'RSUD Middleware Webservice';
-        //     $statusError['result'] = 'Communication Errors With BPJS Kesehatan Webservice';
-        //     $statusError['data'] = $e;
-        //     return response()->json($statusError, 400);
-        // }
+        } catch (\Exception $e) {
+            $statusError['flag'] = 'RSUD Middleware Webservice';
+            $statusError['result'] = 'Communication Errors With BPJS Kesehatan Webservice';
+            $statusError['data'] = $e;
+            return response()->json($statusError, 400);
+        }
     }
 
     public function requestPutBpjs($suburl, $request)
@@ -146,7 +170,10 @@ trait BpjsTraits
         curl_setopt($ch, CURLOPT_URL, $url);
         curl_setopt($ch, CURLOPT_USERAGENT, 'Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.13) Gecko/20080311 Firefox/2.0.0.13');
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
-        curl_setopt($ch, CURLOPT_HTTPHEADER,
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt(
+            $ch,
+            CURLOPT_HTTPHEADER,
             [
                 'Content-Type: application/json',
                 'Accept: application/json',
@@ -156,13 +183,6 @@ trait BpjsTraits
                 'user_key:' .env('BPJS_USER_KEY')
             ]
         );
-        // $check = [
-        //     "X-cons-id"     => env("BPJS_CONS_ID"),
-        //     "X-timestamp"   => $xTimestamp,
-        //     "X-signature"   => $this->createSign($xTimestamp, env("BPJS_CONS_ID")),
-        //     "user_key"      => env("BPJS_USER_KEY")
-        // ];
-        // dd($check);
         $output = curl_exec($ch);
         curl_close($ch);
         return $output;
@@ -181,5 +201,4 @@ trait BpjsTraits
         ];
         return $output;
     }
-
 }

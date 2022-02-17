@@ -26,9 +26,9 @@
         </div>
       </div>
       <div class="form-group form-inline">
-        <label class="col-md-4 col-form-label" style="text-align: left;">Nomor Peserta</label>
+        <label class="col-md-4 col-form-label" style="text-align: left;">No. BPJS</label>
         <div class="col-md-8 p-0">
-          <input type="text" id="nomor_peserta_bpjs" name="nomor_peserta_bpjs" class="form-control input-full readonly" placeholder="Nomor Peserta" value="">
+          <input type="text" id="nomor_peserta_bpjs" name="nomor_peserta_bpjs" class="form-control input-full readonly" placeholder="No. BPJS" value="">
         </div>
       </div>
       <div class="form-group form-inline">
@@ -47,6 +47,12 @@
         <label class="col-md-4 col-form-label" style="text-align: left;">Nama Pasien</label>
         <div class="col-md-8 p-0">
           <input type="text" id="nama_pasien_bpjs" name="nama_pasien_bpjs" class="form-control input-full readonly" placeholder="Nama Pasien" value="">
+        </div>
+      </div>
+      <div class="form-group form-inline">
+        <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Lahir</label>
+        <div class="col-md-8 p-0">
+          <input type="text" id="tanggal_lahir_bpjs" name="tanggal_lahir_bpjs" class="form-control input-full readonly" placeholder="Tanggal Lahir" value="">
         </div>
       </div>
       <div class="form-group form-inline">
@@ -114,6 +120,9 @@
       </div>
     </div>
   </div>
+  <div class="col-md-12 col-12 px-4">
+    <button class="btn btn-default btn-border m-2" type="button" onclick="createSEP();">Buat SEP</button>
+  </div>
 </div>
 
 <script>
@@ -125,6 +134,7 @@
 
   function cariSep() {
     if ($('#cari_sep').val() != '') {
+      $('#overlay').show();
       $.ajax({
         url: "{{ url('/bpjsService/cariSep') }}/" + $('#cari_sep').val(),
         type: "get",
@@ -145,20 +155,97 @@
             $('#nomor_peserta_bpjs').val(response.data.rujukan.peserta.noKartu);
             $('#nama_pasien_bpjs').val(response.data.rujukan.peserta.nama);
             $('#jenis_peserta_bpjs').val(response.data.rujukan.peserta.jenisPeserta.keterangan);
+            $('#tanggal_lahir_bpjs').val(response.data.rujukan.peserta.tglLahir);
             $('#hak_kelas_bpjs').val(response.data.rujukan.peserta.hakKelas.keterangan);
             if (response.data.rujukan.peserta.sex=='L') {
               $('#jenis_kelamin_bpjs').val('LAKI-LAKI');
             } else {
               $('#jenis_kelamin_bpjs').val('PEREMPUAN');
             }
+            $('#overlay').hide();
           } else {
-            // $('#ktp_icon').html(response.note);
+            clearPasien();
+            swal(response.flag, response.message, 'error' );
+            $('#overlay').hide();
           }
         },
         error: function (jqXHR, textStatus, errorThrown) {
           console.log(textStatus, errorThrown);
+          $('#overlay').hide();
         }
       });
     }
   };
+
+  function createSEP() {
+    swal({
+      title: 'Buat SEP',
+      text: "Apakah anda yakin akan membuat SEP atas Rujukan ini ?",
+      type: 'info',
+      icon: "info",
+      showLoaderOnConfirm: true,
+      buttons: {
+        cancel: {
+          visible: true,
+          text: 'Batal',
+          className: 'btn btn-warning'
+        },
+        confirm: {
+          text: 'Simpan',
+          className: 'btn btn-success'
+        }
+      }
+    }).then((Delete) => {
+      if (Delete) {
+        // $('#overlay').show();
+        $.ajax({
+          type: 'ajax',
+          method: 'POST',
+          url: '{{ url("/bpjsService/createSep") }}',
+          data: {
+            "_token": "{{ csrf_token() }}"
+          },
+          async: true,
+          dataType: 'json',
+          success: function (response) {
+            swal({
+              title: response.message,
+              type: 'success',
+              icon: 'success'
+            });
+            $('#overlay').hide();
+          },
+          error: function () {
+            swal({
+              title: response.message,
+              type: 'error',
+              icon: 'error'
+            });
+            $('#overlay').hide();
+          }
+        });
+      } else {
+        swal.close();
+      }
+    });
+  };
+
+  function clearPasien() {
+    $('#nomor_kunjungan').val('');
+    $('#tanggal_kunjungan').val('');
+    $('#kode_faskes').val('');
+    $('#nama_faskes').val('');
+    $('#kode_diagnosa').val('');
+    $('#nama_diagnosa').val('');
+    $('#nama_layanan').val('');
+    $('#kode_poli_rujukan').val('');
+    $('#nama_poli_rujukan').val('');
+    $('#nik_pasien_bpjs').val('');
+    $('#nomor_peserta_bpjs').val('');
+    $('#nama_pasien_bpjs').val('');
+    $('#jenis_peserta_bpjs').val('');
+    $('#hak_kelas_bpjs').val('');
+    $('#tanggal_lahir_bpjs').val('');
+    $('#jenis_kelamin_bpjs').val('');
+  }
 </script>

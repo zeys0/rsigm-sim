@@ -14,6 +14,45 @@ class BpjsVclaimController extends Controller
         return $getSep;
     }
 
+    public function getCariPeserta($param)
+    {
+        $getSep = $this->requestGetBpjs('Peserta/nik/' . $param . '/tglSEP/' . date('Y-m-d'));
+        if ($getSep["code"]==201) {
+            $getSep = $this->requestGetBpjs('Peserta/nokartu/' . $param . '/tglSEP/' . date('Y-m-d'));
+        }
+        return $getSep;
+    }
+
+    public function getListRujukan($param)
+    {
+        $getData = $this->requestGetBpjs('Rujukan/List/Peserta/' . $param);
+        if ($getData["code"]==200) {
+            $result =   '<table class="table table-striped table-bordered">
+                            <tr>
+                                <th>No. Kunjungan</th>
+                                <th>Tgl. Kunjungan</th>
+                                <th>Faskes</th>
+                                <th>Diagnosa</th>
+                                <th>Poli Rujukan</th>
+                            </tr>';
+            for ($i=0; $i < count($getData['data']['rujukan']); $i++) {
+                $result .=  '<tr>
+                                <td>' . $getData['data']['rujukan'][$i]['noKunjungan'] .  '</td>
+                                <td>' . $getData['data']['rujukan'][$i]['tglKunjungan'] .  '</td>
+                                <td>' . $getData['data']['rujukan'][$i]['provPerujuk']['nama'] .  '</td>
+                                <td>' . $getData['data']['rujukan'][$i]['diagnosa']['nama'] .  '</td>
+                                <td>' . $getData['data']['rujukan'][$i]['poliRujukan']['nama'] .  '</td>
+                            </tr>';
+            }
+            $result .= '</table>';
+
+            return $result;
+        } else {
+
+        }
+        return $getData;
+    }
+
     public function getDiagnosa($param)
     {
         $getSep = $this->requestGetBpjs('referensi/diagnosa/' . $param);
@@ -38,9 +77,27 @@ class BpjsVclaimController extends Controller
         dd($getSep);
     }
 
-    public function postPengajuanSep()
+    public function getFaskes($param1, $param2)
     {
-        $getSep = $this->requestPostBpjs('Sep/pengajuanSEP');
+        $getSep = $this->requestGetBpjs('referensi/faskes/' . $param1 . '/' . $param2);
+        dd($getSep);
+    }
+
+    public function getDokter($param)
+    {
+        $getSep = $this->requestGetBpjs('referensi/dokter/RATNAWATI');
+        dd($getSep);
+    }
+
+    public function getDPJP()
+    {
+        $getSep = $this->requestGetBpjs('/referensi/dokter/pelayanan/2/tglPelayanan/' . date('Y-m-d') . '/Spesialis/BDM');
+        dd($getSep);
+    }
+
+    public function getSep()
+    {
+        $getSep = $this->requestGetBpjs('/SEP/0173B0300122P000026');
         dd($getSep);
     }
 
@@ -48,5 +105,94 @@ class BpjsVclaimController extends Controller
     {
         $getData = $this->checkIgnature();
         dd($getData);
+    }
+
+    public function postCreateSep()
+    {
+        $requestBody = array(
+            "request" => array(
+                "t_sep" => array(
+                    "noKartu" => "0002084317389",
+                    "tglSep" => "2022-01-31",
+                    "ppkPelayanan" => "0173R043",
+                    "jnsPelayanan" => "2",
+                    "klsRawat" => array(
+                        "klsRawatHak" => "",
+                        "klsRawatNaik" => "",
+                        "pembiayaan" => "",
+                        "penanggungJawab" => ""
+                    ),
+                    "noMR" => "MR00001",
+                    "rujukan" => array(
+                        "asalRujukan" => "1",
+                        "tglRujukan" => "2022-01-31",
+                        "noRujukan" => "0173B0300122P000026",
+                        "ppkRujukan" => "0173B030"
+                    ),
+                    "catatan" => "testinsert RI",
+                    "diagAwal" => "I11",
+                    "poli" => array(
+                        "tujuan" => "BDM",
+                        "eksekutif" => "0"
+                    ),
+                    "cob" => array(
+                        "cob" => "0"
+                    ),
+                    "katarak" => array(
+                        "katarak" => "0"
+                    ),
+                    "jaminan" => array(
+                        "lakaLantas" => "0",
+                        "noLP" => "",
+                        "penjamin" => array(
+                            "tglKejadian" => "",
+                            "keterangan" => "",
+                            "suplesi" => array(
+                                "suplesi" => "0",
+                                "noSepSuplesi" => "",
+                                "lokasiLaka" => array(
+                                    "kdPropinsi" => "",
+                                    "kdKabupaten" => "",
+                                    "kdKecamatan" => ""
+                                )
+                            )
+                        )
+                    ),
+                    "tujuanKunj" => "0",
+                    "flagProcedure" => "",
+                    "kdPenunjang" => "",
+                    "assesmentPel" => "",
+                    "skdp" => array(
+                        "noSurat" => "",
+                        "kodeDPJP" => "19112"
+                    ),
+                    "dpjpLayan" => "19112",
+                    "noTelp" => "081111111101",
+                    "user" => env('BPJS_CONS_ID')
+                )
+            )
+        );
+
+        $getSep = $this->requestPostBpjs('SEP/2.0/insert', $requestBody);
+        dd($getSep);
+    }
+
+    public function postPengajuanSep()
+    {
+        $requestBody = array(
+            "request" => array(
+                "t_sep" => array(
+                    "noKartu" => "0002084317389",
+                    "tglSep" => "2022-01-31",
+                    "jnsPelayanan" => "2",
+                    "jnsPengajuan" => "1",
+                    "keterangan" => "Test Pengajuan",
+                    "user" => env('BPJS_CONS_ID')
+                )
+            )
+        );
+
+        $getSep = $this->requestPostBpjs('Sep/pengajuanSEP', $requestBody);
+        dd($getSep);
     }
 }

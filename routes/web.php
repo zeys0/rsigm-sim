@@ -827,12 +827,23 @@ Route::group(
         Route::prefix('bpjsService')->group(
             function () {
                 Route::get('cariSep/{param}', 'BpjsVclaimController@getCariSep');
+                Route::get('cariPeserta/{param}', 'BpjsVclaimController@getCariPeserta');
+                Route::get('cariListRujukanPeserta/{param}', 'BpjsVclaimController@getListRujukan');
+
+                Route::post('createSep', 'BpjsVclaimController@postCreateSep');
+
                 Route::get('cariDiagnosa/{param}', 'BpjsVclaimController@getDiagnosa');
                 Route::get('cariPropinsi', 'BpjsVclaimController@getPropinsi');
                 Route::get('cariKabupaten/{param}', 'BpjsVclaimController@getKabupaten');
                 Route::get('cariKecamatan/{param}', 'BpjsVclaimController@getKecamatan');
+                Route::get('cariFaskes/{param1}/{param2}', 'BpjsVclaimController@getFaskes');
+                Route::get('cariDokter/{param}', 'BpjsVclaimController@getDokter');
+                Route::get('cariDPJP', 'BpjsVclaimController@getDPJP');
+                Route::get('cariSepPeserta', 'BpjsVclaimController@getSep');
 
-                Route::get('checkpengajuanSep', 'BpjsVclaimController@postPengajuanSep');
+                Route::get('checkPengajuanSep', 'BpjsVclaimController@postPengajuanSep');
+
+                Route::get('/signature', 'BpjsVclaimController@getSignature');
             }
         );
     }
