@@ -831,12 +831,14 @@ Route::group(
                 Route::get('cariListRujukanPeserta/{param}', 'BpjsVclaimController@getListRujukan');
 
                 Route::post('createSep', 'BpjsVclaimController@postCreateSep');
+                // Referensi
+                Route::get('cariDiagnosa', 'BpjsVclaimController@getDiagnosa');
+                Route::get('cariFaskes', 'BpjsVclaimController@getFaskes');
+                Route::get('cariPoli', 'BpjsVclaimController@getPoli');
 
-                Route::get('cariDiagnosa/{param}', 'BpjsVclaimController@getDiagnosa');
                 Route::get('cariPropinsi', 'BpjsVclaimController@getPropinsi');
                 Route::get('cariKabupaten/{param}', 'BpjsVclaimController@getKabupaten');
                 Route::get('cariKecamatan/{param}', 'BpjsVclaimController@getKecamatan');
-                Route::get('cariFaskes/{param1}/{param2}', 'BpjsVclaimController@getFaskes');
                 Route::get('cariDokter/{param}', 'BpjsVclaimController@getDokter');
                 Route::get('cariDPJP', 'BpjsVclaimController@getDPJP');
                 Route::get('cariSepPeserta', 'BpjsVclaimController@getSep');

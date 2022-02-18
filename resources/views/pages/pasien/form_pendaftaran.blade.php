@@ -2324,5 +2324,71 @@
       $(document).on('click', '.btn-delete-pemeriksaan-radiologi', function() {
         $(this).parent().remove();
       })
+
+    $('#faskes_bpjs').select2({
+      ajax: {
+        url: '{{ action("BpjsVclaimController@getFaskes") }}',
+        dataType: 'json',
+        delay: 250,
+        data: function (params) {
+          return {
+            q: params.term,
+            page: 100
+          };
+        },
+        processResults: function (data) {
+          return {
+            results: data.items
+          };
+        },
+        cache: true
+      },
+      placeholder: '-- Pilih Faskes --',
+      minimumInputLength: 3
+    });
+
+    $('#diagnosa_bpjs').select2({
+      ajax: {
+        url: '{{ action("BpjsVclaimController@getDiagnosa") }}',
+        dataType: 'json',
+        delay: 250,
+        data: function (params) {
+          return {
+            q: params.term,
+            page: 100
+          };
+        },
+        processResults: function (data) {
+          return {
+            results: data.items
+          };
+        },
+        cache: true
+      },
+      placeholder: '-- Pilih Diagnosa --',
+      minimumInputLength: 3
+    });
+
+    $('#poli_bpjs').select2({
+      ajax: {
+        url: '{{ action("BpjsVclaimController@getPoli") }}',
+        dataType: 'json',
+        delay: 250,
+        data: function (params) {
+          return {
+            q: params.term,
+            page: 100
+          };
+        },
+        processResults: function (data) {
+          return {
+            results: data.items
+          };
+        },
+        cache: true
+      },
+      placeholder: '-- Pilih Poli --',
+      minimumInputLength: 3
+    });
 </script>
 @endpush

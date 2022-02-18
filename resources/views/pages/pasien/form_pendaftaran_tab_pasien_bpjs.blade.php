@@ -118,6 +118,27 @@
           <input type="text" id="nama_poli_rujukan" name="nama_poli_rujukan" class="form-control input-full readonly" placeholder="Nama Poli Rujukan" value="">
         </div>
       </div>
+      <div class="form-group form-inline">
+        <label class="col-md-4 col-form-label" style="text-align: left;">Faskes BPJS</label>
+        <div class="col-md-8 p-0">
+          <select id="faskes_bpjs" name="faskes_bpjs" class="form-control" style="width: 100%;">
+          </select>
+        </div>
+      </div>
+      <div class="form-group form-inline">
+        <label class="col-md-4 col-form-label" style="text-align: left;">Diagnosa</label>
+        <div class="col-md-8 p-0">
+          <select id="diagnosa_bpjs" name="diagnosa_bpjs" class="form-control" style="width: 100%;">
+          </select>
+        </div>
+      </div>
+      <div class="form-group form-inline">
+        <label class="col-md-4 col-form-label" style="text-align: left;">Poli</label>
+        <div class="col-md-8 p-0">
+          <select id="poli_bpjs" name="poli_bpjs" class="form-control" style="width: 100%;">
+          </select>
+        </div>
+      </div>
     </div>
   </div>
   <div class="col-md-12 col-12 px-4">

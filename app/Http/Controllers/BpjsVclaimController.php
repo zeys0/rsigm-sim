@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Traits\BpjsTraits;
+use Illuminate\Http\Request;
 
 class BpjsVclaimController extends Controller
 {
@@ -53,10 +54,100 @@ class BpjsVclaimController extends Controller
         return $getData;
     }
 
-    public function getDiagnosa($param)
+    public function getDiagnosa(Request $request)
     {
-        $getSep = $this->requestGetBpjs('referensi/diagnosa/' . $param);
-        dd($getSep);
+        $getData = $this->requestGetBpjs('referensi/diagnosa/' . $request->q);
+        if ($getData['data']==null) {
+            return response()->json(
+                array(
+                    'total_count' => 0,
+                    'incomplete_results' => true,
+                    'items' => []
+                )
+            );
+        } else {
+            $data = array_map(
+                function ($data) {
+                    return [
+                        'id' => $data['kode'],
+                        'text' => $data['nama'],
+                    ];
+                },
+                $getData['data']['diagnosa']
+            );
+
+            return response()->json(
+                array(
+                    'total_count' => count($getData['data']['diagnosa']),
+                    'incomplete_results' => true,
+                    'items' => $data
+                )
+            );
+        }
+    }
+
+    public function getFaskes(Request $request)
+    {
+        $getData = $this->requestGetBpjs('referensi/faskes/' . $request->q . '/2');
+        if ($getData['data']==null) {
+            return response()->json(
+                array(
+                    'total_count' => 0,
+                    'incomplete_results' => true,
+                    'items' => []
+                )
+            );
+        } else {
+            $data = array_map(
+                function ($data) {
+                    return [
+                        'id' => $data['kode'],
+                        'text' => $data['nama'],
+                    ];
+                },
+                $getData['data']['faskes']
+            );
+
+            return response()->json(
+                array(
+                    'total_count' => count($getData['data']['faskes']),
+                    'incomplete_results' => true,
+                    'items' => $data
+                )
+            );
+        }
+    }
+
+    public function getPoli(Request $request)
+    {
+        $getData = $this->requestGetBpjs('referensi/poli/' . $request->q);
+        if ($getData['data']==null) {
+            return response()->json(
+                array(
+                    'total_count' => 0,
+                    'incomplete_results' => true,
+                    'items' => []
+                )
+            );
+        } else {
+            $data = array_map(
+                function ($data) {
+                    return [
+                        'id' => $data['kode'],
+                        'text' => $data['nama'],
+                    ];
+                },
+                $getData['data']['poli']
+            );
+
+            return response()->json(
+                array(
+                    'total_count' => count($getData['data']['poli']),
+                    'incomplete_results' => true,
+                    'items' => $data
+                )
+            );
+        }
     }
 
     public function getPropinsi()
@@ -74,12 +165,6 @@ class BpjsVclaimController extends Controller
     public function getKecamatan($param)
     {
         $getSep = $this->requestGetBpjs('referensi/kecamatan/kabupaten/' . $param);
-        dd($getSep);
-    }
-
-    public function getFaskes($param1, $param2)
-    {
-        $getSep = $this->requestGetBpjs('referensi/faskes/' . $param1 . '/' . $param2);
         dd($getSep);
     }
 
@@ -113,7 +198,7 @@ class BpjsVclaimController extends Controller
             "request" => array(
                 "t_sep" => array(
                     "noKartu" => "0002084317389",
-                    "tglSep" => "2022-01-31",
+                    "tglSep" => "2022-02-18",
                     "ppkPelayanan" => "0173R043",
                     "jnsPelayanan" => "2",
                     "klsRawat" => array(
