@@ -377,7 +377,7 @@
         estimasi -= estimasi;
       }
     }
-    $('#tanggal_selesai').val(endDate.toLocaleDateString());
+    $('#tanggal_selesai').val(formatDate(endDate.toISOString()));
   }
 
   //button tambah faskes dan dokter perujuk, menampilkan modal
