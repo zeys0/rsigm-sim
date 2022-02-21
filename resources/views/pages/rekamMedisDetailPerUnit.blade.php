@@ -356,6 +356,11 @@
       autoclose: true
     });
 
+    function setFormAndButtonActive() {
+      $('#' + window.localStorage.getItem('FormActive')).click();
+      $('#' + window.localStorage.getItem('ButtonActive')).click();
+    };
+
     function create_tanggal_indo(tanggal) {
       const tgl = new Date(tanggal);
       return tgl.getDate().toString().padStart(2, '0') + '-' + tgl.getMonth() + 1 + '-' + tgl.getFullYear();
@@ -399,6 +404,8 @@
                   title: response.message,
                   type: 'success',
                   icon: 'success'
+                }).then((Confirm) => {
+                  location.reload();
                 });
                 $('.readonly').attr('readonly', 'readonly');
               } else {
