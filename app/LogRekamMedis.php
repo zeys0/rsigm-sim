@@ -63,7 +63,7 @@ class LogRekamMedis extends Model
 
     public function tindakan()
     {
-        return $this->hasMany('App\LogTindakan', 'log_id', 'referensi_id')
+        return $this->hasMany('App\LogTindakan', 'log_id', 'id')
             ->where('log_pendaftaran_id', $this->log_pendaftaran_id);
     }
 
