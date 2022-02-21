@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Http\Traits\BpjsTraits;
 use Illuminate\Http\Request;
 
+use App\Pasien;
+
 class BpjsVclaimController extends Controller
 {
     use BpjsTraits;
@@ -12,7 +14,25 @@ class BpjsVclaimController extends Controller
     public function getCariSep($param)
     {
         $getSep = $this->requestGetBpjs('Rujukan/' . $param);
-        return $getSep;
+        $checkPasien = null;
+        if ($getSep['code']=="200") {
+            $checkPasien = $this->checkPasienByNik($getSep['data']['rujukan']['peserta']['nik']);
+            $response   = array(
+                'status'    => true,
+                'message'   => $getSep['message'],
+                'data'      => array(
+                    'sep' => $getSep['data'],
+                    'pasien' => $checkPasien
+                )
+            );
+        } else {
+            $response   = array(
+                'status'    => false,
+                'message'   => $getSep['message'],
+                'data'      => array()
+            );
+        }
+        return response()->json($response);
     }
 
     public function getCariPeserta($param)
@@ -180,9 +200,9 @@ class BpjsVclaimController extends Controller
         dd($getSep);
     }
 
-    public function getSep()
+    public function getSep($param)
     {
-        $getSep = $this->requestGetBpjs('/SEP/0173B0300122P000026');
+        $getSep = $this->requestGetBpjs('/SEP/' . $param);
         dd($getSep);
     }
 
@@ -279,5 +299,10 @@ class BpjsVclaimController extends Controller
 
         $getSep = $this->requestPostBpjs('Sep/pengajuanSEP', $requestBody);
         dd($getSep);
+    }
+
+    public function checkPasienByNik($nik) {
+        $dataPasien = Pasien::where('ktp', $nik)->first();
+        return $dataPasien;
     }
 }

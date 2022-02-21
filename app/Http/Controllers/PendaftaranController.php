@@ -92,7 +92,7 @@ class PendaftaranController extends Controller
                 }
             )
             ->orderBy('unit', 'ASC')->get();
-        $unitIgd         = MasterUnit::where('deleted_at', '=', null)
+        $unitIgd                = MasterUnit::where('deleted_at', '=', null)
             ->whereHas(
                 'master_departemen',
                 function ($master_departemen) use ($request) {
@@ -106,7 +106,7 @@ class PendaftaranController extends Controller
                 }
             )
             ->orderBy('unit', 'ASC')->get();
-        $unitRawatInap         = MasterUnit::where('deleted_at', '=', null)
+        $unitRawatInap          = MasterUnit::where('deleted_at', '=', null)
             ->whereHas(
                 'master_departemen',
                 function ($master_departemen) use ($request) {
@@ -120,7 +120,7 @@ class PendaftaranController extends Controller
                 }
             )
             ->orderBy('unit', 'ASC')->first();
-        $unitKlinikIntegrasi         = MasterUnit::where('deleted_at', '=', null)
+        $unitKlinikIntegrasi    = MasterUnit::where('deleted_at', '=', null)
             ->whereHas(
                 'master_departemen',
                 function ($master_departemen) use ($request) {
@@ -134,7 +134,7 @@ class PendaftaranController extends Controller
                 }
             )
             ->first();
-        $unitRadiologi        = MasterUnit::where('deleted_at', '=', null)
+        $unitRadiologi          = MasterUnit::where('deleted_at', '=', null)
             ->whereHas(
                 'master_departemen',
                 function ($master_departemen) use ($request) {
@@ -154,8 +154,11 @@ class PendaftaranController extends Controller
         $pekerjaanList          = PasienPekerjaan::get();
         $id                     = $request->id;
         $rasList                = MasterRas::get();
-
-        return view('pages.pasien.form_pendaftaran', compact('instalasi', 'unitIgd', 'unitRawatJalan', 'unitRawatInap', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id', 'unitKlinikIntegrasi', 'unitRadiologi', 'rasList'));
+        if ($request->id == 'BPJS') {
+            return view('pages.pasien.form_pendaftaran_pasien_bpjs', compact('instalasi', 'unitIgd', 'unitRawatJalan', 'unitRawatInap', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id', 'unitKlinikIntegrasi', 'unitRadiologi', 'rasList'));
+        } else {
+            return view('pages.pasien.form_pendaftaran', compact('instalasi', 'unitIgd', 'unitRawatJalan', 'unitRawatInap', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id', 'unitKlinikIntegrasi', 'unitRadiologi', 'rasList'));
+        }
     }
 
     public function showFormDetailPasien(Request $request)

@@ -85,6 +85,13 @@
     <div class="table-responsive m-2" id="list-rujukan-peserta" style="padding-right: 32px;">
     </div>
   </div>
+  <div class="col-md-12 col-12 px-4">
+    <button class="btn btn-default btn-border m-2" type="button" onclick="cariDataSep();">Cari Data SEP</button>
+  </div>
+  <div class="col-md-12 col-12 px-4">
+    <div class="table-responsive m-2" id="list-sep-peserta" style="padding-right: 32px;">
+    </div>
+  </div>
 </div>
 
 <script>
@@ -137,16 +144,27 @@
       $.ajax({
         url: "{{ url('/bpjsService/cariListRujukanPeserta') }}/" + $('#peserta_nomor_peserta_bpjs').val(),
         type: "get",
-
         success: function (response) {
-          // if (response.code == 200) {
-            $('#list-rujukan-peserta').html(response);
-            $('#overlay').hide();
-          // } else {
-          //   clearPeserta();
-          //   swal(response.flag, response.message, 'error' );
-          //   $('#overlay').hide();
-          // }
+          $('#list-rujukan-peserta').html(response);
+          $('#overlay').hide();
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+          console.log(textStatus, errorThrown);
+          $('#overlay').hide();
+        }
+      });
+    }
+  };
+
+  function cariDataSep() {
+    if ($('#cari_sep').val() != '') {
+      $('#overlay').show();
+      $.ajax({
+        url: "{{ url('/bpjsService/cariListRujukanPeserta') }}/" + $('#peserta_nomor_peserta_bpjs').val(),
+        type: "get",
+        success: function (response) {
+          $('#list-sep-peserta').html(response);
+          $('#overlay').hide();
         },
         error: function (jqXHR, textStatus, errorThrown) {
           console.log(textStatus, errorThrown);
