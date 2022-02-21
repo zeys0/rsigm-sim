@@ -43,6 +43,13 @@
           <div class="card-body">
             <form class="m-form m-form--label-align-left- m-form--state-" id="form_pendaftaran" method="POST" action="{{ action('LogRekamMedisController@store') }}" data-parsley-validate>
               {{ csrf_field() }} {{ method_field('POST') }}
+              <input type="hidden" id="instalasi_id" name="instalasi_id" value="6"><br>
+              <input type="hidden" id="departemen_id" name="departemen_id" value="8"><br>
+              <input type="hidden" id="unit_id" name="unit_id" value="6"><br>
+              <input type="hidden" id="pasien_type" name="pasien_type" value="pasien_luar"><br>
+              <input type="hidden" id="pasien_id" name="pasien_id" value="0"><br>
+              <input type="hidden" id="nomor_rm" name="nomor_rm" value="-"><br>
+              <input type="hidden" id="informasi" name="informasi" value=""><br>
               <div class="row">
                 <div class="col-md-6">
                   <div class="form-group form-inline">
@@ -90,7 +97,7 @@
                   <div class="form-group form-inline">
                     <label class="col-md-4 col-form-label" style="text-align: left;">Estimasi</label>
                     <div class="col-md-3 p-0">
-                        <input type="text" id="estimasi" name="estimasi" class="form-control input-full rupiah" value="0" placeholder="Estimasi Jumlah Hari" required data-parsley-errors-messages-disabled>
+                        <input type="text" id="estimasi" name="estimasi" class="form-control input-full rupiah" value="0" placeholder="Estimasi Jumlah Hari" onkeyup ="getEstimatedDate(this);" required data-parsley-errors-messages-disabled>
                     </div>
                     <div class="col-md-3">
                       Hari
@@ -99,7 +106,7 @@
                   <div class="form-group form-inline">
                     <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Selesai</label>
                     <div class="col-md-8 p-0">
-                      <input type="text" id="tanggal_selesi" name="tanggal_selesai" class="form-control input-full tanggal" placeholder="Tanggal Selesai" value="{{ date('d-m-Y') }}" required data-parsley-errors-messages-disabled>
+                      <input type="text" id="tanggal_selesai" name="tanggal_selesai" class="form-control input-full" placeholder="Tanggal Selesai" value="{{ date('d-m-Y') }}" required readonly data-parsley-errors-messages-disabled>
                     </div>
                   </div>
                 </div>
@@ -111,7 +118,7 @@
                     <div class="col-md-8 p-0">
                       <div class="form-check" style="justify-content: left;">
                         <label class="form-radio-label">
-                          <input class="form-radio-input" type="radio" id="master_form" name="master_form" value="lab-dental-gigi-tiruan-sebagian-lepasan" required data-parsley-errors-messages-disabled>
+                          <input class="form-radio-input" type="radio" id="master_form" name="master_form" value="lab-dental-gigi-tiruan-sebagian-lepasan" required data-parsley-errors-messages-disabled checked>
                           <span class="form-radio-sign"> &nbsp;&nbsp;Gigi Tiruan Sebagian Lepasan</span>
                         </label>
                         <label class="form-radio-label">
@@ -127,13 +134,6 @@
                   </div>
                 </div>
               </div>
-              <input type="text" id="instalasi_id" name="instalasi_id" value="6"><br>
-              <input type="text" id="departemen_id" name="departemen_id" value="8"><br>
-              <input type="text" id="unit_id" name="unit_id" value="6"><br>
-              <input type="text" id="pasien_type" name="pasien_type" value="pasien_luar"><br>
-              <input type="text" id="pasien_id" name="pasien_id" value="0"><br>
-              <input type="text" id="nomor_rm" name="nomor_rm" value=""><br>
-              <input type="text" id="informasi" name="informasi" value=""><br>
               <div class="row">
                 <div class="col-md-6">
                   <div class="btn-group" style="margin-top: 20px; padding-left: 20px;">
@@ -364,6 +364,21 @@
     });
   });
 
+  function getEstimatedDate(estimasi) {
+    var endDate = new Date();
+    var estimasi = parseInt($(estimasi).val());
+    while (estimasi > 0) {
+      if (endDate.getDay() + estimasi > 5) {
+        const usedRangeDay = 5 - endDate.getDay();
+        endDate.setDate(endDate.getDate() + usedRangeDay + 2);
+        estimasi = estimasi - usedRangeDay;
+      } else {
+        endDate.setDate(endDate.getDate() + estimasi);
+        estimasi -= estimasi;
+      }
+    }
+    $('#tanggal_selesai').val(endDate.toLocaleDateString());
+  }
 
   //button tambah faskes dan dokter perujuk, menampilkan modal
   $('#btn-tambah-faskes-perujuk').on('click', function () {

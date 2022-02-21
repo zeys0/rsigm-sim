@@ -102,7 +102,9 @@ class LogRekamMedisController extends Controller
                     'status'            => 'Ready',
                     'user_id'           => Auth::user()->id,
                     'sort'              => 0,
-                    'referensi_id'      => null
+                    'referensi_id'      => null,
+                    'estimasi'          => $request->estimasi,
+                    'tanggal_estimasi'  => $request->tanggal_selesai
                 ]
             );
             DB::commit();
