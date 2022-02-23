@@ -104,7 +104,7 @@ class LogRekamMedisController extends Controller
                     'sort'              => 0,
                     'referensi_id'      => null,
                     'estimasi'          => $request->estimasi,
-                    'tanggal_estimasi'  => $request->tanggal_selesai
+                    'tanggal_estimasi'  => date('Y-m-d H:i:s', strtotime($request->tanggal_selesai)),
                 ]
             );
             DB::commit();
