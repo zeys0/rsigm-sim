@@ -69,6 +69,7 @@ class LogRekamMedisController extends Controller
             $information    = array_filter($request->all());
             unset($information['_token']);
             unset($information['_method']);
+            // TODO:: test
             $logPendaftaranCreated = LogPendaftaran::create(
                 [
                     'nomor_pendaftaran'     => $this->createNomorPendaftaran(),
