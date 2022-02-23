@@ -126,10 +126,10 @@
       </div>
     </div>
   </div>
-  <div class="col-12">
+  <div class="col-12 form-pasien-baru" style="display: none;">
     <hr>
   </div>
-  <div class="col-md-12 col-12 row" id="form-pasien-baru" style="display: none;">
+  <div class="col-md-12 col-12 row form-pasien-baru" style="display: none;">
     <div class="col-12">
       <div class="col-12">
         <div class="form-group" style="width: 100%; text-align: center; border: solid 1px green; color: green; margin: 5px 0px 10px 10px; height: 42px; font-size: 20px; border-radius: 5px;" id="info-pasien">
@@ -157,26 +157,9 @@
         </div>
       </div>
       <div class="form-group form-inline">
-        <div class="col-md-4" style="padding-left: 10px; padding-right: 10px;">
-          <select id="identitas" class="input-full" style="height: 42px; color: #495057; font-weight: bold; border: transparent;" onChange="identitasOption();">
-            <option value="KTP" selected>KTP</option>
-            <option value="SIM">SIM</option>
-            <option value="Passport">Passport</option>
-          </select>
-        </div>
+        <label class="col-md-4 col-form-label" style="text-align: left;">NIK</label>
         <div class="col-md-8 p-0">
-          <div class="input-icon" id="identitas-ktp">
-            <input type="pokok" id="ktp" name="ktp" class="form-control input-full" placeholder="33221803********" value="">
-            <span id="ktp_icon" class="input-icon-addon"></span>
-          </div>
-          <div class="input-icon" id="identitas-sim">
-            <input type="text" id="sim" name="sim" class="form-control input-full" placeholder="970214******" value="">
-            <span id="sim_icon" class="input-icon-addon"></span>
-          </div>
-          <div class="input-icon" id="identitas-passport">
-            <input type="text" id="passport" name="passport" class="form-control input-full" placeholder="A456****" value="">
-            <span id="passport_icon" class="input-icon-addon"></span>
-          </div>
+          <input type="text" id="ktp" name="ktp" class="form-control input-full" value="" placeholder="NIK">
         </div>
       </div>
       <div class="form-group form-inline">
@@ -428,9 +411,9 @@
               $('#jenis_kelamin_bpjs').val('PEREMPUAN');
             }
             if (response.data.pasien) {
-              $('#form-pasien-baru').show();
+              $('.form-pasien-baru').show();
             } else {
-              $('#form-pasien-baru').show();
+              $('.form-pasien-baru').show();
             }
             $('#overlay').hide();
           } else {
