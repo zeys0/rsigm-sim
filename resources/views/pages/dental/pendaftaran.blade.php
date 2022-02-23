@@ -43,14 +43,13 @@
           <div class="card-body">
             <form class="m-form m-form--label-align-left- m-form--state-" id="form_pendaftaran" method="POST" action="{{ action('LogRekamMedisController@store') }}" data-parsley-validate>
               {{ csrf_field() }} {{ method_field('POST') }}
-              <input type="hidden" id="instalasi_id" name="instalasi_id" value="6"><br>
-              <input type="hidden" id="departemen_id" name="departemen_id" value="8"><br>
-              <input type="hidden" id="unit_id" name="unit_id" value="6"><br>
-              <input type="hidden" id="pasien_type" name="pasien_type" value="pasien_luar"><br>
-              <input type="hidden" id="pasien_id" name="pasien_id" value="0"><br>
-              <input type="hidden" id="nomor_rm" name="nomor_rm" value="-"><br>
-              <input type="hidden" id="informasi" name="informasi" value=""><br>
               <div class="row">
+                <input type="hidden" id="instalasi_id" name="instalasi_id" value="6"><br>
+                <input type="hidden" id="departemen_id" name="departemen_id" value="8"><br>
+                <input type="hidden" id="unit_id" name="unit_id" value="6"><br>
+                <input type="hidden" id="pasien_type" name="pasien_type" value="pasien_luar"><br>
+                <input type="hidden" id="pasien_id" name="pasien_id" value="0"><br>
+                <input type="hidden" id="nomor_rm" name="nomor_rm" value="-"><br>
                 <div class="col-md-6">
                   <div class="form-group form-inline">
                     <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Order</label>
@@ -101,6 +100,12 @@
                     </div>
                     <div class="col-md-3">
                       Hari
+                    </div>
+                  </div>
+                  <div class="form-group form-inline">
+                    <label class="col-md-4 col-form-label" style="text-align: left;"></label>
+                    <div class="col-md-8 p-0">
+                      <div id="informasi_umur" style="color: green;"><span class="fa fa-info-circle"></span> Estimasi tidak termasuk hari Sabtu dan Minggu</div>
                     </div>
                   </div>
                   <div class="form-group form-inline">
@@ -377,7 +382,7 @@
         estimasi -= estimasi;
       }
     }
-    $('#tanggal_selesai').val(formatDate(endDate.toISOString()));
+    $('#tanggal_selesai').val(create_tanggal_indo(endDate.toISOString()));
   }
 
   //button tambah faskes dan dokter perujuk, menampilkan modal
