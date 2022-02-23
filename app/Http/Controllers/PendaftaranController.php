@@ -52,9 +52,9 @@ use App\MasterRas;
 use App\Models\LogType;
 
 use Datatables;
-use DB;
-use View;
-use Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\View;
+use Illuminate\Support\Facades\Auth;
 
 use Carbon\Carbon;
 use Spipu\Html2Pdf\Html2Pdf;
