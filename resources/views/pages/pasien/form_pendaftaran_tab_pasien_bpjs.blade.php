@@ -141,6 +141,7 @@
       <div class="form-group form-inline">
         <label class="col-md-4 col-form-label" style="text-align: left;">Nomor RM</label>
         <div class="col-md-8 p-0">
+          <input type="hidden" value="false" name="instalasi_pasien_luar" id="instalasi_pasien_luar">
           <input type="text" id="nomor_rm" name="nomor_rm" class="form-control input-full" value="-- Auto --" disabled="disabled" placeholder="Nomor RM">
         </div>
       </div>
@@ -153,7 +154,8 @@
       <div class="form-group form-inline">
         <label class="col-md-4 col-form-label" style="text-align: left;">Jenis Pasien</label>
         <div class="col-md-8 p-0">
-          <input type="text" id="pasien_jenis_id" name="pasien_jenis_id" class="form-control input-full" value="BPJS" placeholder="Jenis Pasien">
+          <input type="hidden" id="pasien_jenis_id" name="pasien_jenis_id" value="2" placeholder="Jenis Pasien">
+          <input type="text" id="pasien_jenis" name="" class="form-control input-full" value="BPJS" placeholder="Jenis Pasien" disabled>
         </div>
       </div>
       <div class="form-group form-inline">
@@ -339,37 +341,6 @@
       </div>
     </div>
   </div>
-  <div class="col-md-12">
-    <hr>
-  </div>
-  <div class="col-md-12 col-12 row">
-    <div class="col-md-6">
-      <div class="form-group form-inline">
-        <label class="col-md-4 col-form-label" style="text-align: left;">Faskes BPJS</label>
-        <div class="col-md-8 p-0">
-          <select id="faskes_bpjs" name="faskes_bpjs" class="form-control" style="width: 100%;">
-          </select>
-        </div>
-      </div>
-      <div class="form-group form-inline">
-        <label class="col-md-4 col-form-label" style="text-align: left;">Diagnosa</label>
-        <div class="col-md-8 p-0">
-          <select id="diagnosa_bpjs" name="diagnosa_bpjs" class="form-control" style="width: 100%;">
-          </select>
-        </div>
-      </div>
-      <div class="form-group form-inline">
-        <label class="col-md-4 col-form-label" style="text-align: left;">Poli</label>
-        <div class="col-md-8 p-0">
-          <select id="poli_bpjs" name="poli_bpjs" class="form-control" style="width: 100%;">
-          </select>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="col-md-12 col-12 px-4">
-    <button class="btn btn-default btn-border m-2" type="button" onclick="createSEP();">Buat SEP</button>
-  </div>
 </div>
 
 <script>
@@ -405,6 +376,8 @@
             $('#tanggal_lahir_bpjs').val(response.data.sep.rujukan.peserta.tglLahir);
             $('#hak_kelas_bpjs').val(response.data.sep.rujukan.peserta.hakKelas.keterangan);
             $('#status_peserta').val(response.data.sep.rujukan.peserta.statusPeserta.keterangan);
+
+            $('#keluhan').val(response.data.sep.rujukan.keluhan);
             if (response.data.sep.rujukan.peserta.sex=='L') {
               $('#jenis_kelamin_bpjs').val('LAKI-LAKI');
             } else {
@@ -413,6 +386,10 @@
             if (response.data.pasien) {
               $('.form-pasien-baru').show();
             } else {
+              $('#nama').val(response.data.sep.rujukan.peserta.nama);
+              $('#ktp').val(response.data.sep.rujukan.peserta.nik);
+              $('#tanggal_lahir').val(create_tanggal_indo(response.data.sep.rujukan.peserta.tglLahir));
+              $('#informasi_umur').html(response.data.sep.rujukan.peserta.umur.umurSekarang);
               $('.form-pasien-baru').show();
             }
             $('#overlay').hide();
@@ -448,9 +425,9 @@
           className: 'btn btn-success'
         }
       }
-    }).then((Delete) => {
-      if (Delete) {
-        // $('#overlay').show();
+    }).then((Confrim) => {
+      if (Confrim) {
+        $('#overlay').show();
         $.ajax({
           type: 'ajax',
           method: 'POST',

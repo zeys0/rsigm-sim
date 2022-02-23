@@ -86,7 +86,7 @@ class PendaftaranController extends Controller
                     $master_departemen->whereHas(
                         'master_instalasi',
                         function ($master_instalasi) use ($request) {
-                            $master_instalasi->where('id', '=', ($request->id == 5) ? 2 : $request->id);
+                            $master_instalasi->where('id', (($request->id=='BPJS') ? 2 : (($request->id == 5) ? 2 : $request->id)));
                         }
                     );
                 }

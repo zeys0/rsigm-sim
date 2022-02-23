@@ -106,16 +106,6 @@
                   <!-- tab pasien lama -->
                   @include('pages.pasien.form_pendaftaran_tab_pasien_lama')
                 </div>
-
-                <div class="tab-pane fade" id="pills-bpjs" role="tabpanel" aria-labelledby="pills-bpjs" style="min-height: 150px;">
-                  <!-- tab pasien BPJS -->
-                  @include('pages.pasien.form_pendaftaran_tab_pasien_bpjs')
-                </div>
-
-                <div class="tab-pane fade" id="pills-peserta-bpjs" role="tabpanel" aria-labelledby="pills-peserta-bpjs" style="min-height: 150px;">
-                  <!-- tab peserta BPJS -->
-                  @include('pages.pasien.form_pendaftaran_tab_peserta_bpjs')
-                </div>
               </div>
               <div class="row">
                 <div class="col-md-6 col-12" id='field-pendaftaran-rawat'>

@@ -105,6 +105,20 @@
                         </select>
                       </div>
                     </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Poli Sesuai BPJS</label>
+                      <div class="col-md-8 p-0">
+                        <select id="poli_bpjs" name="poli_bpjs" class="form-control" style="width: 100%;">
+                        </select>
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">DPJP Sesuai BPJS</label>
+                      <div class="col-md-8 p-0">
+                        <select id="dpjp_bpjs" name="dpjp_bpjs" class="form-control" style="width: 100%;">
+                        </select>
+                      </div>
+                    </div>
                     <div class="form-group form-inline form-check">
                       <label class="col-12 form-check-label float-left">
                         <input type="checkbox" id="oral_screening" name="oral_screening" class="form-check-input">
@@ -159,7 +173,6 @@
                     <div class="btn-group" style="margin: 20px;">
                       <button id="btn-batal" type="button" class="btn btn-lg btn-warning">Batal</button>
                       <button id="btn-simpan" type="button" class="btn btn-lg btn-success btn-info-klinik-integrasi">Simpan</button>
-                      <button id="btn-simpan-pasien-luar" type="button" class="btn btn-lg btn-success btn-info-klinik-integrasi">Simpan</button>
                     </div>
                   </div>
                 </div>
@@ -1104,23 +1117,6 @@
         } else {
             $('.penanggung_jawab_form').hide();
         }
-    }
-
-    function getUmur(dateString) {
-        var today = new Date();
-        var birthDate = $(dateString).val();
-        var tahun = birthDate.slice(6,10);
-        var hari  = birthDate.slice(0,2);
-        var bulan = birthDate.slice(3,5);
-        birthDate = tahun +"-"+ bulan +"-"+ hari;
-        birthDate = new Date(birthDate);
-        var age = today.getFullYear() - birthDate.getFullYear();
-        var m = today.getMonth() - birthDate.getMonth();
-
-        if ( m < 0 || ( m === 0 && today.getDate() < birthDate.getDate() ) ) {
-            age--;
-        }
-        $('#informasi_umur').html('Umur : ' + age + ' Tahun.');
     }
 
     $('#faskes_bpjs').select2({
