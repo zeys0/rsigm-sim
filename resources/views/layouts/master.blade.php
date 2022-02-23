@@ -267,7 +267,16 @@
 
         function create_tanggal_indo(tanggal) {
             const tgl = new Date(tanggal);
-            return tgl.getDate().toString().padStart(2, '0') + '-' + tgl.getMonth() + 1 + '-' + tgl.getFullYear();
+            var month = '' + (tgl.getMonth() + 1),
+            day = '' + tgl.getDate(),
+            year = tgl.getFullYear();
+
+            if (month.length < 2)
+              month = '0' + month;
+            if (day.length < 2)
+              day = '0' + day;
+
+            return [day, month, year].join('-');
         };
 
         var current = location.pathname;
