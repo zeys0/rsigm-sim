@@ -23,7 +23,7 @@ class LogPendaftaranRepository
      *
      * @return mixed
      */
-    public function create($pasienId, int $instalasiId, int $unitId, array $information, int $referensi_id = null, string $pasienType = 'pasien', $dokterEksternal = null, $faskesEksternal = null)
+    public function create($pasienId, int $instalasiId, int $unitId, array $information, int $referensi_id = null, string $pasienType = 'pasien', $dokterEksternal = null, $faskesEksternal = null, $noSep = null, $noKartu = null)
     {
         return LogPendaftaran::create(
             [
@@ -39,6 +39,8 @@ class LogPendaftaranRepository
                 'referensi_id' => $referensi_id,
                 'dokter_eksternal_id' => $dokterEksternal,
                 'faskes_eksternal_id' => $faskesEksternal,
+                'noSep' => $noSep,
+                'noKartu' => $noKartu
             ]
         );
     }

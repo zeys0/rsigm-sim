@@ -18,7 +18,6 @@ class LogPendaftaranAddInfoBpjs extends Migration
             function (Blueprint $table) {
                 $table->string('noSep')->index()->after('referensi_id');
                 $table->string('noKartu')->index()->after('noSep');
-                $table->bigInteger('sep_bpjs_id')->index()->nullable()->after('noKartu');
             }
         );
     }
@@ -35,7 +34,6 @@ class LogPendaftaranAddInfoBpjs extends Migration
             function (Blueprint $table) {
                 $table->dropColumn('noSep');
                 $table->dropColumn('noKartu');
-                $table->dropColumn('sep_bpjs_id');
             }
         );
     }

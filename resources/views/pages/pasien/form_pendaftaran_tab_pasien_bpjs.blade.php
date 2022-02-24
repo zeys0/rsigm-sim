@@ -85,6 +85,7 @@
       <div class="form-group form-inline" style="display: none;">
         <label class="col-md-4 col-form-label" style="text-align: left;">Kode Faskes</label>
         <div class="col-md-8 p-0">
+          <input type="hidden" id="asal_faskes" name="asal_faskes" class="form-control input-full readonly" placeholder="Kode Faskes" value="">
           <input type="text" id="kode_faskes" name="kode_faskes" class="form-control input-full readonly" placeholder="Kode Faskes" value="">
         </div>
       </div>
@@ -109,6 +110,7 @@
       <div class="form-group form-inline">
         <label class="col-md-4 col-form-label" style="text-align: left;">Layanan</label>
         <div class="col-md-8 p-0">
+          <input type="hidden" id="kode_layanan" name="kode_layanan" value="">
           <input type="text" id="nama_layanan" name="nama_layanan" class="form-control input-full readonly" placeholder="Layanan" value="">
         </div>
       </div>
@@ -244,51 +246,46 @@
     <div class="col-md-6">
       <div class="form-group form-inline">
         <label class="col-md-4 col-form-label" style="text-align: left;">Provinsi</label>
-        <div class="col-md-6 p-0">
-          <select id="provinsi_id" name="provinsi_id" class="form-group input-full required" style="width: 100%;">
-          </select>
+        <div class="col-md-8 form-inline p-0">
+          <div style="width: calc(100% - 50px) !important;">
+            <select id="provinsi_id" name="provinsi_id" class="form-group input-full required" style="width: 100%;">
+            </select>
+          </div>
+          <button id="btn-tambahProvinsi" type="button" class="btn btn-sm btn-success ml-2" style="height: 42px; width: 42px;"><i class="fas fa-plus"></i></button>
           <input type="hidden" id="provinsi_nama" name="provinsi_nama" class="form-control input-full" value="">
         </div>
-        <!-- Button trigger modal -->
-        <div class="col-md-1">
-          <button id="btn-tambahProvinsi" type="button" class="btn btn-sm btn-success ml-2" style="height: 42px;"><i class="fas fa-plus"></i></button>
-        </div>
-
       </div>
       <div class="form-group form-inline">
         <label class="col-md-4 col-form-label" style="text-align: left;">Kota</label>
-        <div class="col-md-6 p-0">
-          <select id="kota_id" name="kota_id" class="form-group input-full required" style="width: 100%;">
-          </select>
-          <input type="hidden" id="kota_nama" name="kota_nama" class="form-control input-full" value="">
-        </div>
-        <!-- Button trigger modal -->
-        <div class="col-md-1">
-          <button id="btn-tambahKota" type="button" class="btn btn-sm btn-success ml-2" style="height: 42px;"><i class="fas fa-plus"></i></button>
+        <div class="col-md-8 form-inline p-0">
+          <div style="width: calc(100% - 50px) !important;">
+            <select id="kota_id" name="kota_id" class="form-group input-full required" style="width: 100%;">
+            </select>
+            <input type="hidden" id="kota_nama" name="kota_nama" class="form-control input-full" value="">
+          </div>
+          <button id="btn-tambahKota" type="button" class="btn btn-sm btn-success ml-2" style="height: 42px; width: 42px;"><i class="fas fa-plus"></i></button>
         </div>
       </div>
       <div class="form-group form-inline">
         <label class="col-md-4 col-form-label" style="text-align: left;">Kecamatan</label>
-        <div class="col-md-6 p-0">
-          <select id="kecamatan_id" name="kecamatan_id" class="form-group input-full required" style="width: 100%;">
-          </select>
-          <input type="hidden" id="kecamatan_nama" name="kecamatan_nama" class="form-control input-full" value="">
-        </div>
-        <!-- Button trigger modal -->
-        <div class="col-md-1">
-          <button id="btn-tambahKecamatan" type="button" class="btn btn-sm btn-success ml-2" style="height: 42px;"><i class="fas fa-plus"></i></button>
+        <div class="col-md-8 form-inline p-0">
+          <div style="width: calc(100% - 50px) !important;">
+            <select id="kecamatan_id" name="kecamatan_id" class="form-group input-full required" style="width: 100%;">
+            </select>
+            <input type="hidden" id="kecamatan_nama" name="kecamatan_nama" class="form-control input-full" value="">
+          </div>
+          <button id="btn-tambahKecamatan" type="button" class="btn btn-sm btn-success ml-2" style="height: 42px; width: 42px;"><i class="fas fa-plus"></i></button>
         </div>
       </div>
       <div class="form-group form-inline">
         <label class="col-md-4 col-form-label" style="text-align: left;">Kelurahan</label>
-        <div class="col-md-6 p-0">
-          <select id="kelurahan_id" name="kelurahan_id" class="form-group input-full required" style="width: 100%;">
-          </select>
-          <input type="hidden" id="kelurahan_nama" name="kelurahan_nama" class="form-control input-full" value="">
-        </div>
-        <!-- Button trigger modal -->
-        <div class="col-md-1">
-          <button id="btn-tambahKelurahan" type="button" class="btn btn-sm btn-success ml-2" style="height: 42px;"><i class="fas fa-plus"></i></button>
+        <div class="col-md-8 form-inline p-0">
+          <div style="width: calc(100% - 50px) !important;">
+            <select id="kelurahan_id" name="kelurahan_id" class="form-group input-full required" style="width: 100%;">
+            </select>
+            <input type="hidden" id="kelurahan_nama" name="kelurahan_nama" class="form-control input-full" value="">
+          </div>
+          <button id="btn-tambahKelurahan" type="button" class="btn btn-sm btn-success ml-2" style="height: 42px; width: 42px;"><i class="fas fa-plus"></i></button>
         </div>
       </div>
       <div class="form-group form-inline">
@@ -359,12 +356,14 @@
 
         success: function (response) {
           if (response.status) {
+            $('#asal_faskes').val(response.data.sep.asalFaskes);
             $('#nomor_kunjungan').val(response.data.sep.rujukan.noKunjungan);
             $('#tanggal_kunjungan').val(response.data.sep.rujukan.tglKunjungan);
             $('#kode_faskes').val(response.data.sep.rujukan.provPerujuk.kode);
             $('#nama_faskes').val(response.data.sep.rujukan.provPerujuk.kode + ' - ' + response.data.sep.rujukan.provPerujuk.nama);
             $('#kode_diagnosa').val(response.data.sep.rujukan.diagnosa.kode);
             $('#nama_diagnosa').val(response.data.sep.rujukan.diagnosa.kode + ' - ' + response.data.sep.rujukan.diagnosa.nama);
+            $('#kode_layanan').val(response.data.sep.rujukan.pelayanan.kode);
             $('#nama_layanan').val(response.data.sep.rujukan.pelayanan.kode + ' - ' + response.data.sep.rujukan.pelayanan.nama);
             $('#kode_poli_rujukan').val(response.data.sep.rujukan.poliRujukan.kode);
             $('#nama_poli_rujukan').val(response.data.sep.rujukan.poliRujukan.kode + ' - ' + response.data.sep.rujukan.poliRujukan.nama);
@@ -384,7 +383,7 @@
               $('#jenis_kelamin_bpjs').val('PEREMPUAN');
             }
             if (response.data.pasien) {
-              $('.form-pasien-baru').show();
+              alert('Pasien sudah terdaftar dalam SIM-RS');
             } else {
               $('#nama').val(response.data.sep.rujukan.peserta.nama);
               $('#ktp').val(response.data.sep.rujukan.peserta.nik);

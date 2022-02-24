@@ -17,6 +17,7 @@ class CreateSepBpjs extends Migration
             'sep_bpjs',
             function (Blueprint $table) {
                 $table->bigIncrements('id');
+                $table->bigInteger('log_pendaftaran_id')->index();
                 $table->string('noSep')->index();
                 $table->date('tglSep');
                 $table->string('jnsPelayanan')->nullable();

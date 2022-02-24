@@ -9,6 +9,7 @@ class SepBpjs extends Model
     protected $table = 'sep_bpjs';
 
     protected $fillable = [
+        'log_pendaftaran_id',
         'noSep',
         'tglSep',
         'jnsPelayanan',
