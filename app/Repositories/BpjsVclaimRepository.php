@@ -9,33 +9,33 @@ class BpjsVclaimRepository
     /**
      * Fungsi untuk membuat SepBpjs
      *
-     * @param integer $idPendaftaran menerima id pendaftaran dari log pendaftaran
-     * @param object  $data          return object dari API BPJS CreateSEP
+     * @param mixed $idPendaftaran menerima id pendaftaran dari log pendaftaran
+     * @param array $data          return object dari API BPJS CreateSEP
      *
      * @return object
      */
-    public function create(int $idPendaftaran, object $data)
+    public function create($idPendaftaran, array $data)
     {
         $created = SepBpjs::create(
             [
                 'log_pendaftaran_id' => $idPendaftaran,
-                'noSep' => $data->noSep,
-                'tglSep' => $data->tglSep,
-                'jnsPelayanan' => $data->jnsPelayanan,
-                'kelasRawat' => $data->kelasRawat,
-                'diagnosa' => $data->diagnosa,
-                'noRujukan' => $data->noRujukan,
-                'poli' => $data->poli,
-                'poliEksekutif' => $data->poliEksekutif,
-                'catatan' => $data->catatan,
-                'noKartu' => $data->noKartu,
-                'nama' => $data->nama,
-                'tglLahir' => $data->tglLahir,
-                'noMr' => $data->noMr,
-                'kelamin' => $data->kelamin,
-                'jnsPeserta' => $data->jnsPeserta,
-                'hakKelas' => $data->hakKelas,
-                'asuransi' => $data->asuransi,
+                'noSep' => $data['data']['sep']['noSep'],
+                'tglSep' => $data['data']['sep']['tglSep'],
+                'jnsPelayanan' => $data['data']['sep']['jnsPelayanan'],
+                'kelasRawat' => $data['data']['sep']['kelasRawat'],
+                'diagnosa' => $data['data']['sep']['diagnosa'],
+                'noRujukan' => $data['data']['sep']['noRujukan'],
+                'poli' => $data['data']['sep']['poli'],
+                'poliEksekutif' => $data['data']['sep']['poliEksekutif'],
+                'catatan' => $data['data']['sep']['catatan'],
+                'noKartu' => $data['data']['sep']['peserta']['noKartu'],
+                'nama' => $data['data']['sep']['peserta']['nama'],
+                'tglLahir' => $data['data']['sep']['peserta']['tglLahir'],
+                'noMr' => $data['data']['sep']['peserta']['noMr'],
+                'kelamin' => $data['data']['sep']['peserta']['kelamin'],
+                'jnsPeserta' => $data['data']['sep']['peserta']['jnsPeserta'],
+                'hakKelas' => $data['data']['sep']['peserta']['hakKelas'],
+                'asuransi' => $data['data']['sep']['peserta']['asuransi'],
                 'response' => json_encode($data)
             ]
         );

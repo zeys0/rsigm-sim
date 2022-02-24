@@ -18,9 +18,9 @@ class BpjsVclaimService
     /**
      * Fungsi untuk membuat sep bpjs
      *
-     * @param integer $idPendaftaran menerima id pendaftaran dari log pendaftaran
-     * @param string  $nomorRm       nomorRekamMedis pasien
-     * @param object  $request       data return dari API BPJS VClaim
+     * @param mixed  $idPendaftaran menerima id pendaftaran dari log pendaftaran
+     * @param string $nomorRm       nomorRekamMedis pasien
+     * @param object $request       data return dari API BPJS VClaim
      *
      * @return mixed
      */
@@ -46,7 +46,7 @@ class BpjsVclaimService
                         "noRujukan" => $request->nomor_kunjungan,
                         "ppkRujukan" => $request->kode_faskes
                     ),
-                    "catatan" => $request->catatan_vclaim,
+                    "catatan" => "",
                     "diagAwal" => $request->kode_diagnosa,
                     "poli" => array(
                         "tujuan" => $request->poli_bpjs,
@@ -89,9 +89,8 @@ class BpjsVclaimService
                 )
             )
         );
-
         $createdSep = $this->requestPostBpjs('SEP/2.0/insert', $requestBody);
-        dd($createdSep);
+        // dd($createdSep);
         return $this->bpjsVclaimRepository->create($idPendaftaran, $createdSep);
     }
 }

@@ -215,6 +215,7 @@ class BpjsVclaimController extends Controller
                                 </th>
                             </tr>';
             for ($i=0; $i < count($getData['data']['histori']); $i++) {
+                $btnDelete = "deleteDataSep('" . $getData['data']['histori'][$i]['noSep'] . "')";
                 $result .=  '<tr>
                                 <td>' . $getData['data']['histori'][$i]['noSep'] .  '</td>
                                 <td>' . $getData['data']['histori'][$i]['tglSep'] .  '</td>
@@ -222,7 +223,7 @@ class BpjsVclaimController extends Controller
                                 <td>' . $getData['data']['histori'][$i]['diagnosa'] .  '</td>
                                 <td class="text-center">
                                     <button type="button" class="btn btn-xs btn-danger">
-                                        <i class="icon-trash"></i>
+                                        <i class="icon-trash" onclick="' . $btnDelete . '"></i>
                                     </button>
                                 </td>
                             </tr>';

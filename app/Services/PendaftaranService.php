@@ -157,7 +157,6 @@ class PendaftaranService
         }
 
         $createdSep = $this->bpjsVclaimService->createBpjsVclaim($pendaftaranId, 'NomorRm', $request);
-        dd($createdSep);
 
         switch ($request->instalasi_id) {
             case PendaftaranService::INSTALASI_IGD:
