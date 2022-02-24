@@ -79,14 +79,14 @@
     </div>
   </div>
   <div class="col-md-12 col-12 px-4">
-    <button class="btn btn-default btn-border m-2" type="button" onclick="cariDataRujukan();">Cari Data Rujukan</button>
+    <button class="btn btn-default btn-border m-2" type="button" onclick="cariDataRujukan();">Cari Data Rujukan Peserta</button>
   </div>
   <div class="col-md-12 col-12 px-4">
     <div class="table-responsive m-2" id="list-rujukan-peserta" style="padding-right: 32px;">
     </div>
   </div>
   <div class="col-md-12 col-12 px-4">
-    <button class="btn btn-default btn-border m-2" type="button" onclick="cariDataSep();">Cari Data SEP</button>
+    <button class="btn btn-default btn-border m-2" type="button" onclick="cariDataSep();">Cari Data History Layanan Peserta</button>
   </div>
   <div class="col-md-12 col-12 px-4">
     <div class="table-responsive m-2" id="list-sep-peserta" style="padding-right: 32px;">
@@ -160,7 +160,7 @@
     if ($('#cari_sep').val() != '') {
       $('#overlay').show();
       $.ajax({
-        url: "{{ url('/bpjsService/cariListRujukanPeserta') }}/" + $('#peserta_nomor_peserta_bpjs').val(),
+        url: "{{ url('/bpjsService/cariSepPeserta') }}/" + $('#peserta_nomor_peserta_bpjs').val(),
         type: "get",
         success: function (response) {
           $('#list-sep-peserta').html(response);

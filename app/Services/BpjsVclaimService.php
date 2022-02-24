@@ -8,12 +8,11 @@ use App\Http\Traits\BpjsTraits;
 class BpjsVclaimService
 {
     protected $bpjsVclaimRepository;
-    protected $bpjsTraits;
+    use BpjsTraits;
 
-    public function __construct(BpjsVclaimRepository $bpjsVclaimRepository, BpjsTraits $bpjsTraits)
+    public function __construct(BpjsVclaimRepository $bpjsVclaimRepository)
     {
         $this->bpjsVclaimRepository = $bpjsVclaimRepository;
-        $this->bpjsTraits = $bpjsTraits;
     }
 
     /**
@@ -91,7 +90,7 @@ class BpjsVclaimService
             )
         );
 
-        $createdSep = $this->bpjsTraits->requestPostBpjs('SEP/2.0/insert', $requestBody);
+        $createdSep = $this->requestPostBpjs('SEP/2.0/insert', $requestBody);
         dd($createdSep);
         return $this->bpjsVclaimRepository->create($idPendaftaran, $createdSep);
     }

@@ -115,7 +115,7 @@
                     <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">DPJP Sesuai BPJS</label>
                       <div class="col-md-8 p-0">
-                        <select id="dpjp_bpjs" name="dpjp_bpjs" class="form-control" style="width: 100%;">
+                        <select id="dpjp_bpjs" name="dpjp_bpjs" class="form-control select2" style="width: 100%;">
                         </select>
                       </div>
                     </div>
@@ -362,10 +362,8 @@
 
 @endsection
 @push('javascript')
-<!-- javascript body here -->
-
 <script type="text/javascript">
-  // btn simpanProvinsi
+
   $('#btn-simpanProvinsi').on('click', function(){
     if ($('#form-tambahProvinsi').parsley().validate() == true) {
       $('#overlay').show();
@@ -404,7 +402,6 @@
     }
   });
 
-  // btn simpanKota
   $('#btn-simpanKota').on('click', function(){
     if ($('#form-tambahKota').parsley().validate() == true) {
       $('#overlay').show();
@@ -443,7 +440,6 @@
     }
   });
 
-  // btn simpanKecamatan
   $('#btn-simpanKecamatan').on('click', function(){
     if ($('#form-tambahKecamatan').parsley().validate() == true) {
       $('#overlay').show();
@@ -482,7 +478,6 @@
     }
   });
 
-  // btn simpanKelurahan
   $('#btn-simpanKelurahan').on('click', function(){
     if ($('#form-tambahKelurahan').parsley().validate() == true) {
       $('#overlay').show();
@@ -521,7 +516,6 @@
     }
   });
 
-  //button tambah provinsi, menampilkan modal
   $('#btn-tambahProvinsi').on('click', function () {
     $('#header-modal').css('background-color', '#31CE36');
     $('#header-modal').css('color', '#fff');
@@ -531,7 +525,6 @@
     $('#provinsiModal').modal('show');
   });
 
-  //button tambah kota, menampilkan modal
   $('#btn-tambahKota').on('click', function () {
     $('#header-modal').css('background-color', '#31CE36');
     $('#header-modal').css('color', '#fff');
@@ -552,7 +545,6 @@
     }
   });
 
-  //button tambah kecamatan, menampilkan modal
   $('#btn-tambahKecamatan').on('click', function () {
     $('#header-modal').css('background-color', '#31CE36');
     $('#header-modal').css('color', '#fff');
@@ -575,7 +567,6 @@
     }
   });
 
-  //button tambah kelurahan, menampilkan modal
   $('#btn-tambahKelurahan').on('click', function () {
     $('#header-modal').css('background-color', '#31CE36');
     $('#header-modal').css('color', '#fff');
@@ -607,7 +598,7 @@
 
   $('.select2').select2({
     placeholder: {
-      text: 'Select an option',
+      text: '-- Select an option --',
       allowClear: true
     }
   });
@@ -1183,6 +1174,29 @@
       },
       placeholder: '-- Pilih Poli --',
       minimumInputLength: 3
+    });
+
+    $('#poli_bpjs').on('change', function() {
+      $.ajax({
+        type: 'ajax',
+        method: 'GET',
+        url: '{{ url("/bpjsService/cariDPJP") }}/' + $('#poli_bpjs').val(),
+        async: true,
+        success: function (response) {
+          if (response.code==200) {
+            var addOption;
+            for (let index = 0; index < response.data.list.length; index++) {
+              addOption = addOption + '<option value="' + response.data.list[index].kode + '">' + response.data.list[index].nama + '</option>';
+            }
+            $('#dpjp_bpjs').html(addOption);
+          } else {
+            console.log("DPJP tidak ditemukan.");
+          }
+        },
+        error: function () {
+          console.log("Error get DPJP");
+        }
+      });
     });
 </script>
 @endpush
