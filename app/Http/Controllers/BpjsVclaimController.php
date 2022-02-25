@@ -202,7 +202,7 @@ class BpjsVclaimController extends Controller
 
     public function getSep($param)
     {
-        $getData = $this->requestGetBpjs('/monitoring/HistoriPelayanan/NoKartu/' . $param . '/tglMulai/2022-01-02/tglAkhir/' . date('Y-m-d'));
+        $getData = $this->requestGetBpjs('/monitoring/HistoriPelayanan/NoKartu/' . $param . '/tglMulai/2021-01-02/tglAkhir/' . date('Y-m-d'));
         if ($getData["code"]==200) {
             $result =   '<table class="table table-striped table-bordered">
                             <tr>
@@ -347,7 +347,8 @@ class BpjsVclaimController extends Controller
         dd($getSep);
     }
 
-    public function checkPasienByNik($nik) {
+    public function checkPasienByNik($nik)
+    {
         $dataPasien = Pasien::where('ktp', $nik)->first();
         return $dataPasien;
     }
