@@ -12,4 +12,5 @@ class LogType
     const RAWAT_INAP        = 'Rawat Inap';
     const BILLING           = 'Billing';
     const KLINIK_INTEGRASI  = 'Klinik Integrasi';
+    const LAB_DENTAL        = 'Lab Dental';
 }

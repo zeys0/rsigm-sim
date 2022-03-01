@@ -12,13 +12,13 @@ class CreateUsersTable extends Migration
     public function up()
     {
         Schema::create(
-            'users', 
+            'users',
             function (Blueprint $table) {
                 $table->bigIncrements('id');
                 $table->string('ip_address', 45)->nullable();
-                $table->string('username', 150)->unique();
+                $table->string('username', 150);
                 $table->string('name')->nullable();
-                $table->string('email', 150)->unique();
+                $table->string('email', 150);
                 $table->timestamp('email_verified_at')->nullable();
                 $table->string('password');
                 $table->string('salt')->nullable();

@@ -41,104 +41,112 @@
       <div class="col-md-12">
         <div class="card full-height">
           <div class="card-body">
-            <form class="m-form m-form--label-align-left- m-form--state-" id="form_pendaftaran" method="POST" action="{{ url('pendaftaran/create') }}">
+            <form class="m-form m-form--label-align-left- m-form--state-" id="form_pendaftaran" method="POST" action="{{ action('LogRekamMedisController@store') }}" data-parsley-validate>
               {{ csrf_field() }} {{ method_field('POST') }}
-              <div class="tab-content mt-2 mb-3" id="pills-tabContent" style="border: 1px solid #ebedf2; margin-top: 10px !important; padding-top: 20px !important; padding-bottom: 10px !important; padding-left: 0px !important; padding-right: 10px !important; box-shadow: 0px 5px 10px 0px rgba(69,65,78,0.1)">
-                <div class="row">
-                  <div class="col-md-6">
-                    <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Order</label>
-                        <div class="col-md-8 p-0">
-                          <input type="text" id="tanggal_order" name="tanggal_order" class="form-control input-full tanggal" placeholder="Tanggal Order" value="{{ date('d-m-Y') }}">
-                        </div>
-                      </div>
-                    <div class="form-group form-inline" id="option_faskes_perujuk">
-                        <label for="faskes_perujuk" class="col-md-4 col-form-label" style="text-align: left;">Faskes Perujuk</label>
-                        <div class="col-md-6 p-0">
-                            <select id="faskes_perujuk" name="faskes_perujuk" class="form-control-sm select2" style="width: 100%">
-                            </select>
-                        </div>
-                        <button id="btn-tambah-faskes-perujuk" type="button" class="btn btn-sm btn-success ml-2" style="height: 42px;"><i class="fas fa-plus"></i></button>
+              <div class="row">
+                <input type="hidden" id="instalasi_id" name="instalasi_id" value="6"><br>
+                <input type="hidden" id="departemen_id" name="departemen_id" value="8"><br>
+                <input type="hidden" id="unit_id" name="unit_id" value="6"><br>
+                <input type="hidden" id="pasien_type" name="pasien_type" value="pasien_luar"><br>
+                <input type="hidden" id="pasien_id" name="pasien_id" value="0"><br>
+                <input type="hidden" id="nomor_rm" name="nomor_rm" value="-"><br>
+                <div class="col-md-6">
+                  <div class="form-group form-inline">
+                    <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Order</label>
+                    <div class="col-md-8 p-0">
+                      <input type="text" id="tanggal_order" name="tanggal_order" class="form-control input-full tanggal" placeholder="Tanggal Order" value="{{ date('d-m-Y') }}" required data-parsley-errors-messages-disabled>
                     </div>
-                      <div class="form-group form-inline" id="option_dokter_perujuk">
-                        <label for="dokter_perujuk" class="col-md-4 col-form-label" style="text-align: left;">Dokter Perujuk</label>
-                        <div class="col-md-6 p-0">
-                          <select id="dokter_perujuk" name="dokter_perujuk" class="form-control-sm select2" style="width: 100%">
-                          </select>
-                        </div>
-                        <button id="btn-tambah-dokter-perujuk" type="button" class="btn btn-sm btn-success ml-2" style="height: 42px;"><i class="fas fa-plus"></i></button>
-                      </div>
-                    <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Nama Pasien</label>
-                        <div class="col-md-8 p-0">
-                          <input type="text" id="nama" name="nama" class="form-control input-full" value="" placeholder="Nama Pasien">
-                        </div>
-                      </div>
                   </div>
-                  <div class="col-md-6">
-                      <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Telepon</label>
-                        <div class="col-md-8 p-0">
-                          <input type="text" id="telp" name="telp" class="form-control input-full" placeholder="081234******" value="" required>
-                        </div>
-                      </div>
-                      <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Handphone</label>
-                        <div class="col-md-8 p-0">
-                          <input type="text" id="handphone" name="handphone" class="form-control input-full" placeholder="081234******" value="" required>
-                        </div>
-                      </div>
-                      <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Estimasi</label>
-                        <div class="col-md-3 p-0">
-                            <input type="text" id="estimasi" name="estimasi" class="form-control input-full rupiah" value="0" placeholder="Estimasi Jumlah Hari">
-                        </div>
-                        <div class="col-md-1 p-0">
-                          &nbsp; Hari
-                        </div>
-                      </div>
-                      <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Selesai</label>
-                        <div class="col-md-8 p-0">
-                          <input type="text" id="tanggal_selesi" name="tanggal_selesai" class="form-control input-full tanggal" placeholder="Tanggal Selesai" value="{{ date('d-m-Y') }}">
-                        </div>
-                      </div>
+                  <div class="form-group form-inline" id="option_faskes_eksternal_id">
+                    <label for="faskes_eksternal_id" class="col-md-4 col-form-label" style="text-align: left;">Faskes Perujuk</label>
+                    <div class="col-md-6 p-0">
+                      <select id="faskes_eksternal_id" name="faskes_eksternal_id" class="form-control-sm select2" style="width: 100%" required data-parsley-errors-messages-disabled>
+                      </select>
                     </div>
+                    <button id="btn-tambah-faskes-perujuk" type="button" class="btn btn-sm btn-success ml-2" style="height: 42px;"><i class="fas fa-plus"></i></button>
+                  </div>
+                  <div class="form-group form-inline" id="option_dokter_eksternal_id">
+                    <label for="dokter_eksternal_id" class="col-md-4 col-form-label" style="text-align: left;">Dokter Perujuk</label>
+                    <div class="col-md-6 p-0">
+                      <select id="dokter_eksternal_id" name="dokter_eksternal_id" class="form-control-sm select2" style="width: 100%" required data-parsley-errors-messages-disabled>
+                      </select>
+                    </div>
+                    <button id="btn-tambah-dokter-perujuk" type="button" class="btn btn-sm btn-success ml-2" style="height: 42px;"><i class="fas fa-plus"></i></button>
+                  </div>
+                  <div class="form-group form-inline">
+                    <label class="col-md-4 col-form-label" style="text-align: left;">Nama Pasien</label>
+                    <div class="col-md-8 p-0">
+                      <input type="text" id="nama" name="nama" class="form-control input-full" value="" placeholder="Nama Pasien" required data-parsley-errors-messages-disabled>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group form-inline">
+                    <label class="col-md-4 col-form-label" style="text-align: left;">Telepon</label>
+                    <div class="col-md-8 p-0">
+                      <input type="text" id="telp" name="telp" class="form-control input-full" placeholder="081234******" value="" required data-parsley-errors-messages-disabled>
+                    </div>
+                  </div>
+                  <div class="form-group form-inline">
+                    <label class="col-md-4 col-form-label" style="text-align: left;">Handphone</label>
+                    <div class="col-md-8 p-0">
+                      <input type="text" id="handphone" name="handphone" class="form-control input-full" placeholder="081234******" value="" required data-parsley-errors-messages-disabled>
+                    </div>
+                  </div>
+                  <div class="form-group form-inline">
+                    <label class="col-md-4 col-form-label" style="text-align: left;">Estimasi</label>
+                    <div class="col-md-3 p-0">
+                        <input type="text" id="estimasi" name="estimasi" class="form-control input-full rupiah" value="0" placeholder="Estimasi Jumlah Hari" onkeyup ="getEstimatedDate(this);" required data-parsley-errors-messages-disabled>
+                    </div>
+                    <div class="col-md-3">
+                      Hari
+                    </div>
+                  </div>
+                  <div class="form-group form-inline">
+                    <label class="col-md-4 col-form-label" style="text-align: left;"></label>
+                    <div class="col-md-8 p-0">
+                      <div id="informasi_umur" style="color: green;"><span class="fa fa-info-circle"></span> Estimasi tidak termasuk hari Sabtu dan Minggu</div>
+                    </div>
+                  </div>
+                  <div class="form-group form-inline">
+                    <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Selesai</label>
+                    <div class="col-md-8 p-0">
+                      <input type="text" id="tanggal_selesai" name="tanggal_selesai" class="form-control input-full" placeholder="Tanggal Selesai" value="{{ date('d-m-Y') }}" required readonly data-parsley-errors-messages-disabled>
+                    </div>
+                  </div>
                 </div>
               </div>
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="form-group form-inline">
-                            <label class="col-md-4 col-form-label" style="text-align: left;">Form Order</label>
-                            <div class="col-md-8 p-0">
-                              <div class="form-check" style="justify-content: left;">
-                                <label class="form-radio-label">
-                                  <input class="form-radio-input" type="radio" id="kelamin" name="kelamin" value="Laki-laki">
-                                  <span class="form-radio-sign"> &nbsp;&nbsp;Gigi Tiruan Sebagian Lepasan</span>
-                                </label>
-                                <label class="form-radio-label">
-                                  <input class="form-radio-input" type="radio" id="kelamin" name="kelamin" value="Perempuan">
-                                  <span class="form-radio-sign"> &nbsp;&nbsp;Orthodontik Lepasan</span>
-                                </label>
-                                <label class="form-radio-label">
-                                  <input class="form-radio-input" type="radio" id="kelamin" name="kelamin" value="Perempuan">
-                                  <span class="form-radio-sign"> &nbsp;&nbsp;Gigi Tiruan Cekat</span>
-                                </label>
-                              </div>
-                            </div>
-                          </div>
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group form-inline">
+                    <label class="col-md-4 col-form-label" style="text-align: left;">Form Order</label>
+                    <div class="col-md-8 p-0">
+                      <div class="form-check" style="justify-content: left;">
+                        <label class="form-radio-label">
+                          <input class="form-radio-input" type="radio" id="master_form" name="master_form" value="lab-dental-gigi-tiruan-sebagian-lepasan" required data-parsley-errors-messages-disabled checked>
+                          <span class="form-radio-sign"> &nbsp;&nbsp;Gigi Tiruan Sebagian Lepasan</span>
+                        </label>
+                        <label class="form-radio-label">
+                          <input class="form-radio-input" type="radio" id="master_form" name="master_form" value="lab-dental-orthodontik-lepasan" required data-parsley-errors-messages-disabled>
+                          <span class="form-radio-sign"> &nbsp;&nbsp;Orthodontik Lepasan</span>
+                        </label>
+                        <label class="form-radio-label">
+                          <input class="form-radio-input" type="radio" id="master_form" name="master_form" value="lab-dental-gigi-tiruan-cekat" required data-parsley-errors-messages-disabled>
+                          <span class="form-radio-sign"> &nbsp;&nbsp;Gigi Tiruan Cekat</span>
+                        </label>
+                      </div>
                     </div>
+                  </div>
                 </div>
-                <div class="row" id="button-action">
-                    <div class="col-md-6">
-                        <div class="form-group form-inline">
-                            <div class="btn-group" style="margin-top: 20px;">
-                                <button id="btn-batal" type="button" class="btn btn-lg btn-warning">Batal</button>
-                                <button id="btn-simpan" type="button" class="btn btn-lg btn-success btn-info-klinik-integrasi">Simpan</button>
-                            </div>
-                        </div>
-                    </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="btn-group" style="margin-top: 20px; padding-left: 20px;">
+                    <button id="btn-batal" type="button" class="btn btn-lg btn-warning">Batal</button>
+                    <button id="btn-simpan" type="button" class="btn btn-lg btn-success btn-info-klinik-integrasi">Simpan</button>
+                  </div>
                 </div>
+              </div>
             </form>
           </div>
         </div>
@@ -251,83 +259,153 @@
 @endsection
 @push('javascript')
 <script type="text/javascript">
+  $( document ).ready(function() {
     // select2 faskes perujuk dan dokter perujuk
-    $('#faskes_perujuk').select2({
+    $('#faskes_eksternal_id').select2({
       ajax: {
-          url: "{{ url('faskesEksternal/get_list') }}",
-          dataType: 'json',
-          delay: 500,
-          data: function (params) {
-              return {
-                  q: params.term, // search term
-                  page: 30
-              };
-          },
-          processResults: function (data, params) {
-              params.page = params.page || 1;
-
-              return {
-                  results: data.items,
-                  pagination: {
-                      more: (params.page * 30) < data.total_count
-                  }
-              };
-          },
-          cache: false
+        url: "{{ url('faskesEksternal/get_list') }}",
+        dataType: 'json',
+        delay: 500,
+        data: function (params) {
+          return {
+            q: params.term,
+            page: 30
+          };
+        },
+        processResults: function (data, params) {
+          params.page = params.page || 1;
+          return {
+            results: data.items,
+            pagination: {
+              more: (params.page * 30) < data.total_count
+            }
+          };
+        },
+        cache: false
       },
       placeholder: '-- Pilih Faskes Perujuk --',
       minimumInputLength: 0,
-    })
+    });
 
-    $('#dokter_perujuk').select2({
+    $('#dokter_eksternal_id').select2({
       ajax: {
-          url: "{{ url('dokterEksternal/get_list') }}",
-          dataType: 'json',
-          delay: 500,
-          data: function (params) {
-              return {
-                  q: params.term, // search term
-                  page: 30
-              };
-          },
-          processResults: function (data, params) {
-              params.page = params.page || 1;
-
-              return {
-                  results: data.items,
-                  pagination: {
-                      more: (params.page * 30) < data.total_count
-                  }
-              };
-          },
-          cache: false
+        url: "{{ url('dokterEksternal/get_list') }}",
+        dataType: 'json',
+        delay: 500,
+        data: function (params) {
+          return {
+            q: params.term,
+            page: 30
+          };
+        },
+        processResults: function (data, params) {
+          params.page = params.page || 1;
+          return {
+            results: data.items,
+            pagination: {
+              more: (params.page * 30) < data.total_count
+            }
+            };
+        },
+        cache: false
       },
       placeholder: '-- Pilih Dokter Perujuk --',
       minimumInputLength: 0,
-    })
-
-    //button tambah faskes dan dokter perujuk, menampilkan modal
-    $('#btn-tambah-faskes-perujuk').on('click', function () {
-        $('#header-modal').css('background-color', '#31CE36');
-        $('#header-modal').css('color', '#fff');
-        $('#modal-title').html('Tambah Faskes Perujuk');
-        $('#btn-simpan').html('Simpan');
-        $('#btn-simpan').attr('class', 'btn btn-success');
-        $('#form-detail-faskes-perujuk')[0].reset();
-        $('#form-detail-faskes-perujuk').parsley().validate();
-        $('#modal-faskes-perujuk').modal('show');
     });
 
-    $('#btn-tambah-dokter-perujuk').on('click', function () {
-        $('#header-modal').css('background-color', '#31CE36');
-        $('#header-modal').css('color', '#fff');
-        $('#modal-title').html('Tambah Dokter Perujuk');
-        $('#btn-simpan').html('Simpan');
-        $('#btn-simpan').attr('class', 'btn btn-success');
-        $('#form-detail-dokter-perujuk')[0].reset();
-        $('#form-detail-dokter-perujuk').parsley().validate();
-        $('#modal-dokter-perujuk').modal('show');
+    $('#btn-simpan').on('click', function () {
+      if ($('#form_pendaftaran').parsley().validate() == true) {
+        swal({
+          title: 'Simpan Pendaftaran',
+          type: 'info',
+          icon: "info",
+          showLoaderOnConfirm: true,
+          buttons: {
+            cancel: {
+              visible: true,
+              text: 'Batal',
+              className: 'btn btn-warning'
+            },
+            confirm: {
+              text: 'Simpan',
+              className: 'btn btn-success'
+            }
+          }
+        }).then((Simpan) => {
+          if (Simpan) {
+            $('#overlay').show();
+            $('#form_pendaftaran').ajaxForm({
+              success: function (response) {
+                if (response.status == true) {
+                  swal({
+                    title: response.message,
+                    type: 'success',
+                    icon: 'success'
+                  });
+                  $('#form_pendaftaran')[0].reset();
+                } else {
+                  swal({
+                    title: response.message,
+                    type: 'error',
+                    icon: 'error'
+                  });
+                }
+                $('#overlay').hide();
+              },
+              error: function () {
+                swal({
+                  title: response.message,
+                  type: 'error',
+                  icon: 'error'
+                });
+                $('#overlay').hide();
+              }
+            }).submit();
+          } else {
+            swal.close();
+          }
+        });
+      }
     });
+  });
 
+  function getEstimatedDate(estimasi) {
+    var endDate = new Date();
+    var estimasi = parseInt($(estimasi).val());
+    while (estimasi > 0) {
+      if (endDate.getDay() + estimasi > 5) {
+        const usedRangeDay = 5 - endDate.getDay();
+        endDate.setDate(endDate.getDate() + usedRangeDay + 2);
+        estimasi = estimasi - usedRangeDay;
+      } else {
+        endDate.setDate(endDate.getDate() + estimasi);
+        estimasi -= estimasi;
+      }
+    }
+    $('#tanggal_selesai').val(create_tanggal_indo(endDate.toISOString()));
+  }
+
+  //button tambah faskes dan dokter perujuk, menampilkan modal
+  $('#btn-tambah-faskes-perujuk').on('click', function () {
+    $('#header-modal').css('background-color', '#31CE36');
+    $('#header-modal').css('color', '#fff');
+    $('#modal-title').html('Tambah Faskes Perujuk');
+    $('#btn-simpan').html('Simpan');
+    $('#btn-simpan').attr('class', 'btn btn-success');
+    $('#form-detail-faskes-perujuk')[0].reset();
+    $('#form-detail-faskes-perujuk').parsley().validate();
+    $('#modal-faskes-perujuk').modal('show');
+  });
+
+  $('#btn-tambah-dokter-perujuk').on('click', function () {
+    $('#header-modal').css('background-color', '#31CE36');
+    $('#header-modal').css('color', '#fff');
+    $('#modal-title').html('Tambah Dokter Perujuk');
+    $('#btn-simpan').html('Simpan');
+    $('#btn-simpan').attr('class', 'btn btn-success');
+    $('#form-detail-dokter-perujuk')[0].reset();
+    $('#form-detail-dokter-perujuk').parsley().validate();
+    $('#modal-dokter-perujuk').modal('show');
+  });
 </script>
 @endpush

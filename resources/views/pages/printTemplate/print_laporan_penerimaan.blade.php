@@ -50,7 +50,7 @@
     <table cellpadding="0" cellspacing="0" style=" margin-top: 0px;">
         <tr>
             <td style="padding: 5px; font-size: 14px; font-weight: bold; width: 1060px; text-align: center;">
-                Laporan Penerimaan
+                Laporan Penerimaan Unit
             </td>
         </tr>
         <tr>

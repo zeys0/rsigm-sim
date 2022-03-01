@@ -44,7 +44,7 @@
         <div class="page-inner py-5">
             <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
                 <div>
-                    <h2 class="text-white pb-2 fw-bold">Laporan Penerimaan</h2>
+                    <h2 class="text-white pb-2 fw-bold">Laporan Penerimaan Unit</h2>
                 </div>
             </div>
         </div>
@@ -85,13 +85,19 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-3">
+                            <div class="col-2">
+                                <div class="form-group">
+                                    <label for="departemen_id" class="form-label" style="text-align: left;">Departemen</label>
+                                    @include('components.forms.selects.departemen', ['name' => 'departemen_id', 'value' => ''])
+                                </div>
+                            </div>
+                            <div class="col-2">
                                 <div class="form-group">
                                     <label for="unit_id" class="form-label" style="text-align: left;">Poli/Unit</label>
                                     @include('components.forms.selects.unit', ['name' => 'unit_id', 'value' => ''])
                                 </div>
                             </div>
-                            <div class="col-5" style="padding-top: 30px;">
+                            <div class="col-4" style="padding-top: 30px;">
                                 <div class="form-group">
                                     <button type="button" id="btn-refresh" class="btn btn-default btn-border btn-round" onclick="refresh_data();">
                                         <i class="fas fa-search"></i> Cari
@@ -167,7 +173,7 @@
                 sort:       true, 
                 processing: true,
                 serverSide: true,
-                order:      [],
+                order:      [1, 'DESC'],
                 ajax: {
                     headers:  {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -177,7 +183,8 @@
                     data:     {
                         'tanggal_awal' : $('#tanggal_awal').val(),
                         'tanggal_akhir': $('#tanggal_akhir').val(),
-                        'unit_id'      : $('#unit_id').val()
+                        'unit_id'      : $('#unit_id').val(),
+                        'departemen_id': $('#departemen_id').val()
                     }
                 },
                 columns: [
@@ -206,10 +213,11 @@
             var tanggal_awal  = $('#tanggal_awal').val(); 
             var tanggal_akhir = $('#tanggal_akhir').val();
             var unit_id = $('#unit_id').val();
+            var departemen_id = $('#departemen_id').val();
             if (unit_id == null) {
                 unit_id = '';
             }
-            window.location = '{{ url("laporanKeuangan/penerimaan/dataExcel?") }}' + 'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&unit_id=' + unit_id;
+            window.location = '{{ url("laporanKeuangan/penerimaan/dataExcel?") }}' + 'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&unit_id=' + unit_id + '&departemen_id=' + departemen_id;
         }
 
         function exportPdf() {
@@ -217,6 +225,7 @@
             var tanggal_awal  = $('#tanggal_awal').val();
             var tanggal_akhir = $('#tanggal_akhir').val();
             var unit_id = $('#unit_id').val();
+            var departemen_id = $('#departemen_id').val();
             if (unit_id == null) {
                 unit_id = '';
             }
@@ -224,7 +233,7 @@
             var status_finalisasi = 'All';
 
             window.open ('{{ url("laporanKeuangan/penerimaan/dataPdf?") }}' +  
-            'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&status_finalisasi=' + status_finalisasi + '&unit_id=' + unit_id);
+            'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&status_finalisasi=' + status_finalisasi + '&unit_id=' + unit_id + '&departemen_id=' + departemen_id);
         }
     </script>
 @endpush

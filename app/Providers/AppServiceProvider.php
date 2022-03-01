@@ -12,8 +12,10 @@ use App\Repositories\MasterUnitRepository;
 use App\Repositories\MasterJenisTarifRepository;
 use Illuminate\Support\ServiceProvider;
 use App\Services\MasterDataService;
-use View;
-use Auth;
+use Illuminate\Support\Facades\View;
+use Illuminate\Support\Facades\Auth;
+
+use App\PasienJenis;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -26,14 +28,14 @@ class AppServiceProvider extends ServiceProvider
      * Bootstrap any application services.
      */
     public function boot(
-        KaryawanRepository $karyawanRepository, 
-        MasterUnitRepository $masterUnitRepository, 
+        KaryawanRepository $karyawanRepository,
+        MasterUnitRepository $masterUnitRepository,
         MahasiswaRepository $mahasiswaRepository,
-        LogRadiologiRepository $logRadiologiRepository, 
-        MasterDataService $masterDataService, 
-        MasterDataRepository $masterDataRepository, 
-        MasterObatRepository $masterObatRepository, 
-        MasterJenisTarifRepository $masterJenisTarifRepository, 
+        LogRadiologiRepository $logRadiologiRepository,
+        MasterDataService $masterDataService,
+        MasterDataRepository $masterDataRepository,
+        MasterObatRepository $masterObatRepository,
+        MasterJenisTarifRepository $masterJenisTarifRepository,
         SidebarAuthRepository $sidebarAuthRepository)
     {
         View::composer(
@@ -47,6 +49,13 @@ class AppServiceProvider extends ServiceProvider
             'components.forms.selects.unit',
             function ($view) use ($masterUnitRepository) {
                 $view->with('unitList', $masterUnitRepository->getAllUnitAsOptions());
+            }
+        );
+
+        View::composer(
+            'components.forms.selects.departemen',
+            function ($view) use ($masterDataRepository) {
+                $view->with('departemenList', $masterDataRepository->getAllDepartmentsAsOptions());
             }
         );
 
@@ -106,6 +115,13 @@ class AppServiceProvider extends ServiceProvider
         );
 
         View::composer(
+            'pages.tindakan.form_tindakan_v2',
+            function ($view) use ($karyawanRepository) {
+                $view->with('tenagaMedisList', $karyawanRepository->getTenagaMedis());
+            }
+        );
+
+        View::composer(
             'pages.rujukan.form_rujukan_eksternal',
             function ($view) use ($karyawanRepository) {
                 $view->with('dokterList', $karyawanRepository->getAllDokter());
@@ -127,7 +143,28 @@ class AppServiceProvider extends ServiceProvider
         );
 
         View::composer(
+            'pages.odontogram.form_odontogram_v2',
+            function ($view) use ($masterDataService) {
+                $view->with('tindakanList', $masterDataService->getTindakan('IGD', '0'));
+            }
+        );
+
+        View::composer(
+            'pages.tindakan.form_tindakan_v2',
+            function ($view) use ($masterDataService) {
+                $view->with('tindakanList', $masterDataService->getTindakan('IGD', '0'));
+            }
+        );
+
+        View::composer(
             'pages.odontogram.form_odontogram',
+            function ($view) use ($masterDataService) {
+                $view->with('diagnosaList', $masterDataService->getDiagnosa('odontogram'));
+            }
+        );
+
+        View::composer(
+            'pages.odontogram.form_odontogram_v2',
             function ($view) use ($masterDataService) {
                 $view->with('diagnosaList', $masterDataService->getDiagnosa('odontogram'));
             }
@@ -203,6 +240,13 @@ class AppServiceProvider extends ServiceProvider
             'pages.radiologi.teknikRadiologi',
             function ($view) use ($masterJenisTarifRepository) {
                 $view->with('jenisTarifList', $masterJenisTarifRepository->getAllJenisTarif());
+            }
+        );
+
+        View::composer(
+            'pages.pasien.form_pendaftaran',
+            function ($view) {
+                $view->with('dataPasienJenis', PasienJenis::orderBy('nama_pasien_jenis')->get());
             }
         );
     }

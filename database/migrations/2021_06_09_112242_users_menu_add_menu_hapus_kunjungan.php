@@ -14,11 +14,11 @@ class UsersMenuAddMenuHapusKunjungan extends Migration
         $maxNumber = DB::table('users_menu')->max('menu_number') + 1;
 
         DB::statement(
-            "INSERT INTO users_menu 
+            "INSERT INTO users_menu
             (menu_number, menu_name, menu_description, menu_icon, menu_link, menu_sort, menu_is_main, created_at, updated_at)
             VALUES
-            ($maxNumber, 'Hapus Kunjungan', 'Menu untuk melakukan penghapusan transaksi kunjungan.', 'fas fa-file-alt', '/kunjungan', 78, 0, now(), now());"    
-        );    
+            ($maxNumber, 'Hapus Kunjungan', 'Menu untuk melakukan penghapusan transaksi kunjungan.', 'fas fa-file-alt', '/kunjungan', 78, 0, now(), now());"
+        );
     }
 
     /**

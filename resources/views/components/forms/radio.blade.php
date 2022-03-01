@@ -2,13 +2,13 @@
   <div class="form-check" style="justify-content: left;">
     @foreach($options as $option)
       <label class="form-radio-label">
-        <input 
-          class="form-radio-input" 
-          type="radio" 
+        <input
+          class="form-radio-input"
+          type="radio"
           id="{{ $name }}"
-          name="{{ $name }}" 
+          name="{{ $name }}"
           value="{{ isset($option['value']) ? $option['value'] : (isset($option['label']) ? $option['label'] : '') }}"
-          {!! ((isset($option['value']) && $value == $option['value']) || 
+          {!! ((isset($option['value']) && $value == $option['value']) ||
                (isset($option['label']) && $value == $option['label']))
                 ? 'checked="checked"' : '' !!}
           {!! isset($readonly) && $readonly ? 'disabled="disabled"' : '' !!}

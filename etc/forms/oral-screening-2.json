@@ -1,5 +1,5 @@
 {
-    "1. Informasi Umum": {
+    "Informasi Umum": {
         "type": "normal",
         "content": [
             [
@@ -7,7 +7,6 @@
                     "type": "input",
                     "label": "Oral Screening Terakhir",
                     "name": "created_at",
-                    "value": "Tes",
                     "readonly": true,
                     "class": "form-control-plaintext"
                 },
@@ -39,7 +38,7 @@
             ]
         ]
     },
-    "2. Pemeriksaan Fisik": {
+    "Pemeriksaan Fisik": {
         "type": "section",
         "content": [
             {
@@ -319,7 +318,7 @@
             }
         ]
     },
-    "3. Mukosa Mulut": {
+    "Mukosa Mulut": {
         "type": "mukosa",
         "content": [
             [
@@ -331,7 +330,7 @@
             ]
         ]
     },
-    "4. Odontogram Awal": {
+    "Odontogram Awal": {
         "type": "odontogram",
         "content": [
             [
@@ -343,7 +342,7 @@
             ]
         ]
     },
-    "5. Pemeriksaan Penunjang": {
+    "Pemeriksaan Penunjang": {
         "type": "normal",
         "content": [
             [
@@ -471,7 +470,7 @@
             ]
         ]
     },
-    "6. Perawat": {
+    "Perawat": {
         "type": "normal",
         "content": [
             [
@@ -759,7 +758,7 @@
             ]
         ]
     },
-    "7. Psiko-Sosio-Spiritual-Ekonomi": {
+    "Psiko-Sosio-Spiritual-Ekonomi": {
         "type": "normal",
         "content": [
             [
@@ -1092,7 +1091,7 @@
             ]
         ]
     },
-    "8. Pemeriksaan Fisik": {
+    "Pemeriksaan Fisik": {
         "type": "normal",
         "content": [
             [
@@ -1298,7 +1297,7 @@
             ]
         ]
     },
-    "9. Gizi": {
+    "Gizi": {
         "type": "normal",
         "content": [
             [
@@ -1415,7 +1414,7 @@
             ]
         ]
     },
-    "10. Tindakan": {
+    "Tindakan": {
         "type": "table",
         "content": [
             [

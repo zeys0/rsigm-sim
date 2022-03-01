@@ -114,6 +114,9 @@
 </head>
 
 <body>
+  @if(config('app.env')!='production')
+    <div style="text-transform: uppercase; position: fixed; top: 20px; left: -40px; z-index: 9999; background-color: #ff0000a3; font-weight: bold; font-size: 16px; transform: rotate(314deg); color: #fdf503; border: solid 1px #fd0303; text-align: center; width: 150px;">{{ config('app.env', 'DEV') }}</div>
+  @endif
     <div id="overlay" style="display: none;"><img src="{{URL::asset('assets/img/favicon.png')}}" class="star"></div>
     <div class="wrapper">
         <div class="main-header">
@@ -171,7 +174,7 @@
                                             Password</a>
                                         <div class="dropdown-divider"></div>
                                         <a class="dropdown-item" href="{{ route('logout') }}" onclick="event.preventDefault();
-                                                     document.getElementById('logout-form').submit();">
+                                            document.getElementById('logout-form').submit();">
                                             {{ __('Logout') }}
                                         </a>
 
@@ -245,18 +248,18 @@
         });
 
         var options = {
-            now: "12:35", //hh:mm 24 hour format only, defaults to current time 
-            twentyFour: true, //Display 24 hour format, defaults to false 
-            upArrow: 'wickedpicker__controls__control-up', //The up arrow class selector to use, for custom CSS 
-            downArrow: 'wickedpicker__controls__control-down', //The down arrow class selector to use, for custom CSS 
-            close: 'wickedpicker__close', //The close class selector to use, for custom CSS 
-            hoverState: 'hover-state', //The hover state class to use, for custom CSS 
-            title: 'Setting Jam', //The Wickedpicker's title, 
-            showSeconds: false, //Whether or not to show seconds, 
-            secondsInterval: 1, //Change interval for seconds, defaults to 1 , 
-            minutesInterval: 1, //Change interval for minutes, defaults to 1 
-            beforeShow: null, //A function to be called before the Wickedpicker is shown 
-            show: null, //A function to be called when the Wickedpicker is shown 
+            now: "12:35", //hh:mm 24 hour format only, defaults to current time
+            twentyFour: true, //Display 24 hour format, defaults to false
+            upArrow: 'wickedpicker__controls__control-up', //The up arrow class selector to use, for custom CSS
+            downArrow: 'wickedpicker__controls__control-down', //The down arrow class selector to use, for custom CSS
+            close: 'wickedpicker__close', //The close class selector to use, for custom CSS
+            hoverState: 'hover-state', //The hover state class to use, for custom CSS
+            title: 'Setting Jam', //The Wickedpicker's title,
+            showSeconds: false, //Whether or not to show seconds,
+            secondsInterval: 1, //Change interval for seconds, defaults to 1 ,
+            minutesInterval: 1, //Change interval for minutes, defaults to 1
+            beforeShow: null, //A function to be called before the Wickedpicker is shown
+            show: null, //A function to be called when the Wickedpicker is shown
             clearable: false, //Make the picker's input clearable (has clickable "x")
         };
 
@@ -264,7 +267,16 @@
 
         function create_tanggal_indo(tanggal) {
             const tgl = new Date(tanggal);
-            return tgl.getDate().toString().padStart(2, '0') + '-' + tgl.getMonth() + 1 + '-' + tgl.getFullYear();
+            var month = '' + (tgl.getMonth() + 1),
+            day = '' + tgl.getDate(),
+            year = tgl.getFullYear();
+
+            if (month.length < 2)
+              month = '0' + month;
+            if (day.length < 2)
+              day = '0' + day;
+
+            return [day, month, year].join('-');
         };
 
         var current = location.pathname;
@@ -291,7 +303,7 @@
         {
             $.ajax({
                 url: "{{ url('getNotification') }}",
-                method: 'POST',
+                method: 'GET',
                 headers: {
                     'X-CSRF-TOKEN': "{{ csrf_token() }}"
                 },
@@ -329,9 +341,9 @@
             });
         }
 
-        $(document).ready(function() { getNotification() });
+        // $(document).ready(function() { getNotification() });
 
-        setInterval(function() { getNotification() }, 10000);
+        // setInterval(function() { getNotification() }, 20000);
     </script>
     @stack("javascript")
 </body>

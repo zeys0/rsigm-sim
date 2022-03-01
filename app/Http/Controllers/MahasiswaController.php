@@ -24,7 +24,7 @@ class MahasiswaController extends Controller
 {
     /**
      * Halaman index data mahasiswa
-     * 
+     *
      * @return view
      */
     public function index()
@@ -34,9 +34,9 @@ class MahasiswaController extends Controller
 
     /**
      * FUngsi untuk get data mahasiswa
-     * 
+     *
      * @param $request menerima data request
-     * 
+     *
      * @return datatables
      */
     public function data(Request $request)
@@ -48,16 +48,16 @@ class MahasiswaController extends Controller
                     'action',
                     function ($data) {
                         return '<div class="btn-group">
-                                <button id="btn-ubah" class="btn btn-xs btn-warning" 
-                                    data-id="'                  . $data->id                       . '" 
-                                    data-nama-mahasiswa="'      . $data->name                     . '" 
+                                <button id="btn-ubah" class="btn btn-xs btn-warning"
+                                    data-id="'                  . $data->id                       . '"
+                                    data-nama-mahasiswa="'      . $data->name                     . '"
                                     data-nomor-mahasiswa="'     . $data->username                        . '"
                                     data-email-mahasiswa="'     . $data->email                     . '"
                                     ><i class="icon-note"></i>
                                 </button>
-                                <button id="btn-hapus" class="btn btn-xs btn-danger" 
-                                    data-id=            "'      . $data->id                           . '" 
-                                    data-nama-mahasiswa="'      . $data->name                         . '" 
+                                <button id="btn-hapus" class="btn btn-xs btn-danger"
+                                    data-id=            "'      . $data->id                           . '"
+                                    data-nama-mahasiswa="'      . $data->name                         . '"
                                     data-nomor-mahasiswa="'     . $data->username                            . '"
                                     data-email-mahasiswa="'     . $data->email                         . '"
                                     ><i class="icon-trash"></i>
@@ -118,13 +118,20 @@ class MahasiswaController extends Controller
     {
         $validator =  [
             'nama_mahasiswa'      => 'required',
-            'nomor_mahasiswa'     => 'required|unique:users,username,NULL,id,deleted_at,NULL',
-            'email_mahasiswa'      => 'required|unique:users,email,NULL,id,deleted_at,NULL',
+            'nomor_mahasiswa'     => 'required',
+            'email_mahasiswa'      => 'required',
         ];
 
-        $validasi = Validator::make($request->all(), $validator);
+        $nim    = $request->nomor_mahasiswa;
+        $email  = $request->email_mahasiswa;
+        $check  = DB::select(
+            "SELECT * FROM users
+            WHERE (username='$nim' OR email='$email' )AND deleted_at IS NULL;"
+        );
 
-        if ($validasi->fails()) {
+        // $validasi = Validator::make($request->all(), $validator);
+
+        if (count($check)>0) {
             return response()
                 ->json(
                     [
@@ -136,12 +143,12 @@ class MahasiswaController extends Controller
 
         $resultUpdate = Users::create(
             [
-                'name'      => $request->nama_mahasiswa,
-                'email'     => $request->email_mahasiswa,
-                'username'  => $request->nomor_mahasiswa,
-                'tipe'          => 'Mahasiswa',
-                'users_groups_id' => '2',
-                'password'  => bcrypt($request->nomor_mahasiswa),
+                'name'              => $request->nama_mahasiswa,
+                'email'             => $request->email_mahasiswa,
+                'username'          => $request->nomor_mahasiswa,
+                'tipe'              => 'Mahasiswa',
+                'users_groups_id'   => '2',
+                'password'          => bcrypt($request->nomor_mahasiswa),
             ]
         );
 
@@ -191,13 +198,13 @@ class MahasiswaController extends Controller
 
     public function getTransaksiTerakhir($id, LogDepositRepository $logDepositRepository)
     {
-        
+
         $LogDeposit = $logDepositRepository->getDepositHistoryUser($id)->limit(10)->orderBy('tanggal', 'DESC')->get();
-        
+
         foreach ($LogDeposit as $LogDeposits) {
-            
+
                 $LogDeposits->saldo = $logDepositRepository->getSaldo($LogDeposits->tanggal, $LogDeposits->mahasiswa_id);
-            
+
         }
 
         if ( !$LogDeposit->isEmpty() ) {
@@ -233,7 +240,7 @@ class MahasiswaController extends Controller
             ->offset(0)
             ->limit($request->page)
             ->get();
-            
+
         return new SelectOptionResponse($mahasiswaOption);
     }
 
@@ -281,7 +288,7 @@ class MahasiswaController extends Controller
                 'user' => $user
             ];
 
-            Mail::to($user->email)->send(new TransaksiTopUpEmail($mail));
+            // Mail::to($user->email)->send(new TransaksiTopUpEmail($mail));
 
             Users::where('id', $request->id)->increment('deposit', CustomHelpers::parseNumber($request->saldo));
 

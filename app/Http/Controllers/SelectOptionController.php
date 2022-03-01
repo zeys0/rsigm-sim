@@ -11,7 +11,6 @@ use App\Repositories\PasienRepository;
 use App\Http\Responses\SelectOptionResponse;
 
 use App\Karyawan;
-use App\MasterPasienLuar;
 use App\Pasien;
 use App\PasienSimLama;
 use DB;
@@ -35,7 +34,6 @@ class SelectOptionController extends Controller
     public function dataDetailMahasiswa(Request $request)
     {
         $dataDetailMahasiswa = Karyawan::findOrFail($request->id);
-
         return response()->json($dataDetailMahasiswa);
     }
 
@@ -63,7 +61,7 @@ class SelectOptionController extends Controller
     public function dataPasienSimLama(Request $request, PasienRepository $pasienRepository)
     {
         $dataPasienLama = $pasienRepository->getPasienSimLama($request->q, $request->page);
-        
+
         return new SelectOptionResponse($dataPasienLama);
     }
 

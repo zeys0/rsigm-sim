@@ -1,6 +1,11 @@
 <?php
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
+
+Auth::routes();
 
 Route::get('/', 'HomeController@home');
+Route::get('/createSignatureApiBpjs', 'BpjsVclaimController@getSignature');
 
 Route::prefix('pendaftaranOnline')->group(
     function () {
@@ -31,15 +36,26 @@ Route::prefix('wilayah')->group(
 Route::get('ketersediaan_ruangan', 'ApiPublicController@ketersediaanRuangan');
 Route::get('layanan_rawat_inap', 'ApiPublicController@fotoRuanganRawatInap');
 
-Auth::routes();
-
 Route::get('test', 'OralScreeningController@testSvgPdf');
-Route::post('getNotification', 'NotificationController@getNotification');
+Route::get('getNotification', 'NotificationController@getNotification');
 Route::post('readNotification', 'NotificationController@read');
 
 Route::group(
     ['middleware' => 'auth'],
     function () {
+        Route::get('labDental/{id}', 'LabDentalController@detailLabDental');
+
+        Route::prefix('logRekamMedis')->group(
+            function () {
+                Route::get('/', 'LogRekamMedisController@kunjungan');
+                Route::post('/kunjunganData', 'LogRekamMedisController@kunjunganData');
+                Route::post('/update', 'LogRekamMedisController@update');
+                Route::post('/create', 'LogRekamMedisController@store');
+                Route::get('detail/{id}', 'LogRekamMedisController@show');
+                // Route::get('antrianUnit/{id}', 'LogRekamMedisController@show');
+                Route::get('/{id}', 'LogRekamMedisController@index');
+            }
+        );
 
         Route::prefix('master')->group(
             function () {
@@ -107,6 +123,9 @@ Route::group(
                 Route::post('store', 'DentalController@store');
             }
         );
+
+        Route::post('/labDental/pendaftaran', 'LogRekamMedisController@store');
+        Route::view('labDentalDashboard', 'dashboard_lab_dental');
 
         Route::group(
             ['middleware' => 'aksesmenu'],
@@ -178,6 +197,16 @@ Route::group(
                                 Route::post('data', 'PasienPekerjaanController@data');
                                 Route::put('update/{id}', 'PasienPekerjaanController@update');
                                 Route::delete('delete/{id}', 'PasienPekerjaanController@destroy');
+                            }
+                        );
+
+                        Route::prefix('pasienJenis')->group(
+                            function () {
+                                Route::get('/', 'PasienJenisController@index');
+                                Route::post('store', 'PasienJenisController@store');
+                                Route::post('data', 'PasienJenisController@data');
+                                Route::put('update/{id}', 'PasienJenisController@update');
+                                Route::delete('delete/{id}', 'PasienJenisController@destroy');
                             }
                         );
 
@@ -302,7 +331,7 @@ Route::group(
                             }
                         );
 
-                        Route::prefix('rekammedis')->group(
+                        Route::prefix('rekamedis')->group(
                             function () {
                                 Route::get('/', 'RekamMedisController@index');
                                 Route::get('/{id}', 'RekamMedisController@show');
@@ -383,6 +412,8 @@ Route::group(
                     function () {
                         Route::get('/', 'BillingController@index');
                         Route::get('listdata', 'BillingController@getDataBilling');
+                        Route::get('checkTagihan', 'BillingController@checkTagihan');
+                        Route::get('getDataTagihanMahasiswa', 'BillingController@getDataTagihanMahasiswa');
                         Route::get('laporan', 'BillingController@report');
                         Route::post('getReportData', 'BillingController@getListReportData');
                         Route::get('print/pdf', 'MasterPrintLaporanController@lapBillingPdf');
@@ -718,6 +749,15 @@ Route::group(
             }
         );
 
+        Route::prefix('labDental')->group(
+            function () {
+                Route::get('', 'LabDentalController@index');
+                Route::post('store', 'LabDentalController@getLogLabDental');
+                Route::post('update', 'LabDentalController@update');
+                Route::post('delete_resep', 'LabDentalController@deleteResep');
+            }
+        );
+
         Route::group(
             ['prefix' => 'dgm'],
             function () {
@@ -773,13 +813,27 @@ Route::group(
             }
         );
 
-        Route::prefix('demografi')->group(function () {
-            Route::get('/', 'DemografiController@index');
-            Route::get('/getSebaranJenisKelamin', 'DemografiController@getSebaranJenisKelamin');
-            Route::get('/getSebaranTipePasien', 'DemografiController@getSebaranTipePasien');
-            Route::get('/getSebaranUsiaPasien', 'DemografiController@getSebaranUsiaPasien');
-            Route::get('/getSebaranPendidikanPasien', 'DemografiController@getSebaranPendidikanPasien');
-            Route::get('/getSebaranPekerjaanPasien', 'DemografiController@getSebaranPekerjaanPasien');
-        });
+        Route::prefix('demografi')->group(
+            function () {
+                Route::get('/', 'DemografiController@index');
+                Route::get('/getSebaranJenisKelamin', 'DemografiController@getSebaranJenisKelamin');
+                Route::get('/getSebaranTipePasien', 'DemografiController@getSebaranTipePasien');
+                Route::get('/getSebaranUsiaPasien', 'DemografiController@getSebaranUsiaPasien');
+                Route::get('/getSebaranPendidikanPasien', 'DemografiController@getSebaranPendidikanPasien');
+                Route::get('/getSebaranPekerjaanPasien', 'DemografiController@getSebaranPekerjaanPasien');
+            }
+        );
+
+        Route::prefix('bpjsService')->group(
+            function () {
+                Route::get('cariSep/{param}', 'BpjsVclaimController@getCariSep');
+                Route::get('cariDiagnosa/{param}', 'BpjsVclaimController@getDiagnosa');
+                Route::get('cariPropinsi', 'BpjsVclaimController@getPropinsi');
+                Route::get('cariKabupaten/{param}', 'BpjsVclaimController@getKabupaten');
+                Route::get('cariKecamatan/{param}', 'BpjsVclaimController@getKecamatan');
+
+                Route::get('checkpengajuanSep', 'BpjsVclaimController@postPengajuanSep');
+            }
+        );
     }
 );

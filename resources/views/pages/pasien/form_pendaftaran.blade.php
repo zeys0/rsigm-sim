@@ -163,6 +163,16 @@
                         </div>
                       </div>
                       <div class="form-group form-inline">
+                        <label class="col-md-4 col-form-label" style="text-align: left;">Jenis Pasien</label>
+                        <div class="col-md-8 p-0">
+                          <select id="pasien_jenis_id" name="pasien_jenis_id" class="form-group input-full required select2" style="width: 100%;">
+                            @foreach($dataPasienJenis as $pasienJenis)
+                              <option value="{{ $pasienJenis->id }}">{{ $pasienJenis->nama_pasien_jenis }}</option>
+                            @endforeach
+                          </select>
+                        </div>
+                      </div>
+                      <div class="form-group form-inline">
                         <div class="col-md-4" style="padding-left: 10px; padding-right: 10px;">
                           <select id="identitas" class="input-full" style="height: 42px; color: #495057; font-weight: bold; border: transparent;" onChange="identitasOption();">
                             <option value="KTP" selected>KTP</option>
@@ -477,6 +487,7 @@
                   <input type="hidden" value="{{ $unitRawatInap->id ?? 0  }}" name="rawat_inap" id="rawat_inap" disabled>
                   <input type="hidden" value="{{ $unitKlinikIntegrasi->id ?? 0 }}" name="klinik_integrasi" id="klinik_integrasi" disabled>
                   <input type="hidden" value="{{ $unitRadiologi->id ?? 0 }}" name="radiologi" id="radiologi" disabled>
+                  <input type="hidden" value="{{ $unitRadiologi->tarif_jenis_id ?? 0 }}" id="rujukan_jenis_tarif_id" name="rujukan_jenis_tarif_id">
                   <input type="hidden" value="false" name="instalasi_pasien_luar" id="instalasi_pasien_luar">
 
                   <div class="form-group form-inline" id="option_teknik_radiologi">
@@ -1181,6 +1192,14 @@
                   var notification = checkSaldo(response.deposit);
 
                   $('#infoMahasiswa').html(infoMahasiswa + notification);
+                  if(response.tunggakan_kunjungan.length) {
+                    swal({
+                      title: "Masih ada data kunjungan yang belum lunas!",
+                      text: "Dokter Gigi Muda atas nama " + response.name + " Masih Ada Kunjungan yang Belum Terbayarkan, Mohon untuk Melakukan Pembayaran Terlebih Dahulu, Terima Kasih",
+                      type: 'error',
+                      icon: 'error',
+                    });
+                  };
                 }
               });
       } else {
@@ -1200,7 +1219,7 @@
 
     $(document).ready(function () {
         $('#instalasi_id').val("{{ $id }}");
-        setListPemeriksaanRadiologi();
+        setListPemeriksaanRadiologi($('#rujukan_jenis_tarif_id').val());
     });
 
     $('#option_unit').hide();
@@ -2415,7 +2434,7 @@
       minimumInputLength: 0,
     })
 
-    function setListPemeriksaanRadiologi() {
+    function setListPemeriksaanRadiologi(tarifJenis) {
       $('.jenis_pemeriksaan_radiologi').select2({
         ajax: {
             url: "{{ url('radiologi/list_tindakan') }}",
@@ -2424,7 +2443,8 @@
             data: function (params) {
                 return {
                     q: params.term, // search term
-                    page: 30
+                    page: 30,
+                    tarif_jenis_id: tarifJenis
                 };
             },
             processResults: function (data, params) {
@@ -2449,7 +2469,6 @@
 
       function formatRepoRadiologi(repo) {
         if (repo.loading) {
-          console.log(repo.text);
           return repo.text;
         }
 
@@ -2465,9 +2484,8 @@
           "</div>"
         );
 
-        $container.find(".select2-result-repository__title").text(repo.tindakan);
-        $container.find(".select2-result-repository__address").append(' Tarif Umum : Rp ' + numeral(repo.select_master_tarif.tarif_jenis_id == 1 ? repo.select_master_tarif.tarif_pembulatan : 0).format('0,0'));
-        $container.find(".select2-result-repository__birthday").append(' Tarif Spesialis : Rp ' + numeral(repo.select_master_tarif.tarif_jenis_id == 2 ? repo.select_master_tarif.tarif_pembulatan : 0).format('0,0'));
+        $container.find(".select2-result-repository__title").text(repo.text);
+        $container.find(".select2-result-repository__address").append(' Rp ' + numeral(repo.tarif_pembulatan).format('0,0'));
 
         return $container;
       }
@@ -2602,7 +2620,7 @@
             <button type="button" class="btn btn-sm btn-danger ml-2 btn-delete-pemeriksaan-radiologi" style="height: 40px; margin-bottom: 10px;"><i class="fas fa-trash"></i></button>
           </div>
         `);
-        setListPemeriksaanRadiologi();
+        setListPemeriksaanRadiologi($('#rujukan_jenis_tarif_id').val());
       });
 
       $(document).on('click', '.btn-delete-pemeriksaan-radiologi', function() {

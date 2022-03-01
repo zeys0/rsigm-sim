@@ -88,9 +88,9 @@
           <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">11</text>
         </g>
-        
+
         <!-- Izquierda segunda fila -->
-    
+
         <g id="P55_id{{$riwayatPasien->id}}" transform="translate(75,40)">
           <polygon points="5,5 	15,5 	15,15 	5,15" fill="white" stroke="navy" stroke-width="0.5" id="OKLUSAL/INSISAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	20,0 	15,5 	5,5" fill="white" stroke="navy" stroke-width="0.5" id="BUKAL/LABIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
@@ -138,9 +138,9 @@
           <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">51</text>
         </g>
-    
+
         <!-- Izquierda tercer fila -->
-    
+
         <g id="P85_id{{$riwayatPasien->id}}" transform="translate(75,80)">
           <polygon points="5,5 	15,5 	15,15 	5,15" fill="white" stroke="navy" stroke-width="0.5" id="OKLUSAL/INSISAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	20,0 	15,5 	5,5" fill="white" stroke="navy" stroke-width="0.5" id="LINGUAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
@@ -188,9 +188,9 @@
           <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">81</text>
         </g>
-    
+
         <!-- Izquierda cuarta fila -->
-    
+
         <g id="P48_id{{$riwayatPasien->id}}" transform="translate(0,120)">
           <polygon points="5,5 	15,5 	15,15 	5,15" fill="white" stroke="navy" stroke-width="0.5" id="OKLUSAL/INSISAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="0,0 	20,0 	15,5 	5,5" fill="white" stroke="navy" stroke-width="0.5" id="LINGUAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
@@ -268,9 +268,9 @@
           <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">41</text>
         </g>
-        
+
         <!-- Derecha primer fila -->
-        
+
         <g id="P21_id{{$riwayatPasien->id}}" transform="translate(210,0)">
           <polygon points="0,0 	20,0 	15,10 	5,10" fill="white" stroke="navy" stroke-width="0.5" id="BUKAL/LABIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="5,10 	15,10 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="PALATAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
@@ -348,9 +348,9 @@
           <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">28</text>
         </g>
-        
+
         <!-- Derecha segunda fila -->
-        
+
         <g id="P61_id{{$riwayatPasien->id}}" transform="translate(210,40)">
           <polygon points="0,0 	20,0 	15,10 	5,10" fill="white" stroke="navy" stroke-width="0.5" id="BUKAL/LABIAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="5,10 	15,10 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="PALATAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
@@ -398,9 +398,9 @@
           <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">65</text>
         </g>
-        
+
         <!-- Derecha tercer fila -->
-        
+
         <g id="P71_id{{$riwayatPasien->id}}" transform="translate(210,80)">
           <polygon points="0,0 	20,0 	15,10 	5,10" fill="white" stroke="navy" stroke-width="0.5" id="LINGUAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="5,10 	15,10 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="LABIAL/BUKAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
@@ -448,9 +448,9 @@
           <line id="CABUT2" x1="15" y1="0" x2="5" y2="20" style="stroke:rgb(0,0,0); stroke-width:3; display: none;" />
           <text x="6" y="30" stroke="navy" fill="navy" stroke-width="0.1" style="font-size: 6pt;font-weight:normal">75</text>
         </g>
-        
+
         <!-- Derecha cuarta fila -->
-        
+
         <g id="P31_id{{$riwayatPasien->id}}" transform="translate(210,120)">
           <polygon points="0,0 	20,0 	15,10 	5,10" fill="white" stroke="navy" stroke-width="0.5" id="LINGUAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
           <polygon points="5,10 	15,10 	20,20 	0,20" fill="white" stroke="navy" stroke-width="0.5" id="LABIAL/BUKAL" opacity="1" onclick="ganti_id{{$riwayatPasien->id}}(this);"></polygon>
@@ -543,26 +543,26 @@
   <div class="dropdown-divider"></div>
 </div>
 
-@php 
+@php
   $selectDiagnosa   = '<select class="form-control" name="diagnosa_id[]">';
     $selectDiagnosa .= '<option value="" selected>-- Pilih Diagnosa --</option>';
     foreach ($diagnosaList as $diagnosaList1) {
       $selectDiagnosa .= '<option value="' . $diagnosaList1->id . '">' . $diagnosaList1->diagnosa . '</option>';
-    } 
+    }
   $selectDiagnosa   .= '</select>';
 @endphp
 
 @if ($riwayatPasien->log_type<>"Oral Screening")
-  @php 
+  @php
     $selectTindakan   = '<td><select class="form-control" name="terapi_id[]">';
       $selectTindakan .= '<option value="" selected>-- Pilih Terapi --</option>';
       foreach ($tindakanList as $tindakanList1) {
         $selectTindakan .= '<option value="' . $tindakanList1->id . '">' . $tindakanList1->tindakan . '</option>';
-      } 
+      }
     $selectTindakan   .= '</select></td>';
   @endphp
-@else 
-  @php 
+@else
+  @php
     $selectTindakan   = '';
   @endphp
 @endif
@@ -590,7 +590,6 @@
                 </td>
                 <td>
                   <input type="hidden" name="diagnosa_id[]" value="{{ $dataOdontogram1->diagnosa_id }}">
-                  {{ $dataOdontogram1->diagnosa->diagnosa }}
                 </td>
                 @if ($riwayatPasien->log_type<>"Oral Screening")
                   @if ($dataOdontogram1->tindakan <> null)
@@ -618,7 +617,7 @@
 
 <script type="text/javascript">
   $('polygon').click(function (evt) {
-    var sector = $(evt.target); 
+    var sector = $(evt.target);
     var strdebug = (sector.parent().attr('id')).substr(1,2) + ' - ' + sector.attr('id');
     addIntoTableOdontogram_id{{$riwayatPasien->id}}( {{ $riwayatPasien->id }}, strdebug );
   });
@@ -630,12 +629,12 @@
       $(a).attr('fill', 'white');
     }
   }
-  
+
   @foreach($dataOdontogram as $dataOdontogram2)
     @if (!empty($dataOdontogram2->tindakan_id))
       @if ($dataOdontogram2->tindakan->simbol_odontogram=='Cabut')
         tag_odontogram_id_cabut{{$riwayatPasien->id}}('{{ $dataOdontogram2->posisi_gigi }}');
-      @else 
+      @else
         tag_odontogram_id_terapi{{$riwayatPasien->id}}('{{ $dataOdontogram2->posisi_gigi }}');
       @endif
     @else
@@ -647,7 +646,7 @@
     var rows        = document.getElementById("tabel-data-{{$riwayatPasien->id}}").rows.length;
     var ketemu      = 0;
     var removeIndex = 0;
-    
+
     for (i = 1; i < rows; i++) {
       if (nomorGigi==document.getElementById("tabel-data-{{$riwayatPasien->id}}").rows[i].cells[0].getElementsByTagName("input")[0].value){
         ketemu++;
@@ -657,16 +656,16 @@
 
     if (ketemu==0) {
       var action  =   "hapus_row_odontogram_id{{$riwayatPasien->id}}(this, 'tabel-data-" + riwayatId + "')";
-      var tambah 	=   '<tr>' + 
-                        '<td style="text-align: left;">' + 
+      var tambah 	=   '<tr>' +
+                        '<td style="text-align: left;">' +
                           '<input type="hidden" name="posisi_gigi[]" value="' + nomorGigi + '">' + nomorGigi +
                         '</td>'+
                         '<td>{!! $selectDiagnosa !!}</td>'+
                         '{!! $selectTindakan !!}'+
                         '<td style="text-align: center;">'+
                           '<button data-gigi="' + nomorGigi + '" type="button" class="btn btn-danger btn-xs btn-round" onclick="' + action +';">' +
-                            '<i class="icon-trash"></i>'+		
-                          '</button>'+ 
+                            '<i class="icon-trash"></i>'+
+                          '</button>'+
                         '</td>'+
                       '</tr>';
       $('#tabel-data-' + riwayatId).append(tambah);
@@ -680,8 +679,8 @@
     var lenOfText   = ($(r).attr('data-gigi')).length;
     nomorGigi       = 'P' + ($(r).attr('data-gigi')).substr(0,2) + '_id{{$riwayatPasien->id}}';
     sisiGigi        = ($(r).attr('data-gigi')).substr(5, lenOfText-4);
-    parent          = document.getElementById(nomorGigi); 
-    children        = parent.querySelectorAll('polygon'); 
+    parent          = document.getElementById(nomorGigi);
+    children        = parent.querySelectorAll('polygon');
     for (let index = 0; index < children.length; index++) {
       if (children[index].id==sisiGigi){
         children[index].attributes['fill'].nodeValue='white';
@@ -694,8 +693,8 @@
     var lenOfText   = (posisiGigi).length;
     nomorGigi       = 'P' + (posisiGigi).substr(0,2) + '_id{{$riwayatPasien->id}}';
     sisiGigi        = (posisiGigi).substr(5, lenOfText-4);
-    parent          = document.getElementById(nomorGigi); 
-    children        = parent.querySelectorAll('polygon'); 
+    parent          = document.getElementById(nomorGigi);
+    children        = parent.querySelectorAll('polygon');
     for (let index = 0; index < children.length; index++) {
       if (children[index].id==sisiGigi){
         children[index].attributes['fill'].nodeValue='red';
@@ -707,8 +706,8 @@
     var lenOfText   = (posisiGigi).length;
     nomorGigi       = 'P' + (posisiGigi).substr(0,2) + '_id{{$riwayatPasien->id}}';
     sisiGigi        = (posisiGigi).substr(5, lenOfText-4);
-    parent          = document.getElementById(nomorGigi); 
-    children        = parent.querySelectorAll('polygon'); 
+    parent          = document.getElementById(nomorGigi);
+    children        = parent.querySelectorAll('polygon');
     for (let index = 0; index < children.length; index++) {
       if (children[index].id==sisiGigi){
         children[index].attributes['fill'].nodeValue='#8d9498';
@@ -720,8 +719,8 @@
     var lenOfText   = (posisiGigi).length;
     nomorGigi       = 'P' + (posisiGigi).substr(0,2) + '_id{{$riwayatPasien->id}}';
     sisiGigi        = (posisiGigi).substr(5, lenOfText-4);
-    parent          = document.getElementById(nomorGigi); 
-    children        = parent.querySelectorAll('line'); 
+    parent          = document.getElementById(nomorGigi);
+    children        = parent.querySelectorAll('line');
     for (let index = 0; index < children.length; index++) {
       if (children[index].id=='CABUT1'){
         children[index].attributes['style'].nodeValue='stroke:rgb(0,0,0); stroke-width:3; display: block;';
@@ -736,6 +735,6 @@
     var canvas = document.getElementById("mycanvas");
     var img    = canvas.toDataURL("image/png");
   }
-  
-  
+
+
 </script>

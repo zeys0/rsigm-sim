@@ -684,7 +684,7 @@ class LaporanKeuanganController extends Controller
         $tanggal_awal = date('Y-m-d', strtotime($request->tanggal_awal));
         $tanggal_akhir = date('Y-m-d', strtotime($request->tanggal_akhir));
         $addFilters = "";
-        $orderBy = "ORDER BY a.log_pendaftaran_id, tanggal;";
+        $orderBy = "ORDER BY tanggal;";
         switch ($klinikIntegrasi) {
             case 'Semua':
                 // nothing
@@ -695,6 +695,10 @@ class LaporanKeuanganController extends Controller
             case 'Tidak':
                 $addFilters .= " AND c.unit<>'Klinik Integrasi' ";
                 break;
+        }
+
+        if ($request->departemen_id != null) {
+            $addFilters .= " AND e.id = $request->departemen_id ";
         }
 
         if ($unit_id != null) {

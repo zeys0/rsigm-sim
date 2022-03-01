@@ -3,11 +3,14 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class LogSpesialis extends Model
 {
+    use SoftDeletes;
     protected $connection = 'mysql';
     protected $table = 'log_spesialis';
+    protected $softDelete = true;
 
     protected $fillable = [
         'id',
@@ -42,12 +45,12 @@ class LogSpesialis extends Model
         return $this->belongsTo('App\MasterUnit', 'unit_id', 'id');
     }
 
-    public function tindakan() 
+    public function tindakan()
     {
         return $this->hasMany('App\LogTindakan', 'log_id', 'id')->where('log_type', 'Spesialis');
     }
 
-    public function odontogram() 
+    public function odontogram()
     {
         return $this->belongsTo('App\LogOdontogram', 'id', 'log_id')
             ->where('log_type', '=', 'Spesialis')
@@ -55,7 +58,7 @@ class LogSpesialis extends Model
             ->orderBy('id', 'DESC');
     }
 
-    public function mukosa() 
+    public function mukosa()
     {
         return $this->belongsTo('App\LogOdontogram', 'id', 'log_id')
             ->where('log_type', '=', 'Spesialis')
