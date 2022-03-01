@@ -93,6 +93,11 @@ class LogPendaftaran extends Model
         return $this->hasOne('App\LogTindakan', 'log_pendaftaran_id', 'id');
     }
 
+    public function logTindakan()
+    {
+        return $this->hasMany('App\LogTindakan', 'log_pendaftaran_id', 'id');
+    }
+
     public function getTanggalAttribute()
     {
         return Carbon::parse($this->datetime)->locale('id')->isoFormat('Do MMMM YYYY');
