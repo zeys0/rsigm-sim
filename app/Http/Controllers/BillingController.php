@@ -37,6 +37,7 @@ use App\Helpers\CustomHelpers;
 use App\LogBahan;
 use App\LogDeposit;
 use App\LogKlinikIntegrasi;
+use App\LogPendaftaran;
 use App\Users;
 use Illuminate\Support\Facades\Auth;
 use Riskihajar\Terbilang\Terbilang;
@@ -200,8 +201,9 @@ class BillingController extends Controller
                 }
 
                 // invoice pdf
-                $cetakPDF       = $this->cetakPDF( $dataLogId = $request->logidpasien[0], $dataPendaftaranId = $request->logPendaftaranId );
-                $content        = view('pages.billing.cetak_billing_pdf', $cetakPDF)->render();
+                // $cetakPDF       = $this->cetakPDF( $dataLogId = $request->logidpasien[0], $dataPendaftaranId = $request->logPendaftaranId );
+                $data['logPendaftaran'] = LogPendaftaran::where('id', $request->logPendaftaranId)->first();
+                $content        = view('pages.billing.cetak_billing_pdf', $data)->render();
                 $html2pdf       = new Html2Pdf('P', 'A4', 'en');
                 ob_end_clean();
                 $filename       = "invoice_billing" . date('ymdHis') . ".pdf";
@@ -463,6 +465,7 @@ class BillingController extends Controller
         return $data;
     }
 
+
     /**
      * Fungsi untuk mencetak data billing
      *
@@ -472,8 +475,9 @@ class BillingController extends Controller
      */
     public function cetakBilling(Request $request)
     {
-        $cetakPDF   = $this->cetakPDF( $dataLogId = $request->dataLogId, $dataPendaftaranId = $request->id );
-        $content    = view('pages.billing.cetak_billing_pdf', $cetakPDF)->render();
+        // $cetakPDF   = $this->cetakPDF( $dataLogId = $request->dataLogId, $dataPendaftaranId = $request->id );
+        $data['logPendaftaran'] = LogPendaftaran::where('id', $request->id)->first();
+        $content    = view('pages.billing.cetak_billing_pdf', $data)->render();
         $html2pdf   = new Html2Pdf('P', 'A4', 'en');
         $html2pdf->writeHTML($content);
         $html2pdf->output();
