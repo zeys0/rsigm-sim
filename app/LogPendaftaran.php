@@ -24,9 +24,12 @@ class LogPendaftaran extends Model
         'instalasi_id',
         'unit_id',
         'information',
-        'referensi_id',  // Digunakan untuk identifikasi ID Transaksi pada Klinik Integrasi (API)
+        'referensi_id', // Digunakan untuk identifikasi ID Transaksi pada Klinik Integrasi (API)
         'dokter_eksternal_id',
-        'faskes_eksternal_id'
+        'faskes_eksternal_id',
+        'noSep',        // ini digunakan untuk keperluan BPJS
+        'noKartu',      // ini digunakan untuk keperluan BPJS
+        'sep_bpjs_id'   // ini digunakan untuk keperluan BPJS
     ];
 
     protected $appends = ['tanggal'];
