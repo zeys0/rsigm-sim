@@ -3,8 +3,8 @@
 
 namespace App\Repositories;
 
-use DB;
-use Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 use App\LogPendaftaran;
 use App\LogTindakan;
 use Composer\DependencyResolver\Request;
