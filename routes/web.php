@@ -444,7 +444,7 @@ Route::group(
                     function () {
                         Route::get('/', 'PendaftaranController@index');
                         Route::get('form', 'PendaftaranController@formPendaftaran');
-                        Route::post('store', 'PendaftaranController@dataPendaftaranPasien');
+                        Route::post('data', 'PendaftaranController@dataPendaftaranPasien');
                         Route::post('create', 'PendaftaranController@createPendaftaranPasien');
                         Route::post('createLuar', 'PendaftaranController@createPendaftaranPasienLuar');
                         Route::get('checkKtp', 'PendaftaranController@validasiKtp');

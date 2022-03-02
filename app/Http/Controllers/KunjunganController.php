@@ -8,6 +8,7 @@ use App\LogTindakan;
 use App\RiwayatPasien;
 
 use Datatables;
+use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 
 class KunjunganController extends Controller
@@ -26,12 +27,24 @@ class KunjunganController extends Controller
 
         if ($pasienType != 'all') {
             $dataPendaftaranPasien = LogPendaftaran::whereDate('datetime', '>=', $tanggalAwal)
-                ->whereDate('datetime','<=', $tanggalAkhir)
+                ->whereDate('datetime', '<=', $tanggalAkhir)
                 ->where('pasien_type', $pasienType)
+                ->whereIn(
+                    'id',
+                    function ($query) {
+                        $query->select('log_pendaftaran_id')->from('riwayat_pasien');
+                    }
+                )
                 ->with(['pasien', 'master_instalasi']);
         } else {
             $dataPendaftaranPasien = LogPendaftaran::whereDate('datetime', '>=', $tanggalAwal)
-                ->whereDate('datetime','<=', $tanggalAkhir)
+                ->whereDate('datetime', '<=', $tanggalAkhir)
+                ->whereIn(
+                    'id',
+                    function ($query) {
+                        $query->select('log_pendaftaran_id')->from('riwayat_pasien');
+                    }
+                )
                 ->with(['pasien', 'master_instalasi']);
         }
 
@@ -68,7 +81,7 @@ class KunjunganController extends Controller
             ->addColumn(
                 'action',
                 function ($dataPendaftaranPasien) {
-                    return  '<a class="btn btn-xs btn-round btn-danger btn-hapus" 
+                    return  '<a class="btn btn-xs btn-round btn-danger btn-hapus"
                                 onClick="hapus_data(' . $dataPendaftaranPasien->id . ');">
                                 <i class="icon-trash"></i>
                             </a>';
