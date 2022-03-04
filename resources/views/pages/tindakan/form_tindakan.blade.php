@@ -129,11 +129,9 @@
     };
 
     function spesialis{{$RiwayatId}}() {
-        // let tindakan = $('#tindakan_id-{{ $RiwayatId }}').val();
-        // let tenagaMedis = $('.tenaga-medis-utama-{{$riwayatPasien->id}}').val();
+        let tindakan = $('#tindakan_id-{{ $RiwayatId }}').val();
+        let tenagaMedis = $('.tenaga-medis-utama-{{$riwayatPasien->id}}').val();
 
-        let tindakan = null;
-        let tenagaMedis = null;
         if(tindakan == null || tenagaMedis == null) {
             // nothing
         } else {
