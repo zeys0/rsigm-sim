@@ -352,4 +352,8 @@ class BpjsVclaimController extends Controller
         $dataPasien = Pasien::where('ktp', $nik)->first();
         return $dataPasien;
     }
+
+    public function kunjungan() {
+
+    }
 }

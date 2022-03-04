@@ -127,6 +127,14 @@ Route::group(
         Route::post('/labDental/pendaftaran', 'LogRekamMedisController@store');
         Route::view('labDentalDashboard', 'dashboard_lab_dental');
 
+        Route::prefix('kunjunganBpjs')->group(
+            function () {
+                Route::view('/', 'pages.kunjungan.kunjungan_pasien_bpjs');
+                Route::post('data', 'KunjunganController@data');
+                Route::post('hapus', 'KunjunganController@delete');
+            }
+        );
+
         Route::group(
             ['middleware' => 'aksesmenu'],
             function () {
