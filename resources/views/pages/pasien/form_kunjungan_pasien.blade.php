@@ -331,8 +331,13 @@
               </div>
           </div>
           <div id="modal-body" class="modal-body">
-              <form id="form-lab-dental" method="POST" action="{{ url('') }}" data-parsley-validate>
+              <form id="form-lab-dental" method="POST" action="{{ url('rujukan/createLabDental') }}" data-parsley-validate>
                   {{ csrf_field() }} {{ method_field('POST') }}
+                  <input type="hidden" id="instalasi_id" name="instalasi_id" value="6"><br>
+                  <input type="hidden" id="departemen_id" name="departemen_id" value="8"><br>
+                  <input type="hidden" id="unit_id" name="unit_id" value="6"><br>
+                  <input type="hidden" id="rujukan_dari_unit_id" name="rujukan_dari_unit_id" value="">
+                  <input type="hidden" id="rujukan_pasien_id" name="pasien_id" value="{{ $logPendaftaran->pasien->id }}">
                   <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Order</label>
                       <div class="col-md-8 p-0">
@@ -340,10 +345,18 @@
                       </div>
                   </div>
                   <div class="form-group form-inline">
-                      <label class="col-md-4 col-form-label" style="text-align: left;">Nama Pasien</label>
-                      <div class="col-md-8 p-0">
-                        <input type="text" id="nama" name="nama" class="form-control input-full" value="" placeholder="Nama Pasien">
-                      </div>
+                    <label class="col-md-4 col-form-label" style="text-align: left;">Telepon</label>
+                    <div class="col-md-8 p-0">
+                      <input type="text" id="telp" name="telp" class="form-control input-full" placeholder="081234******" value=""
+                        required data-parsley-errors-messages-disabled>
+                    </div>
+                  </div>
+                  <div class="form-group form-inline">
+                    <label class="col-md-4 col-form-label" style="text-align: left;">Handphone</label>
+                    <div class="col-md-8 p-0">
+                      <input type="text" id="handphone" name="handphone" class="form-control input-full" placeholder="081234******"
+                        value="" required data-parsley-errors-messages-disabled>
+                    </div>
                   </div>
                   <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Form Order</label>
@@ -365,17 +378,22 @@
                       </div>
                   </div>
                   <div class="form-group form-inline">
-                      <label class="col-md-4 col-form-label" style="text-align: left;">Estimasi</label>
-                      <div class="col-md-8 p-0">
-                          <select name="estimasi">
-                              <option value="1">1</option>
-                              <option value="2">2</option>
-                              <option value="3">3</option>
-                              <option value="4">4</option>
-                              <option value="5">5</option>
-                          </select>
-                          &nbsp; Hari
-                      </div>
+                    <label class="col-md-4 col-form-label" style="text-align: left;">Estimasi</label>
+                    <div class="col-md-3 p-0">
+                      <input type="text" id="estimasi" name="estimasi" class="form-control input-full rupiah" value="0"
+                        placeholder="Estimasi Jumlah Hari" onkeyup="getEstimatedDate(this);" required
+                        data-parsley-errors-messages-disabled>
+                    </div>
+                    <div class="col-md-3">
+                      Hari
+                    </div>
+                  </div>
+                  <div class="form-group form-inline">
+                    <label class="col-md-4 col-form-label" style="text-align: left;"></label>
+                    <div class="col-md-8 p-0">
+                      <div id="informasi_umur" style="color: green; font-size: small;"><span class="fa fa-info-circle"></span> Estimasi tidak termasuk hari
+                        Sabtu dan Minggu</div>
+                    </div>
                   </div>
                   <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Selesai</label>
@@ -454,6 +472,22 @@
   function setFormAndButtonActive() {
     $('#' + window.localStorage.getItem('FormActive')).click();
     $('#' + window.localStorage.getItem('ButtonActive')).click();
+  }
+
+  function getEstimatedDate(estimasi) {
+    var endDate = new Date();
+    var estimasi = parseInt($(estimasi).val());
+    while (estimasi > 0) {
+      if (endDate.getDay() + estimasi > 5) {
+        const usedRangeDay = 5 - endDate.getDay();
+        endDate.setDate(endDate.getDate() + usedRangeDay + 2);
+        estimasi = estimasi - usedRangeDay;
+      } else {
+        endDate.setDate(endDate.getDate() + estimasi);
+        estimasi -= estimasi;
+      }
+    }
+    $('#tanggal_selesai').val(create_tanggal_indo(endDate.toISOString()));
   }
 
   $('.select2').select2({
