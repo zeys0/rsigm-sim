@@ -112,7 +112,8 @@ class BillingController extends Controller
                                     'pembayaran_debit_bank' => 'Deposit',
                                     'pembayaran_tunai' => CustomHelpers::parseNumber($request->billingBayar),
                                     'pembayaran_debit_nominal' => CustomHelpers::parseNumber($request->billingBayarDeposit),
-                                    'pembayaran_status' => $request->finalize == 1 ? 'Done' : 'Ready'
+                                    'pembayaran_status' => $request->finalize == 1 ? 'Done' : 'Ready',
+                                    'user_id' => Auth()->user()->id
                                 ]
                             );
 
@@ -139,7 +140,8 @@ class BillingController extends Controller
                                     'pembayaran_debit_bank' => '',
                                     'pembayaran_tunai' => CustomHelpers::parseNumber($request->billingBayar),
                                     'pembayaran_debit_nominal' => CustomHelpers::parseNumber($request->billingBayarDeposit),
-                                    'pembayaran_status' => $request->finalize == 1 ? 'Done' : 'Ready'
+                                    'pembayaran_status' => $request->finalize == 1 ? 'Done' : 'Ready',
+                                    'user_id' => Auth()->user()->id
                                 ]
                             );
                         }
@@ -159,7 +161,8 @@ class BillingController extends Controller
                                 'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingDiskon),
                                 'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
                                 'pembayaran_tunai' => CustomHelpers::parseNumber($request->billingBayar),
-                                'pembayaran_status' => $request->finalize == 1 ? 'Done' : 'Ready'
+                                'pembayaran_status' => $request->finalize == 1 ? 'Done' : 'Ready',
+                                'user_id' => Auth()->user()->id
                             ]
                         );
                     }
