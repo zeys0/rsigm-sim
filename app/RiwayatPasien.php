@@ -2,7 +2,7 @@
 
 namespace App;
 
-use DB;
+use Illuminate\Support\Facades\DB;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -12,6 +12,7 @@ class RiwayatPasien extends Model
     use SoftDeletes;
     protected $connection = 'mysql';
     protected $table = 'riwayat_pasien';
+    protected $appends = ['dokter'];
 
     protected $fillable = [
         'id',
@@ -61,5 +62,15 @@ class RiwayatPasien extends Model
     public function pendaftaran()
     {
         return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');
+    }
+
+    public function getDokterAttribute()
+    {
+        $data = DB::table($this->log_table)
+                ->select('users.name')
+                ->join('users', 'users.id', '=', $this->log_table . '.dokter_id')
+                ->where($this->log_table . '.id', $this->log_id)
+                ->first();
+        return $data->name;
     }
 }
