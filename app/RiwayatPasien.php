@@ -66,11 +66,19 @@ class RiwayatPasien extends Model
 
     public function getDokterAttribute()
     {
-        $data = DB::table($this->log_table)
-                ->select('users.name')
-                ->join('users', 'users.id', '=', $this->log_table . '.dokter_id')
-                ->where($this->log_table . '.id', $this->log_id)
-                ->first();
-        return $data->name;
+        if ($this->log_table=='log_billing' || $this->log_table=='log_farmasi' || $this->log_table=='log_pendaftaran' || $this->log_table=='log_klinik_integrasi') {
+            return '~';
+        } else {
+            $data = DB::table($this->log_table)
+                    ->select('users.name')
+                    ->join('users', 'users.id', '=', $this->log_table . '.dokter_id')
+                    ->where($this->log_table . '.id', $this->log_id)
+                    ->first();
+            if ($data) {
+                return $data->name;
+            } else {
+                return '~';
+            }
+        }
     }
 }
