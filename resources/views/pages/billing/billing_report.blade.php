@@ -164,7 +164,7 @@
                     minimumInputLength: 0,
                     allowClear: true
                 });
-                
+
             });
 
             function refresh_data() {
@@ -192,12 +192,12 @@
                     },
                     columns: [
                         { data: 'DT_RowIndex', class: 'text-center', width: '20px', orderable: false, searchable: false },
-                        { data: 'log_pendaftaran.nomor_pendaftaran', class: 'text-center', width: '110px' },
+                        { data: 'log_pendaftaran.nomor_pendaftaran', class: 'text-center', width: '110px', orderable: false  },
                         { data: 'created_at', class: 'text-center', width: '100px' },
                         { data: 'pasien.nomor_rm', class: 'text-center', width: '100px' },
                         { data: 'pasien.nama' },
                         { data: 'pasien.kelamin' },
-                        { data: 'pembayaran_diskon', class: 'text-right', render: $.fn.dataTable.render.number(",", ".", 0) },
+                        { data: 'pembayaran_bersih', class: 'text-right', render: $.fn.dataTable.render.number(",", ".", 0) },
                         { data: 'action', class: 'text-center', width: '20px', orderable: false, searchable: false }
                     ]
                 });

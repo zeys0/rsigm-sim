@@ -625,24 +625,36 @@ class BillingController extends Controller
      *
      * @return mixed
      */
-    public function getListReportData(Request $request, DatatableService $datatableService, BillingRepository $billingRepository)
+    public function getListReportData(Request $request)
     {
-        $listDataDone = [];
-        $logPendaftaranId = $billingRepository->getLogPendaftaranIdFromBilling('Done');
-        for ($indexId = 0; $indexId < count($logPendaftaranId); $indexId++) {
-            $billingId = $billingRepository->getDoneBillingId($logPendaftaranId[$indexId]->log_pendaftaran_id);
-            if (!empty($billingId)) {
-                $listDataDone[$indexId] = $billingId[0]->log_pendaftaran_id;
+        $data = LogBilling::whereHas(
+            'riwayat_pasien',
+            function ($query) {
+                $query->where('log_status', 'Done');
             }
-        }
+        )
+        ->when(
+            $request->filter_pasien,
+            function ($query2) use ($request) {
+                $query2->where('pasien_id', $request->filter_pasien);
+            }
+        )
+        ->where(DB::raw('LEFT(created_at,10)'), '>=', date('Y-m-d', strtotime($request->tanggal_awal)))
+        ->where(DB::raw('LEFT(created_at,10)'), '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))
+        ->with(['logPendaftaran', 'pasien']);
 
-        $listReportData = $billingRepository->getListDataReport($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $listDataDone)->get();
-        return $datatableService->logTransaction(
-            $listReportData,
-            function ($datum) {
-                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
-            }
-        );
+        return Datatables::of($data)
+            ->addColumn(
+                'action',
+                function ($data) {
+                    return  '<a href="/pendaftaran/' . $data->log_pendaftaran_id . '" class="btn btn-xs btn-round btn-success">
+                            <i class="la flaticon-search-2"></i>
+                        </a>';
+                }
+            )
+            ->rawColumns(['action'])
+            ->addIndexColumn()
+            ->make(true);
     }
 
     public function getDataFormKlinikIntegrasi(Request $request)
