@@ -56,6 +56,13 @@ class LogPendaftaran extends Model
         return $this->hasMany('App\RiwayatPasien', 'log_pendaftaran_id', 'id')->orderBy('sort_riwayat_pasien', 'asc');
     }
 
+    public function get_dokter_riwayat_pasien()
+    {
+        return $this->hasOne('App\RiwayatPasien', 'log_pendaftaran_id', 'id')
+            ->where('unit_id', $this->unit_id)
+            ->where('log_type', '!=', 'Pendaftaran');
+    }
+
     public function log_radiologi()
     {
         return $this->hasMany('App\LogRadiologi', 'log_pendaftaran_id', 'id')->select('status');
@@ -74,6 +81,11 @@ class LogPendaftaran extends Model
     public function log_oralscreening()
     {
         return $this->hasMany('App\LogOralScreening', 'log_pendaftaran_id', 'id')->select('status');
+    }
+
+    public function log_klinik_integrasi()
+    {
+        return $this->belongsTo('App\LogKlinikIntegrasi', 'id', 'log_pendaftaran_id');
     }
 
     public function log_rawatinap()

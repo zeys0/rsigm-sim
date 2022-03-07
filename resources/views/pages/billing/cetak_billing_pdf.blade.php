@@ -79,18 +79,18 @@
               <tr>
                 <td style="width: 110px;">Dokter</td>
                 <td style="width: 10px;">:</td>
-                <td style="width: 250px"></td>
+                <td style="width: 250px">{{ ($logPendaftaran->log_klinik_integrasi->dokter != null ?  $logPendaftaran->log_klinik_integrasi->dokter->name : '~')}}</td>
               </tr>
               <tr>
                 <td style="width: 110px;">DGM</td>
                 <td style="width: 10px;">:</td>
-                <td style="width: 250px"></td>
+                <td style="width: 250px">{{ $logPendaftaran->log_klinik_integrasi->mahasiswa->name }}</td>
               </tr>
             @else
               <tr>
-                <td style="width: 110px;">Nama Dokter</td>
+                <td style="width: 110px;">Dokter</td>
                 <td style="width: 10px;">:</td>
-                <td style="width: 250px;">Belum ditentukan</td>
+                <td style="width: 250px;">{{ $logPendaftaran->get_dokter_riwayat_pasien->dokter }}</td>
               </tr>
             @endif
             <tr>
@@ -178,14 +178,14 @@
                 $terbilang = new Terbilang;
               @endphp
               Terbilang : <br>
-              <b>{{ ucwords($terbilang->make(5000000)) }} Rupiah</b>
+              <b>{{ ucwords($terbilang->make($logPendaftaran->logBilling->pembayaran_bersih)) }} Rupiah</b>
               <br>
               <br>
               Kasir
               <br>
               <br>
               <br>
-              <b>Nama Kasir Billing</b>
+              <b>{{ $logPendaftaran->logBilling->karyawan->name }}</b>
           </td>
           <td style="width: 150px; text-align: right; padding: 4px;">Total</td>
           <td style="width: 6px; text-align: right; padding: 4px;">:</td>
