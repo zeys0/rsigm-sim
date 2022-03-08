@@ -333,15 +333,17 @@
           <div id="modal-body" class="modal-body">
               <form id="form-lab-dental" method="POST" action="{{ url('rujukan/createLabDental') }}" data-parsley-validate>
                   {{ csrf_field() }} {{ method_field('POST') }}
-                  <input type="hidden" id="instalasi_id" name="instalasi_id" value="6"><br>
-                  <input type="hidden" id="departemen_id" name="departemen_id" value="8"><br>
-                  <input type="hidden" id="unit_id" name="unit_id" value="6"><br>
-                  <input type="hidden" id="rujukan_dari_unit_id" name="rujukan_dari_unit_id" value="">
+                  <input type="hidden" id="instalasi_id" name="instalasi_id" value="6">
+                  <input type="hidden" id="departemen_id" name="departemen_id" value="8">
+                  <input type="hidden" id="unit_id" name="unit_id" value="6">
+                  <input type="hidden" id="rujukan_log_pendaftaran_id" name="log_pendaftaran_id" value="{{ $logPendaftaran->id }}">
+                  <input type="hidden" id="dari_unit_id" name="dari_unit_id" value="">
+                  <input type="hidden" id="riwayat_pasien_asal_id" name="riwayat_pasien_asal_id" value="">
                   <input type="hidden" id="rujukan_pasien_id" name="pasien_id" value="{{ $logPendaftaran->pasien->id }}">
                   <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Order</label>
                       <div class="col-md-8 p-0">
-                        <input type="text" id="tanggal_order" name="tanggal_order" class="form-control input-full tanggal" placeholder="Tanggal Order" value="{{ date('d-m-Y') }}">
+                        <input type="text" id="tanggal_order" name="tanggal_order" class="form-control input-full" placeholder="Tanggal Order" value="{{ date('d-m-Y') }}" readonly>
                       </div>
                   </div>
                   <div class="form-group form-inline">
@@ -363,19 +365,26 @@
                       <div class="col-md-8 p-0">
                         <div class="form-check" style="justify-content: left;">
                           <label class="form-radio-label">
-                            <input class="form-radio-input" type="radio" id="form-order" name="form-order" value="Gigi-tiruan-sebagian-lepasan">
+                            <input class="form-radio-input" type="radio" id="master_form" name="master_form" value="Gigi-tiruan-sebagian-lepasan">
                             <span class="form-radio-sign"> &nbsp;&nbsp;Gigi Tiruan Sebagian Lepasan</span>
                           </label>
                           <label class="form-radio-label">
-                            <input class="form-radio-input" type="radio" id="form-order" name="form-order" value="Orthodentik-lepasan">
+                            <input class="form-radio-input" type="radio" id="master_form" name="master_form" value="Orthodentik-lepasan">
                             <span class="form-radio-sign"> &nbsp;&nbsp;Orthodentik Lepasan</span>
                           </label>
                           <label class="form-radio-label">
-                            <input class="form-radio-input" type="radio" id="form-order" name="form-order" value="Gigi-tiruan-cekat">
+                            <input class="form-radio-input" type="radio" id="master_form" name="master_form" value="Gigi-tiruan-cekat">
                             <span class="form-radio-sign"> &nbsp;&nbsp;Gigi Tiruan Cekat</span>
                           </label>
                         </div>
                       </div>
+                  </div>
+                  <div class="form-group form-inline">
+                    <label class="col-md-4 col-12 col-form-label p-0" style="text-align: left;">Keterangan</label>
+                    <div class="col-md-8 col-12 p-0">
+                      <textarea id="description" name="description" class="form-control input-full" placeholder="Keterangan" rows="3"
+                        required data-parsley-errors-messages-disabled></textarea>
+                    </div>
                   </div>
                   <div class="form-group form-inline">
                     <label class="col-md-4 col-form-label" style="text-align: left;">Estimasi</label>
@@ -398,13 +407,13 @@
                   <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Selesai</label>
                       <div class="col-md-8 p-0">
-                        <input type="text" id="tanggal_selesai" name="tanggal_selesai" class="form-control input-full tanggal" placeholder="Tanggal Selesai" value="{{ date('d-m-Y') }}">
+                        <input type="text" id="tanggal_selesai" name="tanggal_selesai" class="form-control input-full" placeholder="Tanggal Selesai" value="{{ date('d-m-Y') }}" readonly>
                       </div>
                   </div>
                   <div class="form-group form-inline float-right">
                       <div class="btn-group">
                           <button type="button" class="btn btn-warning" data-dismiss="modal">Batal</button>
-                          <button id="btn-tambah-dental" type="button" class="btn btn-success">Simpan</button>
+                          <button id="btn-tambah-dental" type="button" class="btn btn-success" onclick="simpan_rujukan_dental();">Simpan</button>
                       </div>
                   </div>
               </form>
@@ -526,6 +535,8 @@
   // modal lab dental
   function open_modal2(a) {
     $('#form-lab-dental')[0].reset();
+    $('#riwayat_pasien_asal_id').val($(a).data('riwayat_pasien_id'));
+    $('#dari_unit_id').val($(a).data('rujukan_dari_unit_id'));
     $('.modal-title').html('Lab Dental');
     $('#modal-lab-dental').modal('show');
   };
@@ -556,6 +567,33 @@
       }).submit();
     }
   };
+
+  function simpan_rujukan_dental() {
+      if ($('#form-lab-dental').parsley().validate() == true) {
+        $('#overlay').show();
+        $('#form-lab-dental').ajaxForm({
+          success: function (response) {
+            $('#overlay').hide();
+            if (response.status == true) {
+              location.reload();
+            } else {
+              swal({
+                title: response.message,
+                type: 'error',
+                icon: 'error'
+              });
+            }
+          },
+          error: function () {
+            swal({
+              title: 'Transaksi Error',
+              type: 'error',
+              icon: 'error'
+            });
+          }
+        }).submit();
+      }
+    };
 
   function submit_form(formNameId, data) {
     $('#overlay').show();
