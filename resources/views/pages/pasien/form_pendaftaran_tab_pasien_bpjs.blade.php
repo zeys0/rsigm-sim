@@ -17,116 +17,104 @@
   <div class="col-12">
     <hr>
   </div>
-  <div class="col-md-12 col-12 row">
+  <div class="col-md-12 col-12 form-inline">
     <div class="col-md-6">
-      <div class="form-group form-inline">
-        <label class="col-md-4 col-form-label" style="text-align: left;">NIK</label>
-        <div class="col-md-8 p-0">
-          <input type="text" id="nik_pasien_bpjs" name="nik_pasien_bpjs" class="form-control input-full readonly" placeholder="NIK" value="">
-        </div>
-      </div>
-      <div class="form-group form-inline">
-        <label class="col-md-4 col-form-label" style="text-align: left;">No. BPJS</label>
-        <div class="col-md-8 p-0">
-          <input type="text" id="nomor_peserta_bpjs" name="nomor_peserta_bpjs" class="form-control input-full readonly" placeholder="No. BPJS" value="">
-        </div>
-      </div>
-      <div class="form-group form-inline">
-        <label class="col-md-4 col-form-label" style="text-align: left;">Jenis Peserta</label>
-        <div class="col-md-8 p-0">
-          <input type="text" id="jenis_peserta_bpjs" name="jenis_peserta_bpjs" class="form-control input-full readonly" placeholder="Jenis Peserta" value="">
-        </div>
-      </div>
-      <div class="form-group form-inline">
-        <label class="col-md-4 col-form-label" style="text-align: left;">Hak Kelas</label>
-        <div class="col-md-8 p-0">
-          <input type="text" id="hak_kelas_bpjs" name="hak_kelas_bpjs" class="form-control input-full readonly" placeholder="Hak Kelas" value="">
-        </div>
-      </div>
-      <div class="form-group form-inline">
-        <label class="col-md-4 col-form-label" style="text-align: left;">Nama Pasien</label>
-        <div class="col-md-8 p-0">
-          <input type="text" id="nama_pasien_bpjs" name="nama_pasien_bpjs" class="form-control input-full readonly" placeholder="Nama Pasien" value="">
-        </div>
-      </div>
-      <div class="form-group form-inline">
-        <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Lahir</label>
-        <div class="col-md-8 p-0">
-          <input type="text" id="tanggal_lahir_bpjs" name="tanggal_lahir_bpjs" class="form-control input-full readonly" placeholder="Tanggal Lahir" value="">
-        </div>
-      </div>
-      <div class="form-group form-inline">
-        <label class="col-md-4 col-form-label" style="text-align: left;">Jenis Kelamin</label>
-        <div class="col-md-8 p-0">
-          <input type="text" id="jenis_kelamin_bpjs" name="jenis_kelamin_bpjs" class="form-control input-full readonly" placeholder="Jenis Kelamin" value="">
-        </div>
-      </div>
+      <table style="width: 100%;">
+        <tr>
+          <td style="width: 140px;">NIK</td>
+          <td style="width: 20px;">:</td>
+          <td id="nik_pasien_bpjs_text"></td>
+        </tr>
+        <tr>
+          <td>No. BPJS</td>
+          <td>:</td>
+          <td id="nomor_peserta_bpjs_text"></td>
+        </tr>
+        <tr>
+          <td>Jenis Peserta</td>
+          <td>:</td>
+          <td id="jenis_peserta_bpjs_text"></td>
+        </tr>
+        <tr>
+          <td>Hak Kelas</td>
+          <td>:</td>
+          <td id="hak_kelas_bpjs_text"></td>
+        </tr>
+        <tr>
+          <td>Nama Pasien</td>
+          <td>:</td>
+          <td id="nama_pasien_bpjs_text"></td>
+        </tr>
+        <tr>
+          <td>Tanggal Lahir</td>
+          <td>:</td>
+          <td id="tanggal_lahir_bpjs_text"></td>
+        </tr>
+        <tr>
+          <td>Jenis Kelamin</td>
+          <td>:</td>
+          <td id="jenis_kelamin_bpjs_text"></td>
+        </tr>
+      </table>
     </div>
-
     <div class="col-md-6">
-      <div class="form-group form-inline">
-        <label class="col-md-4 col-form-label" style="text-align: left;">Status Peserta</label>
-        <div class="col-md-8 p-0">
-          <input type="text" id="status_peserta" name="status_peserta" class="form-control input-full readonly" placeholder="Nomor Kunjungan" value="">
-        </div>
-      </div>
-      <div class="form-group form-inline">
-        <label class="col-md-4 col-form-label" style="text-align: left;">No. Kunjungan</label>
-        <div class="col-md-8 p-0">
-          <input type="text" id="nomor_kunjungan" name="nomor_kunjungan" class="form-control input-full readonly" placeholder="Nomor Kunjungan" value="">
-        </div>
-      </div>
-      <div class="form-group form-inline">
-        <label class="col-md-4 col-form-label" style="text-align: left;">Tgl. Kunjungan</label>
-        <div class="col-md-8 p-0">
-          <input type="text" id="tanggal_kunjungan" name="tanggal_kunjungan" class="form-control input-full readonly" placeholder="yyyy-mm-dd" value="">
-        </div>
-      </div>
-      <div class="form-group form-inline" style="display: none;">
-        <label class="col-md-4 col-form-label" style="text-align: left;">Kode Faskes</label>
-        <div class="col-md-8 p-0">
-          <input type="hidden" id="asal_faskes" name="asal_faskes" class="form-control input-full readonly" placeholder="Kode Faskes" value="">
-          <input type="text" id="kode_faskes" name="kode_faskes" class="form-control input-full readonly" placeholder="Kode Faskes" value="">
-        </div>
-      </div>
-      <div class="form-group form-inline">
-        <label class="col-md-4 col-form-label" style="text-align: left;">Faskes Perujuk</label>
-        <div class="col-md-8 p-0">
-          <input type="text" id="nama_faskes" name="nama_faskes" class="form-control input-full readonly" placeholder="Nama Faskes" value="">
-        </div>
-      </div>
-      <div class="form-group form-inline" style="display: none;">
-        <label class="col-md-4 col-form-label" style="text-align: left;">Kode Diagnosa</label>
-        <div class="col-md-8 p-0">
-          <input type="text" id="kode_diagnosa" name="kode_diagnosa" class="form-control input-full readonly" placeholder="Kode Diagnosa" value="">
-        </div>
-      </div>
-      <div class="form-group form-inline">
-        <label class="col-md-4 col-form-label" style="text-align: left;">Diagnosa</label>
-        <div class="col-md-8 p-0">
-          <input type="text" id="nama_diagnosa" name="nama_diagnosa" class="form-control input-full readonly" placeholder="Nama Diagnosa" value="">
-        </div>
-      </div>
-      <div class="form-group form-inline">
-        <label class="col-md-4 col-form-label" style="text-align: left;">Layanan</label>
-        <div class="col-md-8 p-0">
-          <input type="hidden" id="kode_layanan" name="kode_layanan" value="">
-          <input type="text" id="nama_layanan" name="nama_layanan" class="form-control input-full readonly" placeholder="Layanan" value="">
-        </div>
-      </div>
-      <div class="form-group form-inline" style="display: none;">
-        <label class="col-md-4 col-form-label" style="text-align: left;">Kode Poli Rujukan</label>
-        <div class="col-md-8 p-0">
-          <input type="text" id="kode_poli_rujukan" name="kode_poli_rujukan" class="form-control input-full readonly" placeholder="Kode Poli Rujukan" value="">
-        </div>
-      </div>
-      <div class="form-group form-inline">
-        <label class="col-md-4 col-form-label" style="text-align: left;">Poli Rujukan</label>
-        <div class="col-md-8 p-0">
-          <input type="text" id="nama_poli_rujukan" name="nama_poli_rujukan" class="form-control input-full readonly" placeholder="Nama Poli Rujukan" value="">
-        </div>
-      </div>
+      <table style="width: 100%;">
+        <tr>
+          <td style="width: 140px;">Status Peserta</td>
+          <td style="width: 20px;">:</td>
+          <td id="status_peserta_text"></td>
+        </tr>
+        <tr>
+          <td>No. Kunjungan</td>
+          <td>:</td>
+          <td id="nomor_kunjungan_text"></td>
+        </tr>
+        <tr>
+          <td>Tgl. Kunjungan</td>
+          <td>:</td>
+          <td id="tanggal_kunjungan_text"></td>
+        </tr>
+        <tr>
+          <td>Faskes Perujuk</td>
+          <td>:</td>
+          <td id="nama_faskes_text"></td>
+        </tr>
+        <tr>
+          <td>Diagnosa</td>
+          <td>:</td>
+          <td id="nama_diagnosa_text"></td>
+        </tr>
+        <tr>
+          <td>Layanan</td>
+          <td>:</td>
+          <td id="nama_layanan_text"></td>
+        </tr>
+        <tr>
+          <td>Poli Rujukan</td>
+          <td>:</td>
+          <td id="nama_poli_rujukan_text"></td>
+        </tr>
+      </table>
     </div>
+    <input type="hidden" id="nik_pasien_bpjs" name="nik_pasien_bpjs" class="readonly" placeholder="NIK" value="">
+    <input type="hidden" id="nomor_peserta_bpjs" name="nomor_peserta_bpjs" class="readonly" placeholder="No. BPJS" value="">
+    <input type="hidden" id="jenis_peserta_bpjs" name="jenis_peserta_bpjs" class="readonly" placeholder="Jenis Peserta" value="">
+    <input type="hidden" id="hak_kelas_bpjs" name="hak_kelas_bpjs" class="readonly" placeholder="Hak Kelas" value="">
+    <input type="hidden" id="nama_pasien_bpjs" name="nama_pasien_bpjs" class="readonly" placeholder="Nama Pasien" value="">
+    <input type="hidden" id="tanggal_lahir_bpjs" name="tanggal_lahir_bpjs" class="readonly" placeholder="Tanggal Lahir" value="">
+    <input type="hidden" id="jenis_kelamin_bpjs" name="jenis_kelamin_bpjs" class="readonly" placeholder="Jenis Kelamin" value="">
+    <input type="hidden" id="status_peserta" name="status_peserta" class="readonly" placeholder="Nomor Kunjungan" value="">
+    <input type="hidden" id="nomor_kunjungan" name="nomor_kunjungan" class="readonly" placeholder="Nomor Kunjungan" value="">
+    <input type="hidden" id="tanggal_kunjungan" name="tanggal_kunjungan" class="readonly" placeholder="yyyy-mm-dd" value="">
+    <input type="hidden" id="asal_faskes" name="asal_faskes" class="readonly" placeholder="Kode Faskes" value="">
+    <input type="hidden" id="kode_faskes" name="kode_faskes" class="readonly" placeholder="Kode Faskes" value="">
+    <input type="hidden" id="nama_faskes" name="nama_faskes" class="readonly" placeholder="Nama Faskes" value="">
+    <input type="hidden" id="kode_diagnosa" name="kode_diagnosa" class="readonly" placeholder="Kode Diagnosa" value="">
+    <input type="hidden" id="nama_diagnosa" name="nama_diagnosa" class="readonly" placeholder="Nama Diagnosa" value="">
+    <input type="hidden" id="kode_layanan" name="kode_layanan" value="">
+    <input type="hidden" id="nama_layanan" name="nama_layanan" class="readonly" placeholder="Layanan" value="">
+    <input type="hidden" id="kode_poli_rujukan" name="kode_poli_rujukan" class="readonly" placeholder="Kode Poli Rujukan" value="">
+    <input type="hidden" id="nama_poli_rujukan" name="nama_poli_rujukan" class="readonly" placeholder="Nama Poli Rujukan" value="">
   </div>
   <div class="col-12 form-pasien-baru" style="display: none;">
     <hr>
@@ -338,6 +326,114 @@
       </div>
     </div>
   </div>
+  <div class="col-12 form-pasien-lama" style="display: none;">
+    <hr>
+  </div>
+  <div class="col-md-12 col-12 form-inline form-pasien-lama" style="display: none;">
+    <div class="col-md-6">
+      <table style="width: 100%;">
+        <tr>
+          <td style="width: 140px;">Nomor RM</td>
+          <td style="width: 20px;">:</td>
+          <td id="nik_pasien_bpjs_text"></td>
+        </tr>
+        <tr>
+          <td>Nama Pasien</td>
+          <td>:</td>
+          <td id="nomor_peserta_bpjs_text"></td>
+        </tr>
+        <tr>
+          <td>Jenis Pasien</td>
+          <td>:</td>
+          <td id="jenis_peserta_bpjs_text"></td>
+        </tr>
+        <tr>
+          <td>NIK</td>
+          <td>:</td>
+          <td id="hak_kelas_bpjs_text"></td>
+        </tr>
+        <tr>
+          <td>Jenis Kelamin</td>
+          <td>:</td>
+          <td id="nama_pasien_bpjs_text"></td>
+        </tr>
+        <tr>
+          <td>Status Pernikahan</td>
+          <td>:</td>
+          <td id="tanggal_lahir_bpjs_text"></td>
+        </tr>
+        <tr>
+          <td>Tanggal Lahir</td>
+          <td>:</td>
+          <td id="jenis_kelamin_bpjs_text"></td>
+        </tr>
+        <tr>
+          <td>Golongan Darah</td>
+          <td>:</td>
+          <td id="tanggal_lahir_bpjs_text"></td>
+        </tr>
+        <tr>
+          <td>Agama</td>
+          <td>:</td>
+          <td id="jenis_kelamin_bpjs_text"></td>
+        </tr>
+      </table>
+    </div>
+    <div class="col-md-6">
+      <table style="width: 100%;">
+        <tr>
+          <td style="width: 140px;">Provinsi</td>
+          <td style="width: 20px;">:</td>
+          <td id="status_peserta_text"></td>
+        </tr>
+        <tr>
+          <td>Kota</td>
+          <td>:</td>
+          <td id="nomor_kunjungan_text"></td>
+        </tr>
+        <tr>
+          <td>Kecamatan</td>
+          <td>:</td>
+          <td id="tanggal_kunjungan_text"></td>
+        </tr>
+        <tr>
+          <td>Kelurahan</td>
+          <td>:</td>
+          <td id="nama_faskes_text"></td>
+        </tr>
+        <tr>
+          <td>Alamat</td>
+          <td>:</td>
+          <td id="nama_diagnosa_text"></td>
+        </tr>
+        <tr>
+          <td>Telepon</td>
+          <td>:</td>
+          <td id="nama_layanan_text"></td>
+        </tr>
+        <tr>
+          <td>Ras Pasien</td>
+          <td>:</td>
+          <td id="nama_poli_rujukan_text"></td>
+        </tr>
+        <tr>
+          <td>Pendidikan Terakhir</td>
+          <td>:</td>
+          <td id="nama_diagnosa_text"></td>
+        </tr>
+        <tr>
+          <td>Pekerjaan</td>
+          <td>:</td>
+          <td id="nama_layanan_text"></td>
+        </tr>
+        <tr>
+          <td>Alergi</td>
+          <td>:</td>
+          <td id="nama_poli_rujukan_text"></td>
+        </tr>
+      </table>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -356,34 +452,51 @@
 
         success: function (response) {
           if (response.status) {
-            $('#asal_faskes').val(response.data.sep.asalFaskes);
-            $('#nomor_kunjungan').val(response.data.sep.rujukan.noKunjungan);
-            $('#tanggal_kunjungan').val(response.data.sep.rujukan.tglKunjungan);
-            $('#kode_faskes').val(response.data.sep.rujukan.provPerujuk.kode);
-            $('#nama_faskes').val(response.data.sep.rujukan.provPerujuk.kode + ' - ' + response.data.sep.rujukan.provPerujuk.nama);
-            $('#kode_diagnosa').val(response.data.sep.rujukan.diagnosa.kode);
-            $('#nama_diagnosa').val(response.data.sep.rujukan.diagnosa.kode + ' - ' + response.data.sep.rujukan.diagnosa.nama);
-            $('#kode_layanan').val(response.data.sep.rujukan.pelayanan.kode);
-            $('#nama_layanan').val(response.data.sep.rujukan.pelayanan.kode + ' - ' + response.data.sep.rujukan.pelayanan.nama);
-            $('#kode_poli_rujukan').val(response.data.sep.rujukan.poliRujukan.kode);
-            $('#nama_poli_rujukan').val(response.data.sep.rujukan.poliRujukan.kode + ' - ' + response.data.sep.rujukan.poliRujukan.nama);
-
             $('#nik_pasien_bpjs').val(response.data.sep.rujukan.peserta.nik);
+            $('#nik_pasien_bpjs_text').html(response.data.sep.rujukan.peserta.nik);
             $('#nomor_peserta_bpjs').val(response.data.sep.rujukan.peserta.noKartu);
+            $('#nomor_peserta_bpjs_text').html(response.data.sep.rujukan.peserta.noKartu);
             $('#nama_pasien_bpjs').val(response.data.sep.rujukan.peserta.nama);
+            $('#nama_pasien_bpjs_text').html(response.data.sep.rujukan.peserta.nama);
             $('#jenis_peserta_bpjs').val(response.data.sep.rujukan.peserta.jenisPeserta.keterangan);
+            $('#jenis_peserta_bpjs_text').html(response.data.sep.rujukan.peserta.jenisPeserta.keterangan);
             $('#tanggal_lahir_bpjs').val(response.data.sep.rujukan.peserta.tglLahir);
+            $('#tanggal_lahir_bpjs_text').html(response.data.sep.rujukan.peserta.tglLahir);
             $('#hak_kelas_bpjs').val(response.data.sep.rujukan.peserta.hakKelas.keterangan);
+            $('#hak_kelas_bpjs_text').html(response.data.sep.rujukan.peserta.hakKelas.keterangan);
             $('#status_peserta').val(response.data.sep.rujukan.peserta.statusPeserta.keterangan);
-
-            $('#keluhan').val(response.data.sep.rujukan.keluhan);
+            $('#status_peserta_text').html(response.data.sep.rujukan.peserta.statusPeserta.keterangan);
             if (response.data.sep.rujukan.peserta.sex=='L') {
               $('#jenis_kelamin_bpjs').val('LAKI-LAKI');
+              $('#jenis_kelamin_bpjs_text').html('LAKI-LAKI');
             } else {
               $('#jenis_kelamin_bpjs').val('PEREMPUAN');
+              $('#jenis_kelamin_bpjs_text').html('PEREMPUAN');
             }
+
+            $('#asal_faskes').val(response.data.sep.asalFaskes);
+            $('#asal_faskes_text').html(response.data.sep.asalFaskes);
+            $('#nomor_kunjungan').val(response.data.sep.rujukan.noKunjungan);
+            $('#nomor_kunjungan_text').html(response.data.sep.rujukan.noKunjungan);
+            $('#tanggal_kunjungan').val(response.data.sep.rujukan.tglKunjungan);
+            $('#tanggal_kunjungan_text').html(response.data.sep.rujukan.tglKunjungan);
+            $('#kode_faskes').val(response.data.sep.rujukan.provPerujuk.kode);
+            $('#nama_faskes').val(response.data.sep.rujukan.provPerujuk.kode + ' - ' + response.data.sep.rujukan.provPerujuk.nama);
+            $('#nama_faskes_text').html(response.data.sep.rujukan.provPerujuk.kode + ' - ' + response.data.sep.rujukan.provPerujuk.nama);
+            $('#kode_diagnosa').val(response.data.sep.rujukan.diagnosa.kode);
+            $('#nama_diagnosa').val(response.data.sep.rujukan.diagnosa.kode + ' - ' + response.data.sep.rujukan.diagnosa.nama);
+            $('#nama_diagnosa_text').html(response.data.sep.rujukan.diagnosa.kode + ' - ' + response.data.sep.rujukan.diagnosa.nama);
+            $('#kode_layanan').val(response.data.sep.rujukan.pelayanan.kode);
+            $('#nama_layanan').val(response.data.sep.rujukan.pelayanan.kode + ' - ' + response.data.sep.rujukan.pelayanan.nama);
+            $('#nama_layanan_text').html(response.data.sep.rujukan.pelayanan.kode + ' - ' + response.data.sep.rujukan.pelayanan.nama);
+            $('#kode_poli_rujukan').val(response.data.sep.rujukan.poliRujukan.kode);
+            $('#nama_poli_rujukan').val(response.data.sep.rujukan.poliRujukan.kode + ' - ' + response.data.sep.rujukan.poliRujukan.nama);
+            $('#nama_poli_rujukan_text').html(response.data.sep.rujukan.poliRujukan.kode + ' - ' + response.data.sep.rujukan.poliRujukan.nama);
+
+            $('#keluhan').val(response.data.sep.rujukan.keluhan);
             if (response.data.pasien) {
-              alert('Pasien sudah terdaftar dalam SIM-RS');
+              // alert('Pasien sudah terdaftar dalam SIM-RS');
+              $('.form-pasien-lama').show();
             } else {
               $('#nama').val(response.data.sep.rujukan.peserta.nama);
               $('#ktp').val(response.data.sep.rujukan.peserta.nik);

@@ -96,13 +96,13 @@
                             <thead>
                                 <tr>
                                     <th style="text-align: center; vertical-align: middle;">No</th>
-                                    <th style="text-align: center; vertical-align: middle;">No Pendaftaran</th>
-                                    <th style="text-align: center; vertical-align: middle;">Nomor RM</th>
+                                    <th style="text-align: center; vertical-align: middle;">No. Pendaftaran</th>
+                                    <th style="text-align: center; vertical-align: middle;">No. RM</th>
                                     <th style="text-align: center; vertical-align: middle;">Tanggal</th>
                                     <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
-                                    <th style="text-align: center; vertical-align: middle;">Instalasi</th>
+                                    <th style="text-align: center; vertical-align: middle;">No. Rujukan</th>
                                     <th style="text-align: center; vertical-align: middle;">No. SEP</th>
-                                    <th style="text-align: center; vertical-align: middle;">DPJP</th>
+                                    <th style="text-align: center; vertical-align: middle;">Poli Rujukan</th>
                                     <th style="text-align: center; vertical-align: middle;">Diagnosa</th>
                                     <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i>
                                     </th>
@@ -144,21 +144,23 @@
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
-                url: "{{ action('KunjunganController@data') }}",
+                url: "{{ action('BpjsVclaimController@kunjungan') }}",
                 method: 'POST',
                 data: {
                     tanggal_awal: $('#tanggal_awal').val(),
-                    tanggal_akhir: $('#tanggal_akhir').val(),
-                    pasien_type: $('#pasien_type').val(),
+                    tanggal_akhir: $('#tanggal_akhir').val()
                 }
             },
             columns: [
                 { data: 'DT_RowIndex', class: 'text-center', width: '20px', orderable: false, searchable: false },
-                { data: 'nomor_pendaftaran', class: 'text-center', width: '120px' },
-                { data: 'nomor_rm', class: 'text-center', width: '110px' },
-                { data: 'created_at', class: 'text-center', width: '140px' },
-                { data: 'namaPasien' },
-                { data: 'instalasi', width: '200px', orderable: false, searchable: false },
+                { data: 'pendaftaran.nomor_pendaftaran', class: 'text-center', width: '120px', orderable: false, searchable: false },
+                { data: 'pendaftaran.pasien.nomor_rm', class: 'text-center', width: '110px' },
+                { data: 'pendaftaran.tanggal', class: 'text-center', width: '140px' },
+                { data: 'pendaftaran.pasien.nama' },
+                { data: 'noRujukan' },
+                { data: 'noSep' },
+                { data: 'poli' },
+                { data: 'diagnosa' },
                 { data: 'action', class: 'text-center', width: '20px', orderable: false, searchable: false }
             ]
         });

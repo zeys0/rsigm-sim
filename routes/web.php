@@ -130,8 +130,10 @@ Route::group(
         Route::prefix('kunjunganBpjs')->group(
             function () {
                 Route::view('/', 'pages.kunjungan.kunjungan_pasien_bpjs');
-                Route::post('data', 'KunjunganController@data');
+                Route::post('data', 'BpjsVclaimController@kunjungan');
                 Route::post('hapus', 'KunjunganController@delete');
+                Route::get('dataDetail/{id?}', 'BpjsVclaimController@dataDetail');
+                Route::get('rencanaKontrol/insert', 'BpjsVclaimController@postRencanaControl');
             }
         );
 

@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Http\Traits\BpjsTraits;
 use Illuminate\Http\Request;
+use Datatables;
 
 use App\Pasien;
+use App\SepBpjs;
 
 class BpjsVclaimController extends Controller
 {
@@ -353,7 +355,75 @@ class BpjsVclaimController extends Controller
         return $dataPasien;
     }
 
-    public function kunjungan() {
+    public function kunjungan(Request $request)
+    {
+        $data = SepBpjs::where('tglSep', '>=', date('Y-m-d', strtotime($request->tanggal_awal)))
+            ->where('tglSep', '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))
+            ->with('pendaftaran')
+            ->with('pendaftaran.pasien');
+        return Datatables::of($data)
+            ->addColumn(
+                'action',
+                function ($data) {
+                    return  '<a href="/kunjunganBpjs/dataDetail/' . $data->id . '" class="btn btn-xs btn-round btn-success">
+                            <i class="la flaticon-search-2"></i>
+                        </a>';
+                }
+            )
+            ->rawColumns(['action'])
+            ->addIndexColumn()
+            ->make(true);
+    }
 
+    public function dataDetail(int $idSep = 0)
+    {
+        $data['sep'] = SepBpjs::where('id', $idSep)->first();
+        return view('pages.kunjungan.form_kunjungan_pasien_bpjs', $data);
+    }
+
+    public function postRencanaControl()
+    {
+        $requestBody = array(
+            "request" => array(
+                "noSEP" => "0173R0430322V000002",
+                "tglRencanaKontrol" => "2022-03-07",
+                "kodeDokter" => "19112",
+                "poliKontrol" => "BDM",
+                "user" => env('BPJS_CONS_ID')
+            )
+        );
+
+        // array:4 [
+        //     "flag" => "BPJS Kesehatan Webservice"
+        //     "code" => "200"
+        //     "message" => "Ok"
+        //     "data" => array:8 [
+        //       "noSuratKontrol" => "0173R0430322K000001"
+        //       "tglRencanaKontrol" => "2022-03-08"
+        //       "namaDokter" => "drg. Yayun Siti Rochmah, Sp. BM"
+        //       "noKartu" => "0002084317389"
+        //       "nama" => "MART SAPTONO"
+        //       "kelamin" => "Laki-laki"
+        //       "tglLahir" => "1969-03-31"
+        //       "namaDiagnosa" => null
+        //     ]
+        //   ]
+
+        // array:4 [
+        //     "flag" => "BPJS Kesehatan Webservice"
+        //     "code" => "203"
+        //     "message" => "Gagal simpan! Sudah Diterbitkan Rencana Kunjungan Kontrol Di Tanggal Yang Sama."
+        //     "data" => null
+        //   ]
+
+        // array:4 [
+        //     "flag" => "BPJS Kesehatan Webservice"
+        //     "code" => "204"
+        //     "message" => "Tanggal rencana kontrol tidak boleh lebih kecil dari tanggal SEP"
+        //     "data" => null
+        //   ]
+
+        $getSep = $this->requestPostBpjs('/RencanaKontrol/insert', $requestBody);
+        dd($getSep);
     }
 }

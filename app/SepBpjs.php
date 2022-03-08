@@ -29,4 +29,9 @@ class SepBpjs extends Model
         'asuransi',
         'response'
     ];
+
+    public function pendaftaran()
+    {
+        return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');
+    }
 }
