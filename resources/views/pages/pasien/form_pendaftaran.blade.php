@@ -78,347 +78,35 @@
               <ul class="nav nav-pills nav-secondary" id="pills-tab" role="tablist" style="padding-left: 20px;">
                 <li class="nav-item" style="background-color: white;">
                   <a class="nav-link active" id="pills-home-tab" data-toggle="pill" href="#pills-home" role="tab" aria-controls="pills-home" aria-selected="true">
-                    <i class="icon-user-follow"></i> Pasien Baru
+                    <i class="icon-user-follow"></i>&nbsp;&nbsp; Pasien Baru
                   </a>
                 </li>
                 <li class="nav-item" style="background-color: white;">
                   <a class="nav-link" id="pills-profile-tab" data-toggle="pill" href="#pills-profile" role="tab" aria-controls="pills-profile" aria-selected="false">
-                    <i class="icon-user"></i> Pasien Lama
+                    <i class="icon-user"></i>&nbsp;&nbsp; Pasien Lama
+                  </a>
+                </li>
+                <li class="nav-item" style="background-color: white;">
+                  <a class="nav-link" id="pills-profile-tab" data-toggle="pill" href="#pills-bpjs" role="tab" aria-controls="pills-profile" aria-selected="false">
+                    <i class="icon-magnifier"></i>&nbsp;&nbsp; Pasien BPJS
+                  </a>
+                </li>
+                <li class="nav-item" style="background-color: white;">
+                  <a class="nav-link" id="pills-profile-tab" data-toggle="pill" href="#pills-peserta-bpjs" role="tab" aria-controls="pills-profile" aria-selected="false">
+                    <i class="icon-check"></i>&nbsp;&nbsp; Check Peserta BPJS
                   </a>
                 </li>
               </ul>
-              <div class="tab-content mt-2 mb-3" id="pills-tabContent" style="border: 1px solid #ebedf2; margin-top: -24px !important; padding-top: 30px !important; padding-bottom: 10px !important; box-shadow: 0px 5px 10px 0px rgba(69,65,78,0.1)">
-                <!-- tab pasien baru -->
+              <div class="tab-content mt-2 mb-3" id="pills-tabContent" style="border: 1px solid #ebedf2; margin-top: -24px !important; padding-top: 30px !important; padding-bottom: 10px !important;">
                 <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab">
-                  @if($id == 5)
-                  <div class="row">
-                    <div class="col-md-6">
-                      <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Nama Pasien</label>
-                        <div class="col-md-8 p-0">
-                          <input type="text" id="nama" name="nama" class="form-control input-full" value="" placeholder="Nama Pasien">
-                        </div>
-                      </div>
-                      <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">KTP</label>
-                        <div class="col-md-8 p-0">
-                          <div class="input-icon" id="identitas-ktp-luar">
-                            <input type="text" id="ktp_luar" name="ktp" class="form-control input-full" placeholder="33221803********" value="">
-                            <span id="ktp_luar_icon" class="input-icon-addon"></span>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Lahir</label>
-                        <div class="col-md-8 p-0">
-                          <input type="text" id="tanggal_lahir" name="tanggal_lahir" class="form-control input-full tanggal" placeholder="Tanggal Lahir" value="{{ date('d-m-Y') }}" onchange="getUmur(this);">
-                          <span id="informasi_umur" style="font-weight: bold; color: green;">Umur : 0 Tahun.</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="col-md-6">
-                      <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Jenis Kelamin</label>
-                        <div class="col-md-8 p-0">
-                          <div class="form-check" style="justify-content: left;">
-                            <label class="form-radio-label">
-                              <input class="form-radio-input" type="radio" id="kelamin" name="kelamin" value="Laki-laki">
-                              <span class="form-radio-sign"> &nbsp;&nbsp;Laki-laki</span>
-                            </label>
-                            <label class="form-radio-label">
-                              <input class="form-radio-input" type="radio" id="kelamin" name="kelamin" value="Perempuan">
-                              <span class="form-radio-sign"> &nbsp;&nbsp;Perempuan</span>
-                            </label>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Telepon</label>
-                        <div class="col-md-8 p-0">
-                          <input type="text" id="telp" name="telp" class="form-control input-full" placeholder="081234******" value="" required>
-                        </div>
-                      </div>
-                      <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Alamat</label>
-                        <div class="col-md-8 p-0">
-                          <textarea id="alamat" name="alamat" rows="2" class="form-control input-full" placeholder="Jalan Kaligawe Raya No 4"></textarea>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  @else
-                  <div class="row">
-                    <div class="col-md-6">
-                      <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Nomor RM</label>
-                        <div class="col-md-8 p-0">
-                          <input type="text" id="nomor_rm" name="nomor_rm" class="form-control input-full" value="-- Auto --" disabled="disabled" placeholder="Nomor RM">
-                        </div>
-                      </div>
-
-                      <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Nama Pasien</label>
-                        <div class="col-md-8 p-0">
-                          <input type="text" id="nama" name="nama" class="form-control input-full" value="" placeholder="Nama Pasien">
-                        </div>
-                      </div>
-                      <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Jenis Pasien</label>
-                        <div class="col-md-8 p-0">
-                          <select id="pasien_jenis_id" name="pasien_jenis_id" class="form-group input-full required select2" style="width: 100%;">
-                            @foreach($dataPasienJenis as $pasienJenis)
-                              <option value="{{ $pasienJenis->id }}">{{ $pasienJenis->nama_pasien_jenis }}</option>
-                            @endforeach
-                          </select>
-                        </div>
-                      </div>
-                      <div class="form-group form-inline">
-                        <div class="col-md-4" style="padding-left: 10px; padding-right: 10px;">
-                          <select id="identitas" class="input-full" style="height: 42px; color: #495057; font-weight: bold; border: transparent;" onChange="identitasOption();">
-                            <option value="KTP" selected>KTP</option>
-                            <option value="SIM">SIM</option>
-                            <option value="Passport">Passport</option>
-                          </select>
-                        </div>
-                        <div class="col-md-8 p-0">
-                          <div class="input-icon" id="identitas-ktp">
-                            <input type="pokok" id="ktp" name="ktp" class="form-control input-full" placeholder="33221803********" value="">
-                            <span id="ktp_icon" class="input-icon-addon"></span>
-                          </div>
-                          <div class="input-icon" id="identitas-sim">
-                            <input type="text" id="sim" name="sim" class="form-control input-full" placeholder="970214******" value="">
-                            <span id="sim_icon" class="input-icon-addon"></span>
-                          </div>
-                          <div class="input-icon" id="identitas-passport">
-                            <input type="text" id="passport" name="passport" class="form-control input-full" placeholder="A456****" value="">
-                            <span id="passport_icon" class="input-icon-addon"></span>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Jenis Kelamin</label>
-                        <div class="col-md-8 p-0">
-                          <div class="form-check" style="justify-content: left;">
-                            <label class="form-radio-label">
-                              <input class="form-radio-input" type="radio" id="kelamin" name="kelamin" value="Laki-laki">
-                              <span class="form-radio-sign"> &nbsp;&nbsp;Laki-laki</span>
-                            </label>
-                            <label class="form-radio-label">
-                              <input class="form-radio-input" type="radio" id="kelamin" name="kelamin" value="Perempuan">
-                              <span class="form-radio-sign"> &nbsp;&nbsp;Perempuan</span>
-                            </label>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Status Pernikahan</label>
-                        <div class="col-md-8 p-0">
-                          <div class="form-check" style="justify-content: left;">
-                            <label class="form-radio-label">
-                              <input class="form-radio-input" type="radio" id="status_pernikahan" name="status_pernikahan" value="Belum Menikah">
-                              <span class="form-radio-sign"> &nbsp;&nbsp;Belum Menikah</span>
-                            </label>
-                            <label class="form-radio-label">
-                              <input class="form-radio-input" type="radio" id="status_pernikahan" name="status_pernikahan" value="Sudah Menikah">
-                              <span class="form-radio-sign"> &nbsp;&nbsp;Sudah Menikah</span>
-                            </label>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Lahir</label>
-                        <div class="col-md-8 p-0">
-                          <input type="text" id="tanggal_lahir" name="tanggal_lahir" class="form-control input-full tanggal" placeholder="Tanggal Lahir" value="{{ date('d-m-Y') }}" onchange="getUmur(this);">
-                          <span id="informasi_umur" style="font-weight: bold; color: green;">Umur : 0 Tahun.</span>
-                        </div>
-                      </div>
-                      <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Golongan Darah</label>
-                        <div class="col-md-8 p-0">
-                          <div class="form-check" style="justify-content: left;">
-                            <label class="form-radio-label">
-                              <input class="form-radio-input" type="radio" id="golongan_darah" name="golongan_darah" value="A">
-                              <span class="form-radio-sign"> &nbsp;&nbsp;A</span>
-                            </label>
-                            <label class="form-radio-label">
-                              <input class="form-radio-input" type="radio" id="golongan_darah" name="golongan_darah" value="B">
-                              <span class="form-radio-sign"> &nbsp;&nbsp;B</span>
-                            </label>
-                            <label class="form-radio-label">
-                              <input class="form-radio-input" type="radio" id="golongan_darah" name="golongan_darah" value="AB">
-                              <span class="form-radio-sign"> &nbsp;&nbsp;AB</span>
-                            </label>
-                            <label class="form-radio-label">
-                              <input class="form-radio-input" type="radio" id="golongan_darah" name="golongan_darah" value="O">
-                              <span class="form-radio-sign"> &nbsp;&nbsp;O</span>
-                            </label>
-                            <label class="form-radio-label">
-                              <input class="form-radio-input" type="radio" id="golongan_darah" name="golongan_darah" value="Tidak Tahu">
-                              <span class="form-radio-sign"> &nbsp;&nbsp;Tidak Tahu</span>
-                            </label>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Agama</label>
-                        <div class="col-md-8 p-0">
-                          <select id="agama" name="agama" class="form-group input-full required select2" style="width: 100%;">
-                            <option value="Islam" selected>Islam</option>
-                            <option value="Kristen">Kristen</option>
-                            <option value="Khatolik">Khatolik</option>
-                            <option value="Hindu">Hindu</option>
-                            <option value="Budha">Budha</option>
-                          </select>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="col-md-6">
-                      <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Provinsi</label>
-                        <div class="col-md-6 p-0">
-                          <select id="provinsi_id" name="provinsi_id" class="form-group input-full required" style="width: 100%;">
-                          </select>
-                          <input type="hidden" id="provinsi_nama" name="provinsi_nama" class="form-control input-full" value="">
-                        </div>
-                        <!-- Button trigger modal -->
-                        <div class="col-md-1">
-                          <button id="btn-tambahProvinsi" type="button" class="btn btn-sm btn-success ml-2" style="height: 42px;"><i class="fas fa-plus"></i></button>
-                        </div>
-
-                      </div>
-                      <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Kota</label>
-                        <div class="col-md-6 p-0">
-                          <select id="kota_id" name="kota_id" class="form-group input-full required" style="width: 100%;">
-                          </select>
-                          <input type="hidden" id="kota_nama" name="kota_nama" class="form-control input-full" value="">
-                        </div>
-                        <!-- Button trigger modal -->
-                        <div class="col-md-1">
-                          <button id="btn-tambahKota" type="button" class="btn btn-sm btn-success ml-2" style="height: 42px;"><i class="fas fa-plus"></i></button>
-                        </div>
-                      </div>
-                      <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Kecamatan</label>
-                        <div class="col-md-6 p-0">
-                          <select id="kecamatan_id" name="kecamatan_id" class="form-group input-full required" style="width: 100%;">
-                          </select>
-                          <input type="hidden" id="kecamatan_nama" name="kecamatan_nama" class="form-control input-full" value="">
-                        </div>
-                        <!-- Button trigger modal -->
-                        <div class="col-md-1">
-                          <button id="btn-tambahKecamatan" type="button" class="btn btn-sm btn-success ml-2" style="height: 42px;"><i class="fas fa-plus"></i></button>
-                        </div>
-                      </div>
-                      <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Kelurahan</label>
-                        <div class="col-md-6 p-0">
-                          <select id="kelurahan_id" name="kelurahan_id" class="form-group input-full required" style="width: 100%;">
-                          </select>
-                          <input type="hidden" id="kelurahan_nama" name="kelurahan_nama" class="form-control input-full" value="">
-                        </div>
-                        <!-- Button trigger modal -->
-                        <div class="col-md-1">
-                          <button id="btn-tambahKelurahan" type="button" class="btn btn-sm btn-success ml-2" style="height: 42px;"><i class="fas fa-plus"></i></button>
-                        </div>
-                      </div>
-                      <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Alamat</label>
-                        <div class="col-md-8 p-0">
-                          <textarea id="alamat" name="alamat" rows="2" class="form-control input-full" placeholder="Jalan Kaligawe Raya No 4"></textarea>
-                        </div>
-                      </div>
-                      <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Telepon</label>
-                        <div class="col-md-8 p-0">
-                          <input type="text" id="telp" name="telp" class="form-control input-full" placeholder="081234******" value="" required>
-                        </div>
-                      </div>
-                      <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Ras Pasien</label>
-                        <div class="col-md-8 p-0">
-                          <select id="ras_id" name="ras_id" class="form-group input-full required select2" style="width: 100%;">
-                            @foreach($rasList as $ras)
-                              <option value="{{ $ras->id }}">{{ $ras->ras }}</option>
-                            @endforeach
-                          </select>
-                        </div>
-                      </div>
-                      <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Pendidikan Terakhir</label>
-                        <div class="col-md-8 p-0">
-                          <select id="pendidikan_id" name="pendidikan_id" class="form-group input-full required select2" style="width: 100%;">
-                            @foreach($pendidikanList as $pendidikan)
-                              <option value="{{ $pendidikan->id }}">{{ $pendidikan->pendidikan }}</option>
-                            @endforeach
-                          </select>
-                        </div>
-                      </div>
-                      <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Pekerjaan</label>
-                        <div class="col-md-8 p-0">
-                          <select id="pekerjaan_id" name="pekerjaan_id" class="form-group input-full required select2" style="width: 100%;">
-                            @foreach($pekerjaanList as $pekerjaan)
-                              <option value="{{ $pekerjaan->id }}">{{ $pekerjaan->pekerjaan }}</option>
-                            @endforeach
-                          </select>
-                        </div>
-                      </div>
-                      <div class="form-group form-inline">
-                        <label class="col-md-4 col-form-label" style="text-align: left;">Alergi</label>
-                        <div class="col-md-8 p-0">
-                          <textarea id="alergi" name="alergi" rows="2" class="form-control input-full" placeholder="Alergi"></textarea>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  @endif
+                  <!-- tab pasien baru -->
+                  @include('pages.pasien.form_pendaftaran_tab_pasien_baru')
                 </div>
-
-                <!-- tab pasien lama -->
                 <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab" style="min-height: 150px;">
-                  <!-- content tab nama pasien -->
-                  <div class="row">
-                    <div class="col-md-12 col-12 row">
-                      <div class="col-md-6">
-                        <div class="form-group form-inline">
-                          <label class="col-md-4 col-form-label" style="text-align: left;">Cari Nama Pasien</label>
-                          <div class="col-md-8 p-0">
-                            <select id="pasien_id" name="pasien_id" class="form-group input-full required select2" style="width: 100%;">
-                            </select>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="col-md-6">
-                        @if($id == '5')
-                        <input type="hidden" id="source-data-pasien" value='{{ url("master/optionPasienLuar") }}'>
-                        <input type="hidden" id="source-get-data-pasien" value='{{ url("master/getDetailPasienLuar?id=") }}'>
-                        @else
-                        <input type="hidden" id="source-data-pasien" value='{{ url("master/optionPasien") }}'>
-                        <input type="hidden" id="source-get-data-pasien" value='{{ url("master/getDetailPasien?id=") }}'>
-                        @endif
-                      </div>
-                    </div>
-                    <div class="col-md-12 col-12 row">
-                      <div class="col-md-6">
-                        <div class="form-group form-inline">
-                          <div class="col-md-12">
-                            <span id="informasi1"></span>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="col-md-6">
-                        <div class="form-group form-inline">
-                          <div class="col-md-12">
-                            <span id="informasi2"></span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                  <!-- tab pasien lama -->
+                  @include('pages.pasien.form_pendaftaran_tab_pasien_lama')
                 </div>
               </div>
-
               <div class="row">
                 <div class="col-md-6 col-12" id='field-pendaftaran-rawat'>
                   <div class="form-group form-inline">
@@ -2626,5 +2314,71 @@
       $(document).on('click', '.btn-delete-pemeriksaan-radiologi', function() {
         $(this).parent().remove();
       })
+
+    $('#faskes_bpjs').select2({
+      ajax: {
+        url: '{{ action("BpjsVclaimController@getFaskes") }}',
+        dataType: 'json',
+        delay: 250,
+        data: function (params) {
+          return {
+            q: params.term,
+            page: 100
+          };
+        },
+        processResults: function (data) {
+          return {
+            results: data.items
+          };
+        },
+        cache: true
+      },
+      placeholder: '-- Pilih Faskes --',
+      minimumInputLength: 3
+    });
+
+    $('#diagnosa_bpjs').select2({
+      ajax: {
+        url: '{{ action("BpjsVclaimController@getDiagnosa") }}',
+        dataType: 'json',
+        delay: 250,
+        data: function (params) {
+          return {
+            q: params.term,
+            page: 100
+          };
+        },
+        processResults: function (data) {
+          return {
+            results: data.items
+          };
+        },
+        cache: true
+      },
+      placeholder: '-- Pilih Diagnosa --',
+      minimumInputLength: 3
+    });
+
+    $('#poli_bpjs').select2({
+      ajax: {
+        url: '{{ action("BpjsVclaimController@getPoli") }}',
+        dataType: 'json',
+        delay: 250,
+        data: function (params) {
+          return {
+            q: params.term,
+            page: 100
+          };
+        },
+        processResults: function (data) {
+          return {
+            results: data.items
+          };
+        },
+        cache: true
+      },
+      placeholder: '-- Pilih Poli --',
+      minimumInputLength: 3
+    });
 </script>
 @endpush

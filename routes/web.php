@@ -446,7 +446,7 @@ Route::group(
                     function () {
                         Route::get('/', 'PendaftaranController@index');
                         Route::get('form', 'PendaftaranController@formPendaftaran');
-                        Route::post('store', 'PendaftaranController@dataPendaftaranPasien');
+                        Route::post('data', 'PendaftaranController@dataPendaftaranPasien');
                         Route::post('create', 'PendaftaranController@createPendaftaranPasien');
                         Route::post('createLuar', 'PendaftaranController@createPendaftaranPasienLuar');
                         Route::get('checkKtp', 'PendaftaranController@validasiKtp');
@@ -829,12 +829,26 @@ Route::group(
         Route::prefix('bpjsService')->group(
             function () {
                 Route::get('cariSep/{param}', 'BpjsVclaimController@getCariSep');
-                Route::get('cariDiagnosa/{param}', 'BpjsVclaimController@getDiagnosa');
+                Route::get('cariPeserta/{param}', 'BpjsVclaimController@getCariPeserta');
+                Route::get('cariListRujukanPeserta/{param}', 'BpjsVclaimController@getListRujukan');
+
+                Route::post('createSep', 'BpjsVclaimController@postCreateSep');
+                // Referensi
+                Route::get('cariDiagnosa', 'BpjsVclaimController@getDiagnosa');
+                Route::get('cariFaskes', 'BpjsVclaimController@getFaskes');
+                Route::get('cariPoli', 'BpjsVclaimController@getPoli');
+
                 Route::get('cariPropinsi', 'BpjsVclaimController@getPropinsi');
                 Route::get('cariKabupaten/{param}', 'BpjsVclaimController@getKabupaten');
                 Route::get('cariKecamatan/{param}', 'BpjsVclaimController@getKecamatan');
+                Route::get('cariDokter/{param}', 'BpjsVclaimController@getDokter');
+                Route::get('cariDPJP/{kodeLayanan}', 'BpjsVclaimController@getDPJP');
+                Route::get('cariSepPeserta/{param}', 'BpjsVclaimController@getSep');
+                Route::get('deleteSepPeserta/{param}', 'BpjsVclaimController@deleteSep');
 
-                Route::get('checkpengajuanSep', 'BpjsVclaimController@postPengajuanSep');
+                Route::get('checkPengajuanSep', 'BpjsVclaimController@postPengajuanSep');
+
+                Route::get('/signature', 'BpjsVclaimController@getSignature');
             }
         );
     }

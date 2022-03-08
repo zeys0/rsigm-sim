@@ -24,9 +24,12 @@ class LogPendaftaran extends Model
         'instalasi_id',
         'unit_id',
         'information',
-        'referensi_id',  // Digunakan untuk identifikasi ID Transaksi pada Klinik Integrasi (API)
+        'referensi_id', // Digunakan untuk identifikasi ID Transaksi pada Klinik Integrasi (API)
         'dokter_eksternal_id',
-        'faskes_eksternal_id'
+        'faskes_eksternal_id',
+        'noSep',        // ini digunakan untuk keperluan BPJS
+        'noKartu',      // ini digunakan untuk keperluan BPJS
+        'sep_bpjs_id'   // ini digunakan untuk keperluan BPJS
     ];
 
     protected $appends = ['tanggal'];
@@ -53,6 +56,13 @@ class LogPendaftaran extends Model
         return $this->hasMany('App\RiwayatPasien', 'log_pendaftaran_id', 'id')->orderBy('sort_riwayat_pasien', 'asc');
     }
 
+    public function get_dokter_riwayat_pasien()
+    {
+        return $this->hasOne('App\RiwayatPasien', 'log_pendaftaran_id', 'id')
+            ->where('unit_id', $this->unit_id)
+            ->where('log_type', '!=', 'Pendaftaran');
+    }
+
     public function log_radiologi()
     {
         return $this->hasMany('App\LogRadiologi', 'log_pendaftaran_id', 'id')->select('status');
@@ -73,6 +83,11 @@ class LogPendaftaran extends Model
         return $this->hasMany('App\LogOralScreening', 'log_pendaftaran_id', 'id')->select('status');
     }
 
+    public function log_klinik_integrasi()
+    {
+        return $this->belongsTo('App\LogKlinikIntegrasi', 'id', 'log_pendaftaran_id');
+    }
+
     public function log_rawatinap()
     {
         return $this->hasMany('App\LogRawatInap', 'log_pendaftaran_id', 'id')->select('status');
@@ -91,6 +106,11 @@ class LogPendaftaran extends Model
     public function logTindakanOne()
     {
         return $this->hasOne('App\LogTindakan', 'log_pendaftaran_id', 'id');
+    }
+
+    public function logTindakan()
+    {
+        return $this->hasMany('App\LogTindakan', 'log_pendaftaran_id', 'id');
     }
 
     public function getTanggalAttribute()

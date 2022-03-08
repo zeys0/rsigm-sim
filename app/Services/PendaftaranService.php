@@ -50,6 +50,7 @@ class PendaftaranService
     protected $radiologiService;
     protected $farmasiService;
     protected $billingService;
+    protected $bpjsVclaimService;
 
     public function __construct(
         RiwayatPasienRepository $riwayatPasienRepository,
@@ -63,7 +64,8 @@ class PendaftaranService
         KlinikIntegrasiService $klinikIntegrasiService,
         RadiologiService $radiologiService,
         FarmasiService $farmasiService,
-        BillingService $billingService
+        BillingService $billingService,
+        BpjsVclaimService $bpjsVclaimService
     ) {
         $this->riwayatPasienRepository  = $riwayatPasienRepository;
         $this->igdService               = $igdService;
@@ -77,6 +79,7 @@ class PendaftaranService
         $this->radiologiService         = $radiologiService;
         $this->farmasiService           = $farmasiService;
         $this->billingService           = $billingService;
+        $this->bpjsVclaimService        = $bpjsVclaimService;
     }
 
     /**
@@ -152,6 +155,8 @@ class PendaftaranService
                 $unitId = $request->unit_id_luar;
             }
         }
+
+        $createdSep = $this->bpjsVclaimService->createBpjsVclaim($pendaftaranId, 'NomorRm', $request);
 
         switch ($request->instalasi_id) {
             case PendaftaranService::INSTALASI_IGD:
