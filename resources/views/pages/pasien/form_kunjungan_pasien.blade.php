@@ -340,6 +340,8 @@
                   <input type="hidden" id="dari_unit_id" name="dari_unit_id" value="">
                   <input type="hidden" id="riwayat_pasien_asal_id" name="riwayat_pasien_asal_id" value="">
                   <input type="hidden" id="rujukan_pasien_id" name="pasien_id" value="{{ $logPendaftaran->pasien->id }}">
+                  <input type="hidden" id="jenis_tarif_id" name="jenis_tarif_id" value="">
+                  <input type="hidden" id="jenis_tarif_nama" name="jenis_tarif_nama" value="">
                   <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Order</label>
                       <div class="col-md-8 p-0">
@@ -540,6 +542,8 @@
     $('#form-lab-dental')[0].reset();
     $('#riwayat_pasien_asal_id').val($(a).data('riwayat_pasien_id'));
     $('#dari_unit_id').val($(a).data('rujukan_dari_unit_id'));
+    $('#jenis_tarif_id').val($(a).data('jenis_tarif_id'));
+    $('#jenis_tarif_nama').val($(a).data('jenis_tarif_nama'));
     $('.modal-title').html('Lab Dental');
     $('#modal-lab-dental').modal('show');
   };
