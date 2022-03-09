@@ -121,8 +121,8 @@ class RujukanController extends Controller
         $validator = Validator::make(
             $request->all(),
             [
-                'telp' => 'required|numeric',
-                'handphone' => 'required|numeric',
+                'telp' => 'required',
+                'handphone' => 'required',
                 'master_form' => 'required',
                 'description' => 'required',
                 'estimasi' => 'required|numeric',
@@ -136,6 +136,17 @@ class RujukanController extends Controller
             ];
         }
 
+        $cekLog = LogRekamMedis::where([
+            ['log_pendaftaran_id', $request->log_pendaftaran_id],
+            ['tipe', 'Lab Dental']
+        ])->count();
+
+        if ($cekLog > 0) {
+            return $response = [
+                'status' => false,
+                'message'   => 'Data kunjungan ini sudah pernah dirujuk di Lab Dental'
+            ];
+        }
         try {
             DB::beginTransaction();
 
@@ -147,7 +158,7 @@ class RujukanController extends Controller
                 [
                     'log_pendaftaran_id'=> $request->log_pendaftaran_id,
                     'tipe'              => 'Lab Dental',
-                    'jenis_tarif_id'    => $request->jenis_tarif_id,
+                    'tarif_jenis_id'    => $request->jenis_tarif_id,
                     'master_form'       => $request->master_form,
                     'tanggal_mulai'     => date('Y-m-d H:i:s', strtotime($request->tanggal_order)),
                     'tanggal_selesai'   => null,
