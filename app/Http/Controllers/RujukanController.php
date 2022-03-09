@@ -12,6 +12,7 @@ use App\Services\RawatInapService;
 use Auth;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
 
 class RujukanController extends Controller
 {
@@ -117,8 +118,8 @@ class RujukanController extends Controller
 
     public function createRujukanLabDental(Request $request, RujukanRepository $rujukanRepository)
     {
-        $this->validate(
-            $request,
+        $validator = Validator::make(
+            $request->all(),
             [
                 'telp' => 'required|numeric',
                 'handphone' => 'required|numeric',
@@ -127,6 +128,13 @@ class RujukanController extends Controller
                 'estimasi' => 'required|numeric',
             ]
         );
+
+        if ($validator->fails()) {
+            return $response = [
+                'status' => false,
+                'message'   => json_encode($validator->getMessageBag()->first())
+            ];
+        }
 
         try {
             DB::beginTransaction();

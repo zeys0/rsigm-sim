@@ -625,7 +625,13 @@
               success: function (response) {
                 $('#overlay').hide();
                 if (response.status == true) {
-                  location.reload();
+                  swal({
+                    title: response.message,
+                    type: 'success',
+                    icon: 'success'
+                  }).then(function() {
+                    location.reload();
+                  });
                 } else {
                   swal({
                     title: response.message,
