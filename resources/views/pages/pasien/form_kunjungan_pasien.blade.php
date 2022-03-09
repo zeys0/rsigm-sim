@@ -365,15 +365,18 @@
                       <div class="col-md-8 p-0">
                         <div class="form-check" style="justify-content: left;">
                           <label class="form-radio-label">
-                            <input class="form-radio-input" type="radio" id="master_form" name="master_form" value="Gigi-tiruan-sebagian-lepasan">
+                            <input class="form-radio-input" type="radio" id="master_form" name="master_form"
+                              value="lab-dental-gigi-tiruan-sebagian-lepasan" required data-parsley-errors-messages-disabled checked>
                             <span class="form-radio-sign"> &nbsp;&nbsp;Gigi Tiruan Sebagian Lepasan</span>
                           </label>
                           <label class="form-radio-label">
-                            <input class="form-radio-input" type="radio" id="master_form" name="master_form" value="Orthodentik-lepasan">
-                            <span class="form-radio-sign"> &nbsp;&nbsp;Orthodentik Lepasan</span>
+                            <input class="form-radio-input" type="radio" id="master_form" name="master_form"
+                              value="lab-dental-orthodontik-lepasan" required data-parsley-errors-messages-disabled>
+                            <span class="form-radio-sign"> &nbsp;&nbsp;Orthodontik Lepasan</span>
                           </label>
                           <label class="form-radio-label">
-                            <input class="form-radio-input" type="radio" id="master_form" name="master_form" value="Gigi-tiruan-cekat">
+                            <input class="form-radio-input" type="radio" id="master_form" name="master_form" value="lab-dental-gigi-tiruan-cekat"
+                              required data-parsley-errors-messages-disabled>
                             <span class="form-radio-sign"> &nbsp;&nbsp;Gigi Tiruan Cekat</span>
                           </label>
                         </div>
@@ -543,55 +546,103 @@
 
   function simpan_rujukan() {
     if ($('#form-rujukan').parsley().validate()==true){
-      $('#overlay').show();
-      $('#form-rujukan').ajaxForm({
-        success: function (response) {
-          $('#overlay').hide();
-          if (response.status == true) {
-            location.reload();
-          } else {
-            swal({
-              title: response.message,
-              type: 'error',
-              icon: 'error'
-            });
+      swal({
+        title: "Simpan Rujukan?",
+        type: "info",
+        icon: "info",
+        showCancelButton: true,
+        showLoaderOnConfirm: true,
+        buttons: {
+          cancel: {
+            visible: true,
+            text: 'Tidak',
+            className: 'btn btn-warning'
+          },
+          confirm: {
+            text: 'Simpan',
+            className: 'btn btn-success'
           }
-        },
-        error: function () {
-          swal({
-            title: 'Transaksi Error',
-            type: 'error',
-            icon: 'error'
-          });
         }
-      }).submit();
+      }).then((Confirm) => {
+        if (Confirm) {
+          $('#overlay').show();
+          $('#form-rujukan').ajaxForm({
+            success: function (response) {
+              $('#overlay').hide();
+              if (response.status == true) {
+                location.reload();
+              } else {
+                swal({
+                  title: response.message,
+                  type: 'error',
+                  icon: 'error'
+                });
+              }
+            },
+            error: function () {
+              swal({
+                title: 'Transaksi Error',
+                type: 'error',
+                icon: 'error'
+              });
+            }
+          }).submit();
+        } else {
+          $('#overlay').hide();
+          swal.close();
+        }
+      });
     }
   };
 
   function simpan_rujukan_dental() {
       if ($('#form-lab-dental').parsley().validate() == true) {
-        $('#overlay').show();
-        $('#form-lab-dental').ajaxForm({
-          success: function (response) {
-            $('#overlay').hide();
-            if (response.status == true) {
-              location.reload();
-            } else {
-              swal({
-                title: response.message,
-                type: 'error',
-                icon: 'error'
-              });
+        swal({
+          title: "Simpan Rujukan?",
+          type: "info",
+          icon: "info",
+          showCancelButton: true,
+          showLoaderOnConfirm: true,
+          buttons: {
+            cancel: {
+              visible: true,
+              text: 'Tidak',
+              className: 'btn btn-warning'
+            },
+            confirm: {
+              text: 'Simpan',
+              className: 'btn btn-success'
             }
-          },
-          error: function () {
-            swal({
-              title: 'Transaksi Error',
-              type: 'error',
-              icon: 'error'
-            });
           }
-        }).submit();
+        }).then((Confirm) => {
+          if (Confirm) {
+            $('#overlay').show();
+            $('#form-lab-dental').ajaxForm({
+              success: function (response) {
+                $('#overlay').hide();
+                if (response.status == true) {
+                  location.reload();
+                } else {
+                  swal({
+                    title: response.message,
+                    type: 'error',
+                    icon: 'error'
+                  });
+                }
+              },
+              error: function () {
+                swal({
+                  title: response.message,
+                  type: 'error',
+                  icon: 'error'
+                });
+              }
+            }).submit();
+          } else {
+            $('#overlay').hide();
+            swal.close();
+          }
+        });
       }
     };
 
