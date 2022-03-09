@@ -135,39 +135,41 @@
       </table>
     @endif
 
-    @if(count($logPendaftaran->logFarmasi->logFarmasiDetail) > 0)
-      <table cellpadding="0" cellspacing="0" border="1" style="margin-top:20px">
-        <tr>
-          <td style="width: 20px;text-align: center; font-weight: bold; padding: 4px;">No</td>
-          <td style="width: 140px;text-align: left; font-weight: bold; padding: 4px;">Nama Obat</td>
-          <td style="width: 50px;text-align: center; font-weight: bold; padding: 4px;">Dosis</td>
-          <td style="width: 50px;text-align: center; font-weight: bold; padding: 4px;">Jumlah</td>
-          <td style="width: 115px;text-align: center; font-weight: bold; padding: 4px;">Cara<br>Pemberian</td>
-          <td style="width: 115px;text-align: center; font-weight: bold; padding: 4px;">Waktu<br>Pemberian</td>
-          <td style="width: 80px;text-align: right; font-weight: bold; padding: 4px;">Harga</td>
-        </tr>
-        @php
-          $subTotal = 0;
-        @endphp
-        @foreach($logPendaftaran->logFarmasi->logFarmasiDetail as $dataFarmasi)
+    @if($logPendaftaran->logFarmasi!=null)
+      @if(count($logPendaftaran->logFarmasi->logFarmasiDetail) > 0)
+        <table cellpadding="0" cellspacing="0" border="1" style="margin-top:20px">
           <tr>
-            <td style="padding:5px; text-align: center;">{{ $loop->iteration }}</td>
-            <td style="padding:5px;width: 126px">{{ $dataFarmasi->nama_obat }}</td>
-            <td style="padding:5px;">{{ $dataFarmasi->dosis }}</td>
-            <td style="text-align:right; padding: 5px;">{{ $dataFarmasi->jumlah }}</td>
-            <td style="padding:5px">{{ $dataFarmasi->cara_pemberian }}</td>
-            <td style="padding:5px">{{ $dataFarmasi->waktu_pemberian }}</td>
-            <td style="text-align:right; padding: 5px;">{{ number_format($dataFarmasi->harga_jual) }}</td>
+            <td style="width: 20px;text-align: center; font-weight: bold; padding: 4px;">No</td>
+            <td style="width: 140px;text-align: left; font-weight: bold; padding: 4px;">Nama Obat</td>
+            <td style="width: 50px;text-align: center; font-weight: bold; padding: 4px;">Dosis</td>
+            <td style="width: 50px;text-align: center; font-weight: bold; padding: 4px;">Jumlah</td>
+            <td style="width: 115px;text-align: center; font-weight: bold; padding: 4px;">Cara<br>Pemberian</td>
+            <td style="width: 115px;text-align: center; font-weight: bold; padding: 4px;">Waktu<br>Pemberian</td>
+            <td style="width: 80px;text-align: right; font-weight: bold; padding: 4px;">Harga</td>
           </tr>
           @php
-            $subTotal = $subTotal + $dataFarmasi->harga_jual;
+            $subTotal = 0;
           @endphp
-        @endforeach
-        <tr>
-          <td colspan="6" style="text-align: center; font-weight: bold; padding: 5px;">SubTotal</td>
-          <td style="text-align: right; font-weight: bold; padding: 5px;">{{ number_format($subTotal) }}</td>
-        </tr>
-      </table>
+          @foreach($logPendaftaran->logFarmasi->logFarmasiDetail as $dataFarmasi)
+            <tr>
+              <td style="padding:5px; text-align: center;">{{ $loop->iteration }}</td>
+              <td style="padding:5px;width: 126px">{{ $dataFarmasi->nama_obat }}</td>
+              <td style="padding:5px;">{{ $dataFarmasi->dosis }}</td>
+              <td style="text-align:right; padding: 5px;">{{ $dataFarmasi->jumlah }}</td>
+              <td style="padding:5px">{{ $dataFarmasi->cara_pemberian }}</td>
+              <td style="padding:5px">{{ $dataFarmasi->waktu_pemberian }}</td>
+              <td style="text-align:right; padding: 5px;">{{ number_format($dataFarmasi->harga_jual) }}</td>
+            </tr>
+            @php
+              $subTotal = $subTotal + $dataFarmasi->harga_jual;
+            @endphp
+          @endforeach
+          <tr>
+            <td colspan="6" style="text-align: center; font-weight: bold; padding: 5px;">SubTotal</td>
+            <td style="text-align: right; font-weight: bold; padding: 5px;">{{ number_format($subTotal) }}</td>
+          </tr>
+        </table>
+      @endif
     @endif
 
     <table cellpadding="0" cellspacing="0" style="margin-top: 20px; border: 0;">
