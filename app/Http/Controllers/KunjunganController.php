@@ -2,12 +2,22 @@
 
 namespace App\Http\Controllers;
 
+use App\LogBilling;
+use App\LogFarmasi;
+use App\LogIgd;
+use App\LogKlinikIntegrasi;
+use App\LogOralScreening;
 use Illuminate\Http\Request;
 use App\LogPendaftaran;
+use App\LogRadiologi;
+use App\LogRawatInap;
+use App\LogSpesialis;
 use App\LogTindakan;
+use App\MasterUnit;
 use App\RiwayatPasien;
 
 use Datatables;
+use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 
 class KunjunganController extends Controller
@@ -26,12 +36,24 @@ class KunjunganController extends Controller
 
         if ($pasienType != 'all') {
             $dataPendaftaranPasien = LogPendaftaran::whereDate('datetime', '>=', $tanggalAwal)
-                ->whereDate('datetime','<=', $tanggalAkhir)
+                ->whereDate('datetime', '<=', $tanggalAkhir)
                 ->where('pasien_type', $pasienType)
+                ->whereIn(
+                    'id',
+                    function ($query) {
+                        $query->select('log_pendaftaran_id')->from('riwayat_pasien');
+                    }
+                )
                 ->with(['pasien', 'master_instalasi']);
         } else {
             $dataPendaftaranPasien = LogPendaftaran::whereDate('datetime', '>=', $tanggalAwal)
-                ->whereDate('datetime','<=', $tanggalAkhir)
+                ->whereDate('datetime', '<=', $tanggalAkhir)
+                ->whereIn(
+                    'id',
+                    function ($query) {
+                        $query->select('log_pendaftaran_id')->from('riwayat_pasien');
+                    }
+                )
                 ->with(['pasien', 'master_instalasi']);
         }
 
@@ -68,7 +90,7 @@ class KunjunganController extends Controller
             ->addColumn(
                 'action',
                 function ($dataPendaftaranPasien) {
-                    return  '<a class="btn btn-xs btn-round btn-danger btn-hapus" 
+                    return  '<a class="btn btn-xs btn-round btn-danger btn-hapus"
                                 onClick="hapus_data(' . $dataPendaftaranPasien->id . ');">
                                 <i class="icon-trash"></i>
                             </a>';
@@ -94,21 +116,58 @@ class KunjunganController extends Controller
             ]
         );
 
-        LogTindakan::where('log_pendaftaran_id', $request->id)->delete();
-        RiwayatPasien::where('log_pendaftaran_id', $request->id)->delete();
-        $resultDelete = LogPendaftaran::where('id', $request->id)->delete();
+        try {
+            DB::beginTransaction();
+            $data = RiwayatPasien::where([
+                ['log_pendaftaran_id', $request->id],
+                ['log_type', '!=', 'Pendaftaran']
+            ])->get();
+            foreach($data as $data) {
+                switch($data->unit_id)
+                {
+                    case 17: //Billing
+                        LogBilling::where('log_pendaftaran_id', $request->id)->delete();
+                        break;
+                    case 8: //Farmasi
+                        LogFarmasi::where('log_pendaftaran_id', $request->id)->delete();
+                        break;
+                    case 18: //IGD Umum
+                    case MasterUnit::IGD_ID: //IGD Dental
+                        LogIgd::where('log_pendaftaran_id', $request->id)->delete();
+                        break;
+                    case 20: //klinik integrasi
+                        LogKlinikIntegrasi::where('log_pendaftaran_id', $request->id)->delete();
+                        break;
+                    case MasterUnit::ORAL_SCREENING_ID:
+                        LogOralScreening::where('log_pendaftaran_id', $request->id)->delete();
+                        break;
+                    case MasterUnit::RADIOLOGI_ID:
+                        LogRadiologi::where('log_pendaftaran_id', $request->id)->delete();
+                        break;
+                    case MasterUnit::RAWAT_INAP:
+                        LogRawatInap::where('log_pendaftaran_id', $request->id)->delete();
+                    default: //spesialis
+                        LogSpesialis::where('log_pendaftaran_id', $request->id)->delete();
+                }
+            }
+            LogTindakan::where('log_pendaftaran_id', $request->id)->delete();
+            RiwayatPasien::where('log_pendaftaran_id', $request->id)->delete();
+            LogPendaftaran::where('id', $request->id)->delete();
 
-        if ($resultDelete) {
+            DB::commit();
             $response   = array(
                 'status'    => true,
                 'message'   => 'Hapus data sukses.'
             );
-        } else {
-            $response   = array(
-                'status'    => false,
-                'message'   => 'Hapus data gagal.'
-            );
+        } catch(\Exception $e) {
+            DB::rollback();
+            $response = [
+                'status' => false,
+                'message' => 'Hapus data gagal.'
+            ];
+            throw $e;
         }
+
         return response()->json($response);
     }
 }

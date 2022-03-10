@@ -37,6 +37,7 @@ use App\Helpers\CustomHelpers;
 use App\LogBahan;
 use App\LogDeposit;
 use App\LogKlinikIntegrasi;
+use App\LogPendaftaran;
 use App\Users;
 use Illuminate\Support\Facades\Auth;
 use Riskihajar\Terbilang\Terbilang;
@@ -111,7 +112,8 @@ class BillingController extends Controller
                                     'pembayaran_debit_bank' => 'Deposit',
                                     'pembayaran_tunai' => CustomHelpers::parseNumber($request->billingBayar),
                                     'pembayaran_debit_nominal' => CustomHelpers::parseNumber($request->billingBayarDeposit),
-                                    'pembayaran_status' => $request->finalize == 1 ? 'Done' : 'Ready'
+                                    'pembayaran_status' => $request->finalize == 1 ? 'Done' : 'Ready',
+                                    'user_id' => Auth()->user()->id
                                 ]
                             );
 
@@ -138,7 +140,8 @@ class BillingController extends Controller
                                     'pembayaran_debit_bank' => '',
                                     'pembayaran_tunai' => CustomHelpers::parseNumber($request->billingBayar),
                                     'pembayaran_debit_nominal' => CustomHelpers::parseNumber($request->billingBayarDeposit),
-                                    'pembayaran_status' => $request->finalize == 1 ? 'Done' : 'Ready'
+                                    'pembayaran_status' => $request->finalize == 1 ? 'Done' : 'Ready',
+                                    'user_id' => Auth()->user()->id
                                 ]
                             );
                         }
@@ -158,7 +161,8 @@ class BillingController extends Controller
                                 'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingDiskon),
                                 'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
                                 'pembayaran_tunai' => CustomHelpers::parseNumber($request->billingBayar),
-                                'pembayaran_status' => $request->finalize == 1 ? 'Done' : 'Ready'
+                                'pembayaran_status' => $request->finalize == 1 ? 'Done' : 'Ready',
+                                'user_id' => Auth()->user()->id
                             ]
                         );
                     }
@@ -200,8 +204,9 @@ class BillingController extends Controller
                 }
 
                 // invoice pdf
-                $cetakPDF       = $this->cetakPDF( $dataLogId = $request->logidpasien[0], $dataPendaftaranId = $request->logPendaftaranId );
-                $content        = view('pages.billing.cetak_billing_pdf', $cetakPDF)->render();
+                // $cetakPDF       = $this->cetakPDF( $dataLogId = $request->logidpasien[0], $dataPendaftaranId = $request->logPendaftaranId );
+                $data['logPendaftaran'] = LogPendaftaran::where('id', $request->logPendaftaranId)->first();
+                $content        = view('pages.billing.cetak_billing_pdf', $data)->render();
                 $html2pdf       = new Html2Pdf('P', 'A4', 'en');
                 ob_end_clean();
                 $filename       = "invoice_billing" . date('ymdHis') . ".pdf";
@@ -463,6 +468,7 @@ class BillingController extends Controller
         return $data;
     }
 
+
     /**
      * Fungsi untuk mencetak data billing
      *
@@ -472,8 +478,9 @@ class BillingController extends Controller
      */
     public function cetakBilling(Request $request)
     {
-        $cetakPDF   = $this->cetakPDF( $dataLogId = $request->dataLogId, $dataPendaftaranId = $request->id );
-        $content    = view('pages.billing.cetak_billing_pdf', $cetakPDF)->render();
+        // $cetakPDF   = $this->cetakPDF( $dataLogId = $request->dataLogId, $dataPendaftaranId = $request->id );
+        $data['logPendaftaran'] = LogPendaftaran::where('id', $request->id)->first();
+        $content    = view('pages.billing.cetak_billing_pdf', $data)->render();
         $html2pdf   = new Html2Pdf('P', 'A4', 'en');
         $html2pdf->writeHTML($content);
         $html2pdf->output();
@@ -618,24 +625,36 @@ class BillingController extends Controller
      *
      * @return mixed
      */
-    public function getListReportData(Request $request, DatatableService $datatableService, BillingRepository $billingRepository)
+    public function getListReportData(Request $request)
     {
-        $listDataDone = [];
-        $logPendaftaranId = $billingRepository->getLogPendaftaranIdFromBilling('Done');
-        for ($indexId = 0; $indexId < count($logPendaftaranId); $indexId++) {
-            $billingId = $billingRepository->getDoneBillingId($logPendaftaranId[$indexId]->log_pendaftaran_id);
-            if (!empty($billingId)) {
-                $listDataDone[$indexId] = $billingId[0]->log_pendaftaran_id;
+        $data = LogBilling::whereHas(
+            'riwayat_pasien',
+            function ($query) {
+                $query->where('log_status', 'Done');
             }
-        }
+        )
+        ->when(
+            $request->filter_pasien,
+            function ($query2) use ($request) {
+                $query2->where('pasien_id', $request->filter_pasien);
+            }
+        )
+        ->where(DB::raw('LEFT(created_at,10)'), '>=', date('Y-m-d', strtotime($request->tanggal_awal)))
+        ->where(DB::raw('LEFT(created_at,10)'), '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))
+        ->with(['logPendaftaran', 'pasien']);
 
-        $listReportData = $billingRepository->getListDataReport($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $listDataDone)->get();
-        return $datatableService->logTransaction(
-            $listReportData,
-            function ($datum) {
-                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
-            }
-        );
+        return Datatables::of($data)
+            ->addColumn(
+                'action',
+                function ($data) {
+                    return  '<a href="/pendaftaran/' . $data->log_pendaftaran_id . '" class="btn btn-xs btn-round btn-success">
+                            <i class="la flaticon-search-2"></i>
+                        </a>';
+                }
+            )
+            ->rawColumns(['action'])
+            ->addIndexColumn()
+            ->make(true);
     }
 
     public function getDataFormKlinikIntegrasi(Request $request)

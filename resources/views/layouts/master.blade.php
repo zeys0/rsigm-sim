@@ -40,6 +40,8 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css" />
     <link rel="stylesheet" href="{{ asset('atlantis/js/plugin/wickedpicker/dist/wickedpicker.min.css') }}">
     <script src="{{ asset('atlantis/js/core/jquery.3.2.1.min.js') }}"></script>
+    <script src="{{ asset('atlantis/js/plugin/select2/dist/js/select2.full.min.js')}}"></script>
+
 
     <style>
         #overlay {
@@ -271,7 +273,16 @@
 
         function create_tanggal_indo(tanggal) {
             const tgl = new Date(tanggal);
-            return tgl.getDate().toString().padStart(2, '0') + '-' + tgl.getMonth() + 1 + '-' + tgl.getFullYear();
+            var month = '' + (tgl.getMonth() + 1),
+            day = '' + tgl.getDate(),
+            year = tgl.getFullYear();
+
+            if (month.length < 2)
+              month = '0' + month;
+            if (day.length < 2)
+              day = '0' + day;
+
+            return [day, month, year].join('-');
         };
 
         var current = location.pathname;

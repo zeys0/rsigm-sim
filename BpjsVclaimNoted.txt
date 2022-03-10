@@ -1,0 +1,10 @@
+{
+    "metaData":{
+        "code":"201",
+        "message":
+        "Status Peserta : AKTIF .Peserta tersebut sudah melebihi batas pengurusan SEP Rawat Jalan. .Silahkan melakukan pengajuan Persetujuan SEP Backdate dan segera Hubungi KC Untuk Persetujuan Form SEP"
+    },
+    "response":null
+}
+
+
