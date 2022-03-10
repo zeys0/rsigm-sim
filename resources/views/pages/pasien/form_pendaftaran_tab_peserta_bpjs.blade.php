@@ -174,22 +174,6 @@
     }
   };
 
-  function deleteDataSep(nomorSep) {
-    $('#overlay').show();
-    $.ajax({
-      url: "{{ url('/bpjsService/deleteSepPeserta') }}/" + nomorSep,
-      type: "get",
-      success: function (response) {
-        // $('#list-sep-peserta').html(response);
-        $('#overlay').hide();
-      },
-      error: function (jqXHR, textStatus, errorThrown) {
-        console.log(textStatus, errorThrown);
-        $('#overlay').hide();
-      }
-    });
-  };
-
   function clearPeserta() {
     $('#peserta_nik_pasien_bpjs').val('');
     $('#peserta_nomor_peserta_bpjs').val('');

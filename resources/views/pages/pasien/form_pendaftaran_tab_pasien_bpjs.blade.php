@@ -331,51 +331,52 @@
   </div>
   <div class="col-md-12 col-12 form-inline form-pasien-lama" style="display: none;">
     <div class="col-md-6">
+      <input type="hidden" name="pasien_id" id="pasien_lama_pasien_id" value=""/>
       <table style="width: 100%;">
         <tr>
           <td style="width: 140px;">Nomor RM</td>
           <td style="width: 20px;">:</td>
-          <td id="nik_pasien_bpjs_text"></td>
+          <td id="pasien_lama_nomor_rm"></td>
         </tr>
         <tr>
           <td>Nama Pasien</td>
           <td>:</td>
-          <td id="nomor_peserta_bpjs_text"></td>
+          <td id="pasien_lama_nama_pasien"></td>
         </tr>
         <tr>
           <td>Jenis Pasien</td>
           <td>:</td>
-          <td id="jenis_peserta_bpjs_text"></td>
+          <td id="pasien_lama_jenis_pasien"></td>
         </tr>
         <tr>
           <td>NIK</td>
           <td>:</td>
-          <td id="hak_kelas_bpjs_text"></td>
+          <td id="pasien_lama_nik"></td>
         </tr>
         <tr>
           <td>Jenis Kelamin</td>
           <td>:</td>
-          <td id="nama_pasien_bpjs_text"></td>
+          <td id="pasien_lama_jenis_kelamin"></td>
         </tr>
         <tr>
           <td>Status Pernikahan</td>
           <td>:</td>
-          <td id="tanggal_lahir_bpjs_text"></td>
+          <td id="pasien_lama_status_pernikahan"></td>
         </tr>
         <tr>
           <td>Tanggal Lahir</td>
           <td>:</td>
-          <td id="jenis_kelamin_bpjs_text"></td>
+          <td id="pasien_lama_tanggal_lahir"></td>
         </tr>
         <tr>
           <td>Golongan Darah</td>
           <td>:</td>
-          <td id="tanggal_lahir_bpjs_text"></td>
+          <td id="pasien_lama_golongan_darah"></td>
         </tr>
         <tr>
           <td>Agama</td>
           <td>:</td>
-          <td id="jenis_kelamin_bpjs_text"></td>
+          <td id="pasien_lama_agama"></td>
         </tr>
       </table>
     </div>
@@ -384,52 +385,52 @@
         <tr>
           <td style="width: 140px;">Provinsi</td>
           <td style="width: 20px;">:</td>
-          <td id="status_peserta_text"></td>
+          <td id="pasien_lama_provinsi"></td>
         </tr>
         <tr>
           <td>Kota</td>
           <td>:</td>
-          <td id="nomor_kunjungan_text"></td>
+          <td id="pasien_lama_kota"></td>
         </tr>
         <tr>
           <td>Kecamatan</td>
           <td>:</td>
-          <td id="tanggal_kunjungan_text"></td>
+          <td id="pasien_lama_kecamatan"></td>
         </tr>
         <tr>
           <td>Kelurahan</td>
           <td>:</td>
-          <td id="nama_faskes_text"></td>
+          <td id="pasien_lama_kelurahan"></td>
         </tr>
         <tr>
           <td>Alamat</td>
           <td>:</td>
-          <td id="nama_diagnosa_text"></td>
+          <td id="pasien_lama_alamat"></td>
         </tr>
         <tr>
           <td>Telepon</td>
           <td>:</td>
-          <td id="nama_layanan_text"></td>
+          <td id="pasien_lama_telepon"></td>
         </tr>
         <tr>
           <td>Ras Pasien</td>
           <td>:</td>
-          <td id="nama_poli_rujukan_text"></td>
+          <td id="pasien_lama_ras"></td>
         </tr>
         <tr>
           <td>Pendidikan Terakhir</td>
           <td>:</td>
-          <td id="nama_diagnosa_text"></td>
+          <td id="pasien_lama_pendidikan_terakhir"></td>
         </tr>
         <tr>
           <td>Pekerjaan</td>
           <td>:</td>
-          <td id="nama_layanan_text"></td>
+          <td id="pasien_lama_pekerjaan"></td>
         </tr>
         <tr>
           <td>Alergi</td>
           <td>:</td>
-          <td id="nama_poli_rujukan_text"></td>
+          <td id="pasien_lama_alergi"></td>
         </tr>
       </table>
     </div>
@@ -451,7 +452,7 @@
         type: "get",
 
         success: function (response) {
-          if (response.status) {
+          if (response.status==true) {
             $('#nik_pasien_bpjs').val(response.data.sep.rujukan.peserta.nik);
             $('#nik_pasien_bpjs_text').html(response.data.sep.rujukan.peserta.nik);
             $('#nomor_peserta_bpjs').val(response.data.sep.rujukan.peserta.noKartu);
@@ -495,7 +496,28 @@
 
             $('#keluhan').val(response.data.sep.rujukan.keluhan);
             if (response.data.pasien) {
-              // alert('Pasien sudah terdaftar dalam SIM-RS');
+              $('#pasien_lama_pasien_id').val(response.data.pasien.id);
+              $('#pasien_lama_nomor_rm').html(response.data.pasien.nomor_rm);
+              $('#pasien_lama_nama_pasien').html(response.data.pasien.nama);
+              $('#pasien_lama_jenis_pasien').html(response.data.pasien.pasien_jenis_id);
+              $('#pasien_lama_nik').html(response.data.pasien.ktp);
+              $('#pasien_lama_jenis_kelamin').html(response.data.pasien.kelamin);
+              $('#pasien_lama_status_pernikahan').html(response.data.pasien.status_pernikahan);
+              $('#pasien_lama_tanggal_lahir').html(response.data.pasien.tanggal_lahir);
+              $('#pasien_lama_golongan_darah').html(response.data.pasien.golongan_darah);
+              $('#pasien_lama_agama').html(response.data.pasien.agama);
+
+              $('#pasien_lama_provinsi').html(response.data.pasien.provinsi_nama);
+              $('#pasien_lama_kota').html(response.data.pasien.kota_nama);
+              $('#pasien_lama_kecamatan').html(response.data.pasien.kecamatan_nama);
+              $('#pasien_lama_kelurahan').html(response.data.pasien.kelurahan_nama);
+              $('#pasien_lama_alamat').html(response.data.pasien.alamat);
+              $('#pasien_lama_telepon').html(response.data.pasien.telp);
+              $('#pasien_lama_ras').html(response.data.pasien.ras_id);
+              $('#pasien_lama_pendidikan_terakhir').html(response.data.pasien.pendidikan_id);
+              $('#pasien_lama_pekerjaan').html(response.data.pasien.pekerjaan_id);
+              $('#pasien_lama_alergi').html(response.data.pasien.alergi);
+
               $('.form-pasien-lama').show();
             } else {
               $('#nama').val(response.data.sep.rujukan.peserta.nama);

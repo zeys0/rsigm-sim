@@ -127,16 +127,6 @@ Route::group(
         Route::post('/labDental/pendaftaran', 'LogRekamMedisController@store');
         Route::view('labDentalDashboard', 'dashboard_lab_dental');
 
-        Route::prefix('kunjunganBpjs')->group(
-            function () {
-                Route::view('/', 'pages.kunjungan.kunjungan_pasien_bpjs');
-                Route::post('data', 'BpjsVclaimController@kunjungan');
-                Route::post('hapus', 'KunjunganController@delete');
-                Route::get('dataDetail/{id?}', 'BpjsVclaimController@dataDetail');
-                Route::get('rencanaKontrol/insert', 'BpjsVclaimController@postRencanaControl');
-            }
-        );
-
         Route::group(
             ['middleware' => 'aksesmenu'],
             function () {
@@ -840,7 +830,6 @@ Route::group(
                 Route::get('cariPeserta/{param}', 'BpjsVclaimController@getCariPeserta');
                 Route::get('cariListRujukanPeserta/{param}', 'BpjsVclaimController@getListRujukan');
 
-                Route::post('createSep', 'BpjsVclaimController@postCreateSep');
                 // Referensi
                 Route::get('cariDiagnosa', 'BpjsVclaimController@getDiagnosa');
                 Route::get('cariFaskes', 'BpjsVclaimController@getFaskes');
@@ -857,6 +846,17 @@ Route::group(
                 Route::get('checkPengajuanSep', 'BpjsVclaimController@postPengajuanSep');
 
                 Route::get('/signature', 'BpjsVclaimController@getSignature');
+            }
+        );
+
+        Route::prefix('kunjunganBpjs')->group(
+            function () {
+                Route::view('/', 'pages.kunjungan.kunjungan_pasien_bpjs');
+                Route::post('data', 'BpjsVclaimController@kunjungan');
+                Route::post('hapus', 'KunjunganController@delete');
+                Route::get('dataDetail/{id?}', 'BpjsVclaimController@dataDetail');
+                Route::get('rencanaKontrol/insert', 'BpjsVclaimController@postRencanaControl');
+                Route::get('rencanaKontrol/delete', 'BpjsVclaimController@deleteRencanaControl');
             }
         );
     }

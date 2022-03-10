@@ -75,12 +75,12 @@ class BpjsVclaimService
                             )
                         )
                     ),
-                    "tujuanKunj" => "2", //untuk Kontrol tidak boleh 0
+                    "tujuanKunj" => $request->tujuan_kunjungan, //untuk Kontrol tidak boleh 0
                     "flagProcedure" => "",
                     "kdPenunjang" => "",
-                    "assesmentPel" => "5", // untuk control pilih 5
+                    "assesmentPel" => (isset($request->assessment_pelayanan) ? $request->assessment_pelayanan : ""), // untuk control pilih 5
                     "skdp" => array(
-                        "noSurat" => "0173R0430322K000001",
+                        "noSurat" => (isset($request->no_surat_kontrol) ? $request->no_surat_kontrol : ""),
                         "kodeDPJP" => $request->dpjp_bpjs,
                     ),
                     "dpjpLayan" => $request->dpjp_bpjs,
@@ -91,7 +91,7 @@ class BpjsVclaimService
         );
         // dd($requestBody);
         $createdSep = $this->requestPostBpjs('SEP/2.0/insert', $requestBody);
-        dd($createdSep);
+        // dd($createdSep);
         return $this->bpjsVclaimRepository->create($idPendaftaran, $createdSep);
     }
 }

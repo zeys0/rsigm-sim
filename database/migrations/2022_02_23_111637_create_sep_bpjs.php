@@ -36,6 +36,7 @@ class CreateSepBpjs extends Migration
                 $table->string('hakKelas')->nullable();
                 $table->string('asuransi')->nullable();
                 $table->text('response')->nullable();
+                $table->string('status', 10)->default('Aktif')->comment('Aktif/Tidak');
                 $table->timestamps();
             }
         );

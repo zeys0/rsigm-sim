@@ -212,22 +212,13 @@ class BpjsVclaimController extends Controller
                                 <th>Tgl. SEP</th>
                                 <th>Faskes</th>
                                 <th>Diagnosa</th>
-                                <th class="text-center">
-                                    <i class="icon-grid"></i>
-                                </th>
                             </tr>';
             for ($i=0; $i < count($getData['data']['histori']); $i++) {
-                $btnDelete = "deleteDataSep('" . $getData['data']['histori'][$i]['noSep'] . "')";
                 $result .=  '<tr>
                                 <td>' . $getData['data']['histori'][$i]['noSep'] .  '</td>
                                 <td>' . $getData['data']['histori'][$i]['tglSep'] .  '</td>
                                 <td>' . $getData['data']['histori'][$i]['ppkPelayanan'] .  '</td>
                                 <td>' . $getData['data']['histori'][$i]['diagnosa'] .  '</td>
-                                <td class="text-center">
-                                    <button type="button" class="btn btn-xs btn-danger">
-                                        <i class="icon-trash" onclick="' . $btnDelete . '"></i>
-                                    </button>
-                                </td>
                             </tr>';
             }
             $result .= '</table>';
@@ -258,76 +249,6 @@ class BpjsVclaimController extends Controller
     {
         $getData = $this->checkIgnature();
         dd($getData);
-    }
-
-    public function postCreateSep()
-    {
-        $requestBody = array(
-            "request" => array(
-                "t_sep" => array(
-                    "noKartu" => "0002084317389",
-                    "tglSep" => "2022-02-18",
-                    "ppkPelayanan" => "0173R043",
-                    "jnsPelayanan" => "2",
-                    "klsRawat" => array(
-                        "klsRawatHak" => "",
-                        "klsRawatNaik" => "",
-                        "pembiayaan" => "",
-                        "penanggungJawab" => ""
-                    ),
-                    "noMR" => "MR00001",
-                    "rujukan" => array(
-                        "asalRujukan" => "1",
-                        "tglRujukan" => "2022-01-31",
-                        "noRujukan" => "0173B0300122P000026",
-                        "ppkRujukan" => "0173B030"
-                    ),
-                    "catatan" => "testinsert RI",
-                    "diagAwal" => "I11",
-                    "poli" => array(
-                        "tujuan" => "BDM",
-                        "eksekutif" => "0"
-                    ),
-                    "cob" => array(
-                        "cob" => "0"
-                    ),
-                    "katarak" => array(
-                        "katarak" => "0"
-                    ),
-                    "jaminan" => array(
-                        "lakaLantas" => "0",
-                        "noLP" => "",
-                        "penjamin" => array(
-                            "tglKejadian" => "",
-                            "keterangan" => "",
-                            "suplesi" => array(
-                                "suplesi" => "0",
-                                "noSepSuplesi" => "",
-                                "lokasiLaka" => array(
-                                    "kdPropinsi" => "",
-                                    "kdKabupaten" => "",
-                                    "kdKecamatan" => ""
-                                )
-                            )
-                        )
-                    ),
-                    "tujuanKunj" => "0",
-                    "flagProcedure" => "",
-                    "kdPenunjang" => "",
-                    "assesmentPel" => "",
-                    "skdp" => array(
-                        "noSurat" => "",
-                        "kodeDPJP" => "19112"
-                    ),
-                    "dpjpLayan" => "19112",
-                    "noTelp" => "081111111101",
-                    "user" => env('BPJS_CONS_ID')
-                )
-            )
-        );
-
-        $getSep = $this->requestPostBpjs('SEP/2.0/insert', $requestBody);
-        dd($getSep);
     }
 
     public function postPengajuanSep()
@@ -424,6 +345,45 @@ class BpjsVclaimController extends Controller
         //   ]
 
         $getSep = $this->requestPostBpjs('/RencanaKontrol/insert', $requestBody);
+        dd($getSep);
+    }
+
+    public function deleteRencanaControl()
+    {
+        $requestBody = array(
+            "request" => array(
+                "t_suratkontrol" => array(
+                    "noSuratKontrol" => "0173R0430322K00000",
+                    "user" => env('BPJS_CONS_ID')
+                )
+            )
+        );
+
+        // Response SUCCESS
+        // array:4 [
+        //     "flag" => "BPJS Kesehatan Webservice"
+        //     "code" => "200"
+        //     "message" => "Sukses"
+        //     "data" => null
+        // ]
+
+        // Response FAILED
+        // array:4 [
+        //     "flag" => "BPJS Kesehatan Webservice"
+        //     "code" => "201"
+        //     "message" => "Nomor Surat Kontrol tidak ditemukan"
+        //     "data" => null
+        // ]
+
+        // Response FAILED
+        // array:4 [
+        //     "flag" => "BPJS Kesehatan Webservice"
+        //     "code" => "201"
+        //     "message" => "Parameter nomor surat kontrol harus 19 digit"
+        //     "data" => null
+        // ]
+
+        $getSep = $this->requestDeleteBpjs('/RencanaKontrol/Delete', $requestBody);
         dd($getSep);
     }
 }

@@ -98,7 +98,7 @@
               <div class="form-group form-inline">
                 <label class="col-md-4 col-form-label" style="text-align: left;">No. SEP</label>
                 <div class="col-md-8 p-0">
-                  <input type="text" id="nomor_pendaftaran" name="nomor_pendaftaran" class="form-control input-full readonly" placeholder="No. SEP" value="{{ $sep->noSep }}">
+                  <input type="text" id="no_sep" name="no_sep" class="form-control input-full readonly" placeholder="No. SEP" value="{{ $sep->noSep }}">
                 </div>
               </div>
               <div class="form-group form-inline">
@@ -165,11 +165,11 @@
           </div>
           <hr>
           <div class="col-12 row">
-            <div class="col-md-6">
-              <div class="btn-group">
+            <div class="col-12">
                 <button type="button" class="btn btn-default" onclick="history.back();">Kembali</button>
-                <button type="button" class="btn btn-primary" onclick="createRencanaKontrol();">Edit Data SEP</button>
-              </div>
+                <button type="button" class="btn btn-primary" onclick="editSep();">Edit SEP</button>
+                <button type="button" class="btn btn-danger" onclick="hapusSep();">Hapus SEP</button>
+                <button type="button" class="btn btn-success float-right" onclick="createRencanaKontrol();">Buat Rencana Kontrol</button>
             </div>
           </div>
         </div>
@@ -213,5 +213,24 @@
         }
     });
   }
+
+  function editSep() {
+
+  }
+
+  function hapusSep() {
+    $('#overlay').show();
+    $.ajax({
+      url: "{{ url('/bpjsService/deleteSepPeserta') }}/" + $('#no_sep').val(),
+      type: "get",
+      success: function (response) {
+        $('#overlay').hide();
+      },
+      error: function (jqXHR, textStatus, errorThrown) {
+        console.log(textStatus, errorThrown);
+        $('#overlay').hide();
+      }
+    });
+  };
 </script>
 @endpush
