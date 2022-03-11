@@ -604,6 +604,7 @@ Route::group(
             function () {
                 Route::get('', 'RujukanController@index');
                 Route::post('create', 'RujukanController@createRujukan');
+                Route::post('createLabDental', 'RujukanController@createRujukanLabDental');
                 Route::post('update', 'RujukanController@update');
                 Route::get('delete', 'RujukanController@delete');
             }
