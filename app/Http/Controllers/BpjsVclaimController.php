@@ -6,12 +6,21 @@ use App\Http\Traits\BpjsTraits;
 use Illuminate\Http\Request;
 use Datatables;
 
+use App\Services\BpjsVclaimService;
+
 use App\Pasien;
 use App\SepBpjs;
 
 class BpjsVclaimController extends Controller
 {
     use BpjsTraits;
+    protected $bpjsVclaimService;
+
+    public function __construct(
+        BpjsVclaimService $bpjsVclaimService
+    ) {
+        $this->bpjsVclaimService = $bpjsVclaimService;
+    }
 
     public function getCariSep($param)
     {
@@ -202,6 +211,13 @@ class BpjsVclaimController extends Controller
         return response()->json($getDPJP);
     }
 
+    public function getDpjpRencanaKontrol(Request $request)
+    {
+        $tanggal = date('Y-m-d', strtotime($request->tanggal_kontrol));
+        $getDPJP = $this->requestGetBpjs('/RencanaKontrol/JadwalPraktekDokter/JnsKontrol/' . $request->jenis_kontrol . '/KdPoli/' . $request->poli_bpjs . '/TglRencanaKontrol/' . $tanggal);
+        return response()->json($getDPJP);
+    }
+
     public function getSep($param)
     {
         $getData = $this->requestGetBpjs('/monitoring/HistoriPelayanan/NoKartu/' . $param . '/tglMulai/2021-01-02/tglAkhir/' . date('Y-m-d'));
@@ -230,7 +246,19 @@ class BpjsVclaimController extends Controller
         return $getData;
     }
 
-    public function deleteSep($param)
+    public function deleteSep(Request $request)
+    {
+        $deleted = $this->bpjsVclaimService->deleteBpjsVclaim($request);
+        // $response = array(
+        //     'status'        => true,
+        //     'pendaftaranId' => $pendaftaranId,
+        //     'message'       => 'Simpan data sukses.',
+        //     'data'          => $data,
+        // );
+        dd($deleted);
+    }
+
+    public function deleteSepManual($param)
     {
         $requestBody = array(
             "request" => array(
@@ -241,8 +269,8 @@ class BpjsVclaimController extends Controller
             )
         );
 
-        $getSep = $this->requestDeleteBpjs('/SEP/2.0/delete', $requestBody);
-        dd($getSep);
+        $deleteSep = $this->requestDeleteBpjs('/SEP/2.0/delete', $requestBody);
+        dd($deleteSep);
     }
 
     public function getSignature()
@@ -302,14 +330,15 @@ class BpjsVclaimController extends Controller
         return view('pages.kunjungan.form_kunjungan_pasien_bpjs', $data);
     }
 
-    public function postRencanaControl()
+    public function postRencanaControl(Request $request)
     {
+        $tanggal = date('Y-m-d', strtotime($request->tanggal_kontrol));
         $requestBody = array(
             "request" => array(
-                "noSEP" => "0173R0430322V000002",
-                "tglRencanaKontrol" => "2022-03-07",
-                "kodeDokter" => "19112",
-                "poliKontrol" => "BDM",
+                "noSEP" => $request->no_sep,
+                "tglRencanaKontrol" => $tanggal,
+                "kodeDokter" => $request->dpjp_bpjs,
+                "poliKontrol" => $request->poli_bpjs,
                 "user" => env('BPJS_CONS_ID')
             )
         );
@@ -353,7 +382,7 @@ class BpjsVclaimController extends Controller
         $requestBody = array(
             "request" => array(
                 "t_suratkontrol" => array(
-                    "noSuratKontrol" => "0173R0430322K00000",
+                    "noSuratKontrol" => "0173R0430322K000002",
                     "user" => env('BPJS_CONS_ID')
                 )
             )

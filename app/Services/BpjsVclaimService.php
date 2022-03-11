@@ -89,9 +89,30 @@ class BpjsVclaimService
                 )
             )
         );
-        // dd($requestBody);
         $createdSep = $this->requestPostBpjs('SEP/2.0/insert', $requestBody);
-        // dd($createdSep);
         return $this->bpjsVclaimRepository->create($idPendaftaran, $createdSep);
+    }
+
+    /**
+     * Fungsi untuk membuat menghapus sep bpjs
+     *
+     * @param object $request data return dari API BPJS VClaim
+     *
+     * @return mixed
+     */
+    public function deleteBpjsVclaim($request)
+    {
+        $requestBody = array(
+            "request" => array(
+                "t_sep" => array(
+                    "noSep" => $request->no_sep,
+                    "user" => env('BPJS_CONS_ID')
+                )
+            )
+        );
+
+        $deleteSep = $this->requestDeleteBpjs('/SEP/2.0/delete', $requestBody);
+        dd($deleteSep);
+        return $this->bpjsVclaimRepository->delete($request->log_pendaftaran_id, $request->no_sep);
     }
 }

@@ -107,26 +107,6 @@ trait BpjsTraits
             $statusError['data'] = $e;
             return response()->json($statusError, 400);
         }
-
-
-        // try{
-        //     $data['request'] = $request->all();
-        //     $xTimestamp = $this->craeteTimestamp();
-        //     $res = Http::accept('application/json')->withHeaders(
-        //         [
-        //             'X-cons-id' => env('BPJS_CONS_ID'),
-        //             'X-timestamp' => $xTimestamp,
-        //             'X-signature' => $this->createSign($xTimestamp, env('BPJS_CONS_ID')),
-        //             'user_key' => env('BPJS_USER_KEY'),
-        //         ]
-        //     )->withBody(json_encode($data), 'json')->delete(env('BPJS_BASE_URL').$suburl, 'json');
-        //     return $this->responseDataBpjs($res->json(), $xTimestamp);
-        // } catch (\Exception $e) {
-        //     $statusError['flag'] = 'RSUD Middleware Webservice';
-        //     $statusError['result'] = 'Communication Errors With BPJS Kesehatan Webservice';
-        //     $statusError['data'] = $e;
-        //     return response()->json($statusError, 400);
-        // }
     }
 
     private function responseDataBpjs($res, $xTimestamp)

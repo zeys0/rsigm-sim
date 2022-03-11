@@ -30,6 +30,7 @@
               <div class="form-group form-inline">
                 <label class="col-md-4 col-form-label" style="text-align: left;">No. Pendaftaran</label>
                 <div class="col-md-8 p-0">
+                  <input type="hidden" id="log_pendaftaran_id" name="log_pendaftaran_id" value="{{ $sep->log_pendaftaran_id }}">
                   <input type="text" id="nomor_pendaftaran" name="nomor_pendaftaran" class="form-control input-full readonly" placeholder="No. Pendaftaran" value="{{ $sep->pendaftaran->nomor_pendaftaran }}">
                 </div>
               </div>
@@ -169,10 +170,70 @@
                 <button type="button" class="btn btn-default" onclick="history.back();">Kembali</button>
                 <button type="button" class="btn btn-primary" onclick="editSep();">Edit SEP</button>
                 <button type="button" class="btn btn-danger" onclick="hapusSep();">Hapus SEP</button>
-                <button type="button" class="btn btn-success float-right" onclick="createRencanaKontrol();">Buat Rencana Kontrol</button>
+                <button type="button" id="btn-rencana-kontrol" class="btn btn-success float-right">Buat Rencana Kontrol</button>
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Rencana Kontrol -->
+<div class="modal" id="modal-rencana-kontrol" >
+  <div class="modal-dialog" >
+    <div class="modal-content">
+      <div id="header-modal" class="modal-header">
+        <h5 class="modal-title" id="modal-title">Buat Rencana Kontrol</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+      </div>
+      <div class="modal-body">
+        <form id="form-rencana-kontrol" data-parsley-validate method="POST" action="{{ action('BpjsVclaimController@postRencanaControl') }}">
+          {{ csrf_field() }} {{ method_field('POST') }}
+          <input id="id" name="id" type="hidden">
+            <div class="form-group form-inline">
+              <label class="col-md-4">No. SEP</label>
+              <input type="hidden" id="no_sep" name="no_sep" value="{{ $sep->noSep }}">
+              <input type="text" class="col-md-8 form-control input-full readonly" value="{{ $sep->noSep }}" readonly>
+            </div>
+            <div class="form-group form-inline">
+              <label class="col-md-4 col-form-label" style="text-align: left;">Jenis Kontrol</label>
+              <div class="col-md-8 p-0">
+                <select id="jenis_kontrol" name="jenis_kontrol" class="form-control" style="width: 100%;">
+                  <option value="2" selected>Rencana Kontrol</option>
+                  <option value="1">SPRI</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group form-inline">
+              <label class="col-md-4" for="provinsi">Tanggal Kontrol</label>
+                <input type="text" id="tanggal_kontrol" name="tanggal_kontrol" class="col-md-8 form-control input-full tanggal required" value="{{ date('d-m-Y') }}" data-parsley-errors-messages-disabled>
+            </div>
+            <div class="form-group form-inline">
+              <label class="col-md-4 col-form-label" style="text-align: left;">Poli</label>
+              <div class="col-md-8 p-0">
+                <select id="poli_bpjs" name="poli_bpjs" class="form-control" style="width: 100%;">
+                </select>
+              </div>
+            </div>
+            <div class="form-group form-inline">
+              <label class="col-md-4 col-form-label" style="text-align: left;"></label>
+                <button class="btn btn-default btn-border col-md-8" type="button" onclick="cariDpjp();">Cari Data DPJP</button>
+            </div>
+            <div class="form-group form-inline">
+              <label class="col-md-4 col-form-label" style="text-align: left;">DPJP</label>
+              <div class="col-md-8 p-0">
+                <select id="dpjp_bpjs" name="dpjp_bpjs" class="form-control select2" style="width: 100%;">
+                </select>
+              </div>
+            </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-warning" data-dismiss="modal">Batal</button>
+        <button id="btn-simpan" type="button" class="btn btn-success">Simpan</button>
       </div>
     </div>
   </div>
@@ -182,6 +243,65 @@
 @push('javascript')
 <script type="text/javascript">
   $('.readonly').attr('disabled', 'disabled');
+
+  $('#btn-rencana-kontrol').on('click', function() {
+    $('#modal-rencana-kontrol').modal('show');
+  });
+
+  $('#poli_bpjs').select2({
+    ajax: {
+      url: '{{ action("BpjsVclaimController@getPoli") }}',
+      dataType: 'json',
+      delay: 250,
+      data: function (params) {
+        return {
+          q: params.term,
+          page: 100
+        };
+      },
+      processResults: function (data) {
+        return {
+          results: data.items
+        };
+      },
+      cache: true
+    },
+    placeholder: '-- Pilih Poli --',
+    minimumInputLength: 3
+  });
+
+  $('#btn-simpan').on('click', function () {
+    // if ($('#form-rencana-kontrol').parsley().validate() == true) {
+      $('#overlay').show();
+      $('#form-rencana-kontrol').ajaxForm({
+        success: function (response) {
+          if (response.status == true) {
+            swal({
+              title: response.message,
+              type: 'success',
+              icon: 'success'
+            });
+            // $('#modal-detail').modal('hide');
+          } else {
+            swal({
+              title: response.message,
+              type: 'error',
+              icon: 'error'
+            });
+          }
+          $('#overlay').hide();
+        },
+        error: function () {
+          swal({
+            title: 'Buat Rencana Kontrol',
+            type: 'error',
+            icon: 'error'
+          });
+          $('#overlay').hide();
+        }
+      }).submit();
+    // }
+  });
 
   function createRencanaKontrol() {
     $.ajax({
@@ -214,6 +334,34 @@
     });
   }
 
+  function cariDpjp() {
+    $.ajax({
+      type: 'ajax',
+      method: 'GET',
+      url: '{{ url("/bpjsService/cariDpjpRencanaKontrol") }}',
+      data: {
+        'tanggal_kontrol' : $('#tanggal_kontrol').val(),
+        'poli_bpjs'       : $('#poli_bpjs').val(),
+        'jenis_kontrol'   : $('#jenis_kontrol').val()
+      },
+      async: true,
+      success: function (response) {
+        if (response.code==200) {
+          var addOption;
+          for (let index = 0; index < response.data.list.length; index++) {
+            addOption = addOption + '<option value="' + response.data.list[index].kodeDokter + '">' + response.data.list[index].namaDokter + '</option>';
+          }
+          $('#dpjp_bpjs').html(addOption);
+        } else {
+          console.log("DPJP tidak ditemukan.");
+        }
+      },
+      error: function () {
+        console.log("Error get DPJP");
+      }
+    });
+  }
+
   function editSep() {
 
   }
@@ -221,7 +369,11 @@
   function hapusSep() {
     $('#overlay').show();
     $.ajax({
-      url: "{{ url('/bpjsService/deleteSepPeserta') }}/" + $('#no_sep').val(),
+      url: "{{ url('/bpjsService/deleteSepPeserta') }}",
+      data: {
+        'log_pendaftaran_id' : $('#log_pendaftaran_id').val(),
+        'no_sep' : $('#no_sep').val()
+      },
       type: "get",
       success: function (response) {
         $('#overlay').hide();

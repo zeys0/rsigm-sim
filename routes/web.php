@@ -840,8 +840,10 @@ Route::group(
                 Route::get('cariKecamatan/{param}', 'BpjsVclaimController@getKecamatan');
                 Route::get('cariDokter/{param}', 'BpjsVclaimController@getDokter');
                 Route::get('cariDPJP/{kodeLayanan}', 'BpjsVclaimController@getDPJP');
+                Route::get('cariDpjpRencanaKontrol', 'BpjsVclaimController@getDpjpRencanaKontrol');
                 Route::get('cariSepPeserta/{param}', 'BpjsVclaimController@getSep');
-                Route::get('deleteSepPeserta/{param}', 'BpjsVclaimController@deleteSep');
+                Route::get('deleteSepPeserta', 'BpjsVclaimController@deleteSep');
+                Route::get('deleteSepPesertaManual/{param}', 'BpjsVclaimController@deleteSepManual');
 
                 Route::get('checkPengajuanSep', 'BpjsVclaimController@postPengajuanSep');
 
@@ -855,7 +857,7 @@ Route::group(
                 Route::post('data', 'BpjsVclaimController@kunjungan');
                 Route::post('hapus', 'KunjunganController@delete');
                 Route::get('dataDetail/{id?}', 'BpjsVclaimController@dataDetail');
-                Route::get('rencanaKontrol/insert', 'BpjsVclaimController@postRencanaControl');
+                Route::post('rencanaKontrol/insert', 'BpjsVclaimController@postRencanaControl');
                 Route::get('rencanaKontrol/delete', 'BpjsVclaimController@deleteRencanaControl');
             }
         );

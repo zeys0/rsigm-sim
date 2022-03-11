@@ -41,5 +41,25 @@ class BpjsVclaimRepository
         );
         return $created;
     }
+
+    /**
+     * Fungsi untuk menghapus SepBpjs
+     *
+     * @param mixed $idPendaftaran menerima id pendaftaran dari log pendaftaran
+     * @param mixed $noSep         menerima id pendaftaran dari log pendaftaran
+     *
+     * @return object
+     */
+    public function delete($idPendaftaran, $noSep)
+    {
+        $deleted = SepBpjs::where('log_pendaftaran_id', '=', $idPendaftaran)
+            ->where('noSep', '=', $noSep)
+            ->update(
+                [
+                    'status' => 'Tidak'
+                ]
+            );
+        return $deleted;
+    }
 }
 

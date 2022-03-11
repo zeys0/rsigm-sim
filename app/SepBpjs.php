@@ -27,7 +27,8 @@ class SepBpjs extends Model
         'jnsPeserta',
         'hakKelas',
         'asuransi',
-        'response'
+        'response',
+        'status'
     ];
 
     public function pendaftaran()
