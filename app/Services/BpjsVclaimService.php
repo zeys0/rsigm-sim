@@ -90,7 +90,52 @@ class BpjsVclaimService
             )
         );
         $createdSep = $this->requestPostBpjs('SEP/2.0/insert', $requestBody);
+        dd($createdSep);
         return $this->bpjsVclaimRepository->create($idPendaftaran, $createdSep);
+    }
+
+    /**
+     * Fungsi untuk membuat sep bpjs
+     *
+     * @param object $request data return dari API BPJS VClaim
+     *
+     * @return mixed
+     */
+    public function createRencanaKontrol($request)
+    {
+        $tanggal = date('Y-m-d', strtotime($request->tanggal_kontrol));
+        $requestBody = array(
+            "request" => array(
+                "noSEP" => $request->no_sep,
+                "tglRencanaKontrol" => $tanggal,
+                "kodeDokter" => $request->dpjp_bpjs,
+                "poliKontrol" => $request->poli_bpjs,
+                "user" => env('BPJS_CONS_ID')
+            )
+        );
+        $getRencanaKontrol = $this->requestPostBpjs('/RencanaKontrol/insert', $requestBody);
+        return $this->bpjsVclaimRepository->createRencanaKontrol($request->log_pendaftaran_id, $getRencanaKontrol);
+    }
+
+    /**
+     * Fungsi untuk membuat sep bpjs
+     *
+     * @param object $request data return dari API BPJS VClaim
+     *
+     * @return mixed
+     */
+    public function deleteRencanaKontrol($request)
+    {
+        $requestBody = array(
+            "request" => array(
+                "t_suratkontrol" => array(
+                    "noSuratKontrol" => $request->id,
+                    "user" => env('BPJS_CONS_ID')
+                )
+            )
+        );
+        $deleteRencanaKontrol = $this->requestDeleteBpjs('/RencanaKontrol/Delete', $requestBody);
+        return $this->bpjsVclaimRepository->deleteRencanaKontrol($request->id);
     }
 
     /**

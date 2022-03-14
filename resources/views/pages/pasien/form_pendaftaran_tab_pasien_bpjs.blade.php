@@ -5,7 +5,11 @@
         <label class="col-md-4 col-form-label" style="text-align: left;">Cari SEP</label>
         <div class="col-md-8 p-0">
           <div class="input-group">
-            <input type="text" id="cari_sep" name="cari_sep" class="form-control" placeholder="Cari SEP" aria-label="" aria-describedby="basic-addon1" value="0173B0300122P000026">
+            <input type="text" id="cari_sep" list="sampleSep" name="cari_sep" class="form-control" placeholder="Cari SEP" aria-label="" aria-describedby="basic-addon1" value="">
+            <datalist id="sampleSep">
+              <option value="0173B0300122P000026"></option>
+              <option value="0173B0300322P000004"></option>
+            </datalist>
             <div class="input-group-prepend">
               <button class="btn btn-default btn-border" type="button" style="border-radius: 0px 5px 5px 0px;" onclick="cariSep();">Cari</button>
             </div>

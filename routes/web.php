@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Auth;
 Auth::routes();
 
 Route::get('/', 'HomeController@home');
-Route::get('/createSignatureApiBpjs', 'BpjsVclaimController@getSignature');
+Route::get('/testBpjs', 'BpjsVclaimController@getTest');
 
 Route::prefix('pendaftaranOnline')->group(
     function () {
@@ -858,7 +858,7 @@ Route::group(
                 Route::post('hapus', 'KunjunganController@delete');
                 Route::get('dataDetail/{id?}', 'BpjsVclaimController@dataDetail');
                 Route::post('rencanaKontrol/insert', 'BpjsVclaimController@postRencanaControl');
-                Route::get('rencanaKontrol/delete', 'BpjsVclaimController@deleteRencanaControl');
+                Route::post('rencanaKontrol/delete', 'BpjsVclaimController@deleteRencanaControl');
             }
         );
     }

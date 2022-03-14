@@ -332,87 +332,25 @@ class BpjsVclaimController extends Controller
 
     public function postRencanaControl(Request $request)
     {
-        $tanggal = date('Y-m-d', strtotime($request->tanggal_kontrol));
-        $requestBody = array(
-            "request" => array(
-                "noSEP" => $request->no_sep,
-                "tglRencanaKontrol" => $tanggal,
-                "kodeDokter" => $request->dpjp_bpjs,
-                "poliKontrol" => $request->poli_bpjs,
-                "user" => env('BPJS_CONS_ID')
-            )
-        );
-
-        // array:4 [
-        //     "flag" => "BPJS Kesehatan Webservice"
-        //     "code" => "200"
-        //     "message" => "Ok"
-        //     "data" => array:8 [
-        //       "noSuratKontrol" => "0173R0430322K000001"
-        //       "tglRencanaKontrol" => "2022-03-08"
-        //       "namaDokter" => "drg. Yayun Siti Rochmah, Sp. BM"
-        //       "noKartu" => "0002084317389"
-        //       "nama" => "MART SAPTONO"
-        //       "kelamin" => "Laki-laki"
-        //       "tglLahir" => "1969-03-31"
-        //       "namaDiagnosa" => null
-        //     ]
-        //   ]
-
-        // array:4 [
-        //     "flag" => "BPJS Kesehatan Webservice"
-        //     "code" => "203"
-        //     "message" => "Gagal simpan! Sudah Diterbitkan Rencana Kunjungan Kontrol Di Tanggal Yang Sama."
-        //     "data" => null
-        //   ]
-
-        // array:4 [
-        //     "flag" => "BPJS Kesehatan Webservice"
-        //     "code" => "204"
-        //     "message" => "Tanggal rencana kontrol tidak boleh lebih kecil dari tanggal SEP"
-        //     "data" => null
-        //   ]
-
-        $getSep = $this->requestPostBpjs('/RencanaKontrol/insert', $requestBody);
-        dd($getSep);
+        $getRencanaKontrol = $this->bpjsVclaimService->createRencanaKontrol($request);
+        // $response = array(
+        //     'status'        => true,
+        //     'pendaftaranId' => $pendaftaranId,
+        //     'message'       => 'Simpan data sukses.',
+        //     'data'          => $data,
+        // );
+        dd($getRencanaKontrol);
     }
 
-    public function deleteRencanaControl()
+    public function deleteRencanaControl(Request $request)
     {
-        $requestBody = array(
-            "request" => array(
-                "t_suratkontrol" => array(
-                    "noSuratKontrol" => "0173R0430322K000002",
-                    "user" => env('BPJS_CONS_ID')
-                )
-            )
-        );
+        $deleteRencanaKontrol = $this->bpjsVclaimService->deleteRencanaKontrol($request);
+        dd($deleteRencanaKontrol);
+    }
 
-        // Response SUCCESS
-        // array:4 [
-        //     "flag" => "BPJS Kesehatan Webservice"
-        //     "code" => "200"
-        //     "message" => "Sukses"
-        //     "data" => null
-        // ]
-
-        // Response FAILED
-        // array:4 [
-        //     "flag" => "BPJS Kesehatan Webservice"
-        //     "code" => "201"
-        //     "message" => "Nomor Surat Kontrol tidak ditemukan"
-        //     "data" => null
-        // ]
-
-        // Response FAILED
-        // array:4 [
-        //     "flag" => "BPJS Kesehatan Webservice"
-        //     "code" => "201"
-        //     "message" => "Parameter nomor surat kontrol harus 19 digit"
-        //     "data" => null
-        // ]
-
-        $getSep = $this->requestDeleteBpjs('/RencanaKontrol/Delete', $requestBody);
-        dd($getSep);
+    public function getTest()
+    {
+        $getTest = $this->requestGetBpjs('/RencanaKontrol/ListRencanaKontrol/tglAwal/2022-03-01/tglAkhir/2022-03-30/filter/2');
+        dd($getTest);
     }
 }

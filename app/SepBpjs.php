@@ -35,4 +35,10 @@ class SepBpjs extends Model
     {
         return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');
     }
+
+    public function sepBpjsRencanaKontrol()
+    {
+        return $this->hasMany('App\SepBpjsRencanaKontrol', 'log_pendaftaran_id', 'log_pendaftaran_id')
+            ->where('status', 'Aktif');
+    }
 }

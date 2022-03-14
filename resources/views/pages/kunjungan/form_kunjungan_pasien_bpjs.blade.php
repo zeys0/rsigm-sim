@@ -165,6 +165,40 @@
             </div>
           </div>
           <hr>
+          <div class="col-12">
+            <div class="table-responsive px-4">
+              <h3>Data Surat Kontrol</h3>
+              @if($sep->sepBpjsRencanaKontrol)
+                <table id="tabel-kontrol" class="table table-striped table-bordered">
+                  <thead>
+                    <th style="background-color: #c9c9c9;">No. Surat Kontheadol</th>
+                    <th style="background-color: #c9c9c9;">Tanggal Kontrol</th>
+                    <th style="background-color: #c9c9c9;">Nama Dokter</th>
+                    <th style="text-align: center; vertical-align: middle; background-color: #c9c9c9; width: 50px;">
+                      <i class="icon-grid"></i>
+                    </th>
+                  </thead>
+                  <tbody>
+                  @foreach($sep->sepBpjsRencanaKontrol as $dataKontrol)
+                    <tr>
+                      <td>{{ $dataKontrol->noSuratKontrol }}</td>
+                      <td>{{ $dataKontrol->tglRencanaKontrol }}</td>
+                      <td>{{ $dataKontrol->namaDokter }}</td>
+                      <td style="width: 50px; text-align: center;">
+                        <div class="btn-group">
+                          <button class="btn btn-xs btn-danger" id="btn-delete" data-id="{{ $dataKontrol->noSuratKontrol }}">
+                            <i class="icon-trash"></i>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  @endforeach
+                  </tbody>
+                </table>
+              @endif
+            </div>
+          </div>
+          <hr>
           <div class="col-12 row">
             <div class="col-12">
                 <button type="button" class="btn btn-default" onclick="history.back();">Kembali</button>
@@ -196,6 +230,7 @@
             <div class="form-group form-inline">
               <label class="col-md-4">No. SEP</label>
               <input type="hidden" id="no_sep" name="no_sep" value="{{ $sep->noSep }}">
+              <input type="hidden" name="log_pendaftaran_id" value="{{ $sep->log_pendaftaran_id }}">
               <input type="text" class="col-md-8 form-control input-full readonly" value="{{ $sep->noSep }}" readonly>
             </div>
             <div class="form-group form-inline">
@@ -384,5 +419,59 @@
       }
     });
   };
+
+  $('#tabel-kontrol').on('click', '#btn-delete', function () {
+    swal({
+      title: 'Hapus data',
+      text: "Apakah anda yakin akan menghapus data ini ?",
+      type: 'warning',
+      icon: "warning",
+      showLoaderOnConfirm: true,
+      buttons: {
+        cancel: {
+          visible: true,
+          text: 'Batal',
+          className: 'btn btn-warning'
+        },
+        confirm: {
+          text: 'Hapus',
+          className: 'btn btn-danger'
+        }
+      }
+    }).then((Delete) => {
+      if (Delete) {
+        $('#overlay').show();
+        $.ajax({
+          type: 'ajax',
+          method: 'post',
+          url: '{{ url("/kunjunganBpjs/rencanaKontrol/delete") }}',
+          data: {
+            "_token": "{{ csrf_token() }}",
+            "id": $(this).data('id')
+          },
+          async: true,
+          dataType: 'json',
+          success: function (response) {
+            swal({
+              title: response.message,
+              type: 'success',
+              icon: 'success'
+            });
+            $('#overlay').hide();
+          },
+          error: function () {
+            swal({
+              title: response.message,
+              type: 'error',
+              icon: 'error'
+            });
+            $('#overlay').hide();
+          }
+        });
+      } else {
+        swal.close();
+      }
+    });
+  });
 </script>
 @endpush

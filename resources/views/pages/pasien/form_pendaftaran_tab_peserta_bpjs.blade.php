@@ -5,7 +5,11 @@
         <label class="col-md-4 col-form-label" style="text-align: left;">KTP/No. BPJS</label>
         <div class="col-md-8 p-0">
           <div class="input-group">
-            <input type="text" id="cari_peserta" name="cari_peserta" class="form-control" placeholder="KTP/No. BPJS" aria-label="" aria-describedby="basic-addon1" value="3515183103690002">
+            <input type="text" id="cari_peserta" list="samplePeserta" name="cari_peserta" class="form-control" placeholder="KTP/No. BPJS" aria-label="" aria-describedby="basic-addon1" value="">
+            <datalist id="samplePeserta">
+              <option value="0002084317389"></option>
+              <option value="0002078635026"></option>
+            </datalist>
             <div class="input-group-prepend">
               <button class="btn btn-default btn-border" type="button" style="border-radius: 0px 5px 5px 0px;" onclick="cariPeserta();">Cari</button>
             </div>
@@ -102,7 +106,7 @@
   };
 
   function cariPeserta() {
-    if ($('#cari_sep').val() != '') {
+    if ($('#cari_peserta').val() != '') {
       $('#overlay').show();
       $.ajax({
         url: "{{ url('/bpjsService/cariPeserta') }}/" + $('#cari_peserta').val(),
@@ -139,7 +143,7 @@
   };
 
   function cariDataRujukan() {
-    if ($('#cari_sep').val() != '') {
+    if ($('#cari_peserta').val() != '') {
       $('#overlay').show();
       $.ajax({
         url: "{{ url('/bpjsService/cariListRujukanPeserta') }}/" + $('#peserta_nomor_peserta_bpjs').val(),
@@ -157,7 +161,7 @@
   };
 
   function cariDataSep() {
-    if ($('#cari_sep').val() != '') {
+    if ($('#cari_peserta').val() != '') {
       $('#overlay').show();
       $.ajax({
         url: "{{ url('/bpjsService/cariSepPeserta') }}/" + $('#peserta_nomor_peserta_bpjs').val(),
