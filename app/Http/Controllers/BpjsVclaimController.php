@@ -205,9 +205,9 @@ class BpjsVclaimController extends Controller
         dd($getSep);
     }
 
-    public function getDPJP($kodeLayanan)
+    public function getDPJP(Request $request)
     {
-        $getDPJP = $this->requestGetBpjs('/referensi/dokter/pelayanan/2/tglPelayanan/' . date('Y-m-d') . '/Spesialis/' . $kodeLayanan);
+        $getDPJP = $this->requestGetBpjs('/referensi/dokter/pelayanan/2/tglPelayanan/' . $request->tglSep . '/Spesialis/' . $request->poli_bpjs);
         return response()->json($getDPJP);
     }
 

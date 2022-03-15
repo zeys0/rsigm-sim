@@ -295,6 +295,11 @@
             <input type="text" class="col-md-8 form-control input-full readonly" value="{{ $sep->noSep }}" readonly>
           </div>
           <div class="form-group form-inline">
+            <label class="col-md-4">Tgl. SEP</label>
+            <input type="hidden" id="tglSep" name="tglSep" value="{{ $sep->tglSep }}">
+            <input type="text" class="col-md-8 form-control input-full readonly" value="{{ $sep->tglSep }}" readonly>
+          </div>
+          <div class="form-group form-inline">
             <label class="col-md-4">No. RM</label>
             <input type="hidden" id="noRM" name="noRM" value="{{ $sep->pendaftaran->pasien->nomor_rm }}">
             <input type="text" class="col-md-8 form-control input-full readonly" value="{{ $sep->pendaftaran->pasien->nomor_rm }}" readonly>
@@ -531,7 +536,12 @@
       $.ajax({
         type: 'ajax',
         method: 'GET',
-        url: '{{ url("/bpjsService/cariDPJP") }}/' + $('#poli_sep').val(),
+        // url: '{{ url("/bpjsService/cariDPJP") }}/' + $('#poli_sep').val(),
+        url: '{{ url("/bpjsService/cariDPJP") }}',
+        data: {
+          'tglSep': $('#tglSep').val(),
+          'poli_bpjs': $('#poli_sep').val()
+        },
         async: true,
         success: function (response) {
           var addOption;
@@ -555,19 +565,6 @@
         }
       });
     });
-
-  function editSep() {
-    $.ajax({
-      type: 'ajax',
-      method: 'GET',
-      url: '{{ url("/bpjsService/cariDpjpRencanaKontrol") }}',
-      data: {
-        'poli_bpjs': $('#poli_bpjs').val(),
-        'jenis_kontrol': $('#jenis_kontrol').val()
-      },
-      async: true,
-    })
-  }
 
   function hapusSep() {
     $('#overlay').show();
