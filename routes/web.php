@@ -845,7 +845,7 @@ Route::group(
                 Route::get('deleteSepPeserta', 'BpjsVclaimController@deleteSep');
                 Route::get('deleteSepPesertaManual/{param}', 'BpjsVclaimController@deleteSepManual');
 
-                Route::get('checkPengajuanSep', 'BpjsVclaimController@postPengajuanSep');
+                Route::post('pengajuanSep', 'BpjsVclaimController@postPengajuanSep');
 
                 Route::get('/signature', 'BpjsVclaimController@getSignature');
             }

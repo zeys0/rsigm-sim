@@ -45,13 +45,13 @@
             <input type="hidden" name="pasienType" id="pasienType" value="pasien">
             <ul class="nav nav-pills nav-secondary" id="pills-tab" role="tablist" style="padding-left: 20px;">
               <li class="nav-item" style="background-color: white;">
-                <a class="nav-link active" id="pills-profile-tab" data-toggle="pill" href="#pills-bpjs" role="tab" aria-controls="pills-profile" aria-selected="false">
+                <a class="nav-link active" id="pills-pasien-tab" data-toggle="pill" href="#pills-bpjs" role="tab" aria-controls="pills-profile" aria-selected="false">
                   <i class="icon-magnifier"></i>&nbsp;&nbsp; Pasien BPJS
                 </a>
               </li>
               <li class="nav-item" style="background-color: white;">
-                <a class="nav-link" id="pills-profile-tab" data-toggle="pill" href="#pills-peserta-bpjs" role="tab" aria-controls="pills-profile" aria-selected="false">
-                  <i class="icon-check"></i>&nbsp;&nbsp; Check Peserta BPJS
+                <a class="nav-link" id="pills-peserta-tab" data-toggle="pill" href="#pills-peserta-bpjs" role="tab" aria-controls="pills-profile" aria-selected="false">
+                  <i class="icon-book-open"></i>&nbsp;&nbsp; Check Peserta BPJS
                 </a>
               </li>
             </ul>

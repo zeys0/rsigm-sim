@@ -517,9 +517,9 @@
               $('#pasien_lama_kelurahan').html(response.data.pasien.kelurahan_nama);
               $('#pasien_lama_alamat').html(response.data.pasien.alamat);
               $('#pasien_lama_telepon').html(response.data.pasien.telp);
-              $('#pasien_lama_ras').html(response.data.pasien.ras_id);
-              $('#pasien_lama_pendidikan_terakhir').html(response.data.pasien.pendidikan_id);
-              $('#pasien_lama_pekerjaan').html(response.data.pasien.pekerjaan_id);
+              $('#pasien_lama_ras').html(response.data.pasien.ras.ras);
+              $('#pasien_lama_pendidikan_terakhir').html(response.data.pasien.pasien_pendidikan.pendidikan);
+              $('#pasien_lama_pekerjaan').html(response.data.pasien.pasien_pekerjaan.pekerjaan);
               $('#pasien_lama_alergi').html(response.data.pasien.alergi);
 
               $('.form-pasien-lama').show();

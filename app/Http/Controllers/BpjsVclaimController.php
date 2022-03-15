@@ -279,28 +279,44 @@ class BpjsVclaimController extends Controller
         dd($getData);
     }
 
-    public function postPengajuanSep()
+    public function postPengajuanSep(Request $request)
     {
         $requestBody = array(
             "request" => array(
                 "t_sep" => array(
-                    "noKartu" => "0002084317389",
-                    "tglSep" => "2022-01-31",
-                    "jnsPelayanan" => "2",
+                    "noKartu" => $request->noKartu,
+                    "tglSep" => date('Y-m-d', strtotime($request->tglSep)),
+                    "jnsPelayanan" => $request->jnsPelayanan,
                     "jnsPengajuan" => "1",
-                    "keterangan" => "Test Pengajuan",
+                    "keterangan" => $request->keterangan,
                     "user" => env('BPJS_CONS_ID')
                 )
             )
         );
 
-        $getSep = $this->requestPostBpjs('Sep/pengajuanSEP', $requestBody);
-        dd($getSep);
+        $responsePost = $this->requestPostBpjs('Sep/pengajuanSEP', $requestBody);
+        if ($responsePost['code']==200) {
+            $response = array(
+                'status'        => true,
+                'message'       => $responsePost['data'],
+                'data'          => ''
+            );
+        } else {
+            $response = array(
+                'status'        => false,
+                'message'       => $responsePost['message'],
+                'data'          => ''
+            );
+        };
+
+        return response()->json($response);
     }
 
     public function checkPasienByNik($nik)
     {
-        $dataPasien = Pasien::where('ktp', $nik)->first();
+        $dataPasien = Pasien::where('ktp', $nik)
+            ->with(['ras', 'pasien_jenis', 'pasien_pendidikan', 'pasien_pekerjaan'])
+            ->first();
         return $dataPasien;
     }
 
