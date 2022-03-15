@@ -246,6 +246,37 @@ class BpjsVclaimController extends Controller
         return $getData;
     }
 
+    public function checkSEP($param)
+    {
+        $cekSEP = $this->requestGetBpjs('SEP/' . $param);
+        if ($cekSEP['code'] == '201') {
+            $response = array(
+                'status' => false,
+                'message' => $cekSEP['message'],
+                'note' => '',
+            );
+        } else {
+            $response = array(
+                'status' => true,
+                'message' => '',
+                'note' => '',
+            );
+        }
+        return response()->json($response);
+    }
+
+    public function updateSep(Request $request)
+    {
+        $updated = $this->bpjsVclaimService->updateBpjsVclaim($request);
+        $response = array(
+            'status' => true,
+            'message' => 'data berhasil diedit',
+            'note' => '',
+            'data' => $updated
+        );
+        return response()->json($response);
+    }
+
     public function deleteSep(Request $request)
     {
         $deleted = $this->bpjsVclaimService->deleteBpjsVclaim($request);
