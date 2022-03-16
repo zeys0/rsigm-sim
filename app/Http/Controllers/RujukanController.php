@@ -3,13 +3,16 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\CreateRujukanRequest;
+use App\LogRekamMedis;
 use App\MasterUnit;
 use App\Repositories\RujukanRepository;
 use App\Services\IgdService;
 use App\Services\PendaftaranService;
 use App\Services\RawatInapService;
 use Auth;
-use DB;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
 
 class RujukanController extends Controller
 {
@@ -107,6 +110,92 @@ class RujukanController extends Controller
                 'status'        => false,
                 'message'       => 'Simpan data gagal.',
                 'note'          => $exception->getMessage(),
+            );
+        }
+
+        return response()->json($response);
+    }
+
+    public function createRujukanLabDental(Request $request, RujukanRepository $rujukanRepository)
+    {
+        $validator = Validator::make(
+            $request->all(),
+            [
+                'telp' => 'required',
+                'handphone' => 'required',
+                'master_form' => 'required',
+                'description' => 'required',
+                'estimasi' => 'required|numeric',
+            ]
+        );
+
+        if ($validator->fails()) {
+            return $response = [
+                'status' => false,
+                'message'   => json_encode($validator->getMessageBag()->first())
+            ];
+        }
+
+        $cekLog = LogRekamMedis::where([
+            ['log_pendaftaran_id', $request->log_pendaftaran_id],
+            ['tipe', 'Lab Dental']
+        ])->count();
+
+        if ($cekLog > 0) {
+            return $response = [
+                'status' => false,
+                'message'   => 'Data kunjungan ini sudah pernah dirujuk di Lab Dental'
+            ];
+        }
+        try {
+            DB::beginTransaction();
+
+            $information    = array_filter($request->all());
+            unset($information['_token']);
+            unset($information['_method']);
+
+            $rekamMedis = LogRekamMedis::create(
+                [
+                    'log_pendaftaran_id'=> $request->log_pendaftaran_id,
+                    'tipe'              => 'Lab Dental',
+                    'tarif_jenis_id'    => $request->jenis_tarif_id,
+                    'master_form'       => $request->master_form,
+                    'tanggal_mulai'     => date('Y-m-d H:i:s', strtotime($request->tanggal_order)),
+                    'tanggal_selesai'   => null,
+                    'instalasi_id'      => $request->instalasi_id,
+                    'unit_id'           => $request->unit_id,
+                    'kamar_id'          => null,
+                    'dokter_id'         => null,
+                    'pasien_id'         => $request->pasien_id,
+                    'keluhan_utama'     => null,
+                    'information'       => json_encode($information),
+                    'total'             => 0,
+                    'status'            => 'Ready',
+                    'user_id'           => Auth::user()->id,
+                    'sort'              => 0,
+                    'referensi_id'      => null,
+                    'estimasi'          => $request->estimasi,
+                    'tanggal_estimasi'  => date('Y-m-d H:i:s', strtotime($request->tanggal_selesai)),
+                ]
+            );
+
+            $rujukanRepository->create(
+                $request->riwayat_pasien_asal_id,
+                $rekamMedis->id,
+                Auth::user()->id,
+                $request->description
+            );
+            DB::commit();
+            $response = array(
+                'status'        => true,
+                'message'       => 'Simpan data sukses.'
+            );
+        } catch (\Exception $exception) {
+            DB::rollback();
+            $response = array(
+                'status' => false,
+                'message' => 'Simpan data gagal.',
+                'error' => $exception->getMessage()
             );
         }
 
