@@ -294,6 +294,12 @@ class BpjsVclaimController extends Controller
             )
         );
 
+        // {
+        //     "status" : false,
+        //     "message" : "Peserta Sudah Aproval Penjaminan di tanggal 2022-03-10 Silahkan Terbitkan SEP",
+        //     "data" : ""
+        // }
+
         $responsePost = $this->requestPostBpjs('Sep/pengajuanSEP', $requestBody);
         if ($responsePost['code']==200) {
             $response = array(
@@ -348,20 +354,62 @@ class BpjsVclaimController extends Controller
 
     public function postRencanaControl(Request $request)
     {
-        $getRencanaKontrol = $this->bpjsVclaimService->createRencanaKontrol($request);
-        // $response = array(
-        //     'status'        => true,
-        //     'pendaftaranId' => $pendaftaranId,
-        //     'message'       => 'Simpan data sukses.',
-        //     'data'          => $data,
-        // );
-        dd($getRencanaKontrol);
+        $responsePost = $this->bpjsVclaimService->createRencanaKontrol($request);
+        if ($responsePost['code']==200) {
+            $response = array(
+                'status'        => true,
+                'message'       => $responsePost['data'],
+                'data'          => ''
+            );
+        } else {
+            $response = array(
+                'status'        => false,
+                'message'       => $responsePost['message'],
+                'data'          => ''
+            );
+        };
+
+        return response()->json($response);
+    }
+
+    public function putRencanaControl(Request $request)
+    {
+        $responsePost = $this->bpjsVclaimService->createRencanaKontrol($request);
+        if ($responsePost['code']==200) {
+            $response = array(
+                'status'        => true,
+                'message'       => $responsePost['data'],
+                'data'          => ''
+            );
+        } else {
+            $response = array(
+                'status'        => false,
+                'message'       => $responsePost['message'],
+                'data'          => ''
+            );
+        };
+
+        return response()->json($response);
     }
 
     public function deleteRencanaControl(Request $request)
     {
-        $deleteRencanaKontrol = $this->bpjsVclaimService->deleteRencanaKontrol($request);
-        dd($deleteRencanaKontrol);
+        $responseDelete = $this->bpjsVclaimService->deleteRencanaKontrol($request);
+        if ($responseDelete['code']==200) {
+            $response = array(
+                'status'        => true,
+                'message'       => $responseDelete['data'],
+                'data'          => ''
+            );
+        } else {
+            $response = array(
+                'status'        => false,
+                'message'       => $responseDelete['message'],
+                'data'          => ''
+            );
+        };
+
+        return response()->json($response);
     }
 
     public function getTest()
