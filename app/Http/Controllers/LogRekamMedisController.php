@@ -155,6 +155,18 @@ class LogRekamMedisController extends Controller
             unset($information['_method']);
             DB::beginTransaction();
             try {
+
+                foreach( $information as $key => $value) {
+                    if (is_object($information[$key])) {
+                        $file = $request->file($key);
+                        $filename = $file->getClientOriginalName();
+                        $file->move(base_path('\public\images\RekamMedisImages'), $filename);
+                        unset($information[$key]);
+                        $addNew = array($key => $filename);
+                        $information = array_merge($information, $addNew);
+                    }
+                }
+
                 $updateResult = LogRekamMedis::where('id', $request->rekam_medis_id)
                     ->update(
                         [
