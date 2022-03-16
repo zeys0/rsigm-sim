@@ -159,10 +159,12 @@ class LogRekamMedisController extends Controller
                 foreach( $information as $key => $value) {
                     if (is_object($information[$key])) {
                         $file = $request->file($key);
+                        $keyname = substr($key, 0, strlen($key)-5);
                         $filename = $file->getClientOriginalName();
                         $file->move(base_path('\public\images\RekamMedisImages'), $filename);
                         unset($information[$key]);
-                        $addNew = array($key => $filename);
+                        unset($information[$keyname]);
+                        $addNew = array($keyname => $filename);
                         $information = array_merge($information, $addNew);
                     }
                 }
