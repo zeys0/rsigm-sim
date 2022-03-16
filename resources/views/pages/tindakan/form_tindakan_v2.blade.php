@@ -171,6 +171,7 @@
         this.value = 0;
         $('#nama_tindakan').replaceWith('<select id="tindakan_id" name="tindakan_id" class="form-control input-full required select2" style="width: 100%;" onchange="spesialis()"> @foreach($tindakanList as $tindakanList1) <option value="{{ $tindakanList1->id }}">{{ $tindakanList1->tindakan }}</option> @endforeach </select> ')
         $("#biaya-tindakan").attr("readonly", true);
+        $('#tindakan_id').val(null).trigger('change');
         $('.select2').select2({
           placeholder: {
             text: 'Select an option',
