@@ -1,6 +1,16 @@
 <div class="col-12">
   <input type="hidden" name="log_id" value="{{$riwayatPasien->log_id}}">
   <input type="hidden" name="unit_id" value="{{$riwayatPasien->unit_id}}">
+  @if($riwayatPasien->unit_id == 6)
+  <div class="form-group form-inline">
+    <div  class="form-check">
+      <label class="form-check-label col-md-12 col-12">
+        <input class="form-check-input" id="custom_tindakan" type="checkbox" />
+        <span class="form-check-sign">Custom Tindakan</span>
+      </label>
+    </div>
+  </div>
+  @endif
   <div class="form-group form-inline">
     <label class="col-form-label col-md-3 col-12" style="text-align: left;">Layanan / Tindakan</label>
     <div class="col-md-9 col-12">
@@ -28,6 +38,8 @@
         </div>
       </div>
     </div>
+  @elseif ($riwayatPasien->unit_id==6)
+  <input type="hidden" id="tenaga_medis_id" name="tenaga_medis_id[]" class="tenaga-medis-utama" value="">
   @else
     <div class="form-group form-inline">
       <label class="col-form-label col-md-3 col-12" style="text-align: left;">Tenaga Medis</label>
@@ -77,7 +89,7 @@
   </div>
 </div>
 <div class="col-12">
-  <button type="button" class="btn btn-success float-right" onclick="submit_form('form');" style="margin-right: 20px;" @if($status == 'Done') disabled="disabled" @endif>Simpan Tindakan</button>
+  <button type="button" class="btn btn-success float-right" onclick="simpanRekamMedis();" style="margin-right: 20px;" @if($status == 'Done') disabled="disabled" @endif>Simpan Tindakan</button>
 </div>
 <div class="col-12">
   <div class="dropdown-divider"></div>
@@ -91,9 +103,8 @@
           <thead>
             <th>Tanggal</th>
             <th>Tindakan</th>
-            <th>Tenaga Medis</th>
-            <th>Biaya</th>
-            <th>
+            <th class="text-right" style="width: 150px;">Biaya</th>
+            <th class="text-center" style="width: 50px;">
               <i class="icon-grid"></i>
             </th>
           </thead>
@@ -107,14 +118,8 @@
             <tr>
               <td style="width: 130px;">{{ date('Y-m-d H:i', strtotime($dataDetail->created_at)) }}</td>
               <td>{{ $dataDetail->nama_tindakan }} (*{{ $dataDetail->jumlah }})</td>
-              <td>
-                @foreach ($dataDetail->tenaga_medis as $tenagaMedis)
-                  {{ $tenagaMedis->karyawan->name ?? 'Data belum tersedia' }}  ({{ $tenagaMedis->sebagai }})<br>
-                @endforeach
-              </td>
               <td style="text-align: right;">{{ number_format($dataDetail->total_tarif != 0 ? $dataDetail->total_tarif : $dataDetail->tarif_pembulatan, 0, ',', '.') }}</td>
               <td class="text-center">
-                <!-- delete tindakan button -->
                 <button type="button" @if(strtolower($status) != 'done') onclick="deleteTindakan({{$dataDetail->id}})" @endif class="btn btn-danger btn-xs" @if(strtolower($status) == 'done') disabled='disabled' @endif><i class="icon-trash"></i></button>
               </td>
               @php
@@ -128,12 +133,15 @@
             @endforeach
 
             <tr>
-              <td colspan="3" style="text-align: right; font-weight: bold; font-size: 18px;">Total :</td>
-              <td colspan="2" style="text-align: right; font-weight: bold; font-size: 18px; width: 220px;"> <strong>Rp. {{ number_format($total, 0 ,',', '.') }} </strong></td>
+              <td colspan="2" style="text-align: right; font-weight: bold; font-size: 18px;">Total :</td>
+              <td style="text-align: right; font-weight: bold; font-size: 18px; width: 150px;"> <strong>Rp. {{ number_format($total, 0 ,',', '.') }} </strong></td>
+              <th class="text-center" style="width: 50px;">
+                <i class="icon-grid"></i>
+              </th>
             </tr>
           </tbody>
         </table>
-        ini Versi 2
+        <span style="position: absolute; font-size: 10px; right: 13px; bottom: -8px; color: #b9b0b0;">Page Tindakan v.2</span>
       </div>
     </div>
   </div>
@@ -143,6 +151,35 @@
 <script>
   $(document).ready(function () {
     $('#tindakan_id').val(null).trigger('change');
+
+    $('.select2').select2({
+      placeholder: {
+        text: 'Select an option',
+        allowClear: true,
+      },
+    });
+    $('.select2').trigger('change');
+
+    $('#custom_tindakan').on('click', function () {
+      if (this.checked) {
+        console.log('check passed');
+        this.value = 1;
+        $('#tindakan_id').select2('destroy');
+        $('#tindakan_id').replaceWith('<input type="text" id="nama_tindakan" name="nama_tindakan" class="form-control input-full required" placeholder="Tindakan" style="font-weight: bold;"/>');
+        $("#biaya-tindakan").attr("readonly", false).val(0);
+      } else {
+        this.value = 0;
+        $('#nama_tindakan').replaceWith('<select id="tindakan_id" name="tindakan_id" class="form-control input-full required select2" style="width: 100%;" onchange="spesialis()"> @foreach($tindakanList as $tindakanList1) <option value="{{ $tindakanList1->id }}">{{ $tindakanList1->tindakan }}</option> @endforeach </select> ')
+        $("#biaya-tindakan").attr("readonly", true);
+        $('.select2').select2({
+          placeholder: {
+            text: 'Select an option',
+            allowClear: true,
+          },
+        });
+        $('.select2').trigger('change');
+      }
+    });
   });
 
   function addKaryawanList(targetAppend) {
@@ -180,8 +217,9 @@
   };
 
   function spesialis() {
-    let tindakan = null;
-    let tenagaMedis = null;
+    let tindakan = $('#tindakan_id').val();
+    let tenagaMedis = $('.tenaga-medis-utama').val();
+
     if(tindakan == null || tenagaMedis == null) {
       // nothing
     } else {

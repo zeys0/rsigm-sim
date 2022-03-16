@@ -111,6 +111,10 @@
         .hidden {
             display: none;
         }
+
+        .drawer {
+          cursor: url("{{ asset('/images/pencil_32.png') }}"), auto;
+        }
     </style>
     @yield("css")
 </head>

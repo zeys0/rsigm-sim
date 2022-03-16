@@ -52,8 +52,10 @@ Route::group(
                 Route::post('/update', 'LogRekamMedisController@update');
                 Route::post('/create', 'LogRekamMedisController@store');
                 Route::get('detail/{id}', 'LogRekamMedisController@show');
-                // Route::get('antrianUnit/{id}', 'LogRekamMedisController@show');
                 Route::get('/{id}', 'LogRekamMedisController@index');
+                Route::get('/unit/{id_unit}', 'LogRekamMedisController@kunjunganPerUnit');
+                Route::post('/unit/kunjunganDataPerUnit', 'LogRekamMedisController@kunjunganDataPerUnit');
+                Route::get('/unit/detail/{id}', 'LogRekamMedisController@showUnit');
             }
         );
 

@@ -10,29 +10,6 @@
                     "class": "readonly"
                 },
                 {
-                    "type": "description_image",
-                    "options": [
-                        {
-                            "src": "/images/othododonik_upper.png",
-                            "col": "6"
-                        },
-                        {
-                            "src": "/images/othododonik_lower.png",
-                            "col": "6"
-                        }
-                    ]
-                },
-                {
-                    "type": "textarea",
-                    "label": "Color for Upper",
-                    "name": "form_order_color_upper"
-                },
-                {
-                    "type": "textarea",
-                    "label": "Color for Lower",
-                    "name": "form_order_color_lower"
-                },
-                {
                     "label": "Jenis Pekerjaan",
                     "type": "radio",
                     "name": "form_order_jenis_pekerjaan",
@@ -60,7 +37,7 @@
                     ]
                 },
                 {
-                    "label": "Catatan Lainnya Khusus Jenis Pekerjaan",
+                    "label": "Jenis Pekerjaan Lain-lain",
                     "type": "input",
                     "name": "jenis_pekerjaan_lainnya"
                 },
@@ -68,6 +45,23 @@
                     "type": "textarea",
                     "label": "Instruksi Khusus",
                     "name": "form_order_instruksi_khusus"
+                },
+                {
+                    "type": "canvas_drawer",
+                    "label": "Design Case Order",
+                    "name": "case_order_image",
+                    "width" : 500,
+                    "height" : 300
+                },
+                {
+                    "type": "input",
+                    "label": "Color Upper",
+                    "name": "form_order_color_upper"
+                },
+                {
+                    "type": "input",
+                    "label": "Color Lower",
+                    "name": "form_order_color_lower"
                 }
             ]
         ]
@@ -148,9 +142,20 @@
         "content": [
             [
                 {
+                    "type": "input",
+                    "label": "Tanggal Pembayaran",
+                    "name": "pembayaran_tanggal_pembayaran",
+                    "class": "tanggal"
+                },
+                {
+                    "type": "textarea",
+                    "label": "Keterangan Pembayaran",
+                    "name": "pembayaran_keterangan"
+                },
+                {
                     "type": "image_v2",
-                    "label": "Gambar Radiologi (Max 8MB)",
-                    "name": "lab_dental_image"
+                    "label": "Bukti Pembayaran (max 8MB)",
+                    "name": "pembayaran_image"
                 }
             ]
         ]
