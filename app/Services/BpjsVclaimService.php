@@ -90,8 +90,11 @@ class BpjsVclaimService
             )
         );
         $createdSep = $this->requestPostBpjs('SEP/2.0/insert', $requestBody);
-        dd($createdSep);
-        return $this->bpjsVclaimRepository->create($idPendaftaran, $createdSep);
+        if ($createdSep['code']==200) {
+            return $this->bpjsVclaimRepository->create($idPendaftaran, $createdSep);
+        } else {
+            return $createdSep;
+        }
     }
 
     /**
@@ -103,17 +106,43 @@ class BpjsVclaimService
      */
     public function createRencanaKontrol($request)
     {
-        $tanggal = date('Y-m-d', strtotime($request->tanggal_kontrol));
         $requestBody = array(
             "request" => array(
                 "noSEP" => $request->no_sep,
-                "tglRencanaKontrol" => $tanggal,
+                "tglRencanaKontrol" => date('Y-m-d', strtotime($request->tanggal_kontrol)),
                 "kodeDokter" => $request->dpjp_bpjs,
                 "poliKontrol" => $request->poli_bpjs,
                 "user" => env('BPJS_CONS_ID')
             )
         );
         $getRencanaKontrol = $this->requestPostBpjs('/RencanaKontrol/insert', $requestBody);
+        if ($getRencanaKontrol['code']==200) {
+            return $this->bpjsVclaimRepository->createRencanaKontrol($request->log_pendaftaran_id, $getRencanaKontrol);
+        } else {
+            return $getRencanaKontrol;
+        }
+    }
+
+    /**
+     * Fungsi untuk membuat sep bpjs
+     *
+     * @param object $request data return dari API BPJS VClaim
+     *
+     * @return mixed
+     */
+    public function putRencanaKontrol($request)
+    {
+        $requestBody = array(
+            "request" => array(
+                "noSuratKontrol" => $request->no_surat_kontrol,
+                "noSEP" => $request->no_sep,
+                "tglRencanaKontrol" => date('Y-m-d', strtotime($request->tanggal_kontrol)),
+                "kodeDokter" => $request->dpjp_bpjs,
+                "poliKontrol" => $request->poli_bpjs,
+                "user" => env('BPJS_CONS_ID')
+            )
+        );
+        $getRencanaKontrol = $this->requestPutBpjs('/RencanaKontrol/insert', $requestBody);
         return $this->bpjsVclaimRepository->createRencanaKontrol($request->log_pendaftaran_id, $getRencanaKontrol);
     }
 

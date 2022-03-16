@@ -73,6 +73,33 @@ class BpjsVclaimRepository
     /**
      * Fungsi untuk membuat SepBpjs
      *
+     * @param mixed $idPendaftaran menerima id pendaftaran dari log pendaftaran
+     * @param array $data          return object dari API BPJS CreateSEP
+     *
+     * @return object
+     */
+    public function updateRencanaKontrol($idPendaftaran, array $data)
+    {
+        $created = SepBpjsRencanaKontrol::create(
+            [
+                'log_pendaftaran_id' => $idPendaftaran,
+                'noSuratKontrol' => $data['data']['noSuratKontrol'],
+                'tglRencanaKontrol' => $data['data']['tglRencanaKontrol'],
+                'namaDokter' => $data['data']['namaDokter'],
+                'noKartu' => $data['data']['noKartu'],
+                'nama' => $data['data']['nama'],
+                'kelamin' => $data['data']['kelamin'],
+                'tglLahir' => $data['data']['tglLahir'],
+                'namaDiagnosa' => $data['data']['namaDiagnosa'],
+                'response' => json_encode($data)
+            ]
+        );
+        return $created;
+    }
+
+    /**
+     * Fungsi untuk membuat SepBpjs
+     *
      * @param mixed $idRencanaKontrol menerima id pendaftaran dari log pendaftaran
      *
      * @return object
