@@ -118,7 +118,7 @@ class BpjsVclaimService
                         "penanggungJawab" => ""
                     ),
                     "noMR" => $request->noRM,
-                    "catatan" => "",
+                    "catatan" => $request->catatan,
                     "diagAwal" => $request->diagnosa_bpjs,
                     "poli" => array(
                         "tujuan" => $request->poli_sep,
@@ -158,7 +158,8 @@ class BpjsVclaimService
                 [
                     'diagnosa' => $request->diagnosa_bpjs,
                     'poli' => $request->poli_sep,
-                    'noMr' => $request->noRM
+                    'noMr' => $request->noRM,
+                    'catatan' => $request->catatan
                 ]
             );
         }

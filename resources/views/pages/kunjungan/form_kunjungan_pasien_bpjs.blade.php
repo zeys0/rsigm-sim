@@ -325,6 +325,13 @@
               </select>
             </div>
           </div>
+          <div class="form-group form-inline">
+            <label class="col-md-4 col-form-label" style="text-align: left;">Catatan</label>
+            <div class="col-md-8 p-0">
+              <textarea id="catatan" name="catatan" class="form-control input-full" placeholder="Catatan" rows="3"
+                required data-parsley-errors-messages-disabled></textarea>
+            </div>
+          </div>
         </form>
       </div>
       <div class="modal-footer">
