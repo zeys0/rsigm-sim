@@ -1210,7 +1210,7 @@
       $.ajax({
         type: 'ajax',
         method: 'GET',
-        url: '{{ url("/bpjsService/cariDPJP") }}',
+        url: '{{ url("/bpjsService/cariDpjp") }}',
         data: {
           'tglSep': tanggal.toLocaleString('sv').substr(0, 10), //YYYY-mm-dd
           'poli_bpjs': $('#poli_bpjs').val()

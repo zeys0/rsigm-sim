@@ -205,7 +205,7 @@ class BpjsVclaimController extends Controller
         dd($getSep);
     }
 
-    public function getDPJP(Request $request)
+    public function getDpjp(Request $request)
     {
         $getDPJP = $this->requestGetBpjs('/referensi/dokter/pelayanan/2/tglPelayanan/' . $request->tglSep . '/Spesialis/' . $request->poli_bpjs);
         return response()->json($getDPJP);
@@ -246,7 +246,7 @@ class BpjsVclaimController extends Controller
         return $getData;
     }
 
-    public function checkSEP($param)
+    public function checkSep($param)
     {
         $cekSEP = $this->requestGetBpjs('SEP/' . $param);
         if ($cekSEP['code'] == '201') {
@@ -258,7 +258,7 @@ class BpjsVclaimController extends Controller
         } else {
             $response = array(
                 'status' => true,
-                'message' => '',
+                'message' => $cekSEP['message'],
                 'note' => '',
             );
         }

@@ -536,8 +536,7 @@
       $.ajax({
         type: 'ajax',
         method: 'GET',
-        // url: '{{ url("/bpjsService/cariDPJP") }}/' + $('#poli_sep').val(),
-        url: '{{ url("/bpjsService/cariDPJP") }}',
+        url: '{{ url("/bpjsService/cariDpjp") }}',
         data: {
           'tglSep': $('#tglSep').val(),
           'poli_bpjs': $('#poli_sep').val()
@@ -590,7 +589,7 @@
     $.ajax({
       type: "ajax",
       method: 'GET',
-      url: "{{ url('/bpjsService/checkSEP') }}/" + $('#no_sep').val(),
+      url: "{{ url('/bpjsService/checkSep') }}/" + $('#no_sep').val(),
       success: function (response) {
         if (response.status == false) {
           $('#overlay').hide();

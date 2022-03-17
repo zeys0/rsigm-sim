@@ -839,10 +839,10 @@ Route::group(
                 Route::get('cariKabupaten/{param}', 'BpjsVclaimController@getKabupaten');
                 Route::get('cariKecamatan/{param}', 'BpjsVclaimController@getKecamatan');
                 Route::get('cariDokter/{param}', 'BpjsVclaimController@getDokter');
-                Route::get('cariDPJP', 'BpjsVclaimController@getDPJP');
+                Route::get('cariDpjp', 'BpjsVclaimController@getDpjp');
                 Route::get('cariDpjpRencanaKontrol', 'BpjsVclaimController@getDpjpRencanaKontrol');
                 Route::get('cariSepPeserta/{param}', 'BpjsVclaimController@getSep');
-                Route::get('checkSEP/{param}', 'BpjsVclaimController@checkSEP');
+                Route::get('checkSep/{param}', 'BpjsVclaimController@checkSep');
                 Route::put('updateSep', 'BpjsVclaimController@updateSep');
                 Route::get('deleteSepPeserta', 'BpjsVclaimController@deleteSep');
                 Route::get('deleteSepPesertaManual/{param}', 'BpjsVclaimController@deleteSepManual');
