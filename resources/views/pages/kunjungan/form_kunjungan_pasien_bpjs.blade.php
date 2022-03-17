@@ -413,14 +413,16 @@
         if (response.status == true) {
           swal({
             title: response.message,
-            type: 'success',
-            icon: 'success'
+            icon: 'success',
+            text: response.note
+          }).then((Confirm) => {
+            window.location.reload();
           });
         } else {
           swal({
             title: response.message,
-            type: 'error',
-            icon: 'error'
+            icon: 'error',
+            text: response.note
           });
         }
         $('#overlay').hide();

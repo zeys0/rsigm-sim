@@ -268,12 +268,21 @@ class BpjsVclaimController extends Controller
     public function updateSep(Request $request)
     {
         $updated = $this->bpjsVclaimService->updateBpjsVclaim($request);
-        $response = array(
-            'status' => true,
-            'message' => 'data berhasil diedit',
-            'note' => '',
-            'data' => $updated
-        );
+        if($updated['code'] == '201') {
+            $response = array(
+                'status' => false,
+                'message' => 'Data gagal diedit',
+                'note' => $updated['message'],
+                'data' => $updated
+            );
+        } else {
+            $response = array(
+                'status' => true,
+                'message' => 'data berhasil diedit',
+                'note' => '',
+                'data' => $updated
+            );
+        }
         return response()->json($response);
     }
 
