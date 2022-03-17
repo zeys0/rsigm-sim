@@ -10,9 +10,6 @@
                     "class": "readonly"
                 },
                 {
-                    "type": "tabs.tab_content_odontogram_lab_dental"
-                },
-                {
                     "type": "column_title",
                     "label": "Type of work"
                 },
@@ -146,6 +143,9 @@
                             "value": "finish"
                         }
                     ]
+                },
+                {
+                    "type": "tabs.tab_content_odontogram_lab_dental"
                 },
                 {
                     "label": "Framework Selection",
