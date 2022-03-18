@@ -1,7 +1,7 @@
 <div class="form-group form-inline form-check">
   <label class="col-md-4 col-form-label" style="text-align: left;">{{ $label }}</label>
   <div class="col-md-8">
-    <img id="{{ $name . '_preview' }}" src="" style="border: 1px solid black; width: 100%; height: auto;">
+    <img id="{{ $name . '_preview' }}" src="{{ ($value!=null ? $value : asset('/images/' . $image)) }}" style="border: 1px solid black; width: 100%; height: auto;">
     <br>
     <input type="hidden" id="{{ $name }}" name="{{ $name }}" value="{{ $value }}">
     <button type="button" class="btn btn-sm" style="border: solid 1px black; margin-top: 5px; font-weight: bold; background-color: white;" data-toggle="modal" data-target="#myModal">Edit Gambar</button>
@@ -27,8 +27,8 @@
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Batal</button>
-            <button type="button" class="btn btn-warning pull-left" onclick="erase()">Bersihkan</button>
-              <button type="button" class="btn btn-success" data-dismiss="modal" onclick="save()">Simpan</button>
+            <button type="button" class="btn btn-warning pull-left" onclick="erase();">Bersihkan</button>
+              <button type="button" class="btn btn-success" data-dismiss="modal" onclick="save();">Simpan</button>
           </div>
       </div>
   </div>
@@ -47,32 +47,31 @@
       y = 2;
 
   function init() {
-    document.getElementById("{{ $name . '_preview' }}").src = '{{ $value }}';
-      canvas = document.getElementById('can');
-      canvasDrawer = canvas.getContext("2d");
+    canvas = document.getElementById('can');
+    canvasDrawer = canvas.getContext("2d");
 
-      var img = new Image;
+    var img = new Image;
 
-      img.src = "{{ asset('/images/orthodontik-lepasan.png') }}"
-      img.onload = function () {
-        canvasDrawer.drawImage(img, (canvas.width / 2) - (img.width / 2), 0, img.width, canvas.height);
-      }
+    img.src = "{{ asset('/images/' . $image) }}"
+    img.onload = function () {
+      canvasDrawer.drawImage(img, (canvas.width / 2) - (img.width / 2), 0, img.width, canvas.height);
+    }
 
-      w = canvas.width;
-      h = canvas.height;
+    w = canvas.width;
+    h = canvas.height;
 
-      canvas.addEventListener("mousemove", function (e) {
-          findxy('move', e)
-      }, false);
-      canvas.addEventListener("mousedown", function (e) {
-          findxy('down', e)
-      }, false);
-      canvas.addEventListener("mouseup", function (e) {
-          findxy('up', e)
-      }, false);
-      canvas.addEventListener("mouseout", function (e) {
-          findxy('out', e)
-      }, false);
+    canvas.addEventListener("mousemove", function (e) {
+        findxy('move', e)
+    }, false);
+    canvas.addEventListener("mousedown", function (e) {
+        findxy('down', e)
+    }, false);
+    canvas.addEventListener("mouseup", function (e) {
+        findxy('up', e)
+    }, false);
+    canvas.addEventListener("mouseout", function (e) {
+        findxy('out', e)
+    }, false);
   }
 
   function color(obj) {
@@ -127,7 +126,6 @@
     document.getElementById("{{ $name . '_preview' }}").src = dataURL;
     console.log(dataURL);
     document.getElementById("{{ $name }}").style.display = "inline";
-
     document.getElementById('{{ $name }}').value = canvas.toDataURL('image/png');
   }
 
@@ -180,3 +178,10 @@
 
   init();
 </script>
+
+@if($value==null)
+  <script>
+    init();
+    save();
+  </script>
+@endif

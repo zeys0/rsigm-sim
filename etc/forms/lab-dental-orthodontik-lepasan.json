@@ -37,7 +37,8 @@
                     ]
                 },
                 {
-                    "label": "Jenis Pekerjaan Lain-lain",
+                    "label": "",
+                    "placeholder": "Lainnya",
                     "type": "input",
                     "name": "jenis_pekerjaan_lainnya"
                 },
@@ -50,6 +51,7 @@
                     "type": "canvas_drawer",
                     "label": "Design Case Order",
                     "name": "case_order_image",
+                    "image": "orthodontik-lepasan.png",
                     "width" : 500,
                     "height" : 300
                 },

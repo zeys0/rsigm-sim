@@ -13,7 +13,9 @@
       'multiple' => $formItem['multiple'] ?? null,
       'class' => $formItem['class'] ?? null,
       'width' => $formItem['width'] ?? null,
-      'height' => $formItem['height'] ?? null
+      'height' => $formItem['height'] ?? null,
+      'image' => $formItem['image'] ?? null,
+
     ])
   @endforeach
 </div>

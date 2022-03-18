@@ -10,9 +10,6 @@
                     "class": "readonly"
                 },
                 {
-                    "type": "tabs.tab_content_odontogram_lab_dental"
-                },
-                {
                     "type": "column_title",
                     "label": "Type of work"
                 },
@@ -123,7 +120,8 @@
                 },
                 {
                     "type": "input",
-                    "label": "Catatan Lainnya Khusus Other",
+                    "label": "",
+                    "placeholder": "Lainnya",
                     "name": "type_of_work_other"
                 },
                 {
@@ -146,6 +144,22 @@
                             "value": "finish"
                         }
                     ]
+                },
+                {
+                    "type": "input",
+                    "label": "VITA",
+                    "name": "vita"
+                },
+                {
+                    "type": "tabs.tab_content_odontogram_lab_dental"
+                },
+                {
+                    "type": "canvas_drawer",
+                    "label": "",
+                    "name": "case_order_image",
+                    "image": "gigi-full.png",
+                    "width" : 500,
+                    "height" : 300
                 },
                 {
                     "label": "Framework Selection",
@@ -222,13 +236,26 @@
                 },
                 {
                     "type": "input",
-                    "label": "Catatan Lainnya Khusus Attached",
-                    "name": "form_order_instruksi"
+                    "label": "",
+                    "placeholder": "Attached lainnya",
+                    "name": "attached_lainnya_1"
+                },
+                {
+                    "type": "input",
+                    "label": "",
+                    "placeholder": "Attached lainnya",
+                    "name": "attached_lainnya_2"
+                },
+                {
+                    "type": "input",
+                    "label": "",
+                    "placeholder": "Attached lainnya",
+                    "name": "attached_lainnya_3"
                 },
                 {
                     "type": "textarea",
                     "label": "Instruksi",
-                    "name": "form_order_instruksi"
+                    "name": "instruksi"
                 }
             ]
         ]
