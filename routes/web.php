@@ -860,6 +860,7 @@ Route::group(
                 Route::post('hapus', 'KunjunganController@delete');
                 Route::get('dataDetail/{id?}', 'BpjsVclaimController@dataDetail');
                 Route::post('rencanaKontrol/insert', 'BpjsVclaimController@postRencanaControl');
+                Route::put('rencanaKontrol/update', 'BpjsVclaimController@putRencanaControl');
                 Route::post('rencanaKontrol/delete', 'BpjsVclaimController@deleteRencanaControl');
             }
         );

@@ -186,6 +186,11 @@
                       <td>{{ $dataKontrol->namaDokter }}</td>
                       <td style="width: 50px; text-align: center;">
                         <div class="btn-group">
+                          <button class="btn btn-xs btn-warning" id="btn-ubah-suratKontrol" data-nosuratkontrol="{{ $dataKontrol->noSuratKontrol }}"
+                            data-no_sep="{{ $dataKontrol->noSep }}"
+                            data-tglrencanakontrol="{{ $dataKontrol->tglRencanaKontrol }}">
+                            <i class="icon-note"></i>
+                          </button>
                           <button class="btn btn-xs btn-danger" id="btn-delete" data-id="{{ $dataKontrol->noSuratKontrol }}">
                             <i class="icon-trash"></i>
                           </button>
@@ -227,6 +232,7 @@
         <form id="form-rencana-kontrol" data-parsley-validate method="POST" action="{{ action('BpjsVclaimController@postRencanaControl') }}">
           {{ csrf_field() }} {{ method_field('POST') }}
           <input id="id" name="id" type="hidden">
+          <div id="add-no-surat"></div>
             <div class="form-group form-inline">
               <label class="col-md-4">No. SEP</label>
               <input type="hidden" id="no_sep" name="no_sep" value="{{ $sep->noSep }}">
@@ -345,6 +351,12 @@
 
 @push('javascript')
 <script type="text/javascript">
+  $(document).ready(function () {
+    $("#modal-rencana-kontrol").on("hidden.bs.modal", function () {
+      $("#add-no-surat").html("");
+    });
+  });
+
   $('.readonly').attr('disabled', 'disabled');
 
   $('#btn-rencana-kontrol').on('click', function() {
@@ -672,6 +684,22 @@
         swal.close();
       }
     });
+  });
+
+  $('#tabel-kontrol').on('click', '#btn-ubah-suratKontrol', function () {
+    console.log($(this).data('nosuratkontrol'));
+    var fieldSurat = '<div class="form-group form-inline">' +
+                    '<label class="col-md-4"> No.Surat Kontrol</label>' +
+                    '<input type="hidden" id="noSuratKontrol" name="no_surat_kontrol" value="'+ $(this).data('nosuratkontrol') +'">' +
+                    '<input type="text" class="col-md-8 form-control input-full readonly" value="' + $(this).data('nosuratkontrol') + '" readonly>' +
+                  '</div>';
+    $('#modal-title').html('Ubah Rencana Kontrol');
+    $('#form-rencana-kontrol').attr('action', '{{ action("BpjsVclaimController@putRencanaControl") }}');
+    $('#tanggal_kontrol').val($(this).data('tglrencanakontrol'));
+    $('#add-no-surat').append(fieldSurat);
+    $("input[name='_method']").val("PUT");
+    $('#form-rencana-kontrol').parsley().validate();
+    $('#modal-rencana-kontrol').modal('show');
   });
 </script>
 @endpush
