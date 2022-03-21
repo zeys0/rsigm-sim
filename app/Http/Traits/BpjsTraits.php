@@ -61,6 +61,7 @@ trait BpjsTraits
             $body = json_encode($request);
             curl_setopt($ch, CURLOPT_URL, env('BPJS_BASE_URL').$suburl);
             curl_setopt($ch, CURLOPT_USERAGENT, 'Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.13) Gecko/20080311 Firefox/2.0.0.13');
+            curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "PUT");
             curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
             curl_setopt(
                 $ch,
@@ -68,15 +69,14 @@ trait BpjsTraits
                 [
                     'Content-Type: Application/x-www-form-urlencoded',
                     'Accept: application/json',
+                    'X-HTTP-Method-Override: PUT',
                     'X-cons-id:' . env('BPJS_CONS_ID'),
                     'X-timestamp:' . $xTimestamp,
                     'X-signature:' . $this->createSign($xTimestamp, env('BPJS_CONS_ID')),
                     'user_key:' .env('BPJS_USER_KEY')
                 ]
             );
-            curl_setopt($ch, CURLOPT_POST, true);
             curl_setopt($ch, CURLOPT_POSTFIELDS, $body);
-            curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "PUT");
             $output = curl_exec($ch);
             curl_close($ch);
             return $this->responseDataBpjs(json_decode($output), $xTimestamp);

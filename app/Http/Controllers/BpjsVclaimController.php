@@ -205,9 +205,9 @@ class BpjsVclaimController extends Controller
         dd($getSep);
     }
 
-    public function getDPJP($kodeLayanan)
+    public function getDpjp(Request $request)
     {
-        $getDPJP = $this->requestGetBpjs('/referensi/dokter/pelayanan/2/tglPelayanan/' . date('Y-m-d') . '/Spesialis/' . $kodeLayanan);
+        $getDPJP = $this->requestGetBpjs('/referensi/dokter/pelayanan/2/tglPelayanan/' . $request->tglSep . '/Spesialis/' . $request->poli_bpjs);
         return response()->json($getDPJP);
     }
 
@@ -244,6 +244,46 @@ class BpjsVclaimController extends Controller
 
         }
         return $getData;
+    }
+
+    public function checkSep($param)
+    {
+        $cekSEP = $this->requestGetBpjs('SEP/' . $param);
+        if ($cekSEP['code'] == '201') {
+            $response = array(
+                'status' => false,
+                'message' => $cekSEP['message'],
+                'note' => '',
+            );
+        } else {
+            $response = array(
+                'status' => true,
+                'message' => $cekSEP['message'],
+                'note' => '',
+            );
+        }
+        return response()->json($response);
+    }
+
+    public function updateSep(Request $request)
+    {
+        $updated = $this->bpjsVclaimService->updateBpjsVclaim($request);
+        if($updated['code'] == '201') {
+            $response = array(
+                'status' => false,
+                'message' => 'Data gagal diedit',
+                'note' => $updated['message'],
+                'data' => $updated
+            );
+        } else {
+            $response = array(
+                'status' => true,
+                'message' => 'data berhasil diedit',
+                'note' => '',
+                'data' => $updated
+            );
+        }
+        return response()->json($response);
     }
 
     public function deleteSep(Request $request)

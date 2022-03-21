@@ -1206,10 +1206,15 @@
     });
 
     $('#poli_bpjs').on('change', function() {
+      var tanggal = new Date;
       $.ajax({
         type: 'ajax',
         method: 'GET',
-        url: '{{ url("/bpjsService/cariDPJP") }}/' + $('#poli_bpjs').val(),
+        url: '{{ url("/bpjsService/cariDpjp") }}',
+        data: {
+          'tglSep': tanggal.toLocaleString('sv').substr(0, 10), //YYYY-mm-dd
+          'poli_bpjs': $('#poli_bpjs').val()
+        },
         async: true,
         success: function (response) {
           if (response.code==200) {

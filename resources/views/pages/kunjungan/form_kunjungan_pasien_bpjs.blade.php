@@ -202,7 +202,7 @@
           <div class="col-12 row">
             <div class="col-12">
                 <button type="button" class="btn btn-default" onclick="history.back();">Kembali</button>
-                <button type="button" class="btn btn-primary" onclick="editSep();">Edit SEP</button>
+                <button type="button" class="btn btn-primary" onclick="checkSep();">Edit SEP</button>
                 <button type="button" class="btn btn-danger" onclick="hapusSep();">Hapus SEP</button>
                 <button type="button" id="btn-rencana-kontrol" class="btn btn-success float-right">Buat Rencana Kontrol</button>
             </div>
@@ -273,6 +273,74 @@
     </div>
   </div>
 </div>
+
+<!-- Modal Edit SEP -->
+<div class="modal" id="modal-edit-sep">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div id="header-modal" class="modal-header">
+        <h5 class="modal-title" id="modal-title">Edit SEP</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="form-edit-sep" data-parsley-validate method="POST"
+          action="{{ action('BpjsVclaimController@updateSep') }}">
+          {{ csrf_field() }} {{ method_field('PUT') }}
+          <input id="id" name="id" type="hidden">
+          <div class="form-group form-inline">
+            <label class="col-md-4">No. SEP</label>
+            <input type="hidden" id="noSep" name="noSep" value="{{ $sep->noSep }}">
+            <input type="text" class="col-md-8 form-control input-full readonly" value="{{ $sep->noSep }}" readonly>
+          </div>
+          <div class="form-group form-inline">
+            <label class="col-md-4">Tgl. SEP</label>
+            <input type="hidden" id="tglSep" name="tglSep" value="{{ $sep->tglSep }}">
+            <input type="text" class="col-md-8 form-control input-full readonly" value="{{ $sep->tglSep }}" readonly>
+          </div>
+          <div class="form-group form-inline">
+            <label class="col-md-4">No. RM</label>
+            <input type="hidden" id="noRM" name="noRM" value="{{ $sep->pendaftaran->pasien->nomor_rm }}">
+            <input type="text" class="col-md-8 form-control input-full readonly" value="{{ $sep->pendaftaran->pasien->nomor_rm }}" readonly>
+          </div>
+          <div class="form-group form-inline">
+            <label class="col-md-4 col-form-label" style="text-align: left;">Diagnosa</label>
+            <div class="col-md-8 p-0">
+              <select id="diagnosa_bpjs" name="diagnosa_bpjs" class="form-control" style="width: 100%;">
+              </select>
+            </div>
+          </div>
+          <div class="form-group form-inline">
+            <label class="col-md-4 col-form-label" style="text-align: left;">Poli</label>
+            <div class="col-md-8 p-0">
+              <select id="poli_sep" name="poli_sep" class="form-control" style="width: 100%;">
+              </select>
+            </div>
+          </div>
+          <div class="form-group form-inline">
+            <label class="col-md-4 col-form-label" style="text-align: left;">DPJP</label>
+            <div class="col-md-8 p-0">
+              <select id="dpjpLayan" name="dpjpLayan" class="form-control select2" style="width: 100%;">
+              </select>
+            </div>
+          </div>
+          <div class="form-group form-inline">
+            <label class="col-md-4 col-form-label" style="text-align: left;">Catatan</label>
+            <div class="col-md-8 p-0">
+              <textarea id="catatan" name="catatan" class="form-control input-full" placeholder="Catatan" rows="3"
+                required data-parsley-errors-messages-disabled></textarea>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-warning" data-dismiss="modal">Batal</button>
+        <button id="btn-simpan-sep" type="button" class="btn btn-success">Simpan</button>
+      </div>
+    </div>
+  </div>
+</div>
 @endsection
 
 @push('javascript')
@@ -338,6 +406,38 @@
     // }
   });
 
+  $('#btn-simpan-sep').on('click', function () {
+    $('#overlay').show();
+    $('#form-edit-sep').ajaxForm({
+      success: function (response) {
+        if (response.status == true) {
+          swal({
+            title: response.message,
+            icon: 'success',
+            text: response.note
+          }).then((Confirm) => {
+            window.location.reload();
+          });
+        } else {
+          swal({
+            title: response.message,
+            icon: 'error',
+            text: response.note
+          });
+        }
+        $('#overlay').hide();
+      },
+      error: function () {
+        swal({
+          title: 'Edit Gagal',
+          type: 'error',
+          icon: 'error'
+        });
+        $('#overlay').hide();
+      }
+    }).submit();
+  });
+
   function createRencanaKontrol() {
     $.ajax({
         type: 'ajax',
@@ -397,9 +497,82 @@
     });
   }
 
-  function editSep() {
+  $('#diagnosa_bpjs').select2({
+    ajax: {
+      url: '{{ action("BpjsVclaimController@getDiagnosa") }}',
+      dataType: 'json',
+      delay: 250,
+      data: function (params) {
+        return {
+          q: params.term,
+          page: 100
+        };
+      },
+      processResults: function (data) {
+        return {
+          results: data.items
+        };
+      },
+      cache: true
+    },
+    placeholder: '-- Pilih Diagnosa --',
+    minimumInputLength: 3
+  });
 
-  }
+  $('#poli_sep').select2({
+    ajax: {
+      url: '{{ action("BpjsVclaimController@getPoli") }}',
+      dataType: 'json',
+      delay: 250,
+      data: function (params) {
+        return {
+          q: params.term,
+          page: 100
+        };
+      },
+      processResults: function (data) {
+        return {
+          results: data.items
+        };
+      },
+      cache: true
+    },
+    placeholder: '-- Pilih Poli --',
+    minimumInputLength: 3
+  });
+
+  $('#poli_sep').on('change', function () {
+      $.ajax({
+        type: 'ajax',
+        method: 'GET',
+        url: '{{ url("/bpjsService/cariDpjp") }}',
+        data: {
+          'tglSep': $('#tglSep').val(),
+          'poli_bpjs': $('#poli_sep').val()
+        },
+        async: true,
+        success: function (response) {
+          var addOption;
+          if (response.code == 200) {
+            for (let index = 0; index < response.data.list.length; index++) {
+              addOption = addOption + '<option value="' + response.data.list[index].kode + '">' + response.data.list[index].nama + '</option>';
+            }
+          } else {
+            addOption = '';
+            swal({
+              title: "DPJP tidak ditemukan.",
+              type: 'error',
+              icon: 'error',
+            });
+            console.log("DPJP tidak ditemukan.");
+          }
+          $('#dpjpLayan').html(addOption);
+        },
+        error: function () {
+          console.log("Error get DPJP");
+        }
+      });
+    });
 
   function hapusSep() {
     $('#overlay').show();
@@ -419,6 +592,33 @@
       }
     });
   };
+
+  function checkSep() {
+    $('#overlay').show();
+    $.ajax({
+      type: "ajax",
+      method: 'GET',
+      url: "{{ url('/bpjsService/checkSep') }}/" + $('#no_sep').val(),
+      success: function (response) {
+        if (response.status == false) {
+          $('#overlay').hide();
+          swal({
+            title: response.message,
+            text: response.note,
+            type: 'error',
+            icon: 'error',
+          });
+        } else {
+          $('#overlay').hide();
+          $('#modal-edit-sep').modal('show');
+        }
+      },
+      error: function (jqXHR, textStatus, errorThrown) {
+        console.log(textStatus, errorThrown);
+        $('#overlay').hide();
+      }
+    });
+  }
 
   $('#tabel-kontrol').on('click', '#btn-delete', function () {
     swal({

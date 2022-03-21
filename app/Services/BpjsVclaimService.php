@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Repositories\BpjsVclaimRepository;
 use App\Http\Traits\BpjsTraits;
+use App\SepBpjs;
 
 class BpjsVclaimService
 {
@@ -95,6 +96,74 @@ class BpjsVclaimService
         } else {
             return $createdSep;
         }
+    }
+
+    /**
+     * Fungsi untuk mengupdate sep bpjs
+     *
+     * @param object $request       data return dari API BPJS VClaim
+     *
+     * @return mixed
+     */
+    public function updateBpjsVclaim($request)
+    {
+        $requestBody = array(
+            "request" => array(
+                "t_sep" => array(
+                    "noSep" => $request->noSep,
+                    "klsRawat" => array(
+                        "klsRawatHak" => "",
+                        "klsRawatNaik" => "",
+                        "pembiayaan" => "",
+                        "penanggungJawab" => ""
+                    ),
+                    "noMR" => $request->noRM,
+                    "catatan" => $request->catatan,
+                    "diagAwal" => $request->diagnosa_bpjs,
+                    "poli" => array(
+                        "tujuan" => $request->poli_sep,
+                        "eksekutif" => "0"
+                    ),
+                    "cob" => array(
+                        "cob" => "0"
+                    ),
+                    "katarak" => array(
+                        "katarak" => "0"
+                    ),
+                    "jaminan" => array(
+                        "lakaLantas" => "0",
+                        "penjamin" => array(
+                            "tglKejadian" => "",
+                            "keterangan" => "",
+                            "suplesi" => array(
+                                "suplesi" => "0",
+                                "noSepSuplesi" => "",
+                                "lokasiLaka" => array(
+                                    "kdPropinsi" => "",
+                                    "kdKabupaten" => "",
+                                    "kdKecamatan" => ""
+                                )
+                            )
+                        )
+                    ),
+                    "dpjpLayan" => $request->dpjpLayan,
+                    "noTelp" => "082289996161",
+                    "user" => env('BPJS_CONS_ID')
+                )
+            )
+        );
+        $updatedSep = $this->requestPutBpjs('SEP/2.0/update', $requestBody);
+        if ($updatedSep['code'] == '200') {
+            SepBpjs::where('noSep', $request->noSep)->update(
+                [
+                    'diagnosa' => $request->diagnosa_bpjs,
+                    'poli' => $request->poli_sep,
+                    'noMr' => $request->noRM,
+                    'catatan' => $request->catatan
+                ]
+            );
+        }
+        return $updatedSep;
     }
 
     /**
