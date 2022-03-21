@@ -20,6 +20,7 @@
                         <table class="table table-striped" id="table_riwayat_transaksi">
                             <thead>
                                 <th style="text-align: center; vertical-align: middle; width: 40px;">No</th>
+                                <th class="hidden">ID Trans</th>
                                 <th style="text-align: center !important; width: 150px;">Tanggal</th>
                                 <th style="text-align: center !important;">Keterangan</th>
                                 <th style="text-align: center !important; width: 150px;">Total</th>
@@ -57,10 +58,11 @@
                 method: 'POST',
             },
             columns: [
-                { data: 'DT_RowIndex',class: 'text-center', orderable: false, searchable: false },
-                { data: 'tanggal'},
-                { data: 'keterangan' },
-                { data: 'total', render: function(data){
+                { data: 'DT_RowIndex',  class: 'text-center', orderable: false, searchable: false },
+                { data: 'id',           class: "hidden"       },
+                { data: 'tanggal',      orderable: false      },
+                { data: 'keterangan',   orderable: false      },
+                { data: 'total',        orderable: false,     render: function(data){
                     if(data > 0) {
                         return '<div style="color:#2DC48D">'+ numeral(data).format('0,0')  +'</div>';
                     }
@@ -68,7 +70,7 @@
                         return '<div style="color:#DE678B">'+ numeral(data).format('0,0') +'</div>';
                     }
                 }, class: 'text-right' },
-                { data: 'saldo', class: 'text-right' },
+                { data: 'saldo',        class: 'text-right',  orderable: false },
             ]
         });
     });
