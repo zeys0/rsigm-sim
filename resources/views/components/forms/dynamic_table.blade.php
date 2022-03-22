@@ -8,12 +8,12 @@
             <th style="text-align: {{ $headerTable['align'] }};">{!! $headerTable['name'] !!}</th>
             @endforeach
           </thead>
-         
+
           <tbody>
             @php
             $total = 0;
             @endphp
-            
+
             @foreach ($data as $dataDetail)
             <tr>
               <td style="width: 130px;">{{ date('Y-m-d H:i', strtotime($dataDetail->created_at)) }}</td>
@@ -24,10 +24,12 @@
                 @endforeach
               </td>
               <td style="text-align: right;">{{ number_format($dataDetail->total_tarif != 0 ? $dataDetail->total_tarif : $dataDetail->tarif_pembulatan, 0, ',', '.') }}</td>
+              @if (Auth()->user()->tipe != 'Mahasiswa')
               <td class="text-center">
                 <!-- delete tindakan button -->
                 <button type="button" @if(strtolower($status) != 'done') onclick="deleteTindakan({{$dataDetail->id}})" @endif class="btn btn-danger btn-xs" @if(strtolower($status) == 'done') disabled='disabled' @endif><i class="icon-trash"></i></button>
               </td>
+              @endif
               @php
               if($dataDetail->total_tarif == 0){
                 $total += $dataDetail->tarif_pembulatan;
@@ -37,13 +39,13 @@
               @endphp
             </tr>
             @endforeach
-            
+
             <tr>
-              <td colspan="3" style="text-align: right; font-weight: bold; font-size: 18px;">Total :</td>
+              <td colspan="{{ Auth()->user()->tipe != 'Mahasiswa' ? 3 : 2 }}" style="text-align: right; font-weight: bold; font-size: 18px;">Total :</td>
               <td colspan="2" style="text-align: right; font-weight: bold; font-size: 18px; width: 220px;"> <strong>Rp. {{ number_format($total, 0 ,',', '.') }} </strong></td>
             </tr>
           </tbody>
-        </table> 
+        </table>
       </div>
     </div>
   </div>
