@@ -211,8 +211,8 @@ class BpjsVclaimService
                 "user" => env('BPJS_CONS_ID')
             )
         );
-        $getRencanaKontrol = $this->requestPutBpjs('/RencanaKontrol/insert', $requestBody);
-        return $this->bpjsVclaimRepository->createRencanaKontrol($request->log_pendaftaran_id, $getRencanaKontrol);
+        $getRencanaKontrol = $this->requestPutBpjs('/RencanaKontrol/Update', $requestBody);
+        return $this->bpjsVclaimRepository->updateRencanaKontrol($request->log_pendaftaran_id, $getRencanaKontrol);
     }
 
     /**

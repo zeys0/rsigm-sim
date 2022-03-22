@@ -414,17 +414,17 @@ class BpjsVclaimController extends Controller
 
     public function putRencanaControl(Request $request)
     {
-        $responsePost = $this->bpjsVclaimService->createRencanaKontrol($request);
-        if ($responsePost['code']==200) {
+        $responsePut = $this->bpjsVclaimService->putRencanaKontrol($request);
+        if ($responsePut['code']==200) {
             $response = array(
                 'status'        => true,
-                'message'       => $responsePost['data'],
-                'data'          => ''
+                'message'       => 'Data berhasil diubah',
+                'data'          => $responsePut['data']
             );
         } else {
             $response = array(
                 'status'        => false,
-                'message'       => $responsePost['message'],
+                'message'       => $responsePut['message'],
                 'data'          => ''
             );
         };

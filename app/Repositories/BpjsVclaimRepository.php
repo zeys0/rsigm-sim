@@ -80,21 +80,25 @@ class BpjsVclaimRepository
      */
     public function updateRencanaKontrol($idPendaftaran, array $data)
     {
-        $created = SepBpjsRencanaKontrol::create(
+        $updated = SepBpjsRencanaKontrol::where(
             [
-                'log_pendaftaran_id' => $idPendaftaran,
-                'noSuratKontrol' => $data['data']['noSuratKontrol'],
-                'tglRencanaKontrol' => $data['data']['tglRencanaKontrol'],
-                'namaDokter' => $data['data']['namaDokter'],
-                'noKartu' => $data['data']['noKartu'],
-                'nama' => $data['data']['nama'],
-                'kelamin' => $data['data']['kelamin'],
-                'tglLahir' => $data['data']['tglLahir'],
-                'namaDiagnosa' => $data['data']['namaDiagnosa'],
-                'response' => json_encode($data)
+                ['log_pendaftaran_id', $idPendaftaran],
+                ['noSuratKontrol', $data['data']['noSuratKontrol']]
             ]
-        );
-        return $created;
+            )
+            ->update(
+                [
+                    'tglRencanaKontrol' => $data['data']['tglRencanaKontrol'],
+                    'namaDokter' => $data['data']['namaDokter'],
+                    'noKartu' => $data['data']['noKartu'],
+                    'nama' => $data['data']['nama'],
+                    'kelamin' => $data['data']['kelamin'],
+                    'tglLahir' => $data['data']['tglLahir'],
+                    'namaDiagnosa' => $data['data']['namaDiagnosa'],
+                    'response' => json_encode($data)
+                ]
+                );
+        return $data;
     }
 
     /**
