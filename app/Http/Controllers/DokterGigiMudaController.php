@@ -19,7 +19,7 @@ class DokterGigiMudaController extends Controller
 {
     /**
      * Halaman index dgm
-     * 
+     *
      * @return view
      */
     public function index(LogDepositRepository $logDepositRepository)
@@ -51,7 +51,7 @@ class DokterGigiMudaController extends Controller
 
     /**
      * Halaman profil dgm
-     * 
+     *
      * @return view
      */
     public function profil()
@@ -62,7 +62,7 @@ class DokterGigiMudaController extends Controller
 
     /**
      * Halaman history transaksi dgm
-     * 
+     *
      * @return view
      */
     public function riwayatTransaksi()
@@ -72,7 +72,7 @@ class DokterGigiMudaController extends Controller
 
     /**
      * Halaman data pasien dgm
-     * 
+     *
      * @return view
      */
     public function dataPasien()
@@ -82,9 +82,9 @@ class DokterGigiMudaController extends Controller
 
     /**
      * Update profil
-     * 
+     *
      * @param $request menerima request data
-     * 
+     *
      * @return mixed
      */
     public function updateProfil(Request $request)
@@ -124,9 +124,9 @@ class DokterGigiMudaController extends Controller
 
     /**
      * Fungsi get data pasien
-     * 
+     *
      * @param $request menerima data
-     * 
+     *
      * @return Datatable
      */
     public function getDataPasien(Request $request)
@@ -134,7 +134,7 @@ class DokterGigiMudaController extends Controller
         if ($request->ajax()) {
             $mahasiswa_username = Auth()->user()->username;
             $dataPasien = DB::select(
-                "SELECT 
+                "SELECT
                     a.log_table, a.pasien_id, a.log_type, a.nama_tindakan, a.log_id, b.nama as nama_pasien, b.nomor_rm,
                 CASE
                     WHEN a.log_table = 'log_igd' THEN (SELECT li.log_pendaftaran_id FROM log_igd li INNER JOIN log_pendaftaran lp ON  li.log_pendaftaran_id = lp.id  WHERE li.id = a.log_id AND li.deleted_at is NULL)
@@ -204,16 +204,16 @@ class DokterGigiMudaController extends Controller
 
     /**
      * Halaman riwayat transaksi
-     * 
+     *
      * @param $request              menerima data
      * @param $logDepositRepository mengolah data
-     * 
+     *
      * @return datatable
      */
     public function getHistoryTransaction(Request $request, LogDepositRepository $logDepositRepository)
     {
         if ($request->ajax()) {
-            $dataTransaksi = $logDepositRepository->getDepositHistory()->orderBy('tanggal', 'DESC')->get();
+            $dataTransaksi = $logDepositRepository->getDepositHistory()->get();
             return DataTables::of($dataTransaksi)
                 ->addColumn(
                     'tanggal',
