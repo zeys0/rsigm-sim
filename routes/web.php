@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Auth;
 Auth::routes();
 
 Route::get('/', 'HomeController@home');
-Route::get('/createSignatureApiBpjs', 'BpjsVclaimController@getSignature');
+Route::get('/testBpjs', 'BpjsVclaimController@getTest');
 
 Route::prefix('pendaftaranOnline')->group(
     function () {
@@ -833,7 +833,6 @@ Route::group(
                 Route::get('cariPeserta/{param}', 'BpjsVclaimController@getCariPeserta');
                 Route::get('cariListRujukanPeserta/{param}', 'BpjsVclaimController@getListRujukan');
 
-                Route::post('createSep', 'BpjsVclaimController@postCreateSep');
                 // Referensi
                 Route::get('cariDiagnosa', 'BpjsVclaimController@getDiagnosa');
                 Route::get('cariFaskes', 'BpjsVclaimController@getFaskes');
@@ -843,13 +842,29 @@ Route::group(
                 Route::get('cariKabupaten/{param}', 'BpjsVclaimController@getKabupaten');
                 Route::get('cariKecamatan/{param}', 'BpjsVclaimController@getKecamatan');
                 Route::get('cariDokter/{param}', 'BpjsVclaimController@getDokter');
-                Route::get('cariDPJP/{kodeLayanan}', 'BpjsVclaimController@getDPJP');
+                Route::get('cariDpjp', 'BpjsVclaimController@getDpjp');
+                Route::get('cariDpjpRencanaKontrol', 'BpjsVclaimController@getDpjpRencanaKontrol');
                 Route::get('cariSepPeserta/{param}', 'BpjsVclaimController@getSep');
-                Route::get('deleteSepPeserta/{param}', 'BpjsVclaimController@deleteSep');
+                Route::get('checkSep/{param}', 'BpjsVclaimController@checkSep');
+                Route::put('updateSep', 'BpjsVclaimController@updateSep');
+                Route::get('deleteSepPeserta', 'BpjsVclaimController@deleteSep');
+                Route::get('deleteSepPesertaManual/{param}', 'BpjsVclaimController@deleteSepManual');
 
-                Route::get('checkPengajuanSep', 'BpjsVclaimController@postPengajuanSep');
+                Route::post('pengajuanSep', 'BpjsVclaimController@postPengajuanSep');
 
                 Route::get('/signature', 'BpjsVclaimController@getSignature');
+            }
+        );
+
+        Route::prefix('kunjunganBpjs')->group(
+            function () {
+                Route::view('/', 'pages.kunjungan.kunjungan_pasien_bpjs');
+                Route::post('data', 'BpjsVclaimController@kunjungan');
+                Route::post('hapus', 'KunjunganController@delete');
+                Route::get('dataDetail/{id?}', 'BpjsVclaimController@dataDetail');
+                Route::post('rencanaKontrol/insert', 'BpjsVclaimController@postRencanaControl');
+                Route::put('rencanaKontrol/update', 'BpjsVclaimController@putRencanaControl');
+                Route::post('rencanaKontrol/delete', 'BpjsVclaimController@deleteRencanaControl');
             }
         );
     }

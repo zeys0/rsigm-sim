@@ -27,6 +27,18 @@ class SepBpjs extends Model
         'jnsPeserta',
         'hakKelas',
         'asuransi',
-        'response'
+        'response',
+        'status'
     ];
+
+    public function pendaftaran()
+    {
+        return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');
+    }
+
+    public function sepBpjsRencanaKontrol()
+    {
+        return $this->hasMany('App\SepBpjsRencanaKontrol', 'log_pendaftaran_id', 'log_pendaftaran_id')
+            ->where('status', 'Aktif');
+    }
 }

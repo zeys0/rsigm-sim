@@ -45,13 +45,13 @@
             <input type="hidden" name="pasienType" id="pasienType" value="pasien">
             <ul class="nav nav-pills nav-secondary" id="pills-tab" role="tablist" style="padding-left: 20px;">
               <li class="nav-item" style="background-color: white;">
-                <a class="nav-link active" id="pills-profile-tab" data-toggle="pill" href="#pills-bpjs" role="tab" aria-controls="pills-profile" aria-selected="false">
+                <a class="nav-link active" id="pills-pasien-tab" data-toggle="pill" href="#pills-bpjs" role="tab" aria-controls="pills-profile" aria-selected="false">
                   <i class="icon-magnifier"></i>&nbsp;&nbsp; Pasien BPJS
                 </a>
               </li>
               <li class="nav-item" style="background-color: white;">
-                <a class="nav-link" id="pills-profile-tab" data-toggle="pill" href="#pills-peserta-bpjs" role="tab" aria-controls="pills-profile" aria-selected="false">
-                  <i class="icon-check"></i>&nbsp;&nbsp; Check Peserta BPJS
+                <a class="nav-link" id="pills-peserta-tab" data-toggle="pill" href="#pills-peserta-bpjs" role="tab" aria-controls="pills-profile" aria-selected="false">
+                  <i class="icon-book-open"></i>&nbsp;&nbsp; Check Peserta BPJS
                 </a>
               </li>
             </ul>
@@ -86,6 +86,35 @@
                       <div class="col-md-8 p-0">
                         <textarea id="keluhan" name="keluhan" rows="3" class="form-control input-full" placeholder="Keluhan Utama" style="height: 88px !important;"></textarea>
                         <div class="text-danger">* Keluhan Utama wajib diisi</div>
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Tujuan Kunjungan</label>
+                      <div class="col-md-8 p-0">
+                        <select id="tujuan_kunjungan" name="tujuan_kunjungan" class="form-control" style="width: 100%">
+                          <option value="0" selected>Normal</option>
+                          <option value="1">Prosedur</option>
+                          <option value="2">Konsul Dokter</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Assesment Pelayanan</label>
+                      <div class="col-md-8 p-0">
+                        <select id="assessment_pelayanan" name="assessment_pelayanan" class="form-control" style="width: 100%">
+                          <option value="" selected>-- Pilih Assesment Pelayanan --</option>
+                          <option value="1">Poli spesialis tidak tersedia pada hari sebelumnya</option>
+                          <option value="2">Jam Poli telah berakhir pada hari sebelumnya</option>
+                          <option value="3">Dokter Spesialis yang dimaksud tidak praktek pada hari sebelumnya</option>
+                          <option value="4">Atas Instruksi RS</option>
+                          <option value="5">Tujuan Kontrol</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">No. Surat Kontrol</label>
+                      <div class="col-md-8 p-0">
+                        <input type="text" id="no_surat_kontrol" name="no_surat_kontrol" class="form-control input-full">
                       </div>
                     </div>
                     <div class="form-group form-inline">
@@ -1177,10 +1206,15 @@
     });
 
     $('#poli_bpjs').on('change', function() {
+      var tanggal = new Date;
       $.ajax({
         type: 'ajax',
         method: 'GET',
-        url: '{{ url("/bpjsService/cariDPJP") }}/' + $('#poli_bpjs').val(),
+        url: '{{ url("/bpjsService/cariDpjp") }}',
+        data: {
+          'tglSep': tanggal.toLocaleString('sv').substr(0, 10), //YYYY-mm-dd
+          'poli_bpjs': $('#poli_bpjs').val()
+        },
         async: true,
         success: function (response) {
           if (response.code==200) {
