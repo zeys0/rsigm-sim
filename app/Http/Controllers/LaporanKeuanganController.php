@@ -161,14 +161,14 @@ class LaporanKeuanganController extends Controller
             ->make(true);
     }
 
-    public function headerExcelJasaMedis($spreadsheet, $index, $tanggal_awal, $tanggal_akhir, $dokter) 
+    public function headerExcelJasaMedis($spreadsheet, $index, $tanggal_awal, $tanggal_akhir, $dokter)
     {
         $drawing = new Drawing;
         $drawing->setName('Logo');
         $drawing->setPath(public_path('images/header.png'));
         $drawing->setWidthAndHeight(780, 400);
-        $drawing->setCoordinates('A1');  
-        $drawing->setWorksheet($spreadsheet->getActiveSheet($index)->mergeCells('A1:F9')); 
+        $drawing->setCoordinates('A1');
+        $drawing->setWorksheet($spreadsheet->getActiveSheet($index)->mergeCells('A1:F9'));
         $spreadsheet->getActiveSheet()->getColumnDimension('A')->setWidth(5)->setAutoSize(false);
         $spreadsheet->getActiveSheet()->getColumnDimension('B')->setWidth(15)->setAutoSize(false);
         $spreadsheet->getActiveSheet()->getColumnDimension('C')->setWidth(15)->setAutoSize(false);
@@ -208,7 +208,7 @@ class LaporanKeuanganController extends Controller
         $totalSebelumPPh = 0;
         $PPh = 0;
         $total = 0;
-        $nomor = 1 ; 
+        $nomor = 1 ;
         $row = 14 ;
         $index = 0;
 
@@ -257,7 +257,7 @@ class LaporanKeuanganController extends Controller
                 $PPh      = $PPh + $data->pph_rp;
                 $row = $row + 3;
                 $nomor++;
-            
+
             } elseif ($data->dokter != $dokter) {
                 $totalSebelumPPh+= $subTotal;
                 $DPP            = $totalSebelumPPh / 2;
@@ -294,11 +294,11 @@ class LaporanKeuanganController extends Controller
                 $dokter = $data->dokter;
                 $title = explode(" ", $dokter);
                 $row = 14;
-                $nomor = 1; 
-                $total = 0; 
+                $nomor = 1;
+                $total = 0;
                 $totalSebelumPPh = 0;
                 $PPh = 0;
-                $subTotal = 0; 
+                $subTotal = 0;
                 $periode = substr($data->tanggal, 0, 7);
                 $index++;
 
@@ -336,7 +336,7 @@ class LaporanKeuanganController extends Controller
                 $spreadsheet->getActiveSheet()->getStyle('E'.($row+2))->getAlignment()->setWrapText(true);
                 $spreadsheet->getActiveSheet()->setCellValue('F'.($row+2), $data->jasa_medis2);//isi data
                 $spreadsheet->getActiveSheet()->getStyle('F'.($row+2))->getNumberFormat()->setFormatCode('#,##0');
-                
+
                 $subTotal = $subTotal + $data->jasa_medis2;
                 $PPh      = $PPh + $data->pph_rp;
                 $row = $row+3;
@@ -369,7 +369,7 @@ class LaporanKeuanganController extends Controller
                     $spreadsheet->getActiveSheet()->setCellValue('D'.($row+1), 'Pasien');
                     $spreadsheet->getActiveSheet()->setCellValue('E'.($row+1), 'Tindakan');
                     $spreadsheet->getActiveSheet()->setCellValue('F'.($row+1), 'Jasa Medis');//sheader tabel
-    
+
                     $spreadsheet->getActiveSheet()->getStyle('A'.($row+2).':F'.($row+2))->applyFromArray($borderArray); //isi data
                     $spreadsheet->getActiveSheet()->getStyle('A'.($row+2).':C'.($row+2))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
                     $spreadsheet->getActiveSheet()->getStyle('F'.($row+2))->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
@@ -407,7 +407,7 @@ class LaporanKeuanganController extends Controller
                     $row++;
                 }
             }
-        } 
+        }
         $totalSebelumPPh += $subTotal;
         $DPP = $totalSebelumPPh / 2;
         $total = $totalSebelumPPh - $PPh;
@@ -467,8 +467,8 @@ class LaporanKeuanganController extends Controller
         //         ELSE 0
         //     END AS pendaftaran_id
         //     FROM log_tindakan_karyawan a
-        //             INNER JOIN users b ON a.karyawan_id=b.id 
-        //             INNER JOIN log_tindakan c ON a.log_tindakan_id=c.id 
+        //             INNER JOIN users b ON a.karyawan_id=b.id
+        //             INNER JOIN log_tindakan c ON a.log_tindakan_id=c.id
         //             INNER JOIN pasien d ON c.pasien_id=d.id
         //     WHERE a.sebagai LIKE 'Dokter%' AND LEFT(c.created_at,10)>='$tanggal_awal' AND
         //         LEFT(c.created_at,10)<='$tanggal_akhir'
@@ -504,7 +504,7 @@ class LaporanKeuanganController extends Controller
     public function klinikIntegrasiDataExcel(Request $request)
     {
         $dataKlinikIntegrasi = $this->filterDataPenerimaanDanJasaMedis('report', $request, 'Ya', false);
-        
+
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         header('Content-Disposition: attachment; filename="laporan_keuangan_klinik_integrasi_' . date('YmdHis') . '.xlsx"');
         $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load(public_path('template/template_laporan_keuangan_klinik_integrasi.xlsx'));
@@ -522,7 +522,7 @@ class LaporanKeuanganController extends Controller
             $sheet->setCellValue('B' . $row, Carbon::parse($content->tanggal)->locale('id')->isoFormat('Do MMMM YYYY'));
             $sheet->setCellValue('C' . $row, $content->nomor_rm);
             $sheet->setCellValue('D' . $row, $content->nama);
-            
+
             $sheet->setCellValue('E' . $row, $content->dokter ? $content->dokter : $content->dokter2);
             $sheet->setCellValue('F' . $row, $content->kode_tindakan);
             $sheet->setCellValue('G' . $row, $content->nama_tindakan);
@@ -678,7 +678,7 @@ class LaporanKeuanganController extends Controller
         $html2pdf->output($filename);
     }
 
-    public function filterDataPenerimaanDanJasaMedis($type = null, $request, $klinikIntegrasi = 'Tidak', $jasaMedis = false) 
+    public function filterDataPenerimaanDanJasaMedis($type = null, $request, $klinikIntegrasi = 'Tidak', $jasaMedis = false)
     {
         $unit_id = $request->unit_id;
         $tanggal_awal = date('Y-m-d', strtotime($request->tanggal_awal));
@@ -713,11 +713,11 @@ class LaporanKeuanganController extends Controller
         $dataPendapatan = DB::select(
             "SELECT a.id, DATE_FORMAT(a.created_at, '%Y-%m-%d') AS tanggal, c.unit, e.nama AS nama_dep, b.pasien_type, d.nomor_rm, d.nama, f.karyawan_id, g.name AS dokter, i.name AS dokter2,
                 a.kode_tindakan, a.nama_tindakan, a.fixed_cost, a.variable_cost, a.total_cost, a.laba,
-                a.diskon_laba_pr, a.diskon_laba_rp, a.jasa_medis, a.diskon_jasa_medis_pr, a.diskon_jasa_medis_rp, a.pph_pr, a.pph_rp * a.jumlah AS pph_rp,
-                a.harga_jual, a.tarif, a.tarif_pembulatan, a.jumlah, a.total_tarif, (a.laba - a.diskon_laba_rp) AS laba2, 
+                a.diskon_laba_pr, a.diskon_laba_rp, a.jasa_medis, a.diskon_jasa_medis_pr, a.diskon_jasa_medis_rp, a.pph_pr, a.pph_rp,
+                a.harga_jual, a.tarif, a.tarif_pembulatan, a.jumlah, a.total_tarif, (a.laba - a.diskon_laba_rp) AS laba2,
                 (a.jasa_medis - a.diskon_jasa_medis_rp) * a.jumlah AS jasa_medis2
             FROM log_tindakan a
-                JOIN riwayat_pasien rp ON a.log_pendaftaran_id = rp.log_pendaftaran_id 
+                JOIN riwayat_pasien rp ON a.log_pendaftaran_id = rp.log_pendaftaran_id
                     AND rp.log_type = 'Billing' AND rp.log_status = 'Done'
                 INNER JOIN riwayat_pasien b ON a.log_pendaftaran_id=b.log_pendaftaran_id
                     AND a.log_type=b.log_type AND a.log_table=b.log_table AND a.log_id=b.log_id
@@ -728,25 +728,25 @@ class LaporanKeuanganController extends Controller
                     ON a.id = f.log_tindakan_id AND f.sebagai LIKE 'Dokter%'
                 LEFT JOIN (log_pendaftaran h INNER JOIN users i ON json_unquote(json_extract(h.information, '$.mahasiswa_id')) = i.id)
                     ON a.log_pendaftaran_id = h.id
-            WHERE LEFT(a.created_at, 10)>='$tanggal_awal' AND LEFT(a.created_at, 10)<='$tanggal_akhir' 
-            AND a.deleted_at IS NULL 
+            WHERE LEFT(a.created_at, 10)>='$tanggal_awal' AND LEFT(a.created_at, 10)<='$tanggal_akhir'
+            AND a.deleted_at IS NULL
             " . $addFilters . " " . $orderBy
         );
 
         if ($type == 'datatable') {
             $dataPendapatanSummary = DB::select(
-                "SELECT COUNT(a.kode_tindakan) AS sum_tindakan, SUM(a.fixed_cost) AS sum_fixed_cost, 
-                    SUM(a.variable_cost) AS sum_variable_cost, SUM(a.total_cost) AS sum_total_cost, 
-                    SUM(a.laba) AS sum_laba, SUM(a.diskon_laba_rp) AS sum_diskon_laba_rp, 
+                "SELECT COUNT(a.kode_tindakan) AS sum_tindakan, SUM(a.fixed_cost) AS sum_fixed_cost,
+                    SUM(a.variable_cost) AS sum_variable_cost, SUM(a.total_cost) AS sum_total_cost,
+                    SUM(a.laba) AS sum_laba, SUM(a.diskon_laba_rp) AS sum_diskon_laba_rp,
                     SUM(a.jasa_medis) AS sum_jasa_medis, SUM(a.diskon_jasa_medis_rp) AS sum_diskon_jasa_medis,
-                    SUM(a.harga_jual) AS sum_harga_jual, SUM(a.tarif) AS sum_tarif, 
+                    SUM(a.harga_jual) AS sum_harga_jual, SUM(a.tarif) AS sum_tarif,
                     SUM(a.tarif_pembulatan) AS sum_tarif_pembulatan,
                     SUM(a.jumlah) AS sum_jumlah,
                     SUM(a.total_tarif) AS sum_total_tarif,
-                    SUM(a.laba - a.diskon_laba_rp) AS sum_laba2, 
-                    SUM(a.jasa_medis - a.diskon_jasa_medis_rp) AS sum_jasa_medis2 
+                    SUM(a.laba - a.diskon_laba_rp) AS sum_laba2,
+                    SUM(a.jasa_medis - a.diskon_jasa_medis_rp) AS sum_jasa_medis2
                 FROM log_tindakan a
-                    JOIN riwayat_pasien rp ON a.log_pendaftaran_id = rp.log_pendaftaran_id 
+                    JOIN riwayat_pasien rp ON a.log_pendaftaran_id = rp.log_pendaftaran_id
                         AND rp.log_type = 'Billing' AND rp.log_status = 'Done'
                     INNER JOIN riwayat_pasien b ON a.log_pendaftaran_id=b.log_pendaftaran_id
                         AND a.log_type=b.log_type AND a.log_table=b.log_table AND a.log_id=b.log_id
