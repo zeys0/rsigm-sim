@@ -229,7 +229,7 @@
           </button>
       </div>
       <div class="modal-body">
-        <form id="form-rencana-kontrol" data-parsley-validate method="POST" action="{{ action('BpjsVclaimController@postRencanaControl') }}">
+        <form id="form-rencana-kontrol" data-parsley-validate method="POST" action="{{ action('BpjsVclaimRencanaKontrolController@create') }}">
           {{ csrf_field() }} {{ method_field('POST') }}
           <input id="id" name="id" type="hidden">
           <div id="add-no-surat"></div>
@@ -454,7 +454,7 @@
     $.ajax({
         type: 'ajax',
         method: 'get',
-        url: '{{ action("BpjsVclaimController@postRencanaControl") }}',
+        url: '{{ action("BpjsVclaimRencanaKontrolController@create") }}',
         data: {
             "_token": "{{ csrf_token() }}"
         },
@@ -485,7 +485,7 @@
     $.ajax({
       type: 'ajax',
       method: 'GET',
-      url: '{{ url("/bpjsService/cariDpjpRencanaKontrol") }}',
+      url: '{{ url("/kunjunganBpjs/rencanaKontrol/cariDpjp") }}',
       data: {
         'tanggal_kontrol' : $('#tanggal_kontrol').val(),
         'poli_bpjs'       : $('#poli_bpjs').val(),
@@ -656,7 +656,7 @@
         $.ajax({
           type: 'ajax',
           method: 'post',
-          url: '{{ url("/kunjunganBpjs/rencanaKontrol/delete") }}',
+          url: '{{ action("BpjsVclaimRencanaKontrolController@delete") }}',
           data: {
             "_token": "{{ csrf_token() }}",
             "id": $(this).data('id')
@@ -694,7 +694,7 @@
                     '<input type="text" class="col-md-8 form-control input-full readonly" value="' + $(this).data('nosuratkontrol') + '" readonly>' +
                   '</div>';
     $('#modal-title').html('Ubah Rencana Kontrol');
-    $('#form-rencana-kontrol').attr('action', '{{ action("BpjsVclaimController@putRencanaControl") }}');
+    $('#form-rencana-kontrol').attr('action', '{{ action("BpjsVclaimRencanaKontrolController@update") }}');
     $('#tanggal_kontrol').val($(this).data('tglrencanakontrol'));
     $('#add-no-surat').append(fieldSurat);
     $("input[name='_method']").val("PUT");

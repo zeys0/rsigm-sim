@@ -843,7 +843,6 @@ Route::group(
                 Route::get('cariKecamatan/{param}', 'BpjsVclaimController@getKecamatan');
                 Route::get('cariDokter/{param}', 'BpjsVclaimController@getDokter');
                 Route::get('cariDpjp', 'BpjsVclaimController@getDpjp');
-                Route::get('cariDpjpRencanaKontrol', 'BpjsVclaimController@getDpjpRencanaKontrol');
                 Route::get('cariSepPeserta/{param}', 'BpjsVclaimController@getSep');
                 Route::get('checkSep/{param}', 'BpjsVclaimController@checkSep');
                 Route::put('updateSep', 'BpjsVclaimController@updateSep');
@@ -851,7 +850,6 @@ Route::group(
                 Route::get('deleteSepPesertaManual/{param}', 'BpjsVclaimController@deleteSepManual');
 
                 Route::post('pengajuanSep', 'BpjsVclaimController@postPengajuanSep');
-
                 Route::get('/signature', 'BpjsVclaimController@getSignature');
             }
         );
@@ -862,9 +860,17 @@ Route::group(
                 Route::post('data', 'BpjsVclaimController@kunjungan');
                 Route::post('hapus', 'KunjunganController@delete');
                 Route::get('dataDetail/{id?}', 'BpjsVclaimController@dataDetail');
-                Route::post('rencanaKontrol/insert', 'BpjsVclaimController@postRencanaControl');
-                Route::put('rencanaKontrol/update', 'BpjsVclaimController@putRencanaControl');
-                Route::post('rencanaKontrol/delete', 'BpjsVclaimController@deleteRencanaControl');
+
+                Route::prefix('rencanaKontrol')->group(
+                    function () {
+                        Route::get('cariDpjp', 'BpjsVclaimRencanaKontrolController@getDpjp');
+                        Route::post('insert', 'BpjsVclaimRencanaKontrolController@create');
+                        Route::put('update', 'BpjsVclaimRencanaKontrolController@update');
+                        Route::post('delete', 'BpjsVclaimRencanaKontrolController@delete');
+                        Route::view('laporan', 'bpjs.data_rencana_kontrol');
+                        Route::get('laporan/data', 'BpjsVclaimRencanaKontrolController@dataApi');
+                    }
+                );
             }
         );
     }

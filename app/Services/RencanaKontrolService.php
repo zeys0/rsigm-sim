@@ -35,7 +35,7 @@ class RencanaKontrolService
         );
         $getRencanaKontrol = $this->requestPostBpjs('/RencanaKontrol/insert', $requestBody);
         if ($getRencanaKontrol['code']==200) {
-            return $this->bpjsVclaimRepository->createRencanaKontrol($request->log_pendaftaran_id, $getRencanaKontrol);
+            return $this->rencanaKontrolRepository->create($request->log_pendaftaran_id, $getRencanaKontrol);
         } else {
             return $getRencanaKontrol;
         }
@@ -61,7 +61,7 @@ class RencanaKontrolService
             )
         );
         $getRencanaKontrol = $this->requestPutBpjs('/RencanaKontrol/Update', $requestBody);
-        return $this->bpjsVclaimRepository->updateRencanaKontrol($request->log_pendaftaran_id, $getRencanaKontrol);
+        return $this->rencanaKontrolRepository->update($request->log_pendaftaran_id, $getRencanaKontrol);
     }
 
     /**
@@ -82,7 +82,15 @@ class RencanaKontrolService
             )
         );
         $deleteRencanaKontrol = $this->requestDeleteBpjs('/RencanaKontrol/Delete', $requestBody);
-        return $this->bpjsVclaimRepository->deleteRencanaKontrol($request->id);
+        return $this->rencanaKontrolRepository->delete($request->id);
+    }
+
+    public function getListSuratKontrol($request)
+    {
+        $awal   = date('Y-m-d', strtotime($request->awal));
+        $akhir  = date('Y-m-d', strtotime($request->akhir));
+        $getData= $this->requestGetBpjs('/RencanaKontrol/ListRencanaKontrol/tglAwal/' . $awal . '/tglAkhir/' . $akhir . '/filter/' . $request->filter);
+        return $getData;
     }
 }
 
