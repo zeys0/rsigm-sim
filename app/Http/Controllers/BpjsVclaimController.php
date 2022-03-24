@@ -385,6 +385,17 @@ class BpjsVclaimController extends Controller
         return view('pages.kunjungan.form_kunjungan_pasien_bpjs', $data);
     }
 
+    public function dataApi(Request $request)
+    {
+        $getData = $this->bpjsVclaimService->getListSepKunjungan($request);
+        if ($getData['code']==200) {
+            $data['data'] = $getData['data']['sep'];
+            return view('bpjs.rows_data_sep', $data);
+        } else {
+            return '<tr><td colspan="6" class="text-center">Data Tidak Ditemukan.</td></tr>';
+        };
+    }
+
     public function getTest()
     {
         $getTest = $this->requestGetBpjs('/RencanaKontrol/ListRencanaKontrol/tglAwal/2022-03-01/tglAkhir/2022-03-30/filter/2');

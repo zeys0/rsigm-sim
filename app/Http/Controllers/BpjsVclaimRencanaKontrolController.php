@@ -37,10 +37,12 @@ class BpjsVclaimRencanaKontrolController extends Controller
             ]
         );
 
-        if ($request->filter==1) {
+        if ($request->jenis_kontrol==1) {
+            // dd("SPRI");
             // Surat Perintah Rawat Inap
             $responsePost = $this->rencanaKontrolService->createSpri($request);
         } else {
+            // dd("Rencana Kontrol");
             // Rencana Kontrol
             $responsePost = $this->rencanaKontrolService->create($request);
         }
@@ -115,8 +117,6 @@ class BpjsVclaimRencanaKontrolController extends Controller
         } else {
             return '<tr><td colspan="6" class="text-center">Data Tidak Ditemukan.</td></tr>';
         };
-
-        return response()->json($response);
     }
 }
 

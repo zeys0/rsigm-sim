@@ -851,6 +851,9 @@ Route::group(
 
                 Route::post('pengajuanSep', 'BpjsVclaimController@postPengajuanSep');
                 Route::get('/signature', 'BpjsVclaimController@getSignature');
+
+                Route::view('sep/laporan', 'bpjs.data_sep');
+                Route::get('sep/laporan/data', 'BpjsVclaimController@dataApi');
             }
         );
 
