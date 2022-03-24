@@ -55,12 +55,23 @@ class TindakanController extends Controller
                     }
                 )
                 ->addColumn(
+                    'anastesi',
+                    function ($tindakan) {
+                        if ($tindakan->anastesi == 0) {
+                            return "Tidak";
+                        } else {
+                            return "Ya";
+                        }
+                    }
+                )
+                ->addColumn(
                     'action',
                     function ($tindakan) {
                         $button = '<div class="btn-group">
                                         <button class="btn btn-warning btn-xs btn-edit"
                                             data-id="'          . $tindakan->id         . '"
                                             data-tindakan="'    . $tindakan->tindakan   . '"
+                                            data-anastesi="'    . $tindakan->anastesi   . '"
                                             data-kode="'        . $tindakan->kode_tindakan   . '"
                                             data-harga="'       . $tindakan->harga      . '">
                                         <i class="icon-note"></i></button>
@@ -142,6 +153,7 @@ class TindakanController extends Controller
                         "type" => $request->type,
                         "tindakan" => $request->tindakan,
                         "kode_tindakan" => $request->kode,
+                        "anastesi" => $request->anastesi,
                     ]
                 )->id;
 
@@ -202,6 +214,7 @@ class TindakanController extends Controller
             $request,
             [
                 'tindakan' => 'required',
+                'anastesi' => 'required',
                 'kode' => 'required',
                 'harga' => 'required'
             ]
@@ -218,6 +231,7 @@ class TindakanController extends Controller
                         [
                             "tindakan" => $request->tindakan,
                             "kode_tindakan" => $request->kode,
+                            "anastesi" => $request->anastesi,
                         ]
                     );
 
