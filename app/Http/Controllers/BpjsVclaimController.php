@@ -211,13 +211,6 @@ class BpjsVclaimController extends Controller
         return response()->json($getDPJP);
     }
 
-    public function getDpjpRencanaKontrol(Request $request)
-    {
-        $tanggal = date('Y-m-d', strtotime($request->tanggal_kontrol));
-        $getDPJP = $this->requestGetBpjs('/RencanaKontrol/JadwalPraktekDokter/JnsKontrol/' . $request->jenis_kontrol . '/KdPoli/' . $request->poli_bpjs . '/TglRencanaKontrol/' . $tanggal);
-        return response()->json($getDPJP);
-    }
-
     public function getSep($param)
     {
         $getData = $this->requestGetBpjs('/monitoring/HistoriPelayanan/NoKartu/' . $param . '/tglMulai/2021-01-02/tglAkhir/' . date('Y-m-d'));
@@ -390,66 +383,6 @@ class BpjsVclaimController extends Controller
     {
         $data['sep'] = SepBpjs::where('id', $idSep)->first();
         return view('pages.kunjungan.form_kunjungan_pasien_bpjs', $data);
-    }
-
-    public function postRencanaControl(Request $request)
-    {
-        $responsePost = $this->bpjsVclaimService->createRencanaKontrol($request);
-        if ($responsePost['code']==200) {
-            $response = array(
-                'status'        => true,
-                'message'       => $responsePost['data'],
-                'data'          => ''
-            );
-        } else {
-            $response = array(
-                'status'        => false,
-                'message'       => $responsePost['message'],
-                'data'          => ''
-            );
-        };
-
-        return response()->json($response);
-    }
-
-    public function putRencanaControl(Request $request)
-    {
-        $responsePut = $this->bpjsVclaimService->putRencanaKontrol($request);
-        if ($responsePut['code']==200) {
-            $response = array(
-                'status'        => true,
-                'message'       => 'Data berhasil diubah',
-                'data'          => $responsePut['data']
-            );
-        } else {
-            $response = array(
-                'status'        => false,
-                'message'       => $responsePut['message'],
-                'data'          => ''
-            );
-        };
-
-        return response()->json($response);
-    }
-
-    public function deleteRencanaControl(Request $request)
-    {
-        $responseDelete = $this->bpjsVclaimService->deleteRencanaKontrol($request);
-        if ($responseDelete['code']==200) {
-            $response = array(
-                'status'        => true,
-                'message'       => $responseDelete['data'],
-                'data'          => ''
-            );
-        } else {
-            $response = array(
-                'status'        => false,
-                'message'       => $responseDelete['message'],
-                'data'          => ''
-            );
-        };
-
-        return response()->json($response);
     }
 
     public function getTest()

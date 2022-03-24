@@ -236,6 +236,7 @@
             <div class="form-group form-inline">
               <label class="col-md-4">No. SEP</label>
               <input type="hidden" id="no_sep" name="no_sep" value="{{ $sep->noSep }}">
+              <input type="hidden" id="no_kartu" name="no_kartu" value="{{ $sep->noKartu }}">
               <input type="hidden" name="log_pendaftaran_id" value="{{ $sep->log_pendaftaran_id }}">
               <input type="text" class="col-md-8 form-control input-full readonly" value="{{ $sep->noSep }}" readonly>
             </div>

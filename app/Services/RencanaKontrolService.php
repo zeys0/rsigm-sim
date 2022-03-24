@@ -33,11 +33,38 @@ class RencanaKontrolService
                 "user" => env('BPJS_CONS_ID')
             )
         );
-        $getRencanaKontrol = $this->requestPostBpjs('/RencanaKontrol/insert', $requestBody);
-        if ($getRencanaKontrol['code']==200) {
-            return $this->rencanaKontrolRepository->create($request->log_pendaftaran_id, $getRencanaKontrol);
+        $postData = $this->requestPostBpjs('/RencanaKontrol/insert', $requestBody);
+        if ($postData['code']==200) {
+            return $this->rencanaKontrolRepository->create($request->log_pendaftaran_id, $postData);
         } else {
-            return $getRencanaKontrol;
+            return $postData;
+        }
+    }
+
+    /**
+     * Fungsi untuk membuat sep bpjs
+     *
+     * @param object $request data return dari API BPJS VClaim
+     *
+     * @return mixed
+     */
+    public function createSpri($request)
+    {
+        $requestBody = array(
+            "request" => array(
+                "noKartu" => $request->no_kartu,
+                "tglRencanaKontrol" => date('Y-m-d', strtotime($request->tanggal_kontrol)),
+                "kodeDokter" => $request->dpjp_bpjs,
+                "poliKontrol" => $request->poli_bpjs,
+                "user" => env('BPJS_CONS_ID')
+            )
+        );
+
+        $postData = $this->requestPostBpjs('/RencanaKontrol/InsertSPRI', $requestBody);
+        if ($postData['code']==200) {
+            return $this->rencanaKontrolRepository->createSpri($request->log_pendaftaran_id, $postData);
+        } else {
+            return $postData;
         }
     }
 

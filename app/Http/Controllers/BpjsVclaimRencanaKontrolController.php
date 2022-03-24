@@ -26,7 +26,24 @@ class BpjsVclaimRencanaKontrolController extends Controller
 
     public function create(Request $request)
     {
-        $responsePost = $this->rencanaKontrolService->create($request);
+        $this->validate(
+            $request,
+            [
+                'no_sep'            => 'required',
+                'no_kartu'          => 'required',
+                'dpjp_bpjs'         => 'required',
+                'poli_bpjs'         => 'required',
+                'tanggal_kontrol'   => 'required'
+            ]
+        );
+
+        if ($request->filter==1) {
+            // Surat Perintah Rawat Inap
+            $responsePost = $this->rencanaKontrolService->createSpri($request);
+        } else {
+            // Rencana Kontrol
+            $responsePost = $this->rencanaKontrolService->create($request);
+        }
         if ($responsePost['code']==200) {
             $response = array(
                 'status'        => true,
