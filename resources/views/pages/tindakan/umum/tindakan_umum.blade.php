@@ -80,6 +80,23 @@
                                 </div>
                             </div>
                             <div class="form-group row align-items-center">
+                              <label class="col-md-2" style="text-align: left;">Anastesi</label>
+                              <div class="col-md-10">
+                                <div class="form-check" style="justify-content: left;">
+                                  <label class="form-radio-label">
+                                    <input class="form-radio-input ignore" type="radio" name="anastesi"
+                                      value="1" required data-parsley-errors-messages-disabled>
+                                    <span class="form-radio-sign"> &nbsp;&nbsp;Ya</span>
+                                  </label>
+                                  <label class="form-radio-label">
+                                    <input class="form-radio-input ignore" type="radio" name="anastesi"
+                                      value="0" required data-parsley-errors-messages-disabled checked>
+                                    <span class="form-radio-sign"> &nbsp;&nbsp;Tidak</span>
+                                  </label>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="form-group row align-items-center">
                                 <div class="col-md-2">
                                     <label for="jenis_tarif">Jenis Tarif</label>
                                 </div>
@@ -362,6 +379,7 @@
             let tindakan = $(this).data('tindakan');
             let kode = $(this).data('kode');
             let harga = $(this).data('harga');
+            let anastesi = $(this).data('anastesi');
 
             $('#header-modal').css('background-color', '#FFAD46');
             $('#header-modal').css('color', '#fff');
@@ -374,6 +392,7 @@
             $('#tindakan').val(tindakan);
             $('#kode').val(kode);
             $('#id').val(id);
+            $('input:radio[name=anastesi][value=' + anastesi + ']').prop('checked', true);
             emptyInput();
             $('#tindakanModal').modal('show');
             $('#kode').focus();
