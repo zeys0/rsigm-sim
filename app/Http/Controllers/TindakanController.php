@@ -20,17 +20,26 @@ class TindakanController extends Controller
      */
     public function umum()
     {
-        return view('pages.tindakan.umum.tindakan_umum');
+        $title = "Tindakan Umum";
+        $subtitle = "Menambah tindakan umum";
+        $type = "IGD";
+        return view('pages.tindakan.umum.tindakan_umum', compact('title', 'subtitle', 'type'));
     }
 
     public function gizi()
     {
-        return view('pages.tindakan.gizi.tindakan_gizi');
+        $title = "Tindakan Gizi";
+        $subtitle = "Menambah tindakan gizi";
+        $type = "Gizi";
+        return view('pages.tindakan.umum.tindakan_umum', compact('title', 'subtitle', 'type'));
     }
 
     public function rawatInap()
     {
-        return view('pages.tindakan.rawatinap.tindakan_rawatinap');
+        $title = "Tindakan Rawat Inap";
+        $subtitle = "Menambah tindakan rawat inap";
+        $type = "Rawat Inap";
+        return view('pages.tindakan.umum.tindakan_umum', compact('title', 'subtitle', 'type'));
     }
 
     public function data(Request $request)
