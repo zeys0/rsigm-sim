@@ -713,7 +713,7 @@ class LaporanKeuanganController extends Controller
         $dataPendapatan = DB::select(
             "SELECT a.id, DATE_FORMAT(a.created_at, '%Y-%m-%d') AS tanggal, c.unit, e.nama AS nama_dep, b.pasien_type, d.nomor_rm, d.nama, f.karyawan_id, g.name AS dokter, i.name AS dokter2,
                 a.kode_tindakan, a.nama_tindakan, a.fixed_cost, a.variable_cost, a.total_cost, a.laba,
-                a.diskon_laba_pr, a.diskon_laba_rp, a.jasa_medis, a.diskon_jasa_medis_pr, a.diskon_jasa_medis_rp, a.pph_pr, a.pph_rp,
+                a.diskon_laba_pr, a.diskon_laba_rp, a.jasa_medis, a.diskon_jasa_medis_pr, a.diskon_jasa_medis_rp, a.pph_pr, a.pph_rp * a.jumlah AS pph_rp,
                 a.harga_jual, a.tarif, a.tarif_pembulatan, a.jumlah, a.total_tarif, (a.laba - a.diskon_laba_rp) AS laba2,
                 (a.jasa_medis - a.diskon_jasa_medis_rp) * a.jumlah AS jasa_medis2
             FROM log_tindakan a
