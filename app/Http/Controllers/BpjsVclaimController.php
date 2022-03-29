@@ -10,6 +10,7 @@ use App\Services\BpjsVclaimService;
 
 use App\Pasien;
 use App\SepBpjs;
+use Spipu\Html2Pdf\Html2Pdf;
 
 class BpjsVclaimController extends Controller
 {
@@ -282,7 +283,7 @@ class BpjsVclaimController extends Controller
     public function checkSep($param)
     {
         $cekSEP = $this->requestGetBpjs('SEP/' . $param);
-        if ($cekSEP['code'] == '201') {
+        if ($cekSEP['code'] != '200') {
             $response = array(
                 'status' => false,
                 'message' => $cekSEP['message'],
@@ -293,6 +294,7 @@ class BpjsVclaimController extends Controller
                 'status' => true,
                 'message' => $cekSEP['message'],
                 'note' => '',
+                'data' => $cekSEP['data']
             );
         }
         return response()->json($response);
@@ -329,6 +331,17 @@ class BpjsVclaimController extends Controller
         //     'data'          => $data,
         // );
         dd($deleted);
+    }
+
+    public function printSep($param)
+    {
+        $sep = $this->requestGetBpjs('SEP/' . $param);
+        $filename = "sep_" . $sep['data']['noSep'] . ".pdf";
+        $content        = view('pages.printTemplate.print_sep_bpjs', $sep['data'])->render();
+        $html2pdf       = new Html2Pdf('L', 'A4', 'en');
+        ob_end_clean();
+        $html2pdf->writeHTML($content);
+        $html2pdf->output($filename);
     }
 
     public function deleteSepManual($param)
