@@ -1,0 +1,8 @@
+Create SEP Rawat Inap dengan SPRI
+
+array:4 [
+  "flag" => "BPJS Kesehatan Webservice"
+  "code" => "201"
+  "message" => "tujuanKunj tidak sesuai"
+  "data" => null
+]
