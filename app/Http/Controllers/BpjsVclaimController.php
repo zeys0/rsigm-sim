@@ -364,13 +364,8 @@ class BpjsVclaimController extends Controller
             )
         );
 
-        // {
-        //     "status" : false,
-        //     "message" : "Peserta Sudah Aproval Penjaminan di tanggal 2022-03-10 Silahkan Terbitkan SEP",
-        //     "data" : ""
-        // }
-
         $responsePost = $this->requestPostBpjs('Sep/pengajuanSEP', $requestBody);
+
         if ($responsePost['code']==200) {
             $response = array(
                 'status'        => true,
