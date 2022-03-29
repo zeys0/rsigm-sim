@@ -171,7 +171,7 @@
               @if($sep->sepBpjsRencanaKontrol)
                 <table id="tabel-kontrol" class="table table-striped table-bordered">
                   <thead>
-                    <th style="background-color: #c9c9c9;">No. Surat Kontheadol</th>
+                    <th style="background-color: #c9c9c9;">No. Surat Kontrol</th>
                     <th style="background-color: #c9c9c9;">Tanggal Kontrol</th>
                     <th style="background-color: #c9c9c9;">Nama Dokter</th>
                     <th style="text-align: center; vertical-align: middle; background-color: #c9c9c9; width: 50px;">
@@ -229,13 +229,14 @@
           </button>
       </div>
       <div class="modal-body">
-        <form id="form-rencana-kontrol" data-parsley-validate method="POST" action="{{ action('BpjsVclaimController@postRencanaControl') }}">
+        <form id="form-rencana-kontrol" data-parsley-validate method="POST" action="{{ action('BpjsVclaimRencanaKontrolController@create') }}">
           {{ csrf_field() }} {{ method_field('POST') }}
           <input id="id" name="id" type="hidden">
           <div id="add-no-surat"></div>
             <div class="form-group form-inline">
               <label class="col-md-4">No. SEP</label>
               <input type="hidden" id="no_sep" name="no_sep" value="{{ $sep->noSep }}">
+              <input type="hidden" id="no_kartu" name="no_kartu" value="{{ $sep->noKartu }}">
               <input type="hidden" name="log_pendaftaran_id" value="{{ $sep->log_pendaftaran_id }}">
               <input type="text" class="col-md-8 form-control input-full readonly" value="{{ $sep->noSep }}" readonly>
             </div>
@@ -454,7 +455,7 @@
     $.ajax({
         type: 'ajax',
         method: 'get',
-        url: '{{ action("BpjsVclaimController@postRencanaControl") }}',
+        url: '{{ action("BpjsVclaimRencanaKontrolController@create") }}',
         data: {
             "_token": "{{ csrf_token() }}"
         },
@@ -485,7 +486,7 @@
     $.ajax({
       type: 'ajax',
       method: 'GET',
-      url: '{{ url("/bpjsService/cariDpjpRencanaKontrol") }}',
+      url: '{{ url("/kunjunganBpjs/rencanaKontrol/cariDpjp") }}',
       data: {
         'tanggal_kontrol' : $('#tanggal_kontrol').val(),
         'poli_bpjs'       : $('#poli_bpjs').val(),
@@ -656,7 +657,7 @@
         $.ajax({
           type: 'ajax',
           method: 'post',
-          url: '{{ url("/kunjunganBpjs/rencanaKontrol/delete") }}',
+          url: '{{ action("BpjsVclaimRencanaKontrolController@delete") }}',
           data: {
             "_token": "{{ csrf_token() }}",
             "id": $(this).data('id')
@@ -694,7 +695,7 @@
                     '<input type="text" class="col-md-8 form-control input-full readonly" value="' + $(this).data('nosuratkontrol') + '" readonly>' +
                   '</div>';
     $('#modal-title').html('Ubah Rencana Kontrol');
-    $('#form-rencana-kontrol').attr('action', '{{ action("BpjsVclaimController@putRencanaControl") }}');
+    $('#form-rencana-kontrol').attr('action', '{{ action("BpjsVclaimRencanaKontrolController@update") }}');
     $('#tanggal_kontrol').val($(this).data('tglrencanakontrol'));
     $('#add-no-surat').append(fieldSurat);
     $("input[name='_method']").val("PUT");

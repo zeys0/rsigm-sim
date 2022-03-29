@@ -42,15 +42,20 @@ class BpjsVclaimService
                     ),
                     "noMR" => $nomorRm,
                     "rujukan" => array(
-                        "asalRujukan" => $request->asal_faskes,
-                        "tglRujukan" => $request->tanggal_kunjungan,
-                        "noRujukan" => $request->nomor_kunjungan,
-                        "ppkRujukan" => $request->kode_faskes
+                        // "asalRujukan" => $request->asal_faskes,
+                        // "tglRujukan" => $request->tanggal_kunjungan,
+                        // "noRujukan" => $request->nomor_kunjungan,
+                        // "ppkRujukan" => $request->kode_faskes
+                        "asalRujukan" => "",
+                        "tglRujukan" => "",
+                        "noRujukan" => "",
+                        "ppkRujukan" => ""
                     ),
                     "catatan" => "",
                     "diagAwal" => $request->kode_diagnosa,
                     "poli" => array(
-                        "tujuan" => $request->poli_bpjs,
+                        "tujuan" => "IGD",
+                        // "tujuan" => $request->poli_bpjs,
                         "eksekutif" => "0"
                     ),
                     "cob" => array(
@@ -82,15 +87,18 @@ class BpjsVclaimService
                     "assesmentPel" => (isset($request->assessment_pelayanan) ? $request->assessment_pelayanan : ""), // untuk control pilih 5
                     "skdp" => array(
                         "noSurat" => (isset($request->no_surat_kontrol) ? $request->no_surat_kontrol : ""),
-                        "kodeDPJP" => $request->dpjp_bpjs,
+                        // "kodeDPJP" => $request->dpjp_bpjs,
+                        "kodeDPJP" => ""
                     ),
-                    "dpjpLayan" => $request->dpjp_bpjs,
+                    // "dpjpLayan" => $request->dpjp_bpjs,
+                    "dpjpLayan" => "",
                     "noTelp" => "082289996161",
                     "user" => env('BPJS_CONS_ID')
                 )
             )
         );
         $createdSep = $this->requestPostBpjs('SEP/2.0/insert', $requestBody);
+        dd($createdSep);
         if ($createdSep['code']==200) {
             return $this->bpjsVclaimRepository->create($idPendaftaran, $createdSep);
         } else {
@@ -257,5 +265,13 @@ class BpjsVclaimService
         $deleteSep = $this->requestDeleteBpjs('/SEP/2.0/delete', $requestBody);
         dd($deleteSep);
         return $this->bpjsVclaimRepository->delete($request->log_pendaftaran_id, $request->no_sep);
+    }
+
+    public function getListSepKunjungan($request)
+    {
+        $akhir   = date('Y-m-d', strtotime($request->akhir));
+        $getData= $this->requestGetBpjs('/Monitoring/Kunjungan/Tanggal/' . $akhir . '/JnsPelayanan/' . $request->filter);
+        // dd($getData);
+        return $getData;
     }
 }
