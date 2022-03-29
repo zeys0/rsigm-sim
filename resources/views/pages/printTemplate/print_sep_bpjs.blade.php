@@ -93,7 +93,7 @@
           <tr>
             <td style="width: 120px;">Asal Faskes Tk. I</td>
             <td style="width: 10px;">:</td>
-            <td style="width: 250px;">TES</td>
+            <td style="width: 250px;">{{ $nmProvider }}</td>
           </tr>
           <tr>
             <td style="width: 120px;">Diagnosa Awal</td>

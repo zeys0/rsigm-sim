@@ -336,6 +336,8 @@ class BpjsVclaimController extends Controller
     public function printSep($param)
     {
         $sep = $this->requestGetBpjs('SEP/' . $param);
+        $peserta = $this->getCariPeserta($sep['data']['peserta']['noKartu']);
+        $sep['data']['nmProvider'] = $peserta['data']['peserta']['provUmum']['nmProvider'];
         $filename = "sep_" . $sep['data']['noSep'] . ".pdf";
         $content        = view('pages.printTemplate.print_sep_bpjs', $sep['data'])->render();
         $html2pdf       = new Html2Pdf('L', 'A4', 'en');
