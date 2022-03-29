@@ -113,6 +113,7 @@ class BpjsVclaimRencanaKontrolController extends Controller
                 'data'          => ''
             );
             $data['data'] = $getData['data']['list'];
+            // dd($data);
             return view('bpjs.rows_data_rencana_kontrol', $data);
         } else {
             return '<tr><td colspan="6" class="text-center">Data Tidak Ditemukan.</td></tr>';

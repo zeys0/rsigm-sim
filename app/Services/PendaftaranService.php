@@ -139,9 +139,12 @@ class PendaftaranService
             } else if ($request->unit_id) {
                 $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->unit_id, $information, $userId, $request->pasienType);
                 $unitId = $request->unit_id;
-            } else if ($request->rawat_inap) {
-                $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->rawat_inap, $information, $userId, $request->pasienType);
-                $unitId = $request->rawat_inap;
+            } else if ($request->instalasi_id==3) {
+            // } else if ($request->rawat_inap) {
+                // $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->rawat_inap, $information, $userId, $request->pasienType);
+                $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, 19, $information, $userId, $request->pasienType);
+                // $unitId = $request->rawat_inap;
+                $unitId = 19;
             } else if ($request->klinik_integrasi) {
                 $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->klinik_integrasi, $information, $userId, $request->pasienType);
                 $unitId = $request->klinik_integrasi;

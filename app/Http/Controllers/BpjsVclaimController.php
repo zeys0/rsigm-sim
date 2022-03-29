@@ -234,20 +234,17 @@ class BpjsVclaimController extends Controller
 
     public function getDokter($param)
     {
-        // dd($param);
         $getSep = $this->requestGetBpjs('referensi/dokter/' . $param);
         dd($getSep);
     }
 
-    // public function getDpjp(Request $request)
-    // {
-    //     $getDPJP = $this->requestGetBpjs('/referensi/dokter/' . $request->tglSep . '/Spesialis/' . $request->poli_bpjs);
-    //     return response()->json($getDPJP);
-    // }
-
     public function getDpjpPoli(Request $request)
     {
-        $getDPJP = $this->requestGetBpjs('/referensi/dokter/pelayanan/2/tglPelayanan/' . $request->tglSep . '/Spesialis/' . $request->poli_bpjs);
+        if ($request->poli_bpjs=="IGD") {
+            $getDPJP = $this->requestGetBpjs('/referensi/dokter/pelayanan/1/tglPelayanan/' . $request->tglSep . '/Spesialis/' . $request->poli_bpjs);
+        } else {
+            $getDPJP = $this->requestGetBpjs('/referensi/dokter/pelayanan/2/tglPelayanan/' . $request->tglSep . '/Spesialis/' . $request->poli_bpjs);
+        }
         return response()->json($getDPJP);
     }
 

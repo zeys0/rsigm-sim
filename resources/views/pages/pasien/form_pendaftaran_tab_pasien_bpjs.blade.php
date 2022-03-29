@@ -2,7 +2,7 @@
   <div class="col-md-12 col-12 row">
     <div class="col-md-6">
       <div class="form-group form-inline">
-        <label class="col-md-4 col-form-label" style="text-align: left;">Cari SEP</label>
+        <label class="col-md-4 col-form-label" style="text-align: left;">Cari No. Rujukan</label>
         <div class="col-md-8 p-0">
           <div class="input-group">
             <input type="text" id="cari_sep" list="sampleSep" name="cari_sep" class="form-control" placeholder="Cari SEP" aria-label="" aria-describedby="basic-addon1" value="">
@@ -115,8 +115,8 @@
     <input type="hidden" id="nama_faskes" name="nama_faskes" class="readonly" placeholder="Nama Faskes" value="">
     <input type="hidden" id="kode_diagnosa" name="kode_diagnosa" class="readonly" placeholder="Kode Diagnosa" value="">
     <input type="hidden" id="nama_diagnosa" name="nama_diagnosa" class="readonly" placeholder="Nama Diagnosa" value="">
-    <input type="hidden" id="kode_layanan" name="kode_layanan" value="">
-    <input type="hidden" id="nama_layanan" name="nama_layanan" class="readonly" placeholder="Layanan" value="">
+    <input type="hidden" id="kode_layanan" name="" value="">
+    <input type="hidden" id="nama_layanan" name="" class="readonly" placeholder="Layanan" value="">
     <input type="hidden" id="kode_poli_rujukan" name="kode_poli_rujukan" class="readonly" placeholder="Kode Poli Rujukan" value="">
     <input type="hidden" id="nama_poli_rujukan" name="nama_poli_rujukan" class="readonly" placeholder="Nama Poli Rujukan" value="">
   </div>
