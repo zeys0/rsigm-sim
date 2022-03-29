@@ -42,15 +42,20 @@ class BpjsVclaimService
                     ),
                     "noMR" => $nomorRm,
                     "rujukan" => array(
-                        "asalRujukan" => $request->asal_faskes,
-                        "tglRujukan" => $request->tanggal_kunjungan,
-                        "noRujukan" => $request->nomor_kunjungan,
-                        "ppkRujukan" => $request->kode_faskes
+                        // "asalRujukan" => $request->asal_faskes,
+                        // "tglRujukan" => $request->tanggal_kunjungan,
+                        // "noRujukan" => $request->nomor_kunjungan,
+                        // "ppkRujukan" => $request->kode_faskes
+                        "asalRujukan" => "",
+                        "tglRujukan" => "",
+                        "noRujukan" => "",
+                        "ppkRujukan" => ""
                     ),
                     "catatan" => "",
                     "diagAwal" => $request->kode_diagnosa,
                     "poli" => array(
-                        "tujuan" => $request->poli_bpjs,
+                        "tujuan" => "IGD",
+                        // "tujuan" => $request->poli_bpjs,
                         "eksekutif" => "0"
                     ),
                     "cob" => array(
@@ -82,9 +87,11 @@ class BpjsVclaimService
                     "assesmentPel" => (isset($request->assessment_pelayanan) ? $request->assessment_pelayanan : ""), // untuk control pilih 5
                     "skdp" => array(
                         "noSurat" => (isset($request->no_surat_kontrol) ? $request->no_surat_kontrol : ""),
-                        "kodeDPJP" => $request->dpjp_bpjs,
+                        // "kodeDPJP" => $request->dpjp_bpjs,
+                        "kodeDPJP" => ""
                     ),
-                    "dpjpLayan" => $request->dpjp_bpjs,
+                    // "dpjpLayan" => $request->dpjp_bpjs,
+                    "dpjpLayan" => "",
                     "noTelp" => "082289996161",
                     "user" => env('BPJS_CONS_ID')
                 )

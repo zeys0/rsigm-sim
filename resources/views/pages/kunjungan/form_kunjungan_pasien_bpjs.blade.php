@@ -171,7 +171,7 @@
               @if($sep->sepBpjsRencanaKontrol)
                 <table id="tabel-kontrol" class="table table-striped table-bordered">
                   <thead>
-                    <th style="background-color: #c9c9c9;">No. Surat Kontheadol</th>
+                    <th style="background-color: #c9c9c9;">No. Surat Kontrol</th>
                     <th style="background-color: #c9c9c9;">Tanggal Kontrol</th>
                     <th style="background-color: #c9c9c9;">Nama Dokter</th>
                     <th style="text-align: center; vertical-align: middle; background-color: #c9c9c9; width: 50px;">

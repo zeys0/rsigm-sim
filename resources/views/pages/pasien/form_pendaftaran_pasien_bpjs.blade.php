@@ -142,10 +142,22 @@
                       </div>
                     </div>
                     <div class="form-group form-inline">
-                      <label class="col-md-4 col-form-label" style="text-align: left;">DPJP Sesuai BPJS</label>
+                      <label class="col-md-4 col-form-label" style="text-align: left;">DPJP IGD</label>
                       <div class="col-md-8 p-0">
-                        <select id="dpjp_bpjs" name="dpjp_bpjs" class="form-control select2" style="width: 100%;">
+                        <select id="dpjp_igd" name="dpjp_igd" class="form-control select2" style="width: 100%;">
                         </select>
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">DPJP Sesuai BPJS</label>
+                      <div class="col-md-8 form-inline p-0">
+                        <button id="btn-refresh-dpjp" type="button" class="btn btn-sm mr-2" style="height: 42px; width: 42px; border: solid 1px grey;">
+                          <i class="fas fa-sync-alt"></i>
+                        </button>
+                        <div style="width: calc(100% - 50px) !important;">
+                          <select id="dpjp_bpjs" name="dpjp_bpjs" class="form-group input-full select2 required" style="width: 100%;">
+                          </select>
+                        </div>
                       </div>
                     </div>
                     <div class="form-group form-inline form-check">
@@ -1207,30 +1219,54 @@
 
     $('#poli_bpjs').on('change', function() {
       var tanggal = new Date;
-      $.ajax({
-        type: 'ajax',
-        method: 'GET',
-        url: '{{ url("/bpjsService/cariDpjp") }}',
-        data: {
-          'tglSep': tanggal.toLocaleString('sv').substr(0, 10), //YYYY-mm-dd
-          'poli_bpjs': $('#poli_bpjs').val()
-        },
-        async: true,
-        success: function (response) {
-          if (response.code==200) {
-            var addOption;
-            for (let index = 0; index < response.data.list.length; index++) {
-              addOption = addOption + '<option value="' + response.data.list[index].kode + '">' + response.data.list[index].nama + '</option>';
+      if ($('#poli_bpjs').val()!='IGD') {
+        $.ajax({
+          type: 'ajax',
+          method: 'GET',
+          url: '{{ url("/bpjsService/cariDpjpPoli") }}',
+          data: {
+            'tglSep': tanggal.toLocaleString('sv').substr(0, 10), //YYYY-mm-dd
+            'poli_bpjs': $('#poli_bpjs').val()
+          },
+          async: true,
+          success: function (response) {
+            if (response.code==200) {
+              var addOption;
+              for (let index = 0; index < response.data.list.length; index++) {
+                addOption = addOption + '<option value="' + response.data.list[index].kode + '">' + response.data.list[index].nama + '</option>';
+              }
+              $('#dpjp_bpjs').html(addOption);
+            } else {
+              console.log("DPJP tidak ditemukan.");
             }
-            $('#dpjp_bpjs').html(addOption);
-          } else {
-            console.log("DPJP tidak ditemukan.");
+          },
+          error: function () {
+            console.log("Error get DPJP");
           }
+        });
+      }
+    });
+
+    $('#dpjp_igd').select2({
+      ajax: {
+        url: '{{ action("BpjsVclaimController@getDpjp") }}',
+        dataType: 'json',
+        delay: 250,
+        data: function (params) {
+          return {
+            q: params.term,
+            page: 100
+          };
         },
-        error: function () {
-          console.log("Error get DPJP");
-        }
-      });
+        processResults: function (data) {
+          return {
+            results: data.items
+          };
+        },
+        cache: true
+      },
+      placeholder: '-- Pilih Dokter --',
+      minimumInputLength: 3
     });
 </script>
 @endpush

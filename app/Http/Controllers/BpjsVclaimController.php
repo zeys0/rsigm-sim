@@ -181,6 +181,39 @@ class BpjsVclaimController extends Controller
         }
     }
 
+    public function getDpjp(Request $request)
+    {
+        $getData = $this->requestGetBpjs('referensi/dokter/' . $request->q);
+        dd($getData);
+        if ($getData['data']==null) {
+            return response()->json(
+                array(
+                    'total_count' => 0,
+                    'incomplete_results' => true,
+                    'items' => []
+                )
+            );
+        } else {
+            $data = array_map(
+                function ($data) {
+                    return [
+                        'id' => $data['kode'],
+                        'text' => $data['nama'],
+                    ];
+                },
+                $getData['data']['poli']
+            );
+
+            return response()->json(
+                array(
+                    'total_count' => count($getData['data']['poli']),
+                    'incomplete_results' => true,
+                    'items' => $data
+                )
+            );
+        }
+    }
+
     public function getPropinsi()
     {
         $getSep = $this->requestGetBpjs('referensi/propinsi');
@@ -201,11 +234,18 @@ class BpjsVclaimController extends Controller
 
     public function getDokter($param)
     {
-        $getSep = $this->requestGetBpjs('referensi/dokter/RATNAWATI');
+        // dd($param);
+        $getSep = $this->requestGetBpjs('referensi/dokter/' . $param);
         dd($getSep);
     }
 
-    public function getDpjp(Request $request)
+    // public function getDpjp(Request $request)
+    // {
+    //     $getDPJP = $this->requestGetBpjs('/referensi/dokter/' . $request->tglSep . '/Spesialis/' . $request->poli_bpjs);
+    //     return response()->json($getDPJP);
+    // }
+
+    public function getDpjpPoli(Request $request)
     {
         $getDPJP = $this->requestGetBpjs('/referensi/dokter/pelayanan/2/tglPelayanan/' . $request->tglSep . '/Spesialis/' . $request->poli_bpjs);
         return response()->json($getDPJP);

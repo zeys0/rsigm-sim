@@ -843,6 +843,7 @@ Route::group(
                 Route::get('cariKecamatan/{param}', 'BpjsVclaimController@getKecamatan');
                 Route::get('cariDokter/{param}', 'BpjsVclaimController@getDokter');
                 Route::get('cariDpjp', 'BpjsVclaimController@getDpjp');
+                Route::get('cariDpjpPoli', 'BpjsVclaimController@getDpjpPoli');
                 Route::get('cariSepPeserta/{param}', 'BpjsVclaimController@getSep');
                 Route::get('checkSep/{param}', 'BpjsVclaimController@checkSep');
                 Route::put('updateSep', 'BpjsVclaimController@updateSep');
