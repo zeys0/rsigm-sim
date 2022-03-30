@@ -336,14 +336,21 @@ class BpjsVclaimController extends Controller
     public function printSep($param)
     {
         $sep = $this->requestGetBpjs('SEP/' . $param);
-        $peserta = $this->getCariPeserta($sep['data']['peserta']['noKartu']);
-        $sep['data']['nmProvider'] = $peserta['data']['peserta']['provUmum']['nmProvider'];
-        $filename = "sep_" . $sep['data']['noSep'] . ".pdf";
-        $content        = view('pages.printTemplate.print_sep_bpjs', $sep['data'])->render();
-        $html2pdf       = new Html2Pdf('L', 'A4', 'en');
-        ob_end_clean();
-        $html2pdf->writeHTML($content);
-        $html2pdf->output($filename);
+        if ($sep['code'] == '200') {
+            $filename = "sep_" . $sep['data']['noSep'] . ".pdf";
+            $content        = view('pages.printTemplate.print_sep_bpjs', $sep['data'])->render();
+            $html2pdf       = new Html2Pdf('P', 'A4', 'en');
+            ob_end_clean();
+            $html2pdf->writeHTML($content);
+            $html2pdf->output($filename);
+        } else {
+            $response = array(
+                'status'        => false,
+                'message'       => $sep['message'],
+            );
+
+            return $response;
+        }
     }
 
     public function deleteSepManual($param)
