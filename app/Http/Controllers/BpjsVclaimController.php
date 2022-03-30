@@ -335,21 +335,30 @@ class BpjsVclaimController extends Controller
 
     public function printSep($param)
     {
+        $rujukan = null;
         $sep = $this->requestGetBpjs('SEP/' . $param);
         if ($sep['code'] == '200') {
-            $filename = "sep_" . $sep['data']['noSep'] . ".pdf";
-            $content        = view('pages.printTemplate.print_sep_bpjs', $sep['data'])->render();
+            $data = $sep['data'];
+            $data['rujukan'] = $rujukan;
+            if ($data['kontrol']['noSurat'] != null) {
+                $rujukan = $this->requestGetBpjs('RencanaKontrol/noSep/' . $param)['data'];
+                $data['diagnosa'] = $rujukan['diagnosa'];
+                $data['rujukan']['provPerujuk'] = $rujukan['provPerujuk']['nmProviderPerujuk'];
+                $data['rujukan']['poli'] = $rujukan['poli'];
+            } elseif ($data['noRujukan'] != "") {
+                $rujukan = $this->requestGetBpjs('Rujukan/' . $data['noRujukan'])['data']['rujukan'];
+                $data['diagnosa'] = $rujukan['diagnosa']['kode'] . ' - ' . $rujukan['diagnosa']['nama'];
+                $data['rujukan']['provPerujuk'] = $rujukan['provPerujuk']['nama'];
+                $data['rujukan']['poli'] = $rujukan['poliRujukan']['nama'];
+            }
+            $filename = "sep_" . $data['noSep'] . ".pdf";
+            $content        = view('pages.printTemplate.print_sep_bpjs', $data)->render();
             $html2pdf       = new Html2Pdf('P', 'A4', 'en');
             ob_end_clean();
             $html2pdf->writeHTML($content);
             $html2pdf->output($filename);
         } else {
-            $response = array(
-                'status'        => false,
-                'message'       => $sep['message'],
-            );
-
-            return $response;
+            return '<h3>' . $sep['message'] . '</h3>';
         }
     }
 

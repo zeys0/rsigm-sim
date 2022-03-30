@@ -27,23 +27,23 @@
         <table cellpadding="0" cellspacing="0">
           <tr>
             <td style="width: 100px;">No. SEP</td>
-            <td style="width: 10px;">:</td>
+            <td style="width: 5px;">:</td>
             <td style="width: 250px;">{{ $noSep }}</td>
           </tr>
           <tr>
             <td style="width: 100px;">Tgl. SEP</td>
-            <td style="width: 10px;">:</td>
+            <td style="width: 5px;">:</td>
             <td style="width: 250px;">{{ Carbon\Carbon::create(date('Y-m-d', strtotime($tglSep)))->locale('id')->isoFormat('Do MMMM YYYY') }}</td>
           </tr>
           <tr>
             <td colspan="3">
-              <table cellpadding="0" cellspacing="0">
+              <table cellpadding="0" cellspacing="0" style="margin-left: -1px;">
                 <tr>
                   <td style="width: 100px;">No. Kartu</td>
-                  <td style="width: 10px;">:</td>
+                  <td style="width: 5px;">:</td>
                   <td style="width: 100px;">{{ $peserta['noKartu'] }}</td>
                   <td style="width: 50px;">No. RM</td>
-                  <td style="width: 10px;">:</td>
+                  <td style="width: 5px;">:</td>
                   <td style="width: 50px;">{{ $peserta['noMr'] }}</td>
                 </tr>
               </table>
@@ -51,37 +51,47 @@
           </tr>
           <tr>
             <td style="width: 100px;">Nama Peserta</td>
-            <td style="width: 10px;">:</td>
+            <td style="width: 5px;">:</td>
             <td style="width: 250px;">{{ $peserta['nama'] }}</td>
           </tr>
           <tr>
-            <td style="width: 100px;">Tgl. Lahir</td>
-            <td style="width: 10px;">:</td>
-            <td style="width: 250px;">{{ Carbon\Carbon::create(date('Y-m-d', strtotime($peserta['tglLahir'])))->locale('id')->isoFormat('Do MMMM YYYY') }}</td>
+            <td colspan="3">
+              <table cellpadding="0" cellspacing="0" style="margin-left: -1px;">
+                <tr>
+                  <td style="width: 100px;">Tgl. Lahir</td>
+                  <td style="width: 5px;">:</td>
+                  <td style="width: 100px;">{{ Carbon\Carbon::create(date('Y-m-d',
+                    strtotime($peserta['tglLahir'])))->locale('id')->isoFormat('Do MMMM YYYY') }}</td>
+                  <td style="width: 50px;">Kelamin</td>
+                  <td style="width: 5px;">:</td>
+                  <td style="width: 50px;">{{ $peserta['kelamin'] == 'L' ? 'Laki-Laki' : 'Perempuan' }}</td>
+                </tr>
+              </table>
+            </td>
           </tr>
           <tr>
-            <td style="width: 100px;">Jns. Kelamin</td>
-            <td style="width: 10px;">:</td>
-            <td style="width: 250px;">{{ $peserta['kelamin'] == 'L' ? 'Laki-Laki' : 'Perempuan' }}</td>
-          </tr>
-          <tr>
-            <td style="width: 100px;">Poli Tujuan</td>
-            <td style="width: 10px;">:</td>
+            <td style="width: 100px;">Sub/Spesialis</td>
+            <td style="width: 5px;">:</td>
             <td style="width: 250px;">{{ $poli }}</td>
           </tr>
           <tr>
             <td style="width: 100px;">Dokter</td>
-            <td style="width: 10px;">:</td>
-            <td style="width: 250px;">{{ $dpjp['nmDPJP'] }}</td>
+            <td style="width: 5px;">:</td>
+            <td style="width: 250px;">{{ $dpjp['nmDPJP'] != null ? $dpjp['nmDPJP'] : $kontrol['nmDokter'] }}</td>
+          </tr>
+          <tr>
+            <td style="width: 100px;">Faskes Perujuk</td>
+            <td style="width: 5px;">:</td>
+            <td style="width: 250px;">{{ $rujukan['provPerujuk'] ? $rujukan['provPerujuk'] : '-' }}</td>
           </tr>
           <tr>
             <td style="width: 100px;">Diagnosa Awal</td>
-            <td style="width: 10px;">:</td>
+            <td style="width: 5px;">:</td>
             <td style="width: 250px;">{{ $diagnosa }}</td>
           </tr>
           <tr>
             <td style="width: 100px;">Catatan</td>
-            <td style="width: 10px;">:</td>
+            <td style="width: 5px;">:</td>
             <td style="width: 250px;">{{ $catatan }}</td>
           </tr>
         </table>
@@ -93,26 +103,37 @@
           </tr>
           <tr>
             <td style="width: 100px;">Jns. Peserta</td>
-            <td style="width: 10px;">:</td>
+            <td style="width: 5px;">:</td>
             <td style="width: 150px;">{{ $peserta['jnsPeserta'] }}</td>
           </tr>
           <tr>
             <td colspan="3">&nbsp;</td>
           </tr>
           <tr>
-            <td style="width: 100px;">COB</td>
-            <td style="width: 10px;">:</td>
-            <td style="width: 150px;">{{ $cob == '0' ? 'Tidak' : 'Ya'}}</td>
-          </tr>
-          <tr>
             <td style="width: 100px;">Jns. Rawat</td>
-            <td style="width: 10px;">:</td>
+            <td style="width: 5px;">:</td>
             <td style="width: 150px;">{{ $jnsPelayanan }}</td>
           </tr>
           <tr>
-            <td style="width: 100px;">Kelas Rawat</td>
-            <td style="width: 10px;">:</td>
+            <td colspan="3">&nbsp;</td>
+          </tr>
+          <tr>
+            <td style="width: 100;">Poli Perujuk</td>
+            <td style="width: 5px;">:</td>
+            <td style="width: 150px;">{{ $rujukan['poli'] ? $rujukan['poli'] : '-' }}</td>
+          </tr>
+          <tr>
+            <td style="width: 100;">Kls. Hak</td>
+            <td style="width: 5px;">:</td>
+            <td style="width: 150px;">{{ $peserta['hakKelas'] }}</td>
+          </tr>
+          <tr>
+            <td style="width: 100px;">Kls. Rawat</td>
+            <td style="width: 5px;">:</td>
             <td style="width: 150px;">{{ $kelasRawat }}</td>
+          </tr>
+          <tr>
+            <td colspan="3">Penjamin</td>
           </tr>
         </table>
       </td>
