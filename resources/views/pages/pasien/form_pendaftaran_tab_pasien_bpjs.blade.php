@@ -382,18 +382,18 @@
           <td>:</td>
           <td id="pasien_lama_agama"></td>
         </tr>
+        <tr>
+          <td>Provinsi</td>
+          <td>:</td>
+          <td id="pasien_lama_provinsi"></td>
+        </tr>
       </table>
     </div>
     <div class="col-md-6">
       <table style="width: 100%;">
         <tr>
-          <td style="width: 140px;">Provinsi</td>
+          <td style="width: 140px;">Kota</td>
           <td style="width: 20px;">:</td>
-          <td id="pasien_lama_provinsi"></td>
-        </tr>
-        <tr>
-          <td>Kota</td>
-          <td>:</td>
           <td id="pasien_lama_kota"></td>
         </tr>
         <tr>
@@ -407,9 +407,9 @@
           <td id="pasien_lama_kelurahan"></td>
         </tr>
         <tr>
-          <td>Alamat</td>
-          <td>:</td>
-          <td id="pasien_lama_alamat"></td>
+          <td style="height: 46px; vertical-align: top;">Alamat</td>
+          <td style="height: 46px; vertical-align: top;">:</td>
+          <td id="pasien_lama_alamat" style="height: 46px; vertical-align: top;"></td>
         </tr>
         <tr>
           <td>Telepon</td>
