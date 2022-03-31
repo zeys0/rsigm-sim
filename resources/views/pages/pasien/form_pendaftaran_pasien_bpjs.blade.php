@@ -89,6 +89,46 @@
                       </div>
                     </div>
                     <div class="form-group form-inline">
+                      <label for="agama" class="col-md-4 col-form-label" style="text-align: left;">Pilihan Instalasi</label>
+                      <div class="col-md-8 p-0">
+                        <select id="instalasi_id" name="instalasi_id" class="form-control-sm select2" style="width: 100%">
+                        @foreach ($instalasi as $instalasi)
+                          <option value="{{ $instalasi->id }}">{{ $instalasi->nama }}</option>
+                        @endforeach
+                          </select>
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label for="rawat_jalan" class="col-md-4 col-form-label" style="text-align: left;">Pilihan Unit</label>
+                      <div class="col-md-8 p-0">
+                        <select id="rawat_jalan" name="unit_id" class="form-control-sm select2" style="width: 100%">
+                          @foreach ($unitRawatJalan as $rawatJalanUnit)
+                            <option value="{{ $rawatJalanUnit->id }}">{{ $rawatJalanUnit->unit }}</option>
+                          @endforeach
+                        </select>
+                      </div>
+                    </div>
+                    <div class="form-group form-inline form-check">
+                      <label class="col-12 form-check-label float-left">
+                        <input type="checkbox" id="oral_screening" name="oral_screening" class="form-check-input">
+                        <span class="form-check-sign">Lakukan Oral Screening</span>
+                      </label>
+                    </div>
+                    <div class="form-group form-inline form-check">
+                      <div class="col-12 form-group" id="alert_oral_screening"></div>
+                    </div>
+                  </div>
+                  <div class="col-md-6 col-12">
+                    <div class="form-group form-inline">
+                      <label for="agama" class="col-md-4 col-form-label" style="text-align: left;">Instalasi BPJS</label>
+                      <div class="col-md-8 p-0">
+                        <select id="kode_layanan" name="kode_layanan" class="form-control" style="width: 100%">
+                          <option value="1">Rawat Inap</option>
+                          <option value="2" selected>Rawat Jalan</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Tujuan Kunjungan</label>
                       <div class="col-md-8 p-0">
                         <select id="tujuan_kunjungan" name="tujuan_kunjungan" class="form-control" style="width: 100%">
@@ -115,36 +155,7 @@
                       <label class="col-md-4 col-form-label" style="text-align: left;">No. Surat Kontrol</label>
                       <div class="col-md-8 p-0">
                         <input type="text" id="no_surat_kontrol" name="no_surat_kontrol" class="form-control input-full">
-                        <input type="text" id="igd_type" name="igd_type" value="Dental" class="form-control input-full">
-                      </div>
-                    </div>
-                    <div class="form-group form-inline">
-                      <label for="agama" class="col-md-4 col-form-label" style="text-align: left;">Pilihan Instalasi</label>
-                      <div class="col-md-8 p-0">
-                        <select id="instalasi_id" name="instalasi_id" class="form-control-sm select2" style="width: 100%">
-                        @foreach ($instalasi as $instalasi)
-                          <option value="{{ $instalasi->id }}">{{ $instalasi->nama }}</option>
-                        @endforeach
-                          </select>
-                      </div>
-                    </div>
-                    <div class="form-group form-inline">
-                      <label for="agama" class="col-md-4 col-form-label" style="text-align: left;">Instalasi BPJS</label>
-                      <div class="col-md-8 p-0">
-                        <select id="kode_layanan" name="kode_layanan" class="form-control" style="width: 100%">
-                          <option value="1">Rawat Inap</option>
-                          <option value="2" selected>Rawat Jalan</option>
-                        </select>
-                      </div>
-                    </div>
-                    <div class="form-group form-inline">
-                      <label for="rawat_jalan" class="col-md-4 col-form-label" style="text-align: left;">Pilihan Unit</label>
-                      <div class="col-md-8 p-0">
-                        <select id="rawat_jalan" name="unit_id" class="form-control-sm select2" style="width: 100%">
-                          @foreach ($unitRawatJalan as $rawatJalanUnit)
-                            <option value="{{ $rawatJalanUnit->id }}">{{ $rawatJalanUnit->unit }}</option>
-                          @endforeach
-                        </select>
+                        <input type="hidden" id="igd_type" name="igd_type" value="18" class="form-control input-full">
                       </div>
                     </div>
                     <div class="form-group form-inline">
@@ -165,15 +176,6 @@
                           </select>
                         </div>
                       </div>
-                    </div>
-                    <div class="form-group form-inline form-check">
-                      <label class="col-12 form-check-label float-left">
-                        <input type="checkbox" id="oral_screening" name="oral_screening" class="form-check-input">
-                        <span class="form-check-sign">Lakukan Oral Screening</span>
-                      </label>
-                    </div>
-                    <div class="form-group form-inline form-check">
-                      <div class="col-12 form-group" id="alert_oral_screening"></div>
                     </div>
                   </div>
                   <div class="col-md-6 col-12">

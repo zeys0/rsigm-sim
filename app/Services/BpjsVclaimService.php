@@ -45,9 +45,7 @@ class BpjsVclaimService
                         "noMR" => $nomorRm,
                         "rujukan" => array(
                             "asalRujukan" => "2",
-                            // "asalRujukan" => $request->asal_faskes,
                             "tglRujukan" => '2022-03-25',
-                            // "tglRujukan" => $request->tanggal_kunjungan,
                             "noRujukan" => (isset($request->no_surat_kontrol) ? $request->no_surat_kontrol : ""),
                             "ppkRujukan" => env('BPJS_KODE_PK')
                         ),
@@ -105,7 +103,7 @@ class BpjsVclaimService
                             "ppkPelayanan" => env('BPJS_KODE_PK'),
                             "jnsPelayanan" => $request->kode_layanan,
                             "klsRawat" => array(
-                                "klsRawatHak" => "3",
+                                "klsRawatHak" => "",
                                 "klsRawatNaik" => "",
                                 "pembiayaan" => "",
                                 "penanggungJawab" => ""
@@ -114,11 +112,10 @@ class BpjsVclaimService
                             "rujukan" => array(
                                 "asalRujukan" => "2",
                                 "tglRujukan" => date('Y-m-d'),
-                                // "noRujukan" => (isset($request->no_surat_kontrol) ? $request->no_surat_kontrol : ""),
                                 "noRujukan" => "",
                                 "ppkRujukan" => env('BPJS_KODE_PK')
                             ),
-                            "catatan" => "",
+                            "catatan" => (isset($request->catatan) ? $request->catatan : ""),
                             "diagAwal" => $request->kode_diagnosa,
                             "poli" => array(
                                 "tujuan" => (isset($request->poli_bpjs) ? $request->poli_bpjs : ""),
@@ -147,13 +144,13 @@ class BpjsVclaimService
                                     )
                                 )
                             ),
-                            "tujuanKunj" => $request->tujuan_kunjungan, //untuk Kontrol tidak boleh 0
+                            "tujuanKunj" =>"",
                             "flagProcedure" => "",
                             "kdPenunjang" => "",
-                            "assesmentPel" => (isset($request->assessment_pelayanan) ? $request->assessment_pelayanan : ""), // untuk control pilih 5
+                            "assesmentPel" => "",
                             "skdp" => array(
-                                "noSurat" => (isset($request->no_surat_kontrol) ? $request->no_surat_kontrol : ""),
-                                "kodeDPJP" => (isset($request->dpjp_bpjs) ? $request->dpjp_bpjs : ""),
+                                "noSurat" => "",
+                                "kodeDPJP" => "",
                             ),
                             "dpjpLayan" => (isset($request->dpjp_bpjs) ? $request->dpjp_bpjs : ""),
                             "noTelp" => "082289996161",
@@ -171,7 +168,7 @@ class BpjsVclaimService
                             "ppkPelayanan" => env('BPJS_KODE_PK'),
                             "jnsPelayanan" => $request->kode_layanan,
                             "klsRawat" => array(
-                                "klsRawatHak" => "3",
+                                "klsRawatHak" => "",
                                 "klsRawatNaik" => "",
                                 "pembiayaan" => "",
                                 "penanggungJawab" => ""
@@ -183,7 +180,7 @@ class BpjsVclaimService
                                 "noRujukan" => $request->nomor_kunjungan,
                                 "ppkRujukan" => $request->kode_faskes
                             ),
-                            "catatan" => "",
+                            "catatan" => (isset($request->catatan) ? $request->catatan : ""),
                             "diagAwal" => $request->kode_diagnosa,
                             "poli" => array(
                                 "tujuan" => (isset($request->poli_bpjs) ? $request->poli_bpjs : ""),
@@ -212,7 +209,7 @@ class BpjsVclaimService
                                     )
                                 )
                             ),
-                            "tujuanKunj" => $request->tujuan_kunjungan, //untuk Kontrol tidak boleh 0
+                            "tujuanKunj" => (isset($request->tujuan_kunjungan) ? $request->tujuan_kunjungan : ""),
                             "flagProcedure" => "",
                             "kdPenunjang" => "",
                             "assesmentPel" => (isset($request->assessment_pelayanan) ? $request->assessment_pelayanan : ""),
@@ -398,7 +395,7 @@ class BpjsVclaimService
         );
 
         $deleteSep = $this->requestDeleteBpjs('/SEP/2.0/delete', $requestBody);
-        dd($deleteSep);
+        // dd($deleteSep);
         return $this->bpjsVclaimRepository->delete($request->log_pendaftaran_id, $request->no_sep);
     }
 

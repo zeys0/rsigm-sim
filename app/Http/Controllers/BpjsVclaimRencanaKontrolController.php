@@ -38,24 +38,22 @@ class BpjsVclaimRencanaKontrolController extends Controller
         );
 
         if ($request->jenis_kontrol==1) {
-            // dd("SPRI");
             // Surat Perintah Rawat Inap
             $responsePost = $this->rencanaKontrolService->createSpri($request);
         } else {
-            // dd("Rencana Kontrol");
             // Rencana Kontrol
             $responsePost = $this->rencanaKontrolService->create($request);
         }
-        if ($responsePost['code']==200) {
+        if ($responsePost) {
             $response = array(
                 'status'        => true,
-                'message'       => $responsePost['data'],
-                'data'          => ''
+                'message'       => "Create data sukses.",
+                'data'          => $responsePost
             );
         } else {
             $response = array(
                 'status'        => false,
-                'message'       => $responsePost['message'],
+                'message'       => "Create data gagal.",
                 'data'          => ''
             );
         };

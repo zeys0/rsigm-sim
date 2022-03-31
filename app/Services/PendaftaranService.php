@@ -160,6 +160,7 @@ class PendaftaranService
         }
 
         $createdSep = $this->bpjsVclaimService->createBpjsVclaim($pendaftaranId, 'NomorRm', $request);
+        dd($createdSep);
         // throw new Exception("Test error boss", 1);
         switch ($request->instalasi_id) {
             case PendaftaranService::INSTALASI_IGD:

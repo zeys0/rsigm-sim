@@ -1,19 +1,24 @@
 <div class="row" style="margin-bottom: 15px;">
   <div class="col-md-12 col-12 row">
     <div class="col-md-6">
-      <div class="form-group form-inline">
-        <label class="col-md-4 col-form-label" style="text-align: left;">Cari No. Rujukan</label>
+      <div class="form-group form-inline" style="align-items: flex-start;">
+        <label class="col-md-4 col-form-label" style="text-align: left;">Pencarian Data</label>
         <div class="col-md-8 p-0">
-          <div class="input-group">
-            <input type="text" id="cari_sep" list="sampleSep" name="cari_sep" class="form-control" placeholder="Cari SEP" aria-label="" aria-describedby="basic-addon1" value="">
+          <div class="input-group" style="margin-bottom: 5px;">
+            <input type="text" id="cari_sep" list="sampleSep" name="cari_sep" class="form-control" placeholder="Pencarian Data" aria-label="" aria-describedby="basic-addon1" value="">
             <datalist id="sampleSep">
               <option value="0173B0300122P000026"></option>
               <option value="0173B0300322P000004"></option>
+              <option value="0002084317389"></option>
+              <option value="0002078635026"></option>
+              <option value="3515183103690002"></option>
+              <option value="3374096606690002"></option>
             </datalist>
             <div class="input-group-prepend">
               <button class="btn btn-default btn-border" type="button" style="border-radius: 0px 5px 5px 0px;" onclick="cariSep();">Cari</button>
             </div>
           </div>
+          <span style="color: #28a745; font-style: italic;">* No.Rujukan / No.Peserta / NIK / No.SPRI</span>
         </div>
       </div>
     </div>
@@ -450,28 +455,71 @@
 
   function cariSep() {
     if ($('#cari_sep').val() != '') {
-      $('#overlay').show();
+      // $('#overlay').show();
       $.ajax({
         url: "{{ url('/bpjsService/cariSep') }}/" + $('#cari_sep').val(),
         type: "get",
 
         success: function (response) {
           if (response.status==true) {
-            $('#nik_pasien_bpjs').val(response.data.sep.rujukan.peserta.nik);
-            $('#nik_pasien_bpjs_text').html(response.data.sep.rujukan.peserta.nik);
-            $('#nomor_peserta_bpjs').val(response.data.sep.rujukan.peserta.noKartu);
-            $('#nomor_peserta_bpjs_text').html(response.data.sep.rujukan.peserta.noKartu);
-            $('#nama_pasien_bpjs').val(response.data.sep.rujukan.peserta.nama);
-            $('#nama_pasien_bpjs_text').html(response.data.sep.rujukan.peserta.nama);
-            $('#jenis_peserta_bpjs').val(response.data.sep.rujukan.peserta.jenisPeserta.keterangan);
-            $('#jenis_peserta_bpjs_text').html(response.data.sep.rujukan.peserta.jenisPeserta.keterangan);
-            $('#tanggal_lahir_bpjs').val(response.data.sep.rujukan.peserta.tglLahir);
-            $('#tanggal_lahir_bpjs_text').html(response.data.sep.rujukan.peserta.tglLahir);
-            $('#hak_kelas_bpjs').val(response.data.sep.rujukan.peserta.hakKelas.keterangan);
-            $('#hak_kelas_bpjs_text').html(response.data.sep.rujukan.peserta.hakKelas.keterangan);
-            $('#status_peserta').val(response.data.sep.rujukan.peserta.statusPeserta.keterangan);
-            $('#status_peserta_text').html(response.data.sep.rujukan.peserta.statusPeserta.keterangan);
-            if (response.data.sep.rujukan.peserta.sex=='L') {
+            switch (response.type) {
+              case 'Rujukan':
+                var peserta = response.data.data.rujukan.peserta;
+
+                $('#asal_faskes').val(response.data.data.asalFaskes);
+                $('#asal_faskes_text').html(response.data.data.asalFaskes);
+                $('#nomor_kunjungan').val(response.data.data.rujukan.noKunjungan);
+                $('#nomor_kunjungan_text').html(response.data.data.rujukan.noKunjungan);
+                $('#tanggal_kunjungan').val(response.data.data.rujukan.tglKunjungan);
+                $('#keluhan').val(response.data.data.rujukan.keluhan);
+                $('#tanggal_kunjungan_text').html(response.data.data.rujukan.tglKunjungan);
+                $('#kode_faskes').val(response.data.data.rujukan.provPerujuk.kode);
+                $('#nama_faskes').val(response.data.data.rujukan.provPerujuk.kode + ' - ' + response.data.data.rujukan.provPerujuk.nama);
+                $('#nama_faskes_text').html(response.data.data.rujukan.provPerujuk.kode + ' - ' + response.data.data.rujukan.provPerujuk.nama);
+                $('#kode_diagnosa').val(response.data.data.rujukan.diagnosa.kode);
+                $('#nama_diagnosa').val(response.data.data.rujukan.diagnosa.kode + ' - ' + response.data.data.rujukan.diagnosa.nama);
+                $('#nama_diagnosa_text').html(response.data.data.rujukan.diagnosa.kode + ' - ' + response.data.data.rujukan.diagnosa.nama);
+                $('#kode_layanan').val(response.data.data.rujukan.pelayanan.kode);
+                $('#nama_layanan').val(response.data.data.rujukan.pelayanan.kode + ' - ' + response.data.data.rujukan.pelayanan.nama);
+                $('#nama_layanan_text').html(response.data.data.rujukan.pelayanan.kode + ' - ' + response.data.data.rujukan.pelayanan.nama);
+                $('#kode_poli_rujukan').val(response.data.data.rujukan.poliRujukan.kode);
+                $('#nama_poli_rujukan').val(response.data.data.rujukan.poliRujukan.kode + ' - ' + response.data.data.rujukan.poliRujukan.nama);
+                $('#nama_poli_rujukan_text').html(response.data.data.rujukan.poliRujukan.kode + ' - ' + response.data.data.rujukan.poliRujukan.nama);
+                break;
+
+              case 'Peserta':
+                var peserta = response.data.data.peserta;
+                break;
+
+              case 'Nik':
+                var peserta = response.data.data.peserta;
+                break;
+
+              case 'Spri':
+                var peserta = response.data.data.peserta;
+                break;
+
+              default:
+                swal('Type response tidak dikenali.', 'Pastikan inputan pencarian dengan data yang sesuai!', 'error');
+                $('overlay').hide();
+                break;
+            }
+
+            $('#nik_pasien_bpjs').val(peserta.nik);
+            $('#nik_pasien_bpjs_text').html(peserta.nik);
+            $('#nomor_peserta_bpjs').val(peserta.noKartu);
+            $('#nomor_peserta_bpjs_text').html(peserta.noKartu);
+            $('#nama_pasien_bpjs').val(peserta.nama);
+            $('#nama_pasien_bpjs_text').html(peserta.nama);
+            $('#jenis_peserta_bpjs').val(peserta.jenisPeserta.keterangan);
+            $('#jenis_peserta_bpjs_text').html(peserta.jenisPeserta.keterangan);
+            $('#tanggal_lahir_bpjs').val(peserta.tglLahir);
+            $('#tanggal_lahir_bpjs_text').html(peserta.tglLahir);
+            $('#hak_kelas_bpjs').val(peserta.hakKelas.keterangan);
+            $('#hak_kelas_bpjs_text').html(peserta.hakKelas.keterangan);
+            $('#status_peserta').val(peserta.statusPeserta.keterangan);
+            $('#status_peserta_text').html(peserta.statusPeserta.keterangan);
+            if (peserta.sex=='L') {
               $('#jenis_kelamin_bpjs').val('LAKI-LAKI');
               $('#jenis_kelamin_bpjs_text').html('LAKI-LAKI');
             } else {
@@ -479,26 +527,6 @@
               $('#jenis_kelamin_bpjs_text').html('PEREMPUAN');
             }
 
-            $('#asal_faskes').val(response.data.sep.asalFaskes);
-            $('#asal_faskes_text').html(response.data.sep.asalFaskes);
-            $('#nomor_kunjungan').val(response.data.sep.rujukan.noKunjungan);
-            $('#nomor_kunjungan_text').html(response.data.sep.rujukan.noKunjungan);
-            $('#tanggal_kunjungan').val(response.data.sep.rujukan.tglKunjungan);
-            $('#tanggal_kunjungan_text').html(response.data.sep.rujukan.tglKunjungan);
-            $('#kode_faskes').val(response.data.sep.rujukan.provPerujuk.kode);
-            $('#nama_faskes').val(response.data.sep.rujukan.provPerujuk.kode + ' - ' + response.data.sep.rujukan.provPerujuk.nama);
-            $('#nama_faskes_text').html(response.data.sep.rujukan.provPerujuk.kode + ' - ' + response.data.sep.rujukan.provPerujuk.nama);
-            $('#kode_diagnosa').val(response.data.sep.rujukan.diagnosa.kode);
-            $('#nama_diagnosa').val(response.data.sep.rujukan.diagnosa.kode + ' - ' + response.data.sep.rujukan.diagnosa.nama);
-            $('#nama_diagnosa_text').html(response.data.sep.rujukan.diagnosa.kode + ' - ' + response.data.sep.rujukan.diagnosa.nama);
-            $('#kode_layanan').val(response.data.sep.rujukan.pelayanan.kode);
-            $('#nama_layanan').val(response.data.sep.rujukan.pelayanan.kode + ' - ' + response.data.sep.rujukan.pelayanan.nama);
-            $('#nama_layanan_text').html(response.data.sep.rujukan.pelayanan.kode + ' - ' + response.data.sep.rujukan.pelayanan.nama);
-            $('#kode_poli_rujukan').val(response.data.sep.rujukan.poliRujukan.kode);
-            $('#nama_poli_rujukan').val(response.data.sep.rujukan.poliRujukan.kode + ' - ' + response.data.sep.rujukan.poliRujukan.nama);
-            $('#nama_poli_rujukan_text').html(response.data.sep.rujukan.poliRujukan.kode + ' - ' + response.data.sep.rujukan.poliRujukan.nama);
-
-            $('#keluhan').val(response.data.sep.rujukan.keluhan);
             if (response.data.pasien) {
               $('#pasien_lama_pasien_id').val(response.data.pasien.id);
               $('#pasien_lama_nomor_rm').html(response.data.pasien.nomor_rm);
@@ -524,10 +552,10 @@
 
               $('.form-pasien-lama').show();
             } else {
-              $('#nama').val(response.data.sep.rujukan.peserta.nama);
-              $('#ktp').val(response.data.sep.rujukan.peserta.nik);
-              $('#tanggal_lahir').val(create_tanggal_indo(response.data.sep.rujukan.peserta.tglLahir));
-              $('#informasi_umur').html(response.data.sep.rujukan.peserta.umur.umurSekarang);
+              $('#nama').val(peserta.nama);
+              $('#ktp').val(peserta.nik);
+              $('#tanggal_lahir').val(create_tanggal_indo(peserta.tglLahir));
+              $('#informasi_umur').html(peserta.umur.umurSekarang);
               $('.form-pasien-baru').show();
             }
             $('#overlay').hide();
