@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Traits\BpjsTraits;
 use Illuminate\Http\Request;
-use App\Services\RencanaKontrolService;
+use App\Services\BpjsRencanaKontrolService;
 
 class BpjsVclaimRencanaKontrolController extends Controller
 {
@@ -12,7 +12,7 @@ class BpjsVclaimRencanaKontrolController extends Controller
     protected $rencanaKontrolService;
 
     public function __construct(
-        RencanaKontrolService $rencanaKontrolService
+        BpjsRencanaKontrolService $rencanaKontrolService
     ) {
         $this->rencanaKontrolService = $rencanaKontrolService;
     }
@@ -38,24 +38,22 @@ class BpjsVclaimRencanaKontrolController extends Controller
         );
 
         if ($request->jenis_kontrol==1) {
-            // dd("SPRI");
             // Surat Perintah Rawat Inap
             $responsePost = $this->rencanaKontrolService->createSpri($request);
         } else {
-            // dd("Rencana Kontrol");
             // Rencana Kontrol
             $responsePost = $this->rencanaKontrolService->create($request);
         }
-        if ($responsePost['code']==200) {
+        if ($responsePost) {
             $response = array(
                 'status'        => true,
-                'message'       => $responsePost['data'],
-                'data'          => ''
+                'message'       => "Create data sukses.",
+                'data'          => $responsePost
             );
         } else {
             $response = array(
                 'status'        => false,
-                'message'       => $responsePost['message'],
+                'message'       => "Create data gagal.",
                 'data'          => ''
             );
         };
@@ -113,6 +111,7 @@ class BpjsVclaimRencanaKontrolController extends Controller
                 'data'          => ''
             );
             $data['data'] = $getData['data']['list'];
+            // dd($data);
             return view('bpjs.rows_data_rencana_kontrol', $data);
         } else {
             return '<tr><td colspan="6" class="text-center">Data Tidak Ditemukan.</td></tr>';

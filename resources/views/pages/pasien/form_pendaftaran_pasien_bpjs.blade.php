@@ -89,6 +89,46 @@
                       </div>
                     </div>
                     <div class="form-group form-inline">
+                      <label for="agama" class="col-md-4 col-form-label" style="text-align: left;">Pilihan Instalasi</label>
+                      <div class="col-md-8 p-0">
+                        <select id="instalasi_id" name="instalasi_id" class="form-control-sm select2" style="width: 100%">
+                        @foreach ($instalasi as $instalasi)
+                          <option value="{{ $instalasi->id }}">{{ $instalasi->nama }}</option>
+                        @endforeach
+                          </select>
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label for="rawat_jalan" class="col-md-4 col-form-label" style="text-align: left;">Pilihan Unit</label>
+                      <div class="col-md-8 p-0">
+                        <select id="rawat_jalan" name="unit_id" class="form-control-sm select2" style="width: 100%">
+                          @foreach ($unitRawatJalan as $rawatJalanUnit)
+                            <option value="{{ $rawatJalanUnit->id }}">{{ $rawatJalanUnit->unit }}</option>
+                          @endforeach
+                        </select>
+                      </div>
+                    </div>
+                    <div class="form-group form-inline form-check">
+                      <label class="col-12 form-check-label float-left">
+                        <input type="checkbox" id="oral_screening" name="oral_screening" class="form-check-input">
+                        <span class="form-check-sign">Lakukan Oral Screening</span>
+                      </label>
+                    </div>
+                    <div class="form-group form-inline form-check">
+                      <div class="col-12 form-group" id="alert_oral_screening"></div>
+                    </div>
+                  </div>
+                  <div class="col-md-6 col-12">
+                    <div class="form-group form-inline">
+                      <label for="agama" class="col-md-4 col-form-label" style="text-align: left;">Instalasi BPJS</label>
+                      <div class="col-md-8 p-0">
+                        <select id="kode_layanan" name="kode_layanan" class="form-control" style="width: 100%">
+                          <option value="1">Rawat Inap</option>
+                          <option value="2" selected>Rawat Jalan</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Tujuan Kunjungan</label>
                       <div class="col-md-8 p-0">
                         <select id="tujuan_kunjungan" name="tujuan_kunjungan" class="form-control" style="width: 100%">
@@ -112,39 +152,26 @@
                       </div>
                     </div>
                     <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Flag Procedure</label>
+                      <div class="col-md-8 p-0">
+                        <select id="flagProcedure" name="flagProcedure" class="form-control" style="width: 100%">
+                          <option value="" selected>-- Select Flag Procedure --</option>
+                          <option value="0">Prosedur Tidak Berkelanjutan</option>
+                          <option value="1">Prosedur dan Terapi Berkelanjutan</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">No. Surat Kontrol</label>
                       <div class="col-md-8 p-0">
                         <input type="text" id="no_surat_kontrol" name="no_surat_kontrol" class="form-control input-full">
-                      </div>
-                    </div>
-                    <div class="form-group form-inline">
-                      <label for="agama" class="col-md-4 col-form-label" style="text-align: left;">Pilihan Instalasi</label>
-                      <div class="col-md-8 p-0">
-                        <input type="hidden" value="2" class="form-control" name="instalasi_id">
-                        <input type="text" value="Rawat Jalan"  name="" class="form-control input-full" disabled>
-                      </div>
-                    </div>
-                    <div class="form-group form-inline">
-                      <label for="rawat_jalan" class="col-md-4 col-form-label" style="text-align: left;">Pilihan Unit</label>
-                      <div class="col-md-8 p-0">
-                        <select id="rawat_jalan" name="unit_id" class="form-control-sm select2" style="width: 100%">
-                          @foreach ($unitRawatJalan as $rawatJalanUnit)
-                            <option value="{{ $rawatJalanUnit->id }}">{{ $rawatJalanUnit->unit }}</option>
-                          @endforeach
-                        </select>
+                        <input type="hidden" id="igd_type" name="igd_type" value="18" class="form-control input-full">
                       </div>
                     </div>
                     <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Poli Sesuai BPJS</label>
                       <div class="col-md-8 p-0">
                         <select id="poli_bpjs" name="poli_bpjs" class="form-control" style="width: 100%;">
-                        </select>
-                      </div>
-                    </div>
-                    <div class="form-group form-inline">
-                      <label class="col-md-4 col-form-label" style="text-align: left;">DPJP IGD</label>
-                      <div class="col-md-8 p-0">
-                        <select id="dpjp_igd" name="dpjp_igd" class="form-control select2" style="width: 100%;">
                         </select>
                       </div>
                     </div>
@@ -159,15 +186,6 @@
                           </select>
                         </div>
                       </div>
-                    </div>
-                    <div class="form-group form-inline form-check">
-                      <label class="col-12 form-check-label float-left">
-                        <input type="checkbox" id="oral_screening" name="oral_screening" class="form-check-input">
-                        <span class="form-check-sign">Lakukan Oral Screening</span>
-                      </label>
-                    </div>
-                    <div class="form-group form-inline form-check">
-                      <div class="col-12 form-group" id="alert_oral_screening"></div>
                     </div>
                   </div>
                   <div class="col-md-6 col-12">
@@ -1219,54 +1237,30 @@
 
     $('#poli_bpjs').on('change', function() {
       var tanggal = new Date;
-      if ($('#poli_bpjs').val()!='IGD') {
-        $.ajax({
-          type: 'ajax',
-          method: 'GET',
-          url: '{{ url("/bpjsService/cariDpjpPoli") }}',
-          data: {
-            'tglSep': tanggal.toLocaleString('sv').substr(0, 10), //YYYY-mm-dd
-            'poli_bpjs': $('#poli_bpjs').val()
-          },
-          async: true,
-          success: function (response) {
-            if (response.code==200) {
-              var addOption;
-              for (let index = 0; index < response.data.list.length; index++) {
-                addOption = addOption + '<option value="' + response.data.list[index].kode + '">' + response.data.list[index].nama + '</option>';
-              }
-              $('#dpjp_bpjs').html(addOption);
-            } else {
-              console.log("DPJP tidak ditemukan.");
+      $.ajax({
+        type: 'ajax',
+        method: 'GET',
+        url: '{{ url("/bpjsService/cariDpjpPoli") }}',
+        data: {
+          'tglSep': tanggal.toLocaleString('sv').substr(0, 10),
+          'poli_bpjs': $('#poli_bpjs').val()
+        },
+        async: true,
+        success: function (response) {
+          if (response.code==200) {
+            var addOption;
+            for (let index = 0; index < response.data.list.length; index++) {
+              addOption = addOption + '<option value="' + response.data.list[index].kode + '">' + response.data.list[index].nama + '</option>';
             }
-          },
-          error: function () {
-            console.log("Error get DPJP");
+            $('#dpjp_bpjs').html(addOption);
+          } else {
+            console.log("DPJP tidak ditemukan.");
           }
-        });
-      }
-    });
-
-    $('#dpjp_igd').select2({
-      ajax: {
-        url: '{{ action("BpjsVclaimController@getDpjp") }}',
-        dataType: 'json',
-        delay: 250,
-        data: function (params) {
-          return {
-            q: params.term,
-            page: 100
-          };
         },
-        processResults: function (data) {
-          return {
-            results: data.items
-          };
-        },
-        cache: true
-      },
-      placeholder: '-- Pilih Dokter --',
-      minimumInputLength: 3
+        error: function () {
+          console.log("Error get DPJP");
+        }
+      });
     });
 </script>
 @endpush

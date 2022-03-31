@@ -2,17 +2,17 @@
 
 namespace App\Services;
 
-use App\Repositories\RencanaKontrolRepository;
+use App\Repositories\BpjsRencanaKontrolRepository;
 use App\Http\Traits\BpjsTraits;
 
-class RencanaKontrolService
+class BpjsRencanaKontrolService
 {
-    protected $rencanaKontrolRepository;
+    protected $bpjsRencanaKontrolRepository;
     use BpjsTraits;
 
-    public function __construct(RencanaKontrolRepository $rencanaKontrolRepository)
+    public function __construct(BpjsRencanaKontrolRepository $bpjsRencanaKontrolRepository)
     {
-        $this->rencanaKontrolRepository = $rencanaKontrolRepository;
+        $this->rencanaKontrolRepository = $bpjsRencanaKontrolRepository;
     }
 
     /**

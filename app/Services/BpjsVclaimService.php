@@ -4,7 +4,7 @@ namespace App\Services;
 
 use App\Repositories\BpjsVclaimRepository;
 use App\Http\Traits\BpjsTraits;
-use App\SepBpjs;
+use App\BpjsSep;
 
 class BpjsVclaimService
 {
@@ -27,82 +27,214 @@ class BpjsVclaimService
      */
     public function createBpjsVclaim($idPendaftaran, $nomorRm, $request)
     {
-        $requestBody = array(
-            "request" => array(
-                "t_sep" => array(
-                    "noKartu" => $request->nomor_peserta_bpjs,
-                    "tglSep" => date('Y-m-d'),
-                    "ppkPelayanan" => env('BPJS_KODE_PK'),
-                    "jnsPelayanan" => $request->kode_layanan,
-                    "klsRawat" => array(
-                        "klsRawatHak" => "",
-                        "klsRawatNaik" => "",
-                        "pembiayaan" => "",
-                        "penanggungJawab" => ""
-                    ),
-                    "noMR" => $nomorRm,
-                    "rujukan" => array(
-                        // "asalRujukan" => $request->asal_faskes,
-                        // "tglRujukan" => $request->tanggal_kunjungan,
-                        // "noRujukan" => $request->nomor_kunjungan,
-                        // "ppkRujukan" => $request->kode_faskes
-                        "asalRujukan" => "",
-                        "tglRujukan" => "",
-                        "noRujukan" => "",
-                        "ppkRujukan" => ""
-                    ),
-                    "catatan" => "",
-                    "diagAwal" => $request->kode_diagnosa,
-                    "poli" => array(
-                        "tujuan" => "IGD",
-                        // "tujuan" => $request->poli_bpjs,
-                        "eksekutif" => "0"
-                    ),
-                    "cob" => array(
-                        "cob" => "0"
-                    ),
-                    "katarak" => array(
-                        "katarak" => "0"
-                    ),
-                    "jaminan" => array(
-                        "lakaLantas" => "0",
-                        "noLP" => "",
-                        "penjamin" => array(
-                            "tglKejadian" => "",
-                            "keterangan" => "",
-                            "suplesi" => array(
-                                "suplesi" => "0",
-                                "noSepSuplesi" => "",
-                                "lokasiLaka" => array(
-                                    "kdPropinsi" => "",
-                                    "kdKabupaten" => "",
-                                    "kdKecamatan" => ""
+        if ($request->kode_layanan==1) {
+            // Request SEP Rawat Inap
+            $requestBody = array(
+                "request" => array(
+                    "t_sep" => array(
+                        "noKartu" => $request->nomor_peserta_bpjs,
+                        "tglSep" => date('Y-m-d'),
+                        "ppkPelayanan" => env('BPJS_KODE_PK'),
+                        "jnsPelayanan" => $request->kode_layanan,
+                        "klsRawat" => array(
+                            "klsRawatHak" => "3",
+                            "klsRawatNaik" => "",
+                            "pembiayaan" => "",
+                            "penanggungJawab" => ""
+                        ),
+                        "noMR" => $nomorRm,
+                        "rujukan" => array(
+                            "asalRujukan" => "2",
+                            "tglRujukan" => '2022-03-25',
+                            "noRujukan" => (isset($request->no_surat_kontrol) ? $request->no_surat_kontrol : ""),
+                            "ppkRujukan" => env('BPJS_KODE_PK')
+                        ),
+                        "catatan" => "",
+                        "diagAwal" => (isset($request->kode_diagnosa) ? $request->kode_diagnosa : ""),
+                        "poli" => array(
+                            "tujuan" => "",
+                            "eksekutif" => "0"
+                        ),
+                        "cob" => array(
+                            "cob" => "0"
+                        ),
+                        "katarak" => array(
+                            "katarak" => "0"
+                        ),
+                        "jaminan" => array(
+                            "lakaLantas" => "0",
+                            "noLP" => "",
+                            "penjamin" => array(
+                                "tglKejadian" => "",
+                                "keterangan" => "",
+                                "suplesi" => array(
+                                    "suplesi" => "0",
+                                    "noSepSuplesi" => "",
+                                    "lokasiLaka" => array(
+                                        "kdPropinsi" => "",
+                                        "kdKabupaten" => "",
+                                        "kdKecamatan" => ""
+                                    )
                                 )
                             )
-                        )
-                    ),
-                    "tujuanKunj" => $request->tujuan_kunjungan, //untuk Kontrol tidak boleh 0
-                    "flagProcedure" => "",
-                    "kdPenunjang" => "",
-                    "assesmentPel" => (isset($request->assessment_pelayanan) ? $request->assessment_pelayanan : ""), // untuk control pilih 5
-                    "skdp" => array(
-                        "noSurat" => (isset($request->no_surat_kontrol) ? $request->no_surat_kontrol : ""),
-                        // "kodeDPJP" => $request->dpjp_bpjs,
-                        "kodeDPJP" => ""
-                    ),
-                    // "dpjpLayan" => $request->dpjp_bpjs,
-                    "dpjpLayan" => "",
-                    "noTelp" => "082289996161",
-                    "user" => env('BPJS_CONS_ID')
+                        ),
+                        "tujuanKunj" => $request->tujuan_kunjungan, //untuk Kontrol tidak boleh 0
+                        "flagProcedure" => "",
+                        "kdPenunjang" => "",
+                        "assesmentPel" => (isset($request->assessment_pelayanan) ? $request->assessment_pelayanan : ""), // untuk control pilih 5
+                        "skdp" => array(
+                            "noSurat" => (isset($request->no_surat_kontrol) ? $request->no_surat_kontrol : ""),
+                            "kodeDPJP" => (isset($request->dpjp_bpjs) ? $request->dpjp_bpjs : ""),
+                        ),
+                        "dpjpLayan" => "",
+                        "noTelp" => "082289996161",
+                        "user" => env('BPJS_CONS_ID')
+                    )
                 )
-            )
-        );
+            );
+        } else {
+            if ($request->poli_bpjs=="IGD") {
+                // Request SEP IGD
+                $requestBody = array(
+                    "request" => array(
+                        "t_sep" => array(
+                            "noKartu" => $request->nomor_peserta_bpjs,
+                            "tglSep" => date('Y-m-d'),
+                            "ppkPelayanan" => env('BPJS_KODE_PK'),
+                            "jnsPelayanan" => $request->kode_layanan,
+                            "klsRawat" => array(
+                                "klsRawatHak" => "",
+                                "klsRawatNaik" => "",
+                                "pembiayaan" => "",
+                                "penanggungJawab" => ""
+                            ),
+                            "noMR" => $nomorRm,
+                            "rujukan" => array(
+                                "asalRujukan" => "2",
+                                "tglRujukan" => date('Y-m-d'),
+                                "noRujukan" => "",
+                                "ppkRujukan" => env('BPJS_KODE_PK')
+                            ),
+                            "catatan" => (isset($request->catatan) ? $request->catatan : ""),
+                            "diagAwal" => $request->kode_diagnosa,
+                            "poli" => array(
+                                "tujuan" => (isset($request->poli_bpjs) ? $request->poli_bpjs : ""),
+                                "eksekutif" => "0"
+                            ),
+                            "cob" => array(
+                                "cob" => "0"
+                            ),
+                            "katarak" => array(
+                                "katarak" => "0"
+                            ),
+                            "jaminan" => array(
+                                "lakaLantas" => "0",
+                                "noLP" => "",
+                                "penjamin" => array(
+                                    "tglKejadian" => "",
+                                    "keterangan" => "",
+                                    "suplesi" => array(
+                                        "suplesi" => "0",
+                                        "noSepSuplesi" => "",
+                                        "lokasiLaka" => array(
+                                            "kdPropinsi" => "",
+                                            "kdKabupaten" => "",
+                                            "kdKecamatan" => ""
+                                        )
+                                    )
+                                )
+                            ),
+                            "tujuanKunj" =>"0",
+                            "flagProcedure" => "",
+                            "kdPenunjang" => "",
+                            "assesmentPel" => "",
+                            "skdp" => array(
+                                "noSurat" => "",
+                                "kodeDPJP" => "",
+                            ),
+                            "dpjpLayan" => (isset($request->dpjp_bpjs) ? $request->dpjp_bpjs : ""),
+                            "noTelp" => "082289996161",
+                            "user" => env('BPJS_CONS_ID')
+                        )
+                    )
+                );
+            } else {
+                // Request SEP Rawat Jalan
+                $requestBody = array(
+                    "request" => array(
+                        "t_sep" => array(
+                            "noKartu" => $request->nomor_peserta_bpjs,
+                            "tglSep" => date('Y-m-d'),
+                            "ppkPelayanan" => env('BPJS_KODE_PK'),
+                            "jnsPelayanan" => $request->kode_layanan,
+                            "klsRawat" => array(
+                                "klsRawatHak" => "",
+                                "klsRawatNaik" => "",
+                                "pembiayaan" => "",
+                                "penanggungJawab" => ""
+                            ),
+                            "noMR" => $nomorRm,
+                            "rujukan" => array(
+                                "asalRujukan" => $request->asal_faskes,
+                                "tglRujukan" => $request->tanggal_kunjungan,
+                                "noRujukan" => $request->nomor_kunjungan,
+                                "ppkRujukan" => $request->kode_faskes
+                            ),
+                            "catatan" => (isset($request->catatan) ? $request->catatan : ""),
+                            "diagAwal" => $request->kode_diagnosa,
+                            "poli" => array(
+                                "tujuan" => (isset($request->poli_bpjs) ? $request->poli_bpjs : ""),
+                                "eksekutif" => "0"
+                            ),
+                            "cob" => array(
+                                "cob" => "0"
+                            ),
+                            "katarak" => array(
+                                "katarak" => "0"
+                            ),
+                            "jaminan" => array(
+                                "lakaLantas" => "0",
+                                "noLP" => "",
+                                "penjamin" => array(
+                                    "tglKejadian" => "",
+                                    "keterangan" => "",
+                                    "suplesi" => array(
+                                        "suplesi" => "0",
+                                        "noSepSuplesi" => "",
+                                        "lokasiLaka" => array(
+                                            "kdPropinsi" => "",
+                                            "kdKabupaten" => "",
+                                            "kdKecamatan" => ""
+                                        )
+                                    )
+                                )
+                            ),
+                            "tujuanKunj" => (isset($request->tujuan_kunjungan) ? $request->tujuan_kunjungan : ""),
+                            "flagProcedure" => (isset($request->flagProcedure) ? $request->flagProcedure : ""),
+                            "kdPenunjang" => "",
+                            "assesmentPel" => (isset($request->assessment_pelayanan) ? $request->assessment_pelayanan : ""),
+                            "skdp" => array(
+                                "noSurat" => (isset($request->no_surat_kontrol) ? $request->no_surat_kontrol : ""),
+                                "kodeDPJP" => (isset($request->dpjp_bpjs) ? $request->dpjp_bpjs : ""),
+                            ),
+                            "dpjpLayan" => (isset($request->dpjp_bpjs) ? $request->dpjp_bpjs : ""),
+                            "noTelp" => "082289996161",
+                            "user" => env('BPJS_CONS_ID')
+                        )
+                    )
+                );
+            }
+        }
         $createdSep = $this->requestPostBpjs('SEP/2.0/insert', $requestBody);
-        dd($createdSep);
+        $dataApi = array(
+            "request" => $requestBody,
+            "response" =>$createdSep
+        );
         if ($createdSep['code']==200) {
             return $this->bpjsVclaimRepository->create($idPendaftaran, $createdSep);
         } else {
-            return $createdSep;
+            // return $createdSep;
+            dd($dataApi);
         }
     }
 
@@ -162,7 +294,7 @@ class BpjsVclaimService
         );
         $updatedSep = $this->requestPutBpjs('SEP/2.0/update', $requestBody);
         if ($updatedSep['code'] == '200') {
-            SepBpjs::where('noSep', $request->noSep)->update(
+            BpjsSep::where('noSep', $request->noSep)->update(
                 [
                     'diagnosa' => $request->diagnosa_bpjs,
                     'poli' => $request->poli_sep,
@@ -263,7 +395,7 @@ class BpjsVclaimService
         );
 
         $deleteSep = $this->requestDeleteBpjs('/SEP/2.0/delete', $requestBody);
-        dd($deleteSep);
+        // dd($deleteSep);
         return $this->bpjsVclaimRepository->delete($request->log_pendaftaran_id, $request->no_sep);
     }
 
