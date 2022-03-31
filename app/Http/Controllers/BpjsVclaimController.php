@@ -408,7 +408,7 @@ class BpjsVclaimController extends Controller
             $html2pdf->writeHTML($content);
             $html2pdf->output($filename);
         } else {
-            return '<h3>' . $sep['message'] . '</h3>';
+            return '<center><h3 style="padding-top: 100px;">' . $sep['message'] . '</h3></center>';
         }
     }
 
