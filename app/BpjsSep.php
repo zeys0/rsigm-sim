@@ -4,9 +4,9 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-class SepBpjs extends Model
+class BpjsSep extends Model
 {
-    protected $table = 'sep_bpjs';
+    protected $table = 'bpjs_sep';
 
     protected $fillable = [
         'log_pendaftaran_id',
@@ -36,9 +36,9 @@ class SepBpjs extends Model
         return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');
     }
 
-    public function sepBpjsRencanaKontrol()
+    public function BpjsRencanaKontrol()
     {
-        return $this->hasMany('App\SepBpjsRencanaKontrol', 'log_pendaftaran_id', 'log_pendaftaran_id')
+        return $this->hasMany('App\BpjsRencanaKontrol', 'log_pendaftaran_id', 'log_pendaftaran_id')
             ->where('status', 'Aktif');
     }
 }

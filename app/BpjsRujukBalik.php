@@ -4,20 +4,18 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-class SepBpjsRencanaKontrol extends Model
+class BpjsRujukBalik extends Model
 {
-    protected $table = 'sep_bpjs_rencana_kontrol';
+    protected $table = 'sep_rujuk_balik';
 
     protected $fillable = [
         'log_pendaftaran_id',
-        'noSuratKontrol',
-        'tglRencanaKontrol',
-        'namaDokter',
+        'noSEP',
+        'noSEB',
+        'tglSRB',
         'noKartu',
         'nama',
-        'kelamin',
-        'tglLahir',
-        'namaDiagnosa',
+        'request',
         'response',
         'status'
     ];
@@ -26,5 +24,11 @@ class SepBpjsRencanaKontrol extends Model
     {
         return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');
     }
+
+    public function BpjsSep()
+    {
+        return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');
+    }
 }
+
 

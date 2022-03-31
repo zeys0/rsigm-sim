@@ -19,6 +19,7 @@ class CreateBpjsRujukBalik extends Migration
                 $table->bigIncrements('id');
                 $table->bigInteger('log_pendaftaran_id')->index();
                 $table->string('noSEP')->nullable()->index();
+                $table->string('noSEB')->nullable()->index();
                 $table->date('tglSRB')->nullable();
                 $table->string('noKartu')->nullable()->index();
                 $table->string('nama')->nullable();

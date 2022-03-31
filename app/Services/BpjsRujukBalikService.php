@@ -4,7 +4,7 @@ namespace App\Services;
 
 use App\Repositories\BpjsVclaimRepository;
 use App\Http\Traits\BpjsTraits;
-use App\SepBpjs;
+use App\BpjsSep;
 
 class BpjsRujukBalikService
 {
@@ -294,7 +294,7 @@ class BpjsRujukBalikService
         );
         $updatedSep = $this->requestPutBpjs('SEP/2.0/update', $requestBody);
         if ($updatedSep['code'] == '200') {
-            SepBpjs::where('noSep', $request->noSep)->update(
+            BpjsSep::where('noSep', $request->noSep)->update(
                 [
                     'diagnosa' => $request->diagnosa_bpjs,
                     'poli' => $request->poli_sep,

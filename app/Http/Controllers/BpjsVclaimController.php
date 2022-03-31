@@ -9,7 +9,7 @@ use Datatables;
 use App\Services\BpjsVclaimService;
 
 use App\Pasien;
-use App\SepBpjs;
+use App\BpjsSep;
 
 class BpjsVclaimController extends Controller
 {
@@ -446,7 +446,7 @@ class BpjsVclaimController extends Controller
 
     public function kunjungan(Request $request)
     {
-        $data = SepBpjs::where('tglSep', '>=', date('Y-m-d', strtotime($request->tanggal_awal)))
+        $data = BpjsSep::where('tglSep', '>=', date('Y-m-d', strtotime($request->tanggal_awal)))
             ->where('tglSep', '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))
             ->with('pendaftaran')
             ->with('pendaftaran.pasien');
@@ -466,7 +466,7 @@ class BpjsVclaimController extends Controller
 
     public function dataDetail(int $idSep = 0)
     {
-        $data['sep'] = SepBpjs::where('id', $idSep)->first();
+        $data['sep'] = BpjsSep::where('id', $idSep)->first();
         return view('pages.kunjungan.form_kunjungan_pasien_bpjs', $data);
     }
 
