@@ -846,6 +846,7 @@ Route::group(
                 Route::get('cariDpjpPoli', 'BpjsVclaimController@getDpjpPoli');
                 Route::get('cariSepPeserta/{param}', 'BpjsVclaimController@getSep');
                 Route::get('checkSep/{param}', 'BpjsVclaimController@checkSep');
+                Route::get('printSep/{param}', 'BpjsVclaimController@printSep');
                 Route::put('updateSep', 'BpjsVclaimController@updateSep');
                 Route::get('deleteSepPeserta', 'BpjsVclaimController@deleteSep');
                 Route::get('deleteSepPesertaManual/{param}', 'BpjsVclaimController@deleteSepManual');
