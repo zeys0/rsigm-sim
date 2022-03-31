@@ -4,7 +4,7 @@ namespace App\Repositories;
 
 use App\BpjsRencanaKontrol;
 
-class RencanaKontrolRepository
+class BpjsRencanaKontrolRepository
 {
     /**
      * Fungsi untuk menampilkan list data SEP Rencana Kontrol berdasarkan kondisi tertentu

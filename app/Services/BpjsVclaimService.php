@@ -210,7 +210,7 @@ class BpjsVclaimService
                                 )
                             ),
                             "tujuanKunj" => (isset($request->tujuan_kunjungan) ? $request->tujuan_kunjungan : ""),
-                            "flagProcedure" => "",
+                            "flagProcedure" => (isset($request->flagProcedure) ? $request->flagProcedure : ""),
                             "kdPenunjang" => "",
                             "assesmentPel" => (isset($request->assessment_pelayanan) ? $request->assessment_pelayanan : ""),
                             "skdp" => array(

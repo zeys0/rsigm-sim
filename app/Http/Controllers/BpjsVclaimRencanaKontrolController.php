@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Traits\BpjsTraits;
 use Illuminate\Http\Request;
-use App\Services\RencanaKontrolService;
+use App\Services\BpjsRencanaKontrolService;
 
 class BpjsVclaimRencanaKontrolController extends Controller
 {
@@ -12,7 +12,7 @@ class BpjsVclaimRencanaKontrolController extends Controller
     protected $rencanaKontrolService;
 
     public function __construct(
-        RencanaKontrolService $rencanaKontrolService
+        BpjsRencanaKontrolService $rencanaKontrolService
     ) {
         $this->rencanaKontrolService = $rencanaKontrolService;
     }

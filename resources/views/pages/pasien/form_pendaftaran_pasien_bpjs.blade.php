@@ -152,6 +152,16 @@
                       </div>
                     </div>
                     <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Flag Procedure</label>
+                      <div class="col-md-8 p-0">
+                        <select id="flagProcedure" name="flagProcedure" class="form-control" style="width: 100%">
+                          <option value="" selected>-- Select Flag Procedure --</option>
+                          <option value="0">Prosedur Tidak Berkelanjutan</option>
+                          <option value="1">Prosedur dan Terapi Berkelanjutan</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">No. Surat Kontrol</label>
                       <div class="col-md-8 p-0">
                         <input type="text" id="no_surat_kontrol" name="no_surat_kontrol" class="form-control input-full">
