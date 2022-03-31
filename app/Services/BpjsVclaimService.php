@@ -144,7 +144,7 @@ class BpjsVclaimService
                                     )
                                 )
                             ),
-                            "tujuanKunj" =>"",
+                            "tujuanKunj" =>"0",
                             "flagProcedure" => "",
                             "kdPenunjang" => "",
                             "assesmentPel" => "",
