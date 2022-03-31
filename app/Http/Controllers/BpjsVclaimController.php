@@ -66,7 +66,8 @@ class BpjsVclaimController extends Controller
                 } else {
                     $getSpri = $this->requestGetBpjs('RencanaKontrol/noSuratKontrol/' . $param);
                     if ($getSpri['code']=="200") {
-                        $checkPasien = $this->checkPasienByNik($getSpri['data']['peserta']['nik']);
+                        dd($getSpri);
+                        // $checkPasien = $this->checkPasienByNik($getSpri['data']['peserta']['nik']);
                         $response   = array(
                             'status'    => true,
                             'message'   => $getSpri['message'],

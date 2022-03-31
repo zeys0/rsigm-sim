@@ -50,7 +50,7 @@ class BpjsVclaimService
                             "ppkRujukan" => env('BPJS_KODE_PK')
                         ),
                         "catatan" => "",
-                        "diagAwal" => $request->kode_diagnosa,
+                        "diagAwal" => (isset($request->kode_diagnosa) ? $request->kode_diagnosa : ""),
                         "poli" => array(
                             "tujuan" => "",
                             "eksekutif" => "0"
@@ -230,11 +230,11 @@ class BpjsVclaimService
             "request" => $requestBody,
             "response" =>$createdSep
         );
-        dd($dataApi);
         if ($createdSep['code']==200) {
             return $this->bpjsVclaimRepository->create($idPendaftaran, $createdSep);
         } else {
-            return $createdSep;
+            // return $createdSep;
+            dd($dataApi);
         }
     }
 
