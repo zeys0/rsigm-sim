@@ -1,0 +1,154 @@
+<page backbottom="7mm" backtop="20mm" backleft="15mm">
+  <page_header>
+    <table cellpadding="0" cellspacing="0" style="margin-left: 15mm; margin-top: 5mm;">
+      <tr>
+        <td style="width: 150px; ">
+          <img src="assets/img/logo_rsi.png" style="width: 150px; margin-bottom: 10px;">
+        </td>
+        <td>
+          <table>
+            <tr>
+              <td style="text-align: center; width: 340px; font-size: 16px;">Surat Elegibilitas Peserta</td>
+            </tr>
+            <tr>
+              <td style="text-align: center; width: 340px; font-size: 16px; ">RSIGM Sultan Agung Semarang</td>
+            </tr>
+          </table>
+        </td>
+        <td style="width: 150px; ">
+          <img src="assets/img/bpjsk-logo.png" style="width: 150px; margin-bottom: 10px;">
+        </td>
+      </tr>
+    </table>
+  </page_header>
+  <table cellpadding="0" style="margin-top: 3em; font-size: 12px;">
+    <tr>
+      <td style="width: 200px;">
+        <table cellpadding="0" cellspacing="0">
+          <tr>
+            <td style="width: 100px;">No. SEP</td>
+            <td style="width: 5px;">:</td>
+            <td style="width: 250px;">{{ $noSep }}</td>
+          </tr>
+          <tr>
+            <td style="width: 100px;">Tgl. SEP</td>
+            <td style="width: 5px;">:</td>
+            <td style="width: 250px;">{{ Carbon\Carbon::create(date('Y-m-d', strtotime($tglSep)))->locale('id')->isoFormat('Do MMMM YYYY') }}</td>
+          </tr>
+          <tr>
+            <td colspan="3">
+              <table cellpadding="0" cellspacing="0" style="margin-left: -1px;">
+                <tr>
+                  <td style="width: 100px;">No. Kartu</td>
+                  <td style="width: 5px;">:</td>
+                  <td style="width: 100px;">{{ $peserta['noKartu'] }}</td>
+                  <td style="width: 50px;">No. RM</td>
+                  <td style="width: 5px;">:</td>
+                  <td style="width: 50px;">{{ $peserta['noMr'] }}</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="width: 100px;">Nama Peserta</td>
+            <td style="width: 5px;">:</td>
+            <td style="width: 250px;">{{ $peserta['nama'] }}</td>
+          </tr>
+          <tr>
+            <td colspan="3">
+              <table cellpadding="0" cellspacing="0" style="margin-left: -1px;">
+                <tr>
+                  <td style="width: 100px;">Tgl. Lahir</td>
+                  <td style="width: 5px;">:</td>
+                  <td style="width: 100px;">{{ Carbon\Carbon::create(date('Y-m-d',
+                    strtotime($peserta['tglLahir'])))->locale('id')->isoFormat('Do MMMM YYYY') }}</td>
+                  <td style="width: 50px;">Kelamin</td>
+                  <td style="width: 5px;">:</td>
+                  <td style="width: 50px;">{{ $peserta['kelamin'] == 'L' ? 'Laki-Laki' : 'Perempuan' }}</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="width: 100px;">Sub/Spesialis</td>
+            <td style="width: 5px;">:</td>
+            <td style="width: 250px;">{{ $poli }}</td>
+          </tr>
+          <tr>
+            <td style="width: 100px;">Dokter</td>
+            <td style="width: 5px;">:</td>
+            <td style="width: 250px;">{{ $dpjp['nmDPJP'] != null ? $dpjp['nmDPJP'] : $kontrol['nmDokter'] }}</td>
+          </tr>
+          <tr>
+            <td style="width: 100px;">Faskes Perujuk</td>
+            <td style="width: 5px;">:</td>
+            <td style="width: 250px;">{{ $rujukan['provPerujuk'] ? $rujukan['provPerujuk'] : '-' }}</td>
+          </tr>
+          <tr>
+            <td style="width: 100px;">Diagnosa Awal</td>
+            <td style="width: 5px;">:</td>
+            <td style="width: 250px;">{{ $diagnosa }}</td>
+          </tr>
+          <tr>
+            <td style="width: 100px;">Catatan</td>
+            <td style="width: 5px;">:</td>
+            <td style="width: 250px;">{{ $catatan }}</td>
+          </tr>
+        </table>
+      </td>
+      <td style="vertical-align: top;">
+        <table cellpadding="0" cellspacing="0">
+          <tr>
+            <td colspan="3">&nbsp;</td>
+          </tr>
+          <tr>
+            <td style="width: 100px;">Jns. Peserta</td>
+            <td style="width: 5px;">:</td>
+            <td style="width: 150px;">{{ $peserta['jnsPeserta'] }}</td>
+          </tr>
+          <tr>
+            <td colspan="3">&nbsp;</td>
+          </tr>
+          <tr>
+            <td style="width: 100px;">Jns. Rawat</td>
+            <td style="width: 5px;">:</td>
+            <td style="width: 150px;">{{ $jnsPelayanan }}</td>
+          </tr>
+          <tr>
+            <td colspan="3">&nbsp;</td>
+          </tr>
+          <tr>
+            <td style="width: 100;">Poli Perujuk</td>
+            <td style="width: 5px;">:</td>
+            <td style="width: 150px;">{{ $rujukan['poli'] ? $rujukan['poli'] : '-' }}</td>
+          </tr>
+          <tr>
+            <td style="width: 100;">Kls. Hak</td>
+            <td style="width: 5px;">:</td>
+            <td style="width: 150px;">{{ $peserta['hakKelas'] }}</td>
+          </tr>
+          <tr>
+            <td style="width: 100px;">Kls. Rawat</td>
+            <td style="width: 5px;">:</td>
+            <td style="width: 150px;">{{ $kelasRawat }}</td>
+          </tr>
+          <tr>
+            <td colspan="3">Penjamin</td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+    <tr>
+      <td style="width: auto; font-size: 10px; padding-top: 10px; vertical-align: top;">
+        *Saya Menyetujui BPJS Kesehatan menggunakan informasi Media Pasien jika diperlukan<br>
+        *SEP bukan sebagai bukti penjaminan peserta
+      </td>
+      <td style="padding-top: 10px; text-align: center; vertical-align: top;">
+        Pasien/Keluarga Pasien
+        <br>
+        <br>
+        <b>_______________________</b>
+      </td>
+    </tr>
+  </table>
+</page>

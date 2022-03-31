@@ -10,6 +10,7 @@ use App\Services\BpjsVclaimService;
 
 use App\Pasien;
 use App\BpjsSep;
+use Spipu\Html2Pdf\Html2Pdf;
 
 class BpjsVclaimController extends Controller
 {
@@ -323,7 +324,7 @@ class BpjsVclaimController extends Controller
     public function checkSep($param)
     {
         $cekSEP = $this->requestGetBpjs('SEP/' . $param);
-        if ($cekSEP['code'] == '201') {
+        if ($cekSEP['code'] != '200') {
             $response = array(
                 'status' => false,
                 'message' => $cekSEP['message'],
@@ -334,6 +335,7 @@ class BpjsVclaimController extends Controller
                 'status' => true,
                 'message' => $cekSEP['message'],
                 'note' => '',
+                'data' => $cekSEP['data']
             );
         }
         return response()->json($response);
@@ -379,6 +381,35 @@ class BpjsVclaimController extends Controller
             );
         }
         return response()->json($response);
+    }
+
+    public function printSep($param)
+    {
+        $rujukan = null;
+        $sep = $this->requestGetBpjs('SEP/' . $param);
+        if ($sep['code'] == '200') {
+            $data = $sep['data'];
+            $data['rujukan'] = $rujukan;
+            if ($data['kontrol']['noSurat'] != null) {
+                $rujukan = $this->requestGetBpjs('RencanaKontrol/noSep/' . $param)['data'];
+                $data['diagnosa'] = $rujukan['diagnosa'];
+                $data['rujukan']['provPerujuk'] = $rujukan['provPerujuk']['nmProviderPerujuk'];
+                $data['rujukan']['poli'] = $rujukan['poli'];
+            } elseif ($data['noRujukan'] != "") {
+                $rujukan = $this->requestGetBpjs('Rujukan/' . $data['noRujukan'])['data']['rujukan'];
+                $data['diagnosa'] = $rujukan['diagnosa']['kode'] . ' - ' . $rujukan['diagnosa']['nama'];
+                $data['rujukan']['provPerujuk'] = $rujukan['provPerujuk']['nama'];
+                $data['rujukan']['poli'] = $rujukan['poliRujukan']['nama'];
+            }
+            $filename = "sep_" . $data['noSep'] . ".pdf";
+            $content        = view('pages.printTemplate.print_sep_bpjs', $data)->render();
+            $html2pdf       = new Html2Pdf('P', 'A4', 'en');
+            ob_end_clean();
+            $html2pdf->writeHTML($content);
+            $html2pdf->output($filename);
+        } else {
+            return '<h3>' . $sep['message'] . '</h3>';
+        }
     }
 
     public function deleteSepManual($param)
