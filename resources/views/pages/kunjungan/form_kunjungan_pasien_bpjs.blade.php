@@ -206,10 +206,11 @@
           <hr>
           <div class="col-12 row">
             <div class="col-12">
-                <button type="button" class="btn btn-default" onclick="history.back();">Kembali</button>
-                <button type="button" class="btn btn-primary" onclick="checkSep();">Edit SEP</button>
-                <button type="button" class="btn btn-danger" onclick="hapusSep();">Hapus SEP</button>
-                <button type="button" id="btn-rencana-kontrol" class="btn btn-success float-right">Buat Rencana Kontrol</button>
+              <button type="button" class="btn btn-default" onclick="history.back();">Kembali</button>
+              <button type="button" class="btn btn-primary" onclick="checkSep();">Edit SEP</button>
+              <button type="button" class="btn btn-danger" onclick="hapusSep();">Hapus SEP</button>
+              <button type="button" id="btn-rencana-kontrol" class="btn btn-success float-right">Buat Rencana Kontrol</button>
+              <button type="button" id="btn-rujukan" class="btn btn-primary float-right" data-sep="{{ $sep->noSep }}" data-pendaftaran="{{ $sep->log_pendaftaran_id }}">Buat Rujukan</button>
             </div>
           </div>
         </div>
@@ -348,6 +349,87 @@
     </div>
   </div>
 </div>
+
+<!-- Modal Rujukan 2.0 -->
+<div class="modal" id="modal-rujukan" >
+  <div class="modal-dialog" >
+    <div class="modal-content">
+      <div id="header-modal" class="modal-header">
+        <h5 class="modal-title" id="modal-title">Buat Rujukan</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+      </div>
+      <div class="modal-body">
+        <form id="form-rujukan" data-parsley-validate method="POST" action="{{ action('BpjsRujukanController@create') }}">
+          {{ csrf_field() }} {{ method_field('POST') }}
+          <input id="id" name="id" type="hidden">
+          <div id="add-no-surat"></div>
+            <div class="form-group form-inline">
+              <label class="col-md-4">No. SEP</label>
+              <input type="hidden" id="sep_rujukan" name="sep_rujukan" value="{{ $sep->noSep }}">
+              <input type="hidden" name="log_pendaftaran_id" value="{{ $sep->log_pendaftaran_id }}">
+              <input type="text" class="col-md-8 form-control input-full readonly" value="{{ $sep->noSep }}" readonly>
+            </div>
+            <div class="form-group form-inline">
+              <label class="col-md-4 col-form-label" style="text-align: left;">Jenis Layanan</label>
+              <div class="col-md-8 p-0">
+                <select id="pelayanan_rujukan" name="pelayanan_rujukan" class="form-control" style="width: 100%;">
+                  <option value="2" selected>Rawat Jalan</option>
+                  <option value="1">Rawat Inap</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group form-inline">
+              <label class="col-md-4 col-form-label" style="text-align: left;">Jenis Rujukan</label>
+              <div class="col-md-8 p-0">
+                <select id="tipe_rujukan" name="tipe_rujukan" class="form-control" style="width: 100%;">
+                  <option value="0" selected>Penuh</option>
+                  <option value="1">Partial</option>
+                  <option value="2">Balik PRB</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group form-inline">
+              <label class="col-md-4" for="provinsi">Tanggal Kunjungan</label>
+                <input type="text" id="tanggal_kunjungan_rujukan" name="tanggal_kunjungan_rujukan" class="col-md-8 form-control input-full tanggal required" value="{{ date('d-m-Y') }}" data-parsley-errors-messages-disabled>
+            </div>
+            <div class="form-group form-inline">
+              <label class="col-md-4 col-form-label" style="text-align: left;">RS Rujukan</label>
+              <div class="col-md-8 p-0">
+                <select id="faskes_rujukan" name="faskes_rujukan" class="form-control" style="width: 100%;">
+                </select>
+              </div>
+            </div>
+            <div class="form-group form-inline">
+              <label class="col-md-4 col-form-label" style="text-align: left;">Poli Rujukan</label>
+              <div class="col-md-8 p-0">
+                <select id="poli_rujukan" name="poli_rujukan" class="form-control" style="width: 100%;">
+                </select>
+              </div>
+            </div>
+            <div class="form-group form-inline">
+              <label class="col-md-4 col-form-label" style="text-align: left;">Diagnosa</label>
+              <div class="col-md-8 p-0">
+                <select id="diagnosa_rujukan" name="diagnosa_rujukan" class="form-control" style="width: 100%;">
+                </select>
+              </div>
+            </div>
+            <div class="form-group form-inline">
+              <label class="col-md-4 col-form-label" style="text-align: left;">Catatan</label>
+              <div class="col-md-8 p-0">
+                <textarea id="catatan_rujukan" name="catatan_rujukan" class="form-control input-full" rows="2" placeholder="Catatan"></textarea>
+              </div>
+            </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-warning" data-dismiss="modal">Batal</button>
+        <button id="btn-simpan-rujukan" type="button" class="btn btn-success">Simpan</button>
+      </div>
+    </div>
+  </div>
+</div>
 @endsection
 
 @push('javascript')
@@ -364,9 +446,15 @@
     $('#modal-rencana-kontrol').modal('show');
   });
 
+  $('#btn-rujukan').on('click', function() {
+    // let url = "{{ url('/bpjsService/rujukan/form') }}/" + $(this).data('sep') + '/' + $(this).data('pendaftaran');
+    // window.open(url);
+    $('#modal-rujukan').modal('show');
+  });
+
   $('#poli_bpjs').select2({
     ajax: {
-      url: '{{ action("BpjsVclaimController@getPoli") }}',
+      url: '{{ action("BpjsReferensiController@getPoli") }}',
       dataType: 'json',
       delay: 250,
       data: function (params) {
@@ -422,6 +510,38 @@
   $('#btn-simpan-sep').on('click', function () {
     $('#overlay').show();
     $('#form-edit-sep').ajaxForm({
+      success: function (response) {
+        if (response.status == true) {
+          swal({
+            title: response.message,
+            icon: 'success',
+            text: response.note
+          }).then((Confirm) => {
+            window.location.reload();
+          });
+        } else {
+          swal({
+            title: response.message,
+            icon: 'error',
+            text: response.note
+          });
+        }
+        $('#overlay').hide();
+      },
+      error: function () {
+        swal({
+          title: 'Edit Gagal',
+          type: 'error',
+          icon: 'error'
+        });
+        $('#overlay').hide();
+      }
+    }).submit();
+  });
+
+  $('#btn-simpan-rujukan').on('click', function () {
+    $('#overlay').show();
+    $('#form-rujukan').ajaxForm({
       success: function (response) {
         if (response.status == true) {
           swal({
@@ -512,7 +632,7 @@
 
   $('#diagnosa_bpjs').select2({
     ajax: {
-      url: '{{ action("BpjsVclaimController@getDiagnosa") }}',
+      url: '{{ action("BpjsReferensiController@getDiagnosa") }}',
       dataType: 'json',
       delay: 250,
       data: function (params) {
@@ -532,9 +652,75 @@
     minimumInputLength: 3
   });
 
+  $('#faskes_rujukan').select2({
+    ajax: {
+      url: '{{ action("BpjsReferensiController@getFaskes") }}',
+      dataType: 'json',
+      delay: 250,
+      data: function (params) {
+        return {
+          q: params.term,
+          page: 100
+        };
+      },
+      processResults: function (data) {
+        return {
+          results: data.items
+        };
+      },
+      cache: true
+    },
+    placeholder: '-- Pilih RS Rujukan --',
+    minimumInputLength: 3
+  });
+
+  $('#diagnosa_rujukan').select2({
+    ajax: {
+      url: '{{ action("BpjsReferensiController@getDiagnosa") }}',
+      dataType: 'json',
+      delay: 250,
+      data: function (params) {
+        return {
+          q: params.term,
+          page: 100
+        };
+      },
+      processResults: function (data) {
+        return {
+          results: data.items
+        };
+      },
+      cache: true
+    },
+    placeholder: '-- Pilih Diagnosa --',
+    minimumInputLength: 3
+  });
+
+  $('#poli_rujukan').select2({
+    ajax: {
+      url: '{{ action("BpjsReferensiController@getPoli") }}',
+      dataType: 'json',
+      delay: 250,
+      data: function (params) {
+        return {
+          q: params.term,
+          page: 100
+        };
+      },
+      processResults: function (data) {
+        return {
+          results: data.items
+        };
+      },
+      cache: true
+    },
+    placeholder: '-- Pilih Poli Rujukan --',
+    minimumInputLength: 3
+  });
+
   $('#poli_sep').select2({
     ajax: {
-      url: '{{ action("BpjsVclaimController@getPoli") }}',
+      url: '{{ action("BpjsReferensiController@getPoli") }}',
       dataType: 'json',
       delay: 250,
       data: function (params) {
