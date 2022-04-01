@@ -44,6 +44,7 @@ trait BpjsTraits
             curl_setopt($ch, CURLOPT_POSTFIELDS, $body);
             $output = curl_exec($ch);
             curl_close($ch);
+            // dd($output);
             return $this->responseDataBpjs(json_decode($output), $xTimestamp);
         } catch (\Exception $e) {
             $statusError['flag'] = 'RSUD Middleware Webservice';

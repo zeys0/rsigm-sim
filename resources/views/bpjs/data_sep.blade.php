@@ -171,29 +171,17 @@
           if (Delete) {
             $('#overlay').show();
             $.ajax({
-              type: 'ajax',
-              method: 'post',
-              url: '{{ action("BpjsVclaimRencanaKontrolController@delete") }}',
+              url: "{{ url('/bpjsService/deleteSepPeserta') }}",
               data: {
-                "_token": "{{ csrf_token() }}",
-                "id": $(this).data('id')
+                'log_pendaftaran_id' : 0,
+                'no_sep' : $(this).data('id')
               },
-              async: true,
-              dataType: 'json',
+              type: "get",
               success: function (response) {
-                swal({
-                  title: response.message,
-                  type: 'success',
-                  icon: 'success'
-                });
                 $('#overlay').hide();
               },
-              error: function () {
-                swal({
-                  title: response.message,
-                  type: 'error',
-                  icon: 'error'
-                });
+              error: function (jqXHR, textStatus, errorThrown) {
+                console.log(textStatus, errorThrown);
                 $('#overlay').hide();
               }
             });

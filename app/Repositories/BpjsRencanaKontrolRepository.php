@@ -2,9 +2,9 @@
 
 namespace App\Repositories;
 
-use App\SepBpjsRencanaKontrol;
+use App\BpjsRencanaKontrol;
 
-class RencanaKontrolRepository
+class BpjsRencanaKontrolRepository
 {
     /**
      * Fungsi untuk menampilkan list data SEP Rencana Kontrol berdasarkan kondisi tertentu
@@ -16,7 +16,7 @@ class RencanaKontrolRepository
      */
     public function find(array $filter, array $with = null)
     {
-        return SepBpjsRencanaKontrol::where($filter)
+        return BpjsRencanaKontrol::where($filter)
             ->with($with)
             ->get();
     }
@@ -31,13 +31,13 @@ class RencanaKontrolRepository
      */
     public function findById(int $id, array $with = null)
     {
-        return SepBpjsRencanaKontrol::where('id', '=', $id)
+        return BpjsRencanaKontrol::where('id', '=', $id)
             ->with($with)
             ->first();
     }
 
     /**
-     * Fungsi untuk membuat SepBpjs
+     * Fungsi untuk membuat BpjsSep
      *
      * @param mixed $idPendaftaran menerima id pendaftaran dari log pendaftaran
      * @param array $data          return object dari API BPJS CreateSEP
@@ -46,7 +46,7 @@ class RencanaKontrolRepository
      */
     public function create($idPendaftaran, array $data)
     {
-        $created = SepBpjsRencanaKontrol::create(
+        $created = BpjsRencanaKontrol::create(
             [
                 'log_pendaftaran_id' => $idPendaftaran,
                 'noSuratKontrol' => $data['data']['noSuratKontrol'],
@@ -64,7 +64,7 @@ class RencanaKontrolRepository
     }
 
     /**
-     * Fungsi untuk membuat SepBpjs
+     * Fungsi untuk membuat BpjsSep
      *
      * @param mixed $idPendaftaran menerima id pendaftaran dari log pendaftaran
      * @param array $data          return object dari API BPJS CreateSEP
@@ -73,7 +73,7 @@ class RencanaKontrolRepository
      */
     public function createSpri($idPendaftaran, array $data)
     {
-        $created = SepBpjsRencanaKontrol::create(
+        $created = BpjsRencanaKontrol::create(
             [
                 'log_pendaftaran_id' => $idPendaftaran,
                 'noSuratKontrol' => $data['data']['noSPRI'],
@@ -91,7 +91,7 @@ class RencanaKontrolRepository
     }
 
     /**
-     * Fungsi untuk membuat SepBpjs
+     * Fungsi untuk membuat BpjsSep
      *
      * @param mixed $idPendaftaran menerima id pendaftaran dari log pendaftaran
      * @param array $data          return object dari API BPJS CreateSEP
@@ -100,7 +100,7 @@ class RencanaKontrolRepository
      */
     public function update($idPendaftaran, array $data)
     {
-        $updated = SepBpjsRencanaKontrol::where(
+        $updated = BpjsRencanaKontrol::where(
             [
                 ['log_pendaftaran_id', $idPendaftaran],
                 ['noSuratKontrol', $data['data']['noSuratKontrol']]
@@ -122,7 +122,7 @@ class RencanaKontrolRepository
     }
 
     /**
-     * Fungsi untuk membuat SepBpjs
+     * Fungsi untuk membuat BpjsSep
      *
      * @param mixed $idRencanaKontrol menerima id pendaftaran dari log pendaftaran
      *
@@ -130,7 +130,7 @@ class RencanaKontrolRepository
      */
     public function delete($idRencanaKontrol)
     {
-        $updated = SepBpjsRencanaKontrol::where('noSuratKontrol', $idRencanaKontrol)
+        $updated = BpjsRencanaKontrol::where('noSuratKontrol', $idRencanaKontrol)
             ->update(
                 [
                     'status' => 'Tidak'

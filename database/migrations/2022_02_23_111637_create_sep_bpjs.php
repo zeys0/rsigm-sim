@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateSepBpjs extends Migration
+class CreateBpjsSep extends Migration
 {
     /**
      * Run the migrations.
@@ -14,7 +14,7 @@ class CreateSepBpjs extends Migration
     public function up()
     {
         Schema::create(
-            'sep_bpjs',
+            'bpjs_sep',
             function (Blueprint $table) {
                 $table->bigIncrements('id');
                 $table->bigInteger('log_pendaftaran_id')->index();

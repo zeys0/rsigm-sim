@@ -2,13 +2,13 @@
 
 namespace App\Repositories;
 
-use App\SepBpjs;
-use App\SepBpjsRencanaKontrol;
+use App\BpjsSep;
+use App\BpjsRencanaKontrol;
 
 class BpjsVclaimRepository
 {
     /**
-     * Fungsi untuk membuat SepBpjs
+     * Fungsi untuk membuat BpjsSep
      *
      * @param mixed $idPendaftaran menerima id pendaftaran dari log pendaftaran
      * @param array $data          return object dari API BPJS CreateSEP
@@ -17,7 +17,7 @@ class BpjsVclaimRepository
      */
     public function create($idPendaftaran, array $data)
     {
-        $created = SepBpjs::create(
+        $created = BpjsSep::create(
             [
                 'log_pendaftaran_id' => $idPendaftaran,
                 'noSep' => $data['data']['sep']['noSep'],
@@ -44,7 +44,7 @@ class BpjsVclaimRepository
     }
 
     /**
-     * Fungsi untuk membuat SepBpjs
+     * Fungsi untuk membuat BpjsSep
      *
      * @param mixed $idPendaftaran menerima id pendaftaran dari log pendaftaran
      * @param array $data          return object dari API BPJS CreateSEP
@@ -53,7 +53,7 @@ class BpjsVclaimRepository
      */
     public function createRencanaKontrol($idPendaftaran, array $data)
     {
-        $created = SepBpjsRencanaKontrol::create(
+        $created = BpjsRencanaKontrol::create(
             [
                 'log_pendaftaran_id' => $idPendaftaran,
                 'noSuratKontrol' => $data['data']['noSuratKontrol'],
@@ -71,7 +71,7 @@ class BpjsVclaimRepository
     }
 
     /**
-     * Fungsi untuk membuat SepBpjs
+     * Fungsi untuk membuat BpjsSep
      *
      * @param mixed $idPendaftaran menerima id pendaftaran dari log pendaftaran
      * @param array $data          return object dari API BPJS CreateSEP
@@ -80,7 +80,7 @@ class BpjsVclaimRepository
      */
     public function updateRencanaKontrol($idPendaftaran, array $data)
     {
-        $updated = SepBpjsRencanaKontrol::where(
+        $updated = BpjsRencanaKontrol::where(
             [
                 ['log_pendaftaran_id', $idPendaftaran],
                 ['noSuratKontrol', $data['data']['noSuratKontrol']]
@@ -102,7 +102,7 @@ class BpjsVclaimRepository
     }
 
     /**
-     * Fungsi untuk membuat SepBpjs
+     * Fungsi untuk membuat BpjsSep
      *
      * @param mixed $idRencanaKontrol menerima id pendaftaran dari log pendaftaran
      *
@@ -110,7 +110,7 @@ class BpjsVclaimRepository
      */
     public function deleteRencanaKontrol($idRencanaKontrol)
     {
-        $updated = SepBpjsRencanaKontrol::where('noSuratKontrol', $idRencanaKontrol)
+        $updated = BpjsRencanaKontrol::where('noSuratKontrol', $idRencanaKontrol)
             ->update(
                 [
                     'status' => 'Tidak'
@@ -120,7 +120,7 @@ class BpjsVclaimRepository
     }
 
     /**
-     * Fungsi untuk menghapus SepBpjs
+     * Fungsi untuk menghapus BpjsSep
      *
      * @param mixed $idPendaftaran menerima id pendaftaran dari log pendaftaran
      * @param mixed $noSep         menerima id pendaftaran dari log pendaftaran
@@ -129,7 +129,7 @@ class BpjsVclaimRepository
      */
     public function delete($idPendaftaran, $noSep)
     {
-        $deleted = SepBpjs::where('log_pendaftaran_id', '=', $idPendaftaran)
+        $deleted = BpjsSep::where('log_pendaftaran_id', '=', $idPendaftaran)
             ->where('noSep', '=', $noSep)
             ->update(
                 [

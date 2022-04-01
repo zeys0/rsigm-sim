@@ -168,7 +168,7 @@
           <div class="col-12">
             <div class="table-responsive px-4">
               <h3>Data Surat Kontrol</h3>
-              @if($sep->sepBpjsRencanaKontrol)
+              @if($sep->BpjsRencanaKontrol)
                 <table id="tabel-kontrol" class="table table-striped table-bordered">
                   <thead>
                     <th style="background-color: #c9c9c9;">No. Surat Kontrol</th>
@@ -179,7 +179,7 @@
                     </th>
                   </thead>
                   <tbody>
-                  @foreach($sep->sepBpjsRencanaKontrol as $dataKontrol)
+                  @foreach($sep->BpjsRencanaKontrol as $dataKontrol)
                     <tr>
                       <td>{{ $dataKontrol->noSuratKontrol }}</td>
                       <td>{{ $dataKontrol->tglRencanaKontrol }}</td>
