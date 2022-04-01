@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Traits\BpjsTraits;
 use Illuminate\Http\Request;
 use App\Services\BpjsRencanaKontrolService;
+use Spipu\Html2Pdf\Html2Pdf;
 
 class BpjsVclaimRencanaKontrolController extends Controller
 {
@@ -99,6 +100,22 @@ class BpjsVclaimRencanaKontrolController extends Controller
         };
 
         return response()->json($response);
+    }
+
+    public function print($param)
+    {
+        $rencanaKontrol = $this->requestGetBpjs('/RencanaKontrol/noSuratKontrol/'. $param);
+        if ($rencanaKontrol['code'] == '200') {
+            $data = $rencanaKontrol['data'];
+            $filename = 'Surat_' . $data['namaJnsKontrol'] . '_' . $data['noSuratKontrol'] . ".pdf";
+            $content        = view('pages.printTemplate.print_surat_kontrol', $data)->render();
+            $html2pdf       = new Html2Pdf('P', 'A4', 'en');
+            ob_end_clean();
+            $html2pdf->writeHTML($content);
+            $html2pdf->output($filename);
+        } else {
+            return '<center><h3 style="padding-top: 100px;">' . $rencanaKontrol['message'] . '</h3></center>';
+        }
     }
 
     public function dataApi(Request $request)
