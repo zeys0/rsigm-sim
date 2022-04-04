@@ -36,9 +36,15 @@ class BpjsSep extends Model
         return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');
     }
 
-    public function BpjsRencanaKontrol()
+    public function bpjsRencanaKontrol()
     {
         return $this->hasMany('App\BpjsRencanaKontrol', 'log_pendaftaran_id', 'log_pendaftaran_id')
+            ->where('status', 'Aktif');
+    }
+
+    public function bpjsRujukan()
+    {
+        return $this->hasMany('App\BpjsRujukan', 'log_pendaftaran_id', 'log_pendaftaran_id')
             ->where('status', 'Aktif');
     }
 }

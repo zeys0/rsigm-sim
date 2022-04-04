@@ -168,7 +168,7 @@
           <div class="col-12">
             <div class="table-responsive px-4">
               <h3>Data Surat Kontrol</h3>
-              @if($sep->BpjsRencanaKontrol)
+              @if($sep->bpjsRencanaKontrol)
                 <table id="tabel-kontrol" class="table table-striped table-bordered">
                   <thead>
                     <th style="background-color: #c9c9c9;">No. Surat Kontrol</th>
@@ -179,7 +179,7 @@
                     </th>
                   </thead>
                   <tbody>
-                  @foreach($sep->BpjsRencanaKontrol as $dataKontrol)
+                  @foreach($sep->bpjsRencanaKontrol as $dataKontrol)
                     <tr>
                       <td>{{ $dataKontrol->noSuratKontrol }}</td>
                       <td>{{ $dataKontrol->tglRencanaKontrol }}</td>
@@ -192,6 +192,45 @@
                             <i class="icon-note"></i>
                           </button>
                           <button class="btn btn-xs btn-danger" id="btn-delete" data-id="{{ $dataKontrol->noSuratKontrol }}">
+                            <i class="icon-trash"></i>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  @endforeach
+                  </tbody>
+                </table>
+              @endif
+            </div>
+
+            <div class="table-responsive px-4">
+              <h3>Data Rujukan Keluar</h3>
+              @if($sep->bpjsRujukan)
+                <table id="tabel-kontrol" class="table table-striped table-bordered">
+                  <thead>
+                    <th style="background-color: #c9c9c9;">No. Rujukan</th>
+                    <th style="background-color: #c9c9c9;">Tanggal Kunjungan</th>
+                    <th style="background-color: #c9c9c9;">Fakses Tujuan</th>
+                    <th style="background-color: #c9c9c9;">Poli Tujuan</th>
+                    <th style="text-align: center; vertical-align: middle; background-color: #c9c9c9; width: 50px;">
+                      <i class="icon-grid"></i>
+                    </th>
+                  </thead>
+                  <tbody>
+                  @foreach($sep->bpjsRujukan as $dataRujukan)
+                    <tr>
+                      <td>{{ $dataRujukan->noRujukan }}</td>
+                      <td>{{ $dataRujukan->tglRencanaKunjungan }}</td>
+                      <td>{{ $dataRujukan->namaTujuanRujukan }}</td>
+                      <td>{{ $dataRujukan->namaPoliTujuan }}</td>
+                      <td style="width: 50px; text-align: center;">
+                        <div class="btn-group">
+                          <button class="btn btn-xs btn-warning" id="btn-ubah-suratKontrol" data-nosuratkontrol="{{ $dataRujukan->noRujukan }}"
+                            data-no_sep="{{ $dataRujukan->noSep }}"
+                            data-tglrencanakontrol="{{ $dataRujukan->tglRencanaKunjungan }}">
+                            <i class="icon-note"></i>
+                          </button>
+                          <button class="btn btn-xs btn-danger" id="btn-delete" data-id="{{ $dataRujukan->noRujukan }}">
                             <i class="icon-trash"></i>
                           </button>
                         </div>

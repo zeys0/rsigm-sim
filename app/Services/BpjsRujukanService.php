@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use Exception;
 use App\Repositories\BpjsRujukanRepository;
 use App\Http\Traits\BpjsTraits;
 
@@ -49,7 +50,7 @@ class BpjsRujukanService
         if ($responsePost['code']==200) {
             return $this->bpjsRujukanRepository->create($request->log_pendaftaran_id, $request->sep_rujukan, $dataApi);
         } else {
-            return $responsePost;
+            throw new Exception($responsePost['flag'] . ' - ' . $responsePost['message'], 1);
         }
     }
 

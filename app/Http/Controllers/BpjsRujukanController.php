@@ -27,20 +27,28 @@ class BpjsRujukanController extends Controller
 
     public function create(Request $request)
     {
-        $created = $this->bpjsRujukanService->create($request);
-        if ($created) {
+        try {
+            $created = $this->bpjsRujukanService->create($request);
+            if ($created) {
+                $response = array(
+                    'status'        => true,
+                    'message'       => "Create data sukses.",
+                    'data'          => $created
+                );
+            } else {
+                $response = array(
+                    'status'        => false,
+                    'message'       => "Create data gagal.",
+                    'data'          => ''
+                );
+            };
+        } catch (\Exception $exception) {
             $response = array(
-                'status'        => true,
-                'message'       => "Create data sukses.",
-                'data'          => $created
+                'status'    => false,
+                'message'   => $exception->getMessage(),
+                'data'      => ''
             );
-        } else {
-            $response = array(
-                'status'        => false,
-                'message'       => "Create data gagal.",
-                'data'          => ''
-            );
-        };
+        }
 
         return response()->json($response);
     }
