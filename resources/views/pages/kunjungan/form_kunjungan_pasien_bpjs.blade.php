@@ -392,7 +392,8 @@
             </div>
             <div class="form-group form-inline">
               <label class="col-md-4" for="provinsi">Tanggal Kunjungan</label>
-                <input type="text" id="tanggal_kunjungan_rujukan" name="tanggal_kunjungan_rujukan" class="col-md-8 form-control input-full tanggal required" value="{{ date('d-m-Y') }}" data-parsley-errors-messages-disabled>
+              <input type="hidden" id="tanggal_rujukan" name="tanggal_rujukan" class="col-md-8 form-control input-full tanggal required" value="{{ date('d-m-Y', strtotime($sep->tglSep)) }}" data-parsley-errors-messages-disabled>
+              <input type="text" id="tanggal_kunjungan_rujukan" name="tanggal_kunjungan_rujukan" class="col-md-8 form-control input-full tanggal required" value="{{ date('d-m-Y') }}" data-parsley-errors-messages-disabled>
             </div>
             <div class="form-group form-inline">
               <label class="col-md-4 col-form-label" style="text-align: left;">RS Rujukan</label>

@@ -1,0 +1,140 @@
+<?php
+
+namespace App\Services;
+
+use App\Repositories\BpjsRujukanRepository;
+use App\Http\Traits\BpjsTraits;
+
+class BpjsRujukanService
+{
+    protected $bpjsRujukanRepository;
+    use BpjsTraits;
+
+    public function __construct(BpjsRujukanRepository $bpjsRujukanRepository)
+    {
+        $this->bpjsRujukanRepository = $bpjsRujukanRepository;
+    }
+
+    /**
+     * Fungsi untuk membuat sep bpjs
+     *
+     * @param object $request data return dari API BPJS VClaim
+     *
+     * @return mixed
+     */
+    public function create($request)
+    {
+        $requestBody = array(
+            "request" => array(
+                "t_rujukan" => array (
+                    "noSep"                 => $request->sep_rujukan,
+                    "tglRujukan"            => date('Y-m-d', strtotime($request->tanggal_rujukan)),
+                    "tglRencanaKunjungan"   => date('Y-m-d', strtotime($request->tanggal_kunjungan_rujukan)),
+                    "ppkDirujuk"            => $request->faskes_rujukan,
+                    "jnsPelayanan"          => $request->pelayanan_rujukan,
+                    "catatan"               => $request->catatan_rujukan,
+                    "diagRujukan"           => $request->diagnosa_rujukan,
+                    "tipeRujukan"           => $request->tipe_rujukan,
+                    "poliRujukan"           => $request->poli_rujukan,
+                    "user"                  => env('BPJS_CONS_ID')
+                )
+            )
+        );
+
+        $responsePost = $this->requestPostBpjs('Rujukan/2.0/insert', $requestBody);
+        $dataApi = Array(
+            "requestBody"   => $requestBody,
+            "response"      => $responsePost
+        );
+        if ($responsePost['code']==200) {
+            return $this->bpjsRujukanRepository->create($request->log_pendaftaran_id, $request->sep_rujukan, $dataApi);
+        } else {
+            return $responsePost;
+        }
+    }
+
+    /**
+     * Fungsi untuk membuat sep bpjs
+     *
+     * @param object $request data return dari API BPJS VClaim
+     *
+     * @return mixed
+     */
+    public function createSpri($request)
+    {
+        $requestBody = array(
+            "request" => array(
+                "noKartu" => $request->no_kartu,
+                "tglRencanaKontrol" => date('Y-m-d', strtotime($request->tanggal_kontrol)),
+                "kodeDokter" => $request->dpjp_bpjs,
+                "poliKontrol" => $request->poli_bpjs,
+                "user" => env('BPJS_CONS_ID')
+            )
+        );
+
+        $postData = $this->requestPostBpjs('/RencanaKontrol/InsertSPRI', $requestBody);
+        if ($postData['code']==200) {
+            return $this->rencanaKontrolRepository->createSpri($request->log_pendaftaran_id, $postData);
+        } else {
+            return $postData;
+        }
+    }
+
+    /**
+     * Fungsi untuk membuat sep bpjs
+     *
+     * @param object $request data return dari API BPJS VClaim
+     *
+     * @return mixed
+     */
+    public function update($request)
+    {
+        $requestBody = array(
+            "request" => array(
+                "noSuratKontrol" => $request->no_surat_kontrol,
+                "noSEP" => $request->no_sep,
+                "tglRencanaKontrol" => date('Y-m-d', strtotime($request->tanggal_kontrol)),
+                "kodeDokter" => $request->dpjp_bpjs,
+                "poliKontrol" => $request->poli_bpjs,
+                "user" => env('BPJS_CONS_ID')
+            )
+        );
+        $getRencanaKontrol = $this->requestPutBpjs('/RencanaKontrol/Update', $requestBody);
+        return $this->rencanaKontrolRepository->update($request->log_pendaftaran_id, $getRencanaKontrol);
+    }
+
+    /**
+     * Fungsi untuk membuat sep bpjs
+     *
+     * @param object $request data return dari API BPJS VClaim
+     *
+     * @return mixed
+     */
+    public function delete($request)
+    {
+        $requestBody = array(
+            "request" => array(
+                "t_rujukan" => array(
+                    "noRujukan" => $request->id,
+                    "user" => env('BPJS_CONS_ID')
+                )
+            )
+        );
+        $delete = $this->requestDeleteBpjs('/Rujukan/delete', $requestBody);
+        if ($delete['code']==200) {
+            return $this->bpjsRujukanRepository->delete($request->id);
+        } else {
+            return $delete;
+        }
+    }
+
+    public function getList($request)
+    {
+        $awal   = date('Y-m-d', strtotime($request->awal));
+        $akhir  = date('Y-m-d', strtotime($request->akhir));
+        $getData= $this->requestGetBpjs('/Rujukan/Keluar/List/tglMulai/' . $awal . '/tglAkhir/' . $akhir);
+        return $getData;
+    }
+}
+
+

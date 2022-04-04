@@ -857,8 +857,20 @@ Route::group(
                 Route::view('sep/laporan', 'bpjs.data_sep');
                 Route::get('sep/laporan/data', 'BpjsVclaimController@dataApi');
 
-                Route::get('rujukan/form/{idPendaftaran}/{noSep}', 'BpjsRujukanController@index');
-                Route::post('rujukan/create', 'BpjsRujukanController@create');
+
+                Route::prefix('rujukan')->group(
+                    function () {
+                        Route::get('form/{idPendaftaran}/{noSep}', 'BpjsRujukanController@index');
+                        Route::post('create', 'BpjsRujukanController@create');
+                        // Route::get('cariDpjp', 'BpjsVclaimRencanaKontrolController@getDpjp');
+                        // Route::post('insert', 'BpjsVclaimRencanaKontrolController@create');
+                        // Route::put('update', 'BpjsVclaimRencanaKontrolController@update');
+                        Route::post('delete', 'BpjsRujukanController@delete');
+                        // Route::get('print/{param}', 'BpjsVclaimRencanaKontrolController@print');
+                        Route::view('laporan', 'bpjs.data_rujukan');
+                        Route::get('laporan/data', 'BpjsRujukanController@dataApi');
+                    }
+                );
             }
         );
 
