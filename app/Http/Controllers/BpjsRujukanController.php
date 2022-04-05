@@ -4,10 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Http\Traits\BpjsTraits;
 use Illuminate\Http\Request;
-use Datatables;
 
 use App\Services\BpjsRujukanService;
-use App\BpjsRujukan;
+use Spipu\Html2Pdf\Html2Pdf;
 
 class BpjsRujukanController extends Controller
 {
@@ -186,5 +185,22 @@ class BpjsRujukanController extends Controller
         } else {
             return '<tr><td colspan="6" class="text-center">Data Tidak Ditemukan.</td></tr>';
         };
+    }
+
+    public function print($param)
+    {
+        $getData = $this->requestGetBpjs('/Rujukan/Keluar/' . $param);
+        // dd($getData);
+        if ($getData['code'] == '200') {
+            $data       = $getData['data']['rujukan'];
+            $filename   = "rujukan_" . $data['noRujukan'] . ".pdf";
+            $content    = view('pages.printTemplate.print_bpjs_rujukan_faskes_lain', $data)->render();
+            $html2pdf   = new Html2Pdf('P', 'A4', 'en');
+            ob_end_clean();
+            $html2pdf->writeHTML($content);
+            $html2pdf->output($filename);
+        } else {
+            return '<center><h3 style="padding-top: 100px;">' . $getData['message'] . '</h3></center>';
+        }
     }
 }
