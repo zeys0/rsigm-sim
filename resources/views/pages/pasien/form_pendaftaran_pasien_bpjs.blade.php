@@ -1171,7 +1171,7 @@
 
     $('#faskes_bpjs').select2({
       ajax: {
-        url: '{{ action("BpjsVclaimController@getFaskes") }}',
+        url: '{{ action("BpjsReferensiController@getFaskes") }}',
         dataType: 'json',
         delay: 250,
         data: function (params) {
@@ -1193,7 +1193,7 @@
 
     $('#diagnosa_bpjs').select2({
       ajax: {
-        url: '{{ action("BpjsVclaimController@getDiagnosa") }}',
+        url: '{{ action("BpjsReferensiController@getDiagnosa") }}',
         dataType: 'json',
         delay: 250,
         data: function (params) {
@@ -1215,7 +1215,7 @@
 
     $('#poli_bpjs').select2({
       ajax: {
-        url: '{{ action("BpjsVclaimController@getPoli") }}',
+        url: '{{ action("BpjsReferensiController@getPoli") }}',
         dataType: 'json',
         delay: 250,
         data: function (params) {
