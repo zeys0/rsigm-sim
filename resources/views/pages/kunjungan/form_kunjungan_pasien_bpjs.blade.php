@@ -191,6 +191,9 @@
                             data-tglrencanakontrol="{{ $dataKontrol->tglRencanaKontrol }}">
                             <i class="icon-note"></i>
                           </button>
+                          <button class="btn btn-xs btn-dark" id="btn-print" onclick="cetakRencanaKontrol(this);" data-id="{{ $dataKontrol->noSuratKontrol }}">
+                            <i class="icon-printer"></i>
+                          </button>
                           <button class="btn btn-xs btn-danger" id="btn-delete" data-id="{{ $dataKontrol->noSuratKontrol }}">
                             <i class="icon-trash"></i>
                           </button>
@@ -230,6 +233,9 @@
                             data-tglrencanakontrol="{{ $dataRujukan->tglRencanaKunjungan }}">
                             <i class="icon-note"></i>
                           </button>
+                          <button class="btn btn-xs btn-dark" id="btn-print" onclick="cetakRujukan(this);" data-id="{{ $dataRujukan->noRujukan }}">
+                            <i class="icon-printer"></i>
+                          </button>
                           <button class="btn btn-xs btn-danger" id="btn-delete" data-id="{{ $dataRujukan->noRujukan }}">
                             <i class="icon-trash"></i>
                           </button>
@@ -246,8 +252,9 @@
           <div class="col-12 row">
             <div class="col-12">
               <button type="button" class="btn btn-default" onclick="history.back();">Kembali</button>
-              <button type="button" class="btn btn-primary" onclick="checkSep();">Edit SEP</button>
               <button type="button" class="btn btn-danger" onclick="hapusSep();">Hapus SEP</button>
+              <button type="button" class="btn btn-warning" onclick="checkSep();">Edit SEP</button>
+              <button type="button" class="btn btn-primary" onclick="cetakSep();">Cetak SEP</button>
               <button type="button" id="btn-rencana-kontrol" class="btn btn-success float-right">Buat Rencana Kontrol</button>
               <button type="button" id="btn-rujukan" class="btn btn-primary float-right" data-sep="{{ $sep->noSep }}" data-pendaftaran="{{ $sep->log_pendaftaran_id }}">Buat Rujukan</button>
             </div>
@@ -857,6 +864,21 @@
         $('#overlay').hide();
       }
     });
+  }
+
+  function cetakSep() {
+    let url = "{{ url('/bpjsService/printSep/') }}/" + $('#no_sep').val();
+    window.open(url, '_blank');
+  }
+
+  function cetakRujukan(a) {
+    let url = "{{ url('/bpjsService/rujukan/print') }}/" + $(a).data('id');
+    window.open(url, '_blank');
+  }
+
+  function cetakRencanaKontrol(a) {
+    let url = "{{ url('/kunjunganBpjs/rencanaKontrol/print') }}/" + $(a).data('id');
+    window.open(url, '_blank');
   }
 
   $('#tabel-kontrol').on('click', '#btn-delete', function () {

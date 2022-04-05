@@ -402,7 +402,7 @@ class BpjsVclaimController extends Controller
                 $data['rujukan']['poli'] = $rujukan['poliRujukan']['nama'];
             }
             $filename = "sep_" . $data['noSep'] . ".pdf";
-            $content        = view('pages.printTemplate.print_sep_bpjs', $data)->render();
+            $content        = view('pages.printTemplate.print_bpjs_sep', $data)->render();
             $html2pdf       = new Html2Pdf('P', 'A4', 'en');
             ob_end_clean();
             $html2pdf->writeHTML($content);

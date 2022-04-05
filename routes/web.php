@@ -866,7 +866,7 @@ Route::group(
                         // Route::post('insert', 'BpjsVclaimRencanaKontrolController@create');
                         // Route::put('update', 'BpjsVclaimRencanaKontrolController@update');
                         Route::post('delete', 'BpjsRujukanController@delete');
-                        // Route::get('print/{param}', 'BpjsVclaimRencanaKontrolController@print');
+                        Route::get('print/{param}', 'BpjsRujukanController@print');
                         Route::view('laporan', 'bpjs.data_rujukan');
                         Route::get('laporan/data', 'BpjsRujukanController@dataApi');
                     }
