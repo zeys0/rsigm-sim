@@ -174,7 +174,10 @@ class RujukanController extends Controller
                     'user_id'           => Auth::user()->id,
                     'sort'              => 0,
                     'referensi_id'      => null,
-                    'estimasi'          => $request->estimasi,
+                    'pasien'            => isset($request->nama) ? $request->nama : null,
+                    'telepon'           => isset($request->telp) ? $request->telp : null,
+                    'handphone'         => isset($request->handphone) ? $request->handphone : null,
+                    'estimasi'          => isset($request->estimasi) ? $request->estimasi : null,
                     'tanggal_estimasi'  => date('Y-m-d H:i:s', strtotime($request->tanggal_selesai)),
                 ]
             );

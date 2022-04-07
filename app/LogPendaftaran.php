@@ -122,4 +122,14 @@ class LogPendaftaran extends Model
     {
         return $this->hasMany('App\LogRekamMedis', 'log_pendaftaran_id', 'id')->orderBy('id', 'asc');
     }
+
+    public function faskesEksternal()
+    {
+        return $this->belongsTo('App\MasterFaskesEksternal', 'faskes_eksternal_id', 'id');
+    }
+
+    public function dokterEksternal()
+    {
+        return $this->belongsTo('App\MasterDokterEksternal', 'dokter_eksternal_id', 'id');
+    }
 }

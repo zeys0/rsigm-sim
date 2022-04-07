@@ -60,12 +60,21 @@ class LogRekamMedisController extends Controller
         return view('pages.rekamMedisDetail', compact('logPendaftaran'));
     }
 
+    public function getFormOrder(Request $request)
+    {
+        $masterForm         = file_get_contents(base_path("etc/forms/" . $request->master_form . ".json"));
+        $dataOrder          = json_decode($masterForm, true);
+        $data['formOrder']  =$dataOrder['1. Form Order']['content'];
+        return view('pages.formOrder', $data);
+    }
+
     public function store(Request $request)
     {
         DB::beginTransaction();
         try {
             $fulldate       = date('Y-m-d H:i:s');
             $idPasien       = !empty($request->pasien_id) ? $request->pasien_id : env('ID_PASIEN_BLANK');
+            // $idPasien       = !empty($request->pasien_id) ? $request->pasien_id : null;
             $information    = array_filter($request->all());
             unset($information['_token']);
             unset($information['_method']);
@@ -106,7 +115,10 @@ class LogRekamMedisController extends Controller
                     'user_id'           => Auth::user()->id,
                     'sort'              => 0,
                     'referensi_id'      => null,
-                    'estimasi'          => $request->estimasi,
+                    'pasien'            => isset($request->nama) ? $request->nama : null,
+                    'telepon'           => isset($request->telp) ? $request->telp : null,
+                    'handphone'         => isset($request->handphone) ? $request->handphone : null,
+                    'estimasi'          => isset($request->estimasi) ? $request->estimasi : null,
                     'tanggal_estimasi'  => date('Y-m-d H:i:s', strtotime($request->tanggal_selesai)),
                 ]
             );
@@ -133,8 +145,8 @@ class LogRekamMedisController extends Controller
     {
         $data['logRekamMedis']  = LogRekamMedis::where('id', '=', $id)->firstOrFail();
         $masterForm             = file_get_contents(base_path("etc/forms/" . $data['logRekamMedis']->master_form . ".json"));
-        $data['formRekamMedis'] = json_decode( $masterForm, true);
-        $data['information']    = json_decode( $data['logRekamMedis']->information, true);
+        $data['formRekamMedis'] = json_decode($masterForm, true);
+        $data['information']    = json_decode($data['logRekamMedis']->information, true);
         $data['riwayatPasien']  = $data['logRekamMedis'];
         $data['finalisasi']     = $data['logRekamMedis'];
         return view('pages.formRekamMedis', $data);
@@ -155,8 +167,7 @@ class LogRekamMedisController extends Controller
             unset($information['_method']);
             DB::beginTransaction();
             try {
-
-                foreach( $information as $key => $value) {
+                foreach ($information as $key => $value) {
                     if (is_object($information[$key])) {
                         $file = $request->file($key);
                         $keyname = substr($key, 0, strlen($key)-5);
@@ -180,7 +191,7 @@ class LogRekamMedisController extends Controller
 
                 // Simpan Tindakan
                 if (isset($request->tindakan_id) || isset($request->nama_tindakan) ) {
-                    if(!isset($request->nama_tindakan)) { //Nama tindakan hanya ada di unit Lab Dental dengan custom tindakan
+                    if (!isset($request->nama_tindakan)) { //Nama tindakan hanya ada di unit Lab Dental dengan custom tindakan
                         if ((empty($request->tenaga_medis_id) || empty($request->sebagai)) && $request->unit_id != 6) {
                             $response   = array(
                                 'status'        => false,
@@ -509,8 +520,8 @@ class LogRekamMedisController extends Controller
     {
         $data['logRekamMedis']  = LogRekamMedis::where('id', '=', $id)->firstOrFail();
         $masterForm             = file_get_contents(base_path("etc/forms/" . $data['logRekamMedis']->master_form . ".json"));
-        $data['formRekamMedis'] = json_decode( $masterForm, true);
-        $data['information']    = json_decode( $data['logRekamMedis']->information, true);
+        $data['formRekamMedis'] = json_decode($masterForm, true);
+        $data['information']    = json_decode($data['logRekamMedis']->information, true);
         $data['riwayatPasien']  = $data['logRekamMedis'];
         $data['finalisasi']     = $data['logRekamMedis'];
         return view('pages.formRekamMedis', $data);

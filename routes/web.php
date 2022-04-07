@@ -43,7 +43,7 @@ Route::post('readNotification', 'NotificationController@read');
 Route::group(
     ['middleware' => 'auth'],
     function () {
-        Route::get('labDental/{id}', 'LabDentalController@detailLabDental');
+        // Route::get('labDental/{id}', 'LabDentalController@detailLabDental');
 
         Route::prefix('logRekamMedis')->group(
             function () {
@@ -126,7 +126,8 @@ Route::group(
             }
         );
 
-        Route::post('/labDental/pendaftaran', 'LogRekamMedisController@store');
+        Route::post('labDental/pendaftaran', 'LogRekamMedisController@store');
+        Route::get('labDental/getFormOrder', 'LogRekamMedisController@getFormOrder');
         Route::view('labDentalDashboard', 'dashboard_lab_dental');
 
         Route::group(
@@ -752,14 +753,14 @@ Route::group(
             }
         );
 
-        Route::prefix('labDental')->group(
-            function () {
-                Route::get('', 'LabDentalController@index');
-                Route::post('store', 'LabDentalController@getLogLabDental');
-                Route::post('update', 'LabDentalController@update');
-                Route::post('delete_resep', 'LabDentalController@deleteResep');
-            }
-        );
+        // Route::prefix('labDental')->group(
+        //     function () {
+        //         Route::get('', 'LabDentalController@index');
+        //         Route::post('store', 'LabDentalController@getLogLabDental');
+        //         Route::post('update', 'LabDentalController@update');
+        //         Route::post('delete_resep', 'LabDentalController@deleteResep');
+        //     }
+        // );
 
         Route::group(
             ['prefix' => 'dgm'],

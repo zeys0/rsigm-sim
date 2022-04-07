@@ -57,21 +57,25 @@
                       <input type="text" id="tanggal_order" name="tanggal_order" class="form-control input-full tanggal" placeholder="Tanggal Order" value="{{ date('d-m-Y') }}" required data-parsley-errors-messages-disabled>
                     </div>
                   </div>
-                  <div class="form-group form-inline" id="option_faskes_eksternal_id">
-                    <label for="faskes_eksternal_id" class="col-md-4 col-form-label" style="text-align: left;">Faskes Perujuk</label>
-                    <div class="col-md-6 p-0">
-                      <select id="faskes_eksternal_id" name="faskes_eksternal_id" class="form-control-sm select2" style="width: 100%" required data-parsley-errors-messages-disabled>
-                      </select>
+                  <div class="form-group form-inline">
+                    <label class="col-md-4 col-form-label" style="text-align: left;">Faskes Perujuk</label>
+                    <div class="col-md-8 form-inline p-0">
+                      <div style="width: calc(100% - 50px) !important;">
+                        <select id="faskes_eksternal_id" name="faskes_eksternal_id" class="form-group input-full required" style="width: 100%;">
+                        </select>
+                      </div>
+                      <button id="btn-tambah-faskes-perujuk" type="button" class="btn btn-sm btn-success ml-2" style="height: 42px; width: 42px;"><i class="fas fa-plus"></i></button>
                     </div>
-                    <button id="btn-tambah-faskes-perujuk" type="button" class="btn btn-sm btn-success ml-2" style="height: 42px;"><i class="fas fa-plus"></i></button>
                   </div>
-                  <div class="form-group form-inline" id="option_dokter_eksternal_id">
-                    <label for="dokter_eksternal_id" class="col-md-4 col-form-label" style="text-align: left;">Dokter Perujuk</label>
-                    <div class="col-md-6 p-0">
-                      <select id="dokter_eksternal_id" name="dokter_eksternal_id" class="form-control-sm select2" style="width: 100%" required data-parsley-errors-messages-disabled>
-                      </select>
+                  <div class="form-group form-inline">
+                    <label class="col-md-4 col-form-label" style="text-align: left;">Dokter Perujuk</label>
+                    <div class="col-md-8 form-inline p-0">
+                      <div style="width: calc(100% - 50px) !important;">
+                        <select id="dokter_eksternal_id" name="dokter_eksternal_id" class="form-group input-full required" style="width: 100%;">
+                        </select>
+                      </div>
+                      <button id="btn-tambah-dokter-perujuk" type="button" class="btn btn-sm btn-success ml-2" style="height: 42px; width: 42px;"><i class="fas fa-plus"></i></button>
                     </div>
-                    <button id="btn-tambah-dokter-perujuk" type="button" class="btn btn-sm btn-success ml-2" style="height: 42px;"><i class="fas fa-plus"></i></button>
                   </div>
                   <div class="form-group form-inline">
                     <label class="col-md-4 col-form-label" style="text-align: left;">Nama Pasien</label>
@@ -117,26 +121,30 @@
                 </div>
               </div>
               <div class="row">
-                <div class="col-md-6">
-                  <div class="form-group form-inline">
-                    <label class="col-md-4 col-form-label" style="text-align: left;">Form Order</label>
-                    <div class="col-md-8 p-0">
-                      <div class="form-check" style="justify-content: left;">
-                        <label class="form-radio-label">
-                          <input class="form-radio-input" type="radio" id="master_form" name="master_form" value="lab-dental-gigi-tiruan-sebagian-lepasan" required data-parsley-errors-messages-disabled checked>
-                          <span class="form-radio-sign"> &nbsp;&nbsp;Gigi Tiruan Sebagian Lepasan</span>
-                        </label>
-                        <label class="form-radio-label">
-                          <input class="form-radio-input" type="radio" id="master_form" name="master_form" value="lab-dental-orthodontik-lepasan" required data-parsley-errors-messages-disabled>
-                          <span class="form-radio-sign"> &nbsp;&nbsp;Orthodontik Lepasan</span>
-                        </label>
-                        <label class="form-radio-label">
-                          <input class="form-radio-input" type="radio" id="master_form" name="master_form" value="lab-dental-gigi-tiruan-cekat" required data-parsley-errors-messages-disabled>
-                          <span class="form-radio-sign"> &nbsp;&nbsp;Gigi Tiruan Cekat</span>
-                        </label>
-                      </div>
+                <div class="col-12">
+                  <div class="form-check form-inline">
+                    <label class="col-2">Form Order</label>
+                    <div class="col-10 form-inline pl-0">
+                      <label class="form-radio-label">
+                        <input class="form-radio-input" type="radio" id="pilih_form_master" name="pilih_form_master" value="lab-dental-gigi-tiruan-sebagian-lepasan" onclick="openForm(this);" required data-parsley-errors-messages-disabled>
+                        <span class="form-radio-sign"> &nbsp;&nbsp;Gigi Tiruan Sebagian Lepasan</span>
+                      </label>
+                      <label class="form-radio-label ml-3">
+                        <input class="form-radio-input" type="radio" id="pilih_form_master" name="pilih_form_master" value="lab-dental-orthodontik-lepasan" onclick="openForm(this);" required data-parsley-errors-messages-disabled>
+                        <span class="form-radio-sign"> &nbsp;&nbsp;Orthodontik Lepasan</span>
+                      </label>
+                      <label class="form-radio-label ml-3">
+                        <input class="form-radio-input" type="radio" id="pilih_form_master" name="pilih_form_master" value="lab-dental-gigi-tiruan-cekat" onclick="openForm(this);" required data-parsley-errors-messages-disabled>
+                        <span class="form-radio-sign"> &nbsp;&nbsp;Gigi Tiruan Cekat</span>
+                      </label>
                     </div>
                   </div>
+                </div>
+              </div>
+              <hr>
+              <div class="row">
+                <div class="col-12" id="formOrder">
+
                 </div>
               </div>
               <div class="row">
@@ -334,6 +342,7 @@
         }).then((Simpan) => {
           if (Simpan) {
             $('#overlay').show();
+            $('.readonly').removeAttr('disabled');
             $('#form_pendaftaran').ajaxForm({
               success: function (response) {
                 if (response.status == true) {
@@ -343,6 +352,7 @@
                     icon: 'success'
                   });
                   $('#form_pendaftaran')[0].reset();
+                  $('.readonly').attr('disabled', 'disabled');
                 } else {
                   swal({
                     title: response.message,
@@ -367,6 +377,29 @@
         });
       }
     });
+
+    //button tambah faskes dan dokter perujuk, menampilkan modal
+    $('#btn-tambah-faskes-perujuk').on('click', function () {
+      $('#header-modal').css('background-color', '#31CE36');
+      $('#header-modal').css('color', '#fff');
+      $('#modal-title').html('Tambah Faskes Perujuk');
+      $('#btn-simpan').html('Simpan');
+      $('#btn-simpan').attr('class', 'btn btn-success');
+      $('#form-detail-faskes-perujuk')[0].reset();
+      $('#form-detail-faskes-perujuk').parsley().validate();
+      $('#modal-faskes-perujuk').modal('show');
+    });
+
+    $('#btn-tambah-dokter-perujuk').on('click', function () {
+      $('#header-modal').css('background-color', '#31CE36');
+      $('#header-modal').css('color', '#fff');
+      $('#modal-title').html('Tambah Dokter Perujuk');
+      $('#btn-simpan').html('Simpan');
+      $('#btn-simpan').attr('class', 'btn btn-success');
+      $('#form-detail-dokter-perujuk')[0].reset();
+      $('#form-detail-dokter-perujuk').parsley().validate();
+      $('#modal-dokter-perujuk').modal('show');
+    });
   });
 
   function getEstimatedDate(estimasi) {
@@ -385,27 +418,26 @@
     $('#tanggal_selesai').val(create_tanggal_indo(endDate.toISOString()));
   }
 
-  //button tambah faskes dan dokter perujuk, menampilkan modal
-  $('#btn-tambah-faskes-perujuk').on('click', function () {
-    $('#header-modal').css('background-color', '#31CE36');
-    $('#header-modal').css('color', '#fff');
-    $('#modal-title').html('Tambah Faskes Perujuk');
-    $('#btn-simpan').html('Simpan');
-    $('#btn-simpan').attr('class', 'btn btn-success');
-    $('#form-detail-faskes-perujuk')[0].reset();
-    $('#form-detail-faskes-perujuk').parsley().validate();
-    $('#modal-faskes-perujuk').modal('show');
-  });
-
-  $('#btn-tambah-dokter-perujuk').on('click', function () {
-    $('#header-modal').css('background-color', '#31CE36');
-    $('#header-modal').css('color', '#fff');
-    $('#modal-title').html('Tambah Dokter Perujuk');
-    $('#btn-simpan').html('Simpan');
-    $('#btn-simpan').attr('class', 'btn btn-success');
-    $('#form-detail-dokter-perujuk')[0].reset();
-    $('#form-detail-dokter-perujuk').parsley().validate();
-    $('#modal-dokter-perujuk').modal('show');
-  });
+  function openForm(a) {
+    // alert($(a).val());
+    $('#overlay').show();
+    $.ajax({
+      url: "{{ action('LogRekamMedisController@getFormOrder') }}",
+      data: {
+        'master_form' : $(a).val()
+      },
+      type: "get",
+      success: function (response) {
+        $('#overlay').hide();
+        $('#formOrder').html(response);
+        $('#master_form').val($(a).val());
+        $('.readonly').attr('disabled', 'disabled');
+      },
+      error: function (jqXHR, textStatus, errorThrown) {
+        console.log(textStatus, errorThrown);
+        $('#overlay').hide();
+      }
+    });
+  }
 </script>
 @endpush
