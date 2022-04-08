@@ -127,7 +127,7 @@
                     <div class="col-10 form-inline pl-0">
                       <label class="form-radio-label">
                         <input class="form-radio-input" type="radio" id="pilih_form_master" name="pilih_form_master" value="lab-dental-gigi-tiruan-sebagian-lepasan" onclick="openForm(this);" required data-parsley-errors-messages-disabled>
-                        <span class="form-radio-sign"> &nbsp;&nbsp;Gigi Tiruan Sebagian Lepasan</span>
+                        <span class="form-radio-sign"> &nbsp;&nbsp;Gigi Tiruan Lepasan</span>
                       </label>
                       <label class="form-radio-label ml-3">
                         <input class="form-radio-input" type="radio" id="pilih_form_master" name="pilih_form_master" value="lab-dental-orthodontik-lepasan" onclick="openForm(this);" required data-parsley-errors-messages-disabled>

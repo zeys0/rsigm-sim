@@ -323,7 +323,7 @@
 
 <!-- modal dental -->
 <div class="modal" id="modal-lab-dental">
-  <div class="modal-dialog">
+  <div class="modal-dialog modal-lg">
       <div class="modal-content">
           <div class="modal-header card-success">
               <div class="modal-title" style="font-size: 20px;">
@@ -363,35 +363,6 @@
                     </div>
                   </div>
                   <div class="form-group form-inline">
-                      <label class="col-md-4 col-form-label" style="text-align: left;">Form Order</label>
-                      <div class="col-md-8 p-0">
-                        <div class="form-check" style="justify-content: left;">
-                          <label class="form-radio-label">
-                            <input class="form-radio-input" type="radio" id="master_form" name="master_form"
-                              value="lab-dental-gigi-tiruan-sebagian-lepasan" required data-parsley-errors-messages-disabled checked>
-                            <span class="form-radio-sign"> &nbsp;&nbsp;Gigi Tiruan Sebagian Lepasan</span>
-                          </label>
-                          <label class="form-radio-label">
-                            <input class="form-radio-input" type="radio" id="master_form" name="master_form"
-                              value="lab-dental-orthodontik-lepasan" required data-parsley-errors-messages-disabled>
-                            <span class="form-radio-sign"> &nbsp;&nbsp;Orthodontik Lepasan</span>
-                          </label>
-                          <label class="form-radio-label">
-                            <input class="form-radio-input" type="radio" id="master_form" name="master_form" value="lab-dental-gigi-tiruan-cekat"
-                              required data-parsley-errors-messages-disabled>
-                            <span class="form-radio-sign"> &nbsp;&nbsp;Gigi Tiruan Cekat</span>
-                          </label>
-                        </div>
-                      </div>
-                  </div>
-                  <div class="form-group form-inline">
-                    <label class="col-md-4 col-12 col-form-label p-0" style="text-align: left;">Keterangan</label>
-                    <div class="col-md-8 col-12 p-0">
-                      <textarea id="description" name="description" class="form-control input-full" placeholder="Keterangan" rows="3"
-                        required data-parsley-errors-messages-disabled></textarea>
-                    </div>
-                  </div>
-                  <div class="form-group form-inline">
                     <label class="col-md-4 col-form-label" style="text-align: left;">Estimasi</label>
                     <div class="col-md-3 p-0">
                       <input type="text" id="estimasi" name="estimasi" class="form-control input-full rupiah" value="0"
@@ -415,6 +386,30 @@
                         <input type="text" id="tanggal_selesai" name="tanggal_selesai" class="form-control input-full" placeholder="Tanggal Selesai" value="{{ date('d-m-Y') }}" readonly>
                       </div>
                   </div>
+                  <div class="form-check form-inline">
+                    <label class="col-4">Form Order</label>
+                    <div class="col-8 form-inline pl-0">
+                      <label class="form-radio-label">
+                        <input class="form-radio-input" type="radio" id="pilih_form_master" name="pilih_form_master" value="lab-dental-gigi-tiruan-sebagian-lepasan" onclick="openForm(this);" required data-parsley-errors-messages-disabled>
+                        <span class="form-radio-sign"> &nbsp;&nbsp;Gigi Tiruan Lepasan</span>
+                      </label>
+                      <label class="form-radio-label ml-3">
+                        <input class="form-radio-input" type="radio" id="pilih_form_master" name="pilih_form_master" value="lab-dental-orthodontik-lepasan" onclick="openForm(this);" required data-parsley-errors-messages-disabled>
+                        <span class="form-radio-sign"> &nbsp;&nbsp;Orthodontik Lepasan</span>
+                      </label>
+                      <label class="form-radio-label ml-3">
+                        <input class="form-radio-input" type="radio" id="pilih_form_master" name="pilih_form_master" value="lab-dental-gigi-tiruan-cekat" onclick="openForm(this);" required data-parsley-errors-messages-disabled>
+                        <span class="form-radio-sign"> &nbsp;&nbsp;Gigi Tiruan Cekat</span>
+                      </label>
+                    </div>
+                  </div>
+                  <hr>
+                  <div class="row">
+                    <div class="col-12" id="formOrder">
+
+                    </div>
+                  </div>
+
                   <div class="form-group form-inline float-right">
                       <div class="btn-group">
                           <button type="button" class="btn btn-warning" data-dismiss="modal">Batal</button>
@@ -863,6 +858,28 @@
     `);
     setListPemeriksaanRadiologi($('#rujukan_jenis_tarif_id').val());
   });
+
+  function openForm(a) {
+    // alert($(a).val());
+    $('#overlay').show();
+    $.ajax({
+      url: "{{ action('LogRekamMedisController@getFormOrder') }}",
+      data: {
+        'master_form' : $(a).val()
+      },
+      type: "get",
+      success: function (response) {
+        $('#overlay').hide();
+        $('#formOrder').html(response);
+        $('#master_form').val($(a).val());
+        $('.readonly').attr('disabled', 'disabled');
+      },
+      error: function (jqXHR, textStatus, errorThrown) {
+        console.log(textStatus, errorThrown);
+        $('#overlay').hide();
+      }
+    });
+  }
 
   $(document).on('click', '.btn-delete-pemeriksaan-radiologi', function() {
     console.log($(this).parent());

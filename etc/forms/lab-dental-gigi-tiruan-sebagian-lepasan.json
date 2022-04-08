@@ -18,35 +18,29 @@
                     "type": "checkbox",
                     "options": [
                         {
-                            "label": "Acrylic",
-                            "name": "removable_prosthesis_acrylic",
-                            "value": "removable_prosthesis_acrylic"
+                            "label": "Partial Denture Acrylic",
+                            "name": "partial_denture_acrylic",
+                            "value": "partial_denture_acrylic"
                         },
                         {
-                            "label": "Casted",
-                            "name": "removable_prosthesis_casted",
-                            "value": "removable_prosthesis_casted"
-                        }
-                    ]
-                },
-                {
-                    "label": "Splint",
-                    "type": "checkbox",
-                    "options": [
-                        {
-                            "label": "Michigan",
-                            "name": "splint_michigan",
-                            "value": "splint_michigan"
+                            "label": "Full Denture Acrylic",
+                            "name": "full_denture_acrylic",
+                            "value": "full_denture_acrylic"
                         },
                         {
-                            "label": "Sport guard",
-                            "name": "splint_sport_guard",
-                            "value": "splint_sport_guard"
+                            "label": "Partial Denture Resin Flexy",
+                            "name": "partial_denture_resin_flexy",
+                            "value": "partial_denture_resin_flexy"
                         },
                         {
-                            "label": "Bleaching tray",
-                            "name": "splint_bleaching_tray",
-                            "value": "splint_bleaching_tray"
+                            "label": "Full Denture Resin Flexy",
+                            "name": "full_denture_resin_flexy",
+                            "value": "full_denture_resin_flexy"
+                        },
+                        {
+                            "label": "Partial Denture Valplast",
+                            "name": "partial_denture_valplast",
+                            "value": "partial_denture_valplast"
                         }
                     ]
                 },

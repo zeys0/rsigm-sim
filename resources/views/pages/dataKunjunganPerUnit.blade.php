@@ -69,6 +69,7 @@
                   <th style="text-align: center; vertical-align: middle;">Tanggal</th>
                   <th style="text-align: center; vertical-align: middle;">Nomor RM</th>
                   <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
+                  <th style="text-align: center; vertical-align: middle;">Poli Perujuk</th>
                   <th style="text-align: center; vertical-align: middle;">Status</th>
                   <th style="text-align: center; vertical-align: middle;">
                     <i class="icon-grid"></i>
@@ -121,10 +122,11 @@
           { data: 'id', class: 'hidden', width: '120px' },
           { data: 'nomor_pendaftaran', class: 'text-center', width: '120px' },
           { data: 'tanggal_masuk', class: 'text-center', width: '140px' },
-          { data: 'pasien.nomor_rm', class: 'text-center', width: '110px' },
-          { data: 'pasien.nama' },
-          { data: 'status'},
-          { data: 'action', class: 'text-center', width: '75px', orderable: false, searchable: false }
+          { data: 'no_rm', class: 'text-center', width: '110px' },
+          { data: 'nama_pasien' },
+          { data: 'poli_perujuk' },
+          { data: 'status', class: 'text-center',},
+          { data: 'action', class: 'text-center', width: '40px', orderable: false, searchable: false }
         ]
       });
     };
