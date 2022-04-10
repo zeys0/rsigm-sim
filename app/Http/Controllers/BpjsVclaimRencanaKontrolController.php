@@ -108,7 +108,7 @@ class BpjsVclaimRencanaKontrolController extends Controller
         if ($rencanaKontrol['code'] == '200') {
             $data = $rencanaKontrol['data'];
             $filename = 'Surat_' . $data['namaJnsKontrol'] . '_' . $data['noSuratKontrol'] . ".pdf";
-            $content        = view('pages.printTemplate.print_surat_kontrol', $data)->render();
+            $content        = view('pages.printTemplate.print_bpjs_surat_kontrol', $data)->render();
             $html2pdf       = new Html2Pdf('P', 'A4', 'en');
             ob_end_clean();
             $html2pdf->writeHTML($content);

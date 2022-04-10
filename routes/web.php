@@ -836,9 +836,9 @@ Route::group(
                 Route::get('cariListRujukanPeserta/{param}', 'BpjsVclaimController@getListRujukan');
 
                 // Referensi
-                Route::get('cariDiagnosa', 'BpjsVclaimController@getDiagnosa');
-                Route::get('cariFaskes', 'BpjsVclaimController@getFaskes');
-                Route::get('cariPoli', 'BpjsVclaimController@getPoli');
+                Route::get('cariDiagnosa', 'BpjsReferensiController@getDiagnosa');
+                Route::get('cariFaskes', 'BpjsReferensiController@getFaskes');
+                Route::get('cariPoli', 'BpjsReferensiController@getPoli');
 
                 Route::get('cariPropinsi', 'BpjsVclaimController@getPropinsi');
                 Route::get('cariKabupaten/{param}', 'BpjsVclaimController@getKabupaten');
@@ -858,6 +858,21 @@ Route::group(
 
                 Route::view('sep/laporan', 'bpjs.data_sep');
                 Route::get('sep/laporan/data', 'BpjsVclaimController@dataApi');
+
+
+                Route::prefix('rujukan')->group(
+                    function () {
+                        Route::get('form/{idPendaftaran}/{noSep}', 'BpjsRujukanController@index');
+                        Route::post('create', 'BpjsRujukanController@create');
+                        // Route::get('cariDpjp', 'BpjsVclaimRencanaKontrolController@getDpjp');
+                        // Route::post('insert', 'BpjsVclaimRencanaKontrolController@create');
+                        // Route::put('update', 'BpjsVclaimRencanaKontrolController@update');
+                        Route::post('delete', 'BpjsRujukanController@delete');
+                        Route::get('print/{param}', 'BpjsRujukanController@print');
+                        Route::view('laporan', 'bpjs.data_rujukan');
+                        Route::get('laporan/data', 'BpjsRujukanController@dataApi');
+                    }
+                );
             }
         );
 
