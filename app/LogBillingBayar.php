@@ -14,6 +14,7 @@ class LogBillingBayar extends Model
         'log_pendaftaran_id',
         'log_billing_id',
         'pasien_id',
+        'pembayaran_tanggal',
         'pembayaran_total',
         'pembayaran_diskon',
         'pembayaran_bersih',

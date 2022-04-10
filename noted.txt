@@ -91,3 +91,17 @@ insert into log_rekam_medis (
 
 UPDATE log_rekam_medis SET master_form='igd-dental-3' WHERE tipe='IGD - Dental';
 UPDATE log_rekam_medis SET master_form='igd-umum-3' WHERE tipe='IGD - Umum';
+
+
+## BILLING PEMBAYARAN
+
+# Migrasi Pembayaran LogBilling ke LogBillingBayar
+insert into rsigm_new.log_billing_bayar (log_pendaftaran_id, log_billing_id, pasien_id, pembayaran_tanggal, pembayaran_total, pembayaran_diskon, pembayaran_bersih, pembayaran_jenis, pembayaran_debit_bank, pembayaran_debit_card, pembayaran_debit_transaksi, pembayaran_debit_nominal,pembayaran_tunai, pembayaran_keterangan, pembayaran_status)
+select lb.log_pendaftaran_id, lb.id , lb.pasien_id , lb.created_at, lb.pembayaran_total , lb.pembayaran_diskon , lb.pembayaran_bersih , lb.pembayaran_jenis , lb.pembayaran_debit_bank , lb.pembayaran_debit_card , lb.pembayaran_debit_transaksi, lb.pembayaran_debit_nominal , lb.pembayaran_tunai , lb.pembayaran_keterangan , lb.pembayaran_status
+from rsigm_new.log_billing lb
+where lb.pembayaran_status is not null
+
+# Update total pembayaran di LogBilling
+update rsigm_new.log_billing lb
+set lb.total = lb.pembayaran_debit_nominal + lb.pembayaran_tunai
+where lb.pembayaran_status is not null

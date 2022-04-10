@@ -31,6 +31,7 @@ class CreateTableLogBillingBayar extends Migration
             $table->text('pembayaran_keterangan')->nullable();
             $table->text('pembayaran_status')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
