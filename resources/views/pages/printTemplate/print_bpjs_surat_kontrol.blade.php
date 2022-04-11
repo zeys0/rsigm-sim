@@ -3,87 +3,87 @@
     <table cellpadding="0" cellspacing="0" style="margin-left: 15mm; margin-top: 5mm;">
       <tr>
         <td style="width: 150px; ">
-          <img src="assets/img/logo_rsi.png" style="width: 150px; margin-bottom: 10px;">
+          <img src="assets/img/bpjsk-logo.png" style="width: 200px; margin-bottom: 10px;">
         </td>
-        <td>
-          <table>
-            <tr>
-              <td style="text-align: center; width: 340px; font-size: 16px;">{{ $jnsKontrol == '1' ? 'Surat Perintah Rawat Inap' : 'Surat Rencana Kontrol'}}</td>
-            </tr>
-            <tr>
-              <td style="text-align: center; width: 340px; font-size: 16px; ">RSIGM Sultan Agung Semarang</td>
-            </tr>
-          </table>
+        <td style="width: 250px; font-size: 16px; vertical-align: top; padding-left: 10px;">
+          {{ $jnsKontrol == '1' ? 'SURAT RENCANA INAP' : 'SURAT RENCANA KONTROL'}} <br>
+          RSIGM SULTAN AGUNG
         </td>
-        <td style="width: 150px; ">
-          <img src="assets/img/bpjsk-logo.png" style="width: 150px; margin-bottom: 10px;">
+        <td style="width: 175px; vertical-align: top;">
+          No. {{ $noSuratKontrol }}
         </td>
       </tr>
     </table>
   </page_header>
-  <table cellpadding="0" style="margin-top: 3em; font-size: 12px;">
+  <table cellpadding="0" style="margin-top: 3em;">
     <tr>
-      <td style="width: 200px;">
+      <td style="width: 450px;">
         <table cellpadding="0" cellspacing="0">
+          @if ($jnsKontrol == '2')
           <tr>
-            <td style="width: 125px;">No. Surat Kontrol</td>
-            <td style="width: 5px;">:</td>
-            <td style="width: 175px;">{{ $noSuratKontrol }}</td>
+            <td style="width: 125px;">Kepada Yth</td>
+            <td colspan="2">{{ $namaDokter }}</td>
           </tr>
           <tr>
-            <td style="width: 125px;">Tgl. Rencana Kontrol</td>
+            <td style="width: 125px;">&nbsp;</td>
+            <td colspan="2">Sp./Sub. {{ ucwords(strtolower($namaPoliTujuan)) }}</td>
+          </tr>
+          @endif
+          <tr>
+            <td colspan="3">
+              Mohon Pemeriksaan dan Penanganan Lebih Lanjut :
+            </td>
+          </tr>
+          <tr>
+            <td style="width: 125px;">No. Kartu</td>
+            <td style="width: 5px;">:</td>
+            <td style="width: 175px;">{{ $sep['peserta']['noKartu'] }}</td>
+          </tr>
+          <tr>
+            <td style="width: 125px;">Nama Peserta</td>
+            <td style="width: 5px;">:</td>
+            <td style="width: 175px;">{{ $sep['peserta']['nama'] }} ({{ $sep['peserta']['kelamin'] == 'L' ? 'Laki-laki' : 'Perempuan' }})</td>
+          </tr>
+          <tr>
+            <td style="width: 125px;">Tgl. Lahir</td>
+            <td style="width: 5px;">:</td>
+            <td style="width: 175px;">{{ Carbon\Carbon::create(date('Y-m-d', strtotime($sep['peserta']['tglLahir'])))->locale('id')->isoFormat('Do MMMM YYYY') }}</td>
+          </tr>
+          <tr>
+            <td style="width: 125px;">Diagnosa</td>
+            <td style="width: 5px;">:</td>
+            <td style="width: 175px;">{{ $sep['diagnosa'] != null ? $sep['diagnosa'] : '-' }}</td>
+          </tr>
+          <tr>
+            <td style="width: 125px;">{{ $jnsKontrol == '1' ? 'Rencana Inap' : 'Rencana Kontrol'}}</td>
             <td style="width: 5px;">:</td>
             <td style="width: 175px;">{{ Carbon\Carbon::create(date('Y-m-d', strtotime($tglRencanaKontrol)))->locale('id')->isoFormat('Do MMMM YYYY') }}</td>
-          </tr>
-          <tr>
-            <td style="width: 125px;">Tgl. Terbit</td>
-            <td style="width: 5px;">:</td>
-            <td style="width: 175px;">{{ Carbon\Carbon::create(date('Y-m-d', strtotime($tglTerbit)))->locale('id')->isoFormat('Do MMMM YYYY') }}</td>
-          </tr>
-          <tr>
-            <td style="width: 125px;">Jenis Kontrol</td>
-            <td style="width: 5px;">:</td>
-            <td style="width: 175px;">{{ $jnsKontrol == '1' ? 'SPRI' : 'Surat Kontrol' }}</td>
-          </tr>
-          <tr>
-            <td style="width: 125px;">Poli Tujuan</td>
-            <td style="width: 5px;">:</td>
-            <td style="width: 175px;">{{ $namaPoliTujuan }}</td>
-          </tr>
-          <tr>
-            <td style="width: 125px;">Dokter</td>
-            <td style="width: 5px;">:</td>
-            <td style="width: 175px;">{{ $namaDokter }}</td>
           </tr>
         </table>
       </td>
       <td style="vertical-align: top; padding-left: 50px;">
-        <table cellpadding="0" cellspacing="0">
-          <tr>
-            <td colspan="3">&nbsp;</td>
-          </tr>
-          <tr>
-            <td style="width: 100;">Dokter Pembuat</td>
-            <td style="width: 5px;">:</td>
-            <td style="width: 150px;">{{ $namaDokterPembuat != null ? $namaDokterPembuat : '-' }}</td>
-          </tr>
-          <tr>
-            <td style="width: 100;">No. SEP</td>
-            <td style="width: 5px;">:</td>
-            <td style="width: 150px;">{{ $sep['noSep'] != null ? $sep['noSep'] : '-' }}</td>
-          </tr>
-        </table>
+        &nbsp;
       </td>
     </tr>
     <tr>
-      <td style="width: auto; font-size: 10px; padding-top: 10px; vertical-align: top;">
-        &nbsp;
+      <td style="width: auto; padding-top: 10px; vertical-align: top;">
+        Demikian atas bantuannya diucapkan banyak terima kasih.
       </td>
       <td style="padding-top: 10px; text-align: center; vertical-align: top;">
-        Pasien/Keluarga Pasien
+        &nbsp;
+      </td>
+    </tr>
+    <tr>
+      <td style="width: auto; font-size: 10px; padding-top: 10px; vertical-align: bottom;">
+        Tgl.Entri: {{ Carbon\Carbon::create(date('Y-m-d', strtotime($tglTerbit)))->format('d-m-Y') }} | Tgl.Cetak: {{ Carbon\Carbon::now()->format('d-m-Y H:i A') }}
+      </td>
+      <td style="padding-top: 10px; text-align: center; vertical-align: top;">
+        Mengetahui DPJP,
         <br>
         <br>
-        <b>_______________________</b>
+        <br>
+        <br>
+        {{ $namaDokter }}
       </td>
     </tr>
   </table>
