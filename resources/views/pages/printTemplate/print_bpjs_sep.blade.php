@@ -1,3 +1,14 @@
+<style>
+  .col-head {
+    padding-bottom: 5px;
+    font-size: 14px;
+    text-align: center;
+  }
+  .col-body {
+    padding-bottom: 75px;
+    padding-left: 5px;
+  }
+</style>
 <page backbottom="7mm" backtop="20mm" backleft="15mm">
   <page_header>
     <table cellpadding="0" cellspacing="0" style="margin-left: 15mm; margin-top: 5mm;">
@@ -151,4 +162,78 @@
       </td>
     </tr>
   </table>
+  <div style="font-size: 10px; margin-top: 5px;">
+    Cetakan ke 1 {{ Carbon\Carbon::now()->format('d-m-Y H:i:s') }} wib
+  </div>
+
+  <table border="1" cellpadding="0" cellspacing="0" style="margin-top: 50px;">
+    <tr>
+      <th colspan="2" class="col-head" style="width: 450px;">RESUME PEMERIKSAAN</th>
+      <th class="col-head" style="width: 150px;">ICD CODE</th>
+    </tr>
+    <tr>
+      <td colspan="2" class="col-body">Anamnesa :</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td colspan="2" class="col-body">
+        Pemeriksaan Fisik & : <br>
+        Penunjang serta <br>
+        Rangkuman <br>
+        Hasilnya
+      </td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td class="col-body" style="width: 300px; border-right: 0px solid #FFFFFF;">
+        Diagnosa Primer :
+      </td>
+      <td style="width: 150px; border-left: 0px solid #FFFFFF; vertical-align: top;">
+        <input type="radio" name="case" /><span>Kasus Baru</span> <br>
+        <input type="radio" name="case" /><span>Kasus Lama</span>
+      </td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td colspan="2" class="col-body">
+        Diagnosa Sekunder :
+      </td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td colspan="2" class="col-body">
+        Terapi/Tindakan :
+      </td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td class="col-body" style="width: 300px;">
+        Anjuran
+      </td>
+      <td style="width: 150px; text-align: center;">
+        Pasien/Keluarga Pasien
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        (...................................)
+      </td>
+      <td style="text-align: center;">
+        Semarang, ..................
+        <br>
+        DPJP
+        <br>
+        <br>
+        <br>
+        <br>
+        (...................................)
+      </td>
+    </tr>
+  </table>
+  <div style="font-size: 11px; margin-top: 5px;">
+    Catatan: Mohon Kolom Diagnosa dan Anamnesa diisi lengkap dan terperinci <br>
+    *hijau=arsip <br>
+    *putih=pasien
+  </div>
 </page>
