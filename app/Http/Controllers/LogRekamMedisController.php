@@ -23,6 +23,8 @@ use App\LogTindakanKaryawan;
 use App\LogOdontogram;
 use App\LogOdontogramDetail;
 
+use App\Repositories\RujukanRepository;
+
 use Carbon\Carbon;
 
 use Datatables;
@@ -58,15 +60,10 @@ class LogRekamMedisController extends Controller
         return view('pages.formOrder', $data);
     }
 
-    public function store(Request $request)
+    public function store(Request $request, RujukanRepository $rujukanRepository)
     {
         DB::beginTransaction();
         try {
-            $checkAvailable = LogRekamMedis::where('unit_id', $request->unit_id)->first();
-            if ($checkAvailable) {
-                throw new Exception("Sudah tersedia unit yang sama dalam satu data kunjungan.", 1);
-            };
-
             $fulldate       = date('Y-m-d H:i:s');
             $idPasien       = !empty($request->pasien_id) ? $request->pasien_id : env('ID_PASIEN_BLANK');
             $information    = array_filter($request->all());
@@ -94,7 +91,14 @@ class LogRekamMedisController extends Controller
                     'pendaftaran' => $logPendaftaranCreated
                 );
             } else {
+                // Rujukan
                 $pendaftaranId = $request->log_pendaftaran_id;
+                $checkAvailable = LogRekamMedis::where('unit_id', $request->unit_id)
+                    ->where('log_pendaftaran_id', $pendaftaranId)
+                    ->first();
+                if ($checkAvailable) {
+                    throw new Exception("Sudah tersedia unit yang sama dalam satu data kunjungan.", 1);
+                };
             }
 
             // Create data rekam medis baru
@@ -124,9 +128,21 @@ class LogRekamMedisController extends Controller
                     'tanggal_estimasi'  => date('Y-m-d H:i:s', strtotime($request->tanggal_selesai)),
                 ]
             );
+
             $result[]   = array(
                 'rekamMedis' => $logRekamMedisCreated
             );
+
+            if ($logRekamMedisCreated) {
+                if (isset($request->rekam_medis_id)) {
+                    $rujukanRepository->create(
+                        $request->rekam_medis_id,
+                        $logRekamMedisCreated->id,
+                        Auth::user()->id,
+                        ($request->description ?? "")
+                    );
+                }
+            };
 
             DB::commit();
             $response = array(

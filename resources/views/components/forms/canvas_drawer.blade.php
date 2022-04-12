@@ -8,7 +8,7 @@
   </div>
 </div>
 
-<div id="canvas_image" style="display: none;position: fixed; top: 0px; left: 0px; background-color: white; padding: 20px; border: solid 1px black;">
+<div id="canvas_image" style="display: none;position: fixed; top: 0px; left: 0px; background-color: white; padding: 20px; border: solid 1px black; z-index: 9999;">
   <div class="row" style="margin-bottom: 20px;">
     <canvas id="can" class="drawer" width="{{ $width }}" height="{{ $height }}" style="border:2px solid;"></canvas>
   </div>
