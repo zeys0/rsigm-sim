@@ -86,16 +86,6 @@
                     <i class="icon-user"></i>&nbsp;&nbsp; Pasien Lama
                   </a>
                 </li>
-                <li class="nav-item" style="background-color: white;">
-                  <a class="nav-link" id="pills-profile-tab" data-toggle="pill" href="#pills-bpjs" role="tab" aria-controls="pills-profile" aria-selected="false">
-                    <i class="icon-magnifier"></i>&nbsp;&nbsp; Pasien BPJS
-                  </a>
-                </li>
-                <li class="nav-item" style="background-color: white;">
-                  <a class="nav-link" id="pills-profile-tab" data-toggle="pill" href="#pills-peserta-bpjs" role="tab" aria-controls="pills-profile" aria-selected="false">
-                    <i class="icon-check"></i>&nbsp;&nbsp; Check Peserta BPJS
-                  </a>
-                </li>
               </ul>
               <div class="tab-content mt-2 mb-3" id="pills-tabContent" style="border: 1px solid #ebedf2; margin-top: -24px !important; padding-top: 30px !important; padding-bottom: 10px !important;">
                 <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab">
@@ -2315,70 +2305,5 @@
         $(this).parent().remove();
       })
 
-    $('#faskes_bpjs').select2({
-      ajax: {
-        url: '{{ action("BpjsVclaimController@getFaskes") }}',
-        dataType: 'json',
-        delay: 250,
-        data: function (params) {
-          return {
-            q: params.term,
-            page: 100
-          };
-        },
-        processResults: function (data) {
-          return {
-            results: data.items
-          };
-        },
-        cache: true
-      },
-      placeholder: '-- Pilih Faskes --',
-      minimumInputLength: 3
-    });
-
-    $('#diagnosa_bpjs').select2({
-      ajax: {
-        url: '{{ action("BpjsVclaimController@getDiagnosa") }}',
-        dataType: 'json',
-        delay: 250,
-        data: function (params) {
-          return {
-            q: params.term,
-            page: 100
-          };
-        },
-        processResults: function (data) {
-          return {
-            results: data.items
-          };
-        },
-        cache: true
-      },
-      placeholder: '-- Pilih Diagnosa --',
-      minimumInputLength: 3
-    });
-
-    $('#poli_bpjs').select2({
-      ajax: {
-        url: '{{ action("BpjsVclaimController@getPoli") }}',
-        dataType: 'json',
-        delay: 250,
-        data: function (params) {
-          return {
-            q: params.term,
-            page: 100
-          };
-        },
-        processResults: function (data) {
-          return {
-            results: data.items
-          };
-        },
-        cache: true
-      },
-      placeholder: '-- Pilih Poli --',
-      minimumInputLength: 3
-    });
 </script>
 @endpush

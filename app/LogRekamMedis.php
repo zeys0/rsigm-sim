@@ -29,6 +29,9 @@ class LogRekamMedis extends Model
         'user_id',
         'sort',
         'referensi_id',
+        'pasien',
+        'telepon',
+        'handphone',
         'estimasi',
         'tanggal_estimasi'
     ];

@@ -79,89 +79,110 @@
                 </div>
               </div>
               <div class="row">
-                <div class="col-md-4 col-12">
-                  <span>
-                    <strong>
-                      @if($logRekamMedis->pendaftaran->pasien_type == 'pasien')
-                        <i class="icon-notebook"></i>&nbsp;&nbsp;Nomor RM:
-                        {{$logRekamMedis->pendaftaran->pasien->nomor_rm}}
+                @if($logRekamMedis->pasien != null)
+                  <div class="col-md-4 col-12">
+                    <strong>Pasien Luar</strong>
+                    <br>
+                    <span><i class="fas fa-user"></i>&nbsp;&nbsp;{{$logRekamMedis->pasien}}</span>
+                    <br>
+                    <span><i class="fas fa-phone"></i>&nbsp;&nbsp;{{ $logRekamMedis->telepon }}</span>
+                    <br>
+                    <span><i class="fas fa-tablet-alt"></i>&nbsp;&nbsp;{{ $logRekamMedis->handphone }}</span>
+                  </div>
+                  <div class="col-md-8 col-12">
+                    <strong>Faskes Perujuk</strong>
+                    <br>
+                    <span><i class="fas fa-hospital-alt"></i>&nbsp;&nbsp;{{$logRekamMedis->pendaftaran->faskesEksternal->nama}}</span>
+                    <br>
+                    <strong>Dokter Perujuk</strong>
+                    <br>
+                    <span><i class="fas fa-user-md"></i>&nbsp;&nbsp;{{$logRekamMedis->pendaftaran->dokterEksternal->nama}}</span>
+                  </div>
+                @else
+                  <div class="col-md-4 col-12">
+                    <span>
+                      <strong>
+                        @if($logRekamMedis->pendaftaran->pasien_type == 'pasien')
+                          <i class="icon-notebook"></i>&nbsp;&nbsp;Nomor RM:
+                          {{$logRekamMedis->pendaftaran->pasien->nomor_rm}}
+                        @else
+                          Pasien Luar
+                        @endif
+                      </strong>
+                    </span>
+                    <br>
+                    <span><i class="icon-user"></i>&nbsp;&nbsp;{{$logRekamMedis->pendaftaran->pasien->nama}}</span>
+                    <br>
+                    <span>
+                      <i class="icon-present"></i>
+                      &nbsp;&nbsp;{{ Carbon\Carbon::create(date('Y-m-d', strtotime($logRekamMedis->pendaftaran->pasien->tanggal_lahir)))->locale('id')->isoFormat('Do MMMM YYYY') }}
+                      ({{ Carbon\Carbon::parse(date('Y-m-d', strtotime($logRekamMedis->pendaftaran->pasien->tanggal_lahir)))->age }} Tahun )
+                    </span>
+                    <br>
+                    @if($logRekamMedis->pendaftaran->pasien->kelamin=='Laki-laki')
+                      <span><i class="icon-symbol-male"></i>&nbsp;&nbsp;Laki-laki</span>
+                    @else
+                      <span><i class="icon-symbol-female"></i>&nbsp;&nbsp;Perempuan</span>
+                    @endif
+                    <br>
+                    @if($logRekamMedis->pendaftaran->pasien_type == 'pasien')
+                      @if($logRekamMedis->pendaftaran->pasien->status_pernikahan=='Belum Menikah')
+                        <span><i class="flaticon-like-1"></i>&nbsp;&nbsp;Belum Menikah</span>
                       @else
-                        Pasien Luar
+                        <span><i class="fas fa-heart" style="color: red;"></i>&nbsp;&nbsp;Menikah</span>
                       @endif
-                    </strong>
-                  </span>
-                  <br>
-                  <span><i class="icon-user"></i>&nbsp;&nbsp;{{$logRekamMedis->pendaftaran->pasien->nama}}</span>
-                  <br>
-                  <span>
-                    <i class="icon-present"></i>
-                    &nbsp;&nbsp;{{ Carbon\Carbon::create(date('Y-m-d', strtotime($logRekamMedis->pendaftaran->pasien->tanggal_lahir)))->locale('id')->isoFormat('Do MMMM YYYY') }}
-                    ({{ Carbon\Carbon::parse(date('Y-m-d', strtotime($logRekamMedis->pendaftaran->pasien->tanggal_lahir)))->age }} Tahun )
-                  </span>
-                  <br>
-                  @if($logRekamMedis->pendaftaran->pasien->kelamin=='Laki-laki')
-                    <span><i class="icon-symbol-male"></i>&nbsp;&nbsp;Laki-laki</span>
-                  @else
-                    <span><i class="icon-symbol-female"></i>&nbsp;&nbsp;Perempuan</span>
-                  @endif
-                  <br>
-                  @if($logRekamMedis->pendaftaran->pasien_type == 'pasien')
-                    @if($logRekamMedis->pendaftaran->pasien->status_pernikahan=='Belum Menikah')
-                      <span><i class="flaticon-like-1"></i>&nbsp;&nbsp;Belum Menikah</span>
-                    @else
-                      <span><i class="fas fa-heart" style="color: red;"></i>&nbsp;&nbsp;Menikah</span>
                     @endif
-                  @endif
-                  <br>
-                </div>
-                <div class="col-md-4 col-12">
-                  <span>
-                    <i class="icon-phone"></i>&nbsp;&nbsp;{{ $logRekamMedis->pendaftaran->pasien->telp }}
-                  </span>
-                  <br>
-                  <span>
-                    <i class="icon-map"></i>&nbsp;&nbsp;
-                    {{$logRekamMedis->pendaftaran->pasien->alamat}},&nbsp;
-                    @if($logRekamMedis->pendaftaran->pasien->kelurahan_nama == null)
-                      {{$logRekamMedis->pendaftaran->pasien->wilayah_kelurahan->nama ?? ''}},&nbsp;
-                      {{$logRekamMedis->pendaftaran->pasien->wilayah_kelurahan->wilayah_kecamatan->nama ?? ''}},&nbsp;
-                      {{$logRekamMedis->pendaftaran->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->nama ?? ''}},&nbsp;
-                      {{$logRekamMedis->pendaftaran->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi->nama ?? ''}}
-                    @else
-                      {{$logRekamMedis->pendaftaran->pasien->kelurahan_nama ?? ''}},&nbsp;
-                      {{$logRekamMedis->pendaftaran->pasien->kecamatan_nama ?? ''}},&nbsp;
-                      {{$logRekamMedis->pendaftaran->pasien->kota_nama ?? ''}},&nbsp;
-                      {{$logRekamMedis->pendaftaran->pasien->provinsi_nama ?? ''}}
-                    @endif
-                  </span>
-                  <br>
-                </div>
+                    <br>
+                  </div>
+                  <div class="col-md-4 col-12">
+                    <span>
+                      <i class="icon-phone"></i>&nbsp;&nbsp;{{ $logRekamMedis->pendaftaran->pasien->telp }}
+                    </span>
+                    <br>
+                    <span>
+                      <i class="icon-map"></i>&nbsp;&nbsp;
+                      {{$logRekamMedis->pendaftaran->pasien->alamat}},&nbsp;
+                      @if($logRekamMedis->pendaftaran->pasien->kelurahan_nama == null)
+                        {{$logRekamMedis->pendaftaran->pasien->wilayah_kelurahan->nama ?? ''}},&nbsp;
+                        {{$logRekamMedis->pendaftaran->pasien->wilayah_kelurahan->wilayah_kecamatan->nama ?? ''}},&nbsp;
+                        {{$logRekamMedis->pendaftaran->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->nama ?? ''}},&nbsp;
+                        {{$logRekamMedis->pendaftaran->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi->nama ?? ''}}
+                      @else
+                        {{$logRekamMedis->pendaftaran->pasien->kelurahan_nama ?? ''}},&nbsp;
+                        {{$logRekamMedis->pendaftaran->pasien->kecamatan_nama ?? ''}},&nbsp;
+                        {{$logRekamMedis->pendaftaran->pasien->kota_nama ?? ''}},&nbsp;
+                        {{$logRekamMedis->pendaftaran->pasien->provinsi_nama ?? ''}}
+                      @endif
+                    </span>
+                    <br>
+                  </div>
+                @endif
               </div>
-              @if($logRekamMedis->pendaftaran->pasien_type == 'pasien')
-                <div class="alert alert-warning my-3" role="alert">
-                  <div class="row">
-                    <div class="col-auto mr-auto">
-                      @if($logRekamMedis->pendaftaran->pasien->alergi=='-')
-                        <span>
-                          <strong>
-                            <i class="fas fa-exclamation-triangle" style="color:#ebb134"></i>&nbsp;&nbsp;Pasien Tidak Memiliki Alergi
-                          </strong>
-                        </span>
-                      @else
-                        <span>
-                          <strong>
-                            <i class="fas fa-exclamation-triangle" style="color:#ebb134"></i>&nbsp;&nbsp;Alergi :
-                          </strong>
-                          {{$logRekamMedis->pendaftaran->pasien->alergi}}
-                        </span>
-                      @endif
-                    </div>
-                    <div class="col-auto ml-auto">
-                      <button type="button" class="btn btn-xs btn-warning" onclick="open_alergi_modal()"><i class="icon-note"></i></a>
+                @if($logRekamMedis->pendaftaran->pasien_type == 'pasien')
+                  <div class="alert alert-warning my-3" role="alert">
+                    <div class="row">
+                      <div class="col-auto mr-auto">
+                        @if($logRekamMedis->pendaftaran->pasien->alergi=='-')
+                          <span>
+                            <strong>
+                              <i class="fas fa-exclamation-triangle" style="color:#ebb134"></i>&nbsp;&nbsp;Pasien Tidak Memiliki Alergi
+                            </strong>
+                          </span>
+                        @else
+                          <span>
+                            <strong>
+                              <i class="fas fa-exclamation-triangle" style="color:#ebb134"></i>&nbsp;&nbsp;Alergi :
+                            </strong>
+                            {{$logRekamMedis->pendaftaran->pasien->alergi}}
+                          </span>
+                        @endif
+                      </div>
+                      <div class="col-auto ml-auto">
+                        <button type="button" class="btn btn-xs btn-warning" onclick="open_alergi_modal()"><i class="icon-note"></i></a>
+                      </div>
                     </div>
                   </div>
-                </div>
-              @endif
+                @endif
             </div>
             <div class="col-md-12 col-12">
               <div class="dropdown-divider"></div>
