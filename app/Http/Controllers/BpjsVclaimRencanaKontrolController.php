@@ -102,11 +102,23 @@ class BpjsVclaimRencanaKontrolController extends Controller
         return response()->json($response);
     }
 
-    public function print($param)
+    public function print(Request $request)
     {
-        $rencanaKontrol = $this->requestGetBpjs('/RencanaKontrol/noSuratKontrol/'. $param);
+        $rencanaKontrol = $this->requestGetBpjs('/RencanaKontrol/noSuratKontrol/'. $request->noSuratKontrol);
+
         if ($rencanaKontrol['code'] == '200') {
             $data = $rencanaKontrol['data'];
+
+            if ($data['jnsKontrol'] == 1) { // ambil data peserta untuk SPRI
+                $peserta = $this->requestGetBpjs('/Peserta/nokartu/'. $request->noKartu .'/tglSEP/2022-01-01')['data']['peserta'];
+                $data['sep']['peserta'] = array(
+                    "noKartu"   => $peserta['noKartu'],
+                    "nama"      => $peserta['nama'],
+                    "tglLahir"  => $peserta['tglLahir'],
+                    "kelamin"   => $peserta['sex'],
+                    "hakKelas"  => $peserta['hakKelas']['keterangan'] == null ? $peserta['hakKelas']['keterangan'] : '-'
+                );
+            }
             $filename = 'Surat_' . $data['namaJnsKontrol'] . '_' . $data['noSuratKontrol'] . ".pdf";
             $content        = view('pages.printTemplate.print_bpjs_surat_kontrol', $data)->render();
             $html2pdf       = new Html2Pdf('P', 'A4', 'en');
