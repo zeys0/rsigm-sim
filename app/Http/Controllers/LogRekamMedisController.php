@@ -3,15 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Exception;
 
-use App\Http\Responses\IgdFormResponse;
-use App\Http\Responses\RadiologiFormResponse;
-use App\Http\Responses\SpesialisFormResponse;
-use App\Http\Responses\KlinikIntegrasiFormResponse;
-use App\Http\Responses\OralScreeningFormResponse;
-
-
-use App\Users;
 use App\LogPendaftaran;
 use App\LogRekamMedis;
 
@@ -29,7 +22,6 @@ use App\LogTindakan;
 use App\LogTindakanKaryawan;
 use App\LogOdontogram;
 use App\LogOdontogramDetail;
-use App\Models\LogType;
 
 use Carbon\Carbon;
 
@@ -40,8 +32,6 @@ use Illuminate\Support\Facades\Auth;
 use Intervention\Image\Facades\Image;
 
 use Illuminate\Support\Facades\Storage;
-
-
 class LogRekamMedisController extends Controller
 {
     // protected $igdService;
@@ -72,36 +62,48 @@ class LogRekamMedisController extends Controller
     {
         DB::beginTransaction();
         try {
+            $checkAvailable = LogRekamMedis::where('unit_id', $request->unit_id)->first();
+            if ($checkAvailable) {
+                throw new Exception("Sudah tersedia unit yang sama dalam satu data kunjungan.", 1);
+            };
+
             $fulldate       = date('Y-m-d H:i:s');
             $idPasien       = !empty($request->pasien_id) ? $request->pasien_id : env('ID_PASIEN_BLANK');
-            // $idPasien       = !empty($request->pasien_id) ? $request->pasien_id : null;
             $information    = array_filter($request->all());
+            $result         = array();
             unset($information['_token']);
             unset($information['_method']);
-            // TODO:: test
-            $logPendaftaranCreated = LogPendaftaran::create(
-                [
-                    'nomor_pendaftaran'     => $this->createNomorPendaftaran(),
-                    'pasien_type'           => $request->pasien_type,
-                    'pasien_id'             => $idPasien,
-                    'nomor_rm'              => $request->nomor_rm,
-                    'datetime'              => $fulldate,
-                    'user_id'               => Auth::user()->id,
-                    'instalasi_id'          => $request->instalasi_id,
-                    'unit_id'               => $request->unit_id,
-                    'information'           => '',
-                    'dokter_eksternal_id'   => $request->dokter_eksternal_id,
-                    'faskes_eksternal_id'   => $request->faskes_eksternal_id
-                ]
-            );
+            if (!isset($request->log_pendaftaran_id)) {
+                $logPendaftaranCreated = LogPendaftaran::create(
+                    [
+                        'nomor_pendaftaran'     => $this->createNomorPendaftaran(),
+                        'pasien_type'           => $request->pasien_type,
+                        'pasien_id'             => $idPasien,
+                        'nomor_rm'              => $request->nomor_rm,
+                        'datetime'              => $fulldate,
+                        'user_id'               => Auth::user()->id,
+                        'instalasi_id'          => $request->instalasi_id,
+                        'unit_id'               => $request->unit_id,
+                        'information'           => '',
+                        'dokter_eksternal_id'   => $request->dokter_eksternal_id,
+                        'faskes_eksternal_id'   => $request->faskes_eksternal_id
+                    ]
+                );
+                $pendaftaranId = $logPendaftaranCreated->id;
+                $result[]   = array(
+                    'pendaftaran' => $logPendaftaranCreated
+                );
+            } else {
+                $pendaftaranId = $request->log_pendaftaran_id;
+            }
 
             // Create data rekam medis baru
             $logRekamMedisCreated = LogRekamMedis::create(
                 [
-                    'log_pendaftaran_id'=> $logPendaftaranCreated->id,
+                    'log_pendaftaran_id'=> $pendaftaranId,
                     'tipe'              => 'Lab Dental',
                     'master_form'       => $request->master_form,
-                    'tanggal_mulai'     => date('Y-m-d H:i:s', strtotime($request->tanggal_order)),
+                    'tanggal_mulai'     => $fulldate,
                     'tanggal_selesai'   => null,
                     'instalasi_id'      => $request->instalasi_id,
                     'unit_id'           => $request->unit_id,
@@ -122,12 +124,16 @@ class LogRekamMedisController extends Controller
                     'tanggal_estimasi'  => date('Y-m-d H:i:s', strtotime($request->tanggal_selesai)),
                 ]
             );
+            $result[]   = array(
+                'rekamMedis' => $logRekamMedisCreated
+            );
+
             DB::commit();
             $response = array(
                 'status'        => true,
-                'pendaftaranId' => $logPendaftaranCreated->id,
+                'pendaftaranId' => $pendaftaranId,
                 'message'       => 'Simpan data sukses.',
-                'data'          => $logPendaftaranCreated,
+                'data'          => $result,
             );
         } catch (\Exception $exception) {
             DB::rollback();
@@ -623,7 +629,7 @@ class LogRekamMedisController extends Controller
                             log_rekam_medis.tipe, log_rekam_medis.tanggal_mulai, log_rekam_medis.pasien_id,
                             IF(pasien.nama='~', log_rekam_medis.pasien, pasien.nama) AS nama_pasien,
                             IF(pasien.nomor_rm='blank', 'Pasien Lab Dental', pasien.nomor_rm) AS no_rm,
-                            IF(log_pendaftaran.faskes_eksternal_id=null, master_unit.unit, master_faskes_eksternal.nama) AS poli_perujuk,
+                            IFNULL(master_faskes_eksternal.nama, master_unit.unit) AS poli_perujuk,
                             log_rekam_medis.status
                         FROM log_rekam_medis
                             INNER JOIN log_pendaftaran ON log_pendaftaran.id=log_rekam_medis.log_pendaftaran_id
@@ -632,6 +638,7 @@ class LogRekamMedisController extends Controller
                             LEFT JOIN pasien ON log_rekam_medis.pasien_id=pasien.id
                         WHERE
                             log_rekam_medis.unit_id = $request->unit_id;";
+        // dd($sintaxQuery);
         $data = DB::select($sintaxQuery);
         return Datatables::of($data)
             ->addColumn(

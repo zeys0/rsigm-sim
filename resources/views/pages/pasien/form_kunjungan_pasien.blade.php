@@ -323,7 +323,7 @@
 
 <!-- modal dental -->
 <div class="modal" id="modal-lab-dental">
-  <div class="modal-dialog modal-lg">
+  <div class="modal-dialog" style="margin: 0px !important; max-width: 100% !important; width: 100% !important;">
       <div class="modal-content">
           <div class="modal-header card-success">
               <div class="modal-title" style="font-size: 20px;">
@@ -331,7 +331,7 @@
               </div>
           </div>
           <div id="modal-body" class="modal-body">
-              <form id="form-lab-dental" method="POST" action="{{ url('rujukan/createLabDental') }}" data-parsley-validate>
+              <form id="form-lab-dental" method="POST" action="{{ action('LogRekamMedisController@store') }}" data-parsley-validate>
                   {{ csrf_field() }} {{ method_field('POST') }}
                   <input type="hidden" id="instalasi_id" name="instalasi_id" value="6">
                   <input type="hidden" id="departemen_id" name="departemen_id" value="8">
@@ -616,8 +616,10 @@
         }).then((Confirm) => {
           if (Confirm) {
             $('#overlay').show();
+            $('.readonly').removeAttr('disabled');
             $('#form-lab-dental').ajaxForm({
               success: function (response) {
+                $('.readonly').attr('disabled', 'disabled');
                 $('#overlay').hide();
                 if (response.status == true) {
                   swal({
@@ -630,6 +632,7 @@
                 } else {
                   swal({
                     title: response.message,
+                    text: response.error,
                     type: 'error',
                     icon: 'error'
                   });
@@ -638,6 +641,7 @@
               error: function () {
                 swal({
                   title: response.message,
+                  text: response.error,
                   type: 'error',
                   icon: 'error'
                 });
