@@ -514,7 +514,7 @@ class BpjsVclaimController extends Controller
 
     public function getTest()
     {
-        $getTest = $this->requestGetBpjs('Rujukan/Keluar/0173R0430422B000001');
+        $getTest = $this->requestGetBpjs('Rujukan/Keluar/0173R0430422B000012');
         dd($getTest);
     }
 }

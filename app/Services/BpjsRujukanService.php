@@ -92,16 +92,23 @@ class BpjsRujukanService
     {
         $requestBody = array(
             "request" => array(
-                "noSuratKontrol" => $request->no_surat_kontrol,
-                "noSEP" => $request->no_sep,
-                "tglRencanaKontrol" => date('Y-m-d', strtotime($request->tanggal_kontrol)),
-                "kodeDokter" => $request->dpjp_bpjs,
-                "poliKontrol" => $request->poli_bpjs,
-                "user" => env('BPJS_CONS_ID')
+                "t_rujukan" => array (
+                    "noRujukan" => $request->noRujukan,
+                    "tglRujukan" => date('Y-m-d', strtotime($request->tanggal_rujukan)),
+                    "tglRencanaKunjungan" => date('Y-m-d', strtotime($request->tanggal_kunjungan_rujukan)),
+                    "ppkDirujuk" => $request->faskes_rujukan,
+                    "jnsPelayanan" => $request->pelayanan_rujukan,
+                    "catatan" => $request->catatan_rujukan,
+                    "diagRujukan" => $request->diagnosa_rujukan,
+                    "tipeRujukan" => $request->tipe_rujukan,
+                    "poliRujukan" => $request->poli_rujukan,
+                    "user" => env('BPJS_CONS_ID')
+                )
             )
         );
-        $getRencanaKontrol = $this->requestPutBpjs('/RencanaKontrol/Update', $requestBody);
-        return $this->rencanaKontrolRepository->update($request->log_pendaftaran_id, $getRencanaKontrol);
+        $this->requestPutBpjs('/Rujukan/2.0/Update', $requestBody);
+        $updatedData = $this->requestGetBpjs('Rujukan/Keluar/' . $request->noRujukan);
+        return $this->bpjsRujukanRepository->update($request->log_pendaftaran_id, $updatedData);
     }
 
     /**
@@ -123,8 +130,11 @@ class BpjsRujukanService
         );
         $delete = $this->requestDeleteBpjs('/Rujukan/delete', $requestBody);
         if ($delete['code']==200) {
-            return $this->bpjsRujukanRepository->delete($request->id);
+            $this->bpjsRujukanRepository->delete($request->id);
+            return $delete;
         } else {
+            // apabila data sudah terhapus/tidak ada di server bpjs namun di database belum
+            $this->bpjsRujukanRepository->delete($request->id);
             return $delete;
         }
     }
@@ -134,6 +144,11 @@ class BpjsRujukanService
         $awal   = date('Y-m-d', strtotime($request->awal));
         $akhir  = date('Y-m-d', strtotime($request->akhir));
         $getData= $this->requestGetBpjs('/Rujukan/Keluar/List/tglMulai/' . $awal . '/tglAkhir/' . $akhir);
+        return $getData;
+    }
+
+    public function getDetail($request) {
+        $getData= $this->requestGetBpjs('/Rujukan/Keluar/'. $request->noRujukan);
         return $getData;
     }
 }
