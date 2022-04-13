@@ -99,7 +99,7 @@
                       </div>
                     </div>
                     <div class="form-group form-inline">
-                      <label for="rawat_jalan" class="col-md-4 col-form-label" style="text-align: left;">Pilihan Unit</label>
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Pilihan Unit</label>
                       <div class="col-md-8 p-0">
                         <select id="rawat_jalan" name="unit_id" class="form-control-sm select2" style="width: 100%">
                           @foreach ($unitRawatJalan as $rawatJalanUnit)
@@ -108,21 +108,74 @@
                         </select>
                       </div>
                     </div>
-                    <div class="form-group form-inline form-check">
-                      <label class="col-12 form-check-label float-left">
-                        <input type="checkbox" id="oral_screening" name="oral_screening" class="form-check-input">
-                        <span class="form-check-sign">Lakukan Oral Screening</span>
-                      </label>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;"></label>
+                      <div class="col-md-8 p-0">
+                        <div class="form-check">
+                          <label class="form-check-label float-left">
+                            <input type="checkbox" id="oral_screening" name="oral_screening" class="form-check-input">
+                            <span class="form-check-sign">Lakukan Oral Screening</span>
+                          </label>
+                        </div>
+                      </div>
                     </div>
+
                     <div class="form-group form-inline form-check">
                       <div class="col-12 form-group" id="alert_oral_screening"></div>
                     </div>
                   </div>
                   <div class="col-md-6 col-12">
                     <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Nama Penanggung Jawab</label>
+                      <div class="col-md-8 p-0">
+                        <input type="text" id="penanggung_jawab_nama" name="penanggung_jawab_nama" class="form-control input-full" value="" placeholder="Penanggung Jawab">
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Hubungan Dengan Pasien</label>
+                      <div class="col-md-8 p-0">
+                        <input type="text" id="penanggung_jawab_hubungan" name="penanggung_jawab_hubungan" class="form-control input-full" value="" placeholder="Hubungan Dengan Pasien">
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">KTP</label>
+                      <div class="col-md-8 p-0">
+                        <input type="text" id="penanggung_jawab_ktp" name="penanggung_jawab_ktp" class="form-control input-full" value="" placeholder="KTP">
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Umur</label>
+                      <div class="col-md-8 p-0">
+                        <input type="number" id="penanggung_jawab_umur" name="penanggung_jawab_umur" class="form-control input-full" value="0" placeholder="Umur">
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Pekerjaan</label>
+                      <div class="col-md-8 p-0">
+                        <input type="text" id="penanggung_jawab_pekerjaan" name="penanggung_jawab_pekerjaan" class="form-control input-full" value="" placeholder="Pekerjaan">
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 label-control" style="text-align: left;">Alamat</label>
+                      <div class="col-md-8 p-0">
+                        <textarea id="penanggung_jawab_alamat" name="penanggung_jawab_alamat" rows="3" class="form-control input-full" placeholder="Alamat" style="height: 88px !important;"></textarea>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <hr>
+                <div class="row">
+                  <div class="col-md-6 col-12">
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal SEP</label>
+                      <div class="col-md-8 p-0">
+                        <input type="text" id="tanggal_sep" name="tanggal_sep" class="form-control input-full tanggal" value="{{ date('d-m-Y')  }}" placeholder="Tanggal SEP">
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
                       <label for="agama" class="col-md-4 col-form-label" style="text-align: left;">Instalasi BPJS</label>
                       <div class="col-md-8 p-0">
-                        <select id="kode_layanan" name="kode_layanan" class="form-control" style="width: 100%">
+                        <select id="kode_layanan" name="kode_layanan" class="form-control select2" style="width: 100%">
                           <option value="1">Rawat Inap</option>
                           <option value="2" selected>Rawat Jalan</option>
                         </select>
@@ -131,7 +184,7 @@
                     <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Tujuan Kunjungan</label>
                       <div class="col-md-8 p-0">
-                        <select id="tujuan_kunjungan" name="tujuan_kunjungan" class="form-control" style="width: 100%">
+                        <select id="tujuan_kunjungan" name="tujuan_kunjungan" class="form-control select2" style="width: 100%">
                           <option value="0" selected>Normal</option>
                           <option value="1">Prosedur</option>
                           <option value="2">Konsul Dokter</option>
@@ -141,7 +194,7 @@
                     <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Assesment Pelayanan</label>
                       <div class="col-md-8 p-0">
-                        <select id="assessment_pelayanan" name="assessment_pelayanan" class="form-control" style="width: 100%">
+                        <select id="assessment_pelayanan" name="assessment_pelayanan" class="form-control select2" style="width: 100%">
                           <option value="" selected>-- Pilih Assesment Pelayanan --</option>
                           <option value="1">Poli spesialis tidak tersedia pada hari sebelumnya</option>
                           <option value="2">Jam Poli telah berakhir pada hari sebelumnya</option>
@@ -154,18 +207,39 @@
                     <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Flag Procedure</label>
                       <div class="col-md-8 p-0">
-                        <select id="flagProcedure" name="flagProcedure" class="form-control" style="width: 100%">
-                          <option value="" selected>-- Select Flag Procedure --</option>
+                        <select id="flagProcedure" name="flagProcedure" class="form-control select2" style="width: 100%">
+                          <option value="" selected>-- Pilih Flag Prosedur --</option>
                           <option value="0">Prosedur Tidak Berkelanjutan</option>
                           <option value="1">Prosedur dan Terapi Berkelanjutan</option>
                         </select>
                       </div>
                     </div>
+                  </div>
+                  <div class="col-md-6 col-12">
                     <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">No. Surat Kontrol</label>
                       <div class="col-md-8 p-0">
-                        <input type="text" id="no_surat_kontrol" name="no_surat_kontrol" class="form-control input-full">
+                        <input type="text" id="no_surat_kontrol" name="no_surat_kontrol" class="form-control input-full" placeholder="No. Surat Kontrol">
                         <input type="hidden" id="igd_type" name="igd_type" value="18" class="form-control input-full">
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">DPJP Surat Kontro</label>
+                      <div class="col-md-8 form-inline p-0">
+                        <button id="btn-refresh-dpjp-kontrol" type="button" class="btn btn-sm mr-2" style="height: 42px; width: 42px; border: solid 1px grey;">
+                          <i class="fas fa-sync-alt"></i>
+                        </button>
+                        <div style="width: calc(100% - 50px) !important;">
+                          <input type="text" id="nama_spjp_kontrol" name="nama_spjp_kontrol" class="form-control input-full" placeholder="DPJP Surat Kontrol">
+                          <input type="hidden" id="dpjp_kontrol" name="dpjp_kontrol" value="" class="form-control input-full">
+                        </div>
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Diagnosa</label>
+                      <div class="col-md-8 p-0">
+                        <select id="diagnosa_bpjs" name="diagnosa_bpjs" class="form-control" style="width: 100%;">
+                        </select>
                       </div>
                     </div>
                     <div class="form-group form-inline">
@@ -187,42 +261,10 @@
                         </div>
                       </div>
                     </div>
-                  </div>
-                  <div class="col-md-6 col-12">
-                    <div class="form-group form-inline penanggung_jawab_form">
-                      <label class="col-md-4 col-form-label" style="text-align: left;">Nama Penanggung Jawab</label>
+                    <div class="form-group form-inline" style="display: none;">
+                      <label class="col-md-4 col-form-label" style="text-align: left;">Catatan</label>
                       <div class="col-md-8 p-0">
-                        <input type="text" id="penanggung_jawab_nama" name="penanggung_jawab_nama" class="form-control input-full" value="" placeholder="Penanggung Jawab">
-                      </div>
-                    </div>
-                    <div class="form-group form-inline penanggung_jawab_form">
-                      <label class="col-md-4 col-form-label" style="text-align: left;">Hubungan Dengan Pasien</label>
-                      <div class="col-md-8 p-0">
-                        <input type="text" id="penanggung_jawab_hubungan" name="penanggung_jawab_hubungan" class="form-control input-full" value="" placeholder="Hubungan Dengan Pasien">
-                      </div>
-                    </div>
-                    <div class="form-group form-inline penanggung_jawab_form">
-                      <label class="col-md-4 col-form-label" style="text-align: left;">KTP</label>
-                      <div class="col-md-8 p-0">
-                        <input type="text" id="penanggung_jawab_ktp" name="penanggung_jawab_ktp" class="form-control input-full" value="" placeholder="KTP">
-                      </div>
-                    </div>
-                    <div class="form-group form-inline penanggung_jawab_form">
-                      <label class="col-md-4 col-form-label" style="text-align: left;">Umur</label>
-                      <div class="col-md-8 p-0">
-                        <input type="number" id="penanggung_jawab_umur" name="penanggung_jawab_umur" class="form-control input-full" value="0" placeholder="Umur">
-                      </div>
-                    </div>
-                    <div class="form-group form-inline penanggung_jawab_form">
-                      <label class="col-md-4 col-form-label" style="text-align: left;">Pekerjaan</label>
-                      <div class="col-md-8 p-0">
-                        <input type="text" id="penanggung_jawab_pekerjaan" name="penanggung_jawab_pekerjaan" class="form-control input-full" value="" placeholder="Pekerjaan">
-                      </div>
-                    </div>
-                    <div class="form-group form-inline penanggung_jawab_form">
-                      <label class="col-md-4 label-control" style="text-align: left;">Alamat</label>
-                      <div class="col-md-8 p-0">
-                        <textarea id="penanggung_jawab_alamat" name="penanggung_jawab_alamat" rows="3" class="form-control input-full" placeholder="Alamat" style="height: 88px !important;"></textarea>
+                        <input type="text" id="catatan_bpjs" name="catatan_bpjs" class="form-control input-full" placeholder="Catatan">
                       </div>
                     </div>
                   </div>
@@ -656,15 +698,11 @@
   });
 
   $('.select2').select2({
-    placeholder: {
-      text: '-- Select an option --',
-      allowClear: true
-    }
+    minimumResultsForSearch: Infinity
   });
 
-  $('.penanggung_jawab_form').hide();
-  $('.select2').val(null).trigger('change');
-
+  // $('#kode_layanan').val('2').trigger('change');
+  // $('#tujuan_kunjungan').val('').trigger('change');
   $('#btn-simpan').on('click', function () {
       swal({
         title: "Simpan data pendaftaran?",
