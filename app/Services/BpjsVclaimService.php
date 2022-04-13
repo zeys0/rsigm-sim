@@ -50,7 +50,7 @@ class BpjsVclaimService
                             "ppkRujukan" => env('BPJS_KODE_PK')
                         ),
                         "catatan" => "",
-                        "diagAwal" => (isset($request->kode_diagnosa) ? $request->kode_diagnosa : ""),
+                        "diagAwal" => (isset($request->diagnosa_bpjs) ? $request->diagnosa_bpjs : ""),
                         "poli" => array(
                             "tujuan" => "",
                             "eksekutif" => "0"
@@ -116,7 +116,7 @@ class BpjsVclaimService
                                 "ppkRujukan" => env('BPJS_KODE_PK')
                             ),
                             "catatan" => (isset($request->catatan) ? $request->catatan : ""),
-                            "diagAwal" => $request->kode_diagnosa,
+                            "diagAwal" => $request->diagnosa_bpjs,
                             "poli" => array(
                                 "tujuan" => (isset($request->poli_bpjs) ? $request->poli_bpjs : ""),
                                 "eksekutif" => "0"
@@ -181,7 +181,7 @@ class BpjsVclaimService
                                 "ppkRujukan" => $request->kode_faskes
                             ),
                             "catatan" => (isset($request->catatan) ? $request->catatan : ""),
-                            "diagAwal" => $request->kode_diagnosa,
+                            "diagAwal" => $request->diagnosa_bpjs,
                             "poli" => array(
                                 "tujuan" => (isset($request->poli_bpjs) ? $request->poli_bpjs : ""),
                                 "eksekutif" => "0"
@@ -215,7 +215,7 @@ class BpjsVclaimService
                             "assesmentPel" => (isset($request->assessment_pelayanan) ? $request->assessment_pelayanan : ""),
                             "skdp" => array(
                                 "noSurat" => (isset($request->no_surat_kontrol) ? $request->no_surat_kontrol : ""),
-                                "kodeDPJP" => (isset($request->dpjp_bpjs) ? $request->dpjp_bpjs : ""),
+                                "kodeDPJP" => (isset($request->dpjp_kontrol) ? $request->dpjp_kontrol : ""),
                             ),
                             "dpjpLayan" => (isset($request->dpjp_bpjs) ? $request->dpjp_bpjs : ""),
                             "noTelp" => "082289996161",
