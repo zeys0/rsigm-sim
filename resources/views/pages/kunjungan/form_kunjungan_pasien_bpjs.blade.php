@@ -830,6 +830,7 @@
       },
       type: "get",
       success: function (response) {
+        window.location.href = "{{ action('BpjsVclaimController@kunjungan') }}";
         $('#overlay').hide();
       },
       error: function (jqXHR, textStatus, errorThrown) {
