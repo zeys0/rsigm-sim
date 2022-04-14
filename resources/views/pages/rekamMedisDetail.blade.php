@@ -186,7 +186,7 @@
                 <div class="dropdown-divider"></div>
 
                 <ul class="nav nav-pills nav-secondary nav-pills-no-bd mb-1" id="pills-tab" role="tablist">
-                  @foreach($logPendaftaran->log_rekam_medis as $rekamMedis)
+                  @foreach($logPendaftaran->logRekamMedis as $rekamMedis)
                     <li class="nav-item">
                       <a class="nav-link" id="pills-tab-{{ $rekamMedis->id }}" data-toggle="pill" href="#" role="tab" aria-controls="pills-home-nobd" aria-selected="true" onclick="setFormActive(this); openRekamMedisDetail({{ $rekamMedis->id }});">
                         {{ $rekamMedis->tipe }}

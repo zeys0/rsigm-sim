@@ -10,14 +10,7 @@ use App\LogRekamMedis;
 
 use App\MasterUnit;
 use App\RiwayatPasien;
-use App\MasterTindakan;
-use App\Kamar;
-use App\Karyawan;
-use App\LogBahan;
-use App\LogRawatInap;
 use App\LogFarmasi;
-use App\LogBilling;
-use App\LogKlinikIntegrasi;
 use App\LogTindakan;
 use App\LogTindakanKaryawan;
 use App\LogOdontogram;
@@ -29,11 +22,7 @@ use Carbon\Carbon;
 
 use Datatables;
 use Illuminate\Support\Facades\DB;
-use View;
 use Illuminate\Support\Facades\Auth;
-use Intervention\Image\Facades\Image;
-
-use Illuminate\Support\Facades\Storage;
 class LogRekamMedisController extends Controller
 {
     // protected $igdService;
@@ -44,11 +33,16 @@ class LogRekamMedisController extends Controller
     //     $this->igdService = $igdService;
     // }
 
+    /**
+     * Menampilkan detail data kunjungan pasien dalam setiap sekali pendaftaran
+     *
+     * @param  int $id nilai ini didapat dari tabel log_pendaftaran
+     * @return \Illuminate\View\View
+     */
     public function index(string $id)
     {
-        // $test = LogRekamMedis::where('log_pendaftaran_id', 2601)->with('tindakan')->get();
-        // dd($test);
         $logPendaftaran = LogPendaftaran::where('id', '=', $id)->firstOrFail();
+        // dd($logPendaftaran);
         return view('pages.rekamMedisDetail', compact('logPendaftaran'));
     }
 
@@ -559,21 +553,13 @@ class LogRekamMedisController extends Controller
         $tanggalAwal    = date('Y-m-d', strtotime($request->tanggal_awal));
         $tanggalAkhir   = date('Y-m-d', strtotime($request->tanggal_akhir));
         $pasienType     = $request->pasien_type;
-
-        // $dataPendaftaranPasien = LogPendaftaran::whereDate('datetime', '>=', $tanggalAwal)
-        //     ->whereDate('datetime', '<=', $tanggalAkhir)
-        //     ->where(function ($query) use ($pasienType) {
-        //         if ($pasienType != 'all') {
-        //             $query->where('pasien_type', $pasienType);
-        //         }
-        //     })
-        //     ->with('pasien:id,pasien_type,nomor_rm,nama')
-        //     ->with('master_instalasi:id,nama');
-        $dataPendaftaranPasien = LogPendaftaran::where(function ($query) use ($pasienType) {
+        $dataPendaftaranPasien = LogPendaftaran::where(
+            function ($query) use ($pasienType) {
                 if ($pasienType != 'all') {
                     $query->where('pasien_type', $pasienType);
                 }
-            })
+            }
+        )
             ->where(DB::raw('LEFT(datetime,10)'), '>=', $tanggalAwal )
             ->where(DB::raw('LEFT(datetime,10)'), '<=', $tanggalAkhir )
             ->with('pasien:id,pasien_type,nomor_rm,nama')
@@ -589,8 +575,8 @@ class LogRekamMedisController extends Controller
             ->addColumn(
                 'instalasi',
                 function ($dataPendaftaranPasien) {
-                    $resultList             = '<b><u>' . $dataPendaftaranPasien->master_instalasi->nama . '</u></b><br>';
-                    foreach ($dataPendaftaranPasien->log_rekam_medis as $riwayatPasienList) {
+                    $resultList             = '<b><u>' . ($dataPendaftaranPasien->master_instalasi != null ? $dataPendaftaranPasien->master_instalasi->nama : "~") . '</u></b><br>';
+                    foreach ($dataPendaftaranPasien->logRekamMedis as $riwayatPasienList) {
                         if ($riwayatPasienList->log_type <> 'Pendaftaran') {
                             if ($riwayatPasienList->log_status == 'Ready') {
                                 $resultList .= '<i class="far fa-square" style="color: #e08907;"></i> ' . $riwayatPasienList->master_unit->unit . '<br>';
