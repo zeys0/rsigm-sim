@@ -395,7 +395,9 @@ class BpjsVclaimService
         );
 
         $deleteSep = $this->requestDeleteBpjs('/SEP/2.0/delete', $requestBody);
-        $this->bpjsVclaimRepository->delete($request->log_pendaftaran_id, $request->no_sep);
+        if ($deleteSep['code'] == '200') {
+            $this->bpjsVclaimRepository->delete($request->log_pendaftaran_id, $request->no_sep);
+        }
         return $deleteSep;
     }
 
