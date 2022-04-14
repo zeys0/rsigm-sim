@@ -10,8 +10,12 @@
                     class="btn btn-white btn-border btn-round btn-sm float-right mr-1">
                     <i class="fas fa-paper-plane"> Rujukan Eksternal</i>
                 </a>
-                <button type="button" data-riwayat_pasien_id="{{$riwayatPasien->id}}"
+                <button type="button"
+                    data-riwayat_pasien_id="{{$riwayatPasien->id}}"
                     data-log_type="{{$riwayatPasien->log_type}}"
+                    data-rujukan_jenis_tarif_id="{{ $riwayatPasien->master_unit->tarif_jenis_id }}"
+                    data-rujukan_dari_unit_id="{{ $riwayatPasien->master_unit->id }}"
+                    data-rujukan_jenis_tarif_nama="{{ $riwayatPasien->master_unit->masterJenisTarif->nama_tarif_jenis }}"
                     class="btn btn-white btn-border btn-round btn-sm float-right mr-1" onclick="open_modal(this);">
                     <i class="fas fa-share"> Pemeriksaan Penunjang</i>
                 </button>
@@ -147,7 +151,7 @@
                                                                             name="tenaga_medis_id[]"
                                                                             class="form-group input-full select2"
                                                                             style="width: 100%;display:block;">
-                                                                            @foreach($dokterList as $dokter) 
+                                                                            @foreach($dokterList as $dokter)
                                                                                 <option value="{{ $dokter->id }}" {{$dataDetail->dokter_id == $dokter->id  ? 'selected' : ''}}> {{ $dokter->name ?? 'Tidak ada data' }}</option>
                                                                             @endforeach
                                                                         </select>
@@ -327,7 +331,7 @@
 </div>
 
 @include(
-  'components.kunjungan_finalize_modal', 
+  'components.kunjungan_finalize_modal',
   [
     'riwayatId'   => $riwayatPasien->id,
     'unit'        => $riwayatPasien->master_unit->unit,
@@ -464,7 +468,7 @@
                     url: '{{ url("deleteTindakan") }}',
                     data: {
                         "_token" : "{{ csrf_token() }}",
-                        "id"     : id, 
+                        "id"     : id,
                     },
                     async: true,
                     dataType: 'json',
@@ -482,7 +486,7 @@
                                 icon: 'error'
                             });
                         }
-                        window.location.reload();                        
+                        window.location.reload();
                     },
                     error: function (response) {
                         swal({
