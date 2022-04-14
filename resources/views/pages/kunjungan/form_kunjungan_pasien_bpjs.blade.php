@@ -830,7 +830,23 @@
       },
       type: "get",
       success: function (response) {
-        window.location.href = "{{ action('BpjsVclaimController@kunjungan') }}";
+        if (response.status == true) {
+          swal({
+            title: response.message,
+            text: response.note,
+            type: 'success',
+            icon: 'success',
+          }).then((Confirm) => {
+            window.location.href = "{{ action('BpjsVclaimController@kunjungan') }}";
+          });
+        } else {
+          swal({
+            title: response.message,
+            text: response.note,
+            type: 'error',
+            icon: 'error',
+          });
+        }
         $('#overlay').hide();
       },
       error: function (jqXHR, textStatus, errorThrown) {
