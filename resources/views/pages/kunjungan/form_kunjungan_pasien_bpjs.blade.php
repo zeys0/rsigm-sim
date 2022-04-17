@@ -408,7 +408,11 @@
         <form id="form-rujukan" data-parsley-validate method="POST" action="{{ action('BpjsRujukanController@create') }}">
           {{ csrf_field() }} {{ method_field('POST') }}
           <input id="id" name="id" type="hidden">
-          <div id="add-no-rujukan"></div>
+            <div class="form-group form-inline rujukan">
+              <label class="col-md-4"> No. Rujukan</label>
+              <input type="hidden" id="noRujukan" name="noRujukan">
+              <input type="text" class="col-md-8 form-control input-full readonly" readonly>
+            </div>
             <div class="form-group form-inline">
               <label class="col-md-4">No. SEP</label>
               <input type="hidden" id="sep_rujukan" name="sep_rujukan" value="{{ $sep->noSep }}">
@@ -483,9 +487,6 @@
     $("#modal-rencana-kontrol").on("hidden.bs.modal", function () {
       $("#add-no-surat").html("");
     });
-    $("#modal-rujukan").on("hidden.bs.modal", function () {
-      $("#add-no-rujukan").html("");
-    });
   });
 
   $('.readonly').attr('disabled', 'disabled');
@@ -495,8 +496,7 @@
   });
 
   $('#btn-rujukan').on('click', function() {
-    // let url = "{{ url('/bpjsService/rujukan/form') }}/" + $(this).data('sep') + '/' + $(this).data('pendaftaran');
-    // window.open(url);
+    $('.rujukan').hide();
     $('#modal-rujukan').modal('show');
   });
 
@@ -974,14 +974,11 @@
           });
         } else {
           $('#overlay').hide();
-            var fieldSurat = '<div class="form-group form-inline">' +
-              '<label class="col-md-4"> No. Rujukan</label>' +
-              '<input type="hidden" id="noRujukan" name="noRujukan" value="' + response.data.noRujukan + '">' +
-              '<input type="text" class="col-md-8 form-control input-full readonly" value="' + response.data.noRujukan + '" readonly>' +
-            '</div>';
           $('#modal-title').html('Ubah Rujukan');
           $('#form-rujukan').attr('action', '{{ action("BpjsRujukanController@update") }}');
-          $('#add-no-rujukan').append(fieldSurat);
+          $('.rujukan').show();
+          $('#noRujukan').val(response.data.noRujukan);
+          $('.rujukan>input:text').val(response.data.noRujukan);
           $('#pelayanan_rujukan').val(response.data.jnsPelayanan);
           $('#tipe_rujukan').val(response.data.tipeRujukan);
           $('#tanggal_kunjungan_rujukan').val(response.data.tglRencanaKunjungan);
