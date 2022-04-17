@@ -134,12 +134,14 @@ class BpjsRujukanService
         );
         $delete = $this->requestDeleteBpjs('/Rujukan/delete', $requestBody);
         if ($delete['code']==200) {
-            $this->bpjsRujukanRepository->delete($request->id);
-            return $delete;
+            return $this->bpjsRujukanRepository->delete($request->id, $delete);
         } else {
             // apabila data sudah terhapus/tidak ada di server bpjs namun di database belum
-            $this->bpjsRujukanRepository->delete($request->id);
-            return $delete;
+            if ($delete['message'] == 'Data Tidak Ada') {
+                return $this->bpjsRujukanRepository->delete($request->id, $delete);
+            } else {
+                return $delete;
+            }
         }
     }
 

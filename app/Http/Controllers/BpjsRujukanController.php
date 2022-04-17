@@ -82,20 +82,28 @@ class BpjsRujukanController extends Controller
 
     public function delete(Request $request)
     {
-        $delete = $this->bpjsRujukanService->delete($request);
-        if ($delete['code']==200) {
+        try {
+            $delete = $this->bpjsRujukanService->delete($request);
+            if ($delete['code']==200) {
+                $response = array(
+                    'status'        => true,
+                    'message'       => 'Data berhasil dihapus',
+                    'data'          => ''
+                );
+            } else {
+                $response = array(
+                    'status'        => false,
+                    'message'       => $delete['message'],
+                    'data'          => ''
+                );
+            };
+        } catch (\Exception $exception) {
             $response = array(
-                'status'        => true,
-                'message'       => 'Data berhasil dihapus',
-                'data'          => ''
+                'status'    => false,
+                'message'   => $exception->getMessage(),
+                'data'      => ''
             );
-        } else {
-            $response = array(
-                'status'        => false,
-                'message'       => $delete['message'],
-                'data'          => ''
-            );
-        };
+        }
 
         return response()->json($response);
     }

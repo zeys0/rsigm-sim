@@ -111,10 +111,10 @@ class BpjsRujukanRepository
      *
      * @return object
      */
-    public function delete($id)
+    public function delete($id, $data)
     {
         $delete = BpjsRujukan::where('noRujukan', $id)->delete();
-        return $id;
+        return $data;
     }
 }
 
