@@ -106,9 +106,13 @@ class BpjsRujukanService
                 )
             )
         );
-        $this->requestPutBpjs('/Rujukan/2.0/Update', $requestBody);
-        $updatedData = $this->requestGetBpjs('Rujukan/Keluar/' . $request->noRujukan);
-        return $this->bpjsRujukanRepository->update($request->log_pendaftaran_id, $updatedData);
+        $updated = $this->requestPutBpjs('/Rujukan/2.0/Update', $requestBody);
+        if ($updated['code'] == 200) {
+            $updatedData = $this->requestGetBpjs('Rujukan/Keluar/' . $request->noRujukan);
+            return $this->bpjsRujukanRepository->update($request->log_pendaftaran_id, $updatedData);
+        } else {
+            return $updated;
+        }
     }
 
     /**
