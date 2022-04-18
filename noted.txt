@@ -103,5 +103,5 @@ where lb.pembayaran_status is not null
 
 # Update total pembayaran di LogBilling
 update rsigm_new.log_billing lb
-set lb.total = lb.pembayaran_debit_nominal + lb.pembayaran_tunai
+set lb.total_bayar = lb.pembayaran_debit_nominal + lb.pembayaran_tunai
 where lb.pembayaran_status is not null

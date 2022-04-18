@@ -319,7 +319,7 @@
                                             @php
                                                 $grandTotal = array_sum($subTotalTindakan) + array_sum($totalFarmasi) + $subtotalBahan;
                                                 $diskon     = array_sum($totalDiskon);
-                                                $totalBayar = $grandTotal - $diskon;
+                                                $totalTagihan = $grandTotal - $diskon;
                                                 $kembalian  = $logBilling->pembayaran_bersih - $logBilling->pembayaran_diskon;
                                             @endphp
                                             <div class="col-md-6">
@@ -330,21 +330,21 @@
                                                 <label for="billingSetelahDiskon" class="col-sm-4 col-form-label">Total Tagihan</label>
                                                 <div class="col-sm-8">
                                                   <input type="text" class="form-control rupiah readonly" id="billingSetelahDiskon" readonly
-                                                    value="{{ number_format($totalBayar) }}">
+                                                    value="{{ number_format($totalTagihan) }}">
                                                 </div>
                                               </div>
                                               <div class="form-group row">
                                                 <label for="billingPembayaran" class="col-sm-4 col-form-label">Total Pembayaran</label>
                                                 <div class="col-sm-8">
                                                   <input type="text" class="form-control rupiah readonly" id="billingPembayaran" readonly
-                                                    value="{{ number_format($logBilling->total) }}">
+                                                    value="{{ number_format($logBilling->total_bayar) }}">
                                                 </div>
                                               </div>
                                               <div class="form-group row">
                                                 <label for="billingBelumBayar" class="col-sm-4 col-form-label">Belum Terbayar</label>
                                                 <div class="col-sm-8">
                                                   <input type="text" class="form-control rupiah readonly" id="billingBelumBayar" readonly
-                                                    value="{{ number_format($totalBayar - $logBilling->total) }}">
+                                                    value="{{ number_format($totalTagihan - $logBilling->total_bayar) }}">
                                                 </div>
                                               </div>
                                             </div>
@@ -396,7 +396,7 @@
                                             <tfoot>
                                               <tr>
                                                 <td colspan="4" style="text-align: right; font-weight: bold; font-size: 20px;">Total Pembayaran</td>
-                                                <td style="text-align: right; font-weight: bold; font-size: 20px;">{{ number_format($logBilling->total) }}</td>
+                                                <td style="text-align: right; font-weight: bold; font-size: 20px;">{{ number_format($logBilling->total_bayar) }}</td>
                                               </tr>
                                             </tfoot>
                                           </table>

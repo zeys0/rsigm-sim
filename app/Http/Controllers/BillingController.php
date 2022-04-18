@@ -902,7 +902,7 @@ class BillingController extends Controller
                         'pembayaran_total' => CustomHelpers::parseNumber($request->pembayaran_total),
                         'pembayaran_diskon' => CustomHelpers::parseNumber($request->pembayaran_diskon),
                         'pembayaran_bersih' => CustomHelpers::parseNumber($request->pembayaran_bersih),
-                        'total' => $total
+                        'total_bayar' => $total
                     ]
                 );
 
@@ -948,7 +948,7 @@ class BillingController extends Controller
                         'pembayaran_total' => CustomHelpers::parseNumber($request->pembayaran_total),
                         'pembayaran_diskon' => CustomHelpers::parseNumber($request->pembayaran_diskon),
                         'pembayaran_bersih' => CustomHelpers::parseNumber($request->pembayaran_bersih),
-                        'total' => $total
+                        'total_bayar' => $total
                     ]
                 );
             }
