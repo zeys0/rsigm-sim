@@ -105,3 +105,8 @@ where lb.pembayaran_status is not null
 update rsigm_new.log_billing lb
 set lb.total_bayar = lb.pembayaran_debit_nominal + lb.pembayaran_tunai
 where lb.pembayaran_status is not null
+
+# Update status LogBilling
+update rsigm_new.log_billing lb
+set lb.status = 'Done'
+where lb.pembayaran_status = 'Done'
