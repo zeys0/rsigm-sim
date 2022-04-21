@@ -837,7 +837,7 @@
             type: 'success',
             icon: 'success',
           }).then((Confirm) => {
-            window.location.href = "{{ action('BpjsVclaimController@kunjungan') }}";
+            window.location.href = "{{ url('/kunjunganBpjs') }}";
           });
         } else {
           swal({

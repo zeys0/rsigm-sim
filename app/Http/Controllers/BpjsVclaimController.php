@@ -480,6 +480,7 @@ class BpjsVclaimController extends Controller
     {
         $data = BpjsSep::where('tglSep', '>=', date('Y-m-d', strtotime($request->tanggal_awal)))
             ->where('tglSep', '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))
+            ->where('status', 'Aktif')
             ->with('pendaftaran')
             ->with('pendaftaran.pasien');
         return Datatables::of($data)

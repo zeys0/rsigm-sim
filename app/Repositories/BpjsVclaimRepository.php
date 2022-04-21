@@ -131,7 +131,12 @@ class BpjsVclaimRepository
     {
         $deleted = BpjsSep::where('log_pendaftaran_id', '=', $idPendaftaran)
             ->where('noSep', '=', $noSep)
-            ->delete();
+            ->update(
+                [
+                    'status' => 'Tidak'
+                ]
+            );
+
         return $deleted;
     }
 }
