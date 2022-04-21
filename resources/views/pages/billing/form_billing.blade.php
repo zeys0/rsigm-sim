@@ -10,6 +10,35 @@
                         <div class="tab-content" id="pills-tabContent" style="border: 1px solid #ebedf2; margin-top: 0px !important; padding-top: 10px !important; padding-bottom: 10px !important; box-shadow: 0px 5px 10px 0px rgba(69,65,78,0.1)">
                             <div class="tab-pane fade show active" id="area-tab-1-xx1" role="tabpanel" style="min-height: 300px;">
                                 <div class="card-body">
+                                    <table class="table table-bordered table-striped">
+                                      <tr>
+                                        <th style="width: 20px; text-align: center; vertical-align: middle !important;">
+                                          <i class="icon-grid"></i>
+                                        </th>
+                                        <th>Unit</th>
+                                        <th>Kode</th>
+                                        <th>Tindakan</th>
+                                        <th>Informasi Diskon</th>
+                                        <th>Total Diskon</th>
+                                        <th>Total Tarif</th>
+                                      </tr>
+                                      @foreach($logPendaftaran->logTindakan as $tindakan)
+                                          <tr>
+                                            <td class="text-center" style="width: 20px;">
+                                              <button type="button" class="btn btn-xs btn-grey" onclick="getDetailTindakan('{{ $tindakan->id }}');"><i class="fas fa-edit"></i></button>
+                                            </td>
+                                            <td>{{ $tindakan->log_type }}</td>
+                                            <td>{{ $tindakan->kode_tindakan }}</td>
+                                            <td>{{ $tindakan->nama_tindakan }}</td>
+                                            <td style="width: 175px;">
+                                              {!! $tindakan->diskon_laba_rp>0 ? 'Diskon RSIGM ' . $tindakan->diskon_laba_pr . '%<br>' : '' !!}
+                                              {{ $tindakan->diskon_jasa_medis_rp>0 ? 'Diskon Jasa Medis ' . $tindakan->diskon_jasa_medis_pr . '%' : '' }}
+                                            </td>
+                                            <td class="text-right">{{ number_format($tindakan->diskon_laba_rp + $tindakan->diskon_jasa_medis_rp) }}</td>
+                                            <td class="text-right">{{ number_format($tindakan->total_tarif) }}</td>
+                                          </tr>
+                                      @endforeach
+                                    </table>
                                     <form action="" method="post" id="logTindakanForm">
                                         {{ csrf_field() }} {{ method_field('POST') }}
                                         @php
@@ -229,7 +258,7 @@
                                                                     </td>
                                                                     <td style="text-align: right;">
                                                                         <input type="hidden" min="0" class="form-control input-table rupiah" name="jumlah[]"  id="jumlah-{{$farmasi->id}}"  value="{{ number_format($farmasi->jumlah) }}">
-                                                                        {{ number_format($farmasi->jumlah) }} 
+                                                                        {{ number_format($farmasi->jumlah) }}
                                                                     </td>
                                                                     <td>
                                                                         <input type="hidden" class="form-control input-table"  name="cara_pemberian[]"  value="{{ $farmasi->cara_pemberian }}">
@@ -417,7 +446,7 @@
                                                         <a type="button" id="btn-cetak-billing" class="btn btn-info btn-lg text-white" onclick="cetakBilling()">
                                                             <i class='icon-printer'></i>&nbsp;&nbsp;Cetak
                                                         </a>
-                                                        
+
                                                     @else
                                                     <div>
                                                         <button type="button" class="btn btn-lg btn-warning" onclick="open_reset_modal();">Reset</button>
@@ -702,7 +731,7 @@
 
             if (jenis_diskon=='rsigm') {
                 var diskon_jasa_medis_rp = numeral($('#diskon_jasa_medis_rp').val()).value();
-                if (tipe_diskon=='persen') { 
+                if (tipe_diskon=='persen') {
                     var diskon_rsigm_pr = numeral($('#diskon_rsigm_pr').val()).value();
                     var diskon_rsigm_rp = laba * diskon_rsigm_pr / 100;
                     $('#diskon_rsigm_rp').val(numeral(diskon_rsigm_rp).format());
@@ -713,7 +742,7 @@
                 }
             } else {
                 var diskon_rsigm_rp = numeral($('#diskon_rsigm_rp').val()).value();
-                if (tipe_diskon=='persen') { 
+                if (tipe_diskon=='persen') {
                     var diskon_jasa_medis_pr = numeral($('#diskon_jasa_medis_pr').val()).value();
                     var diskon_jasa_medis_rp = jasa_medis * diskon_jasa_medis_pr / 100;
                     $('#diskon_jasa_medis_rp').val(numeral(diskon_jasa_medis_rp).format());
@@ -727,7 +756,7 @@
             var tarif_pembulatan = Math.ceil(total_tarif_akhir / 1000) * 1000;
             var jumlah = numeral($('#jumlah').val()).value();
             var total_tarif = jumlah * tarif_pembulatan;
-            
+
             $('#tarif_akhir').val(numeral(total_tarif_akhir).format());
             $('#tarif_pembulatan').val(numeral(tarif_pembulatan).format());
             $('#total_tarif').val(numeral(total_tarif).format());
@@ -891,11 +920,11 @@
             var dataLogId = $("input[name='logidpasien[]']").map(function () {
                 return $(this).val();
             }).get();
-    
+
             var filterId = dataLogId.filter(function (elem, index, self) {
                 return index === self.indexOf(elem);
             });
-    
+
             filterId = filterId.toString();
             window.open("{{ url('pendaftaran/billing/cetakPdf?') }}" + "dataLogId=" + filterId + "&id=" + "{{ $id }}" + "&_blank");
         }
