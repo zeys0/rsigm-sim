@@ -113,7 +113,13 @@ class BpjsRujukanRepository
      */
     public function delete($id, $data)
     {
-        $delete = BpjsRujukan::where('noRujukan', $id)->delete();
+        $delete = BpjsRujukan::where('noRujukan', $id)
+            ->update(
+                [
+                    'status' => 'Tidak'
+                ]
+            );
+
         return $data;
     }
 }
