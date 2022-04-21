@@ -597,7 +597,8 @@
                   <input id="pasien_id" name="pasien_id" type="hidden" value="{{ $logBilling->pasien_id }}">
                   <input id="pembayaran_total" name="pembayaran_total" type="hidden" value="{{ $grandTotal }}">
                   <input id="pembayaran_diskon" name="pembayaran_diskon" type="hidden" value="{{ $diskon }}">
-                  <input type="text" id="total_tagihan" name="pembayaran_bersih" class="form-control input-full rupiah" placeholder="Total Tagihan" readonly>
+                  <input id="pembayaran_bersih" name="pembayaran_bersih" type="hidden" value="{{ $totalTagihan }}">
+                  <input type="text" id="total_tagihan" class="form-control input-full rupiah" placeholder="Total Tagihan" readonly>
                 </div>
               </div>
               @if ($logBilling->logPendaftaran->instalasi_id == 4)
