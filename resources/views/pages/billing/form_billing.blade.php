@@ -19,25 +19,38 @@
                                         <th>Kode</th>
                                         <th>Tindakan</th>
                                         <th>Informasi Diskon</th>
-                                        <th>Total Diskon</th>
-                                        <th>Total Tarif</th>
+                                        <th style="width: 150px;">Total Diskon</th>
+                                        <th style="width: 150px;">Total Tarif</th>
                                       </tr>
+                                      @php
+                                        $totDiskon  = 0;
+                                        $totTarif   = 0;
+                                      @endphp
                                       @foreach($logPendaftaran->logTindakan as $tindakan)
-                                          <tr>
-                                            <td class="text-center" style="width: 20px;">
-                                              <button type="button" class="btn btn-xs btn-grey" onclick="getDetailTindakan('{{ $tindakan->id }}');"><i class="fas fa-edit"></i></button>
-                                            </td>
-                                            <td>{{ $tindakan->log_type }}</td>
-                                            <td>{{ $tindakan->kode_tindakan }}</td>
-                                            <td>{{ $tindakan->nama_tindakan }}</td>
-                                            <td style="width: 175px;">
-                                              {!! $tindakan->diskon_laba_rp>0 ? 'Diskon RSIGM ' . $tindakan->diskon_laba_pr . '%<br>' : '' !!}
-                                              {{ $tindakan->diskon_jasa_medis_rp>0 ? 'Diskon Jasa Medis ' . $tindakan->diskon_jasa_medis_pr . '%' : '' }}
-                                            </td>
-                                            <td class="text-right">{{ number_format($tindakan->diskon_laba_rp + $tindakan->diskon_jasa_medis_rp) }}</td>
-                                            <td class="text-right">{{ number_format($tindakan->total_tarif) }}</td>
-                                          </tr>
+                                        <tr>
+                                          <td class="text-center" style="width: 20px;">
+                                            <button type="button" class="btn btn-xs btn-grey" onclick="getDetailTindakan('{{ $tindakan->id }}');"><i class="fas fa-edit"></i></button>
+                                          </td>
+                                          <td>{{ $tindakan->log_type }}</td>
+                                          <td>{{ $tindakan->kode_tindakan }}</td>
+                                          <td>{{ $tindakan->nama_tindakan }}</td>
+                                          <td style="width: 175px;">
+                                            {!! $tindakan->diskon_laba_rp>0 ? 'Diskon RSIGM ' . $tindakan->diskon_laba_pr . '%<br>' : '' !!}
+                                            {{ $tindakan->diskon_jasa_medis_rp>0 ? 'Diskon Jasa Medis ' . $tindakan->diskon_jasa_medis_pr . '%' : '' }}
+                                          </td>
+                                          <td class="text-right">{{ number_format($tindakan->diskon_laba_rp + $tindakan->diskon_jasa_medis_rp) }}</td>
+                                          <td class="text-right">{{ number_format($tindakan->total_tarif) }}</td>
+                                        </tr>
+                                        @php
+                                          $totDiskon  = $totDiskon + $tindakan->diskon_laba_rp + $tindakan->diskon_jasa_medis_rp;
+                                          $totTarif   = $totTarif + $tindakan->total_tarif;
+                                        @endphp
                                       @endforeach
+                                      <tr>
+                                        <th colspan="5" class="text-right" style="font-size: 20px; font-weight: bold;">SubTotal : </th>
+                                        <th class="text-right" style="font-size: 20px; font-weight: bold;">{{ number_format($totDiskon) }}</th>
+                                        <th class="text-right" style="font-size: 20px; font-weight: bold;">{{ number_format($totTarif) }}</th>
+                                      </tr>
                                     </table>
                                     <form action="" method="post" id="logTindakanForm">
                                         {{ csrf_field() }} {{ method_field('POST') }}
