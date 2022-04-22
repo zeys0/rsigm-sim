@@ -82,22 +82,23 @@ class BpjsRujukanRepository
      */
     public function update($idPendaftaran, array $data)
     {
-        $updated = BpjsRujukan::where(
+        BpjsRujukan::where(
             [
                 ['log_pendaftaran_id', $idPendaftaran],
-                ['noSuratKontrol', $data['data']['noSuratKontrol']]
+                ['noRujukan', $data['data']['rujukan']['noRujukan']]
             ]
         )
         ->update(
             [
-                'tglRencanaKontrol' => $data['data']['tglRencanaKontrol'],
-                'namaDokter' => $data['data']['namaDokter'],
-                'noKartu' => $data['data']['noKartu'],
-                'nama' => $data['data']['nama'],
-                'kelamin' => $data['data']['kelamin'],
-                'tglLahir' => $data['data']['tglLahir'],
-                'namaDiagnosa' => $data['data']['namaDiagnosa'],
-                'response' => json_encode($data)
+                'tglRujukan'            => $data['data']['rujukan']['tglRujukan'],
+                'tglRencanaKunjungan'   => $data['data']['rujukan']['tglRencanaKunjungan'],
+                'kodeTujuanRujukan'     => $data['data']['rujukan']['ppkDirujuk'],
+                'namaTujuanRujukan'     => $data['data']['rujukan']['namaPpkDirujuk'],
+                'kodePoliTujuan'        => $data['data']['rujukan']['poliRujukan'],
+                'namaPoliTujuan'        => $data['data']['rujukan']['namaPoliRujukan'],
+                'kodeDiagnosa'          => $data['data']['rujukan']['diagRujukan'],
+                'namaDiagnosa'          => $data['data']['rujukan']['namaDiagRujukan'],
+                'response'              => json_encode($data),
             ]
         );
         return $data;
@@ -110,15 +111,16 @@ class BpjsRujukanRepository
      *
      * @return object
      */
-    public function delete($id)
+    public function delete($id, $data)
     {
-        $updated = BpjsRujukan::where('noRujukan', $id)
+        $delete = BpjsRujukan::where('noRujukan', $id)
             ->update(
                 [
                     'status' => 'Tidak'
                 ]
             );
-        return $updated;
+
+        return $data;
     }
 }
 
