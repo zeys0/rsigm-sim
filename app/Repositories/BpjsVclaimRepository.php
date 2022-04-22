@@ -136,6 +136,7 @@ class BpjsVclaimRepository
                     'status' => 'Tidak'
                 ]
             );
+
         return $deleted;
     }
 }

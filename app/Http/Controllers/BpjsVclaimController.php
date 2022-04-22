@@ -365,18 +365,19 @@ class BpjsVclaimController extends Controller
     public function deleteSep(Request $request)
     {
         $deleted = $this->bpjsVclaimService->deleteBpjsVclaim($request);
-        if ($deleted['code'] == '201') {
-            $response = array(
-                'status' => false,
-                'message' => 'Hapus data gagal.',
-                'note' => $deleted['message'],
-                'data' => $deleted
-            );
-        } else {
+        if ($deleted['code'] == '200') {
             $response = array(
                 'status' => true,
-                'message' => 'Hapus data sukses',
-                'note' => '',
+                'message' => 'Data SEP berhasil dihapus.',
+                'note' => 'Halaman akan kami lanjutkan ke Halaman kunjungan pasien Bpjs',
+                'data' => $deleted
+            );
+
+        } else {
+            $response = array(
+                'status' => false,
+                'message' => 'Data SEP gagal dihapus.',
+                'note' => $deleted['message'],
                 'data' => $deleted
             );
         }
@@ -479,6 +480,7 @@ class BpjsVclaimController extends Controller
     {
         $data = BpjsSep::where('tglSep', '>=', date('Y-m-d', strtotime($request->tanggal_awal)))
             ->where('tglSep', '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))
+            ->where('status', 'Aktif')
             ->with('pendaftaran')
             ->with('pendaftaran.pasien');
         return Datatables::of($data)
