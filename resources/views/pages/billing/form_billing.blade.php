@@ -358,8 +358,8 @@
                                                     @else
                                                     <div>
                                                         <button type="button" class="btn btn-lg btn-warning" onclick="open_reset_modal();">Reset</button>
-                                                        <button type="button" class="btn btn-lg btn-secondary" onclick="pembayaran();">Pembayaran</button>
-                                                        <button id="finalisasi" type="button" class="btn btn-lg btn-success" onclick="billing_finalize_modal();">Finalisasi</button>
+                                                        <button id="btn-bayar" type="button" class="btn btn-lg btn-secondary" onclick="pembayaran();">Pembayaran</button>
+                                                        <button id="btn-finalisasi" type="button" class="btn btn-lg btn-success" onclick="billing_finalize_modal();">Finalisasi</button>
                                                     </div>
                                                     @endif
                                                 </div>
@@ -687,7 +687,9 @@
         <script>
             $(document).ready(function() {
                 if (numeral($('#billingBelumBayar').val()).value() > 0) {
-                  $('#finalisasi').prop('disabled', true);
+                  $('#btn-finalisasi').prop('disabled', true);
+                } else {
+                  $('#btn-bayar').prop('disabled', true);
                 }
                 // updateTotalAkhir();
                 checkJenisPembayaran();
