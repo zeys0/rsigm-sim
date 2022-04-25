@@ -21,6 +21,7 @@ class MasterTindakan extends Model
         'harga',
         'tipe',
         'simbol_odontogram',
+        'anastesi',
         'created_at',
         'updated_at',
         'deleted_at'

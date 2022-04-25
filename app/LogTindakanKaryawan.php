@@ -16,7 +16,10 @@ class LogTindakanKaryawan extends Model
         'id',
         'log_tindakan_id',
         'karyawan_id',
-        'sebagai'
+        'sebagai',
+        'total_jasa_medis',
+        'jasa_medis_pr',
+        'jasa_medis_rp'
     ];
 
     public function tindakan()

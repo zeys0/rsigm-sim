@@ -323,7 +323,7 @@
 
 <!-- modal dental -->
 <div class="modal" id="modal-lab-dental">
-  <div class="modal-dialog">
+  <div class="modal-dialog" style="margin: 0px !important; max-width: 100% !important; width: 100% !important;">
       <div class="modal-content">
           <div class="modal-header card-success">
               <div class="modal-title" style="font-size: 20px;">
@@ -331,62 +331,89 @@
               </div>
           </div>
           <div id="modal-body" class="modal-body">
-              <form id="form-lab-dental" method="POST" action="{{ url('') }}" data-parsley-validate>
+              <form id="form-lab-dental" method="POST" action="{{ action('LogRekamMedisController@store') }}" data-parsley-validate>
                   {{ csrf_field() }} {{ method_field('POST') }}
+                  <input type="hidden" id="instalasi_id" name="instalasi_id" value="6">
+                  <input type="hidden" id="departemen_id" name="departemen_id" value="8">
+                  <input type="hidden" id="unit_id" name="unit_id" value="6">
+                  <input type="hidden" id="rujukan_log_pendaftaran_id" name="log_pendaftaran_id" value="{{ $logPendaftaran->id }}">
+                  <input type="hidden" id="dari_unit_id" name="dari_unit_id" value="">
+                  <input type="hidden" id="riwayat_pasien_asal_id" name="riwayat_pasien_asal_id" value="">
+                  <input type="hidden" id="rujukan_pasien_id" name="pasien_id" value="{{ $logPendaftaran->pasien->id }}">
+                  <input type="hidden" id="jenis_tarif_id" name="jenis_tarif_id" value="">
+                  <input type="hidden" id="jenis_tarif_nama" name="jenis_tarif_nama" value="">
                   <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Order</label>
                       <div class="col-md-8 p-0">
-                        <input type="text" id="tanggal_order" name="tanggal_order" class="form-control input-full tanggal" placeholder="Tanggal Order" value="{{ date('d-m-Y') }}">
+                        <input type="text" id="tanggal_order" name="tanggal_order" class="form-control input-full" placeholder="Tanggal Order" value="{{ date('d-m-Y') }}" readonly>
                       </div>
                   </div>
                   <div class="form-group form-inline">
-                      <label class="col-md-4 col-form-label" style="text-align: left;">Nama Pasien</label>
-                      <div class="col-md-8 p-0">
-                        <input type="text" id="nama" name="nama" class="form-control input-full" value="" placeholder="Nama Pasien">
-                      </div>
+                    <label class="col-md-4 col-form-label" style="text-align: left;">Telepon</label>
+                    <div class="col-md-8 p-0">
+                      <input type="text" id="telp" name="telp" class="form-control input-full" placeholder="081234******" value=""
+                        required data-parsley-errors-messages-disabled>
+                    </div>
                   </div>
                   <div class="form-group form-inline">
-                      <label class="col-md-4 col-form-label" style="text-align: left;">Form Order</label>
-                      <div class="col-md-8 p-0">
-                        <div class="form-check" style="justify-content: left;">
-                          <label class="form-radio-label">
-                            <input class="form-radio-input" type="radio" id="form-order" name="form-order" value="Gigi-tiruan-sebagian-lepasan">
-                            <span class="form-radio-sign"> &nbsp;&nbsp;Gigi Tiruan Sebagian Lepasan</span>
-                          </label>
-                          <label class="form-radio-label">
-                            <input class="form-radio-input" type="radio" id="form-order" name="form-order" value="Orthodentik-lepasan">
-                            <span class="form-radio-sign"> &nbsp;&nbsp;Orthodentik Lepasan</span>
-                          </label>
-                          <label class="form-radio-label">
-                            <input class="form-radio-input" type="radio" id="form-order" name="form-order" value="Gigi-tiruan-cekat">
-                            <span class="form-radio-sign"> &nbsp;&nbsp;Gigi Tiruan Cekat</span>
-                          </label>
-                        </div>
-                      </div>
+                    <label class="col-md-4 col-form-label" style="text-align: left;">Handphone</label>
+                    <div class="col-md-8 p-0">
+                      <input type="text" id="handphone" name="handphone" class="form-control input-full" placeholder="081234******"
+                        value="" required data-parsley-errors-messages-disabled>
+                    </div>
                   </div>
                   <div class="form-group form-inline">
-                      <label class="col-md-4 col-form-label" style="text-align: left;">Estimasi</label>
-                      <div class="col-md-8 p-0">
-                          <select name="estimasi">
-                              <option value="1">1</option>
-                              <option value="2">2</option>
-                              <option value="3">3</option>
-                              <option value="4">4</option>
-                              <option value="5">5</option>
-                          </select>
-                          &nbsp; Hari
-                      </div>
+                    <label class="col-md-4 col-form-label" style="text-align: left;">Estimasi</label>
+                    <div class="col-md-3 p-0">
+                      <input type="text" id="estimasi" name="estimasi" class="form-control input-full rupiah" value="0"
+                        placeholder="Estimasi Jumlah Hari" onkeyup="getEstimatedDate(this);" required
+                        data-parsley-errors-messages-disabled>
+                    </div>
+                    <div class="col-md-3">
+                      Hari
+                    </div>
+                  </div>
+                  <div class="form-group form-inline">
+                    <label class="col-md-4 col-form-label" style="text-align: left;"></label>
+                    <div class="col-md-8 p-0">
+                      <div id="informasi_umur" style="color: green; font-size: small;"><span class="fa fa-info-circle"></span> Estimasi tidak termasuk hari
+                        Sabtu dan Minggu</div>
+                    </div>
                   </div>
                   <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Selesai</label>
                       <div class="col-md-8 p-0">
-                        <input type="text" id="tanggal_selesai" name="tanggal_selesai" class="form-control input-full tanggal" placeholder="Tanggal Selesai" value="{{ date('d-m-Y') }}">
+                        <input type="text" id="tanggal_selesai" name="tanggal_selesai" class="form-control input-full" placeholder="Tanggal Selesai" value="{{ date('d-m-Y') }}" readonly>
                       </div>
                   </div>
+                  <div class="form-check form-inline">
+                    <label class="col-4">Form Order</label>
+                    <div class="col-8 form-inline pl-0">
+                      <label class="form-radio-label">
+                        <input class="form-radio-input" type="radio" id="pilih_form_master" name="pilih_form_master" value="lab-dental-gigi-tiruan-sebagian-lepasan" onclick="openForm(this);" required data-parsley-errors-messages-disabled>
+                        <span class="form-radio-sign"> &nbsp;&nbsp;Gigi Tiruan Lepasan</span>
+                      </label>
+                      <label class="form-radio-label ml-3">
+                        <input class="form-radio-input" type="radio" id="pilih_form_master" name="pilih_form_master" value="lab-dental-orthodontik-lepasan" onclick="openForm(this);" required data-parsley-errors-messages-disabled>
+                        <span class="form-radio-sign"> &nbsp;&nbsp;Orthodontik Lepasan</span>
+                      </label>
+                      <label class="form-radio-label ml-3">
+                        <input class="form-radio-input" type="radio" id="pilih_form_master" name="pilih_form_master" value="lab-dental-gigi-tiruan-cekat" onclick="openForm(this);" required data-parsley-errors-messages-disabled>
+                        <span class="form-radio-sign"> &nbsp;&nbsp;Gigi Tiruan Cekat</span>
+                      </label>
+                    </div>
+                  </div>
+                  <hr>
+                  <div class="row">
+                    <div class="col-12" id="formOrder">
+
+                    </div>
+                  </div>
+
                   <div class="form-group form-inline float-right">
                       <div class="btn-group">
                           <button type="button" class="btn btn-warning" data-dismiss="modal">Batal</button>
-                          <button id="btn-tambah-dental" type="button" class="btn btn-success">Simpan</button>
+                          <button id="btn-tambah-dental" type="button" class="btn btn-success" onclick="simpan_rujukan_dental();">Simpan</button>
                       </div>
                   </div>
               </form>
@@ -456,6 +483,22 @@
     $('#' + window.localStorage.getItem('ButtonActive')).click();
   }
 
+  function getEstimatedDate(estimasi) {
+    var endDate = new Date();
+    var estimasi = parseInt($(estimasi).val());
+    while (estimasi > 0) {
+      if (endDate.getDay() + estimasi > 5) {
+        const usedRangeDay = 5 - endDate.getDay();
+        endDate.setDate(endDate.getDate() + usedRangeDay + 2);
+        estimasi = estimasi - usedRangeDay;
+      } else {
+        endDate.setDate(endDate.getDate() + estimasi);
+        estimasi -= estimasi;
+      }
+    }
+    $('#tanggal_selesai').val(create_tanggal_indo(endDate.toISOString()));
+  }
+
   $('.select2').select2({
     placeholder: {
       text: 'Select an option',
@@ -492,36 +535,125 @@
   // modal lab dental
   function open_modal2(a) {
     $('#form-lab-dental')[0].reset();
+    $('#riwayat_pasien_asal_id').val($(a).data('riwayat_pasien_id'));
+    $('#dari_unit_id').val($(a).data('rujukan_dari_unit_id'));
+    $('#jenis_tarif_id').val($(a).data('jenis_tarif_id'));
+    $('#jenis_tarif_nama').val($(a).data('jenis_tarif_nama'));
     $('.modal-title').html('Lab Dental');
     $('#modal-lab-dental').modal('show');
   };
 
   function simpan_rujukan() {
     if ($('#form-rujukan').parsley().validate()==true){
-      $('#overlay').show();
-      $('#form-rujukan').ajaxForm({
-        success: function (response) {
-          $('#overlay').hide();
-          if (response.status == true) {
-            location.reload();
-          } else {
-            swal({
-              title: response.message,
-              type: 'error',
-              icon: 'error'
-            });
+      swal({
+        title: "Simpan Rujukan?",
+        type: "info",
+        icon: "info",
+        showCancelButton: true,
+        showLoaderOnConfirm: true,
+        buttons: {
+          cancel: {
+            visible: true,
+            text: 'Tidak',
+            className: 'btn btn-warning'
+          },
+          confirm: {
+            text: 'Simpan',
+            className: 'btn btn-success'
           }
-        },
-        error: function () {
-          swal({
-            title: 'Transaksi Error',
-            type: 'error',
-            icon: 'error'
-          });
         }
-      }).submit();
+      }).then((Confirm) => {
+        if (Confirm) {
+          $('#overlay').show();
+          $('#form-rujukan').ajaxForm({
+            success: function (response) {
+              $('#overlay').hide();
+              if (response.status == true) {
+                location.reload();
+              } else {
+                swal({
+                  title: response.message,
+                  type: 'error',
+                  icon: 'error'
+                });
+              }
+            },
+            error: function () {
+              swal({
+                title: 'Transaksi Error',
+                type: 'error',
+                icon: 'error'
+              });
+            }
+          }).submit();
+        } else {
+          $('#overlay').hide();
+          swal.close();
+        }
+      });
     }
   };
+
+  function simpan_rujukan_dental() {
+      if ($('#form-lab-dental').parsley().validate() == true) {
+        swal({
+          title: "Simpan Rujukan?",
+          type: "info",
+          icon: "info",
+          showCancelButton: true,
+          showLoaderOnConfirm: true,
+          buttons: {
+            cancel: {
+              visible: true,
+              text: 'Tidak',
+              className: 'btn btn-warning'
+            },
+            confirm: {
+              text: 'Simpan',
+              className: 'btn btn-success'
+            }
+          }
+        }).then((Confirm) => {
+          if (Confirm) {
+            $('#overlay').show();
+            $('.readonly').removeAttr('disabled');
+            $('#form-lab-dental').ajaxForm({
+              success: function (response) {
+                $('.readonly').attr('disabled', 'disabled');
+                $('#overlay').hide();
+                if (response.status == true) {
+                  swal({
+                    title: response.message,
+                    type: 'success',
+                    icon: 'success'
+                  }).then(function() {
+                    location.reload();
+                  });
+                } else {
+                  swal({
+                    title: response.message,
+                    text: response.error,
+                    type: 'error',
+                    icon: 'error'
+                  });
+                }
+              },
+              error: function () {
+                swal({
+                  title: response.message,
+                  text: response.error,
+                  type: 'error',
+                  icon: 'error'
+                });
+              }
+            }).submit();
+          } else {
+            $('#overlay').hide();
+            swal.close();
+          }
+        });
+      }
+    };
 
   function submit_form(formNameId, data) {
     $('#overlay').show();
@@ -730,6 +862,28 @@
     `);
     setListPemeriksaanRadiologi($('#rujukan_jenis_tarif_id').val());
   });
+
+  function openForm(a) {
+    // alert($(a).val());
+    $('#overlay').show();
+    $.ajax({
+      url: "{{ action('LogRekamMedisController@getFormOrder') }}",
+      data: {
+        'master_form' : $(a).val()
+      },
+      type: "get",
+      success: function (response) {
+        $('#overlay').hide();
+        $('#formOrder').html(response);
+        $('#master_form').val($(a).val());
+        $('.readonly').attr('disabled', 'disabled');
+      },
+      error: function (jqXHR, textStatus, errorThrown) {
+        console.log(textStatus, errorThrown);
+        $('#overlay').hide();
+      }
+    });
+  }
 
   $(document).on('click', '.btn-delete-pemeriksaan-radiologi', function() {
     console.log($(this).parent());

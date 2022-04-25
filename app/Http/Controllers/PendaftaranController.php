@@ -52,9 +52,9 @@ use App\MasterRas;
 use App\Models\LogType;
 
 use Datatables;
-use DB;
-use View;
-use Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\View;
+use Illuminate\Support\Facades\Auth;
 
 use Carbon\Carbon;
 use Spipu\Html2Pdf\Html2Pdf;
@@ -83,16 +83,16 @@ class PendaftaranController extends Controller
                 'master_departemen',
                 function ($master_departemen) use ($request) {
                     $master_departemen->where('nama', '<>', 'Poli Penunjang');
-                    $master_departemen->whereHas(
-                        'master_instalasi',
-                        function ($master_instalasi) use ($request) {
-                            $master_instalasi->where('id', '=', ($request->id == 5) ? 2 : $request->id);
-                        }
-                    );
+                    // $master_departemen->whereHas(
+                    //     'master_instalasi',
+                    //     function ($master_instalasi) use ($request) {
+                    //         $master_instalasi->where('id', (($request->id=='BPJS') ? 2 : (($request->id == 5) ? 2 : $request->id)));
+                    //     }
+                    // );
                 }
             )
             ->orderBy('unit', 'ASC')->get();
-        $unitIgd         = MasterUnit::where('deleted_at', '=', null)
+        $unitIgd                = MasterUnit::where('deleted_at', '=', null)
             ->whereHas(
                 'master_departemen',
                 function ($master_departemen) use ($request) {
@@ -106,7 +106,7 @@ class PendaftaranController extends Controller
                 }
             )
             ->orderBy('unit', 'ASC')->get();
-        $unitRawatInap         = MasterUnit::where('deleted_at', '=', null)
+        $unitRawatInap          = MasterUnit::where('deleted_at', '=', null)
             ->whereHas(
                 'master_departemen',
                 function ($master_departemen) use ($request) {
@@ -120,7 +120,7 @@ class PendaftaranController extends Controller
                 }
             )
             ->orderBy('unit', 'ASC')->first();
-        $unitKlinikIntegrasi         = MasterUnit::where('deleted_at', '=', null)
+        $unitKlinikIntegrasi    = MasterUnit::where('deleted_at', '=', null)
             ->whereHas(
                 'master_departemen',
                 function ($master_departemen) use ($request) {
@@ -134,7 +134,7 @@ class PendaftaranController extends Controller
                 }
             )
             ->first();
-        $unitRadiologi        = MasterUnit::where('deleted_at', '=', null)
+        $unitRadiologi          = MasterUnit::where('deleted_at', '=', null)
             ->whereHas(
                 'master_departemen',
                 function ($master_departemen) use ($request) {
@@ -154,8 +154,11 @@ class PendaftaranController extends Controller
         $pekerjaanList          = PasienPekerjaan::get();
         $id                     = $request->id;
         $rasList                = MasterRas::get();
-
-        return view('pages.pasien.form_pendaftaran', compact('instalasi', 'unitIgd', 'unitRawatJalan', 'unitRawatInap', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id', 'unitKlinikIntegrasi', 'unitRadiologi', 'rasList'));
+        if ($request->id == 'BPJS') {
+            return view('pages.pasien.form_pendaftaran_pasien_bpjs', compact('instalasi', 'unitIgd', 'unitRawatJalan', 'unitRawatInap', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id', 'unitKlinikIntegrasi', 'unitRadiologi', 'rasList'));
+        } else {
+            return view('pages.pasien.form_pendaftaran', compact('instalasi', 'unitIgd', 'unitRawatJalan', 'unitRawatInap', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id', 'unitKlinikIntegrasi', 'unitRadiologi', 'rasList'));
+        }
     }
 
     public function showFormDetailPasien(Request $request)
@@ -178,11 +181,23 @@ class PendaftaranController extends Controller
             $dataPendaftaranPasien = LogPendaftaran::whereDate('datetime', '>=', $tanggalAwal)
                 ->whereDate('datetime', '<=', $tanggalAkhir)
                 ->where('pasien_type', $pasienType)
+                ->whereIn(
+                    'id',
+                    function ($query) {
+                        $query->select('log_pendaftaran_id')->from('riwayat_pasien');
+                    }
+                )
                 ->with('pasien')
                 ->with('master_instalasi');
         } else {
             $dataPendaftaranPasien = LogPendaftaran::whereDate('datetime', '>=', $tanggalAwal)
                 ->whereDate('datetime', '<=', $tanggalAkhir)
+                ->whereIn(
+                    'id',
+                    function ($query) {
+                        $query->select('log_pendaftaran_id')->from('riwayat_pasien');
+                    }
+                )
                 ->with('pasien')
                 ->with('master_instalasi');
         }

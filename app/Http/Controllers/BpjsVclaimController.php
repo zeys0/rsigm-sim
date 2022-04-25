@@ -3,21 +3,260 @@
 namespace App\Http\Controllers;
 
 use App\Http\Traits\BpjsTraits;
+use Illuminate\Http\Request;
+use Datatables;
+
+use App\Services\BpjsVclaimService;
+
+use App\Pasien;
+use App\BpjsSep;
+use Spipu\Html2Pdf\Html2Pdf;
 
 class BpjsVclaimController extends Controller
 {
     use BpjsTraits;
+    protected $bpjsVclaimService;
+
+    public function __construct(
+        BpjsVclaimService $bpjsVclaimService
+    ) {
+        $this->bpjsVclaimService = $bpjsVclaimService;
+    }
 
     public function getCariSep($param)
     {
-        $getSep = $this->requestGetBpjs('Rujukan/' . $param);
-        dd($getSep);
+        $getRujukan = $this->requestGetBpjs('Rujukan/' . $param);
+        $checkPasien = null;
+        if ($getRujukan['code']=="200") {
+            $checkPasien = $this->checkPasienByNik($getRujukan['data']['rujukan']['peserta']['nik']);
+            $response   = array(
+                'status'    => true,
+                'message'   => $getRujukan['message'],
+                'type'      => 'Rujukan',
+                'data'      => array(
+                    'data'      => $getRujukan['data'],
+                    'pasien'    => $checkPasien
+                )
+            );
+        } else {
+            $getPeserta = $this->requestGetBpjs('Peserta/nokartu/' . $param . '/tglSEP/' . date('Y-m-d'));
+            if ($getPeserta['code']=="200") {
+                $checkPasien = $this->checkPasienByNik($getPeserta['data']['peserta']['nik']);
+                $response   = array(
+                    'status'    => true,
+                    'message'   => $getPeserta['message'],
+                    'type'      => 'Peserta',
+                    'data'      => array(
+                        'data'      => $getPeserta['data'],
+                        'pasien'    => $checkPasien
+                    )
+                );
+            } else {
+                $getNik = $this->requestGetBpjs('Peserta/nik/' . $param . '/tglSEP/' . date('Y-m-d'));
+                if ($getNik['code']=="200") {
+                    $checkPasien = $this->checkPasienByNik($getNik['data']['peserta']['nik']);
+                    $response   = array(
+                        'status'    => true,
+                        'message'   => $getNik['message'],
+                        'type'      => 'Nik',
+                        'data'      => array(
+                            'data'      => $getNik['data'],
+                            'pasien'    => $checkPasien
+                        )
+                    );
+                } else {
+                    $getSpri = $this->requestGetBpjs('RencanaKontrol/noSuratKontrol/' . $param);
+                    if ($getSpri['code']=="200") {
+                        dd($getSpri);
+                        // $checkPasien = $this->checkPasienByNik($getSpri['data']['peserta']['nik']);
+                        $response   = array(
+                            'status'    => true,
+                            'message'   => $getSpri['message'],
+                            'type'      => 'Spri',
+                            'data'      => array(
+                                'data'      => $getSpri['data'],
+                                'pasien'    => $checkPasien
+                            )
+                        );
+                    } else {
+                        $response   = array(
+                            'status'    => false,
+                            'message'   => 'Data tidak ditemukan.',
+                            'data'      => array()
+                        );
+                    }
+                }
+            }
+        }
+        return response()->json($response);
     }
 
-    public function getDiagnosa($param)
+    public function getCariPeserta($param)
     {
-        $getSep = $this->requestGetBpjs('referensi/diagnosa/' . $param);
-        dd($getSep);
+        $getSep = $this->requestGetBpjs('Peserta/nik/' . $param . '/tglSEP/' . date('Y-m-d'));
+        if ($getSep["code"]==201) {
+            $getSep = $this->requestGetBpjs('Peserta/nokartu/' . $param . '/tglSEP/' . date('Y-m-d'));
+        }
+        return $getSep;
+    }
+
+    public function getListRujukan($param)
+    {
+        $getData = $this->requestGetBpjs('Rujukan/List/Peserta/' . $param);
+        if ($getData["code"]==200) {
+            $result =   '<table class="table table-striped table-bordered">
+                            <tr>
+                                <th>No. Kunjungan</th>
+                                <th>Tgl. Kunjungan</th>
+                                <th>Faskes</th>
+                                <th>Diagnosa</th>
+                                <th>Poli Rujukan</th>
+                            </tr>';
+            for ($i=0; $i < count($getData['data']['rujukan']); $i++) {
+                $result .=  '<tr>
+                                <td>' . $getData['data']['rujukan'][$i]['noKunjungan'] .  '</td>
+                                <td>' . $getData['data']['rujukan'][$i]['tglKunjungan'] .  '</td>
+                                <td>' . $getData['data']['rujukan'][$i]['provPerujuk']['nama'] .  '</td>
+                                <td>' . $getData['data']['rujukan'][$i]['diagnosa']['nama'] .  '</td>
+                                <td>' . $getData['data']['rujukan'][$i]['poliRujukan']['nama'] .  '</td>
+                            </tr>';
+            }
+            $result .= '</table>';
+
+            return $result;
+        } else {
+
+        }
+        return $getData;
+    }
+
+    public function getDiagnosa(Request $request)
+    {
+        $getData = $this->requestGetBpjs('referensi/diagnosa/' . $request->q);
+        if ($getData['data']==null) {
+            return response()->json(
+                array(
+                    'total_count' => 0,
+                    'incomplete_results' => true,
+                    'items' => []
+                )
+            );
+        } else {
+            $data = array_map(
+                function ($data) {
+                    return [
+                        'id' => $data['kode'],
+                        'text' => $data['nama'],
+                    ];
+                },
+                $getData['data']['diagnosa']
+            );
+
+            return response()->json(
+                array(
+                    'total_count' => count($getData['data']['diagnosa']),
+                    'incomplete_results' => true,
+                    'items' => $data
+                )
+            );
+        }
+    }
+
+    public function getFaskes(Request $request)
+    {
+        $getData = $this->requestGetBpjs('referensi/faskes/' . $request->q . '/2');
+        if ($getData['data']==null) {
+            return response()->json(
+                array(
+                    'total_count' => 0,
+                    'incomplete_results' => true,
+                    'items' => []
+                )
+            );
+        } else {
+            $data = array_map(
+                function ($data) {
+                    return [
+                        'id' => $data['kode'],
+                        'text' => $data['nama'],
+                    ];
+                },
+                $getData['data']['faskes']
+            );
+
+            return response()->json(
+                array(
+                    'total_count' => count($getData['data']['faskes']),
+                    'incomplete_results' => true,
+                    'items' => $data
+                )
+            );
+        }
+    }
+
+    public function getPoli(Request $request)
+    {
+        $getData = $this->requestGetBpjs('referensi/poli/' . $request->q);
+        if ($getData['data']==null) {
+            return response()->json(
+                array(
+                    'total_count' => 0,
+                    'incomplete_results' => true,
+                    'items' => []
+                )
+            );
+        } else {
+            $data = array_map(
+                function ($data) {
+                    return [
+                        'id' => $data['kode'],
+                        'text' => $data['nama'],
+                    ];
+                },
+                $getData['data']['poli']
+            );
+
+            return response()->json(
+                array(
+                    'total_count' => count($getData['data']['poli']),
+                    'incomplete_results' => true,
+                    'items' => $data
+                )
+            );
+        }
+    }
+
+    public function getDpjp(Request $request)
+    {
+        $getData = $this->requestGetBpjs('referensi/dokter/' . $request->q);
+        dd($getData);
+        if ($getData['data']==null) {
+            return response()->json(
+                array(
+                    'total_count' => 0,
+                    'incomplete_results' => true,
+                    'items' => []
+                )
+            );
+        } else {
+            $data = array_map(
+                function ($data) {
+                    return [
+                        'id' => $data['kode'],
+                        'text' => $data['nama'],
+                    ];
+                },
+                $getData['data']['poli']
+            );
+
+            return response()->json(
+                array(
+                    'total_count' => count($getData['data']['poli']),
+                    'incomplete_results' => true,
+                    'items' => $data
+                )
+            );
+        }
     }
 
     public function getPropinsi()
@@ -38,15 +277,246 @@ class BpjsVclaimController extends Controller
         dd($getSep);
     }
 
-    public function postPengajuanSep()
+    public function getDokter($param)
     {
-        $getSep = $this->requestPostBpjs('Sep/pengajuanSEP');
+        $getSep = $this->requestGetBpjs('referensi/dokter/' . $param);
         dd($getSep);
+    }
+
+    public function getDpjpPoli(Request $request)
+    {
+        if ($request->poli_bpjs=="IGD") {
+            $getDPJP = $this->requestGetBpjs('/referensi/dokter/pelayanan/1/tglPelayanan/' . $request->tglSep . '/Spesialis/' . $request->poli_bpjs);
+        } else {
+            $getDPJP = $this->requestGetBpjs('/referensi/dokter/pelayanan/2/tglPelayanan/' . $request->tglSep . '/Spesialis/' . $request->poli_bpjs);
+        }
+        return response()->json($getDPJP);
+    }
+
+    public function getSep($param)
+    {
+        $getData = $this->requestGetBpjs('/monitoring/HistoriPelayanan/NoKartu/' . $param . '/tglMulai/2021-01-02/tglAkhir/' . date('Y-m-d'));
+        if ($getData["code"]==200) {
+            $result =   '<table class="table table-striped table-bordered">
+                            <tr>
+                                <th>No. SEP</th>
+                                <th>Tgl. SEP</th>
+                                <th>Faskes</th>
+                                <th>Diagnosa</th>
+                            </tr>';
+            for ($i=0; $i < count($getData['data']['histori']); $i++) {
+                $result .=  '<tr>
+                                <td>' . $getData['data']['histori'][$i]['noSep'] .  '</td>
+                                <td>' . $getData['data']['histori'][$i]['tglSep'] .  '</td>
+                                <td>' . $getData['data']['histori'][$i]['ppkPelayanan'] .  '</td>
+                                <td>' . $getData['data']['histori'][$i]['diagnosa'] .  '</td>
+                            </tr>';
+            }
+            $result .= '</table>';
+
+            return $result;
+        } else {
+
+        }
+        return $getData;
+    }
+
+    public function checkSep($param)
+    {
+        $cekSEP = $this->requestGetBpjs('SEP/' . $param);
+        if ($cekSEP['code'] != '200') {
+            $response = array(
+                'status' => false,
+                'message' => $cekSEP['message'],
+                'note' => '',
+            );
+        } else {
+            $response = array(
+                'status' => true,
+                'message' => $cekSEP['message'],
+                'note' => '',
+                'data' => $cekSEP['data']
+            );
+        }
+        return response()->json($response);
+    }
+
+    public function updateSep(Request $request)
+    {
+        $updated = $this->bpjsVclaimService->updateBpjsVclaim($request);
+        if ($updated['code'] == '201') {
+            $response = array(
+                'status' => false,
+                'message' => 'Data gagal diedit',
+                'note' => $updated['message'],
+                'data' => $updated
+            );
+        } else {
+            $response = array(
+                'status' => true,
+                'message' => 'data berhasil diedit',
+                'note' => '',
+                'data' => $updated
+            );
+        }
+        return response()->json($response);
+    }
+
+    public function deleteSep(Request $request)
+    {
+        $deleted = $this->bpjsVclaimService->deleteBpjsVclaim($request);
+        if ($deleted['code'] == '200') {
+            $response = array(
+                'status' => true,
+                'message' => 'Data SEP berhasil dihapus.',
+                'note' => 'Halaman akan kami lanjutkan ke Halaman kunjungan pasien Bpjs',
+                'data' => $deleted
+            );
+
+        } else {
+            $response = array(
+                'status' => false,
+                'message' => 'Data SEP gagal dihapus.',
+                'note' => $deleted['message'],
+                'data' => $deleted
+            );
+        }
+        return response()->json($response);
+    }
+
+    public function printSep($param)
+    {
+        $rujukan = null;
+        $sep = $this->requestGetBpjs('SEP/' . $param);
+        if ($sep['code'] == '200') {
+            $data = $sep['data'];
+            $data['rujukan'] = $rujukan;
+            if ($data['kontrol']['noSurat'] != null) {
+                $rujukan = $this->requestGetBpjs('RencanaKontrol/noSep/' . $param)['data'];
+                $data['diagnosa'] = $rujukan['diagnosa'];
+                $data['rujukan']['provPerujuk'] = $rujukan['provPerujuk']['nmProviderPerujuk'];
+                $data['rujukan']['poli'] = $rujukan['poli'];
+            } elseif ($data['noRujukan'] != "") {
+                $rujukan = $this->requestGetBpjs('Rujukan/' . $data['noRujukan'])['data']['rujukan'];
+                $data['diagnosa'] = $rujukan['diagnosa']['kode'] . ' - ' . $rujukan['diagnosa']['nama'];
+                $data['rujukan']['provPerujuk'] = $rujukan['provPerujuk']['nama'];
+                $data['rujukan']['poli'] = $rujukan['poliRujukan']['nama'];
+            }
+            $filename = "sep_" . $data['noSep'] . ".pdf";
+            $content        = view('pages.printTemplate.print_bpjs_sep', $data)->render();
+            $html2pdf       = new Html2Pdf('P', 'A4', 'en');
+            ob_end_clean();
+            $html2pdf->writeHTML($content);
+            $html2pdf->output($filename);
+        } else {
+            return '<center><h3 style="padding-top: 100px;">' . $sep['message'] . '</h3></center>';
+        }
+    }
+
+    public function deleteSepManual($param)
+    {
+        $requestBody = array(
+            "request" => array(
+                "t_sep" => array(
+                    "noSep" => $param,
+                    "user" => env('BPJS_CONS_ID')
+                )
+            )
+        );
+
+        $deleteSep = $this->requestDeleteBpjs('/SEP/2.0/delete', $requestBody);
+        dd($deleteSep);
     }
 
     public function getSignature()
     {
         $getData = $this->checkIgnature();
         dd($getData);
+    }
+
+    public function postPengajuanSep(Request $request)
+    {
+        $requestBody = array(
+            "request" => array(
+                "t_sep" => array(
+                    "noKartu" => $request->noKartu,
+                    "tglSep" => date('Y-m-d', strtotime($request->tglSep)),
+                    "jnsPelayanan" => $request->jnsPelayanan,
+                    "jnsPengajuan" => "1",
+                    "keterangan" => $request->keterangan,
+                    "user" => env('BPJS_CONS_ID')
+                )
+            )
+        );
+
+        $responsePost = $this->requestPostBpjs('Sep/pengajuanSEP', $requestBody);
+
+        if ($responsePost['code']==200) {
+            $response = array(
+                'status'        => true,
+                'message'       => $responsePost['data'],
+                'data'          => ''
+            );
+        } else {
+            $response = array(
+                'status'        => false,
+                'message'       => $responsePost['message'],
+                'data'          => ''
+            );
+        };
+
+        return response()->json($response);
+    }
+
+    public function checkPasienByNik($nik)
+    {
+        $dataPasien = Pasien::where('ktp', $nik)
+            ->with(['ras', 'pasien_jenis', 'pasien_pendidikan', 'pasien_pekerjaan'])
+            ->first();
+        return $dataPasien;
+    }
+
+    public function kunjungan(Request $request)
+    {
+        $data = BpjsSep::where('tglSep', '>=', date('Y-m-d', strtotime($request->tanggal_awal)))
+            ->where('tglSep', '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))
+            ->where('status', 'Aktif')
+            ->with('pendaftaran')
+            ->with('pendaftaran.pasien');
+        return Datatables::of($data)
+            ->addColumn(
+                'action',
+                function ($data) {
+                    return  '<a href="/kunjunganBpjs/dataDetail/' . $data->id . '" class="btn btn-xs btn-round btn-success">
+                            <i class="la flaticon-search-2"></i>
+                        </a>';
+                }
+            )
+            ->rawColumns(['action'])
+            ->addIndexColumn()
+            ->make(true);
+    }
+
+    public function dataDetail(int $idSep = 0)
+    {
+        $data['sep'] = BpjsSep::where('id', $idSep)->first();
+        return view('pages.kunjungan.form_kunjungan_pasien_bpjs', $data);
+    }
+
+    public function dataApi(Request $request)
+    {
+        $getData = $this->bpjsVclaimService->getListSepKunjungan($request);
+        if ($getData['code']==200) {
+            $data['data'] = $getData['data']['sep'];
+            return view('bpjs.rows_data_sep', $data);
+        } else {
+            return '<tr><td colspan="6" class="text-center">Data Tidak Ditemukan.</td></tr>';
+        };
+    }
+
+    public function getTest()
+    {
+        $getTest = $this->requestGetBpjs('Rujukan/Keluar/0173R0430422B000012');
+        dd($getTest);
     }
 }

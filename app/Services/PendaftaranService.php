@@ -50,6 +50,7 @@ class PendaftaranService
     protected $radiologiService;
     protected $farmasiService;
     protected $billingService;
+    protected $bpjsVclaimService;
 
     public function __construct(
         RiwayatPasienRepository $riwayatPasienRepository,
@@ -63,7 +64,8 @@ class PendaftaranService
         KlinikIntegrasiService $klinikIntegrasiService,
         RadiologiService $radiologiService,
         FarmasiService $farmasiService,
-        BillingService $billingService
+        BillingService $billingService,
+        BpjsVclaimService $bpjsVclaimService
     ) {
         $this->riwayatPasienRepository  = $riwayatPasienRepository;
         $this->igdService               = $igdService;
@@ -77,6 +79,7 @@ class PendaftaranService
         $this->radiologiService         = $radiologiService;
         $this->farmasiService           = $farmasiService;
         $this->billingService           = $billingService;
+        $this->bpjsVclaimService        = $bpjsVclaimService;
     }
 
     /**
@@ -136,9 +139,12 @@ class PendaftaranService
             } else if ($request->unit_id) {
                 $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->unit_id, $information, $userId, $request->pasienType);
                 $unitId = $request->unit_id;
-            } else if ($request->rawat_inap) {
-                $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->rawat_inap, $information, $userId, $request->pasienType);
-                $unitId = $request->rawat_inap;
+            } else if ($request->instalasi_id==3) {
+            // } else if ($request->rawat_inap) {
+                // $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->rawat_inap, $information, $userId, $request->pasienType);
+                $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, 19, $information, $userId, $request->pasienType);
+                // $unitId = $request->rawat_inap;
+                $unitId = 19;
             } else if ($request->klinik_integrasi) {
                 $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->klinik_integrasi, $information, $userId, $request->pasienType);
                 $unitId = $request->klinik_integrasi;
@@ -153,6 +159,9 @@ class PendaftaranService
             }
         }
 
+        $createdSep = $this->bpjsVclaimService->createBpjsVclaim($pendaftaranId, 'NomorRm', $request);
+
+        // throw new Exception("Test error boss", 1);
         switch ($request->instalasi_id) {
             case PendaftaranService::INSTALASI_IGD:
                 $this->igdService->createLogIgd($pendaftaranId, $request->igd_type, Auth::user()->id, $pasienId, $request->keluhan, $unitId);

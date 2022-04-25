@@ -24,9 +24,12 @@ class LogPendaftaran extends Model
         'instalasi_id',
         'unit_id',
         'information',
-        'referensi_id',  // Digunakan untuk identifikasi ID Transaksi pada Klinik Integrasi (API)
+        'referensi_id', // Digunakan untuk identifikasi ID Transaksi pada Klinik Integrasi (API)
         'dokter_eksternal_id',
-        'faskes_eksternal_id'
+        'faskes_eksternal_id',
+        'noSep',        // ini digunakan untuk keperluan BPJS
+        'noKartu',      // ini digunakan untuk keperluan BPJS
+        'sep_bpjs_id'   // ini digunakan untuk keperluan BPJS
     ];
 
     protected $appends = ['tanggal'];
@@ -118,5 +121,15 @@ class LogPendaftaran extends Model
     public function log_rekam_medis()
     {
         return $this->hasMany('App\LogRekamMedis', 'log_pendaftaran_id', 'id')->orderBy('id', 'asc');
+    }
+
+    public function faskesEksternal()
+    {
+        return $this->belongsTo('App\MasterFaskesEksternal', 'faskes_eksternal_id', 'id');
+    }
+
+    public function dokterEksternal()
+    {
+        return $this->belongsTo('App\MasterDokterEksternal', 'dokter_eksternal_id', 'id');
     }
 }
