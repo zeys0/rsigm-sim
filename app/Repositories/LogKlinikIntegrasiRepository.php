@@ -11,8 +11,8 @@ class LogKlinikIntegrasiRepository implements LogRepository
     /**
      * Ambil data log Rawat Inap
      *
-     * @param int $klinikIntegrasiId 
-     * 
+     * @param int $klinikIntegrasiId
+     *
      * @return mixed
      */
     public function get(int $klinikIntegrasiId)
@@ -23,18 +23,16 @@ class LogKlinikIntegrasiRepository implements LogRepository
     public function getLog()
     {
         if(Auth()->user()->tipe == 'Mahasiswa') {
-            return LogKlinikIntegrasi::select('log_klinik_integrasi.id','log_klinik_integrasi.created_at','log_pendaftaran_id','user_id','mahasiswa_id','pasien_id')
-                ->with('pasien:id,nama,nomor_rm,kelamin')
+            return LogKlinikIntegrasi::with('pasien:id,nama,nomor_rm,kelamin')
                 ->with('pendaftaran:id,nomor_pendaftaran')
                 ->with('mahasiswa:id,name,username')
                 ->where('mahasiswa_id', '=', Auth()->user()->id)
-                ->where('status', '=', 'Ready')->get();
+                ->where('status', '=', 'Ready');
         } else {
-            return LogKlinikIntegrasi::select('log_klinik_integrasi.id','log_klinik_integrasi.created_at','log_pendaftaran_id','user_id','mahasiswa_id','pasien_id')
-                ->with('pasien:id,nama,nomor_rm,kelamin')
+            return LogKlinikIntegrasi::with('pasien:id,nama,nomor_rm,kelamin')
                 ->with('pendaftaran:id,nomor_pendaftaran')
                 ->with('mahasiswa:id,name,username')
-                ->where('status', '=', 'Ready')->get();
+                ->where('status', '=', 'Ready');
         }
     }
 
@@ -71,7 +69,7 @@ class LogKlinikIntegrasiRepository implements LogRepository
      * @param string|null $information
      * @param int|null    $dokterId
      * @param string|null $status
-     *  
+     *
      * @return none
      */
     public function update(int $logKlinikIntegrasi, ?string $information, ?int $dokterId, ?string $status = StatusTransaksi::READY)
@@ -98,7 +96,7 @@ class LogKlinikIntegrasiRepository implements LogRepository
      */
     public function getInRange($startDate, $endDate)
     {
-        
+
         return LogKlinikIntegrasi::where(
             DB::raw('LEFT(`log_klinik_integrasi`.`datetime`, 10)'),
             '>=',
@@ -117,7 +115,7 @@ class LogKlinikIntegrasiRepository implements LogRepository
             )
             ->with('pasien:id,nomor_rm,nama,kelamin')
             ->with('dokter:id,name')
-            ->with('pendaftaran:id,nomor_pendaftaran'); 
+            ->with('pendaftaran:id,nomor_pendaftaran');
     }
 
     public function importData($pendaftaranId, $data)

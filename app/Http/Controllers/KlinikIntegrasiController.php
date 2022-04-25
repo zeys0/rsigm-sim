@@ -26,19 +26,18 @@ class KlinikIntegrasiController extends Controller
     public function index()
     {
         $data['app'] = $this->app;
-        
+
         return view('pages.klinik_integrasi.trasaction_klinik_integrasi', $data);
     }
 
     public function getLogKlinikIntegrasi(Request $request, LogKlinikIntegrasiRepository $logKlinikIntegrasiRepository, DatatableService $datatableService)
     {
-        
         $data = $logKlinikIntegrasiRepository->getLog();
 
         return $datatableService->logTransaction(
             $data,
             function ($datum) {
-                return url('/pendaftaran/' . $datum->log_pendaftaran_id); 
+                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
             }
         );
     }
@@ -46,7 +45,7 @@ class KlinikIntegrasiController extends Controller
     public function list(Request $request, DatatableService $datatableService, LogKlinikIntegrasiRepository $logKlinikIntegrasiRepository)
     {
         $data = $logKlinikIntegrasiRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir);
-        
+
         return $datatableService->logTransaction(
             $data,
             function ($datum) {
@@ -90,38 +89,38 @@ class KlinikIntegrasiController extends Controller
             ->with('masterSpesialisTindakan')->get();
         return DataTables::of($dataHalamanSpesialis)
             ->addColumn(
-                'action', 
+                'action',
                 function ($data) {
                     return     '<div class="btn-group">
-                                <button type="button" id="btn-ubah" class="btn btn-xs btn-warning" 
-                                    data-id="'      . $data->id               . '" 
-                                    data-kode="'      . $data->kode               . '" 
-                                    data-nama="'      . $data->nama               . '" 
-                                    data-namatindakan="'      . $data->nama_tindakan               . '" 
-                                    ><i class="icon-note"></i></button> 
-                                <button id="btn-hapus" class="btn btn-xs btn-danger" 
-                                    data-id="'      . $data->id               . '" 
-                                    ><i class="icon-trash"></i></button>  
+                                <button type="button" id="btn-ubah" class="btn btn-xs btn-warning"
+                                    data-id="'      . $data->id               . '"
+                                    data-kode="'      . $data->kode               . '"
+                                    data-nama="'      . $data->nama               . '"
+                                    data-namatindakan="'      . $data->nama_tindakan               . '"
+                                    ><i class="icon-note"></i></button>
+                                <button id="btn-hapus" class="btn btn-xs btn-danger"
+                                    data-id="'      . $data->id               . '"
+                                    ><i class="icon-trash"></i></button>
                             </div>';
                 }
-            ) 
+            )
             ->addIndexColumn()
             ->make(true);
     }
 
     public function storeHalaman(Request $request)
-    {  
+    {
         $this->validate(
-            $request, 
+            $request,
             [
                 'kode' => 'required|unique:master_spesialis,kode',
-                'nama' => 'required',        
+                'nama' => 'required',
             ]
         );
 
         try {
-            
-            DB::beginTransaction(); 
+
+            DB::beginTransaction();
             $masterSpesialisId = MasterSpesialis::create(
                 [
                     'kode'       => $request->kode,
@@ -130,7 +129,7 @@ class KlinikIntegrasiController extends Controller
                 ]
             )->id;
 
-            for ($i=0; $i<count($request->tindakanList); $i++) { 
+            for ($i=0; $i<count($request->tindakanList); $i++) {
                 MasterSpesialisTindakan::create(
                     [
                         'master_spesialis_id' => $masterSpesialisId,
@@ -143,7 +142,7 @@ class KlinikIntegrasiController extends Controller
                 'status' => true,
                 'message' => 'Berhasil menyimpan data'
             ];
-        } catch(\Exception $e) {            
+        } catch(\Exception $e) {
             DB::rollback();
             $response = [
                 'status' => false,
@@ -164,11 +163,11 @@ class KlinikIntegrasiController extends Controller
             MasterSpesialisTindakan::where('master_spesialis_id', $request->id)->delete();
             MasterSpesialis::where('id', $request->id)->update(
                 [
-                    'kode' => $request->kode, 
+                    'kode' => $request->kode,
                     'nama' => $request->nama
                 ]
             );
-            for ($i=0; $i<count($request->tindakanList); $i++) { 
+            for ($i=0; $i<count($request->tindakanList); $i++) {
                 MasterSpesialisTindakan::create(
                     [
                         'master_spesialis_id' => $request->id,
@@ -198,7 +197,7 @@ class KlinikIntegrasiController extends Controller
         $data = MasterSpesialisTindakan::where('master_spesialis_id', $request->id)->get('master_tindakan_id');
         $result = [
             'data' => $data
-        ]; 
+        ];
 
         return response()->json($result);
     }
@@ -206,8 +205,8 @@ class KlinikIntegrasiController extends Controller
     public function deleteHalaman(Request $request)
     {
         try {
-            
-            DB::beginTransaction(); 
+
+            DB::beginTransaction();
             MasterSpesialis::where('id', $request->id)->delete();
             MasterSpesialisTindakan::where('master_spesialis_id', $request->id)->delete();
 
@@ -216,7 +215,7 @@ class KlinikIntegrasiController extends Controller
                 'status' => true,
                 'message' => 'Berhasil menghapus data'
             ];
-        } catch(\Exception $e) {            
+        } catch(\Exception $e) {
             DB::rollback();
             DB::rollback();
             $response = [
