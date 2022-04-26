@@ -17,8 +17,8 @@ class RawatInapRepository implements LogRepository
     /**
      * Ambil data log Rawat Inap
      *
-     * @param int $rawatInapId 
-     * 
+     * @param int $rawatInapId
+     *
      * @return mixed
      */
     public function get(int $rawatInapId)
@@ -36,7 +36,7 @@ class RawatInapRepository implements LogRepository
      */
     public function getInRange($startDate, $endDate)
     {
-        
+
         return LogRawatInap::where(
             DB::raw('LEFT(`log_rawat_inap`.`datetime`, 10)'),
             '>=',
@@ -56,7 +56,7 @@ class RawatInapRepository implements LogRepository
             ->with('pasien')
             ->with('dokter')
             ->with('kamar.kamar_type')
-            ->with('pendaftaran:id,nomor_pendaftaran'); 
+            ->with('pendaftaran:id,nomor_pendaftaran');
     }
 
     public function getInRangeWithStatusFilter($startDate, $endDate, $status_finalisasi, $pasienId)
@@ -83,7 +83,7 @@ class RawatInapRepository implements LogRepository
                 'pasien_id'             => $pasienId,
                 'information'           => json_encode(array()),
                 'status'                => StatusTransaksi::READY,
-                ], 
+                ],
                 $detail
             )
         );
@@ -95,7 +95,7 @@ class RawatInapRepository implements LogRepository
      * @param int         $logRadiologiId
      * @param string|null $information
      * @param int|null    $dokterId
-     * 
+     *
      * @return none
      */
     public function update(int $logRadiologiId, ?string $information, ?int $dokterId)
@@ -112,10 +112,10 @@ class RawatInapRepository implements LogRepository
     public function insertTindakan($dataTindakan ,$masterTarif, $tarif_jenis_id)
     {
         DB::beginTransaction();
-        $pph = ($masterTarif->jasa_medis * $dataTindakan['jumlah']) / 2 * 0.05;
+        $pph = ($masterTarif->jasa_medis) / 2 * 0.05;
         try {
             $LogTindakanId  = LogTindakan::create(
-                [ 
+                [
                     'log_type'          => 'Rawat Inap',
                     'log_table'         => 'log_rawat_inap',
                     'log_pendaftaran_id'=> $dataTindakan['log_pendaftaran_id'],
@@ -124,21 +124,21 @@ class RawatInapRepository implements LogRepository
                     'pasien_id'         => $dataTindakan['pasien_id'],
                     'tarif_jenis_id'    => $tarif_jenis_id,
                     'keterangan'        => $dataTindakan['keterangan_tindakan'],
-                    'kode_tindakan'     => $masterTarif->master_tindakan->kode_tindakan, 
-                    'nama_tindakan'     => $masterTarif->master_tindakan->tindakan, 
+                    'kode_tindakan'     => $masterTarif->master_tindakan->kode_tindakan,
+                    'nama_tindakan'     => $masterTarif->master_tindakan->tindakan,
                     'nama_tarif_jenis'  => $masterTarif->jenis_tarif->nama_tarif_jenis,
                     'fixed_cost'        => $masterTarif->fixed_cost,
                     'variable_cost'     => $masterTarif->variable_cost ,
-                    'total_cost'        => $masterTarif->total_cost,  
-                    'laba'              => $masterTarif->laba, 
-                    'harga_jual'        => $masterTarif->harga_jual, 
-                    'jasa_medis'        => $masterTarif->jasa_medis, 
+                    'total_cost'        => $masterTarif->total_cost,
+                    'laba'              => $masterTarif->laba,
+                    'harga_jual'        => $masterTarif->harga_jual,
+                    'jasa_medis'        => $masterTarif->jasa_medis,
                     'pph_pr'            => 0.05,
-                    'pph_rp'            => $pph, 
+                    'pph_rp'            => $pph,
                     'tarif'             => $masterTarif->tarif,
-                    'tarif_pembulatan'  => $masterTarif->tarif_pembulatan, 
-                    'jumlah'            => $dataTindakan['jumlah'], 
-                    'total_tarif'       => $dataTindakan['biaya_tindakan'], 
+                    'tarif_pembulatan'  => $masterTarif->tarif_pembulatan,
+                    'jumlah'            => $dataTindakan['jumlah'],
+                    'total_tarif'       => $dataTindakan['biaya_tindakan'],
                     'user_id'           => Auth::user()->id
 
                 ]
@@ -154,7 +154,7 @@ class RawatInapRepository implements LogRepository
                     ]
                 );
 
-        
+
             for ($i = 0; $i < count($dataTindakan['tenaga_medis_id']); $i++) {
                 $tes =  LogTindakanKaryawan::create(
                     [
@@ -204,8 +204,8 @@ class RawatInapRepository implements LogRepository
     {
         DB::update("UPDATE kamar SET status_kamar='Ready';");
         DB::update(
-            "UPDATE kamar SET status_kamar='Not Ready' 
-            WHERE id IN 
+            "UPDATE kamar SET status_kamar='Not Ready'
+            WHERE id IN
                 (
                     SELECT kamar_id FROM log_rawat_inap WHERE status='Ready'
                 );"
