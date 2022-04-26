@@ -433,6 +433,8 @@ Route::group(
 
                         Route::get('getTindakanDetailByID', 'TindakanController@getTindakanById');
                         Route::post('updateTindakanDetailByID', 'TindakanController@updateDiskonLogTindakanByID');
+
+                        Route::post('insertPembayaran', 'BillingController@insertPembayaran');
                     }
                 );
 

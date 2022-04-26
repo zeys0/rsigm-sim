@@ -202,7 +202,7 @@
               {{ number_format($logPendaftaran->logBilling->pembayaran_diskon) }}</td>
       </tr>
       <tr>
-          <td style="width: 150px; text-align: right; padding: 4px;">Grand Total</td>
+          <td style="width: 150px; text-align: right; padding: 4px;">Total Tagihan</td>
           <td style="width: 6px; text-align: right; padding: 4px;">:</td>
           <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
               {{ number_format($logPendaftaran->logBilling->pembayaran_bersih) }}</td>
@@ -211,13 +211,19 @@
           <td style="width: 150px; text-align: right; padding: 4px;">Bayar</td>
           <td style="width: 6px; text-align: right; padding: 4px;">:</td>
           <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
-              {{ number_format($logPendaftaran->logBilling->pembayaran_tunai) }}</td>
+              {{ number_format($logPendaftaran->logBilling->total_bayar) }}</td>
+      </tr>
+      <tr>
+        <td style="width: 150px; text-align: right; padding: 4px;">Sisa Tagihan</td>
+        <td style="width: 6px; text-align: right; padding: 4px;">:</td>
+        <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
+          {{ number_format($logPendaftaran->logBilling->pembayaran_bersih - $logPendaftaran->logBilling->total_bayar) }}</td>
       </tr>
       <tr>
           <td style="width: 150px; text-align: right; padding: 4px;">Kembali</td>
           <td style="width: 6px; text-align: right; padding: 4px;">:</td>
           <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
-              {{ number_format($logPendaftaran->logBilling->pembayaran_tunai - $logPendaftaran->logBilling->pembayaran_bersih) }}
+              {{ number_format($logPendaftaran->logBilling->total_bayar - $logPendaftaran->logBilling->pembayaran_bersih < 0 ?? 0) }}
           </td>
       </tr>
   </table>

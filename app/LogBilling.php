@@ -25,6 +25,8 @@ class LogBilling extends Model
         'pembayaran_tunai',
         'pembayaran_keterangan',
         'pembayaran_status',
+        'total_bayar',
+        'status',
         'user_id',
         'pasien_type'
     ];
