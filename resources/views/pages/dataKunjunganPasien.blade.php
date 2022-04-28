@@ -98,6 +98,7 @@
                                     <th style="text-align: center; vertical-align: middle;">No</th>
                                     <th style="text-align: center; vertical-align: middle;">No Pendaftaran</th>
                                     <th style="text-align: center; vertical-align: middle;">Tanggal</th>
+                                    <th style="text-align: center; vertical-align: middle;">Tipe</th>
                                     <th style="text-align: center; vertical-align: middle;">Nomor RM</th>
                                     <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
                                     <th style="text-align: center; vertical-align: middle;">Instalasi</th>

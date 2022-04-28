@@ -6,12 +6,16 @@
       'name' => $formItem['name'] ?? null,
       'placeholder' => $formItem['placeholder'] ?? null,
       'value' => isset($formItem['name']) ? ($data[$formItem['name']] ?? '') : $data,
-      'readonly' => $logRekamMedis['status'] === 'Done' || isset($formItem['readonly']) ? true : false,
+      'readonly' => (isset($logRekamMedis) ? ($logRekamMedis['status'] === 'Done' || isset($formItem['readonly']) ? true : false) : false),
       'options' => $formItem['options'] ?? null,
       'unit' => $formItem['unit'] ?? null,
       'checkboxEtcName' => $formItem['checkboxEtcName'] ?? null,
       'multiple' => $formItem['multiple'] ?? null,
       'class' => $formItem['class'] ?? null,
+      'width' => $formItem['width'] ?? null,
+      'height' => $formItem['height'] ?? null,
+      'image' => $formItem['image'] ?? null,
+
     ])
   @endforeach
 </div>

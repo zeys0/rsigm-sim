@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Auth;
 Auth::routes();
 
 Route::get('/', 'HomeController@home');
-Route::get('/createSignatureApiBpjs', 'BpjsVclaimController@getSignature');
+Route::get('/testBpjs', 'BpjsVclaimController@getTest');
 
 Route::prefix('pendaftaranOnline')->group(
     function () {
@@ -43,7 +43,7 @@ Route::post('readNotification', 'NotificationController@read');
 Route::group(
     ['middleware' => 'auth'],
     function () {
-        Route::get('labDental/{id}', 'LabDentalController@detailLabDental');
+        // Route::get('labDental/{id}', 'LabDentalController@detailLabDental');
 
         Route::prefix('logRekamMedis')->group(
             function () {
@@ -52,8 +52,10 @@ Route::group(
                 Route::post('/update', 'LogRekamMedisController@update');
                 Route::post('/create', 'LogRekamMedisController@store');
                 Route::get('detail/{id}', 'LogRekamMedisController@show');
-                // Route::get('antrianUnit/{id}', 'LogRekamMedisController@show');
                 Route::get('/{id}', 'LogRekamMedisController@index');
+                Route::get('/unit/{id_unit}', 'LogRekamMedisController@kunjunganPerUnit');
+                Route::post('/unit/kunjunganDataPerUnit', 'LogRekamMedisController@kunjunganDataPerUnit');
+                Route::get('/unit/detail/{id}', 'LogRekamMedisController@showUnit');
             }
         );
 
@@ -124,7 +126,8 @@ Route::group(
             }
         );
 
-        Route::post('/labDental/pendaftaran', 'LogRekamMedisController@store');
+        Route::post('labDental/pendaftaran', 'LogRekamMedisController@store');
+        Route::get('labDental/getFormOrder', 'LogRekamMedisController@getFormOrder');
         Route::view('labDentalDashboard', 'dashboard_lab_dental');
 
         Route::group(
@@ -430,6 +433,8 @@ Route::group(
 
                         Route::get('getTindakanDetailByID', 'TindakanController@getTindakanById');
                         Route::post('updateTindakanDetailByID', 'TindakanController@updateDiskonLogTindakanByID');
+
+                        Route::post('insertPembayaran', 'BillingController@insertPembayaran');
                     }
                 );
 
@@ -444,7 +449,7 @@ Route::group(
                     function () {
                         Route::get('/', 'PendaftaranController@index');
                         Route::get('form', 'PendaftaranController@formPendaftaran');
-                        Route::post('store', 'PendaftaranController@dataPendaftaranPasien');
+                        Route::post('data', 'PendaftaranController@dataPendaftaranPasien');
                         Route::post('create', 'PendaftaranController@createPendaftaranPasien');
                         Route::post('createLuar', 'PendaftaranController@createPendaftaranPasienLuar');
                         Route::get('checkKtp', 'PendaftaranController@validasiKtp');
@@ -604,6 +609,7 @@ Route::group(
             function () {
                 Route::get('', 'RujukanController@index');
                 Route::post('create', 'RujukanController@createRujukan');
+                Route::post('createLabDental', 'RujukanController@createRujukanLabDental');
                 Route::post('update', 'RujukanController@update');
                 Route::get('delete', 'RujukanController@delete');
             }
@@ -749,14 +755,14 @@ Route::group(
             }
         );
 
-        Route::prefix('labDental')->group(
-            function () {
-                Route::get('', 'LabDentalController@index');
-                Route::post('store', 'LabDentalController@getLogLabDental');
-                Route::post('update', 'LabDentalController@update');
-                Route::post('delete_resep', 'LabDentalController@deleteResep');
-            }
-        );
+        // Route::prefix('labDental')->group(
+        //     function () {
+        //         Route::get('', 'LabDentalController@index');
+        //         Route::post('store', 'LabDentalController@getLogLabDental');
+        //         Route::post('update', 'LabDentalController@update');
+        //         Route::post('delete_resep', 'LabDentalController@deleteResep');
+        //     }
+        // );
 
         Route::group(
             ['prefix' => 'dgm'],
@@ -827,12 +833,69 @@ Route::group(
         Route::prefix('bpjsService')->group(
             function () {
                 Route::get('cariSep/{param}', 'BpjsVclaimController@getCariSep');
-                Route::get('cariDiagnosa/{param}', 'BpjsVclaimController@getDiagnosa');
+                Route::get('cariPeserta/{param}', 'BpjsVclaimController@getCariPeserta');
+                Route::get('cariListRujukanPeserta/{param}', 'BpjsVclaimController@getListRujukan');
+
+                // Referensi
+                Route::get('cariDiagnosa', 'BpjsReferensiController@getDiagnosa');
+                Route::get('cariFaskes', 'BpjsReferensiController@getFaskes');
+                Route::get('cariPoli', 'BpjsReferensiController@getPoli');
+
                 Route::get('cariPropinsi', 'BpjsVclaimController@getPropinsi');
                 Route::get('cariKabupaten/{param}', 'BpjsVclaimController@getKabupaten');
                 Route::get('cariKecamatan/{param}', 'BpjsVclaimController@getKecamatan');
+                Route::get('cariDokter/{param}', 'BpjsVclaimController@getDokter');
+                Route::get('cariDpjp', 'BpjsVclaimController@getDpjp');
+                Route::get('cariDpjpPoli', 'BpjsVclaimController@getDpjpPoli');
+                Route::get('cariSepPeserta/{param}', 'BpjsVclaimController@getSep');
+                Route::get('checkSep/{param}', 'BpjsVclaimController@checkSep');
+                Route::get('printSep/{param}', 'BpjsVclaimController@printSep');
+                Route::put('updateSep', 'BpjsVclaimController@updateSep');
+                Route::get('deleteSepPeserta', 'BpjsVclaimController@deleteSep');
+                Route::get('deleteSepPesertaManual/{param}', 'BpjsVclaimController@deleteSepManual');
 
-                Route::get('checkpengajuanSep', 'BpjsVclaimController@postPengajuanSep');
+                Route::post('pengajuanSep', 'BpjsVclaimController@postPengajuanSep');
+                Route::get('/signature', 'BpjsVclaimController@getSignature');
+
+                Route::view('sep/laporan', 'bpjs.data_sep');
+                Route::get('sep/laporan/data', 'BpjsVclaimController@dataApi');
+
+
+                Route::prefix('rujukan')->group(
+                    function () {
+                        Route::get('form/{idPendaftaran}/{noSep}', 'BpjsRujukanController@index');
+                        Route::post('create', 'BpjsRujukanController@create');
+                        // Route::get('cariDpjp', 'BpjsVclaimRencanaKontrolController@getDpjp');
+                        // Route::post('insert', 'BpjsVclaimRencanaKontrolController@create');
+                        Route::put('update', 'BpjsRujukanController@update');
+                        Route::get('getDetail', 'BpjsRujukanController@getDetail');
+                        Route::post('delete', 'BpjsRujukanController@delete');
+                        Route::get('print/{param}', 'BpjsRujukanController@print');
+                        Route::view('laporan', 'bpjs.data_rujukan');
+                        Route::get('laporan/data', 'BpjsRujukanController@dataApi');
+                    }
+                );
+            }
+        );
+
+        Route::prefix('kunjunganBpjs')->group(
+            function () {
+                Route::view('/', 'pages.kunjungan.kunjungan_pasien_bpjs');
+                Route::post('data', 'BpjsVclaimController@kunjungan');
+                Route::post('hapus', 'KunjunganController@delete');
+                Route::get('dataDetail/{id?}', 'BpjsVclaimController@dataDetail');
+
+                Route::prefix('rencanaKontrol')->group(
+                    function () {
+                        Route::get('cariDpjp', 'BpjsVclaimRencanaKontrolController@getDpjp');
+                        Route::post('insert', 'BpjsVclaimRencanaKontrolController@create');
+                        Route::put('update', 'BpjsVclaimRencanaKontrolController@update');
+                        Route::post('delete', 'BpjsVclaimRencanaKontrolController@delete');
+                        Route::get('print', 'BpjsVclaimRencanaKontrolController@print');
+                        Route::view('laporan', 'bpjs.data_rencana_kontrol');
+                        Route::get('laporan/data', 'BpjsVclaimRencanaKontrolController@dataApi');
+                    }
+                );
             }
         );
     }

@@ -36,12 +36,24 @@ class KunjunganController extends Controller
 
         if ($pasienType != 'all') {
             $dataPendaftaranPasien = LogPendaftaran::whereDate('datetime', '>=', $tanggalAwal)
-                ->whereDate('datetime','<=', $tanggalAkhir)
+                ->whereDate('datetime', '<=', $tanggalAkhir)
                 ->where('pasien_type', $pasienType)
+                ->whereIn(
+                    'id',
+                    function ($query) {
+                        $query->select('log_pendaftaran_id')->from('riwayat_pasien');
+                    }
+                )
                 ->with(['pasien', 'master_instalasi']);
         } else {
             $dataPendaftaranPasien = LogPendaftaran::whereDate('datetime', '>=', $tanggalAwal)
-                ->whereDate('datetime','<=', $tanggalAkhir)
+                ->whereDate('datetime', '<=', $tanggalAkhir)
+                ->whereIn(
+                    'id',
+                    function ($query) {
+                        $query->select('log_pendaftaran_id')->from('riwayat_pasien');
+                    }
+                )
                 ->with(['pasien', 'master_instalasi']);
         }
 
