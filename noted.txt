@@ -93,6 +93,15 @@ UPDATE log_rekam_medis SET master_form='igd-dental-3' WHERE tipe='IGD - Dental';
 UPDATE log_rekam_medis SET master_form='igd-umum-3' WHERE tipe='IGD - Umum';
 
 
+## UPDATE HAPUS LOG_SPESIALIS PADA KUNJUNGAN YANG SUDAH TERHAPUS
+
+UPDATE log_spesialis ls
+INNER JOIN log_pendaftaran lp
+ON lp.id = ls.log_pendaftaran_id
+SET ls.deleted_at = now()
+WHERE lp.deleted_at IS NOT NULL
+
+
 ## BILLING PEMBAYARAN
 
 # Migrasi Pembayaran LogBilling ke LogBillingBayar
