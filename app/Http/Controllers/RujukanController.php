@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\CreateRujukanRequest;
 use App\LogRekamMedis;
+use App\MasterTarif;
 use App\MasterUnit;
+use App\Repositories\LogTindakanRepository;
 use App\Repositories\RujukanRepository;
 use App\Services\IgdService;
 use App\Services\PendaftaranService;
@@ -22,7 +24,8 @@ class RujukanController extends Controller
         IgdService $igdService,
         PendaftaranService $pendaftaranService,
         RujukanRepository $rujukanRepository,
-        RawatInapService $rawatInapService
+        RawatInapService $rawatInapService,
+        LogTindakanRepository $logTindakanRepository
     ) {
         DB::beginTransaction();
         try {
@@ -59,14 +62,26 @@ class RujukanController extends Controller
                     );
 
                     for ($index = 0, $total = count($request->teknik_radiologi_id); $index < $total; $index++) {
-                        $pendaftaranService->createTindakanRadiologi(
-                            $request->log_pendaftaran_id,
-                            $request->teknik_radiologi_id[$index],
-                            $request->pasien_id,
-                            $riwayatPasien->log_id,
-                            $request->rujukan_jenis_tarif_id,
-                            1
+                        $masterTarif = MasterTarif::where('tindakan_id', '=', $request->teknik_radiologi_id[$index])
+                            ->where('tarif_jenis_id', '=', $request->rujukan_jenis_tarif_id)
+                            ->with('masterTindakan')->with('jenisTarif')->first();
+
+                        //menyamakan request pada logTindakanRepository
+                        $tindakanInfo = $request->all();
+                        unset($tindakanInfo['_token']);
+                        unset($tindakanInfo['_method']);
+                        $addInfo = array(
+                            'jumlah' => 1,
+                            'informasi_biaya_tindakan' => json_encode($masterTarif),
+                            'biaya_tindakan' => $masterTarif->tarif_pembulatan,
+                            'tindakan_id' => $request->teknik_radiologi_id[$index],
+                            'keterangan_tindakan' => ''
                         );
+
+                        $tindakanInfo = array_merge($tindakanInfo, $addInfo);
+                        $tindakanInfo = json_decode(json_encode($tindakanInfo), FALSE);
+
+                        $logTindakanRepository->simpanTindakan($tindakanInfo, 'Radiologi', 'log_radiologi', $riwayatPasien->log_id);
                     }
                     break;
                 case MasterUnit::RAWAT_INAP:
