@@ -21,6 +21,7 @@ use DB;
 use Exception;
 use Illuminate\Http\Request;
 use App\PasienSimLama;
+use App\Repositories\LogTindakanRepository;
 use App\RiwayatPasien;
 use Carbon\Carbon;
 
@@ -57,6 +58,7 @@ class PendaftaranService
         LogPendaftaranRepository $logPendaftaranRepository,
         LogRadiologiRepository $logRadiologiRepository,
         LogSpesialisRepository $logSpesialisRepository,
+        LogTindakanRepository $logTindakanRepository,
         IgdService $igdService,
         OralScreeningService $oralScreeningService,
         PasienRepository $pasienRepository,
@@ -74,6 +76,7 @@ class PendaftaranService
         $this->logPendaftaranRepository = $logPendaftaranRepository;
         $this->logRadiologiRepository   = $logRadiologiRepository;
         $this->logSpesialisRepository   = $logSpesialisRepository;
+        $this->logTindakanRepository    = $logTindakanRepository;
         $this->rawatInapService         = $rawatInapService;
         $this->klinikIntegrasiService   = $klinikIntegrasiService;
         $this->radiologiService         = $radiologiService;
@@ -159,7 +162,7 @@ class PendaftaranService
             }
         }
 
-        $createdSep = $this->bpjsVclaimService->createBpjsVclaim($pendaftaranId, 'NomorRm', $request);
+        // $createdSep = $this->bpjsVclaimService->createBpjsVclaim($pendaftaranId, 'NomorRm', $request);
 
         // throw new Exception("Test error boss", 1);
         switch ($request->instalasi_id) {
@@ -271,14 +274,28 @@ class PendaftaranService
                 if ($checkTarif>0) {
                     $log_id = $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->radiologi, $request, $request->pasienType);
                     for ($index = 0, $total = count($request->jenis_pemeriksaan_radiologi); $index < $total; $index++) {
-                        $this->createTindakanRadiologi(
-                            $pendaftaranId,
-                            $request->jenis_pemeriksaan_radiologi[$index],
-                            $pasienId,
-                            $log_id->log_id,
-                            $request->rujukan_jenis_tarif_id,
-                            1
+                        $masterTarif = MasterTarif::where('tindakan_id', '=', $request->jenis_pemeriksaan_radiologi[$index])
+                            ->where('tarif_jenis_id', '=', $request->rujukan_jenis_tarif_id)
+                            ->with('masterTindakan')->with('jenisTarif')->first();
+
+                        //menyamakan request pada logTindakanRepository
+                        $tindakanInfo = $request->all();
+                        unset($tindakanInfo['_token']);
+                        unset($tindakanInfo['_method']);
+                        $addInfo = array(
+                            'log_pendaftaran_id' => $pendaftaranId,
+                            'pasien_id' => $pasienId,
+                            'jumlah' => 1,
+                            'informasi_biaya_tindakan' => json_encode($masterTarif),
+                            'biaya_tindakan' => $masterTarif->tarif_pembulatan,
+                            'tindakan_id' => $request->jenis_pemeriksaan_radiologi[$index],
+                            'keterangan_tindakan' => ''
                         );
+
+                        $tindakanInfo = array_merge($tindakanInfo, $addInfo);
+                        $tindakanInfo = json_decode(json_encode($tindakanInfo), FALSE);
+
+                        $this->logTindakanRepository->simpanTindakan($tindakanInfo, 'Radiologi', 'log_radiologi', $log_id->log_id);
                     }
                 } else {
                     dd('Tarif belum tersetting');
@@ -649,56 +666,6 @@ class PendaftaranService
             throw $e;
             return false;
         }
-    }
-
-    public function createTindakanRadiologi($pendaftaran_id, $tindakan_id, $pasien_id, $log_id, $jenis_tarif_id, int $jumlah = 1)
-    {
-        $masterTarif = MasterTarif::where('tindakan_id', '=', $tindakan_id)
-            ->where('tarif_jenis_id', '=', $jenis_tarif_id)
-            ->with('masterTindakan')->first();
-        $pph = $masterTarif->jasa_medis / 2 * 0.05;
-        $logTindakan = LogTindakan::create(
-            [
-                'log_pendaftaran_id' => $pendaftaran_id,
-                'log_type'          => 'Radiologi',
-                'log_table'         => 'log_radiologi',
-                'tindakan_id'       => $tindakan_id,
-                'log_id'            => $log_id,
-                'pasien_id'         => $pasien_id,
-                'tarif_jenis_id'    => $jenis_tarif_id,
-                'keterangan'        => '',
-                'kode_tindakan'     => $masterTarif->masterTindakan->kode_tindakan,
-                'nama_tindakan'     => $masterTarif->masterTindakan->tindakan,
-                'nama_tarif_jenis'  => $masterTarif->jenisTarif->nama_tarif_jenis,
-                'fixed_cost'        => $masterTarif->fixed_cost,
-                'variable_cost'     => $masterTarif->variable_cost,
-                'total_cost'        => $masterTarif->total_cost,
-                'laba'              => $masterTarif->laba,
-                'harga_jual'        => $masterTarif->harga_jual,
-                'jasa_medis'        => $masterTarif->jasa_medis,
-                'pph_pr'            => 0.05,
-                'pph_rp'            => $pph,
-                'tarif'             => $masterTarif->tarif,
-                'tarif_pembulatan'  => $masterTarif->tarif_pembulatan,
-                'jumlah'            => $jumlah,
-                'total_tarif'       => $jumlah * $masterTarif->tarif_pembulatan,
-                'user_id'           => Auth::user()->id
-            ]
-        );
-
-        LogTindakanKaryawan::create(
-            [
-                'log_tindakan_id'   => $logTindakan->id,
-                'karyawan_id'       => null,
-                'sebagai'           => 'Dokter Umum'
-            ]
-        );
-
-        return RiwayatPasien::where('log_pendaftaran_id', $pendaftaran_id)->where('log_type', 'Radiologi')->update(
-            [
-                'total_cost' => $jumlah * $masterTarif->tarif_pembulatan
-            ]
-        );
     }
 
     /**
