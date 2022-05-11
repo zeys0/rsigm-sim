@@ -171,7 +171,7 @@
         }
     }
 
-    function deleteTindakan(id)
+    function deleteTindakan(id, log_pendaftaran_id)
         {
             swal({
                 title: 'Hapus data',
@@ -199,6 +199,7 @@
                         data: {
                             "_token" : "{{ csrf_token() }}",
                             "id"     : id,
+                            "log_pendaftaran_id": log_pendaftaran_id
                         },
                         async: true,
                         dataType: 'json',

@@ -140,4 +140,24 @@ class LogTindakanRepository
             return false;
         }
     }
+
+    public function deleteLogTindakan($id, $log_pendaftaran_id)
+    {
+        DB::beginTransaction();
+        try {
+            LogTindakan::where('id', $id)->delete();
+            $totalCost = LogTindakan::where('log_pendaftaran_id', $log_pendaftaran_id)->where('log_type', 'Radiologi')->sum('total_tarif');
+
+            RiwayatPasien::where('log_pendaftaran_id', $log_pendaftaran_id)->where('log_type', 'Radiologi')->update(
+                [
+                    'total_cost' => $totalCost
+                ]
+            );
+            DB::commit();
+            return true;
+        } catch (\Exception $e) {
+            DB::rollback();
+            return false;
+        }
+    }
 }

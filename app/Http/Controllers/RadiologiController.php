@@ -502,27 +502,6 @@ class RadiologiController extends Controller
         return response()->json($response);
     }
 
-    public function deleteTindakan(Request $request, RadiologiService $radiologiService)
-    {
-        $delete = $radiologiService->deleteTindakan($request->id, $request->pendaftaran_id);
-
-        if ($delete) {
-            $response = [
-                'status' => true,
-                'message' => 'Hapus data sukses',
-                'notes' => ''
-            ];
-        } else {
-            $response = [
-                'status' => false,
-                'message' => 'Hapus data gagal',
-                'notes' => ''
-            ];
-        }
-
-        return response()->json($response);
-    }
-
     public function getDetailTarif(Request $request, RadiologiService $radiologiService)
     {
         $data = $radiologiService->getDetailTarif($request->id);

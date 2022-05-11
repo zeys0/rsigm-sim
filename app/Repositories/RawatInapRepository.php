@@ -109,11 +109,6 @@ class RawatInapRepository implements LogRepository
             );
     }
 
-    public function deleteTindakan($id)
-    {
-        return LogTindakan::where('id', $id)->delete();
-    }
-
     public function getByPendaftaran($id)
     {
         return LogRawatInap::where('log_pendaftaran_id', $id)->first();

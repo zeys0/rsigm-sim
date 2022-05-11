@@ -174,7 +174,7 @@
     }).then((Confirm) => {
       if (Confirm) {
         $.ajax({
-          url: "{{ url('radiologi/delete_tindakan') }}",
+          url: "{{ url('deleteTindakan') }}",
           method: "POST",
           data: {
             id: $(this).data('id'),

@@ -69,19 +69,6 @@ class RadiologiService
         }
     }
 
-    public function deleteTindakan($tindakan_id, $pendaftaran_id)
-    {
-        LogTindakan::where('id', $tindakan_id)->delete();
-        $totalCostRadiologi = LogTindakan::where('log_pendaftaran_id', $pendaftaran_id)->where('log_type', 'Radiologi')->sum('total_tarif');
-
-        return RiwayatPasien::where('log_pendaftaran_id', $pendaftaran_id)->where('log_type', 'Radiologi')->update(
-            [
-                'total_cost' => $totalCostRadiologi
-            ]
-        );
-
-    }
-
     public function getDetailTarif($tindakan_id)
     {
         return MasterTarif::where('tindakan_id', '=', $tindakan_id)
