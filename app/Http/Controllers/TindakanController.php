@@ -11,6 +11,8 @@ use App\RiwayatPasien;
 use DB;
 use Yajra\DataTables\Facades\DataTables;
 use App\Helpers\CustomHelpers;
+use App\Repositories\LogTindakanRepository;
+
 class TindakanController extends Controller
 {
     /**
@@ -405,6 +407,27 @@ class TindakanController extends Controller
                 'message' => $e->getMessage()
             );
         }
+        return response()->json($response);
+    }
+
+    public function deleteLogTindakan(Request $request, LogTindakanRepository $logTindakanRepository)
+    {
+        $deleteLogTindakan = $logTindakanRepository->deleteLogTindakan($request->id, $request->log_pendaftaran_id);
+
+        if ($deleteLogTindakan) {
+            $response = [
+                'status' => true,
+                'message' => 'Tindakan berhasil dihapus',
+                'note' => '',
+            ];
+        } else {
+            $response = [
+                'status' => false,
+                'message' => 'Tindakan gagal dihapus',
+                'note' => '',
+            ];
+        }
+
         return response()->json($response);
     }
 }

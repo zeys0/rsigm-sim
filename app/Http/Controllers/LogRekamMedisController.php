@@ -15,7 +15,7 @@ use App\LogTindakan;
 use App\LogTindakanKaryawan;
 use App\LogOdontogram;
 use App\LogOdontogramDetail;
-
+use App\Repositories\LogTindakanRepository;
 use App\Repositories\RujukanRepository;
 
 use Carbon\Carbon;
@@ -168,7 +168,7 @@ class LogRekamMedisController extends Controller
         return view('pages.formRekamMedis', $data);
     }
 
-    public function update(Request $request)
+    public function update(Request $request, LogTindakanRepository $logTindakanRepository)
     {
         // Note : UnitID (6) adalah Lab. Dental dimana tidak ada DokterID
         if ((!isset($request->dokter_id) || $request->dokter_id == null) && $request->unit_id != 6) {
@@ -215,57 +215,9 @@ class LogRekamMedisController extends Controller
                             );
                             return response()->json($response);
                         }
-                        $infoTindakan = json_decode($request->informasi_biaya_tindakan);
-                        $pph = ($infoTindakan->jasa_medis) / 2 * 0.05;
-                        $LogTindakanId = LogTindakan::create(
-                            [
-                                'log_type'          => 'Rekam Medis',
-                                'log_table'         => 'log_rekam_medis',
-                                'log_pendaftaran_id'=> $request->log_pendaftaran_id,
-                                'log_id'            => $request->rekam_medis_id,
-                                'pasien_id'         => $request->pasien_id,
-                                'tindakan_id'       => $request->tindakan_id,
-                                'tarif_jenis_id'    => $infoTindakan->tarif_jenis_id,
-                                'keterangan'        => $request->keterangan_tindakan,
-                                'kode_tindakan'     => $infoTindakan->master_tindakan->kode_tindakan,
-                                'nama_tindakan'     => $infoTindakan->master_tindakan->tindakan,
-                                'nama_tarif_jenis'  => $infoTindakan->jenis_tarif->nama_tarif_jenis,
-                                'fixed_cost'        => $infoTindakan->fixed_cost,
-                                'variable_cost'     => $infoTindakan->variable_cost ,
-                                'total_cost'        => $infoTindakan->total_cost,
-                                'laba'              => $infoTindakan->laba,
-                                'harga_jual'        => $infoTindakan->harga_jual,
-                                'jasa_medis'        => $infoTindakan->jasa_medis,
-                                'pph_pr'            => 0.05,
-                                'pph_rp'            => $pph,
-                                'tarif'             => $infoTindakan->tarif,
-                                'tarif_pembulatan'  => $infoTindakan->tarif_pembulatan,
-                                'jumlah'            => $request->jumlah,
-                                'total_tarif'       => $request->biaya_tindakan,
-                                'user_id'           => Auth::user()->id
-                            ]
-                        )->id;
 
-                        // simpan data total cost
-                        $total_cost = LogTindakan::where('log_type', '=', 'Rekam Medis')->where('log_id', '=', $request->rekam_medis_id)->sum('total_tarif');
-                        LogRekamMedis::where('id', '=', $request->rekam_medis_id)
-                        ->update(
-                            [
-                                'total' => $total_cost
-                            ]
-                        );
+                        $createTindakan = $logTindakanRepository->simpanTindakan($request, 'Rekam Medis', 'log_rekam_medis', $request->rekam_medis_id);
 
-                        if (isset($request->tenaga_medis_id) && isset($request->sebagai)) {
-                            for ($i=0; $i < count($request->tenaga_medis_id); $i++) {
-                                LogTindakanKaryawan::create(
-                                    [
-                                        'log_tindakan_id'   => $LogTindakanId,
-                                        'karyawan_id'       => $request->tenaga_medis_id[$i],
-                                        'sebagai'           => $request->sebagai[$i]
-                                    ]
-                                );
-                            }
-                        }
                     } else {
                         $LogTindakanId = LogTindakan::create(
                             [

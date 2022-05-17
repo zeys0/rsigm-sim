@@ -83,7 +83,7 @@ Route::group(
         Route::get('karyawan/getDokter', 'KaryawanController@getDokter');
         Route::get('pasien/getPasien', 'PasienController@getPasien');
         Route::get('getMahasiswa', 'MahasiswaController@getMahasiswa');
-        Route::post('deleteTindakan', 'RawatInapController@deleteTindakan');
+        Route::post('deleteTindakan', 'TindakanController@deleteLogTindakan');
         Route::get('getInfoTarifTindakan', 'SpesialisController@dataTindakanSpesialis');
         Route::get('pendaftaran/billing/cetakPdf', 'BillingController@cetakBilling');
 

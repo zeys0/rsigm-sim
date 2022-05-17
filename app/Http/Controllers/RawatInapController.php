@@ -12,9 +12,10 @@ use App\MasterUnit;
 use App\LogTindakan;
 use App\MasterTarif;
 use App\LogTindakanKaryawan;
-use App\Repositories\RawatInapRepository; 
+use App\Repositories\RawatInapRepository;
 use Illuminate\Http\Request;
 use App\Models\StatusTransaksi;
+use App\Repositories\LogTindakanRepository;
 use App\Services\DatatableService;
 
 class RawatInapController extends Controller
@@ -27,14 +28,14 @@ class RawatInapController extends Controller
 
     public function report()
     {
-        return view('pages.rawat_inap.report_rawat_inap'); 
+        return view('pages.rawat_inap.report_rawat_inap');
     }
 
     public function list(Request $request, DatatableService $datatableService, RawatInapRepository $RawatInapRepository)
     {
-        
+
         $data = $RawatInapRepository->getInRangeWithStatusFilter($request->tanggal_awal, $request->tanggal_akhir, $request->status_finalisasi, $request->filter_pasien);
-        
+
         return $datatableService->logTransaction(
             $data,
             function ($datum) {
@@ -50,7 +51,7 @@ class RawatInapController extends Controller
             ->with('pendaftaran:id,nomor_pendaftaran')
             ->with('kamar.kamar_type')
             ->orderby('log_rawat_inap.id', 'desc');
-        
+
         return $datatableService->logTransaction(
             $data, function ($datum) {
                 return url('/pendaftaran/' . $datum->log_pendaftaran_id);
@@ -81,7 +82,7 @@ class RawatInapController extends Controller
                 );
             if (isset($request->finalize)) {
                 DB::update(
-                    "UPDATE riwayat_pasien SET log_status='Done' 
+                    "UPDATE riwayat_pasien SET log_status='Done'
                     WHERE log_type='Rawat Inap' AND log_table='log_rawat_inap' AND log_id=$request->log_id;"
                 );
             }
@@ -106,16 +107,26 @@ class RawatInapController extends Controller
         return response()->json($response);
     }
 
-    public function insertTindakanRawatInap(Request $request, RawatInapRepository $rawatInapRepository)
+    public function insertTindakanRawatInap(Request $request, LogTindakanRepository $logTindakanRepository)
     {
         if (!empty($request->tindakan_id)) {
-            $tarif_jenis_id = MasterUnit::where('id', '=', '19')->value('tarif_jenis_id');
-            $masterTarif = json_decode($request->informasi_biaya_tindakan);
-            $dataTindakan = $request->all();
-            $response = $rawatInapRepository->insertTindakan($dataTindakan, $masterTarif, $tarif_jenis_id);
+            $createTindakan = $logTindakanRepository->simpanTindakan($request, 'Rawat Inap', 'log_rawat_inap', $request->log_id);
+            if ($createTindakan == true) {
+                $response = array(
+                    'status' => true,
+                    'message' => 'Update data sukses.',
+                    'note' => '',
+                );
+            } else {
+                $response = array(
+                    'status' => false,
+                    'message' => 'Update data gagal.',
+                    'note' => '',
+                );
+            }
             return response()->json($response);
         }
-        
+
     }
 
     public function getDetailTarif(Request $request)
@@ -125,14 +136,14 @@ class RawatInapController extends Controller
             ->where('tindakan_id', $request->tindakanId)
             ->where('tarif_jenis_id', $tarif_jenis_id)
             ->first();
-        
+
         return response()->json($data);
     }
 
     public function dataPasienSelectOption(Request $request)
     {
-        $data_pasien = Pasien::select('id', 'nama')                 
-            ->where('deleted_at', '=', null) 
+        $data_pasien = Pasien::select('id', 'nama')
+            ->where('deleted_at', '=', null)
             ->where(DB::raw('UPPER(nama)'), 'like', '%' . strtoupper($request->q) . '%')
             ->limit($request->page)
             ->get()
@@ -140,7 +151,7 @@ class RawatInapController extends Controller
 
         foreach ($data_pasien as $option) {
             $data[] = [
-                'id' => $option['id'], 
+                'id' => $option['id'],
                 'text' => $option['nama'],
             ];
         }
@@ -150,42 +161,21 @@ class RawatInapController extends Controller
 
     public function dataDokterSelectOption(Request $request)
     {
-        $data_dokter_select_option = Karyawan::select('id', 'name')                 
-            ->where('deleted_at', '=', null) 
+        $data_dokter_select_option = Karyawan::select('id', 'name')
+            ->where('deleted_at', '=', null)
             ->where(DB::raw('UPPER(name)'), 'like', '%' . strtoupper($request->q) . '%')
             ->where('tipe', 'dokter')
-            ->limit($request->page) 
+            ->limit($request->page)
             ->get()
             ->toArray();
 
         foreach ($data_dokter_select_option as $option) {
             $data[] = [
-                'id' => $option['id'], 
+                'id' => $option['id'],
                 'text' => $option['name'],
             ];
         }
 
         return response()->json($data);
-    }
-
-    public function deleteTindakan(Request $request, RawatInapRepository $rawatInapRepository)
-    {
-        $deleteTindakan = $rawatInapRepository->deleteTindakan($request->id);
-
-        if ($deleteTindakan) {
-            $response = [
-                'status' => true,
-                'message' => 'Tindakan berhasil dihapus',
-                'note' => '',
-            ];
-        } else {
-            $response = [
-                'status' => false,
-                'message' => 'Tindakan gagal dihapus',
-                'note' => '',
-            ];
-        }
-
-        return response()->json($response);
     }
 }
