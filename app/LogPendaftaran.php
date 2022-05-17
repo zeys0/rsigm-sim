@@ -116,7 +116,7 @@ class LogPendaftaran extends Model
     public function logTindakan()
     {
         return $this->hasMany('App\LogTindakan', 'log_pendaftaran_id', 'id')
-            ->orderBy('log_type');
+            ->orderBy('id');
     }
 
     public function getTanggalAttribute()
