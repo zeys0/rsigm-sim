@@ -103,6 +103,11 @@ class LogPendaftaran extends Model
         return $this->belongsTo('App\LogBilling', 'id', 'log_pendaftaran_id');
     }
 
+    public function logBillingBayar()
+    {
+        return $this->hasMany('App\LogBillingBayar', 'log_pendaftaran_id', 'id');
+    }
+
     public function logTindakanOne()
     {
         return $this->hasOne('App\LogTindakan', 'log_pendaftaran_id', 'id');
