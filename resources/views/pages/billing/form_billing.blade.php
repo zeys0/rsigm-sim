@@ -10,30 +10,39 @@
                         <div class="tab-content" id="pills-tabContent" style="border: 1px solid #ebedf2; margin-top: 0px !important; padding-top: 10px !important; padding-bottom: 10px !important; box-shadow: 0px 5px 10px 0px rgba(69,65,78,0.1)">
                             <div class="tab-pane fade show active" id="area-tab-1-xx1" role="tabpanel" style="min-height: 300px;">
                                 <div class="card-body">
-                                    <table class="table table-bordered table-striped">
-                                      <tr>
-                                        <th style="width: 20px; text-align: center; vertical-align: middle !important;">
-                                          <i class="icon-grid"></i>
-                                        </th>
-                                        <th>Unit</th>
-                                        <th>Kode</th>
-                                        <th>Tindakan</th>
-                                        <th>Informasi Diskon</th>
-                                        <th style="width: 150px;">Total Diskon</th>
-                                        <th style="width: 150px;">Total Tarif</th>
-                                      </tr>
+                                    <span style="font-size: 20px;"><b>Tindakan</b></span>
+                                    <hr class="mb-3" style="margin-top: -1px;">
+                                    <table class="table table-striped table-bordered">
+                                      <thead>
+                                        <tr>
+                                          <th style="width: 20px; text-align: center; vertical-align: middle !important;">
+                                            <i class="icon-grid"></i>
+                                          </th>
+                                          <th>Unit</th>
+                                          <th>Kode</th>
+                                          <th>Tindakan</th>
+                                          <th>Tarif</th>
+                                          <th>Qty</th>
+                                          <th>Informasi Diskon</th>
+                                          <th style="width: 150px;">Total Diskon</th>
+                                          <th style="width: 150px;">Total Tarif</th>
+                                        </tr>
+                                      </thead>
                                       @php
                                         $totDiskon  = 0;
                                         $totTarif   = 0;
                                       @endphp
+                                      <tbody>
                                       @foreach($logPendaftaran->logTindakan as $tindakan)
                                         <tr>
                                           <td class="text-center" style="width: 20px;">
                                             <button type="button" class="btn btn-xs btn-grey" onclick="getDetailTindakan('{{ $tindakan->id }}');"><i class="fas fa-edit"></i></button>
                                           </td>
-                                          <td>{{ $tindakan->log_type }}</td>
+                                          <td>{{ $tindakan->log_type == 'Rekam Medis' ? 'Lab Dental' : $tindakan->log_type }}</td>
                                           <td>{{ $tindakan->kode_tindakan }}</td>
                                           <td>{{ $tindakan->nama_tindakan }}</td>
+                                          <td>{{ $tindakan->tarif_pembulatan }}</td>
+                                          <td>{{ $tindakan->jumlah }}</td>
                                           <td style="width: 175px;">
                                             {!! $tindakan->diskon_laba_rp>0 ? 'Diskon RSIGM ' . $tindakan->diskon_laba_pr . '%<br>' : '' !!}
                                             {{ $tindakan->diskon_jasa_medis_rp>0 ? 'Diskon Jasa Medis ' . $tindakan->diskon_jasa_medis_pr . '%' : '' }}
@@ -46,11 +55,14 @@
                                           $totTarif   = $totTarif + $tindakan->total_tarif;
                                         @endphp
                                       @endforeach
-                                      <tr>
-                                        <th colspan="5" class="text-right" style="font-size: 20px; font-weight: bold;">SubTotal : </th>
-                                        <th class="text-right" style="font-size: 20px; font-weight: bold;">{{ number_format($totDiskon) }}</th>
-                                        <th class="text-right" style="font-size: 20px; font-weight: bold;">{{ number_format($totTarif) }}</th>
-                                      </tr>
+                                      </tbody>
+                                      <tfoot>
+                                        <tr>
+                                          <th colspan="8" class="text-right" style="font-size: 20px; font-weight: bold;">SubTotal : </th>
+                                          <!-- <th class="text-right" style="font-size: 20px; font-weight: bold;">{{ number_format($totDiskon) }}</th> -->
+                                          <th class="text-right" style="font-size: 20px; font-weight: bold;">{{ number_format($totTarif) }}</th>
+                                        </tr>
+                                      </tfoot>
                                     </table>
                                     <form action="" method="post" id="logTindakanForm">
                                         {{ csrf_field() }} {{ method_field('POST') }}
@@ -68,11 +80,12 @@
                                         @else
                                             <input type="hidden" name="logPendaftaranId" value="{{ $id }}">
                                             @foreach($dataLog as $log_id => $log_type)
-                                                @php
-                                                    $subTotal[$log_id] = 0;
-                                                    $subTotalTindakan[$log_id] = 0;
-                                                    $totalDiskon[$log_id] = 0;
-                                                @endphp
+                                              @php
+                                                $subTotal[$log_id] = 0;
+                                                $subTotalTindakan[$log_id] = 0;
+                                                $totalDiskon[$log_id] = 0;
+                                              @endphp
+                                            @if(\Request::is('billingAdmin/*'))
                                                 @if(in_array($log_id, $riwayatBillingLogId))
                                                     @if($log_type == 'Radiologi')
                                                         <input type="hidden" name="cekDokterInterpretasi" value="{{ $idDokterInterpretasi == null ? 'false' : 'true' }}">
@@ -233,6 +246,7 @@
                                                             </tbody>
                                                         </table>
                                                     </div>
+                                                @endif
                                                 @endif
                                             @endforeach
                                         @endif
@@ -401,7 +415,7 @@
                                                 @endif
                                             </div>
                                             @php
-                                                $grandTotal = array_sum($subTotalTindakan) + array_sum($totalFarmasi) + $subtotalBahan;
+                                                $grandTotal = $totTarif + array_sum($totalFarmasi) + $subtotalBahan;
                                                 $diskon     = array_sum($totalDiskon);
                                                 $kembalian  = $logBilling->pembayaran_bersih - $logBilling->pembayaran_diskon;
                                             @endphp
