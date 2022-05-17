@@ -433,6 +433,8 @@ Route::group(
 
                         Route::get('getTindakanDetailByID', 'TindakanController@getTindakanById');
                         Route::post('updateTindakanDetailByID', 'TindakanController@updateDiskonLogTindakanByID');
+
+                        Route::post('insertPembayaran', 'BillingController@insertPembayaran');
                     }
                 );
 
@@ -865,7 +867,8 @@ Route::group(
                         Route::post('create', 'BpjsRujukanController@create');
                         // Route::get('cariDpjp', 'BpjsVclaimRencanaKontrolController@getDpjp');
                         // Route::post('insert', 'BpjsVclaimRencanaKontrolController@create');
-                        // Route::put('update', 'BpjsVclaimRencanaKontrolController@update');
+                        Route::put('update', 'BpjsRujukanController@update');
+                        Route::get('getDetail', 'BpjsRujukanController@getDetail');
                         Route::post('delete', 'BpjsRujukanController@delete');
                         Route::get('print/{param}', 'BpjsRujukanController@print');
                         Route::view('laporan', 'bpjs.data_rujukan');

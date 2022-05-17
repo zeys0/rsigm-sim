@@ -146,6 +146,7 @@ class KunjunganController extends Controller
                         break;
                     case MasterUnit::RAWAT_INAP:
                         LogRawatInap::where('log_pendaftaran_id', $request->id)->delete();
+                        break;
                     default: //spesialis
                         LogSpesialis::where('log_pendaftaran_id', $request->id)->delete();
                 }
