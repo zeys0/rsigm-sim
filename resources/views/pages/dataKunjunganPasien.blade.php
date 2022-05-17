@@ -98,9 +98,7 @@
                                     <th style="text-align: center; vertical-align: middle;">No</th>
                                     <th style="text-align: center; vertical-align: middle;">No Pendaftaran</th>
                                     <th style="text-align: center; vertical-align: middle;">Tanggal</th>
-                                    <th style="text-align: center; vertical-align: middle;">Tipe</th>
-                                    <th style="text-align: center; vertical-align: middle;">Nomor RM</th>
-                                    <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
+                                    <th style="text-align: center; vertical-align: middle;">Data Pasien</th>
                                     <th style="text-align: center; vertical-align: middle;">Instalasi</th>
                                     <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i>
                                     </th>
@@ -280,8 +278,11 @@
                 { data: 'DT_RowIndex',        class: 'text-center', width: '20px', orderable: false, searchable: false },
                 { data: 'nomor_pendaftaran',  class: 'text-center', width: '120px' },
                 { data: 'tanggal_masuk',      class: 'text-center', width: '140px' },
-                { data: 'pasien.nomor_rm',    class: 'text-center', width: '110px' },
-                { data: 'pasien.nama'         },
+                { data: 'pasien', orderable: false, searchable: false, render: function(data) {
+                  if (data != null) {
+                    return data.nama;
+                  }
+                }},
                 { data: 'instalasi',          width: '200px',       orderable: false, searchable: false },
                 { data: 'action',             class: 'text-center', width: '75px', orderable: false, searchable: false }
             ]

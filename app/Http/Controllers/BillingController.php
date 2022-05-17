@@ -189,101 +189,57 @@ class BillingController extends Controller
         } else {
             try {
                 DB::beginTransaction();
-                if (isset($request->isFromKlinikIntegrasi)) {
-                    if ($request->dengan_deposit=='on') {
-                        if (Users::where('id', '=', $request->mahasiswaid)->first()->deposit < (CustomHelpers::parseNumber($request->billingGrandtotal) - CustomHelpers::parseNumber($request->billingSetelahDiskon))) {
+                if($request->finalize == 1) {
+                    if (isset($request->cekDokterInterpretasi)) {
+                        if($request->cekDokterInterpretasi == 'false') {
                             $response = [
                                 'status' => false,
-                                'message' => 'Maaf, saldo tidak cukup'
+                                'message' => 'Dokter interpretasi pada radiologi belum diisi'
                             ];
                             return response()->json($response);
                         }
-
-                        LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-                            [
-                                'pembayaran_total' => CustomHelpers::parseNumber($request->billingGrandtotal),
-                                'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingDiskon),
-                                'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
-                                'pembayaran_jenis' => 'Debit',
-                                'pembayaran_debit_bank' => 'Deposit',
-                                'pembayaran_tunai' => CustomHelpers::parseNumber($request->billingBayar),
-                                'pembayaran_debit_nominal' => CustomHelpers::parseNumber($request->billingBayarDeposit),
-                                'pembayaran_status' => 'Done'
-                            ]
-                        );
-
-                        LogDeposit::create(
-                            [
-                                'mahasiswa_id' => $request->mahasiswaid,
-                                'log_type' => 'Billing',
-                                'log_table' => 'log_billing',
-                                'log_id' => LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->first()->id,
-                                'deposit_out' => CustomHelpers::parseNumber($request->billingBayarDeposit),
-                                'tanggal' => now(),
-                                'user_id' => Auth()->user()->id
-                            ]
-                        );
-                        Users::where('id', '=', $request->mahasiswaid)->decrement('deposit', CustomHelpers::parseNumber($request->billingSetelahDiskon));
-                    } else {
-                        LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-                            [
-                                'pembayaran_total' => CustomHelpers::parseNumber($request->billingGrandtotal),
-                                'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingDiskon),
-                                'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
-                                'pembayaran_jenis' => 'Debit',
-                                'pembayaran_debit_bank' => 'Deposit',
-                                'pembayaran_tunai' => CustomHelpers::parseNumber($request->billingBayar),
-                                'pembayaran_debit_nominal' => CustomHelpers::parseNumber($request->billingBayarDeposit),
-                                'pembayaran_status' => 'Done'
-                            ]
-                        );
                     }
-                } else {
-                    LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+
+                    $logType = RiwayatPasien::select('log_type')->where('log_pendaftaran_id', '=', $request->logPendaftaranId)->get();
+                    foreach ($logType as $tipe_log) {
+                        switch ($tipe_log->log_type) {
+                            case "Rawat Inap":
+                                LogRawatInap::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                                    [
+                                        'status' => 'Done'
+                                    ]
+                                );
+                                break;
+                            case "Spesialis":
+                                LogSpesialis::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                                    [
+                                        'status' => 'Done'
+                                    ]
+                                );
+                                break;
+                            case "IGD":
+                                LogIgd::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                                    [
+                                        'status' => 'Done'
+                                    ]
+                                );
+                                break;
+                            case "Billing":
+                                    LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                                        [
+                                            'status' => 'Done'
+                                        ]
+                                    );
+                                    break;
+                            default:
+                        }
+                    }
+                    RiwayatPasien::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
                         [
-                            'pembayaran_total' => CustomHelpers::parseNumber($request->billingGrandtotal),
-                            'pembayaran_diskon' => CustomHelpers::parseNumber($request->billingDiskon),
-                            'pembayaran_bersih' => CustomHelpers::parseNumber($request->billingSetelahDiskon),
-                            'pembayaran_jenis' => 'Tunai',
-                            'pembayaran_debit_bank' => '',
-                            'pembayaran_tunai' => CustomHelpers::parseNumber($request->billingBayar),
-                            'pembayaran_debit_nominal' => CustomHelpers::parseNumber($request->billingBayarDeposit),
-                            'pembayaran_status' => 'Done'
+                            'log_status' => 'Done'
                         ]
                     );
                 }
-                $logType = RiwayatPasien::select('log_type')->where('log_pendaftaran_id', '=', $request->logPendaftaranId)->get();
-                foreach ($logType as $tipe_log) {
-                    switch ($tipe_log->log_type) {
-                        case "Rawat Inap":
-                            LogRawatInap::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-                                [
-                                    'status' => 'Done'
-                                ]
-                            );
-                            break;
-                        case "Spesialis":
-                            LogSpesialis::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-                                [
-                                    'status' => 'Done'
-                                ]
-                            );
-                            break;
-                        case "IGD":
-                            LogIgd::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-                                [
-                                    'status' => 'Done'
-                                ]
-                            );
-                            break;
-                        default:
-                    }
-                }
-                RiwayatPasien::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-                    [
-                        'log_status' => 'Done'
-                    ]
-                );
                 DB::commit();
                 $response = [
                     'status' => true,

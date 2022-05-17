@@ -225,7 +225,7 @@
       // nothing
     } else {
       $.ajax({
-        type: 'ajax',
+        // type: 'ajax',
         method: 'GET',
         url: '{{ action("SpesialisController@dataTindakanSpesialis") }}',
         data: {

@@ -103,6 +103,11 @@ class LogPendaftaran extends Model
         return $this->belongsTo('App\LogBilling', 'id', 'log_pendaftaran_id');
     }
 
+    public function logBillingBayar()
+    {
+        return $this->hasMany('App\LogBillingBayar', 'log_pendaftaran_id', 'id');
+    }
+
     public function logTindakanOne()
     {
         return $this->hasOne('App\LogTindakan', 'log_pendaftaran_id', 'id');
@@ -110,7 +115,8 @@ class LogPendaftaran extends Model
 
     public function logTindakan()
     {
-        return $this->hasMany('App\LogTindakan', 'log_pendaftaran_id', 'id');
+        return $this->hasMany('App\LogTindakan', 'log_pendaftaran_id', 'id')
+            ->orderBy('log_type');
     }
 
     public function getTanggalAttribute()
@@ -118,7 +124,7 @@ class LogPendaftaran extends Model
         return Carbon::parse($this->datetime)->locale('id')->isoFormat('Do MMMM YYYY');
     }
 
-    public function log_rekam_medis()
+    public function logRekamMedis()
     {
         return $this->hasMany('App\LogRekamMedis', 'log_pendaftaran_id', 'id')->orderBy('id', 'asc');
     }
