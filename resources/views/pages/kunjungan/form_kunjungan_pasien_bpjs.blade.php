@@ -209,7 +209,7 @@
             <div class="table-responsive px-4">
               <h3>Data Rujukan Keluar</h3>
               @if($sep->bpjsRujukan)
-                <table id="tabel-kontrol" class="table table-striped table-bordered">
+                <table id="tabel-rujukan" class="table table-striped table-bordered">
                   <thead>
                     <th style="background-color: #c9c9c9;">No. Rujukan</th>
                     <th style="background-color: #c9c9c9;">Tanggal Kunjungan</th>
@@ -228,9 +228,7 @@
                       <td>{{ $dataRujukan->namaPoliTujuan }}</td>
                       <td style="width: 50px; text-align: center;">
                         <div class="btn-group">
-                          <button class="btn btn-xs btn-warning" id="btn-ubah-suratKontrol" data-nosuratkontrol="{{ $dataRujukan->noRujukan }}"
-                            data-no_sep="{{ $dataRujukan->noSep }}"
-                            data-tglrencanakontrol="{{ $dataRujukan->tglRencanaKunjungan }}">
+                          <button class="btn btn-xs btn-warning" id="btn-ubah-rujukan" data-id="{{ $dataRujukan->noRujukan }}">
                             <i class="icon-note"></i>
                           </button>
                           <button class="btn btn-xs btn-dark" id="btn-print" onclick="cetakRujukan(this);" data-id="{{ $dataRujukan->noRujukan }}">
@@ -410,7 +408,11 @@
         <form id="form-rujukan" data-parsley-validate method="POST" action="{{ action('BpjsRujukanController@create') }}">
           {{ csrf_field() }} {{ method_field('POST') }}
           <input id="id" name="id" type="hidden">
-          <div id="add-no-surat"></div>
+            <div class="form-group form-inline rujukan">
+              <label class="col-md-4"> No. Rujukan</label>
+              <input type="hidden" id="noRujukan" name="noRujukan">
+              <input type="text" class="col-md-8 form-control input-full readonly" readonly>
+            </div>
             <div class="form-group form-inline">
               <label class="col-md-4">No. SEP</label>
               <input type="hidden" id="sep_rujukan" name="sep_rujukan" value="{{ $sep->noSep }}">
@@ -494,8 +496,7 @@
   });
 
   $('#btn-rujukan').on('click', function() {
-    // let url = "{{ url('/bpjsService/rujukan/form') }}/" + $(this).data('sep') + '/' + $(this).data('pendaftaran');
-    // window.open(url);
+    $('.rujukan').hide();
     $('#modal-rujukan').modal('show');
   });
 
@@ -830,6 +831,23 @@
       },
       type: "get",
       success: function (response) {
+        if (response.status == true) {
+          swal({
+            title: response.message,
+            text: response.note,
+            type: 'success',
+            icon: 'success',
+          }).then((Confirm) => {
+            window.location.href = "{{ url('/kunjunganBpjs') }}";
+          });
+        } else {
+          swal({
+            title: response.message,
+            text: response.note,
+            type: 'error',
+            icon: 'error',
+          });
+        }
         $('#overlay').hide();
       },
       error: function (jqXHR, textStatus, errorThrown) {
@@ -949,6 +967,127 @@
     $("input[name='_method']").val("PUT");
     $('#form-rencana-kontrol').parsley().validate();
     $('#modal-rencana-kontrol').modal('show');
+  });
+
+  $('#tabel-rujukan').on('click', '#btn-ubah-rujukan', function () {
+    console.log($(this).data('id'));
+
+    $('#overlay').show();
+    $.ajax({
+      type: "ajax",
+      method: 'GET',
+      url: "{{ action('BpjsRujukanController@getDetail') }}",
+      data: {
+        "noRujukan": $(this).data('id')
+      },
+      success: function (response) {
+        if (response.status == false) {
+          $('#overlay').hide();
+          swal({
+            title: response.message,
+            text: response.note,
+            type: 'error',
+            icon: 'error',
+          });
+        } else {
+          $('#overlay').hide();
+          $('#modal-title').html('Ubah Rujukan');
+          $('#form-rujukan').attr('action', '{{ action("BpjsRujukanController@update") }}');
+          $('.rujukan').show();
+          $('#noRujukan').val(response.data.noRujukan);
+          $('.rujukan>input:text').val(response.data.noRujukan);
+          $('#pelayanan_rujukan').val(response.data.jnsPelayanan);
+          $('#tipe_rujukan').val(response.data.tipeRujukan);
+          $('#tanggal_kunjungan_rujukan').val(response.data.tglRencanaKunjungan);
+          $('#faskes_rujukan').append(
+            '<option value="' + response.data.ppkDirujuk + '" selected="selected">' + response.data.namaPpkDirujuk + '</option>'
+          );
+          $('#poli_rujukan').append(
+            '<option value="' + response.data.poliRujukan + '" selected="selected">' + response.data.namaPoliRujukan + '</option>'
+          );
+          $('#diagnosa_rujukan').append(
+            '<option value="' + response.data.diagRujukan + '" selected="selected">' + response.data.namaDiagRujukan + '</option>'
+          );
+          $('#catatan_rujukan').val(response.data.catatan);
+          $("input[name='_method']").val("PUT");
+          $('#form-rujukan').parsley().validate();
+          $('#modal-rujukan').modal('show');
+        }
+      },
+      error: function (jqXHR, textStatus, errorThrown) {
+        console.log(textStatus, errorThrown);
+        $('#overlay').hide();
+      }
+    });
+  });
+
+  $('#tabel-rujukan').on('click', '#btn-delete', function () {
+    swal({
+      title: 'Hapus data',
+      text: "Apakah anda yakin akan menghapus data ini ?",
+      type: 'warning',
+      icon: "warning",
+      showLoaderOnConfirm: true,
+      buttons: {
+        cancel: {
+          visible: true,
+          text: 'Batal',
+          className: 'btn btn-warning'
+        },
+        confirm: {
+          text: 'Hapus',
+          className: 'btn btn-danger'
+        }
+      }
+    }).then((Delete) => {
+      if (Delete) {
+        $('#overlay').show();
+        $.ajax({
+          type: 'ajax',
+          method: 'post',
+          url: '{{ action("BpjsRujukanController@delete") }}',
+          data: {
+            "_token": "{{ csrf_token() }}",
+            "id": $(this).data('id')
+          },
+          async: true,
+          dataType: 'json',
+          success: function (response) {
+            if (response.status == true) {
+              swal({
+                title: response.message,
+                text: response.note,
+                type: 'success',
+                icon: 'success',
+              }).then((Confirm) => {
+                window.location.reload();
+              });
+              $('#overlay').hide();
+            } else {
+              swal({
+                title: response.message,
+                text: response.note,
+                type: 'error',
+                icon: 'error',
+              }).then((Confirm) => {
+                window.location.reload();
+              });
+              $('#overlay').hide();
+            }
+          },
+          error: function () {
+            swal({
+              title: response.message,
+              type: 'error',
+              icon: 'error'
+            });
+            $('#overlay').hide();
+          }
+        });
+      } else {
+        swal.close();
+      }
+    });
   });
 </script>
 @endpush

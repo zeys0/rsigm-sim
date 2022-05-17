@@ -15,7 +15,7 @@ use Yajra\DataTables\Facades\DataTables;
 use App\Http\Responses\SelectOptionResponse;
 use App\LogRadiologi;
 use App\MasterTarif;
-use DB;
+use Illuminate\Support\Facades\DB;
 use Validator;
 
 class RadiologiController extends Controller
@@ -447,17 +447,16 @@ class RadiologiController extends Controller
         $searchNama = strtoupper($request->q);
         $searchJenisTarif = $request->tarif_jenis_id;
         $searchLimit = $request->page;
-        $data = DB::select(
-            "SELECT a.id, a.kode_tindakan, a.tindakan AS `text`, b.tarif_pembulatan,c.nama_tarif_jenis
-            FROM master_tindakan a
-                LEFT JOIN (master_tarif b
-                INNER JOIN master_tarif_jenis c ON b.tarif_jenis_id=c.id)
-                ON a.id=b.tindakan_id AND b.tarif_jenis_id=$searchJenisTarif
-            WHERE a.`type`='Radiologi' AND UPPER(a.tindakan) LIKE '%$searchNama%' AND
-                a.deleted_at is null
-            ORDER BY a.tindakan
-            LIMIT $searchLimit;"
-        );
+        $sintaxQuery = "SELECT a.id, a.kode_tindakan, a.tindakan AS `text`, b.tarif_pembulatan,c.nama_tarif_jenis
+        FROM master_tindakan a
+            LEFT JOIN (master_tarif b
+            INNER JOIN master_tarif_jenis c ON b.tarif_jenis_id=c.id)
+            ON a.id=b.tindakan_id AND b.tarif_jenis_id=$searchJenisTarif
+        WHERE a.`type`='Radiologi' AND UPPER(a.tindakan) LIKE '%$searchNama%' AND
+            a.deleted_at is null
+        ORDER BY a.tindakan
+        LIMIT $searchLimit;";
+        $data = DB::select($sintaxQuery);
 
         $result = new SelectOptionResponse($data);
         return $result->toResponse($request);
