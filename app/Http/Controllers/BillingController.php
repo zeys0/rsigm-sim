@@ -252,38 +252,48 @@ class BillingController extends Controller
                         ]
                     );
                 }
-                $logType = RiwayatPasien::select('log_type')->where('log_pendaftaran_id', '=', $request->logPendaftaranId)->get();
-                foreach ($logType as $tipe_log) {
-                    switch ($tipe_log->log_type) {
-                        case "Rawat Inap":
-                            LogRawatInap::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-                                [
-                                    'status' => 'Done'
-                                ]
-                            );
-                            break;
-                        case "Spesialis":
-                            LogSpesialis::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-                                [
-                                    'status' => 'Done'
-                                ]
-                            );
-                            break;
-                        case "IGD":
-                            LogIgd::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-                                [
-                                    'status' => 'Done'
-                                ]
-                            );
-                            break;
-                        default:
+
+                if($request->finalize == 1) {
+                    $logType = RiwayatPasien::select('log_type')->where('log_pendaftaran_id', '=', $request->logPendaftaranId)->get();
+                    foreach ($logType as $tipe_log) {
+                        switch ($tipe_log->log_type) {
+                            case "Rawat Inap":
+                                LogRawatInap::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                                    [
+                                        'status' => 'Done'
+                                    ]
+                                );
+                                break;
+                            case "Spesialis":
+                                LogSpesialis::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                                    [
+                                        'status' => 'Done'
+                                    ]
+                                );
+                                break;
+                            case "IGD":
+                                LogIgd::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                                    [
+                                        'status' => 'Done'
+                                    ]
+                                );
+                                break;
+                            case "Billing":
+                                    LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                                        [
+                                            'status' => 'Done'
+                                        ]
+                                    );
+                                    break;
+                            default:
+                        }
                     }
+                    RiwayatPasien::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                        [
+                            'log_status' => 'Done'
+                        ]
+                    );
                 }
-                RiwayatPasien::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-                    [
-                        'log_status' => 'Done'
-                    ]
-                );
                 DB::commit();
                 $response = [
                     'status' => true,
