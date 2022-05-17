@@ -686,17 +686,17 @@
                 </div>
               </div>
               @if($logPendaftaran->referensi_id > 0 || $logPendaftaran->instalasi_id == 4)
-              <div class="form-group form-inline">
-                <div class="col-md-12">
-                  <div class="form-check">
-                    <label class="form-check-label float-left">
-                      <input class="form-check-input" id="dengan_deposit" name="dengan_deposit" type="checkbox"
-                        onclick="checkJenisPembayaran();" {{ $logPendaftaran->log_klinik_integrasi->mahasiswa->deposit>0 ? 'checked' : '' }}/>
-                      <span class="form-check-sign">Pembayaran dengan Deposit</span>
-                    </label>
+                <div class="form-group form-inline">
+                  <div class="col-md-12">
+                    <div class="form-check">
+                      <label class="form-check-label float-left">
+                        <input class="form-check-input" id="dengan_deposit" name="dengan_deposit" type="checkbox"
+                          onclick="checkJenisPembayaran();" {{ $logPendaftaran->log_klinik_integrasi->mahasiswa->deposit>0 ? 'checked' : '' }}/>
+                        <span class="form-check-sign">Pembayaran dengan Deposit</span>
+                      </label>
+                    </div>
                   </div>
                 </div>
-              </div>
               @endif
             </div>
           </div>
@@ -935,10 +935,14 @@
                 $('#btn-simpan-billing').prop('disabled', false);
             }
 
-            @if($logPendaftaran->log_klinik_integrasi->mahasiswa != null)
+            @if($logPendaftaran->log_klinik_integrasi != null)
+              @if($logPendaftaran->log_klinik_integrasi->mahasiswa != null)
                 var saldo = "{{ $logPendaftaran->log_klinik_integrasi->mahasiswa->deposit }}";
-            @else
+              @else
                 var saldo = 0;
+              @endif
+            @else
+              var saldo = 0;
             @endif
 
             $('#transaksi-info-mahasiswa').val(numeral(saldo - $('#billingSetelahDiskon').val()).format('0,0'));
