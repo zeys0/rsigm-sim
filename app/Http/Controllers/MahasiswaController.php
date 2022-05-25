@@ -17,7 +17,6 @@ use App\LogDeposit;
 
 use App\Helpers\CustomHelpers;
 use App\Repositories\LogDepositRepository;
-
 use Yajra\DataTables\Facades\DataTables;
 
 class MahasiswaController extends Controller
@@ -62,6 +61,9 @@ class MahasiswaController extends Controller
                                     data-email-mahasiswa="'     . $data->email                         . '"
                                     ><i class="icon-trash"></i>
                                 </button>
+                                <a href="mahasiswa/transactionDetail/'. $data->id .'" class="btn btn-xs btn-success" >
+                                    <i class="la flaticon-search-2"></i>
+                                </a>
                             </div>';
                     }
                 )
@@ -189,6 +191,23 @@ class MahasiswaController extends Controller
             );
         }
         return response()->json($response);
+    }
+
+    public function transactionDetail($id, LogDepositRepository $logDepositRepository)
+    {
+        $mahasiswa = Users::find($id);
+        $logDeposit = $mahasiswa->logDeposit;
+        $saldo = 0;
+
+        if (count($logDeposit) != 0 ) {
+            for ($index = count($logDeposit) - 1; $index >= 0; $index--) {
+                $saldo = $saldo + $logDeposit[$index]->deposit_in - $logDeposit[$index]->deposit_out;
+                $logDeposit[$index]->saldo = $saldo;
+            }
+        }
+        // dd($mahasiswa->logDeposit);
+
+        return view('pages.mahasiswa.detail_mahasiswa', compact('mahasiswa', 'logDeposit'));
     }
 
     public function topUpMahasiswa()
