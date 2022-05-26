@@ -158,7 +158,8 @@ Route::group(
                                 Route::post('update', 'MahasiswaController@update');
                                 Route::post('delete', 'MahasiswaController@destroy');
                                 Route::post('data', 'MahasiswaController@data');
-                                Route::get('transactionDetail/{id}', 'MahasiswaController@transactionDetail');
+                                Route::get('detail/{id}', 'MahasiswaController@mahasiswaDetail');
+                                Route::get('printTransaction/{id}', 'MahasiswaController@printTransaction');
                                 Route::get('dataDetail', 'MahasiswaController@dataDetail');
                             }
                         );

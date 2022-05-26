@@ -107,26 +107,31 @@
                     <th style="width: 150px; text-align: center;">Saldo</th>
                   </thead>
                   <tbody>
-                    @if (count($logDeposit) == 0 )
+                    @if (count($mahasiswa->logDeposit) == 0 )
                     <tr>
                       <td colspan="5" style="text-align: center;">Belum ada data</td>
                     </tr>
                     @else
-                    @foreach($logDeposit as $logDeposit)
+                    @foreach($mahasiswa->logDeposit as $mahasiswa->logDeposit)
                     <tr>
                       <td style="width: 20px; text-align: center;">{{ $num++ }}</td>
                       <td style="text-align: center;">{{ Carbon\Carbon::create(date('Y-m-d',
-                        strtotime($logDeposit->tanggal)))->locale('id')->isoFormat('Do MMMM YYYY') }}</td>
-                      <td>{{ $logDeposit->keterangan }}</td>
-                      <td style="text-align: right;">{{ number_format($logDeposit->deposit_in) }}</td>
-                      <td style="text-align: right;">{{ number_format($logDeposit->deposit_out) }}</td>
-                      <td style="text-align: right;">{{ number_format($logDeposit->saldo) }}</td>
+                        strtotime($mahasiswa->logDeposit->tanggal)))->locale('id')->isoFormat('Do MMMM YYYY') }}</td>
+                      <td>{{ $mahasiswa->logDeposit->keterangan }}</td>
+                      <td style="text-align: right;">{{ number_format($mahasiswa->logDeposit->deposit_in) }}</td>
+                      <td style="text-align: right;">{{ number_format($mahasiswa->logDeposit->deposit_out) }}</td>
+                      <td style="text-align: right;">{{ number_format($mahasiswa->logDeposit->saldo) }}</td>
                     </tr>
                     @endforeach
                     @endif
                   </tbody>
                 </table>
               </div>
+              <div class="col-md-12">
+                  <button onclick="printExcel({{ $mahasiswa->id }});" type="button" class="btn btn-lg btn-success"
+                    >Cetak Excel</button>
+              </div>
+
             </div>
           </div>
         </div>
@@ -142,5 +147,9 @@
   $(document).ready(function () {
     $('.table').DataTable();
   });
+
+  function printExcel(id) {
+    window.open("{{ url('admin/mahasiswa/printTransaction') }}/" + id);
+  }
 </script>
 @endpush

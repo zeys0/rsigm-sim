@@ -61,7 +61,7 @@ class MahasiswaController extends Controller
                                     data-email-mahasiswa="'     . $data->email                         . '"
                                     ><i class="icon-trash"></i>
                                 </button>
-                                <a href="mahasiswa/transactionDetail/'. $data->id .'" class="btn btn-xs btn-success" >
+                                <a href="mahasiswa/detail/'. $data->id .'" class="btn btn-xs btn-success" >
                                     <i class="la flaticon-search-2"></i>
                                 </a>
                             </div>';
@@ -193,22 +193,28 @@ class MahasiswaController extends Controller
         return response()->json($response);
     }
 
-    public function transactionDetail($id, LogDepositRepository $logDepositRepository)
+    public function getDetail($id)
     {
         $mahasiswa = Users::find($id);
-        $logDeposit = $mahasiswa->logDeposit;
         $saldo = 0;
 
-        if (count($logDeposit) != 0 ) {
-            for ($index = count($logDeposit) - 1; $index >= 0; $index--) {
-                $saldo = $saldo + $logDeposit[$index]->deposit_in - $logDeposit[$index]->deposit_out;
-                $logDeposit[$index]->saldo = $saldo;
+        if (count($mahasiswa->logDeposit) != 0 ) {
+            for ($index = count($mahasiswa->logDeposit) - 1; $index >= 0; $index--) {
+                $saldo = $saldo + $mahasiswa->logDeposit[$index]->deposit_in - $mahasiswa->logDeposit[$index]->deposit_out;
+                $mahasiswa->logDeposit[$index]->saldo = $saldo;
             }
         }
-        // dd($mahasiswa->logDeposit);
 
-        return view('pages.mahasiswa.detail_mahasiswa', compact('mahasiswa', 'logDeposit'));
+        return $mahasiswa;
     }
+
+    public function mahasiswaDetail($id)
+    {
+        $mahasiswa = $this->getDetail($id);
+
+        return view('pages.mahasiswa.detail_mahasiswa', compact('mahasiswa'));
+    }
+
 
     public function topUpMahasiswa()
     {
