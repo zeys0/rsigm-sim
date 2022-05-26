@@ -536,7 +536,7 @@ class PendaftaranController extends Controller
                     $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type;
                     $dataLogId[] = $riwayatPasien->log_id;
                     $kamarList = Kamar::get();
-                    $dokterList = Karyawan::where('tipe', '=', 'Dokter')->get();
+                    $dokterList = Karyawan::where('tipe', '=', 'Dokter')->orWhere('tipe', '=', 'Perawat')->get();
                     $karyawanList = Karyawan::where('tipe', '<>', 'Dokter')->get();
                     $tindakanList = MasterTindakan::where('type', '=', 'Rawat Inap')->get();
                     $form[] = View::make('pages.rawat_inap.form_rawat_inap', compact('riwayatPasien', 'dataDetail', 'kamarList', 'dokterList', 'karyawanList', 'tindakanList'));
