@@ -17,6 +17,8 @@ use App\LogDeposit;
 
 use App\Helpers\CustomHelpers;
 use App\Repositories\LogDepositRepository;
+use Carbon\Carbon;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use Yajra\DataTables\Facades\DataTables;
 
 class MahasiswaController extends Controller
@@ -215,6 +217,46 @@ class MahasiswaController extends Controller
         return view('pages.mahasiswa.detail_mahasiswa', compact('mahasiswa'));
     }
 
+    public function printTransaction($id)
+    {
+        $mahasiswa = $this->getDetail($id);
+
+        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        header('Content-Disposition: attachment; filename="mahasiswa_detail_' . $mahasiswa->username . '.xlsx"');
+        $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load(public_path('template/template_detail_transaksi_mahasiswa.xlsx'));
+
+        $sheet = $spreadsheet->setActiveSheetIndex(0);
+        $sheet->setCellValue('A3', $mahasiswa->name . "(" . $mahasiswa->username);
+        $number         = 1;
+        foreach ($spreadsheet->getActiveSheet()->getRowDimensions() as $rd) {
+            $rd->setRowHeight(-1);
+        }
+        foreach ($mahasiswa->logDeposit as $content) {
+            $row = 5 + $number;
+            $sheet->setCellValue('A' . $row, $number);
+            $sheet->setCellValue('B' . $row, Carbon::parse($content->tanggal)->locale('id')->isoFormat('Do MMMM YYYY'));
+            $sheet->setCellValue('C' . $row, $content->keterangan);
+            $sheet->setCellValue('D' . $row, number_format($content->deposit_in));
+            $sheet->setCellValue('E' . $row, number_format($content->deposit_out));
+            $sheet->setCellValue('F' . $row, number_format($content->saldo));
+            $spreadsheet->getActiveSheet()->getStyle('D'.$row.':F'.$row)->getNumberFormat()->setFormatCode('#,##0');
+            $number++;
+        }
+
+        $styleArray = [
+            'borders' => [
+                'allBorders' => [
+                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN
+                ],
+            ]
+        ];
+        $sheet->getStyle('A5:F' . $row)->applyFromArray($styleArray);
+
+        ob_end_clean();
+        $writer = new Xlsx($spreadsheet);
+        $writer->save('php://output');
+        exit;
+    }
 
     public function topUpMahasiswa()
     {

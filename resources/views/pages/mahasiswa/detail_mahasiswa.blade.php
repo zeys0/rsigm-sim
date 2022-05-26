@@ -112,15 +112,15 @@
                       <td colspan="5" style="text-align: center;">Belum ada data</td>
                     </tr>
                     @else
-                    @foreach($mahasiswa->logDeposit as $mahasiswa->logDeposit)
+                    @foreach($mahasiswa->logDeposit as $logDeposit)
                     <tr>
                       <td style="width: 20px; text-align: center;">{{ $num++ }}</td>
                       <td style="text-align: center;">{{ Carbon\Carbon::create(date('Y-m-d',
-                        strtotime($mahasiswa->logDeposit->tanggal)))->locale('id')->isoFormat('Do MMMM YYYY') }}</td>
-                      <td>{{ $mahasiswa->logDeposit->keterangan }}</td>
-                      <td style="text-align: right;">{{ number_format($mahasiswa->logDeposit->deposit_in) }}</td>
-                      <td style="text-align: right;">{{ number_format($mahasiswa->logDeposit->deposit_out) }}</td>
-                      <td style="text-align: right;">{{ number_format($mahasiswa->logDeposit->saldo) }}</td>
+                        strtotime($logDeposit->tanggal)))->locale('id')->isoFormat('Do MMMM YYYY') }}</td>
+                      <td>{{ $logDeposit->keterangan }}</td>
+                      <td style="text-align: right;">{{ number_format($logDeposit->deposit_in) }}</td>
+                      <td style="text-align: right;">{{ number_format($logDeposit->deposit_out) }}</td>
+                      <td style="text-align: right;">{{ number_format($logDeposit->saldo) }}</td>
                     </tr>
                     @endforeach
                     @endif
