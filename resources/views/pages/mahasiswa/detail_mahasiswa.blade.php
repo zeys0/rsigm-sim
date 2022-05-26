@@ -131,9 +131,10 @@
                   <button onclick="printExcel({{ $mahasiswa->id }});" type="button" class="btn btn-lg btn-success"
                     >Cetak Excel</button>
               </div>
-
             </div>
           </div>
+
+          <a href="{{ url('admin/mahasiswa') }}" type="button" class="btn btn-default" style="margin-left: 15px;">Kembali</a>
         </div>
       </div>
     </div>
