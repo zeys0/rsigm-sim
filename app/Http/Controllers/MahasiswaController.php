@@ -226,7 +226,7 @@ class MahasiswaController extends Controller
         $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load(public_path('template/template_detail_transaksi_mahasiswa.xlsx'));
 
         $sheet = $spreadsheet->setActiveSheetIndex(0);
-        $sheet->setCellValue('A3', $mahasiswa->name . "(" . $mahasiswa->username);
+        $sheet->setCellValue('A3', $mahasiswa->name . " (" . $mahasiswa->username . ")");
         $number         = 1;
         foreach ($spreadsheet->getActiveSheet()->getRowDimensions() as $rd) {
             $rd->setRowHeight(-1);
