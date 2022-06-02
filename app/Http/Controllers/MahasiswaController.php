@@ -16,6 +16,7 @@ use App\Users;
 use App\LogDeposit;
 
 use App\Helpers\CustomHelpers;
+use App\LogKlinikIntegrasi;
 use App\Repositories\LogDepositRepository;
 use Carbon\Carbon;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
@@ -195,31 +196,46 @@ class MahasiswaController extends Controller
         return response()->json($response);
     }
 
-    public function getDetail($id)
-    {
-        $mahasiswa = Users::find($id);
-        $saldo = 0;
-
-        if (count($mahasiswa->logDeposit) != 0 ) {
-            for ($index = count($mahasiswa->logDeposit) - 1; $index >= 0; $index--) {
-                $saldo = $saldo + $mahasiswa->logDeposit[$index]->deposit_in - $mahasiswa->logDeposit[$index]->deposit_out;
-                $mahasiswa->logDeposit[$index]->saldo = $saldo;
-            }
-        }
-
-        return $mahasiswa;
-    }
-
     public function mahasiswaDetail($id)
     {
-        $mahasiswa = $this->getDetail($id);
+        $mahasiswa = Users::find($id);
 
         return view('pages.mahasiswa.detail_mahasiswa', compact('mahasiswa'));
     }
 
+    public function dataPasien($id)
+    {
+        $data = LogKlinikIntegrasi::where('mahasiswa_id', $id)->with('pendaftaran', 'pasien');
+
+        return DataTables::of($data)
+            ->addColumn(
+                'tanggal',
+                function ($data) {
+                    return Carbon::parse($data->tanggal)->locale('id')->isoFormat('Do MMMM YYYY');
+                }
+            )
+            ->addIndexColumn()
+            ->make(true);
+    }
+
+    public function dataBilling($id)
+    {
+        $data = LogDeposit::where('mahasiswa_id', $id)->orderBy('tanggal', 'desc');
+
+        return DataTables::of($data)
+            ->addColumn(
+                'tanggal',
+                function ($data) {
+                    return Carbon::parse($data->tanggal)->locale('id')->isoFormat('Do MMMM YYYY');
+                }
+            )
+            ->addIndexColumn()
+            ->make(true);
+    }
+
     public function printTransaction($id)
     {
-        $mahasiswa = $this->getDetail($id);
+        $mahasiswa = Users::find($id);
 
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         header('Content-Disposition: attachment; filename="mahasiswa_detail_' . $mahasiswa->username . '.xlsx"');
@@ -334,6 +350,8 @@ class MahasiswaController extends Controller
         DB::beginTransaction();
         try {
 
+            Users::where('id', $request->id)->increment('deposit', CustomHelpers::parseNumber($request->saldo));
+            $updatedSaldo = Users::where('id', '=', $request->mahasiswa_id)->first()->deposit;
             $LogDeposit = logDeposit::create(
                 [
                     'mahasiswa_id' => $request->id,
@@ -344,6 +362,7 @@ class MahasiswaController extends Controller
                     'keterangan'   => "Top Up Deposit",
                     'deposit_in'   => CustomHelpers::parseNumber($request->saldo),
                     'deposit_out'  => CustomHelpers::parseNumber(0),
+                    'saldo' => $updatedSaldo,
                     'user_id'      => Auth::user()->id
                 ]
             );
@@ -357,7 +376,6 @@ class MahasiswaController extends Controller
 
             // Mail::to($user->email)->send(new TransaksiTopUpEmail($mail));
 
-            Users::where('id', $request->id)->increment('deposit', CustomHelpers::parseNumber($request->saldo));
 
 
             DB::commit();

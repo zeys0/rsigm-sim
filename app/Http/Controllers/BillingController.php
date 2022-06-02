@@ -862,6 +862,9 @@ class BillingController extends Controller
                     ]
                 );
 
+                Users::where('id', '=', $request->mahasiswa_id)->decrement('deposit', CustomHelpers::parseNumber($request->pembayaran_non_tunai));
+
+                $updatedSaldo = Users::where('id', '=', $request->mahasiswa_id)->first()->deposit;
                 LogDeposit::create(
                     [
                         'mahasiswa_id' => $request->mahasiswa_id,
@@ -871,11 +874,10 @@ class BillingController extends Controller
                         'deposit_out' => CustomHelpers::parseNumber($request->pembayaran_non_tunai),
                         'tanggal' => now(),
                         'keterangan' => 'Pembayaran Kunjungan',
+                        'saldo' => $updatedSaldo,
                         'user_id' => Auth()->user()->id
                     ]
                 );
-
-                Users::where('id', '=', $request->mahasiswa_id)->decrement('deposit', CustomHelpers::parseNumber($request->pembayaran_non_tunai));
 
             } else {
                 // dd('cek tunai');

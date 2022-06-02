@@ -160,7 +160,8 @@ Route::group(
                                 Route::post('data', 'MahasiswaController@data');
                                 Route::get('detail/{id}', 'MahasiswaController@mahasiswaDetail');
                                 Route::get('printTransaction/{id}', 'MahasiswaController@printTransaction');
-                                Route::get('dataDetail', 'MahasiswaController@dataDetail');
+                                Route::get('dataPasien/{id}', 'MahasiswaController@dataPasien');
+                                Route::get('dataBilling/{id}', 'MahasiswaController@dataBilling');
                             }
                         );
 

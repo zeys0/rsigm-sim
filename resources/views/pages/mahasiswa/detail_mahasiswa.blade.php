@@ -63,71 +63,32 @@
             <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab">
               <!-- tab data pasien -->
               <div class="table-responsive mb-3">
-                <table class="table table-striped table-bordered">
+                <table id="tabel-pasien" class="table table-striped table-bordered">
                   <thead>
-                    <th style="width: 20px; text-align: center;">No. Pendaftaran</th>
+                    <th style="width: 20px; text-align: center;">No</th>
+                    <th style="width: 100px; text-align: center;">No. Pendaftaran</th>
                     <th style="width: 150px; text-align: center;">Tanggal</th>
                     <th style="width: 150px; text-align: center;">No. RM</th>
                     <th style="width: 200px; text-align: center;">Nama Pasien</th>
                   </thead>
-                  <tbody>
-                    @if (count($mahasiswa->logKlinikIntegrasi) == 0 )
-                    <tr>
-                      <td colspan="4" style="text-align: center;">Belum ada data</td>
-                    </tr>
-                    @else
-                    @foreach($mahasiswa->logKlinikIntegrasi as $logPasien)
-                    <tr>
-                      <td style="width: 20px; text-align: center;">{{ $logPasien->pendaftaran->nomor_pendaftaran }}</td>
-                      <td style="text-align: center;">{{ Carbon\Carbon::create(date('Y-m-d',
-                        strtotime($logPasien->tanggal)))->locale('id')->isoFormat('Do MMMM YYYY') }}</td>
-                      <td style="text-align: center;">{{ $logPasien->pasien->nomor_rm }}</td>
-                      <td >{{ $logPasien->pasien->nama }}</td>
-                    </tr>
-                    @endforeach
-                    @endif
-                  </tbody>
                 </table>
               </div>
             </div>
-            <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab"
-              style="min-height: 150px;">
+            <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab">
               <!-- tab transaksi billing -->
-              @php
-                $num = 1;
-              @endphp
               <div class="table-responsive mb-3">
-                <table class="table table-striped table-bordered">
+                <table id="tabel-billing" class="table table-striped table-bordered" style="width: 100%;">
                   <thead>
                     <th style="width: 20px; text-align: center;">No</th>
-                    <th style="width: 150px; text-align: center;">Tanggal</th>
+                    <th style="width: 100px; text-align: center;">Tanggal</th>
                     <th style="width: 150px; text-align: center;">Keterangan</th>
-                    <th style="width: 150px; text-align: center;">Masuk</th>
-                    <th style="width: 150px; text-align: center;">Keluar</th>
-                    <th style="width: 150px; text-align: center;">Saldo</th>
+                    <th style="width: 100px; text-align: center;">Masuk</th>
+                    <th style="width: 100px; text-align: center;">Keluar</th>
+                    <th style="width: 100px; text-align: center;">Saldo</th>
                   </thead>
-                  <tbody>
-                    @if (count($mahasiswa->logDeposit) == 0 )
-                    <tr>
-                      <td colspan="5" style="text-align: center;">Belum ada data</td>
-                    </tr>
-                    @else
-                    @foreach($mahasiswa->logDeposit as $logDeposit)
-                    <tr>
-                      <td style="width: 20px; text-align: center;">{{ $num++ }}</td>
-                      <td style="text-align: center;">{{ Carbon\Carbon::create(date('Y-m-d',
-                        strtotime($logDeposit->tanggal)))->locale('id')->isoFormat('Do MMMM YYYY') }}</td>
-                      <td>{{ $logDeposit->keterangan }}</td>
-                      <td style="text-align: right;">{{ number_format($logDeposit->deposit_in) }}</td>
-                      <td style="text-align: right;">{{ number_format($logDeposit->deposit_out) }}</td>
-                      <td style="text-align: right;">{{ number_format($logDeposit->saldo) }}</td>
-                    </tr>
-                    @endforeach
-                    @endif
-                  </tbody>
                 </table>
               </div>
-              <div class="col-md-12">
+              <div>
                   <button onclick="printExcel({{ $mahasiswa->id }});" type="button" class="btn btn-lg btn-success"
                     >Cetak Excel</button>
               </div>
@@ -146,7 +107,46 @@
 <!-- javascript body here -->
 <script type="text/javascript">
   $(document).ready(function () {
-    $('.table').DataTable();
+    $('#tabel-pasien').DataTable({
+      paginate: true,
+      info: true,
+      sort: true,
+      processing: true,
+      serverSide: true,
+      order: [],
+      ajax: {
+        url: "{{ url('admin/mahasiswa/dataPasien') }}/{{ $mahasiswa->id }}",
+        method: 'GET',
+      },
+      columns: [
+        { data: 'DT_RowIndex', width: '40px', class: 'text-center', },
+        { data: 'pendaftaran.nomor_pendaftaran', class: 'text-center' },
+        { data: 'tanggal', class: 'text-center' },
+        { data: 'pasien.nomor_rm', class: 'text-center' },
+        { data: 'pasien.nama' },
+      ]
+    });
+
+    $('#tabel-billing').DataTable({
+      paginate: true,
+      info: true,
+      sort: true,
+      processing: true,
+      serverSide: true,
+      order: [],
+      ajax: {
+        url: "{{ url('admin/mahasiswa/dataBilling') }}/{{ $mahasiswa->id }}",
+        method: 'GET',
+      },
+      columns: [
+        { data: 'DT_RowIndex', width: '40px', class: 'text-center', },
+        { data: 'tanggal', class: 'text-center' },
+        { data: 'keterangan' },
+        { data: 'deposit_in', class: 'text-right' },
+        { data: 'deposit_out', class: 'text-right' },
+        { data: 'saldo', class: 'text-right' }
+      ]
+    });
   });
 
   function printExcel(id) {

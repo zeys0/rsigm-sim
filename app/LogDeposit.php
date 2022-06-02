@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class LogDeposit extends Model
 {
-    use SoftDeletes; 
+    use SoftDeletes;
     protected $connection   = 'mysql';
     protected $table        = 'log_deposit';
     protected $softDelete   = true;
@@ -22,6 +22,7 @@ class LogDeposit extends Model
         'keterangan',
         'deposit_in',
         'deposit_out',
+        'saldo',
         'user_id'
     ];
 
