@@ -26,6 +26,7 @@ class BpjsVclaimController extends Controller
     public function getCariSep($param)
     {
         $getRujukan = $this->requestGetBpjs('Rujukan/' . $param);
+        dd($getRujukan);
         $checkPasien = null;
         if ($getRujukan['code']=="200") {
             $checkPasien = $this->checkPasienByNik($getRujukan['data']['rujukan']['peserta']['nik']);

@@ -405,7 +405,7 @@ class BpjsVclaimService
     {
         $akhir   = date('Y-m-d', strtotime($request->akhir));
         $getData= $this->requestGetBpjs('/Monitoring/Kunjungan/Tanggal/' . $akhir . '/JnsPelayanan/' . $request->filter);
-        // dd($getData);
+        dd($getData);
         return $getData;
     }
 }
