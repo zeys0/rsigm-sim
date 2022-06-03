@@ -10,6 +10,7 @@ trait BpjsTraits
             $url = env('BPJS_BASE_URL') . $suburl;
             $xTimestamp = $this->craeteTimestamp();
             $res = $this->httpRequestGet($url);
+            dd($res);
             return $this->responseDataBpjs(json_decode($res), $xTimestamp);
         } catch (\Exception $e) {
             $statusError['flag'] = 'RSUD Middleware Webservice';
