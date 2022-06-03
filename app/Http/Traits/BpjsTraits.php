@@ -200,6 +200,7 @@ trait BpjsTraits
             ]
         );
         $output = curl_exec($ch);
+        dd($output);
         curl_close($ch);
         return $output;
     }
