@@ -584,11 +584,19 @@ class LogRekamMedisController extends Controller
                             IF(pasien.nama='~', log_rekam_medis.pasien, pasien.nama) AS nama_pasien,
                             IF(pasien.nomor_rm='blank', 'Pasien Lab Dental', pasien.nomor_rm) AS no_rm,
                             IFNULL(master_faskes_eksternal.nama, master_unit.unit) AS poli_perujuk,
+                            COALESCE(master_dokter_eksternal.nama, u.name, u2.name, u3.name) AS dokter_perujuk,
                             log_rekam_medis.status
                         FROM log_rekam_medis
                             INNER JOIN log_pendaftaran ON log_pendaftaran.id=log_rekam_medis.log_pendaftaran_id
                             INNER JOIN master_unit ON master_unit.id=log_pendaftaran.unit_id
                             LEFT JOIN master_faskes_eksternal ON log_pendaftaran.faskes_eksternal_id=master_faskes_eksternal.id
+                            LEFT JOIN master_dokter_eksternal ON log_pendaftaran.dokter_eksternal_id=master_dokter_eksternal.id
+                            LEFT JOIN (log_klinik_integrasi lk INNER JOIN users u ON lk.supervisor_id = u.id)
+                                ON log_pendaftaran.id = lk.log_pendaftaran_id
+                            LEFT JOIN (log_spesialis ls INNER JOIN users u2 ON ls.dokter_id = u2.id)
+                                ON log_pendaftaran.id = ls.log_pendaftaran_id
+                            LEFT JOIN (log_igd li INNER JOIN users u3 ON li.dokter_id = u3.id)
+                                ON log_pendaftaran.id = li.log_pendaftaran_id
                             LEFT JOIN pasien ON log_rekam_medis.pasien_id=pasien.id
                         WHERE
                             log_rekam_medis.unit_id = $request->unit_id;";
