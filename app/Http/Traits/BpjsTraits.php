@@ -10,7 +10,6 @@ trait BpjsTraits
             $url = env('BPJS_BASE_URL') . $suburl;
             $xTimestamp = $this->craeteTimestamp();
             $res = $this->httpRequestGet($url);
-            dd($res);
             return $this->responseDataBpjs(json_decode($res), $xTimestamp);
         } catch (\Exception $e) {
             $statusError['flag'] = 'RSUD Middleware Webservice';
@@ -45,7 +44,6 @@ trait BpjsTraits
             curl_setopt($ch, CURLOPT_POSTFIELDS, $body);
             $output = curl_exec($ch);
             curl_close($ch);
-            // dd($output);
             return $this->responseDataBpjs(json_decode($output), $xTimestamp);
         } catch (\Exception $e) {
             $statusError['flag'] = 'RSUD Middleware Webservice';
