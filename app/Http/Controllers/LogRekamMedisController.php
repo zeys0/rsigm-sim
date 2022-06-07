@@ -61,7 +61,6 @@ class LogRekamMedisController extends Controller
             $fulldate       = date('Y-m-d H:i:s');
             $idPasien       = !empty($request->pasien_id) ? $request->pasien_id : env('ID_PASIEN_BLANK');
             $information    = array_filter($request->all());
-            dd($idPasien, env('ID_PASIEN_BLANK'));
             $result         = array();
             unset($information['_token']);
             unset($information['_method']);
