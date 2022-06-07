@@ -189,7 +189,7 @@ class LogRekamMedisController extends Controller
                         $file = $request->file($key);
                         $keyname = substr($key, 0, strlen($key)-5);
                         $filename = $file->getClientOriginalName();
-                        $file->move(base_path('\public\images\RekamMedisImages'), $filename);
+                        $file->move(base_path('/public/images/RekamMedisImages'), $filename);
                         unset($information[$key]);
                         unset($information[$keyname]);
                         $addNew = array($keyname => $filename);
