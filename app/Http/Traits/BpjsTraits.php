@@ -181,28 +181,36 @@ trait BpjsTraits
 
     private function httpRequestGet($url)
     {
-        $xTimestamp = $this->craeteTimestamp();
-        $ch = curl_init();
-        curl_setopt($ch, CURLOPT_URL, $url);
-        curl_setopt($ch, CURLOPT_USERAGENT, 'Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.13) Gecko/20080311 Firefox/2.0.0.13');
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-        curl_setopt(
-            $ch,
-            CURLOPT_HTTPHEADER,
-            [
-                'Content-Type: application/json',
-                'Accept: application/json',
-                'X-cons-id:' . env('BPJS_CONS_ID'),
-                'X-timestamp:' . $xTimestamp,
-                'X-signature:' . $this->createSign($xTimestamp, env('BPJS_CONS_ID')),
-                'user_key:' .env('BPJS_USER_KEY')
-            ]
-        );
-        $output = curl_exec($ch);
-        dd($output);
-        curl_close($ch);
-        return $output;
+        try{
+            $xTimestamp = $this->craeteTimestamp();
+            $ch = curl_init();
+            curl_setopt($ch, CURLOPT_URL, $url);
+            curl_setopt($ch, CURLOPT_USERAGENT, 'Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.13) Gecko/20080311 Firefox/2.0.0.13');
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+            curl_setopt(
+                $ch,
+                CURLOPT_HTTPHEADER,
+                [
+                    'Content-Type: application/json',
+                    'Accept: application/json',
+                    'X-cons-id:' . env('BPJS_CONS_ID'),
+                    'X-timestamp:' . $xTimestamp,
+                    'X-signature:' . $this->createSign($xTimestamp, env('BPJS_CONS_ID')),
+                    'user_key:' .env('BPJS_USER_KEY')
+                ]
+            );
+            $output = curl_exec($ch);
+
+            if ($output === false) {
+                throw new \Exception(curl_error($ch), curl_errno($ch));
+            }
+
+            curl_close($ch);
+            return $output;
+        } catch (\Exception $e){
+            dd($e->getCode(), $e->getMessage());
+        }
     }
 
     private function checkIgnature()
