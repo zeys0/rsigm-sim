@@ -10,6 +10,7 @@ use App\Services\BpjsVclaimService;
 
 use App\Pasien;
 use App\BpjsSep;
+use Carbon\Carbon;
 use Spipu\Html2Pdf\Html2Pdf;
 
 class BpjsVclaimController extends Controller
@@ -295,7 +296,7 @@ class BpjsVclaimController extends Controller
 
     public function getSep($param)
     {
-        $getData = $this->requestGetBpjs('/monitoring/HistoriPelayanan/NoKartu/' . $param . '/tglMulai/2021-01-02/tglAkhir/' . date('Y-m-d'));
+        $getData = $this->requestGetBpjs('/monitoring/HistoriPelayanan/NoKartu/' . $param . '/tglMulai/'. Carbon::now()->subDays(89)->format('Y-m-d') .'/tglAkhir/' . date('Y-m-d'));
         if ($getData["code"]==200) {
             $result =   '<table class="table table-striped table-bordered">
                             <tr>

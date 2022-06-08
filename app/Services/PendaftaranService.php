@@ -162,7 +162,9 @@ class PendaftaranService
             }
         }
 
-        // $createdSep = $this->bpjsVclaimService->createBpjsVclaim($pendaftaranId, 'NomorRm', $request);
+        if(isset($request->isBpjs)) {
+            $createdSep = $this->bpjsVclaimService->createBpjsVclaim($pendaftaranId, 'NomorRm', $request);
+        }
 
         // throw new Exception("Test error boss", 1);
         switch ($request->instalasi_id) {

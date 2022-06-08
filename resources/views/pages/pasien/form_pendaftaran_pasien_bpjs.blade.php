@@ -43,6 +43,7 @@
           <form class="m-form m-form--label-align-left- m-form--state-" id="form_pendaftaran" method="POST" action="{{ url('pendaftaran/create') }}">
             {{ csrf_field() }} {{ method_field('POST') }}
             <input type="hidden" name="pasienType" id="pasienType" value="pasien">
+            <input type="hidden" value="true" name="isBpjs">
             <ul class="nav nav-pills nav-secondary" id="pills-tab" role="tablist" style="padding-left: 20px;">
               <li class="nav-item" style="background-color: white;">
                 <a class="nav-link active" id="pills-pasien-tab" data-toggle="pill" href="#pills-bpjs" role="tab" aria-controls="pills-profile" aria-selected="false">

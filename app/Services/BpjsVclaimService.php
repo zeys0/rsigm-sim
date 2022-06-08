@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Repositories\BpjsVclaimRepository;
 use App\Http\Traits\BpjsTraits;
 use App\BpjsSep;
+use Carbon\Carbon;
 
 class BpjsVclaimService
 {
@@ -45,7 +46,7 @@ class BpjsVclaimService
                         "noMR" => $nomorRm,
                         "rujukan" => array(
                             "asalRujukan" => "2",
-                            "tglRujukan" => '2022-03-25',
+                            "tglRujukan" => Carbon::parse($request->tanggal_sep)->format('Y-m-d'),
                             "noRujukan" => (isset($request->no_surat_kontrol) ? $request->no_surat_kontrol : ""),
                             "ppkRujukan" => env('BPJS_KODE_PK')
                         ),
@@ -111,7 +112,7 @@ class BpjsVclaimService
                             "noMR" => $nomorRm,
                             "rujukan" => array(
                                 "asalRujukan" => "2",
-                                "tglRujukan" => date('Y-m-d'),
+                                "tglRujukan" => Carbon::parse($request->tanggal_sep)->format('Y-m-d'),
                                 "noRujukan" => "",
                                 "ppkRujukan" => env('BPJS_KODE_PK')
                             ),
@@ -405,7 +406,6 @@ class BpjsVclaimService
     {
         $akhir   = date('Y-m-d', strtotime($request->akhir));
         $getData= $this->requestGetBpjs('/Monitoring/Kunjungan/Tanggal/' . $akhir . '/JnsPelayanan/' . $request->filter);
-        // dd($getData);
         return $getData;
     }
 }
