@@ -70,6 +70,7 @@
                   <th style="text-align: center; vertical-align: middle;">Nomor RM</th>
                   <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
                   <th style="text-align: center; vertical-align: middle;">Poli Perujuk</th>
+                  <th style="text-align: center; vertical-align: middle;">Dokter Perujuk</th>
                   <th style="text-align: center; vertical-align: middle;">Status</th>
                   <th style="text-align: center; vertical-align: middle;">
                     <i class="icon-grid"></i>
@@ -125,6 +126,7 @@
           { data: 'no_rm', class: 'text-center', width: '110px' },
           { data: 'nama_pasien' },
           { data: 'poli_perujuk' },
+          { data: 'dokter_perujuk' },
           { data: 'status', class: 'text-center',},
           { data: 'action', class: 'text-center', width: '40px', orderable: false, searchable: false }
         ]
