@@ -144,7 +144,7 @@
         { data: 'keterangan' },
         { data: 'deposit_in', class: 'text-right' },
         { data: 'deposit_out', class: 'text-right' },
-        { data: 'saldo', class: 'text-right' }
+        { data: 'sisa_saldo', class: 'text-right' }
       ]
     });
   });

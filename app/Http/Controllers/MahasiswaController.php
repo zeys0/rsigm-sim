@@ -352,7 +352,7 @@ class MahasiswaController extends Controller
 
             Users::where('id', $request->id)->increment('deposit', CustomHelpers::parseNumber($request->saldo));
             $updatedSaldo = Users::where('id', '=', $request->mahasiswa_id)->first()->deposit;
-            $LogDeposit = logDeposit::create(
+            $LogDeposit = LogDeposit::create(
                 [
                     'mahasiswa_id' => $request->id,
                     'tanggal'      => date('Y-m-d H:i:s'),
@@ -362,7 +362,7 @@ class MahasiswaController extends Controller
                     'keterangan'   => "Top Up Deposit",
                     'deposit_in'   => CustomHelpers::parseNumber($request->saldo),
                     'deposit_out'  => CustomHelpers::parseNumber(0),
-                    'saldo' => $updatedSaldo,
+                    'sisa_saldo' => $updatedSaldo,
                     'user_id'      => Auth::user()->id
                 ]
             );

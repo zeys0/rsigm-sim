@@ -874,7 +874,7 @@ class BillingController extends Controller
                         'deposit_out' => CustomHelpers::parseNumber($request->pembayaran_non_tunai),
                         'tanggal' => now(),
                         'keterangan' => 'Pembayaran Kunjungan',
-                        'saldo' => $updatedSaldo,
+                        'sisa_saldo' => $updatedSaldo,
                         'user_id' => Auth()->user()->id
                     ]
                 );

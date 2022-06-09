@@ -22,7 +22,7 @@ class LogDeposit extends Model
         'keterangan',
         'deposit_in',
         'deposit_out',
-        'saldo',
+        'sisa_saldo',
         'user_id'
     ];
 
