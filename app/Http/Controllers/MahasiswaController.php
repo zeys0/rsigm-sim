@@ -205,7 +205,7 @@ class MahasiswaController extends Controller
 
     public function dataPasien($id)
     {
-        $data = LogKlinikIntegrasi::where('mahasiswa_id', $id)->with('pendaftaran', 'pasien');
+        $data = LogKlinikIntegrasi::where('mahasiswa_id', $id)->with('pendaftaran:id,nomor_pendaftaran', 'pasien:id,nama,nomor_rm');
 
         return DataTables::of($data)
             ->addColumn(
