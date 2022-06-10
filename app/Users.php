@@ -36,7 +36,7 @@ class Users extends Model
         'api_token',
         'name',
         'users_groups_id',
-        'deposit', 
+        'deposit',
         'spesialis_id'
     ];
 
@@ -68,9 +68,19 @@ class Users extends Model
         return number_format($this->deposit);
     }
 
+    public function logDeposit()
+    {
+        return $this->hasMany('App\LogDeposit', 'mahasiswa_id', 'id')->orderBy('id', 'desc');
+    }
+
+    public function logKlinikIntegrasi()
+    {
+        return $this->hasMany('App\LogKlinikIntegrasi', 'mahasiswa_id', 'id');
+    }
+
     public function masterSpesialis()
     {
-        return $this->hasMany('App\MasterSpesialisTindakan', 'master_spesialis_id', 'spesialis_id'); 
+        return $this->hasMany('App\MasterSpesialisTindakan', 'master_spesialis_id', 'spesialis_id');
     }
 
 }
