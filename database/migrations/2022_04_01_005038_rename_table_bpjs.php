@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 class RenameTableBpjs extends Migration
 {
@@ -12,13 +13,17 @@ class RenameTableBpjs extends Migration
      */
     public function up()
     {
-        DB::statement(
-            "ALTER TABLE `sep_bpjs` RENAME TO `bpjs_sep`;"
-        );
+        if(Schema::hasTable('sep_bpjs')) {
+            DB::statement(
+                "ALTER TABLE `sep_bpjs` RENAME TO `bpjs_sep`;"
+            );
+        }
 
-        DB::statement(
-            "ALTER TABLE `sep_bpjs_rencana_kontrol` RENAME TO `bpjs_rencana_kontrol`;"
-        );
+        if(Schema::hasTable('sep_bpjs_rencana_kontrol')) {
+            DB::statement(
+                "ALTER TABLE `sep_bpjs_rencana_kontrol` RENAME TO `bpjs_rencana_kontrol`;"
+            );
+        }
     }
 
     /**
