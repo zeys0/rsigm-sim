@@ -310,12 +310,39 @@
                           <button type="button" class="btn btn-lg btn-warning" onclick="">Reset</button>
                           <button type="button" class="btn btn-lg btn-secondary" onclick="simpanRekamMedis();">Simpan</button>
                         </div>
-                        <button type="button" class="btn btn-lg btn-success" onclick="">Finalisasi</button>
+                        <button type="button" class="btn btn-lg btn-success" onclick="finalize_modal()">Finalisasi</button>
                     </div>
                   </div>
                 </div>
                 @endif
               </form>
+              <!-- Kunjungan Finalize Modal -->
+              <div class="modal fade" id="rekam-medis-finalize-modal">
+                <div class="modal-dialog modal-dialog-centered">
+                  <div class="modal-content">
+                    <div class="modal-header card-success text-center" style="font-size: 20px;">
+                      <div class="modal-title" style="font-size: 20px;">
+                        Finalisasi Data {{$logRekamMedis->tipe}}
+                      </div>
+                    </div>
+                    <div class="modal-body">
+                      <div class="text-center">
+                        <div class="alert alert-warning" role="alert" style="font-size: 20px;">
+                          Setelah finalisasi, data tidak dapat diubah lagi
+                          <br>
+                          Apakah anda yakin untuk melakukan finalisasi?
+                        </div>
+                      </div>
+                    </div>
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Batal</button>
+                      <button type="button" class="btn btn-success" data-dismiss="modal"
+                        onclick="finalize()">Finalisasi</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Kunjungan Finalize Modal -->
               <div class="col-md-12 col-12">
                 <div class="dropdown-divider"></div>
                 <div class="row">
@@ -397,6 +424,14 @@
       window.localStorage.setItem('ButtonActive', $(a).attr('id'));
     };
 
+    function finalize_modal(riwayatId) {
+      $('#rekam-medis-finalize-modal').modal('show');
+    };
+
+    function finalize() {
+        submit_form({finalize : 1});
+    };
+
     function simpanRekamMedis() {
       swal({
         title: 'Simpan Data',
@@ -414,41 +449,46 @@
         }
       }).then((Simpan) => {
         if (Simpan) {
-          $('#overlay').show();
-          $('.readonly').removeAttr('readonly');
-          $('#form-rekam-medis').ajaxForm({
-            success: function (response) {
-              $('#overlay').hide();
-              if (response.status == true) {
-                setFormAndButtonActive();
-                swal({
-                  title: response.message,
-                  type: 'success',
-                  icon: 'success'
-                }).then((Confirm) => {
-                  location.reload();
-                });
-                $('.readonly').attr('readonly', 'readonly');
-              } else {
-                swal({
-                  title: response.message,
-                  type: 'error',
-                  icon: 'error'
-                });
-              }
-            },
-            error: function () {
-              swal({
-                title: 'Transaksi Error',
-                type: 'error',
-                icon: 'error'
-              });
-            }
-          }).submit();
+            submit_form();
         } else {
             swal.close();
         }
       });
+    }
+
+    function submit_form(data) {
+      $('#overlay').show();
+      $('.readonly').removeAttr('readonly');
+      $('#form-rekam-medis').ajaxForm({
+        data: data,
+        success: function (response) {
+          $('#overlay').hide();
+          if (response.status == true) {
+            setFormAndButtonActive();
+            swal({
+              title: response.message,
+              type: 'success',
+              icon: 'success'
+            }).then((Confirm) => {
+              location.reload();
+            });
+            $('.readonly').attr('readonly', 'readonly');
+          } else {
+            swal({
+              title: response.message,
+              type: 'error',
+              icon: 'error'
+            });
+          }
+        },
+        error: function () {
+          swal({
+            title: 'Transaksi Error',
+            type: 'error',
+            icon: 'error'
+          });
+        }
+      }).submit();
     }
   </script>
 @endpush

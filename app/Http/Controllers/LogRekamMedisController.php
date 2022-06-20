@@ -207,6 +207,23 @@ class LogRekamMedisController extends Controller
                         ]
                     );
 
+                if (isset($request->finalize)) {
+                    LogRekamMedis::where('id', $request->rekam_medis_id)
+                    ->update(
+                        [
+                            'status'   => 'Done'
+                        ]
+                    );
+                    if($request->unit_id == 6) {
+                        LogRekamMedis::where('id', $request->rekam_medis_id)
+                        ->update(
+                            [
+                                'tanggal_selesai'   => date('Y-m-d H:i:s')
+                            ]
+                        );
+                    }
+                }
+
                 // Simpan Tindakan
                 if (isset($request->tindakan_id) || isset($request->nama_tindakan) ) {
                     if (!isset($request->nama_tindakan)) { //Nama tindakan hanya ada di unit Lab Dental dengan custom tindakan
@@ -604,6 +621,7 @@ class LogRekamMedisController extends Controller
                             log_rekam_medis.unit_id = $request->unit_id
                             AND log_rekam_medis.status = 'Ready';";
         // dd($sintaxQuery);
+        $data = DB::select($sintaxQuery);
 
         return Datatables::of($data)
             ->addColumn(
