@@ -55,7 +55,10 @@ Route::group(
                 Route::get('/{id}', 'LogRekamMedisController@index');
                 Route::get('/unit/{id_unit}', 'LogRekamMedisController@kunjunganPerUnit');
                 Route::post('/unit/kunjunganDataPerUnit', 'LogRekamMedisController@kunjunganDataPerUnit');
+                Route::post('/reportDataPerUnit', 'LogRekamMedisController@reportDataPerUnit');
                 Route::get('/unit/detail/{id}', 'LogRekamMedisController@showUnit');
+                Route::view('/unit/6/report', 'pages.dental.report');
+                Route::get('/unit/6/report/toExcel', 'LogRekamMedisController@exportToExcel');
             }
         );
 
