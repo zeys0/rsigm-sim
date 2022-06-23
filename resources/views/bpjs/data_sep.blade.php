@@ -107,9 +107,6 @@
                         <th style="vertical-align: middle;">Poli & Diagnosa</th>
                         <th style="vertical-align: middle;">Tanggal Pembuatan</th>
                         <th style="vertical-align: middle;">Tanggal Pulang</th>
-                        <th style="vertical-align: middle; text-align: center;">
-                          <i class="icon-grid"></i>
-                        </th>
                       </tr>
                     </thead>
                     <tbody id="body-tabel-data"></tbody>
@@ -145,48 +142,6 @@
           error: function (jqXHR, textStatus, errorThrown) {
             console.log(textStatus, errorThrown);
             $('#overlay').hide();
-          }
-        });
-      });
-
-      $('#tabel-data').on('click', '#btn-hapus', function(){
-        swal({
-          title: 'Hapus data',
-          text: "Apakah anda yakin akan menghapus data ini ?",
-          type: 'warning',
-          icon: "warning",
-          showLoaderOnConfirm: true,
-          buttons: {
-            cancel: {
-              visible: true,
-              text: 'Batal',
-              className: 'btn btn-warning'
-            },
-            confirm: {
-              text: 'Hapus',
-              className: 'btn btn-danger'
-            }
-          }
-        }).then((Delete) => {
-          if (Delete) {
-            $('#overlay').show();
-            $.ajax({
-              url: "{{ url('/bpjsService/deleteSepPeserta') }}",
-              data: {
-                'log_pendaftaran_id' : 0,
-                'no_sep' : $(this).data('id')
-              },
-              type: "get",
-              success: function (response) {
-                $('#overlay').hide();
-              },
-              error: function (jqXHR, textStatus, errorThrown) {
-                console.log(textStatus, errorThrown);
-                $('#overlay').hide();
-              }
-            });
-          } else {
-            swal.close();
           }
         });
       });
