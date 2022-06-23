@@ -111,17 +111,48 @@ class LogTindakanRepository
                     ]
                 );
 
-            if (!empty($request->tenaga_medis_id)) {
-                for ($i=0; $i < count($request->tenaga_medis_id); $i++) {
+            if (isset($request->tenaga_medis_id) && isset($request->sebagai)) { //validasi rekam medis lab dental
+                if (!empty($request->tenaga_medis_id)) {
+                    for ($i=0; $i < count($request->tenaga_medis_id); $i++) {
+                        LogTindakanKaryawan::create(
+                            [
+                                'log_tindakan_id'   => $LogTindakanId,
+                                'karyawan_id'       => $request->tenaga_medis_id[$i],
+                                'sebagai'           => $request->sebagai[$i]
+                            ]
+                        );
+                    }
+                } elseif ($log_type == 'Radiologi') {
                     LogTindakanKaryawan::create(
                         [
                             'log_tindakan_id'   => $LogTindakanId,
-                            'karyawan_id'       => $request->tenaga_medis_id[$i],
-                            'sebagai'           => $request->sebagai[$i]
+                            'karyawan_id'       => null,
+                            'sebagai'           => 'Dokter Umum'
                         ]
                     );
                 }
             }
+
+            DB::commit();
+            return true;
+        } catch (\Exception $e) {
+            DB::rollback();
+            return false;
+        }
+    }
+
+    public function deleteLogTindakan($id, $log_pendaftaran_id)
+    {
+        DB::beginTransaction();
+        try {
+            LogTindakan::where('id', $id)->delete();
+            $totalCost = LogTindakan::where('log_pendaftaran_id', $log_pendaftaran_id)->where('log_type', 'Radiologi')->sum('total_tarif');
+
+            RiwayatPasien::where('log_pendaftaran_id', $log_pendaftaran_id)->where('log_type', 'Radiologi')->update(
+                [
+                    'total_cost' => $totalCost
+                ]
+            );
             DB::commit();
             return true;
         } catch (\Exception $e) {

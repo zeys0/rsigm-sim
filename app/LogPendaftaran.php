@@ -24,9 +24,12 @@ class LogPendaftaran extends Model
         'instalasi_id',
         'unit_id',
         'information',
-        'referensi_id',  // Digunakan untuk identifikasi ID Transaksi pada Klinik Integrasi (API)
+        'referensi_id', // Digunakan untuk identifikasi ID Transaksi pada Klinik Integrasi (API)
         'dokter_eksternal_id',
-        'faskes_eksternal_id'
+        'faskes_eksternal_id',
+        'noSep',        // ini digunakan untuk keperluan BPJS
+        'noKartu',      // ini digunakan untuk keperluan BPJS
+        'sep_bpjs_id'   // ini digunakan untuk keperluan BPJS
     ];
 
     protected $appends = ['tanggal'];
@@ -100,6 +103,11 @@ class LogPendaftaran extends Model
         return $this->belongsTo('App\LogBilling', 'id', 'log_pendaftaran_id');
     }
 
+    public function logBillingBayar()
+    {
+        return $this->hasMany('App\LogBillingBayar', 'log_pendaftaran_id', 'id');
+    }
+
     public function logTindakanOne()
     {
         return $this->hasOne('App\LogTindakan', 'log_pendaftaran_id', 'id');
@@ -107,7 +115,8 @@ class LogPendaftaran extends Model
 
     public function logTindakan()
     {
-        return $this->hasMany('App\LogTindakan', 'log_pendaftaran_id', 'id');
+        return $this->hasMany('App\LogTindakan', 'log_pendaftaran_id', 'id')
+            ->orderBy('id');
     }
 
     public function getTanggalAttribute()
@@ -115,8 +124,18 @@ class LogPendaftaran extends Model
         return Carbon::parse($this->datetime)->locale('id')->isoFormat('Do MMMM YYYY');
     }
 
-    public function log_rekam_medis()
+    public function logRekamMedis()
     {
         return $this->hasMany('App\LogRekamMedis', 'log_pendaftaran_id', 'id')->orderBy('id', 'asc');
+    }
+
+    public function faskesEksternal()
+    {
+        return $this->belongsTo('App\MasterFaskesEksternal', 'faskes_eksternal_id', 'id');
+    }
+
+    public function dokterEksternal()
+    {
+        return $this->belongsTo('App\MasterDokterEksternal', 'dokter_eksternal_id', 'id');
     }
 }

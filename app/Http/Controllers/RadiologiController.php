@@ -15,6 +15,7 @@ use Yajra\DataTables\Facades\DataTables;
 use App\Http\Responses\SelectOptionResponse;
 use App\LogRadiologi;
 use App\MasterTarif;
+use App\Repositories\LogTindakanRepository;
 use Illuminate\Support\Facades\DB;
 use Validator;
 
@@ -462,17 +463,28 @@ class RadiologiController extends Controller
         return $result->toResponse($request);
     }
 
-    public function insertTindakan(Request $request, PendaftaranService $pendaftaranService)
+    public function insertTindakan(Request $request, LogTindakanRepository $logTindakanRepository)
     {
-        $insertTindakan = $pendaftaranService->createTindakanRadiologi(
-            $request->log_pendaftaran_id,
-            $request->tindakan_radiologi_id,
-            $request->pasien_id,
-            $request->log_id,
-            $request->jenis_tarif_id,
-            $request->jumlah
+        $masterTarif = MasterTarif::where('tindakan_id', '=', $request->tindakan_radiologi_id)
+            ->where('tarif_jenis_id', '=', $request->jenis_tarif_id)
+            ->with('masterTindakan')->with('jenisTarif')->first();
+
+        //menyamakan request pada logTindakanRepository
+
+        $tindakanInfo = $request->all();
+        unset($tindakanInfo['_token']);
+        unset($tindakanInfo['_method']);
+        $addInfo = array(
+            'informasi_biaya_tindakan' => json_encode($masterTarif),
+            'biaya_tindakan' => $request->jumlah * $masterTarif->tarif_pembulatan,
+            'tindakan_id' => $request->tindakan_radiologi_id,
+            'keterangan_tindakan' => ''
         );
 
+        $tindakanInfo = array_merge($tindakanInfo, $addInfo);
+        $tindakanInfo = json_decode(json_encode($tindakanInfo), FALSE);
+
+        $insertTindakan = $logTindakanRepository->simpanTindakan($tindakanInfo, 'Radiologi', 'log_radiologi', $request->log_id);
         if ($insertTindakan) {
             $response = [
                 'status' => true,
@@ -483,27 +495,6 @@ class RadiologiController extends Controller
             $response = [
                 'status' => false,
                 'message' => 'Simpan data gagal',
-                'notes' => ''
-            ];
-        }
-
-        return response()->json($response);
-    }
-
-    public function deleteTindakan(Request $request, RadiologiService $radiologiService)
-    {
-        $delete = $radiologiService->deleteTindakan($request->id, $request->pendaftaran_id);
-
-        if ($delete) {
-            $response = [
-                'status' => true,
-                'message' => 'Hapus data sukses',
-                'notes' => ''
-            ];
-        } else {
-            $response = [
-                'status' => false,
-                'message' => 'Hapus data gagal',
                 'notes' => ''
             ];
         }

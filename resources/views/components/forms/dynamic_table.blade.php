@@ -41,8 +41,11 @@
             @endforeach
 
             <tr>
-              <td colspan="{{ Auth()->user()->tipe != 'Mahasiswa' ? 3 : 2 }}" style="text-align: right; font-weight: bold; font-size: 18px;">Total :</td>
-              <td colspan="2" style="text-align: right; font-weight: bold; font-size: 18px; width: 220px;"> <strong>Rp. {{ number_format($total, 0 ,',', '.') }} </strong></td>
+              <td colspan="3" style="text-align: right; font-weight: bold; font-size: 18px;">Total :</td>
+              <td nowrap style="text-align: right; font-weight: bold; font-size: 18px;"> <strong>Rp. {{ number_format($total, 0 ,',', '.') }} </strong></td>
+              @if (Auth()->user()->tipe != 'Mahasiswa')
+              <td style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i></td>
+              @endif
             </tr>
           </tbody>
         </table>

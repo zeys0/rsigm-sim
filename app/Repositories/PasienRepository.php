@@ -7,7 +7,7 @@ use App\Pasien;
 use App\PasienPekerjaan;
 use App\PasienPendidikan;
 use App\PasienSimLama;
-use DB;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 
 class PasienRepository
@@ -23,14 +23,14 @@ class PasienRepository
      */
     public function getPasienByName(string $query = null, int $limit, int $offset = 0)
     {
-        if ( $query ) {
+        if ($query) {
             return Pasien::select('id', 'nama', 'alamat', 'tanggal_lahir', 'telp', 'nomor_rm')
-                        ->where('deleted_at', '=', null)
-                        ->where(DB::raw('UPPER(nama)'), 'like', '%'.strtoupper($query).'%')
-                        ->orwhere(DB::raw('UPPER(nomor_rm)'), 'like', '%'.strtoupper($query).'%')
-                        ->offset($offset)
-                        ->limit($limit)
-                        ->get();
+                ->where('deleted_at', '=', null)
+                ->where(DB::raw('UPPER(nama)'), 'like', '%'.strtoupper($query).'%')
+                ->orwhere(DB::raw('UPPER(nomor_rm)'), 'like', '%'.strtoupper($query).'%')
+                ->offset($offset)
+                ->limit($limit)
+                ->get();
         }
     }
 

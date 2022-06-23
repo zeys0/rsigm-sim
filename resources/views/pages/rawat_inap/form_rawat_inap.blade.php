@@ -242,7 +242,7 @@
                                                             </td>
                                                             <td class="text-center">
                                                                 <!-- Delete Tindakan Button -->
-                                                                <button onclick="deleteTindakan({{$rawatInapTindakan->id}})" class="btn btn-danger btn-sm text-center" @if(strtolower($riwayatPasien->log_status) != 'ready') disabled='disabled' @endif><i class="icon-trash"></i></button>
+                                                                <button onclick="deleteTindakan({{$rawatInapTindakan->id}}, {{$riwayatPasien->log_pendaftaran_id}})" class="btn btn-danger btn-sm text-center" @if(strtolower($riwayatPasien->log_status) != 'ready') disabled='disabled' @endif><i class="icon-trash"></i></button>
                                                             </td>
                                                         </tr>
                                                         @php
@@ -441,7 +441,7 @@
     })
 
     @if(strtolower($riwayatPasien->log_status) != 'done')
-    function deleteTindakan(id)
+    function deleteTindakan(id, log_pendaftaran_id)
     {
         swal({
             title: 'Hapus data',
@@ -469,6 +469,7 @@
                     data: {
                         "_token" : "{{ csrf_token() }}",
                         "id"     : id,
+                        "log_pendaftaran_id" : log_pendaftaran_id
                     },
                     async: true,
                     dataType: 'json',

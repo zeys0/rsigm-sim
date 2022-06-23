@@ -11,6 +11,8 @@ use App\RiwayatPasien;
 use DB;
 use Yajra\DataTables\Facades\DataTables;
 use App\Helpers\CustomHelpers;
+use App\Repositories\LogTindakanRepository;
+
 class TindakanController extends Controller
 {
     /**
@@ -20,17 +22,26 @@ class TindakanController extends Controller
      */
     public function umum()
     {
-        return view('pages.tindakan.umum.tindakan_umum');
+        $title = "Tindakan Umum";
+        $subtitle = "Menambah tindakan umum";
+        $type = "IGD";
+        return view('pages.tindakan.umum.tindakan_umum', compact('title', 'subtitle', 'type'));
     }
 
     public function gizi()
     {
-        return view('pages.tindakan.gizi.tindakan_gizi');
+        $title = "Tindakan Gizi";
+        $subtitle = "Menambah tindakan gizi";
+        $type = "Gizi";
+        return view('pages.tindakan.umum.tindakan_umum', compact('title', 'subtitle', 'type'));
     }
 
     public function rawatInap()
     {
-        return view('pages.tindakan.rawatinap.tindakan_rawatinap');
+        $title = "Tindakan Rawat Inap";
+        $subtitle = "Menambah tindakan rawat inap";
+        $type = "Rawat Inap";
+        return view('pages.tindakan.umum.tindakan_umum', compact('title', 'subtitle', 'type'));
     }
 
     public function data(Request $request)
@@ -55,12 +66,23 @@ class TindakanController extends Controller
                     }
                 )
                 ->addColumn(
+                    'anastesi',
+                    function ($tindakan) {
+                        if ($tindakan->anastesi == 0) {
+                            return "Tidak";
+                        } else {
+                            return "Ya";
+                        }
+                    }
+                )
+                ->addColumn(
                     'action',
                     function ($tindakan) {
                         $button = '<div class="btn-group">
                                         <button class="btn btn-warning btn-xs btn-edit"
                                             data-id="'          . $tindakan->id         . '"
                                             data-tindakan="'    . $tindakan->tindakan   . '"
+                                            data-anastesi="'    . $tindakan->anastesi   . '"
                                             data-kode="'        . $tindakan->kode_tindakan   . '"
                                             data-harga="'       . $tindakan->harga      . '">
                                         <i class="icon-note"></i></button>
@@ -142,6 +164,7 @@ class TindakanController extends Controller
                         "type" => $request->type,
                         "tindakan" => $request->tindakan,
                         "kode_tindakan" => $request->kode,
+                        "anastesi" => $request->anastesi,
                     ]
                 )->id;
 
@@ -202,6 +225,7 @@ class TindakanController extends Controller
             $request,
             [
                 'tindakan' => 'required',
+                'anastesi' => 'required',
                 'kode' => 'required',
                 'harga' => 'required'
             ]
@@ -218,6 +242,7 @@ class TindakanController extends Controller
                         [
                             "tindakan" => $request->tindakan,
                             "kode_tindakan" => $request->kode,
+                            "anastesi" => $request->anastesi,
                         ]
                     );
 
@@ -382,6 +407,27 @@ class TindakanController extends Controller
                 'message' => $e->getMessage()
             );
         }
+        return response()->json($response);
+    }
+
+    public function deleteLogTindakan(Request $request, LogTindakanRepository $logTindakanRepository)
+    {
+        $deleteLogTindakan = $logTindakanRepository->deleteLogTindakan($request->id, $request->log_pendaftaran_id);
+
+        if ($deleteLogTindakan) {
+            $response = [
+                'status' => true,
+                'message' => 'Tindakan berhasil dihapus',
+                'note' => '',
+            ];
+        } else {
+            $response = [
+                'status' => false,
+                'message' => 'Tindakan gagal dihapus',
+                'note' => '',
+            ];
+        }
+
         return response()->json($response);
     }
 }
