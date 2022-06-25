@@ -18,10 +18,5 @@
     <td>
       {{ $data[$i]['tglPlgSep'] }}
     </td>
-    <td class="text-center">
-      <button id="btn-hapus" class="btn btn-xs btn-danger" data-id="{{ $data[$i]['noSep'] }}">
-        <i class="icon-trash"></i>
-      </button>
-    </td>
   </tr>
 @endfor
