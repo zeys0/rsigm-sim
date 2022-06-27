@@ -25,7 +25,6 @@
                                 <th style="text-align: center !important;">No. RM</th>
                                 <th style="text-align: center !important;">Nama Pasien</th>
                                 <th style="text-align: center !important;">Supervisor</th>
-                                <th style="text-align: center !important;">Diagnosa</th>
                                 <th style="text-align: center !important;">Tindakan</th>
                                 <th style="text-align: center !important;">Status</th>
                                 <th style="text-align: center !important;"><i class="icon-grid"></i></th>
@@ -65,10 +64,9 @@
                 { data: 'tanggal', defaultContent: '' },
                 { data: 'nomor_rm', class: 'text-center', defaultContent: 'Belum disetting' },
                 { data: 'nama_pasien', defaultContent: 'Belum disetting' },
-                { data: 'supervisor', defaultContent: '' },
-                { data: 'log_type', defaultContent: '' },
-                { data: 'nama_tindakan' },
-                { data: 'log_status', defaultContent: 'Belum disetting' },
+                { data: 'nama_supervisor', defaultContent: '' },
+                { data: 'tindakan' },
+                { data: 'status', defaultContent: 'Belum disetting' },
                 { data: 'action' },
             ]
         });
