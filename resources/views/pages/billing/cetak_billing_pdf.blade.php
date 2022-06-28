@@ -187,7 +187,7 @@
               <br>
               <br>
               <br>
-              <b>{{ $logPendaftaran->logBilling->karyawan->name }}</b>
+              <b>{{ Auth()->user()->name }}</b>
           </td>
           <td style="width: 150px; text-align: right; padding: 4px;">Total</td>
           <td style="width: 6px; text-align: right; padding: 4px;">:</td>
