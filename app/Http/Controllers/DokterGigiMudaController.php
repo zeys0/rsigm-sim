@@ -132,72 +132,66 @@ class DokterGigiMudaController extends Controller
     public function getDataPasien(Request $request)
     {
         if ($request->ajax()) {
-            $mahasiswa_username = Auth()->user()->username;
+            $mahasiswa_id = Auth()->user()->id;
             $dataPasien = DB::select(
                 "SELECT
                     a.log_table, a.pasien_id, a.log_type, a.nama_tindakan, a.log_id, b.nama as nama_pasien, b.nomor_rm,
-                CASE
-                    WHEN a.log_table = 'log_igd' THEN (SELECT li.log_pendaftaran_id FROM log_igd li INNER JOIN log_pendaftaran lp ON  li.log_pendaftaran_id = lp.id  WHERE li.id = a.log_id AND li.deleted_at is NULL)
-                    WHEN a.log_table = 'log_rawat_inap' THEN (SELECT lri.log_pendaftaran_id FROM log_rawat_inap lri INNER JOIN log_pendaftaran lp ON  lri.log_pendaftaran_id = lp.id  WHERE lri.id = a.log_id AND lri.deleted_at is NULL)
-                    WHEN a.log_table = 'log_spesialis' THEN (SELECT ls.log_pendaftaran_id FROM log_spesialis ls INNER JOIN log_pendaftaran lp ON  ls.log_pendaftaran_id = lp.id  WHERE ls.id = a.log_id AND ls.deleted_at is NULL)
-                    ELSE 0
-                END as pendaftaran_id,
-                CASE
-                    WHEN a.log_table = 'log_igd' THEN (SELECT lp.nomor_pendaftaran FROM log_igd li INNER JOIN log_pendaftaran lp ON  li.log_pendaftaran_id = lp.id  WHERE li.id = a.log_id AND li.deleted_at is NULL)
-                    WHEN a.log_table = 'log_rawat_inap' THEN (SELECT lp.nomor_pendaftaran FROM log_rawat_inap lri INNER JOIN log_pendaftaran lp ON  lri.log_pendaftaran_id = lp.id  WHERE lri.id = a.log_id AND lri.deleted_at is NULL)
-                    WHEN a.log_table = 'log_spesialis' THEN (SELECT lp.nomor_pendaftaran FROM log_spesialis ls INNER JOIN log_pendaftaran lp ON  ls.log_pendaftaran_id = lp.id  WHERE ls.id = a.log_id AND ls.deleted_at is NULL)
-                    ELSE 0
-                END as nomor_pendaftaran,
-                CASE
-                    WHEN a.log_table = 'log_igd' THEN (SELECT lp.datetime FROM log_igd li INNER JOIN log_pendaftaran lp ON  li.log_pendaftaran_id = lp.id  WHERE li.id = a.log_id AND li.deleted_at is NULL)
-                    WHEN a.log_table = 'log_rawat_inap' THEN (SELECT lp.datetime FROM log_rawat_inap lri INNER JOIN log_pendaftaran lp ON  lri.log_pendaftaran_id = lp.id  WHERE lri.id = a.log_id AND lri.deleted_at is NULL)
-                    WHEN a.log_table = 'log_spesialis' THEN (SELECT lp.datetime FROM log_spesialis ls INNER JOIN log_pendaftaran lp ON  ls.log_pendaftaran_id = lp.id  WHERE ls.id = a.log_id AND ls.deleted_at is NULL)
-                    ELSE 0
-                END as tanggal,
-                CASE
-                    WHEN a.log_table = 'log_klinik_integrasi' THEN (SELECT supervisor_id FROM log_klinik_integrasi lki WHERE lki.id = a.log_id AND lki.deleted_at is NULL)
-                    ELSE 0
-                END as supervisor_id,
-                (SELECT rp.log_status FROM riwayat_pasien rp WHERE a.log_id = rp.log_id AND a.log_table = rp.log_table AND a.pasien_id = rp.pasien_id AND rp.deleted_at is NULL) as log_status
-                FROM
-                    log_tindakan a
-                INNER JOIN
-                    pasien b
-                ON
-                    a.pasien_id = b.id
+                    c.status, c.mahasiswa_id, c.supervisor_id, u.username, u.name AS nama_mahasiswa, u2.name AS nama_supervisor,
+                    lp.id as pendaftaran_id, lp.nomor_pendaftaran, lp.datetime
+                FROM log_tindakan a
+                INNER JOIN pasien b ON a.pasien_id = b.id
+                INNER	JOIN log_klinik_integrasi c ON c.id = a.log_id
+                INNER JOIN users u ON u.id = c.mahasiswa_id
+                INNER JOIN log_pendaftaran lp ON lp.id = c.log_pendaftaran_id
+                LEFT JOIN users u2 ON u.id = c.supervisor_id
                 WHERE
-                    (CASE
-                        WHEN a.log_table = 'log_klinik_integrasi' THEN (SELECT lki.mahasiswa_id FROM log_klinik_integrasi lki WHERE lki.id = a.log_id AND lki.deleted_at is NULL)
-                        ELSE 0
-                    END) = $mahasiswa_username
-                ORDER BY
-                    log_status DESC"
+                    a.log_type = 'Klinik Integrasi'
+                    AND c.mahasiswa_id = $mahasiswa_id
+                ORDER BY a.id ASC, log_id DESC "
 
             );
 
-            return DataTables::of($dataPasien)
+            $newDataPasien = [];
+            $newPasienKey = [];
+            $newKey = 0;
+            foreach($dataPasien as $pasienKey => $pasienValue){
+                if(!in_array($pasienValue->log_id,$newPasienKey)){
+                    ++$newKey;
+                    $newDataPasien[$newKey] = $pasienValue;
+                    $newDataPasien[$newKey]->list_tindakan = array();
+                }
+
+                array_push($newDataPasien[$newKey]->list_tindakan, $pasienValue->nama_tindakan);
+                $newPasienKey[]  = $pasienValue->log_id;
+            }
+
+            return DataTables::of($newDataPasien)
                 ->addColumn(
                     'action',
-                    function ($dataPasien) {
-                        return '<a href="' . url('pendaftaran/' . $dataPasien->pendaftaran_id) . '" class="btn btn-xs btn-round btn-success">
+                    function ($data) {
+                        return '<a href="' . url('pendaftaran/' . $data->pendaftaran_id) . '" class="btn btn-xs btn-round btn-success">
                             <i class="la flaticon-search-2"></i>
                         </a>';
                     }
                 )
                 ->addColumn(
-                    'supervisor',
-                    function ($dataPasien) {
-                        return ($dataPasien->supervisor_id == 0) ? 'Data tidak tersedia' : $dataPasien->supervisor_id;
+                    'tindakan',
+                    function ($data) {
+                        $list = '';
+                        foreach ($data->list_tindakan as $listTindakan) {
+                            $list .= $listTindakan.'<br>';
+                        }
+                        return $list;
                     }
                 )
                 ->addColumn(
                     'tanggal',
-                    function ($dataPasien) {
-                        return Carbon::parse($dataPasien->tanggal)->locale('id')->isoFormat('Do MMMM YYYY');
+                    function ($data) {
+                        return Carbon::parse($data->datetime)->locale('id')->isoFormat('Do MMMM YYYY');
                     }
                 )
                 ->addIndexColumn()
-                ->rawColumns(['action'])
+                ->rawColumns(['action', 'tindakan'])
                 ->make(true);
         }
     }
