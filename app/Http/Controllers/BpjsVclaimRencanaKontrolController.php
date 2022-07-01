@@ -18,6 +18,27 @@ class BpjsVclaimRencanaKontrolController extends Controller
         $this->rencanaKontrolService = $rencanaKontrolService;
     }
 
+    public function dataDetail(Request $request)
+    {
+        $rencanaKontrol = $this->requestGetBpjs('/RencanaKontrol/noSuratKontrol/'. $request->noSuratKontrol);
+
+        if ($rencanaKontrol['code']==200) {
+            $response = array(
+                'status'        => true,
+                'message'       => 'Success',
+                'data'          => $rencanaKontrol['data']
+            );
+        } else {
+            $response = array(
+                'status'        => false,
+                'message'       => $rencanaKontrol['message'],
+                'data'          => ''
+            );
+        };
+
+        return response()->json($response);
+    }
+
     public function getDpjp(Request $request)
     {
         $tanggal = date('Y-m-d', strtotime($request->tanggal_kontrol));

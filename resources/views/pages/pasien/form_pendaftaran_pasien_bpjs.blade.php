@@ -227,11 +227,11 @@
                     <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">DPJP Surat Kontro</label>
                       <div class="col-md-8 form-inline p-0">
-                        <button id="btn-refresh-dpjp-kontrol" type="button" class="btn btn-sm mr-2" style="height: 42px; width: 42px; border: solid 1px grey;">
+                        <button type="button" class="btn btn-sm mr-2" style="height: 42px; width: 42px; border: solid 1px grey;" onclick="getDpjpSuratKontrol();">
                           <i class="fas fa-sync-alt"></i>
                         </button>
                         <div style="width: calc(100% - 50px) !important;">
-                          <input type="text" id="nama_spjp_kontrol" name="nama_spjp_kontrol" class="form-control input-full" placeholder="DPJP Surat Kontrol">
+                          <input type="text" id="nama_dpjp_kontrol" name="nama_dpjp_kontrol" class="form-control input-full" placeholder="DPJP Surat Kontrol">
                           <input type="hidden" id="dpjp_kontrol" name="dpjp_kontrol" value="" class="form-control input-full">
                         </div>
                       </div>
@@ -1301,5 +1301,25 @@
         }
       });
     });
+
+    function getDpjpSuratKontrol() {
+      var tanggal = new Date;
+      $.ajax({
+        type: 'ajax',
+        method: 'GET',
+        url: '{{ action("BpjsVclaimRencanaKontrolController@dataDetail") }}',
+        data: {
+          'noSuratKontrol': $('#no_surat_kontrol').val()
+        },
+        async: true,
+        success: function (response) {
+          $('#dpjp_kontrol').val(response.data.kodeDokterPembuat);
+          $('#nama_dpjp_kontrol').val(response.data.namaDokterPembuat);
+        },
+        error: function () {
+          console.log("Error get DPJP");
+        }
+      });
+    };
 </script>
 @endpush
