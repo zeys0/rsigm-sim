@@ -122,7 +122,7 @@
 <!-- Modal Detail Pasien -->
 <div class="modal" id="modal-detail">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
+        <div class="modal-content"  style="width: auto;">
             <div id="header-modal" class="modal-header">
                 <h4 class="modal-title" id="modal-title">Data Pasien Detail</h4>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
@@ -164,17 +164,17 @@
                 </button>
             </div>
             <div class="modal-body" id="modal-body">
-                <div class="row mb-3 ml-2 d-flex align-items-end"> 
+                <div class="row mb-3 ml-2 d-flex align-items-end">
                     <div class="form-group col-2">
                         <label for="tanggal_awal_online">Tanggal awal</label>
                         <input type="text" name="tanggal_awal_online" id="tanggal_awal_online" class="form-control tanggal" autocomplete="off" value="{{ date('d-m-Y') }}">
                     </div>
                     <div class="form-group col-2">
                         <label for="tanggal_akhir_online">Tanggal akhir</label>
-                        <input type="text" name="tanggal_akhir_online" id="tanggal_akhir_online" class="form-control input-full tanggal" autocomplete="off" value="{{ date('d-m-Y') }}"> 
+                        <input type="text" name="tanggal_akhir_online" id="tanggal_akhir_online" class="form-control input-full tanggal" autocomplete="off" value="{{ date('d-m-Y') }}">
                     </div>
                     <div class="form-group col-2">
-                        <button id="btn-filter-online" class="btn btn-success">Filter</button> 
+                        <button id="btn-filter-online" class="btn btn-success">Filter</button>
                     </div>
                 </div>
                 <div class="table-responsive">
@@ -281,7 +281,7 @@
                 }
             },
             columns: [
-                { data: 'DT_RowIndex', class: 'text-center', width: '20px', orderable: false, searchable: false }, 
+                { data: 'DT_RowIndex', class: 'text-center', width: '20px', orderable: false, searchable: false },
                 { data: 'nomor_pendaftaran', class: 'text-center', width: '120px' },
                 { data: 'pasien_ktp', defaultContent:'Belum terdaftar' },
                 { data: 'pasien_name' },
@@ -329,7 +329,6 @@
         $('#tabel-data').on('click', '.btn-trig', function () {
             $('#modal-detail').modal('show');
             var element = $(this).data();
-
             function getAge(dateString) {
                 var today = new Date();
                 var birthDate = new Date(dateString);
@@ -381,8 +380,22 @@
             } else {
                 $('.alamat').html("<i class='icon-map'></i> &nbsp;&nbsp;" + element.alamat);
             }
-            $('.modal-footer').html("<div class='btn-group'> " +
-                "<a href='/pendaftaran/cetaklabel/" + idPasien + cetakdetail +"' class='btn btn-info' target='_blank'>" +
+            if(element.nosep == '' || element.nosep == null) {
+              $('.modal-footer').html("<div class='btn-group'> " +
+                  "<a href='/pendaftaran/cetaklabel/" + idPasien + cetakdetail +"' class='btn btn-info' target='_blank'>" +
+                  "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak label</a>" +
+                  "<a href='/pendaftaran/cetakkartu/" + idPasien + cetakdetail +
+                  "' class='btn btn-success' target='_blank'>" +
+                  "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak kartu</a>" +
+                  "<a href='/pendaftaran/" + isradiologi + "/" + idPendaftaran +
+                  "' class='btn btn-warning' target='_blank'>" +
+                  "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Formulir</a>" +
+                  " </div>");
+            } else {
+              $('.modal-footer').html("<div class='btn-group'> " +
+                "<a href='/bpjsService/printSep/" + element.nosep + "' class='btn btn-primary' target='_blank'>" +
+                "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak SEP</a>" +
+                "<a href='/pendaftaran/cetaklabel/" + idPasien + cetakdetail + "' class='btn btn-info' target='_blank'>" +
                 "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak label</a>" +
                 "<a href='/pendaftaran/cetakkartu/" + idPasien + cetakdetail +
                 "' class='btn btn-success' target='_blank'>" +
@@ -391,6 +404,7 @@
                 "' class='btn btn-warning' target='_blank'>" +
                 "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Formulir</a>" +
                 " </div>");
+            }
         });
     }
 
@@ -421,7 +435,7 @@
                         className: 'btn btn-success'
                     }
                 }
-            
+
         }).then((Confirm) => {
             if (Confirm) {
                 $('#overlay').show();
@@ -450,7 +464,7 @@
                             swal({
                                 title: response.message,
                                 type: 'error',
-                                icon: 'error' 
+                                icon: 'error'
                             }).then((Confirm) => {
                                 location.reload();
                             });
