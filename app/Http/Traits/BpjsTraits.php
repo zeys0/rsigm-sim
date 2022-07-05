@@ -207,7 +207,10 @@ trait BpjsTraits
             curl_close($ch);
             return $output;
         } catch (\Exception $e){
-            dd($e->getCode(), $e->getMessage());
+            $statusError['flag'] = 'RSUD Middleware Webservice';
+            $statusError['result'] = 'Communication Errors With BPJS Kesehatan Webservice';
+            $statusError['data'] = $e->getMessage();
+            return response()->json($statusError, 400);
         }
     }
 
