@@ -126,7 +126,9 @@ class BpjsVclaimController extends Controller
 
             return $result;
         } else {
-
+            return '<div class="alert alert-danger" role="alert">
+                Data Rujukan Tidak Ditemukan
+                </div>';
         }
         return $getData;
     }
@@ -317,7 +319,9 @@ class BpjsVclaimController extends Controller
 
             return $result;
         } else {
-
+            return '<div class="alert alert-danger" role="alert">
+                Data Histori Pelayanan Tidak Ditemukan
+                </div>';
         }
         return $getData;
     }
