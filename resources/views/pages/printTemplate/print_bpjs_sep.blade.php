@@ -5,13 +5,13 @@
     text-align: center;
   }
   .col-body {
-    padding-bottom: 75px;
+    padding-bottom: 60px;
     padding-left: 5px;
   }
 </style>
-<page backbottom="7mm" backtop="20mm" backleft="15mm">
+<page backbottom="7mm" backtop="20mm" backleft="10mm">
   <page_header>
-    <table cellpadding="0" cellspacing="0" style="margin-left: 15mm; margin-top: 5mm;">
+    <table cellpadding="0" cellspacing="0" style="margin-left: 10mm; margin-top: 5mm;">
       <tr>
         <td style="width: 150px; ">
           <img src="assets/img/logo_rsi.png" style="width: 150px; margin-bottom: 10px;">
@@ -19,10 +19,10 @@
         <td>
           <table>
             <tr>
-              <td style="text-align: center; width: 340px; font-size: 16px;">Surat Elegibilitas Peserta</td>
+              <td style="text-align: center; width: 350px; font-size: 16px;">Surat Elegibilitas Peserta</td>
             </tr>
             <tr>
-              <td style="text-align: center; width: 340px; font-size: 16px; ">RSIGM Sultan Agung Semarang</td>
+              <td style="text-align: center; width: 350px; font-size: 16px; ">RSIGM Sultan Agung Semarang</td>
             </tr>
           </table>
         </td>
@@ -34,8 +34,8 @@
   </page_header>
   <table cellpadding="0" style="margin-top: 3em; font-size: 12px;">
     <tr>
-      <td style="width: 200px;">
-        <table cellpadding="0" cellspacing="0">
+      <td style="width: 425px;">
+        <table cellpadding="0" cellspacing="3px">
           <tr>
             <td style="width: 100px;">No. SEP</td>
             <td style="width: 5px;">:</td>
@@ -50,12 +50,9 @@
             <td colspan="3">
               <table cellpadding="0" cellspacing="0" style="margin-left: -1px;">
                 <tr>
-                  <td style="width: 100px;">No. Kartu</td>
-                  <td style="width: 5px;">:</td>
-                  <td style="width: 100px;">{{ $peserta['noKartu'] }}</td>
-                  <td style="width: 50px;">No. RM</td>
-                  <td style="width: 5px;">:</td>
-                  <td style="width: 50px;">{{ $peserta['noMr'] }}</td>
+                  <td style="width: 103px;">No. Kartu</td>
+                  <td style="width: 8px;">:</td>
+                  <td>{{ $peserta['noKartu'] }} ( MR. {{ $peserta['noMr'] }} )</td>
                 </tr>
               </table>
             </td>
@@ -69,8 +66,8 @@
             <td colspan="3">
               <table cellpadding="0" cellspacing="0" style="margin-left: -1px;">
                 <tr>
-                  <td style="width: 100px;">Tgl. Lahir</td>
-                  <td style="width: 5px;">:</td>
+                  <td style="width: 103px;">Tgl. Lahir</td>
+                  <td style="width: 8px;">:</td>
                   <td style="width: 100px;">{{ Carbon\Carbon::create(date('Y-m-d',
                     strtotime($peserta['tglLahir'])))->locale('id')->isoFormat('Do MMMM YYYY') }}</td>
                   <td style="width: 50px;">Kelamin</td>
@@ -150,7 +147,7 @@
       </td>
     </tr>
     <tr>
-      <td style="width: auto; font-size: 10px; padding-top: 10px; vertical-align: top;">
+      <td style="width: auto; font-size: 9px; padding-top: 10px; vertical-align: top;">
         *Saya Menyetujui BPJS Kesehatan menggunakan informasi Media Pasien jika diperlukan<br>
         *SEP bukan sebagai bukti penjaminan peserta
       </td>
@@ -162,14 +159,14 @@
       </td>
     </tr>
   </table>
-  <div style="font-size: 10px; margin-top: 5px;">
-    Cetakan ke 1 {{ Carbon\Carbon::now()->format('d-m-Y H:i:s') }} wib
+  <div style="font-size: 9px; margin-top: 5px;">
+    Cetakan ke 1 {{ Carbon\Carbon::now('Asia/Jakarta')->format('d-m-Y H:i:s') }} wib
   </div>
 
-  <table border="1" cellpadding="0" cellspacing="0" style="margin-top: 50px;">
+  <table border="1" cellpadding="0" cellspacing="0" style="margin-top: 200px;">
     <tr>
-      <th colspan="2" class="col-head" style="width: 450px;">RESUME PEMERIKSAAN</th>
-      <th class="col-head" style="width: 150px;">ICD CODE</th>
+      <th colspan="2" class="col-head" style="width: 500px;">RESUME PEMERIKSAAN</th>
+      <th class="col-head" style="width: 200px;">ICD CODE</th>
     </tr>
     <tr>
       <td colspan="2" class="col-body">Anamnesa :</td>
@@ -220,7 +217,7 @@
         (...................................)
       </td>
       <td style="text-align: center;">
-        Semarang, ..................
+        Semarang, .................. /20.....
         <br>
         DPJP
         <br>
@@ -231,7 +228,7 @@
       </td>
     </tr>
   </table>
-  <div style="font-size: 11px; margin-top: 5px;">
+  <div style="font-size: 12px; margin-top: 5px;">
     Catatan: Mohon Kolom Diagnosa dan Anamnesa diisi lengkap dan terperinci <br>
     *hijau=arsip <br>
     *putih=pasien

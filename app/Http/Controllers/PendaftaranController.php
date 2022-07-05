@@ -254,6 +254,7 @@ class PendaftaranController extends Controller
                                     data-provinsi="'        . (($dataPendaftaranPasien->pasien_type == 'pasien_luar')   ? '' : $dataPendaftaranPasien->pasien->provinsi_nama) . '"
                                     data-type="'            . $dataPendaftaranPasien->pasien_type . '"
                                     data-instalasi="'       . strtolower($dataPendaftaranPasien->master_instalasi->nama) . '"
+                                    data-noSep="'           . (($dataPendaftaranPasien->noSep == null) ? null : $dataPendaftaranPasien->noSep) . '"
                                     >
                     <i class="la flaticon-search-2"></i>
                 </a>';

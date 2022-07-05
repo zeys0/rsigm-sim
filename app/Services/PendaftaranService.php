@@ -100,12 +100,14 @@ class PendaftaranService
 
         if (empty($pasienId) || $pasienId == null) {
             if ($request->pasienType == 'pasien_luar') {
-                $pasienId = $this->pasienRepository->createPasienLuar($request);
-                $pasienId = (isset($pasienId->id)) ? $pasienId->id : null;
+                $pasien = $this->pasienRepository->createPasienLuar($request);
+                $pasienId = (isset($pasien->id)) ? $pasien->id : null;
             } else {
-                $pasienId = $this->pasienRepository->create($request);
-                $pasienId = (isset($pasienId->id)) ? $pasienId->id : null;
+                $pasien = $this->pasienRepository->create($request);
+                $pasienId = (isset($pasien->id)) ? $pasien->id : null;
             }
+        } else {
+            $pasien = Pasien::where('id', $pasienId)->first();
         }
 
         if (isset($request->penanggung_jawab_nama)) {
@@ -163,7 +165,7 @@ class PendaftaranService
         }
 
         if(isset($request->isBpjs)) {
-            $createdSep = $this->bpjsVclaimService->createBpjsVclaim($pendaftaranId, 'NomorRm', $request);
+            $createdSep = $this->bpjsVclaimService->createBpjsVclaim($pendaftaranId, $pasien->nomor_rm, $request);
         }
 
         // throw new Exception("Test error boss", 1);

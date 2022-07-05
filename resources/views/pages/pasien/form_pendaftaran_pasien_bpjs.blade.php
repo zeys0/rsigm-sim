@@ -295,7 +295,7 @@
 <!-- Modal Detail Pasien -->
 <div class="modal" id="modal-detail" tabindex="-1" role="dialog">
   <div class="modal-dialog modal-dialog-centered modal-lg">
-    <div class="modal-content">
+    <div class="modal-content" style="width: auto;">
       <div id="header-modal" class="modal-header">
         <h4 class="modal-title" id="modal-title">Data Pasien Detail</h4>
       </div>
@@ -822,6 +822,8 @@
                           }
 
                           $('.modal-footer').html("<div class='btn-group'> " +
+                              "<a href='/bpjsService/printSep/" + response.data.noSep +"' class='btn btn-primary ml-auto' target='_blank'>" +
+                                "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak SEP</a>" +
                               "<a href='/pendaftaran/cetaklabel/" + response.data.pasien.id +"' class='btn btn-info ml-auto' target='_blank'>" +
                                 "<i class='icon-printer'> </i>&nbsp;&nbsp;Cetak Label</a>" +
                               "<a href='/pendaftaran/cetakkartu/" + response.data.pasien.id +"' class='btn btn-success' target='_blank'>" +
