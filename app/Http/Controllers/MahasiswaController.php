@@ -254,7 +254,7 @@ class MahasiswaController extends Controller
             $sheet->setCellValue('C' . $row, $content->keterangan);
             $sheet->setCellValue('D' . $row, number_format($content->deposit_in));
             $sheet->setCellValue('E' . $row, number_format($content->deposit_out));
-            $sheet->setCellValue('F' . $row, number_format($content->saldo));
+            $sheet->setCellValue('F' . $row, number_format($content->sisa_saldo));
             $spreadsheet->getActiveSheet()->getStyle('D'.$row.':F'.$row)->getNumberFormat()->setFormatCode('#,##0');
             $number++;
         }
