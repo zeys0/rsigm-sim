@@ -133,7 +133,7 @@ class BillingController extends Controller
                                     LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
                                         [
                                             'status' => 'Done',
-                                            'user_id' => Auth()->user()->id
+                                            'user_id' => Auth::user()->id
                                         ]
                                     );
                                     break;
@@ -861,7 +861,8 @@ class BillingController extends Controller
                         'pembayaran_total' => CustomHelpers::parseNumber($request->pembayaran_total),
                         'pembayaran_diskon' => CustomHelpers::parseNumber($request->pembayaran_diskon),
                         'pembayaran_bersih' => CustomHelpers::parseNumber($request->pembayaran_bersih),
-                        'total_bayar' => $total
+                        'total_bayar' => $total,
+                        'user_id' => Auth::user()->id
                     ]
                 );
 
@@ -910,7 +911,8 @@ class BillingController extends Controller
                         'pembayaran_total' => CustomHelpers::parseNumber($request->pembayaran_total),
                         'pembayaran_diskon' => CustomHelpers::parseNumber($request->pembayaran_diskon),
                         'pembayaran_bersih' => CustomHelpers::parseNumber($request->pembayaran_bersih),
-                        'total_bayar' => $total
+                        'total_bayar' => $total,
+                        'user_id' => Auth::user()->id
                     ]
                 );
             }

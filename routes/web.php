@@ -895,6 +895,7 @@ Route::group(
                     function () {
                         Route::get('cariDpjp', 'BpjsVclaimRencanaKontrolController@getDpjp');
                         Route::post('insert', 'BpjsVclaimRencanaKontrolController@create');
+                        Route::get('dataDetail', 'BpjsVclaimRencanaKontrolController@dataDetail');
                         Route::put('update', 'BpjsVclaimRencanaKontrolController@update');
                         Route::post('delete', 'BpjsVclaimRencanaKontrolController@delete');
                         Route::get('print', 'BpjsVclaimRencanaKontrolController@print');

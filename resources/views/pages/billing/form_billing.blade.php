@@ -69,14 +69,16 @@
                                         @php
                                             $subtotalBahan = 0;
                                         @endphp
-                                        @if(empty($logPendaftaran->logTindakan) && count($logPendaftaran->logFarmasi->logFarmasiDetail)== 0 )
-                                            <span style="font-size:18px; font-weight:bold">Belum ada data</span>
-                                            <hr>
-                                            @php
-                                                $subTotal[0] = 0;
-                                                $subTotalTindakan[0] = 0;
-                                                $totalDiskon[0] = 0;
-                                            @endphp
+                                        @if(empty($logPendaftaran->logTindakan) && empty($logPendaftaran->logFarmasi) )
+                                            @if(count($logPendaftaran->logFarmasi->logFarmasiDetail) == 0)
+                                              <span style="font-size:18px; font-weight:bold">Belum ada data</span>
+                                              <hr>
+                                              @php
+                                                  $subTotal[0] = 0;
+                                                  $subTotalTindakan[0] = 0;
+                                                  $totalDiskon[0] = 0;
+                                              @endphp
+                                            @endif
                                         @else
                                             <input type="hidden" name="logPendaftaranId" value="{{ $logPendaftaran->id }}">
                                             @foreach($logPendaftaran->riwayat_pasien as $riwayatPasien)
@@ -250,7 +252,8 @@
                                                 @endif
                                             @endforeach
                                         @endif
-                                        @if(count($logPendaftaran->logFarmasi->logFarmasiDetail))
+                                        @if(!empty($logPendaftaran->logFarmasi))
+                                          @if(count($logPendaftaran->logFarmasi->logFarmasiDetail))
                                             <span style="font-size: 20px;">Farmasi<b></b></span>
                                             <hr class="mb-3" style="margin-top: -1px;">
                                             <div class="table-responsive mb-3">
@@ -317,9 +320,14 @@
                                                     </tfoot>
                                                 </table>
                                             </div>
-                                        @else
+                                          @else
                                             @php
                                                 $totalFarmasi = array("0");
+                                            @endphp
+                                          @endif
+                                        @else
+                                            @php
+                                              $totalFarmasi = array("0");
                                             @endphp
                                         @endif
 
@@ -1049,7 +1057,7 @@
           }
     </script>
 
-    @if(empty($logPendaftaran->logTindakan) && count($logPendaftaran->logFarmasi->logFarmasiDetail) == 0 )
+    @if(empty($logPendaftaran->logTindakan) && empty($logPendaftaran->logFarmasi))
         <script>
             $('#logTindakanForm :input').prop('disabled', true);
         </script>

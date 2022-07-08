@@ -5,11 +5,7 @@
         <label class="col-md-4 col-form-label" style="text-align: left;">KTP/No. BPJS</label>
         <div class="col-md-8 p-0">
           <div class="input-group">
-            <input type="text" id="cari_peserta" list="samplePeserta" name="cari_peserta" class="form-control" placeholder="KTP/No. BPJS" aria-label="" aria-describedby="basic-addon1" value="">
-            <datalist id="samplePeserta">
-              <option value="0002084317389"></option>
-              <option value="0002078635026"></option>
-            </datalist>
+            <input type="text" id="cari_peserta" name="cari_peserta" class="form-control" placeholder="KTP/No. BPJS" aria-label="" aria-describedby="basic-addon1" value="">
             <div class="input-group-prepend">
               <button class="btn btn-default btn-border" type="button" style="border-radius: 0px 5px 5px 0px;" onclick="cariPeserta();">Cari</button>
             </div>
