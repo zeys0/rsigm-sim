@@ -27,4 +27,9 @@ class LogBillingBayar extends Model
         'pembayaran_keterangan',
         'pembayaran_status',
     ];
+
+    public function karyawan()
+    {
+        return $this->belongsTo('App\Karyawan', 'user_id', 'id');
+    }
 }

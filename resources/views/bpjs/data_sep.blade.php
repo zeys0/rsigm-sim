@@ -107,9 +107,11 @@
                         <th style="vertical-align: middle;">Poli & Diagnosa</th>
                         <th style="vertical-align: middle;">Tanggal Pembuatan</th>
                         <th style="vertical-align: middle;">Tanggal Pulang</th>
+                        @if(config('app.env')!='production')
                         <th style="vertical-align: middle; text-align: center;">
                           <i class="icon-grid"></i>
                         </th>
+                        @endif
                       </tr>
                     </thead>
                     <tbody id="body-tabel-data"></tbody>
@@ -149,7 +151,7 @@
         });
       });
 
-      $('#tabel-data').on('click', '#btn-hapus', function(){
+      $('#tabel-data').on('click', '#btn-hapus', function () {
         swal({
           title: 'Hapus data',
           text: "Apakah anda yakin akan menghapus data ini ?",
@@ -173,8 +175,8 @@
             $.ajax({
               url: "{{ url('/bpjsService/deleteSepPeserta') }}",
               data: {
-                'log_pendaftaran_id' : 0,
-                'no_sep' : $(this).data('id')
+                'log_pendaftaran_id': 0,
+                'no_sep': $(this).data('id')
               },
               type: "get",
               success: function (response) {

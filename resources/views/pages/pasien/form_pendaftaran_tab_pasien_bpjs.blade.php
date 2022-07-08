@@ -5,15 +5,7 @@
         <label class="col-md-4 col-form-label" style="text-align: left;">Pencarian Data</label>
         <div class="col-md-8 p-0">
           <div class="input-group" style="margin-bottom: 5px;">
-            <input type="text" id="cari_sep" list="sampleSep" name="cari_sep" class="form-control" placeholder="Pencarian Data" aria-label="" aria-describedby="basic-addon1" value="">
-            <datalist id="sampleSep">
-              <option value="0173B0300122P000026"></option>
-              <option value="0173B0300322P000004"></option>
-              <option value="0002084317389"></option>
-              <option value="0002078635026"></option>
-              <option value="3515183103690002"></option>
-              <option value="3374096606690002"></option>
-            </datalist>
+            <input type="text" id="cari_sep" name="cari_sep" class="form-control" placeholder="Pencarian Data" aria-label="" aria-describedby="basic-addon1" value="">
             <div class="input-group-prepend">
               <button class="btn btn-default btn-border" type="button" style="border-radius: 0px 5px 5px 0px;" onclick="cariSep();">Cari</button>
             </div>
@@ -455,7 +447,7 @@
 
   function cariSep() {
     if ($('#cari_sep').val() != '') {
-      // $('#overlay').show();
+      $('#overlay').show();
       $.ajax({
         url: "{{ url('/bpjsService/cariSep') }}/" + $('#cari_sep').val(),
         type: "get",
@@ -561,7 +553,10 @@
             $('#overlay').hide();
           } else {
             clearPasien();
-            swal(response.flag, response.message, 'error' );
+            swal({
+              title: response.message,
+              icon: 'error'
+            });
             $('#overlay').hide();
           }
         },

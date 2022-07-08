@@ -69,14 +69,16 @@
                                         @php
                                             $subtotalBahan = 0;
                                         @endphp
-                                        @if(empty($logPendaftaran->logTindakan) && count($logPendaftaran->logFarmasi->logFarmasiDetail)== 0 )
-                                            <span style="font-size:18px; font-weight:bold">Belum ada data</span>
-                                            <hr>
-                                            @php
-                                                $subTotal[0] = 0;
-                                                $subTotalTindakan[0] = 0;
-                                                $totalDiskon[0] = 0;
-                                            @endphp
+                                        @if(empty($logPendaftaran->logTindakan) && empty($logPendaftaran->logFarmasi) )
+                                            @if(count($logPendaftaran->logFarmasi->logFarmasiDetail) == 0)
+                                              <span style="font-size:18px; font-weight:bold">Belum ada data</span>
+                                              <hr>
+                                              @php
+                                                  $subTotal[0] = 0;
+                                                  $subTotalTindakan[0] = 0;
+                                                  $totalDiskon[0] = 0;
+                                              @endphp
+                                            @endif
                                         @else
                                             <input type="hidden" name="logPendaftaranId" value="{{ $logPendaftaran->id }}">
                                             @foreach($logPendaftaran->riwayat_pasien as $riwayatPasien)
@@ -250,7 +252,8 @@
                                                 @endif
                                             @endforeach
                                         @endif
-                                        @if(count($logPendaftaran->logFarmasi->logFarmasiDetail))
+                                        @if(!empty($logPendaftaran->logFarmasi))
+                                          @if(count($logPendaftaran->logFarmasi->logFarmasiDetail))
                                             <span style="font-size: 20px;">Farmasi<b></b></span>
                                             <hr class="mb-3" style="margin-top: -1px;">
                                             <div class="table-responsive mb-3">
@@ -317,9 +320,14 @@
                                                     </tfoot>
                                                 </table>
                                             </div>
-                                        @else
+                                          @else
                                             @php
                                                 $totalFarmasi = array("0");
+                                            @endphp
+                                          @endif
+                                        @else
+                                            @php
+                                              $totalFarmasi = array("0");
                                             @endphp
                                         @endif
 
@@ -405,10 +413,6 @@
                                             <div class="col-md-12 mt-4" id="btn-form-tindakan">
                                                 <div class="btn-group float-right">
                                                     @if($logPendaftaran->logBilling->status == 'Done')
-                                                        <a type="button" id="btn-cetak-billing" class="btn btn-info btn-lg text-white" onclick="cetakBilling()">
-                                                            <i class='icon-printer'></i>&nbsp;&nbsp;Cetak
-                                                        </a>
-
                                                     @else
                                                     <div>
                                                         <button type="button" class="btn btn-lg btn-warning" onclick="open_reset_modal();">Reset</button>
@@ -419,41 +423,54 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <span style="font-size: 20px;"><b>Pembayaran</b></span>
-                                        <hr class="mb-3" style="margin-top: -1px;">
-                                        <div class="table-responsive mb-3">
-                                          <table class="table table-striped table-bordered" id="tabel-data-billing-{{$logPendaftaran->logBilling->riwayat_pasien->id}}">
-                                            <thead>
-                                              <th style="width: 20px; text-align: center;">No</th>
-                                              <th style="width: 150px; text-align: center;">Tanggal</th>
-                                              <th style="width: 200px; text-align: center;">Pembayaran Tunai</th>
-                                              <th style="width: 200px; text-align: center;">Pembayaran Non-Tunai</th>
-                                              <th style="width: 200px; text-align: center;">Total Pembayaran</th>
-                                            </thead>
-                                            <tbody>
-                                              @if (count($logPendaftaran->logBillingBayar) == 0 )
-                                              <tr>
-                                                <td colspan="5" style="text-align: center;">Belum ada data</td>
-                                              </tr>
-                                              @else
-                                                @foreach($logPendaftaran->logBillingBayar as $logBayar)
-                                                <tr>
-                                                  <td style="width: 20px; text-align: center;">{{ $loop->iteration }}</td>
-                                                  <td style="text-align: center;">{{ Carbon\Carbon::create(date('Y-m-d', strtotime($logBayar->pembayaran_tanggal)))->locale('id')->isoFormat('Do MMMM YYYY') }}</td>
-                                                  <td style="text-align: right;">{{ number_format($logBayar->pembayaran_tunai) }}</td>
-                                                  <td style="text-align: right;">{{ number_format($logBayar->pembayaran_debit_nominal) }}</td>
-                                                  <td style="text-align: right;">{{ number_format($logBayar->pembayaran_tunai + $logBayar->pembayaran_debit_nominal) }}</td>
-                                                </tr>
-                                                @endforeach
+                                        <div style="margin-top: 50px;">
+                                          <div class="row align-items-center">
+                                            <div class="col-md-8">
+                                              <span style="font-size: 20px;"><b>Pembayaran</b></span>
+                                            </div>
+                                            <div class="col-md-4">
+                                              @if (count($logPendaftaran->logBillingBayar) > 0 )
+                                              <a type="button" id="btn-cetak-billing" class="btn btn-info btn-lg text-white float-right" onclick="cetakBilling()">
+                                                <i class='icon-printer'></i>&nbsp;&nbsp;Cetak
+                                              </a>
                                               @endif
-                                            </tbody>
-                                            <tfoot>
-                                              <tr>
-                                                <td colspan="4" style="text-align: right; font-weight: bold; font-size: 20px;">Total Pembayaran</td>
-                                                <td style="text-align: right; font-weight: bold; font-size: 20px;">{{ number_format($logPendaftaran->logBilling->total_bayar) }}</td>
-                                              </tr>
-                                            </tfoot>
-                                          </table>
+                                            </div>
+                                          </div>
+                                          <hr class="mb-3" style="margin-top: -1px;">
+                                          <div class="table-responsive mb-3">
+                                            <table class="table table-striped table-bordered" id="tabel-data-billing-{{$logPendaftaran->logBilling->riwayat_pasien->id}}">
+                                              <thead>
+                                                <th style="width: 20px; text-align: center;">No</th>
+                                                <th style="width: 150px; text-align: center;">Tanggal</th>
+                                                <th style="width: 200px; text-align: center;">Pembayaran Tunai</th>
+                                                <th style="width: 200px; text-align: center;">Pembayaran Non-Tunai</th>
+                                                <th style="width: 200px; text-align: center;">Total Pembayaran</th>
+                                              </thead>
+                                              <tbody>
+                                                @if (count($logPendaftaran->logBillingBayar) == 0 )
+                                                <tr>
+                                                  <td colspan="5" style="text-align: center;">Belum ada data</td>
+                                                </tr>
+                                                @else
+                                                  @foreach($logPendaftaran->logBillingBayar as $logBayar)
+                                                  <tr>
+                                                    <td style="width: 20px; text-align: center;">{{ $loop->iteration }}</td>
+                                                    <td style="text-align: center;">{{ Carbon\Carbon::create(date('Y-m-d', strtotime($logBayar->pembayaran_tanggal)))->locale('id')->isoFormat('Do MMMM YYYY') }}</td>
+                                                    <td style="text-align: right;">{{ number_format($logBayar->pembayaran_tunai) }}</td>
+                                                    <td style="text-align: right;">{{ number_format($logBayar->pembayaran_debit_nominal) }}</td>
+                                                    <td style="text-align: right;">{{ number_format($logBayar->pembayaran_tunai + $logBayar->pembayaran_debit_nominal) }}</td>
+                                                  </tr>
+                                                  @endforeach
+                                                @endif
+                                              </tbody>
+                                              <tfoot>
+                                                <tr>
+                                                  <td colspan="4" style="text-align: right; font-weight: bold; font-size: 20px;">Total Pembayaran</td>
+                                                  <td style="text-align: right; font-weight: bold; font-size: 20px;">{{ number_format($logPendaftaran->logBilling->total_bayar) }}</td>
+                                                </tr>
+                                              </tfoot>
+                                            </table>
+                                          </div>
                                         </div>
                                     </form>
                                 </div>
@@ -1040,7 +1057,7 @@
           }
     </script>
 
-    @if(empty($logPendaftaran->logTindakan) && count($logPendaftaran->logFarmasi->logFarmasiDetail) == 0 )
+    @if(empty($logPendaftaran->logTindakan) && empty($logPendaftaran->logFarmasi))
         <script>
             $('#logTindakanForm :input').prop('disabled', true);
         </script>
