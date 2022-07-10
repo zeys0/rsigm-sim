@@ -297,7 +297,7 @@ class BpjsReferensiController extends Controller
             "request" => array(
                 "t_sep" => array(
                     "noSep" => $param,
-                    "user" => env('BPJS_CONS_ID')
+                    "user" => config('bpjs.cons_id')
                 )
             )
         );
@@ -322,7 +322,7 @@ class BpjsReferensiController extends Controller
                     "jnsPelayanan" => $request->jnsPelayanan,
                     "jnsPengajuan" => "1",
                     "keterangan" => $request->keterangan,
-                    "user" => env('BPJS_CONS_ID')
+                    "user" => config('bpjs.cons_id')
                 )
             )
         );

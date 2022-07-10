@@ -30,7 +30,7 @@ class BpjsRencanaKontrolService
                 "tglRencanaKontrol" => date('Y-m-d', strtotime($request->tanggal_kontrol)),
                 "kodeDokter" => $request->dpjp_bpjs,
                 "poliKontrol" => $request->poli_bpjs,
-                "user" => env('BPJS_CONS_ID')
+                "user" => config('bpjs.cons_id')
             )
         );
         $postData = $this->requestPostBpjs('/RencanaKontrol/insert', $requestBody);
@@ -56,7 +56,7 @@ class BpjsRencanaKontrolService
                 "tglRencanaKontrol" => date('Y-m-d', strtotime($request->tanggal_kontrol)),
                 "kodeDokter" => $request->dpjp_bpjs,
                 "poliKontrol" => $request->poli_bpjs,
-                "user" => env('BPJS_CONS_ID')
+                "user" => config('bpjs.cons_id')
             )
         );
 
@@ -84,7 +84,7 @@ class BpjsRencanaKontrolService
                 "tglRencanaKontrol" => date('Y-m-d', strtotime($request->tanggal_kontrol)),
                 "kodeDokter" => $request->dpjp_bpjs,
                 "poliKontrol" => $request->poli_bpjs,
-                "user" => env('BPJS_CONS_ID')
+                "user" => config('bpjs.cons_id')
             )
         );
         $getRencanaKontrol = $this->requestPutBpjs('/RencanaKontrol/Update', $requestBody);
@@ -104,7 +104,7 @@ class BpjsRencanaKontrolService
             "request" => array(
                 "t_suratkontrol" => array(
                     "noSuratKontrol" => $request->id,
-                    "user" => env('BPJS_CONS_ID')
+                    "user" => config('bpjs.cons_id')
                 )
             )
         );

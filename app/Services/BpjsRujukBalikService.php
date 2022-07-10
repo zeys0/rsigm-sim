@@ -34,7 +34,7 @@ class BpjsRujukBalikService
                     "t_sep" => array(
                         "noKartu" => $request->nomor_peserta_bpjs,
                         "tglSep" => date('Y-m-d'),
-                        "ppkPelayanan" => env('BPJS_KODE_PK'),
+                        "ppkPelayanan" => config('bpjs.kode_pk'),
                         "jnsPelayanan" => $request->kode_layanan,
                         "klsRawat" => array(
                             "klsRawatHak" => "3",
@@ -47,7 +47,7 @@ class BpjsRujukBalikService
                             "asalRujukan" => "2",
                             "tglRujukan" => '2022-03-25',
                             "noRujukan" => (isset($request->no_surat_kontrol) ? $request->no_surat_kontrol : ""),
-                            "ppkRujukan" => env('BPJS_KODE_PK')
+                            "ppkRujukan" => config('bpjs.kode_pk')
                         ),
                         "catatan" => "",
                         "diagAwal" => (isset($request->kode_diagnosa) ? $request->kode_diagnosa : ""),
@@ -88,7 +88,7 @@ class BpjsRujukBalikService
                         ),
                         "dpjpLayan" => "",
                         "noTelp" => "082289996161",
-                        "user" => env('BPJS_CONS_ID')
+                        "user" => config('bpjs.cons_id')
                     )
                 )
             );
@@ -100,7 +100,7 @@ class BpjsRujukBalikService
                         "t_sep" => array(
                             "noKartu" => $request->nomor_peserta_bpjs,
                             "tglSep" => date('Y-m-d'),
-                            "ppkPelayanan" => env('BPJS_KODE_PK'),
+                            "ppkPelayanan" => config('bpjs.kode_pk'),
                             "jnsPelayanan" => $request->kode_layanan,
                             "klsRawat" => array(
                                 "klsRawatHak" => "",
@@ -113,7 +113,7 @@ class BpjsRujukBalikService
                                 "asalRujukan" => "2",
                                 "tglRujukan" => date('Y-m-d'),
                                 "noRujukan" => "",
-                                "ppkRujukan" => env('BPJS_KODE_PK')
+                                "ppkRujukan" => config('bpjs.kode_pk')
                             ),
                             "catatan" => (isset($request->catatan) ? $request->catatan : ""),
                             "diagAwal" => $request->kode_diagnosa,
@@ -154,7 +154,7 @@ class BpjsRujukBalikService
                             ),
                             "dpjpLayan" => (isset($request->dpjp_bpjs) ? $request->dpjp_bpjs : ""),
                             "noTelp" => "082289996161",
-                            "user" => env('BPJS_CONS_ID')
+                            "user" => config('bpjs.cons_id')
                         )
                     )
                 );
@@ -165,7 +165,7 @@ class BpjsRujukBalikService
                         "t_sep" => array(
                             "noKartu" => $request->nomor_peserta_bpjs,
                             "tglSep" => date('Y-m-d'),
-                            "ppkPelayanan" => env('BPJS_KODE_PK'),
+                            "ppkPelayanan" => config('bpjs.kode_pk'),
                             "jnsPelayanan" => $request->kode_layanan,
                             "klsRawat" => array(
                                 "klsRawatHak" => "",
@@ -219,7 +219,7 @@ class BpjsRujukBalikService
                             ),
                             "dpjpLayan" => (isset($request->dpjp_bpjs) ? $request->dpjp_bpjs : ""),
                             "noTelp" => "082289996161",
-                            "user" => env('BPJS_CONS_ID')
+                            "user" => config('bpjs.cons_id')
                         )
                     )
                 );
@@ -288,7 +288,7 @@ class BpjsRujukBalikService
                     ),
                     "dpjpLayan" => $request->dpjpLayan,
                     "noTelp" => "082289996161",
-                    "user" => env('BPJS_CONS_ID')
+                    "user" => config('bpjs.cons_id')
                 )
             )
         );
@@ -321,7 +321,7 @@ class BpjsRujukBalikService
                 "tglRencanaKontrol" => date('Y-m-d', strtotime($request->tanggal_kontrol)),
                 "kodeDokter" => $request->dpjp_bpjs,
                 "poliKontrol" => $request->poli_bpjs,
-                "user" => env('BPJS_CONS_ID')
+                "user" => config('bpjs.cons_id')
             )
         );
         $getRencanaKontrol = $this->requestPostBpjs('/RencanaKontrol/insert', $requestBody);
@@ -348,7 +348,7 @@ class BpjsRujukBalikService
                 "tglRencanaKontrol" => date('Y-m-d', strtotime($request->tanggal_kontrol)),
                 "kodeDokter" => $request->dpjp_bpjs,
                 "poliKontrol" => $request->poli_bpjs,
-                "user" => env('BPJS_CONS_ID')
+                "user" => config('bpjs.cons_id')
             )
         );
         $getRencanaKontrol = $this->requestPutBpjs('/RencanaKontrol/Update', $requestBody);
@@ -368,7 +368,7 @@ class BpjsRujukBalikService
             "request" => array(
                 "t_suratkontrol" => array(
                     "noSuratKontrol" => $request->id,
-                    "user" => env('BPJS_CONS_ID')
+                    "user" => config('bpjs.cons_id')
                 )
             )
         );
@@ -389,7 +389,7 @@ class BpjsRujukBalikService
             "request" => array(
                 "t_sep" => array(
                     "noSep" => $request->no_sep,
-                    "user" => env('BPJS_CONS_ID')
+                    "user" => config('bpjs.cons_id')
                 )
             )
         );
