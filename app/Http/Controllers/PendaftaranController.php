@@ -84,12 +84,14 @@ class PendaftaranController extends Controller
                 'master_departemen',
                 function ($master_departemen) use ($request) {
                     $master_departemen->where('nama', '<>', 'Poli Penunjang');
-                    // $master_departemen->whereHas(
-                    //     'master_instalasi',
-                    //     function ($master_instalasi) use ($request) {
-                    //         $master_instalasi->where('id', (($request->id=='BPJS') ? 2 : (($request->id == 5) ? 2 : $request->id)));
-                    //     }
-                    // );
+                    if ($request->id != 'BPJS') {
+                        $master_departemen->whereHas(
+                            'master_instalasi',
+                            function ($master_instalasi) use ($request) {
+                                $master_instalasi->where('id', '=', ($request->id == 5) ? 2 : $request->id);
+                            }
+                        );
+                    }
                 }
             )
             ->orderBy('unit', 'ASC')->get();
