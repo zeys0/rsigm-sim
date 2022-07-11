@@ -26,6 +26,7 @@ class LogBillingBayar extends Model
         'pembayaran_tunai',
         'pembayaran_keterangan',
         'pembayaran_status',
+        'user_id'
     ];
 
     public function karyawan()
