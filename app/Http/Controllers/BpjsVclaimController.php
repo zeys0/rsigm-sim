@@ -33,7 +33,7 @@ class BpjsVclaimController extends Controller
             $response   = array(
                 'status'    => true,
                 'message'   => $getRujukan['message'],
-                'type'      => 'Rujukan FKTP',
+                'type'      => 'Rujukan',
                 'data'      => array(
                     'data'      => $getRujukan['data'],
                     'pasien'    => $checkPasien
@@ -46,7 +46,7 @@ class BpjsVclaimController extends Controller
                 $response   = array(
                     'status'    => true,
                     'message'   => $getRujukan['message'],
-                    'type'      => 'Rujukan RS',
+                    'type'      => 'Rujukan',
                     'data'      => array(
                         'data'      => $getRujukan['data'],
                         'pasien'    => $checkPasien
