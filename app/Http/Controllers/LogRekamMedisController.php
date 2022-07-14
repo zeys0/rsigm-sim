@@ -61,7 +61,7 @@ class LogRekamMedisController extends Controller
         DB::beginTransaction();
         try {
             $fulldate       = date('Y-m-d H:i:s');
-            $idPasien       = !empty($request->pasien_id) ? $request->pasien_id : env('ID_PASIEN_BLANK');
+            $idPasien       = !empty($request->pasien_id) ? $request->pasien_id : config('app.pasien_blank_id');
             $information    = array_filter($request->all());
             $result         = array();
             unset($information['_token']);

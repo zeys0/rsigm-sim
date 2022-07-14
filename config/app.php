@@ -238,4 +238,6 @@ return [
 
         'CustomHelpers' => App\Helpers\CustomHelpers::class,
     ],
+
+    'pasien_blank_id' => env('ID_PASIEN_BLANK', null)
 ];
