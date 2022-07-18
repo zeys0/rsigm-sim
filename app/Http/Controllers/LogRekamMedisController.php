@@ -120,6 +120,12 @@ class LogRekamMedisController extends Controller
                 'rekamMedis' => $logRekamMedisCreated
             );
 
+            $billing = $billingService->createLogBilling($pendaftaranId, PendaftaranService::BILLING, $idPasien, $request->pasien_type);
+
+            $result[]   = array(
+                'billing' => $billing
+            );
+
             DB::commit();
             $response = array(
                 'status'        => true,
