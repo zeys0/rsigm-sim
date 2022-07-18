@@ -11,7 +11,9 @@ class Rujukan extends Model
 
     protected $fillable = [
         'id',
+        'riwayat_pasien_asal_type',
         'dokter_asal_id',
+        'riwayat_pasien_rujukan_type',
         'riwayat_pasien_asal_id',
         'riwayat_pasien_rujukan_id',
         'dokter_id',
