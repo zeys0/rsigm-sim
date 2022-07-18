@@ -3,11 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\CreateRujukanRequest;
+use App\LogPendaftaran;
 use App\LogRekamMedis;
 use App\MasterTarif;
 use App\MasterUnit;
+use App\Repositories\LogPendaftaranRepository;
 use App\Repositories\LogTindakanRepository;
 use App\Repositories\RujukanRepository;
+use App\Services\BillingService;
 use App\Services\IgdService;
 use App\Services\PendaftaranService;
 use App\Services\RawatInapService;
@@ -131,7 +134,12 @@ class RujukanController extends Controller
         return response()->json($response);
     }
 
-    public function createRujukanLabDental(Request $request, RujukanRepository $rujukanRepository)
+    public function createRujukanLabDental(
+        Request $request,
+        RujukanRepository $rujukanRepository,
+        LogPendaftaranRepository $logPendaftaranRepository,
+        BillingService $billingService
+        )
     {
         $validator = Validator::make(
             $request->all(),
@@ -169,9 +177,28 @@ class RujukanController extends Controller
             unset($information['_token']);
             unset($information['_method']);
 
+            $logPendaftaranFrom = LogPendaftaran::where('id', $request->log_pendaftaran_id)->first();
+
+            $logPendaftaranCreated = LogPendaftaran::create(
+                [
+                    'nomor_pendaftaran'     => $logPendaftaranRepository->createNomorPendaftaran(),
+                    'pasien_type'           => $logPendaftaranFrom->pasien_type,
+                    'pasien_id'             => $request->pasien_id,
+                    'nomor_rm'              => $logPendaftaranFrom->nomor_rm,
+                    'datetime'              => date('Y-m-d H:i:s'),
+                    'user_id'               => Auth::user()->id,
+                    'instalasi_id'          => $request->instalasi_id,
+                    'unit_id'               => $request->unit_id,
+                    'information'           => '',
+                    'dokter_eksternal_id'   => $request->dokter_eksternal_id,
+                    'faskes_eksternal_id'   => $request->faskes_eksternal_id
+                ]
+            );
+            $pendaftaranId = $logPendaftaranCreated->id;
+
             $rekamMedis = LogRekamMedis::create(
                 [
-                    'log_pendaftaran_id'=> $request->log_pendaftaran_id,
+                    'log_pendaftaran_id'=> $pendaftaranId,
                     'tipe'              => 'Lab Dental',
                     'tarif_jenis_id'    => $request->jenis_tarif_id,
                     'master_form'       => $request->master_form,
@@ -197,16 +224,27 @@ class RujukanController extends Controller
                 ]
             );
 
-            $rujukanRepository->create(
+            $rujukan = $rujukanRepository->create(
                 $request->riwayat_pasien_asal_id,
                 $rekamMedis->id,
                 Auth::user()->id,
-                $request->description
+                $request->description,
+                'riwayat_pasien',
+                'log_rekam_medis',
             );
+
+            $billing = $billingService->createLogBilling($pendaftaranId, PendaftaranService::BILLING, $request->pasien_id, $logPendaftaranFrom->pasien_type);
+
             DB::commit();
             $response = array(
                 'status'        => true,
-                'message'       => 'Simpan data sukses.'
+                'message'       => 'Simpan data sukses.',
+                'data'          => array(
+                    'pendaftaran' => $logPendaftaranCreated,
+                    'rekamMedis'  => $rekamMedis,
+                    'rujukan'     => $rujukan,
+                    'billing'     => $billing,
+                ),
             );
         } catch (\Exception $exception) {
             DB::rollback();

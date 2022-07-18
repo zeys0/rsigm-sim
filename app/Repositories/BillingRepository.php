@@ -133,7 +133,7 @@ class BillingRepository
             FROM log_billing lb
                 JOIN riwayat_pasien rp ON lb.log_pendaftaran_id = rp.log_pendaftaran_id
                     AND rp.log_type = 'Billing' AND rp.log_status = 'Ready'
-                JOIN riwayat_pasien rp3 ON lb.log_pendaftaran_id = rp3.log_pendaftaran_id
+                LEFT JOIN riwayat_pasien rp3 ON lb.log_pendaftaran_id = rp3.log_pendaftaran_id
                     AND rp3.log_type <> 'Billing'
                 JOIN log_pendaftaran lp ON lp.id = lb.log_pendaftaran_id
                 JOIN pasien p ON p.id = lp.pasien_id
