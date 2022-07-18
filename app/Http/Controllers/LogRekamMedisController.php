@@ -17,7 +17,8 @@ use App\LogOdontogram;
 use App\LogOdontogramDetail;
 use App\Repositories\LogTindakanRepository;
 use App\Repositories\RujukanRepository;
-
+use App\Services\BillingService;
+use App\Services\PendaftaranService;
 use Carbon\Carbon;
 
 use Datatables;
@@ -56,7 +57,7 @@ class LogRekamMedisController extends Controller
         return view('pages.formOrder', $data);
     }
 
-    public function store(Request $request, RujukanRepository $rujukanRepository)
+    public function store(Request $request, BillingService $billingService)
     {
         DB::beginTransaction();
         try {
@@ -66,36 +67,26 @@ class LogRekamMedisController extends Controller
             $result         = array();
             unset($information['_token']);
             unset($information['_method']);
-            if (!isset($request->log_pendaftaran_id)) {
-                $logPendaftaranCreated = LogPendaftaran::create(
-                    [
-                        'nomor_pendaftaran'     => $this->createNomorPendaftaran(),
-                        'pasien_type'           => $request->pasien_type,
-                        'pasien_id'             => $idPasien,
-                        'nomor_rm'              => $request->nomor_rm,
-                        'datetime'              => $fulldate,
-                        'user_id'               => Auth::user()->id,
-                        'instalasi_id'          => $request->instalasi_id,
-                        'unit_id'               => $request->unit_id,
-                        'information'           => '',
-                        'dokter_eksternal_id'   => $request->dokter_eksternal_id,
-                        'faskes_eksternal_id'   => $request->faskes_eksternal_id
-                    ]
-                );
-                $pendaftaranId = $logPendaftaranCreated->id;
-                $result[]   = array(
-                    'pendaftaran' => $logPendaftaranCreated
-                );
-            } else {
-                // Rujukan
-                $pendaftaranId = $request->log_pendaftaran_id;
-                $checkAvailable = LogRekamMedis::where('unit_id', $request->unit_id)
-                    ->where('log_pendaftaran_id', $pendaftaranId)
-                    ->first();
-                if ($checkAvailable) {
-                    throw new Exception("Sudah tersedia unit yang sama dalam satu data kunjungan.", 1);
-                };
-            }
+
+            $logPendaftaranCreated = LogPendaftaran::create(
+                [
+                    'nomor_pendaftaran'     => $this->createNomorPendaftaran(),
+                    'pasien_type'           => $request->pasien_type,
+                    'pasien_id'             => $idPasien,
+                    'nomor_rm'              => $request->nomor_rm,
+                    'datetime'              => $fulldate,
+                    'user_id'               => Auth::user()->id,
+                    'instalasi_id'          => $request->instalasi_id,
+                    'unit_id'               => $request->unit_id,
+                    'information'           => '',
+                    'dokter_eksternal_id'   => $request->dokter_eksternal_id,
+                    'faskes_eksternal_id'   => $request->faskes_eksternal_id
+                ]
+            );
+            $pendaftaranId = $logPendaftaranCreated->id;
+            $result[]   = array(
+                'pendaftaran' => $logPendaftaranCreated
+            );
 
             // Create data rekam medis baru
             $logRekamMedisCreated = LogRekamMedis::create(
@@ -128,17 +119,6 @@ class LogRekamMedisController extends Controller
             $result[]   = array(
                 'rekamMedis' => $logRekamMedisCreated
             );
-
-            if ($logRekamMedisCreated) {
-                if (isset($request->rekam_medis_id)) {
-                    $rujukanRepository->create(
-                        $request->rekam_medis_id,
-                        $logRekamMedisCreated->id,
-                        Auth::user()->id,
-                        ($request->description ?? "")
-                    );
-                }
-            };
 
             DB::commit();
             $response = array(
