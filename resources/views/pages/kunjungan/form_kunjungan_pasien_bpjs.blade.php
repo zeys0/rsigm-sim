@@ -191,7 +191,7 @@
                             data-tglrencanakontrol="{{ $dataKontrol->tglRencanaKontrol }}">
                             <i class="icon-note"></i>
                           </button>
-                          <button class="btn btn-xs btn-dark" id="btn-print" onclick="cetakRencanaKontrol(this);" data-id="{{ $dataKontrol->noSuratKontrol }}">
+                          <button class="btn btn-xs btn-dark" id="btn-print" onclick="cetakRencanaKontrol(this);" data-id="{{ $dataKontrol->noSuratKontrol }}" data-nokartu="{{ $dataKontrol->noKartu }}">
                             <i class="icon-printer"></i>
                           </button>
                           <button class="btn btn-xs btn-danger" id="btn-delete" data-id="{{ $dataKontrol->noSuratKontrol }}">
@@ -895,7 +895,7 @@
   }
 
   function cetakRencanaKontrol(a) {
-    let url = "{{ url('/kunjunganBpjs/rencanaKontrol/print') }}/" + $(a).data('id');
+    let url = "{{ url('/kunjunganBpjs/rencanaKontrol/print') }}?noSuratKontrol=" + $(a).data('id') + "&nokartu=" + $(a).data('nokartu');
     window.open(url, '_blank');
   }
 
