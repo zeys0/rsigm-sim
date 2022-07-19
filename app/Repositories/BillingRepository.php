@@ -129,7 +129,7 @@ class BillingRepository
     {
         return DB::select(
             "SELECT lb.log_pendaftaran_id, lp.nomor_pendaftaran, lp.datetime, lb.pasien_type,
-                p.nomor_rm, p.nama, p.kelamin, sum(rp3.total_cost) AS grand_total
+                p.nomor_rm, IF(STRCMP(p.nama, '~') = 0, p.nama, rm.nama), p.kelamin, sum(rp3.total_cost) AS grand_total
             FROM log_billing lb
                 JOIN riwayat_pasien rp ON lb.log_pendaftaran_id = rp.log_pendaftaran_id
                     AND rp.log_type = 'Billing' AND rp.log_status = 'Ready'
@@ -137,6 +137,7 @@ class BillingRepository
                     AND rp3.log_type <> 'Billing'
                 JOIN log_pendaftaran lp ON lp.id = lb.log_pendaftaran_id
                 JOIN pasien p ON p.id = lp.pasien_id
+                LEFT JOIN log_rekam_medis rm ON rm.log_pendaftaran_id = lb.log_pendaftaran_id
             GROUP BY
                 lb.log_pendaftaran_id, lp.nomor_pendaftaran, lp.datetime,
                 lb.pasien_type, p.nomor_rm, p.nama, p.kelamin"
