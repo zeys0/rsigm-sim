@@ -126,9 +126,33 @@ class BpjsVclaimController extends Controller
 
             return $result;
         } else {
-            return '<div class="alert alert-danger" role="alert">
-                Data Rujukan Tidak Ditemukan
-                </div>';
+            $getData = $this->requestGetBpjs('Rujukan/RS/List/Peserta/' . $param);
+            if ($getData["code"]==200) {
+                $result =   '<table class="table table-striped table-bordered">
+                                <tr>
+                                    <th>No. Kunjungan</th>
+                                    <th>Tgl. Kunjungan</th>
+                                    <th>Faskes</th>
+                                    <th>Diagnosa</th>
+                                    <th>Poli Rujukan</th>
+                                </tr>';
+                for ($i=0; $i < count($getData['data']['rujukan']); $i++) {
+                    $result .=  '<tr>
+                                    <td>' . $getData['data']['rujukan'][$i]['noKunjungan'] .  '</td>
+                                    <td>' . $getData['data']['rujukan'][$i]['tglKunjungan'] .  '</td>
+                                    <td>' . $getData['data']['rujukan'][$i]['provPerujuk']['nama'] .  '</td>
+                                    <td>' . $getData['data']['rujukan'][$i]['diagnosa']['nama'] .  '</td>
+                                    <td>' . $getData['data']['rujukan'][$i]['poliRujukan']['nama'] .  '</td>
+                                </tr>';
+                }
+                $result .= '</table>';
+
+                return $result;
+            } else {
+                return '<div class="alert alert-danger" role="alert">
+                    Data Rujukan Tidak Ditemukan
+                    </div>';
+            }
         }
         return $getData;
     }
