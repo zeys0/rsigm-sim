@@ -21,7 +21,7 @@
     @if(config('app.env')!='production')
     <td class="text-center">
       <div class="btn-group">
-        <button id="btn-cetak" class="btn btn-xs btn-success" data-id="{{ $data[$i]['noSep'] }}">
+        <button id="btn-cetak" class="btn btn-xs btn-info" data-id="{{ $data[$i]['noSep'] }}">
           <i class="icon-printer"></i>
         </button>
         <button id="btn-hapus" class="btn btn-xs btn-danger" data-id="{{ $data[$i]['noSep'] }}">
