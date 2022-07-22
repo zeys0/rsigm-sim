@@ -122,15 +122,15 @@ class LogTindakanRepository
                             ]
                         );
                     }
-                } elseif ($log_type == 'Radiologi') {
-                    LogTindakanKaryawan::create(
-                        [
-                            'log_tindakan_id'   => $LogTindakanId,
-                            'karyawan_id'       => null,
-                            'sebagai'           => 'Dokter Umum'
-                        ]
-                    );
                 }
+            } elseif ($log_type == 'Radiologi') {
+                LogTindakanKaryawan::create(
+                    [
+                        'log_tindakan_id'   => $LogTindakanId,
+                        'karyawan_id'       => !empty($request->dokter_id) ? $request->dokter_id : null,
+                        'sebagai'           => 'Dokter Umum'
+                    ]
+                );
             }
 
             DB::commit();
