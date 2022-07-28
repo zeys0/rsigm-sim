@@ -369,8 +369,7 @@ class BpjsVclaimService
         if ($getRencanaKontrol['code']==200) {
             return $this->bpjsVclaimRepository->createRencanaKontrol($request->log_pendaftaran_id, $getRencanaKontrol);
         } else {
-            throw new Exception("Sudah tersedia unit yang sama dalam satu data kunjungan.", 1);
-            return $getRencanaKontrol;
+            throw new Exception($getRencanaKontrol['flag'] . ' - ' . $getRencanaKontrol['message'], 1);
         }
     }
 
