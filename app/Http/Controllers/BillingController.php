@@ -881,8 +881,13 @@ class BillingController extends Controller
                     ]
                 );
 
+                LogTindakan::where('log_pendaftaran_id', '=', $request->log_pendaftaran_id)->update(
+                    [
+                        'status_tindakan' => 'Done',
+                    ]
+                );
+
             } else {
-                // dd('cek tunai');
                 LogBillingBayar::create(
                     [
                         'log_pendaftaran_id' => $request->log_pendaftaran_id,
@@ -910,6 +915,12 @@ class BillingController extends Controller
                         'pembayaran_bersih' => CustomHelpers::parseNumber($request->pembayaran_bersih),
                         'total_bayar' => $total,
                         'user_id' => Auth::user()->id
+                    ]
+                );
+
+                LogTindakan::where('log_pendaftaran_id', '=', $request->log_pendaftaran_id)->update(
+                    [
+                        'status_tindakan' => 'Done',
                     ]
                 );
             }
