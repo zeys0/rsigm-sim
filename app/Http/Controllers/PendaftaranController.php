@@ -304,7 +304,7 @@ class PendaftaranController extends Controller
             $response = array(
                 'status' => false,
                 'message' => 'Simpan data gagal.',
-                'note' => 'Pastikan semua kolom terisi dan oral screening terceklist untuk pasien baru',
+                'note' => $exception->getMessage(),
                 'error' => $exception->getMessage()
             );
         }
