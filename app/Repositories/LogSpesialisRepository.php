@@ -114,15 +114,13 @@ class LogSpesialisRepository implements LogRepository
     {
         return LogSpesialis::with('pasien')
             ->with('pendaftaran:id,nomor_pendaftaran')
-            ->where('log_spesialis.unit_id', $poli)
-            ->orderBy('log_spesialis.datetime', 'desc');
+            ->where('log_spesialis.unit_id', $poli);
     }
 
     public function getByDateWithStatus($status_finalisasi, $poli)
     {
         return LogSpesialis::with('pasien')
             ->with('pendaftaran:id,nomor_pendaftaran')
-            ->where('log_spesialis.status', $status_finalisasi)->where('log_spesialis.unit_id', $poli)
-            ->orderBy('log_spesialis.datetime', 'desc');
+            ->where('log_spesialis.status', $status_finalisasi)->where('log_spesialis.unit_id', $poli);
     }
 }
