@@ -2,11 +2,17 @@
 
 namespace App\Repositories;
 
+use App\Helpers\CustomHelpers;
 use Illuminate\Support\Facades\DB;
 use App\LogBilling;
+use App\LogBillingBayar;
+use App\LogDeposit;
+use App\LogTindakan;
 use App\RiwayatPasien;
+use App\Users;
 use Symfony\Component\HttpFoundation\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Date;
 
 class BillingRepository
 {
@@ -159,5 +165,67 @@ class BillingRepository
             join log_pendaftaran lp ON lp.id = lb.log_pendaftaran_id
             join pasien p ON p.id = lp.pasien_id"
         );
+    }
+
+    public function insertBillingBayar(Request $request)
+    {
+        $logBillingBayar = LogBillingBayar::create(
+            [
+                'log_pendaftaran_id' => $request->log_pendaftaran_id,
+                'log_billing_id' => $request->log_billing_id,
+                'pasien_id' => $request->pasien_id,
+                'pembayaran_tanggal' => Date::now(),
+                'pembayaran_total' => CustomHelpers::parseNumber($request->pembayaran_total),
+                'pembayaran_diskon' => CustomHelpers::parseNumber($request->pembayaran_diskon),
+                'pembayaran_bersih' => CustomHelpers::parseNumber($request->pembayaran_bersih),
+                'pembayaran_jenis' => 'Debit',
+                'pembayaran_debit_bank' => 'Deposit',
+                'pembayaran_tunai' => isset($request->dengan_deposit) ? 0 : CustomHelpers::parseNumber($request->pembayaran_tunai),
+                'pembayaran_debit_nominal' => isset($request->dengan_deposit) ? CustomHelpers::parseNumber($request->pembayaran_non_tunai) : 0,
+                'pembayaran_status' => 'Done',
+            ]
+        );
+
+        $total = LogBillingBayar::where('log_pendaftaran_id', '=', $request->log_pendaftaran_id)->where('log_billing_id', '=', $request->log_billing_id)
+            ->sum(DB::raw('pembayaran_debit_nominal + pembayaran_tunai'));
+
+        LogBilling::where('id', $request->log_billing_id)->update(
+            [
+                'pembayaran_total' => CustomHelpers::parseNumber($request->pembayaran_total),
+                'pembayaran_diskon' => CustomHelpers::parseNumber($request->pembayaran_diskon),
+                'pembayaran_bersih' => CustomHelpers::parseNumber($request->pembayaran_bersih),
+                'total_bayar' => $total,
+                'user_id' => Auth::user()->id
+            ]
+        );
+
+        if ($request->dengan_deposit) {
+            Users::where('id', '=', $request->mahasiswa_id)->decrement('deposit', CustomHelpers::parseNumber($request->pembayaran_non_tunai));
+
+            $updatedSaldo = Users::where('id', '=', $request->mahasiswa_id)->first()->deposit;
+
+            LogDeposit::create(
+                [
+                    'mahasiswa_id' => $request->mahasiswa_id,
+                    'log_type' => 'Billing',
+                    'log_table' => 'log_billing',
+                    'log_id' => $request->log_billing_id,
+                    'deposit_out' => CustomHelpers::parseNumber($request->pembayaran_non_tunai),
+                    'tanggal' => now(),
+                    'keterangan' => 'Pembayaran Kunjungan',
+                    'sisa_saldo' => $updatedSaldo,
+                    'user_id' => Auth()->user()->id
+                ]
+            );
+        }
+
+
+        LogTindakan::where('log_pendaftaran_id', '=', $request->log_pendaftaran_id)->update(
+            [
+                'status_tindakan' => 'Done',
+            ]
+        );
+
+        return $logBillingBayar;
     }
 }
