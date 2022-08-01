@@ -228,7 +228,8 @@ class BillingController extends Controller
                             case "Billing":
                                     LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
                                         [
-                                            'status' => 'Done'
+                                            'status' => 'Done',
+                                            'user_id' => Auth()->user()->id
                                         ]
                                     );
                                     break;
@@ -848,6 +849,7 @@ class BillingController extends Controller
                         'pembayaran_tunai' => 0,
                         'pembayaran_debit_nominal' => CustomHelpers::parseNumber($request->pembayaran_non_tunai),
                         'pembayaran_status' => 'Done',
+                        'user_id' => Auth()->user()->id
                     ]
                 );
 
@@ -897,6 +899,7 @@ class BillingController extends Controller
                         'pembayaran_tunai' => CustomHelpers::parseNumber($request->pembayaran_tunai),
                         'pembayaran_debit_nominal' => 0,
                         'pembayaran_status' => 'Done',
+                        'user_id' => Auth()->user()->id
                     ]
                 );
 

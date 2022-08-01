@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use App\BpjsSep;
 use App\BpjsRencanaKontrol;
+use App\LogPendaftaran;
 
 class BpjsVclaimRepository
 {
@@ -40,6 +41,12 @@ class BpjsVclaimRepository
                 'response' => json_encode($data)
             ]
         );
+
+        $updated = LogPendaftaran::where('id', $idPendaftaran)
+                ->update([
+                    'noSep' => $data['data']['sep']['noSep'],
+                    'noKartu' => $data['data']['sep']['peserta']['noKartu']
+                ]);
         return $created;
     }
 

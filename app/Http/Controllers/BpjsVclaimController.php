@@ -139,7 +139,33 @@ class BpjsVclaimController extends Controller
 
             return $result;
         } else {
+            $getData = $this->requestGetBpjs('Rujukan/RS/List/Peserta/' . $param);
+            if ($getData["code"]==200) {
+                $result =   '<table class="table table-striped table-bordered">
+                                <tr>
+                                    <th>No. Kunjungan</th>
+                                    <th>Tgl. Kunjungan</th>
+                                    <th>Faskes</th>
+                                    <th>Diagnosa</th>
+                                    <th>Poli Rujukan</th>
+                                </tr>';
+                for ($i=0; $i < count($getData['data']['rujukan']); $i++) {
+                    $result .=  '<tr>
+                                    <td>' . $getData['data']['rujukan'][$i]['noKunjungan'] .  '</td>
+                                    <td>' . $getData['data']['rujukan'][$i]['tglKunjungan'] .  '</td>
+                                    <td>' . $getData['data']['rujukan'][$i]['provPerujuk']['nama'] .  '</td>
+                                    <td>' . $getData['data']['rujukan'][$i]['diagnosa']['nama'] .  '</td>
+                                    <td>' . $getData['data']['rujukan'][$i]['poliRujukan']['nama'] .  '</td>
+                                </tr>';
+                }
+                $result .= '</table>';
 
+                return $result;
+            } else {
+                return '<div class="alert alert-danger" role="alert">
+                    Data Rujukan Tidak Ditemukan
+                    </div>';
+            }
         }
         return $getData;
     }
@@ -330,7 +356,9 @@ class BpjsVclaimController extends Controller
 
             return $result;
         } else {
-
+            return '<div class="alert alert-danger" role="alert">
+                Data Histori Pelayanan Tidak Ditemukan
+                </div>';
         }
         return $getData;
     }
@@ -418,7 +446,7 @@ class BpjsVclaimController extends Controller
             }
             $filename = "sep_" . $data['noSep'] . ".pdf";
             $content        = view('pages.printTemplate.print_bpjs_sep', $data)->render();
-            $html2pdf       = new Html2Pdf('P', 'A4', 'en');
+            $html2pdf       = new Html2Pdf('P', 'F4', 'en');
             ob_end_clean();
             $html2pdf->writeHTML($content);
             $html2pdf->output($filename);
@@ -433,7 +461,7 @@ class BpjsVclaimController extends Controller
             "request" => array(
                 "t_sep" => array(
                     "noSep" => $param,
-                    "user" => env('BPJS_CONS_ID')
+                    "user" => config('bpjs.cons_id')
                 )
             )
         );
@@ -458,7 +486,7 @@ class BpjsVclaimController extends Controller
                     "jnsPelayanan" => $request->jnsPelayanan,
                     "jnsPengajuan" => "1",
                     "keterangan" => $request->keterangan,
-                    "user" => env('BPJS_CONS_ID')
+                    "user" => config('bpjs.cons_id')
                 )
             )
         );
