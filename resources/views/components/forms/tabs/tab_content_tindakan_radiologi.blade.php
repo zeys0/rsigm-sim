@@ -60,7 +60,7 @@
                 <td>{{ $tindakanList->nama_tarif_jenis==null ? '' : $tindakanList->nama_tarif_jenis }}</td>
                 <td class="text-right">{{ number_format($tindakanList->total_tarif != 0 ? $tindakanList->total_tarif : $tindakanList->tarif_pembulatan) }}</td>
                 <td>
-                  <button class="btn btn-xs btn-danger btn-delete-tindakan-radiologi" data-id="{{ $tindakanList->id }}" type="button" @if($riwayatPasien->log_status == 'Done') disabled @endif><i class="fas fa-trash"></i></button>
+                  <button class="btn btn-xs btn-danger btn-delete-tindakan-radiologi" data-id="{{ $tindakanList->id }}" type="button" @if(($riwayatPasien->log_status == 'Done') || ($tindakanList->status_tindakan = 'Done')) disabled @endif><i class="fas fa-trash"></i></button>
                 </td>
               </tr>
               @php
