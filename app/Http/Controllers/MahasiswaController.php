@@ -351,7 +351,7 @@ class MahasiswaController extends Controller
         try {
 
             Users::where('id', $request->id)->increment('deposit', CustomHelpers::parseNumber($request->saldo));
-            $updatedSaldo = Users::where('id', '=', $request->mahasiswa_id)->first()->deposit;
+            $updatedSaldo = Users::where('id', '=', $request->id)->first()->deposit;
             $LogDeposit = LogDeposit::create(
                 [
                     'mahasiswa_id' => $request->id,

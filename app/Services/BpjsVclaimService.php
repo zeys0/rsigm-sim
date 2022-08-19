@@ -6,6 +6,7 @@ use App\Repositories\BpjsVclaimRepository;
 use App\Http\Traits\BpjsTraits;
 use App\BpjsSep;
 use Carbon\Carbon;
+use Exception;
 
 class BpjsVclaimService
 {
@@ -79,10 +80,10 @@ class BpjsVclaimService
                                 )
                             )
                         ),
-                        "tujuanKunj" => $request->tujuan_kunjungan, //untuk Kontrol tidak boleh 0
+                        "tujuanKunj" => $request->tujuan_kunjungan,
                         "flagProcedure" => "",
                         "kdPenunjang" => "",
-                        "assesmentPel" => (isset($request->assessment_pelayanan) ? $request->assessment_pelayanan : ""), // untuk control pilih 5
+                        "assesmentPel" => (isset($request->assessment_pelayanan) ? $request->assessment_pelayanan : ""),
                         "skdp" => array(
                             "noSurat" => (isset($request->no_surat_kontrol) ? $request->no_surat_kontrol : ""),
                             "kodeDPJP" => (isset($request->dpjp_bpjs) ? $request->dpjp_bpjs : ""),
@@ -227,6 +228,46 @@ class BpjsVclaimService
             }
         }
         $createdSep = $this->requestPostBpjs('SEP/2.0/insert', $requestBody);
+
+        // Create data dummy response BPJS
+        // Jangan dihapus
+        // $data   = array(
+        //     "sep" => array(
+        //         "catatan" => "test",
+        //         "diagnosa" => "K05.3",
+        //         "jnsPelayanan" => "R.Jalan",
+        //         "kelasRawat" => "1",
+        //         "noSep" => "0173R0430722V000128",
+        //         "noRujukan" => "0161G0040722P000010",
+        //         "penjamin" => "-",
+        //         "peserta" => array(
+        //             "asuransi" => "-",
+        //             "hakKelas" => "Kelas 1",
+        //             "jnsPeserta" => "PNS PUSAT",
+        //             "kelamin" => "Laki-Laki",
+        //             "nama" => "TUTIK ISMAWATI",
+        //             "noKartu" => "0001964203187",
+        //             "noMr" => "123456",
+        //             "tglLahir" => "2008-02-05"
+        //         ),
+        //         "informasi:" => array(
+        //             "Dinsos" => null,
+        //             "prolanisPRB" => null,
+        //             "noSKTM" => null
+        //         ),
+        //         "poli" => "-",
+        //         "poliEksekutif" => "-",
+        //         "tglSep" => "2017-10-12"
+        //     )
+        // );
+
+        // $createdSep = array(
+        //     'code'      => 200,
+        //     'flag'      => 'BPJS Kesehatan Webservice',
+        //     'message'   => 'Sukses',
+        //     'data'      => $data
+        // );
+
         $dataApi = array(
             "request" => $requestBody,
             "response" =>$createdSep
@@ -234,15 +275,14 @@ class BpjsVclaimService
         if ($createdSep['code']==200) {
             return $this->bpjsVclaimRepository->create($idPendaftaran, $createdSep);
         } else {
-            // return $createdSep;
-            dd($dataApi);
+            throw new Exception($createdSep['flag'] . ' - ' . $createdSep['message'], 1);
         }
     }
 
     /**
      * Fungsi untuk mengupdate sep bpjs
      *
-     * @param object $request       data return dari API BPJS VClaim
+     * @param object $request data return dari API BPJS VClaim
      *
      * @return mixed
      */
@@ -329,7 +369,7 @@ class BpjsVclaimService
         if ($getRencanaKontrol['code']==200) {
             return $this->bpjsVclaimRepository->createRencanaKontrol($request->log_pendaftaran_id, $getRencanaKontrol);
         } else {
-            return $getRencanaKontrol;
+            throw new Exception($getRencanaKontrol['flag'] . ' - ' . $getRencanaKontrol['message'], 1);
         }
     }
 

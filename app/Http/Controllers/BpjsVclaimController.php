@@ -40,51 +40,64 @@ class BpjsVclaimController extends Controller
                 )
             );
         } else {
-            $getPeserta = $this->requestGetBpjs('Peserta/nokartu/' . $param . '/tglSEP/' . date('Y-m-d'));
-            if ($getPeserta['code']=="200") {
-                $checkPasien = $this->checkPasienByNik($getPeserta['data']['peserta']['nik']);
+            $getRujukan = $this->requestGetBpjs('Rujukan/RS/' . $param);
+            if ($getRujukan['code']=="200") {
+                $checkPasien = $this->checkPasienByNik($getRujukan['data']['rujukan']['peserta']['nik']);
                 $response   = array(
                     'status'    => true,
-                    'message'   => $getPeserta['message'],
-                    'type'      => 'Peserta',
+                    'message'   => $getRujukan['message'],
+                    'type'      => 'Rujukan',
                     'data'      => array(
-                        'data'      => $getPeserta['data'],
+                        'data'      => $getRujukan['data'],
                         'pasien'    => $checkPasien
                     )
                 );
             } else {
-                $getNik = $this->requestGetBpjs('Peserta/nik/' . $param . '/tglSEP/' . date('Y-m-d'));
-                if ($getNik['code']=="200") {
-                    $checkPasien = $this->checkPasienByNik($getNik['data']['peserta']['nik']);
+                $getPeserta = $this->requestGetBpjs('Peserta/nokartu/' . $param . '/tglSEP/' . date('Y-m-d'));
+                if ($getPeserta['code']=="200") {
+                    $checkPasien = $this->checkPasienByNik($getPeserta['data']['peserta']['nik']);
                     $response   = array(
                         'status'    => true,
-                        'message'   => $getNik['message'],
-                        'type'      => 'Nik',
+                        'message'   => $getPeserta['message'],
+                        'type'      => 'Peserta',
                         'data'      => array(
-                            'data'      => $getNik['data'],
+                            'data'      => $getPeserta['data'],
                             'pasien'    => $checkPasien
                         )
                     );
                 } else {
-                    $getSpri = $this->requestGetBpjs('RencanaKontrol/noSuratKontrol/' . $param);
-                    if ($getSpri['code']=="200") {
-                        dd($getSpri);
-                        // $checkPasien = $this->checkPasienByNik($getSpri['data']['peserta']['nik']);
+                    $getNik = $this->requestGetBpjs('Peserta/nik/' . $param . '/tglSEP/' . date('Y-m-d'));
+                    if ($getNik['code']=="200") {
+                        $checkPasien = $this->checkPasienByNik($getNik['data']['peserta']['nik']);
                         $response   = array(
                             'status'    => true,
-                            'message'   => $getSpri['message'],
-                            'type'      => 'Spri',
+                            'message'   => $getNik['message'],
+                            'type'      => 'Nik',
                             'data'      => array(
-                                'data'      => $getSpri['data'],
+                                'data'      => $getNik['data'],
                                 'pasien'    => $checkPasien
                             )
                         );
                     } else {
-                        $response   = array(
-                            'status'    => false,
-                            'message'   => 'Data tidak ditemukan.',
-                            'data'      => array()
-                        );
+                        $getSpri = $this->requestGetBpjs('RencanaKontrol/noSuratKontrol/' . $param);
+                        if ($getSpri['code']=="200") {
+                            // $checkPasien = $this->checkPasienByNik($getSpri['data']['peserta']['nik']);
+                            $response   = array(
+                                'status'    => true,
+                                'message'   => $getSpri['message'],
+                                'type'      => 'Spri',
+                                'data'      => array(
+                                    'data'      => $getSpri['data'],
+                                    'pasien'    => $checkPasien
+                                )
+                            );
+                        } else {
+                            $response   = array(
+                                'status'    => false,
+                                'message'   => 'Data tidak ditemukan.',
+                                'data'      => array()
+                            );
+                        }
                     }
                 }
             }

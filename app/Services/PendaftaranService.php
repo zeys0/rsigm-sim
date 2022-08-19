@@ -138,17 +138,14 @@ class PendaftaranService
         $request->pasienType = ($request->pasienType == 'pasien_luar') ? $request->pasienType : 'pasien';
 
         if ($request->instalasi_pasien_luar == 'false') {
-            if ($request->igd_type) {
-                $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->igd_type, $information, $userId, $request->pasienType);
-                $unitId = $request->igd_type;
-            } else if ($request->unit_id) {
+            if ($request->unit_id) {
                 $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->unit_id, $information, $userId, $request->pasienType);
                 $unitId = $request->unit_id;
+            } else if ($request->igd_type) {
+                $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->igd_type, $information, $userId, $request->pasienType);
+                $unitId = $request->igd_type;
             } else if ($request->instalasi_id==3) {
-            // } else if ($request->rawat_inap) {
-                // $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->rawat_inap, $information, $userId, $request->pasienType);
                 $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, 19, $information, $userId, $request->pasienType);
-                // $unitId = $request->rawat_inap;
                 $unitId = 19;
             } else if ($request->klinik_integrasi) {
                 $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->klinik_integrasi, $information, $userId, $request->pasienType);
@@ -164,11 +161,10 @@ class PendaftaranService
             }
         }
 
-        if(isset($request->isBpjs)) {
+        if (isset($request->isBpjs)) {
             $createdSep = $this->bpjsVclaimService->createBpjsVclaim($pendaftaranId, $pasien->nomor_rm, $request);
         }
 
-        // throw new Exception("Test error boss", 1);
         switch ($request->instalasi_id) {
             case PendaftaranService::INSTALASI_IGD:
                 $this->igdService->createLogIgd($pendaftaranId, $request->igd_type, Auth::user()->id, $pasienId, $request->keluhan, $unitId);
