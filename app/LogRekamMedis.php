@@ -96,4 +96,15 @@ class LogRekamMedis extends Model
             ->where('log_table', '=', 'log_spesialis')
             ->orderBy('id', 'DESC');
     }
+
+    public function rujukan_dari()
+    {
+        return $this->belongsTo('App\Rujukan', 'id', 'riwayat_pasien_asal_id');
+    }
+
+    public function rujukan_ke()
+    {
+        return $this->belongsTo('App\Rujukan', 'id', 'riwayat_pasien_rujukan_id')
+            ->where('riwayat_pasien_rujukan_type', 'log_rekam_medis');
+    }
 }
