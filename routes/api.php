@@ -11,5 +11,6 @@ Route::group(
         Route::post( 'login', 'AuthController@login' );
         route::get( 'home', 'ApiController@home' );
         Route::get( 'pasien', 'ApiPublicController@getDataPasien' );
+        Route::get( 'pasienNoRm', 'ApiPublicController@getNoRmByNIK' );
     }
 );
