@@ -67,9 +67,21 @@ class ApiPublicController extends Controller
         $noRm = Pasien::where('ktp', $request->nik)->first('nomor_rm');
 
         if(empty($noRm)) {
-            return null;
+            $res = [
+                "status" => false,
+                "message" => "Data pasien tidak ditemukan",
+                "data" => null
+            ];
         } else {
-            return $noRm->nomor_rm;
+            $res = [
+                "status" => true,
+                "message" => "Ok",
+                "data" => [
+                    "norm" => $noRm->nomor_rm
+                ]
+                ];
         }
+
+        return $res;
     }
 }
