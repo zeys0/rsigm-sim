@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Pasien;
 use Illuminate\Http\Request;
 use DB;
 
@@ -59,5 +60,28 @@ class ApiPublicController extends Controller
                 'items' => $data,
             )
         );
+    }
+
+    public function getNoRmByNIK(Request $request)
+    {
+        $noRm = Pasien::where('ktp', $request->nik)->first('nomor_rm');
+
+        if(empty($noRm)) {
+            $res = [
+                "status" => false,
+                "message" => "Data pasien tidak ditemukan",
+                "data" => null
+            ];
+        } else {
+            $res = [
+                "status" => true,
+                "message" => "Ok",
+                "data" => [
+                    "norm" => $noRm->nomor_rm
+                ]
+                ];
+        }
+
+        return $res;
     }
 }
