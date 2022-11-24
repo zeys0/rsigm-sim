@@ -249,7 +249,7 @@
                                                         </table>
                                                     </div>
                                                 @endif
-                                                @endif
+                                              @endif
                                             @endforeach
                                         @endif
                                         @if(!empty($logPendaftaran->logFarmasi))
@@ -813,11 +813,11 @@
                     $('#tarif_pembulatan').val(numeral(parseInt(response.data.tarif_pembulatan)).format());
                     $('#jumlah').val(numeral(parseInt(response.data.jumlah)).format());
                     $('#total_tarif').val(numeral(parseInt(response.data.total_tarif)).format());
-                    if (response.data.laba == 0) {
+                    if (parseInt(response.data.variable_cost) + parseInt(response.data.fixed_cost) == 0) {
                         $('#diskon_rsigm_pr').attr('disabled', 'disabled');
                         $('#diskon_rsigm_rp').attr('disabled', 'disabled');
                     }
-                    if (response.data.jasa_medis == 0) {
+                    if (parseInt(response.data.jasa_medis) == 0) {
                         $('#diskon_jasa_medis_pr').attr('disabled', 'disabled');
                         $('#diskon_jasa_medis_rp').attr('disabled', 'disabled');
                     }
@@ -837,6 +837,7 @@
             // tipe_diskon = persen/rupiah;
             var variable_cost = numeral($('#variable_cost').val()).value();
             var fixed_cost = numeral($('#fixed_cost').val()).value();
+            var total_cost = variable_cost + fixed_cost;
             var laba = numeral($('#laba').val()).value();
             var jasa_medis = numeral($('#jasa_medis').val()).value();
             var total_tarif_awal = variable_cost + fixed_cost + laba + jasa_medis;
@@ -846,7 +847,7 @@
                 var diskon_jasa_medis_rp = numeral($('#diskon_jasa_medis_rp').val()).value();
                 if (tipe_diskon=='persen') {
                     var diskon_rsigm_pr = numeral($('#diskon_rsigm_pr').val()).value();
-                    var diskon_rsigm_rp = laba * diskon_rsigm_pr / 100;
+                    var diskon_rsigm_rp = total_cost * diskon_rsigm_pr / 100;
                     $('#diskon_rsigm_rp').val(numeral(diskon_rsigm_rp).format());
                 } else {
                     var diskon_rsigm_rp = numeral($('#diskon_rsigm_rp').val()).value();
