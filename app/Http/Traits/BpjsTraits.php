@@ -7,7 +7,7 @@ trait BpjsTraits
     public function requestGetBpjs($suburl)
     {
         try{
-            $url = env('BPJS_BASE_URL') . $suburl;
+            $url = config('bpjs.base_url') . $suburl;
             $xTimestamp = $this->craeteTimestamp();
             $res = $this->httpRequestGet($url);
             return $this->responseDataBpjs(json_decode($res), $xTimestamp);
@@ -25,7 +25,7 @@ trait BpjsTraits
             $xTimestamp = $this->craeteTimestamp();
             $ch = curl_init();
             $body = json_encode($request);
-            curl_setopt($ch, CURLOPT_URL, env('BPJS_BASE_URL').$suburl);
+            curl_setopt($ch, CURLOPT_URL, config('bpjs.base_url').$suburl);
             curl_setopt($ch, CURLOPT_USERAGENT, 'Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.13) Gecko/20080311 Firefox/2.0.0.13');
             curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
             curl_setopt(
@@ -34,10 +34,10 @@ trait BpjsTraits
                 [
                     'Content-Type: Application/x-www-form-urlencoded',
                     'Accept: application/json',
-                    'X-cons-id:' . env('BPJS_CONS_ID'),
+                    'X-cons-id:' . config('bpjs.cons_id'),
                     'X-timestamp:' . $xTimestamp,
-                    'X-signature:' . $this->createSign($xTimestamp, env('BPJS_CONS_ID')),
-                    'user_key:' .env('BPJS_USER_KEY')
+                    'X-signature:' . $this->createSign($xTimestamp, config('bpjs.cons_id')),
+                    'user_key:' .config('bpjs.user_key')
                 ]
             );
             curl_setopt($ch, CURLOPT_POST, true);
@@ -59,7 +59,7 @@ trait BpjsTraits
             $xTimestamp = $this->craeteTimestamp();
             $ch = curl_init();
             $body = json_encode($request);
-            curl_setopt($ch, CURLOPT_URL, env('BPJS_BASE_URL').$suburl);
+            curl_setopt($ch, CURLOPT_URL, config('bpjs.base_url').$suburl);
             curl_setopt($ch, CURLOPT_USERAGENT, 'Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.13) Gecko/20080311 Firefox/2.0.0.13');
             curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "PUT");
             curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -70,10 +70,10 @@ trait BpjsTraits
                     'Content-Type: Application/x-www-form-urlencoded',
                     'Accept: application/json',
                     'X-HTTP-Method-Override: PUT',
-                    'X-cons-id:' . env('BPJS_CONS_ID'),
+                    'X-cons-id:' . config('bpjs.cons_id'),
                     'X-timestamp:' . $xTimestamp,
-                    'X-signature:' . $this->createSign($xTimestamp, env('BPJS_CONS_ID')),
-                    'user_key:' .env('BPJS_USER_KEY')
+                    'X-signature:' . $this->createSign($xTimestamp, config('bpjs.cons_id')),
+                    'user_key:' .config('bpjs.user_key')
                 ]
             );
             curl_setopt($ch, CURLOPT_POSTFIELDS, $body);
@@ -94,7 +94,7 @@ trait BpjsTraits
             $xTimestamp = $this->craeteTimestamp();
             $ch = curl_init();
             $body = json_encode($request);
-            curl_setopt($ch, CURLOPT_URL, env('BPJS_BASE_URL').$suburl);
+            curl_setopt($ch, CURLOPT_URL, config('bpjs.base_url').$suburl);
             curl_setopt($ch, CURLOPT_USERAGENT, 'Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.13) Gecko/20080311 Firefox/2.0.0.13');
             curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
             curl_setopt(
@@ -103,10 +103,10 @@ trait BpjsTraits
                 [
                     'Content-Type: Application/x-www-form-urlencoded',
                     'Accept: application/json',
-                    'X-cons-id:' . env('BPJS_CONS_ID'),
+                    'X-cons-id:' . config('bpjs.cons_id'),
                     'X-timestamp:' . $xTimestamp,
-                    'X-signature:' . $this->createSign($xTimestamp, env('BPJS_CONS_ID')),
-                    'user_key:' .env('BPJS_USER_KEY')
+                    'X-signature:' . $this->createSign($xTimestamp, config('bpjs.cons_id')),
+                    'user_key:' .config('bpjs.user_key')
                 ]
             );
             curl_setopt($ch, CURLOPT_POST, true);
@@ -142,7 +142,7 @@ trait BpjsTraits
     private function createSign($tStamp, $dataPar)
     {
         $data = $dataPar;
-        $secretKey = env('BPJS_CONS_PWD');
+        $secretKey = config('bpjs.cons_pwd');
 
         $signature = hash_hmac('sha256', $data."&".$tStamp, $secretKey, true);
         // base64 encode�
@@ -152,8 +152,8 @@ trait BpjsTraits
 
     private function createKeyForDecode($tStamp)
     {
-        $consid = env('BPJS_CONS_ID');
-        $conspwd = env('BPJS_CONS_PWD');
+        $consid = config('bpjs.cons_id');
+        $conspwd = config('bpjs.cons_pwd');
         return $consid.$conspwd.$tStamp;
     }
 
@@ -192,10 +192,10 @@ trait BpjsTraits
                 [
                     'Content-Type: application/json',
                     'Accept: application/json',
-                    'X-cons-id:' . env('BPJS_CONS_ID'),
+                    'X-cons-id:' . config('bpjs.cons_id'),
                     'X-timestamp:' . $xTimestamp,
-                    'X-signature:' . $this->createSign($xTimestamp, env('BPJS_CONS_ID')),
-                    'user_key:' .env('BPJS_USER_KEY')
+                    'X-signature:' . $this->createSign($xTimestamp, config('bpjs.cons_id')),
+                    'user_key:' .config('bpjs.user_key')
                 ]
             );
             $output = curl_exec($ch);
@@ -220,10 +220,10 @@ trait BpjsTraits
         $output = [
             'Content-Type: application/json',
             'Accept: application/json',
-            'X-cons-id:' . env('BPJS_CONS_ID'),
+            'X-cons-id:' . config('bpjs.cons_id'),
             'X-timestamp:' . $xTimestamp,
-            'X-signature:' . $this->createSign($xTimestamp, env('BPJS_CONS_ID')),
-            'user_key:' .env('BPJS_USER_KEY')
+            'X-signature:' . $this->createSign($xTimestamp, config('bpjs.cons_id')),
+            'user_key:' .config('bpjs.user_key')
         ];
         return $output;
     }

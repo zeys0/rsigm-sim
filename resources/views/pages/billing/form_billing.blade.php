@@ -249,7 +249,7 @@
                                                         </table>
                                                     </div>
                                                 @endif
-                                                @endif
+                                              @endif
                                             @endforeach
                                         @endif
                                         @if(!empty($logPendaftaran->logFarmasi))
@@ -413,10 +413,6 @@
                                             <div class="col-md-12 mt-4" id="btn-form-tindakan">
                                                 <div class="btn-group float-right">
                                                     @if($logPendaftaran->logBilling->status == 'Done')
-                                                        <a type="button" id="btn-cetak-billing" class="btn btn-info btn-lg text-white" onclick="cetakBilling()">
-                                                            <i class='icon-printer'></i>&nbsp;&nbsp;Cetak
-                                                        </a>
-
                                                     @else
                                                     <div>
                                                         <button type="button" class="btn btn-lg btn-warning" onclick="open_reset_modal();">Reset</button>
@@ -427,41 +423,54 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <span style="font-size: 20px;"><b>Pembayaran</b></span>
-                                        <hr class="mb-3" style="margin-top: -1px;">
-                                        <div class="table-responsive mb-3">
-                                          <table class="table table-striped table-bordered" id="tabel-data-billing-{{$logPendaftaran->logBilling->riwayat_pasien->id}}">
-                                            <thead>
-                                              <th style="width: 20px; text-align: center;">No</th>
-                                              <th style="width: 150px; text-align: center;">Tanggal</th>
-                                              <th style="width: 200px; text-align: center;">Pembayaran Tunai</th>
-                                              <th style="width: 200px; text-align: center;">Pembayaran Non-Tunai</th>
-                                              <th style="width: 200px; text-align: center;">Total Pembayaran</th>
-                                            </thead>
-                                            <tbody>
-                                              @if (count($logPendaftaran->logBillingBayar) == 0 )
-                                              <tr>
-                                                <td colspan="5" style="text-align: center;">Belum ada data</td>
-                                              </tr>
-                                              @else
-                                                @foreach($logPendaftaran->logBillingBayar as $logBayar)
-                                                <tr>
-                                                  <td style="width: 20px; text-align: center;">{{ $loop->iteration }}</td>
-                                                  <td style="text-align: center;">{{ Carbon\Carbon::create(date('Y-m-d', strtotime($logBayar->pembayaran_tanggal)))->locale('id')->isoFormat('Do MMMM YYYY') }}</td>
-                                                  <td style="text-align: right;">{{ number_format($logBayar->pembayaran_tunai) }}</td>
-                                                  <td style="text-align: right;">{{ number_format($logBayar->pembayaran_debit_nominal) }}</td>
-                                                  <td style="text-align: right;">{{ number_format($logBayar->pembayaran_tunai + $logBayar->pembayaran_debit_nominal) }}</td>
-                                                </tr>
-                                                @endforeach
+                                        <div style="margin-top: 50px;">
+                                          <div class="row align-items-center">
+                                            <div class="col-md-8">
+                                              <span style="font-size: 20px;"><b>Pembayaran</b></span>
+                                            </div>
+                                            <div class="col-md-4">
+                                              @if (count($logPendaftaran->logBillingBayar) > 0 )
+                                              <a type="button" id="btn-cetak-billing" class="btn btn-info btn-lg text-white float-right" onclick="cetakBilling()">
+                                                <i class='icon-printer'></i>&nbsp;&nbsp;Cetak
+                                              </a>
                                               @endif
-                                            </tbody>
-                                            <tfoot>
-                                              <tr>
-                                                <td colspan="4" style="text-align: right; font-weight: bold; font-size: 20px;">Total Pembayaran</td>
-                                                <td style="text-align: right; font-weight: bold; font-size: 20px;">{{ number_format($logPendaftaran->logBilling->total_bayar) }}</td>
-                                              </tr>
-                                            </tfoot>
-                                          </table>
+                                            </div>
+                                          </div>
+                                          <hr class="mb-3" style="margin-top: -1px;">
+                                          <div class="table-responsive mb-3">
+                                            <table class="table table-striped table-bordered" id="tabel-data-billing-{{$logPendaftaran->logBilling->riwayat_pasien->id}}">
+                                              <thead>
+                                                <th style="width: 20px; text-align: center;">No</th>
+                                                <th style="width: 150px; text-align: center;">Tanggal</th>
+                                                <th style="width: 200px; text-align: center;">Pembayaran Tunai</th>
+                                                <th style="width: 200px; text-align: center;">Pembayaran Non-Tunai</th>
+                                                <th style="width: 200px; text-align: center;">Total Pembayaran</th>
+                                              </thead>
+                                              <tbody>
+                                                @if (count($logPendaftaran->logBillingBayar) == 0 )
+                                                <tr>
+                                                  <td colspan="5" style="text-align: center;">Belum ada data</td>
+                                                </tr>
+                                                @else
+                                                  @foreach($logPendaftaran->logBillingBayar as $logBayar)
+                                                  <tr>
+                                                    <td style="width: 20px; text-align: center;">{{ $loop->iteration }}</td>
+                                                    <td style="text-align: center;">{{ Carbon\Carbon::create(date('Y-m-d', strtotime($logBayar->pembayaran_tanggal)))->locale('id')->isoFormat('Do MMMM YYYY') }}</td>
+                                                    <td style="text-align: right;">{{ number_format($logBayar->pembayaran_tunai) }}</td>
+                                                    <td style="text-align: right;">{{ number_format($logBayar->pembayaran_debit_nominal) }}</td>
+                                                    <td style="text-align: right;">{{ number_format($logBayar->pembayaran_tunai + $logBayar->pembayaran_debit_nominal) }}</td>
+                                                  </tr>
+                                                  @endforeach
+                                                @endif
+                                              </tbody>
+                                              <tfoot>
+                                                <tr>
+                                                  <td colspan="4" style="text-align: right; font-weight: bold; font-size: 20px;">Total Pembayaran</td>
+                                                  <td style="text-align: right; font-weight: bold; font-size: 20px;">{{ number_format($logPendaftaran->logBilling->total_bayar) }}</td>
+                                                </tr>
+                                              </tfoot>
+                                            </table>
+                                          </div>
                                         </div>
                                     </form>
                                 </div>
@@ -804,11 +813,11 @@
                     $('#tarif_pembulatan').val(numeral(parseInt(response.data.tarif_pembulatan)).format());
                     $('#jumlah').val(numeral(parseInt(response.data.jumlah)).format());
                     $('#total_tarif').val(numeral(parseInt(response.data.total_tarif)).format());
-                    if (response.data.laba == 0) {
+                    if (parseInt(response.data.variable_cost) + parseInt(response.data.fixed_cost) == 0) {
                         $('#diskon_rsigm_pr').attr('disabled', 'disabled');
                         $('#diskon_rsigm_rp').attr('disabled', 'disabled');
                     }
-                    if (response.data.jasa_medis == 0) {
+                    if (parseInt(response.data.jasa_medis) == 0) {
                         $('#diskon_jasa_medis_pr').attr('disabled', 'disabled');
                         $('#diskon_jasa_medis_rp').attr('disabled', 'disabled');
                     }
@@ -828,6 +837,7 @@
             // tipe_diskon = persen/rupiah;
             var variable_cost = numeral($('#variable_cost').val()).value();
             var fixed_cost = numeral($('#fixed_cost').val()).value();
+            var total_cost = variable_cost + fixed_cost;
             var laba = numeral($('#laba').val()).value();
             var jasa_medis = numeral($('#jasa_medis').val()).value();
             var total_tarif_awal = variable_cost + fixed_cost + laba + jasa_medis;
@@ -837,7 +847,7 @@
                 var diskon_jasa_medis_rp = numeral($('#diskon_jasa_medis_rp').val()).value();
                 if (tipe_diskon=='persen') {
                     var diskon_rsigm_pr = numeral($('#diskon_rsigm_pr').val()).value();
-                    var diskon_rsigm_rp = laba * diskon_rsigm_pr / 100;
+                    var diskon_rsigm_rp = total_cost * diskon_rsigm_pr / 100;
                     $('#diskon_rsigm_rp').val(numeral(diskon_rsigm_rp).format());
                 } else {
                     var diskon_rsigm_rp = numeral($('#diskon_rsigm_rp').val()).value();

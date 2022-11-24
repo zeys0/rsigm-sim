@@ -117,7 +117,7 @@
         @endphp
         @foreach($logPendaftaran->logTindakan as $dataTindakan)
           <tr>
-            <td style="width: 20px; text-align: center; padding: 5px;">1</td>
+            <td style="width: 20px; text-align: center; padding: 5px;">{{$loop->iteration}}</td>
             <td style="width: 300px; padding: 5px;">{{ $dataTindakan->nama_tindakan }}</td>
             <td style="width: 73px; text-align: right; padding: 5px;">{{ number_format($dataTindakan->tarif_pembulatan) }}</td>
             <td style="width: 73px; text-align: right; padding: 5px;">{{ number_format($dataTindakan->diskon_jasa_medis_rp + $dataTindakan->diskon_laba_rp) }}</td>
@@ -208,7 +208,7 @@
               {{ number_format($logPendaftaran->logBilling->pembayaran_bersih) }}</td>
       </tr>
       <tr>
-          <td style="width: 150px; text-align: right; padding: 4px;">Bayar</td>
+          <td style="width: 150px; text-align: right; padding: 4px;">Total Pembayaran</td>
           <td style="width: 6px; text-align: right; padding: 4px;">:</td>
           <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
               {{ number_format($logPendaftaran->logBilling->total_bayar) }}</td>
@@ -220,13 +220,42 @@
           {{ number_format($logPendaftaran->logBilling->pembayaran_bersih - $logPendaftaran->logBilling->total_bayar) }}</td>
       </tr>
       <tr>
-          <td style="width: 150px; text-align: right; padding: 4px;">Kembali</td>
+          <td style="width: 150px; text-align: right; padding: 4px;">Kembalian</td>
           <td style="width: 6px; text-align: right; padding: 4px;">:</td>
           <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
               {{ number_format($logPendaftaran->logBilling->total_bayar - $logPendaftaran->logBilling->pembayaran_bersih < 0 ?? 0) }}
           </td>
       </tr>
   </table>
+
+  @if (count($logPendaftaran->logBillingBayar) > 0)
+  <table cellpadding="0" cellspacing="0" border="1" style="margin-top:20px;">
+    <tr>
+      <td style="width: 20px;text-align: center; font-weight: bold; padding: 4px;">No</td>
+      <td style="width: 210px;text-align: center; font-weight: bold; padding: 4px;">Tanggal Pembayaran</td>
+      <td style="width: 305px;text-align: center; font-weight: bold; padding: 4px;">Kasir Penerima</td>
+      <td style="width: 80px;text-align: center; font-weight: bold; padding: 4px;">Total Pembayaran</td>
+    </tr>
+    @php
+    $subTotal = 0;
+    @endphp
+    @foreach($logPendaftaran->logBillingBayar as $dataBayar)
+    <tr>
+      <td style="width: 20px; text-align: center; padding: 5px;">{{ $loop->iteration }}</td>
+      <td style="width: 210px; padding: 5px; text-align: center;">{{ Carbon\Carbon::create(date('Y-m-d', strtotime($dataBayar->pembayaran_tanggal)))->locale('id')->isoFormat('Do MMMM YYYY') }}</td>
+      <td style="width: 305px; text-align: left; padding: 5px;">{{ ($dataBayar->user_id != null) ? $dataBayar->karyawan->name : $logPendaftaran->logBilling->karyawan->name }}</td>
+      <td style="width: 80px; text-align: right; padding: 5px;">{{ number_format($dataBayar->pembayaran_tunai + $dataBayar->pembayaran_debit_nominal) }}</td>
+    </tr>
+    @php
+    $subTotal = $subTotal + $dataBayar->pembayaran_tunai + $dataBayar->pembayaran_debit_nominal;
+    @endphp
+    @endforeach
+    <tr>
+      <td colspan="3" style="text-align: center; font-weight: bold; padding: 5px;">SubTotal </td>
+      <td style="text-align: right; font-weight: bold; padding: 5px;">{{ number_format($subTotal) }}</td>
+    </tr>
+  </table>
+  @endif
 
   <page_footer>
     <table>

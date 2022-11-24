@@ -107,11 +107,9 @@
                         <th style="vertical-align: middle;">Poli & Diagnosa</th>
                         <th style="vertical-align: middle;">Tanggal Pembuatan</th>
                         <th style="vertical-align: middle;">Tanggal Pulang</th>
-                        @if(config('app.env')!='production')
                         <th style="vertical-align: middle; text-align: center;">
                           <i class="icon-grid"></i>
                         </th>
-                        @endif
                       </tr>
                     </thead>
                     <tbody id="body-tabel-data"></tbody>
@@ -131,6 +129,7 @@
   <script type="text/javascript">
     $(document).ready(function () {
       $('#btn-cari').on('click', function(){
+        $('#overlay').show();
         $.ajax({
           type: "ajax",
           method: 'GET',
@@ -191,6 +190,11 @@
             swal.close();
           }
         });
+      });
+
+      $('#tabel-data').on('click', '#btn-cetak', function () {
+        let url = "{{ url('/bpjsService/printSep/') }}/" + $(this).data('id');
+        window.open(url, '_blank');
       });
     });
   </script>

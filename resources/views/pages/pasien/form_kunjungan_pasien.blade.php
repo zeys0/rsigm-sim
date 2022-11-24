@@ -323,7 +323,7 @@
 
 <!-- modal dental -->
 <div class="modal" id="modal-lab-dental">
-  <div class="modal-dialog" style="margin: 0px !important; max-width: 100% !important; width: 100% !important;">
+  <div class="modal-dialog modal-lg">
       <div class="modal-content">
           <div class="modal-header card-success">
               <div class="modal-title" style="font-size: 20px;">
@@ -331,7 +331,7 @@
               </div>
           </div>
           <div id="modal-body" class="modal-body">
-              <form id="form-lab-dental" method="POST" action="{{ action('LogRekamMedisController@store') }}" data-parsley-validate>
+              <form id="form-lab-dental" method="POST" action="{{ action('RujukanController@createRujukanLabDental') }}" data-parsley-validate>
                   {{ csrf_field() }} {{ method_field('POST') }}
                   <input type="hidden" id="instalasi_id" name="instalasi_id" value="6">
                   <input type="hidden" id="departemen_id" name="departemen_id" value="8">
@@ -385,6 +385,13 @@
                       <div class="col-md-8 p-0">
                         <input type="text" id="tanggal_selesai" name="tanggal_selesai" class="form-control input-full" placeholder="Tanggal Selesai" value="{{ date('d-m-Y') }}" readonly>
                       </div>
+                  </div>
+                  <div class="form-group form-inline">
+                    <label class="col-md-4 col-12 col-form-label p-0" style="text-align: left;">Keterangan</label>
+                    <div class="col-md-8 col-12 p-0">
+                      <textarea id="description" name="description" class="form-control input-full" placeholder="Keterangan" rows="3"
+                        required data-parsley-errors-messages-disabled></textarea>
+                    </div>
                   </div>
                   <div class="form-check form-inline">
                     <label class="col-4">Form Order</label>

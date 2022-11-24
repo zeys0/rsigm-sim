@@ -37,7 +37,7 @@ class BpjsRujukanService
                     "diagRujukan"           => $request->diagnosa_rujukan,
                     "tipeRujukan"           => $request->tipe_rujukan,
                     "poliRujukan"           => $request->poli_rujukan,
-                    "user"                  => env('BPJS_CONS_ID')
+                    "user"                  => config('bpjs.cons_id')
                 )
             )
         );
@@ -69,7 +69,7 @@ class BpjsRujukanService
                 "tglRencanaKontrol" => date('Y-m-d', strtotime($request->tanggal_kontrol)),
                 "kodeDokter" => $request->dpjp_bpjs,
                 "poliKontrol" => $request->poli_bpjs,
-                "user" => env('BPJS_CONS_ID')
+                "user" => config('bpjs.cons_id')
             )
         );
 
@@ -102,7 +102,7 @@ class BpjsRujukanService
                     "diagRujukan" => $request->diagnosa_rujukan,
                     "tipeRujukan" => $request->tipe_rujukan,
                     "poliRujukan" => $request->poli_rujukan,
-                    "user" => env('BPJS_CONS_ID')
+                    "user" => config('bpjs.cons_id')
                 )
             )
         );
@@ -128,7 +128,7 @@ class BpjsRujukanService
             "request" => array(
                 "t_rujukan" => array(
                     "noRujukan" => $request->id,
-                    "user" => env('BPJS_CONS_ID')
+                    "user" => config('bpjs.cons_id')
                 )
             )
         );

@@ -228,7 +228,8 @@ class BillingController extends Controller
                             case "Billing":
                                     LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
                                         [
-                                            'status' => 'Done'
+                                            'status' => 'Done',
+                                            'user_id' => Auth()->user()->id
                                         ]
                                     );
                                     break;
