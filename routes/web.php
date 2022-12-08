@@ -836,6 +836,12 @@ Route::group(
                         Route::post('updateTarifPendaftaran', 'PendaftaranController@tarifPendaftaranUpdate');
                     }
                 );
+                Route::prefix('namaDirektur')->group(
+                    function () {
+                        Route::get('', 'MasterDirekturController@index');
+                        Route::post('create', 'MasterDirekturController@create');
+                    }
+                );
                 Route::get('getKaryawan', 'KaryawanController@getKaryawan');
             }
         );
