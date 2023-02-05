@@ -13,6 +13,7 @@ use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
 use Spipu\Html2Pdf\Html2Pdf;
 
 use App\LogTindakan;
+use App\MasterDirektur;
 
 class LaporanKeuanganController extends Controller
 {
@@ -184,6 +185,7 @@ class LaporanKeuanganController extends Controller
 
     public function jasaMedisDataExcel(Request $request)
     {
+        $direktur = MasterDirektur::first()->nama;
         $result =  $this->filterDataPenerimaanDanJasaMedis('report', $request, 'Tidak', true);
 
         $tanggal_awal       = Carbon::parse(date('d-m-Y', strtotime($request->tanggal_awal)))->locale('id')->isoFormat('Do MMMM YYYY');
@@ -288,7 +290,7 @@ class LaporanKeuanganController extends Controller
                 $spreadsheet->getActiveSheet()->getStyle('A'.($row+8).':F'.($row+9))->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_BOTTOM);
                 $spreadsheet->getActiveSheet()->mergeCells('B'.($row+8).':D'.($row+8))->setCellValue('B'.($row+8), 'Mengetahui Direktur,');
                 $spreadsheet->getActiveSheet()->mergeCells('E'.($row+8).':F'.($row+8))->setCellValue('E'.($row+8), 'Dokter,');
-                $spreadsheet->getActiveSheet()->mergeCells('B'.($row+9).':D'.($row+14))->setCellValue('B'.($row+9), 'drg. H. Benni Benyamin, M. Biotech');
+                $spreadsheet->getActiveSheet()->mergeCells('B'.($row+9).':D'.($row+14))->setCellValue('B'.($row+9), $direktur);
                 $spreadsheet->getActiveSheet()->mergeCells('E'.($row+9).':F'.($row+14))->setCellValue('E'.($row+9), $dokter);
 
                 $dokter = $data->dokter;
@@ -437,7 +439,7 @@ class LaporanKeuanganController extends Controller
         $spreadsheet->getActiveSheet()->getStyle('A'.($row+8).':F'.($row+9))->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_BOTTOM);
         $spreadsheet->getActiveSheet()->mergeCells('B'.($row+8).':D'.($row+8))->setCellValue('B'.($row+8), 'Mengetahui Direktur,');
         $spreadsheet->getActiveSheet()->mergeCells('E'.($row+8).':F'.($row+8))->setCellValue('E'.($row+8), 'Dokter,');
-        $spreadsheet->getActiveSheet()->mergeCells('B'.($row+9).':D'.($row+14))->setCellValue('B'.($row+9), 'drg. H. Benni Benyamin, M. Biotech');
+        $spreadsheet->getActiveSheet()->mergeCells('B'.($row+9).':D'.($row+14))->setCellValue('B'.($row+9), $direktur);
         $spreadsheet->getActiveSheet()->mergeCells('E'.($row+9).':F'.($row+14))->setCellValue('E'.($row+9), $dokter);
 
         ob_end_clean();
@@ -454,6 +456,7 @@ class LaporanKeuanganController extends Controller
         $data['printedBy']          = Auth::user()->name;
         $data['printDate']          = date('d/m/Y H:i:s', strtotime(now()));
         $data['tanggal_sekarang']   = Carbon::parse(date('Y-m-d'))->locale('id')->isoFormat('Do MMMM YYYY');
+        $data['direktur']           = MasterDirektur::first()->nama;
 
         $tanggal_awal   = date('Y-m-d', strtotime($request->tanggal_awal));
         $tanggal_akhir  = date('Y-m-d', strtotime($request->tanggal_akhir));
