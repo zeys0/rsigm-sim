@@ -62,11 +62,11 @@ class ApiPublicController extends Controller
         );
     }
 
-    public function getNoRmByNIK(Request $request)
+    public function getPasienByNIK(Request $request)
     {
-        $noRm = Pasien::where('ktp', $request->nik)->first('nomor_rm');
+        $pasien = Pasien::where('ktp', $request->nik)->first(['nomor_rm', 'nama', 'telp']);
 
-        if(empty($noRm)) {
+        if(empty($pasien)) {
             $res = [
                 "status" => false,
                 "message" => "Data pasien tidak ditemukan",
@@ -77,9 +77,12 @@ class ApiPublicController extends Controller
                 "status" => true,
                 "message" => "Ok",
                 "data" => [
-                    "norm" => $noRm->nomor_rm
+                    "nik"  => $request->nik,
+                    "nama" => $pasien->nama,
+                    "norm" => $pasien->nomor_rm,
+                    "nohp" => $pasien->telp
                 ]
-                ];
+            ];
         }
 
         return $res;
