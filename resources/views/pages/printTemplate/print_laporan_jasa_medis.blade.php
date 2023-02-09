@@ -4,7 +4,7 @@
         vertical-align: middle;
     }
 </style>
-@php 
+@php
     $dokter         = '';
     $nomor          = 0;
     $subTotal       = 0;
@@ -16,7 +16,7 @@
 
 @foreach ($data as $data)
     @if ($dokter=='')
-        @php 
+        @php
             $dokter         = $data->dokter;
             $periode        = substr($data->tanggal, 0, 7);
             $nomor          = 1;
@@ -38,7 +38,7 @@
                         <td style="width: 120px; ">
                             <img src="assets/img/logo.png" style="width: 100px; margin-bottom: 10px;">
                         </td>
-                        <td style="width: 590px;"> 
+                        <td style="width: 590px;">
                             <table>
                                 <tr>
                                     <td style="text-align: center; width: 590px; color:#af5088; font-weight: bold; font-size: 20px;">RUMAH SAKIT ISLAM GIGI DAN MULUT SULTAN AGUNG</td>
@@ -54,8 +54,8 @@
                                 </tr>
                             </table>
                         </td>
-                    </tr> 
-                    <tr> 
+                    </tr>
+                    <tr>
                         <td colspan="2" style="border-radius: 10px; border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; margin: 10px;"> <b style="margin-left: 10px;">a leading islamic dental education and service</b> </td>
                     </tr>
                 </table>
@@ -104,12 +104,12 @@
                     <td style="border: 1px solid black; width:165px;">{{ $data->nama }}</td>
                     <td style="border: 1px solid black; width:235px;;">{{ $data->nama_tindakan }} (*{{ $data->jumlah }})</td>
                     <td style="text-align: right; border: 1px solid black; width:70px;">{{ number_format($data->jasa_medis2) }}</td>
-                </tr> 
+                </tr>
     @elseif ($dokter<>$data->dokter)
                 <tr>
                     <td colspan="5" style="text-align: center; border: 1px solid black; background: #ddd; font-weight: bold;">Sub Total</td>
                     <td style="text-align: right; border: 1px solid black; background: #ddd; font-weight: bold;">{{ number_format($subTotal) }}</td>
-                </tr> 
+                </tr>
             </table>
             <table cellpadding="0" cellspacing="0" style="padding-top: 10px;">
                 <tr>
@@ -117,31 +117,31 @@
                     <td style="text-align: left; font-weight: bold; width: 160px;">Total Sebelum PPh</td>
                     <td>:</td>
                     <td style="text-align: right; font-weight: bold; width: 70px;">{{ number_format($totalSebelumPPh) }}</td>
-                </tr> 
+                </tr>
                 <tr>
                     <td style="width: 460px;"></td>
                     <td style="text-align: left; font-weight: bold; width: 160px;">DPP</td>
                     <td>:</td>
                     <td style="text-align: right; font-weight: bold; width: 70px;">{{ number_format($DPP) }}</td>
-                </tr> 
+                </tr>
                 <tr>
                     <td style="width: 460px;"></td>
                     <td style="text-align: left; font-weight: bold; width: 160px;">PPh</td>
                     <td>:</td>
                     <td style="text-align: right; font-weight: bold; width: 70px;">5%</td>
-                </tr> 
+                </tr>
                 <tr>
                     <td style="width: 460px;"></td>
                     <td style="text-align: left; font-weight: bold; width: 160px;">Total PPh</td>
                     <td>:</td>
                     <td style="text-align: right; font-weight: bold; width: 70px;">{{ number_format($PPh) }}</td>
-                </tr> 
+                </tr>
                 <tr>
                     <td style="width: 460px;"></td>
                     <td style="text-align: left; font-weight: bold; width: 160px;">Total Setelah PPh</td>
                     <td>:</td>
                     <td style="text-align: right; font-weight: bold; width: 70px;">{{ number_format($grandTotal) }}</td>
-                </tr> 
+                </tr>
             </table>
             <table cellpadding="0" cellspacing="0" style="padding-top: 10px;">
                 <tr>
@@ -154,7 +154,7 @@
                         <div style="position:relative; height:100%; text-align: center; width: 100%;">
                             Mengetahui Direktur,
                             <div style="position:absolute; bottom:0; width: 100%;">
-                                drg. H. Benni Benyamin, M. Biotech
+                                {{ $direktur }}
                             </div>
                         </div>
                     </td>
@@ -169,7 +169,7 @@
                 </tr>
             </table>
         </page>
-        @php 
+        @php
             $dokter         = $data->dokter;
             $periode    = substr($data->tanggal, 0, 7);
             $nomor          = 1;
@@ -191,7 +191,7 @@
                         <td style="width: 120px; ">
                             <img src="assets/img/logo.png" style="width: 100px; margin-bottom: 10px;">
                         </td>
-                        <td style="width: 590px;"> 
+                        <td style="width: 590px;">
                             <table>
                                 <tr>
                                     <td style="text-align: center; width: 590px; color:#af5088; font-weight: bold; font-size: 20px;">RUMAH SAKIT ISLAM GIGI DAN MULUT SULTAN AGUNG</td>
@@ -207,8 +207,8 @@
                                 </tr>
                             </table>
                         </td>
-                    </tr> 
-                    <tr> 
+                    </tr>
+                    <tr>
                         <td colspan="2" style="border-radius: 10px; border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; margin: 10px;"> <b style="margin-left: 10px;">a leading islamic dental education and service</b> </td>
                     </tr>
                 </table>
@@ -259,7 +259,7 @@
                     <td style="border: 1px solid black; width:235px;;">{{ $data->nama_tindakan }} (*{{ $data->jumlah }})</td>
                     <td style="text-align: right; border: 1px solid black; width:70px;">{{ number_format($data->jasa_medis2) }}</td>
                 </tr>
-    @else 
+    @else
         @php
             $nomor++;
             $totalSebelumPPh= $totalSebelumPPh + $data->jasa_medis2;
@@ -271,7 +271,7 @@
                 <tr>
                     <td colspan="5" style="text-align: center; border: 1px solid black; background: #ddd; font-weight: bold;">SubTotal</td>
                     <td style="text-align: right; border: 1px solid black; background: #ddd; font-weight: bold;">{{ number_format($subTotal) }}</td>
-                </tr> 
+                </tr>
             </table>
             @php
                 $periode = substr($data->tanggal, 0, 7);
@@ -308,14 +308,14 @@
                 <td style="border: 1px solid black; width:165px;">{{ $data->nama }}</td>
                 <td style="border: 1px solid black; width:235px;;">{{ $data->nama_tindakan }} (*{{ $data->jumlah }})</td>
                 <td style="text-align: right; border: 1px solid black; width:70px;">{{ number_format($data->jasa_medis2) }}</td>
-            </tr>  
+            </tr>
         @endif
     @endif
 @endforeach
         <tr>
             <td colspan="5" style="text-align: right; border: 1px solid black; background: #ddd; font-weight: bold;">Sub Total</td>
             <td style="text-align: right; border: 1px solid black; background: #ddd; font-weight: bold;">{{ number_format($subTotal) }}</td>
-        </tr> 
+        </tr>
     </table>
     <table cellpadding="0" cellspacing="0" style="padding-top: 10px;">
         <tr>
@@ -347,7 +347,7 @@
             <td style="text-align: left; font-weight: bold; width: 160px;">Total Setelah PPh</td>
             <td>:</td>
             <td style="text-align: right; font-weight: bold; width: 70px;">{{ number_format($grandTotal) }}</td>
-        </tr> 
+        </tr>
     </table>
     <table cellpadding="0" cellspacing="0" style="padding-top: 10px;">
         <tr>
@@ -360,7 +360,7 @@
                 <div style="position:relative; height:100%; text-align: center; width: 100%;">
                     Mengetahui Direktur,
                     <div style="position:absolute; bottom:0; width: 100%;">
-                        drg. H. Benni Benyamin, M. Biotech
+                      {{ $direktur }}
                     </div>
                 </div>
             </td>
