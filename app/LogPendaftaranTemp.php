@@ -30,8 +30,8 @@ class LogPendaftaranTemp extends Model
         'pasien_ktp',
         'pasien_kelamin',
         'pasien_alamat',
-        'pasien_tanggal_lahir', 
-        'tanggal_kunjungan', 
+        'pasien_tanggal_lahir',
+        'tanggal_kunjungan',
         'poli_unit'
     ];
 
