@@ -147,7 +147,7 @@ class PasienRepository
         return Pasien::create(
             [
                 'nama' => $request->nama,
-                'pasien_type' => $request->pasienType,
+                'pasien_type' => 'pasien',
                 'nomor_rm' => $this->createNewNomorRm(),
                 'alamat' => $request->alamat,
                 'agama' => $request->agama,
