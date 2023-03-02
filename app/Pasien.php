@@ -2,11 +2,14 @@
 
 namespace App;
 
+use App\Http\Traits\BlameableTraits;
 use Illuminate\Database\Eloquent\Model;
 use DB;
 
 class Pasien extends Model
 {
+    use BlameableTraits;
+
     protected $connection   = 'mysql';
     protected $table        = 'pasien';
     protected $softDelete   = true;
@@ -39,6 +42,9 @@ class Pasien extends Model
         'kota_nama',
         'provinsi_id',
         'provinsi_nama',
+        'created_by',
+        'updated_by',
+        'deleted_by',
         'created_at',
         'old_id',
         'ras_id'
