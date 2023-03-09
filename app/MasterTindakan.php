@@ -22,6 +22,7 @@ class MasterTindakan extends Model
         'tipe',
         'simbol_odontogram',
         'anastesi',
+        'tindakan_khusus',
         'created_at',
         'updated_at',
         'deleted_at'
