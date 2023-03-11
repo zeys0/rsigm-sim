@@ -590,7 +590,7 @@ class LogRekamMedisController extends Controller
                             IF(pasien.nomor_rm='blank', 'Pasien Lab Dental', pasien.nomor_rm) AS no_rm,
                             IFNULL(master_faskes_eksternal.nama, master_unit.unit) AS poli_perujuk,
                             COALESCE(master_dokter_eksternal.nama, u.name, u2.name, u3.name) AS dokter_perujuk,
-                            log_rekam_medis.status
+                            log_rekam_medis.status, log_rekam_medis.information, log_rekam_medis.tanggal_selesai, log_rekam_medis.log_pendaftaran_id
                         FROM log_rekam_medis
                             INNER JOIN log_pendaftaran ON log_pendaftaran.id=log_rekam_medis.log_pendaftaran_id
                             INNER JOIN master_unit ON master_unit.id=log_pendaftaran.unit_id
@@ -608,7 +608,6 @@ class LogRekamMedisController extends Controller
                             AND log_rekam_medis.status = 'Ready';";
         // dd($sintaxQuery);
         $data = DB::select($sintaxQuery);
-
         return Datatables::of($data)
             ->addColumn(
                 'tanggal_masuk',
@@ -617,16 +616,108 @@ class LogRekamMedisController extends Controller
                 }
             )
             ->addColumn(
-                'action',
+                'tanggal_selesai',
                 function ($data) {
-                    return  '<a class="btn btn-xs btn-round btn-success" href= "' . url('/logRekamMedis/unit/detail/' . $data->id ) . '" target="_blank">
-                                <i class="la flaticon-search-2"></i>
-                            </a>';
+
+                    if (isset($data->tanggal_selesai)) {
+                        return Carbon::parse($data->tanggal_selesai)->locale('id')->isoFormat('Do MMMM YYYY');
+                    }
                 }
             )
-            ->addIndexColumn()
-            ->rawColumns(['action'])
-            ->make(true);
+            ->addColumn(
+                'indikator_mutu',
+                function ($data) {
+                    if (isset($data->tanggal_mulai) && isset($data->tanggal_selesai)) {
+                        $tanggal_mulai = strtotime($data->tanggal_mulai);
+                        $tanggal_selesai = strtotime($data->tanggal_selesai);
+                        $datediff = $tanggal_selesai - $tanggal_mulai;
+
+                        return round($datediff / (60 * 60 * 24));
+                    }
+
+                }
+            )
+            ->addColumn(
+                'masuk',
+                function ($data) {
+                    $information = json_decode($data->information, true);
+
+                    if (isset($information['pengerjaan_tanggal_order'])) {
+                        return $information['pengerjaan_tanggal_order'];
+                    }
+                }
+            )
+            ->addColumn(
+                'jadi',
+                function ($data) {
+                    $information = json_decode($data->information, true);
+
+                    if (isset($information['pengerjaan_eks_tanggal_selesai'])) {
+                        return $information['pengerjaan_eks_tanggal_selesai'];
+                    }
+                }
+            )
+            ->addColumn(
+                'vita',
+                function ($data) {
+                    $information = json_decode($data->information, true);
+
+                    if (isset($information['vita'])) {
+                        return $information['vita'];
+                    }
+                }
+            )
+            ->addColumn(
+                'prosesing',
+                function ($data) {
+                    $tindakan = LogTindakan::where('log_pendaftaran_id', '=', $data->log_pendaftaran_id)->get();
+
+                    $tindakan_array = [];
+                    foreach ($tindakan as $t ) {
+                        array_push($tindakan_array, $t->nama_tindakan);
+                    }
+
+                    return implode(', ', $tindakan_array);
+                }
+            )
+            ->addColumn(
+                'keterangan',
+                function ($data) {
+                    $information = json_decode($data->information, true);
+
+                    if (isset($information['type_of_work_deskripsi_singkat'])) {
+                        return $information['type_of_work_deskripsi_singkat'];
+                    }
+                }
+            )
+            ->addColumn(
+                'elemen_gigi',
+                function ($data) {
+                    $information = json_decode($data->information, true);
+
+                    $elemen_gigi_array = [];
+                    for ($i = 1; $i <= 37; $i+=1) {
+                        if (isset($information['ld_gigi_' . $i])) {
+                            array_push($elemen_gigi_array, $i);
+                        }
+                    }
+
+                    return implode(', ', $elemen_gigi_array);
+                }
+            )
+            ->addColumn(
+                'harga',
+                function ($data) {
+                    $tindakan = LogTindakan::where('log_pendaftaran_id', '=', $data->log_pendaftaran_id)->get();
+
+                    $harga = 0;
+                    foreach ($tindakan as $t ) {
+                        $harga += $t->total_tarif;
+                    }
+
+                    return "Rp " . number_format($harga, 0, ', ', '.');
+                }
+            );
     }
 
     public function reportDataPerUnit(Request $request)
