@@ -25,25 +25,25 @@ class MasterPrintLaporanController extends Controller
 
     /**
      * Untuk mengeksport data dari Radiologi
-     * 
+     *
      * @param object $request                menerima berbagai request yang diberikan
      * @param object $logRadiologiRepository untuk mengolah data yang dihasilkan oleh laporan radiologi
-     * 
+     *
      * @return void
      */
     public function lapRadiologiToExcel(Request $request, LogRadiologiRepository $logRadiologiRepository)
     {
         if ($request->status_finalisasi == "All" && $request->jenis_pemeriksaan == "semua") {
-            
+
             $data = $logRadiologiRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir);
-            
+
         } else if ($request->status_finalisasi == "All") {
             $data = $logRadiologiRepository->getInRangeWithStatusPemeriksaan($request->tanggal_awal, $request->tanggal_akhir, $request->jenis_pemeriksaan);
-            
-        } 
-        
+
+        }
+
         if ($request->jenis_pemeriksaan != 'semua') {
-            
+
             $data->jenis_pemeriksaan = MasterTindakan::find($request->jenis_pemeriksaan)->tindakan;
         } else {
             $data->jenis_pemeriksaan = $request->jenis_pemeriksaan;
@@ -57,10 +57,10 @@ class MasterPrintLaporanController extends Controller
 
     /**
      * Eksport data dalam format Pdf
-     * 
+     *
      * @param object $request                menerima berbagai request yang diberikan
      * @param object $logRadiologiRepository untuk mengolah data yang dihasilkan oleh laporan radiologi
-     * 
+     *
      * @return void
      */
     public function lapRadiologiToPdf(Request $request, LogRadiologiRepository $logRadiologiRepository)
@@ -280,10 +280,10 @@ class MasterPrintLaporanController extends Controller
 
     /**
      * Eksport data IGD ke dalam pdf
-     * 
+     *
      * @param Request          $request          menerima request dari user
      * @param LogIgdRepository $logIgdRepository menerima request dari database
-     * 
+     *
      * @return mixed
      */
     public function lapIgdToPdf(Request $request, LogIgdRepository $logIgdRepository)
@@ -309,10 +309,10 @@ class MasterPrintLaporanController extends Controller
 
     /**
      * Eksport data IGD ke excel
-     * 
+     *
      * @param Request          $request          menerima request
      * @param LogIgdRepository $logIgdRepository mengirim request ke database
-     * 
+     *
      * @return mixed
      */
     public function lapIgdToExcel(Request $request, LogIgdRepository $logIgdRepository)
@@ -354,6 +354,29 @@ class MasterPrintLaporanController extends Controller
         );
     }
 
+    public function lapDentalToPdf(Request $request, LogOralScreeningRepository $logOralScreeningRepository)
+    {
+
+        $data['data']  = $logOralScreeningRepository->getInRangeWithStatusFilter($request->tanggal_awal, $request->tanggal_akhir, $request->status_finalisasi, $request->filter_pasien)->get();
+        $data['total']  = $logOralScreeningRepository->getInRangeWithStatusFilter($request->tanggal_awal, $request->tanggal_akhir, $request->status_finalisasi, $request->filter_pasien)->get()->groupBy('dokter.nama');
+
+        $filename                       = 'Laporan_Oral Screening_' . date('YmdHis') . '.pdf';
+        $template                       = 'print_laporan_oral_screening';
+        $data['data']->tanggal_awal     = Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data['data']->tanggal_akhir    = Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data['data']->printedBy        = Auth::user()->name;
+        $data['data']->printDate        = date('d/m/Y H:i:s', strtotime(now()));
+        $data['data']->totalData        = $data['data']->count();
+        $data['data']->nama_laporan     = 'Laporan ' . $request->nama_laporan;
+        $data['dataDetail']             = json_encode($data['data']);
+
+        $this->exportPdf(
+            $data,
+            $filename,
+            $template
+        );
+    }
+
     public function lapOralScreeningToExcel(Request $request, LogOralScreeningRepository $logOralScreeningRepository)
     {
 
@@ -372,11 +395,11 @@ class MasterPrintLaporanController extends Controller
 
     /**
      * Master Export ke pdf mengeksport data ke dalam bentuk laporan pdf
-     * 
+     *
      * @param object|array $data     menerima data yang akan ditampilkan
      * @param string       $filename menerima nama file yang akan disave
      * @param string       $template menerima template dalam format html yang sudah dilayout
-     * 
+     *
      * @return mixed
      */
     public function exportPdf($data, $filename, $template)
@@ -390,11 +413,11 @@ class MasterPrintLaporanController extends Controller
 
     /**
      * Master Export ke excel mengeksport data ke dalam bentuk laporan excel
-     * 
+     *
      * @param object|array $data     menerima data yang akan ditampilkan
      * @param string       $filename menerima nama file yang akan disave
      * @param string       $template menerima template dalam format xls
-     * 
+     *
      * @return mixed
      */
     public function exportExcel($data, $filename, $template)
@@ -530,11 +553,11 @@ class MasterPrintLaporanController extends Controller
 
     /**
      * Master Export ke excel mengeksport data ke dalam bentuk laporan excel
-     * 
+     *
      * @param object|array $data     menerima data yang akan ditampilkan
      * @param string       $filename menerima nama file yang akan disave
      * @param string       $template menerima template dalam format xls
-     * 
+     *
      * @return mixed
      */
     public function exportIgdExcel($data, $filename, $template)
@@ -663,10 +686,10 @@ class MasterPrintLaporanController extends Controller
 
     /**
      * Mencetak laporan billing dalam pdf
-     * 
+     *
      * @param Request           $request           menerima request
      * @param BillingRepository $billingRepository men-generate data
-     * 
+     *
      * @return mixed
      */
     public function lapBillingPdf(Request $request, BillingRepository $billingRepository)
@@ -701,10 +724,10 @@ class MasterPrintLaporanController extends Controller
 
     /**
      * Mencetak laporan billing ke excel
-     * 
+     *
      * @param Request           $request           menerima request
      * @param BillingRepository $billingRepository men-generate data
-     * 
+     *
      * @return mixed
      */
     public function lapBillingExcel(Request $request, BillingRepository $billingRepository)
@@ -846,13 +869,13 @@ class MasterPrintLaporanController extends Controller
         ];
 
         $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load(public_path('template/template_laporan_kunjungan.xlsx'));
-        
+
         $drawing = new Drawing;
         $drawing->setName('Logo');
         $drawing->setPath(public_path('images/header.png'));
         $drawing->setWidthAndHeight(850, 400);
-        $drawing->setCoordinates('A1');  
-        $drawing->setWorksheet($spreadsheet->getActiveSheet(0)->mergeCells('A1:G9')); 
+        $drawing->setCoordinates('A1');
+        $drawing->setWorksheet($spreadsheet->getActiveSheet(0)->mergeCells('A1:G9'));
         $spreadsheet->getDefaultStyle()->getFont()->setName('Times New Roman')->setSize(10);
         $spreadsheet->getActiveSheet()->getColumnDimension('A')->setWidth(5)->setAutoSize(false);
         $spreadsheet->getActiveSheet()->getColumnDimension('B')->setWidth(14)->setAutoSize(false);
@@ -861,7 +884,7 @@ class MasterPrintLaporanController extends Controller
         $spreadsheet->getActiveSheet()->getColumnDimension('E')->setWidth(26);
         $spreadsheet->getActiveSheet()->getColumnDimension('F')->setWidth(15);
         $spreadsheet->getActiveSheet()->getColumnDimension('G')->setWidth(18);
-        
+
         $sheet = $spreadsheet->setActiveSheetIndex(0);
         $sheet->getStyle('A13')->getFont()->setSize(12)->setBold(true);
         $sheet->getStyle('A14')->getFont()->setBold(true);

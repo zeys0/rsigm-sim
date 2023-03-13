@@ -15,6 +15,7 @@ use App\LogTindakan;
 use App\LogTindakanKaryawan;
 use App\LogOdontogram;
 use App\LogOdontogramDetail;
+use App\Repositories\LogLabDentalRepository;
 use App\Repositories\LogTindakanRepository;
 use App\Repositories\RujukanRepository;
 use App\Services\BillingService;
@@ -584,34 +585,7 @@ class LogRekamMedisController extends Controller
 
     public function kunjunganDataPerUnit(Request $request)
     {
-        // $data = LogRekamMedis::where('log_rekam_medis.unit_id', '=', $request->unit_id)
-        //     ->with('pasien:id,pasien_type,nomor_rm,nama');
-        $sintaxQuery =  "SELECT
-                            log_rekam_medis.id, log_pendaftaran.nomor_pendaftaran, log_pendaftaran.pasien_type,
-                            log_pendaftaran.datetime, log_pendaftaran.instalasi_id, log_pendaftaran.unit_id,
-                            log_rekam_medis.tipe, log_rekam_medis.tanggal_mulai, log_rekam_medis.pasien_id,
-                            IF(pasien.nama='~', log_rekam_medis.pasien, pasien.nama) AS nama_pasien,
-                            IF(pasien.nomor_rm='blank', 'Pasien Lab Dental', pasien.nomor_rm) AS no_rm,
-                            IFNULL(master_faskes_eksternal.nama, master_unit.unit) AS poli_perujuk,
-                            COALESCE(master_dokter_eksternal.nama, u.name, u2.name, u3.name) AS dokter_perujuk,
-                            log_rekam_medis.status, log_rekam_medis.information, log_rekam_medis.tanggal_selesai, log_rekam_medis.log_pendaftaran_id
-                        FROM log_rekam_medis
-                            INNER JOIN log_pendaftaran ON log_pendaftaran.id=log_rekam_medis.log_pendaftaran_id
-                            INNER JOIN master_unit ON master_unit.id=log_pendaftaran.unit_id
-                            LEFT JOIN master_faskes_eksternal ON log_pendaftaran.faskes_eksternal_id=master_faskes_eksternal.id
-                            LEFT JOIN master_dokter_eksternal ON log_pendaftaran.dokter_eksternal_id=master_dokter_eksternal.id
-                            LEFT JOIN (log_klinik_integrasi lk INNER JOIN users u ON lk.supervisor_id = u.id)
-                                ON log_pendaftaran.id = lk.log_pendaftaran_id
-                            LEFT JOIN (log_spesialis ls INNER JOIN users u2 ON ls.dokter_id = u2.id)
-                                ON log_pendaftaran.id = ls.log_pendaftaran_id
-                            LEFT JOIN (log_igd li INNER JOIN users u3 ON li.dokter_id = u3.id)
-                                ON log_pendaftaran.id = li.log_pendaftaran_id
-                            LEFT JOIN pasien ON log_rekam_medis.pasien_id=pasien.id
-                        WHERE
-                            log_rekam_medis.unit_id = $request->unit_id
-                            AND log_rekam_medis.status = 'Ready';";
-
-        $data = DB::select($sintaxQuery);
+        $data = $this->getDataReport($request);
         return Datatables::of($data)
             ->addColumn(
                 'tanggal_masuk',
@@ -622,7 +596,6 @@ class LogRekamMedisController extends Controller
             ->addColumn(
                 'tanggal_selesai',
                 function ($data) {
-
                     if (isset($data->tanggal_selesai)) {
                         return Carbon::parse($data->tanggal_selesai)->locale('id')->isoFormat('Do MMMM YYYY');
                     }
@@ -631,97 +604,58 @@ class LogRekamMedisController extends Controller
             ->addColumn(
                 'indikator_mutu',
                 function ($data) {
-                    if (isset($data->tanggal_mulai) && isset($data->tanggal_selesai)) {
-                        $tanggal_mulai = strtotime($data->tanggal_mulai);
-                        $tanggal_selesai = strtotime($data->tanggal_selesai);
-                        $datediff = $tanggal_selesai - $tanggal_mulai;
-
-                        return round($datediff / (60 * 60 * 24));
-                    }
-
+                    $dentalRepo = new LogLabDentalRepository();
+                    $indikator_mutu = $dentalRepo->getIndikatorMutu($data);
+                    return $indikator_mutu;
                 }
             )
             ->addColumn(
                 'masuk',
                 function ($data) {
-                    $information = json_decode($data->information, true);
-
-                    if (isset($information['pengerjaan_tanggal_order'])) {
-                        return $information['pengerjaan_tanggal_order'];
-                    }
+                    $dentalRepo = new LogLabDentalRepository();
+                    return $dentalRepo->getMasuk($data);
                 }
             )
             ->addColumn(
                 'jadi',
                 function ($data) {
-                    $information = json_decode($data->information, true);
-
-                    if (isset($information['pengerjaan_eks_tanggal_selesai'])) {
-                        return $information['pengerjaan_eks_tanggal_selesai'];
-                    }
+                    $dentalRepo = new LogLabDentalRepository();
+                    return $dentalRepo->getJadi($data);
                 }
             )
             ->addColumn(
                 'vita',
                 function ($data) {
-                    $information = json_decode($data->information, true);
-
-                    if (isset($information['vita'])) {
-                        return $information['vita'];
-                    }
+                    $dentalRepo = new LogLabDentalRepository();
+                    return $dentalRepo->getVita($data);
                 }
             )
             ->addColumn(
                 'prosesing',
                 function ($data) {
-                    $tindakan = LogTindakan::where('log_pendaftaran_id', '=', $data->log_pendaftaran_id)->get();
-
-                    $tindakan_array = [];
-                    foreach ($tindakan as $t ) {
-                        array_push($tindakan_array, $t->nama_tindakan);
-                    }
-
-                    return implode(', ', $tindakan_array);
+                    $dentalRepo = new LogLabDentalRepository();
+                    return $dentalRepo->getProsesing($data);
                 }
             )
             ->addColumn(
                 'keterangan',
                 function ($data) {
-                    $information = json_decode($data->information, true);
-
-                    if (isset($information['type_of_work_deskripsi_singkat'])) {
-                        return $information['type_of_work_deskripsi_singkat'];
-                    } else {
-                        return '';
-                    }
+                    $dentalRepo = new LogLabDentalRepository();
+                    return $dentalRepo->getKeterangan($data);
                 }
             )
             ->addColumn(
                 'elemen_gigi',
                 function ($data) {
-                    $information = json_decode($data->information, true);
-
-                    $elemen_gigi_array = [];
-                    for ($i = 1; $i <= 37; $i+=1) {
-                        if (isset($information['ld_gigi_' . $i])) {
-                            array_push($elemen_gigi_array, $i);
-                        }
-                    }
-
-                    return implode(', ', $elemen_gigi_array);
+                    $dentalRepo = new LogLabDentalRepository();
+                    return $dentalRepo->getElemenGigi($data);
                 }
             )
             ->addColumn(
                 'harga',
                 function ($data) {
-                    $tindakan = LogTindakan::where('log_pendaftaran_id', '=', $data->log_pendaftaran_id)->get();
-
-                    $harga = 0;
-                    foreach ($tindakan as $t ) {
-                        $harga += $t->total_tarif;
-                    }
-
-                    return "Rp " . number_format($harga, 0, ', ', '.');
+                    $dentalRepo = new LogLabDentalRepository();
+                    return $dentalRepo->getHarga($data);
                 }
             )
             ->addColumn(
@@ -762,45 +696,18 @@ class LogRekamMedisController extends Controller
 
     public function exportToExcel(Request $request)
     {
-        $sintaxQuery =  "SELECT
-        log_rekam_medis.id, log_pendaftaran.nomor_pendaftaran, log_pendaftaran.pasien_type,
-        log_pendaftaran.datetime, log_pendaftaran.instalasi_id, log_pendaftaran.unit_id,
-        log_rekam_medis.tipe, log_rekam_medis.tanggal_mulai, log_rekam_medis.pasien_id,
-        IF(pasien.nama='~', log_rekam_medis.pasien, pasien.nama) AS nama_pasien,
-        IF(pasien.nomor_rm='blank', 'Pasien Lab Dental', pasien.nomor_rm) AS no_rm,
-        IFNULL(master_faskes_eksternal.nama, master_unit.unit) AS poli_perujuk,
-        COALESCE(master_dokter_eksternal.nama, u.name, u2.name, u3.name) AS dokter_perujuk,
-        log_rekam_medis.status, log_rekam_medis.information, log_rekam_medis.tanggal_selesai, log_rekam_medis.log_pendaftaran_id
-    FROM log_rekam_medis
-        INNER JOIN log_pendaftaran ON log_pendaftaran.id=log_rekam_medis.log_pendaftaran_id
-        INNER JOIN master_unit ON master_unit.id=log_pendaftaran.unit_id
-        LEFT JOIN master_faskes_eksternal ON log_pendaftaran.faskes_eksternal_id=master_faskes_eksternal.id
-        LEFT JOIN master_dokter_eksternal ON log_pendaftaran.dokter_eksternal_id=master_dokter_eksternal.id
-        LEFT JOIN (log_klinik_integrasi lk INNER JOIN users u ON lk.supervisor_id = u.id)
-            ON log_pendaftaran.id = lk.log_pendaftaran_id
-        LEFT JOIN (log_spesialis ls INNER JOIN users u2 ON ls.dokter_id = u2.id)
-            ON log_pendaftaran.id = ls.log_pendaftaran_id
-        LEFT JOIN (log_igd li INNER JOIN users u3 ON li.dokter_id = u3.id)
-            ON log_pendaftaran.id = li.log_pendaftaran_id
-        LEFT JOIN pasien ON log_rekam_medis.pasien_id=pasien.id
-    WHERE
-        log_rekam_medis.unit_id = 6
-        AND log_rekam_medis.status = 'Ready';";
-
-        $data = DB::select($sintaxQuery);
-
-        // var_dump($data)
-
+        $request->unit_id = 6;
+        $dentalRepo = new LogLabDentalRepository();
+        $data = $dentalRepo->reportData($request->tanggal_awal, $request->tanggal_akhir, 6);
         $template       = 'template_laporan_lab_dental.xlsx';
         $filename       = 'Laporan_Lab_Dental_' . date('YmdHis') . '.xlsx';
-        // $data->request  = $request;
 
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         header('Content-Disposition: attachment; filename="' . $filename . '"');
         $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load(public_path('template/' . $template));
 
         $sheet = $spreadsheet->setActiveSheetIndex(0);
-        $sheet->setCellValue('A10', 'Laporan Oral Screening');
+        $sheet->setCellValue('A10', 'Laporan Lab Dental');
         $sheet->setCellValue('C12', Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY') . " s.d " . Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY'));
 
 
@@ -832,77 +739,15 @@ class LogRekamMedisController extends Controller
             $sheet->setCellValue('B' . $row, $content->dokter_perujuk)->getStyle('B' . $row)->getAlignment()->setHorizontal('center');
             $sheet->setCellValue('C' . $row, $content->nama_pasien)->getStyle('C' . $row)->getAlignment()->setHorizontal('center');
 
-            $tindakan = LogTindakan::where('log_pendaftaran_id', '=', $content->log_pendaftaran_id)->get();
-            $tindakan_array = [];
-            foreach ($tindakan as $t ) {
-                array_push($tindakan_array, $t->nama_tindakan);
-            }
-            $tindakan = implode(', ', $tindakan_array);
-            $sheet->setCellValue('D' . $row, $tindakan)->getStyle('D' . $row)->getAlignment()->setHorizontal('center');
-
-            $information_json = json_decode($content->information, true);
-
-            if (isset($information_json['type_of_work_deskripsi_singkat'])) {
-                $deskripsi = $information_json['type_of_work_deskripsi_singkat'];
-            } else {
-                $deskripsi = '';
-            }
-            $sheet->setCellValue('E' . $row, $deskripsi)->getStyle('E' . $row)->getAlignment()->setHorizontal('center');
-
-            if (isset($information_json['vita'])) {
-                $warna = $information_json['vita'];
-            } else {
-                $warna = '';
-            }
-            $sheet->setCellValue('F' . $row, $warna)->getStyle('F' . $row)->getAlignment()->setHorizontal('center');
-
-            $elemen_gigi_array = [];
-            for ($i = 1; $i <= 37; $i+=1) {
-                if (isset($information_json['ld_gigi_' . $i])) {
-                    array_push($elemen_gigi_array, $i);
-                }
-            }
-            $elemen_gigi = implode(', ', $elemen_gigi_array);
-            $sheet->setCellValue('G' . $row, $elemen_gigi)->getStyle('G' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('D' . $row, $content->prosesing)->getStyle('D' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('E' . $row, $content->keterangan)->getStyle('E' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('F' . $row, $content->vita)->getStyle('F' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('G' . $row, $content->elemen_gigi)->getStyle('G' . $row)->getAlignment()->setHorizontal('center');
             $sheet->setCellValue('H' . $row, $content->no_rm)->getStyle('H' . $row)->getAlignment()->setHorizontal('center');
-
-            if (isset($information_json['pengerjaan_tanggal_order'])) {
-                $masuk = $information_json['pengerjaan_tanggal_order'];
-            } else {
-                $masuk = '';
-            }
-            $sheet->setCellValue('I' . $row, $masuk)->getStyle('I' . $row)->getAlignment()->setHorizontal('center');
-
-            if (isset($information_json['pengerjaan_eks_tanggal_selesai'])) {
-                $jadi = $information_json['pengerjaan_eks_tanggal_selesai'];
-            } else {
-                $jadi = '';
-            }
-            $sheet->setCellValue('J' . $row, $jadi)->getStyle('J' . $row)->getAlignment()->setHorizontal('center');
-
-            if (isset($content->tanggal_mulai) && isset($content->tanggal_selesai)) {
-                $tanggal_mulai = strtotime($content->tanggal_mulai);
-                $tanggal_selesai = strtotime($content->tanggal_selesai);
-                $datediff = $tanggal_selesai - $tanggal_mulai;
-
-                $indikator_mutu = round($datediff / (60 * 60 * 24));
-            } else {
-                $indikator_mutu = '';
-            }
-            $sheet->setCellValue('K' . $row, $indikator_mutu)->getStyle('K' . $row)->getAlignment()->setHorizontal('center');
-
-            $tindakan = LogTindakan::where('log_pendaftaran_id', '=', $content->log_pendaftaran_id)->get();
-
-            $harga = 0;
-            foreach ($tindakan as $t ) {
-                $harga += $t->total_tarif;
-            }
-            if ($harga != 0) {
-                $harga = "Rp " . number_format($harga, 0, ', ', '.');
-            } else {
-                $harga = '';
-            }
-            $sheet->setCellValue('L' . $row, $harga)->getStyle('L' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('I' . $row, $content->masuk)->getStyle('I' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('J' . $row, $content->jadi)->getStyle('J' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('K' . $row, $content->indikator_mutu)->getStyle('K' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('L' . $row, $content->harga)->getStyle('L' . $row)->getAlignment()->setHorizontal('center');
 
             $sheet->getStyle('A' . $row)->applyFromArray($setStyle);
             $sheet->getStyle('B' . $row)->applyFromArray($setStyle);
@@ -936,10 +781,11 @@ class LogRekamMedisController extends Controller
         return view('pages.rekamMedisDetailPerUnit', $data);
     }
 
-    public function getDataReport($request, $id_unit) {
+    public function getDataReport($request) {
         $tanggal_awal = date('Y-m-d', strtotime($request->tanggal_awal));
         $tanggal_akhir = date('Y-m-d', strtotime($request->tanggal_akhir));
-        $sintaxQuery =  "SELECT
+
+        $sintaxQuery = "SELECT
                             log_rekam_medis.id, log_pendaftaran.nomor_pendaftaran, log_pendaftaran.pasien_type,
                             log_pendaftaran.datetime, log_pendaftaran.instalasi_id, log_pendaftaran.unit_id,
                             log_rekam_medis.tipe, log_rekam_medis.tanggal_mulai, log_rekam_medis.pasien_id,
@@ -961,7 +807,7 @@ class LogRekamMedisController extends Controller
                                 ON log_pendaftaran.id = li.log_pendaftaran_id
                             LEFT JOIN pasien ON log_rekam_medis.pasien_id=pasien.id
                         WHERE
-                            log_rekam_medis.unit_id = $id_unit
+                            log_rekam_medis.unit_id = $request->unit_id AND LEFT(log_rekam_medis.created_at, 10)>='$tanggal_awal' AND LEFT(log_rekam_medis.created_at, 10)<='$tanggal_akhir'
                             AND log_rekam_medis.status = 'Ready';";
 
         return DB::select($sintaxQuery);
