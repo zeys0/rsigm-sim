@@ -171,9 +171,11 @@ class LogTindakanRepository
         DB::beginTransaction();
         try {
             LogTindakan::where('id', $id)->delete();
-            $totalCost = LogTindakan::where('log_pendaftaran_id', $log_pendaftaran_id)->where('log_type', 'Radiologi')->sum('total_tarif');
+            LogTindakanKaryawan::where('log_tindakan_id', $id)->delete();
+            $logType = LogTindakan::where('id', $id)->withTrashed()->first()->log_type;
+            $totalCost = LogTindakan::where('log_pendaftaran_id', $log_pendaftaran_id)->where('log_type', $logType)->sum('total_tarif');
 
-            RiwayatPasien::where('log_pendaftaran_id', $log_pendaftaran_id)->where('log_type', 'Radiologi')->update(
+            RiwayatPasien::where('log_pendaftaran_id', $log_pendaftaran_id)->where('log_type', $logType)->update(
                 [
                     'total_cost' => $totalCost
                 ]

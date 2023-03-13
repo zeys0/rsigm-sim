@@ -266,6 +266,7 @@
                                     type: 'success',
                                     icon: 'success'
                                 });
+                                window.location.reload();
                             } else {
                                 swal({
                                     title: response.message,
@@ -273,7 +274,6 @@
                                     icon: 'error'
                                 });
                             }
-                            window.location.reload();
                         },
                         error: function (response) {
                             swal({

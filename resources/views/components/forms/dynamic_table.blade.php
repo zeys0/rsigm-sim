@@ -27,7 +27,7 @@
               @if (Auth()->user()->tipe != 'Mahasiswa')
               <td class="text-center">
                 <!-- delete tindakan button -->
-                <button type="button" @if(strtolower($status) != 'done') onclick="deleteTindakan({{$dataDetail->id}})" @endif class="btn btn-danger btn-xs" @if((strtolower($status) == 'done') || ($dataDetail->status_tindakan == 'Done')) disabled='disabled' @endif><i class="icon-trash"></i></button>
+                <button type="button" @if(strtolower($status) != 'done') onclick="deleteTindakan({{$dataDetail->id}}, {{$riwayatPasien->log_pendaftaran_id}})" @endif class="btn btn-danger btn-xs" @if((strtolower($status) == 'done') || ($dataDetail->status_tindakan == 'Done')) disabled='disabled' @endif><i class="icon-trash"></i></button>
               </td>
               @endif
               @php
