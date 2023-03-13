@@ -120,6 +120,9 @@ class TindakanController extends Controller
                                         data-laba="'        . $tarif->laba   . '"
                                         data-harga="'       . $tarif->harga_jual   . '"
                                         data-medis="'       . $tarif->jasa_medis   . '"
+                                        data-jasmed-dokter-bedah="'       . $tarif->jasmed_dokter_bedah   . '"
+                                        data-jasmed-dokter-anastesi="'       . $tarif->jasmed_dokter_anastesi   . '"
+                                        data-jasmed-perawat-anastesi="'       . $tarif->jasmed_perawat_anastesi   . '"
                                         data-tarif="'       . $tarif->tarif   . '"
                                         data-tarif-pembulatan="'       . $tarif->tarif_pembulatan   . '">
                                     <i class="icon-note"></i></button>
@@ -179,6 +182,9 @@ class TindakanController extends Controller
                             "laba" => $request->laba,
                             "harga_jual" => $request->harga,
                             "jasa_medis" => $request->medis,
+                            "jasmed_dokter_bedah" => $request->jasmed_dokter_bedah,
+                            "jasmed_dokter_anastesi" => $request->jasmed_dokter_anastesi,
+                            "jasmed_perawat_anastesi" => $request->jasmed_perawat_anastesi,
                             "tarif" => $request->tarif,
                             "tarif_pembulatan" => $request->pembulatan
                         ]
@@ -260,6 +266,9 @@ class TindakanController extends Controller
                             "laba" => $request->laba,
                             "harga_jual" => $request->harga,
                             "jasa_medis" => $request->medis,
+                            "jasmed_dokter_bedah" => $request->jasmed_dokter_bedah,
+                            "jasmed_dokter_anastesi" => $request->jasmed_dokter_anastesi,
+                            "jasmed_perawat_anastesi" => $request->jasmed_perawat_anastesi,
                             "tarif" => $request->tarif,
                             "tarif_pembulatan" => $request->pembulatan
                         ]
@@ -275,6 +284,7 @@ class TindakanController extends Controller
                 $response   =  array(
                     'status'        => false,
                     'message'       => 'Update data gagal.',
+                    'error'         => $e->getMessage()
                 );
             }
         }
