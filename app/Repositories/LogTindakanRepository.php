@@ -113,14 +113,39 @@ class LogTindakanRepository
 
             if (isset($request->tenaga_medis_id) && isset($request->sebagai)) { //validasi rekam medis lab dental
                 if (!empty($request->tenaga_medis_id)) {
-                    for ($i=0; $i < count($request->tenaga_medis_id); $i++) {
-                        LogTindakanKaryawan::create(
-                            [
-                                'log_tindakan_id'   => $LogTindakanId,
-                                'karyawan_id'       => $request->tenaga_medis_id[$i],
-                                'sebagai'           => $request->sebagai[$i]
-                            ]
-                        );
+                    if($request->isAnastesi == 1) {
+                        for ($i=0; $i < count($request->tenaga_medis_id); $i++) {
+                            switch ($request->sebagai[$i]) {
+                                case 'Dokter Anastesi':
+                                    $jasmed = $infoTindakan->jasmed_dokter_anastesi;
+                                    break;
+                                case 'Perawat Anastesi':
+                                    $jasmed = $infoTindakan->jasmed_perawat_anastesi;
+                                    break;
+
+                                default:
+                                    $jasmed = $infoTindakan->jasmed_dokter_bedah;
+                                    break;
+                            }
+                            LogTindakanKaryawan::create(
+                                [
+                                    'log_tindakan_id'   => $LogTindakanId,
+                                    'karyawan_id'       => $request->tenaga_medis_id[$i],
+                                    'sebagai'           => $request->sebagai[$i],
+                                    'total_jasa_medis'  => $jasmed
+                                ]
+                            );
+                        }
+                    } else {
+                        for ($i=0; $i < count($request->tenaga_medis_id); $i++) {
+                            LogTindakanKaryawan::create(
+                                [
+                                    'log_tindakan_id'   => $LogTindakanId,
+                                    'karyawan_id'       => $request->tenaga_medis_id[$i],
+                                    'sebagai'           => $request->sebagai[$i]
+                                ]
+                            );
+                        }
                     }
                 }
             } elseif ($log_type == 'Radiologi') {

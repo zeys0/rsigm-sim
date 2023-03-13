@@ -1,6 +1,7 @@
 <div class="col-12">
     <input type="hidden" name="log_id" value="{{$riwayatPasien->log_id}}">
     <input type="hidden" name="unit_id" value="{{$riwayatPasien->unit_id}}">
+    <input type="hidden" id="is_anastesi-{{ $RiwayatId }}" name="isAnastesi" value="0">
     <div class="form-group form-inline">
         <label class="col-form-label col-md-3 col-12" style="text-align: left;">Layanan / Tindakan</label>
         <div class="col-md-9 col-12">
@@ -53,6 +54,9 @@
                         <option value="Dokter Umum">Dokter Umum </option>
                         <option value="Dokter Spesialis">Dokter Spesialis</option>
                         <option value="Perawat">Perawat</option>
+                        <option value="Dokter Bedah">Dokter Bedah</option>
+                        <option value="Dokter Anastesi">Dokter Anastesi</option>
+                        <option value="Perawat Anastesi">Perawat Anastesi</option>
                     </select>
                 </div>
             </div>
@@ -114,6 +118,9 @@
                                             '<option value="Dokter Umum">Dokter Umum</option>' +
                                             '<option value="Dokter Spesialis">Dokter Spesialis</option>' +
                                             '<option value="Perawat">Perawat</option>' +
+                                            '<option value="Dokter Bedah">Dokter Bedah</option>' +
+                                            '<option value="Dokter Anastesi">Dokter Anastesi</option>' +
+                                            '<option value="Perawat Anastesi">Perawat Anastesi</option>' +
                                         '</select>' +
                                     '</div>' +
                                 '</div>' +
@@ -125,7 +132,6 @@
                 allowClear: true,
             },
         });
-        $('.select2').trigger('change');
     };
 
     function spesialis{{$RiwayatId}}() {
@@ -157,6 +163,56 @@
                         $('#biaya-tindakan-{{ $RiwayatId }}').val(biaya);
                         $('#informasi-biaya-tindakan-{{ $RiwayatId }}').val(JSON.stringify(response.listTarifTindakan));
                         $('#sebagai-{{$riwayatPasien->id}}').val(response.listTarifTindakan.jenis_tarif.nama_alias).trigger('change');
+                        $('#is_anastesi-{{ $RiwayatId }}').val(response.listTarifTindakan.master_tindakan.anastesi);
+                        if (response.listTarifTindakan.master_tindakan.anastesi == 1) {
+                          var karyawanList =  '<div class="input-group layanan" style="display:flex; margin-top: 10px;">' +
+                                                  '<div class="input-group-prepend">' +
+                                                      '<button class="btn btn-default btn-border" type="button" onclick="$(this).parent(\'div\').parent(\'div\').remove();">' +
+                                                          '<i class="fas fa-minus"></i>' +
+                                                      '</button>' +
+                                                  '</div>' +
+                                                  '<div style="flex-grow:2;flex-basis: 5em; padding-right: 5px;">' +
+                                                      '<select name="tenaga_medis_id[]" class="form-control input-full select2 tindakan" style="width: 100%;" required>' +
+                                                          '@foreach($tenagaMedisList as $medis)' +
+                                                              '<option value="{{ $medis->id }}">{{ $medis->name }}</option>' +
+                                                          '@endforeach' +
+                                                      '</select>' +
+                                                  '</div>' +
+                                                      '<div style="flex-grow:2;flex-basis: 5em; padding-left: 5px;">' +
+                                                          '<select name="sebagai[]" class="form-control input-full select2 sebagai" style="width: 100%;" required>' +
+                                                              '<option value="Dokter Anastesi">Dokter Anastesi</option>' +
+                                                          '</select>' +
+                                                      '</div>' +
+                                                  '</div>' +
+                                              '</div>' +
+                                              '<div class="input-group layanan" style="display:flex; margin-top: 10px;">' +
+                                                  '<div class="input-group-prepend">' +
+                                                      '<button class="btn btn-default btn-border" type="button" onclick="$(this).parent(\'div\').parent(\'div\').remove();">' +
+                                                          '<i class="fas fa-minus"></i>' +
+                                                      '</button>' +
+                                                  '</div>' +
+                                                  '<div style="flex-grow:2;flex-basis: 5em; padding-right: 5px;">' +
+                                                      '<select name="tenaga_medis_id[]" class="form-control input-full select2 tindakan" style="width: 100%;" required>' +
+                                                          '@foreach($tenagaMedisList as $medis)' +
+                                                              '<option value="{{ $medis->id }}">{{ $medis->name }}</option>' +
+                                                          '@endforeach' +
+                                                      '</select>' +
+                                                  '</div>' +
+                                                      '<div style="flex-grow:2;flex-basis: 5em; padding-left: 5px;">' +
+                                                          '<select name="sebagai[]" class="form-control input-full select2 sebagai" style="width: 100%;" required>' +
+                                                            '<option value="Perawat Anastesi">Perawat Anastesi</option>' +
+                                                          '</select>' +
+                                                      '</div>' +
+                                                  '</div>' +
+                                              '</div>';
+                            $('#tenaga_medis-{{$riwayatPasien->id}}').append(karyawanList);
+                            $('.select2').select2({
+                                placeholder: {
+                                    text: 'Select an option',
+                                    allowClear: true,
+                                },
+                            });
+                        }
                     }
 
                 },
