@@ -28,7 +28,7 @@
       </table>
       <table cellpadding="0" cellspacing="0" style=" margin-top: 5px;">
           <tr>
-              <td style="padding: 5px; font-size: 14px; font-weight: bold; width: 630px; text-align: center;">Laporan Oral Screening</td>
+              <td style="padding: 5px; font-size: 14px; font-weight: bold; width: 630px; text-align: center;">Laporan Lab Dental</td>
           </tr>
           <tr>
               <td style="padding: 5px; font-size: 12px; font-weight: bold; width: 630px;">
@@ -58,77 +58,87 @@
           </td>
           <td
               style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;">
-              No Pendaftaran
+              Dokter
           </td>
           <td
               style="text-align: center; vertical-align: middle; border: 1px solid black; width:120px; background: #ddd;">
-              Tgl. Daftar
+              Pasien
           </td>
           <td
               style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px; background: #ddd;">
-              Nomor RM
+              Prosesing
           </td>
           <td
               style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;">
-              Nama Pasien
+              Keterangan
           </td>
           <td
               style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;">
-              Jenis Kelamin
+              Vita
           </td>
           <td
               style="text-align: center; vertical-align: middle; border: 1px solid black; width:130px; background: #ddd;">
-              Nama Dokter
+              Elemen Gigi
+          </td>
+          <td
+              style="text-align: center; vertical-align: middle; border: 1px solid black; width:130px; background: #ddd;">
+              RM
+          </td>
+          <td
+              style="text-align: center; vertical-align: middle; border: 1px solid black; width:130px; background: #ddd;">
+              Masuk
+          </td>
+          <td
+              style="text-align: center; vertical-align: middle; border: 1px solid black; width:130px; background: #ddd;">
+              Jadi
+          </td>
+          <td
+              style="text-align: center; vertical-align: middle; border: 1px solid black; width:130px; background: #ddd;">
+              Indikator Mutu
+          </td>
+          <td
+              style="text-align: center; vertical-align: middle; border: 1px solid black; width:130px; background: #ddd;">
+              Harga
           </td>
       </tr>
-      @foreach($data as $detail)
+      @foreach($data->report as $detail)
       <tr>
           <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:40px">
               {{$loop->iteration}}
           </td>
           <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">
-              {{ $detail->pendaftaran->nomor_pendaftaran }}
+              {{ $detail->dokter_perujuk }}
           </td>
           <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:120px">
-              {{ \Carbon\Carbon::parse($detail->pendaftaran->datetime)->locale('id')->isoFormat('Do MMMM YYYY, H:m') }}
+              {{ $detail->nama_pasien}}
           </td>
           <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px">
-              {{ $detail->pasien->nomor_rm }}</td>
+              {{ $detail->prosesing }}</td>
           <td style="vertical-align: middle; border: 1px solid black; width:100px">
-              {{ $detail->pasien->nama }}</td>
+              {{ $detail->keterangan }}</td>
           <td style="vertical-align: middle; border: 1px solid black; width:100px">
-              {{ $detail->pasien->kelamin }}
+              {{ $detail->vita }}
           </td>
           <td style="vertical-align: middle; border: 1px solid black; width:130px">
-              @if(isset($detail->dokter->nama))
-              {{ $detail->dokter->nama }}
-              @else
-                  Belum Terinput
-              @endif
+              {{ $detail->elemen_gigi }}
+          </td>
+          <td style="vertical-align: middle; border: 1px solid black; width:130px">
+            {{ $detail->no_rm }}
+          </td>
+          <td style="vertical-align: middle; border: 1px solid black; width:130px">
+            {{ $detail->masuk }}
+          </td>
+          <td style="vertical-align: middle; border: 1px solid black; width:130px">
+            {{ $detail->jadi}}
+          </td>
+          <td style="vertical-align: middle; border: 1px solid black; width:130px">
+            {{ $detail->indikator_mutu }}
+          </td>
+          <td style="vertical-align: middle; border: 1px solid black; width:130px">
+            {{ $detail->harga }}
           </td>
       </tr>
       @endforeach
-  </table>
-  <table style="margin-bottom: 3em;">
-      <tr>
-          @if(isset($total))
-          @foreach($total as $dokter => $key)
-          <tr>
-              <td>
-                  @if($dokter)
-                  {{ $dokter }}
-                  @else
-                      belum terinput
-                  @endif
-              </td>
-              <td>:</td>
-              <td>
-                  {{ count($key) }} data
-              </td>
-          </tr>
-          @endforeach
-          @endif
-      </tr>
   </table>
 </page>
 

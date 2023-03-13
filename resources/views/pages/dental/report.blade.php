@@ -259,21 +259,12 @@
             function exportPdf() {
                 var tanggal_awal  = $('#tanggal_awal').val();
                 var tanggal_akhir = $('#tanggal_akhir').val();
-                var filter_pasien = $('#filter_pasien').val();
-                var filter_dokter = $('#filter_dokter').val();
-                if (filter_dokter == null){
-                    filter_dokter = '';
-                }
-                if (filter_pasien == null ) {
-                    filter_pasien = '';
-                }
 
                 var status_finalisasi = 'All';
-                var nama_laporan = 'rawatInap';
+                var nama_laporan = 'labDental';
 
-                window.open ('{{ url("rawatInap/print/pdf/lapRawatInap?") }}' +
-                'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir +
-                '&status_finalisasi=' + status_finalisasi + '&filter_pasien='+ filter_pasien + '&nama_laporan=' + nama_laporan, '_blank');
+                window.open ('{{ url("logRekamMedis/print/pdf/logrekamMedis?") }}' +
+                'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&nama_laporan=' + nama_laporan, '_blank');
             }
 
         </script>

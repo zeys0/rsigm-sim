@@ -18,7 +18,9 @@ use PhpOffice\PhpSpreadsheet\Style\Border;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use Spipu\Html2Pdf\Html2Pdf;
 use App\Repositories\BillingRepository;
+use App\Repositories\LogLabDentalRepository;
 use App\Repositories\LogPendaftaranRepository;
+use stdClass;
 
 class MasterPrintLaporanController extends Controller
 {
@@ -354,21 +356,23 @@ class MasterPrintLaporanController extends Controller
         );
     }
 
-    public function lapDentalToPdf(Request $request, LogOralScreeningRepository $logOralScreeningRepository)
+    public function lapDentalToPdf(Request $request)
     {
+        $dental_repo = new LogLabDentalRepository();
+        $data = new stdClass();
+        $data->report = $dental_repo->reportData($request->tanggal_awal, $request->tanggal_akhir, 6);
 
-        $data['data']  = $logOralScreeningRepository->getInRangeWithStatusFilter($request->tanggal_awal, $request->tanggal_akhir, $request->status_finalisasi, $request->filter_pasien)->get();
-        $data['total']  = $logOralScreeningRepository->getInRangeWithStatusFilter($request->tanggal_awal, $request->tanggal_akhir, $request->status_finalisasi, $request->filter_pasien)->get()->groupBy('dokter.nama');
-
-        $filename                       = 'Laporan_Oral Screening_' . date('YmdHis') . '.pdf';
-        $template                       = 'print_laporan_oral_screening';
-        $data['data']->tanggal_awal     = Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY');
-        $data['data']->tanggal_akhir    = Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY');
-        $data['data']->printedBy        = Auth::user()->name;
-        $data['data']->printDate        = date('d/m/Y H:i:s', strtotime(now()));
-        $data['data']->totalData        = $data['data']->count();
-        $data['data']->nama_laporan     = 'Laporan ' . $request->nama_laporan;
-        $data['dataDetail']             = json_encode($data['data']);
+        $filename                       = 'Laporan_Lab Dental_' . date('YmdHis') . '.pdf';
+        $template                       = 'print_laporan_lab_dental';
+        $data->tanggal_awal     = Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data->tanggal_akhir    = Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data->printedBy        = Auth::user()->name;
+        $data->printDate        = date('d/m/Y H:i:s', strtotime(now()));
+        $data->nama_laporan     = 'Laporan ' . $request->nama_laporan;
+        $data = array(
+            "data" => $data
+        );
+        $data['dataDetail']             = json_encode($data);
 
         $this->exportPdf(
             $data,
