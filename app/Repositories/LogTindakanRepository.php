@@ -127,33 +127,41 @@ class LogTindakanRepository
                                     $jasmed = $infoTindakan->jasmed_dokter_bedah;
                                     break;
                             }
+                            $pph = ($jasmed) / 2 * 0.05;
                             LogTindakanKaryawan::create(
                                 [
                                     'log_tindakan_id'   => $LogTindakanId,
                                     'karyawan_id'       => $request->tenaga_medis_id[$i],
                                     'sebagai'           => $request->sebagai[$i],
-                                    'total_jasa_medis'  => $jasmed
+                                    'total_jasa_medis'  => $jasmed,
+                                    'pph_rp'            => $pph
                                 ]
                             );
                         }
                     } else {
                         for ($i=0; $i < count($request->tenaga_medis_id); $i++) {
+                            $pph = ($infoTindakan->jasa_medis) / 2 * 0.05;
                             LogTindakanKaryawan::create(
                                 [
                                     'log_tindakan_id'   => $LogTindakanId,
                                     'karyawan_id'       => $request->tenaga_medis_id[$i],
-                                    'sebagai'           => $request->sebagai[$i]
+                                    'sebagai'           => $request->sebagai[$i],
+                                    'total_jasa_medis'  => strpos($request->sebagai, "Dokter") ? $infoTindakan->jasa_medis : 0,
+                                    'pph_rp'            => strpos($request->sebagai, "Dokter") ? $pph : 0
                                 ]
                             );
                         }
                     }
                 }
             } elseif ($log_type == 'Radiologi') {
+                $pph = ($infoTindakan->jasa_medis) / 2 * 0.05;
                 LogTindakanKaryawan::create(
                     [
                         'log_tindakan_id'   => $LogTindakanId,
                         'karyawan_id'       => !empty($request->dokter_id) ? $request->dokter_id : null,
-                        'sebagai'           => 'Dokter Umum'
+                        'sebagai'           => 'Dokter Umum',
+                        'total_jasa_medis'  => $infoTindakan->jasa_medis,
+                        'pph_rp'            => $pph
                     ]
                 );
             }

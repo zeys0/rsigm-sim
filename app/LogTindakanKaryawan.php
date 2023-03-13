@@ -19,7 +19,9 @@ class LogTindakanKaryawan extends Model
         'sebagai',
         'total_jasa_medis',
         'jasa_medis_pr',
-        'jasa_medis_rp'
+        'jasa_medis_rp',
+        'pph_pr',
+        'pph_rp'
     ];
 
     public function tindakan()

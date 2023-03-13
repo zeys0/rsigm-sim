@@ -384,6 +384,27 @@ class TindakanController extends Controller
                 ]
             );
 
+            $diskon_pr = CustomHelpers::parseNumber($request->diskon_jasa_medis_pr);
+
+            // update jasa medis pada log_tindakan_karyawan
+            DB::statement("UPDATE
+                log_tindakan_karyawan ltk
+                SET
+                ltk.jasa_medis_pr = $diskon_pr,
+                ltk.jasa_medis_rp = round(ltk.total_jasa_medis * $diskon_pr / 100)
+                WHERE
+                ltk.log_tindakan_id = $request->log_tindakan_id
+                AND ltk.deleted_at IS NULL;");
+
+            // update pph pada log_tindakan_karyawan
+            DB::statement("UPDATE
+                log_tindakan_karyawan ltk
+                SET
+                ltk.pph_rp = (ltk.total_jasa_medis - ltk.jasa_medis_rp) / 2 * 0.05
+                WHERE
+                ltk.log_tindakan_id = $request->log_tindakan_id
+                AND ltk.deleted_at IS NULL;");
+
             // simpan data total cost
             $total_cost = LogTindakan::where('log_type', '=', $data->log_type)
                 ->where('log_id', '=', $data->log_id)
