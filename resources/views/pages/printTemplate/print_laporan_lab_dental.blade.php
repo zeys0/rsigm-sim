@@ -1,8 +1,8 @@
-<page backbottom="7mm" backtop="45mm" >
-  <page_header >
+<page backbottom="7mm" backtop="49mm" >
+  <page_header>
       <table cellpadding="0" cellspacing="0">
           <tr>
-              <td style="width: 90px; ">
+              <td style="width: 430px; text-align: right;">
                   <img src="assets/img/logo.png" style="width: 90px; margin-bottom: 10px;">
               </td>
               <td style="width: 630px;">
@@ -22,13 +22,18 @@
                   </table>
               </td>
           </tr>
-          <tr>
-              <td colspan="2" style="border-radius: 10px; border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; margin: 10px;"> <b style="margin-left: 10px;">a leading islamic dental education and service</b> </td>
+      </table>
+      <table>
+        <tr>
+            <tr>
+              <td style="width: 335px"></td>
+              <td style="width: 660px; border-radius: 10px; border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: center; margin: 10px;"> <b style="margin-left: 10px;">a leading islamic dental education and service</b> </td>
           </tr>
+        </tr>
       </table>
       <table cellpadding="0" cellspacing="0" style=" margin-top: 5px;">
           <tr>
-              <td style="padding: 5px; font-size: 14px; font-weight: bold; width: 630px; text-align: center;">Laporan Lab Dental</td>
+              <td style="padding: 5px; font-size: 14px; font-weight: bold; width: 1400px; text-align: center;">Laporan Lab Dental</td>
           </tr>
           <tr>
               <td style="padding: 5px; font-size: 12px; font-weight: bold; width: 630px;">
@@ -57,15 +62,15 @@
               No
           </td>
           <td
-              style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;">
+              style="text-align: center; vertical-align: middle; border: 1px solid black; width:150px; background: #ddd;">
               Dokter
           </td>
           <td
-              style="text-align: center; vertical-align: middle; border: 1px solid black; width:120px; background: #ddd;">
+              style="text-align: center; vertical-align: middle; border: 1px solid black; width:150px; background: #ddd;">
               Pasien
           </td>
           <td
-              style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px; background: #ddd;">
+              style="text-align: center; vertical-align: middle; border: 1px solid black; width:200px; background: #ddd;">
               Prosesing
           </td>
           <td
@@ -73,7 +78,7 @@
               Keterangan
           </td>
           <td
-              style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;">
+              style="text-align: center; vertical-align: middle; border: 1px solid black; width:50px; background: #ddd;">
               Vita
           </td>
           <td
@@ -81,60 +86,60 @@
               Elemen Gigi
           </td>
           <td
-              style="text-align: center; vertical-align: middle; border: 1px solid black; width:130px; background: #ddd;">
+              style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px; background: #ddd;">
               RM
           </td>
           <td
-              style="text-align: center; vertical-align: middle; border: 1px solid black; width:130px; background: #ddd;">
+              style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px; background: #ddd;">
               Masuk
           </td>
           <td
-              style="text-align: center; vertical-align: middle; border: 1px solid black; width:130px; background: #ddd;">
+              style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px; background: #ddd;">
               Jadi
           </td>
           <td
-              style="text-align: center; vertical-align: middle; border: 1px solid black; width:130px; background: #ddd;">
+              style="padding: 5px; text-align: center; vertical-align: middle; border: 1px solid black; width:40px; background: #ddd;">
               Indikator Mutu
           </td>
           <td
-              style="text-align: center; vertical-align: middle; border: 1px solid black; width:130px; background: #ddd;">
+              style="text-align: center; vertical-align: middle; border: 1px solid black; width:110px; background: #ddd;">
               Harga
           </td>
       </tr>
       @foreach($data->report as $detail)
       <tr>
-          <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:40px">
+          <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:40px; padding: 5px;">
               {{$loop->iteration}}
           </td>
-          <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">
+          <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:150px; padding: 5px;">
               {{ $detail->dokter_perujuk }}
           </td>
-          <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:120px">
+          <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:150px; padding: 5px;">
               {{ $detail->nama_pasien}}
           </td>
-          <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px">
+          <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:200px; padding: 5px;">
               {{ $detail->prosesing }}</td>
-          <td style="vertical-align: middle; border: 1px solid black; width:100px">
+          <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; padding: 5px;">
               {{ $detail->keterangan }}</td>
-          <td style="vertical-align: middle; border: 1px solid black; width:100px">
+          <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:50px; padding: 5px;">
               {{ $detail->vita }}
           </td>
-          <td style="vertical-align: middle; border: 1px solid black; width:130px">
+          <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:130px; padding: 5px;">
               {{ $detail->elemen_gigi }}
           </td>
-          <td style="vertical-align: middle; border: 1px solid black; width:130px">
+          <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px; padding: 5px;">
             {{ $detail->no_rm }}
           </td>
-          <td style="vertical-align: middle; border: 1px solid black; width:130px">
+          <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px; padding: 5px;">
             {{ $detail->masuk }}
           </td>
-          <td style="vertical-align: middle; border: 1px solid black; width:130px">
+          <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px; padding: 5px;">
             {{ $detail->jadi}}
           </td>
-          <td style="vertical-align: middle; border: 1px solid black; width:130px">
+          <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:30px; padding: 5px;">
             {{ $detail->indikator_mutu }}
           </td>
-          <td style="vertical-align: middle; border: 1px solid black; width:130px">
+          <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:110px; padding: 5px;">
             {{ $detail->harga }}
           </td>
       </tr>

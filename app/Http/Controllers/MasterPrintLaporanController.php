@@ -374,11 +374,11 @@ class MasterPrintLaporanController extends Controller
         );
         $data['dataDetail']             = json_encode($data);
 
-        $this->exportPdf(
-            $data,
-            $filename,
-            $template
-        );
+        $content        = view('pages.printTemplate.' . $template, $data)->render();
+        $html2pdf       = new Html2Pdf('L', 'A3', 'en');
+        ob_end_clean();
+        $html2pdf->writeHTML($content);
+        $html2pdf->output($filename);
     }
 
     public function lapOralScreeningToExcel(Request $request, LogOralScreeningRepository $logOralScreeningRepository)
