@@ -14,7 +14,7 @@
 
         .form-inline label {
             display: -ms-flexbox;
-            display: flex; 
+            display: flex;
             -ms-flex-align: center;
             align-items: flex-start;
             -ms-flex-pack: center;
@@ -157,7 +157,7 @@
                 destroy:    true,
                 paginate:   true,
                 info:       true,
-                sort:       true, 
+                sort:       true,
                 processing: true,
                 serverSide: true,
                 ajax: {
@@ -165,7 +165,7 @@
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
                     url:      "{{ url('/laporanKeuangan/jasaMedis/data') }}",
-                    method:   'POST', 
+                    method:   'POST',
                     data:     {
                         'tanggal_awal'  : $('#tanggal_awal').val(),
                         'tanggal_akhir' : $('#tanggal_akhir').val(),
@@ -183,19 +183,19 @@
                     { data: 'nama_tindakan' },
                     { data: 'jasa_medis',   class: 'text-right', render: $.fn.dataTable.render.number(",", ".", 0) },
                     { data: 'jumlah',   class: 'text-right' },
-                    { data: 'total_cost',   class: 'text-right', render: $.fn.dataTable.render.number(",", ".", 0) }
+                    { data: 'total_jasa_medis',   class: 'text-right', render: $.fn.dataTable.render.number(",", ".", 0) }
                 ],
                 fnInitComplete: function(oSettings, json) {
                     var api = this.api();
-                    $(api.column(8).footer()).html(numeral(json.total_sum.sum_jasa_medis).format());
+                    $(api.column(8).footer()).html(numeral(json.total_sum.sum_jasa_medis2).format());
                     $(api.column(9).footer()).html(numeral(json.total_sum.sum_jumlah).format());
-                    $(api.column(10).footer()).html(numeral(json.total_sum.sum_total_tarif).format());
+                    $(api.column(10).footer()).html(numeral(json.total_sum.sum_total_jasa_medis).format());
                 }
             });
         }
 
         function exportExcel() {
-            var tanggal_awal  = $('#tanggal_awal').val(); 
+            var tanggal_awal  = $('#tanggal_awal').val();
             var tanggal_akhir = $('#tanggal_akhir').val();
             window.location = '{{ url("laporanKeuangan/jasaMedis/dataExcel?") }}' + 'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir;
         }
@@ -203,10 +203,10 @@
         function exportPdf() {
             var tanggal_awal  = $('#tanggal_awal').val();
             var tanggal_akhir = $('#tanggal_akhir').val();
-            
+
             var status_finalisasi = 'All';
 
-            window.open ('{{ url("laporanKeuangan/jasaMedis/dataPdf?") }}' +  
+            window.open ('{{ url("laporanKeuangan/jasaMedis/dataPdf?") }}' +
             'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&status_finalisasi=' + status_finalisasi);
         }
     </script>
