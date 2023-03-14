@@ -85,12 +85,12 @@
                                     </span>
                                 </div>
                             </div>
-                            <div class="form-group">
+                            <!-- <div class="form-group">
                                 <label for="filter" class="form-label" style="text-align: left;">Filter Pasien</label>
                                 <select id="filter_pasien" name="filter_pasien"
                                     class="form-control select2">
                                 </select>
-                            </div>
+                            </div> -->
                             <div class="form-group">
                                 <button type="button" id="btn-refresh"
                                     class="btn form-control btn-default btn-border btn-round" onclick="refresh_data();">
