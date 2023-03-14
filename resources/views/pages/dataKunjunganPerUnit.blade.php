@@ -112,8 +112,6 @@
           url: "{{ action('LogRekamMedisController@kunjunganDataPerUnit') }}",
           method: 'POST',
           data: {
-            tanggal_awal: $('#tanggal_awal').val(),
-            tanggal_akhir: $('#tanggal_akhir').val(),
             pasien_type: $('#pasien_type').val(),
             unit_id: '{{ $unit->id }}'
           }

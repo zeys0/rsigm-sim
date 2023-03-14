@@ -782,18 +782,74 @@ class LogRekamMedisController extends Controller
     }
 
     public function getDataReport($request) {
+        if (isset($request->tanggal_awal) && isset($request->tanggal_akhir)) {
+            $tanggal_awal = date('Y-m-d', strtotime($request->tanggal_awal));
+            $tanggal_akhir = date('Y-m-d', strtotime($request->tanggal_akhir));
+            $sintaxQuery = "SELECT
+                                log_rekam_medis.id, log_pendaftaran.nomor_pendaftaran, log_pendaftaran.pasien_type,
+                                log_pendaftaran.datetime, log_pendaftaran.instalasi_id, log_pendaftaran.unit_id,
+                                log_rekam_medis.tipe, log_rekam_medis.tanggal_mulai, log_rekam_medis.pasien_id,
+                                IF(pasien.nama='~', log_rekam_medis.pasien, pasien.nama) AS nama_pasien,
+                                IF(pasien.nomor_rm='blank', 'Pasien Lab Dental', pasien.nomor_rm) AS no_rm,
+                                IFNULL(master_faskes_eksternal.nama, master_unit.unit) AS poli_perujuk,
+                                COALESCE(master_dokter_eksternal.nama, u.name, u2.name, u3.name) AS dokter_perujuk,
+                                log_rekam_medis.status, log_rekam_medis.information, log_rekam_medis.tanggal_selesai, log_rekam_medis.log_pendaftaran_id
+                            FROM log_rekam_medis
+                                INNER JOIN log_pendaftaran ON log_pendaftaran.id=log_rekam_medis.log_pendaftaran_id
+                                INNER JOIN master_unit ON master_unit.id=log_pendaftaran.unit_id
+                                LEFT JOIN master_faskes_eksternal ON log_pendaftaran.faskes_eksternal_id=master_faskes_eksternal.id
+                                LEFT JOIN master_dokter_eksternal ON log_pendaftaran.dokter_eksternal_id=master_dokter_eksternal.id
+                                LEFT JOIN (log_klinik_integrasi lk INNER JOIN users u ON lk.supervisor_id = u.id)
+                                    ON log_pendaftaran.id = lk.log_pendaftaran_id
+                                LEFT JOIN (log_spesialis ls INNER JOIN users u2 ON ls.dokter_id = u2.id)
+                                    ON log_pendaftaran.id = ls.log_pendaftaran_id
+                                LEFT JOIN (log_igd li INNER JOIN users u3 ON li.dokter_id = u3.id)
+                                    ON log_pendaftaran.id = li.log_pendaftaran_id
+                                LEFT JOIN pasien ON log_rekam_medis.pasien_id=pasien.id
+                            WHERE
+                                log_rekam_medis.unit_id = $request->unit_id AND LEFT(log_rekam_medis.created_at, 10)>='$tanggal_awal' AND LEFT(log_rekam_medis.created_at, 10)<='$tanggal_akhir'
+                                AND log_rekam_medis.status = 'Ready';";
+        } else {
+            $sintaxQuery = "SELECT
+                                log_rekam_medis.id, log_pendaftaran.nomor_pendaftaran, log_pendaftaran.pasien_type,
+                                log_pendaftaran.datetime, log_pendaftaran.instalasi_id, log_pendaftaran.unit_id,
+                                log_rekam_medis.tipe, log_rekam_medis.tanggal_mulai, log_rekam_medis.pasien_id,
+                                IF(pasien.nama='~', log_rekam_medis.pasien, pasien.nama) AS nama_pasien,
+                                IF(pasien.nomor_rm='blank', 'Pasien Lab Dental', pasien.nomor_rm) AS no_rm,
+                                IFNULL(master_faskes_eksternal.nama, master_unit.unit) AS poli_perujuk,
+                                COALESCE(master_dokter_eksternal.nama, u.name, u2.name, u3.name) AS dokter_perujuk,
+                                log_rekam_medis.status, log_rekam_medis.information, log_rekam_medis.tanggal_selesai, log_rekam_medis.log_pendaftaran_id
+                            FROM log_rekam_medis
+                                INNER JOIN log_pendaftaran ON log_pendaftaran.id=log_rekam_medis.log_pendaftaran_id
+                                INNER JOIN master_unit ON master_unit.id=log_pendaftaran.unit_id
+                                LEFT JOIN master_faskes_eksternal ON log_pendaftaran.faskes_eksternal_id=master_faskes_eksternal.id
+                                LEFT JOIN master_dokter_eksternal ON log_pendaftaran.dokter_eksternal_id=master_dokter_eksternal.id
+                                LEFT JOIN (log_klinik_integrasi lk INNER JOIN users u ON lk.supervisor_id = u.id)
+                                    ON log_pendaftaran.id = lk.log_pendaftaran_id
+                                LEFT JOIN (log_spesialis ls INNER JOIN users u2 ON ls.dokter_id = u2.id)
+                                    ON log_pendaftaran.id = ls.log_pendaftaran_id
+                                LEFT JOIN (log_igd li INNER JOIN users u3 ON li.dokter_id = u3.id)
+                                    ON log_pendaftaran.id = li.log_pendaftaran_id
+                                LEFT JOIN pasien ON log_rekam_medis.pasien_id=pasien.id
+                            WHERE
+                                log_rekam_medis.unit_id = $request->unit_id AND log_rekam_medis.status = 'Ready';";
+        }
+
+        return DB::select($sintaxQuery);
+    }
+
+    public function oldGetDataReport($request) {
         $tanggal_awal = date('Y-m-d', strtotime($request->tanggal_awal));
         $tanggal_akhir = date('Y-m-d', strtotime($request->tanggal_akhir));
-
-        $sintaxQuery = "SELECT
+        $sintaxQuery =  "SELECT
                             log_rekam_medis.id, log_pendaftaran.nomor_pendaftaran, log_pendaftaran.pasien_type,
                             log_pendaftaran.datetime, log_pendaftaran.instalasi_id, log_pendaftaran.unit_id,
-                            log_rekam_medis.tipe, log_rekam_medis.tanggal_mulai, log_rekam_medis.pasien_id,
+                            log_rekam_medis.tipe, log_rekam_medis.tanggal_mulai, log_rekam_medis.tanggal_selesai, log_rekam_medis.pasien_id,
                             IF(pasien.nama='~', log_rekam_medis.pasien, pasien.nama) AS nama_pasien,
                             IF(pasien.nomor_rm='blank', 'Pasien Lab Dental', pasien.nomor_rm) AS no_rm,
                             IFNULL(master_faskes_eksternal.nama, master_unit.unit) AS poli_perujuk,
                             COALESCE(master_dokter_eksternal.nama, u.name, u2.name, u3.name) AS dokter_perujuk,
-                            log_rekam_medis.status, log_rekam_medis.information, log_rekam_medis.tanggal_selesai, log_rekam_medis.log_pendaftaran_id
+                            log_rekam_medis.status, log_rekam_medis.total
                         FROM log_rekam_medis
                             INNER JOIN log_pendaftaran ON log_pendaftaran.id=log_rekam_medis.log_pendaftaran_id
                             INNER JOIN master_unit ON master_unit.id=log_pendaftaran.unit_id
@@ -807,9 +863,11 @@ class LogRekamMedisController extends Controller
                                 ON log_pendaftaran.id = li.log_pendaftaran_id
                             LEFT JOIN pasien ON log_rekam_medis.pasien_id=pasien.id
                         WHERE
-                            log_rekam_medis.unit_id = $request->unit_id AND LEFT(log_rekam_medis.created_at, 10)>='$tanggal_awal' AND LEFT(log_rekam_medis.created_at, 10)<='$tanggal_akhir'
-                            AND log_rekam_medis.status = 'Ready';";
-
+                            log_rekam_medis.unit_id = $request->unit_id
+                            AND LEFT(log_rekam_medis.created_at, 10)>='$tanggal_awal' AND LEFT(log_rekam_medis.created_at, 10)<='$tanggal_akhir'
+                            AND log_rekam_medis.status = 'Done'
+                            AND log_rekam_medis.deleted_at IS NULL;";
         return DB::select($sintaxQuery);
     }
+
 }
