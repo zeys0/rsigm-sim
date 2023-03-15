@@ -15,6 +15,7 @@ use App\LogTindakan;
 use App\LogTindakanKaryawan;
 use App\LogOdontogram;
 use App\LogOdontogramDetail;
+use App\Repositories\LogLabDentalRepository;
 use App\Repositories\LogTindakanRepository;
 use App\Repositories\RujukanRepository;
 use App\Services\BillingService;
@@ -24,6 +25,10 @@ use Carbon\Carbon;
 use Datatables;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
+use PhpOffice\PhpSpreadsheet\Style;
+use PhpOffice\PhpSpreadsheet\Style\Border;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 class LogRekamMedisController extends Controller
@@ -580,40 +585,77 @@ class LogRekamMedisController extends Controller
 
     public function kunjunganDataPerUnit(Request $request)
     {
-        // $data = LogRekamMedis::where('log_rekam_medis.unit_id', '=', $request->unit_id)
-        //     ->with('pasien:id,pasien_type,nomor_rm,nama');
-        $sintaxQuery =  "SELECT
-                            log_rekam_medis.id, log_pendaftaran.nomor_pendaftaran, log_pendaftaran.pasien_type,
-                            log_pendaftaran.datetime, log_pendaftaran.instalasi_id, log_pendaftaran.unit_id,
-                            log_rekam_medis.tipe, log_rekam_medis.tanggal_mulai, log_rekam_medis.pasien_id,
-                            IF(pasien.nama='~', log_rekam_medis.pasien, pasien.nama) AS nama_pasien,
-                            IF(pasien.nomor_rm='blank', 'Pasien Lab Dental', pasien.nomor_rm) AS no_rm,
-                            IFNULL(master_faskes_eksternal.nama, master_unit.unit) AS poli_perujuk,
-                            COALESCE(master_dokter_eksternal.nama, u.name, u2.name, u3.name) AS dokter_perujuk,
-                            log_rekam_medis.status
-                        FROM log_rekam_medis
-                            INNER JOIN log_pendaftaran ON log_pendaftaran.id=log_rekam_medis.log_pendaftaran_id
-                            INNER JOIN master_unit ON master_unit.id=log_pendaftaran.unit_id
-                            LEFT JOIN master_faskes_eksternal ON log_pendaftaran.faskes_eksternal_id=master_faskes_eksternal.id
-                            LEFT JOIN master_dokter_eksternal ON log_pendaftaran.dokter_eksternal_id=master_dokter_eksternal.id
-                            LEFT JOIN (log_klinik_integrasi lk INNER JOIN users u ON lk.supervisor_id = u.id)
-                                ON log_pendaftaran.id = lk.log_pendaftaran_id
-                            LEFT JOIN (log_spesialis ls INNER JOIN users u2 ON ls.dokter_id = u2.id)
-                                ON log_pendaftaran.id = ls.log_pendaftaran_id
-                            LEFT JOIN (log_igd li INNER JOIN users u3 ON li.dokter_id = u3.id)
-                                ON log_pendaftaran.id = li.log_pendaftaran_id
-                            LEFT JOIN pasien ON log_rekam_medis.pasien_id=pasien.id
-                        WHERE
-                            log_rekam_medis.unit_id = $request->unit_id
-                            AND log_rekam_medis.status = 'Ready';";
-        // dd($sintaxQuery);
-        $data = DB::select($sintaxQuery);
-
+        $data = $this->getDataReport($request);
         return Datatables::of($data)
             ->addColumn(
                 'tanggal_masuk',
                 function ($data) {
                     return Carbon::parse($data->tanggal_mulai)->locale('id')->isoFormat('Do MMMM YYYY');
+                }
+            )
+            ->addColumn(
+                'tanggal_selesai',
+                function ($data) {
+                    if (isset($data->tanggal_selesai)) {
+                        return Carbon::parse($data->tanggal_selesai)->locale('id')->isoFormat('Do MMMM YYYY');
+                    }
+                }
+            )
+            ->addColumn(
+                'indikator_mutu',
+                function ($data) {
+                    $dentalRepo = new LogLabDentalRepository();
+                    $indikator_mutu = $dentalRepo->getIndikatorMutu($data);
+                    return $indikator_mutu;
+                }
+            )
+            ->addColumn(
+                'masuk',
+                function ($data) {
+                    $dentalRepo = new LogLabDentalRepository();
+                    return $dentalRepo->getMasuk($data);
+                }
+            )
+            ->addColumn(
+                'jadi',
+                function ($data) {
+                    $dentalRepo = new LogLabDentalRepository();
+                    return $dentalRepo->getJadi($data);
+                }
+            )
+            ->addColumn(
+                'vita',
+                function ($data) {
+                    $dentalRepo = new LogLabDentalRepository();
+                    return $dentalRepo->getVita($data);
+                }
+            )
+            ->addColumn(
+                'prosesing',
+                function ($data) {
+                    $dentalRepo = new LogLabDentalRepository();
+                    return $dentalRepo->getProsesing($data);
+                }
+            )
+            ->addColumn(
+                'keterangan',
+                function ($data) {
+                    $dentalRepo = new LogLabDentalRepository();
+                    return $dentalRepo->getKeterangan($data);
+                }
+            )
+            ->addColumn(
+                'elemen_gigi',
+                function ($data) {
+                    $dentalRepo = new LogLabDentalRepository();
+                    return $dentalRepo->getElemenGigi($data);
+                }
+            )
+            ->addColumn(
+                'harga',
+                function ($data) {
+                    $dentalRepo = new LogLabDentalRepository();
+                    return $dentalRepo->getHarga($data);
                 }
             )
             ->addColumn(
@@ -654,50 +696,73 @@ class LogRekamMedisController extends Controller
 
     public function exportToExcel(Request $request)
     {
-        $data = $this->getDataReport($request);
-        // dd($data);
+        $request->unit_id = 6;
+        $dentalRepo = new LogLabDentalRepository();
+        $data = $dentalRepo->reportData($request->tanggal_awal, $request->tanggal_akhir, 6);
+        $template       = 'template_laporan_lab_dental.xlsx';
+        $filename       = 'Laporan_Lab_Dental_' . date('YmdHis') . '.xlsx';
 
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-        header('Content-Disposition: attachment; filename="laporan_lab_dental_' . date('YmdHis') . '.xlsx"');
-        $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load(public_path('template/template_laporan_lab_dental.xlsx'));
+        header('Content-Disposition: attachment; filename="' . $filename . '"');
+        $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load(public_path('template/' . $template));
 
         $sheet = $spreadsheet->setActiveSheetIndex(0);
-        $sheet->setCellValue('A3', 'Periode : ' . Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY') . " s.d " . Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY'));
-        $number         = 1;
-        $sum_total    = 0;
-        foreach ($spreadsheet->getActiveSheet()->getRowDimensions() as $rd) {
-            $rd->setRowHeight(-1);
-        }
-        foreach ($data as $content) {
-            $row = 5 + $number;
-            $sheet->setCellValue('A' . $row, $number);
-            $sheet->setCellValue('B' . $row, $content->nomor_pendaftaran);
-            $sheet->setCellValue('C' . $row, Carbon::parse($content->datetime)->locale('id')->isoFormat('Do MMMM YYYY'));
-            $sheet->setCellValue('D' . $row, $content->no_rm);
-            $sheet->setCellValue('E' . $row, $content->nama_pasien);
-            $sheet->setCellValue('F' . $row, $content->dokter_perujuk);
-            $sheet->setCellValue('G' . $row, Carbon::parse($content->tanggal_mulai)->locale('id')->isoFormat('Do MMMM YYYY'));
-            $sheet->setCellValue('H' . $row, Carbon::parse($content->tanggal_selesai)->locale('id')->isoFormat('Do MMMM YYYY'));
-            $sheet->setCellValue('I' . $row, $content->total);
-            $number++;
-            $sum_total    = $sum_total + $content->total;
-        }
-        $row = 5 + $number;
-        $sheet->mergeCells('A' . $row . ':H' . $row);
-        $sheet->setCellValue('A' . $row, 'Total');
-        $sheet->getStyle('A' . $row)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
-        $sheet->setCellValue('I' . $row, $sum_total);
-        $sheet->getStyle('A' . $row . ':I' . $row)->getFont()->setBold(true);
-        $sheet->getStyle('A' . $row . ':I' . $row)->getFont()->setSize(11);
+        $sheet->setCellValue('A10', 'Laporan Lab Dental');
+        $sheet->setCellValue('C12', Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY') . " s.d " . Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY'));
 
-        $styleArray = [
+
+        $setStyle = [
             'borders' => [
-                'allBorders' => [
-                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN
+                'top' => [
+                    'borderStyle' => Border::BORDER_THIN
                 ],
+                'right' => [
+                    'borderStyle' => Border::BORDER_THIN
+                ],
+                'bottom' => [
+                    'borderStyle' => Border::BORDER_THIN
+                ],
+                'left' => [
+                    'borderStyle' => Border::BORDER_THIN
+                ],
+
+            ],
+            'font' => [
+                'size' => '11px'
             ]
         ];
-        $sheet->getStyle('A5:I' . $row)->applyFromArray($styleArray);
+
+        $number = 1;
+        foreach ($data as $content) {
+            $row = 14 + $number;
+            $sheet->setCellValue('A' . $row, $number)->getStyle('A' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('B' . $row, $content->dokter_perujuk)->getStyle('B' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('C' . $row, $content->nama_pasien)->getStyle('C' . $row)->getAlignment()->setHorizontal('center');
+
+            $sheet->setCellValue('D' . $row, $content->prosesing)->getStyle('D' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('E' . $row, $content->keterangan)->getStyle('E' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('F' . $row, $content->vita)->getStyle('F' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('G' . $row, $content->elemen_gigi)->getStyle('G' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('H' . $row, $content->no_rm)->getStyle('H' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('I' . $row, $content->masuk)->getStyle('I' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('J' . $row, $content->jadi)->getStyle('J' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('K' . $row, $content->indikator_mutu)->getStyle('K' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('L' . $row, $content->harga)->getStyle('L' . $row)->getAlignment()->setHorizontal('center');
+
+            $sheet->getStyle('A' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('B' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('C' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('D' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('E' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('F' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('G' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('H' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('I' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('J' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('K' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('L' . $row)->applyFromArray($setStyle);
+            $number++;
+        }
 
         ob_end_clean();
         $writer = new Xlsx($spreadsheet);
@@ -717,6 +782,63 @@ class LogRekamMedisController extends Controller
     }
 
     public function getDataReport($request) {
+        if (isset($request->tanggal_awal) && isset($request->tanggal_akhir)) {
+            $tanggal_awal = date('Y-m-d', strtotime($request->tanggal_awal));
+            $tanggal_akhir = date('Y-m-d', strtotime($request->tanggal_akhir));
+            $sintaxQuery = "SELECT
+                                log_rekam_medis.id, log_pendaftaran.nomor_pendaftaran, log_pendaftaran.pasien_type,
+                                log_pendaftaran.datetime, log_pendaftaran.instalasi_id, log_pendaftaran.unit_id,
+                                log_rekam_medis.tipe, log_rekam_medis.tanggal_mulai, log_rekam_medis.pasien_id,
+                                IF(pasien.nama='~', log_rekam_medis.pasien, pasien.nama) AS nama_pasien,
+                                IF(pasien.nomor_rm='blank', 'Pasien Lab Dental', pasien.nomor_rm) AS no_rm,
+                                IFNULL(master_faskes_eksternal.nama, master_unit.unit) AS poli_perujuk,
+                                COALESCE(master_dokter_eksternal.nama, u.name, u2.name, u3.name) AS dokter_perujuk,
+                                log_rekam_medis.status, log_rekam_medis.information, log_rekam_medis.tanggal_selesai, log_rekam_medis.log_pendaftaran_id
+                            FROM log_rekam_medis
+                                INNER JOIN log_pendaftaran ON log_pendaftaran.id=log_rekam_medis.log_pendaftaran_id
+                                INNER JOIN master_unit ON master_unit.id=log_pendaftaran.unit_id
+                                LEFT JOIN master_faskes_eksternal ON log_pendaftaran.faskes_eksternal_id=master_faskes_eksternal.id
+                                LEFT JOIN master_dokter_eksternal ON log_pendaftaran.dokter_eksternal_id=master_dokter_eksternal.id
+                                LEFT JOIN (log_klinik_integrasi lk INNER JOIN users u ON lk.supervisor_id = u.id)
+                                    ON log_pendaftaran.id = lk.log_pendaftaran_id
+                                LEFT JOIN (log_spesialis ls INNER JOIN users u2 ON ls.dokter_id = u2.id)
+                                    ON log_pendaftaran.id = ls.log_pendaftaran_id
+                                LEFT JOIN (log_igd li INNER JOIN users u3 ON li.dokter_id = u3.id)
+                                    ON log_pendaftaran.id = li.log_pendaftaran_id
+                                LEFT JOIN pasien ON log_rekam_medis.pasien_id=pasien.id
+                            WHERE
+                                log_rekam_medis.unit_id = $request->unit_id AND LEFT(log_rekam_medis.created_at, 10)>='$tanggal_awal' AND LEFT(log_rekam_medis.created_at, 10)<='$tanggal_akhir'
+                                AND log_rekam_medis.status = 'Ready';";
+        } else {
+            $sintaxQuery = "SELECT
+                                log_rekam_medis.id, log_pendaftaran.nomor_pendaftaran, log_pendaftaran.pasien_type,
+                                log_pendaftaran.datetime, log_pendaftaran.instalasi_id, log_pendaftaran.unit_id,
+                                log_rekam_medis.tipe, log_rekam_medis.tanggal_mulai, log_rekam_medis.pasien_id,
+                                IF(pasien.nama='~', log_rekam_medis.pasien, pasien.nama) AS nama_pasien,
+                                IF(pasien.nomor_rm='blank', 'Pasien Lab Dental', pasien.nomor_rm) AS no_rm,
+                                IFNULL(master_faskes_eksternal.nama, master_unit.unit) AS poli_perujuk,
+                                COALESCE(master_dokter_eksternal.nama, u.name, u2.name, u3.name) AS dokter_perujuk,
+                                log_rekam_medis.status, log_rekam_medis.information, log_rekam_medis.tanggal_selesai, log_rekam_medis.log_pendaftaran_id
+                            FROM log_rekam_medis
+                                INNER JOIN log_pendaftaran ON log_pendaftaran.id=log_rekam_medis.log_pendaftaran_id
+                                INNER JOIN master_unit ON master_unit.id=log_pendaftaran.unit_id
+                                LEFT JOIN master_faskes_eksternal ON log_pendaftaran.faskes_eksternal_id=master_faskes_eksternal.id
+                                LEFT JOIN master_dokter_eksternal ON log_pendaftaran.dokter_eksternal_id=master_dokter_eksternal.id
+                                LEFT JOIN (log_klinik_integrasi lk INNER JOIN users u ON lk.supervisor_id = u.id)
+                                    ON log_pendaftaran.id = lk.log_pendaftaran_id
+                                LEFT JOIN (log_spesialis ls INNER JOIN users u2 ON ls.dokter_id = u2.id)
+                                    ON log_pendaftaran.id = ls.log_pendaftaran_id
+                                LEFT JOIN (log_igd li INNER JOIN users u3 ON li.dokter_id = u3.id)
+                                    ON log_pendaftaran.id = li.log_pendaftaran_id
+                                LEFT JOIN pasien ON log_rekam_medis.pasien_id=pasien.id
+                            WHERE
+                                log_rekam_medis.unit_id = $request->unit_id AND log_rekam_medis.status = 'Ready';";
+        }
+
+        return DB::select($sintaxQuery);
+    }
+
+    public function oldGetDataReport($request) {
         $tanggal_awal = date('Y-m-d', strtotime($request->tanggal_awal));
         $tanggal_akhir = date('Y-m-d', strtotime($request->tanggal_akhir));
         $sintaxQuery =  "SELECT
@@ -747,4 +869,5 @@ class LogRekamMedisController extends Controller
                             AND log_rekam_medis.deleted_at IS NULL;";
         return DB::select($sintaxQuery);
     }
+
 }

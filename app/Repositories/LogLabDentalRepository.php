@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use DB;
 use App\LogLabDental;
+use App\LogTindakan;
 use Carbon\Carbon;
 
 class LogLabDentalRepository implements LogRepository
@@ -11,8 +12,8 @@ class LogLabDentalRepository implements LogRepository
     /**
      * Ambil data log Rawat Inap
      *
-     * @param int $labDentalId 
-     * 
+     * @param int $labDentalId
+     *
      * @return mixed
      */
     public function get(int $labDentalId)
@@ -71,7 +72,7 @@ class LogLabDentalRepository implements LogRepository
      * @param string|null $information
      * @param int|null    $dokterId
      * @param string|null $status
-     *  
+     *
      * @return none
      */
     public function update(int $logKlinikIntegrasi, ?string $information, ?int $dokterId, ?string $status = StatusTransaksi::READY)
@@ -98,7 +99,7 @@ class LogLabDentalRepository implements LogRepository
      */
     public function getInRange($startDate, $endDate)
     {
-        
+
         return LogKlinikIntegrasi::where(
             DB::raw('LEFT(`log_klinik_integrasi`.`datetime`, 10)'),
             '>=',
@@ -117,7 +118,7 @@ class LogLabDentalRepository implements LogRepository
             )
             ->with('pasien:id,nomor_rm,nama,kelamin')
             ->with('dokter:id,name')
-            ->with('pendaftaran:id,nomor_pendaftaran'); 
+            ->with('pendaftaran:id,nomor_pendaftaran');
     }
 
     public function importData($pendaftaranId, $data)
@@ -142,5 +143,131 @@ class LogLabDentalRepository implements LogRepository
         );
     }
 
+    public function reportData($tanggal_awal, $tanggal_akhir, $unit_id) {
+        $tanggal_awal = date('Y-m-d', strtotime($tanggal_awal));
+        $tanggal_akhir = date('Y-m-d', strtotime($tanggal_akhir));
 
+        $sintaxQuery = "SELECT
+                            log_rekam_medis.id, log_pendaftaran.nomor_pendaftaran, log_pendaftaran.pasien_type,
+                            log_pendaftaran.datetime, log_pendaftaran.instalasi_id, log_pendaftaran.unit_id,
+                            log_rekam_medis.tipe, log_rekam_medis.tanggal_mulai, log_rekam_medis.pasien_id,
+                            IF(pasien.nama='~', log_rekam_medis.pasien, pasien.nama) AS nama_pasien,
+                            IF(pasien.nomor_rm='blank', 'Pasien Lab Dental', pasien.nomor_rm) AS no_rm,
+                            IFNULL(master_faskes_eksternal.nama, master_unit.unit) AS poli_perujuk,
+                            COALESCE(master_dokter_eksternal.nama, u.name, u2.name, u3.name) AS dokter_perujuk,
+                            log_rekam_medis.status, log_rekam_medis.information, log_rekam_medis.tanggal_selesai, log_rekam_medis.log_pendaftaran_id
+                        FROM log_rekam_medis
+                            INNER JOIN log_pendaftaran ON log_pendaftaran.id=log_rekam_medis.log_pendaftaran_id
+                            INNER JOIN master_unit ON master_unit.id=log_pendaftaran.unit_id
+                            LEFT JOIN master_faskes_eksternal ON log_pendaftaran.faskes_eksternal_id=master_faskes_eksternal.id
+                            LEFT JOIN master_dokter_eksternal ON log_pendaftaran.dokter_eksternal_id=master_dokter_eksternal.id
+                            LEFT JOIN (log_klinik_integrasi lk INNER JOIN users u ON lk.supervisor_id = u.id)
+                                ON log_pendaftaran.id = lk.log_pendaftaran_id
+                            LEFT JOIN (log_spesialis ls INNER JOIN users u2 ON ls.dokter_id = u2.id)
+                                ON log_pendaftaran.id = ls.log_pendaftaran_id
+                            LEFT JOIN (log_igd li INNER JOIN users u3 ON li.dokter_id = u3.id)
+                                ON log_pendaftaran.id = li.log_pendaftaran_id
+                            LEFT JOIN pasien ON log_rekam_medis.pasien_id=pasien.id
+                        WHERE
+                            log_rekam_medis.unit_id = $unit_id AND LEFT(log_rekam_medis.created_at, 10)>='$tanggal_awal' AND LEFT(log_rekam_medis.created_at, 10)<='$tanggal_akhir'
+                            AND log_rekam_medis.status = 'Ready';";
+
+        $data = DB::select($sintaxQuery);
+
+        foreach ($data as $content) {
+            $content->prosesing = $this->getProsesing($content);
+            $content->keterangan = $this->getKeterangan($content);
+            $content->vita = $this->getVita($content);
+            $content->elemen_gigi = $this->getElemenGigi($content);
+            $content->masuk = $this->getMasuk($content);
+            $content->jadi = $this->getJadi($content);
+            $content->indikator_mutu = $this->getIndikatorMutu($content);
+            $content->harga = $this->getHarga($content);
+        }
+
+        return $data;
+    }
+
+    public function getProsesing($data)
+    {
+        $tindakan = LogTindakan::where('log_pendaftaran_id', '=', $data->log_pendaftaran_id)->get();
+        $tindakan_array = [];
+        foreach ($tindakan as $t ) {
+            array_push($tindakan_array, $t->nama_tindakan);
+        }
+        return implode(', ', $tindakan_array);
+    }
+
+    public function getKeterangan($data) {
+        $information_json = json_decode($data->information, true);
+        if (isset($information_json['type_of_work_deskripsi_singkat'])) {
+            return $information_json['type_of_work_deskripsi_singkat'];
+        } else {
+            return '';
+        }
+    }
+
+    public function getVita($data) {
+        $information_json = json_decode($data->information, true);
+        if (isset($information_json['vita'])) {
+            return $information_json['vita'];
+        } else {
+            return '';
+        }
+    }
+
+    public function getElemenGigi($data) {
+        $information_json = json_decode($data->information, true);
+        $elemen_gigi_array = [];
+        for ($i = 1; $i <= 37; $i+=1) {
+            if (isset($information_json['ld_gigi_' . $i])) {
+                array_push($elemen_gigi_array, $i);
+            }
+        }
+        return implode(', ', $elemen_gigi_array);
+    }
+
+    public function getMasuk($data) {
+        $information_json = json_decode($data->information, true);
+        if (isset($information_json['pengerjaan_tanggal_order'])) {
+            return $information_json['pengerjaan_tanggal_order'];
+        } else {
+            return '';
+        }
+    }
+
+    public function getJadi($data) {
+        $information_json = json_decode($data->information, true);
+        if (isset($information_json['pengerjaan_eks_tanggal_selesai'])) {
+            return $information_json['pengerjaan_eks_tanggal_selesai'];
+        } else {
+            return '';
+        }
+    }
+
+    public function getIndikatorMutu($data) {
+        if (isset($data->tanggal_mulai) && isset($data->tanggal_selesai)) {
+            $tanggal_mulai = strtotime($data->tanggal_mulai);
+            $tanggal_selesai = strtotime($data->tanggal_selesai);
+            $datediff = $tanggal_selesai - $tanggal_mulai;
+
+            return ceil(round($datediff / (60 * 60 * 24)) / 7);
+        } else {
+            return '';
+        }
+    }
+
+    public function getHarga($data) {
+        $tindakan = LogTindakan::where('log_pendaftaran_id', '=', $data->log_pendaftaran_id)->get();
+
+        $harga = 0;
+        foreach ($tindakan as $t ) {
+            $harga += $t->total_tarif;
+        }
+        if ($harga != 0) {
+            return "Rp " . number_format($harga, 0, ', ', '.');
+        } else {
+            return '';
+        }
+    }
 }
