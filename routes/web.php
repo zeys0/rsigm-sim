@@ -58,6 +58,7 @@ Route::group(
                 Route::post('/reportDataPerUnit', 'LogRekamMedisController@reportDataPerUnit');
                 Route::get('/unit/detail/{id}', 'LogRekamMedisController@showUnit');
                 Route::view('/unit/6/report', 'pages.dental.report');
+                Route::get('print/pdf/logrekamMedis', 'MasterPrintLaporanController@lapDentalToPdf');
                 Route::get('/unit/6/report/toExcel', 'LogRekamMedisController@exportToExcel');
             }
         );
