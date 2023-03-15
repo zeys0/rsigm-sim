@@ -251,7 +251,7 @@ class LogLabDentalRepository implements LogRepository
             $tanggal_selesai = strtotime($data->tanggal_selesai);
             $datediff = $tanggal_selesai - $tanggal_mulai;
 
-            return round($datediff / (60 * 60 * 24));
+            return ceil(round($datediff / (60 * 60 * 24)) / 7);
         } else {
             return '';
         }
