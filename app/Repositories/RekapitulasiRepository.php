@@ -79,19 +79,19 @@ class RekapitulasiRepository {
         if ($tanggal_awal == '' && $tanggal_akhir == '') {
             $sintaxQuery = "SELECT
                                 master_tindakan.tindakan, COUNT(log_tindakan.tindakan_id) AS jumlah_tindakan
-                            FROM log_tindakan
-                                INNER JOIN master_tindakan ON log_tindakan.tindakan_id=master_tindakan.id
-                            GROUP BY log_tindakan.tindakan_id
+                            FROM master_tindakan
+                            LEFT JOIN log_tindakan ON log_tindakan.tindakan_id=master_tindakan.id
+                            GROUP BY master_tindakan.id
                             ORDER BY jumlah_tindakan DESC
                             LIMIT " . $limit . "";
         } else {
             $sintaxQuery = "SELECT
                                 master_tindakan.tindakan, COUNT(log_tindakan.tindakan_id) AS jumlah_tindakan
-                            FROM log_tindakan
-                                INNER JOIN master_tindakan ON log_tindakan.tindakan_id=master_tindakan.id
-                            WHERE LEFT(log_tindakan.created_at, 10)>='$tanggal_awal'
-                                AND LEFT(log_tindakan.created_at, 10)<='$tanggal_akhir'
-                            GROUP BY log_tindakan.tindakan_id
+                            FROM master_tindakan
+                                LEFT JOIN log_tindakan ON log_tindakan.tindakan_id=master_tindakan.id
+                                    AND LEFT(log_tindakan.created_at, 10)>='$tanggal_awal'
+                                    AND LEFT(log_tindakan.created_at, 10)<='$tanggal_akhir'
+                            GROUP BY master_tindakan.id
                             ORDER BY jumlah_tindakan DESC
                             LIMIT " . $limit . "";
         }
@@ -104,11 +104,11 @@ class RekapitulasiRepository {
         if ($tanggal_awal == '' && $tanggal_akhir == '') {
             $sintaxQuery = "SELECT
                                 master_unit.unit, SUM(log_billing.pembayaran_bersih) AS omset
-                            FROM riwayat_pasien
-                                INNER JOIN master_unit ON riwayat_pasien.unit_id=master_unit.id
-                                LEFT JOIN log_billing ON riwayat_pasien.log_pendaftaran_id=log_billing.log_pendaftaran_id
-                            WHERE log_status='Done'
-                            GROUP BY riwayat_pasien.unit_id";
+                            FROM master_unit
+                                LEFT JOIN riwayat_pasien ON riwayat_pasien.unit_id=master_unit.id
+                            AND riwayat_pasien.log_status='Done'
+                            LEFT JOIN log_billing ON riwayat_pasien.log_pendaftaran_id=log_billing.log_pendaftaran_id
+                            GROUP BY master_unit.unit";
         } else {
             $sintaxQuery = "SELECT
                                 master_unit.unit, SUM(log_billing.pembayaran_bersih) AS omset
