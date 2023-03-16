@@ -10,7 +10,7 @@ use Datatables;
 
 class RekapitulasiController extends Controller
 {
-    public function pasien () {
+    public function pasien() {
         $data['diagnosa'] = MasterDiagnosa::select("*")
             ->orderBy("diagnosa", "asc")
             ->get();
@@ -38,18 +38,31 @@ class RekapitulasiController extends Controller
             $diagnosa,
             $terapi
         );
+
         return Datatables::of($data)
             ->addIndexColumn()
             ->make(true);
     }
 
-    public function omset () {
+    public function omset() {
 
         return view('pages.rekapitulasi.omset');
     }
 
-    public function penangananTerbanyak () {
+    public function penangananTerbanyak() {
 
         return view('pages.rekapitulasi.penangananTerbanyak');
+    }
+
+    public function dataPenangananTerbanyak(Request $request, RekapitulasiRepository $rekapitulasiRepository) {
+        $tanggal_awal = date('Y-m-d', strtotime($request->tanggal_awal));
+        $tanggal_akhir = date('Y-m-d', strtotime($request->tanggal_akhir));
+        $limit = 10;
+
+        $data = $rekapitulasiRepository->penangananTerbanyak($tanggal_awal, $tanggal_akhir, $limit);
+
+        return Datatables::of($data)
+            ->addIndexColumn()
+            ->make(true);
     }
 }

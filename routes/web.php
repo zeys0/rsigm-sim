@@ -69,6 +69,8 @@ Route::group(
                 Route::get('/omset', 'RekapitulasiController@omset');
                 Route::get('/10-penanganan-terbanyak', 'RekapitulasiController@penangananTerbanyak');
                 Route::post('/dataRekapPasien', 'RekapitulasiController@dataRekapPasien');
+                Route::post('/omset', 'RekapitulasiController@dataOmset');
+                Route::post('/10-penanganan-terbanyak', 'RekapitulasiController@dataPenangananTerbanyak');
             }
         );
 
