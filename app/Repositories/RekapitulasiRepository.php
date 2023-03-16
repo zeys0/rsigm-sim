@@ -89,10 +89,36 @@ class RekapitulasiRepository {
                                 master_tindakan.tindakan, COUNT(log_tindakan.tindakan_id) AS jumlah_tindakan
                             FROM log_tindakan
                                 INNER JOIN master_tindakan ON log_tindakan.tindakan_id=master_tindakan.id
-                            WHERE LEFT(log_tindakan.created_at, 10)>='$tanggal_awal' AND LEFT(log_tindakan.created_at, 10)<='$tanggal_akhir'
+                            WHERE LEFT(log_tindakan.created_at, 10)>='$tanggal_awal'
+                                AND LEFT(log_tindakan.created_at, 10)<='$tanggal_akhir'
                             GROUP BY log_tindakan.tindakan_id
                             ORDER BY jumlah_tindakan DESC
                             LIMIT " . $limit . "";
+        }
+
+        $data = DB::select($sintaxQuery);
+        return $data;
+    }
+
+    public function omset($tanggal_awal, $tanggal_akhir) {
+        if ($tanggal_awal == '' && $tanggal_akhir == '') {
+            $sintaxQuery = "SELECT
+                                master_unit.unit, SUM(log_billing.pembayaran_bersih) AS omset
+                            FROM riwayat_pasien
+                                INNER JOIN master_unit ON riwayat_pasien.unit_id=master_unit.id
+                                LEFT JOIN log_billing ON riwayat_pasien.log_pendaftaran_id=log_billing.log_pendaftaran_id
+                            WHERE log_status='Done'
+                            GROUP BY riwayat_pasien.unit_id";
+        } else {
+            $sintaxQuery = "SELECT
+                                master_unit.unit, SUM(log_billing.pembayaran_bersih) AS omset
+                            FROM master_unit
+                                LEFT JOIN riwayat_pasien ON riwayat_pasien.unit_id=master_unit.id
+                            AND riwayat_pasien.log_status='Done'
+                                AND LEFT(riwayat_pasien.created_at, 10)>='$tanggal_awal'
+                                AND LEFT(riwayat_pasien.created_at, 10)<='$tanggal_akhir'
+                                LEFT JOIN log_billing ON riwayat_pasien.log_pendaftaran_id=log_billing.log_pendaftaran_id
+                            GROUP BY master_unit.unit";
         }
 
         $data = DB::select($sintaxQuery);

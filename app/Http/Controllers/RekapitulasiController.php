@@ -49,6 +49,23 @@ class RekapitulasiController extends Controller
         return view('pages.rekapitulasi.omset');
     }
 
+    public function dataOmset(Request $request, RekapitulasiRepository $rekapitulasiRepository) {
+        $tanggal_awal = date('Y-m-d', strtotime($request->tanggal_awal));
+        $tanggal_akhir = date('Y-m-d', strtotime($request->tanggal_akhir));
+
+        $data = $rekapitulasiRepository->omset($tanggal_awal, $tanggal_akhir);
+
+        return Datatables::of($data)
+            ->addColumn(
+                'omset',
+                function ($data) {
+                    return "Rp " . number_format($data->omset, 0, ', ', '.');
+                }
+            )
+            ->addIndexColumn()
+            ->make(true);
+    }
+
     public function penangananTerbanyak() {
 
         return view('pages.rekapitulasi.penangananTerbanyak');
