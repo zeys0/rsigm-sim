@@ -1,0 +1,55 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\MasterDiagnosa;
+use App\MasterTindakan;
+use App\Repositories\RekapitulasiRepository;
+use Illuminate\Http\Request;
+use Datatables;
+
+class RekapitulasiController extends Controller
+{
+    public function pasien () {
+        $data['diagnosa'] = MasterDiagnosa::select("*")
+            ->orderBy("diagnosa", "asc")
+            ->get();
+        $data['terapi'] = MasterTindakan::select("*")
+            ->orderBy("tindakan", "asc")
+            ->get();
+        return view('pages.rekapitulasi.pasien', $data);
+    }
+
+    public function dataRekapPasien( Request $request, RekapitulasiRepository $rekapitulasiRepository) {
+        $tanggal_awal = date('Y-m-d', strtotime($request->tanggal_awal));
+        $tanggal_akhir = date('Y-m-d', strtotime($request->tanggal_akhir));
+        $minimal_umur = $request->minimal_umur;
+        $maksimal_umur = $request->maksimal_umur;
+        $gender = $request->gender;
+        $diagnosa = $request->diagnosa;
+        $terapi = $request->terapi;
+
+        $data = $rekapitulasiRepository->pasienWithFilter(
+            $tanggal_awal,
+            $tanggal_akhir,
+            $minimal_umur,
+            $maksimal_umur,
+            $gender,
+            $diagnosa,
+            $terapi
+        );
+        return Datatables::of($data)
+            ->addIndexColumn()
+            ->make(true);
+    }
+
+    public function omset () {
+
+        return view('pages.rekapitulasi.omset');
+    }
+
+    public function penangananTerbanyak () {
+
+        return view('pages.rekapitulasi.penangananTerbanyak');
+    }
+}

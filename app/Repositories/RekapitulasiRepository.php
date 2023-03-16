@@ -1,0 +1,75 @@
+<?php
+
+namespace App\Repositories;
+
+use DB;
+
+class RekapitulasiRepository {
+
+    public function pasienWithFilter(
+        $tanggal_awal,
+        $tanggal_akhir,
+        $minimal_umur,
+        $maksimal_umur,
+        $gender,
+        $diagnosa,
+        $terapi
+    ) {
+        $where = [];
+
+        if ($tanggal_awal != '' && $tanggal_akhir != '') {
+            $tanggal_condition = "LEFT(pasien.created_at, 10)>='$tanggal_awal' AND LEFT(pasien.created_at, 10)<='$tanggal_akhir'";
+            array_push($where, $tanggal_condition);
+        }
+
+        if ($minimal_umur != '' && $maksimal_umur != '') {
+            $umur_condition = "timestampdiff(year, tanggal_lahir, curdate())>=" . $minimal_umur . " AND timestampdiff(year, tanggal_lahir, curdate())<=" . $maksimal_umur . "";
+            array_push($where, $umur_condition);
+        } else if ($minimal_umur != '') {
+            $umur_condition = "timestampdiff(year, tanggal_lahir, curdate())>=" . $minimal_umur . "";
+            array_push($where, $umur_condition);
+        } else if ($maksimal_umur != '') {
+            $umur_condition = "timestampdiff(year, tanggal_lahir, curdate())<=" . $maksimal_umur . "";
+            array_push($where, $umur_condition);
+        }
+
+        if ($gender != '') {
+            $gender_condition = "pasien.kelamin LIKE '%" . $gender . "%'";
+            array_push($where, $gender_condition);
+        }
+
+        if ($diagnosa != '') {
+            $diagnosa_condition = "log_odontogram_detail.diagnosa_id=". $diagnosa ."";
+            array_push($where, $diagnosa_condition);
+        }
+
+        if ($terapi != '') {
+            $terapi_condition = "log_odontogram_detail.tindakan_id=". $terapi ."";
+            array_push($where, $terapi_condition);
+        }
+
+        $where_statement = implode(" AND ", $where);
+
+        if ($where_statement == '') {
+            $sintaxQuery = "SELECT
+                                nama, tanggal_lahir, kelamin, diagnosa, tindakan, timestampdiff(year, tanggal_lahir, curdate()) AS umur
+                            FROM pasien
+                                LEFT JOIN log_odontogram ON pasien.id=log_odontogram.pasien_id
+                                LEFT JOIN log_odontogram_detail ON log_odontogram.id=log_odontogram_detail.log_odontogram_id
+                                LEFT JOIN master_diagnosa ON log_odontogram_detail.diagnosa_id=master_diagnosa.id
+                                LEFT JOIN master_tindakan ON log_odontogram_detail.tindakan_id=master_tindakan.id";
+        } else {
+            $sintaxQuery = "SELECT
+                                nama, tanggal_lahir, kelamin, diagnosa, tindakan, timestampdiff(year, tanggal_lahir, curdate()) AS umur
+                            FROM pasien
+                                LEFT JOIN log_odontogram ON pasien.id=log_odontogram.pasien_id
+                                LEFT JOIN log_odontogram_detail ON log_odontogram.id=log_odontogram_detail.log_odontogram_id
+                                LEFT JOIN master_diagnosa ON log_odontogram_detail.diagnosa_id=master_diagnosa.id
+                                LEFT JOIN master_tindakan ON log_odontogram_detail.tindakan_id=master_tindakan.id
+                            WHERE " . $where_statement;
+        }
+
+        $data = DB::select($sintaxQuery);
+        return $data;
+    }
+}
