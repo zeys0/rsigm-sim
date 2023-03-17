@@ -66,6 +66,7 @@ Route::group(
         Route::prefix('rekapitulasi')->group(
             function () {
                 Route::get('/pasien', 'RekapitulasiController@pasien');
+                Route::get('/pasien/to-excel', 'RekapitulasiController@exportRekapPasienToExcel');
                 Route::get('/omset', 'RekapitulasiController@omset');
                 Route::get('/10-penanganan-terbanyak', 'RekapitulasiController@penangananTerbanyak');
                 Route::post('/dataRekapPasien', 'RekapitulasiController@dataRekapPasien');

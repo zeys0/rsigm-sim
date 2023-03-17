@@ -212,12 +212,16 @@
             function exportExcel() {
                 var tanggal_awal  = $('#tanggal_awal').val();
                 var tanggal_akhir = $('#tanggal_akhir').val();
-                var status_finalisasi = 'All';
-                var nama_laporan = 'oralScreening';
+                var minimal_umur = $('#minimal_umur').val();
+                var maksimal_umur = $('#maksimal_umur').val();
+                var gender = $('#gender').val();
+                var diagnosa = $('#diagnosa').val();
+                var terapi = $('#terapi').val();
 
-                window.location = '{{ url("logRekamMedis/unit/6/report/toExcel?") }}' +
-                'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&status_finalisasi='
-                + status_finalisasi + '&nama_laporan=' + nama_laporan;
+
+                window.location = '{{ url("rekapitulasi/pasien/to-excel?") }}' +
+                'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&minimal_umur='
+                + minimal_umur + '&maksimal_umur=' + maksimal_umur + '&gender=' + gender + '&diagnosa=' + diagnosa + '&terapi=' + terapi;
             }
 
         </script>

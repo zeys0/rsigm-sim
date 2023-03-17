@@ -143,10 +143,23 @@
                   columns: [
                       { data: 'DT_RowIndex', class: 'text-center nowrap', width: '20px', orderable: false, searchable: false },
                       { data: 'unit', class: 'nowrap' },
-                      { data: 'omset', class: 'nowrap' }
+                      { data: 'omset', class: 'nowrap harga' }
 
                   ],
                   "drawCallback": function (settings) {
+                    let harga = document.getElementsByClassName('harga')
+
+                    for(i = 0; i < harga.length; i+=1) {
+                      if(i > 0){
+                        if(harga[i].innerText == ''){
+                          harga[i].innerText = 0;
+                        } else {
+                          let rupiahFormat = "Rp " + parseInt(harga[i].innerText).toLocaleString('id-ID')
+                          harga[i].innerText = rupiahFormat;
+                        }
+                      }
+                    }
+
                     $('.nowrap').css('white-space', 'nowrap')
                 },
               });
