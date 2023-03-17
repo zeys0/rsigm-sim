@@ -97,7 +97,7 @@
 
                             </div>
                             <div class="table-responsive">
-                                <table id="tabel-data" class="display table table-striped">
+                                <table id="tabel-data" class="display table table-striped" style="width: 100%">
                                     <thead>
                                         <tr>
                                             <th style="text-align: center; vertical-align: middle; white-space: nowrap;">No</th>
@@ -142,8 +142,8 @@
                   },
                   columns: [
                       { data: 'DT_RowIndex', class: 'text-center nowrap', width: '20px', orderable: false, searchable: false },
-                      { data: 'unit', class: 'nowrap' },
-                      { data: 'omset', class: 'nowrap harga' }
+                      { data: 'unit', class: 'nowrap', width: '50%' },
+                      { data: 'omset', class: 'nowrap harga', width: '50%' }
 
                   ],
                   "drawCallback": function (settings) {
@@ -151,6 +151,7 @@
 
                     for(i = 0; i < harga.length; i+=1) {
                       if(i > 0){
+                        harga[i].style.textAlign = 'right';
                         if(harga[i].innerText == ''){
                           harga[i].innerText = 0;
                         } else {

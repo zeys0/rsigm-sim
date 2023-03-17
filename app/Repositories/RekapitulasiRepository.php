@@ -81,6 +81,8 @@ class RekapitulasiRepository {
                                 master_tindakan.tindakan, COUNT(log_tindakan.tindakan_id) AS jumlah_tindakan
                             FROM master_tindakan
                             LEFT JOIN log_tindakan ON log_tindakan.tindakan_id=master_tindakan.id
+                            WHERE master_tindakan.tindakan != 'Pendaftaran Pasien Lama'
+                                AND master_tindakan.tindakan != 'Pendaftaran Pasien Baru'
                             GROUP BY master_tindakan.id
                             ORDER BY jumlah_tindakan DESC
                             LIMIT " . $limit . "";
@@ -91,6 +93,8 @@ class RekapitulasiRepository {
                                 LEFT JOIN log_tindakan ON log_tindakan.tindakan_id=master_tindakan.id
                                     AND LEFT(log_tindakan.created_at, 10)>='$tanggal_awal'
                                     AND LEFT(log_tindakan.created_at, 10)<='$tanggal_akhir'
+                            WHERE master_tindakan.tindakan != 'Pendaftaran Pasien Lama'
+                                AND master_tindakan.tindakan != 'Pendaftaran Pasien Baru'
                             GROUP BY master_tindakan.id
                             ORDER BY jumlah_tindakan DESC
                             LIMIT " . $limit . "";

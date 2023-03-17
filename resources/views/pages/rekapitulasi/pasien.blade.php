@@ -143,7 +143,7 @@
 
                             </div>
                             <div class="table-responsive">
-                                <table id="tabel-data" class="display table table-striped">
+                                <table id="tabel-data" class="display table table-striped" style="width: 100%">
                                     <thead>
                                         <tr>
                                             <th style="text-align: center; vertical-align: middle; white-space: nowrap;">No</th>
@@ -197,7 +197,7 @@
                   columns: [
                       { data: 'DT_RowIndex', class: 'text-center nowrap', width: '20px', orderable: false, searchable: false },
                       { data: 'nama', class: 'nowrap' },
-                      { data: 'umur', class: 'nowrap' },
+                      { data: 'umur', class: 'text-center nowrap' },
                       { data: 'kelamin', class: 'text-center nowrap', width: '160px' },
                       { data: 'diagnosa', class: 'text-center nowrap', width: '110px' },
                       { data: 'tindakan', class: 'text-center nowrap', width: '110px' }
