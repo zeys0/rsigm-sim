@@ -63,6 +63,19 @@ Route::group(
             }
         );
 
+        Route::prefix('rekapitulasi')->group(
+            function () {
+                Route::get('/pasien', 'RekapitulasiController@pasien');
+                Route::get('/pasien/to-excel', 'RekapitulasiController@exportRekapPasienToExcel');
+                Route::get('/omset', 'RekapitulasiController@omset');
+                Route::get('/10-penanganan-terbanyak', 'RekapitulasiController@penangananTerbanyak');
+                Route::post('/dataRekapPasien', 'RekapitulasiController@dataRekapPasien');
+                Route::post('/omset', 'RekapitulasiController@dataOmset');
+                Route::post('/10-penanganan-terbanyak', 'RekapitulasiController@dataPenangananTerbanyak');
+            }
+        );
+
+
         Route::prefix('master')->group(
             function () {
                 Route::get('optionPasien', 'SelectOptionController@dataPasienSelectOption');
