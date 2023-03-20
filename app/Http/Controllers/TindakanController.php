@@ -44,6 +44,32 @@ class TindakanController extends Controller
         return view('pages.tindakan.umum.tindakan_umum', compact('title', 'subtitle', 'type'));
     }
 
+    public function lab()
+    {
+        $title = "Tindakan Lab";
+        $subtitle = "Menampilkan tindakan lab";
+
+        return view('pages.tindakan.lab', compact('title', 'subtitle'));
+    }
+
+    public function labData()
+    {
+        $data = MasterTindakan::where('tindakan_lab', 1)->where('deleted_at', null)->get();
+        return DataTables::of($data)
+            ->addColumn(
+                'anastesi',
+                function ($tindakan) {
+                    if ($tindakan->anastesi == 0) {
+                        return "Tidak";
+                    } else {
+                        return "Ya";
+                    }
+                }
+            )
+            ->addIndexColumn()
+            ->make(true);
+    }
+
     public function data(Request $request)
     {
         if ($request->ajax()) {

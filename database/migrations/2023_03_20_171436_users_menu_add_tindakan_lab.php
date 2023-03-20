@@ -18,7 +18,7 @@ class UsersMenuAddTindakanLab extends Migration
             "INSERT INTO users_menu
             (menu_number, menu_name, menu_description, menu_icon, menu_link, menu_sort, menu_is_main, created_at, updated_at)
             VALUES
-            ($maxNumber, 'Tindakan Lab', 'Menu untuk melihat list tindakan lab', 'sub-item', '/admin/tindakan-lab', 8, 2, now(), now());"
+            ($maxNumber, 'Tindakan Lab', 'Menu untuk melihat list tindakan lab', 'sub-item', '/admin/tindakan/lab', 8, 2, now(), now());"
         );
     }
 
