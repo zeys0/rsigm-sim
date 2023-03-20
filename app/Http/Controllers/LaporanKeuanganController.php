@@ -252,10 +252,10 @@ class LaporanKeuanganController extends Controller
                 $spreadsheet->getActiveSheet()->setCellValue('D'.($row+2), $data->nama);
                 $spreadsheet->getActiveSheet()->setCellValue('E'.($row+2), $data->nama_tindakan.' (*'. $data->jumlah .')');
                 $spreadsheet->getActiveSheet()->getStyle('E'.($row+2))->getAlignment()->setWrapText(true);
-                $spreadsheet->getActiveSheet()->setCellValue('F'.($row+2), $data->jasa_medis2);//isi data
+                $spreadsheet->getActiveSheet()->setCellValue('F'.($row+2), $data->total_jasa_medis);//isi data
                 $spreadsheet->getActiveSheet()->getStyle('F'.($row+2))->getNumberFormat()->setFormatCode('#,##0');
 
-                $subTotal = $subTotal + $data->jasa_medis2;
+                $subTotal = $subTotal + $data->total_jasa_medis;
                 $PPh      = $PPh + $data->pph_rp;
                 $row = $row + 3;
                 $nomor++;
@@ -336,10 +336,10 @@ class LaporanKeuanganController extends Controller
                 $spreadsheet->getActiveSheet()->setCellValue('D'.($row+2), $data->nama);
                 $spreadsheet->getActiveSheet()->setCellValue('E'.($row+2), $data->nama_tindakan.' (*'. $data->jumlah .')');
                 $spreadsheet->getActiveSheet()->getStyle('E'.($row+2))->getAlignment()->setWrapText(true);
-                $spreadsheet->getActiveSheet()->setCellValue('F'.($row+2), $data->jasa_medis2);//isi data
+                $spreadsheet->getActiveSheet()->setCellValue('F'.($row+2), $data->total_jasa_medis);//isi data
                 $spreadsheet->getActiveSheet()->getStyle('F'.($row+2))->getNumberFormat()->setFormatCode('#,##0');
 
-                $subTotal = $subTotal + $data->jasa_medis2;
+                $subTotal = $subTotal + $data->total_jasa_medis;
                 $PPh      = $PPh + $data->pph_rp;
                 $row = $row+3;
                 $nomor++;
@@ -381,10 +381,10 @@ class LaporanKeuanganController extends Controller
                     $spreadsheet->getActiveSheet()->setCellValue('D'.($row+2), $data->nama);
                     $spreadsheet->getActiveSheet()->setCellValue('E'.($row+2), $data->nama_tindakan.' (*'. $data->jumlah .')');
                     $spreadsheet->getActiveSheet()->getStyle('E'.($row+2))->getAlignment()->setWrapText(true);
-                    $spreadsheet->getActiveSheet()->setCellValue('F'.($row+2), $data->jasa_medis2);//isi data
+                    $spreadsheet->getActiveSheet()->setCellValue('F'.($row+2), $data->total_jasa_medis);//isi data
                     $spreadsheet->getActiveSheet()->getStyle('F'.($row+2))->getNumberFormat()->setFormatCode('#,##0');
 
-                    $subTotal = $subTotal + $data->jasa_medis2;
+                    $subTotal = $subTotal + $data->total_jasa_medis;
                     $PPh      = $PPh + $data->pph_rp;
                     $nomor = 0;
                     $nomor++;
@@ -400,10 +400,10 @@ class LaporanKeuanganController extends Controller
                     $spreadsheet->getActiveSheet()->setCellValue('D'.($row), $data->nama);
                     $spreadsheet->getActiveSheet()->setCellValue('E'.($row), $data->nama_tindakan.' (*'. $data->jumlah .')');
                     $spreadsheet->getActiveSheet()->getStyle('E'.($row))->getAlignment()->setWrapText(true);
-                    $spreadsheet->getActiveSheet()->setCellValue('F'.($row), $data->jasa_medis2);//isi data
+                    $spreadsheet->getActiveSheet()->setCellValue('F'.($row), $data->total_jasa_medis);//isi data
                     $spreadsheet->getActiveSheet()->getStyle('F'.($row))->getNumberFormat()->setFormatCode('#,##0');
 
-                    $subTotal = $subTotal + $data->jasa_medis2;
+                    $subTotal = $subTotal + $data->total_jasa_medis;
                     $PPh      = $PPh + $data->pph_rp;
                     $nomor++;
                     $row++;
@@ -711,30 +711,50 @@ class LaporanKeuanganController extends Controller
         if ($jasaMedis == true) {
             $addFilters .= " AND f.sebagai LIKE 'Dokter%' AND jasa_medis != 0 ";
             $orderBy = "ORDER BY f.karyawan_id, tanggal;";
-        }
 
-        $dataPendapatan = DB::select(
-            "SELECT a.id, DATE_FORMAT(a.created_at, '%Y-%m-%d') AS tanggal, c.unit, e.nama AS nama_dep, b.pasien_type, d.nomor_rm, d.nama, f.karyawan_id, g.name AS dokter, i.name AS dokter2,
-                a.kode_tindakan, a.nama_tindakan, a.fixed_cost, a.variable_cost, a.total_cost, a.laba,
-                a.diskon_laba_pr, a.diskon_laba_rp, a.jasa_medis, a.diskon_jasa_medis_pr, a.diskon_jasa_medis_rp, a.pph_pr, a.pph_rp * a.jumlah AS pph_rp,
-                a.harga_jual, a.tarif, a.tarif_pembulatan, a.jumlah, a.total_tarif, (a.laba - a.diskon_laba_rp) AS laba2,
-                (a.jasa_medis - a.diskon_jasa_medis_rp) * a.jumlah AS jasa_medis2
-            FROM log_tindakan a
-                JOIN riwayat_pasien rp ON a.log_pendaftaran_id = rp.log_pendaftaran_id
-                    AND rp.log_type = 'Billing' AND rp.log_status = 'Done'
-                INNER JOIN riwayat_pasien b ON a.log_pendaftaran_id=b.log_pendaftaran_id
-                    AND a.log_type=b.log_type AND a.log_table=b.log_table AND a.log_id=b.log_id
-                INNER JOIN master_unit c ON b.unit_id = c.id
-                INNER JOIN master_departemen e ON c.departemen_id = e.id
-                INNER JOIN pasien d ON a.pasien_id = d.id
-                LEFT JOIN (log_tindakan_karyawan f INNER JOIN users g ON f.karyawan_id = g.id)
-                    ON a.id = f.log_tindakan_id AND f.sebagai LIKE 'Dokter%'
-                LEFT JOIN (log_pendaftaran h INNER JOIN users i ON json_unquote(json_extract(h.information, '$.mahasiswa_id')) = i.id)
-                    ON a.log_pendaftaran_id = h.id
-            WHERE LEFT(a.created_at, 10)>='$tanggal_awal' AND LEFT(a.created_at, 10)<='$tanggal_akhir'
-            AND a.deleted_at IS NULL
-            " . $addFilters . " " . $orderBy
-        );
+            // query jasa medis
+            $dataPendapatan = DB::select(
+                "SELECT ltk.id, DATE_FORMAT(ltk.created_at, '%Y-%m-%d') AS tanggal, u.name AS dokter, u2.unit,
+                p.nomor_rm, p.nama, lt.kode_tindakan, lt.nama_tindakan, lt.jumlah,
+                (ltk.total_jasa_medis - ltk.jasa_medis_rp) as jasa_medis, ltk.jasa_medis_pr, ltk.jasa_medis_rp, ltk.pph_rp,
+                (ltk.total_jasa_medis - ltk.jasa_medis_rp) * lt.jumlah AS total_jasa_medis
+                FROM log_tindakan_karyawan ltk
+                    INNER JOIN log_tindakan lt ON ltk.log_tindakan_id = lt.id
+                    INNER JOIN riwayat_pasien rp ON lt.log_pendaftaran_id = rp.log_pendaftaran_id
+                        AND rp.log_type = 'Billing' AND rp.log_status = 'Done'
+                    INNER JOIN riwayat_pasien b ON lt.log_pendaftaran_id=b.log_pendaftaran_id
+                        AND lt.log_type=b.log_type AND lt.log_table=b.log_table AND lt.log_id=b.log_id
+                    INNER JOIN pasien p ON lt.pasien_id = p.id
+                    INNER JOIN users u ON ltk.karyawan_id = u.id
+                    INNER JOIN master_unit u2 ON u2.id = b.unit_id
+                WHERE LEFT(ltk.created_at, 10)>='$tanggal_awal' AND LEFT(ltk.created_at, 10)<='$tanggal_akhir'
+                AND ltk.deleted_at IS NULL AND ltk.total_jasa_medis != 0
+                ORDER BY ltk.karyawan_id, tanggal"
+            );
+        } else {
+            $dataPendapatan = DB::select(
+                "SELECT a.id, DATE_FORMAT(a.created_at, '%Y-%m-%d') AS tanggal, c.unit, e.nama AS nama_dep, b.pasien_type, d.nomor_rm, d.nama, f.karyawan_id, g.name AS dokter, i.name AS dokter2,
+                    a.kode_tindakan, a.nama_tindakan, a.fixed_cost, a.variable_cost, a.total_cost, a.laba,
+                    a.diskon_laba_pr, a.diskon_laba_rp, a.jasa_medis, a.diskon_jasa_medis_pr, a.diskon_jasa_medis_rp, a.pph_pr, a.pph_rp * a.jumlah AS pph_rp,
+                    a.harga_jual, a.tarif, a.tarif_pembulatan, a.jumlah, a.total_tarif, (a.laba - a.diskon_laba_rp) AS laba2,
+                    (a.jasa_medis - a.diskon_jasa_medis_rp) * a.jumlah AS jasa_medis2
+                FROM log_tindakan a
+                    JOIN riwayat_pasien rp ON a.log_pendaftaran_id = rp.log_pendaftaran_id
+                        AND rp.log_type = 'Billing' AND rp.log_status = 'Done'
+                    INNER JOIN riwayat_pasien b ON a.log_pendaftaran_id=b.log_pendaftaran_id
+                        AND a.log_type=b.log_type AND a.log_table=b.log_table AND a.log_id=b.log_id
+                    INNER JOIN master_unit c ON b.unit_id = c.id
+                    INNER JOIN master_departemen e ON c.departemen_id = e.id
+                    INNER JOIN pasien d ON a.pasien_id = d.id
+                    LEFT JOIN (log_tindakan_karyawan f INNER JOIN users g ON f.karyawan_id = g.id)
+                        ON a.id = f.log_tindakan_id AND f.sebagai LIKE 'Dokter%'
+                    LEFT JOIN (log_pendaftaran h INNER JOIN users i ON json_unquote(json_extract(h.information, '$.mahasiswa_id')) = i.id)
+                        ON a.log_pendaftaran_id = h.id
+                WHERE LEFT(a.created_at, 10)>='$tanggal_awal' AND LEFT(a.created_at, 10)<='$tanggal_akhir'
+                AND a.deleted_at IS NULL
+                " . $addFilters . " " . $orderBy
+            );
+        }
 
         if ($type == 'datatable') {
             $dataPendapatanSummary = DB::select(
@@ -747,7 +767,8 @@ class LaporanKeuanganController extends Controller
                     SUM(a.jumlah) AS sum_jumlah,
                     SUM(a.total_tarif) AS sum_total_tarif,
                     SUM(a.laba - a.diskon_laba_rp) AS sum_laba2,
-                    SUM(a.jasa_medis - a.diskon_jasa_medis_rp) AS sum_jasa_medis2
+                    SUM(a.jasa_medis - a.diskon_jasa_medis_rp) AS sum_jasa_medis2,
+                    SUM((a.jasa_medis - a.diskon_jasa_medis_rp) * a.jumlah) AS sum_total_jasa_medis
                 FROM log_tindakan a
                     JOIN riwayat_pasien rp ON a.log_pendaftaran_id = rp.log_pendaftaran_id
                         AND rp.log_type = 'Billing' AND rp.log_status = 'Done'

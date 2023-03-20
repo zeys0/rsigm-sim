@@ -120,6 +120,9 @@ class TindakanController extends Controller
                                         data-laba="'        . $tarif->laba   . '"
                                         data-harga="'       . $tarif->harga_jual   . '"
                                         data-medis="'       . $tarif->jasa_medis   . '"
+                                        data-jasmed-dokter-bedah="'       . $tarif->jasmed_dokter_bedah   . '"
+                                        data-jasmed-dokter-anastesi="'       . $tarif->jasmed_dokter_anastesi   . '"
+                                        data-jasmed-perawat-anastesi="'       . $tarif->jasmed_perawat_anastesi   . '"
                                         data-tarif="'       . $tarif->tarif   . '"
                                         data-tarif-pembulatan="'       . $tarif->tarif_pembulatan   . '">
                                     <i class="icon-note"></i></button>
@@ -179,6 +182,9 @@ class TindakanController extends Controller
                             "laba" => $request->laba,
                             "harga_jual" => $request->harga,
                             "jasa_medis" => $request->medis,
+                            "jasmed_dokter_bedah" => $request->jasmed_dokter_bedah,
+                            "jasmed_dokter_anastesi" => $request->jasmed_dokter_anastesi,
+                            "jasmed_perawat_anastesi" => $request->jasmed_perawat_anastesi,
                             "tarif" => $request->tarif,
                             "tarif_pembulatan" => $request->pembulatan
                         ]
@@ -260,6 +266,9 @@ class TindakanController extends Controller
                             "laba" => $request->laba,
                             "harga_jual" => $request->harga,
                             "jasa_medis" => $request->medis,
+                            "jasmed_dokter_bedah" => $request->jasmed_dokter_bedah,
+                            "jasmed_dokter_anastesi" => $request->jasmed_dokter_anastesi,
+                            "jasmed_perawat_anastesi" => $request->jasmed_perawat_anastesi,
                             "tarif" => $request->tarif,
                             "tarif_pembulatan" => $request->pembulatan
                         ]
@@ -275,6 +284,7 @@ class TindakanController extends Controller
                 $response   =  array(
                     'status'        => false,
                     'message'       => 'Update data gagal.',
+                    'error'         => $e->getMessage()
                 );
             }
         }
@@ -373,6 +383,27 @@ class TindakanController extends Controller
                     'total_tarif' => CustomHelpers::parseNumber($request->total_tarif)
                 ]
             );
+
+            $diskon_pr = CustomHelpers::parseNumber($request->diskon_jasa_medis_pr);
+
+            // update jasa medis pada log_tindakan_karyawan
+            DB::statement("UPDATE
+                log_tindakan_karyawan ltk
+                SET
+                ltk.jasa_medis_pr = $diskon_pr,
+                ltk.jasa_medis_rp = round(ltk.total_jasa_medis * $diskon_pr / 100)
+                WHERE
+                ltk.log_tindakan_id = $request->log_tindakan_id
+                AND ltk.deleted_at IS NULL;");
+
+            // update pph pada log_tindakan_karyawan
+            DB::statement("UPDATE
+                log_tindakan_karyawan ltk
+                SET
+                ltk.pph_rp = (ltk.total_jasa_medis - ltk.jasa_medis_rp) / 2 * 0.05
+                WHERE
+                ltk.log_tindakan_id = $request->log_tindakan_id
+                AND ltk.deleted_at IS NULL;");
 
             // simpan data total cost
             $total_cost = LogTindakan::where('log_type', '=', $data->log_type)

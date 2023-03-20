@@ -45,7 +45,7 @@
     @include('pages.tindakan.form_tindakan',
       [
         'log_type'        => $riwayatPasien->log_type,
-        'RiwayatId'       => $riwayatPasien->id,
+        'riwayatId'       => $riwayatPasien->id,
         'master_tarif_id' => $riwayatPasien->master_unit->tarif_jenis_id,
         'status'          => $status
       ]

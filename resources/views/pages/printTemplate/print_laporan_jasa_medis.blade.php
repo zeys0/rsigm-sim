@@ -25,8 +25,8 @@
             $PPh            = 0;
             $grandTotal     = 0;
 
-            $subTotal       = $subTotal + $data->jasa_medis2;
-            $totalSebelumPPh= $totalSebelumPPh + $data->jasa_medis2;
+            $subTotal       = $subTotal + $data->total_jasa_medis;
+            $totalSebelumPPh= $totalSebelumPPh + $data->total_jasa_medis;
             $DPP            = $totalSebelumPPh / 2;
             $PPh            = $PPh + $data->pph_rp;
             $grandTotal     = $totalSebelumPPh - $PPh;
@@ -103,7 +103,7 @@
                     <td style="text-align: center; border: 1px solid black; width:80px;">{{ $data->nomor_rm }}</td>
                     <td style="border: 1px solid black; width:165px;">{{ $data->nama }}</td>
                     <td style="border: 1px solid black; width:235px;;">{{ $data->nama_tindakan }} (*{{ $data->jumlah }})</td>
-                    <td style="text-align: right; border: 1px solid black; width:70px;">{{ number_format($data->jasa_medis2) }}</td>
+                    <td style="text-align: right; border: 1px solid black; width:70px;">{{ number_format($data->total_jasa_medis) }}</td>
                 </tr>
     @elseif ($dokter<>$data->dokter)
                 <tr>
@@ -178,8 +178,8 @@
             $PPh            = 0;
             $grandTotal     = 0;
 
-            $subTotal       = $subTotal + $data->jasa_medis2;
-            $totalSebelumPPh= $totalSebelumPPh + $data->jasa_medis2;
+            $subTotal       = $subTotal + $data->total_jasa_medis;
+            $totalSebelumPPh= $totalSebelumPPh + $data->total_jasa_medis;
             $DPP            = $totalSebelumPPh / 2;
             $PPh            = $PPh + $data->pph_rp;
             $grandTotal     = $totalSebelumPPh - $PPh;
@@ -257,12 +257,12 @@
                     <td style="text-align: center; border: 1px solid black; width:80px;">{{ $data->nomor_rm }}</td>
                     <td style="border: 1px solid black; width:165px;">{{ $data->nama }}</td>
                     <td style="border: 1px solid black; width:235px;;">{{ $data->nama_tindakan }} (*{{ $data->jumlah }})</td>
-                    <td style="text-align: right; border: 1px solid black; width:70px;">{{ number_format($data->jasa_medis2) }}</td>
+                    <td style="text-align: right; border: 1px solid black; width:70px;">{{ number_format($data->total_jasa_medis) }}</td>
                 </tr>
     @else
         @php
             $nomor++;
-            $totalSebelumPPh= $totalSebelumPPh + $data->jasa_medis2;
+            $totalSebelumPPh= $totalSebelumPPh + $data->total_jasa_medis;
             $DPP            = $totalSebelumPPh / 2;
             $PPh            = $PPh + $data->pph_rp;
             $grandTotal     = $totalSebelumPPh - $PPh;
@@ -275,7 +275,7 @@
             </table>
             @php
                 $periode = substr($data->tanggal, 0, 7);
-                $subTotal       = $data->jasa_medis2;
+                $subTotal       = $data->total_jasa_medis;
             @endphp
             <table cellpadding="0" cellspacing="0" style="margin-bottom: 10px;">
                 <tr>
@@ -295,11 +295,11 @@
                     <td style="text-align: center; border: 1px solid black; width:80px;">{{ $data->nomor_rm }}</td>
                     <td style="border: 1px solid black; width:165px;">{{ $data->nama }}</td>
                     <td style="border: 1px solid black; width:235px;;">{{ $data->nama_tindakan }} (*{{ $data->jumlah }})</td>
-                    <td style="text-align: right; border: 1px solid black; width:70px;">{{ number_format($data->jasa_medis2) }}</td>
+                    <td style="text-align: right; border: 1px solid black; width:70px;">{{ number_format($data->total_jasa_medis) }}</td>
                 </tr>
         @else
             @php
-                $subTotal       = $subTotal + $data->jasa_medis2;
+                $subTotal       = $subTotal + $data->total_jasa_medis;
             @endphp
             <tr>
                 <td style="text-align: center; border: 1px solid black; width:20px;">{{ $nomor }}</td>
@@ -307,7 +307,7 @@
                 <td style="text-align: center; border: 1px solid black; width:80px;">{{ $data->nomor_rm }}</td>
                 <td style="border: 1px solid black; width:165px;">{{ $data->nama }}</td>
                 <td style="border: 1px solid black; width:235px;;">{{ $data->nama_tindakan }} (*{{ $data->jumlah }})</td>
-                <td style="text-align: right; border: 1px solid black; width:70px;">{{ number_format($data->jasa_medis2) }}</td>
+                <td style="text-align: right; border: 1px solid black; width:70px;">{{ number_format($data->total_jasa_medis) }}</td>
             </tr>
         @endif
     @endif
