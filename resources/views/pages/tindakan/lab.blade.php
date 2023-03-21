@@ -24,8 +24,6 @@
                                   <th style="text-align: center; vertical-align: middle;">Kode</th>
                                   <th style="text-align: center; vertical-align: middle;">Nama</th>
                                   <th style="text-align: center; vertical-align: middle;">Anastesi</th>
-                                  <th style="text-align: center; vertical-align: middle;">DSC Cost</th>
-                                  <th style="text-align: center; vertical-align: middle;">Harga Lab</th>
                                   <th style="text-align: center; vertical-align: middle;">Harga</th>
                                   <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i></th>
                               </tr>
@@ -61,16 +59,14 @@
             columns: [
                 { data: 'DT_RowIndex', class: 'text-center nowrap', width: '20px', orderable: false, searchable: false },
                 { data: 'kode_tindakan', class: 'nowrap' },
-                { data: 'tindakan', class: 'nowrap' },
-                { data: 'anastesi', class: 'text-center', width: '110px' },
-                { data: 'harga', class: 'text-center nowrap', width: '110px' },
-                { data: 'harga', class: 'text-center nowrap', width: '110px' },
-                { data: 'harga', class: 'text-center nowrap', width: '110px' }
+                { data: 'tindakan' },
+                { data: 'anastesi', class: 'text-center', width: '50px' },
+                { data: 'harga', class: 'text-center nowrap', width: '410px', orderable: false }
 
             ],
             "drawCallback": function (settings) {
-              // Here the response
-              var response = settings.json;
+
+
               $('.nowrap').css('white-space', 'nowrap')
           },
         });
