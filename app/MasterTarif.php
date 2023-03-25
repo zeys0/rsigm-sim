@@ -16,6 +16,8 @@ class MasterTarif extends Model
         'tarif_jenis_id',
         'fixed_cost',
         'variable_cost',
+        'dsc_cost',
+        'lab_cost',
         'total_cost',
         'laba',
         'harga_jual',

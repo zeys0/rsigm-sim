@@ -292,6 +292,8 @@ Route::group(
                                 Route::post('hapus', 'TindakanController@hapus');
                                 Route::get('data', 'TindakanController@data');
                                 Route::get('data-tarif', 'TindakanController@dataTarif');
+                                Route::get('lab', 'TindakanController@lab');
+                                Route::get('lab/data', 'TindakanController@labData');
                             }
                         );
 
