@@ -18,7 +18,7 @@ class DatatableService
     public function logTransaction($data, Closure $urlClosure)
     {
         $datatable = Datatables::of($data);
-        
+
         return $datatable
             ->addColumn(
                 'created_at',
@@ -32,6 +32,16 @@ class DatatableService
                     return  '<a href="'.$urlClosure($datum).'" class="btn btn-xs btn-round btn-success">
                             <i class="la flaticon-search-2"></i>
                         </a>';
+                }
+            )
+            ->addColumn(
+                'dokter',
+                function ($datum) {
+                    if (empty($datum->dokter_id)) {
+                        return "-";
+                    } else {
+                        return $datum->dokter->name;
+                    }
                 }
             )
             ->addIndexColumn()
