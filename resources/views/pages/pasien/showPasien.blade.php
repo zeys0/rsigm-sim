@@ -106,6 +106,27 @@
             </div>
         </div>
     </div>
+    <div class="card">
+      <div class="card-body">
+        <h2>
+            <b>Riwayat Perawatan </b>
+        </h2>
+        <div class="table-responsive">
+            <table id="tabel-data" class="display table table-striped table-bordered" style="width:100%;">
+                <thead>
+                    <tr>
+                        <th style="text-align: center; vertical-align: middle; white-space: nowrap;">No</th>
+                        <th style="text-align: center; vertical-align: middle;">Tanggal Masuk</th>
+                        <th style="text-align: center; vertical-align: middle;">Tanggal Keluar</th>
+                        <th style="text-align: center; vertical-align: middle;">Diagnosa</th>
+                        <th style="text-align: center; vertical-align: middle;">Dokter</th>
+                        <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i></th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+      </div>
+    </div>
 </div>
 <div class="flashdata-success" data-flashdata="{{Session::get('success')}}"></div>
 <div class="flashdata-failed" data-flashdata="{{Session::get('failed')}}"></div>
@@ -113,6 +134,7 @@
 @push('javascript')
 <script>
     $(document).ready(function () {
+        refresh_data()
         var today = new Date();
         var tgl = "{{ $pasien->tanggal_lahir }}";
         tglLahir = new Date(tgl);
@@ -121,7 +143,7 @@
         );
         $("#usia").html(age + " Tahun");
 
-        @if($pasien->kecamatan_id != null) 
+        @if($pasien->kecamatan_id != null)
             $("#alamat").html(
                 "{{ $pasien->kelurahan_nama }}, " +
                 "{{ $pasien->kecamatan_nama }}, " +
@@ -152,6 +174,40 @@
                 }
             });
         @endif
+
+        function refresh_data() {
+          tabel = $('#tabel-data').DataTable({
+              destroy: true,
+              paginate: true,
+              info: true,
+              sort: true,
+              processing: true,
+              serverSide: true,
+              order: [ [1, 'desc'] ],
+              ajax: {
+                  headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+                  url: "{{ action('PasienController@dataRiwayatPerawatan') }}",
+                  method: 'POST',
+                  data: {
+                      'pasien_id': "{{ $pasien->id }}",
+                  },
+              },
+              columns: [
+                  { data: 'DT_RowIndex', class: 'text-center nowrap', width: '20px', orderable: false, searchable: false },
+                  { data: 'tanggal_mulai', class: 'text-center nowrap' },
+                  { data: 'tanggal_keluar', class: 'text-center nowrap' },
+                  { data: 'diagnosa', class: 'text-center nowrap', width: '110px' },
+                  { data: 'dokter', class: 'text-center nowrap', width: '110px' },
+                  { data: 'action', class: 'text-center nowrap' },
+
+              ],
+              "drawCallback": function (settings) {
+                // Here the response
+                var response = settings.json;
+                $('.nowrap').css('white-space', 'nowrap')
+            },
+          });
+        }
     });
 </script>
 @endpush
