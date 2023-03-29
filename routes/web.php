@@ -259,6 +259,7 @@ Route::group(
                                 Route::post('dataPasien', 'PasienController@dataListPasien');
                                 Route::post('updateAlergi', 'PasienController@updateAlergi');
                                 Route::get('getPasien', 'PasienController@getPasien');
+                                Route::post('dataPerawatan', 'PasienController@dataRiwayatPerawatan');
                             }
                         );
 
