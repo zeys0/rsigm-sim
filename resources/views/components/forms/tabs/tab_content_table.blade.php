@@ -47,13 +47,14 @@
         'log_type'        => $riwayatPasien->log_type,
         'RiwayatId'       => $riwayatPasien->id,
         'master_tarif_id' => $riwayatPasien->master_unit->tarif_jenis_id,
-        'status'          => $status
+        'status'          => $status,
+        'data'            => $data
       ]
     )
     @include('components.forms.dynamic_table',
       [
         'headerTable' => $headerTable,
-        'data' => $data,
+        'data' => $dataTindakan,
         'status' => $status
       ]
     )
