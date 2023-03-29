@@ -57,7 +57,7 @@ class PendaftaranTmpController extends Controller
                 'note'      => ''
             );
         } else {
-            if (empty($request->nik_pasien)) { 
+            if (empty($request->nik_pasien)) {
                 $response = array(
                     'status'    => false,
                     'message'   => 'Mohon masukan nomor identitas anda',
@@ -84,7 +84,7 @@ class PendaftaranTmpController extends Controller
                         'pendidikan_id'     => $request->pendidikan_id
                     ]
                 );
-    
+
                 $pendaftaranTemp = LogPendaftaranTemp::create(
                     [
                         'nomor_pendaftaran' => $this->createNomorPendaftaran(),
@@ -95,7 +95,7 @@ class PendaftaranTmpController extends Controller
                         'unit_id'           => $request->unit_id
                     ]
                 );
-    
+
                 $response = array(
                     'status'    => true,
                     'message'   => 'Pendaftaran sukses.',
@@ -171,7 +171,7 @@ class PendaftaranTmpController extends Controller
         if ($request->ajax()) {
             if ($request->tanggal_awal_online != '' && $request->tanggal_akhir_online != '') {
                 $dataPendaftaranOnline = LogPendaftaranTemp::where(DB::raw('LEFT(datetime, 10)'), '>=', date('Y-m-d', strtotime($request->tanggal_awal_online)))
-                    ->where(DB::raw('LEFT(datetime, 10)'), '<=', date('Y-m-d', strtotime($request->tanggal_akhir_online))) 
+                    ->where(DB::raw('LEFT(datetime, 10)'), '<=', date('Y-m-d', strtotime($request->tanggal_akhir_online)))
                     ->where('deleted_at', '=', null)->get();
             } else {
                 $today = Carbon::now();
@@ -179,7 +179,7 @@ class PendaftaranTmpController extends Controller
                     ->whereMonth('datetime', '=', $today->month)
                     ->whereDay('datetime', '=', $today->day)
                     ->where('deleted_at', '=', null)->get();
-            } 
+            }
             return Datatables::of($dataPendaftaranOnline)
                 ->addColumn(
                     'action',
