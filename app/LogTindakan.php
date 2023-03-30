@@ -47,6 +47,11 @@ class LogTindakan extends Model
 
     protected $appends = ['profit_center', 'dokter_id'];
 
+    public function tindakan_dental()
+    {
+        return $this->hasMany('App\LogTindakanDental', 'log_tindakan_id', 'id');
+    }
+
     public function tindakan_karyawan()
     {
         return $this->hasMany('App\LogTindakanKaryawan', 'log_tindakan_id', 'id');
