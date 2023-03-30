@@ -17,7 +17,8 @@
           @include('components.forms.tabs.tab_content_table', [
             'tab' => $tab['content'],
             'tabIndex' => $loop->index,
-            'data' => $dataTindakan,
+            'data' => $data,
+            'dataTindakan' => $dataTindakan,
             'status' => $riwayatPasien['status']
           ])
         @elseif ($tab['type'] == 'odontogram')

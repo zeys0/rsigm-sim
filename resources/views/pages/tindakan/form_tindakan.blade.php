@@ -45,7 +45,7 @@
                 <div style="flex-grow: 2; flex-basis: 5em; padding-right: 5px;">
                     <select id="tenaga_medis_id-{{$riwayatPasien->id}}" name="tenaga_medis_id[]" class="form-control input-full select2 tindakan tenaga-medis-utama-{{$riwayatPasien->id}}" style="width: 100%;display:block;" required onchange="spesialis{{$riwayatId}}(this);">
                         @foreach($tenagaMedisList as $medis)
-                            <option value="{{ $medis->id }}"> {{ $medis->name }} </option>
+                            <option value="{{ $medis->id }}" {{ $medis->id == $data['dokter_id'] ? 'selected' : '' }}> {{ $medis->name }} </option>
                         @endforeach
                     </select>
                 </div>

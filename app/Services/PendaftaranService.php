@@ -526,7 +526,7 @@ class PendaftaranService
             DB::commit();
         } catch (\Exception $e) {
             DB::rollback();
-            return $e->getMessage();
+            return false;
         }
 
         return $pendaftaranId;
@@ -639,10 +639,10 @@ class PendaftaranService
 
         $checkPasien = LogPendaftaran::where('pasien_id', $pasienId)->count();
         if ($checkPasien > 1) {
-            $tarifPendaftaran = MasterTindakan::where('tindakan', 'Tarif Pasien Lama')->first();
+            $tarifPendaftaran = MasterTindakan::where('id', PendaftaranService::TARIF_PASIEN_LAMA_ID)->first();
             $this->logPendaftaranRepository->tarifPendaftaran($pendaftaranId, $pasienId, $tarifPendaftaran, Auth::user()->id);
         } else {
-            $tarifPendaftaran = MasterTindakan::where('tindakan', 'Tarif Pasien Baru')->first();
+            $tarifPendaftaran = MasterTindakan::where('id', PendaftaranService::TARIF_PASIEN_BARU_ID)->first();
             $this->logPendaftaranRepository->tarifPendaftaran($pendaftaranId, $pasienId, $tarifPendaftaran, Auth::user()->id);
         }
 
