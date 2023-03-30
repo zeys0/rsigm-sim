@@ -81,17 +81,34 @@
                                 </div>
                             </div>
                             <div class="form-group row align-items-center">
+                              <label class="col-md-2" style="text-align: left;">Tindakan Lab</label>
+                              <div class="col-md-10">
+                                <div class="form-check" style="justify-content: left;">
+                                  <label class="form-radio-label">
+                                    <input class="form-radio-input ignore" type="radio" name="tindakan_lab"
+                                      value="1" required data-parsley-errors-messages-disabled onchange="isTindakanLab(this)">
+                                    <span class="form-radio-sign"> &nbsp;&nbsp;Ya</span>
+                                  </label>
+                                  <label class="form-radio-label">
+                                    <input class="form-radio-input ignore" type="radio" name="tindakan_lab"
+                                      value="0" required data-parsley-errors-messages-disabled checked onchange="isTindakanLab(this)">
+                                    <span class="form-radio-sign"> &nbsp;&nbsp;Tidak</span>
+                                  </label>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="form-group row align-items-center">
                               <label class="col-md-2" style="text-align: left;">Anastesi</label>
                               <div class="col-md-10">
                                 <div class="form-check" style="justify-content: left;">
                                   <label class="form-radio-label">
                                     <input class="form-radio-input ignore" type="radio" name="anastesi"
-                                      value="1" required data-parsley-errors-messages-disabled>
+                                      value="1" required data-parsley-errors-messages-disabled onchange="isAnastesi(this)">
                                     <span class="form-radio-sign"> &nbsp;&nbsp;Ya</span>
                                   </label>
                                   <label class="form-radio-label">
                                     <input class="form-radio-input ignore" type="radio" name="anastesi"
-                                      value="0" required data-parsley-errors-messages-disabled checked>
+                                      value="0" required data-parsley-errors-messages-disabled checked onchange="isAnastesi(this)">
                                     <span class="form-radio-sign"> &nbsp;&nbsp;Tidak</span>
                                   </label>
                                 </div>
@@ -122,6 +139,54 @@
                                             <input type="number" name="fixed" id="fixed_asli"
                                                 class="form-control required" placeholder="Rp" value="0" hidden>
                                             <input type="text" id="fixed" class="form-control rupiah required"
+                                                placeholder="Rp" value="0" onkeyup="number_format();">
+                                        </div>
+                                    </div>
+                                    <!-- kondisi tarif/cost (dsc cost, lab cost)-->
+                                    <div class="form-group row align-items-center" id="variable_cost_element">
+                                      <div class="col-md-4">
+                                          <label for="variable">Variable Cost</label>
+                                      </div>
+                                      <div class="col-md-8">
+                                          <input type="number" name="variable" id="variable_asli"
+                                              class="form-control required" placeholder="Rp" value="0" hidden>
+                                          <input type="text" id="variable" class="form-control rupiah required"
+                                              placeholder="Rp" value="0" onkeyup="number_format();">
+                                      </div>
+                                    </div>
+                                    <!-- Tindakan lab cost -->
+                                    <div class="form-group row align-items-center" id="dsc_cost_element">
+                                      <div class="col-md-4">
+                                          <label for="dsc_cost">DSC Cost</label>
+                                      </div>
+                                      <div class="col-md-8">
+                                          <input type="number" name="dsc_cost" id="dsc_cost_asli"
+                                              class="form-control required" placeholder="Rp" value="0" hidden>
+                                          <input type="text" id="dsc_cost" class="form-control rupiah required"
+                                              placeholder="Rp" value="0" onkeyup="number_format();">
+                                      </div>
+                                    </div>
+                                    <div class="form-group row align-items-center" id="lab_cost_element">
+                                      <div class="col-md-4">
+                                          <label for="lab_cost">Lab Cost</label>
+                                      </div>
+                                      <div class="col-md-8">
+                                          <input type="number" name="lab_cost" id="lab_cost_asli"
+                                              class="form-control required" placeholder="Rp" value="0" hidden>
+                                          <input type="text" id="lab_cost" class="form-control rupiah required"
+                                              placeholder="Rp" value="0" onkeyup="number_format();">
+                                      </div>
+                                    </div>
+                                    <!-- End tindakan lab cost -->
+                                    <!-- end kondisi tarif/cost -->
+                                    <div class="form-group row align-items-center">
+                                        <div class="col-md-4">
+                                            <label for="laba">Laba</label>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <input type="number" name="laba" id="laba_asli"
+                                                class="form-control required" placeholder="Rp" value="0" hidden>
+                                            <input type="text" id="laba" class="form-control rupiah required"
                                                 placeholder="Rp" value="0" onkeyup="number_format();">
                                         </div>
                                     </div>
@@ -162,28 +227,6 @@
                                 <div class="col">
                                     <div class="form-group row align-items-center">
                                         <div class="col-md-4">
-                                            <label for="variable">Variable Cost</label>
-                                        </div>
-                                        <div class="col-md-8">
-                                            <input type="number" name="variable" id="variable_asli"
-                                                class="form-control required" placeholder="Rp" value="0" hidden>
-                                            <input type="text" id="variable" class="form-control rupiah required"
-                                                placeholder="Rp" value="0" onkeyup="number_format();">
-                                        </div>
-                                    </div>
-                                    <div class="form-group row align-items-center">
-                                        <div class="col-md-4">
-                                            <label for="laba">Laba</label>
-                                        </div>
-                                        <div class="col-md-8">
-                                            <input type="number" name="laba" id="laba_asli"
-                                                class="form-control required" placeholder="Rp" value="0" hidden>
-                                            <input type="text" id="laba" class="form-control rupiah required"
-                                                placeholder="Rp" value="0" onkeyup="number_format();">
-                                        </div>
-                                    </div>
-                                    <div class="form-group row align-items-center">
-                                        <div class="col-md-4">
                                             <label for="medis">Jasa Medis</label>
                                         </div>
                                         <div class="col-md-8">
@@ -191,6 +234,44 @@
                                                 class="form-control required" placeholder="Rp" value="0" hidden>
                                             <input type="text" id="medis" class="form-control rupiah required"
                                                 placeholder="Rp" value="0" onkeyup="number_format();">
+                                        </div>
+                                    </div>
+                                    <div class="form-group row align-items-center">
+                                        <div class="col-md-4">
+                                            <label for="jasmed_dokter_bedah">Dokter Bedah</label>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <input type="number" name="jasmed_dokter_bedah" id="jasmed_dokter_bedah_asli"
+                                                class="form-control required" placeholder="Rp" value="0" hidden>
+                                            <input type="text" id="jasmed_dokter_bedah" class="form-control rupiah required"
+                                                placeholder="Rp" value="0" disabled onkeyup="number_format();">
+                                        </div>
+                                    </div>
+                                    <div class="form-group row align-items-center">
+                                        <div class="col-md-4">
+                                            <label for="jasmed_dokter_anastesi">Dokter Anastesi</label>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <input type="number" name="jasmed_dokter_anastesi" id="jasmed_dokter_anastesi_asli"
+                                                class="form-control required" placeholder="Rp" value="0" hidden>
+                                            <input type="text" id="jasmed_dokter_anastesi" class="form-control rupiah required"
+                                                placeholder="Rp" value="0" disabled onkeyup="number_format();">
+                                        </div>
+                                    </div>
+                                    <div class="form-group row align-items-center">
+                                        <div class="col-md-4">
+                                            <label for="jasmed_perawat_anastesi">Perawat Anastesi</label>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <input type="number" name="jasmed_perawat_anastesi" id="jasmed_perawat_anastesi_asli"
+                                                class="form-control required" placeholder="Rp" value="0" hidden>
+                                            <input type="text" id="jasmed_perawat_anastesi" class="form-control rupiah required"
+                                                placeholder="Rp" value="0" disabled onkeyup="number_format();">
+                                        </div>
+                                    </div>
+                                    <div class="form-group row align-items-center">
+                                        <div class="col-md-4" style="height: calc(2.5rem + 2px);">
+
                                         </div>
                                     </div>
                                     <div class="form-group row align-items-center">
@@ -385,6 +466,17 @@
             let kode = $(this).data('kode');
             let harga = $(this).data('harga');
             let anastesi = $(this).data('anastesi');
+            <!-- Jika tindakan yang akan diubah adalah tindakan lab -->
+            let tindakanLab = $(this).data('tindakan_lab');
+            if(tindakanLab === 1){
+              $('#variable').prop('disabled', true)
+              $('#dsc_cost').prop('disabled', false)
+              $('#lab_cost').prop('disabled', false)
+            } else if(tindakanLab === 0) {
+              $('#dsc_cost').prop('disabled', true)
+              $('#lab_cost').prop('disabled', true)
+              $('#variable').prop('disabled', false)
+            }
 
             $('#header-modal').css('background-color', '#FFAD46');
             $('#header-modal').css('color', '#fff');
@@ -397,7 +489,8 @@
             $('#tindakan').val(tindakan);
             $('#kode').val(kode);
             $('#id').val(id);
-            $('input:radio[name=anastesi][value=' + anastesi + ']').prop('checked', true);
+            $('input:radio[name=anastesi][value=' + anastesi + ']').prop('checked', true).trigger('change');
+            $('input:radio[name=tindakan_lab][value=' + tindakanLab + ']').prop('checked', true).trigger('change');
             emptyInput();
             $('#tindakanModal').modal('show');
             $('#kode').focus();
@@ -582,14 +675,18 @@
         });
 
         $(document).on('click', '.btn-ubah', function () {
-
             let tarifId = $(this).data('id');
             let fixed = $(this).data('fixed');
             let variable = $(this).data('variable');
+            let dscCost = $(this).data('dsc-cost');
+            let labCost = $(this).data('lab-cost');
             let total = $(this).data('total');
             let laba = $(this).data('laba');
             let hargaJual = $(this).data('harga');
             let jasaMedis = $(this).data('medis');
+            let jasmedDokterBedah = $(this).data('jasmed-dokter-bedah');
+            let jasmedDokterAnastesi = $(this).data('jasmed-dokter-anastesi');
+            let jasmedPerawatAnastesi = $(this).data('jasmed-perawat-anastesi');
             let tarif = $(this).data('tarif');
             let tarifPembulatan = $(this).data('tarif-pembulatan');
 
@@ -599,6 +696,10 @@
             $('#fixed_asli').val(fixed);
             $('#variable').val(numeral($(this).data('variable')).format('0,0'));
             $('#variable_asli').val(variable);
+            $('#dsc_cost').val(numeral($(this).data('dsc-cost')).format('0,0'));
+            $('#dsc_cost_asli').val(dscCost);
+            $('#lab_cost').val(numeral($(this).data('lab-cost')).format('0,0'));
+            $('#lab_cost_asli').val(labCost);
             $('#total').val(numeral($(this).data('total')).format('0,0'));
             $('#total_asli').val(total);
             $('#laba').val(numeral($(this).data('laba')).format('0,0'));
@@ -607,6 +708,12 @@
             $('#harga_asli').val(hargaJual);
             $('#medis').val(numeral($(this).data('medis')).format('0,0'));
             $('#medis_asli').val(jasaMedis);
+            $('#jasmed_dokter_bedah').val(numeral(jasmedDokterBedah).format('0,0'));
+            $('#jasmed_dokter_bedah_asli').val(jasmedDokterBedah);
+            $('#jasmed_dokter_anastesi').val(numeral(jasmedDokterAnastesi).format('0,0'));
+            $('#jasmed_dokter_anastesi_asli').val(jasmedDokterAnastesi);
+            $('#jasmed_perawat_anastesi').val(numeral(jasmedPerawatAnastesi).format('0,0'));
+            $('#jasmed_perawat_anastesi_asli').val(jasmedPerawatAnastesi);
             $('#tarif').val(numeral($(this).data('tarif')).format('0,0'));
             $('#tarif_asli').val(tarif);
             $('#pembulatan').val(numeral($(this).data('tarif-pembulatan')).format('0,0'));
@@ -631,27 +738,90 @@
         })
     });
 
+    function isAnastesi(a) {
+      if ($(a).val() == '1') {
+            $('#medis').attr('disabled', 'disabled');
+            $('#jasmed_dokter_bedah').removeAttr('disabled');
+            $('#jasmed_dokter_anastesi').removeAttr('disabled');
+            $('#jasmed_perawat_anastesi').removeAttr('disabled');
+        } else {
+            $('#medis').removeAttr('disabled');
+            $('#jasmed_dokter_bedah').val(0);
+            $('#jasmed_dokter_anastesi').val(0);
+            $('#jasmed_perawat_anastesi').val(0);
+            $('#jasmed_dokter_bedah_asli').val(0);
+            $('#jasmed_dokter_anastesi_asli').val(0);
+            $('#jasmed_perawat_anastesi_asli').val(0);
+            $('#jasmed_dokter_bedah').attr('disabled', 'disabled');
+            $('#jasmed_dokter_anastesi').attr('disabled', 'disabled');
+            $('#jasmed_perawat_anastesi').attr('disabled', 'disabled');
+        }
+    }
+
+    function isTindakanLab(t) {
+      if($(t).val() == '1'){
+        $('#variable').prop('disabled', true)
+        $('#dsc_cost').prop('disabled', false)
+        $('#lab_cost').prop('disabled', false)
+      } else {
+        $('#dsc_cost').prop('disabled', true)
+        $('#lab_cost').prop('disabled', true)
+        $('#variable').prop('disabled', false)
+      }
+    }
+
     function number_format() {
         // $('#harga_asli').val(numeral($('#harga').val()).value());
         $('#fixed_asli').val(numeral($('#fixed').val()).value());
         $('#variable_asli').val(numeral($('#variable').val()).value());
+        $('#dsc_cost_asli').val(numeral($('#dsc_cost').val()).value());
+        $('#lab_cost_asli').val(numeral($('#lab_cost').val()).value());
         // $('#total_asli').val(numeral($('#total').val()).value());
         $('#laba_asli').val(numeral($('#laba').val()).value());
         $('#medis_asli').val(numeral($('#medis').val()).value());
+        $('#jasmed_dokter_bedah_asli').val(numeral($('#jasmed_dokter_bedah').val()).value());
+        $('#jasmed_dokter_anastesi_asli').val(numeral($('#jasmed_dokter_anastesi').val()).value());
+        $('#jasmed_perawat_anastesi_asli').val(numeral($('#jasmed_perawat_anastesi').val()).value());
         // $('#tarif_asli').val(numeral($('#tarif').val()).value());
         // $('#pembulatan_asli').val(numeral($('#pembulatan').val()).value());
+        jasaMedis();
         totalCost();
         hargaAsli();
         tarifAsli();
         tarifPembulatan();
     };
 
+    function jasaMedis() {
+      if ($('#medis').is('[disabled=disabled]')) {
+        var jasmedDokterBedah = parseInt($('#jasmed_dokter_bedah_asli').val());
+        var jasmedDokterAnastesi = parseInt($('#jasmed_dokter_anastesi_asli').val());
+        var jasmedPerawatAnastesi = parseInt($('#jasmed_perawat_anastesi_asli').val());
+        var medisAsli = (jasmedDokterBedah + jasmedDokterAnastesi + jasmedPerawatAnastesi);
+        $('#medis_asli').val(medisAsli);
+        $('#medis').val(numeral(medisAsli).format('0,0'));
+      }
+    }
+
     function totalCost() {
         var fixedAsli = parseInt($('#fixed_asli').val());
-        var variableAsli = parseInt($('#variable_asli').val());
-        var totalAsli = (fixedAsli + variableAsli);
-        $('#total_asli').val(totalAsli);
-        $('#total').val(numeral(totalAsli).format('0,0'));
+        var tindakanLab = parseInt($('#tindakan-lab').val())
+        tindakanLab = parseInt($('input:radio[name=tindakan_lab]').val())
+
+        if(tindakanLab === 1){
+          var dscCostAsli = parseInt($('#dsc_cost_asli').val());
+          var labCostAsli = parseInt($('#lab_cost_asli').val());
+
+          var totalAsli = (fixedAsli + dscCostAsli + labCostAsli);
+          $('#total_asli').val(totalAsli);
+          $('#total').val(numeral(totalAsli).format('0,0'));
+        } else {
+          var variableAsli = parseInt($('#variable_asli').val());
+          var totalAsli = (fixedAsli + variableAsli);
+
+          $('#total_asli').val(totalAsli);
+          $('#total').val(numeral(totalAsli).format('0,0'));
+        }
+
     }
 
     function hargaAsli() {

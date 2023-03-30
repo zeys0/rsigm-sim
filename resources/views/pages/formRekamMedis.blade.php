@@ -82,7 +82,7 @@
                           @include('pages.tindakan.form_tindakan_v2',
                             [
                               'log_type'        => $logRekamMedis->tipe,
-                              'RiwayatId'       => $logRekamMedis->id,
+                              'riwayatId'       => $logRekamMedis->id,
                               'master_tarif_id' => $logRekamMedis->master_unit->tarif_jenis_id,
                               'status'          => $logRekamMedis->status,
                               'data'            => $logRekamMedis->tindakan,

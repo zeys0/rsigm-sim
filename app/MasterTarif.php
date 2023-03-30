@@ -16,15 +16,20 @@ class MasterTarif extends Model
         'tarif_jenis_id',
         'fixed_cost',
         'variable_cost',
+        'dsc_cost',
+        'lab_cost',
         'total_cost',
         'laba',
         'harga_jual',
         'jasa_medis',
+        'jasmed_dokter_bedah',
+        'jasmed_dokter_anastesi',
+        'jasmed_perawat_anastesi',
         'tarif',
         'tarif_pembulatan'
     ];
 
-    protected $hidden = [ 
+    protected $hidden = [
         'created_at',
         'updated_at',
         'deleted_at',

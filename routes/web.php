@@ -63,6 +63,19 @@ Route::group(
             }
         );
 
+        Route::prefix('rekapitulasi')->group(
+            function () {
+                Route::get('/pasien', 'RekapitulasiController@pasien');
+                Route::get('/pasien/to-excel', 'RekapitulasiController@exportRekapPasienToExcel');
+                Route::get('/omset', 'RekapitulasiController@omset');
+                Route::get('/10-penanganan-terbanyak', 'RekapitulasiController@penangananTerbanyak');
+                Route::post('/dataRekapPasien', 'RekapitulasiController@dataRekapPasien');
+                Route::post('/omset', 'RekapitulasiController@dataOmset');
+                Route::post('/10-penanganan-terbanyak', 'RekapitulasiController@dataPenangananTerbanyak');
+            }
+        );
+
+
         Route::prefix('master')->group(
             function () {
                 Route::get('optionPasien', 'SelectOptionController@dataPasienSelectOption');
@@ -246,6 +259,7 @@ Route::group(
                                 Route::post('dataPasien', 'PasienController@dataListPasien');
                                 Route::post('updateAlergi', 'PasienController@updateAlergi');
                                 Route::get('getPasien', 'PasienController@getPasien');
+                                Route::post('dataPerawatan', 'PasienController@dataRiwayatPerawatan');
                             }
                         );
 
@@ -279,6 +293,8 @@ Route::group(
                                 Route::post('hapus', 'TindakanController@hapus');
                                 Route::get('data', 'TindakanController@data');
                                 Route::get('data-tarif', 'TindakanController@dataTarif');
+                                Route::get('lab', 'TindakanController@lab');
+                                Route::get('lab/data', 'TindakanController@labData');
                             }
                         );
 

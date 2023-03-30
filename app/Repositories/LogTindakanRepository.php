@@ -114,22 +114,55 @@ class LogTindakanRepository
 
             if (isset($request->tenaga_medis_id) && isset($request->sebagai)) { //validasi rekam medis lab dental
                 if (!empty($request->tenaga_medis_id)) {
-                    for ($i=0; $i < count($request->tenaga_medis_id); $i++) {
-                        LogTindakanKaryawan::create(
-                            [
-                                'log_tindakan_id'   => $LogTindakanId,
-                                'karyawan_id'       => $request->tenaga_medis_id[$i],
-                                'sebagai'           => $request->sebagai[$i]
-                            ]
-                        );
+                    if($request->isAnastesi == 1) {
+                        for ($i=0; $i < count($request->tenaga_medis_id); $i++) {
+                            switch ($request->sebagai[$i]) {
+                                case 'Dokter Anastesi':
+                                    $jasmed = $infoTindakan->jasmed_dokter_anastesi;
+                                    break;
+                                case 'Perawat Anastesi':
+                                    $jasmed = $infoTindakan->jasmed_perawat_anastesi;
+                                    break;
+
+                                default:
+                                    $jasmed = $infoTindakan->jasmed_dokter_bedah;
+                                    break;
+                            }
+                            $pph = ($jasmed) / 2 * 0.05;
+                            LogTindakanKaryawan::create(
+                                [
+                                    'log_tindakan_id'   => $LogTindakanId,
+                                    'karyawan_id'       => $request->tenaga_medis_id[$i],
+                                    'sebagai'           => $request->sebagai[$i],
+                                    'total_jasa_medis'  => $jasmed,
+                                    'pph_rp'            => $pph
+                                ]
+                            );
+                        }
+                    } else {
+                        for ($i=0; $i < count($request->tenaga_medis_id); $i++) {
+                            $pph = ($infoTindakan->jasa_medis) / 2 * 0.05;
+                            LogTindakanKaryawan::create(
+                                [
+                                    'log_tindakan_id'   => $LogTindakanId,
+                                    'karyawan_id'       => $request->tenaga_medis_id[$i],
+                                    'sebagai'           => $request->sebagai[$i],
+                                    'total_jasa_medis'  => strpos($request->sebagai, "Dokter") ? $infoTindakan->jasa_medis : 0,
+                                    'pph_rp'            => strpos($request->sebagai, "Dokter") ? $pph : 0
+                                ]
+                            );
+                        }
                     }
                 }
             } elseif ($log_type == 'Radiologi') {
+                $pph = ($infoTindakan->jasa_medis) / 2 * 0.05;
                 LogTindakanKaryawan::create(
                     [
                         'log_tindakan_id'   => $LogTindakanId,
                         'karyawan_id'       => !empty($request->dokter_id) ? $request->dokter_id : null,
-                        'sebagai'           => 'Dokter Umum'
+                        'sebagai'           => 'Dokter Umum',
+                        'total_jasa_medis'  => $infoTindakan->jasa_medis,
+                        'pph_rp'            => $pph
                     ]
                 );
             }
@@ -284,9 +317,11 @@ class LogTindakanRepository
         try {
             LogTindakan::where('id', $id)->delete();
             LogTindakanDental::where('log_tindakan_id', $id)->delete();
-            $totalCost = LogTindakan::where('log_pendaftaran_id', $log_pendaftaran_id)->where('log_type', 'Radiologi')->sum('total_tarif');
+            LogTindakanKaryawan::where('log_tindakan_id', $id)->delete();
+            $logType = LogTindakan::where('id', $id)->withTrashed()->first()->log_type;
+            $totalCost = LogTindakan::where('log_pendaftaran_id', $log_pendaftaran_id)->where('log_type', $logType)->sum('total_tarif');
 
-            RiwayatPasien::where('log_pendaftaran_id', $log_pendaftaran_id)->where('log_type', 'Radiologi')->update(
+            RiwayatPasien::where('log_pendaftaran_id', $log_pendaftaran_id)->where('log_type', $logType)->update(
                 [
                     'total_cost' => $totalCost
                 ]
