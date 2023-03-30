@@ -16,7 +16,6 @@
       <input type="text" id="nama-tindakan" name="nama_tindakan" class="form-control input-full required" placeholder="Nama tindakan" />
     </div>
   </div>
-  <!-- tindakan dental -->
   <div class="form-group form-inline">
     <label class="col-form-label col-md-2 col-12" style="text-align: left;">Tindakan</label>
     <div class="col-md-10 col-12">
@@ -229,6 +228,9 @@
         $('#tindakan_id').replaceWith('<input type="text" id="nama_tindakan" name="tindakan[]" class="form-control input-full required" placeholder="Tindakan" style="font-weight: bold;"/>');
         $("#biaya-tindakan").attr("readonly", false).val(0);
         $("#jumlah-tindakan").val(1);
+        $("#nama-tindakan").val('');
+        $("#keterangan-tindakan").val('');
+        $("#informasi-biaya-tindakan").val('');
       } else {
         this.value = 0;
         $('#nama_tindakan').replaceWith('<select id="tindakan_id" name="tindakan_id[]" class="form-control input-full required select2" style="width: 100%;" onchange="spesialis()"> @foreach($tindakanList as $tindakanList1) <option value="{{ $tindakanList1->id }}">{{ $tindakanList1->tindakan }}</option> @endforeach </select> ')
@@ -236,6 +238,9 @@
         $("#biaya-tindakan").attr("readonly", true).val(0);
         $('#tindakan_id').val(null).trigger('change');
         $("#jumlah-tindakan").val(1);
+        $("#nama-tindakan").val('');
+        $("#keterangan-tindakan").val('');
+        $("#informasi-biaya-tindakan").val('');
         $('.select2').select2({
           placeholder: {
             text: 'Select an option',
