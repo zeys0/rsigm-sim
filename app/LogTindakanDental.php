@@ -37,14 +37,4 @@ class LogTindakanDental extends Model
         'total_tarif'
     ];
 
-    // public function tindakan_karyawan()
-    // {
-    //     return $this->hasMany('App\LogTindakanKaryawan', 'log_tindakan_id', 'id');
-    // }
-
-    // public function klinik_integrasi()
-    // {
-    //     return $this->belongsTo('App\LogKlinikIntegrasi', 'log_id', 'id');
-    // }
-
 }
