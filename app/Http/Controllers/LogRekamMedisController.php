@@ -12,6 +12,7 @@ use App\MasterUnit;
 use App\RiwayatPasien;
 use App\LogFarmasi;
 use App\LogTindakan;
+use App\LogTindakanDental;
 use App\LogTindakanKaryawan;
 use App\LogOdontogram;
 use App\LogOdontogramDetail;
@@ -229,34 +230,62 @@ class LogRekamMedisController extends Controller
                         $createTindakan = $logTindakanRepository->simpanTindakan($request, 'Rekam Medis', 'log_rekam_medis', $request->rekam_medis_id);
 
                     } else {
-                        $LogTindakanId = LogTindakan::create(
-                            [
-                                'log_type'          => 'Rekam Medis',
-                                'log_table'         => 'log_rekam_medis',
-                                'log_pendaftaran_id'=> $request->log_pendaftaran_id,
-                                'log_id'            => $request->rekam_medis_id,
-                                'pasien_id'         => $request->pasien_id,
-                                'tindakan_id'       => $request->tindakan_id,
-                                'tarif_jenis_id'    => 6,
-                                'keterangan'        => $request->keterangan_tindakan,
-                                'nama_tindakan'     => $request->nama_tindakan,
-                                'nama_tarif_jenis'  => 'Tarif Dental',
-                                'tarif'             => $request->biaya_tindakan,
-                                'tarif_pembulatan'  => $request->biaya_tindakan,
-                                'jumlah'            => $request->jumlah,
-                                'total_tarif'       => $request->biaya_tindakan,
-                                'user_id'           => Auth::user()->id
-                            ]
-                        )->id;
+                        if (isset($request->tindakan_id)) {
+                            $createTindakan = $logTindakanRepository->simpanTindakanDental($request, 'Rekam Medis', 'log_rekam_medis', $request->rekam_medis_id);
+                        } else {
+                            $biaya_tindakan = 0;
+                            $jumlah_tindakan = 0;
 
-                        // simpan data total cost
-                        $total_cost = LogTindakan::where('log_type', '=', 'Rekam Medis')->where('log_id', '=', $request->rekam_medis_id)->sum('total_tarif');
-                        LogRekamMedis::where('id', '=', $request->rekam_medis_id)
-                        ->update(
-                            [
-                                'total' => $total_cost
-                            ]
-                        );
+                            foreach ($request->biaya_tindakan as $biaya) {
+                                $biaya_tindakan += $biaya;
+                            }
+
+                            foreach ($request->jumlah as $jml_tindakan) {
+                                $jumlah_tindakan += $jml_tindakan;
+                            }
+
+                            $LogTindakanId = LogTindakan::create(
+                                [
+                                    'log_type'          => 'Rekam Medis',
+                                    'log_table'         => 'log_rekam_medis',
+                                    'log_pendaftaran_id'=> $request->log_pendaftaran_id,
+                                    'log_id'            => $request->rekam_medis_id,
+                                    'pasien_id'         => $request->pasien_id,
+                                    'tindakan_id'       => $request->tindakan_id,
+                                    'tarif_jenis_id'    => 6,
+                                    'keterangan'        => $request->keterangan_tindakan,
+                                    'nama_tindakan'     => $request->nama_tindakan,
+                                    'nama_tarif_jenis'  => 'Tarif Dental',
+                                    'tarif'             => $biaya_tindakan,
+                                    'tarif_pembulatan'  => $biaya_tindakan,
+                                    'jumlah'            => $jumlah_tindakan,
+                                    'total_tarif'       => $biaya_tindakan,
+                                    'user_id'           => Auth::user()->id
+                                ]
+                            )->id;
+
+                            foreach ($request->tindakan as $key => $nama_tindakan) {
+                                $LogTindakanDental = LogTindakanDental::create(
+                                    [
+                                        'log_tindakan_id'   => $LogTindakanId,
+                                        'nama_tindakan'     => $nama_tindakan,
+                                        'jumlah'            => $request->jumlah[$key],
+                                        'tarif'             => $request->biaya_tindakan[$key],
+                                        'tarif_pembulatan'  => $request->biaya_tindakan[$key],
+                                        'total_tarif'       => $request->biaya_tindakan[$key]
+                                    ]
+                                );
+                            }
+
+                            // simpan data total cost
+                            $total_cost = LogTindakan::where('log_type', '=', 'Rekam Medis')->where('log_id', '=', $request->rekam_medis_id)->sum('total_tarif');
+                            LogRekamMedis::where('id', '=', $request->rekam_medis_id)
+                            ->update(
+                                [
+                                    'total' => $total_cost
+                                ]
+                            );
+                        }
                     }
                 }
 
