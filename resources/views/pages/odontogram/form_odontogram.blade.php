@@ -632,10 +632,12 @@
 
   @foreach($dataOdontogram as $dataOdontogram2)
     @if (!empty($dataOdontogram2->tindakan_id))
-      @if ($dataOdontogram2->tindakan->simbol_odontogram=='Cabut')
-        tag_odontogram_id_cabut{{$riwayatPasien->id}}('{{ $dataOdontogram2->posisi_gigi }}');
-      @else
-        tag_odontogram_id_terapi{{$riwayatPasien->id}}('{{ $dataOdontogram2->posisi_gigi }}');
+      @if($dataOdontogram2->tindakan != null)
+        @if ($dataOdontogram2->tindakan->simbol_odontogram=='Cabut')
+          tag_odontogram_id_cabut{{$riwayatPasien->id}}('{{ $dataOdontogram2->posisi_gigi }}');
+        @else
+          tag_odontogram_id_terapi{{$riwayatPasien->id}}('{{ $dataOdontogram2->posisi_gigi }}');
+        @endif
       @endif
     @else
       tag_odontogram_id{{$riwayatPasien->id}}('{{ $dataOdontogram2->posisi_gigi }}');

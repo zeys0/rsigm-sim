@@ -465,8 +465,6 @@
                                 title: response.message,
                                 type: 'error',
                                 icon: 'error'
-                            }).then((Confirm) => {
-                                location.reload();
                             });
                         }
                     }
