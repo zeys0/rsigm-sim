@@ -201,6 +201,8 @@ class LogLabDentalRepository implements LogRepository
         $information_json = json_decode($data->information, true);
         if (isset($information_json['type_of_work_deskripsi_singkat'])) {
             return $information_json['type_of_work_deskripsi_singkat'];
+        } else if (isset($information_json['form_order_keterangan'])) {
+            return $information_json['form_order_keterangan'];
         } else {
             return '';
         }

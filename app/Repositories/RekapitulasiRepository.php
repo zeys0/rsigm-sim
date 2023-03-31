@@ -83,7 +83,7 @@ class RekapitulasiRepository {
                             LEFT JOIN log_tindakan ON log_tindakan.tindakan_id=master_tindakan.id
                             WHERE master_tindakan.tindakan != 'Pendaftaran Pasien Lama'
                                 AND master_tindakan.tindakan != 'Pendaftaran Pasien Baru'
-                            GROUP BY master_tindakan.id
+                            GROUP BY master_tindakan.tindakan
                             ORDER BY jumlah_tindakan DESC
                             LIMIT " . $limit . "";
         } else {
@@ -95,7 +95,7 @@ class RekapitulasiRepository {
                                     AND LEFT(log_tindakan.created_at, 10)<='$tanggal_akhir'
                             WHERE master_tindakan.tindakan != 'Pendaftaran Pasien Lama'
                                 AND master_tindakan.tindakan != 'Pendaftaran Pasien Baru'
-                            GROUP BY master_tindakan.id
+                            GROUP BY master_tindakan.tindakan
                             ORDER BY jumlah_tindakan DESC
                             LIMIT " . $limit . "";
         }
@@ -112,6 +112,7 @@ class RekapitulasiRepository {
                                 LEFT JOIN riwayat_pasien ON riwayat_pasien.unit_id=master_unit.id
                             AND riwayat_pasien.log_status='Done'
                             LEFT JOIN log_billing ON riwayat_pasien.log_pendaftaran_id=log_billing.log_pendaftaran_id
+                            WHERE master_unit.unit!='Billing'
                             GROUP BY master_unit.unit";
         } else {
             $sintaxQuery = "SELECT
@@ -122,6 +123,7 @@ class RekapitulasiRepository {
                                 AND LEFT(riwayat_pasien.created_at, 10)>='$tanggal_awal'
                                 AND LEFT(riwayat_pasien.created_at, 10)<='$tanggal_akhir'
                                 LEFT JOIN log_billing ON riwayat_pasien.log_pendaftaran_id=log_billing.log_pendaftaran_id
+                            WHERE master_unit.unit!='Billing'
                             GROUP BY master_unit.unit";
         }
 
