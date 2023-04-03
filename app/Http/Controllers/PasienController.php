@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Karyawan;
 use App\LogOdontogram;
 use App\LogPendaftaran;
 use App\LogPendaftaranTemp;
@@ -287,8 +288,8 @@ class PasienController extends Controller
                     $information_json = json_decode($data->information, true);
                     if (isset($information_json['dokter_id'])) {
                         $dokter_id = $information_json['dokter_id'];
-                        $dokter = MasterDokterEksternal::select('nama')->where('id', $dokter_id)->first();
-                        return $dokter['nama'];
+                        $dokter = Karyawan::select('name')->where('id', $dokter_id)->first();
+                        return $dokter['name'];
                     } else {
                         return '';
                     }

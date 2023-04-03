@@ -201,6 +201,8 @@ class LogLabDentalRepository implements LogRepository
         $information_json = json_decode($data->information, true);
         if (isset($information_json['type_of_work_deskripsi_singkat'])) {
             return $information_json['type_of_work_deskripsi_singkat'];
+        } else if (isset($information_json['form_order_keterangan'])) {
+            return $information_json['form_order_keterangan'];
         } else {
             return '';
         }
@@ -245,9 +247,11 @@ class LogLabDentalRepository implements LogRepository
     }
 
     public function getIndikatorMutu($data) {
-        if (isset($data->tanggal_mulai) && isset($data->tanggal_selesai)) {
-            $tanggal_mulai = strtotime($data->tanggal_mulai);
-            $tanggal_selesai = strtotime($data->tanggal_selesai);
+        $information_json = json_decode($data->information, true);
+
+        if (isset($information_json['pengerjaan_eks_tanggal_selesai']) && isset($information_json['pengerjaan_tanggal_order'])) {
+            $tanggal_mulai = strtotime($information_json['pengerjaan_tanggal_order']);
+            $tanggal_selesai = strtotime($information_json['pengerjaan_eks_tanggal_selesai']);
             $datediff = $tanggal_selesai - $tanggal_mulai;
 
             return ceil(round($datediff / (60 * 60 * 24)) / 7);
