@@ -218,20 +218,9 @@ class MahasiswaController extends Controller
             ->make(true);
     }
 
-    public function dataBilling($id)
+    public function dataBilling($id, LogDepositRepository $logDepositRepository)
     {
-        $data = DB::select("SELECT 
-        log_deposit.log_type, log_deposit.log_table, log_deposit.log_id, log_deposit.tanggal, log_deposit.deposit_in, log_deposit.deposit_out, log_deposit.sisa_saldo, 
-        log_billing.log_pendaftaran_id, log_billing.total_bayar as total, 
-        case 
-            when log_deposit.log_type = 'Billing' then 
-                (select group_concat(nama_tindakan) from log_tindakan where log_tindakan.log_pendaftaran_id = log_billing.log_pendaftaran_id group by log_tindakan.log_pendaftaran_id)
-	        else 'Deposit masuk'
-        end as tindakan
-        from log_deposit 
-        left join log_billing on log_billing.id = log_deposit.log_id
-        where log_deposit.mahasiswa_id = $id 
-        order by log_deposit.tanggal desc");
+        $data = $logDepositRepository->getDepositWithTindakanHistory($id);
 
         return DataTables::of($data)
             ->addColumn(
@@ -328,21 +317,19 @@ class MahasiswaController extends Controller
     public function getTransaksiTerakhir($id, LogDepositRepository $logDepositRepository)
     {
 
-        $LogDeposit = $logDepositRepository->getDepositHistoryUser($id)->limit(10)->orderBy('tanggal', 'DESC')->get();
+        $LogDeposit = $logDepositRepository->getDepositWithTindakanHistory($id, 10);
 
         foreach ($LogDeposit as $LogDeposits) {
-
-                $LogDeposits->saldo = $logDepositRepository->getSaldo($LogDeposits->tanggal, $LogDeposits->mahasiswa_id);
-
+            $LogDeposits->saldo = $logDepositRepository->getSaldo($LogDeposits->tanggal, $LogDeposits->mahasiswa_id);
         }
 
-        if ( !$LogDeposit->isEmpty() ) {
+        if (count($LogDeposit) > 0) {
             $response = [
                 'dataTransaksi' => $LogDeposit,
                 'status'    => true,
                 'message'   => 'data Transaksi sukses.'
             ];
-        }else{
+        } else {
             $response = [
                 'dataTransaksi' => 0,
                 'status'    => true,
