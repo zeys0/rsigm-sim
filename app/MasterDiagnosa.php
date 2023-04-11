@@ -15,6 +15,8 @@ class MasterDiagnosa extends Model
     protected $fillable     = [
         'id',
         'kode_diagnosa',
+        'kode_icd9',
+        'kode_icd10',
         'log_type',
         'diagnosa',
         'master_unit_id',

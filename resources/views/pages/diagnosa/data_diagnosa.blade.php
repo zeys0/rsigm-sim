@@ -31,6 +31,8 @@
                                 <tr>
                                     <th>No</th>
                                     <th>Kode</th>
+                                    <th>ICD 9</th>
+                                    <th>ICD 10</th>
                                     <th>Diagnosa</th>
                                     <th><i class="icon-grid"></i></th>
                                 </tr>
@@ -63,6 +65,22 @@
                                     <input id="id" name="id" type="hidden" />
                                     <input type="text" id="kode_diagnosa" name="kode_diagnosa"
                                         class="form-control input-full required" placeholder="Kode" required
+                                        data-parsley-errors-messages-disabled />
+                                </div>
+                            </div>
+                            <div class="form-group form-inline">
+                                <label class="col-md-4 col-form-label" style="text-align: left;">Kode ICD 9</label>
+                                <div class="col-md-8 p-0">
+                                    <input type="text" id="kode_icd9" name="kode_icd9"
+                                        class="form-control input-full required" placeholder="Kode ICD 9" required
+                                        data-parsley-errors-messages-disabled />
+                                </div>
+                            </div>
+                            <div class="form-group form-inline">
+                                <label class="col-md-4 col-form-label" style="text-align: left;">Kode ICD 10</label>
+                                <div class="col-md-8 p-0">
+                                    <input type="text" id="kode_icd10" name="kode_icd10"
+                                        class="form-control input-full required" placeholder="Kode ICD 10" required
                                         data-parsley-errors-messages-disabled />
                                 </div>
                             </div>
@@ -109,6 +127,8 @@
             columns: [
                 { data: "DT_RowIndex",   width: "40px", class: "text-center", orderable: false, searchable: false },
                 { data: "kode_diagnosa", width: "100px" },
+                { data: "kode_icd9", width: "100px" },
+                { data: "kode_icd10", width: "100px" },
                 { data: "diagnosa" },
                 { data: "action",        width: "50px", class: "text-center", orderable: false, searchable: false }
             ]
