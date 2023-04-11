@@ -69,10 +69,9 @@
             <input type="number" id="jumlah-tindakan-{{ $riwayatId }}" name="jumlah" class="form-control input-full required" placeholder="Jumlah"  min="1" value="1" onkeyup="updateTarifByJumlah(this)" onclick="updateTarifByJumlah(this)" />
         </div>
     </div>
-    <div class="form-group form-inline">
-        <label class="col-form-label col-md-3 col-12" style="text-align: left;">Total Biaya</label>
+    <div class="form-inline">
         <div class="col-md-9 col-12">
-            <input type="text" id="biaya-tindakan-{{ $riwayatId }}" name="biaya_tindakan" class="form-control input-full required" placeholder="Biaya" value="0" style="font-weight: bold;" readonly/>
+            <input type="hidden" id="biaya-tindakan-{{ $riwayatId }}" name="biaya_tindakan" class="form-control input-full required" placeholder="Biaya" value="0" style="font-weight: bold;" readonly/>
             <input type="hidden" id="informasi-biaya-tindakan-{{ $riwayatId }}" name="informasi_biaya_tindakan" value=""/>
         </div>
     </div>
