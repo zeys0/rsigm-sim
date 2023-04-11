@@ -147,8 +147,8 @@ class LogTindakanRepository
                                     'log_tindakan_id'   => $LogTindakanId,
                                     'karyawan_id'       => $request->tenaga_medis_id[$i],
                                     'sebagai'           => $request->sebagai[$i],
-                                    'total_jasa_medis'  => strpos($request->sebagai, "Dokter") ? $infoTindakan->jasa_medis : 0,
-                                    'pph_rp'            => strpos($request->sebagai, "Dokter") ? $pph : 0
+                                    'total_jasa_medis'  => strpos($request->sebagai[$i], "Dokter") ? $infoTindakan->jasa_medis : 0,
+                                    'pph_rp'            => strpos($request->sebagai[$i], "Dokter") ? $pph : 0
                                 ]
                             );
                         }
