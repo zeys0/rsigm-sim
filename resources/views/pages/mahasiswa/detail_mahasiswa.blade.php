@@ -81,7 +81,9 @@
                   <thead>
                     <th style="width: 20px; text-align: center;">No</th>
                     <th style="width: 100px; text-align: center;">Tanggal</th>
-                    <th style="width: 150px; text-align: center;">Keterangan</th>
+                    <th style="width: 100px; text-align: center;">ID Billing</th>
+                    <th style="width: 100px; text-align: center;">Total Biaya</th>
+                    <th style="width: 150px; text-align: center;">List Tindakan</th>
                     <th style="width: 100px; text-align: center;">Masuk</th>
                     <th style="width: 100px; text-align: center;">Keluar</th>
                     <th style="width: 100px; text-align: center;">Saldo</th>
@@ -141,7 +143,9 @@
       columns: [
         { data: 'DT_RowIndex', width: '40px', class: 'text-center', },
         { data: 'tanggal', class: 'text-center' },
-        { data: 'keterangan' },
+        { data: 'log_id', class: 'text-center' },
+        { data: 'total', class: 'text-right' },
+        { data: 'tindakan' },
         { data: 'deposit_in', class: 'text-right' },
         { data: 'deposit_out', class: 'text-right' },
         { data: 'sisa_saldo', class: 'text-right' }

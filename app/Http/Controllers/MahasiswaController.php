@@ -220,7 +220,18 @@ class MahasiswaController extends Controller
 
     public function dataBilling($id)
     {
-        $data = LogDeposit::where('mahasiswa_id', $id)->orderBy('tanggal', 'desc');
+        $data = DB::select("SELECT 
+        log_deposit.log_type, log_deposit.log_table, log_deposit.log_id, log_deposit.tanggal, log_deposit.deposit_in, log_deposit.deposit_out, log_deposit.sisa_saldo, 
+        log_billing.log_pendaftaran_id, log_billing.total_bayar as total, 
+        case 
+            when log_deposit.log_type = 'Billing' then 
+                (select group_concat(nama_tindakan) from log_tindakan where log_tindakan.log_pendaftaran_id = log_billing.log_pendaftaran_id group by log_tindakan.log_pendaftaran_id)
+	        else 'Deposit masuk'
+        end as tindakan
+        from log_deposit 
+        left join log_billing on log_billing.id = log_deposit.log_id
+        where log_deposit.mahasiswa_id = $id 
+        order by log_deposit.tanggal desc");
 
         return DataTables::of($data)
             ->addColumn(
@@ -229,7 +240,42 @@ class MahasiswaController extends Controller
                     return Carbon::parse($data->tanggal)->locale('id')->isoFormat('Do MMMM YYYY');
                 }
             )
+            ->addColumn(
+                'total',
+                function ($data) {
+                    return number_format($data->total);
+                }
+            )
+            ->addColumn(
+                'deposit_in',
+                function ($data) {
+                    return number_format($data->deposit_in);
+                }
+            )
+            ->addColumn(
+                'deposit_out',
+                function ($data) {
+                    return number_format($data->deposit_out);
+                }
+            )
+            ->addColumn(
+                'sisa_saldo',
+                function ($data) {
+                    return number_format($data->sisa_saldo);
+                }
+            )
+            ->addColumn(
+                'tindakan',
+                function ($data) {
+                    $tindakan = '';
+                    foreach (explode(',', $data->tindakan) as $list) {
+                        $tindakan .= "- $list<br/>";
+                    }
+                    return $tindakan;
+                }
+            )
             ->addIndexColumn()
+            ->rawColumns(['tindakan'])
             ->make(true);
     }
 
