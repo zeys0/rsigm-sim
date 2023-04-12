@@ -181,6 +181,7 @@ class OralScreeningService
         if (isset($request->keterangan_mukosa)) {
             $mukosaNomor        = $request->mukosa_nomor;
             $keteranganMukosa   = $request->keterangan_mukosa;
+            $isDbn              = $request->is_dbn; // Dalam Batas Normal
 
             DB::delete(
                 "DELETE FROM log_odontogram_detail
@@ -214,12 +215,16 @@ class OralScreeningService
             }
 
             for ($i = 0; $i < count($keteranganMukosa); $i++) {
+                if ($isDbn[$i] == null) {
+                    throw new \Exception("Yang terhormat DPJP / Perawat kolom pertanyaan apakah dalam batas normal wajib diisi", 500);
+                }
                 if ($keteranganMukosa[$i] <> null) {
                     LogOdontogramDetail::create(
                         [
                             'log_odontogram_id'             => $logMukosaId,
                             'posisi_gigi'                   => $mukosaNomor[$i],
-                            'keterangan_odontogram_detail'  => $keteranganMukosa[$i]
+                            'keterangan_odontogram_detail'  => $keteranganMukosa[$i],
+                            'is_dbn'                        => $isDbn[$i]
                         ]
                     );
                 }
