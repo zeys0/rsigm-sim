@@ -92,6 +92,7 @@ Route::group(
                 Route::get('optionPasienLuar', 'SelectOptionController@dataPasienLuarSelectOption');
                 Route::get('getDetailPasienLuar', 'SelectOptionController@dataDetailPasienLuar');
                 Route::get('getListObat', 'MasterObatController@listDataObat');
+                Route::post("getRiwayatPelayanan", 'RiwayatPasienController@getRiwayatPelayanan');
             }
         );
 

@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\LogSpesialis;
 use Illuminate\Http\Request;
 use App\RiwayatPasien;
+use Carbon\Carbon;
 use Datatables;
 
 // use Validator;
@@ -26,6 +28,41 @@ class RiwayatPasienController extends Controller
                 }
             )
             ->addIndexColumn()
+            ->make(true);
+    }
+
+    public function getRiwayatPelayanan(Request $request)
+    {
+        $data = LogSpesialis::where("pasien_id", $request->pasien_id)->with('unit')->latest()->get();
+        return Datatables::of($data)
+            ->addColumn(
+                'assesment',
+                function ($data) {
+                    $info = json_decode($data->information);
+                    return (isset($info->assesment_awal)) ? $info->assesment_awal : 'Belum ada data';
+                }
+            )
+            ->addColumn(
+                'planning',
+                function ($data) {
+                    $info = json_decode($data->information);
+                    return (isset($info->planning_awal)) ? $info->planning_awal : 'Belum ada data';
+                }
+            )
+            ->addColumn(
+                'unit',
+                function ($data) {
+                    return $data->unit->unit;
+                }
+            )
+            ->addColumn(
+                'action',
+                function ($data) {
+                    return "<a href='". url('pendaftaran/', $data->log_pendaftaran_id) ."' class='btn btn-info btn-xs'><i class='fas fa-search'></i></a>";
+                }
+            )
+            ->addIndexColumn()
+            ->rawColumns(['action'])
             ->make(true);
     }
 }

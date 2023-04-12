@@ -249,7 +249,13 @@
           </div>
           @endif
 
-          <div class="dropdown-divider"></div>
+          <div class="dropdown-divider mb-3"></div>
+          
+          @include('components.base_table_riwayat', [
+          'pasien_id' => $logPendaftaran->pasien->id
+          ])
+
+          <div class="dropdown-divider mb-3"></div>
 
           <ul class="nav nav-pills nav-secondary nav-pills-no-bd mb-1" id="pills-tab" role="tablist">
             @foreach($riwayatPasienList as $riwayatPasien)
