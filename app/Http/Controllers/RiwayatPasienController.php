@@ -33,20 +33,23 @@ class RiwayatPasienController extends Controller
 
     public function getRiwayatPelayanan(Request $request)
     {
-        $data = LogSpesialis::where("pasien_id", $request->pasien_id)->with('unit')->latest()->get();
+        $data = LogSpesialis::where("pasien_id", $request->pasien_id)->with(['unit', 'tindakan'])->latest()->get();
         return Datatables::of($data)
             ->addColumn(
                 'assesment',
                 function ($data) {
                     $info = json_decode($data->information);
-                    return (isset($info->assesment_awal)) ? $info->assesment_awal : 'Belum ada data';
+                    return (isset($info->assesment)) ? implode("<br>", explode("\r\n", $info->assesment)) : 'Belum ada data';
                 }
             )
             ->addColumn(
                 'planning',
                 function ($data) {
-                    $info = json_decode($data->information);
-                    return (isset($info->planning_awal)) ? $info->planning_awal : 'Belum ada data';
+                    $tindakan = '';
+                    foreach ($data->tindakan as $detail_tindakan) {
+                        $tindakan .= "- $detail_tindakan->nama_tindakan<br/>";
+                    }
+                    return $tindakan;
                 }
             )
             ->addColumn(
@@ -62,7 +65,7 @@ class RiwayatPasienController extends Controller
                 }
             )
             ->addIndexColumn()
-            ->rawColumns(['action'])
+            ->rawColumns(['action', 'assesment', 'planning'])
             ->make(true);
     }
 }
