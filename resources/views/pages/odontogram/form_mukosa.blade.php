@@ -89,8 +89,22 @@
                     <input type="hidden" name="keterangan_mukosa[]" value="{{ $dataMukosa1->keterangan_odontogram_detail }}">
                     {{ $dataMukosa1->keterangan_odontogram_detail }}</td>
                 <td>
+                  @if(!isset($dataMukosa1->is_dbn))
+                    <div class="form-check form-check-inline">
+                      <label class="form-radio-label">
+                        <input class="form-radio-input" type="radio" id="radio_is_dbn-{{ $dataMukosa1->posisi_gigi }}" name="is_dbn-{{ $dataMukosa1->posisi_gigi }}" value="1" onchange="changeDbnVal(this);">
+                        <span class="form-radio-sign"> &nbsp;&nbsp;Ya</span>
+                      </label>
+                      <label class="form-radio-label">
+                        <input class="form-radio-input" type="radio" id="radio_is_dbn-{{ $dataMukosa1->posisi_gigi }}" name="is_dbn-{{ $dataMukosa1->posisi_gigi }}" value="0" onchange="changeDbnVal(this);">
+                        <span class="form-radio-sign"> &nbsp;&nbsp;Tidak </span>
+                      </label>
+                    </div>
+                    <input type="hidden" id="is_dbn-{{ $dataMukosa1->posisi_gigi }}" name="is_dbn[]" value="">
+                  @else
                     <input type="hidden" name="is_dbn[]" value="{{ $dataMukosa1->is_dbn }}">
-                    {{ $dataMukosa1->is_dbn ?? "Belum Diisi"}}</td>
+                    {{ $dataMukosa1->is_dbn == 1 ? "Ya" : "Tidak"}}</td>
+                  @endif
                 <td style="text-align: center;">
                   <button id="M{{ $dataMukosa1->posisi_gigi }}_id{{$riwayatPasien->id}}" type="button" class="btn btn-danger btn-xs btn-round" onclick="hapus_row_mukosa_id{{$riwayatPasien->id}}(this, 'tabel-data-mukosa-{{$riwayatPasien->id}}');">
                     <i class="icon-trash"></i>
@@ -179,7 +193,7 @@
                               '<span class="form-radio-sign"> &nbsp;&nbsp;Tidak </span>' +
                             '</label>' +
                           '</div>' +
-                          '<input type="hidden" id="is_dbn-' + resultMukosa +'" name="is_dbn[]" value="' + resultMukosa + '">' +
+                          '<input type="hidden" id="is_dbn-' + resultMukosa +'" name="is_dbn[]" value="">' +
                         '</td>'+
                         '<td style="text-align: center;">'+
                           '<button id="' + nomorMukosa + '" type="button" class="btn btn-danger btn-xs btn-round" onclick="' + action +';">' +
