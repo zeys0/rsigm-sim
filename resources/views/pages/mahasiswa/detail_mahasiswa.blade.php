@@ -143,12 +143,12 @@
       columns: [
         { data: 'DT_RowIndex', width: '40px', class: 'text-center', },
         { data: 'tanggal', class: 'text-center' },
-        { data: 'log_id', class: 'text-center' },
-        { data: 'total', class: 'text-right' },
-        { data: 'tindakan' },
-        { data: 'deposit_in', class: 'text-right' },
-        { data: 'deposit_out', class: 'text-right' },
-        { data: 'sisa_saldo', class: 'text-right' }
+        { data: 'log_id', class: 'text-center', orderable: false, searchable: false },
+        { data: 'total', class: 'text-right', orderable: false, searchable: false },
+        { data: 'tindakan', orderable: false, searchable: false },
+        { data: 'deposit_in', class: 'text-right', orderable: false, searchable: false },
+        { data: 'deposit_out', class: 'text-right', orderable: false, searchable: false },
+        { data: 'sisa_saldo', class: 'text-right', orderable: false, searchable: false }
       ]
     });
   });
