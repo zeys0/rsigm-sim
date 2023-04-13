@@ -19,6 +19,25 @@
             'align' => 'right'
           ]
         );
+      } else if ($riwayatPasien->log_type == "Spesialis") {
+        $headerTable = array(
+          [
+            'name' => 'Tanggal',
+            'align' => 'left',
+            'source' => 'created_at',
+            'type' => 'date'
+          ],[
+            'name' => 'Tindakan',
+            'align' => 'left'
+          ],[
+            'name' => 'Tenaga Medis',
+            'align' => 'left'
+          ],[
+            'name' => "<i class='icon-grid'></i>",
+            'align' => 'center',
+            'colspan' => "2"
+          ]
+        );
       } else {
         $headerTable = array(
           [

@@ -89,7 +89,7 @@
                             <thead>
                                 <th>No</th>
                                 <th class="text-center">Tanggal</th>
-                                <th>Keterangan</th>
+                                <th>List tindakan</th>
                                 <th class='text-right'>Masuk</th>
                                 <th class='text-right'>Keluar</th>
                                 <th class='text-right'>Saldo</th>
@@ -209,10 +209,14 @@
                 var table, i;
                 if(data.dataTransaksi !== 0){
                     for (i = 0; i < data.dataTransaksi.length; i++){
+                        let tindakan = '';
+                        data.dataTransaksi[i].tindakan.split(',').forEach((item) => {
+                            tindakan += `- ${item}<br/>`;
+                        });
                         table += "<tr>" +
                                 "<td>"+(i+1)+"</td>"+
                                 "<td class='text-center'>"+formatDate(data.dataTransaksi[i].tanggal)+"</td>"+
-                                "<td>"+ data.dataTransaksi[i].keterangan+"</td>"+
+                                "<td>"+ tindakan +"</td>"+
                                 "<td class='text-right'>"+numeral(data.dataTransaksi[i].deposit_in).format('0,0')+"</td>"+
                                 "<td class='text-right'>"+numeral(data.dataTransaksi[i].deposit_out).format('0,0')+"</td>"+
                                 "<td class='text-right'>"+numeral(data.dataTransaksi[i].saldo).format('0,0')+"</td>"+

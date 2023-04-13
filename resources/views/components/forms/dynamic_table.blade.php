@@ -5,7 +5,7 @@
         <table id="tabel-data-{{$riwayatPasien->id}}" class="display table table-striped" width="100%">
           <thead>
             @foreach ($headerTable as $headerTable)
-            <th style="text-align: {{ $headerTable['align'] }};">{!! $headerTable['name'] !!}</th>
+            <th style="text-align: {{ $headerTable['align'] }};" @if(isset($headerTable['colspan'])) colspan="{{ $headerTable['colspan'] }}" @endif>{!! $headerTable['name'] !!}</th>
             @endforeach
           </thead>
 
@@ -23,9 +23,11 @@
                   {{ $tenagaMedis->karyawan->name ?? 'Data belum tersedia' }}  ({{ $tenagaMedis->sebagai }})<br>
                 @endforeach
               </td>
+              @if($dataDetail->log_type != "Spesialis")
               <td style="text-align: right;">{{ number_format($dataDetail->total_tarif != 0 ? $dataDetail->total_tarif : $dataDetail->tarif_pembulatan, 0, ',', '.') }}</td>
+              @endif
               @if (Auth()->user()->tipe != 'Mahasiswa')
-              <td class="text-center">
+              <td class="text-center" @if($dataDetail->log_type == "Spesialis") colspan="2" @endif>
                 <!-- delete tindakan button -->
                 <button type="button" @if(strtolower($status) != 'done') onclick="deleteTindakan({{$dataDetail->id}}, {{$riwayatPasien->log_pendaftaran_id}})" @endif class="btn btn-danger btn-xs" @if((strtolower($status) == 'done') || ($dataDetail->status_tindakan == 'Done')) disabled='disabled' @endif><i class="icon-trash"></i></button>
               </td>

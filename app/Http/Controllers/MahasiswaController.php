@@ -218,9 +218,9 @@ class MahasiswaController extends Controller
             ->make(true);
     }
 
-    public function dataBilling($id)
+    public function dataBilling($id, LogDepositRepository $logDepositRepository)
     {
-        $data = LogDeposit::where('mahasiswa_id', $id)->orderBy('tanggal', 'desc');
+        $data = $logDepositRepository->getDepositWithTindakanHistory($id);
 
         return DataTables::of($data)
             ->addColumn(
@@ -229,7 +229,42 @@ class MahasiswaController extends Controller
                     return Carbon::parse($data->tanggal)->locale('id')->isoFormat('Do MMMM YYYY');
                 }
             )
+            ->addColumn(
+                'total',
+                function ($data) {
+                    return number_format($data->total);
+                }
+            )
+            ->addColumn(
+                'deposit_in',
+                function ($data) {
+                    return number_format($data->deposit_in);
+                }
+            )
+            ->addColumn(
+                'deposit_out',
+                function ($data) {
+                    return number_format($data->deposit_out);
+                }
+            )
+            ->addColumn(
+                'sisa_saldo',
+                function ($data) {
+                    return number_format($data->sisa_saldo);
+                }
+            )
+            ->addColumn(
+                'tindakan',
+                function ($data) {
+                    $tindakan = '';
+                    foreach (explode(',', $data->tindakan) as $list) {
+                        $tindakan .= "- $list<br/>";
+                    }
+                    return $tindakan;
+                }
+            )
             ->addIndexColumn()
+            ->rawColumns(['tindakan'])
             ->make(true);
     }
 
@@ -282,21 +317,19 @@ class MahasiswaController extends Controller
     public function getTransaksiTerakhir($id, LogDepositRepository $logDepositRepository)
     {
 
-        $LogDeposit = $logDepositRepository->getDepositHistoryUser($id)->limit(10)->orderBy('tanggal', 'DESC')->get();
+        $LogDeposit = $logDepositRepository->getDepositWithTindakanHistory($id, 10);
 
         foreach ($LogDeposit as $LogDeposits) {
-
-                $LogDeposits->saldo = $logDepositRepository->getSaldo($LogDeposits->tanggal, $LogDeposits->mahasiswa_id);
-
+            $LogDeposits->saldo = $logDepositRepository->getSaldo($LogDeposits->tanggal, $LogDeposits->mahasiswa_id);
         }
 
-        if ( !$LogDeposit->isEmpty() ) {
+        if (count($LogDeposit) > 0) {
             $response = [
                 'dataTransaksi' => $LogDeposit,
                 'status'    => true,
                 'message'   => 'data Transaksi sukses.'
             ];
-        }else{
+        } else {
             $response = [
                 'dataTransaksi' => 0,
                 'status'    => true,
