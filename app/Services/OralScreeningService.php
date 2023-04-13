@@ -234,6 +234,13 @@ class OralScreeningService
                 }
             }
         }
+
+        $response   = array(
+            'status'        => true,
+            'message'       => 'Update data sukses',
+        );
+
+        return $response;
     }
 
     public function cetakOralScreening($id)
