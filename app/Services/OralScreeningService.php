@@ -216,7 +216,11 @@ class OralScreeningService
 
             for ($i = 0; $i < count($keteranganMukosa); $i++) {
                 if ($isDbn[$i] == null) {
-                    throw new \Exception("Yang terhormat DPJP / Perawat kolom pertanyaan apakah dalam batas normal wajib diisi", 500);
+                    $response   = array(
+                        'status'        => false,
+                        'message'       => 'Yang terhormat DPJP / Perawat kolom pertanyaan apakah dalam batas normal wajib diisi',
+                    );
+                    return $response;
                 }
                 if ($keteranganMukosa[$i] <> null) {
                     LogOdontogramDetail::create(
