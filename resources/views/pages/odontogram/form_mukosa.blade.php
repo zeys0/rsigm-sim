@@ -75,6 +75,7 @@
           <thead>
             <th style="text-align: center; width: 100px;">Nomor</th>
             <th style="text-align: left;">Keterangan</th>
+            <th style="text-align: left; width: 200px;">Apakah Dalam Batas Normal?</th>
             <th style="text-align: center; width: 70px;">Action</th>
           </thead>
           <tbody>
@@ -87,6 +88,23 @@
                 <td>
                     <input type="hidden" name="keterangan_mukosa[]" value="{{ $dataMukosa1->keterangan_odontogram_detail }}">
                     {{ $dataMukosa1->keterangan_odontogram_detail }}</td>
+                <td>
+                  @if(!isset($dataMukosa1->is_dbn))
+                    <div class="form-check form-check-inline">
+                      <label class="form-radio-label">
+                        <input class="form-radio-input" type="radio" id="radio_is_dbn-{{ $dataMukosa1->posisi_gigi }}" name="is_dbn-{{ $dataMukosa1->posisi_gigi }}" value="1" onchange="changeDbnVal(this);">
+                        <span class="form-radio-sign"> &nbsp;&nbsp;Ya</span>
+                      </label>
+                      <label class="form-radio-label">
+                        <input class="form-radio-input" type="radio" id="radio_is_dbn-{{ $dataMukosa1->posisi_gigi }}" name="is_dbn-{{ $dataMukosa1->posisi_gigi }}" value="0" onchange="changeDbnVal(this);">
+                        <span class="form-radio-sign"> &nbsp;&nbsp;Tidak </span>
+                      </label>
+                    </div>
+                    <input type="hidden" id="is_dbn-{{ $dataMukosa1->posisi_gigi }}" name="is_dbn[]" value="">
+                  @else
+                    <input type="hidden" name="is_dbn[]" value="{{ $dataMukosa1->is_dbn }}">
+                    {{ $dataMukosa1->is_dbn == 1 ? "Ya" : "Tidak"}}</td>
+                  @endif
                 <td style="text-align: center;">
                   <button id="M{{ $dataMukosa1->posisi_gigi }}_id{{$riwayatPasien->id}}" type="button" class="btn btn-danger btn-xs btn-round" onclick="hapus_row_mukosa_id{{$riwayatPasien->id}}(this, 'tabel-data-mukosa-{{$riwayatPasien->id}}');">
                     <i class="icon-trash"></i>
@@ -164,6 +182,19 @@
                           '<input type="hidden" name="mukosa_nomor[]" value="' + resultMukosa + '">' + resultMukosa +
                         '</td>'+
                         '<td><input class="form-control input-full" name="keterangan_mukosa[]" rows="2" placeholder="Keterangan"></td>'+
+                        '<td>' +
+                          '<div class="form-check form-check-inline">' +
+                            '<label class="form-radio-label">' +
+                              '<input class="form-radio-input" type="radio" id="radio_is_dbn-' + resultMukosa +'" name="is_dbn-' + resultMukosa +'" value="1" onchange="changeDbnVal(this);">' +
+                              '<span class="form-radio-sign"> &nbsp;&nbsp;Ya</span>' +
+                            '</label>' +
+                            '<label class="form-radio-label">' +
+                              '<input class="form-radio-input" type="radio" id="radio_is_dbn-' + resultMukosa +'" name="is_dbn-' + resultMukosa +'" value="0" onchange="changeDbnVal(this);">' +
+                              '<span class="form-radio-sign"> &nbsp;&nbsp;Tidak </span>' +
+                            '</label>' +
+                          '</div>' +
+                          '<input type="hidden" id="is_dbn-' + resultMukosa +'" name="is_dbn[]" value="">' +
+                        '</td>'+
                         '<td style="text-align: center;">'+
                           '<button id="' + nomorMukosa + '" type="button" class="btn btn-danger btn-xs btn-round" onclick="' + action +';">' +
                             '<i class="icon-trash"></i>'+
@@ -198,4 +229,8 @@
   function tag_mukosa_id{{$riwayatPasien->id}}(posisiGigi) {
     $('#' + posisiGigi).attr('stroke', 'red');
   };
+
+  function changeDbnVal(src) {
+    $('#' + src.name).val(src.value);
+  }
 </script>

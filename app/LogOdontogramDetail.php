@@ -17,6 +17,7 @@ class LogOdontogramDetail extends Model
         'tindakan_id',
         'keterangan_odontogram_detail',
         'simbol_odontogram',
+        'is_dbn', // Dalam Batas Normal
         'created_at'
     ];
 

@@ -36,6 +36,10 @@
     user-select: none;
     -webkit-user-select: none;
   }
+
+  .swal-text {
+    text-align: center;
+  }
 </style>
 @endsection
 
@@ -692,6 +696,7 @@
           $('#overlay').hide();
           swal({
             title: response.message,
+            text: response.notes,
             type: 'warning',
             icon: 'warning'
           });
