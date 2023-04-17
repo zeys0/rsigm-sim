@@ -23,11 +23,12 @@
                   {{ $tenagaMedis->karyawan->name ?? 'Data belum tersedia' }}  ({{ $tenagaMedis->sebagai }})<br>
                 @endforeach
               </td>
+              <td style="text-align: left;">{{ $dataDetail->keterangan ?? '-' }}</td>
               @if($dataDetail->log_type != "Spesialis")
               <td style="text-align: right;">{{ number_format($dataDetail->total_tarif != 0 ? $dataDetail->total_tarif : $dataDetail->tarif_pembulatan, 0, ',', '.') }}</td>
               @endif
               @if (Auth()->user()->tipe != 'Mahasiswa')
-              <td class="text-center" @if($dataDetail->log_type == "Spesialis") colspan="2" @endif>
+              <td class="text-center">
                 <!-- delete tindakan button -->
                 <button type="button" @if(strtolower($status) != 'done') onclick="deleteTindakan({{$dataDetail->id}}, {{$riwayatPasien->log_pendaftaran_id}})" @endif class="btn btn-danger btn-xs" @if((strtolower($status) == 'done') || ($dataDetail->status_tindakan == 'Done')) disabled='disabled' @endif><i class="icon-trash"></i></button>
               </td>
@@ -43,7 +44,7 @@
             @endforeach
 
             <tr>
-              <td colspan="3" style="text-align: right; font-weight: bold; font-size: 18px;">Total :</td>
+              <td colspan="{{ ($dataDetail->log_type == 'Spesialis') ? '3' : '4' }}" style="text-align: right; font-weight: bold; font-size: 18px;">Total :</td>
               <td nowrap style="text-align: right; font-weight: bold; font-size: 18px;"> <strong>Rp. {{ number_format($total, 0 ,',', '.') }} </strong></td>
               @if (Auth()->user()->tipe != 'Mahasiswa')
               <td style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i></td>
