@@ -15,6 +15,9 @@
             'name' => 'Tenaga Medis',
             'align' => 'left'
           ],[
+            'name' => 'Keterangan',
+            'align' => 'left'
+          ],[
             'name' => 'Harga',
             'align' => 'right'
           ]
@@ -33,6 +36,10 @@
             'name' => 'Tenaga Medis',
             'align' => 'left'
           ],[
+            'name' => 'Keterangan',
+            'align' => 'left'
+          ],
+          [
             'name' => "<i class='icon-grid'></i>",
             'align' => 'center',
             'colspan' => "2"
@@ -50,6 +57,9 @@
             'align' => 'left'
           ],[
             'name' => 'Tenaga Medis',
+            'align' => 'left'
+          ],[
+            'name' => 'Keterangan',
             'align' => 'left'
           ],[
             'name' => 'Harga',
