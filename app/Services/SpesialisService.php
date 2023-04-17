@@ -186,6 +186,9 @@ class SpesialisService
                     if ($isDbn[$i] == null) {
                         throw new \Exception("Yang terhormat DPJP / Perawat kolom pertanyaan apakah dalam batas normal wajib diisi", 500);
                     }
+                    if ($keteranganMukosa[$i]==null) {
+                        throw new \Exception("Yang terhormat DPJP / Perawat kolom keterangan wajib diisi", 500);
+                    }
                     if ($keteranganMukosa[$i]<>null) {
                         LogOdontogramDetail::create(
                             [
