@@ -43,7 +43,8 @@
           @include('components.forms.tabs.tab_content_resep', [
             'tab' => $tab['content'],
             'tabIndex' => $loop->index,
-            'data' => $dataResep
+            'data' => $dataResep,
+            'dataForm' => $data
           ])
         @elseif ($tab['type'] == 'tindakanradiologi')
           @include('components.forms.tabs.tab_content_tindakan_radiologi', [
