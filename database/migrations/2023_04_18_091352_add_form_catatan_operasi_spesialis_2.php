@@ -127,28 +127,6 @@ class AddFormCatatanOperasiSpesialis2 extends Migration
                     "type": "catatanoperasispesialis",
                     "content": [
                         {
-                            "Informasi Umum": [
-                                {
-                                    "type": "input",
-                                    "label": "Nomor RM",
-                                    "name": "catatan_operasi_nomor_rm_informasi_umum",
-                                    "readonly": true
-                                },
-                                {
-                                    "type": "input",
-                                    "label": "Nama",
-                                    "name": "catatan_operasi_name_informasi_umum",
-                                    "readonly": true
-                                },
-                                {
-                                    "type": "input",
-                                    "label": "Tanggal Lahir",
-                                    "name": "catatan_operasi_tanggal_lahir_infromasi_umum",
-                                    "readonly": true
-                                }
-                            ]
-                        },
-                        {
                             "Laporan Operasi Minor": [
                                 {
                                     "type": "input",

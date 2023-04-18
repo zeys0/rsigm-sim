@@ -13,6 +13,36 @@
         </div>
     </div>
     <div class="row d-none" id="catatan_operasi_form">
+        <div class="col-md-12 mb-3">
+            <div class="form-group form-inline form-check" style="border-bottom: 1px #dcd6d6 solid">
+                <label class="col-md-4 col-form-label" style="text-align: right; font-size: 16px !important;">Informasi Umum</label>
+            </div>
+        </div>
+        <div class="col-md-12">
+            <div class="form-group form-inline form-check">
+                <label class="col-md-4 col-form-label" style="text-align: left;">Nomor RM</label>
+                <div class="col-md-8">
+                    <input type="text" class="form-control input-full readonly" value="{{ $data['nomor_rm'] }}" readonly>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12">
+            <div class="form-group form-inline form-check">
+                <label class="col-md-4 col-form-label" style="text-align: left;">Nama</label>
+                <div class="col-md-8">
+                    <input type="text" class="form-control input-full readonly" value="{{ $data['nama'] }}" readonly>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12">
+            <div class="form-group form-inline form-check">
+                <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Lahir</label>
+                <div class="col-md-8">
+                    <input type="text" class="form-control input-full readonly" value="{{ \Carbon\Carbon::parse($data['tanggal_lahir'])->format('d F, Y') }}" readonly>
+                </div>
+            </div>
+        </div>
+
         @foreach($tab as $sub)
         @foreach($sub as $subName => $columnlist)
         <div class="col-md-12 mb-3">
