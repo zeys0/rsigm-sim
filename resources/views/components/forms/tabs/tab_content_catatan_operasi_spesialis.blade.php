@@ -5,7 +5,7 @@
                 <label class="col-md-4 col-form-label" style="text-align: left;">Catatan Operasi</label>
                 <div class="col-md-8">
                     <label class="form-check-label float-left col-12 row">
-                        <input type="checkbox" id="catatan_operasi_check" name="catatan_operasi_check" class="form-check-input">
+                        <input type="checkbox" id="catatan_operasi_check" name="catatan_operasi_check" value="ada" class="form-check-input" @if(isset(json_decode($data['information'])->catatan_operasi_check) && json_decode($data['information'])->catatan_operasi_check == 'ada') checked @endif>
                         <span class="form-check-sign">Tambahkan catatan operasi</span>
                     </label>
                 </div>
