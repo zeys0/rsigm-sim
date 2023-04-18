@@ -52,6 +52,12 @@
             'tabIndex' => $loop->index,
             'data' => $data
           ])
+        @elseif ($tab['type'] == 'catatanoperasispesialis')
+          @include('components.forms.tabs.tab_content_catatan_operasi_spesialis', [
+            'tab' => $tab['content'],
+            'tabIndex' => $loop->index,
+            'data' => $data
+          ])
         @endif
 
       @endforeach
