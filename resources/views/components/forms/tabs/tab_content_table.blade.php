@@ -37,7 +37,8 @@
             'align' => 'left'
           ],[
             'name' => 'Keterangan',
-            'align' => 'left'
+            'align' => 'left',
+            'colspan' => '2'
           ],
           [
             'name' => "<i class='icon-grid'></i>",
