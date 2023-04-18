@@ -10,12 +10,12 @@
                     <div class="form-check" style="justify-content: left;">
                         <label class="form-radio-label" style="cursor: pointer;">
                             <input class="form-radio-input" type="radio" id="penggunaan_obat_high_alert" name="penggunaan_obat_high_alert"
-                                value="Ada" @if(json_decode($dataForm['information'])->penggunaan_obat_high_alert == 'Ada') checked @endif>
+                                value="Ada" @if(isset(json_decode($dataForm['information'])->penggunaan_obat_high_alert ) && json_decode($dataForm['information'])->penggunaan_obat_high_alert == 'Ada') checked @endif>
                             <span class="form-radio-sign"> &nbsp;&nbsp;Ada</span>
                         </label>
                         <label class="form-radio-label" style="cursor: pointer;">
                             <input class="form-radio-input" type="radio" id="penggunaan_obat_high_alert" name="penggunaan_obat_high_alert"
-                                value="Tidak Ada" @if(json_decode($dataForm['information'])->penggunaan_obat_high_alert == 'Tidak Ada') checked @endif>
+                                value="Tidak Ada" @if(isset(json_decode($dataForm['information'])->penggunaan_obat_high_alert ) && json_decode($dataForm['information'])->penggunaan_obat_high_alert == 'Tidak Ada') checked @endif>
                             <span class="form-radio-sign"> &nbsp;&nbsp;Tidak Ada</span>
                         </label>
                     </div>
