@@ -17,9 +17,6 @@
           ],[
             'name' => 'Keterangan',
             'align' => 'left'
-          ],[
-            'name' => 'Harga',
-            'align' => 'right'
           ]
         );
       } else if ($riwayatPasien->log_type == "Spesialis") {
@@ -63,9 +60,6 @@
             'name' => 'Keterangan',
             'align' => 'left'
           ],[
-            'name' => 'Harga',
-            'align' => 'right'
-          ], [
             'name' => "<i class='icon-grid'></i>",
             'align' => 'center'
           ]
