@@ -24,9 +24,6 @@
                 @endforeach
               </td>
               <td style="text-align: left;" @if($dataDetail->log_type == 'Spesialis') colspan='2' @endif>{{ $dataDetail->keterangan ?? '-' }}</td>
-              @if($dataDetail->log_type != "Spesialis")
-              <td style="text-align: right;">{{ number_format($dataDetail->total_tarif != 0 ? $dataDetail->total_tarif : $dataDetail->tarif_pembulatan, 0, ',', '.') }}</td>
-              @endif
               @if (Auth()->user()->tipe != 'Mahasiswa')
               <td class="text-center">
                 <!-- delete tindakan button -->
@@ -42,14 +39,6 @@
               @endphp
             </tr>
             @endforeach
-
-            <tr>
-              <td colspan="4" style="text-align: right; font-weight: bold; font-size: 18px;">Total :</td>
-              <td nowrap style="text-align: right; font-weight: bold; font-size: 18px;"> <strong>Rp. {{ number_format($total, 0 ,',', '.') }} </strong></td>
-              @if (Auth()->user()->tipe != 'Mahasiswa')
-              <td style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i></td>
-              @endif
-            </tr>
           </tbody>
         </table>
       </div>
