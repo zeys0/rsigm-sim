@@ -117,6 +117,22 @@ class OralScreeningService
         unset($information['_token']);
         unset($information['_method']);
 
+        $errorBag = $this->validateRequiredField($information);
+        if (count($errorBag) > 0) {
+            if (count($errorBag) == 1) {
+                $errorMessage = "Yang terhormat DPJP / Perawat kolom " . $errorBag[0]['label'] . " wajib diisi";
+            } else {
+                $errors = $errorBag;
+                $lastError = array_pop($errors);
+                $errorMessage = "Yang terhormat DPJP / Perawat kolom " . implode(", ", array_column($errors, 'label')) . " dan " . $lastError['label'] . " wajib diisi";
+            }
+            return $response = [
+                'status'        => false,
+                'errors'        => $errorBag,
+                'message'       => $errorMessage,
+            ];
+        }
+
         $this->logOralScreeningRepository->update(
             $request->oral_screening_id,
             json_encode($information),
@@ -246,5 +262,35 @@ class OralScreeningService
     public function cetakOralScreening($id)
     {
         return LogOralScreening::where('id', $id)->with('pasien')->first();
+    }
+
+    public function validateRequiredField(array $data)
+    {
+        $emptyField = [];
+        if (empty($data['dokter_id'])) {
+            array_push($emptyField, [
+                'name' => 'dokter_id',
+                'label' => 'Nama Dokter'
+            ]);
+        }
+        if (empty($data['perawat_id'])) {
+            array_push($emptyField, [
+                'name' => 'perawat_id',
+                'label' => 'Nama Perawat'
+            ]);
+        }
+        if (empty($data['keluhan_utama'])) {
+            array_push($emptyField, [
+                'name'=> 'keluhan_utama',
+                'label'=> 'Keluhan Utama'
+            ]);
+        }
+        if (empty($data['riwayat_kesehatan'])) {
+            array_push($emptyField, [
+                'name' => 'riwayat_kesehatan',
+                'label' => 'Riwayat Kesehatan'
+            ]);
+        }
+        return $emptyField;
     }
 }
