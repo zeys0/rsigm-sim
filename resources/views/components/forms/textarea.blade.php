@@ -6,5 +6,7 @@
     class="form-control input-full"
     placeholder="{{ $placeholder ?? $label }}"
     {{ isset($readonly) && $readonly ? 'readonly' : '' }}
+    {{ isset($required) && $required ? 'required' : '' }}
+    data-parsley-errors-messages-disabled
   >{{ $value }}</textarea>
 @endcomponent
