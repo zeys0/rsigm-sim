@@ -66,8 +66,8 @@
       <div class="col-md-9 col-12" id="tenaga_medis">
         <div class="input-group layanan" style="display: flex;">
           <div style="flex-grow: 2; padding-right: 5px;">
-            <input type="hidden" name="tenaga_medis_id[]" class="tenaga-medis-utama"" value=""/>
-            <input type="text" class="form-control input-full tindakan style="width: 100%;" value="" readonly/>
+            <input type="hidden" name="tenaga_medis_id[]" class="tenaga-medis-utama" value=""/>
+            <input type="text" class="form-control input-full tindakan" style="width: 100%;" value="" readonly/>
           </div>
           <div style="flex-grow: 2; padding-left: 5px;">
             <input type="hidden" name="sebagai[]" value="Dokter Gigi Muda"/>
@@ -190,14 +190,6 @@
               @endphp
             </tr>
             @endforeach
-
-            <tr>
-              <td colspan="3" style="text-align: right; font-weight: bold; font-size: 18px;">Total :</td>
-              <td style="text-align: right; font-weight: bold; font-size: 18px; width: 150px;"> <strong>Rp. {{ number_format($total, 0 ,',', '.') }} </strong></td>
-              <th class="text-center" style="width: 50px;">
-                <i class="icon-grid"></i>
-              </th>
-            </tr>
           </tbody>
         </table>
         <span style="position: absolute; font-size: 10px; right: 13px; bottom: -8px; color: #b9b0b0;">Page Tindakan v.2</span>
