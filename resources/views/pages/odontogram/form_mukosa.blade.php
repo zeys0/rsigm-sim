@@ -9,6 +9,8 @@
 </style>
 
 <div class="col-md-12">
+  <strong>Mukosa</strong>
+  <hr>
   <center>
     <div id="svgselect_id{{$riwayatPasien->id}}" style="width: 600px; height: 400px;">
       <svg version="1.1" height="100%" width="100%" style="background-image: url({{ asset('images/mukosa.jpg') }}">
