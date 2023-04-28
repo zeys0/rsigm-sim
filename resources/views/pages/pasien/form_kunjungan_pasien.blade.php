@@ -679,6 +679,9 @@
     };
 
   function submit_form(formNameId, data) {
+    if ($('#' + formNameId).parsley().validate()==false){
+      return
+    }
     $('#overlay').show();
     $('#' + formNameId).ajaxForm({
       data: data,
