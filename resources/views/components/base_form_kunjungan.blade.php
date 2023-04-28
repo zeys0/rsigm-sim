@@ -3,9 +3,9 @@
           <div class="card mt-5">
                 <div class="card-header-custom">
                     {{ $title }}
-                    @if (stripos($title, "Oral Screening") !== false)
+                    @if (stripos($title, "Oral Screening") != false)
                         <!-- nothing -->
-                    @elseif ($title <> "Radiologi" && $title <> "Lab Dental")
+                    @elseif ($title != "Radiologi" && $title != "Lab Dental")
                         @if($data['status']!== 'Done')
                             <a href="{{ url('rujukanEksternal/add/' . $riwayatPasien->log_pendaftaran_id) }}" data-riwayat_pasien_id="{{$riwayatPasien->id}}" data-log-pendaftaran-id="{{$riwayatPasien->log_pendaftaran_id}}" class="btn btn-white btn-border btn-round btn-sm float-right mr-1">
                                 <i class="fas fa-paper-plane"> Rujukan Eksternal</i>
