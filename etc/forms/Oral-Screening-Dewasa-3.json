@@ -283,7 +283,7 @@
       }
     ]
   },
-  "5. Pemeriksaan Penunjang": {
+  "3. Pemeriksaan Penunjang": {
     "type": "normal",
     "content": [
       [
@@ -411,7 +411,7 @@
       ]
     ]
   },
-  "6. Perawat": {
+  "4. Perawat": {
     "type": "normal",
     "content": [
       [
@@ -699,7 +699,7 @@
       ]
     ]
   },
-  "7. Psiko-Sosio-Spiritual-Ekonomi": {
+  "5. Psiko-Sosio-Spiritual-Ekonomi": {
     "type": "normal",
     "content": [
       [
@@ -1032,7 +1032,7 @@
       ]
     ]
   },
-  "8. Pemeriksaan Fisik": {
+  "6. Pemeriksaan Fisik": {
     "type": "normal",
     "content": [
       [
@@ -1239,7 +1239,7 @@
       ]
     ]
   },
-  "9. Gizi": {
+  "7. Gizi": {
     "type": "normal",
     "content": [
       [
@@ -1356,7 +1356,7 @@
       ]
     ]
   },
-  "10. Tindakan": {
+  "8. Tindakan": {
     "type": "table",
     "content": [
       [

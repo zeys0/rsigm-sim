@@ -45,7 +45,9 @@ class OralScreeningFormResponse implements Responsable
     protected function getData()
     {
         $data = $this->getMergedData();
-        $form = json_decode(MasterForm::find($this->oralScreeningFormType($this->oralScreening->tipe_pasien))->fields, true);
+        // $form = json_decode(MasterForm::find($this->oralScreeningFormType($this->oralScreening->tipe_pasien))->fields, true);
+        $string = file_get_contents(base_path("etc/forms/" . $this->oralScreeningFormType($this->oralScreening->tipe_pasien) . ".json"));
+        $form = json_decode( $string, true);
         $riwayatPasien = $this->riwayatPasien;
         $dataTindakan  = $this->oralScreening->tindakan;
         if ($dataOdontogram = $this->oralScreening->odontogram!=null) {
@@ -69,11 +71,11 @@ class OralScreeningFormResponse implements Responsable
     {
         switch ($pasienType) {
             case 'Dewasa':
-                return 'Oral-Screening-2';
+                return 'Oral-Screening-Dewasa-3';
             case 'Pediatric':
-                return 'Oral-Screening-Pediatric-2';
+                return 'Oral-Screening-Pediatric-3';
             case 'Geriatri':
-                return 'Oral-Screening-Geriatri-2';
+                return 'Oral-Screening-Geriatri-3';
         }
     }
 
