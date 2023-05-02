@@ -16,8 +16,8 @@ class AddColumnIcdTableMasterDiagnosa extends Migration
         Schema::table(
             'master_diagnosa',
             function (Blueprint $table) {
-                $table->text('kode_icd9', 12)->after('kode_diagnosa')->default('-');
-                $table->text('kode_icd10', 12)->after('kode_icd9')->default('-');
+                $table->integer('icd9_id')->after('kode_diagnosa')->nullable();
+                $table->integer('icd10_id')->after('icd9_id')->nullable();
             }
         );
     }
@@ -32,8 +32,8 @@ class AddColumnIcdTableMasterDiagnosa extends Migration
         Schema::table(
             'master_diagnosa',
             function (Blueprint $table) {
-                $table->dropColumn('kode_icd9');
-                $table->dropColumn('kode_icd10');
+                $table->dropColumn('icd9_id');
+                $table->dropColumn('icd10_id');
             }
         );
     }
