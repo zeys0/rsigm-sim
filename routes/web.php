@@ -459,6 +459,16 @@ Route::group(
                                 Route::delete('delete', 'ICD9Controller@delete');
                             }
                         );
+
+                        Route::prefix('icd10')->group(
+                            function () {
+                                Route::get('/', 'ICD10Controller@index');
+                                Route::post('data', 'ICD10Controller@data');
+                                Route::post('create', 'ICD10Controller@create');
+                                Route::post('update', 'ICD10Controller@update');
+                                Route::delete('delete', 'ICD10Controller@delete');
+                            }
+                        );
                     }
                 );
 
