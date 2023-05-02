@@ -449,6 +449,16 @@ Route::group(
                                 Route::put('update/{id}', 'MasterRasController@update');
                             }
                         );
+
+                        Route::prefix('icd9')->group(
+                            function () {
+                                Route::get('/', 'ICD9Controller@index');
+                                Route::post('data', 'ICD9Controller@data');
+                                Route::post('create', 'ICD9Controller@create');
+                                Route::post('update', 'ICD9Controller@update');
+                                Route::delete('delete', 'ICD9Controller@delete');
+                            }
+                        );
                     }
                 );
 
