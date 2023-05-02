@@ -41,7 +41,7 @@
                                           <td>{{ $tindakan->log_type == 'Rekam Medis' ? 'Lab Dental' : $tindakan->log_type }}</td>
                                           <td>{{ $tindakan->kode_tindakan }}</td>
                                           <td>{{ $tindakan->nama_tindakan }}</td>
-                                          <td>{{ $tindakan->tarif_pembulatan }}</td>
+                                          <td>{{ number_format($tindakan->variable_cost + $tindakan->fixed_cost + $tindakan->laba + $tindakan->jasa_medis) }}</td>
                                           <td>{{ $tindakan->jumlah }}</td>
                                           <td style="width: 175px;">
                                             {!! $tindakan->diskon_laba_rp>0 ? 'Diskon RSIGM ' . $tindakan->diskon_laba_pr . '%<br>' : '' !!}

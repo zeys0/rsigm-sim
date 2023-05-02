@@ -5,7 +5,7 @@
         <table id="tabel-data-{{$riwayatPasien->id}}" class="display table table-striped" width="100%">
           <thead>
             @foreach ($headerTable as $headerTable)
-            <th style="text-align: {{ $headerTable['align'] }};">{!! $headerTable['name'] !!}</th>
+            <th style="text-align: {{ $headerTable['align'] }};" @if(isset($headerTable['colspan'])) colspan="{{ $headerTable['colspan'] }}" @endif>{!! $headerTable['name'] !!}</th>
             @endforeach
           </thead>
 
@@ -23,7 +23,7 @@
                   {{ $tenagaMedis->karyawan->name ?? 'Data belum tersedia' }}  ({{ $tenagaMedis->sebagai }})<br>
                 @endforeach
               </td>
-              <td style="text-align: right;">{{ number_format($dataDetail->total_tarif != 0 ? $dataDetail->total_tarif : $dataDetail->tarif_pembulatan, 0, ',', '.') }}</td>
+              <td style="text-align: left;" @if($dataDetail->log_type == 'Spesialis') colspan='2' @endif>{{ $dataDetail->keterangan ?? '-' }}</td>
               @if (Auth()->user()->tipe != 'Mahasiswa')
               <td class="text-center">
                 <!-- delete tindakan button -->
@@ -39,14 +39,6 @@
               @endphp
             </tr>
             @endforeach
-
-            <tr>
-              <td colspan="3" style="text-align: right; font-weight: bold; font-size: 18px;">Total :</td>
-              <td nowrap style="text-align: right; font-weight: bold; font-size: 18px;"> <strong>Rp. {{ number_format($total, 0 ,',', '.') }} </strong></td>
-              @if (Auth()->user()->tipe != 'Mahasiswa')
-              <td style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i></td>
-              @endif
-            </tr>
           </tbody>
         </table>
       </div>

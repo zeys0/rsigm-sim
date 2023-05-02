@@ -3,7 +3,7 @@
     id="{{ $name }}" 
     name="{{ $name }}"
     class="form-control {{ $class ?? '' }}" 
-    {{ isset($multiple) ? 'multiple="multiple"' : '' }}
+    {{ isset($multiple) && $multiple ? 'multiple="multiple"' : '' }}
     style="width: 100%;"
     {{ isset($readonly) && $readonly ? 'disabled' : '' }}>
     <option value="">Select an options</option>
