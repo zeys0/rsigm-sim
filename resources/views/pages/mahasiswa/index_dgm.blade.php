@@ -64,12 +64,24 @@
                             <tbody>
                                 @if($listTransaksi)
                                     @foreach($listTransaksi as $transaksi)
+                                      <!-- untuk mahasiswa September 2022, deposit in out dan saldo dibuat 0 -->
+                                      @if (Auth()->user()->created_at >= '2022-09-01 00:00:00')
+                                        @php
+                                          $transaksi->deposit_in = 0;
+                                          $transaksi->deposit_out = 0;
+                                          $transaksi->saldo = 0;
+                                        @endphp
+                                      @endif
                                         <tr>
                                             <td>{{ $loop->iteration }}</td>
                                             <td>{{ date('d M Y', strtotime($transaksi->tanggal)) }}</td>
                                             <td>
                                               @foreach(explode(',', $transaksi->tindakan) as $list)
-                                                - {{ $list }} <br>
+                                                @if ($list == "Deposit masuk")
+                                                  "Top Up Prospektif"
+                                                @else
+                                                  - {{ $list }} <br>
+                                                @endif
                                               @endforeach
                                             </td>
                                             <td>{{ number_format($transaksi->deposit_in) }}</td>

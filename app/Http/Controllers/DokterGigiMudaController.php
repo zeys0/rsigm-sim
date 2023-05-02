@@ -232,6 +232,10 @@ class DokterGigiMudaController extends Controller
                 ->addColumn(
                     'total',
                     function ($dataTransaksi) {
+                        if (Auth()->user()->created_at >= '2022-09-01 00:00:00') {
+                            return 0;
+                        }
+
                         if ($dataTransaksi->deposit_out == 0) {
                             return $dataTransaksi->deposit_in;
                         } else {
@@ -242,6 +246,9 @@ class DokterGigiMudaController extends Controller
                 ->addColumn(
                     'saldo',
                     function ($dataTransaksi) use ($logDepositRepository) {
+                        if (Auth()->user()->created_at >= '2022-09-01 00:00:00') {
+                            return 0;
+                        }
 
                         $saldo = $logDepositRepository->getSaldo($dataTransaksi->tanggal, Auth()->user()->id);
 
