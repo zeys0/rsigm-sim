@@ -67,7 +67,11 @@
                                         <tr>
                                             <td>{{ $loop->iteration }}</td>
                                             <td>{{ date('d M Y', strtotime($transaksi->tanggal)) }}</td>
-                                            <td>{{ $transaksi->keterangan }}</td>
+                                            <td>
+                                              @foreach(explode(',', $transaksi->tindakan) as $list)
+                                                - {{ $list }} <br>
+                                              @endforeach
+                                            </td>
                                             <td>{{ number_format($transaksi->deposit_in) }}</td>
                                             <td>{{ number_format($transaksi->deposit_out) }}</td>
                                             <td>{{ number_format($transaksi->saldo) }}</td>

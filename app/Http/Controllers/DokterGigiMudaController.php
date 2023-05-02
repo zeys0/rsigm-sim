@@ -40,7 +40,7 @@ class DokterGigiMudaController extends Controller
         }
 
         $dokter_id = Auth()->user()->id;
-        $listTransaksi = $logDepositRepository->getDepositHistory()->limit(10)->orderBy('tanggal', 'DESC')->get();
+        $listTransaksi = $logDepositRepository->getDepositWithTindakanHistory(Auth()->user()->id, 10);
 
         foreach ($listTransaksi as $listTransaksis) {
             $listTransaksis->saldo = $logDepositRepository->getSaldo($listTransaksis->tanggal, Auth()->user()->id, $listTransaksis->deposit_out);
@@ -207,12 +207,26 @@ class DokterGigiMudaController extends Controller
     public function getHistoryTransaction(Request $request, LogDepositRepository $logDepositRepository)
     {
         if ($request->ajax()) {
-            $dataTransaksi = $logDepositRepository->getDepositHistory()->get();
+            $dataTransaksi = $logDepositRepository->getDepositWithTindakanHistory(Auth()->user()->id);
             return DataTables::of($dataTransaksi)
                 ->addColumn(
                     'tanggal',
                     function ($dataTransaksi) {
                         return Carbon::parse($dataTransaksi->tanggal)->locale('id')->isoFormat('Do MMMM YYYY');
+                    }
+                )
+                ->addColumn(
+                    'keterangan',
+                    function ($dataTransaksi) {
+                        $tindakan = "";
+                        foreach (explode(",", $dataTransaksi->tindakan) as $list) {
+                            if ($list == "Deposit masuk") {
+                                $tindakan = "Top Up Prospektif";
+                            } else {
+                                $tindakan .= "- $list <br/>";
+                            }
+                        }
+                        return $tindakan;
                     }
                 )
                 ->addColumn(
@@ -235,7 +249,7 @@ class DokterGigiMudaController extends Controller
                     }
                 )
                 ->addIndexColumn()
-                ->rawColumns(['tanggal', 'total', 'saldo'])
+                ->rawColumns(['tanggal', 'total', 'saldo', 'keterangan'])
                 ->make(true);
         }
     }
