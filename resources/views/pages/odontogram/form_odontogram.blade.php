@@ -5,6 +5,8 @@
 <script src="{{ asset('odontogram/odontogram-master/old/odontograma_archivos/jquery_003.js') }}" type="text/javascript"></script>
 
 <div class="col-md-12">
+  <strong>Odontogram</strong>
+  <hr>
   <center>
   <div id="svgselect_id{{$riwayatPasien->id}}" style="width: 610px; height: 230px;"> <!-- background-color:red -->
     <svg version="1.1" height="100%" width="100%">

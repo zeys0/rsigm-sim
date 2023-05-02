@@ -31,71 +31,55 @@
         "content": [
         ]
     },
-    "4. Subjective": {
-      "type": "normal",
-      "content":[
-        [
-          {
-          "type": "textarea",
-          "label": "Subjective",
-          "name": "subjective"
-          }
-        ]
-      ]
-    },
-    "5. Objective": {
-      "type": "normal",
-      "content":[
-        [
-          {
-          "type": "textarea",
-          "label": "Objective",
-          "name": "objective"
-          }
-        ]
-      ]
-    },
-    "5. Assesment": {
-      "type": "normal",
-      "content":[
-        [
-          {
-          "type": "textarea",
-          "label": "Assesment",
-          "name": "assesment"
-          }
-        ]
-      ]
-    },
-    "5. DD": {
-      "type": "normal",
-      "content":[
-        [
-          {
-            "type": "textarea",
-            "label": "DD",
-            "name": "dd"
-          }
-        ]
-      ]
-    },
-    "6. Planning": {
-      "type": "table",
-      "content": [
+    "4. CPPT": {
+        "type": "normal",
+        "content":[
           [
-              {
-                  "type": "textarea",
-                  "label": "Tindakan",
-                  "name": "tindakan"
+            {
+                "type": "textarea",
+                "label": "Subjective",
+                "name": "subjective"
+            },
+            {
+                "type": "textarea",
+                "label": "Objective",
+                "name": "objective"
+            },
+            {
+                "type": "textarea",
+                "label": "Assesment",
+                "name": "assesment"
+            },
+            {
+                "type": "textarea",
+                "label": "Planning",
+                "name": "planning"
+            },
+            {
+                "type": "textarea",
+                "label": "DD",
+                "name": "dd"
               }
           ]
-      ]
+        ]
     },
-    "7. Resep": {
+    "5. Tindakan": {
+        "type": "table",
+        "content": [
+            [
+                {
+                    "type": "textarea",
+                    "label": "Tindakan",
+                    "name": "tindakan"
+                }
+            ]
+        ]
+      },
+    "6. Resep": {
         "type": "resep",
         "content": []
     },
-    "8. Kontrol": {
+    "7. Kontrol": {
         "type": "normal",
         "content": [
             [

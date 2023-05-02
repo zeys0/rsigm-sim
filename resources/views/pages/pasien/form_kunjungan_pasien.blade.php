@@ -36,6 +36,10 @@
     user-select: none;
     -webkit-user-select: none;
   }
+
+  .swal-text {
+    text-align: center;
+  }
 </style>
 @endsection
 
@@ -53,7 +57,7 @@
 <div class="page-inner mt--5">
   <div class="row mt--2">
     <div class="col-md-12">
-      <div class="card full-height mb-5">
+      <div class="card full-height mb-3">
         <div class="card-body">
           <div class="col-12">
             <div class="row">
@@ -249,7 +253,7 @@
           </div>
           @endif
 
-          <div class="dropdown-divider"></div>
+          <div class="dropdown-divider mb-3"></div>
 
           <ul class="nav nav-pills nav-secondary nav-pills-no-bd mb-1" id="pills-tab" role="tablist">
             @foreach($riwayatPasienList as $riwayatPasien)
@@ -320,6 +324,18 @@
     </div>
   </div>
 </div>
+
+<div class="dropdown-divider mb-3"></div>
+<div class="container-fluid">
+    <div class="card">
+        <div class="card-body">
+            @include('components.base_table_riwayat', [
+            'pasien_id' => $logPendaftaran->pasien->id
+            ])
+        </div>
+    </div>
+</div>
+
 
 <!-- modal dental -->
 <div class="modal" id="modal-lab-dental">
@@ -680,6 +696,7 @@
           $('#overlay').hide();
           swal({
             title: response.message,
+            text: response.notes,
             type: 'warning',
             icon: 'warning'
           });

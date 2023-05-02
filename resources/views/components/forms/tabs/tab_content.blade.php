@@ -8,11 +8,14 @@
             'data' => $data,
           ])
         @elseif ($tab['type'] == 'section')
-          @include('components.forms.tabs.tab_content_section', [
-            'tab' => $tab['content'],
-            'tabIndex' => $loop->index,
-            'data' => $data,
-          ])
+          @include(
+            'components.forms.tabs.tab_content_section',
+            [
+              'tab'       => $tab['content'],
+              'tabIndex'  => $loop->index,
+              'data'      => $data
+            ]
+          )
         @elseif ($tab['type'] == 'table')
           @include('components.forms.tabs.tab_content_table', [
             'tab' => $tab['content'],
@@ -43,10 +46,17 @@
           @include('components.forms.tabs.tab_content_resep', [
             'tab' => $tab['content'],
             'tabIndex' => $loop->index,
-            'data' => $dataResep
+            'data' => $dataResep,
+            'dataForm' => $data
           ])
         @elseif ($tab['type'] == 'tindakanradiologi')
           @include('components.forms.tabs.tab_content_tindakan_radiologi', [
+            'tab' => $tab['content'],
+            'tabIndex' => $loop->index,
+            'data' => $data
+          ])
+        @elseif ($tab['type'] == 'catatanoperasispesialis')
+          @include('components.forms.tabs.tab_content_catatan_operasi_spesialis', [
             'tab' => $tab['content'],
             'tabIndex' => $loop->index,
             'data' => $data

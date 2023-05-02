@@ -90,7 +90,7 @@
               <tr>
                 <td style="width: 110px;">Dokter</td>
                 <td style="width: 10px;">:</td>
-                <td style="width: 250px;">{{ $logPendaftaran->get_dokter_riwayat_pasien->dokter }}</td>
+                <td style="width: 250px;">{{ !empty($logPendaftaran->get_dokter_riwayat_pasien->dokter) ? $logPendaftaran->get_dokter_riwayat_pasien->dokter : $logPendaftaran->dokterEksternal->nama }}</td>
               </tr>
             @endif
             <tr>
@@ -119,9 +119,18 @@
           <tr>
             <td style="width: 20px; text-align: center; padding: 5px;">{{$loop->iteration}}</td>
             <td style="width: 300px; padding: 5px;">{{ $dataTindakan->nama_tindakan }}</td>
-            <td style="width: 73px; text-align: right; padding: 5px;">{{ number_format($dataTindakan->tarif_pembulatan) }}</td>
+            <!-- @if($logPendaftaran->unit_id == 6)
+              <td style="width: 73px; text-align: right; padding: 5px;">{{ number_format($dataTindakan->total_tarif) }}</td>
+            @else
+              <td style="width: 73px; text-align: right; padding: 5px;">{{ number_format($dataTindakan->tarif_pembulatan) }}</td>
+            @endif -->
+            <td style="width: 73px; text-align: right; padding: 5px;">{{ number_format($dataTindakan->variable_cost + $dataTindakan->fixed_cost + $dataTindakan->laba + $dataTindakan->jasa_medis) }}</td>
             <td style="width: 73px; text-align: right; padding: 5px;">{{ number_format($dataTindakan->diskon_jasa_medis_rp + $dataTindakan->diskon_laba_rp) }}</td>
-            <td style="width: 20px; text-align: center; padding: 5px;">{{ number_format($dataTindakan->jumlah) }}</td>
+            @if($logPendaftaran->unit_id == 6)
+              <td style="width: 20px; text-align: center; padding: 5px;">1</td>
+            @else
+              <td style="width: 20px; text-align: center; padding: 5px;">{{ number_format($dataTindakan->jumlah) }}</td>
+            @endif
             <td style="width: 80px; text-align: right; padding: 5px;">{{ number_format($dataTindakan->total_tarif) }}</td>
           </tr>
           @php

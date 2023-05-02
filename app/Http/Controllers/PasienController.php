@@ -2,10 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Karyawan;
 use App\LogOdontogram;
 use App\LogPendaftaran;
 use App\LogPendaftaranTemp;
+use App\LogRekamMedis;
 use App\LogSpesialis;
+use App\MasterDokterEksternal;
 use App\MasterInstalasi;
 use App\MasterPasienLuar;
 use App\MasterRas;
@@ -58,7 +61,7 @@ class PasienController extends Controller
     public function show($id)
     {
         $pasien = Pasien::where('id', $id)->with(['ras', 'pasien_pendidikan', 'pasien_pekerjaan'])->first();
-        
+
         return view('pages.pasien.showPasien', compact('pasien'));
     }
 
@@ -242,6 +245,66 @@ class PasienController extends Controller
                 ]
             );
         }
+    }
+
+    public function dataRiwayatPerawatan(Request $request)
+    {
+        $dataRiwayatPendaftaranPasien = LogRekamMedis::select('id', 'tanggal_mulai', 'tanggal_selesai', 'information')->where('pasien_id', $request->pasien_id)->get();
+
+        return Datatables::of($dataRiwayatPendaftaranPasien)
+            ->addColumn(
+                'tanggal_mulai',
+                function ($data) {
+                    $tanggal_mulai = Carbon::parse($data->tanggal_mulai)->locale('id')->isoFormat('Do MMMM YYYY');
+                    return $tanggal_mulai;
+                }
+            )
+            ->addColumn(
+                'tanggal_keluar',
+                function ($data) {
+                    if (isset($data->tanggal_selesai)) {
+                        $tanggal_keluar = Carbon::parse($data->tanggal_selesai)->locale('id')->isoFormat('Do MMMM YYYY');
+
+                        return $tanggal_keluar;
+                    } else {
+                        return '';
+                    }
+                }
+            )
+            ->addColumn(
+                'diagnosa',
+                function ($data) {
+                    $information_json = json_decode($data->information, true);
+                    if (isset($information_json['keluhan_utama'])) {
+                        return $information_json['keluhan_utama'];
+                    } else {
+                        return '';
+                    }
+                }
+            )
+            ->addColumn(
+                'dokter',
+                function ($data) {
+                    $information_json = json_decode($data->information, true);
+                    if (isset($information_json['dokter_id'])) {
+                        $dokter_id = $information_json['dokter_id'];
+                        $dokter = Karyawan::select('name')->where('id', $dokter_id)->first();
+                        return $dokter['name'];
+                    } else {
+                        return '';
+                    }
+                }
+            )->addColumn(
+                'action',
+                function ($data) {
+                    return  '<a href="' . url('/logRekamMedis/unit/detail/' . $data->id) . '" class="btn btn-xs btn-round btn-success">
+                            <i class="la flaticon-search-2"></i>
+                        </a>';
+                }
+            )
+            ->addIndexColumn()
+            ->rawColumns(['action', 'instalasi'])
+            ->make(true);
     }
 
     public function dataRiwayatPasien($id)

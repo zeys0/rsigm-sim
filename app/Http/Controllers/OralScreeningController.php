@@ -9,14 +9,14 @@ use App\LogOralScreening;
 use App\MasterInstalasi;
 use App\Services\OralScreeningService;
 use App\Repositories\LogOralScreeningRepository;
-use App\Karyawan; 
-use DB; 
+use App\Karyawan;
+use DB;
 use App\RiwayatPasien;
 use Spipu\Html2Pdf\Html2Pdf;
 
 class OralScreeningController extends Controller
 {
-    public function index() 
+    public function index()
     {
         $data['app'] = $this->app;
 
@@ -45,7 +45,7 @@ class OralScreeningController extends Controller
         )
             ->where(
                 DB::raw('LEFT(`log_oral_screening`.`datetime`, 10)'),
-                '<=', date('Y-m-d', strtotime($request->tanggal_akhir)) 
+                '<=', date('Y-m-d', strtotime($request->tanggal_akhir))
             )
             ->with('pasien')
             ->with('pendaftaran:id,nomor_pendaftaran');
@@ -69,7 +69,7 @@ class OralScreeningController extends Controller
         return $datatableService->logTransaction(
             $data,
             function ($datum) {
-                return url('/pendaftaran/' . $datum->log_pendaftaran_id); 
+                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
             }
         );
     }
@@ -89,12 +89,21 @@ class OralScreeningController extends Controller
 
     public function update(Request $request, OralScreeningService $oralScreeningService)
     {
-        $oralScreeningService->update($request);
-        $response = array(
-            'status'    => true,
-            'message'   => 'Update data sukses.',
-            'note'      => '',
-        );
+        $result = $oralScreeningService->update($request);
+
+        if($result['status'] == false) {
+            $response = array(
+                'status'    => false,
+                'message'   => 'Update data gagal.',
+                'notes'      => $result['message'],
+            );
+        } else {
+            $response = array(
+                'status'    => true,
+                'message'   => 'Update data sukses.',
+                'notes'      => '',
+            );
+        }
 
         return response()->json($response);
     }
@@ -153,8 +162,8 @@ class OralScreeningController extends Controller
 
     public function dataPasienSelectOption(Request $request)
     {
-        $data_pasien = Pasien::select('id', 'nama')                 
-            ->where('deleted_at', '=', null) 
+        $data_pasien = Pasien::select('id', 'nama')
+            ->where('deleted_at', '=', null)
             ->where(DB::raw('UPPER(nama)'), 'like', '%' . strtoupper($request->q) . '%')
             ->limit($request->page)
             ->get()
@@ -162,7 +171,7 @@ class OralScreeningController extends Controller
 
         foreach ($data_pasien as $option) {
             $data[] = [
-                'id' => $option['id'], 
+                'id' => $option['id'],
                 'text' => $option['nama'],
             ];
         }
@@ -172,8 +181,8 @@ class OralScreeningController extends Controller
 
     public function dataDokterSelectOption(Request $request)
     {
-        $data_dokter_select_option = Karyawan::select('id', 'name')                 
-            ->where('deleted_at', '=', null) 
+        $data_dokter_select_option = Karyawan::select('id', 'name')
+            ->where('deleted_at', '=', null)
             ->where(DB::raw('UPPER(name)'), 'like', '%' . strtoupper($request->q) . '%')
             ->where('tipe', 'dokter')
             ->limit($request->page)
@@ -182,7 +191,7 @@ class OralScreeningController extends Controller
 
         foreach ($data_dokter_select_option as $option) {
             $data[] = [
-                'id' => $option['id'], 
+                'id' => $option['id'],
                 'text' => $option['name'],
             ];
         }

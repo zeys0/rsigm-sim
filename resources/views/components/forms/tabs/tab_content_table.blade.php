@@ -15,8 +15,32 @@
             'name' => 'Tenaga Medis',
             'align' => 'left'
           ],[
-            'name' => 'Harga',
-            'align' => 'right'
+            'name' => 'Keterangan',
+            'align' => 'left'
+          ]
+        );
+      } else if ($riwayatPasien->log_type == "Spesialis") {
+        $headerTable = array(
+          [
+            'name' => 'Tanggal',
+            'align' => 'left',
+            'source' => 'created_at',
+            'type' => 'date'
+          ],[
+            'name' => 'Tindakan',
+            'align' => 'left'
+          ],[
+            'name' => 'Tenaga Medis',
+            'align' => 'left'
+          ],[
+            'name' => 'Keterangan',
+            'align' => 'left',
+            'colspan' => '2'
+          ],
+          [
+            'name' => "<i class='icon-grid'></i>",
+            'align' => 'center',
+            'colspan' => "2"
           ]
         );
       } else {
@@ -33,9 +57,9 @@
             'name' => 'Tenaga Medis',
             'align' => 'left'
           ],[
-            'name' => 'Harga',
-            'align' => 'right'
-          ], [
+            'name' => 'Keterangan',
+            'align' => 'left'
+          ],[
             'name' => "<i class='icon-grid'></i>",
             'align' => 'center'
           ]
@@ -45,7 +69,7 @@
     @include('pages.tindakan.form_tindakan',
       [
         'log_type'        => $riwayatPasien->log_type,
-        'RiwayatId'       => $riwayatPasien->id,
+        'riwayatId'       => $riwayatPasien->id,
         'master_tarif_id' => $riwayatPasien->master_unit->tarif_jenis_id,
         'status'          => $status,
         'data'            => $data
