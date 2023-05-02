@@ -18,16 +18,16 @@
           "required": true
         },
         {
-            "type": "selects.perawat",
-            "label": "Nama Perawat *",
-            "name": "perawat_id",
-            "required": true
+          "type": "selects.perawat",
+          "label": "Nama Perawat *",
+          "name": "perawat_id",
+          "required": true
         },
         {
-            "type": "textarea",
-            "label": "Keluhan Utama *",
-            "name": "keluhan_utama",
-            "required": true
+          "type": "textarea",
+          "label": "Keluhan Utama *",
+          "name": "keluhan_utama",
+          "required": true
         },
         {
           "type": "textarea",
