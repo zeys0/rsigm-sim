@@ -7,5 +7,6 @@
     value="{{ isset($readonly) && $readonly && $value == '' ? '-' : $value }}"
     placeholder="{{ $placeholder ?? $label }}"
     {{ isset($readonly) && $readonly ? 'readonly' : '' }}
+    data-parsley-errors-messages-disabled
   />
 @endcomponent

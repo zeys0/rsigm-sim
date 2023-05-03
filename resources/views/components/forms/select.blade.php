@@ -6,7 +6,7 @@
     {{ isset($multiple) && $multiple ? 'multiple="multiple"' : '' }}
     style="width: 100%;"
     {{ isset($readonly) && $readonly ? 'disabled' : '' }}
-    {{ isset($required) && $required ? 'required' : '' }}>
+    {{ isset($required) && $required ? 'required' : '' }} data-parsley-errors-messages-disabled>
     <option value="">Select an options</option>
       @foreach($options as $option)
         <option
