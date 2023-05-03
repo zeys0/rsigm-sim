@@ -19,7 +19,7 @@
                     <h3>Saldo</h3>
                 </div>
                 <div class="card-body">
-                    <h3>Rp{{ Auth()->user()->created_at <= '2022-09-01 00:00:00' ? number_format(Auth()->user()->deposit) : 0}}</h3>
+                    <h3>Rp{{ $isMhsBaru ? 0 : number_format(Auth()->user()->deposit)}}</h3>
                 </div>
             </div>
         </div>

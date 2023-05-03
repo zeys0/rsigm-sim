@@ -41,12 +41,13 @@ class DokterGigiMudaController extends Controller
 
         $dokter_id = Auth()->user()->id;
         $listTransaksi = $logDepositRepository->getDepositWithTindakanHistory(Auth()->user()->id, 10);
+        $isMhsBaru = $this->checkIsMhsBaru();
 
         foreach ($listTransaksi as $listTransaksis) {
             $listTransaksis->saldo = $logDepositRepository->getSaldo($listTransaksis->tanggal, Auth()->user()->id, $listTransaksis->deposit_out);
         }
 
-        return view('pages.mahasiswa.index_dgm', compact('dataPengeluaran', 'month', 'semester', 'riwayatPengeluaran', 'listTransaksi'));
+        return view('pages.mahasiswa.index_dgm', compact('dataPengeluaran', 'month', 'semester', 'riwayatPengeluaran', 'listTransaksi', 'isMhsBaru'));
     }
 
     /**
@@ -232,7 +233,7 @@ class DokterGigiMudaController extends Controller
                 ->addColumn(
                     'total',
                     function ($dataTransaksi) {
-                        if (Auth()->user()->created_at >= '2022-09-01 00:00:00') {
+                        if ($this->checkIsMhsBaru()) {
                             return 0;
                         }
 
@@ -246,7 +247,7 @@ class DokterGigiMudaController extends Controller
                 ->addColumn(
                     'saldo',
                     function ($dataTransaksi) use ($logDepositRepository) {
-                        if (Auth()->user()->created_at >= '2022-09-01 00:00:00') {
+                        if ($this->checkIsMhsBaru()) {
                             return 0;
                         }
 
@@ -259,5 +260,12 @@ class DokterGigiMudaController extends Controller
                 ->rawColumns(['tanggal', 'total', 'saldo', 'keterangan'])
                 ->make(true);
         }
+    }
+
+    function checkIsMhsBaru()
+    {
+        $batasMhsBaru = Carbon::parse('2022-10-01');
+        $isMhsBaru = Auth()->user()->created_at && Auth()->user()->created_at != null ? Carbon::parse(Auth()->user()->created_at)->gte($batasMhsBaru) : false;
+        return $isMhsBaru;
     }
 }
