@@ -1,6 +1,6 @@
 @component('components.base_form_kunjungan', ['title' => 'Oral Screening - ' . $data['tipe_pasien'] , 'riwayatPasien' =>
 $riwayatPasien, 'data' => $data ])
-    <form id="form-{{$riwayatPasien->id}}" method="POST" action="{{ url('oralScreening/update') }}" enctype="multipart/form-data" data-parsley-validate="">
+    <form id="form-{{$riwayatPasien->id}}" method="POST" action="{{ url('oralScreening/update') }}" enctype="multipart/form-data" data-parsley-validate>
         {{ csrf_field() }} {{ method_field('POST') }}
         <input type="hidden" id="oral_screening_id" name="oral_screening_id" value="{{ $data['id'] }}" />
         <input type="hidden" id="pasien_id" name="pasien_id" value="{{ $data['pasien']['id'] }}" />

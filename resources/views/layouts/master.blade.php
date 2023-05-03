@@ -40,6 +40,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css" />
     <link rel="stylesheet" href="{{ asset('atlantis/js/plugin/wickedpicker/dist/wickedpicker.min.css') }}">
     <script src="{{ asset('atlantis/js/core/jquery.3.2.1.min.js') }}"></script>
+    <script src="{{ asset('atlantis/js/plugin/parsleyjs/dist/parsley.min.js') }}"></script>
     <script src="{{ asset('atlantis/js/plugin/select2/dist/js/select2.full.min.js')}}"></script>
 
 
@@ -219,7 +220,7 @@
     </div>
     <!--   Core JS Files   -->
     <script src="{{ asset('atlantis/js/core/jquery.3.2.1.min.js') }}"></script>
-    <script src="{{ asset('atlantis/js/core/popper.min.js') }}"></script>
+    <!-- <script src="{{ asset('atlantis/js/core/popper.min.js') }}"></script> -->
     <script src="{{ asset('atlantis/js/core/bootstrap.min.js') }}"></script>
     <script src="{{ asset('js/jquery.form.js') }}"></script>
 
@@ -346,10 +347,6 @@
                 }
             });
         }
-
-        // $(document).ready(function() { getNotification() });
-
-        // setInterval(function() { getNotification() }, 20000);
     </script>
     @stack("javascript")
 </body>

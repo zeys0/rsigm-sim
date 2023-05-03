@@ -8,6 +8,7 @@
           "label": "Oral Screening Terakhir",
           "name": "created_at",
           "value": "Tes",
+          "required": true,
           "readonly": true,
           "class": "form-control-plaintext"
         },
@@ -25,7 +26,8 @@
         },
         {
           "type": "textarea",
-          "label": "Keluhan Utama *",
+          "label": "Keluhan Utama",
+          "placeholder": "Keluhan Utama",
           "name": "keluhan_utama",
           "required": true
         },
