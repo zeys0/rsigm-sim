@@ -37,8 +37,6 @@ class DiagnosaController extends Controller
         $resultCreate = MasterDiagnosa::create(
             [
                 'kode_diagnosa'     => $request->kode_diagnosa,
-                'kode_icd9'     => $request->kode_icd9,
-                'kode_icd10'     => $request->kode_icd10,
                 'log_type'          => 'odontogram',
                 'diagnosa'          => $request->diagnosa,
                 'master_unit_id'    => 0
@@ -67,8 +65,6 @@ class DiagnosaController extends Controller
             [
                 'id'        => 'required',
                 'kode_diagnosa' => 'required',
-                'kode_icd9' => 'required',
-                'kode_icd10' => 'required',
                 'diagnosa'  => 'required',
             ]
         );
@@ -81,8 +77,6 @@ class DiagnosaController extends Controller
                 ->update(
                     [
                         'kode_diagnosa' => $request->kode_diagnosa,
-                        'kode_icd9' => $request->kode_icd9,
-                        'kode_icd10' => $request->kode_icd10,
                         'diagnosa'  => $request->diagnosa,
                     ]
                 );
