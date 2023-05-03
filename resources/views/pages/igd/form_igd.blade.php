@@ -1,6 +1,6 @@
 @component('components.base_form_kunjungan', ['title' => 'IGD - ' . $data['igd_type'], 'riwayatPasien' =>
 $riwayatPasien, 'data'=>$data])
-<form id="form-{{$riwayatPasien->id}}" method="POST" action="{{ url('igd/update') }}">
+<form id="form-{{$riwayatPasien->id}}" method="POST" action="{{ url('igd/update') }}" data-parsley-validate>
     {{ csrf_field() }} {{ method_field('POST') }}
     <input type="hidden" name="igd_id" value="{{ $data['id'] }}">
     <input type="hidden" name="pasien_id" value="{{ $data['pasien_id'] }}">

@@ -1,11 +1,11 @@
 
 <select
-  id="{{ $name }}" 
+  id="{{ $name }}"
   name="{{ $name }}"
-  class="form-control {{ $class ?? '' }}" 
+  class="form-control {{ $class ?? '' }}"
   {{ isset($multiple) ? 'multiple="multiple"' : '' }}
   style="width: 100%;"
-  {{ isset($readonly) && $readonly ? 'disabled' : '' }}>
+  {{ isset($readonly) && $readonly ? 'disabled' : '' }} data-parsley-errors-messages-disabled>
   <option value="">Select an options</option>
     @foreach($options as $option)
       <option

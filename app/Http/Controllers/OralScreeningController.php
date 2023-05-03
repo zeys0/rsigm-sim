@@ -96,6 +96,7 @@ class OralScreeningController extends Controller
                 'status'    => false,
                 'message'   => 'Update data gagal.',
                 'notes'      => $result['message'],
+                'errors'      => $result['errors'],
             );
         } else {
             $response = array(

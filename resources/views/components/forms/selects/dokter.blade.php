@@ -3,6 +3,7 @@
   'name' => $name,
   'value' => $value ?? 0,
   'readonly' => isset($readonly) ? $readonly : false,
+  'required' => isset($required) ? $required : false,
   'options' => $dokterList,
   'class' => 'select2'
 ])

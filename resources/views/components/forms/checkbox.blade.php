@@ -1,27 +1,36 @@
-@component('components.forms.base', ['label' => $label, 'style' => $style])
+@component(
+  'components.forms.base',
+  [
+    'label'   => $label,
+    'style'   => $style,
+    'required'=> isset($required) && $required ? 'required' : ''
+  ]
+)
   @foreach($options as $option)
     @php
       $customStyle = (isset($option['style']) ? $option['style'] : '');
     @endphp
     <label class="form-check-label float-left col-12 row" style="{{ $customStyle }}">
-      <input 
-        type="checkbox" 
+      <input
+        type="checkbox"
         id="{{ $option['name'] }}"
-        name="{{ $option['name'] }}" 
+        name="{{ $option['name'] }}"
         class="form-check-input"
         {!! isset($value[$option['name']]) && $value[$option['name']] == 'on' ? 'checked="checked" ' : '' !!}
+        data-parsley-errors-messages-disabled
       />
     <span class="form-check-sign">{{ $option['label'] }}</span>
     </label>
   @endforeach
   @if (isset($checkboxEtcName))
-    <input 
-      type="text" 
+    <input
+      type="text"
       id="{{ $checkboxEtcName }}"
-      name="{{ $checkboxEtcName }}" 
+      name="{{ $checkboxEtcName }}"
       class="form-control input-full"
       value="{{ $value[$checkboxEtcName] ?? '' }}"
       placeholder="Lainnya"
+      data-parsley-errors-messages-disabled
     />
   @endif
 @endcomponent
