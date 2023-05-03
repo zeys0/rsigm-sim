@@ -13,19 +13,19 @@
         },
         {
           "type": "selects.dokter",
-          "label": "Nama Dokter *",
+          "label": "Nama Dokter",
           "name": "dokter_id",
           "required": true
         },
         {
           "type": "selects.perawat",
-          "label": "Nama Perawat *",
+          "label": "Nama Perawat",
           "name": "perawat_id",
           "required": true
         },
         {
           "type": "textarea",
-          "label": "Keluhan Utama *",
+          "label": "Keluhan Utama",
           "name": "keluhan_utama",
           "required": true
         },
@@ -86,7 +86,7 @@
         },
         {
           "type": "textarea",
-          "label": "Riwayat Kesehatan *",
+          "label": "Riwayat Kesehatan",
           "name": "riwayat_kesehatan",
           "required": true
         }

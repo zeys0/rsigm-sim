@@ -1,4 +1,11 @@
-@component('components.forms.base', ['label' => $label, 'style' => $style])
+@component(
+  'components.forms.base',
+  [
+    'label' => $label,
+    'style' => $style,
+    'required'=> isset($required) && $required ? 'required' : ''
+  ]
+)
   <div class="form-check" style="justify-content: left;">
     @foreach($options as $option)
       <label class="form-radio-label" style="cursor: pointer;">

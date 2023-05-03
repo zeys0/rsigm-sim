@@ -1,4 +1,11 @@
-@component('components.forms.base', ['label' => $label, 'style' => $style])
+@component(
+  'components.forms.base',
+  [
+    'label'   => $label,
+    'style'   => $style,
+    'required'=> isset($required) && $required ? 'required' : ''
+  ]
+)
   @foreach($options as $option)
     @php
       $customStyle = (isset($option['style']) ? $option['style'] : '');
