@@ -94,7 +94,7 @@ class OralScreeningController extends Controller
             return response()->json(
                 [
                     'status' => false,
-                    'message' => 'Yang terhormat DPJP / Perawat, pastikan kolom di bawah ini diisi dengan baik',
+                    'message' => 'Yang terhormat DPJP / Perawat, kolom di bawah ini wajib diisi',
                     'notes' => $validatePemeirksaanFisik['detail'],
                 ]
             );

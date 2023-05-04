@@ -208,7 +208,9 @@ class OralScreeningService
         foreach ($dataNeedToValidate as $formName) {
             if (!isset($request[$formName]) || $request[$formName] == null || $request[$formName] == '') {
                 $error = true;
-                array_push($emptyData, str_replace('_', ' ', $formName));
+                $name = str_replace('_', ' ', $formName);
+                $name = (Str::contains($name, 'catatan') ? 'catatan ' . str_replace('catatan', '', $name) : $name);
+                array_push($emptyData, (strlen($name) == 2 ? strtoupper($name) : ucfirst($name)));
             }
         }
 
