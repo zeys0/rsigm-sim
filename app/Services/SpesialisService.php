@@ -105,7 +105,7 @@ class SpesialisService
             }
 
             $resultOdontogram = $this->odontogramService->save($request, 'Spesialis', 'log_spesialis', $request->spesialis_id);
-            dd($resultOdontogram);
+            // dd($resultOdontogram);
             // //Simpan data odontogram
             // if (isset($request->diagnosa_id)) {
             //     $posisiGigi     = $request->posisi_gigi;

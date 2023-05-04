@@ -546,7 +546,7 @@
 </div>
 
 @php
-  $selectDiagnosa   = '<select class="form-control" name="diagnosa_id[]">';
+  $selectDiagnosa   = '<select class="form-control" name="diagnosa_id[]" onchange="getDiagnosa(this)">';
     $selectDiagnosa .= '<option value="" selected>-- Pilih Diagnosa --</option>';
     foreach ($diagnosaList as $diagnosaList1) {
       $selectDiagnosa .= '<option value="' . $diagnosaList1->id . '">' . $diagnosaList1->diagnosa . '</option>';
@@ -556,7 +556,7 @@
 
 @if ($riwayatPasien->log_type != "Oral Screening")
   @php
-    $selectTindakan   = '<select class="form-control" name="terapi_id[]">';
+    $selectTindakan   = '<select class="form-control" name="terapi_id[]" onchange="getTindakan(this)">';
       $selectTindakan .= '<option value="" selected>-- Pilih Terapi --</option>';
       foreach ($tindakanList as $tindakanList1) {
         $selectTindakan .= '<option value="' . $tindakanList1->id . '">' . $tindakanList1->tindakan . '</option>';
@@ -591,18 +591,26 @@
                   {{ $dataOdontogram1->posisi_gigi }}
                 </td>
                 <td>
-                  {{ $dataOdontogram1->diagnosa_id }}
+                  {{  $dataOdontogram1->kode_diagnosa . ' - ' . $dataOdontogram1->diagnosa }}
                   <input type="hidden" name="diagnosa_id[]" value="{{ $dataOdontogram1->diagnosa_id }}">
+                  <input type="hidden" name="kode_diagnosa[]" value="{{ $dataOdontogram1->kode_diagnosa }}">
+                  <input type="hidden" name="nama_diagnosa[]" value="{{ $dataOdontogram1->diagnosa }}">
                 </td>
                 @if ($riwayatPasien->log_type != "Oral Screening")
-                  @if ($dataOdontogram1->tindakan != null)
+                  @if ($dataOdontogram1->tindakan_id != null)
                   <td>
                     <input type="hidden" name="terapi_id[]" value="{{ $dataOdontogram1->tindakan_id }}">
-                    {{ $dataOdontogram1->nama_tindakan }}
+                    <input type="hidden" name="kode_terapi[]" value="{{ $dataOdontogram1->kode_tindakan }}">
+                    <input type="hidden" name="nama_terapi[]" value="{{ $dataOdontogram1->tindakan }}">
+                    <input type="hidden" name="simbol_terapi[]" value="{{ $dataOdontogram1->simbol_odontogram }}">
+                    {{ $dataOdontogram1->kode_tindakan . ' - ' . $dataOdontogram1->tindakan }}
                   </td>
                   @else
                   <td>
-                    {!! ($dataOdontogram1->tindakan != null ? $dataOdontogram1->nama_tindakan : $selectTindakan ) !!}
+                    {!! $selectTindakan !!}
+                    <input type="hidden" name="kode_terapi[]" value="-"/>
+                    <input type="hidden" name="nama_terapi[]" value="-"/>
+                    <input type="hidden" name="simbol_terapi[]" value="-"/>
                   </td>
                   @endif
                 @endif
@@ -635,19 +643,7 @@
     }
   }
 
-  @foreach($dataOdontogram as $dataOdontogram2)
-    @if (!empty($dataOdontogram2->tindakan_id))
-      @if($dataOdontogram2->tindakan != null)
-        @if ($dataOdontogram2->tindakan->simbol_odontogram=='Cabut')
-          tag_odontogram_id_cabut{{$riwayatPasien->id}}('{{ $dataOdontogram2->posisi_gigi }}');
-        @else
-          tag_odontogram_id_terapi{{$riwayatPasien->id}}('{{ $dataOdontogram2->posisi_gigi }}');
-        @endif
-      @endif
-    @else
-      tag_odontogram_id{{$riwayatPasien->id}}('{{ $dataOdontogram2->posisi_gigi }}');
-    @endif
-  @endforeach
+
 
   function addIntoTableOdontogram_id{{$riwayatPasien->id}}(riwayatId, nomorGigi) {
     var rows        = document.getElementById("tabel-data-{{$riwayatPasien->id}}").rows.length;
@@ -674,8 +670,9 @@
                         '</td>'+
                         '<td>'+
                           '{!! $selectTindakan !!}'+
-                          '<input type="hidden" name="kode_tindakan[]" value="-"/>' +
-                          '<input type="hidden" name="nama_tindakan[]" value="-"/>' +
+                          '<input type="hidden" name="kode_terapi[]" value="-"/>' +
+                          '<input type="hidden" name="nama_terapi[]" value="-"/>' +
+                          '<input type="hidden" name="simbol_terapi[]" value="-"/>' +
                         '</td>'+
                         '<td style="text-align: center;">'+
                           '<button data-gigi="' + nomorGigi + '" type="button" class="btn btn-danger btn-xs btn-round" onclick="' + action +';">' +
@@ -751,5 +748,49 @@
     var img    = canvas.toDataURL("image/png");
   }
 
+  function getDiagnosa(a) {
+    var parent = a.parentNode;
+    $.ajax({
+      type: "ajax",
+      method: 'GET',
+      url: "{{ url('getDiagnosaDetail') }}/" + $(a).val(),
+      success: function(response) {
+        parent.getElementsByTagName("input")[0].value = response.kode_diagnosa;
+        parent.getElementsByTagName("input")[1].value = response.diagnosa;
+      },
+      error: function() {
+      }
+    });
+  };
+
+  function getTindakan(a) {
+    var parent = a.parentNode;
+    $.ajax({
+      type: "ajax",
+      method: 'GET',
+      url: "{{ url('getTindakanDetail') }}/" + $(a).val(),
+      success: function(response) {
+        parent.getElementsByTagName("input")[0].value = response.kode_tindakan;
+        parent.getElementsByTagName("input")[1].value = response.tindakan;
+        parent.getElementsByTagName("input")[2].value = response.simbol_odontogram;
+      },
+      error: function() {
+      }
+    });
+  };
+
+  @foreach($dataOdontogram as $dataOdontogram2)
+    @if (!empty($dataOdontogram2->tindakan_id))
+      @if($dataOdontogram2->tindakan != null)
+        @if ($dataOdontogram2->simbol_odontogram=='Cabut')
+          tag_odontogram_id_cabut{{$riwayatPasien->id}}('{{ $dataOdontogram2->posisi_gigi }}');
+        @else
+          tag_odontogram_id_terapi{{$riwayatPasien->id}}('{{ $dataOdontogram2->posisi_gigi }}');
+        @endif
+      @endif
+    @else
+      tag_odontogram_id{{$riwayatPasien->id}}('{{ $dataOdontogram2->posisi_gigi }}');
+    @endif
+  @endforeach
 
 </script>

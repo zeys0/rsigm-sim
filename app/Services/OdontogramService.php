@@ -32,6 +32,7 @@ class OdontogramService
             $terapiId       = $request->terapi_id;
             $kodeTerapi     = $request->kode_terapi;
             $namaTerapi     = $request->nama_terapi;
+            $simbolTerapi   = $request->simbol_terapi;
 
             DB::delete(
                 "DELETE FROM log_odontogram_detail
