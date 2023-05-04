@@ -196,9 +196,11 @@ class OralScreeningService
         // Validate optional required data
         foreach ($dataOptionalToValidate as $requiredForm => $detailRequiredForm) {
             if ($requiredForm == 'penyakit_lainnya' && strtolower($request[$requiredForm]) != 'tidak ada') {
+                array_push($dataNeedToValidate, $requiredForm);
                 array_push($dataNeedToValidate, $detailRequiredForm);
             } else {
                 if (!Str::contains(strtolower($request[$requiredForm]), '_tidak_ada')) {
+                    array_push($dataNeedToValidate, $requiredForm);
                     array_push($dataNeedToValidate, $detailRequiredForm);
                 }
             }
