@@ -684,8 +684,8 @@
       swal({
         title: 'Simpan data gagal',
         text: 'Pastikan semua data yang wajib diisi, terisi dengan baik',
-        type: 'error',
-        icon: 'error'
+        type: 'warning',
+        icon: 'warning'
       });
       return
     }
