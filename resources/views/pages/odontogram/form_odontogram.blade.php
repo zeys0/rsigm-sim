@@ -554,14 +554,14 @@
   $selectDiagnosa   .= '</select>';
 @endphp
 
-@if ($riwayatPasien->log_type<>"Oral Screening")
+@if ($riwayatPasien->log_type != "Oral Screening")
   @php
-    $selectTindakan   = '<td><select class="form-control" name="terapi_id[]">';
+    $selectTindakan   = '<select class="form-control" name="terapi_id[]">';
       $selectTindakan .= '<option value="" selected>-- Pilih Terapi --</option>';
       foreach ($tindakanList as $tindakanList1) {
         $selectTindakan .= '<option value="' . $tindakanList1->id . '">' . $tindakanList1->tindakan . '</option>';
       }
-    $selectTindakan   .= '</select></td>';
+    $selectTindakan   .= '</select>';
   @endphp
 @else
   @php
@@ -578,7 +578,7 @@
           <thead>
             <th style="text-align: left; width: 200px;">Element - Lokasi</th>
             <th style="text-align: left;">Diagnosis</th>
-            @if ($riwayatPasien->log_type<>"Oral Screening")
+            @if ($riwayatPasien->log_type != "Oral Screening")
               <th style="text-align: left;">Terapi</th>
             @endif
             <th style="text-align: center; width: 70px;">Action</th>
@@ -591,16 +591,19 @@
                   {{ $dataOdontogram1->posisi_gigi }}
                 </td>
                 <td>
+                  {{ $dataOdontogram1->diagnosa_id }}
                   <input type="hidden" name="diagnosa_id[]" value="{{ $dataOdontogram1->diagnosa_id }}">
                 </td>
-                @if ($riwayatPasien->log_type<>"Oral Screening")
-                  @if ($dataOdontogram1->tindakan <> null)
+                @if ($riwayatPasien->log_type != "Oral Screening")
+                  @if ($dataOdontogram1->tindakan != null)
                   <td>
                     <input type="hidden" name="terapi_id[]" value="{{ $dataOdontogram1->tindakan_id }}">
-                    {{ $dataOdontogram1->tindakan->tindakan }}
+                    {{ $dataOdontogram1->nama_tindakan }}
                   </td>
                   @else
-                    {!! ($dataOdontogram1->tindakan <> null ? $dataOdontogram1->tindakan->tindakan : $selectTindakan ) !!}
+                  <td>
+                    {!! ($dataOdontogram1->tindakan != null ? $dataOdontogram1->nama_tindakan : $selectTindakan ) !!}
+                  </td>
                   @endif
                 @endif
                 <td style="text-align: center;">
@@ -625,7 +628,7 @@
   });
 
   function ganti_id{{$riwayatPasien->id}}(a){
-    if ($(a).attr('fill')!='red'){
+    if ($(a).attr('fill') != 'red'){
       $(a).attr('fill', 'red');
     } else {
       $(a).attr('fill', 'white');
@@ -663,9 +666,17 @@
       var tambah 	=   '<tr>' +
                         '<td style="text-align: left;">' +
                           '<input type="hidden" name="posisi_gigi[]" value="' + nomorGigi + '">' + nomorGigi +
+                        '</td>' +
+                        '<td>' +
+                          '{!! $selectDiagnosa !!}'+
+                          '<input type="hidden" name="kode_diagnosa[]" value="-"/>' +
+                          '<input type="hidden" name="nama_diagnosa[]" value="-"/>' +
                         '</td>'+
-                        '<td>{!! $selectDiagnosa !!}</td>'+
-                        '{!! $selectTindakan !!}'+
+                        '<td>'+
+                          '{!! $selectTindakan !!}'+
+                          '<input type="hidden" name="kode_tindakan[]" value="-"/>' +
+                          '<input type="hidden" name="nama_tindakan[]" value="-"/>' +
+                        '</td>'+
                         '<td style="text-align: center;">'+
                           '<button data-gigi="' + nomorGigi + '" type="button" class="btn btn-danger btn-xs btn-round" onclick="' + action +';">' +
                             '<i class="icon-trash"></i>'+
