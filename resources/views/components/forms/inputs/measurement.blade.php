@@ -1,12 +1,12 @@
 <div class="form-group form-inline">
-  <label class="col-md-4 col-form-label" style="text-align: left;">{{ $label }}</label>
+  <label class="col-md-4 col-form-label" style="text-align: left;">{{ $label }}@if(isset($required) && $required)<span class="text-danger"> *</span>@endif</label>
   <div class="col-md-8">
     <div class="input-group">
-      <input 
+      <input
         type="text"
         id="{{ $name }}"
         name="{{ $name }}"
-        class="form-control" 
+        class="form-control"
         placeholder="{{ $placeholder ?? $label }}"
         value="{{ $value }}">
       <div class="input-group-append">
