@@ -184,7 +184,7 @@ class OralScreeningService
         $error = false;
         $emptyData = [];
         $dataNeedToValidate = [
-            'td', 'nadi', 'suhu', 'bb', 'tb', 'kesadaran', 'golongan_darah', 'penyakit_jantung', 'diabetes', 'haemophilia', 'hepatitis', 'gastritis', 'pasien_menggunakan_gigi_palsu'
+            'td', 'nadi', 'suhu', 'bb', 'tb', 'kesadaran', 'golongan_darah', 'penyakit_jantung', 'diabetes', 'haemophilia', 'hepatitis', 'gastritis', 'pasien_menggunakan_gigi_palsu', 'penyakit_lainnya', 'alergi_terhadap_obat_obatan', 'alergi_terhadap_makanan'
         ];
         $dataOptionalToValidate = [
             'penyakit_lainnya' => 'penyakit_lainnya_catatan',
@@ -196,11 +196,9 @@ class OralScreeningService
         // Validate optional required data
         foreach ($dataOptionalToValidate as $requiredForm => $detailRequiredForm) {
             if ($requiredForm == 'penyakit_lainnya' && strtolower($request[$requiredForm]) != 'tidak ada') {
-                array_push($dataNeedToValidate, $requiredForm);
                 array_push($dataNeedToValidate, $detailRequiredForm);
             } else {
                 if (!Str::contains(strtolower($request[$requiredForm]), '_tidak_ada')) {
-                    array_push($dataNeedToValidate, $requiredForm);
                     array_push($dataNeedToValidate, $detailRequiredForm);
                 }
             }
