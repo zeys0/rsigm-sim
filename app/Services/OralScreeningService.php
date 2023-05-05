@@ -18,6 +18,7 @@ class OralScreeningService
 {
     protected $riwayatPasienRepository;
     protected $logOralScreeningRepository;
+    protected $logTindakanRepository;
 
     public function __construct(RiwayatPasienRepository $riwayatPasienRepository, LogOralScreeningRepository $logOralScreeningRepository, LogTindakanRepository $logTindakanRepository)
     {
