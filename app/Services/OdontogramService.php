@@ -74,7 +74,8 @@ class OdontogramService
                             'diagnosa'          => $namaDiagnosa[$i],
                             'tindakan_id'       => $terapiId[$i],
                             'kode_tindakan'     => $kodeTerapi[$i],
-                            'tindakan'          => $namaTerapi[$i]
+                            'tindakan'          => $namaTerapi[$i],
+                            'simbol_odontogram' => $simbolTerapi[$i]
                         ]
                     );
                 }
@@ -126,6 +127,68 @@ class OdontogramService
                 }
             }
         }
+
+        $result = [
+            "odontrogramID" => $logOdontogramId,
+            "mukosaID" => $logMukosaId
+        ];
+
+        return $result;
+    }
+
+    public function createFromLastData(String $logType, String $logTable, String $logID, String $pasienID)
+    {
+        $logMukosaId        = null;
+        $logOdontogramId    = null;
+
+        //Find Last Odontogram Result First before create New LogOdontogram
+        $LastOdontogram = LogOdontogram::where('pasien_id', '=', $pasienID)
+            ->where('keterangan', '=', 'Odontogram')
+            ->orderBy('id', 'DESC')
+            ->first();
+
+        $logOdontogramId = LogOdontogram::create(
+            [
+                'log_type'      => $logType,
+                'log_table'     => $logTable,
+                'log_id'        => $logID,
+                'keterangan'    => 'Odontogram',
+                'user_id'       => Auth::user()->id,
+                'pasien_id'     => $pasienID
+            ]
+        )->id;
+
+        $logOdontogramId = (isset($logOdontogramId->id)) ? $logOdontogramId->id : null;
+
+        if ($LastOdontogram) {
+            foreach ($LastOdontogram->odontogram_detail as $LastOdontogramDetail) {
+                LogOdontogramDetail::create(
+                    [
+                        'log_odontogram_id' => $logOdontogramId,
+                        'posisi_gigi'       => $LastOdontogramDetail->posisi_gigi,
+                        'diagnosa_id'       => $LastOdontogramDetail->diagnosa_id,
+                        'kode_diagnosa'     => $LastOdontogramDetail->kode_diagnosa,
+                        'diagnosa'          => $LastOdontogramDetail->diagnosa,
+                        'tindakan_id'       => $LastOdontogramDetail->tindakan_id,
+                        'kode_tindakan'     => $LastOdontogramDetail->kode_tindakan,
+                        'tindakan'          => $LastOdontogramDetail->tindakan,
+                        'simbol_odontogram' => $LastOdontogramDetail->simbol_odontogram
+                    ]
+                );
+            }
+        }
+
+        $logMukosaId = LogOdontogram::create(
+            [
+                'log_type'      => 'Oral Screening',
+                'log_table'     => 'log_oral_screening',
+                'log_id'        => $logID,
+                'keterangan'    => 'Mukosa',
+                'user_id'       => Auth::user()->id,
+                'pasien_id'     => $pasienID
+            ]
+        );
+        $logMukosaId = (isset($logMukosaId->id)) ? $logMukosaId->id : null;
 
         $result = [
             "odontrogramID" => $logOdontogramId,
