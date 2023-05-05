@@ -152,10 +152,9 @@
         *SEP bukan sebagai bukti penjaminan peserta
       </td>
       <td style="padding-top: 10px; text-align: center; vertical-align: top;">
-        Pasien/Keluarga Pasien
-        <br>
-        <br>
-        <b>_______________________</b>
+        Pasien/Keluarga Pasien<br><br>
+        <qrcode value="{{ $peserta['noKartu'] }}" style="border: none; width: 10mm; margin: 5px;"></qrcode><br><br>
+        <b>{{ $peserta['nama'] }}</b>
       </td>
     </tr>
   </table>
@@ -163,7 +162,7 @@
     Cetakan ke 1 {{ Carbon\Carbon::now('Asia/Jakarta')->format('d-m-Y H:i:s') }} wib
   </div>
 
-  <table border="1" cellpadding="0" cellspacing="0" style="margin-top: 200px;">
+  <table border="1" cellpadding="0" cellspacing="0" style="margin-top: 100px;">
     <tr>
       <th colspan="2" class="col-head" style="width: 500px;">RESUME PEMERIKSAAN</th>
       <th class="col-head" style="width: 200px;">ICD CODE</th>
