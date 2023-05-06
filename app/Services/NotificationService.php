@@ -2,8 +2,8 @@
 
 namespace App\Services;
 
-use App\Repositories\NotificationRepository;
 use Carbon\Carbon;
+use App\Repositories\NotificationRepository;
 
 class NotificationService
 {
@@ -36,7 +36,7 @@ class NotificationService
         return $this->notificationRepository->insertNotif($request);
     }
 
-    public function read($id)   
+    public function read($id)
     {
         return $this->notificationRepository->readNotification($id);
     }

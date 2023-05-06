@@ -2,13 +2,12 @@
 
 namespace App\Services;
 
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
+
 use App\LogOdontogram;
 use App\LogOdontogramDetail;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use phpDocumentor\Reflection\Types\Integer;
-use ZipStream\Bigint;
 
 class OdontogramService
 {
@@ -23,6 +22,15 @@ class OdontogramService
         $logMukosaId        = null;
         $logOdontogramId    = null;
 
+        DB::delete(
+            "DELETE FROM log_odontogram_detail
+            WHERE log_odontogram_id IN (
+                SELECT id FROM log_odontogram
+                WHERE log_type='$logType'
+                AND log_id=$logID
+            );"
+        );
+
         //Odontogram
         if (isset($request->diagnosa_id)) {
             $posisiGigi     = $request->posisi_gigi;
@@ -34,14 +42,6 @@ class OdontogramService
             $namaTerapi     = $request->nama_terapi;
             $simbolTerapi   = $request->simbol_terapi;
 
-            DB::delete(
-                "DELETE FROM log_odontogram_detail
-                WHERE log_odontogram_id IN (
-                    SELECT id FROM log_odontogram
-                    WHERE log_type='$logType'
-                    AND log_id=$logID
-                );"
-            );
 
             $logOdontogram = LogOdontogram::where('log_type', '=', $logType)
                 ->where('log_id', '=', $logID)
