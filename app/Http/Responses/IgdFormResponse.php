@@ -47,7 +47,9 @@ class IgdFormResponse implements Responsable
     protected function getData()
     {
         $data           = $this->getMergedData();
-        $form           = json_decode(MasterForm::find($this->igd->form_type)->fields, true);
+        // $form           = json_decode(MasterForm::find($this->igd->form_type)->fields, true);
+        $string = file_get_contents(base_path("etc/forms/igd-dental-3.json"));
+        $form = json_decode( $string, true);
         $riwayatPasien  = $this->riwayatPasien;
         $dataTindakan   = $this->igd->tindakan;
         if ($dataOdontogram = $this->igd->odontogram!=null) {

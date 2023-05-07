@@ -14,7 +14,11 @@ class LogOdontogramDetail extends Model
         'log_odontogram_id',
         'posisi_gigi',
         'diagnosa_id',
+        'kode_diagnosa',
+        'diagnosa',
         'tindakan_id',
+        'kode_tindakan',
+        'tindakan',
         'keterangan_odontogram_detail',
         'simbol_odontogram',
         'is_dbn', // Dalam Batas Normal
@@ -29,16 +33,6 @@ class LogOdontogramDetail extends Model
     public function log_odontogram()
     {
         return $this->belongsTo('App\LogOdontogram', 'log_odontogram_id', 'id');
-    }
-
-    public function diagnosa()
-    {
-        return $this->belongsTo('App\MasterDiagnosa', 'diagnosa_id', 'id');
-    }
-
-    public function tindakan()
-    {
-        return $this->belongsTo('App\MasterTindakan', 'tindakan_id', 'id');
     }
 
     public function karyawan()

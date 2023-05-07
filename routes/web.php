@@ -104,6 +104,8 @@ Route::group(
         Route::post('deleteTindakan', 'TindakanController@deleteLogTindakan');
         Route::get('getInfoTarifTindakan', 'SpesialisController@dataTindakanSpesialis');
         Route::get('pendaftaran/billing/cetakPdf', 'BillingController@cetakBilling');
+        Route::get('getDiagnosaDetail/{id}', 'DiagnosaController@dataDetail');
+        Route::get('getTindakanDetail/{id}', 'TindakanController@dataDetail');
 
         Route::prefix('dokterEksternal')->group(
             function () {
