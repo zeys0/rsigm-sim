@@ -72,10 +72,10 @@ class OdontogramService
                             'diagnosa_id'       => $diagnosaId[$i],
                             'kode_diagnosa'     => $kodeDiagnosa[$i],
                             'diagnosa'          => $namaDiagnosa[$i],
-                            'tindakan_id'       => $terapiId[$i],
-                            'kode_tindakan'     => $kodeTerapi[$i],
-                            'tindakan'          => $namaTerapi[$i],
-                            'simbol_odontogram' => $simbolTerapi[$i]
+                            'tindakan_id'       => isset($terapiId[$i]) ? $terapiId[$i] : null,
+                            'kode_tindakan'     => isset($kodeTerapi[$i]) ? $kodeTerapi[$i] : null,
+                            'tindakan'          => isset($namaTerapi[$i]) ? $namaTerapi[$i] : null,
+                            'simbol_odontogram' => isset($simbolTerapi[$i]) ? $simbolTerapi[$i] : null
                         ]
                     );
                 }
