@@ -41,7 +41,7 @@
           "required": true
         },
         {
-          "type": "selects.diagnosa",
+          "type": "icd10",
           "label": "Assesment / Diagnosa Utama",
           "name": "assesment",
           "required": true
@@ -52,7 +52,7 @@
           "name": "assesment_tambahan"
         },
         {
-          "type": "textarea",
+          "type": "icd9",
           "label": "Planning",
           "name": "planning"
         },

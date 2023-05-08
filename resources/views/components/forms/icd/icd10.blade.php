@@ -1,5 +1,5 @@
 <div class="form-group form-inline form-check">
-  <label class="col-md-4 col-form-label" style="text-align: left;">ICD10</label>
+  <label class="col-md-4 col-form-label" style="text-align: left;">{{ $label ?? 'ICD10' }}@if($required)<span class="text-danger" style="margin-left: 5px;">*</span>@endif</label>
   <div class="col-md-8">
     <select id="icd10select" name="icd10select" class="form-control select2" style="width: 100%" data-parsley-errors-messages-disabled>
       <option value="">Select an options</option>
@@ -9,7 +9,6 @@
     </select>
   </div>
 </div>
-<hr>
 <div class="form-group form-inline form-check" style="padding-left: 15px; padding-right: 15px">
   <table class="table table-striped" style="width: 100%">
     <tbody id="tableicd10data">
@@ -37,6 +36,9 @@
       @endif
     </tbody>
   </table>
+</div>
+<div class="col-md-12">
+  <hr>
 </div>
 @push('javascript')
 <script>
