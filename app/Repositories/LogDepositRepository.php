@@ -66,9 +66,9 @@ class LogDepositRepository
      */
     public function getDepositWithTindakanHistory($mahasiswa_id, $limit = null)
     {
-        $query = "";
+        $queryLimit = "";
         if ($limit != null) {
-            $query = "limit $limit";
+            $queryLimit = "limit $limit";
         }
 
         return DB::select("SELECT
@@ -82,6 +82,6 @@ class LogDepositRepository
         from log_deposit
         left join log_billing on log_billing.id = log_deposit.log_id
         where log_deposit.mahasiswa_id = $mahasiswa_id and log_deposit.deleted_at is null
-        order by log_deposit.tanggal desc $query");
+        order by log_deposit.tanggal desc $queryLimit");
     }
 }
