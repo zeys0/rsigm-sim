@@ -11,12 +11,35 @@
 </div>
 <hr>
 <div class="form-group form-inline form-check" style="padding-left: 15px; padding-right: 15px">
-  <table class="table table-striped" style="width: 100%" id="tableicd9data">
+  <table class="table table-striped" style="width: 100%">
+    <tbody id="tableicd9data">
+      @if(isset($data['icd9id']) && count($data['icd9id']) > 0)
+      @for($icd9DataIndex = 0; $icd9DataIndex < count($data['icd9id']); $icd9DataIndex++)
+      <tr id="{{ $data['icd9kode'][$icd9DataIndex] }}" style="background: @if($icd9DataIndex % 2 == 0) '#F2F2F2' @else '#FFFFF' @endif">
+        <td>
+          <input type='hidden' name='icd9id[]' value='{{ $data["icd9id"][$icd9DataIndex] }}'>
+          <input type='hidden' name='icd9kode[]' value='{{ $data["icd9kode"][$icd9DataIndex] }}'>
+          <input type='hidden' name='icd9nama[]' value='{{ $data["icd9nama"][$icd9DataIndex] }}'>
+          {{ $data["icd9nama"][$icd9DataIndex] }}
+          @php
+          $kode = $data["icd9kode"][$icd9DataIndex];
+          @endphp
+        </td>
+        <td width="20px"><button class="btn btn-danger btn-xs" onclick="removeIcd9('{{ $kode }}')"><i class="fas fa-trash"></i></button></td>
+      </tr>
+      @endfor
+      @endif
+    </tbody>
   </table>
 </div>
 @push('javascript')
 <script>
+  $(document).ready(function() {
+    checkIfTableEmpty();
+  })
+
   $('#icd9select').on('change', function () {
+    checkIfTableEmpty();
     let val = $(this).val().split('|');
     let background = $('#tableicd9data').children().length % 2 == 0 ? '#F2F2F2' : '#fff';
     let element = `<tr id="${val[1]}" style='background: ${background}'>
@@ -24,7 +47,8 @@
           <input type='hidden' name='icd9id[]' value='${val[0]}'>
           <input type='hidden' name='icd9kode[]' value='${val[1]}'>
           <input type='hidden' name='icd9nama[]' value='${val[2]}'>
-           ${val[2]}</td>
+          ${val[2]}
+        </td>
         <td width="20px"><button class="btn btn-danger btn-xs" onclick="removeIcd9('${val[1]}')"><i class="fas fa-trash"></i></button></td>
       </tr>`
     $('#tableicd9data').append(element);
@@ -32,6 +56,19 @@
 
   function removeIcd9(code) {
     $('#' + code).remove();
+    checkIfTableEmpty();
+  }
+
+  function checkIfTableEmpty() {
+    let background = $('#tableicd9data').children().length % 2 == 0 ? '#F2F2F2' : '#fff';
+    if ($('#tableicd9data').children().length == 0) {
+      let element = `<tr id="icd9nodata" style='background: ${background}'>
+        <td class='text-center'>Belum ada data ICD9 yang tersedia</td>
+      </tr>`
+      $('#tableicd9data').append(element);
+    } else {
+      $('#icd9nodata').remove();
+    }
   }
 </script>
 @endpush
