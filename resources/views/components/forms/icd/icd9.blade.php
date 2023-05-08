@@ -66,7 +66,7 @@
           <input type='hidden' name='icd9nama[]' value='${val[2]}'>
           ${val[2]}
         </td>
-        <td width="20px"><button class="btn btn-danger btn-xs" onclick="removeIcd9('${val[1]}')"><i class="fas fa-trash"></i></button></td>
+        <td width="20px" style="vertical-align: middle !important"><button class="btn btn-danger btn-xs" onclick="removeIcd9('${val[1]}')"><i class="fas fa-trash"></i></button></td>
       </tr>`
     $('#tableicd9data').append(element);
   })

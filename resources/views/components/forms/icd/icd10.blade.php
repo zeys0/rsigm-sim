@@ -79,7 +79,7 @@
             <option value="sekunder">Sekunder</option>
           </select>
         </td>
-        <td width="20px"><button class="btn btn-danger btn-xs" onclick="removeIcd10('${val[1]}')"><i class="fas fa-trash"></i></button></td>
+        <td width="20px" style="vertical-align: middle !important"><button class="btn btn-danger btn-xs" onclick="removeIcd10('${val[1]}')"><i class="fas fa-trash"></i></button></td>
       </tr>`
     $('#tableicd10data').append(element);
   })
