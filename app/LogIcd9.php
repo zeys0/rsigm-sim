@@ -10,10 +10,11 @@ class LogIcd9 extends Model
     use SoftDeletes;
 
     protected $table = 'log_icd9';
-    protected $fillanle = [
+    protected $fillable = [
         'log_pendaftaran_id',
         'icd9_id',
         'kode_icd9',
-        'nama_icd9'
+        'nama_icd9',
+        'tipe_icd9'
     ];
 }

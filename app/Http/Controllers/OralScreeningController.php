@@ -10,6 +10,7 @@ use App\MasterInstalasi;
 use App\Services\OralScreeningService;
 use App\Repositories\LogOralScreeningRepository;
 use App\Karyawan;
+use App\Repositories\IcdRepository;
 use DB;
 use App\RiwayatPasien;
 use Spipu\Html2Pdf\Html2Pdf;
@@ -87,9 +88,10 @@ class OralScreeningController extends Controller
         );
     }
 
-    public function update(Request $request, OralScreeningService $oralScreeningService)
+    public function update(Request $request, OralScreeningService $oralScreeningService, IcdRepository $icdRepository)
     {
         $result = $oralScreeningService->update($request);
+        $icdRepository->saveLogIcd9($request);
 
         if($result['status'] == false) {
             $response = array(

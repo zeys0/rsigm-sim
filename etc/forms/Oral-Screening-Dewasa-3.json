@@ -49,6 +49,10 @@
       ]
     ]
   },
+  "2. ICD": {
+    "type": "icd",
+    "content": []
+  },
   "2. Pemeriksaan EO IO": {
     "type": "section",
     "content": [
