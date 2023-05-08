@@ -263,6 +263,8 @@ class SpesialisService
                     );
             }
 
+            $this->icdRepository->saveLogIcd($request);
+
             DB::commit();
             $response   = array(
                 'status'        => true,
