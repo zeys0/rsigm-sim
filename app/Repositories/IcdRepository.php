@@ -26,7 +26,6 @@ class IcdRepository
                             'icd9_id' => $request->icd9id[$index],
                             'kode_icd9' => $request->icd9kode[$index],
                             'nama_icd9' => $request->icd9nama[$index],
-                            'tipe_icd9' => 'sekunder'
                         ]
                     );
                 }
