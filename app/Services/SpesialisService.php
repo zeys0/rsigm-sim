@@ -32,18 +32,21 @@ class SpesialisService
     protected $logTindakanRepository;
     protected $notificationService;
     protected $odontogramService;
+    protected $icdRepository;
 
     public function __construct(
         LogSpesialisRepository $logSpesialisRepository,
         NotificationService $notificationService,
         LogTindakanRepository $logTindakanRepository,
         OdontogramService $odontogramService,
+        IcdRepository $icdRepository
     )
     {
         $this->notificationService = $notificationService;
         $this->logSpesialisRepository = $logSpesialisRepository;
         $this->logTindakanRepository = $logTindakanRepository;
         $this->odontogramService = $odontogramService;
+        $this->icdRepository = $icdRepository;
     }
 
     /**
@@ -259,11 +262,6 @@ class SpesialisService
                         ]
                     );
             }
-
-            // Simpan data icd9 dan icd 10
-            // if (isset($request->icd9id) || isset($request->icd10id)) {
-            //     $this->icdRepository->saveLogIcd($request);
-            // }
 
             DB::commit();
             $response   = array(
