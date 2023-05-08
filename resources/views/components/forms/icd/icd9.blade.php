@@ -35,11 +35,11 @@
 @push('javascript')
 <script>
   $(document).ready(function() {
-    checkIfTableEmpty();
+    checkIfTableIcd9Empty();
   })
 
   $('#icd9select').on('change', function () {
-    checkIfTableEmpty();
+    checkIfTableIcd9Empty();
     let val = $(this).val().split('|');
     let background = $('#tableicd9data').children().length % 2 == 0 ? '#F2F2F2' : '#fff';
     let element = `<tr id="${val[1]}" style='background: ${background}'>
@@ -56,10 +56,10 @@
 
   function removeIcd9(code) {
     $('#' + code).remove();
-    checkIfTableEmpty();
+    checkIfTableIcd9Empty();
   }
 
-  function checkIfTableEmpty() {
+  function checkIfTableIcd9Empty() {
     let background = $('#tableicd9data').children().length % 2 == 0 ? '#F2F2F2' : '#fff';
     if ($('#tableicd9data').children().length == 0) {
       let element = `<tr id="icd9nodata" style='background: ${background}'>

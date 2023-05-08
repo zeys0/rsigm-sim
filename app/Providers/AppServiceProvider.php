@@ -244,5 +244,12 @@ class AppServiceProvider extends ServiceProvider
                 $view->with('dataIcd9', $icdRepository->getIcd9List());
             }
         );
+
+        View::composer(
+            'components.forms.icd.icd10',
+            function ($view) use ($icdRepository) {
+                $view->with('dataIcd10', $icdRepository->getIcd10List());
+            }
+        );
     }
 }

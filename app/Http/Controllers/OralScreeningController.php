@@ -91,7 +91,7 @@ class OralScreeningController extends Controller
     public function update(Request $request, OralScreeningService $oralScreeningService, IcdRepository $icdRepository)
     {
         $result = $oralScreeningService->update($request);
-        $icdRepository->saveLogIcd9($request);
+        $icdRepository->saveLogIcd($request);
 
         if($result['status'] == false) {
             $response = array(

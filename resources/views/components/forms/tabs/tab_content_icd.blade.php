@@ -5,4 +5,10 @@
     @include('components.forms.icd.icd9')
    </div>
   </div>
+  <hr>
+  <div class="row">
+   <div class="col-md-12">
+    @include('components.forms.icd.icd10')
+   </div>
+  </div>
 </div>
