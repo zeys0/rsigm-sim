@@ -18,6 +18,7 @@ use App\Repositories\RiwayatPasienRepository;
 use App\Repositories\LogTindakanRepository;
 
 use App\Services\OdontogramService;
+use Illuminate\Support\Str;
 
 class OralScreeningService
 {
@@ -31,8 +32,7 @@ class OralScreeningService
         LogOralScreeningRepository $logOralScreeningRepository,
         LogTindakanRepository $logTindakanRepository,
         OdontogramService $odontogramService
-    )
-    {
+    ) {
         $this->riwayatPasienRepository = $riwayatPasienRepository;
         $this->logOralScreeningRepository = $logOralScreeningRepository;
         $this->logTindakanRepository = $logTindakanRepository;
@@ -177,5 +177,46 @@ class OralScreeningService
             ]);
         }
         return $emptyField;
+    }
+
+    public function validatePemeriksaanFisik($request)
+    {
+        $error = false;
+        $emptyData = [];
+        $dataNeedToValidate = [
+            'td', 'nadi', 'suhu', 'bb', 'tb', 'kesadaran', 'golongan_darah', 'penyakit_jantung', 'diabetes', 'haemophilia', 'hepatitis', 'gastritis', 'pasien_menggunakan_gigi_palsu', 'penyakit_lainnya', 'alergi_terhadap_obat_obatan', 'alergi_terhadap_makanan'
+        ];
+        $dataOptionalToValidate = [
+            'penyakit_lainnya' => 'penyakit_lainnya_catatan',
+            'alergi_terhadap_obat_obatan' => 'alergi_terhadap_obat_obatan_catatan',
+            'alergi_terhadap_makanan' => 'alergi_terhadap_makanan_catatan'
+        ];
+
+
+        // Validate optional required data
+        foreach ($dataOptionalToValidate as $requiredForm => $detailRequiredForm) {
+            if ($requiredForm == 'penyakit_lainnya' && strtolower($request[$requiredForm]) != 'tidak ada') {
+                array_push($dataNeedToValidate, $detailRequiredForm);
+            } else {
+                if (!Str::contains(strtolower($request[$requiredForm]), '_tidak_ada')) {
+                    array_push($dataNeedToValidate, $detailRequiredForm);
+                }
+            }
+        }
+
+        // Validate required data
+        foreach ($dataNeedToValidate as $formName) {
+            if (!isset($request[$formName]) || $request[$formName] == null || $request[$formName] == '') {
+                $error = true;
+                $name = str_replace('_', ' ', $formName);
+                $name = (Str::contains($name, 'catatan') ? 'catatan ' . str_replace('catatan', '', $name) : $name);
+                array_push($emptyData, (strlen($name) == 2 ? strtoupper($name) : ucfirst($name)));
+            }
+        }
+
+        return [
+            'error' => $error,
+            'detail' => implode(', ', $emptyData)
+        ];
     }
 }
