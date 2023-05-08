@@ -1,4 +1,4 @@
-<div class="form-group form-inline form-check">
+<div class="form-group form-inline form-check mb-3">
   <label class="col-md-4 col-form-label" style="text-align: left;">{{ $label ?? 'ICD10' }}@if($required)<span class="text-danger" style="margin-left: 5px;">*</span>@endif</label>
   <div class="col-md-8">
     <select id="icd10select" name="icd10select" class="form-control select2" style="width: 100%" data-parsley-errors-messages-disabled>
@@ -10,7 +10,15 @@
   </div>
 </div>
 <div class="form-group form-inline form-check" style="padding-left: 15px; padding-right: 15px">
-  <table class="table table-striped" style="width: 100%">
+  <table class="table table-striped table-bordered" style="width: 100%">
+    <thead>
+      <tr>
+        <th>Kode ICD10</th>
+        <th>Nama ICD10</th>
+        <th>Tipe ICD10</th>
+        <th class="text-center"><i class="icon-grid"></i></th>
+      </tr>
+    </thead>
     <tbody id="tableicd10data">
       @if(isset($data['icd10id']) && count($data['icd10id']) > 0)
       @for($icd10DataIndex = 0; $icd10DataIndex < count($data['icd10id']); $icd10DataIndex++)
@@ -18,10 +26,13 @@
         <td>
           <input type='hidden' name='icd10id[]' value='{{ $data["icd10id"][$icd10DataIndex] }}'>
           <input type='hidden' name='icd10kode[]' value='{{ $data["icd10kode"][$icd10DataIndex] }}'>
+          {{ $data["icd10kode"][$icd10DataIndex] }}
+        </td>
+        <td>
           <input type='hidden' name='icd10nama[]' value='{{ $data["icd10nama"][$icd10DataIndex] }}'>
           {{ $data["icd10nama"][$icd10DataIndex] }}
           @php
-          $kode = $data["icd10kode"][$icd10DataIndex];
+          $kodeicd10 = $data["icd10kode"][$icd10DataIndex];
           @endphp
         </td>
         <td width="50px">
@@ -30,7 +41,9 @@
             <option value="sekunder" @if($data['icd10tipe'][$icd10DataIndex] == 'sekunder') selected="'selected" @endif>Sekunder</option>
           </select>
         </td>
-        <td width="20px"><button class="btn btn-danger btn-xs" onclick="removeIcd10('{{ $kode }}')"><i class="fas fa-trash"></i></button></td>
+        <td width="20px" style="vertical-align: middle !important;">
+          <button class="btn btn-danger btn-xs" type="button" onclick="removeIcd10('{{ $kodeicd10 }}')"><i class="fas fa-trash"></i></button>
+        </td>
       </tr>
       @endfor
       @endif
@@ -54,6 +67,9 @@
         <td>
           <input type='hidden' name='icd10id[]' value='${val[0]}'>
           <input type='hidden' name='icd10kode[]' value='${val[1]}'>
+          ${val[1]}
+        </td>
+        <td>
           <input type='hidden' name='icd10nama[]' value='${val[2]}'>
           ${val[2]}
         </td>
@@ -78,7 +94,7 @@
     let background = $('#tableicd10data').children().length % 2 == 0 ? '#F2F2F2' : '#fff';
     if ($('#tableicd10data').children().length == 0) {
       let element = `<tr id="icd10nodata" style='background: ${background}'>
-        <td class='text-center'>Belum ada data ICD10 yang tersedia</td>
+        <td colspan='4' class='text-center'>Belum ada data ICD10 yang tersimpan</td>
       </tr>`
       $('#tableicd10data').append(element);
     } else {

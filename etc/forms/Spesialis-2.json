@@ -47,11 +47,6 @@
           "required": true
         },
         {
-          "type": "selects.diagnosa",
-          "label": "Assesment / Diagnosa Tambahan",
-          "name": "assesment_tambahan"
-        },
-        {
           "type": "icd9",
           "label": "Planning",
           "name": "planning"
