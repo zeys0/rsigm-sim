@@ -44,8 +44,6 @@ use App\LogRawatInap;
 use App\LogFarmasi;
 use App\LogBilling;
 use App\LogBillingBayar;
-use App\LogIcd10;
-use App\LogIcd9;
 use App\LogKlinikIntegrasi;
 use App\LogRadiologi;
 use App\LogTindakan;
