@@ -14,12 +14,12 @@ class CreateLogIcd10sTable extends Migration
     public function up()
     {
         Schema::create('log_icd10', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->bigInteger('log_pendaftaran_id');
+            $table->id();
+            $table->unsignedBigInteger('log_pendaftaran_id');
             $table->integer('icd10_id');
             $table->string('kode_icd10');
             $table->string('nama_icd10');
-            $table->string('tipe_icd10');
+            $table->string('tipe_icd10')->default('primer')->comment('Detail tipe Primer atau Sekunder');
             $table->timestamps();
             $table->softDeletes();
         });

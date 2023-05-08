@@ -118,20 +118,14 @@
       $("#modal-title").html("Tambah Data");
       $("#btn-simpan").html("Simpan");
       $("#btn-simpan").attr("class", "btn btn-success");
-      $("#form-detail").attr(
-        "action",
-        '{{ url("admin/icd9/create") }}'
+      $("#form-detail").attr("action",'{{ url("admin/icd9/create") }}'
       );
       $("#form-detail")[0].reset();
-      $("#form-detail")
-        .parsley()
-        .validate();
+      $("#form-detail").parsley().validate();
       $("#btn-simpan").attr("disabled", "disabled");
       $("#modal-detail").modal("show");
       $("#kode_diagnosa").select();
       $("#kode_diagnosa").focus();
-      // $("#diagnosa").select();
-      // $("#diagnosa").focus();
     });
 
     $("#tabel-data").on("click", "#btn-ubah", function () {
@@ -140,17 +134,13 @@
       $("#modal-title").html("Edit Data");
       $("#btn-simpan").html("Simpan");
       $("#btn-simpan").attr("class", "btn btn-warning");
-      $("#form-detail").attr(
-        "action",
-        '{{ url("admin/icd9/update") }}'
+      $("#form-detail").attr("action",'{{ url("admin/icd9/update") }}'
       );
       $("#id").val($(this).data("id"));
       $("#kode_icd9").val($(this).data("kode-icd9"));
       $("#nama_icd9").val($(this).data("nama-icd9"));
       $("#btn-simpan").removeAttr("disabled");
-      $("#form-detail")
-        .parsley()
-        .validate();
+      $("#form-detail").parsley().validate();
       $("#modal-detail").modal("show");
       $("#kode_diagnosa").select();
       $("#kode_diagnosa").focus();

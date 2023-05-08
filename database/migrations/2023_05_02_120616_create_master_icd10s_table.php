@@ -14,7 +14,7 @@ class CreateMasterIcd10sTable extends Migration
     public function up()
     {
         Schema::create('master_icd10', function (Blueprint $table) {
-            $table->bigIncrements('id');
+            $table->id();
             $table->string('kode_icd10');
             $table->string('nama_icd10');
             $table->timestamps();

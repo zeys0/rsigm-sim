@@ -30,8 +30,8 @@ class IcdRepository
     {
         try {
             DB::beginTransaction();
+            LogIcd9::where('log_pendaftaran_id', $request->log_pendaftaran_id)->delete();
             if (isset($request->icd9id) && count($request->icd9id) > 0) {
-                LogIcd9::where('log_pendaftaran_id', $request->log_pendaftaran_id)->delete();
                 for ($index = 0; $index < count($request->icd9id); $index++) {
                     LogIcd9::create(
                         [
@@ -53,8 +53,8 @@ class IcdRepository
     {
         try {
             DB::beginTransaction();
+            LogIcd10::where('log_pendaftaran_id', $request->log_pendaftaran_id)->delete();
             if (isset($request->icd10id) && count($request->icd10id) > 0) {
-                LogIcd10::where('log_pendaftaran_id', $request->log_pendaftaran_id)->delete();
                 for ($index = 0; $index < count($request->icd10id); $index++) {
                     LogIcd10::create(
                         [

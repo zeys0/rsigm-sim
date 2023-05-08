@@ -43,8 +43,7 @@
         {
           "type": "icd10",
           "label": "Assesment / Diagnosa Utama",
-          "name": "assesment",
-          "required": true
+          "name": "assesment"
         },
         {
           "type": "icd9",
