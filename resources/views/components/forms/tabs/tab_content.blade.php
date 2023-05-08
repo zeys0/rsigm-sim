@@ -61,12 +61,6 @@
             'tabIndex' => $loop->index,
             'data' => $data
           ])
-        @elseif ($tab['type'] == 'icd')
-          @include('components.forms.tabs.tab_content_icd', [
-            'tab' => $tab['content'],
-            'tabIndex' => $loop->index,
-            'data' => $data
-          ])
         @endif
 
       @endforeach
