@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Auth;
 
 use App\PasienJenis;
+use App\Repositories\IcdRepository;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -36,8 +37,9 @@ class AppServiceProvider extends ServiceProvider
         MasterDataRepository $masterDataRepository,
         MasterObatRepository $masterObatRepository,
         MasterJenisTarifRepository $masterJenisTarifRepository,
-        SidebarAuthRepository $sidebarAuthRepository)
-    {
+        SidebarAuthRepository $sidebarAuthRepository,
+        IcdRepository $icdRepository
+    ) {
         View::composer(
             'components.forms.selects.dokter',
             function ($view) use ($karyawanRepository) {
@@ -233,6 +235,20 @@ class AppServiceProvider extends ServiceProvider
             'pages.pasien.form_pendaftaran',
             function ($view) {
                 $view->with('dataPasienJenis', PasienJenis::orderBy('nama_pasien_jenis')->get());
+            }
+        );
+
+        View::composer(
+            'components.forms.icd.icd9',
+            function ($view) use ($icdRepository) {
+                $view->with('dataIcd9', $icdRepository->getIcd9List());
+            }
+        );
+
+        View::composer(
+            'components.forms.icd.icd10',
+            function ($view) use ($icdRepository) {
+                $view->with('dataIcd10', $icdRepository->getIcd10List());
             }
         );
     }

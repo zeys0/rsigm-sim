@@ -23,6 +23,24 @@
         )
         @break
 
+      @case('icd9')
+        @include('components.forms.icd.icd9',
+          [
+            'label' => $formItem['label'] ?? null,
+            'required' => isset($formItem['required']) ? true : false,
+          ]
+        )
+        @break
+
+      @case('icd10')
+        @include('components.forms.icd.icd10',
+          [
+            'label' => $formItem['label'] ?? null,
+            'required' => isset($formItem['required']) ? true : false,
+          ]
+        )
+        @break
+
       @default
         @include(
           'components.forms.' . ($formItem['type'] ?? 'column_title'),

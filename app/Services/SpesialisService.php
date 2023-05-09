@@ -13,6 +13,7 @@ use App\LogResepDetail;
 use App\LogBahan;
 use App\LogFarmasiDetail;
 use App\LogOdontogramDetail;
+use App\Repositories\IcdRepository;
 use App\RiwayatPasien;
 use App\User;
 
@@ -31,18 +32,21 @@ class SpesialisService
     protected $logTindakanRepository;
     protected $notificationService;
     protected $odontogramService;
+    protected $icdRepository;
 
     public function __construct(
         LogSpesialisRepository $logSpesialisRepository,
         NotificationService $notificationService,
         LogTindakanRepository $logTindakanRepository,
-        OdontogramService $odontogramService
+        OdontogramService $odontogramService,
+        IcdRepository $icdRepository
     )
     {
         $this->notificationService = $notificationService;
         $this->logSpesialisRepository = $logSpesialisRepository;
         $this->logTindakanRepository = $logTindakanRepository;
         $this->odontogramService = $odontogramService;
+        $this->icdRepository = $icdRepository;
     }
 
     /**
@@ -257,6 +261,10 @@ class SpesialisService
                             'total_cost' => array_sum($request->harga_obat)
                         ]
                     );
+            }
+
+            if (isset($request->icd9id) || isset($request->icd10id)) {
+                $this->icdRepository->saveLogIcd($request);
             }
 
             DB::commit();
