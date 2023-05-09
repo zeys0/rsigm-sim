@@ -14,7 +14,7 @@ class CreateLogIcd9sTable extends Migration
     public function up()
     {
         Schema::create('log_icd9', function (Blueprint $table) {
-            $table->id();
+            $table->bigIncrements('id');
             $table->unsignedBigInteger('log_pendaftaran_id');
             $table->integer('icd9_id');
             $table->string('kode_icd9');
