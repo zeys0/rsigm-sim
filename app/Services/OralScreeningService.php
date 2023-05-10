@@ -198,7 +198,7 @@ class OralScreeningService
             if ($requiredForm == 'penyakit_lainnya' && strtolower($request[$requiredForm]) != 'tidak ada') {
                 array_push($dataNeedToValidate, $detailRequiredForm);
             } else {
-                if (!Str::contains(strtolower($request[$requiredForm]), '_tidak_ada')) {
+                if ($requiredForm != 'penyakit_lainnya' && !Str::contains(strtolower($request[$requiredForm]), '_tidak_ada')) {
                     array_push($dataNeedToValidate, $detailRequiredForm);
                 }
             }
