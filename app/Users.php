@@ -10,7 +10,6 @@ class Users extends Model
     use SoftDeletes;
     protected $connection = 'mysql';
     protected $table = 'users';
-    public $timestamps = false;
 
     protected $appends = ['deposit_format'];
 
