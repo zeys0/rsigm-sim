@@ -61,7 +61,7 @@
                                                             <select id="kamar_id-{{$riwayatPasien->id}}" name="kamar_id" class="form-group input-full required select2" style="width: 100%;">
                                                                 @foreach($kamarList as $kamar)
                                                                 <option value="{{ $kamar->id }}" {{ $kamar->id==$dataDetail->kamar_id ? 'selected' : '' }} {{ $kamar->status_kamar=='Not Ready' ? 'disabled' : '' }}>
-                                                                    {{ $kamar->kamar_type->type}} - {{ $kamar->nomor }} @if(isset($bookedRoom[$kamar->id])) - {{ $bookedRoom[$kamar->id] }} @endif
+                                                                    {{ $kamar->kamar_type->type}} - {{ $kamar->nomor }} @if(isset($bookedRoom[$kamar->id])) {{ '(' . $bookedRoom[$kamar->id] . ')' }} @endif
                                                                 </option>
                                                                 @endforeach
                                                             </select>
