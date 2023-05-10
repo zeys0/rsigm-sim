@@ -51,7 +51,7 @@ use App\MasterDokterEksternal;
 use App\MasterPasienLuar;
 use App\MasterRas;
 use App\Models\LogType;
-
+use App\Repositories\RawatInapRepository;
 use Datatables;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\View;
@@ -483,6 +483,7 @@ class PendaftaranController extends Controller
         LogOralScreeningRepository $logOralScreeningRepository,
         LogFarmasiRepository $logFarmasiRepository,
         MasterDataService $masterDataService,
+        RawatInapRepository $rawatInapRepository,
         $tipe=null
     ) {
         $logPendaftaran     = LogPendaftaran::where('id', '=', $id)->firstOrFail();
@@ -567,7 +568,8 @@ class PendaftaranController extends Controller
                     $dokterList = Karyawan::where('tipe', '=', 'Dokter')->orWhere('tipe', '=', 'Perawat')->get();
                     $karyawanList = Karyawan::where('tipe', '<>', 'Dokter')->get();
                     $tindakanList = MasterTindakan::where('type', '=', 'Rawat Inap')->get();
-                    $form[] = View::make('pages.rawat_inap.form_rawat_inap', compact('riwayatPasien', 'dataDetail', 'kamarList', 'dokterList', 'karyawanList', 'tindakanList'));
+                    $bookedRoom = $rawatInapRepository->getActiveKamarWithPasien();
+                    $form[] = View::make('pages.rawat_inap.form_rawat_inap', compact('riwayatPasien', 'dataDetail', 'kamarList', 'dokterList', 'karyawanList', 'tindakanList', 'bookedRoom'));
                     $riwayatPasienList[] = $riwayatPasien;
                     break;
 
