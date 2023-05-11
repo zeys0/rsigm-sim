@@ -1067,6 +1067,11 @@
           "src": "/images/tingkat_resiko_oral_screening_geriatri.png"
         },
         {
+          "type": "input",
+          "label": "Total Skor",
+          "name": "total_skor_assessment"
+        },
+        {
           "type": "column_title",
           "label": "Kebutuhan Edukasi"
         },
