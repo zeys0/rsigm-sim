@@ -70,7 +70,7 @@
   <div class="form-group form-inline form-check">
     <label class="form-check-label float-left col-12 row">
       <input type="checkbox" id="is_dbn_main" name="is_dbn_main" class="form-check-input"
-        data-parsley-errors-messages-disabled @if($dataMukosa[0]->is_dbn) checked='checked' @endif />
+        data-parsley-errors-messages-disabled @if(isset($dataMukosa[0]) && $dataMukosa[0]->is_dbn) checked='checked' @endif />
       <span class="form-check-sign">Diambang Batas Normal</span>
     </label>
   </div>
