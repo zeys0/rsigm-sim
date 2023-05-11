@@ -7,18 +7,47 @@ use App\LogKontrol;
 
 class LogKontrolRepository
 {
-    public function create()
+    public function create(Request $request, String $logPendaftaranID, String $logType, String $logTable, String $logID)
     {
         return LogKontrol::create(
             [
-
+                [
+                    'log_pendaftaran_id'        => $logPendaftaranID,
+                    'log_type'                  => $logType,
+                    'log_table'                 => $logType,
+                    'log_id'                    => $logID,
+                    'unit_id'                   => $request->unit_id,
+                    'dokter_id'                 => $request->dokter_id,
+                    'tanggal_rencana_kontrol'   => $request->tanggal_kontrol,
+                    'jam_rencana_kontrol'       => $request->jam_kontrol,
+                    'keterangan'                => $request->keterangan_kontrol,
+                    'tanggal_kunjungan'         => null
+                ]
             ]
         );
     }
 
-    public function update($id)
+    /**
+     * Summary of update
+     * @param \Illuminate\Http\Request $request
+     * @param mixed $id
+     * @return mixed
+     */
+    public function update(Request $request, String $id)
     {
-        return LogDeposit::where('mahasiswa_id', '=', $id)->where('deleted_at', '=', null);
+        return LogKontrol::where('id', $id)
+            ->update(
+                [
+                    [
+                        'unit_id'                   => $request->unit_id,
+                        'dokter_id'                 => $request->dokter_id,
+                        'tanggal_rencana_kontrol'   => $request->tanggal_kontrol,
+                        'jam_rencana_kontrol'       => $request->jam_kontrol,
+                        'keterangan'                => $request->keterangan_kontrol,
+                        'tanggal_kunjungan'         => $request->tanggal_kunjungan
+                    ]
+                ]
+            );
     }
 
     /**
