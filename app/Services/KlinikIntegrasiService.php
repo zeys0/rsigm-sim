@@ -180,22 +180,23 @@ class KlinikIntegrasiService
                 }
             }
 
+            DB::delete(
+                "DELETE FROM log_odontogram_detail
+                WHERE log_odontogram_id IN (
+                    SELECT id FROM log_odontogram
+                    WHERE log_type='Klinik Integrasi'
+                    AND log_id=$request->spesialis_id
+                    AND keterangan='Mukosa'
+                );
+                "
+            );
+
             // Simpan data mukosa
             if (isset($request->keterangan_mukosa)) {
                 $mukosaNomor        = $request->mukosa_nomor;
                 $keteranganMukosa   = $request->keterangan_mukosa;
-                $isDbn              = $request->is_dbn; // Dalam Batas Normal
+                $isDbn              = $request->is_dbn_main == null ? 0 : 1; // Dalam Batas Normal
 
-                DB::delete(
-                    "DELETE FROM log_odontogram_detail
-                    WHERE log_odontogram_id IN (
-                        SELECT id FROM log_odontogram
-                        WHERE log_type='Klinik Integrasi'
-                        AND log_id=$request->spesialis_id
-                        AND keterangan='Mukosa'
-                    );
-                    "
-                );
 
                 $logMukosa = LogOdontogram::where('log_type', '=', 'Klinik Integrasi')
                     ->where('log_id', '=', $request->spesialis_id)
@@ -218,9 +219,6 @@ class KlinikIntegrasiService
                 }
 
                 for ($i=0; $i < count($keteranganMukosa); $i++) {
-                    if ($isDbn[$i] == null) {
-                        throw new \Exception("Yang terhormat DPJP / Perawat kolom pertanyaan apakah dalam batas normal wajib diisi", 500);
-                    }
                     if ($keteranganMukosa[$i]==null) {
                         throw new \Exception("Yang terhormat DPJP / Perawat kolom keterangan wajib diisi", 500);
                     }
@@ -230,7 +228,7 @@ class KlinikIntegrasiService
                                 'log_odontogram_id'             => $logMukosaId,
                                 'posisi_gigi'                   => $mukosaNomor[$i],
                                 'keterangan_odontogram_detail'  => $keteranganMukosa[$i],
-                                'is_dbn'                        => $isDbn[$i]
+                                'is_dbn'                        => $isDbn
                             ]
                         );
                     }
