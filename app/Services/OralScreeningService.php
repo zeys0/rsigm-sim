@@ -178,21 +178,21 @@ class OralScreeningService
             }
         }
 
+        DB::delete(
+            "DELETE FROM log_odontogram_detail
+            WHERE log_odontogram_id IN (
+                SELECT id FROM log_odontogram
+                WHERE log_type='Oral Screening'
+                AND log_id=$logOralScreeningId
+                AND keterangan='Mukosa'
+            );
+            "
+        );
+
         if (isset($request->keterangan_mukosa)) {
             $mukosaNomor        = $request->mukosa_nomor;
             $keteranganMukosa   = $request->keterangan_mukosa;
             $isDbn              = $request->is_dbn_main == null ? 0 : 1; // Dalam Batas Normal
-
-            DB::delete(
-                "DELETE FROM log_odontogram_detail
-                WHERE log_odontogram_id IN (
-                    SELECT id FROM log_odontogram
-                    WHERE log_type='Oral Screening'
-                    AND log_id=$logOralScreeningId
-                    AND keterangan='Mukosa'
-                );
-                "
-            );
 
             $logMukosa = LogOdontogram::where('log_type', '=', 'Oral Screening')
                 ->where('log_id', '=', $logOralScreeningId)
