@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 
 use App\Repositories\LogKontrolRepository;
+use Yajra\DataTables\DataTables;
 
 use App\LogKontrol;
 

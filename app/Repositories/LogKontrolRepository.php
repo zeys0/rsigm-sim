@@ -18,6 +18,7 @@ class LogKontrolRepository
                 'log_id'                    => $logID,
                 'unit_id'                   => $request->unit_id,
                 'dokter_id'                 => $request->dokter_id,
+                'pasien_id'                 => $request->pasien_id,
                 'tanggal_rencana_kontrol'   => date('Y-m-d H:i:s', strtotime($request->tanggal_kontrol)),
                 'jam_rencana_kontrol'       => $request->jam_kontrol,
                 'keterangan'                => $request->keterangan_kontrol,

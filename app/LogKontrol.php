@@ -16,6 +16,7 @@ class LogKontrol extends Model
         'log_id',
         'unit_id',
         'dokter_id',
+        'pasien_id',
         'tanggal_rencana_kontrol',
         'jam_rencana_kontrol',
         'keterangan',
@@ -25,5 +26,20 @@ class LogKontrol extends Model
     public function pendaftaran()
     {
         return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');
+    }
+
+    public function unit()
+    {
+        return $this->belongsTo('App\MasterUnit', 'unit_id', 'id');
+    }
+
+    public function dokter()
+    {
+        return $this->belongsTo('App\Users', 'dokter_id', 'id');
+    }
+
+    public function pasien()
+    {
+        return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
     }
 }
