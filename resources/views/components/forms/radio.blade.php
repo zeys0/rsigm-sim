@@ -20,8 +20,9 @@
                 ? 'checked="checked"' : '' !!}
           {!! isset($readonly) && $readonly ? 'disabled="disabled"' : '' !!}
           data-parsley-errors-messages-disabled
+          data-score="{{ isset($option['score']) ? $option['score'] : '' }}"
         />
-        <span class="form-radio-sign"> &nbsp;&nbsp;{{ $option['label'] ?? $option['value'] }}</span>
+        <span class="form-radio-sign ml-2">{{ $option['label'] ?? $option['value'] }} {{isset($option['score']) ? " | skor " . $option['score'] : ""}}</span>
       </label>
     @endforeach
   </div>
