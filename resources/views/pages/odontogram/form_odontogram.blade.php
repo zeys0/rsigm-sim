@@ -546,7 +546,7 @@
 </div>
 
 @php
-  $selectDiagnosa   = '<select class="form-control" name="diagnosa_id[]">';
+  $selectDiagnosa   = '<select class="form-control" name="diagnosa_id[]" onchange="getDiagnosa(this)">';
     $selectDiagnosa .= '<option value="" selected>-- Pilih Diagnosa --</option>';
     foreach ($diagnosaList as $diagnosaList1) {
       $selectDiagnosa .= '<option value="' . $diagnosaList1->id . '">' . $diagnosaList1->diagnosa . '</option>';
@@ -554,14 +554,14 @@
   $selectDiagnosa   .= '</select>';
 @endphp
 
-@if ($riwayatPasien->log_type<>"Oral Screening")
+@if ($riwayatPasien->log_type != "Oral Screening")
   @php
-    $selectTindakan   = '<td><select class="form-control" name="terapi_id[]">';
+    $selectTindakan   = '<select class="form-control" name="terapi_id[]" onchange="getTindakan(this)">';
       $selectTindakan .= '<option value="" selected>-- Pilih Terapi --</option>';
       foreach ($tindakanList as $tindakanList1) {
         $selectTindakan .= '<option value="' . $tindakanList1->id . '">' . $tindakanList1->tindakan . '</option>';
       }
-    $selectTindakan   .= '</select></td>';
+    $selectTindakan   .= '</select>';
   @endphp
 @else
   @php
@@ -578,7 +578,7 @@
           <thead>
             <th style="text-align: left; width: 200px;">Element - Lokasi</th>
             <th style="text-align: left;">Diagnosis</th>
-            @if ($riwayatPasien->log_type<>"Oral Screening")
+            @if ($riwayatPasien->log_type != "Oral Screening")
               <th style="text-align: left;">Terapi</th>
             @endif
             <th style="text-align: center; width: 70px;">Action</th>
@@ -591,16 +591,27 @@
                   {{ $dataOdontogram1->posisi_gigi }}
                 </td>
                 <td>
+                  {{  $dataOdontogram1->kode_diagnosa . ' - ' . $dataOdontogram1->diagnosa }}
                   <input type="hidden" name="diagnosa_id[]" value="{{ $dataOdontogram1->diagnosa_id }}">
+                  <input type="hidden" name="kode_diagnosa[]" value="{{ $dataOdontogram1->kode_diagnosa }}">
+                  <input type="hidden" name="nama_diagnosa[]" value="{{ $dataOdontogram1->diagnosa }}">
                 </td>
-                @if ($riwayatPasien->log_type<>"Oral Screening")
-                  @if ($dataOdontogram1->tindakan <> null)
+                @if ($riwayatPasien->log_type != "Oral Screening")
+                  @if ($dataOdontogram1->tindakan_id != null)
                   <td>
                     <input type="hidden" name="terapi_id[]" value="{{ $dataOdontogram1->tindakan_id }}">
-                    {{ $dataOdontogram1->tindakan->tindakan }}
+                    <input type="hidden" name="kode_terapi[]" value="{{ $dataOdontogram1->kode_tindakan }}">
+                    <input type="hidden" name="nama_terapi[]" value="{{ $dataOdontogram1->tindakan }}">
+                    <input type="hidden" name="simbol_terapi[]" value="{{ $dataOdontogram1->simbol_odontogram }}">
+                    {{ $dataOdontogram1->kode_tindakan . ' - ' . $dataOdontogram1->tindakan }}
                   </td>
                   @else
-                    {!! ($dataOdontogram1->tindakan <> null ? $dataOdontogram1->tindakan->tindakan : $selectTindakan ) !!}
+                  <td>
+                    {!! $selectTindakan !!}
+                    <input type="hidden" name="kode_terapi[]" value="-"/>
+                    <input type="hidden" name="nama_terapi[]" value="-"/>
+                    <input type="hidden" name="simbol_terapi[]" value="-"/>
+                  </td>
                   @endif
                 @endif
                 <td style="text-align: center;">
@@ -625,26 +636,14 @@
   });
 
   function ganti_id{{$riwayatPasien->id}}(a){
-    if ($(a).attr('fill')!='red'){
+    if ($(a).attr('fill') != 'red'){
       $(a).attr('fill', 'red');
     } else {
       $(a).attr('fill', 'white');
     }
   }
 
-  @foreach($dataOdontogram as $dataOdontogram2)
-    @if (!empty($dataOdontogram2->tindakan_id))
-      @if($dataOdontogram2->tindakan != null)
-        @if ($dataOdontogram2->tindakan->simbol_odontogram=='Cabut')
-          tag_odontogram_id_cabut{{$riwayatPasien->id}}('{{ $dataOdontogram2->posisi_gigi }}');
-        @else
-          tag_odontogram_id_terapi{{$riwayatPasien->id}}('{{ $dataOdontogram2->posisi_gigi }}');
-        @endif
-      @endif
-    @else
-      tag_odontogram_id{{$riwayatPasien->id}}('{{ $dataOdontogram2->posisi_gigi }}');
-    @endif
-  @endforeach
+
 
   function addIntoTableOdontogram_id{{$riwayatPasien->id}}(riwayatId, nomorGigi) {
     var rows        = document.getElementById("tabel-data-{{$riwayatPasien->id}}").rows.length;
@@ -663,9 +662,18 @@
       var tambah 	=   '<tr>' +
                         '<td style="text-align: left;">' +
                           '<input type="hidden" name="posisi_gigi[]" value="' + nomorGigi + '">' + nomorGigi +
+                        '</td>' +
+                        '<td>' +
+                          '{!! $selectDiagnosa !!}'+
+                          '<input type="hidden" name="kode_diagnosa[]" value="-"/>' +
+                          '<input type="hidden" name="nama_diagnosa[]" value="-"/>' +
                         '</td>'+
-                        '<td>{!! $selectDiagnosa !!}</td>'+
-                        '{!! $selectTindakan !!}'+
+                        '<td>'+
+                          '{!! $selectTindakan !!}'+
+                          '<input type="hidden" name="kode_terapi[]" value="-"/>' +
+                          '<input type="hidden" name="nama_terapi[]" value="-"/>' +
+                          '<input type="hidden" name="simbol_terapi[]" value="-"/>' +
+                        '</td>'+
                         '<td style="text-align: center;">'+
                           '<button data-gigi="' + nomorGigi + '" type="button" class="btn btn-danger btn-xs btn-round" onclick="' + action +';">' +
                             '<i class="icon-trash"></i>'+
@@ -740,5 +748,49 @@
     var img    = canvas.toDataURL("image/png");
   }
 
+  function getDiagnosa(a) {
+    var parent = a.parentNode;
+    $.ajax({
+      type: "ajax",
+      method: 'GET',
+      url: "{{ url('getDiagnosaDetail') }}/" + $(a).val(),
+      success: function(response) {
+        parent.getElementsByTagName("input")[0].value = response.kode_diagnosa;
+        parent.getElementsByTagName("input")[1].value = response.diagnosa;
+      },
+      error: function() {
+      }
+    });
+  };
+
+  function getTindakan(a) {
+    var parent = a.parentNode;
+    $.ajax({
+      type: "ajax",
+      method: 'GET',
+      url: "{{ url('getTindakanDetail') }}/" + $(a).val(),
+      success: function(response) {
+        parent.getElementsByTagName("input")[0].value = response.kode_tindakan;
+        parent.getElementsByTagName("input")[1].value = response.tindakan;
+        parent.getElementsByTagName("input")[2].value = response.simbol_odontogram;
+      },
+      error: function() {
+      }
+    });
+  };
+
+  @foreach($dataOdontogram as $dataOdontogram2)
+    @if (!empty($dataOdontogram2->tindakan_id))
+      @if($dataOdontogram2->tindakan != null)
+        @if ($dataOdontogram2->simbol_odontogram=='Cabut')
+          tag_odontogram_id_cabut{{$riwayatPasien->id}}('{{ $dataOdontogram2->posisi_gigi }}');
+        @else
+          tag_odontogram_id_terapi{{$riwayatPasien->id}}('{{ $dataOdontogram2->posisi_gigi }}');
+        @endif
+      @endif
+    @else
+      tag_odontogram_id{{$riwayatPasien->id}}('{{ $dataOdontogram2->posisi_gigi }}');
+    @endif
+  @endforeach
 
 </script>

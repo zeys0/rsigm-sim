@@ -66,6 +66,15 @@
     </div>
   </center>
 </div style="margin-bottom: 20px;">
+<div class="col-md-12" style="margin-top: 3em">
+  <div class="form-group form-inline form-check">
+    <label class="form-check-label float-left col-12 row">
+      <input type="checkbox" id="is_dbn_main" name="is_dbn_main" class="form-check-input"
+        data-parsley-errors-messages-disabled @if(isset($dataMukosa[0]) && $dataMukosa[0]->is_dbn) checked='checked' @endif />
+      <span class="form-check-sign">Diambang Batas Normal</span>
+    </label>
+  </div>
+</div>
 <div class="col-12">
   <div class="dropdown-divider"></div>
 </div>
@@ -77,7 +86,6 @@
           <thead>
             <th style="text-align: center; width: 100px;">Nomor</th>
             <th style="text-align: left;">Keterangan</th>
-            <th style="text-align: left; width: 200px;">Apakah Dalam Batas Normal?</th>
             <th style="text-align: center; width: 70px;">Action</th>
           </thead>
           <tbody>
@@ -89,24 +97,8 @@
                 </td>
                 <td>
                     <input type="hidden" name="keterangan_mukosa[]" value="{{ $dataMukosa1->keterangan_odontogram_detail }}">
-                    {{ $dataMukosa1->keterangan_odontogram_detail }}</td>
-                <td>
-                  @if(!isset($dataMukosa1->is_dbn))
-                    <div class="form-check form-check-inline">
-                      <label class="form-radio-label">
-                        <input class="form-radio-input" type="radio" id="radio_is_dbn-{{ $dataMukosa1->posisi_gigi }}" name="is_dbn-{{ $dataMukosa1->posisi_gigi }}" value="1" onchange="changeDbnVal(this);">
-                        <span class="form-radio-sign"> &nbsp;&nbsp;Ya</span>
-                      </label>
-                      <label class="form-radio-label">
-                        <input class="form-radio-input" type="radio" id="radio_is_dbn-{{ $dataMukosa1->posisi_gigi }}" name="is_dbn-{{ $dataMukosa1->posisi_gigi }}" value="0" onchange="changeDbnVal(this);">
-                        <span class="form-radio-sign"> &nbsp;&nbsp;Tidak </span>
-                      </label>
-                    </div>
-                    <input type="hidden" id="is_dbn-{{ $dataMukosa1->posisi_gigi }}" name="is_dbn[]" value="">
-                  @else
-                    <input type="hidden" name="is_dbn[]" value="{{ $dataMukosa1->is_dbn }}">
-                    {{ $dataMukosa1->is_dbn == 1 ? "Ya" : "Tidak"}}</td>
-                  @endif
+                    {{ $dataMukosa1->keterangan_odontogram_detail }}
+                </td>
                 <td style="text-align: center;">
                   <button id="M{{ $dataMukosa1->posisi_gigi }}_id{{$riwayatPasien->id}}" type="button" class="btn btn-danger btn-xs btn-round" onclick="hapus_row_mukosa_id{{$riwayatPasien->id}}(this, 'tabel-data-mukosa-{{$riwayatPasien->id}}');">
                     <i class="icon-trash"></i>
@@ -184,19 +176,6 @@
                           '<input type="hidden" name="mukosa_nomor[]" value="' + resultMukosa + '">' + resultMukosa +
                         '</td>'+
                         '<td><input class="form-control input-full" name="keterangan_mukosa[]" rows="2" placeholder="Keterangan"></td>'+
-                        '<td>' +
-                          '<div class="form-check form-check-inline">' +
-                            '<label class="form-radio-label">' +
-                              '<input class="form-radio-input" type="radio" id="radio_is_dbn-' + resultMukosa +'" name="is_dbn-' + resultMukosa +'" value="1" onchange="changeDbnVal(this);">' +
-                              '<span class="form-radio-sign"> &nbsp;&nbsp;Ya</span>' +
-                            '</label>' +
-                            '<label class="form-radio-label">' +
-                              '<input class="form-radio-input" type="radio" id="radio_is_dbn-' + resultMukosa +'" name="is_dbn-' + resultMukosa +'" value="0" onchange="changeDbnVal(this);">' +
-                              '<span class="form-radio-sign"> &nbsp;&nbsp;Tidak </span>' +
-                            '</label>' +
-                          '</div>' +
-                          '<input type="hidden" id="is_dbn-' + resultMukosa +'" name="is_dbn[]" value="">' +
-                        '</td>'+
                         '<td style="text-align: center;">'+
                           '<button id="' + nomorMukosa + '" type="button" class="btn btn-danger btn-xs btn-round" onclick="' + action +';">' +
                             '<i class="icon-trash"></i>'+

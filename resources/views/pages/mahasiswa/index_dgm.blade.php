@@ -19,7 +19,7 @@
                     <h3>Saldo</h3>
                 </div>
                 <div class="card-body">
-                    <h3>Rp{{ number_format(Auth()->user()->deposit) }}</h3>
+                    <h3>Rp{{ $isMhsBaru ? 0 : number_format(Auth()->user()->deposit)}}</h3>
                 </div>
             </div>
         </div>
@@ -64,10 +64,26 @@
                             <tbody>
                                 @if($listTransaksi)
                                     @foreach($listTransaksi as $transaksi)
+                                      <!-- untuk mahasiswa September 2022, deposit in out dan saldo dibuat 0 -->
+                                      @if (Auth()->user()->created_at >= '2022-09-01 00:00:00')
+                                        @php
+                                          $transaksi->deposit_in = 0;
+                                          $transaksi->deposit_out = 0;
+                                          $transaksi->saldo = 0;
+                                        @endphp
+                                      @endif
                                         <tr>
                                             <td>{{ $loop->iteration }}</td>
                                             <td>{{ date('d M Y', strtotime($transaksi->tanggal)) }}</td>
-                                            <td>{{ $transaksi->keterangan }}</td>
+                                            <td>
+                                              @foreach(explode(',', $transaksi->tindakan) as $list)
+                                                @if ($list == "Deposit masuk")
+                                                  "Top Up Prospektif"
+                                                @else
+                                                  - {{ $list }} <br>
+                                                @endif
+                                              @endforeach
+                                            </td>
                                             <td>{{ number_format($transaksi->deposit_in) }}</td>
                                             <td>{{ number_format($transaksi->deposit_out) }}</td>
                                             <td>{{ number_format($transaksi->saldo) }}</td>
@@ -118,7 +134,7 @@
             }]
         },
         options : {
-            responsive: true, 
+            responsive: true,
             scales: {
                 yAxes: [{
                 ticks: {

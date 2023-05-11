@@ -5,7 +5,6 @@ namespace App\Http\Responses;
 use App\RiwayatPasien;
 use Illuminate\Contracts\Support\Responsable;
 use App\LogSpesialis;
-use App\MasterForm;
 use App\LogBahan;
 use App\LogOdontogram;
 
@@ -48,14 +47,16 @@ class SpesialisFormResponse implements Responsable
     protected function getData()
     {
         $data = $this->getMergedData();
-        $form = json_decode(MasterForm::find('Spesialis-2')->fields, true);
+        // $form = json_decode(MasterForm::find('Spesialis-2')->fields, true);
+        $string = file_get_contents(base_path("etc/forms/Spesialis-2.json"));
+        $form = json_decode( $string, true);
         $riwayatPasien = $this->riwayatPasien;
         $dataTindakan   = $this->spesialis->tindakan;
         if ($dataOdontogram = $this->spesialis->odontogram!=null) {
             $dataOdontogram = $this->spesialis->odontogram->odontogram_detail;
         } else {
             $lastOdontogram = LogOdontogram::where('keterangan', '=', 'Odontogram')
-                ->where('pasien_id', '=', $this->spesialis->pasien_id)    
+                ->where('pasien_id', '=', $this->spesialis->pasien_id)
                 ->orderBy('id', 'desc')->first();
             if ($lastOdontogram==null) {
                 $dataOdontogram = [];
@@ -97,7 +98,7 @@ class SpesialisFormResponse implements Responsable
 
     protected function getMergedData()
     {
-        
+
         $data = [];
         $data = array_merge($data, json_decode(json_encode($this->spesialis->unit), true));
         $data = array_merge($data, json_decode(json_encode($this->spesialis->pasien), true));

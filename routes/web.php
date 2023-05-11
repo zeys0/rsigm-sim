@@ -104,6 +104,8 @@ Route::group(
         Route::post('deleteTindakan', 'TindakanController@deleteLogTindakan');
         Route::get('getInfoTarifTindakan', 'SpesialisController@dataTindakanSpesialis');
         Route::get('pendaftaran/billing/cetakPdf', 'BillingController@cetakBilling');
+        Route::get('getDiagnosaDetail/{id}', 'DiagnosaController@dataDetail');
+        Route::get('getTindakanDetail/{id}', 'TindakanController@dataDetail');
 
         Route::prefix('dokterEksternal')->group(
             function () {
@@ -445,6 +447,26 @@ Route::group(
                                 Route::delete('delete', 'MasterRasController@delete');
                                 Route::post('data', 'MasterRasController@data');
                                 Route::put('update/{id}', 'MasterRasController@update');
+                            }
+                        );
+
+                        Route::prefix('icd9')->group(
+                            function () {
+                                Route::get('/', 'ICD9Controller@index');
+                                Route::post('data', 'ICD9Controller@data');
+                                Route::post('create', 'ICD9Controller@create');
+                                Route::post('update', 'ICD9Controller@update');
+                                Route::delete('delete', 'ICD9Controller@delete');
+                            }
+                        );
+
+                        Route::prefix('icd10')->group(
+                            function () {
+                                Route::get('/', 'ICD10Controller@index');
+                                Route::post('data', 'ICD10Controller@data');
+                                Route::post('create', 'ICD10Controller@create');
+                                Route::post('update', 'ICD10Controller@update');
+                                Route::delete('delete', 'ICD10Controller@delete');
                             }
                         );
                     }

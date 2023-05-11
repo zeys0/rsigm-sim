@@ -680,6 +680,13 @@
 
   function submit_form(formNameId, data) {
     if ($('#' + formNameId).parsley().validate()==false){
+      $('#overlay').hide();
+      swal({
+        title: 'Simpan data gagal',
+        text: 'Pastikan semua data yang wajib diisi, terisi dengan baik',
+        type: 'warning',
+        icon: 'warning'
+      });
       return
     }
     $('#overlay').show();
@@ -705,7 +712,7 @@
           });
         }
       },
-      error: function () {
+      error: function (err) {
         $('#overlay').hide();
         swal({
           title: 'Transaksi Error',

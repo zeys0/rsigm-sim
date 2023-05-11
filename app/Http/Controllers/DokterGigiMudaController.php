@@ -40,13 +40,14 @@ class DokterGigiMudaController extends Controller
         }
 
         $dokter_id = Auth()->user()->id;
-        $listTransaksi = $logDepositRepository->getDepositHistory()->limit(10)->orderBy('tanggal', 'DESC')->get();
+        $listTransaksi = $logDepositRepository->getDepositWithTindakanHistory(Auth()->user()->id, 10);
+        $isMhsBaru = $this->checkIsMhsBaru();
 
         foreach ($listTransaksi as $listTransaksis) {
             $listTransaksis->saldo = $logDepositRepository->getSaldo($listTransaksis->tanggal, Auth()->user()->id, $listTransaksis->deposit_out);
         }
 
-        return view('pages.mahasiswa.index_dgm', compact('dataPengeluaran', 'month', 'semester', 'riwayatPengeluaran', 'listTransaksi'));
+        return view('pages.mahasiswa.index_dgm', compact('dataPengeluaran', 'month', 'semester', 'riwayatPengeluaran', 'listTransaksi', 'isMhsBaru'));
     }
 
     /**
@@ -207,7 +208,7 @@ class DokterGigiMudaController extends Controller
     public function getHistoryTransaction(Request $request, LogDepositRepository $logDepositRepository)
     {
         if ($request->ajax()) {
-            $dataTransaksi = $logDepositRepository->getDepositHistory()->get();
+            $dataTransaksi = $logDepositRepository->getDepositWithTindakanHistory(Auth()->user()->id);
             return DataTables::of($dataTransaksi)
                 ->addColumn(
                     'tanggal',
@@ -216,8 +217,26 @@ class DokterGigiMudaController extends Controller
                     }
                 )
                 ->addColumn(
+                    'keterangan',
+                    function ($dataTransaksi) {
+                        $tindakan = "";
+                        foreach (explode(",", $dataTransaksi->tindakan) as $list) {
+                            if ($list == "Deposit masuk") {
+                                $tindakan = "Top Up Prospektif";
+                            } else {
+                                $tindakan .= "- $list <br/>";
+                            }
+                        }
+                        return $tindakan;
+                    }
+                )
+                ->addColumn(
                     'total',
                     function ($dataTransaksi) {
+                        if ($this->checkIsMhsBaru()) {
+                            return 0;
+                        }
+
                         if ($dataTransaksi->deposit_out == 0) {
                             return $dataTransaksi->deposit_in;
                         } else {
@@ -228,6 +247,9 @@ class DokterGigiMudaController extends Controller
                 ->addColumn(
                     'saldo',
                     function ($dataTransaksi) use ($logDepositRepository) {
+                        if ($this->checkIsMhsBaru()) {
+                            return 0;
+                        }
 
                         $saldo = $logDepositRepository->getSaldo($dataTransaksi->tanggal, Auth()->user()->id);
 
@@ -235,8 +257,15 @@ class DokterGigiMudaController extends Controller
                     }
                 )
                 ->addIndexColumn()
-                ->rawColumns(['tanggal', 'total', 'saldo'])
+                ->rawColumns(['tanggal', 'total', 'saldo', 'keterangan'])
                 ->make(true);
         }
+    }
+
+    function checkIsMhsBaru()
+    {
+        $batasMhsBaru = Carbon::parse('2022-10-01');
+        $isMhsBaru = Auth()->user()->created_at && Auth()->user()->created_at != null ? Carbon::parse(Auth()->user()->created_at)->gte($batasMhsBaru) : false;
+        return $isMhsBaru;
     }
 }

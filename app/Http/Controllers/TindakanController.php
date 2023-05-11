@@ -581,4 +581,10 @@ class TindakanController extends Controller
 
         return response()->json($response);
     }
+
+    public function dataDetail($id)
+    {
+        $dataDetail = MasterTindakan::find($id);
+        return response()->json($dataDetail);
+    }
 }

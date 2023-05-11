@@ -48,7 +48,230 @@
       ]
     ]
   },
-  "2. Pemeriksaan EO IO": {
+  "2. Pemeriksaan Fisik": {
+    "type": "normal",
+    "content": [
+      [
+        {
+          "type": "column_title",
+          "label": "Pemeriksaan Fisik"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "TD",
+          "name": "td",
+          "unit": "mmHG",
+          "required": true
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Nadi",
+          "name": "nadi",
+          "unit": "x/mnt",
+          "required": true
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Suhu",
+          "name": "suhu",
+          "unit": "C",
+          "required": true
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "BB",
+          "name": "bb",
+          "unit": "kg",
+          "required": true
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "TB",
+          "name": "tb",
+          "unit": "cm",
+          "required": true
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Kesadaran",
+          "name": "kesadaran",
+          "unit": "GCS",
+          "required": true
+        },
+        {
+          "label": "Pemeriksaan Lain",
+          "type": "column_title"
+        },
+        {
+          "type": "input",
+          "label": "Golongan Darah",
+          "name": "golongan_darah",
+          "required": true
+        },
+        {
+          "label": "Penyakit Jantung",
+          "type": "radio",
+          "required": true,
+          "name": "penyakit_jantung",
+          "options": [
+            {
+              "value": "penyakit_jantung_ada",
+              "label": "Ada"
+            },
+            {
+              "value": "penyakit_jantung_tidak_ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "label": "Diabetes",
+          "type": "radio",
+          "required": true,
+          "name": "diabetes",
+          "options": [
+            {
+              "value": "diabetes_ada",
+              "label": "Ada"
+            },
+            {
+              "value": "diabetes_tidak_ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "label": "Haemophilia",
+          "type": "radio",
+          "required": true,
+          "name": "haemophilia",
+          "options": [
+            {
+              "value": "haemophilia_ada",
+              "label": "Ada"
+            },
+            {
+              "value": "haemophilia_tidak_ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "label": "Hepatitis",
+          "type": "radio",
+          "required": true,
+          "name": "hepatitis",
+          "options": [
+            {
+              "value": "hepatitis_ada",
+              "label": "Ada"
+            },
+            {
+              "value": "hepatitis_tidak_ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "label": "Gastritis",
+          "type": "radio",
+          "required": true,
+          "name": "gastritis",
+          "options": [
+            {
+              "value": "gastritis_ada",
+              "label": "Ada"
+            },
+            {
+              "value": "gastritis_tidak_ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "label": "Penyakit Lainnya",
+          "type": "radio",
+          "required": true,
+          "name": "penyakit_lainnya",
+          "options": [
+            {
+              "value": "Tidak Ada"
+            },
+            {
+              "value": "Ada, Menular"
+            },
+            {
+              "value": "Ada, Tidak Menular"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": "Catatan Penyakit Lainnya (isi jika ada penyakit lainnya)",
+          "name": "penyakit_lainnya_catatan"
+        },
+        {
+          "label": "Alergi terhadap obat - obatan",
+          "type": "radio",
+          "required": true,
+          "name": "alergi_terhadap_obat_obatan",
+          "options": [
+            {
+              "value": "alergi_terhadap_obat_obatan_ada",
+              "label": "Ada"
+            },
+            {
+              "value": "alergi_terhadap_obat_obatan_tidak_ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": "Catatan Alergi terhadap obat - obatan (isi jika ada alergi)",
+          "name": "alergi_terhadap_obat_obatan_catatan"
+        },
+        {
+          "label": "Alergi terhadap makanan",
+          "type": "radio",
+          "required": true,
+          "name": "alergi_terhadap_makanan",
+          "options": [
+            {
+              "value": "alergi_terhadap_makanan_ada",
+              "label": "Ada"
+            },
+            {
+              "value": "alergi_terhadap_makanan_tidak_ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": "Catatan Alergi terhadap makanan (isi jika ada alergi)",
+          "name": "alergi_terhadap_makanan_catatan"
+        },
+        {
+          "label": "Pasien menggunakan gigi palsu",
+          "type": "radio",
+          "required": true,
+          "name": "pasien_menggunakan_gigi_palsu",
+          "options": [
+            {
+              "name": "pasien_menggunakan_gigi_palsu_ada",
+              "label": "Ada"
+            },
+            {
+              "name": "pasien_menggunakan_gigi_palsu_tidak_ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        }
+      ]
+    ]
+  },
+  "3. Pemeriksaan EO IO": {
     "type": "section",
     "content": [
       {
@@ -292,7 +515,7 @@
       }
     ]
   },
-  "3. Pemeriksaan Penunjang": {
+  "4. Pemeriksaan Penunjang": {
     "type": "normal",
     "content": [
       [
@@ -410,7 +633,7 @@
       ]
     ]
   },
-  "4. Perawat": {
+  "5. Assesment Keperawatan": {
     "type": "normal",
     "content": [
       [
@@ -418,6 +641,7 @@
           "label": "Perawat Skrining Nyeri",
           "type": "radio",
           "name": "perawat_skrining_nyeri",
+          "required": true,
           "options": [
             {
               "value": "Tidak Nyeri"
@@ -433,7 +657,8 @@
         {
           "type": "input",
           "label": "Skala Nyeri",
-          "name": "skala_nyeri"
+          "name": "skala_nyeri",
+          "required": true
         },
         {
           "type": "input",
@@ -548,12 +773,313 @@
         },
         {
           "type": "column_title",
+          "label": "Assessment Nyeri"
+        },
+        {
+          "name": "nyeri",
+          "type": "assessment_nyeri"
+        },
+        {
+          "type": "column_title",
+          "label": "Assessment Riwayat Jatuh"
+        },
+        {
+          "type": "column_sub_title",
+          "label": "Riwayat Jatuh (Salah satu jawaban ya maka skor 6)"
+        },
+        {
+          "name": "pasien_datang_ke_rumah_sakit_karena_jatuh",
+          "type": "radio",
+          "label": "Apakah pasien datang ke rumah sakit karena jatuh?",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "name": "pasien_mengalami_jatuh_dalam_2_bulan_terakhir",
+          "type": "radio",
+          "label": "Jika tidak, apakah pasien mengalami jatuh dalam 2 bulan terakhir ini?",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "type": "column_sub_title",
+          "label": "Status mental (Salah satu jawaban ya maka skor 14)"
+        },
+        {
+          "name": "apakah_pasien_delirium",
+          "type": "radio",
+          "label": "Apakah pasien delirium? (tidak dapat membuat keputusan, pola pikir tidak terorganisir, gangguan daya ingat)",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "name": "apakah_pasien_disorientasi",
+          "type": "radio",
+          "label": "Apakah pasien disorientasi? (salah menyebutkan waktu, tempat, atau orang)",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "name": "apakah_pasien_mengalami_agitasi",
+          "type": "radio",
+          "label": "Apakah pasien mengalami agitasi? (ketakutan, gelisah, dan cemas)",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "type": "column_sub_title",
+          "label": "Penglihatan (Salah satu jawaban ya maka skor 1)"
+        },
+        {
+          "name": "apakah_pasien_memakai_kacamata",
+          "type": "radio",
+          "label": "Apakah pasien memakai kacamata?",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "name": "apakah_pasien_mengeluh_adanya_penglihatan_buram?",
+          "type": "radio",
+          "label": "Apakah pasien mengeluh adanya penglihatan buram?",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "name": "apakah_pasien_mempunyai_glaukoma",
+          "type": "radio",
+          "label": "Apakah pasien mempunyai glaukoma,  katarak, atau degenerasi makula?",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "type": "column_sub_title",
+          "label": "Kebiasaan berkemih (Salah satu jawaban ya maka skor 2)"
+        },
+        {
+          "name": "apakah_terdapat_perubahan_perilaku_berkemih",
+          "type": "radio",
+          "label": "Apakah terdapat perubahan perilaku berkemih? (frekuensi, urgensi, inkontinensia, noktuia)",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "type": "column_sub_title",
+          "label": "Transfer (dari tempat tidur ke kursi dan kembali ke tempat tidur ) (Jumlahkan nilai transfer dan mobilitas. Jka nilai total skor 0-3, maka skor 0 Jika nilai total 4-6, maka skor 7)"
+        },
+        {
+          "name": "transfer_mandiri",
+          "type": "radio",
+          "label": "Mandiri (boleh menggunakan alat bantu)",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "name": "memerlukan_sedikit_bantuan",
+          "type": "radio",
+          "label": "Memerlukan sedikit bantuan (1 orang) dalam pengawasan",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "name": "memerlukan_bantuan_yang_nyata",
+          "type": "radio",
+          "label": "Memerlukan bantuan yang nyata (2 orang)",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "name": "tidak_dapat_duduk_dengan_seimbang",
+          "type": "radio",
+          "label": "Tidak dapat duduk dengan seimbang, perlu bantuan total",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "type": "column_sub_title",
+          "label": "Mobilitas (Jumlahkan nilai transfer dan mobilitas. Jka nilai total skor 0-3, maka skor 0 Jika nilai total 4-6, maka skor 7)"
+        },
+        {
+          "name": "mobilitas_mandiri",
+          "type": "radio",
+          "label": "Mandiri (boleh menggunakan alat bantu jalan)",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "name": "berjalan_dengan_bantuan_1_orang",
+          "type": "radio",
+          "label": "Berjalan dengan bantuan 1 orang (verbal/fisik)",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "name": "menggunakan_kursi_roda",
+          "type": "radio",
+          "label": "Menggunakan kursi roda",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "name": "imobilisasi",
+          "type": "radio",
+          "label": "Imobilisasi",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "type": "image_description",
+          "src": "/images/tingkat_resiko_oral_screening_geriatri.png"
+        },
+        {
+          "type": "input",
+          "label": "Total Skor",
+          "name": "total_skor_assessment"
+        },
+        {
+          "type": "column_title",
           "label": "Kebutuhan Edukasi"
         },
         {
           "label": "a. Bahasa sehari-hari",
           "type": "radio",
           "name": "a_bahasa_sehari_hari",
+          "required": true,
           "options": [
             {
               "value": "Indonesia"
@@ -585,6 +1111,7 @@
           "label": "c. Tingkat Pendidikan",
           "type": "radio",
           "name": "c_tingkat_pendidikan",
+          "required": true,
           "options": [
             {
               "value": "SD"
@@ -647,7 +1174,7 @@
       ]
     ]
   },
-  "5. Psiko-Sosio-Spiritual-Ekonomi": {
+  "6. Psiko-Sosio-Spiritual-Ekonomi": {
     "type": "normal",
     "content": [
       [
@@ -964,213 +1491,6 @@
             {
               "value": "ekonomi_rendah",
               "label": "Rendah"
-            }
-          ]
-        }
-      ]
-    ]
-  },
-  "6. Pemeriksaan Fisik": {
-    "type": "normal",
-    "content": [
-      [
-        {
-          "type": "column_title",
-          "label": "Pemeriksaan Fisik"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "TD",
-          "name": "td",
-          "unit": "mmHG"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Nadi",
-          "name": "nadi",
-          "unit": "x/mnt"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Suhu",
-          "name": "suhu",
-          "unit": "C"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "BB",
-          "name": "bb",
-          "unit": "kg"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "TB",
-          "name": "tb",
-          "unit": "cm"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Kesadaran",
-          "name": "kesadaran",
-          "unit": "GCS"
-        },
-        {
-          "label": "Pemeriksaan Lain",
-          "type": "column_title"
-        },
-        {
-          "type": "input",
-          "label": "Golongan Darah",
-          "name": "golongan_darah"
-        },
-        {
-          "label": "Penyakit Jantung",
-          "type": "radio",
-          "name": "penyakit_jantung",
-          "options": [
-            {
-              "value": "penyakit_jantung_ada",
-              "label": "Ada"
-            },
-            {
-              "value": "penyakit_jantung_tidak_ada",
-              "label": "Tidak Ada"
-            }
-          ]
-        },
-        {
-          "label": "Diabetes",
-          "type": "radio",
-          "name": "diabetes",
-          "options": [
-            {
-              "value": "diabetes_ada",
-              "label": "Ada"
-            },
-            {
-              "value": "diabetes_tidak_ada",
-              "label": "Tidak Ada"
-            }
-          ]
-        },
-        {
-          "label": "Haemophilia",
-          "type": "radio",
-          "name": "haemophilia",
-          "options": [
-            {
-              "value": "haemophilia_ada",
-              "label": "Ada"
-            },
-            {
-              "value": "haemophilia_tidak_ada",
-              "label": "Tidak Ada"
-            }
-          ]
-        },
-        {
-          "label": "Hepatitis",
-          "type": "radio",
-          "name": "hepatitis",
-          "options": [
-            {
-              "value": "hepatitis_ada",
-              "label": "Ada"
-            },
-            {
-              "value": "hepatitis_tidak_ada",
-              "label": "Tidak Ada"
-            }
-          ]
-        },
-        {
-          "label": "Gastritis",
-          "type": "radio",
-          "name": "gastritis",
-          "options": [
-            {
-              "value": "gastritis_ada",
-              "label": "Ada"
-            },
-            {
-              "value": "gastritis_tidak_ada",
-              "label": "Tidak Ada"
-            }
-          ]
-        },
-        {
-          "label": "Penyakit Lainnya",
-          "type": "radio",
-          "name": "penyakit_lainnya",
-          "options": [
-            {
-              "value": "Tidak Ada"
-            },
-            {
-              "value": "Ada, Menular"
-            },
-            {
-              "value": "Ada, Tidak Menular"
-            }
-          ]
-        },
-        {
-          "type": "input",
-          "label": "Catatan Penyakit Lainnya (isi jika ada penyakit lainnya)",
-          "name": "penyakit_lainnya_catatan"
-        },
-        {
-          "label": "Alergi terhadap obat - obatan",
-          "type": "radio",
-          "name": "alergi_terhadap_obat_obatan",
-          "options": [
-            {
-              "value": "alergi_terhadap_obat_obatan_ada",
-              "label": "Ada"
-            },
-            {
-              "value": "alergi_terhadap_obat_obatan_tidak_ada",
-              "label": "Tidak Ada"
-            }
-          ]
-        },
-        {
-          "type": "input",
-          "label": "Catatan Alergi terhadap obat - obatan (isi jika ada alergi)",
-          "name": "alergi_terhadap_obat_obatan_catatan"
-        },
-        {
-          "label": "Alergi terhadap makanan",
-          "type": "radio",
-          "name": "alergi_terhadap_makanan",
-          "options": [
-            {
-              "value": "alergi_terhadap_makanan_ada",
-              "label": "Ada"
-            },
-            {
-              "value": "alergi_terhadap_makanan_tidak_ada",
-              "label": "Tidak Ada"
-            }
-          ]
-        },
-        {
-          "type": "input",
-          "label": "Catatan Alergi terhadap makanan (isi jika ada alergi)",
-          "name": "alergi_terhadap_makanan_catatan"
-        },
-        {
-          "label": "Pasien menggunakan gigi palsu",
-          "type": "radio",
-          "name": "pasien_menggunakan_gigi_palsu",
-          "options": [
-            {
-              "name": "pasien_menggunakan_gigi_palsu_ada",
-              "label": "Ada"
-            },
-            {
-              "name": "pasien_menggunakan_gigi_palsu_tidak_ada",
-              "label": "Tidak Ada"
             }
           ]
         }
