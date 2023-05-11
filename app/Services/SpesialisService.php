@@ -8,23 +8,23 @@ use App\Models\StatusTransaksi;
 use App\LogResep;
 use App\LogFarmasi;
 use App\LogSpesialis;
-use App\LogOdontogram;
 use App\LogResepDetail;
 use App\LogBahan;
 use App\LogFarmasiDetail;
-use App\LogOdontogramDetail;
-use App\Repositories\IcdRepository;
 use App\RiwayatPasien;
 use App\User;
 
+use App\Repositories\IcdRepository;
 use App\Repositories\LogSpesialisRepository;
 use App\Repositories\LogTindakanRepository;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use stdClass;
 
 use App\Services\OdontogramService;
+use App\Services\LogKontrolService;
 
 class SpesialisService
 {
@@ -33,13 +33,15 @@ class SpesialisService
     protected $notificationService;
     protected $odontogramService;
     protected $icdRepository;
+    protected $logKontrolService;
 
     public function __construct(
         LogSpesialisRepository $logSpesialisRepository,
         NotificationService $notificationService,
         LogTindakanRepository $logTindakanRepository,
         OdontogramService $odontogramService,
-        IcdRepository $icdRepository
+        IcdRepository $icdRepository,
+        LogKontrolService $logKontrolService
     )
     {
         $this->notificationService = $notificationService;
@@ -47,6 +49,7 @@ class SpesialisService
         $this->logTindakanRepository = $logTindakanRepository;
         $this->odontogramService = $odontogramService;
         $this->icdRepository = $icdRepository;
+        $this->logKontrolService = $logKontrolService;
     }
 
     /**
@@ -266,6 +269,15 @@ class SpesialisService
             if (isset($request->icd9id) || isset($request->icd10id)) {
                 $this->icdRepository->saveLogIcd($request);
             }
+
+            if (isset($request->tanggal_kontrol) && isset($request->jam_kontrol) && isset($request->keterangan_kontrol))
+            $logKontrol = $this->logKontrolService->save(
+                $request,
+                'Spesialis',
+                'log_spesialis',
+                $spesialisId,
+                $log_pendaftaran_id
+            );
 
             DB::commit();
             $response   = array(

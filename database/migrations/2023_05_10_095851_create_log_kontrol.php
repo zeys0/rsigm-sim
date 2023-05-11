@@ -28,6 +28,7 @@ class CreateLogKontrol extends Migration
                 $table->text('keterangan');
                 $table->dateTime('tanggal_kunjungan')->nullable();
                 $table->timestamps();
+                $table->softDeletes();
             }
         );
     }

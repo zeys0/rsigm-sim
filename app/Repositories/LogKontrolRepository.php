@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use Illuminate\Http\Request;
 use App\LogKontrol;
+use Illuminate\Database\Eloquent\Collection;
 
 class LogKontrolRepository
 {
@@ -11,18 +12,16 @@ class LogKontrolRepository
     {
         return LogKontrol::create(
             [
-                [
-                    'log_pendaftaran_id'        => $logPendaftaranID,
-                    'log_type'                  => $logType,
-                    'log_table'                 => $logType,
-                    'log_id'                    => $logID,
-                    'unit_id'                   => $request->unit_id,
-                    'dokter_id'                 => $request->dokter_id,
-                    'tanggal_rencana_kontrol'   => $request->tanggal_kontrol,
-                    'jam_rencana_kontrol'       => $request->jam_kontrol,
-                    'keterangan'                => $request->keterangan_kontrol,
-                    'tanggal_kunjungan'         => null
-                ]
+                'log_pendaftaran_id'        => $logPendaftaranID,
+                'log_type'                  => $logType,
+                'log_table'                 => $logTable,
+                'log_id'                    => $logID,
+                'unit_id'                   => $request->unit_id,
+                'dokter_id'                 => $request->dokter_id,
+                'tanggal_rencana_kontrol'   => date('Y-m-d H:i:s', strtotime($request->tanggal_kontrol)),
+                'jam_rencana_kontrol'       => $request->jam_kontrol,
+                'keterangan'                => $request->keterangan_kontrol,
+                'tanggal_kunjungan'         => null
             ]
         );
     }
@@ -38,14 +37,12 @@ class LogKontrolRepository
         return LogKontrol::where('id', $id)
             ->update(
                 [
-                    [
-                        'unit_id'                   => $request->unit_id,
-                        'dokter_id'                 => $request->dokter_id,
-                        'tanggal_rencana_kontrol'   => $request->tanggal_kontrol,
-                        'jam_rencana_kontrol'       => $request->jam_kontrol,
-                        'keterangan'                => $request->keterangan_kontrol,
-                        'tanggal_kunjungan'         => $request->tanggal_kunjungan
-                    ]
+                    'unit_id'                   => $request->unit_id,
+                    'dokter_id'                 => $request->dokter_id,
+                    'tanggal_rencana_kontrol'   => date('Y-m-d H:i:s', strtotime($request->tanggal_kontrol)),
+                    'jam_rencana_kontrol'       => $request->jam_kontrol,
+                    'keterangan'                => $request->keterangan_kontrol,
+                    'tanggal_kunjungan'         => isset($request->tanggal_kunjungan) ? date('Y-m-d H:i:s', strtotime($request->tanggal_kunjungan)) : null
                 ]
             );
     }
@@ -64,15 +61,12 @@ class LogKontrolRepository
     /**
      * Summary of ifExits
      * @param mixed $logPendaftaranID
-     * @return boolean
+     * @return Collection
      */
     public function isExist(String $logPendaftaranID)
     {
         $isExist = LogKontrol::where('log_pendaftaran_id', $logPendaftaranID)->first();
-        if ($isExist == null) {
-            return false;
-        }
-        return true;
+        return $isExist;
     }
 }
 
