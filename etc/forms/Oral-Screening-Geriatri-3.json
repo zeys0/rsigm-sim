@@ -633,7 +633,7 @@
       ]
     ]
   },
-  "5. Perawat": {
+  "5. Assesment Keperawatan": {
     "type": "normal",
     "content": [
       [
@@ -641,6 +641,7 @@
           "label": "Perawat Skrining Nyeri",
           "type": "radio",
           "name": "perawat_skrining_nyeri",
+          "required": true,
           "options": [
             {
               "value": "Tidak Nyeri"
@@ -656,7 +657,8 @@
         {
           "type": "input",
           "label": "Skala Nyeri",
-          "name": "skala_nyeri"
+          "name": "skala_nyeri",
+          "required": true
         },
         {
           "type": "input",
@@ -771,12 +773,308 @@
         },
         {
           "type": "column_title",
+          "label": "Assessment Nyeri"
+        },
+        {
+          "name": "nyeri",
+          "type": "assessment_nyeri"
+        },
+        {
+          "type": "column_title",
+          "label": "Assessment Riwayat Jatuh"
+        },
+        {
+          "type": "column_sub_title",
+          "label": "Riwayat Jatuh (Salah satu jawaban ya maka skor 6)"
+        },
+        {
+          "name": "pasien_datang_ke_rumah_sakit_karena_jatuh",
+          "type": "radio",
+          "label": "Apakah pasien datang ke rumah sakit karena jatuh?",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "name": "pasien_mengalami_jatuh_dalam_2_bulan_terakhir",
+          "type": "radio",
+          "label": "Jika tidak, apakah pasien mengalami jatuh dalam 2 bulan terakhir ini?",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "type": "column_sub_title",
+          "label": "Status mental (Salah satu jawaban ya maka skor 14)"
+        },
+        {
+          "name": "apakah_pasien_delirium",
+          "type": "radio",
+          "label": "Apakah pasien delirium? (tidak dapat membuat keputusan, pola pikir tidak terorganisir, gangguan daya ingat)",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "name": "apakah_pasien_disorientasi",
+          "type": "radio",
+          "label": "Apakah pasien disorientasi? (salah menyebutkan waktu, tempat, atau orang)",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "name": "apakah_pasien_mengalami_agitasi",
+          "type": "radio",
+          "label": "Apakah pasien mengalami agitasi? (ketakutan, gelisah, dan cemas)",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "type": "column_sub_title",
+          "label": "Penglihatan (Salah satu jawaban ya maka skor 1)"
+        },
+        {
+          "name": "apakah_pasien_memakai_kacamata",
+          "type": "radio",
+          "label": "Apakah pasien memakai kacamata?",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "name": "apakah_pasien_mengeluh_adanya_penglihatan_buram?",
+          "type": "radio",
+          "label": "Apakah pasien mengeluh adanya penglihatan buram?",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "name": "apakah_pasien_mempunyai_glaukoma",
+          "type": "radio",
+          "label": "Apakah pasien mempunyai glaukoma,  katarak, atau degenerasi makula?",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "type": "column_sub_title",
+          "label": "Kebiasaan berkemih (Salah satu jawaban ya maka skor 2)"
+        },
+        {
+          "name": "apakah_terdapat_perubahan_perilaku_berkemih",
+          "type": "radio",
+          "label": "Apakah terdapat perubahan perilaku berkemih? (frekuensi, urgensi, inkontinensia, noktuia)",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "type": "column_sub_title",
+          "label": "Transfer (dari tempat tidur ke kursi dan kembali ke tempat tidur ) (Jumlahkan nilai transfer dan mobilitas. Jka nilai total skor 0-3, maka skor 0 Jika nilai total 4-6, maka skor 7)"
+        },
+        {
+          "name": "transfer_mandiri",
+          "type": "radio",
+          "label": "Mandiri (boleh menggunakan alat bantu)",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "name": "memerlukan_sedikit_bantuan",
+          "type": "radio",
+          "label": "Memerlukan sedikit bantuan (1 orang) dalam pengawasan",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "name": "memerlukan_bantuan_yang_nyata",
+          "type": "radio",
+          "label": "Memerlukan bantuan yang nyata (2 orang)",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "name": "tidak_dapat_duduk_dengan_seimbang",
+          "type": "radio",
+          "label": "Tidak dapat duduk dengan seimbang, perlu bantuan total",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "type": "column_sub_title",
+          "label": "Mobilitas (Jumlahkan nilai transfer dan mobilitas. Jka nilai total skor 0-3, maka skor 0 Jika nilai total 4-6, maka skor 7)"
+        },
+        {
+          "name": "mobilitas_mandiri",
+          "type": "radio",
+          "label": "Mandiri (boleh menggunakan alat bantu jalan)",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "name": "berjalan_dengan_bantuan_1_orang",
+          "type": "radio",
+          "label": "Berjalan dengan bantuan 1 orang (verbal/fisik)",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "name": "menggunakan_kursi_roda",
+          "type": "radio",
+          "label": "Menggunakan kursi roda",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "name": "imobilisasi",
+          "type": "radio",
+          "label": "Imobilisasi",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "type": "image_description",
+          "src": "/images/tingkat_resiko_oral_screening_geriatri.png"
+        },
+        {
+          "type": "column_title",
           "label": "Kebutuhan Edukasi"
         },
         {
           "label": "a. Bahasa sehari-hari",
           "type": "radio",
           "name": "a_bahasa_sehari_hari",
+          "required": true,
           "options": [
             {
               "value": "Indonesia"
@@ -808,6 +1106,7 @@
           "label": "c. Tingkat Pendidikan",
           "type": "radio",
           "name": "c_tingkat_pendidikan",
+          "required": true,
           "options": [
             {
               "value": "SD"
