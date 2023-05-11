@@ -644,7 +644,7 @@
       ]
     ]
   },
-  "5. Perawat": {
+  "5. Assessment Keperawatan": {
     "type": "normal",
     "content": [
       [
@@ -652,6 +652,7 @@
           "label": "Perawat Skrining Nyeri",
           "type": "radio",
           "name": "perawat_skrining_nyeri",
+          "required": true,
           "options": [
             {
               "value": "Tidak Nyeri",
@@ -670,7 +671,8 @@
         {
           "type": "input",
           "label": "Skala Nyeri",
-          "name": "skala_nyeri"
+          "name": "skala_nyeri",
+          "required": true
         },
         {
           "type": "input",
@@ -799,6 +801,140 @@
           "unit": "WIB"
         },
         {
+          "type": "column_title",
+          "label": "Assessment Nyeri"
+        },
+        {
+          "name": "nyeri",
+          "type": "assessment_nyeri"
+        },
+        {
+          "type": "column_title",
+          "label": "Assessment Resiko Jatuh"
+        },
+        {
+          "name": "riwayat_jatuh",
+          "type": "radio",
+          "label": "Riwayat jatuh (baru-baru ini atau dalam 3 bulan terakhir)",
+          "options": [
+            {
+              "value": "Tidak Pernah",
+              "label": "Tidak Pernah",
+              "score": 0
+            },
+            {
+              "value": "Pernah",
+              "label": "Pernah",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "name": "penyakit_peserta",
+          "type": "radio",
+          "label": "Penyakit penyerta (Diagnosis Sekunder)",
+          "options": [
+            {
+              "value": "Ada",
+              "label": "Ada",
+              "score": 0
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "name": "alat_bantu_jalan",
+          "type": "radio",
+          "label": "Alat bantu jalan",
+          "options": [
+            {
+              "value": "Tanpa alat bantu",
+              "label": "Tanpa alat bantu",
+              "score": 0
+            },
+            {
+              "value": "Tongkat penyangga",
+              "label": "Tongkat penyangga (crutch), walker",
+              "score": 15
+            },
+            {
+              "value": "Kursi",
+              "label": "Kursi",
+              "score": 30
+            }
+          ]
+        },
+        {
+          "name": "pemakaian_infus",
+          "type": "radio",
+          "label": "Pemakaian infus intravena / heparin",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya",
+              "score": 20
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "name": "cara_berjalan",
+          "type": "radio",
+          "label": "Cara Berjalan",
+          "options": [
+            {
+              "value": "Normal",
+              "label": "Normal",
+              "score": 0
+            },
+            {
+              "value": "Lemah",
+              "label": "Lemah",
+              "score": 10
+            },
+            {
+              "value": "Terganggu",
+              "label": "Terganggu",
+              "score": 20
+            }
+          ]
+        },
+        {
+          "name": "status_mental",
+          "type": "radio",
+          "label": "Status Mental",
+          "options": [
+            {
+              "value": "Menyadari Kelemahannya",
+              "label": "Menyadari Kelemahannya",
+              "score": 0
+            },
+            {
+              "value": "Tidak menyadari kelemahannya",
+              "label": "Tidak menyadari kelemahannya",
+              "score": 15
+            }
+          ]
+        },
+        {
+          "type": "image_description",
+          "src": "/images/tingkat_resiko_oral_screening_dewasa.png"
+        },
+        {
+          "type": "radios.autocount",
+          "name": "total_skor_assessment",
+          "label": "Total Skor",
+          "items": ["riwayat_jatuh","penyakit_peserta","alat_bantu_jalan","pemakaian_infus","cara_berjalan","status_mental"]
+        },
+        {
           "type": "input",
           "label": "P (Provoke)",
           "name": "p"
@@ -831,6 +967,7 @@
           "label": "a. Bahasa sehari-hari",
           "type": "radio",
           "name": "a_bahasa_sehari_hari",
+          "required": true,
           "options": [
             {
               "value": "Indonesia",
@@ -864,6 +1001,7 @@
           "label": "c. Tingkat Pendidikan",
           "type": "radio",
           "name": "c_tingkat_pendidikan",
+          "required": true,
           "options": [
             {
               "value": "SD"
