@@ -678,7 +678,7 @@
       ]
     ]
   },
-  "5. Perawat": {
+  "5. Assessment Keperawatan": {
     "type": "normal",
     "content": [
       [
@@ -686,6 +686,7 @@
           "label": "Perawat Skrining Nyeri",
           "type": "radio",
           "name": "perawat_skrining_nyeri",
+          "required": true,
           "options": [
             {
               "value": "Tidak Nyeri"
@@ -701,7 +702,8 @@
         {
           "type": "input",
           "label": "Skala Nyeri",
-          "name": "skala_nyeri"
+          "name": "skala_nyeri",
+          "required": true
         },
         {
           "type": "input",
@@ -816,12 +818,195 @@
         },
         {
           "type": "column_title",
+          "label": "Assessment Nyeri"
+        },
+        {
+          "name": "nyeri",
+          "type": "assessment_nyeri"
+        },
+        {
+          "type": "column_title",
+          "label": "Assessment Riwayat Jatuh"
+        },
+        {
+          "name": "usia",
+          "type": "radio",
+          "label": "Usia",
+          "options": [
+            {
+              "value": "< 3 tahun",
+              "label": "< 3 tahun",
+              "score": 4
+            },
+            {
+              "value": "3 - 7 tahun",
+              "label": "3 - 7 tahun",
+              "score": 3
+            },
+            {
+              "value": "7 - 13 tahun",
+              "label": "7 - 13 tahun",
+              "score": 2
+            },
+            {
+              "value": "13 tahun",
+              "label": "13 tahun",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "name": "jenis_kelamin",
+          "type": "radio",
+          "label": "Jenis Kelamin",
+          "options": [
+            {
+              "value": "Laki-laki",
+              "label": "Laki-laki",
+              "score": 2
+            },
+            {
+              "value": "Perempuan",
+              "label": "Perempuan",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "name": "diagnosis",
+          "type": "radio",
+          "label": "Diagnosis",
+          "options": [
+            {
+              "value": "Diagnosis neurologi",
+              "label": "Diagnosis neurologi",
+              "score": 4
+            },
+            {
+              "value": "Perubahan oksigenasi",
+              "label": "Perubahan oksigenasi (diagnosis respiratorik, debidrasi, anemia, anoreksia, sinkop, pusing, dll)",
+              "score": 3
+            },
+            {
+              "value": "Gangguan perilaku",
+              "label": "Gangguan perilaku /psikiatri",
+              "score": 2
+            },
+            {
+              "value": "Diagnosis lainnya",
+              "label": "Diagnosis lainnya",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "name": "gangguan_kognitif",
+          "type": "radio",
+          "label": "Gangguan kognitif",
+          "options": [
+            {
+              "value": "Tidak menyadari keterbatasan lainnya",
+              "label": "Tidak menyadari keterbatasan lainnya",
+              "score": 3
+            },
+            {
+              "value": "Lupa akan adanya Keterbatasan",
+              "label": "Lupa akan adanya Keterbatasan",
+              "score": 2
+            },
+            {
+              "value": "Orientasi baîk terhadap diri sendiri",
+              "label": "Orientasi baîk terhadap diri sendiri",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "name": "faktor_lingkungan",
+          "type": "radio",
+          "label": "Faktor lingkungan",
+          "options": [
+            {
+              "value": "Riwayat jatuh / bayi diletakkan di tempat tidur dewasa",
+              "label": "Riwayat jatuh / bayi diletakkan di tempat tidur dewasa",
+              "score": 4
+            },
+            {
+              "value": "Pasien menggunakan alat bantu bayi diletakkan di dalam tempat tidur bayi / perabot rumah",
+              "label": "Pasien menggunakan alat bantu bayi diletakkan di dalam tempat tidur bayi / perabot rumah",
+              "score": 3
+            },
+            {
+              "value": "Pasien diletakkan pada tempat tidur",
+              "label": "Pasien diletakkan pada tempat tidur",
+              "score": 2
+            },
+            {
+              "value": "Area di luar rumah sakit",
+              "label": "Area di luar rumah sakit",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "name": "pembedahan_sedasi_anestasi",
+          "type": "radio",
+          "label": "Pembedahan / sedasi / anestasi",
+          "options": [
+            {
+              "value": "Dalam 24 jam",
+              "label": "Dalam 24 jam",
+              "score": 3
+            },
+            {
+              "value": "Dalam 48 jam",
+              "label": "Dalam 48 jam",
+              "score": 2
+            },
+            {
+              "value": "48 jam dan tidak menjalani pembedahan/sedasi/anestasi",
+              "label": "48 jam dan tidak menjalani pembedahan/sedasi/anestasi",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "name": "penggunaan_medika_mentosa",
+          "type": "radio",
+          "label": "Penggunaan medika mentosa",
+          "options": [
+            {
+              "value": "Penggunaan multiple sedative, obat hypnosis, barbiturate, fenotiazi, antidepresan, pencahqr, diuretic, narkose",
+              "label": "Penggunaan multiple sedative, obat hypnosis, barbiturate, fenotiazi, antidepresan, pencahqr, diuretic, narkose",
+              "score": 3
+            },
+            {
+              "value": "Penggunaan obat salah satu di atas",
+              "label": "Penggunaan obat salah satu di atas",
+              "score": 2
+            },
+            {
+              "value": "Penggunaan medikasi lainnya tidak ada medikasi",
+              "label": "Penggunaan medikasi lainnya tidak ada medikasi",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "type": "radios.autocount",
+          "name": "total_skor_assessment",
+          "label": "Total Skor",
+          "items": ["usia","jenis_kelamin","diagnosis","gangguan_kognitif","faktor_lingkungan","pembedahan_sedasi_anestasi","penggunaan_medika_mentosa"]
+        },
+        {
+          "type": "column_title",
           "label": "Kebutuhan Edukasi"
         },
         {
           "label": "a. Bahasa sehari-hari",
           "type": "radio",
           "name": "a_bahasa_sehari_hari",
+          "required": true,
           "options": [
             {
               "value": "Indonesia"
@@ -853,6 +1038,7 @@
           "label": "c. Tingkat Pendidikan",
           "type": "radio",
           "name": "c_tingkat_pendidikan",
+          "required": true,
           "options": [
             {
               "value": "SD"
