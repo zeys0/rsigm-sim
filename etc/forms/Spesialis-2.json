@@ -24,7 +24,20 @@
       ]
     ]
   },
-  "2. CPPT": {
+  "2. Mukosa Mulut & Odontogram": {
+    "type": "normal",
+    "content": [
+      [
+        {
+          "type": "mukosa"
+        },
+        {
+          "type": "odontogram"
+        }
+      ]
+    ]
+  },
+  "3. CPPT": {
     "type": "normal",
     "content": [
       [
@@ -49,17 +62,11 @@
           "type": "icd9",
           "label": "Planning",
           "name": "planning"
-        },
-        {
-          "type": "mukosa"
-        },
-        {
-          "type": "odontogram"
         }
       ]
     ]
   },
-  "3. Tindakan": {
+  "4. Tindakan": {
     "type": "table",
     "content": [
       [
@@ -71,11 +78,11 @@
       ]
     ]
   },
-  "4. Resep": {
+  "5. Resep": {
     "type": "resep",
     "content": []
   },
-  "5. Jadwal Kontrol": {
+  "6. Jadwal Kontrol": {
     "type": "normal",
     "content": [
       [
@@ -99,7 +106,7 @@
       ]
     ]
   },
-  "6. Catatan Operasi": {
+  "7. Catatan Operasi": {
     "type": "catatanoperasispesialis",
     "content": [
       {
