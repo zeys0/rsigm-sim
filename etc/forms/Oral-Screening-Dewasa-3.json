@@ -809,6 +809,31 @@
           "type": "assessment_nyeri"
         },
         {
+          "type": "input",
+          "label": "P (Provoke)",
+          "name": "p"
+        },
+        {
+          "type": "input",
+          "label": "Q (Quality)",
+          "name": "q"
+        },
+        {
+          "type": "input",
+          "label": "R (Reffered)",
+          "name": "r"
+        },
+        {
+          "type": "input",
+          "label": "S (Severity)",
+          "name": "s"
+        },
+        {
+          "type": "input",
+          "label": "T (Timming)",
+          "name": "t"
+        },
+        {
           "type": "column_title",
           "label": "Assessment Resiko Jatuh"
         },
@@ -933,31 +958,6 @@
           "name": "total_skor_assessment",
           "label": "Total Skor",
           "items": ["riwayat_jatuh","penyakit_peserta","alat_bantu_jalan","pemakaian_infus","cara_berjalan","status_mental"]
-        },
-        {
-          "type": "input",
-          "label": "P (Provoke)",
-          "name": "p"
-        },
-        {
-          "type": "input",
-          "label": "Q (Quality)",
-          "name": "q"
-        },
-        {
-          "type": "input",
-          "label": "R (Reffered)",
-          "name": "r"
-        },
-        {
-          "type": "input",
-          "label": "S (Severity)",
-          "name": "s"
-        },
-        {
-          "type": "input",
-          "label": "T (Timming)",
-          "name": "t"
         },
         {
           "type": "column_title",
