@@ -36,13 +36,15 @@ class KlinikIntegrasiService
     protected $notificationService;
     protected $odontogramService;
     protected $logTindakanRepository;
+    protected $logKontrolService;
 
     public function __construct(
         RiwayatPasienRepository $riwayatPasienRepository,
         LogKlinikIntegrasiRepository $logKlinikIntegrasiRepository,
         LogTindakanRepository $logTindakanRepository,
         NotificationService $notificationService,
-        OdontogramService $odontogramService
+        OdontogramService $odontogramService,
+        LogKontrolService $logKontrolService
     )
     {
         $this->riwayatPasienRepository = $riwayatPasienRepository;
@@ -50,6 +52,7 @@ class KlinikIntegrasiService
         $this->logTindakanRepository = $logTindakanRepository;
         $this->notificationService = $notificationService;
         $this->odontogramService = $odontogramService;
+        $this->logKontrolService = $logKontrolService;
     }
 
     /**
@@ -293,6 +296,18 @@ class KlinikIntegrasiService
                             'total_cost' => array_sum($request->harga_obat)
                         ]
                     );
+            }
+
+            if (isset($request->tanggal_kontrol) && isset($request->jam_kontrol) && isset($request->keterangan_kontrol)) {
+                $logKontrol = $this->logKontrolService->save(
+                    $request,
+                    'Klinik Integrasi',
+                    'log_klinik_integrasi',
+                    $spesialisId,
+                    $log_pendaftaran_id
+                );
+
+                dd($logKontrol);
             }
 
             DB::commit();

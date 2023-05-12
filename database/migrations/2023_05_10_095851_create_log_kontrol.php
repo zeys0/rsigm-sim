@@ -28,6 +28,7 @@ class CreateLogKontrol extends Migration
                 $table->string('jam_rencana_kontrol');
                 $table->text('keterangan');
                 $table->dateTime('tanggal_kunjungan')->nullable();
+                $table->unsignedBigInteger('kunjungan_id')->nullable();
                 $table->timestamps();
                 $table->softDeletes();
             }

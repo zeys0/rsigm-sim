@@ -16,7 +16,7 @@ use App\LogTindakan;
 use App\MasterUnit;
 use App\RiwayatPasien;
 
-use Datatables;
+use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 

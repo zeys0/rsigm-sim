@@ -55,7 +55,7 @@ class KlinikIntegrasiFormResponse implements Responsable
             $dataOdontogram = $this->klinikIntegrasi->odontogram->odontogram_detail;
         } else {
             $lastOdontogram = LogOdontogram::where('keterangan', '=', 'Odontogram')
-                ->where('pasien_id', '=', $this->klinikIntegrasi->pasien_id)    
+                ->where('pasien_id', '=', $this->klinikIntegrasi->pasien_id)
                 ->orderBy('id', 'desc')->first();
             if ($lastOdontogram==null) {
                 $dataOdontogram = [];
@@ -83,7 +83,7 @@ class KlinikIntegrasiFormResponse implements Responsable
         } else {
             $dataBahan = [];
         }
-        
+
 
         if ($dataResep     = $this->klinikIntegrasi->resep!=null) {
             $dataResep     = $this->klinikIntegrasi->resep->resep_detail;
@@ -92,7 +92,7 @@ class KlinikIntegrasiFormResponse implements Responsable
         }
 
         $finalisasi  = LogKlinikIntegrasi::with('dokter:id,name')->where('log_pendaftaran_id', '=', $data['log_pendaftaran_id'])->first();
-        
+
         return compact('data', 'form', 'riwayatPasien', 'dataTindakan', 'dataOdontogram', 'dataMukosa', 'finalisasi', 'dataBahan', 'dataResep');
     }
 

@@ -270,14 +270,15 @@ class SpesialisService
                 $this->icdRepository->saveLogIcd($request);
             }
 
-            if (isset($request->tanggal_kontrol) && isset($request->jam_kontrol) && isset($request->keterangan_kontrol))
-            $logKontrol = $this->logKontrolService->save(
-                $request,
-                'Spesialis',
-                'log_spesialis',
-                $spesialisId,
-                $log_pendaftaran_id
-            );
+            if (isset($request->tanggal_kontrol) && isset($request->jam_kontrol) && isset($request->keterangan_kontrol)) {
+                $logKontrol = $this->logKontrolService->save(
+                    $request,
+                    'Spesialis',
+                    'log_spesialis',
+                    $spesialisId,
+                    $log_pendaftaran_id
+                );
+            }
 
             DB::commit();
             $response   = array(

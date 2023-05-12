@@ -111,7 +111,7 @@
         </div>
       </div>
     </div>
-    <div class="col-md-6">
+    <div class="col-md-8">
       <div class="card">
         <div class="card-header">
           <div class="card-title">Rencana Kontrol Terdekat</div>
@@ -121,6 +121,7 @@
             <thead class="text-center">
               <th>Tanggal</th>
               <th>Unit</th>
+              <th>Dokter</th>
               <th>Pasien</th>
             </thead>
             <tbody>
@@ -129,7 +130,7 @@
         </div>
       </div>
     </div>
-    <div class="col-md-6">
+    <div class="col-md-4">
       <div class="card">
         <div class="card-header">
           <div class="card-title">10 Besar Penyakit</div>
@@ -227,7 +228,7 @@
   var myMultipleLineChart;
   $(document).ready(function () {
     refreshData();
-    $('#headerPengunjung').html('Pengunjung Harian Periode : '+$('#tanggal_awal').val()+' s/d '+ $('#tanggal_akhir').val());
+    $('#headerPengunjung').html('Pengunjung Harian : '+$('#tanggal_awal').val()+' s/d '+ $('#tanggal_akhir').val());
 
     var tabelKontrol = $('#data-kontrol').DataTable({
         paginate: true,
@@ -244,6 +245,7 @@
         columns: [
           { data: 'tanggal', class: 'text-center' },
           { data: 'unit.unit' },
+          { data: 'dokter.name' },
           { data: 'pasien.nama'}
         ]
     });

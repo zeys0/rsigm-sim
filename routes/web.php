@@ -636,6 +636,13 @@ Route::group(
             }
         );
 
+        Route::prefix('logKontrol')->group(
+            function () {
+                Route::get('/', 'LogKontrolController@index');
+                Route::post('data', 'LogKontrolController@data');
+            }
+        );
+
         Route::prefix('user')->group(
             function () {
                 Route::get('{id}/profil', 'UsersController@profil');
