@@ -299,6 +299,7 @@ class KlinikIntegrasiService
             }
 
             if (isset($request->tanggal_kontrol) && isset($request->jam_kontrol) && isset($request->keterangan_kontrol)) {
+                $request->request->add(['dokter_id' => $request->supervisor_id]);
                 $logKontrol = $this->logKontrolService->save(
                     $request,
                     'Klinik Integrasi',
@@ -306,8 +307,6 @@ class KlinikIntegrasiService
                     $spesialisId,
                     $log_pendaftaran_id
                 );
-
-                dd($logKontrol);
             }
 
             DB::commit();
