@@ -150,6 +150,8 @@ Route::group(
         Route::get('labDental/getFormOrder', 'LogRekamMedisController@getFormOrder');
         Route::view('labDentalDashboard', 'dashboard_lab_dental');
 
+        Route::post('listRencanaKontrol', 'HomeController@listRencanaKontrol');
+
         // untuk aplicares
         Route::prefix('aplicares')->group(
             function () {
@@ -631,6 +633,13 @@ Route::group(
                         );
                     }
                 );
+            }
+        );
+
+        Route::prefix('logKontrol')->group(
+            function () {
+                Route::get('/', 'LogKontrolController@index');
+                Route::post('data', 'LogKontrolController@data');
             }
         );
 

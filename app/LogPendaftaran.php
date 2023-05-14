@@ -138,4 +138,9 @@ class LogPendaftaran extends Model
     {
         return $this->belongsTo('App\MasterDokterEksternal', 'dokter_eksternal_id', 'id');
     }
+
+    public function logKontrol()
+    {
+        return $this->hasOne('App\LogKontrol', 'log_pendaftaran_id', 'id')->orderBy('id', 'asc');
+    }
 }

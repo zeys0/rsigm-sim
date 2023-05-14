@@ -126,6 +126,13 @@
                     {{$logPendaftaran->pasien->provinsi_nama ?? ''}}
                   @endif
                 </span>
+                @if($logPendaftaran->logKontrol!=null)
+                  <br>
+                  <button class="btn btn-grey mt-3">
+                    <i class="fas fa-calendar-check"></i>
+                    Jadwal Kontrol : {{ date('d-m-Y', strtotime($logPendaftaran->logKontrol->tanggal_rencana_kontrol)) }} jam {{ $logPendaftaran->logKontrol->jam_rencana_kontrol }}
+                  </button>
+                @endif
                 <br>
               </div>
               <div class="col-md-4 col-12" style="display: none;">

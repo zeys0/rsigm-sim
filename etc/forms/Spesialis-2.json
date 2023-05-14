@@ -101,7 +101,7 @@
         {
           "type": "textarea",
           "label": "Keterangan",
-          "name": "kontrol_keterangan"
+          "name": "keterangan_kontrol"
         }
       ]
     ]

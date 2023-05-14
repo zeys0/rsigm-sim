@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\LogKontrol;
 use Illuminate\Http\Request;
 use App\Pasien;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use Yajra\DataTables\Facades\DataTables;
 
 class HomeController extends Controller
 {
@@ -41,5 +43,21 @@ class HomeController extends Controller
         } else {
             return view('auth.login');
         }
+    }
+
+    public function listRencanaKontrol(Request $request)
+    {
+        $data = LogKontrol::where('tanggal_rencana_kontrol', '>=', date('Y-m-d'))
+            ->with(['dokter', 'unit', 'pasien']);
+
+        return DataTables::of($data)
+            ->addColumn(
+                'tanggal',
+                function ($data) {
+                    return date('d-m-Y', strtotime($data->tanggal_rencana_kontrol));
+                }
+            )
+            ->addIndexColumn()
+            ->make(true);
     }
 }
