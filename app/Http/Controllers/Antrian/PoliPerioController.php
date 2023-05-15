@@ -17,8 +17,8 @@ class PoliPerioController extends Controller
         return view('pages.spesialis.poliperio_list');
     }
 
-    public function report() 
-    { 
+    public function report()
+    {
         return view('pages.spesialis.report_poli_perio');
     }
 
@@ -31,7 +31,7 @@ class PoliPerioController extends Controller
         }
         return $datatableService->logTransaction(
             $data,
-            function ($datum) { 
+            function ($datum) {
                 return url('/pendaftaran/' . $datum->log_pendaftaran_id);
             }
         );
@@ -40,7 +40,7 @@ class PoliPerioController extends Controller
     public function list(Request $request, DatatableService $datatableService, LogSpesialisRepository $logSpesialisRepository)
     {
 
-        $data = $logSpesialisRepository->getInRangeWithStatus($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $request->unit_id);
+        $data = $logSpesialisRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $request->status_finalisasi, $request->unit_id);
 
         return $datatableService->logTransaction(
             $data,
