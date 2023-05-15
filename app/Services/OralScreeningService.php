@@ -185,7 +185,8 @@ class OralScreeningService
         $error = false;
         $emptyData = [];
         $dataNeedToValidate = [
-            'td', 'nadi', 'suhu', 'bb', 'tb', 'kesadaran', 'golongan_darah', 'penyakit_jantung', 'diabetes', 'haemophilia', 'hepatitis', 'gastritis', 'pasien_menggunakan_gigi_palsu', 'penyakit_lainnya', 'alergi_terhadap_obat_obatan', 'alergi_terhadap_makanan'
+            'td', 'nadi', 'suhu', 'bb', 'tb', 'kesadaran', 'golongan_darah', 'penyakit_jantung', 'diabetes', 'haemophilia', 'hepatitis', 'gastritis', 'pasien_menggunakan_gigi_palsu', 'penyakit_lainnya', 'alergi_terhadap_obat_obatan', 'alergi_terhadap_makanan',
+            'perawat_skrining_nyeri', 'skala_nyeri', 'a_bahasa_sehari_hari', 'c_tingkat_pendidikan', 'assessment_nyeri'
         ];
         $dataOptionalToValidate = [
             'penyakit_lainnya' => 'penyakit_lainnya_catatan',
