@@ -255,7 +255,7 @@ class MasterPrintLaporanController extends Controller
             $row = 14 + $number;
             $sheet->setCellValue('A' . $row, $number)->getStyle('A' . $row)->getAlignment()->setHorizontal('center');
             $sheet->setCellValue('B' . $row, $content->pendaftaran->nomor_pendaftaran)->getStyle('B' . $row)->getAlignment()->setHorizontal('center');
-            $sheet->setCellValue('C' . $row, Carbon::parse($content->pendaftaran->datetime)->locale('id')->isoFormat('Do MMMM YYYY, H:m'))->getStyle('C' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('C' . $row, Carbon::parse($content->datetime)->locale('id')->isoFormat('DD MMMM YYYY, HH:mm'))->getStyle('C' . $row);
             $sheet->setCellValue('D' . $row, $content->pasien->nomor_rm)->getStyle('D' . $row)->getAlignment()->setHorizontal('center');
             $sheet->setCellValue('E' . $row, $content->pasien->nama);
             $sheet->setCellValue('F' . $row, $content->pasien->kelamin);
