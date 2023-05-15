@@ -134,6 +134,7 @@ class OralScreeningService
             $logTindakanRepository->simpanTindakan($request, 'Oral Screening', 'log_oral_screening', $request->oral_screening_id);
         }
 
+        // Odontogram
         $resultOdontogram = $this->odontogramService->save($request, 'Oral Screening', 'log_oral_screening', $request->oral_screening_id);
 
         $response   = array(

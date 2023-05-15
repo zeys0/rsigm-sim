@@ -111,6 +111,7 @@ class SpesialisService
                 $logTindakanRepository->simpanTindakan($request, 'Spesialis', 'log_spesialis', $request->spesialis_id);
             }
 
+            // Odontogram
             $resultOdontogram = $this->odontogramService->save($request, 'Spesialis', 'log_spesialis', $request->spesialis_id);
 
             // Simpan data Bahan

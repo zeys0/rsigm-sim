@@ -143,6 +143,7 @@ class KlinikIntegrasiService
                 $logTindakanRepository->simpanTindakan($request, 'Klinik Integrasi', 'log_klinik_integrasi', $request->spesialis_id);
             }
 
+            // Odontogram
             $resultOdontogram = $this->odontogramService->save($request, 'Klinik Integrasi', 'log_klinik_integrasi', $request->spesialis_id);
 
             // Simpan data Bahan
