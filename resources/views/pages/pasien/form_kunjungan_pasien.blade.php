@@ -689,8 +689,7 @@
     if ($('#' + formNameId).parsley().validate()==false){
       $('#overlay').hide();
       swal({
-        title: 'Simpan data gagal',
-        text: 'Pastikan semua data yang wajib diisi, terisi dengan baik',
+        title: 'Yang terhormat DPJP / Perawat pastikan semua data yang wajib diisi, terisi dengan baik',
         type: 'warning',
         icon: 'warning'
       });
