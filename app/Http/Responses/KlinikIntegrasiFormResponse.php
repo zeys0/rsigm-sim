@@ -48,14 +48,16 @@ class KlinikIntegrasiFormResponse implements Responsable
     protected function getData()
     {
         $data = $this->getMergedData();
-        $form = json_decode(MasterForm::find('klinik-integrasi')->fields, true);
+        // $form = json_decode(MasterForm::find('klinik-integrasi')->fields, true);
+        $string = file_get_contents(base_path("etc/forms/klinik-integrasi-2.json"));
+        $form = json_decode( $string, true);
         $riwayatPasien = $this->riwayatPasien;
         $dataTindakan   = $this->klinikIntegrasi->tindakan;
         if ($dataOdontogram = $this->klinikIntegrasi->odontogram!=null) {
             $dataOdontogram = $this->klinikIntegrasi->odontogram->odontogram_detail;
         } else {
             $lastOdontogram = LogOdontogram::where('keterangan', '=', 'Odontogram')
-                ->where('pasien_id', '=', $this->klinikIntegrasi->pasien_id)    
+                ->where('pasien_id', '=', $this->klinikIntegrasi->pasien_id)
                 ->orderBy('id', 'desc')->first();
             if ($lastOdontogram==null) {
                 $dataOdontogram = [];
@@ -83,7 +85,7 @@ class KlinikIntegrasiFormResponse implements Responsable
         } else {
             $dataBahan = [];
         }
-        
+
 
         if ($dataResep     = $this->klinikIntegrasi->resep!=null) {
             $dataResep     = $this->klinikIntegrasi->resep->resep_detail;
@@ -92,7 +94,7 @@ class KlinikIntegrasiFormResponse implements Responsable
         }
 
         $finalisasi  = LogKlinikIntegrasi::with('dokter:id,name')->where('log_pendaftaran_id', '=', $data['log_pendaftaran_id'])->first();
-        
+
         return compact('data', 'form', 'riwayatPasien', 'dataTindakan', 'dataOdontogram', 'dataMukosa', 'finalisasi', 'dataBahan', 'dataResep');
     }
 

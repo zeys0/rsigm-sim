@@ -143,4 +143,10 @@ class DiagnosaController extends Controller
             ->addIndexColumn()
             ->make(true);
     }
+
+    public function dataDetail($id)
+    {
+        $dataDetail = MasterDiagnosa::find($id);
+        return response()->json($dataDetail);
+    }
 }

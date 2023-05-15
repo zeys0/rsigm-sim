@@ -2,28 +2,41 @@
 
 namespace App\Services;
 
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+
 use App\LogOralScreening;
 use App\LogOdontogram;
 use App\LogOdontogramDetail;
+
 use App\Models\LogType;
 use App\Models\StatusTransaksi;
+
 use App\Repositories\LogOralScreeningRepository;
 use App\Repositories\RiwayatPasienRepository;
 use App\Repositories\LogTindakanRepository;
-use Illuminate\Http\Request;
-use Auth;
-use DB;
+
+use App\Services\OdontogramService;
+use Illuminate\Support\Str;
 
 class OralScreeningService
 {
     protected $riwayatPasienRepository;
     protected $logOralScreeningRepository;
+    protected $logTindakanRepository;
+    protected $odontogramService;
 
-    public function __construct(RiwayatPasienRepository $riwayatPasienRepository, LogOralScreeningRepository $logOralScreeningRepository, LogTindakanRepository $logTindakanRepository)
-    {
+    public function __construct(
+        RiwayatPasienRepository $riwayatPasienRepository,
+        LogOralScreeningRepository $logOralScreeningRepository,
+        LogTindakanRepository $logTindakanRepository,
+        OdontogramService $odontogramService
+    ) {
         $this->riwayatPasienRepository = $riwayatPasienRepository;
         $this->logOralScreeningRepository = $logOralScreeningRepository;
         $this->logTindakanRepository = $logTindakanRepository;
+        $this->odontogramService = $odontogramService;
     }
 
     /**
@@ -49,47 +62,7 @@ class OralScreeningService
             );
             $logId = (isset($logId->id)) ? $logId->id : null;
 
-            //Find Last Odontogram Result First before create New LogOdontogram
-            $LastOdontogram = LogOdontogram::where('pasien_id', '=', $pasienId)
-                ->where('keterangan', '=', 'Odontogram')
-                ->orderBy('id', 'DESC')
-                ->first();
-
-            $logOdontogramId = LogOdontogram::create(
-                [
-                    'log_type'      => 'Oral Screening',
-                    'log_table'     => 'log_oral_screening',
-                    'log_id'        => $logId,
-                    'keterangan'    => 'Odontogram',                      //Odontogram atau Mukosa
-                    'user_id'       => Auth::user()->id,
-                    'pasien_id'     => $pasienId
-                ]
-            );
-            $logOdontogramId = (isset($logOdontogramId->id)) ? $logOdontogramId->id : null;
-
-            if ($LastOdontogram) {
-                foreach ($LastOdontogram->odontogram_detail as $LastOdontogramDetail) {
-                    LogOdontogramDetail::create(
-                        [
-                            'log_odontogram_id'     => $logOdontogramId,
-                            'posisi_gigi'           => $LastOdontogramDetail->posisi_gigi,
-                            'diagnosa_id'           => $LastOdontogramDetail->diagnosa_id
-                        ]
-                    );
-                }
-            }
-
-            $logMukosaId = LogOdontogram::create(
-                [
-                    'log_type'      => 'Oral Screening',
-                    'log_table'     => 'log_oral_screening',
-                    'log_id'        => $logId,
-                    'keterangan'    => 'Mukosa',                      //Odontogram atau Mukosa
-                    'user_id'       => Auth::user()->id,
-                    'pasien_id'     => $pasienId
-                ]
-            );
-            $logMukosaId = (isset($logMukosaId->id)) ? $logMukosaId->id : null;
+            $resultOdontogram = $this->odontogramService->createFromLastData('Oral Screening', 'log_oral_screening', $logId, $pasienId);
 
             return  $this->riwayatPasienRepository->create(
                 $pendaftaranId,
@@ -116,6 +89,22 @@ class OralScreeningService
         $information = array_filter($request->all());
         unset($information['_token']);
         unset($information['_method']);
+
+        $errorBag = $this->validateRequiredField($information);
+        if (count($errorBag) > 0) {
+            if (count($errorBag) == 1) {
+                $errorMessage = "Yang terhormat DPJP / Perawat kolom " . $errorBag[0]['label'] . " wajib diisi";
+            } else {
+                $errors = $errorBag;
+                $lastError = array_pop($errors);
+                $errorMessage = "Yang terhormat DPJP / Perawat kolom " . implode(", ", array_column($errors, 'label')) . " dan " . $lastError['label'] . " wajib diisi";
+            }
+            return $response = [
+                'status'        => false,
+                'errors'        => $errorBag,
+                'message'       => $errorMessage,
+            ];
+        }
 
         $this->logOralScreeningRepository->update(
             $request->oral_screening_id,
@@ -145,88 +134,8 @@ class OralScreeningService
             $logTindakanRepository->simpanTindakan($request, 'Oral Screening', 'log_oral_screening', $request->oral_screening_id);
         }
 
-        if (isset($request->diagnosa_id)) {
-            $posisiGigi     = $request->posisi_gigi;
-            $diagnosaId     = $request->diagnosa_id;
-
-            DB::delete(
-                "DELETE FROM log_odontogram_detail
-                WHERE log_odontogram_id IN (
-                    SELECT id FROM log_odontogram
-                    WHERE log_type='Oral Screening'
-                    AND log_id=$logOralScreeningId
-                    AND keterangan='Odontogram'
-                );
-                "
-            );
-
-            $logOdontogram = LogOdontogram::where('log_type', '=', 'Oral Screening')
-                ->where('log_id', '=', $logOralScreeningId)
-                ->where('keterangan', '=', 'Odontogram')
-                ->first();
-
-            for ($i = 0; $i < count($diagnosaId); $i++) {
-                if ($diagnosaId[$i] <> null) {
-                    LogOdontogramDetail::create(
-                        [
-                            'log_odontogram_id'     => $logOdontogram->id,
-                            'posisi_gigi'           => $posisiGigi[$i],
-                            'diagnosa_id'           => $diagnosaId[$i]
-                        ]
-                    );
-                }
-            }
-        }
-
-        DB::delete(
-            "DELETE FROM log_odontogram_detail
-            WHERE log_odontogram_id IN (
-                SELECT id FROM log_odontogram
-                WHERE log_type='Oral Screening'
-                AND log_id=$logOralScreeningId
-                AND keterangan='Mukosa'
-            );
-            "
-        );
-
-        if (isset($request->keterangan_mukosa)) {
-            $mukosaNomor        = $request->mukosa_nomor;
-            $keteranganMukosa   = $request->keterangan_mukosa;
-            $isDbn              = $request->is_dbn_main == null ? 0 : 1; // Dalam Batas Normal
-
-            $logMukosa = LogOdontogram::where('log_type', '=', 'Oral Screening')
-                ->where('log_id', '=', $logOralScreeningId)
-                ->where('keterangan', '=', 'Mukosa')
-                ->first();
-
-            if ($logMukosa == null) {
-                $logMukosaId = LogOdontogram::create(
-                    [
-                        'log_type'      => 'Oral Screening',
-                        'log_table'     => 'log_oral_screening',
-                        'log_id'        => $request->oral_screening_id,
-                        'keterangan'    => 'Mukosa',
-                        'user_id'       => Auth::user()->id,
-                        'pasien_id'     => $request->pasien_id
-                    ]
-                )->id;
-            } else {
-                $logMukosaId = $logMukosa->id;
-            }
-
-            for ($i = 0; $i < count($keteranganMukosa); $i++) {
-                if ($keteranganMukosa[$i] <> null) {
-                    LogOdontogramDetail::create(
-                        [
-                            'log_odontogram_id'             => $logMukosaId,
-                            'posisi_gigi'                   => $mukosaNomor[$i],
-                            'keterangan_odontogram_detail'  => $keteranganMukosa[$i],
-                            'is_dbn'                        => $isDbn
-                        ]
-                    );
-                }
-            }
-        }
+        // Odontogram
+        $resultOdontogram = $this->odontogramService->save($request, 'Oral Screening', 'log_oral_screening', $request->oral_screening_id);
 
         $response   = array(
             'status'        => true,
@@ -239,5 +148,77 @@ class OralScreeningService
     public function cetakOralScreening($id)
     {
         return LogOralScreening::where('id', $id)->with('pasien')->first();
+    }
+
+    public function validateRequiredField(array $data)
+    {
+        $emptyField = [];
+        if (empty($data['dokter_id'])) {
+            array_push($emptyField, [
+                'name' => 'dokter_id',
+                'label' => 'Nama Dokter'
+            ]);
+        }
+        if (empty($data['perawat_id'])) {
+            array_push($emptyField, [
+                'name' => 'perawat_id',
+                'label' => 'Nama Perawat'
+            ]);
+        }
+        if (empty($data['keluhan_utama'])) {
+            array_push($emptyField, [
+                'name'=> 'keluhan_utama',
+                'label'=> 'Keluhan Utama'
+            ]);
+        }
+        if (empty($data['riwayat_kesehatan'])) {
+            array_push($emptyField, [
+                'name' => 'riwayat_kesehatan',
+                'label' => 'Riwayat Kesehatan'
+            ]);
+        }
+        return $emptyField;
+    }
+
+    public function validatePemeriksaanFisik($request)
+    {
+        $error = false;
+        $emptyData = [];
+        $dataNeedToValidate = [
+            'td', 'nadi', 'suhu', 'bb', 'tb', 'kesadaran', 'golongan_darah', 'penyakit_jantung', 'diabetes', 'haemophilia', 'hepatitis', 'gastritis', 'pasien_menggunakan_gigi_palsu', 'penyakit_lainnya', 'alergi_terhadap_obat_obatan', 'alergi_terhadap_makanan',
+            'perawat_skrining_nyeri', 'skala_nyeri', 'a_bahasa_sehari_hari', 'c_tingkat_pendidikan', 'assessment_nyeri'
+        ];
+        $dataOptionalToValidate = [
+            'penyakit_lainnya' => 'penyakit_lainnya_catatan',
+            'alergi_terhadap_obat_obatan' => 'alergi_terhadap_obat_obatan_catatan',
+            'alergi_terhadap_makanan' => 'alergi_terhadap_makanan_catatan'
+        ];
+
+
+        // Validate optional required data
+        foreach ($dataOptionalToValidate as $requiredForm => $detailRequiredForm) {
+            if ($requiredForm == 'penyakit_lainnya' && strtolower($request[$requiredForm]) != 'tidak ada') {
+                array_push($dataNeedToValidate, $detailRequiredForm);
+            } else {
+                if ($requiredForm != 'penyakit_lainnya' && !Str::contains(strtolower($request[$requiredForm]), '_tidak_ada')) {
+                    array_push($dataNeedToValidate, $detailRequiredForm);
+                }
+            }
+        }
+
+        // Validate required data
+        foreach ($dataNeedToValidate as $formName) {
+            if (!isset($request[$formName]) || $request[$formName] == null || $request[$formName] == '') {
+                $error = true;
+                $name = str_replace('_', ' ', $formName);
+                $name = (Str::contains($name, 'catatan') ? 'catatan ' . str_replace('catatan', '', $name) : $name);
+                array_push($emptyData, (strlen($name) == 2 ? strtoupper($name) : ucfirst($name)));
+            }
+        }
+
+        return [
+            'error' => $error,
+            'detail' => implode(', ', $emptyData)
+        ];
     }
 }

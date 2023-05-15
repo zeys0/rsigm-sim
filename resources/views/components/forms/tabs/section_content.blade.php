@@ -23,6 +23,35 @@
         )
         @break
 
+      @case('assessment_nyeri')
+        @include(
+          'pages.oral_screening.form_assessment_nyeri',
+          [
+            'name'            => $formItem['name'] ?? null,
+            'value'           => isset($formItem['name']) ? ($data[$formItem['name']] ?? '') : $data,
+            'required'        => isset($formItem['required']) ? true : false,
+          ]
+        )
+        @break
+
+      @case('icd9')
+        @include('components.forms.icd.icd9',
+          [
+            'label' => $formItem['label'] ?? null,
+            'required' => isset($formItem['required']) ? true : false,
+          ]
+        )
+        @break
+
+      @case('icd10')
+        @include('components.forms.icd.icd10',
+          [
+            'label' => $formItem['label'] ?? null,
+            'required' => isset($formItem['required']) ? true : false,
+          ]
+        )
+        @break
+
       @default
         @include(
           'components.forms.' . ($formItem['type'] ?? 'column_title'),
@@ -33,11 +62,14 @@
             'placeholder'     => $formItem['placeholder'] ?? null,
             'value'           => isset($formItem['name']) ? ($data[$formItem['name']] ?? '') : $data,
             'readonly'        => $riwayatPasien['status'] === 'Done' || isset($formItem['readonly']) ? true : false,
+            'required'        => isset($formItem['required']) ? true : false,
             'options'         => $formItem['options'] ?? null,
+            'items'           => $formItem['items'] ?? null,
             'unit'            => $formItem['unit'] ?? null,
             'checkboxEtcName' => $formItem['checkboxEtcName'] ?? null,
             'multiple'        => $formItem['multiple'] ?? null,
-            'class'           => $formItem['class'] ?? null
+            'class'           => $formItem['class'] ?? null,
+            'src'           => $formItem['src'] ?? null
           ]
         )
     @endswitch

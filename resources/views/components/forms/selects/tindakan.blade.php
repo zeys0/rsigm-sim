@@ -3,5 +3,6 @@
   'name' => $name,
   'value' => $value,
   'readonly' => isset($readonly) ? $readonly : false,
+  'required' => isset($required) ? $required : false,
   'options' => $tindakanList
 ])

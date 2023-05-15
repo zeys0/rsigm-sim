@@ -1,4 +1,11 @@
-@component('components.forms.base', ['label' => $label, 'style' => $style])
+@component(
+  'components.forms.base',
+  [
+    'label'   => $label,
+    'style'   => $style,
+    'required'=> isset($required) && $required ? 'required' : ''
+  ]
+)
   <textarea
     id="{{ $name }}"
     name="{{ $name }}"
@@ -6,5 +13,7 @@
     class="form-control input-full"
     placeholder="{{ $placeholder ?? $label }}"
     {{ isset($readonly) && $readonly ? 'readonly' : '' }}
+    {{ isset($required) && $required ? 'required' : '' }}
+    data-parsley-errors-messages-disabled
   >{{ $value }}</textarea>
 @endcomponent

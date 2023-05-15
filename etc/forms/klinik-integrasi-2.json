@@ -1,0 +1,127 @@
+{
+  "1. Assesment Awal": {
+    "type": "normal",
+    "content": [
+      [
+        {
+          "type": "selects.mahasiswa",
+          "label": "Mahasiswa",
+          "name": "mahasiswa_id",
+          "readonly": true
+        },
+        {
+          "type": "selects.dokter",
+          "label": "Supervisor",
+          "name": "supervisor_id"
+        },
+        {
+          "type": "textarea",
+          "label": "Keluhan Utama",
+          "name": "keluhan_utama"
+        }
+      ]
+    ]
+  },
+  "2. Mukosa Mulut & Odontogram": {
+    "type": "normal",
+    "content": [
+      [
+        {
+          "type": "mukosa"
+        },
+        {
+          "type": "odontogram"
+        }
+      ]
+    ]
+  },
+  "3. CPPT": {
+    "type": "normal",
+    "content": [
+      [
+        {
+          "type": "textarea",
+          "label": "Subjective",
+          "name": "subjective"
+        },
+        {
+          "type": "textarea",
+          "label": "Objective",
+          "name": "objective"
+        },
+        {
+          "type": "selects.diagnosa",
+          "label": "Assesment / Diagnosa Utama",
+          "name": "assesment"
+        },
+        {
+          "type": "selects.diagnosa",
+          "label": "Assesment / Diagnosa Tambahan",
+          "name": "assesment_tambahan"
+        },
+        {
+          "type": "textarea",
+          "label": "Planning",
+          "name": "planning"
+        },
+        {
+          "type": "textarea",
+          "label": "DD",
+          "name": "dd"
+        }
+      ]
+    ]
+  },
+  "4. Assesment": {
+    "type": "normal",
+    "content": [
+      [
+        {
+          "type": "textarea",
+          "label": "Assesment",
+          "name": "assesment"
+        }
+      ]
+    ]
+  },
+  "5. Planning": {
+    "type": "table",
+    "content": [
+      [
+        {
+          "type": "textarea",
+          "label": "Tindakan",
+          "name": "tindakan"
+        }
+      ]
+    ]
+  },
+  "6. Resep": {
+    "type": "resep",
+    "content": []
+  },
+  "7. Jadwal Kontrol": {
+    "type": "normal",
+    "content": [
+      [
+        {
+          "type": "input",
+          "label": "Tanggal Kontrol",
+          "name": "tanggal_kontrol",
+          "class": "tanggal"
+        },
+        {
+          "type": "input",
+          "label": "Jam Kontrol",
+          "name": "jam_kontrol",
+          "class": ""
+        },
+        {
+          "type": "textarea",
+          "label": "Keterangan",
+          "name": "keterangan_kontrol"
+        }
+      ]
+    ]
+  }
+}

@@ -126,4 +126,22 @@ class RawatInapRepository implements LogRepository
         );
     }
 
+    public function getActiveKamarWithPasien()
+    {
+        $booked = [];
+        $data = DB::select(
+            "SELECT kamar.id, lri.log_pendaftaran_id, lri.pasien_id, pasien.nama
+            FROM kamar
+            JOIN log_rawat_inap lri ON lri.kamar_id = kamar.id
+            JOIN pasien ON pasien.id = lri.pasien_id
+            WHERE lri.status = 'Ready' AND kamar.deleted_at IS NULL AND lri.deleted_at IS NULL"
+        );
+
+        foreach ($data as $room) {
+            $booked[$room->id] = $room->nama;
+        }
+
+        return $booked;
+    }
+
 }

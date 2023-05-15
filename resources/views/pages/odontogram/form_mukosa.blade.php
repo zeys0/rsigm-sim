@@ -97,7 +97,8 @@
                 </td>
                 <td>
                     <input type="hidden" name="keterangan_mukosa[]" value="{{ $dataMukosa1->keterangan_odontogram_detail }}">
-                    {{ $dataMukosa1->keterangan_odontogram_detail }}</td>
+                    {{ $dataMukosa1->keterangan_odontogram_detail }}
+                </td>
                 <td style="text-align: center;">
                   <button id="M{{ $dataMukosa1->posisi_gigi }}_id{{$riwayatPasien->id}}" type="button" class="btn btn-danger btn-xs btn-round" onclick="hapus_row_mukosa_id{{$riwayatPasien->id}}(this, 'tabel-data-mukosa-{{$riwayatPasien->id}}');">
                     <i class="icon-trash"></i>

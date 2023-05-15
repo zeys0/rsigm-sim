@@ -8,31 +8,48 @@ use App\Models\StatusTransaksi;
 use App\LogResep;
 use App\LogFarmasi;
 use App\LogSpesialis;
-use App\LogOdontogram;
 use App\LogResepDetail;
 use App\LogBahan;
 use App\LogFarmasiDetail;
-use App\LogOdontogramDetail;
 use App\RiwayatPasien;
 use App\User;
 
+use App\Repositories\IcdRepository;
 use App\Repositories\LogSpesialisRepository;
 use App\Repositories\LogTindakanRepository;
+
 use Illuminate\Http\Request;
-use Auth;
-use DB;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use stdClass;
+
+use App\Services\OdontogramService;
+use App\Services\LogKontrolService;
 
 class SpesialisService
 {
     protected $logSpesialisRepository;
+    protected $logTindakanRepository;
     protected $notificationService;
+    protected $odontogramService;
+    protected $icdRepository;
+    protected $logKontrolService;
 
-    public function __construct(LogSpesialisRepository $logSpesialisRepository, NotificationService $notificationService, LogTindakanRepository $logTindakanRepository)
+    public function __construct(
+        LogSpesialisRepository $logSpesialisRepository,
+        NotificationService $notificationService,
+        LogTindakanRepository $logTindakanRepository,
+        OdontogramService $odontogramService,
+        IcdRepository $icdRepository,
+        LogKontrolService $logKontrolService
+    )
     {
         $this->notificationService = $notificationService;
         $this->logSpesialisRepository = $logSpesialisRepository;
         $this->logTindakanRepository = $logTindakanRepository;
+        $this->odontogramService = $odontogramService;
+        $this->icdRepository = $icdRepository;
+        $this->logKontrolService = $logKontrolService;
     }
 
     /**
@@ -94,111 +111,8 @@ class SpesialisService
                 $logTindakanRepository->simpanTindakan($request, 'Spesialis', 'log_spesialis', $request->spesialis_id);
             }
 
-            //Simpan data odontogram
-            if (isset($request->diagnosa_id)) {
-                $posisiGigi     = $request->posisi_gigi;
-                $diagnosaId     = $request->diagnosa_id;
-                $terapiId       = $request->terapi_id;
-
-                DB::delete(
-                    "DELETE FROM log_odontogram_detail
-                    WHERE log_odontogram_id IN (
-                        SELECT id FROM log_odontogram
-                        WHERE log_type='Spesialis'
-                        AND log_id=$request->spesialis_id
-                        AND keterangan='Odontogram'
-                    );
-                    "
-                );
-
-                $logOdontogram = LogOdontogram::where('log_type', '=', 'Spesialis')
-                    ->where('log_id', '=', $request->spesialis_id)
-                    ->where('keterangan', '=', 'Odontogram')
-                    ->first();
-
-                if ($logOdontogram==null) {
-                    $logOdontogramId = LogOdontogram::create(
-                        [
-                            'log_type'      => 'Spesialis',
-                            'log_table'     => 'log_spesialis',
-                            'log_id'        => $request->spesialis_id,
-                            'keterangan'    => 'Odontogram',
-                            'user_id'       => Auth::user()->id,
-                            'pasien_id'     => $request->pasien_id
-                        ]
-                    )->id;
-                } else {
-                    $logOdontogramId = $logOdontogram->id;
-                }
-
-                for ($i=0; $i < count($diagnosaId); $i++) {
-                    if ($diagnosaId[$i]<>null) {
-                        LogOdontogramDetail::create(
-                            [
-                                'log_odontogram_id'     => $logOdontogramId,
-                                'posisi_gigi'           => $posisiGigi[$i],
-                                'diagnosa_id'           => $diagnosaId[$i],
-                                'tindakan_id'           => $terapiId[$i]
-                            ]
-                        );
-                    }
-                }
-            }
-
-            DB::delete(
-                "DELETE FROM log_odontogram_detail
-                WHERE log_odontogram_id IN (
-                    SELECT id FROM log_odontogram
-                    WHERE log_type='Spesialis'
-                    AND log_id=$request->spesialis_id
-                    AND keterangan='Mukosa'
-                );
-                "
-            );
-
-            // Simpan data mukosa
-            if (isset($request->keterangan_mukosa)) {
-                $mukosaNomor        = $request->mukosa_nomor;
-                $keteranganMukosa   = $request->keterangan_mukosa;
-                $isDbn              = $request->is_dbn_main == null ? 0 : 1; // Dalam Batas Normal
-
-
-                $logMukosa = LogOdontogram::where('log_type', '=', 'Spesialis')
-                    ->where('log_id', '=', $request->spesialis_id)
-                    ->where('keterangan', '=', 'Mukosa')
-                    ->first();
-
-                if ($logMukosa==null) {
-                    $logMukosaId = LogOdontogram::create(
-                        [
-                            'log_type'      => 'Spesialis',
-                            'log_table'     => 'log_spesialis',
-                            'log_id'        => $request->spesialis_id,
-                            'keterangan'    => 'Mukosa',
-                            'user_id'       => Auth::user()->id,
-                            'pasien_id'     => $request->pasien_id
-                        ]
-                    )->id;
-                } else {
-                    $logMukosaId = $logMukosa->id;
-                }
-
-                for ($i=0; $i < count($keteranganMukosa); $i++) {
-                    if ($keteranganMukosa[$i]==null) {
-                        throw new \Exception("Yang terhormat DPJP / Perawat kolom keterangan wajib diisi", 500);
-                    }
-                    if ($keteranganMukosa[$i]<>null) {
-                        LogOdontogramDetail::create(
-                            [
-                                'log_odontogram_id'             => $logMukosaId,
-                                'posisi_gigi'                   => $mukosaNomor[$i],
-                                'keterangan_odontogram_detail'  => $keteranganMukosa[$i],
-                                'is_dbn'                        => $isDbn
-                            ]
-                        );
-                    }
-                }
-            }
+            // Odontogram
+            $resultOdontogram = $this->odontogramService->save($request, 'Spesialis', 'log_spesialis', $request->spesialis_id);
 
             // Simpan data Bahan
             if (isset($request->id_bahan)) {
@@ -351,6 +265,20 @@ class SpesialisService
                             'total_cost' => array_sum($request->harga_obat)
                         ]
                     );
+            }
+
+            if (isset($request->icd9id) || isset($request->icd10id)) {
+                $this->icdRepository->saveLogIcd($request);
+            }
+
+            if (isset($request->tanggal_kontrol) && isset($request->jam_kontrol) && isset($request->keterangan_kontrol)) {
+                $logKontrol = $this->logKontrolService->save(
+                    $request,
+                    'Spesialis',
+                    'log_spesialis',
+                    $spesialisId,
+                    $log_pendaftaran_id
+                );
             }
 
             DB::commit();

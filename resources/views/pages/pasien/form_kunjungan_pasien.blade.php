@@ -126,6 +126,13 @@
                     {{$logPendaftaran->pasien->provinsi_nama ?? ''}}
                   @endif
                 </span>
+                @if($logPendaftaran->logKontrol!=null)
+                  <br>
+                  <button class="btn btn-grey mt-3">
+                    <i class="fas fa-calendar-check"></i>
+                    Jadwal Kontrol : {{ date('d-m-Y', strtotime($logPendaftaran->logKontrol->tanggal_rencana_kontrol)) }} jam {{ $logPendaftaran->logKontrol->jam_rencana_kontrol }}
+                  </button>
+                @endif
                 <br>
               </div>
               <div class="col-md-4 col-12" style="display: none;">
@@ -679,6 +686,15 @@
     };
 
   function submit_form(formNameId, data) {
+    if ($('#' + formNameId).parsley().validate()==false){
+      $('#overlay').hide();
+      swal({
+        title: 'Yang terhormat DPJP / Perawat pastikan semua data yang wajib diisi, terisi dengan baik',
+        type: 'warning',
+        icon: 'warning'
+      });
+      return
+    }
     $('#overlay').show();
     $('#' + formNameId).ajaxForm({
       data: data,
@@ -702,7 +718,7 @@
           });
         }
       },
-      error: function () {
+      error: function (err) {
         $('#overlay').hide();
         swal({
           title: 'Transaksi Error',

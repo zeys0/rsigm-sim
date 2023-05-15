@@ -100,7 +100,7 @@
     <div class="col-md-8">
       <div class="card">
         <div class="card-header">
-          <div class="card-title"> <span id="headerPengunjung">Pengunjung Harian</span> 
+          <div class="card-title"> <span id="headerPengunjung">Pengunjung Harian</span>
             <button class="btn btn-success btn-sm pull-right" id="modal-detail" data-toggle="modal" data-target="#kunjunganModal"><i class="icon-calendar"></i></button>
           </div>
         </div>
@@ -110,6 +110,27 @@
           </div>
         </div>
       </div>
+    </div>
+    <div class="col-md-8">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Rencana Kontrol Terdekat</div>
+        </div>
+        <div class="card-body">
+          <table id="data-kontrol" class="table table-bordered table-striped">
+            <thead class="text-center">
+              <th>Tanggal</th>
+              <th>Unit</th>
+              <th>Dokter</th>
+              <th>Pasien</th>
+            </thead>
+            <tbody>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
       <div class="card">
         <div class="card-header">
           <div class="card-title">10 Besar Penyakit</div>
@@ -189,7 +210,7 @@
 </div>
 @endsection
 
-@push('javascript') 
+@push('javascript')
 <!-- javascript body here -->
 <script src="{{ asset('atlantis/js/plugin/jquery-ui-touch-punch/jquery.ui.touch-punch.min.js') }}"></script>
 <!-- jQuery Scrollbar -->
@@ -204,10 +225,30 @@
 <script src="{{ asset('atlantis/js/setting-demo.js') }}"></script>
 <script>
 
-  var myMultipleLineChart;  
+  var myMultipleLineChart;
   $(document).ready(function () {
     refreshData();
-    $('#headerPengunjung').html('Pengunjung Harian Periode : '+$('#tanggal_awal').val()+' s/d '+ $('#tanggal_akhir').val());
+    $('#headerPengunjung').html('Pengunjung Harian : '+$('#tanggal_awal').val()+' s/d '+ $('#tanggal_akhir').val());
+
+    var tabelKontrol = $('#data-kontrol').DataTable({
+        paginate: true,
+        info: true,
+        sort: true,
+        processing: true,
+        serverSide: true,
+        order: [],
+        ajax: {
+            headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+            url: "{{ action('HomeController@listRencanaKontrol') }}",
+            method: 'POST',
+        },
+        columns: [
+          { data: 'tanggal', class: 'text-center' },
+          { data: 'unit.unit' },
+          { data: 'dokter.name' },
+          { data: 'pasien.nama'}
+        ]
+    });
   });
 
   $('#btn-filter').click(function(){
@@ -219,36 +260,36 @@
 
   function refreshData(){
     $.ajax({
-      url: "{{ url('dashboard/countPengunjung') }}", 
+      url: "{{ url('dashboard/countPengunjung') }}",
       headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
       type: "POST",
       data: {
         'tanggal_awal': $('#tanggal_awal').val(),
         'tanggal_akhir': $('#tanggal_akhir').val(),
-      }, 
+      },
       success: function (response) {
         var tanggal = new Array();
         var jumlah  = new Array();
         var firstDate = response.tanggalAwal;
         var lastDate = response.tanggalAkhir;
         var dates = [ ...Array(
-        Date.parse(lastDate)/86400000 - Date.parse(firstDate)/86400000 + 1).keys()    
+        Date.parse(lastDate)/86400000 - Date.parse(firstDate)/86400000 + 1).keys()
         ].map(k => new Date(
             86400000*k+Date.parse(firstDate)
         ).toISOString().slice(0,10));
-        let res = []; 
-        let temp; 
+        let res = [];
+        let temp;
         for(let i=0,j=0; i<dates.length; i++) {
-          if(response.kunjungan[j] === undefined) { 
-            temp = 0 
-          } else { 
-            temp = response.kunjungan[j] 
+          if(response.kunjungan[j] === undefined) {
+            temp = 0
+          } else {
+            temp = response.kunjungan[j]
           }
           res[i] = {
-            tanggal: dates[i], 
+            tanggal: dates[i],
             jumlah: dates[i] === temp.tanggal ? response.kunjungan[j++].jumlah : 0
-          }; 
-        }; 
+          };
+        };
         res.forEach(function(a){
           tanggal.push(a.tanggal);
           jumlah.push(a.jumlah);
@@ -257,10 +298,10 @@
         tanggal.forEach(function(a){
           var tahun = a.slice(0,4);
           var hari  = a.slice(-2);
-          var bulan = a.slice(5,7); 
+          var bulan = a.slice(5,7);
           var ar = hari +"-"+ bulan +"-"+ tahun;
           tanggalTampil.push(ar);
-          
+
         });
 
       var multipleLineChart = document.getElementById('multipleLineChart').getContext('2d');
@@ -284,7 +325,7 @@
           }]
         },
         options : {
-          responsive: true, 
+          responsive: true,
           scales: {
             yAxes: [{
               ticks: {
@@ -304,7 +345,7 @@
           },
           tooltips: {
             bodySpacing: 4,
-            mode:"nearest", 
+            mode:"nearest",
             intersect: 0,
             position:"nearest",
             xPadding:10,
@@ -330,7 +371,7 @@
         data7pengunjung.push(response.last7Pengunjung[i].qty);
       };
 
-      $('#lineChart').sparkline(data7pengunjung, 
+      $('#lineChart').sparkline(data7pengunjung,
         {
           type: 'line',
           height: '70',
@@ -346,7 +387,7 @@
         data7layanan.push(response.last7Layanan[i].qty);
       };
 
-      $('#lineChart2').sparkline(data7layanan, 
+      $('#lineChart2').sparkline(data7layanan,
         {
           type: 'line',
           height: '70',
@@ -363,7 +404,7 @@
         data7pasien.push(response.last7Pasien[i].qty);
       };
 
-      $('#lineChart3').sparkline(data7pasien, 
+      $('#lineChart3').sparkline(data7pasien,
         {
           type: 'line',
           height: '70',
