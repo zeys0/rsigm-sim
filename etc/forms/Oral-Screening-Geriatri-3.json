@@ -776,7 +776,7 @@
           "label": "Assessment Nyeri"
         },
         {
-          "name": "nyeri",
+          "name": "assessment_nyeri",
           "type": "assessment_nyeri"
         },
         {
