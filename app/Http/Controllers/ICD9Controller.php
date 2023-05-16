@@ -132,4 +132,17 @@ class ICD9Controller extends Controller
             ->addIndexColumn()
             ->make(true);
     }
+
+    public function getIcd9Data(Request $request)
+    {
+        $data = [];
+        $data = MasterIcd9::select('id', 'nama_icd9', 'kode_icd9')->where('nama_icd9', 'like', "%$request->q%")->orWhere('kode_icd9', 'like', "%$request->q%")->get()->toArray();
+        foreach ($data as $item) {
+            $data[] = [
+                'id' => $item['id'] . '|' . $item['kode_icd9'] . '|' . $item['nama_icd9'],
+                'text' => $item['kode_icd9'] . ' - ' . $item['nama_icd9'],
+            ];
+        }
+        return response()->json($data);
+    }
 }
