@@ -110,6 +110,7 @@ Route::group(
         Route::prefix('dataIcd')->group(
             function () {
                     Route::get('/getIcd9', 'ICD9Controller@getIcd9Data');
+                    Route::get('/getIcd10', 'ICD10Controller@getIcd10Data');
             }
         );
 

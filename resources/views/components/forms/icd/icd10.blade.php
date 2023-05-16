@@ -1,11 +1,7 @@
 <div class="form-group form-inline form-check mb-3">
   <label class="col-md-4 col-form-label" style="text-align: left;">{{ $label ?? 'ICD10' }}@if($required)<span class="text-danger" style="margin-left: 5px;">*</span>@endif</label>
   <div class="col-md-8">
-    <select id="icd10select" name="icd10select" class="form-control select2" style="width: 100%" data-parsley-errors-messages-disabled>
-      <option value="">Select an options</option>
-      @foreach($dataIcd10 as $icd10)
-      <option value="{{ $icd10->id }}|{{ $icd10->kode_icd10 }}|{{ $icd10->nama_icd10 }}">{{ $icd10->nama_icd10 }}</option>
-      @endforeach
+    <select id="icd10select" name="icd10select" class="form-control" style="width: 100%" data-parsley-errors-messages-disabled>
     </select>
   </div>
 </div>
@@ -57,6 +53,30 @@
 <script>
   $(document).ready(function() {
     checkIfTableIcd10Empty();
+    $('#icd10select').select2({
+      minimalInputLength: 3,
+      ajax: {
+        url: '{{ url("dataIcd/getIcd10") }}',
+        dataType: 'json',
+        type: 'GET',
+        delay: 500,
+        data: function (params) {
+          return {
+            q: params.term,
+            page: params.page || 1
+          };
+        },
+        processResults: function (data, params) {
+          return {
+            results: data
+          }
+        },
+        cache: true
+      },
+      placeholder: "Pilih ICD10",
+      minimumInputLength: 3,
+      allowClear: true
+    });
   })
 
   $('#icd10select').on('change', function () {
