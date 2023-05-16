@@ -54,7 +54,6 @@
   $(document).ready(function() {
     checkIfTableIcd10Empty();
     $('#icd10select').select2({
-      minimalInputLength: 3,
       ajax: {
         url: '{{ url("dataIcd/getIcd10") }}',
         dataType: 'json',
@@ -63,7 +62,7 @@
         data: function (params) {
           return {
             q: params.term,
-            page: params.page || 1
+            page: params.page || 10
           };
         },
         processResults: function (data, params) {
@@ -74,7 +73,7 @@
         cache: true
       },
       placeholder: "Pilih ICD10",
-      minimumInputLength: 3,
+      minimumInputLength: 2,
       allowClear: true
     });
   })
