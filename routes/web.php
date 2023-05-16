@@ -107,6 +107,13 @@ Route::group(
         Route::get('getDiagnosaDetail/{id}', 'DiagnosaController@dataDetail');
         Route::get('getTindakanDetail/{id}', 'TindakanController@dataDetail');
 
+        Route::prefix('dataIcd')->group(
+            function () {
+                    Route::get('/getIcd9', 'ICD9Controller@getIcd9Data');
+                    Route::get('/getIcd10', 'ICD10Controller@getIcd10Data');
+            }
+        );
+
         Route::prefix('dokterEksternal')->group(
             function () {
                 Route::post('store', 'DokterEksternalController@store');
