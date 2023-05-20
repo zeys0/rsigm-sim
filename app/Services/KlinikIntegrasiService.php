@@ -380,4 +380,21 @@ class KlinikIntegrasiService
 
         return response()->json($response);
     }
+
+    public function validate($request)
+    {
+        // Masukan role yang tidak bisa update persetujuan
+        $notAllowed = ["Mahasiswa Penelitian"];
+        $information = array_filter($request->all());
+        if (in_array(Auth()->user()->users_groups->groups_name, $notAllowed)) {
+            if (
+                isset($information['persetujuan_klinik_integrasi_tidak_setuju']) ||
+                isset($information['persetujuan_klinik_integrasi_ok1']) ||
+                isset($information['persetujuan_klinik_integrasi_ok2'])
+            ) {
+                return false;
+            }
+        }
+        return true;
+    }
 }
