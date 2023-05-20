@@ -18,6 +18,28 @@
           "type": "textarea",
           "label": "Keluhan Utama",
           "name": "keluhan_utama"
+        },
+        {
+          "type": "checkbox",
+          "label": "Persetujuan",
+          "notAllowed": ["Mahasiswa Penelitian"],
+          "options": [
+            {
+              "name": "persetujuan_klinik_integrasi_tidak_setuju",
+              "label": "Tidak Disetujui",
+              "value": "Tidak Disetujui"
+            },
+            {
+              "name": "persetujuan_klinik_integrasi_ok1",
+              "label": "OK1",
+              "value": "OK1"
+            },
+            {
+              "name": "persetujuan_klinik_integrasi_ok2",
+              "label": "OK2",
+              "value": "OK2"
+            }
+          ]
         }
       ]
     ]
