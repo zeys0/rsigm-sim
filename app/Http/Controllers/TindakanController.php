@@ -8,24 +8,28 @@ use App\MasterTindakan;
 use App\MasterSpesialisTindakan;
 use App\MasterTarif;
 use App\RiwayatPasien;
-use DB;
+use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\Facades\DataTables;
 use App\Helpers\CustomHelpers;
 use App\Repositories\LogTindakanRepository;
+use Illuminate\View\View;
 
 class TindakanController extends Controller
 {
     /**
      * Display a listing of the resource.
      *
-     * @return \Illuminate\Http\Response
+     * @return View
      */
     public function umum()
     {
         $title = "Tindakan Umum";
         $subtitle = "Menambah tindakan umum";
         $type = "IGD";
-        return view('pages.tindakan.umum.tindakan_umum', compact('title', 'subtitle', 'type'));
+        return view(
+            'pages.tindakan.umum.tindakan_umum',
+            compact('title', 'subtitle', 'type')
+        );
     }
 
     public function gizi()
@@ -159,7 +163,10 @@ class TindakanController extends Controller
     public function data(Request $request)
     {
         if ($request->ajax()) {
-            $tindakan = MasterTindakan::where('type', $request->type)->where('deleted_at', null)->orderBy('id', 'desc')->get();
+            $tindakan = MasterTindakan::where('type', $request->type)
+                ->where('deleted_at', null)
+                ->orderBy('id', 'desc')
+                ->get();
             return DataTables::of($tindakan)
                 ->addColumn(
                     'list_harga',
@@ -167,8 +174,6 @@ class TindakanController extends Controller
                         $getHargaList   = $tindakan->masterTarif;
                         $resultList = '';
                         foreach ($getHargaList as $harga) {
-                            // $resultList .= '<b>' . $harga->jenisTarif->nama_tarif_jenis . '</b> - Rp' . number_format($harga->tarif_pembulatan, 0, ",", ".") . '<br>';
-                            // $resultList .= '<b style="float:left;">' . $harga->jenisTarif->nama_tarif_jenis . '</b> <span style="float:right;"> Rp' . number_format($harga->tarif_pembulatan, 0, ",", ".") . '</span></br>';
                             $resultList .= '<div class="d-flex justify-content-between" style="border-bottom: solid 1px #dcd6d6;">
                             <div class="p-1">' . $harga->jenisTarif->nama_tarif_jenis . '</div>
                             <div class="p-1">' . number_format($harga->tarif_pembulatan, 0, ",", ".") . '</div></div>';
@@ -191,18 +196,12 @@ class TindakanController extends Controller
                     'action',
                     function ($tindakan) {
                         $button = '<div class="btn-group">
-                                        <button class="btn btn-warning btn-xs btn-edit"
-                                            data-tindakan_lab="'  . $tindakan->tindakan_lab . '"
-                                            data-id="'          . $tindakan->id         . '"
-                                            data-tindakan="'    . $tindakan->tindakan   . '"
-                                            data-anastesi="'    . $tindakan->anastesi   . '"
-                                            data-kode="'        . $tindakan->kode_tindakan   . '"
-                                            data-harga="'       . $tindakan->harga      . '">
-                                        <i class="icon-note"></i></button>
-                                        <button class="btn btn-xs btn-danger btn-delete"
-                                            data-id="'          . $tindakan->id         . '"
-                                            data-token="'       . csrf_token()          . '">
-                                        <i class="icon-trash"></i></button>
+                                        <button class="btn btn-warning btn-xs" id="btn-edit" data-id="' . $tindakan->id . '">
+                                            <i class="icon-note"></i>
+                                        </button>
+                                        <button class="btn btn-xs btn-danger" id="btn-delete" data-id="' . $tindakan->id . '">
+                                            <i class="icon-trash"></i>
+                                        </button>
                                     </div>';
                         return $button;
                     }
@@ -584,7 +583,9 @@ class TindakanController extends Controller
 
     public function dataDetail($id)
     {
-        $dataDetail = MasterTindakan::find($id);
+        $dataDetail = MasterTindakan::where('id', $id)
+            ->with('masterTarif')
+            ->first();
         return response()->json($dataDetail);
     }
 }

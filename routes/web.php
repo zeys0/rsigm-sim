@@ -296,7 +296,7 @@ Route::group(
                                 Route::post('create', 'TindakanController@create');
                                 Route::post('delete', 'TindakanController@delete');
                                 Route::post('hapus', 'TindakanController@hapus');
-                                Route::get('data', 'TindakanController@data');
+                                Route::post('data', 'TindakanController@data');
                                 Route::get('data-tarif', 'TindakanController@dataTarif');
                                 Route::get('lab', 'TindakanController@lab');
                                 Route::get('lab/data', 'TindakanController@labData');
