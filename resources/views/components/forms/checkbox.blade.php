@@ -12,7 +12,7 @@
     @endphp
     <label class="form-check-label float-left col-12 row" style="{{ $customStyle }}">
       <input
-        @if($notAllowed !== null && in_array(Auth()->user()->users_groups->groups_name, $notAllowed))
+        @if($notAllowed !== null && in_array(Auth()->user()->tipe, $notAllowed))
         disabled
         @endif
         type="checkbox"
@@ -27,7 +27,7 @@
   @endforeach
   @if (isset($checkboxEtcName))
     <input
-      @if($notAllowed !== null && in_array(Auth()->user()->users_groups->groups_name, $notAllowed))
+      @if($notAllowed !== null && in_array(Auth()->user()->tipe, $notAllowed))
       disabled
       @endif
       type="text"

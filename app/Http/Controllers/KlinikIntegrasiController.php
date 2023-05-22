@@ -80,6 +80,7 @@ class KlinikIntegrasiController extends Controller
                 'message' => 'Simpan data gagal. Pengguna tidak diizinkan mengubah data persetujuan'
             ]);
         }
+        $request = $klinikIntegrasiService->validateRequestPersetujuan($request);
         return $klinikIntegrasiService->update($request);
     }
 
