@@ -51,67 +51,89 @@
       </div>
       <div class="modal-body">
         <form id="form-data" action="" method="post" data-parsley-validate>
-          <div class="col-12 row">
-            <div class="col-md-8 col-12">
-              <input name="_token" value="{{ csrf_token() }}" type="hidden"/>
-              <input type="hidden" id="id" name="id"/>
-              <div class="form-group row">
-                <label class="col-md-2">Kode</label>
-                <div class="col-md-10">
-                  <input type="text" name="kode_tindakan" id="kode_tindakan" class="form-control required" placeholder="Kode" />
-                </div>
-              </div>
-              <div class="form-group row">
-                <label class="col-md-2" for="tindakan">Tindakan</label>
-                <div class="col-md-10">
-                  <input type="text" name="tindakan" id="tindakan" class="form-control required" placeholder="Tindakan" />
-                </div>
-              </div>
-              <div class="form-group row">
-                <label class="col-md-2" style="text-align: left;">Tindakan Lab</label>
-                <div class="col-md-10">
-                  <div class="form-check" style="justify-content: left;">
-                    <label class="form-radio-label">
-                      <input class="form-radio-input" type="radio" name="tindakan_lab" value="1" required data-parsley-errors-messages-disabled onchange="isTindakanLab(this)">
-                      <span class="form-radio-sign"> &nbsp;&nbsp;Ya</span>
-                    </label>
-                    <label class="form-radio-label">
-                      <input class="form-radio-input" type="radio" name="tindakan_lab" value="0" required data-parsley-errors-messages-disabled checked onchange="isTindakanLab(this)">
-                      <span class="form-radio-sign"> &nbsp;&nbsp;Tidak</span>
-                    </label>
-                  </div>
-                </div>
-              </div>
-              <div class="form-group row">
-                <label class="col-md-2" style="text-align: left;">Anastesi</label>
-                <div class="col-md-10">
-                  <div class="form-check" style="justify-content: left;">
-                    <label class="form-radio-label">
-                      <input class="form-radio-input" type="radio" name="anastesi" value="1" required data-parsley-errors-messages-disabled onchange="isAnastesi(this)">
-                      <span class="form-radio-sign"> &nbsp;&nbsp;Ya</span>
-                    </label>
-                    <label class="form-radio-label">
-                      <input class="form-radio-input" type="radio" name="anastesi" value="0" required data-parsley-errors-messages-disabled checked onchange="isAnastesi(this)">
-                      <span class="form-radio-sign"> &nbsp;&nbsp;Tidak</span>
-                    </label>
-                  </div>
-                </div>
-              </div>
-              <div class="table-responsive">
-                <table class="table table-striped table-bordered" id="tabel-tarif" style="width: 100%;">
-                  <thead style="border-top: solid 1px #e5e5e5; border-bottom: solid 1px #e5e5e5;">
-                    <th style="text-align: center !important;">Jenis Tarif</th>
-                    <th style="text-align: center !important;">Harga Jual</th>
-                    <th style="text-align: center !important;">Lab Cost</th>
-                    <th style="text-align: center !important;">Jasa Medis</th>
-                    <th style="text-align: center !important;">Tarif</th>
-                    <th style="text-align: center !important;">Pembulatan</th>
-                    <th style="text-align: center !important; width: 50px;"><i class="icon-grid"></i></th>
-                  </thead>
-                </table>
+          <div class="col-12">
+            <input name="_token" value="{{ csrf_token() }}" type="hidden"/>
+            <input type="hidden" id="id" name="id"/>
+            <div class="form-group row">
+              <label class="col-md-2">Kode</label>
+              <div class="col-md-10">
+                <input type="text" name="kode_tindakan" id="kode_tindakan" class="form-control required" placeholder="Kode" />
               </div>
             </div>
-            <div class="col-4">
+            <div class="form-group row">
+              <label class="col-md-2" for="tindakan">Tindakan</label>
+              <div class="col-md-10">
+                <input type="text" name="tindakan" id="tindakan" class="form-control required" placeholder="Tindakan" />
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-2" style="text-align: left;">Tindakan Lab</label>
+              <div class="col-md-10">
+                <div class="form-check" style="justify-content: left;">
+                  <label class="form-radio-label">
+                    <input class="form-radio-input" type="radio" name="tindakan_lab" value="1" required data-parsley-errors-messages-disabled onchange="isTindakanLab(this)">
+                    <span class="form-radio-sign"> &nbsp;&nbsp;Ya</span>
+                  </label>
+                  <label class="form-radio-label">
+                    <input class="form-radio-input" type="radio" name="tindakan_lab" value="0" required data-parsley-errors-messages-disabled checked onchange="isTindakanLab(this)">
+                    <span class="form-radio-sign"> &nbsp;&nbsp;Tidak</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-md-2" style="text-align: left;">Anastesi</label>
+              <div class="col-md-10">
+                <div class="form-check" style="justify-content: left;">
+                  <label class="form-radio-label">
+                    <input class="form-radio-input" type="radio" name="anastesi" value="1" required data-parsley-errors-messages-disabled onchange="isAnastesi(this)">
+                    <span class="form-radio-sign"> &nbsp;&nbsp;Ya</span>
+                  </label>
+                  <label class="form-radio-label">
+                    <input class="form-radio-input" type="radio" name="anastesi" value="0" required data-parsley-errors-messages-disabled checked onchange="isAnastesi(this)">
+                    <span class="form-radio-sign"> &nbsp;&nbsp;Tidak</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-striped table-bordered" id="tabel-tarif" style="width: 100%;">
+                <thead style="border-top: solid 1px #e5e5e5; border-bottom: solid 1px #e5e5e5;">
+                  <th style="text-align: center !important;">Jenis Tarif</th>
+                  <th style="text-align: center !important;">Harga Jual</th>
+                  <th style="text-align: center !important;">Lab Cost</th>
+                  <th style="text-align: center !important;">Jasa Medis</th>
+                  <th style="text-align: center !important;">Tarif</th>
+                  <th style="text-align: center !important;">Pembulatan</th>
+                  <th style="text-align: center !important; width: 50px;"><i class="icon-grid"></i></th>
+                </thead>
+              </table>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Kembali</button>
+        <button type="button" class="btn btn-success" id="btn-simpan">Simpan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modal-tarif" tabindex="-1" role="dialog" aria-labelledby="modal-detailLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content" style="box-shadow: -5px 3px #585858; border: solid 1px !important; min-width: 700px;">
+      <div class="modal-header">
+        <h5 class="modal-title">Tarif Tindakan</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="form-data-tarif" action="" method="post" data-parsley-validate>
+          <div class="row">
+            <div class="col-md-6 col-12">
               <div class="form-group row">
                 <label class="col-md-4" for="jenis_tarif">Jenis Tarif</label>
                 <div class="col-md-8">
@@ -165,6 +187,8 @@
                   <input type="text" id="variable" class="form-control rupiah required" placeholder="Rp" value="0" onkeyup="number_format();"/>
                 </div>
               </div>
+            </div>
+            <div class="col-md-6 col-12">
               <div class="form-group row align-items-center" id="variable_cost_element">
                 <div class="col-md-4">
                   <label for="variable">Harga Jual</label>
@@ -210,129 +234,6 @@
                 <div class="col-md-8">
                   <input type="text" id="variable" class="form-control rupiah required" placeholder="Rp" value="0" disabled />
                 </div>
-              </div>
-            </div>
-          </div>
-        </form>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-default" data-dismiss="modal">Kembali</button>
-        <button type="button" class="btn btn-success" id="btn-simpan">Simpan</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Modal -->
-<div class="modal" id="modal-tarif" tabindex="-1" role="dialog" aria-labelledby="modal-detailLabel" aria-hidden="true">
-  <div class="modal-dialog modal-sm" role="document">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title">Tarif Tindakan</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <div class="modal-body">
-        <form id="form-data-tarif" action="" method="post" data-parsley-validate>
-          <div class="col-12">
-            <div class="form-group row">
-              <label class="col-md-4" for="jenis_tarif">Jenis Tarif</label>
-              <div class="col-md-8">
-                <input type="hidden" id="tarif_id" name="tarif_id"/>
-                <select name="jenis_tarif" id="jenis_tarif" class="form-control required">
-                  <option value="" disabled selected>Pilih Jenis Tarif</option>
-                  @foreach($jenisTarifList as $jenisTarif)
-                    <option value="{{ $jenisTarif->id }}">{{ $jenisTarif->nama_tarif_jenis }}</option>';
-                  @endforeach
-                </select>
-              </div>
-            </div>
-            <div class="form-group row">
-              <div class="col-md-4">
-                <label for="fixed">Fixed Cost</label>
-              </div>
-              <div class="col-md-8">
-                <input type="number" name="fixed" id="fixed_asli" class="form-control required" placeholder="Rp"
-                  value="0" hidden>
-                <input type="text" id="fixed" class="form-control rupiah required" placeholder="Rp" value="0"
-                  onkeyup="number_format();">
-              </div>
-            </div>
-            <div class="form-group row align-items-center" id="variable_cost_element">
-              <div class="col-md-4">
-                <label for="variable">DSC Cost</label>
-              </div>
-              <div class="col-md-8">
-                <input type="number" name="variable" id="variable_asli" class="form-control required"
-                  placeholder="Rp" value="0" hidden>
-                <input type="text" id="variable" class="form-control rupiah required" placeholder="Rp" value="0"
-                  onkeyup="number_format();">
-              </div>
-            </div>
-            <div class="form-group row align-items-center" id="variable_cost_element">
-              <div class="col-md-4">
-                <label for="variable">Total Cost</label>
-              </div>
-              <div class="col-md-8">
-                <input type="number" name="variable" id="variable_asli" class="form-control required"
-                  placeholder="Rp" value="0" hidden>
-                <input type="text" id="variable" class="form-control rupiah required" placeholder="Rp" value="0" disabled/>
-              </div>
-            </div>
-            <div class="form-group row align-items-center" id="variable_cost_element">
-              <div class="col-md-4">
-                <label for="variable">Laba</label>
-              </div>
-              <div class="col-md-8">
-                <input type="number" name="variable" id="variable_asli" class="form-control required" placeholder="Rp" value="0" hidden>
-                <input type="text" id="variable" class="form-control rupiah required" placeholder="Rp" value="0" onkeyup="number_format();"/>
-              </div>
-            </div>
-            <div class="form-group row align-items-center" id="variable_cost_element">
-              <div class="col-md-4">
-                <label for="variable">Harga Jual</label>
-              </div>
-              <div class="col-md-8">
-                <input type="text" id="variable" class="form-control rupiah required" placeholder="Rp" value="0" disabled/>
-              </div>
-            </div>
-            <div class="form-group row align-items-center" id="variable_cost_element">
-              <div class="col-md-4">
-                <label for="variable">Lab Cost</label>
-              </div>
-              <div class="col-md-8">
-                <input type="number" name="variable" id="variable_asli" class="form-control required"
-                  placeholder="Rp" value="0" hidden>
-                <input type="text" id="variable" class="form-control rupiah required" placeholder="Rp" value="0"
-                  onkeyup="number_format();">
-              </div>
-            </div>
-            <div class="form-group row align-items-center" id="variable_cost_element">
-              <div class="col-md-4">
-                <label for="variable">Jasa Medis</label>
-              </div>
-              <div class="col-md-8">
-                <input type="number" name="variable" id="variable_asli" class="form-control required"
-                  placeholder="Rp" value="0" hidden>
-                <input type="text" id="variable" class="form-control rupiah required" placeholder="Rp" value="0"
-                  onkeyup="number_format();">
-              </div>
-            </div>
-            <div class="form-group row align-items-center" id="variable_cost_element">
-              <div class="col-md-4">
-                <label for="variable">Tarif</label>
-              </div>
-              <div class="col-md-8">
-                <input type="text" id="variable" class="form-control rupiah required" placeholder="Rp" value="0" disabled />
-              </div>
-            </div>
-            <div class="form-group row align-items-center" id="variable_cost_element">
-              <div class="col-md-4">
-                <label for="variable">Pembulatan</label>
-              </div>
-              <div class="col-md-8">
-                <input type="text" id="variable" class="form-control rupiah required" placeholder="Rp" value="0" disabled />
               </div>
             </div>
           </div>
