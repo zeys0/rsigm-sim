@@ -116,7 +116,7 @@
                 <label class="col-md-4" for="jenis_tarif">Jenis Tarif</label>
                 <div class="col-md-8">
                   <input type="hidden" id="tarif_id" name="tarif_id"/>
-                  <select name="jenis_tarif" id="jenis_tarif" class="form-control required">
+                  <select name="jenis_tarif_id" id="jenis_tarif_id" class="form-control required">
                     <option value="" disabled selected>Pilih Jenis Tarif</option>
                     @foreach($jenisTarifList as $jenisTarif)
                       <option value="{{ $jenisTarif->id }}">{{ $jenisTarif->nama_tarif_jenis }}</option>';
@@ -129,86 +129,63 @@
                   <label for="fixed">Fixed Cost</label>
                 </div>
                 <div class="col-md-8">
-                  <input type="number" name="fixed" id="fixed_asli" class="form-control required" placeholder="Rp"
-                    value="0" hidden>
-                  <input type="text" id="fixed" class="form-control rupiah required" placeholder="Rp" value="0"
-                    onkeyup="number_format();">
+                  <input type="text" id="fixed_cost" name="fixed_cost" class="form-control rupiah required" placeholder="Fixed Cost" value="0" onkeyup="number_format();">
                 </div>
               </div>
-              <div class="form-group row align-items-center" id="variable_cost_element">
+              <div class="form-group row">
                 <div class="col-md-4">
                   <label for="variable">DSC Cost</label>
                 </div>
                 <div class="col-md-8">
-                  <input type="number" name="variable" id="variable_asli" class="form-control required"
-                    placeholder="Rp" value="0" hidden>
-                  <input type="text" id="variable" class="form-control rupiah required" placeholder="Rp" value="0"
-                    onkeyup="number_format();">
+                  <input type="text" id="dsc_cost" name="dsc_cost" class="form-control rupiah required" placeholder="DSC Cost" value="0" onkeyup="number_format();">
                 </div>
               </div>
-              <div class="form-group row align-items-center" id="variable_cost_element">
+              <div class="form-group row">
                 <div class="col-md-4">
                   <label for="variable">Total Cost</label>
                 </div>
                 <div class="col-md-8">
-                  <input type="number" name="variable" id="variable_asli" class="form-control required"
-                    placeholder="Rp" value="0" hidden>
-                  <input type="text" id="variable" class="form-control rupiah required" placeholder="Rp" value="0" disabled/>
+                  <input type="text" id="total_cost" name="total_cost" class="form-control rupiah required" placeholder="Total Cost" value="0" disabled/>
                 </div>
               </div>
-              <div class="form-group row align-items-center" id="variable_cost_element">
+              <div class="form-group row">
                 <div class="col-md-4">
                   <label for="variable">Laba</label>
                 </div>
                 <div class="col-md-8">
-                  <input type="number" name="variable" id="variable_asli" class="form-control required" placeholder="Rp" value="0" hidden>
-                  <input type="text" id="variable" class="form-control rupiah required" placeholder="Rp" value="0" onkeyup="number_format();"/>
+                  <input type="text" id="laba" name="laba" class="form-control rupiah required" placeholder="Laba" value="0" onkeyup="number_format();"/>
                 </div>
               </div>
-              <div class="form-group row align-items-center" id="variable_cost_element">
+              <div class="form-group row">
                 <div class="col-md-4">
                   <label for="variable">Harga Jual</label>
                 </div>
                 <div class="col-md-8">
-                  <input type="text" id="variable" class="form-control rupiah required" placeholder="Rp" value="0" disabled/>
+                  <input type="text" id="harga_jual" name="harga_jual" class="form-control rupiah required" placeholder="Harga Jual" value="0" disabled/>
                 </div>
               </div>
-              <div class="form-group row align-items-center" id="variable_cost_element">
-                <div class="col-md-4">
-                  <label for="variable">Lab Cost</label>
-                </div>
+              <div class="form-group row">
+                <label class="col-md-4">Lab Cost</label>
                 <div class="col-md-8">
-                  <input type="number" name="variable" id="variable_asli" class="form-control required"
-                    placeholder="Rp" value="0" hidden>
-                  <input type="text" id="variable" class="form-control rupiah required" placeholder="Rp" value="0"
-                    onkeyup="number_format();">
+                  <input type="text" id="Lab_cost" name="Lab_cost" class="form-control rupiah required" placeholder="Lab Cost" value="0" onkeyup="number_format();">
                 </div>
               </div>
-              <div class="form-group row align-items-center" id="variable_cost_element">
-                <div class="col-md-4">
-                  <label for="variable">Jasa Medis</label>
-                </div>
+              <div class="form-group row">
+                <label class="col-md-4">Jasa Medis</label>
                 <div class="col-md-8">
-                  <input type="number" name="variable" id="variable_asli" class="form-control required"
-                    placeholder="Rp" value="0" hidden>
-                  <input type="text" id="variable" class="form-control rupiah required" placeholder="Rp" value="0"
-                    onkeyup="number_format();">
+                  <input type="text" id="jasa_medis" name="jasa_medis" class="form-control rupiah required" placeholder="Rp" value="0" onkeyup="number_format();">
                 </div>
               </div>
-              <div class="form-group row align-items-center" id="variable_cost_element">
-                <div class="col-md-4">
-                  <label for="variable">Tarif</label>
-                </div>
+              <div class="form-group row">
+                <label class="col-md-4">Tarif</label>
                 <div class="col-md-8">
-                  <input type="text" id="variable" class="form-control rupiah required" placeholder="Rp" value="0" disabled />
+                  <input type="text" id="tarif" name="tarif" class="form-control rupiah required" placeholder="Tarif" value="0" disabled />
                 </div>
               </div>
-              <div class="form-group row align-items-center" id="variable_cost_element">
-                <div class="col-md-4">
-                  <label for="variable">Pembulatan</label>
-                </div>
+              <div class="form-group row">
+                <label class="col-md-4">Pembulatan</label>
                 <div class="col-md-8">
-                  <input type="text" id="variable" class="form-control rupiah required" placeholder="Rp" value="0" disabled />
+                  <input type="text" id="pembulatan" name="pembulatan" class="form-control rupiah required" placeholder="Pembulatan" value="0" disabled />
                 </div>
               </div>
             </div>
@@ -259,7 +236,7 @@
                   onkeyup="number_format();">
               </div>
             </div>
-            <div class="form-group row align-items-center" id="variable_cost_element">
+            <div class="form-group row" id="variable_cost_element">
               <div class="col-md-4">
                 <label for="variable">DSC Cost</label>
               </div>
@@ -270,7 +247,7 @@
                   onkeyup="number_format();">
               </div>
             </div>
-            <div class="form-group row align-items-center" id="variable_cost_element">
+            <div class="form-group row" id="variable_cost_element">
               <div class="col-md-4">
                 <label for="variable">Total Cost</label>
               </div>
@@ -280,7 +257,7 @@
                 <input type="text" id="variable" class="form-control rupiah required" placeholder="Rp" value="0" disabled/>
               </div>
             </div>
-            <div class="form-group row align-items-center" id="variable_cost_element">
+            <div class="form-group row" id="variable_cost_element">
               <div class="col-md-4">
                 <label for="variable">Laba</label>
               </div>
@@ -289,7 +266,7 @@
                 <input type="text" id="variable" class="form-control rupiah required" placeholder="Rp" value="0" onkeyup="number_format();"/>
               </div>
             </div>
-            <div class="form-group row align-items-center" id="variable_cost_element">
+            <div class="form-group row" id="variable_cost_element">
               <div class="col-md-4">
                 <label for="variable">Harga Jual</label>
               </div>
@@ -297,7 +274,7 @@
                 <input type="text" id="variable" class="form-control rupiah required" placeholder="Rp" value="0" disabled/>
               </div>
             </div>
-            <div class="form-group row align-items-center" id="variable_cost_element">
+            <div class="form-group row" id="variable_cost_element">
               <div class="col-md-4">
                 <label for="variable">Lab Cost</label>
               </div>
@@ -308,7 +285,7 @@
                   onkeyup="number_format();">
               </div>
             </div>
-            <div class="form-group row align-items-center" id="variable_cost_element">
+            <div class="form-group row" id="variable_cost_element">
               <div class="col-md-4">
                 <label for="variable">Jasa Medis</label>
               </div>
@@ -319,7 +296,7 @@
                   onkeyup="number_format();">
               </div>
             </div>
-            <div class="form-group row align-items-center" id="variable_cost_element">
+            <div class="form-group row" id="variable_cost_element">
               <div class="col-md-4">
                 <label for="variable">Tarif</label>
               </div>
@@ -327,7 +304,7 @@
                 <input type="text" id="variable" class="form-control rupiah required" placeholder="Rp" value="0" disabled />
               </div>
             </div>
-            <div class="form-group row align-items-center" id="variable_cost_element">
+            <div class="form-group row" id="variable_cost_element">
               <div class="col-md-4">
                 <label for="variable">Pembulatan</label>
               </div>
