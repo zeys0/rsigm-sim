@@ -88,6 +88,7 @@
         <td width="20px" style="vertical-align: middle !important"><button class="btn btn-danger btn-xs" onclick="removeIcd9('${val[1]}')"><i class="fas fa-trash"></i></button></td>
       </tr>`
     $('#tableicd9data').append(element);
+    $('#icd9select').val(null);
   })
 
   function removeIcd9(code) {

@@ -101,6 +101,7 @@
         <td width="20px" style="vertical-align: middle !important"><button class="btn btn-danger btn-xs" onclick="removeIcd10('${val[1]}')"><i class="fas fa-trash"></i></button></td>
       </tr>`
     $('#tableicd10data').append(element);
+    $('#icd10select').val(null);
   })
 
   function removeIcd10(code) {
