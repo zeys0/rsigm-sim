@@ -178,7 +178,7 @@ class PendaftaranService
                     if ($oralScreeaningGetLastId != null) {
                         $information = $oralScreeaningGetLastId->information;
                         $informationDecode = json_decode($information, true);
-                        $informationDecode['oral_screening_id'] = (int) $informationDecode['oral_screening_id'] + 1;
+                        $informationDecode['oral_screening_id'] = (isset( $informationDecode['oral_screening_id']) ? intval($informationDecode['oral_screening_id'], 10) : 0) + 1;
                         $information = json_encode($informationDecode);
                     } else {
                         $information = '[]';
