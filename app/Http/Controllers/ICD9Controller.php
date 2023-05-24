@@ -141,6 +141,7 @@ class ICD9Controller extends Controller
             ->orWhere('kode_icd9', 'like', "%$request->q%")
             ->offset(0)
             ->limit($request->page)
+            ->orderBy('kode_icd9', 'asc')
             ->get()->toArray();
         foreach ($data as $item) {
             $data[] = [

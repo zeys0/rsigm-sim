@@ -62,7 +62,7 @@
         data: function (params) {
           return {
             q: params.term,
-            page: params.page || 10
+            page: params.page || 30
           };
         },
         processResults: function (data, params) {
