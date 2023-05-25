@@ -584,7 +584,7 @@ class TindakanController extends Controller
     public function dataDetail($id)
     {
         $dataDetail = MasterTindakan::where('id', $id)
-            ->with('masterTarif')
+            ->with(['masterTarif', 'masterTarif.jenisTarif'])
             ->first();
         return response()->json($dataDetail);
     }

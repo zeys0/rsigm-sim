@@ -110,6 +110,13 @@
                   </thead>
                 </table>
               </div>
+              <div class="form-group row">
+                <b>Keterangan :</b><br>
+                Total Cost = Fixed Cost + DSC Cost<br>
+                Harga Jual = Total Cost + Laba<br>
+                Total Tarif = Harga Jual + Jasa Medis + Lab Cost<br>
+                Pembulatan keatas per Rp. 1.000,-
+              </div>
             </div>
             <div class="col-4">
               <div class="form-group row">
@@ -391,9 +398,10 @@
           $('#tindakan').val(response.tindakan);
           $('#form-data').attr('action', '{{ url("admin/tindakan/update") }}');
           // $('.modal-title').html('Edit Data');
+          reset_table_tarif();
           for (let index = 0; index < response.master_tarif.length; index++) {
             var addTable =  '<tr>' +
-                              '<td>' + response.master_tarif[index].tarif_jenis_id + '</td>' +
+                              '<td>' + response.master_tarif[index].jenis_tarif['nama_tarif_jenis'] + '</td>' +
                               '<td class="text-right">' + numeral(response.master_tarif[index].harga_jual).format() + '</td>' +
                               '<td class="text-right">' + numeral(response.master_tarif[index].lab_cost).format() + '</td>' +
                               '<td class="text-right">' + numeral(response.master_tarif[index].jasa_medis).format() + '</td>' +
@@ -846,6 +854,16 @@
     });
     $('#jenis_tarif').val('pilih');
   }
+
+  function reset_table_tarif(){
+    var tabelTarif   = document.getElementById("tabel-tarif");
+    var rows  = tabelTarif.rows.length;
+    if (rows>1){
+      for (i = 1; i < rows; i++) {
+        tabelTarif.deleteRow(1);
+      }
+    }
+  };
 
 </script>
 @endpush
