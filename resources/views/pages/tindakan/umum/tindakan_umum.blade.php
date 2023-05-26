@@ -44,7 +44,7 @@
   <div class="modal-dialog modal-lg" role="document">
     <div class="modal-content">
       <div class="modal-header" id="header-modal">
-        <h5 class="modal-title" id="modal-detailLabel">Tambah Tindakan</h5>
+        <h5 class="modal-title modal-title-tindakan" id="modal-detailLabel">Tambah Tindakan</h5>
         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
           <span aria-hidden="true">&times;</span>
         </button>
@@ -71,11 +71,11 @@
               <div class="col-md-10">
                 <div class="form-check" style="justify-content: left;">
                   <label class="form-radio-label">
-                    <input class="form-radio-input" type="radio" name="tindakan_lab" value="1" required data-parsley-errors-messages-disabled onchange="isTindakanLab(this)">
+                    <input id="lab_true" class="form-radio-input anastesi_option" type="radio" name="tindakan_lab" value="1" required data-parsley-errors-messages-disabled />
                     <span class="form-radio-sign"> &nbsp;&nbsp;Ya</span>
                   </label>
                   <label class="form-radio-label">
-                    <input class="form-radio-input" type="radio" name="tindakan_lab" value="0" required data-parsley-errors-messages-disabled checked onchange="isTindakanLab(this)">
+                    <input id="lab_false" class="form-radio-input anastesi_option" type="radio" name="tindakan_lab" value="0" required data-parsley-errors-messages-disabled checked />
                     <span class="form-radio-sign"> &nbsp;&nbsp;Tidak</span>
                   </label>
                 </div>
@@ -86,11 +86,11 @@
               <div class="col-md-10">
                 <div class="form-check" style="justify-content: left;">
                   <label class="form-radio-label">
-                    <input class="form-radio-input" type="radio" name="anastesi" value="1" required data-parsley-errors-messages-disabled onchange="isAnastesi(this)">
+                    <input id="anastesi_true" class="form-radio-input" type="radio" name="anastesi" value="1" required data-parsley-errors-messages-disabled />
                     <span class="form-radio-sign"> &nbsp;&nbsp;Ya</span>
                   </label>
                   <label class="form-radio-label">
-                    <input class="form-radio-input" type="radio" name="anastesi" value="0" required data-parsley-errors-messages-disabled checked onchange="isAnastesi(this)">
+                    <input id="anastesi_false" class="form-radio-input" type="radio" name="anastesi" value="0" required data-parsley-errors-messages-disabled checked />
                     <span class="form-radio-sign"> &nbsp;&nbsp;Tidak</span>
                   </label>
                 </div>
@@ -109,6 +109,7 @@
                 </thead>
               </table>
             </div>
+            <button type="button" class="btn btn-primary btn-border" id="btn-add-tarif">Tambah Jenis Tarif</button>
           </div>
         </form>
       </div>
@@ -122,10 +123,10 @@
 
 <!-- Modal -->
 <div class="modal" id="modal-tarif" tabindex="-1" role="dialog" aria-labelledby="modal-detailLabel" aria-hidden="true">
-  <div class="modal-dialog" role="document">
-    <div class="modal-content" style="box-shadow: -5px 3px #585858; border: solid 1px !important; min-width: 700px;">
+  <div class="modal-dialog" role="document" style="min-width: 700px;">
+    <div class="modal-content" style="box-shadow: -5px 3px #585858; border: solid 1px !important;">
       <div class="modal-header">
-        <h5 class="modal-title">Tarif Tindakan</h5>
+        <h5 class="modal-title modal-title-tarif">Tarif Tindakan</h5>
         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
           <span aria-hidden="true">&times;</span>
         </button>
@@ -137,7 +138,7 @@
               <div class="form-group row">
                 <label class="col-md-4" for="jenis_tarif">Jenis Tarif</label>
                 <div class="col-md-8">
-                  <input type="hidden" id="tarif_id" name="tarif_id"/>
+                  <input type="hidden" id="tarif_id" name="tarif_id" value=""/>
                   <select name="jenis_tarif_id" id="jenis_tarif_id" class="form-control required">
                     <option value="" disabled selected>Pilih Jenis Tarif</option>
                     @foreach($jenisTarifList as $jenisTarif)
@@ -151,7 +152,7 @@
                   <label for="fixed">Fixed Cost</label>
                 </div>
                 <div class="col-md-8">
-                  <input type="text" id="fixed_cost" name="fixed_cost" class="form-control rupiah required" placeholder="Fixed Cost" value="0" onkeyup="number_format();">
+                  <input type="text" id="fixed_cost" name="fixed_cost" class="form-control rupiah required" placeholder="Fixed Cost" value="0" onkeyup="hitung_tarif();">
                 </div>
               </div>
               <div class="form-group row">
@@ -159,7 +160,7 @@
                   <label for="variable">DSC Cost</label>
                 </div>
                 <div class="col-md-8">
-                  <input type="text" id="dsc_cost" name="dsc_cost" class="form-control rupiah required" placeholder="DSC Cost" value="0" onkeyup="number_format();">
+                  <input type="text" id="dsc_cost" name="dsc_cost" class="form-control rupiah required" placeholder="DSC Cost" value="0" onkeyup="hitung_tarif();">
                 </div>
               </div>
               <div class="form-group row">
@@ -175,7 +176,7 @@
                   <label for="variable">Laba</label>
                 </div>
                 <div class="col-md-8">
-                  <input type="text" id="laba" name="laba" class="form-control rupiah required" placeholder="Laba" value="0" onkeyup="number_format();"/>
+                  <input type="text" id="laba" name="laba" class="form-control rupiah required" placeholder="Laba" value="0" onkeyup="hitung_tarif();"/>
                 </div>
               </div>
               <div class="form-group row">
@@ -186,16 +187,36 @@
                   <input type="text" id="harga_jual" name="harga_jual" class="form-control rupiah required" placeholder="Harga Jual" value="0" disabled/>
                 </div>
               </div>
+            </div>
+            <div class="col-md-6 col-12">
               <div class="form-group row">
                 <label class="col-md-4">Lab Cost</label>
                 <div class="col-md-8">
-                  <input type="text" id="Lab_cost" name="Lab_cost" class="form-control rupiah required" placeholder="Lab Cost" value="0" onkeyup="number_format();">
+                  <input type="text" id="lab_cost" name="lab_cost" class="form-control rupiah required" placeholder="Lab Cost" value="0" onkeyup="hitung_tarif();">
                 </div>
               </div>
               <div class="form-group row">
                 <label class="col-md-4">Jasa Medis</label>
                 <div class="col-md-8">
-                  <input type="text" id="jasa_medis" name="jasa_medis" class="form-control rupiah required" placeholder="Rp" value="0" onkeyup="number_format();">
+                  <input type="text" id="jasa_medis" name="jasa_medis" class="form-control rupiah required" placeholder="Rp" value="0" onkeyup="hitung_tarif();">
+                </div>
+              </div>
+              <div class="form-group row" style="justify-content: flex-end;">
+                <label class="col-md-5">Dokter Anastesi</label>
+                <div class="col-md-6">
+                  <input type="text" id="jasmed_dokter_anastesi" name="jasmed_dokter_anastesi" class="form-control rupiah required" placeholder="Rp" value="0" onkeyup="hitung_tarif();">
+                </div>
+              </div>
+              <div class="form-group row" style="justify-content: flex-end;">
+                <label class="col-md-5">Dokter Spesialis</label>
+                <div class="col-md-6">
+                  <input type="text" id="jasmed_dokter_bedah" name="jasmed_dokter_bedah" class="form-control rupiah required" placeholder="Rp" value="0" onkeyup="hitung_tarif();">
+                </div>
+              </div>
+              <div class="form-group row" style="justify-content: flex-end;">
+                <label class="col-md-5">Perawat Anastesi</label>
+                <div class="col-md-6">
+                  <input type="text" id="jasmed_perawat_anastesi" name="jasmed_perawat_anastesi" class="form-control rupiah required" placeholder="Rp" value="0" onkeyup="hitung_tarif();">
                 </div>
               </div>
               <div class="form-group row">
@@ -207,16 +228,23 @@
               <div class="form-group row">
                 <label class="col-md-4">Pembulatan</label>
                 <div class="col-md-8">
-                  <input type="text" id="pembulatan" name="pembulatan" class="form-control rupiah required" placeholder="Pembulatan" value="0" disabled />
+                  <input type="text" id="tarif_pembulatan" name="tarif_pembulatan" class="form-control rupiah required" placeholder="Pembulatan" value="0" disabled />
                 </div>
               </div>
+            </div>
+            <div class="col-12">
+              <b>Keterangan :</b><br>
+              Total Cost = Fixed Cost + DSC Cost<br>
+              Harga Jual = Total Cost + Laba<br>
+              Total Tarif = Harga Jual + Jasa Medis + Lab Cost<br>
+              Pembulatan keatas per Rp. 1.000,-
             </div>
           </div>
         </form>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-default" data-dismiss="modal">Kembali</button>
-        <button type="button" class="btn btn-success" id="btn-simpan">Simpan</button>
+        <button type="button" class="btn btn-success" id="btn-simpan-tarif">Tambahkan Tarif</button>
       </div>
     </div>
   </div>
@@ -238,41 +266,13 @@
         headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
         method: 'POST'
       },
-      columns: [{
-        data: 'DT_RowIndex',
-        searchable: false,
-        orderable: false,
-        width: '40px',
-        class: 'text-center',
-
-      },
-      {
-        data: 'kode_tindakan',
-        name: 'kode_tindakan',
-        width: '120px'
-      },
-      {
-        data: 'tindakan',
-        name: 'tindakan',
-      },
-      {
-        data: 'anastesi',
-        name: 'anastesi',
-      },
-      {
-        data: 'list_harga',
-        name: 'list_harga',
-        class: 'text-right',
-        width: '300px',
-      },
-      {
-        data: 'action',
-        name: 'action',
-        orderable: false,
-        searchable: false,
-        width: '50px',
-        class: 'text-center',
-      },
+      columns: [
+        { data: 'DT_RowIndex', searchable: false, orderable: false, width: '40px', class: 'text-center', },
+        { data: 'kode_tindakan', name: 'kode_tindakan', width: '120px' },
+        { data: 'tindakan', name: 'tindakan', },
+        { data: 'anastesi', name: 'anastesi', },
+        { data: 'list_harga', name: 'list_harga', class: 'text-right', width: '300px', },
+        { data: 'action', name: 'action', orderable: false, searchable: false, width: '50px', class: 'text-center'},
       ]
     });
 
@@ -289,11 +289,28 @@
           $('#kode_tindakan').val(response.kode_tindakan);
           $('#tindakan').val(response.tindakan);
           $('#form-data').attr('action', '{{ url("admin/tindakan/update") }}');
-          // $('.modal-title').html('Edit Data');
+          $('.modal-title-tindakan').html('Edit Data');
           reset_table_tarif();
           for (let index = 0; index < response.master_tarif.length; index++) {
             var addTable =  '<tr>' +
-                              '<td>' + response.master_tarif[index].jenis_tarif['nama_tarif_jenis'] + '</td>' +
+                              '<td>' +
+                                '<input type="hidden" name="tarif_id[]" value="' + response.master_tarif[index].id + '"/>' +
+                                '<input type="hidden" name="jenis_tarif_id[]" value="' + response.master_tarif[index].tarif_jenis_id + '"/>' +
+                                '<input type="hidden" name="fixed_cost[]" value="' + response.master_tarif[index].fixed_cost + '"/>' +
+                                '<input type="hidden" name="dsc_cost[]" value="' + response.master_tarif[index].dsc_cost + '"/>' +
+                                '<input type="hidden" name="total_cost[]" value="' + response.master_tarif[index].total_cost + '"/>' +
+                                '<input type="hidden" name="laba[]" value="' + response.master_tarif[index].laba + '"/>' +
+                                '<input type="hidden" name="harga_jual[]" value="' + response.master_tarif[index].harga_jual + '"/>' +
+                                '<input type="hidden" name="lab_cost[]" value="' + response.master_tarif[index].lab_cost + '"/>' +
+                                '<input type="hidden" name="jasa_medis[]" value="' + response.master_tarif[index].jasa_medis + '"/>' +
+                                '<input type="hidden" name="jasmed_dokter_anastesi[]" value="' + response.master_tarif[index].jasmed_dokter_anastesi + '"/>' +
+                                '<input type="hidden" name="jasmed_dokter_bedah[]" value="' + response.master_tarif[index].jasmed_dokter_bedah + '"/>' +
+                                '<input type="hidden" name="jasmed_perawat_anastesi[]" value="' + response.master_tarif[index].jasmed_perawat_anastesi + '"/>' +
+                                '<input type="hidden" name="tarif[]" value="' + response.master_tarif[index].tarif + '"/>' +
+                                '<input type="hidden" name="tarif_pembulatan[]" value="' + response.master_tarif[index].tarif_pembulatan + '"/>' +
+                                '<input type="hidden" name="hapus_tarif[]" value="Tidak"/>' +
+                                response.master_tarif[index].jenis_tarif['nama_tarif_jenis'] +
+                              '</td>' +
                               '<td class="text-right">' + numeral(response.master_tarif[index].harga_jual).format() + '</td>' +
                               '<td class="text-right">' + numeral(response.master_tarif[index].lab_cost).format() + '</td>' +
                               '<td class="text-right">' + numeral(response.master_tarif[index].jasa_medis).format() + '</td>' +
@@ -301,10 +318,10 @@
                               '<td class="text-right">' + numeral(response.master_tarif[index].tarif_pembulatan).format() + '</td>' +
                               '<td class="text-right">' +
                                 '<div class="btn-group">' +
-                                  '<button type="button" class="btn btn-warning btn-xs" id="btn-edit-tarif" data-id="' + response.master_tarif[index].harga_jual + '" onclick="openModal();">' +
+                                  '<button type="button" class="btn btn-warning btn-xs" id="btn-edit-tarif" data-id="' + response.master_tarif[index].id + '">' +
                                     '<i class="icon-note"></i>' +
                                   '</button>' +
-                                  '<button type="button" class="btn btn-xs btn-danger" id="btn-delete-tarif" data-id="' + response.master_tarif[index].harga_jual + '" onclick="openModal();">' +
+                                  '<button type="button" class="btn btn-xs btn-danger" id="btn-delete-tarif" onclick="hapus_tarif(this);">' +
                                     '<i class="icon-trash"></i>' +
                                   '</button>' +
                                 '</div>' +
@@ -323,6 +340,132 @@
       });
     });
 
+    $('#tabel-tarif').on('click', '#btn-edit-tarif', function(){
+      $('#overlay').show();
+      $.ajax({
+        type:     'ajax',
+        method:   'get',
+        url:      '{{ url("/getTarifDetail") }}/' + $(this).data('id'),
+        async:    true,
+        dataType: 'json',
+        success:  function(response){
+          $('#tarif_id').val(response.id);
+          $('#jenis_tarif_id').val(numeral(response.tarif_jenis_id).format());
+          $('#fixed_cost').val(numeral(response.fixed_cost).format());
+          $('#dsc_cost').val(numeral(response.dsc_cost).format());
+          $('#total_cost').val(numeral(response.total_cost).format());
+          $('#laba').val(numeral(response.laba).format());
+          $('#harga_jual').val(numeral(response.harga_jual).format());
+          $('#lab_cost').val(numeral(response.lab_cost).format());
+          $('#jasa_medis').val(numeral(response.jasa_medis).format());
+          $('#jasmed_dokter_anastesi').val(numeral(response.jasmed_dokter_anastesi).format());
+          $('#jasmed_dokter_bedah').val(numeral(response.jasmed_dokter_bedah).format());
+          $('#jasmed_perawat_anastesi').val(numeral(response.jasmed_perawat_anastesi).format());
+          $('#tarif').val(numeral(response.tarif).format());
+          $('#tarif_pembulatan').val(numeral(response.tarif_pembulatan).format());
+          hitung_tarif();
+          $('.modal-title-tarif').html('Edit Data Tarif');
+          $('#modal-tarif').modal('show');
+          $('#overlay').hide();
+        },
+        error: function(){
+          swal("Error", "", "error");
+          $('#overlay').hide();
+        }
+      });
+    });
+
+    $('#btn-add-tarif').on('click', function(){
+      $('#tarif_id').val(0);
+      $('#jenis_tarif_id').val(null).trigger('change');
+      $('#fixed_cost').val(0);
+      $('#dsc_cost').val(0);
+      $('#total_cost').val(0);
+      $('#laba').val(0);
+      $('#harga_jual').val(0);
+      $('#lab_cost').val(0);
+      $('#jasa_medis').val(0);
+      $('#jasmed_dokter_anastesi').val(0);
+      $('#jasmed_dokter_bedah').val(0);
+      $('#jasmed_perawat_anastesi').val(0);
+      $('#tarif').val(0);
+      $('#tarif_pembulatan').val(0);
+      $('.modal-title-tarif').html('Tambah Data Tarif');
+      $('#modal-tarif').modal('show');
+    });
+
+    $('#btn-simpan-tarif').on('click', function(){
+      let jenisTarif = $("#jenis_tarif_id").select2().find(":selected").data();
+      // 0 =  tambah tarif baru
+      // 0 != edit tarif
+      if ($('#tarif_id').val()==0) {
+        var addTable =  '<tr>' +
+                          '<td>' +
+                            '<input type="hidden" name="tarif_id[]" value="' + $('#tarif_id').val() + '"/>' +
+                            '<input type="hidden" name="jenis_tarif_id[]" value="' + jenisTarif.data.id + '"/>' +
+                            '<input type="hidden" name="fixed_cost[]" value="' + $('#fixed_cost').val() + '"/>' +
+                            '<input type="hidden" name="dsc_cost[]" value="' + $('#dsc_cost').val() + '"/>' +
+                            '<input type="hidden" name="total_cost[]" value="' + $('#total_cost').val() + '"/>' +
+                            '<input type="hidden" name="laba[]" value="' + $('#laba').val() + '"/>' +
+                            '<input type="hidden" name="harga_jual[]" value="' + $('#harga_jual').val() + '"/>' +
+                            '<input type="hidden" name="lab_cost[]" value="' + $('#lab_cost').val() + '"/>' +
+                            '<input type="hidden" name="jasa_medis[]" value="' + $('#jasa_medis').val() + '"/>' +
+                            '<input type="hidden" name="jasmed_dokter_anastesi[]" value="' + $('#jasmed_dokter_anastesi').val() + '"/>' +
+                            '<input type="hidden" name="jasmed_dokter_bedah[]" value="' + $('#jasmed_dokter_bedah').val() + '"/>' +
+                            '<input type="hidden" name="jasmed_perawat_anastesi[]" value="' + $('#jasmed_perawat_anastesi').val() + '"/>' +
+                            '<input type="hidden" name="tarif[]" value="' + $('#tarif').val() + '"/>' +
+                            '<input type="hidden" name="tarif_pembulatan[]" value="' + $('#tarif_pembulatan').val() + '"/>' +
+                            '<input type="hidden" name="hapus_tarif[]" value="Tidak"/>' +
+                            jenisTarif.data.text +
+                          '</td>' +
+                          '<td class="text-right">' + $('#harga_jual').val() + '</td>' +
+                          '<td class="text-right">' + $('#lab_cost').val() + '</td>' +
+                          '<td class="text-right">' + $('#jasa_medis').val() + '</td>' +
+                          '<td class="text-right">' + $('#tarif').val() + '</td>' +
+                          '<td class="text-right">' + $('#tarif_pembulatan').val() + '</td>' +
+                          '<td class="text-right">' +
+                            '<div class="btn-group">' +
+                              '<button type="button" class="btn btn-warning btn-xs" id="btn-edit-tarif">' +
+                                '<i class="icon-note"></i>' +
+                              '</button>' +
+                              '<button type="button" class="btn btn-xs btn-danger" id="btn-delete-tarif" onclick="hapus_tarif(this);">' +
+                                '<i class="icon-trash"></i>' +
+                              '</button>' +
+                            '</div>' +
+                          '</td>' +
+                        '</tr>';
+        $('#tabel-tarif').append(addTable);
+      } else {
+        var tabelTarif   = document.getElementById("tabel-tarif");
+        var rows  = tabelTarif.rows.length;
+        if (rows>1){
+          for (i = 1; i < rows; i++) {
+            if (tabelTarif.rows[i].cells[0].getElementsByTagName("input")[0].value == $('#tarif_id').val()) {
+              tabelTarif.rows[i].cells[0].getElementsByTagName("input")[1].value = jenisTarif.data.id;
+              tabelTarif.rows[i].cells[0].getElementsByTagName("input")[2].value = $('#fixed_cost').val();
+              tabelTarif.rows[i].cells[0].getElementsByTagName("input")[3].value = $('#dsc_cost').val();
+              tabelTarif.rows[i].cells[0].getElementsByTagName("input")[4].value = $('#total_cost').val();
+              tabelTarif.rows[i].cells[0].getElementsByTagName("input")[5].value = $('#laba').val();
+              tabelTarif.rows[i].cells[0].getElementsByTagName("input")[6].value = $('#harga_jual').val();
+              tabelTarif.rows[i].cells[0].getElementsByTagName("input")[7].value = $('#lab_cost').val();
+              tabelTarif.rows[i].cells[0].getElementsByTagName("input")[8].value = $('#jasa_medis').val();
+              tabelTarif.rows[i].cells[0].getElementsByTagName("input")[9].value = $('#jasmed_dokter_anastesi').val();
+              tabelTarif.rows[i].cells[0].getElementsByTagName("input")[10].value = $('#jasmed_dokter_bedah').val();
+              tabelTarif.rows[i].cells[0].getElementsByTagName("input")[11].value = $('#jasmed_perawat_anastesi').val();
+              tabelTarif.rows[i].cells[0].getElementsByTagName("input")[12].value = $('#tarif').val();
+              tabelTarif.rows[i].cells[0].getElementsByTagName("input")[13].value = $('#tarif_pembulatan').val();
+              tabelTarif.rows[i].cells[1].innerHTML = numeral($('#harga_jual').val()).format();
+              tabelTarif.rows[i].cells[2].innerHTML = numeral($('#lab_cost').val()).format();
+              tabelTarif.rows[i].cells[3].innerHTML = numeral($('#jasa_medis').val()).format();
+              tabelTarif.rows[i].cells[4].innerHTML = numeral($('#tarif').val()).format();
+              tabelTarif.rows[i].cells[5].innerHTML = numeral($('#tarif_pembulatan').val()).format();
+            }
+          }
+        }
+      }
+      $('#modal-tarif').modal('hide');
+    });
+
     $('#btn-tambah').on('click', function () {
       $('#form-data')[0].reset();
       $('#header-modal').css('background-color', '#31CE36');
@@ -338,51 +481,6 @@
       $('#kode').focus();
     });
 
-    // $(document).on('click', '.btn-edit', function () {
-
-    //   let id = $(this).data('id');
-    //   let tindakan = $(this).data('tindakan');
-    //   let kode = $(this).data('kode');
-    //   let harga = $(this).data('harga');
-    //   let anastesi = $(this).data('anastesi');
-    //   <!-- Jika tindakan yang akan diubah adalah tindakan lab -->
-    //   let tindakanLab = $(this).data('tindakan_lab');
-    //   if (tindakanLab === 1) {
-    //     $('#variable').prop('disabled', true)
-    //     $('#dsc_cost').prop('disabled', false)
-    //     $('#lab_cost').prop('disabled', false)
-    //   } else if (tindakanLab === 0) {
-    //     $('#dsc_cost').prop('disabled', true)
-    //     $('#lab_cost').prop('disabled', true)
-    //     $('#variable').prop('disabled', false)
-    //   }
-
-    //   $('#header-modal').css('background-color', '#FFAD46');
-    //   $('#header-modal').css('color', '#fff');
-    //   $('.modal-title').text('Edit data');
-    //   $('#btn-simpan').html('Simpan');
-    //   $('#btn-simpan').attr('class', 'btn btn-warning float-right');
-    //   $('#form-data').attr('action', '{{ url("admin/tindakan/update") }}');
-    //   $('#form-data').parsley().validate();
-    //   $('#type-submit').val('edit');
-    //   $('#tindakan').val(tindakan);
-    //   $('#kode').val(kode);
-    //   $('#id').val(id);
-    //   $('input:radio[name=anastesi][value=' + anastesi + ']').prop('checked', true).trigger('change');
-    //   $('input:radio[name=tindakan_lab][value=' + tindakanLab + ']').prop('checked', true).trigger('change');
-    //   emptyInput();
-    //   $('#modal-detail').modal('show');
-    //   $('#kode').focus();
-
-    //   // tabelTarif.ajax.data('"tindakan_id":' id).load()
-    //   tabelTarif.on('preXhr.dt', function (e, settings, data) {
-    //     data.tindakan_id = id;
-    //   });
-    //   // tabelTarif.draw();
-    //   tabelTarif.ajax.reload();
-
-    // });
-
     $('#btn-simpan').on('click', function () {
       if ($('#form-data').parsley().validate() == true) {
         $('#overlay').show();
@@ -393,25 +491,19 @@
           success: function (response) {
             if (response.status == true) {
               tabel.ajax.reload();
-              tabelTarif.ajax.reload();
-              $('#tarif_id').val('');
-              emptyInput();
-              swal({
-                title: response.message,
-                type: 'success',
-                icon: 'success'
-              });
-              if (response.data) {
-                $('#modal-detail').modal('hide');
-              }
-              // $('#form-data')[0].reset();
+              swal(
+                response.message,
+                '',
+                'success'
+              );
+              $('#modal-detail').modal('hide');
             } else {
               tabel.ajax.reload();
-              swal({
-                title: response.message,
-                type: 'error',
-                icon: 'error'
-              });
+              swal(
+                response.message,
+                '',
+                'error'
+              );
             }
             $('#overlay').hide();
           },
@@ -426,326 +518,7 @@
         }).submit();
       }
     });
-
-    $(document).on('click', '.btn-delete', function () {
-      var id = $(this).data("id");
-      var token = $(this).data("token");
-      swal({
-        title: 'Hapus data',
-        text: "Apakah anda yakin akan menghapus data ini ?",
-        icon: 'warning',
-        type: 'warning',
-        showCancelButton: true,
-        showLoaderOnConfirm: true,
-        buttons: {
-          cancel: {
-            visible: true,
-            text: 'Batal',
-            className: 'btn btn-warning'
-          },
-          confirm: {
-            text: 'Hapus',
-            className: 'btn btn-danger'
-          }
-        }
-      }).then((Confirm) => {
-        $('#overlay').show();
-        if (Confirm) {
-          $.ajax({
-            headers: {
-              'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            },
-            url: "{{ url('admin/tindakan/delete') }}",
-            type: "ajax",
-            method: "post",
-            dataType: "JSON",
-            data: {
-              "id": id,
-              "_token": token,
-            },
-            success: function (response) {
-              tabel.ajax.reload();
-              swal({
-                title: response.message,
-                type: "success",
-                icon: "success",
-              });
-              $('#overlay').hide();
-
-            },
-            fail: function (response) {
-              tabel.ajax.reload();
-              swal({
-                title: response.message,
-                type: "error",
-                icon: "error",
-              });
-              $('#overlay').hide();
-
-            },
-
-          });
-        } else {
-          $('#overlay').hide();
-        }
-      });
-    });
-
-    $(document).on('click', '.btn-hapus', function () {
-      var id = $(this).data("id");
-      var token = $(this).data("token");
-      swal({
-        title: 'Hapus data',
-        text: "Apakah anda yakin akan menghapus data ini ?",
-        icon: 'warning',
-        type: 'warning',
-        showCancelButton: true,
-        showLoaderOnConfirm: true,
-        buttons: {
-          cancel: {
-            visible: true,
-            text: 'Batal',
-            className: 'btn btn-warning'
-          },
-          confirm: {
-            text: 'Hapus',
-            className: 'btn btn-danger'
-          }
-        }
-      }).then((Confirm) => {
-        $('#overlay').show();
-        if (Confirm) {
-          $.ajax({
-            headers: {
-              'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            },
-            url: "{{ url('admin/tindakan/hapus') }}",
-            type: "ajax",
-            method: "post",
-            dataType: "JSON",
-            data: {
-              "id": id,
-              "_token": token,
-            },
-            success: function (response) {
-              tabelTarif.ajax.reload();
-              swal({
-                title: response.message,
-                type: "success",
-                icon: "success",
-              });
-              $('#overlay').hide();
-
-            },
-            fail: function (response) {
-              tabelTarif.ajax.reload();
-              swal({
-                title: response.message,
-                type: "error",
-                icon: "error",
-              });
-              $('#overlay').hide();
-            },
-          });
-        } else {
-          $('#overlay').hide();
-        }
-      });
-    });
-
-    $(document).on('click', '.btn-ubah', function () {
-      let tarifId = $(this).data('id');
-      let fixed = $(this).data('fixed');
-      let variable = $(this).data('variable');
-      let dscCost = $(this).data('dsc-cost');
-      let labCost = $(this).data('lab-cost');
-      let total = $(this).data('total');
-      let laba = $(this).data('laba');
-      let hargaJual = $(this).data('harga');
-      let jasaMedis = $(this).data('medis');
-      let jasmedDokterBedah = $(this).data('jasmed-dokter-bedah');
-      let jasmedDokterAnastesi = $(this).data('jasmed-dokter-anastesi');
-      let jasmedPerawatAnastesi = $(this).data('jasmed-perawat-anastesi');
-      let tarif = $(this).data('tarif');
-      let tarifPembulatan = $(this).data('tarif-pembulatan');
-
-      $('#form-data').parsley().validate();
-      $('#tarif_id').val(tarifId);
-      $('#fixed').val(numeral($(this).data('fixed')).format('0,0'));
-      $('#fixed_asli').val(fixed);
-      $('#variable').val(numeral($(this).data('variable')).format('0,0'));
-      $('#variable_asli').val(variable);
-      $('#dsc_cost').val(numeral($(this).data('dsc-cost')).format('0,0'));
-      $('#dsc_cost_asli').val(dscCost);
-      $('#lab_cost').val(numeral($(this).data('lab-cost')).format('0,0'));
-      $('#lab_cost_asli').val(labCost);
-      $('#total').val(numeral($(this).data('total')).format('0,0'));
-      $('#total_asli').val(total);
-      $('#laba').val(numeral($(this).data('laba')).format('0,0'));
-      $('#laba_asli').val(laba);
-      $('#harga').val(numeral($(this).data('harga')).format('0,0'));
-      $('#harga_asli').val(hargaJual);
-      $('#medis').val(numeral($(this).data('medis')).format('0,0'));
-      $('#medis_asli').val(jasaMedis);
-      $('#jasmed_dokter_bedah').val(numeral(jasmedDokterBedah).format('0,0'));
-      $('#jasmed_dokter_bedah_asli').val(jasmedDokterBedah);
-      $('#jasmed_dokter_anastesi').val(numeral(jasmedDokterAnastesi).format('0,0'));
-      $('#jasmed_dokter_anastesi_asli').val(jasmedDokterAnastesi);
-      $('#jasmed_perawat_anastesi').val(numeral(jasmedPerawatAnastesi).format('0,0'));
-      $('#jasmed_perawat_anastesi_asli').val(jasmedPerawatAnastesi);
-      $('#tarif').val(numeral($(this).data('tarif')).format('0,0'));
-      $('#tarif_asli').val(tarif);
-      $('#pembulatan').val(numeral($(this).data('tarif-pembulatan')).format('0,0'));
-      $('#pembulatan_asli').val(tarifPembulatan);
-      setSelectedIndex($('#jenis_tarif'), $(this).data('tarif-id'));
-      $('#modal-detail').modal('show');
-      $('#fixed').focus();
-    });
-
-    $('#form-data').on('keyup', function () {
-      var kosong = 0;
-      $('.required').each(function (i, obj) {
-        if ($(this).val() == '') {
-          kosong = kosong + 1;
-        }
-      });
-      if (kosong > 0) {
-        $('#btn-simpan').attr('disabled', 'disabled');
-      } else {
-        $('#btn-simpan').removeAttr('disabled');
-      }
-    })
   });
-
-  function openModal() {
-    $('#modal-tarif').modal('show');
-  };
-
-  function isAnastesi(a) {
-    if ($(a).val() == '1') {
-      $('#medis').attr('disabled', 'disabled');
-      $('#jasmed_dokter_bedah').removeAttr('disabled');
-      $('#jasmed_dokter_anastesi').removeAttr('disabled');
-      $('#jasmed_perawat_anastesi').removeAttr('disabled');
-    } else {
-      $('#medis').removeAttr('disabled');
-      $('#jasmed_dokter_bedah').val(0);
-      $('#jasmed_dokter_anastesi').val(0);
-      $('#jasmed_perawat_anastesi').val(0);
-      $('#jasmed_dokter_bedah_asli').val(0);
-      $('#jasmed_dokter_anastesi_asli').val(0);
-      $('#jasmed_perawat_anastesi_asli').val(0);
-      $('#jasmed_dokter_bedah').attr('disabled', 'disabled');
-      $('#jasmed_dokter_anastesi').attr('disabled', 'disabled');
-      $('#jasmed_perawat_anastesi').attr('disabled', 'disabled');
-    }
-  }
-
-  function isTindakanLab(t) {
-    if ($(t).val() == '1') {
-      $('#variable').prop('disabled', true)
-      $('#dsc_cost').prop('disabled', false)
-      $('#lab_cost').prop('disabled', false)
-    } else {
-      $('#dsc_cost').prop('disabled', true)
-      $('#lab_cost').prop('disabled', true)
-      $('#variable').prop('disabled', false)
-    }
-  }
-
-  function number_format() {
-    // $('#harga_asli').val(numeral($('#harga').val()).value());
-    $('#fixed_asli').val(numeral($('#fixed').val()).value());
-    $('#variable_asli').val(numeral($('#variable').val()).value());
-    $('#dsc_cost_asli').val(numeral($('#dsc_cost').val()).value());
-    $('#lab_cost_asli').val(numeral($('#lab_cost').val()).value());
-    // $('#total_asli').val(numeral($('#total').val()).value());
-    $('#laba_asli').val(numeral($('#laba').val()).value());
-    $('#medis_asli').val(numeral($('#medis').val()).value());
-    $('#jasmed_dokter_bedah_asli').val(numeral($('#jasmed_dokter_bedah').val()).value());
-    $('#jasmed_dokter_anastesi_asli').val(numeral($('#jasmed_dokter_anastesi').val()).value());
-    $('#jasmed_perawat_anastesi_asli').val(numeral($('#jasmed_perawat_anastesi').val()).value());
-    // $('#tarif_asli').val(numeral($('#tarif').val()).value());
-    // $('#pembulatan_asli').val(numeral($('#pembulatan').val()).value());
-    jasaMedis();
-    totalCost();
-    hargaAsli();
-    tarifAsli();
-    tarifPembulatan();
-  };
-
-  function jasaMedis() {
-    if ($('#medis').is('[disabled=disabled]')) {
-      var jasmedDokterBedah = parseInt($('#jasmed_dokter_bedah_asli').val());
-      var jasmedDokterAnastesi = parseInt($('#jasmed_dokter_anastesi_asli').val());
-      var jasmedPerawatAnastesi = parseInt($('#jasmed_perawat_anastesi_asli').val());
-      var medisAsli = (jasmedDokterBedah + jasmedDokterAnastesi + jasmedPerawatAnastesi);
-      $('#medis_asli').val(medisAsli);
-      $('#medis').val(numeral(medisAsli).format('0,0'));
-    }
-  }
-
-  function totalCost() {
-    var fixedAsli = parseInt($('#fixed_asli').val());
-    var tindakanLab = parseInt($('#tindakan-lab').val())
-    tindakanLab = parseInt($('input:radio[name=tindakan_lab]').val())
-
-    if (tindakanLab === 1) {
-      var dscCostAsli = parseInt($('#dsc_cost_asli').val());
-      var labCostAsli = parseInt($('#lab_cost_asli').val());
-
-      var totalAsli = (fixedAsli + dscCostAsli + labCostAsli);
-      $('#total_asli').val(totalAsli);
-      $('#total').val(numeral(totalAsli).format('0,0'));
-    } else {
-      var variableAsli = parseInt($('#variable_asli').val());
-      var totalAsli = (fixedAsli + variableAsli);
-
-      $('#total_asli').val(totalAsli);
-      $('#total').val(numeral(totalAsli).format('0,0'));
-    }
-
-  }
-
-  function hargaAsli() {
-    var totalAsli = parseInt($('#total_asli').val());
-    var labaAsli = parseInt($('#laba_asli').val());
-    var hargaTotal = totalAsli + labaAsli;
-    $('#harga_asli').val(hargaTotal);
-    $('#harga').val(numeral(hargaTotal).format('0,0'));
-  }
-
-  function tarifAsli() {
-    var hargaAsli = parseInt($('#harga_asli').val());
-    var medisAsli = parseInt($('#medis_asli').val());
-    var tarifTotal = hargaAsli + medisAsli;
-    $('#tarif_asli').val(tarifTotal);
-    $('#tarif').val(numeral(tarifTotal).format('0,0'));
-  }
-
-  function tarifPembulatan() {
-    var tarifTotal = parseInt($('#tarif_asli').val());
-    var pembulatan = parseInt(Math.ceil(tarifTotal / 1000) * 1000);
-    $('#pembulatan_asli').val(pembulatan);
-    $('#pembulatan').val(numeral(pembulatan).format('0,0'));
-  }
-
-  function setSelectedIndex(s, v) {
-    s.find('option').each(function (index, element) {
-      if (element.value == v) {
-        element.selected = true;
-      }
-    });
-    return;
-  }
-
-  function emptyInput() {
-    $("form#form-data :input:not('')").each(function () {
-      var input = $(this);
-      input.val(0);
-    });
-    $('#jenis_tarif').val('pilih');
-  }
 
   function reset_table_tarif(){
     var tabelTarif   = document.getElementById("tabel-tarif");
@@ -755,6 +528,50 @@
         tabelTarif.deleteRow(1);
       }
     }
+  };
+
+  function hapus_tarif(r) {
+    var test = r.parentNode.parentNode.parentNode;
+    test.getElementsByTagName("input")[14].value = "Hapus";
+    test.style.display = 'none';
+  };
+
+  function hitung_tarif() {
+    var checkLab = document.getElementById("lab_true").checked;
+    if (checkLab) {
+      $('#lab_cost').removeAttr('disabled');
+    } else {
+      $('#lab_cost').attr('disabled', 'disabled');
+    }
+
+    var checkAnestesi = document.getElementById("anastesi_true").checked;
+    if (checkAnestesi) {
+      $('#jasa_medis').attr('disabled', 'disabled');
+
+      $('#jasmed_dokter_anastesi').removeAttr('disabled');
+      $('#jasmed_dokter_bedah').removeAttr('disabled');
+      $('#jasmed_perawat_anastesi').removeAttr('disabled');
+      var jasa_medis = numeral($('#jasmed_dokter_anastesi').val()).value() + numeral($('#jasmed_dokter_bedah').val()).value() + numeral($('#jasmed_perawat_anastesi').val()).value();
+      $('#jasa_medis').val(numeral(jasa_medis).format());
+    } else {
+      $('#jasmed_dokter_anastesi').val(0);
+      $('#jasmed_dokter_bedah').val(0);
+      $('#jasmed_perawat_anastesi').val(0);
+
+      $('#jasmed_dokter_anastesi').attr('disabled', 'disabled');
+      $('#jasmed_dokter_bedah').attr('disabled', 'disabled');
+      $('#jasmed_perawat_anastesi').attr('disabled', 'disabled');
+    }
+
+    var total_cost      = numeral($('#fixed_cost').val()).value() + numeral($('#dsc_cost').val()).value();
+    var harga_jual      = total_cost + numeral($('#laba').val()).value();
+    var tarif           = harga_jual + numeral($('#lab_cost').val()).value() + numeral($('#jasa_medis').val()).value();
+    var tarif_pembulatan= Math.ceil(tarif / 1000) * 1000;
+
+    $('#total_cost').val(numeral(total_cost).format());
+    $('#harga_jual').val(numeral(harga_jual).format());
+    $('#tarif').val(numeral(tarif).format());
+    $('#tarif_pembulatan').val(numeral(tarif_pembulatan).format());
   };
 
 </script>

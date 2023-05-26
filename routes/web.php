@@ -106,6 +106,7 @@ Route::group(
         Route::get('pendaftaran/billing/cetakPdf', 'BillingController@cetakBilling');
         Route::get('getDiagnosaDetail/{id}', 'DiagnosaController@dataDetail');
         Route::get('getTindakanDetail/{id}', 'TindakanController@dataDetail');
+        Route::get('getTarifDetail/{id}', 'TindakanController@dataTarifDetail');
 
         Route::prefix('dokterEksternal')->group(
             function () {
