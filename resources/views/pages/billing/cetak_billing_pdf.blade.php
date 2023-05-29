@@ -119,17 +119,12 @@
         @endphp
         @foreach($logPendaftaran->logTindakan as $dataTindakan)
         @php
-          $hargaAsli = $dataTindakan->variable_cost + $dataTindakan->fixed_cost + $dataTindakan->laba + $dataTindakan->jasa_medis;
+          $hargaAsli = $dataTindakan->variable_cost + $dataTindakan->fixed_cost + $dataTindakan->laba + $dataTindakan->jasa_medis + $dataTindakan->dsc_cost + $dataTindakan->lab_cost;
           $totalHargaAsli = $hargaAsli * $dataTindakan->jumlah;
         @endphp
           <tr>
             <td style="width: 20px; text-align: center; padding: 5px;">{{$loop->iteration}}</td>
             <td style="width: 300px; padding: 5px;">{{ $dataTindakan->nama_tindakan }}</td>
-            <!-- @if($logPendaftaran->unit_id == 6)
-              <td style="width: 73px; text-align: right; padding: 5px;">{{ number_format($dataTindakan->total_tarif) }}</td>
-            @else
-              <td style="width: 73px; text-align: right; padding: 5px;">{{ number_format($dataTindakan->tarif_pembulatan) }}</td>
-            @endif -->
             <td style="width: 73px; text-align: right; padding: 5px;">{{ number_format($hargaAsli) }}</td>
             @if($logPendaftaran->unit_id == 6)
               <td style="width: 20px; text-align: center; padding: 5px;">1</td>
