@@ -168,7 +168,7 @@
                                     </div>
                                     <div class="form-group row align-items-center" id="lab_cost_element">
                                       <div class="col-md-4">
-                                          <label for="lab_cost">Lab Cost</label>
+                                          <label for="lab_cost">Lab Cost Cost</label>
                                       </div>
                                       <div class="col-md-8">
                                           <input type="number" name="lab_cost" id="lab_cost_asli"
