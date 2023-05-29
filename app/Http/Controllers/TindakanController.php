@@ -266,8 +266,10 @@ class TindakanController extends Controller
         $this->validate(
             $request,
             [
-                'tindakan' => 'required',
-                'kode' => 'required',
+                'tindakan'      => 'required',
+                'anastesi'      => 'required',
+                'kode_tindakan' => 'required',
+                'tindakan_lab'  => 'required'
             ]
         );
 
@@ -276,40 +278,93 @@ class TindakanController extends Controller
         if ($checkKode == 0) {
             DB::beginTransaction();
             try {
-                $tindakanId = MasterTindakan::create(
+                // $tindakanId = MasterTindakan::create(
+                //     [
+                //         "type" => $request->type,
+                //         "tindakan" => $request->tindakan,
+                //         "kode_tindakan" => $request->kode,
+                //         "anastesi" => $request->anastesi,
+                //     ]
+                // )->id;
+                $tindakanCreated = MasterTindakan::create(
                     [
-                        "type" => $request->type,
-                        "tindakan" => $request->tindakan,
-                        "kode_tindakan" => $request->kode,
-                        "anastesi" => $request->anastesi,
+                        "type"          => $request->type,
+                        "tindakan"      => $request->tindakan,
+                        "kode_tindakan" => $request->kode_tindakan,
+                        "anastesi"      => $request->anastesi,
+                        "tindakan_lab"  => $request->tindakan_lab
                     ]
-                )->id;
+                );
 
-                if ($request->jenis_tarif != "pilih") {
-                    MasterTarif::create(
-                        [
-                            "tindakan_id" => $tindakanId,
-                            "tarif_jenis_id" => $request->jenis_tarif,
-                            "fixed_cost" => $request->fixed,
-                            "variable_cost" => $request->variable,
-                            "total_cost" => $request->total,
-                            "laba" => $request->laba,
-                            "harga_jual" => $request->harga,
-                            "jasa_medis" => $request->medis,
-                            "jasmed_dokter_bedah" => $request->jasmed_dokter_bedah,
-                            "jasmed_dokter_anastesi" => $request->jasmed_dokter_anastesi,
-                            "jasmed_perawat_anastesi" => $request->jasmed_perawat_anastesi,
-                            "tarif" => $request->tarif,
-                            "tarif_pembulatan" => $request->pembulatan
-                        ]
-                    );
+                $tarifId                = $request->tarif_id;
+                $jenisTarifId           = $request->jenis_tarif_id;
+                $fixedCost              = $request->fixed_cost;
+                $DscCost                = $request->dsc_cost;
+                $totalCost              = $request->total_cost;
+                $laba                   = $request->laba;
+                $hargaJual              = $request->harga_jual;
+                $labCost                = $request->lab_cost;
+                $jasaMedis              = $request->jasa_medis;
+                $jasmedDokterAnastesi   = $request->jasmed_dokter_anastesi;
+                $jasmedDokterBedah      = $request->jasmed_dokter_bedah;
+                $jasmedPerawatAnastesi  = $request->jasmed_perawat_anastesi;
+                $tarif                  = $request->tarif;
+                $tarifPembulatan        = $request->tarif_pembulatan;
+                $hapusTarif             = $request->hapus_tarif;
+
+                for ($countJenisTarif = 0; $countJenisTarif < count($tarifId); $countJenisTarif++) {
+                    if ($hapusTarif[$countJenisTarif]=="Hapus") {
+                        MasterTarif::where("id", $tarifId[$countJenisTarif])->delete();
+                    } else {
+                        MasterTarif::updateOrCreate(
+                            [
+                                "id" => $tarifId[$countJenisTarif]
+                            ],
+                            [
+                                "tindakan_id"               => $tindakanCreated->id,
+                                "tarif_jenis_id"            => $jenisTarifId[$countJenisTarif],
+                                "fixed_cost"                => CustomHelpers::parseNumber($fixedCost[$countJenisTarif]),
+                                "dsc_cost"                  => CustomHelpers::parseNumber($DscCost[$countJenisTarif]),
+                                "lab_cost"                  => CustomHelpers::parseNumber($labCost[$countJenisTarif]),
+                                "total_cost"                => CustomHelpers::parseNumber($totalCost[$countJenisTarif]),
+                                "laba"                      => CustomHelpers::parseNumber($laba[$countJenisTarif]),
+                                "harga_jual"                => CustomHelpers::parseNumber($hargaJual[$countJenisTarif]),
+                                "jasa_medis"                => CustomHelpers::parseNumber($jasaMedis[$countJenisTarif]),
+                                "jasmed_dokter_bedah"       => CustomHelpers::parseNumber($jasmedDokterBedah[$countJenisTarif]),
+                                "jasmed_dokter_anastesi"    => CustomHelpers::parseNumber($jasmedDokterAnastesi[$countJenisTarif]),
+                                "jasmed_perawat_anastesi"   => CustomHelpers::parseNumber($jasmedPerawatAnastesi[$countJenisTarif]),
+                                "tarif"                     => CustomHelpers::parseNumber($tarif[$countJenisTarif]),
+                                "tarif_pembulatan"          => CustomHelpers::parseNumber($tarifPembulatan[$countJenisTarif])
+                            ]
+                        );
+                    }
                 }
+
+                // if ($request->jenis_tarif != "pilih") {
+                //     MasterTarif::create(
+                //         [
+                //             "tindakan_id" => $tindakanId,
+                //             "tarif_jenis_id" => $request->jenis_tarif,
+                //             "fixed_cost" => $request->fixed,
+                //             "variable_cost" => $request->variable,
+                //             "total_cost" => $request->total,
+                //             "laba" => $request->laba,
+                //             "harga_jual" => $request->harga,
+                //             "jasa_medis" => $request->medis,
+                //             "jasmed_dokter_bedah" => $request->jasmed_dokter_bedah,
+                //             "jasmed_dokter_anastesi" => $request->jasmed_dokter_anastesi,
+                //             "jasmed_perawat_anastesi" => $request->jasmed_perawat_anastesi,
+                //             "tarif" => $request->tarif,
+                //             "tarif_pembulatan" => $request->pembulatan
+                //         ]
+                //     );
+                // }
 
                 DB::commit();
                 $response   = array(
                     'status'        => true,
                     'message'       => 'Tambah data sukses',
-                    'data'          => $tindakanId
+                    'data'          => $tindakanCreated
                 );
             } catch (\Exception $e) {
                 DB::rollback();
