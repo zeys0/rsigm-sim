@@ -10,62 +10,6 @@ use App\RiwayatPasien;
 
 class LogTindakanRepository
 {
-    // public function insertTindakan($dataTindakan ,$masterTarif, $tarif_jenis_id)
-    // {
-    //     try {
-    //         DB::beginTransaction();
-    //         $LogTindakanId  = LogTindakan::create(
-    //             [
-    //                 'log_pendaftaran_id'=> $dataTindakan['log_pendaftaran_id'],
-    //                 'log_type'          => 'Radiologi',
-    //                 'log_table'         => 'log_radiologi',
-    //                 'tindakan_id'       => $dataTindakan['tindakan_id'],
-    //                 'log_id'            => $dataTindakan['log_id'],
-    //                 'pasien_id'         => $dataTindakan['pasien_id'],
-    //                 'tarif_jenis_id'    => $tarif_jenis_id,
-    //                 'keterangan'        => $dataTindakan['keterangan_tindakan'],
-    //                 'kode_tindakan'     => $masterTarif->kode_tindakan,
-    //                 'nama_tindakan'     => $masterTarif->tindakan,
-    //                 'nama_tarif_jenis'  => $masterTarif->nama_tarif_jenis,
-    //                 'fixed_cost'        => $masterTarif->fixed_cost,
-    //                 'variable_cost'     => $masterTarif->variable_cost ,
-    //                 'total_cost'        => $masterTarif->total_cost,
-    //                 'laba'              => $masterTarif->laba,
-    //                 'harga_jual'        => $masterTarif->harga_jual,
-    //                 'jasa_medis'        => $masterTarif->jasa_medis,
-    //                 'tarif'             => $masterTarif->tarif,
-    //                 'tarif_pembulatan'  => $masterTarif->tarif_pembulatan,
-    //                 'user_id'           => Auth::user()->id
-    //             ]
-    //         );
-
-    //         if ($LogTindakanId) {
-    //             $response = array(
-    //                 'status' => true,
-    //                 'message' => 'insert data sukses.',
-    //                 'note' => '',
-    //             );
-    //         } else {
-    //             $response = array(
-    //                 'status' => false,
-    //                 'message' => 'insert data gagal.',
-    //                 'note' => ''
-    //             );
-    //         }
-    //     } catch (\Exception $e) {
-    //         DB::rollback();
-
-    //         // something went wrong
-    //         $response = array(
-    //             'status' => false,
-    //             'message' => 'insert data gagal.',
-    //             'note' => $e->getMessage(),
-    //         );
-    //     }
-
-    //     return $response;
-    // }
-
     public function simpanTindakan($request, $log_type, $log_table, $log_id)
     {
         DB::beginTransaction();
@@ -97,7 +41,11 @@ class LogTindakanRepository
                     'tarif_pembulatan'  => $infoTindakan->tarif_pembulatan,
                     'jumlah'            => $request->jumlah,
                     'total_tarif'       => $request->biaya_tindakan,
-                    'user_id'           => Auth::user()->id
+                    'user_id'           => Auth::user()->id,
+                    'dsc_cost'          => $infoTindakan->dsc_cost,
+                    'lab_cost'          => $infoTindakan->lab_cost,
+                    'anestesi'          => $infoTindakan->master_tindakan->anastesi,
+                    'tindakan_lab'      => $infoTindakan->master_tindakan->tindakan_lab
                 ]
             )->id;
 

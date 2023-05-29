@@ -259,7 +259,7 @@ class TindakanController extends Controller
      * Store a newly created resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
+     * @return \Illuminate\Http\JsonResponse
      */
     public function create(Request $request)
     {
@@ -278,14 +278,6 @@ class TindakanController extends Controller
         if ($checkKode == 0) {
             DB::beginTransaction();
             try {
-                // $tindakanId = MasterTindakan::create(
-                //     [
-                //         "type" => $request->type,
-                //         "tindakan" => $request->tindakan,
-                //         "kode_tindakan" => $request->kode,
-                //         "anastesi" => $request->anastesi,
-                //     ]
-                // )->id;
                 $tindakanCreated = MasterTindakan::create(
                     [
                         "type"          => $request->type,
@@ -339,26 +331,6 @@ class TindakanController extends Controller
                         );
                     }
                 }
-
-                // if ($request->jenis_tarif != "pilih") {
-                //     MasterTarif::create(
-                //         [
-                //             "tindakan_id" => $tindakanId,
-                //             "tarif_jenis_id" => $request->jenis_tarif,
-                //             "fixed_cost" => $request->fixed,
-                //             "variable_cost" => $request->variable,
-                //             "total_cost" => $request->total,
-                //             "laba" => $request->laba,
-                //             "harga_jual" => $request->harga,
-                //             "jasa_medis" => $request->medis,
-                //             "jasmed_dokter_bedah" => $request->jasmed_dokter_bedah,
-                //             "jasmed_dokter_anastesi" => $request->jasmed_dokter_anastesi,
-                //             "jasmed_perawat_anastesi" => $request->jasmed_perawat_anastesi,
-                //             "tarif" => $request->tarif,
-                //             "tarif_pembulatan" => $request->pembulatan
-                //         ]
-                //     );
-                // }
 
                 DB::commit();
                 $response   = array(

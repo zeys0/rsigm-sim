@@ -28,9 +28,11 @@ class LogTindakan extends Model
         'nama_tarif_jenis',
         'fixed_cost',
         'variable_cost',
+        'dsc_cost',
         'total_cost',
         'laba',
         'harga_jual',
+        'lab_cost',
         'jasa_medis',
         'tarif',
         'tarif_pembulatan',
@@ -42,7 +44,9 @@ class LogTindakan extends Model
         'pph_pr',
         'pph_rp',
         'jumlah',
-        'total_tarif'
+        'total_tarif',
+        'anestesi',
+        'tindakan_lab'
     ];
 
     protected $appends = ['profit_center', 'dokter_id'];

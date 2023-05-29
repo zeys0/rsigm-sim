@@ -41,7 +41,7 @@
                                           <td>{{ $tindakan->log_type == 'Rekam Medis' ? 'Lab Dental' : $tindakan->log_type }}</td>
                                           <td>{{ $tindakan->kode_tindakan }}</td>
                                           <td>{{ $tindakan->nama_tindakan }}</td>
-                                          <td>{{ number_format($tindakan->variable_cost + $tindakan->fixed_cost + $tindakan->laba + $tindakan->jasa_medis) }}</td>
+                                          <td>{{ number_format($tindakan->variable_cost + $tindakan->fixed_cost + $tindakan->laba + $tindakan->jasa_medis + $tindakan->dsc_cost + $tindakan->lab_cost) }}</td>
                                           <td>{{ $tindakan->jumlah }}</td>
                                           <td style="width: 175px;">
                                             {!! $tindakan->diskon_laba_rp>0 ? 'Diskon RSIGM ' . $tindakan->diskon_laba_pr . '%<br>' : '' !!}
@@ -145,68 +145,34 @@
                                                                                 <td>{{ $dataBilling->nama_tarif_jenis }}
                                                                                 </td>
                                                                                 <td>
-                                                                                    <input type="text" min="0"
-                                                                                        class="form-control input-table rupiah"
-                                                                                        name="fixedCost[]" id="fixedCost-{{ $dataBilling->id }}"
-                                                                                        value="{{ number_format($dataBilling->fixed_cost) }}">
+                                                                                  <input type="text" min="0" class="form-control input-table rupiah" name="fixedCost[]" id="fixedCost-{{ $dataBilling->id }}" value="{{ number_format($dataBilling->fixed_cost) }}"/>
                                                                                 </td>
                                                                                 <td>
-                                                                                    <input type="text" min="0"
-                                                                                        class="form-control input-table rupiah"
-                                                                                        name="variabelCost[]"
-                                                                                        id="variabelCost-{{ $dataBilling->id }}"
-                                                                                        value="{{ number_format($dataBilling->variable_cost) }}">
+                                                                                  <input type="text" min="0" class="form-control input-table rupiah" name="variabelCost[]" id="variabelCost-{{ $dataBilling->id }}" value="{{ number_format($dataBilling->variable_cost) }}"/>
                                                                                 </td>
                                                                                 <td>
-                                                                                    <input type="text" min="0"
-                                                                                        class="form-control input-table rupiah"
-                                                                                        name="totalCost[]" id="totalCost-{{ $dataBilling->id }}"
-                                                                                        value="{{ number_format($dataBilling->total_cost) }}">
+                                                                                  <input type="text" min="0" class="form-control input-table rupiah" name="totalCost[]" id="totalCost-{{ $dataBilling->id }}" value="{{ number_format($dataBilling->total_cost) }}"/>
                                                                                 </td>
                                                                                 <td style="min-width: 80px;">
-                                                                                    <input type="text" min="0"
-                                                                                        class="form-control input-table rupiah" name="laba[]"
-                                                                                        id="laba-{{ $dataBilling->id }}"
-                                                                                        value="{{ number_format($dataBilling->laba) }}">
+                                                                                  <input type="text" min="0" class="form-control input-table rupiah" name="laba[]" id="laba-{{ $dataBilling->id }}" value="{{ number_format($dataBilling->laba) }}"/>
                                                                                 </td>
                                                                                 <td>
-                                                                                    <input type="text" min="0"
-                                                                                        class="form-control input-table rupiah"
-                                                                                        name="hargaJual[]" id="hargaJual-{{ $dataBilling->id }}"
-                                                                                        value="{{ number_format($dataBilling->harga_jual) }}">
+                                                                                  <input type="text" min="0" class="form-control input-table rupiah" name="hargaJual[]" id="hargaJual-{{ $dataBilling->id }}" value="{{ number_format($dataBilling->harga_jual) }}"/>
                                                                                 </td>
                                                                                 <td>
-                                                                                    <input type="text" min="0"
-                                                                                        class="form-control input-table rupiah"
-                                                                                        name="jasaMedis[]" id="jasaMedis-{{ $dataBilling->id }}"
-                                                                                        value="{{ number_format($dataBilling->jasa_medis) }}">
+                                                                                  <input type="text" min="0" class="form-control input-table rupiah" name="jasaMedis[]" id="jasaMedis-{{ $dataBilling->id }}" value="{{ number_format($dataBilling->jasa_medis) }}"/>
                                                                                 </td>
                                                                                 <td style="min-width: 80px;">
-                                                                                    <input type="text" min="0"
-                                                                                        class="form-control input-table rupiah"
-                                                                                        id="tarif-{{ $dataBilling->id }}" name="tarif[]"
-                                                                                        value="{{ number_format($dataBilling->tarif) }}">
+                                                                                  <input type="text" min="0" class="form-control input-table rupiah" id="tarif-{{ $dataBilling->id }}" name="tarif[]" value="{{ number_format($dataBilling->tarif) }}"/>
                                                                                 </td>
                                                                                 <td style="text-align: right;">
-                                                                                    <input type="text" min="0" readonly
-                                                                                    class="form-control input-table rupiah"
-                                                                                    name="tarifPembulatan[]"
-                                                                                    id="tarifPembulatan-{{ $dataBilling->id }}-{{ $dataBilling->log_id }}"
-                                                                                    value="{{ number_format($dataBilling->tarif_pembulatan) }}">
+                                                                                  <input type="text" min="0" readonly class="form-control input-table rupiah" name="tarifPembulatan[]" id="tarifPembulatan-{{ $dataBilling->id }}-{{ $dataBilling->log_id }}" value="{{ number_format($dataBilling->tarif_pembulatan) }}">
                                                                                 </td>
                                                                                 <td style="text-align: center;">
-                                                                                    <input type="text" min="0"
-                                                                                    class="form-control input-table text-center"
-                                                                                    name="jumlah[]"
-                                                                                    id="jumlah-{{ $dataBilling->id }}"
-                                                                                    value="{{ number_format($dataBilling->jumlah) }}">
+                                                                                  <input type="text" min="0" class="form-control input-table text-center" name="jumlah[]" id="jumlah-{{ $dataBilling->id }}" value="{{ number_format($dataBilling->jumlah) }}">
                                                                                 </td>
                                                                                 <td style="text-align: right;">
-                                                                                    <input type="text" min="0" readonly
-                                                                                    class="form-control input-table rupiah"
-                                                                                    name="totalTarif[]"
-                                                                                    id="totalTarif-{{ $dataBilling->id }}-{{ $dataBilling->log_id }}"
-                                                                                    value="{{ number_format($dataBilling->total_tarif) }}">
+                                                                                  <input type="text" min="0" readonly class="form-control input-table rupiah" name="totalTarif[]" id="totalTarif-{{ $dataBilling->id }}-{{ $dataBilling->log_id }}" value="{{ number_format($dataBilling->total_tarif) }}">
                                                                                 </td>
                                                                                 @else
                                                                                 @if($logPendaftaran->log_type != 'Pendaftaran')
@@ -538,99 +504,111 @@
                     <div class="row">
                         <div class="col-md-12">
                             <div class="form-group form-inline">
-                                <label class="col-md-4 col-form-label" style="text-align: left;">Kode</label>
-                                <div class="col-md-8 p-0">
-                                    <input id="log_tindakan_id" name="log_tindakan_id" type="hidden">
-                                    <input type="text" id="kode_tindakan" class="form-control input-full" placeholder="Kode" readonly>
-                                </div>
+                              <label class="col-md-4 col-form-label" style="text-align: left;">Kode</label>
+                              <div class="col-md-8 p-0">
+                                <input id="log_tindakan_id" name="log_tindakan_id" type="hidden">
+                                <input type="text" id="kode_tindakan" class="form-control input-full" placeholder="Kode" readonly>
+                              </div>
                             </div>
                             <div class="form-group form-inline">
-                                <label class="col-md-4 col-form-label" style="text-align: left;">Nama Tindakan</label>
-                                <div class="col-md-8 p-0">
-                                    <input type="text" id="nama_tindakan" class="form-control input-full" placeholder="Nama Tindakan" readonly>
-                                </div>
+                              <label class="col-md-4 col-form-label" style="text-align: left;">Nama Tindakan</label>
+                              <div class="col-md-8 p-0">
+                                <input type="text" id="nama_tindakan" class="form-control input-full" placeholder="Nama Tindakan" readonly>
+                              </div>
                             </div>
                             <div class="form-group form-inline hidden">
-                                <label class="col-md-4 col-form-label" style="text-align: left;">Variable Cost</label>
-                                <div class="col-md-8 p-0">
-                                    <input type="text" id="variable_cost" name="variable_cost" class="form-control input-full rupiah" placeholder="" value="0" required data-parsley-errors-messages-disabled>
-                                </div>
+                              <label class="col-md-4 col-form-label" style="text-align: left;">Variable Cost</label>
+                              <div class="col-md-8 p-0">
+                                <input type="text" id="variable_cost" name="variable_cost" class="form-control input-full rupiah" placeholder="" value="0" required data-parsley-errors-messages-disabled>
+                              </div>
                             </div>
                             <div class="form-group form-inline hidden">
-                                <label class="col-md-4 col-form-label" style="text-align: left;">Fix Cost</label>
-                                <div class="col-md-8 p-0">
-                                    <input type="text" id="fixed_cost" name="fixed_cost" class="form-control input-full rupiah" placeholder="" value="0" required data-parsley-errors-messages-disabled>
-                                </div>
+                              <label class="col-md-4 col-form-label" style="text-align: left;">Fix Cost</label>
+                              <div class="col-md-8 p-0">
+                                <input type="text" id="fixed_cost" name="fixed_cost" class="form-control input-full rupiah" placeholder="" value="0" required data-parsley-errors-messages-disabled>
+                              </div>
                             </div>
                             <div class="form-group form-inline hidden">
-                                <label class="col-md-4 col-form-label" style="text-align: left;">Laba</label>
-                                <div class="col-md-8 p-0">
-                                    <input type="text" id="laba" name="laba" class="form-control input-full rupiah" placeholder="" value="0" required data-parsley-errors-messages-disabled>
-                                </div>
+                              <label class="col-md-4 col-form-label" style="text-align: left;">DSC Cost</label>
+                              <div class="col-md-8 p-0">
+                                <input type="text" id="dsc_cost" name="dsc_cost" class="form-control input-full rupiah" placeholder="" value="0" required data-parsley-errors-messages-disabled>
+                              </div>
                             </div>
                             <div class="form-group form-inline hidden">
-                                <label class="col-md-4 col-form-label" style="text-align: left;">Jasa Medis</label>
-                                <div class="col-md-8 p-0">
-                                    <input type="text" id="jasa_medis" name="jasa_medis" class="form-control input-full rupiah" placeholder="" value="0" required data-parsley-errors-messages-disabled>
-                                </div>
+                              <label class="col-md-4 col-form-label" style="text-align: left;">Lab Cost</label>
+                              <div class="col-md-8 p-0">
+                                <input type="text" id="lab_cost" name="lab_cost" class="form-control input-full rupiah" placeholder="" value="0" required data-parsley-errors-messages-disabled>
+                              </div>
+                            </div>
+                            <div class="form-group form-inline hidden">
+                              <label class="col-md-4 col-form-label" style="text-align: left;">Laba</label>
+                              <div class="col-md-8 p-0">
+                                <input type="text" id="laba" name="laba" class="form-control input-full rupiah" placeholder="" value="0" required data-parsley-errors-messages-disabled>
+                              </div>
+                            </div>
+                            <div class="form-group form-inline hidden">
+                              <label class="col-md-4 col-form-label" style="text-align: left;">Jasa Medis</label>
+                              <div class="col-md-8 p-0">
+                                <input type="text" id="jasa_medis" name="jasa_medis" class="form-control input-full rupiah" placeholder="" value="0" required data-parsley-errors-messages-disabled>
+                              </div>
                             </div>
                             <div class="form-group form-inline">
-                                <label class="col-md-4 col-form-label" style="text-align: left;">Tarif Awal</label>
-                                <div class="col-md-8 p-0">
-                                    <input type="text" id="tarif_awal" name="tarif_awal" class="form-control input-full rupiah readonly" placeholder="" value="0" disabled required data-parsley-errors-messages-disabled>
-                                </div>
+                              <label class="col-md-4 col-form-label" style="text-align: left;">Tarif Awal</label>
+                              <div class="col-md-8 p-0">
+                                <input type="text" id="tarif_awal" name="tarif_awal" class="form-control input-full rupiah readonly" placeholder="" value="0" disabled required data-parsley-errors-messages-disabled>
+                              </div>
                             </div>
                             <div class="form-group form-inline">
-                                <label class="col-md-4 col-form-label" style="text-align: left;">Diskon RSIGM</label>
-                                <div class="col-md-3 col-4 pl-0 pr-2">
-                                    <div class="input-group">
-                                        <input type="text" id="diskon_rsigm_pr" name="diskon_rsigm_pr" class="form-control rupiah" placeholder="" value="0" onkeyup="hitungDiskonEdit('rsigm', 'persen');">
-                                        <div class="input-group-append">
-                                            <span class="input-group-text">%</span>
-                                        </div>
-                                    </div>
+                              <label class="col-md-4 col-form-label" style="text-align: left;">Diskon RSIGM</label>
+                              <div class="col-md-3 col-4 pl-0 pr-2">
+                                <div class="input-group">
+                                  <input type="text" id="diskon_rsigm_pr" name="diskon_rsigm_pr" class="form-control rupiah" placeholder="" value="0" onkeyup="hitungDiskonEdit('rsigm', 'persen');">
+                                  <div class="input-group-append">
+                                    <span class="input-group-text">%</span>
+                                  </div>
                                 </div>
-                                <div class="col-md-5 col-8 pl-2 pr-0">
-                                    <input type="text" id="diskon_rsigm_rp" name="diskon_rsigm_rp" class="form-control input-full rupiah" placeholder="" value="0" onkeyup="hitungDiskonEdit('rsigm', 'rupiah');" required data-parsley-errors-messages-disabled>
-                                </div>
+                              </div>
+                              <div class="col-md-5 col-8 pl-2 pr-0">
+                                <input type="text" id="diskon_rsigm_rp" name="diskon_rsigm_rp" class="form-control input-full rupiah" placeholder="" value="0" onkeyup="hitungDiskonEdit('rsigm', 'rupiah');" required data-parsley-errors-messages-disabled>
+                              </div>
                             </div>
                             <div class="form-group form-inline">
-                                <label class="col-md-4 col-form-label" style="text-align: left;">Diskon Jasa Medis</label>
-                                <div class="col-md-3 col-4 pl-0 pr-2">
-                                    <div class="input-group">
-                                        <input type="text" id="diskon_jasa_medis_pr" name="diskon_jasa_medis_pr" class="form-control rupiah" placeholder="" value="0" onkeyup="hitungDiskonEdit('jasa_medis', 'persen');">
-                                        <div class="input-group-append">
-                                            <span class="input-group-text">%</span>
-                                        </div>
-                                    </div>
+                              <label class="col-md-4 col-form-label" style="text-align: left;">Diskon Jasa Medis</label>
+                              <div class="col-md-3 col-4 pl-0 pr-2">
+                                <div class="input-group">
+                                  <input type="text" id="diskon_jasa_medis_pr" name="diskon_jasa_medis_pr" class="form-control rupiah" placeholder="" value="0" onkeyup="hitungDiskonEdit('jasa_medis', 'persen');">
+                                  <div class="input-group-append">
+                                    <span class="input-group-text">%</span>
+                                  </div>
                                 </div>
-                                <div class="col-md-5 col-8 pl-2 pr-0">
-                                    <input type="text" id="diskon_jasa_medis_rp" name="diskon_jasa_medis_rp"  class="form-control input-full rupiah" placeholder="" value="0" onkeyup="hitungDiskonEdit('jasa_medis', 'rupiah');" required data-parsley-errors-messages-disabled>
-                                </div>
+                              </div>
+                              <div class="col-md-5 col-8 pl-2 pr-0">
+                                <input type="text" id="diskon_jasa_medis_rp" name="diskon_jasa_medis_rp"  class="form-control input-full rupiah" placeholder="" value="0" onkeyup="hitungDiskonEdit('jasa_medis', 'rupiah');" required data-parsley-errors-messages-disabled>
+                              </div>
                             </div>
                             <div class="form-group form-inline">
-                                <label class="col-md-4 col-form-label" style="text-align: left;">Tarif Akhir</label>
-                                <div class="col-md-8 p-0">
-                                    <input type="text" id="tarif_akhir" name="tarif_akhir" class="form-control input-full rupiah readonly" placeholder="" value="0" disabled required data-parsley-errors-messages-disabled>
-                                </div>
+                              <label class="col-md-4 col-form-label" style="text-align: left;">Tarif Akhir</label>
+                              <div class="col-md-8 p-0">
+                                <input type="text" id="tarif_akhir" name="tarif_akhir" class="form-control input-full rupiah readonly" placeholder="" value="0" disabled required data-parsley-errors-messages-disabled>
+                              </div>
                             </div>
                             <div class="form-group form-inline">
-                                <label class="col-md-4 col-form-label" style="text-align: left;">Tarif Pembulatan</label>
-                                <div class="col-md-8 p-0">
-                                    <input type="text" id="tarif_pembulatan" name="tarif_pembulatan" class="form-control input-full rupiah readonly" placeholder="" value="0" disabled required data-parsley-errors-messages-disabled>
-                                </div>
+                              <label class="col-md-4 col-form-label" style="text-align: left;">Tarif Pembulatan</label>
+                              <div class="col-md-8 p-0">
+                                <input type="text" id="tarif_pembulatan" name="tarif_pembulatan" class="form-control input-full rupiah readonly" placeholder="" value="0" disabled required data-parsley-errors-messages-disabled>
+                              </div>
                             </div>
                             <div class="form-group form-inline">
-                                <label class="col-md-4 col-form-label" style="text-align: left;">Jumlah</label>
-                                <div class="col-md-8 p-0">
-                                    <input type="text" id="jumlah" name="jumlah" class="form-control input-full readonly text-right" placeholder="" value="0" disabled required data-parsley-errors-messages-disabled>
-                                </div>
+                              <label class="col-md-4 col-form-label" style="text-align: left;">Jumlah</label>
+                              <div class="col-md-8 p-0">
+                                <input type="text" id="jumlah" name="jumlah" class="form-control input-full readonly text-right" placeholder="" value="0" disabled required data-parsley-errors-messages-disabled>
+                              </div>
                             </div>
                             <div class="form-group form-inline">
-                                <label class="col-md-4 col-form-label" style="text-align: left;">Total Tarif</label>
-                                <div class="col-md-8 p-0">
-                                    <input type="text" id="total_tarif" name="total_tarif" class="form-control input-full rupiah readonly" placeholder="" value="0" disabled required data-parsley-errors-messages-disabled>
-                                </div>
+                              <label class="col-md-4 col-form-label" style="text-align: left;">Total Tarif</label>
+                              <div class="col-md-8 p-0">
+                                <input type="text" id="total_tarif" name="total_tarif" class="form-control input-full rupiah readonly" placeholder="" value="0" disabled required data-parsley-errors-messages-disabled>
+                              </div>
                             </div>
                         </div>
                     </div>
@@ -801,10 +779,12 @@
                     $('#kode_tindakan').val(response.data.kode_tindakan);
                     $('#nama_tindakan').val(response.data.nama_tindakan);
                     $('#variable_cost').val(numeral(parseInt(response.data.variable_cost)).format());
+                    $('#dsc_cost').val(numeral(parseInt(response.data.dsc_cost)).format());
+                    $('#lab_cost').val(numeral(parseInt(response.data.lab_cost)).format());
                     $('#fixed_cost').val(numeral(parseInt(response.data.fixed_cost)).format());
                     $('#laba').val(numeral(parseInt(response.data.laba)).format());
                     $('#jasa_medis').val(numeral(parseInt(response.data.jasa_medis)).format());
-                    $('#tarif_awal').val(numeral(parseInt(response.data.harga_jual) + parseInt(response.data.jasa_medis)).format());
+                    $('#tarif_awal').val(numeral(parseInt(response.data.harga_jual) + parseInt(response.data.jasa_medis) + parseInt(response.data.lab_cost)).format());
                     $('#diskon_rsigm_pr').val(numeral(parseInt(response.data.diskon_laba_pr)).format());
                     $('#diskon_rsigm_rp').val(numeral(parseInt(response.data.diskon_laba_rp)).format());
                     $('#diskon_jasa_medis_pr').val(numeral(parseInt(response.data.diskon_jasa_medis_pr)).format());
@@ -836,11 +816,13 @@
             // jenis_diskon = rsigm/jasa_medis;
             // tipe_diskon = persen/rupiah;
             var variable_cost = numeral($('#variable_cost').val()).value();
+            var dsc_cost = numeral($('#dsc_cost').val()).value();
             var fixed_cost = numeral($('#fixed_cost').val()).value();
-            var total_cost = variable_cost + fixed_cost;
+            var total_cost = variable_cost + fixed_cost + dsc_cost;
+            var lab_cost = numeral($('#lab_cost').val()).value();
             var laba = numeral($('#laba').val()).value();
             var jasa_medis = numeral($('#jasa_medis').val()).value();
-            var total_tarif_awal = variable_cost + fixed_cost + laba + jasa_medis;
+            var total_tarif_awal = variable_cost + fixed_cost + dsc_cost + lab_cost + laba + jasa_medis;
             $('#tarif_awal').val(numeral(total_tarif_awal).format());
 
             if (jenis_diskon=='rsigm') {
@@ -866,7 +848,7 @@
                     $('#diskon_jasa_medis_pr').val(numeral(diskon_jasa_medis_pr).format());
                 }
             }
-            var total_tarif_akhir = variable_cost + fixed_cost + laba + jasa_medis - diskon_rsigm_rp - diskon_jasa_medis_rp;
+            var total_tarif_akhir = variable_cost + fixed_cost + dsc_cost + lab_cost + laba + jasa_medis - diskon_rsigm_rp - diskon_jasa_medis_rp;
             var tarif_pembulatan = Math.ceil(total_tarif_akhir / 1000) * 1000;
             var jumlah = numeral($('#jumlah').val()).value();
             var total_tarif = jumlah * tarif_pembulatan;
