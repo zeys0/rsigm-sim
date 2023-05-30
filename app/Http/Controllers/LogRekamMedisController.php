@@ -544,6 +544,19 @@ class LogRekamMedisController extends Controller
                 }
             )
             ->addColumn(
+                'indikator_mutu_checklist',
+                function ($data) {
+                    $dentalRepo = new LogLabDentalRepository();
+                    $isIndikatorChecked = $dentalRepo->getIndikatorMutuChecklist($data);
+                    return '<div class="form-group form-check">
+                        <label class="mb-0 text-center">
+                        <input id="indikator_mutu_check_'. $data->id .'" onChange="updateIndikatorMutuChecklist('. $data->id .')" type="checkbox" class="form-check-input" '. ($isIndikatorChecked ? 'checked="checked"' : '') .'>
+                        <span class="form-check-sign"></span>
+                        </label>
+                    </div>';
+                }
+            )
+            ->addColumn(
                 'masuk',
                 function ($data) {
                     $dentalRepo = new LogLabDentalRepository();
@@ -601,7 +614,7 @@ class LogRekamMedisController extends Controller
                 }
             )
             ->addIndexColumn()
-            ->rawColumns(['action'])
+            ->rawColumns(['action', 'indikator_mutu_checklist'])
             ->make(true);
     }
 
@@ -803,4 +816,12 @@ class LogRekamMedisController extends Controller
         return DB::select($sintaxQuery);
     }
 
+    public function updateCheckIndikatorMutu(Request $request, LogLabDentalRepository $logLabDentalRepository)
+    {
+        $update = $logLabDentalRepository->updateCheckIndikatorMutu($request->id, $request->condition);
+        return response()->json([
+            'status' => $update ? true : false,
+            'message' => $update ? 'Berhasil mengubah data indikator mutu' : 'Gagal mengubah data indikator mutu'
+        ]);
+    }
 }
