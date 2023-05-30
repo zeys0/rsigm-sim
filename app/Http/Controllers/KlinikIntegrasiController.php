@@ -74,6 +74,13 @@ class KlinikIntegrasiController extends Controller
      */
     public function update(Request $request, KlinikIntegrasiService $klinikIntegrasiService)
     {
+        if (!$klinikIntegrasiService->validate($request)) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Simpan data gagal. Pengguna tidak diizinkan mengubah data persetujuan'
+            ]);
+        }
+        $request = $klinikIntegrasiService->validateRequestPersetujuan($request);
         return $klinikIntegrasiService->update($request);
     }
 
