@@ -694,8 +694,7 @@ class LogRekamMedisController extends Controller
             $sheet->setCellValue('H' . $row, $content->no_rm)->getStyle('H' . $row)->getAlignment()->setHorizontal('center');
             $sheet->setCellValue('I' . $row, $content->masuk)->getStyle('I' . $row)->getAlignment()->setHorizontal('center');
             $sheet->setCellValue('J' . $row, $content->jadi)->getStyle('J' . $row)->getAlignment()->setHorizontal('center');
-            // $sheet->setCellValue('K' . $row, $content->indikator_mutu)->getStyle('K' . $row)->getAlignment()->setHorizontal('center');
-            $sheet->setCellValue('K' . $row, '')->getStyle('K' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('K' . $row, $content->indikator_mutu_checklist ? '✓' : '')->getStyle('K' . $row)->getAlignment()->setHorizontal('center');
             $sheet->setCellValue('L' . $row, $content->harga)->getStyle('L' . $row)->getAlignment()->setHorizontal('center');
 
             $sheet->getStyle('A' . $row)->applyFromArray($setStyle);
@@ -708,10 +707,7 @@ class LogRekamMedisController extends Controller
             $sheet->getStyle('H' . $row)->applyFromArray($setStyle);
             $sheet->getStyle('I' . $row)->applyFromArray($setStyle);
             $sheet->getStyle('J' . $row)->applyFromArray($setStyle);
-            $sheet->getStyle('K' . $row)->applyFromArray(array_merge($setStyle, ['fill' => [
-                'fillType' => Fill::FILL_SOLID,
-                'startColor' => ['argb' => $content->indikator_mutu_checklist ? '5ac43b' : 'e71821']
-            ]]));
+            $sheet->getStyle('K' . $row)->applyFromArray($setStyle);
             $sheet->getStyle('L' . $row)->applyFromArray($setStyle);
             $number++;
         }
