@@ -25,6 +25,7 @@ use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use PhpOffice\PhpSpreadsheet\Style\Border;
+use PhpOffice\PhpSpreadsheet\Style\Fill;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 class LogRekamMedisController extends Controller
@@ -544,6 +545,19 @@ class LogRekamMedisController extends Controller
                 }
             )
             ->addColumn(
+                'indikator_mutu_checklist',
+                function ($data) {
+                    $dentalRepo = new LogLabDentalRepository();
+                    $isIndikatorChecked = $dentalRepo->getIndikatorMutuChecklist($data);
+                    return '<div class="form-group form-check">
+                        <label class="mb-0 text-center">
+                        <input id="indikator_mutu_check_'. $data->id .'" onChange="updateIndikatorMutuChecklist('. $data->id .')" type="checkbox" class="form-check-input" '. ($isIndikatorChecked ? 'checked="checked"' : '') .'>
+                        <span class="form-check-sign"></span>
+                        </label>
+                    </div>';
+                }
+            )
+            ->addColumn(
                 'masuk',
                 function ($data) {
                     $dentalRepo = new LogLabDentalRepository();
@@ -601,7 +615,7 @@ class LogRekamMedisController extends Controller
                 }
             )
             ->addIndexColumn()
-            ->rawColumns(['action'])
+            ->rawColumns(['action', 'indikator_mutu_checklist'])
             ->make(true);
     }
 
@@ -680,7 +694,7 @@ class LogRekamMedisController extends Controller
             $sheet->setCellValue('H' . $row, $content->no_rm)->getStyle('H' . $row)->getAlignment()->setHorizontal('center');
             $sheet->setCellValue('I' . $row, $content->masuk)->getStyle('I' . $row)->getAlignment()->setHorizontal('center');
             $sheet->setCellValue('J' . $row, $content->jadi)->getStyle('J' . $row)->getAlignment()->setHorizontal('center');
-            $sheet->setCellValue('K' . $row, $content->indikator_mutu)->getStyle('K' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('K' . $row, $content->indikator_mutu_checklist ? '✓' : '')->getStyle('K' . $row)->getAlignment()->setHorizontal('center');
             $sheet->setCellValue('L' . $row, $content->harga)->getStyle('L' . $row)->getAlignment()->setHorizontal('center');
 
             $sheet->getStyle('A' . $row)->applyFromArray($setStyle);
@@ -803,4 +817,12 @@ class LogRekamMedisController extends Controller
         return DB::select($sintaxQuery);
     }
 
+    public function updateCheckIndikatorMutu(Request $request, LogLabDentalRepository $logLabDentalRepository)
+    {
+        $update = $logLabDentalRepository->updateCheckIndikatorMutu($request->id, $request->condition);
+        return response()->json([
+            'status' => $update ? true : false,
+            'message' => $update ? 'Berhasil mengubah data indikator mutu' : 'Gagal mengubah data indikator mutu'
+        ]);
+    }
 }

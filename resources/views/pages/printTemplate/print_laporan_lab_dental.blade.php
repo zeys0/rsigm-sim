@@ -137,7 +137,9 @@
             {{ $detail->jadi}}
           </td>
           <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:30px; padding: 5px;">
-            {{ $detail->indikator_mutu }}
+            @if($detail->indikator_mutu_checklist)
+            <img src="images/check.png" alt="Checked">
+            @endif
           </td>
           <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:110px; padding: 5px;">
             {{ $detail->harga }}
