@@ -136,8 +136,10 @@
           <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px; padding: 5px;">
             {{ $detail->jadi}}
           </td>
-          <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:30px; padding: 5px; background: {{ $detail->indikator_mutu_checklist ? '#5ac43b' : '#e71821' }}">
-            <!-- {{ $detail->indikator_mutu }} -->
+          <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:30px; padding: 5px;">
+            @if($detail->indikator_mutu_checklist)
+            <img src="images/check.png" alt="Checked">
+            @endif
           </td>
           <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:110px; padding: 5px;">
             {{ $detail->harga }}
