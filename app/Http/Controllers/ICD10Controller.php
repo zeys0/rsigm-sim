@@ -132,4 +132,23 @@ class ICD10Controller extends Controller
             ->addIndexColumn()
             ->make(true);
     }
+
+    public function getIcd10Data(Request $request)
+    {
+        $data = [];
+        $data = MasterIcd10::select('id', 'nama_icd10', 'kode_icd10')
+            ->where('nama_icd10', 'like', "%$request->q%")
+            ->orWhere('kode_icd10', 'like', "%$request->q%")
+            ->offset(0)
+            ->limit($request->page)
+            ->orderBy('kode_icd10', 'asc')
+            ->get()->toArray();
+        foreach ($data as $item) {
+            $data[] = [
+                'id' => $item['id'] . '|' . $item['kode_icd10'] . '|' . $item['nama_icd10'],
+                'text' => $item['kode_icd10'] . ' - ' . $item['nama_icd10'],
+            ];
+        }
+        return response()->json($data);
+    }
 }
