@@ -229,7 +229,7 @@
                       { data: 'no_rm', class: 'text-center nowrap', width: '100px' },
                       { data: 'masuk', class: 'text-center nowrap', width: '150px' },
                       { data: 'jadi', class: 'text-center nowrap', width: 'max-content' },
-                      { data: 'indikator_mutu', class: 'text-center nowrap', width: '110px' },
+                      { data: 'indikator_mutu_checklist', class: 'text-center' },
                       { data: 'harga', class: 'text-center nowrap', width: '100px' }
 
                   ],
@@ -242,8 +242,6 @@
 
 
             }
-
-
 
             function exportExcel() {
                 var tanggal_awal  = $('#tanggal_awal').val();
@@ -265,6 +263,35 @@
 
                 window.open ('{{ url("logRekamMedis/print/pdf/logrekamMedis?") }}' +
                 'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&nama_laporan=' + nama_laporan, '_blank');
+            }
+
+            function updateIndikatorMutuChecklist(id) {
+              const condition = $('#indikator_mutu_check_' + id).is(':checked') ? "on" : "off";
+              $.ajax({
+                headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+                url: "{{ action('LogRekamMedisController@updateCheckIndikatorMutu') }}",
+                method: 'POST',
+                data: {
+                  'id': id,
+                  'condition': condition
+                },
+                success: function (data) {
+                  swal({
+                    title: data.message,
+                    type: data.status ? "success" : "error",
+                    icon: data.status ? "success" : "error",
+                  }).then((Confirm) => {
+                    window.location.reload();
+                  })
+                },
+                error: function ($data) {
+                  swal({
+                    title: "Gagal merubah data indikator mutu",
+                    type: "error",
+                    icon: "error",
+                  })
+                }
+              })
             }
 
         </script>
