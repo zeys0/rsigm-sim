@@ -136,8 +136,8 @@
           <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px; padding: 5px;">
             {{ $detail->jadi}}
           </td>
-          <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:30px; padding: 5px;">
-            {{ $detail->indikator_mutu }}
+          <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:30px; padding: 5px; background: {{ $detail->indikator_mutu_checklist ? '#5ac43b' : '#e71821' }}">
+            <!-- {{ $detail->indikator_mutu }} -->
           </td>
           <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:110px; padding: 5px;">
             {{ $detail->harga }}
