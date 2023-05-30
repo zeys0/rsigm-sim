@@ -182,6 +182,7 @@ class LogLabDentalRepository implements LogRepository
             $content->masuk = $this->getMasuk($content);
             $content->jadi = $this->getJadi($content);
             $content->indikator_mutu = $this->getIndikatorMutu($content);
+            $content->indikator_mutu_checklist = $this->getIndikatorMutuChecklist($content);
             $content->harga = $this->getHarga($content);
         }
 
