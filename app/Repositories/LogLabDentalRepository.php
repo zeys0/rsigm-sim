@@ -285,7 +285,7 @@ class LogLabDentalRepository implements LogRepository
             'lab-dental-orthodontik-lepasan' => 7,
             'lab-dental-gigi-tiruan-cekat' => 5
         ];
-        $validRegulerDay = $timeInDays[$information['master_form']] ?? 0;
+        $validRegulerDay = isset($information['master_form']) ? $timeInDays[$information['master_form']] :  0;
 
         if (isset($information['custom_check_indikator_mutu']) && isset($information['custom_check_indikator_mutu_value'])) {
             return $information['custom_check_indikator_mutu_value'] == "on";
