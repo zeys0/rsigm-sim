@@ -15,7 +15,7 @@ services:
             - MYSQL_PASSWORD=rsigm-pass21
         ports: 
             - 6033:3306
-        command: --default-authentication-plugin=mysql_native_password
+        command: ['sql_mode=STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION',' --default-authentication-plugin=mysql_native_password']
     php-apache:
         build: docker/apache
         container_name: rsigm-php-apache

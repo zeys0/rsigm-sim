@@ -140,7 +140,7 @@ class TindakanController extends Controller
                                 <div class="p-1">Rp. ' . number_format($harga->lab_cost, 0, ",", ".") . '</div>
                             </div>
                             <div class="d-flex justify-content-between" style="border-bottom: solid 1px #dcd6d6;">
-                                <div class="p-1">Lab Cost :</div>
+                                <div class="p-1">Lab Dental Cost :</div>
                                 <div class="p-1">Rp. ' . number_format($harga->lab_cost, 0, ",", ".") . '</div>
                             </div>
                             <div class="d-flex justify-content-between">

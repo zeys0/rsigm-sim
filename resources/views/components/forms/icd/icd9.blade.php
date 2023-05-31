@@ -1,11 +1,7 @@
 <div class="form-group form-inline form-check mb-3">
   <label class="col-md-4 col-form-label" style="text-align: left;">{{ $label ?? 'ICD9' }}@if($required)<span class="text-danger" style="margin-left: 5px;">*</span>@endif</label>
   <div class="col-md-8">
-    <select id="icd9select" name="icd9select" class="form-control select2" style="width: 100%" data-parsley-errors-messages-disabled>
-      <option value="">Select an options</option>
-      @foreach($dataIcd9 as $icd9)
-      <option value="{{ $icd9->id }}|{{ $icd9->kode_icd9 }}|{{ $icd9->nama_icd9 }}">{{ $icd9->nama_icd9 }}</option>
-      @endforeach
+    <select id="icd9select" name="icd9select" class="form-control" style="width: 100%" data-parsley-errors-messages-disabled>
     </select>
   </div>
 </div>
@@ -50,6 +46,29 @@
 <script>
   $(document).ready(function() {
     checkIfTableIcd9Empty();
+    $('#icd9select').select2({
+      ajax: {
+        url: '{{ url("dataIcd/getIcd9") }}',
+        dataType: 'json',
+        type: 'GET',
+        delay: 500,
+        data: function (params) {
+          return {
+            q: params.term,
+            page: params.page || 30
+          };
+        },
+        processResults: function (data, params) {
+          return {
+            results: data
+          }
+        },
+        cache: true
+      },
+      placeholder: "Pilih ICD9",
+      minimumInputLength: 2,
+      allowClear: true
+    });
   })
 
   $('#icd9select').on('change', function () {
@@ -69,6 +88,7 @@
         <td width="20px" style="vertical-align: middle !important"><button class="btn btn-danger btn-xs" onclick="removeIcd9('${val[1]}')"><i class="fas fa-trash"></i></button></td>
       </tr>`
     $('#tableicd9data').append(element);
+    $('#icd9select').val(null);
   })
 
   function removeIcd9(code) {

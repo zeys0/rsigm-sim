@@ -69,7 +69,8 @@
             'checkboxEtcName' => $formItem['checkboxEtcName'] ?? null,
             'multiple'        => $formItem['multiple'] ?? null,
             'class'           => $formItem['class'] ?? null,
-            'src'           => $formItem['src'] ?? null
+            'src'             => $formItem['src'] ?? null,
+            'notAllowed'      => $formItem['notAllowed'] ?? null
           ]
         )
     @endswitch

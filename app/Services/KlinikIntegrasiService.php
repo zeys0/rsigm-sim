@@ -380,4 +380,42 @@ class KlinikIntegrasiService
 
         return response()->json($response);
     }
+
+    public function validate($request)
+    {
+        // Masukan role yang tidak bisa update persetujuan
+        $notAllowed = ["Mahasiswa"];
+        $information = array_filter($request->all());
+        if (in_array(Auth()->user()->tipe, $notAllowed)) {
+            if (
+                isset($information['persetujuan_klinik_integrasi_tidak_setuju']) ||
+                isset($information['persetujuan_klinik_integrasi_ok1']) ||
+                isset($information['persetujuan_klinik_integrasi_ok2'])
+            ) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public function validateRequestPersetujuan($request)
+    {
+        // Masukan role yang tidak bisa update persetujuan
+        $notAllowed = ["Mahasiswa"];
+        $oldData = $this->logKlinikIntegrasiRepository->get($request->spesialis_id);
+        $oldData = json_decode($oldData->information);
+        if (in_array(Auth()->user()->tipe, $notAllowed)) {
+            if (isset($oldData->persetujuan_klinik_integrasi_tidak_setuju)) {
+                $request['persetujuan_klinik_integrasi_tidak_setuju'] = $oldData->persetujuan_klinik_integrasi_tidak_setuju;
+            }
+            if (isset($oldData->persetujuan_klinik_integrasi_ok1)) {
+                $request['persetujuan_klinik_integrasi_ok1'] = $oldData->persetujuan_klinik_integrasi_ok1;
+            }
+            if (isset($oldData->persetujuan_klinik_integrasi_ok2)) {
+                $request['persetujuan_klinik_integrasi_ok2'] = $oldData->persetujuan_klinik_integrasi_ok2;
+            }
+        }
+        return $request;
+    }
+
 }

@@ -12,6 +12,9 @@
     @endphp
     <label class="form-check-label float-left col-12 row" style="{{ $customStyle }}">
       <input
+        @if($notAllowed !== null && in_array(Auth()->user()->tipe, $notAllowed))
+        disabled
+        @endif
         type="checkbox"
         id="{{ $option['name'] }}"
         name="{{ $option['name'] }}"
@@ -24,6 +27,9 @@
   @endforeach
   @if (isset($checkboxEtcName))
     <input
+      @if($notAllowed !== null && in_array(Auth()->user()->tipe, $notAllowed))
+      disabled
+      @endif
       type="text"
       id="{{ $checkboxEtcName }}"
       name="{{ $checkboxEtcName }}"
