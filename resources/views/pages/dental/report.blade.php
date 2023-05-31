@@ -85,6 +85,14 @@
                                     </span>
                                 </div>
                             </div>
+                            <div class="form-group">
+                              <label for="indikator_mutu" class="form-label" style="text-align: left;">Indikator Mutu</label>
+                              <select name="indikator_mutu_filter" id="indikator_mutu_filter" class="form-control">
+                                <option value="all">Semua</option>
+                                <option value="checked">Ter-checklist</option>
+                                <option value="unchecked">Tidak Ter-checklist</option>
+                              </select>
+                            </div>
                             <!-- <div class="form-group">
                                 <label for="filter" class="form-label" style="text-align: left;">Filter Pasien</label>
                                 <select id="filter_pasien" name="filter_pasien"
@@ -215,7 +223,8 @@
                           'unit_id': 6,
                           'tanggal_awal': $('#tanggal_awal').val(),
                           'tanggal_akhir': $('#tanggal_akhir').val(),
-                          'status_finalisasi': 'Done'
+                          'status_finalisasi': 'Done',
+                          'indikator_mutu_filter': $('#indikator_mutu_filter').val()
                       },
                   },
                   columns: [
