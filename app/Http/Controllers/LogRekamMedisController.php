@@ -153,7 +153,8 @@ class LogRekamMedisController extends Controller
     public function update(
         Request $request,
         LogTindakanRepository $logTindakanRepository,
-        OdontogramService $odontogramService
+        OdontogramService $odontogramService,
+        LogLabDentalRepository $logLabDentalRepository
     )
     {
         // Note : UnitID (6) adalah Lab. Dental dimana tidak ada DokterID
@@ -199,10 +200,14 @@ class LogRekamMedisController extends Controller
                         ]
                     );
                     if($request->unit_id == 6) {
+                        $isIndikatorChecked = $logLabDentalRepository->getIndikatorMutuChecklist((object) ['information' => json_encode($information)]);
+                        $information['custom_check_indikator_mutu'] = false;
+                        $information['custom_check_indikator_mutu_value'] = $isIndikatorChecked ? "on" : "off";
                         LogRekamMedis::where('id', $request->rekam_medis_id)
-                        ->update(
-                            [
-                                'tanggal_selesai'   => date('Y-m-d H:i:s')
+                            ->update(
+                                [
+                                    'tanggal_selesai'   => date('Y-m-d H:i:s'),
+                                    'information' => json_encode($information)
                             ]
                         );
                     }
@@ -730,6 +735,12 @@ class LogRekamMedisController extends Controller
     }
 
     public function getDataReport($request) {
+        $conditionWithIndikatorMutu = '';
+        if (isset($request->indikator_mutu_filter) && $request->indikator_mutu_filter !== 'all') {
+            $value = $request->indikator_mutu_filter === 'checked' ? "on" : "off";
+            $conditionWithIndikatorMutu = '(log_rekam_medis.information LIKE \'%"custom_check_indikator_mutu_value":"' . $value . '"%\')';
+        }
+
         if (isset($request->tanggal_awal) && isset($request->tanggal_akhir)) {
             $tanggal_awal = date('Y-m-d', strtotime($request->tanggal_awal));
             $tanggal_akhir = date('Y-m-d', strtotime($request->tanggal_akhir));
@@ -755,7 +766,7 @@ class LogRekamMedisController extends Controller
                                     ON log_pendaftaran.id = li.log_pendaftaran_id
                                 LEFT JOIN pasien ON log_rekam_medis.pasien_id=pasien.id
                             WHERE
-                                log_rekam_medis.unit_id = $request->unit_id AND LEFT(log_rekam_medis.created_at, 10)>='$tanggal_awal' AND LEFT(log_rekam_medis.created_at, 10)<='$tanggal_akhir';";
+                                log_rekam_medis.unit_id = $request->unit_id AND LEFT(log_rekam_medis.created_at, 10)>='$tanggal_awal' AND LEFT(log_rekam_medis.created_at, 10)<='$tanggal_akhir'" . ($conditionWithIndikatorMutu !== '' ? " AND $conditionWithIndikatorMutu" : "") . ";";
         } else {
             $sintaxQuery = "SELECT
                                 log_rekam_medis.id, log_pendaftaran.nomor_pendaftaran, log_pendaftaran.pasien_type,
@@ -779,7 +790,7 @@ class LogRekamMedisController extends Controller
                                     ON log_pendaftaran.id = li.log_pendaftaran_id
                                 LEFT JOIN pasien ON log_rekam_medis.pasien_id=pasien.id
                             WHERE
-                                log_rekam_medis.unit_id = $request->unit_id";
+                                log_rekam_medis.unit_id = $request->unit_id" . ($conditionWithIndikatorMutu !== '' ? " AND $conditionWithIndikatorMutu" : "") . ";";
         }
 
         return DB::select($sintaxQuery);
