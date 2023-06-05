@@ -106,6 +106,7 @@ Route::group(
         Route::get('pendaftaran/billing/cetakPdf', 'BillingController@cetakBilling');
         Route::get('getDiagnosaDetail/{id}', 'DiagnosaController@dataDetail');
         Route::get('getTindakanDetail/{id}', 'TindakanController@dataDetail');
+        Route::get('getTarifDetail/{id}', 'TindakanController@dataTarifDetail');
 
         Route::prefix('dataIcd')->group(
             function () {
@@ -303,7 +304,7 @@ Route::group(
                                 Route::post('create', 'TindakanController@create');
                                 Route::post('delete', 'TindakanController@delete');
                                 Route::post('hapus', 'TindakanController@hapus');
-                                Route::get('data', 'TindakanController@data');
+                                Route::post('data', 'TindakanController@data');
                                 Route::get('data-tarif', 'TindakanController@dataTarif');
                                 Route::get('lab', 'TindakanController@lab');
                                 Route::get('lab/data', 'TindakanController@labData');
