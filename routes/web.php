@@ -300,6 +300,7 @@ Route::group(
                                 Route::get('/', 'TindakanController@umum');
                                 Route::get('gizi', 'TindakanController@gizi');
                                 Route::get('rawatinap', 'TindakanController@rawatInap');
+                                Route::get('teknikRadiologi', 'TindakanController@teknikRadiologi');
                                 Route::post('update', 'TindakanController@update');
                                 Route::post('create', 'TindakanController@create');
                                 Route::post('delete', 'TindakanController@delete');
@@ -410,11 +411,9 @@ Route::group(
                         Route::prefix('dokterEksternal')->group(
                             function () {
                                 Route::get('/', 'DokterEksternalController@index');
-                                // Route::post('store', 'DokterEksternalController@store');
                                 Route::post('data', 'DokterEksternalController@data');
                                 Route::delete('delete/{id}', 'DokterEksternalController@delete');
                                 Route::post('update/{id}', 'DokterEksternalController@update');
-                                // Route::get('get_list', 'DokterEksternalController@getList');
                             }
                         );
 
@@ -432,11 +431,9 @@ Route::group(
                         Route::prefix('faskesEksternal')->group(
                             function () {
                                 Route::get('/', 'FaskesEksternalController@index');
-                                // Route::post('store', 'FaskesEksternalController@store');
                                 Route::post('data', 'FaskesEksternalController@data');
                                 Route::post('update/{id}', 'FaskesEksternalController@update');
                                 Route::delete('delete/{id}', 'FaskesEksternalController@delete');
-                                // Route::get('get_list', 'FaskesEksternalController@getList');
                             }
                         );
 
@@ -822,25 +819,8 @@ Route::group(
                 Route::post('store', 'KlinikIntegrasiController@getLogKlinikIntegrasi');
                 Route::post('update', 'KlinikIntegrasiController@update');
                 Route::post('delete_resep', 'KlinikIntegrasiController@deleteResep');
-
-                // Route::get('report', 'KlinikIntegrasiController@report');
-                // Route::post('list', 'KlinikIntegrasiController@list');
-                // Route::post('list-antrian', 'KlinikIntegrasiController@listAntrian');
-                // Route::post('deleteImage', 'KlinikIntegrasiController@deleteImage');
-                // Route::get('print/excel', 'MasterPrintLaporanController@lapRadiologiToExcel');
-                // Route::get('print/pdf', 'MasterPrintLaporanController@lapRadiologiToPdf');
-                // Route::get('{id}', 'KlinikIntegrasiController@show');
             }
         );
-
-        // Route::prefix('labDental')->group(
-        //     function () {
-        //         Route::get('', 'LabDentalController@index');
-        //         Route::post('store', 'LabDentalController@getLogLabDental');
-        //         Route::post('update', 'LabDentalController@update');
-        //         Route::post('delete_resep', 'LabDentalController@deleteResep');
-        //     }
-        // );
 
         Route::group(
             ['prefix' => 'dgm'],
@@ -949,8 +929,6 @@ Route::group(
                     function () {
                         Route::get('form/{idPendaftaran}/{noSep}', 'BpjsRujukanController@index');
                         Route::post('create', 'BpjsRujukanController@create');
-                        // Route::get('cariDpjp', 'BpjsVclaimRencanaKontrolController@getDpjp');
-                        // Route::post('insert', 'BpjsVclaimRencanaKontrolController@create');
                         Route::put('update', 'BpjsRujukanController@update');
                         Route::get('getDetail', 'BpjsRujukanController@getDetail');
                         Route::post('delete', 'BpjsRujukanController@delete');

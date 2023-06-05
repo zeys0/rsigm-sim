@@ -34,17 +34,25 @@ class TindakanController extends Controller
 
     public function gizi()
     {
-        $title = "Tindakan Gizi";
-        $subtitle = "Menambah tindakan gizi";
-        $type = "Gizi";
+        $title      = "Tindakan Gizi";
+        $subtitle   = "Menambah tindakan gizi";
+        $type       = "Gizi";
         return view('pages.tindakan.umum.tindakan_umum', compact('title', 'subtitle', 'type'));
     }
 
     public function rawatInap()
     {
-        $title = "Tindakan Rawat Inap";
-        $subtitle = "Menambah tindakan rawat inap";
-        $type = "Rawat Inap";
+        $title      = "Tindakan Rawat Inap";
+        $subtitle   = "Menambah tindakan rawat inap";
+        $type       = "Rawat Inap";
+        return view('pages.tindakan.umum.tindakan_umum', compact('title', 'subtitle', 'type'));
+    }
+
+    public function teknikRadiologi()
+    {
+        $title      = "Teknik Radiologi";
+        $subtitle   = "Mengelola Teknik Radiologi";
+        $type       = "Radiologi";
         return view('pages.tindakan.umum.tindakan_umum', compact('title', 'subtitle', 'type'));
     }
 
