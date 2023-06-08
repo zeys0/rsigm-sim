@@ -125,8 +125,6 @@ class LaporanKeuanganV2Controller extends Controller
             ORDER BY lby.pembayaran_tanggal DESC;"
         );
 
-        // dd($data);
-
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         header('Content-Disposition: attachment; filename="laporan_keuangan_penerimaan_' . date('YmdHis') . '.xlsx"');
         $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load(public_path('template/template_laporan_keuangan_penerimaan_v2.xlsx'));
@@ -183,14 +181,52 @@ class LaporanKeuanganV2Controller extends Controller
 
     public function pendapatanDataPdf(Request $request)
     {
-        $data =  $this->filterDataPenerimaanDanJasaMedis('report', $request, 'Tidak', false);
-        $data['tanggal_awal']     = Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY');
-        $data['tanggal_akhir']    = Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY');
-        $data['printedBy']        = Auth::user()->name;
-        $data['printDate']        = date('d/m/Y H:i:s', strtotime(now()));
-        $filename = "laporan_keuangan_penerimaan" . date('ymdHis') . ".pdf";
-        $content        = view('pages.printTemplate.print_laporan_penerimaan', $data)->render();
-        $html2pdf       = new Html2Pdf('L', 'A4', 'en');
+        $unit_id        = $request->unit_id;
+        $tanggal_awal   = date('Y-m-d', strtotime($request->tanggal_awal));
+        $tanggal_akhir  = date('Y-m-d', strtotime($request->tanggal_akhir));
+        $addFilters     = "";
+        switch ($request->klinik_integrasi) {
+            case 'Semua':
+                // nothing
+                break;
+            case 'Ya':
+                $addFilters .= " AND mu.unit ='Klinik Integrasi' ";
+                break;
+            case 'Tidak':
+                $addFilters .= " AND mu.unit <> 'Klinik Integrasi' ";
+                break;
+        }
+
+        if ($request->departemen_id != null) {
+            $addFilters .= " AND mu.departemen_id = $request->departemen_id ";
+        }
+
+        if ($unit_id != null) {
+            $addFilters .= " AND mu.id = $unit_id ";
+        }
+
+        $data['data']   = DB::select(
+            "SELECT
+                lby.pembayaran_tanggal, lp.unit_id, mu.unit, p.nomor_rm, p.nama, '' AS dokter,
+                lp.nomor_pendaftaran, lby.pembayaran_tunai, lby.pembayaran_debit_nominal,
+                lby.pembayaran_total, (lby.pembayaran_tunai + lby.pembayaran_debit_nominal) AS total_penerimaan
+            FROM log_billing_bayar lby
+                INNER JOIN log_billing lb ON lby.log_billing_id = lb.id
+                INNER JOIN pasien p ON lby.pasien_id = p.id
+                INNER JOIN log_pendaftaran lp ON lby.log_pendaftaran_id=lp.id
+                INNER JOIN master_unit mu ON lp.unit_id=mu.id
+            WHERE
+                DATE_FORMAT(lby.pembayaran_tanggal, '%Y-%m-%d') >= '$tanggal_awal' AND
+                DATE_FORMAT(lby.pembayaran_tanggal, '%Y-%m-%d') <= '$tanggal_akhir' $addFilters;"
+        );
+
+        $data['tanggal_awal']   = Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data['tanggal_akhir']  = Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data['printedBy']      = Auth::user()->name;
+        $data['printDate']      = date('d/m/Y H:i:s', strtotime(now()));
+        $filename               = "laporan_keuangan_penerimaan" . date('ymdHis') . ".pdf";
+        $content                = view('pages.printTemplate.print_laporan_penerimaan_v2', $data)->render();
+        $html2pdf               = new Html2Pdf('L', 'A4', 'en');
         ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output($filename);
