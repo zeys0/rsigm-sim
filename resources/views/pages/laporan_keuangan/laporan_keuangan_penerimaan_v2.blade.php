@@ -157,86 +157,94 @@
 @endsection
 
 @push('javascript')
-    <!-- javascript body here -->
-    <script type="text/javascript">
-        $(document).ready(function () {
-            refresh_data();
-            $('.select2').select2({
-                placeholder: '-- Tampil semua --',
-                minimumInputLength: 0,
-                allowClear: true
-            });
-        });
+  <!-- javascript body here -->
+  <script type="text/javascript">
+    $(document).ready(function () {
+      refresh_data();
+      $('.select2').select2({
+        placeholder: '-- Tampil semua --',
+        minimumInputLength: 0,
+        allowClear: true
+      });
+    });
 
-        function refresh_data() {
-            tabel = $('#tabel-data').DataTable({
-                destroy:    true,
-                paginate:   true,
-                info:       true,
-                sort:       true,
-                processing: true,
-                serverSide: true,
-                order:      [1, 'DESC'],
-                ajax: {
-                    headers:  {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                    url:      "{{ url('/laporanKeuanganV2/penerimaan/data') }}",
-                    method:   'POST',
-                    data:     {
-                        'tanggal_awal'    : $('#tanggal_awal').val(),
-                        'tanggal_akhir'   : $('#tanggal_akhir').val(),
-                        'unit_id'         : $('#unit_id').val(),
-                        'departemen_id'   : $('#departemen_id').val(),
-                        'klinik_integrasi': 'Tidak'
-                    }
-                },
-                columns: [
-                    { data: 'DT_RowIndex',              class: 'text-center', width: '20px', orderable: false, searchable: false },
-                    { data: 'pembayaran_tanggal',       class: 'text-center', width: '100px' },
-                    { data: 'unit'                      },
-                    { data: 'nomor_pendaftaran',        class: 'text-center', width: '120px' },
-                    { data: 'nomor_rm',                 class: 'text-center', width: '120px' },
-                    { data: 'nama'                      },
-                    // { data: 'dokter'                    },
-                    { data: 'pembayaran_tunai',         class: 'text-right', render: $.fn.dataTable.render.number(",", ".", 0) },
-                    { data: 'pembayaran_debit_nominal', class: 'text-right', render: $.fn.dataTable.render.number(",", ".", 0) },
-                    { data: 'total_penerimaan',         class: 'text-right', render: $.fn.dataTable.render.number(",", ".", 0) }
-                ],
-                fnInitComplete: function(oSettings, json) {
-                    var api = this.api();
-                    $(api.column(6).footer()).html(numeral(json.total_sum.total_tunai).format());
-                    $(api.column(7).footer()).html(numeral(json.total_sum.total_non_tunai).format());
-                    $(api.column(8).footer()).html(numeral(json.total_sum.total_penerimaan).format());
-                }
-            });
+    function refresh_data() {
+      tabel = $('#tabel-data').DataTable({
+        destroy:    true,
+        paginate:   true,
+        info:       true,
+        sort:       true,
+        processing: true,
+        serverSide: true,
+        order:      [1, 'DESC'],
+        ajax: {
+          headers:  {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+          },
+          url:      "{{ url('/laporanKeuanganV2/penerimaan/data') }}",
+          method:   'POST',
+          data:     {
+            'tanggal_awal'    : $('#tanggal_awal').val(),
+            'tanggal_akhir'   : $('#tanggal_akhir').val(),
+            'unit_id'         : $('#unit_id').val(),
+            'departemen_id'   : $('#departemen_id').val(),
+            'klinik_integrasi': 'Tidak'
+          }
+        },
+        columns: [
+          { data: 'DT_RowIndex',              class: 'text-center', width: '20px', orderable: false, searchable: false },
+          { data: 'pembayaran_tanggal',       class: 'text-center', width: '100px' },
+          { data: 'unit'                      },
+          { data: 'nomor_pendaftaran',        class: 'text-center', width: '120px' },
+          { data: 'nomor_rm',                 class: 'text-center', width: '120px' },
+          { data: 'nama'                      },
+          // { data: 'dokter'                    },
+          { data: 'pembayaran_tunai',         class: 'text-right', render: $.fn.dataTable.render.number(",", ".", 0) },
+          { data: 'pembayaran_debit_nominal', class: 'text-right', render: $.fn.dataTable.render.number(",", ".", 0) },
+          { data: 'total_penerimaan',         class: 'text-right', render: $.fn.dataTable.render.number(",", ".", 0) }
+        ],
+        fnInitComplete: function(oSettings, json) {
+          var api = this.api();
+          $(api.column(6).footer()).html(numeral(json.total_sum.total_tunai).format());
+          $(api.column(7).footer()).html(numeral(json.total_sum.total_non_tunai).format());
+          $(api.column(8).footer()).html(numeral(json.total_sum.total_penerimaan).format());
         }
+      });
+    }
 
-        function exportExcel() {
-            var tanggal_awal  = $('#tanggal_awal').val();
-            var tanggal_akhir = $('#tanggal_akhir').val();
-            var unit_id = $('#unit_id').val();
-            var departemen_id = $('#departemen_id').val();
-            if (unit_id == null) {
-                unit_id = '';
-            }
-            window.location = '{{ url("laporanKeuanganV2/penerimaan/dataExcel?") }}' + 'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&unit_id=' + unit_id + '&departemen_id=' + departemen_id;
-        }
+    function exportExcel() {
+      var tanggal_awal    = $('#tanggal_awal').val();
+      var tanggal_akhir   = $('#tanggal_akhir').val();
+      var unit_id         = $('#unit_id').val();
+      var departemen_id   = $('#departemen_id').val();
+      var klinik_integrasi= 'Tidak';
 
-        function exportPdf() {
-            // swal ('Informasi', 'Fitur Export PDF masih dalam perbaikan', 'warning');
-            var tanggal_awal  = $('#tanggal_awal').val();
-            var tanggal_akhir = $('#tanggal_akhir').val();
-            var unit_id = $('#unit_id').val();
-            var departemen_id = $('#departemen_id').val();
-            if (unit_id == null) {
-                unit_id = '';
-            }
+      if (unit_id == null) {
+        unit_id = '';
+      }
+      window.location = '{{ url("laporanKeuanganV2/penerimaan/dataExcel?") }}' +
+        'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir +
+        '&unit_id=' + unit_id + '&departemen_id=' + departemen_id +
+        '&klinik_integrasi=' + klinik_integrasi;
+    }
 
-            var status_finalisasi = 'All';
+    function exportPdf() {
+      var tanggal_awal    = $('#tanggal_awal').val();
+      var tanggal_akhir   = $('#tanggal_akhir').val();
+      var unit_id         = $('#unit_id').val();
+      var departemen_id   = $('#departemen_id').val();
+      var klinik_integrasi= 'Tidak';
 
-            window.open ('{{ url("laporanKeuanganV2/penerimaan/dataPdf?") }}' +
-            'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&status_finalisasi=' + status_finalisasi + '&unit_id=' + unit_id + '&departemen_id=' + departemen_id);
-        }
-    </script>
+      if (unit_id == null) {
+          unit_id = '';
+      }
+
+      var status_finalisasi = 'All';
+      window.open ('{{ url("laporanKeuanganV2/penerimaan/dataPdf?") }}' +
+        'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir +
+        '&status_finalisasi=' + status_finalisasi + '&unit_id=' + unit_id +
+        '&departemen_id=' + departemen_id) +
+        '&klinik_integrasi=' + klinik_integrasi;
+    }
+  </script>
 @endpush

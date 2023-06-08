@@ -24,10 +24,10 @@ class LaporanKeuanganV2Controller extends Controller
 
     public function penerimaanData(Request $request)
     {
-        $unit_id = $request->unit_id;
-        $tanggal_awal = date('Y-m-d', strtotime($request->tanggal_awal));
-        $tanggal_akhir = date('Y-m-d', strtotime($request->tanggal_akhir));
-        $addFilters = "";
+        $unit_id        = $request->unit_id;
+        $tanggal_awal   = date('Y-m-d', strtotime($request->tanggal_awal));
+        $tanggal_akhir  = date('Y-m-d', strtotime($request->tanggal_akhir));
+        $addFilters     = "";
         switch ($request->klinik_integrasi) {
             case 'Semua':
                 // nothing
@@ -47,7 +47,7 @@ class LaporanKeuanganV2Controller extends Controller
         if ($unit_id != null) {
             $addFilters .= " AND mu.id = $unit_id ";
         }
-    // $result =  $this->filterDataPenerimaanDanJasaMedis('datatable', $request, 'Tidak', false);
+
         $data   = DB::select(
             "SELECT
                 lby.pembayaran_tanggal, lp.unit_id, mu.unit, p.nomor_rm, p.nama, '' AS dokter,
@@ -85,42 +85,86 @@ class LaporanKeuanganV2Controller extends Controller
 
     public function pendapatanDataExcel(Request $request)
     {
-        $result =  $this->filterDataPenerimaanDanJasaMedis('report', $request, 'Tidak', false);
+        $unit_id        = $request->unit_id;
+        $tanggal_awal   = date('Y-m-d', strtotime($request->tanggal_awal));
+        $tanggal_akhir  = date('Y-m-d', strtotime($request->tanggal_akhir));
+        $addFilters     = "";
+        switch ($request->klinik_integrasi) {
+            case 'Semua':
+                // nothing
+                break;
+            case 'Ya':
+                $addFilters .= " AND mu.unit ='Klinik Integrasi' ";
+                break;
+            case 'Tidak':
+                $addFilters .= " AND mu.unit <> 'Klinik Integrasi' ";
+                break;
+        }
+
+        if ($request->departemen_id != null) {
+            $addFilters .= " AND mu.departemen_id = $request->departemen_id ";
+        }
+
+        if ($unit_id != null) {
+            $addFilters .= " AND mu.id = $unit_id ";
+        }
+
+        $data   = DB::select(
+            "SELECT
+                lby.pembayaran_tanggal, lp.unit_id, mu.unit, p.nomor_rm, p.nama, '' AS dokter,
+                lp.nomor_pendaftaran, lby.pembayaran_tunai, lby.pembayaran_debit_nominal,
+                lby.pembayaran_total, (lby.pembayaran_tunai + lby.pembayaran_debit_nominal) AS total_penerimaan
+            FROM log_billing_bayar lby
+                INNER JOIN log_billing lb ON lby.log_billing_id = lb.id
+                INNER JOIN pasien p ON lby.pasien_id = p.id
+                INNER JOIN log_pendaftaran lp ON lby.log_pendaftaran_id=lp.id
+                INNER JOIN master_unit mu ON lp.unit_id=mu.id
+            WHERE
+                DATE_FORMAT(lby.pembayaran_tanggal, '%Y-%m-%d') >= '$tanggal_awal' AND
+                DATE_FORMAT(lby.pembayaran_tanggal, '%Y-%m-%d') <= '$tanggal_akhir' $addFilters
+            ORDER BY lby.pembayaran_tanggal DESC;"
+        );
+
+        // dd($data);
 
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         header('Content-Disposition: attachment; filename="laporan_keuangan_penerimaan_' . date('YmdHis') . '.xlsx"');
-        $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load(public_path('template/template_laporan_keuangan_penerimaan.xlsx'));
+        $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load(public_path('template/template_laporan_keuangan_penerimaan_v2.xlsx'));
 
         $sheet = $spreadsheet->setActiveSheetIndex(0);
         $sheet->setCellValue('A9', 'Periode : ' . Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY') . " s.d " . Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY'));
-        $number         = 1;
-        $total_biaya    = 0;
+        $number             = 1;
+        $total_tunai        = 0;
+        $total_non_tunai    = 0;
+        $total_penerimaan   = 0;
         foreach ($spreadsheet->getActiveSheet()->getRowDimensions() as $rd) {
             $rd->setRowHeight(-1);
         }
-        foreach ($result['data'] as $content) {
+        foreach ($data as $content) {
             $row = 10 + $number;
             $sheet->setCellValue('A' . $row, $number);
-            $sheet->setCellValue('B' . $row, Carbon::parse($content->tanggal)->locale('id')->isoFormat('Do MMMM YYYY'));
+            $sheet->setCellValue('B' . $row, Carbon::parse($content->pembayaran_tanggal)->locale('id')->isoFormat('Do MMMM YYYY'));
             $sheet->setCellValue('C' . $row, $content->unit);
-            $sheet->setCellValue('D' . $row, $content->nomor_rm);
-            $sheet->setCellValue('E' . $row, $content->nama);
-            $sheet->setCellValue('F' . $row, $content->dokter);
-            $sheet->setCellValue('G' . $row, $content->kode_tindakan);
-            $sheet->setCellValue('H' . $row, $content->nama_tindakan);
-            $sheet->setCellValue('I' . $row, $content->tarif_pembulatan);
-            $sheet->setCellValue('J' . $row, $content->jumlah);
-            $sheet->setCellValue('K' . $row, $content->total_tarif);
+            $sheet->setCellValue('D' . $row, $content->nomor_pendaftaran);
+            $sheet->setCellValue('E' . $row, $content->nomor_rm);
+            $sheet->setCellValue('F' . $row, $content->nama);
+            $sheet->setCellValue('G' . $row, $content->pembayaran_tunai);
+            $sheet->setCellValue('H' . $row, $content->pembayaran_debit_nominal);
+            $sheet->setCellValue('I' . $row, $content->total_penerimaan);
             $number++;
-            $total_biaya    = $total_biaya + $content->total_tarif;
+            $total_tunai        = $total_tunai + $content->pembayaran_tunai;
+            $total_non_tunai    = $total_non_tunai + $content->pembayaran_debit_nominal;
+            $total_penerimaan   = $total_penerimaan + $content->total_penerimaan;
         }
         $row = 10 + $number;
-        $sheet->mergeCells('A' . $row . ':J' . $row);
+        $sheet->mergeCells('A' . $row . ':F' . $row);
         $sheet->setCellValue('A' . $row, 'Total');
         $sheet->getStyle('A' . $row)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
-        $sheet->setCellValue('K' . $row, $total_biaya);
-        $sheet->getStyle('A' . $row . ':K' . $row)->getFont()->setBold(true);
-        $sheet->getStyle('A' . $row . ':K' . $row)->getFont()->setSize(11);
+        $sheet->setCellValue('G' . $row, $total_tunai);
+        $sheet->setCellValue('H' . $row, $total_non_tunai);
+        $sheet->setCellValue('I' . $row, $total_penerimaan);
+        $sheet->getStyle('A' . $row . ':I' . $row)->getFont()->setBold(true);
+        $sheet->getStyle('A' . $row . ':I' . $row)->getFont()->setSize(11);
 
         $styleArray = [
             'borders' => [
@@ -129,47 +173,7 @@ class LaporanKeuanganV2Controller extends Controller
                 ],
             ]
         ];
-        $sheet->getStyle('A11:K' . $row)->applyFromArray($styleArray);
-
-        // $profitRow = 13 + $number;
-        // $initialProfitRow = $profitRow + 1;
-        // $numRow = 1;
-        // $sheet->mergeCells('A' . $profitRow . ':C' . $profitRow);
-        // $sheet->setCellValue('A' . $profitRow, 'Detail per Profit Center');
-        // $sheet->getStyle('A' . $profitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_LEFT);
-        // $sheet->getStyle('A' . $profitRow . ':C' . $profitRow)->getFont()->setBold(true);
-        // $sheet->getStyle('A' . $profitRow . ':C' . $profitRow)->getFont()->setSize(11);
-
-        // $sheet->setCellValue('A' . $initialProfitRow, "No");
-        // $sheet->setCellValue('B' . $initialProfitRow, "Profit Center");
-        // $sheet->setCellValue('C' . $initialProfitRow, "Total");
-        // $sheet->getStyle('A' . $initialProfitRow)->getFont()->setBold(true);
-        // $sheet->getStyle('A' . $initialProfitRow)->getFont()->setSize(11);
-        // $sheet->getStyle('A' . $initialProfitRow)->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID);
-        // $sheet->getStyle('A' . $initialProfitRow)->getFill()->getStartColor()->setRGB('CCCCCC');
-        // $sheet->getStyle('A' . $initialProfitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
-        // $sheet->getStyle('B' . $initialProfitRow)->getFont()->setBold(true);
-        // $sheet->getStyle('B' . $initialProfitRow)->getFont()->setSize(11);
-        // $sheet->getStyle('B' . $initialProfitRow)->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID);
-        // $sheet->getStyle('B' . $initialProfitRow)->getFill()->getStartColor()->setRGB('CCCCCC');
-        // $sheet->getStyle('B' . $initialProfitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
-        // $sheet->getStyle('C' . $initialProfitRow)->getFont()->setBold(true);
-        // $sheet->getStyle('C' . $initialProfitRow)->getFont()->setSize(11);
-        // $sheet->getStyle('C' . $initialProfitRow)->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID);
-        // $sheet->getStyle('C' . $initialProfitRow)->getFill()->getStartColor()->setRGB('CCCCCC');
-        // $sheet->getStyle('C' . $initialProfitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
-        // $profitRow = $initialProfitRow + 1;
-
-        // foreach ($dataPerProfitCenter as $profit) {
-        //     $sheet->setCellValue('A' . $profitRow, $numRow++);
-        //     $sheet->setCellValue('B' . $profitRow, $profit->nama_unit);
-        //     $sheet->getStyle('B' . $profitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_LEFT);
-        //     $sheet->setCellValue('C' . $profitRow, number_format($profit->total));
-        //     $sheet->getStyle('C' . $profitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
-        //     $profitRow++;
-        // }
-
-        // $sheet->getStyle('A' . $initialProfitRow . ':C' . ($profitRow - 1))->applyFromArray($styleArray);
+        $sheet->getStyle('A11:I' . $row)->applyFromArray($styleArray);
 
         ob_end_clean();
         $writer = new Xlsx($spreadsheet);
