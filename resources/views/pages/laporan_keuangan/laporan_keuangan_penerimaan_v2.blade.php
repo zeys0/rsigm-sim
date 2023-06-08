@@ -124,26 +124,26 @@
                   <table id="tabel-data" class="display table table-striped" width="100%">
                     <thead>
                       <tr>
-                        <th style="text-align: center !important; vertical-align: middle;">No</th>
-                        <th style="text-align: center !important; vertical-align: middle;">Tanggal</th>
-                        <th style="text-align: center !important; vertical-align: middle;">Profit Center</th>
-                        <th style="text-align: center !important; vertical-align: middle;">No. Pendaftaran</th>
-                        <th style="text-align: center !important; vertical-align: middle;">No.RM</th>
-                        <th style="text-align: center !important; vertical-align: middle;">Pasien</th>
-                        <!-- <th style="text-align: center !important; vertical-align: middle;">Dokter</th> -->
-                        <th style="text-align: center !important; vertical-align: middle;">Tunai</th>
-                        <th style="text-align: center !important; vertical-align: middle;">Non Tunai</th>
-                        <th style="text-align: center !important; vertical-align: middle;">Total<br>Penerimaan</th>
+                        <th style="text-align: center !important; vertical-align: middle !important;">No</th>
+                        <th style="text-align: center !important; vertical-align: middle !important;">Tanggal</th>
+                        <th style="text-align: center !important; vertical-align: middle !important;">Profit Center</th>
+                        <th style="text-align: center !important; vertical-align: middle !important;">No. Pendaftaran</th>
+                        <th style="text-align: center !important; vertical-align: middle !important;">No.RM</th>
+                        <th style="text-align: center !important; vertical-align: middle !important;">Pasien</th>
+                        <!-- <th style="text-align: center !important; vertical-align: middle !important;">Dokter</th> -->
+                        <th style="text-align: center !important; vertical-align: middle !important;">Tunai</th>
+                        <th style="text-align: center !important; vertical-align: middle !important;">Non Tunai</th>
+                        <th style="text-align: center !important; vertical-align: middle !important;">Total<br>Penerimaan</th>
                       </tr>
                     </thead>
                     <tbody></tbody>
                     <tfoot>
-                      <th colspan="6" style="text-align: center; vertical-align: middle; background-color: #d6d6d6;">
+                      <th colspan="6" style="text-align: center; vertical-align: middle !important; background-color: #d6d6d6;">
                         GrandTotal
                       </th>
-                      <th style="text-align: right; vertical-align: middle; background-color: #d6d6d6;">0</th>
-                      <th style="text-align: right; vertical-align: middle; background-color: #d6d6d6;">0</th>
-                      <th style="text-align: right; vertical-align: middle; background-color: #d6d6d6;">0</th>
+                      <th style="text-align: right; vertical-align: middle !important; background-color: #d6d6d6;">0</th>
+                      <th style="text-align: right; vertical-align: middle !important; background-color: #d6d6d6;">0</th>
+                      <th style="text-align: right; vertical-align: middle !important; background-color: #d6d6d6;">0</th>
                     </tfoot>
                   </table>
                 </div>
@@ -184,10 +184,11 @@
                     url:      "{{ url('/laporanKeuanganV2/penerimaan/data') }}",
                     method:   'POST',
                     data:     {
-                        'tanggal_awal' : $('#tanggal_awal').val(),
-                        'tanggal_akhir': $('#tanggal_akhir').val(),
-                        'unit_id'      : $('#unit_id').val(),
-                        'departemen_id': $('#departemen_id').val()
+                        'tanggal_awal'    : $('#tanggal_awal').val(),
+                        'tanggal_akhir'   : $('#tanggal_akhir').val(),
+                        'unit_id'         : $('#unit_id').val(),
+                        'departemen_id'   : $('#departemen_id').val(),
+                        'klinik_integrasi': 'Tidak'
                     }
                 },
                 columns: [

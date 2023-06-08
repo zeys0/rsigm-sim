@@ -28,17 +28,17 @@ class LaporanKeuanganV2Controller extends Controller
         $tanggal_awal = date('Y-m-d', strtotime($request->tanggal_awal));
         $tanggal_akhir = date('Y-m-d', strtotime($request->tanggal_akhir));
         $addFilters = "";
-        // switch ($klinikIntegrasi) {
-        //     case 'Semua':
-        //         // nothing
-        //         break;
-        //     case 'Ya':
-        //         $addFilters .= " AND c.unit='Klinik Integrasi' ";
-        //         break;
-        //     case 'Tidak':
-        //         $addFilters .= " AND c.unit<>'Klinik Integrasi' ";
-        //         break;
-        // }
+        switch ($request->klinik_integrasi) {
+            case 'Semua':
+                // nothing
+                break;
+            case 'Ya':
+                $addFilters .= " AND mu.unit ='Klinik Integrasi' ";
+                break;
+            case 'Tidak':
+                $addFilters .= " AND mu.unit <> 'Klinik Integrasi' ";
+                break;
+        }
 
         if ($request->departemen_id != null) {
             $addFilters .= " AND mu.departemen_id = $request->departemen_id ";
