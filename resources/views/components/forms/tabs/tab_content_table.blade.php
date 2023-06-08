@@ -72,7 +72,8 @@
         'riwayatId'       => $riwayatPasien->id,
         'master_tarif_id' => $riwayatPasien->master_unit->tarif_jenis_id,
         'status'          => $status,
-        'data'            => $data
+        'data'            => $data,
+        'information'     => json_decode($data['information'])
       ]
     )
     @include('components.forms.dynamic_table',
