@@ -113,6 +113,7 @@
                   placeholder="Keterangan Tidak Disetujui"
                   name="catatan_persetujuan_klinik_integrasi_tidak_setuju"
                   id="catatan_persetujuan_klinik_integrasi_tidak_setuju"
+                  data-parsley-errors-messages-disabled
                   value="{{ $information->catatan_persetujuan_klinik_integrasi_tidak_setuju ?? '' }}"
                 />
               </div>
