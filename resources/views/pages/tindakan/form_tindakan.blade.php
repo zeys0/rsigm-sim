@@ -83,6 +83,7 @@
                 style="width: 100%;"></textarea>
         </div>
     </div>
+    @if($log_type === "Klinik Integrasi")
     <div class="form-group form-inline align-items-start">
         <label class="col-form-label col-md-3 col-12" style="text-align: left; margin-top: -8px">Persetujuan Tindakan</label>
         <div class="col-md-9 col-12">
@@ -144,6 +145,7 @@
             </label>
         </div>
     </div>
+    @endif
 </div>
 <div class="col-12">
     <button type="button" class="btn btn-success float-right" onclick="submit_form('form-{{ $riwayatId }}');"
