@@ -340,6 +340,62 @@
       });
     });
 
+    $('#tabel-data').on('click', '#btn-hapus', function () {
+      swal({
+        title: 'Hapus data',
+        text: "Apakah anda yakin akan menghapus data ini ?",
+        type: 'warning',
+        icon: "warning",
+        showLoaderOnConfirm: true,
+        buttons: {
+          cancel: {
+            visible: true,
+            text: 'Batal',
+            className: 'btn btn-warning'
+          },
+          confirm: {
+            text: 'Hapus',
+            className: 'btn btn-danger'
+          }
+        }
+      }).then((Delete) => {
+        if (Delete) {
+          $('#overlay').show();
+          $.ajax({
+            type: 'ajax',
+            method: 'post',
+            url: '{{ action("TindakanController@delete") }}',
+            data: {
+                "_token": "{{ csrf_token() }}",
+                "id": $(this).data('id')
+            },
+            async: true,
+            dataType: 'json',
+            success: function (response) {
+              tabel.ajax.reload();
+              swal({
+                title: response.message,
+                type: 'success',
+                icon: 'success'
+              });
+              $('#overlay').hide();
+            },
+            error: function () {
+              tabel.ajax.reload();
+              swal({
+                title: response.message,
+                type: 'error',
+                icon: 'error'
+              });
+              $('#overlay').hide();
+            }
+          });
+        } else {
+          swal.close();
+        }
+      });
+    });
+
     $('#tabel-tarif').on('click', '#btn-edit-tarif', function(){
       $('#overlay').show();
       $.ajax({
@@ -392,6 +448,7 @@
       $('#tarif_pembulatan').val(0);
       $('.modal-title-tarif').html('Tambah Data Tarif');
       $('#modal-tarif').modal('show');
+      hitung_tarif();
     });
 
     $('#btn-simpan-tarif').on('click', function(){
@@ -558,6 +615,7 @@
       $('#jasmed_dokter_bedah').val(0);
       $('#jasmed_perawat_anastesi').val(0);
 
+      $('#jasa_medis').removeAttr('disabled');
       $('#jasmed_dokter_anastesi').attr('disabled', 'disabled');
       $('#jasmed_dokter_bedah').attr('disabled', 'disabled');
       $('#jasmed_perawat_anastesi').attr('disabled', 'disabled');
@@ -573,6 +631,5 @@
     $('#tarif').val(numeral(tarif).format());
     $('#tarif_pembulatan').val(numeral(tarif_pembulatan).format());
   };
-
 </script>
 @endpush
