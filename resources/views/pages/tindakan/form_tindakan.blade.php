@@ -83,6 +83,70 @@
                 style="width: 100%;"></textarea>
         </div>
     </div>
+    @if($log_type === "Klinik Integrasi")
+    <div class="form-group form-inline align-items-start">
+        <label class="col-form-label col-md-3 col-12" style="text-align: left; margin-top: -8px">Persetujuan Tindakan</label>
+        <div class="col-md-9 col-12">
+            <label class="form-check-label float-left col-12 row">
+              <input
+                @if(Auth()->user()->tipe == 'Mahasiswa')
+                disabled="disabled"
+                @endif
+                type="checkbox"
+                id="persetujuan_klinik_integrasi_tidak_setuju"
+                name="persetujuan_klinik_integrasi_tidak_setuju"
+                onchange="checkPersetujuan(this)"
+                class="form-check-input" data-parsley-errors-messages-disabled
+                @if(isset($information->persetujuan_klinik_integrasi_tidak_setuju) && $information->persetujuan_klinik_integrasi_tidak_setuju === "on") checked="checked" @endif
+              />
+              <span class="form-check-sign">Tidak Disetujui</span>
+            </label>
+            <div class="row mt-3 align-items-center">
+              <div class="col-5" style="padding-left: 33px;"><span class="form-check-sign" style="font-weight: 600">Keterangan Tidak Disetujui</span></div>
+              <div class="col-7">
+                <input
+                  @if(Auth()->user()->tipe == 'Mahasiswa')
+                  disabled="disabled"
+                  @endif
+                  type="text"
+                  class="form-control w-100"
+                  placeholder="Keterangan Tidak Disetujui"
+                  name="catatan_persetujuan_klinik_integrasi_tidak_setuju"
+                  id="catatan_persetujuan_klinik_integrasi_tidak_setuju"
+                  data-parsley-errors-messages-disabled
+                  value="{{ $information->catatan_persetujuan_klinik_integrasi_tidak_setuju ?? '' }}"
+                />
+              </div>
+            </div>
+            <label class="form-check-label float-left col-12 row">
+              <input
+                @if(Auth()->user()->tipe == 'Mahasiswa')
+                disabled="disabled"
+                @endif
+                type="checkbox"
+                id="persetujuan_klinik_integrasi_ok1"
+                name="persetujuan_klinik_integrasi_ok1"
+                class="form-check-input" data-parsley-errors-messages-disabled
+                @if(isset($information->persetujuan_klinik_integrasi_ok1) && $information->persetujuan_klinik_integrasi_ok1 === "on") checked="checked" @endif
+              />
+              <span class="form-check-sign">OK1</span>
+            </label>
+            <label class="form-check-label float-left col-12 row">
+              <input
+                @if(Auth()->user()->tipe == 'Mahasiswa')
+                disabled="disabled"
+                @endif
+                type="checkbox"
+                id="persetujuan_klinik_integrasi_ok2"
+                name="persetujuan_klinik_integrasi_ok2"
+                class="form-check-input" data-parsley-errors-messages-disabled
+                @if(isset($information->persetujuan_klinik_integrasi_ok2) && $information->persetujuan_klinik_integrasi_ok2 === "on") checked="checked" @endif
+              />
+              <span class="form-check-sign">OK2</span>
+            </label>
+        </div>
+    </div>
+    @endif
 </div>
 <div class="col-12">
     <button type="button" class="btn btn-success float-right" onclick="submit_form('form-{{ $riwayatId }}');"
@@ -235,63 +299,70 @@
       $('#biaya-tindakan-{{ $riwayatId }}').val(totalTarif);
     }
 
-    function deleteTindakan(id, log_pendaftaran_id)
-        {
-            swal({
-                title: 'Hapus data',
-                text: "Apakah anda yakin akan menghapus data ini ?",
-                type: 'warning',
-                icon: "warning",
-                showLoaderOnConfirm: true,
-                buttons: {
-                    cancel: {
-                        visible: true,
-                        text: 'Batal',
-                        className: 'btn btn-warning'
-                    },
-                    confirm: {
-                        text: 'Hapus',
-                        className: 'btn btn-danger'
-                    }
-                }
-            }).then((Delete) => {
-                if(Delete) {
-                    $.ajax({
-                        type: 'ajax',
-                        method: 'POST',
-                        url: '{{ url("deleteTindakan") }}',
-                        data: {
-                            "_token" : "{{ csrf_token() }}",
-                            "id"     : id,
-                            "log_pendaftaran_id": log_pendaftaran_id
-                        },
-                        async: true,
-                        dataType: 'json',
-                        success: function (response) {
-                            if (response.status) {
-                                swal({
-                                    title: response.message,
-                                    type: 'success',
-                                    icon: 'success'
-                                });
-                                window.location.reload();
-                            } else {
-                                swal({
-                                    title: response.message,
-                                    type: 'error',
-                                    icon: 'error'
-                                });
-                            }
-                        },
-                        error: function (response) {
-                            swal({
-                                title: response.message,
-                                type: 'error',
-                                icon: 'error'
-                            });
-                        }
-                    });
-                }
-            })
-        }
+    function deleteTindakan(id, log_pendaftaran_id) {
+      swal({
+          title: 'Hapus data',
+          text: "Apakah anda yakin akan menghapus data ini ?",
+          type: 'warning',
+          icon: "warning",
+          showLoaderOnConfirm: true,
+          buttons: {
+              cancel: {
+                  visible: true,
+                  text: 'Batal',
+                  className: 'btn btn-warning'
+              },
+              confirm: {
+                  text: 'Hapus',
+                  className: 'btn btn-danger'
+              }
+          }
+      }).then((Delete) => {
+          if(Delete) {
+              $.ajax({
+                  type: 'ajax',
+                  method: 'POST',
+                  url: '{{ url("deleteTindakan") }}',
+                  data: {
+                      "_token" : "{{ csrf_token() }}",
+                      "id"     : id,
+                      "log_pendaftaran_id": log_pendaftaran_id
+                  },
+                  async: true,
+                  dataType: 'json',
+                  success: function (response) {
+                      if (response.status) {
+                          swal({
+                              title: response.message,
+                              type: 'success',
+                              icon: 'success'
+                          });
+                          window.location.reload();
+                      } else {
+                          swal({
+                              title: response.message,
+                              type: 'error',
+                              icon: 'error'
+                          });
+                      }
+                  },
+                  error: function (response) {
+                      swal({
+                          title: response.message,
+                          type: 'error',
+                          icon: 'error'
+                      });
+                  }
+              });
+          }
+      })
+    }
+
+    function checkPersetujuan(e) {
+      if($(e).is(':checked')) {
+        $('#catatan_persetujuan_klinik_integrasi_tidak_setuju').attr('required', true);
+      } else {
+        $('#catatan_persetujuan_klinik_integrasi_tidak_setuju').attr('required', false);
+      }
+    }
 </script>
