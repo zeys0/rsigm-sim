@@ -291,7 +291,7 @@
                     type: data.status ? "success" : "error",
                     icon: data.status ? "success" : "error",
                   }).then((Confirm) => {
-                    window.location.reload();
+                    refresh_data();
                   })
                 },
                 error: function ($data) {
