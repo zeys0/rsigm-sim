@@ -25,6 +25,7 @@ use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use PhpOffice\PhpSpreadsheet\Style\Border;
+use PhpOffice\PhpSpreadsheet\Style\Fill;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 class LogRekamMedisController extends Controller
@@ -152,7 +153,8 @@ class LogRekamMedisController extends Controller
     public function update(
         Request $request,
         LogTindakanRepository $logTindakanRepository,
-        OdontogramService $odontogramService
+        OdontogramService $odontogramService,
+        LogLabDentalRepository $logLabDentalRepository
     )
     {
         // Note : UnitID (6) adalah Lab. Dental dimana tidak ada DokterID
@@ -198,10 +200,14 @@ class LogRekamMedisController extends Controller
                         ]
                     );
                     if($request->unit_id == 6) {
+                        $isIndikatorChecked = $logLabDentalRepository->getIndikatorMutuChecklist((object) ['information' => json_encode($information)]);
+                        $information['custom_check_indikator_mutu'] = false;
+                        $information['custom_check_indikator_mutu_value'] = $isIndikatorChecked ? "on" : "off";
                         LogRekamMedis::where('id', $request->rekam_medis_id)
-                        ->update(
-                            [
-                                'tanggal_selesai'   => date('Y-m-d H:i:s')
+                            ->update(
+                                [
+                                    'tanggal_selesai'   => date('Y-m-d H:i:s'),
+                                    'information' => json_encode($information)
                             ]
                         );
                     }
@@ -544,6 +550,19 @@ class LogRekamMedisController extends Controller
                 }
             )
             ->addColumn(
+                'indikator_mutu_checklist',
+                function ($data) {
+                    $dentalRepo = new LogLabDentalRepository();
+                    $isIndikatorChecked = $dentalRepo->getIndikatorMutuChecklist($data);
+                    return '<div class="form-group form-check">
+                        <label class="mb-0 text-center">
+                        <input id="indikator_mutu_check_'. $data->id .'" onChange="updateIndikatorMutuChecklist('. $data->id .')" type="checkbox" class="form-check-input" '. ($isIndikatorChecked ? 'checked="checked"' : '') .'>
+                        <span class="form-check-sign"></span>
+                        </label>
+                    </div>';
+                }
+            )
+            ->addColumn(
                 'masuk',
                 function ($data) {
                     $dentalRepo = new LogLabDentalRepository();
@@ -601,7 +620,7 @@ class LogRekamMedisController extends Controller
                 }
             )
             ->addIndexColumn()
-            ->rawColumns(['action'])
+            ->rawColumns(['action', 'indikator_mutu_checklist'])
             ->make(true);
     }
 
@@ -680,7 +699,7 @@ class LogRekamMedisController extends Controller
             $sheet->setCellValue('H' . $row, $content->no_rm)->getStyle('H' . $row)->getAlignment()->setHorizontal('center');
             $sheet->setCellValue('I' . $row, $content->masuk)->getStyle('I' . $row)->getAlignment()->setHorizontal('center');
             $sheet->setCellValue('J' . $row, $content->jadi)->getStyle('J' . $row)->getAlignment()->setHorizontal('center');
-            $sheet->setCellValue('K' . $row, $content->indikator_mutu)->getStyle('K' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('K' . $row, $content->indikator_mutu_checklist ? '✓' : '')->getStyle('K' . $row)->getAlignment()->setHorizontal('center');
             $sheet->setCellValue('L' . $row, $content->harga)->getStyle('L' . $row)->getAlignment()->setHorizontal('center');
 
             $sheet->getStyle('A' . $row)->applyFromArray($setStyle);
@@ -716,6 +735,12 @@ class LogRekamMedisController extends Controller
     }
 
     public function getDataReport($request) {
+        $conditionWithIndikatorMutu = '';
+        if (isset($request->indikator_mutu_filter) && $request->indikator_mutu_filter !== 'all') {
+            $value = $request->indikator_mutu_filter === 'checked' ? "on" : "off";
+            $conditionWithIndikatorMutu = '(log_rekam_medis.information LIKE \'%"custom_check_indikator_mutu_value":"' . $value . '"%\')';
+        }
+
         if (isset($request->tanggal_awal) && isset($request->tanggal_akhir)) {
             $tanggal_awal = date('Y-m-d', strtotime($request->tanggal_awal));
             $tanggal_akhir = date('Y-m-d', strtotime($request->tanggal_akhir));
@@ -741,7 +766,7 @@ class LogRekamMedisController extends Controller
                                     ON log_pendaftaran.id = li.log_pendaftaran_id
                                 LEFT JOIN pasien ON log_rekam_medis.pasien_id=pasien.id
                             WHERE
-                                log_rekam_medis.unit_id = $request->unit_id AND LEFT(log_rekam_medis.created_at, 10)>='$tanggal_awal' AND LEFT(log_rekam_medis.created_at, 10)<='$tanggal_akhir';";
+                                log_rekam_medis.unit_id = $request->unit_id AND LEFT(log_rekam_medis.created_at, 10)>='$tanggal_awal' AND LEFT(log_rekam_medis.created_at, 10)<='$tanggal_akhir'" . ($conditionWithIndikatorMutu !== '' ? " AND $conditionWithIndikatorMutu" : "") . ";";
         } else {
             $sintaxQuery = "SELECT
                                 log_rekam_medis.id, log_pendaftaran.nomor_pendaftaran, log_pendaftaran.pasien_type,
@@ -765,7 +790,7 @@ class LogRekamMedisController extends Controller
                                     ON log_pendaftaran.id = li.log_pendaftaran_id
                                 LEFT JOIN pasien ON log_rekam_medis.pasien_id=pasien.id
                             WHERE
-                                log_rekam_medis.unit_id = $request->unit_id";
+                                log_rekam_medis.unit_id = $request->unit_id" . ($conditionWithIndikatorMutu !== '' ? " AND $conditionWithIndikatorMutu" : "") . ";";
         }
 
         return DB::select($sintaxQuery);
@@ -803,4 +828,12 @@ class LogRekamMedisController extends Controller
         return DB::select($sintaxQuery);
     }
 
+    public function updateCheckIndikatorMutu(Request $request, LogLabDentalRepository $logLabDentalRepository)
+    {
+        $update = $logLabDentalRepository->updateCheckIndikatorMutu($request->id, $request->condition);
+        return response()->json([
+            'status' => $update ? true : false,
+            'message' => $update ? 'Berhasil mengubah data indikator mutu' : 'Gagal mengubah data indikator mutu'
+        ]);
+    }
 }

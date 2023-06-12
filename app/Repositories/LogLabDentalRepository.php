@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use DB;
 use App\LogLabDental;
+use App\LogRekamMedis;
 use App\LogTindakan;
 use Carbon\Carbon;
 
@@ -181,6 +182,7 @@ class LogLabDentalRepository implements LogRepository
             $content->masuk = $this->getMasuk($content);
             $content->jadi = $this->getJadi($content);
             $content->indikator_mutu = $this->getIndikatorMutu($content);
+            $content->indikator_mutu_checklist = $this->getIndikatorMutuChecklist($content);
             $content->harga = $this->getHarga($content);
         }
 
@@ -272,5 +274,47 @@ class LogLabDentalRepository implements LogRepository
         } else {
             return '';
         }
+    }
+
+    public function getIndikatorMutuChecklist($data)
+    {
+        // Regular time each services
+        $information = json_decode($data->information, true);
+        $timeInDays = [
+            'lab-dental-gigi-tiruan-sebagian-lepasan' => 7,
+            'lab-dental-orthodontik-lepasan' => 7,
+            'lab-dental-gigi-tiruan-cekat' => 5
+        ];
+        $validRegulerDay = isset($information['master_form']) ? $timeInDays[$information['master_form']] :  0;
+
+        if (isset($information['custom_check_indikator_mutu']) && isset($information['custom_check_indikator_mutu_value'])) {
+            return $information['custom_check_indikator_mutu_value'] == "on";
+        }
+
+        if (isset($information['pengerjaan']) && $information['pengerjaan'] == 'Internal' && isset($information['pengerjaan_tanggal_order'])) {
+            $tanggalAwal = strtotime($information['pengerjaan_tanggal_order']);
+            $tanggalAkhir = strtotime($information['pengerjaan_in_tanggal_selesai']);
+            $total = floor(($tanggalAkhir - $tanggalAwal) / (60*60*24));
+            return $total < $validRegulerDay;
+        } else if (isset($information['pengerjaan']) && $information['pengerjaan'] == 'Eksternal' && isset($information['pengerjaan_tanggal_order'])) {
+            $tanggalAwal = strtotime($information['pengerjaan_tanggal_order']);
+            $tanggalAkhir = strtotime($information['pengerjaan_eks_tanggal_selesai']);
+            $total = floor(($tanggalAkhir - $tanggalAwal) / (60*60*24));
+            return $total < $validRegulerDay;
+        }
+
+        return false;
+    }
+
+    public function updateCheckIndikatorMutu($id, $condition)
+    {
+        $data = LogRekamMedis::where('id', $id)->first('information');
+        $information = json_decode($data->information, true);
+        $information["custom_check_indikator_mutu"] = true;
+        $information["custom_check_indikator_mutu_value"] = $condition;
+        $information = json_encode($information);
+        return LogRekamMedis::where('id', $id)->update([
+            'information' => $information
+        ]);
     }
 }

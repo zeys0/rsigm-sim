@@ -85,6 +85,14 @@
                                     </span>
                                 </div>
                             </div>
+                            <div class="form-group">
+                              <label for="indikator_mutu" class="form-label" style="text-align: left;">Indikator Mutu</label>
+                              <select name="indikator_mutu_filter" id="indikator_mutu_filter" class="form-control">
+                                <option value="all">Semua</option>
+                                <option value="checked">Ter-checklist</option>
+                                <option value="unchecked">Tidak Ter-checklist</option>
+                              </select>
+                            </div>
                             <!-- <div class="form-group">
                                 <label for="filter" class="form-label" style="text-align: left;">Filter Pasien</label>
                                 <select id="filter_pasien" name="filter_pasien"
@@ -215,7 +223,8 @@
                           'unit_id': 6,
                           'tanggal_awal': $('#tanggal_awal').val(),
                           'tanggal_akhir': $('#tanggal_akhir').val(),
-                          'status_finalisasi': 'Done'
+                          'status_finalisasi': 'Done',
+                          'indikator_mutu_filter': $('#indikator_mutu_filter').val()
                       },
                   },
                   columns: [
@@ -229,8 +238,9 @@
                       { data: 'no_rm', class: 'text-center nowrap', width: '100px' },
                       { data: 'masuk', class: 'text-center nowrap', width: '150px' },
                       { data: 'jadi', class: 'text-center nowrap', width: 'max-content' },
-                      { data: 'indikator_mutu', class: 'text-center nowrap', width: '110px' },
-                      { data: 'harga', class: 'text-center nowrap', width: '100px' }
+                      { data: 'indikator_mutu_checklist', class: 'text-center' },
+                      { data: 'harga', class: 'text-center nowrap', width: '100px' },
+                      { data: 'action', class: 'text-center'}
 
                   ],
                   "drawCallback": function (settings) {
@@ -242,8 +252,6 @@
 
 
             }
-
-
 
             function exportExcel() {
                 var tanggal_awal  = $('#tanggal_awal').val();
@@ -265,6 +273,35 @@
 
                 window.open ('{{ url("logRekamMedis/print/pdf/logrekamMedis?") }}' +
                 'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&nama_laporan=' + nama_laporan, '_blank');
+            }
+
+            function updateIndikatorMutuChecklist(id) {
+              const condition = $('#indikator_mutu_check_' + id).is(':checked') ? "on" : "off";
+              $.ajax({
+                headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+                url: "{{ action('LogRekamMedisController@updateCheckIndikatorMutu') }}",
+                method: 'POST',
+                data: {
+                  'id': id,
+                  'condition': condition
+                },
+                success: function (data) {
+                  swal({
+                    title: data.message,
+                    type: data.status ? "success" : "error",
+                    icon: data.status ? "success" : "error",
+                  }).then((Confirm) => {
+                    refresh_data();
+                  })
+                },
+                error: function ($data) {
+                  swal({
+                    title: "Gagal merubah data indikator mutu",
+                    type: "error",
+                    icon: "error",
+                  })
+                }
+              })
             }
 
         </script>
