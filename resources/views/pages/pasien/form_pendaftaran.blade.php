@@ -161,7 +161,16 @@
                       </select>
                     </div>
                   </div>
-
+                  <div class="form-group form-inline" id="option_dokter" style="display: none;">
+                    <label for="dokter_id" class="col-md-4 col-form-label" style="text-align: left;">Nama Dokter</label>
+                    <div class="col-md-8 p-0">
+                      <select id="dokter_id" name="dokter_id" class="form-control-sm select2" style="width: 100%">
+                        @foreach ($dokterList as $dokter)
+                          <option value="{{ $dokter->id }}">{{ $dokter->name }}</option>
+                        @endforeach
+                      </select>
+                    </div>
+                  </div>
                   <input type="hidden" value="{{ $unitRawatInap->id ?? 0  }}" name="rawat_inap" id="rawat_inap" disabled>
                   <input type="hidden" value="{{ $unitKlinikIntegrasi->id ?? 0 }}" name="klinik_integrasi" id="klinik_integrasi" disabled>
                   <input type="hidden" value="{{ $unitRadiologi->id ?? 0 }}" name="radiologi" id="radiologi" disabled>
@@ -1462,6 +1471,7 @@
           $('#rawat_inap').prop("disabled", true);
           $('#klinik_integrasi').prop("disabled", true);
           $('#radiologi').prop("disabled", true);
+          $('#option_dokter').show();
           break;
         case '3':
           $('#unit_id').val('2').trigger('change');
@@ -1992,13 +2002,6 @@
         $('#field-pendaftaran-klinik-integrasi').show();
         $('#field-pendaftaran-radiologi').hide();
         $('#btn-simpan-pasien-luar').hide();
-      @elseif($id == 5)
-        $('#pasienType').val('pasien_luar');
-        $('#field-pendaftaran').show();
-        $('#field-pendaftaran-rawat').hide();
-        $('#field-pendaftaran-radiologi').show();
-        $('#btn-simpan').hide();
-        $('#btn-simpan-pasien-luar').show();
       @else
         $('#field-pendaftaran').show();
         $('#field-pendaftaran-radiologi').hide();

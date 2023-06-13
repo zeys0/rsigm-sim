@@ -393,6 +393,15 @@ class PendaftaranService
                             'pasien_type' => $pasienType
                         ],
                     );
+                    if ($request->dokter_id) {
+                        $log->information = json_encode(
+                            [
+                                'dokter_id' => $request->dokter_id
+                            ]
+                        );
+                        $log->dokter_id = $request->dokter_id;
+                        $log->save();
+                    }
                     $logId = (isset($log->id)) ? $log->id : null;
                     $logType = LogType::SPESIALIS;
                     $logTable = 'log_spesialis';
