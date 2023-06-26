@@ -18,3 +18,5 @@ npm-debug.log
 yarn-error.log
 .idea/*
 .php_cs.cache
+creds.json
+tokens.json
