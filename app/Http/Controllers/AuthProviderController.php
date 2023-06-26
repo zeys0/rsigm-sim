@@ -14,8 +14,8 @@ class AuthProviderController extends Controller
 
     public function authGoogleCallback()
     {
-        $path = base_path() . '/../../' . env('GOOGLE_TOKENS_PATH');
-        $credsPath = base_path() . '/../../' . env('GOOGLE_CREDS_PATH');
+        $path = base_path() . env('GOOGLE_TOKENS_PATH');
+        $credsPath = base_path() . env('GOOGLE_CREDS_PATH');
         $response = Socialite::driver('google')->stateless()->user();
         $jsonData = [
             'access_token' => $response->token,
