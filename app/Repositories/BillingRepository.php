@@ -195,7 +195,8 @@ class BillingRepository
                 'pembayaran_diskon' => CustomHelpers::parseNumber($request->pembayaran_diskon),
                 'pembayaran_bersih' => CustomHelpers::parseNumber($request->pembayaran_bersih),
                 'total_bayar' => $total,
-                'user_id' => Auth::user()->id
+                'user_id' => Auth::user()->id,
+                'pembayaran_jenis' => $request->metode_pembayaran
             ]
         );
 
