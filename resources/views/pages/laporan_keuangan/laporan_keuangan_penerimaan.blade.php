@@ -14,7 +14,7 @@
 
         .form-inline label {
             display: -ms-flexbox;
-            display: flex; 
+            display: flex;
             -ms-flex-align: center;
             align-items: flex-start;
             -ms-flex-pack: center;
@@ -126,6 +126,7 @@
                                                 <th style="text-align: center; vertical-align: middle;">Dokter</th>
                                                 <th style="text-align: center; vertical-align: middle;">Kode</th>
                                                 <th style="text-align: center; vertical-align: middle;">Tindakan</th>
+                                                <th style="text-align: center; vertical-align: middle;">Metode Pembayaran</th>
                                                 <th style="text-align: center; vertical-align: middle;">Biaya</th>
                                                 <th style="text-align: center; vertical-align: middle;">Jumlah</th>
                                                 <th style="text-align: center; vertical-align: middle;">Total</th>
@@ -133,7 +134,7 @@
                                         </thead>
                                         <tbody></tbody>
                                         <tfoot>
-                                            <th colspan="8" style="text-align: center; vertical-align: middle; background-color: #d6d6d6;">GrandTotal</th>
+                                            <th colspan="9" style="text-align: center; vertical-align: middle; background-color: #d6d6d6;">GrandTotal</th>
                                             <th style="text-align: right; vertical-align: middle; background-color: #d6d6d6;">0</th>
                                             <th style="text-align: right; vertical-align: middle; background-color: #d6d6d6;">0</th>
                                             <th style="text-align: right; vertical-align: middle; background-color: #d6d6d6;">0</th>
@@ -170,7 +171,7 @@
                 destroy:    true,
                 paginate:   true,
                 info:       true,
-                sort:       true, 
+                sort:       true,
                 processing: true,
                 serverSide: true,
                 order:      [1, 'DESC'],
@@ -179,7 +180,7 @@
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
                     url:      "{{ url('/laporanKeuangan/penerimaan/data') }}",
-                    method:   'POST', 
+                    method:   'POST',
                     data:     {
                         'tanggal_awal' : $('#tanggal_awal').val(),
                         'tanggal_akhir': $('#tanggal_akhir').val(),
@@ -196,21 +197,22 @@
                     { data: 'dokter'        },
                     { data: 'kode_tindakan' },
                     { data: 'nama_tindakan' },
+                    { data: 'pembayaran_jenis',        class: 'text-right' },
                     { data: 'tarif_pembulatan',        class: 'text-right', render: $.fn.dataTable.render.number(",", ".", 0) },
                     { data: 'jumlah',        class: 'text-right' },
                     { data: 'total_tarif',        class: 'text-right', render: $.fn.dataTable.render.number(",", ".", 0) }
                 ],
                 fnInitComplete: function(oSettings, json) {
                     var api = this.api();
-                    $(api.column(8).footer()).html(numeral(json.total_sum.sum_tarif_pembulatan).format());
-                    $(api.column(9).footer()).html(numeral(json.total_sum.sum_jumlah).format());
-                    $(api.column(10).footer()).html(numeral(json.total_sum.sum_total_tarif).format());
+                    $(api.column(9).footer()).html(numeral(json.total_sum.sum_tarif_pembulatan).format());
+                    $(api.column(10).footer()).html(numeral(json.total_sum.sum_jumlah).format());
+                    $(api.column(11).footer()).html(numeral(json.total_sum.sum_total_tarif).format());
                 }
             });
         }
 
         function exportExcel() {
-            var tanggal_awal  = $('#tanggal_awal').val(); 
+            var tanggal_awal  = $('#tanggal_awal').val();
             var tanggal_akhir = $('#tanggal_akhir').val();
             var unit_id = $('#unit_id').val();
             var departemen_id = $('#departemen_id').val();
@@ -229,10 +231,10 @@
             if (unit_id == null) {
                 unit_id = '';
             }
-            
+
             var status_finalisasi = 'All';
 
-            window.open ('{{ url("laporanKeuangan/penerimaan/dataPdf?") }}' +  
+            window.open ('{{ url("laporanKeuangan/penerimaan/dataPdf?") }}' +
             'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&status_finalisasi=' + status_finalisasi + '&unit_id=' + unit_id + '&departemen_id=' + departemen_id);
         }
     </script>
