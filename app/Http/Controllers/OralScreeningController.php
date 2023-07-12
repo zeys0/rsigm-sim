@@ -89,16 +89,16 @@ class OralScreeningController extends Controller
 
     public function update(Request $request, OralScreeningService $oralScreeningService)
     {
-        $validatePemeirksaanFisik = $oralScreeningService->validatePemeriksaanFisik($request);
-        if ($validatePemeirksaanFisik['error']) {
-            return response()->json(
-                [
-                    'status' => false,
-                    'message' => 'Yang terhormat DPJP / Perawat, kolom di bawah ini wajib diisi',
-                    'notes' => $validatePemeirksaanFisik['detail'],
-                ]
-            );
-        }
+        // $validatePemeirksaanFisik = $oralScreeningService->validatePemeriksaanFisik($request);
+        // if ($validatePemeirksaanFisik['error']) {
+        //     return response()->json(
+        //         [
+        //             'status' => false,
+        //             'message' => 'Yang terhormat DPJP / Perawat, kolom di bawah ini wajib diisi',
+        //             'notes' => $validatePemeirksaanFisik['detail'],
+        //         ]
+        //     );
+        // }
 
         $result = $oralScreeningService->update($request);
 
