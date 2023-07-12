@@ -737,7 +737,7 @@ class LaporanKeuanganController extends Controller
                     a.kode_tindakan, a.nama_tindakan, a.fixed_cost, a.variable_cost, a.total_cost, a.laba,
                     a.diskon_laba_pr, a.diskon_laba_rp, a.jasa_medis, a.diskon_jasa_medis_pr, a.diskon_jasa_medis_rp, a.pph_pr, a.pph_rp * a.jumlah AS pph_rp,
                     a.harga_jual, a.tarif, a.tarif_pembulatan, a.jumlah, a.total_tarif, (a.laba - a.diskon_laba_rp) AS laba2,
-                    (a.jasa_medis - a.diskon_jasa_medis_rp) * a.jumlah AS jasa_medis2
+                    (a.jasa_medis - a.diskon_jasa_medis_rp) * a.jumlah AS jasa_medis2, GROUP_CONCAT(lbb.pembayaran_jenis) as pembayaran_jenis
                 FROM log_tindakan a
                     JOIN riwayat_pasien rp ON a.log_pendaftaran_id = rp.log_pendaftaran_id
                         AND rp.log_type = 'Billing' AND rp.log_status = 'Done'
@@ -750,9 +750,10 @@ class LaporanKeuanganController extends Controller
                         ON a.id = f.log_tindakan_id AND f.sebagai LIKE 'Dokter%'
                     LEFT JOIN (log_pendaftaran h INNER JOIN users i ON json_unquote(json_extract(h.information, '$.mahasiswa_id')) = i.id)
                         ON a.log_pendaftaran_id = h.id
+                    JOIN log_billing_bayar lbb ON lbb.log_pendaftaran_id = a.log_pendaftaran_id
                 WHERE LEFT(a.created_at, 10)>='$tanggal_awal' AND LEFT(a.created_at, 10)<='$tanggal_akhir'
                 AND a.deleted_at IS NULL
-                " . $addFilters . " " . $orderBy
+                " . $addFilters . " GROUP BY c.unit, d.nomor_rm, a.id, a.created_at, e.nama, b.pasien_type, d.nama, f.karyawan_id, g.name, i.name, a.kode_tindakan, a.nama_tindakan, a.fixed_cost, a.variable_cost, a.total_cost, a.laba, a.diskon_laba_pr, a.diskon_laba_rp, a.jasa_medis, a.diskon_jasa_medis_pr, a.diskon_jasa_medis_rp, a.pph_pr, a.pph_rp, a.jumlah, a.harga_jual, a.tarif, a.tarif_pembulatan, a.total_tarif " . $orderBy
             );
         }
 

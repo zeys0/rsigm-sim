@@ -178,7 +178,7 @@ class BillingRepository
                 'pembayaran_total' => CustomHelpers::parseNumber($request->pembayaran_total),
                 'pembayaran_diskon' => CustomHelpers::parseNumber($request->pembayaran_diskon),
                 'pembayaran_bersih' => CustomHelpers::parseNumber($request->pembayaran_bersih),
-                'pembayaran_jenis' => 'Debit',
+                'pembayaran_jenis' => $request->metode_pembayaran,
                 'pembayaran_debit_bank' => 'Deposit',
                 'pembayaran_tunai' => isset($request->dengan_deposit) ? 0 : CustomHelpers::parseNumber($request->pembayaran_tunai),
                 'pembayaran_debit_nominal' => isset($request->dengan_deposit) ? CustomHelpers::parseNumber($request->pembayaran_non_tunai) : 0,
@@ -195,7 +195,8 @@ class BillingRepository
                 'pembayaran_diskon' => CustomHelpers::parseNumber($request->pembayaran_diskon),
                 'pembayaran_bersih' => CustomHelpers::parseNumber($request->pembayaran_bersih),
                 'total_bayar' => $total,
-                'user_id' => Auth::user()->id
+                'user_id' => Auth::user()->id,
+                'pembayaran_jenis' => $request->metode_pembayaran
             ]
         );
 
