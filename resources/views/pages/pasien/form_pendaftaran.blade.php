@@ -42,7 +42,7 @@
         <div class="card-body">
           <form class="m-form m-form--label-align-left- m-form--state-" id="form_pendaftaran" method="POST" action="{{ url('pendaftaran/create') }}">
             {{ csrf_field() }} {{ method_field('POST') }}
-            <input type="hidden" name="pasienType" id="pasienType" value="pasien">
+            <input type="hidden" name="pasienType" id="pasienType" value="{{ $id==5 ? 'pasien_luar': 'pasien' }}">
             <!-- form pendaftaran klinik integrasi -->
             <div class="mt-2 mb-3 info-klinik-integrasi" id="field-pendaftaran-klinik-integrasi" style="display: none;">
               <div style="border: 1px solid #ebedf2;  padding-top: 10px !important; padding-bottom: 10px !important; box-shadow: 0px 5px 10px 0px rgba(69,65,78,0.1)">

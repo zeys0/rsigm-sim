@@ -639,8 +639,20 @@
           <div class="row">
             <div class="col-md-12">
               <div class="form-group form-inline">
-                <label class="col-md-4 col-form-label" style="text-align: left;">Total Tagihan</label>
-                <div class="col-md-8 p-0">
+                <label class="col-md-5 col-form-label" style="text-align: left;">Metode Pembayaran</label>
+                <div class="col-md-7 p-0">
+                  <select name="metode_pembayaran" id="metode_pembayaran" class="form-control w-100">
+                    <option value="Cash">Cash</option>
+                    <option value="Debit">Debit</option>
+                    <option value="Transfer/QRIS">Transfer/QRIS</option>
+                    <option value="Prospektif Payment">Prospektif Payment</option>
+                    <option value="Deposit">Deposit</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group form-inline">
+                <label class="col-md-5 col-form-label" style="text-align: left;">Total Tagihan</label>
+                <div class="col-md-7 p-0">
                   <input id="log_pendaftaran_id" name="log_pendaftaran_id" type="hidden" value="{{ $logPendaftaran->id }}">
                   <input id="log_billing_id" name="log_billing_id" type="hidden" value="{{ $logPendaftaran->logBilling->id }}">
                   <input id="pasien_id" name="pasien_id" type="hidden" value="{{ $logPendaftaran->pasien_id }}">
@@ -652,30 +664,30 @@
               </div>
               @if ($logPendaftaran->instalasi_id == 4)
                 <div class="form-group form-inline">
-                  <label class="col-md-4 col-form-label" style="text-align: left;">Saldo Deposit</label>
-                  <div class="col-md-8 p-0">
+                  <label class="col-md-5 col-form-label" style="text-align: left;">Saldo Deposit</label>
+                  <div class="col-md-7 p-0">
                     <input id="mahasiswa_id" name="mahasiswa_id" type="hidden" value="{{ $logPendaftaran->log_klinik_integrasi->mahasiswa->id }}">
                     <input type="text" id="saldo_deposit" class="form-control input-full rupiah" placeholder="" value="{{ number_format($logPendaftaran->log_klinik_integrasi->mahasiswa->deposit) }}" readonly>
                   </div>
                 </div>
                 <div class="form-group form-inline">
-                  <label class="col-md-4 col-form-label" style="text-align: left;">Pembayaran Non-Tunai</label>
-                  <div class="col-md-8 p-0">
+                  <label class="col-md-5 col-form-label" style="text-align: left;">Pembayaran Non-Tunai</label>
+                  <div class="col-md-7 p-0">
                     <input type="text" id="pembayaran_non_tunai" name="pembayaran_non_tunai" class="form-control input-full rupiah" value="0" placeholder="Pembayaran Non-Tunai"
                     required data-parsley-errors-messages-disabled onkeyup="updateKembalian()">
                   </div>
                 </div>
               @endif
               <div class="form-group form-inline">
-                <label class="col-md-4 col-form-label" style="text-align: left;">Pembayaran Tunai</label>
-                <div class="col-md-8 p-0">
+                <label class="col-md-5 col-form-label" style="text-align: left;">Pembayaran Tunai</label>
+                <div class="col-md-7 p-0">
                   <input type="text" id="pembayaran_tunai" name="pembayaran_tunai" class="form-control input-full rupiah" value="0" placeholder="Pembayaran Tunai"
                   required data-parsley-errors-messages-disabled onkeyup="updateKembalian()">
                 </div>
               </div>
               <div class="form-group form-inline">
-                <label class="col-md-4 col-form-label" style="text-align: left;">Kembalian</label>
-                <div class="col-md-8 p-0">
+                <label class="col-md-5 col-form-label" style="text-align: left;">Kembalian</label>
+                <div class="col-md-7 p-0">
                   <input type="text" id="kembalian" class="form-control input-full rupiah"
                     placeholder="" value="0" readonly>
                 </div>

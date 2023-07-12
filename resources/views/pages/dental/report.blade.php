@@ -239,8 +239,8 @@
                       { data: 'masuk', class: 'text-center nowrap', width: '150px' },
                       { data: 'jadi', class: 'text-center nowrap', width: 'max-content' },
                       { data: 'indikator_mutu_checklist', class: 'text-center' },
-                      { data: 'harga', class: 'text-center nowrap', width: '100px' }
-
+                      { data: 'harga', class: 'text-center nowrap', width: '100px' },
+                      { data: 'action', class: 'text-center'}
                   ],
                   "drawCallback": function (settings) {
                     // Here the response
@@ -290,7 +290,7 @@
                     type: data.status ? "success" : "error",
                     icon: data.status ? "success" : "error",
                   }).then((Confirm) => {
-                    window.location.reload();
+                    refresh_data();
                   })
                 },
                 error: function ($data) {

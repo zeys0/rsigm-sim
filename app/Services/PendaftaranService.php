@@ -399,6 +399,7 @@ class PendaftaranService
                                 'dokter_id' => $request->dokter_id
                             ]
                         );
+                        $log->dokter_id = $request->dokter_id;
                         $log->save();
                     }
                     $logId = (isset($log->id)) ? $log->id : null;

@@ -962,5 +962,32 @@ Route::group(
                 );
             }
         );
+
+        Route::prefix('laporanKeuanganV2')->group(
+            function () {
+                Route::prefix('penerimaan')->group(
+                    function () {
+                        Route::get('/', 'LaporanKeuanganV2Controller@penerimaan');
+                        Route::post('data', 'LaporanKeuanganV2Controller@penerimaanData');
+                        Route::get('dataPdf', 'LaporanKeuanganV2Controller@pendapatanDataPdf');
+                        Route::get('dataExcel', 'LaporanKeuanganV2Controller@pendapatanDataExcel');
+                    }
+                );
+
+                Route::prefix('jasaMedis')->group(
+                    function () {
+                        Route::post('data', 'LaporanKeuanganController@jasaMedisData');
+                        Route::get('dataPdf', 'LaporanKeuanganController@jasaMedisDataPdf');
+                        Route::get('dataPdf_v2', 'LaporanKeuanganController@jasaMedisDataPdf_v2');
+                        Route::get('dataExcel', 'LaporanKeuanganController@jasaMedisDataExcel');
+                        Route::get('/{bulan?}/{tahun?}', 'LaporanKeuanganController@jasaMedis');
+                    }
+                );
+            }
+        );
+
+        Route::get('/auth/google', 'AuthProviderController@authGoogle')->name('auth.google');
     }
 );
+
+Route::get('/auth/google/callback', 'AuthProviderController@authGoogleCallback')->name('auth.google.callback');

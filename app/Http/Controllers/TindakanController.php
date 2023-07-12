@@ -207,7 +207,7 @@ class TindakanController extends Controller
                                         <button class="btn btn-warning btn-xs" id="btn-edit" data-id="' . $tindakan->id . '">
                                             <i class="icon-note"></i>
                                         </button>
-                                        <button class="btn btn-xs btn-danger" id="btn-delete" data-id="' . $tindakan->id . '">
+                                        <button class="btn btn-xs btn-danger" id="btn-hapus" data-id="' . $tindakan->id . '">
                                             <i class="icon-trash"></i>
                                         </button>
                                     </div>';
