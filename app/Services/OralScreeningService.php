@@ -90,21 +90,21 @@ class OralScreeningService
         unset($information['_token']);
         unset($information['_method']);
 
-        $errorBag = $this->validateRequiredField($information);
-        if (count($errorBag) > 0) {
-            if (count($errorBag) == 1) {
-                $errorMessage = "Yang terhormat DPJP / Perawat kolom " . $errorBag[0]['label'] . " wajib diisi";
-            } else {
-                $errors = $errorBag;
-                $lastError = array_pop($errors);
-                $errorMessage = "Yang terhormat DPJP / Perawat kolom " . implode(", ", array_column($errors, 'label')) . " dan " . $lastError['label'] . " wajib diisi";
-            }
-            return $response = [
-                'status'        => false,
-                'errors'        => $errorBag,
-                'message'       => $errorMessage,
-            ];
-        }
+        // $errorBag = $this->validateRequiredField($information);
+        // if (count($errorBag) > 0) {
+        //     if (count($errorBag) == 1) {
+        //         $errorMessage = "Yang terhormat DPJP / Perawat kolom " . $errorBag[0]['label'] . " wajib diisi";
+        //     } else {
+        //         $errors = $errorBag;
+        //         $lastError = array_pop($errors);
+        //         $errorMessage = "Yang terhormat DPJP / Perawat kolom " . implode(", ", array_column($errors, 'label')) . " dan " . $lastError['label'] . " wajib diisi";
+        //     }
+        //     return $response = [
+        //         'status'        => false,
+        //         'errors'        => $errorBag,
+        //         'message'       => $errorMessage,
+        //     ];
+        // }
 
         $this->logOralScreeningRepository->update(
             $request->oral_screening_id,
