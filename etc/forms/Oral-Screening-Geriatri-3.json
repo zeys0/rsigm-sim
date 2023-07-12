@@ -14,20 +14,17 @@
         {
           "type": "selects.dokter",
           "label": "Nama Dokter",
-          "name": "dokter_id",
-          "required": true
+          "name": "dokter_id"
         },
         {
           "type": "selects.perawat",
           "label": "Nama Perawat",
-          "name": "perawat_id",
-          "required": true
+          "name": "perawat_id"
         },
         {
           "type": "textarea",
           "label": "Keluhan Utama",
-          "name": "keluhan_utama",
-          "required": true
+          "name": "keluhan_utama"
         },
         {
           "type": "textarea",
@@ -42,8 +39,7 @@
         {
           "type": "textarea",
           "label": "Riwayat Kesehatan",
-          "name": "riwayat_kesehatan",
-          "required": true
+          "name": "riwayat_kesehatan"
         }
       ]
     ]
@@ -60,43 +56,37 @@
           "type": "inputs.measurement",
           "label": "TD",
           "name": "td",
-          "unit": "mmHG",
-          "required": true
+          "unit": "mmHG"
         },
         {
           "type": "inputs.measurement",
           "label": "Nadi",
           "name": "nadi",
-          "unit": "x/mnt",
-          "required": true
+          "unit": "x/mnt"
         },
         {
           "type": "inputs.measurement",
           "label": "Suhu",
           "name": "suhu",
-          "unit": "C",
-          "required": true
+          "unit": "C"
         },
         {
           "type": "inputs.measurement",
           "label": "BB",
           "name": "bb",
-          "unit": "kg",
-          "required": true
+          "unit": "kg"
         },
         {
           "type": "inputs.measurement",
           "label": "TB",
           "name": "tb",
-          "unit": "cm",
-          "required": true
+          "unit": "cm"
         },
         {
           "type": "inputs.measurement",
           "label": "Kesadaran",
           "name": "kesadaran",
-          "unit": "GCS",
-          "required": true
+          "unit": "GCS"
         },
         {
           "label": "Pemeriksaan Lain",
@@ -105,13 +95,11 @@
         {
           "type": "input",
           "label": "Golongan Darah",
-          "name": "golongan_darah",
-          "required": true
+          "name": "golongan_darah"
         },
         {
           "label": "Penyakit Jantung",
           "type": "radio",
-          "required": true,
           "name": "penyakit_jantung",
           "options": [
             {
@@ -127,7 +115,6 @@
         {
           "label": "Diabetes",
           "type": "radio",
-          "required": true,
           "name": "diabetes",
           "options": [
             {
@@ -143,7 +130,6 @@
         {
           "label": "Haemophilia",
           "type": "radio",
-          "required": true,
           "name": "haemophilia",
           "options": [
             {
@@ -159,7 +145,6 @@
         {
           "label": "Hepatitis",
           "type": "radio",
-          "required": true,
           "name": "hepatitis",
           "options": [
             {
@@ -175,7 +160,6 @@
         {
           "label": "Gastritis",
           "type": "radio",
-          "required": true,
           "name": "gastritis",
           "options": [
             {
@@ -191,7 +175,6 @@
         {
           "label": "Penyakit Lainnya",
           "type": "radio",
-          "required": true,
           "name": "penyakit_lainnya",
           "options": [
             {
@@ -213,7 +196,6 @@
         {
           "label": "Alergi terhadap obat - obatan",
           "type": "radio",
-          "required": true,
           "name": "alergi_terhadap_obat_obatan",
           "options": [
             {
@@ -234,7 +216,6 @@
         {
           "label": "Alergi terhadap makanan",
           "type": "radio",
-          "required": true,
           "name": "alergi_terhadap_makanan",
           "options": [
             {
@@ -255,7 +236,6 @@
         {
           "label": "Pasien menggunakan gigi palsu",
           "type": "radio",
-          "required": true,
           "name": "pasien_menggunakan_gigi_palsu",
           "options": [
             {
@@ -641,7 +621,6 @@
           "label": "Perawat Skrining Nyeri",
           "type": "radio",
           "name": "perawat_skrining_nyeri",
-          "required": true,
           "options": [
             {
               "value": "Tidak Nyeri"
@@ -657,8 +636,7 @@
         {
           "type": "input",
           "label": "Skala Nyeri",
-          "name": "skala_nyeri",
-          "required": true
+          "name": "skala_nyeri"
         },
         {
           "type": "input",
@@ -1079,7 +1057,6 @@
           "label": "a. Bahasa sehari-hari",
           "type": "radio",
           "name": "a_bahasa_sehari_hari",
-          "required": true,
           "options": [
             {
               "value": "Indonesia"
@@ -1111,7 +1088,6 @@
           "label": "c. Tingkat Pendidikan",
           "type": "radio",
           "name": "c_tingkat_pendidikan",
-          "required": true,
           "options": [
             {
               "value": "SD"
