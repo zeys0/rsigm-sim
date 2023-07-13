@@ -61,18 +61,19 @@ class LaporanKeuanganController extends Controller
             $sheet->setCellValue('G' . $row, $content->kode_tindakan);
             $sheet->setCellValue('H' . $row, $content->nama_tindakan);
             $sheet->setCellValue('I' . $row, $content->tarif_pembulatan);
-            $sheet->setCellValue('J' . $row, $content->jumlah);
-            $sheet->setCellValue('K' . $row, $content->total_tarif);
+            $sheet->setCellValue('J' . $row, $content->pembayaran_jenis);
+            $sheet->setCellValue('K' . $row, $content->jumlah);
+            $sheet->setCellValue('L' . $row, $content->total_tarif);
             $number++;
             $total_biaya    = $total_biaya + $content->total_tarif;
         }
         $row = 10 + $number;
-        $sheet->mergeCells('A' . $row . ':J' . $row);
+        $sheet->mergeCells('A' . $row . ':K' . $row);
         $sheet->setCellValue('A' . $row, 'Total');
         $sheet->getStyle('A' . $row)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
-        $sheet->setCellValue('K' . $row, $total_biaya);
-        $sheet->getStyle('A' . $row . ':K' . $row)->getFont()->setBold(true);
-        $sheet->getStyle('A' . $row . ':K' . $row)->getFont()->setSize(11);
+        $sheet->setCellValue('L' . $row, $total_biaya);
+        $sheet->getStyle('A' . $row . ':L' . $row)->getFont()->setBold(true);
+        $sheet->getStyle('A' . $row . ':L' . $row)->getFont()->setSize(11);
 
         $styleArray = [
             'borders' => [
@@ -81,7 +82,7 @@ class LaporanKeuanganController extends Controller
                 ],
             ]
         ];
-        $sheet->getStyle('A11:K' . $row)->applyFromArray($styleArray);
+        $sheet->getStyle('A11:L' . $row)->applyFromArray($styleArray);
 
         // $profitRow = 13 + $number;
         // $initialProfitRow = $profitRow + 1;
@@ -737,7 +738,7 @@ class LaporanKeuanganController extends Controller
                     a.kode_tindakan, a.nama_tindakan, a.fixed_cost, a.variable_cost, a.total_cost, a.laba,
                     a.diskon_laba_pr, a.diskon_laba_rp, a.jasa_medis, a.diskon_jasa_medis_pr, a.diskon_jasa_medis_rp, a.pph_pr, a.pph_rp * a.jumlah AS pph_rp,
                     a.harga_jual, a.tarif, a.tarif_pembulatan, a.jumlah, a.total_tarif, (a.laba - a.diskon_laba_rp) AS laba2,
-                    (a.jasa_medis - a.diskon_jasa_medis_rp) * a.jumlah AS jasa_medis2, GROUP_CONCAT(lbb.pembayaran_jenis) as pembayaran_jenis
+                    (a.jasa_medis - a.diskon_jasa_medis_rp) * a.jumlah AS jasa_medis2, GROUP_CONCAT(lbb.pembayaran_jenis SEPARATOR ', ') as pembayaran_jenis
                 FROM log_tindakan a
                     JOIN riwayat_pasien rp ON a.log_pendaftaran_id = rp.log_pendaftaran_id
                         AND rp.log_type = 'Billing' AND rp.log_status = 'Done'
