@@ -61,7 +61,7 @@ class LaporanKeuanganController extends Controller
             $sheet->setCellValue('G' . $row, $content->kode_tindakan);
             $sheet->setCellValue('H' . $row, $content->nama_tindakan);
             $sheet->setCellValue('I' . $row, $content->tarif_pembulatan);
-            $sheet->setCellValue('J' . $row, $content->pembayaran_jenis);
+            $sheet->setCellValue('J' . $row, $content->pembayaran_jenis ?? '-');
             $sheet->setCellValue('K' . $row, $content->jumlah);
             $sheet->setCellValue('L' . $row, $content->total_tarif);
             $number++;
