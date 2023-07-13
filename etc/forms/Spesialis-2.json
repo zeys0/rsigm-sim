@@ -1,5 +1,18 @@
 {
-  "1. Assesment Awal": {
+  "1. Mukosa Mulut & Odontogram": {
+    "type": "normal",
+    "content": [
+      [
+        {
+          "type": "mukosa"
+        },
+        {
+          "type": "odontogram"
+        }
+      ]
+    ]
+  },
+  "2. CPPT": {
     "type": "normal",
     "content": [
       [
@@ -16,31 +29,8 @@
           "required": true
         },
         {
-          "type": "textarea",
-          "label": "Keluhan Utama",
-          "name": "keluhan_utama_spesialis",
-          "required": true
-        }
-      ]
-    ]
-  },
-  "2. Mukosa Mulut & Odontogram": {
-    "type": "normal",
-    "content": [
-      [
-        {
-          "type": "mukosa"
+          "type": "line"
         },
-        {
-          "type": "odontogram"
-        }
-      ]
-    ]
-  },
-  "3. CPPT": {
-    "type": "normal",
-    "content": [
-      [
         {
           "type": "textarea",
           "label": "Subjective",
@@ -62,11 +52,16 @@
           "type": "icd9",
           "label": "Planning",
           "name": "planning"
+        },
+        {
+          "type": "textarea",
+          "label": "Keterangan",
+          "name": "keterangan"
         }
       ]
     ]
   },
-  "4. Tindakan": {
+  "3. Tindakan": {
     "type": "table",
     "content": [
       [
@@ -78,11 +73,11 @@
       ]
     ]
   },
-  "5. Resep": {
+  "4. Resep": {
     "type": "resep",
     "content": []
   },
-  "6. Jadwal Kontrol": {
+  "5. Jadwal Kontrol": {
     "type": "normal",
     "content": [
       [
@@ -106,7 +101,7 @@
       ]
     ]
   },
-  "7. Catatan Operasi": {
+  "6. Catatan Operasi": {
     "type": "catatanoperasispesialis",
     "content": [
       {
