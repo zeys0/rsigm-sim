@@ -61,18 +61,19 @@ class LaporanKeuanganController extends Controller
             $sheet->setCellValue('G' . $row, $content->kode_tindakan);
             $sheet->setCellValue('H' . $row, $content->nama_tindakan);
             $sheet->setCellValue('I' . $row, $content->tarif_pembulatan);
-            $sheet->setCellValue('J' . $row, $content->jumlah);
-            $sheet->setCellValue('K' . $row, $content->total_tarif);
+            $sheet->setCellValue('J' . $row, $content->pembayaran_jenis);
+            $sheet->setCellValue('K' . $row, $content->jumlah);
+            $sheet->setCellValue('L' . $row, $content->total_tarif);
             $number++;
             $total_biaya    = $total_biaya + $content->total_tarif;
         }
         $row = 10 + $number;
-        $sheet->mergeCells('A' . $row . ':J' . $row);
+        $sheet->mergeCells('A' . $row . ':K' . $row);
         $sheet->setCellValue('A' . $row, 'Total');
         $sheet->getStyle('A' . $row)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
-        $sheet->setCellValue('K' . $row, $total_biaya);
-        $sheet->getStyle('A' . $row . ':K' . $row)->getFont()->setBold(true);
-        $sheet->getStyle('A' . $row . ':K' . $row)->getFont()->setSize(11);
+        $sheet->setCellValue('L' . $row, $total_biaya);
+        $sheet->getStyle('A' . $row . ':L' . $row)->getFont()->setBold(true);
+        $sheet->getStyle('A' . $row . ':L' . $row)->getFont()->setSize(11);
 
         $styleArray = [
             'borders' => [
@@ -81,7 +82,7 @@ class LaporanKeuanganController extends Controller
                 ],
             ]
         ];
-        $sheet->getStyle('A11:K' . $row)->applyFromArray($styleArray);
+        $sheet->getStyle('A11:L' . $row)->applyFromArray($styleArray);
 
         // $profitRow = 13 + $number;
         // $initialProfitRow = $profitRow + 1;
