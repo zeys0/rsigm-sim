@@ -197,7 +197,7 @@
                     { data: 'dokter'        },
                     { data: 'kode_tindakan' },
                     { data: 'nama_tindakan' },
-                    { data: 'pembayaran_jenis',        class: 'text-right' },
+                    { data: 'pembayaran_jenis',        class: 'text-left' },
                     { data: 'tarif_pembulatan',        class: 'text-right', render: $.fn.dataTable.render.number(",", ".", 0) },
                     { data: 'jumlah',        class: 'text-right' },
                     { data: 'total_tarif',        class: 'text-right', render: $.fn.dataTable.render.number(",", ".", 0) }
