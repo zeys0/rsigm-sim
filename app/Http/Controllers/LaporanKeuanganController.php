@@ -530,19 +530,20 @@ class LaporanKeuanganController extends Controller
             $sheet->setCellValue('E' . $row, $content->dokter ? $content->dokter : $content->dokter2);
             $sheet->setCellValue('F' . $row, $content->kode_tindakan);
             $sheet->setCellValue('G' . $row, $content->nama_tindakan);
-            $sheet->setCellValue('H' . $row, $content->tarif_pembulatan);
-            $sheet->setCellValue('I' . $row, $content->jumlah);
-            $sheet->setCellValue('J' . $row, $content->total_tarif);
+            $sheet->setCellValue('H' . $row, $content->pembayaran_jenis);
+            $sheet->setCellValue('I' . $row, $content->tarif_pembulatan);
+            $sheet->setCellValue('J' . $row, $content->jumlah);
+            $sheet->setCellValue('K' . $row, $content->total_tarif);
             $number++;
             $total_biaya    = $total_biaya + $content->total_tarif;
         }
         $row = 10 + $number;
-        $sheet->mergeCells('A' . $row . ':I' . $row);
+        $sheet->mergeCells('A' . $row . ':J' . $row);
         $sheet->setCellValue('A' . $row, 'Total');
         $sheet->getStyle('A' . $row)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
-        $sheet->setCellValue('J' . $row, $total_biaya);
-        $sheet->getStyle('A' . $row . ':J' . $row)->getFont()->setBold(true);
-        $sheet->getStyle('A' . $row . ':J' . $row)->getFont()->setSize(11);
+        $sheet->setCellValue('K' . $row, $total_biaya);
+        $sheet->getStyle('A' . $row . ':K' . $row)->getFont()->setBold(true);
+        $sheet->getStyle('A' . $row . ':K' . $row)->getFont()->setSize(11);
 
         $styleArray = [
             'borders' => [
@@ -551,7 +552,7 @@ class LaporanKeuanganController extends Controller
                 ],
             ]
         ];
-        $sheet->getStyle('A11:J' . $row)->applyFromArray($styleArray);
+        $sheet->getStyle('A11:K' . $row)->applyFromArray($styleArray);
 
         ob_end_clean();
         $writer = new Xlsx($spreadsheet);
@@ -561,11 +562,12 @@ class LaporanKeuanganController extends Controller
 
     public function klinikIntegrasiDataPdf(Request $request)
     {
-        $data['data'] = $this->dataKlinikIntegrasi($request);
-        $data['data']->tanggal_awal     = Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY');
-        $data['data']->tanggal_akhir    = Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY');
-        $data['data']->printedBy        = Auth::user()->name;
-        $data['data']->printDate        = date('d/m/Y H:i:s', strtotime(now()));
+        // $data['data'] = $this->dataKlinikIntegrasi($request);
+        $data = $this->filterDataPenerimaanDanJasaMedis('report', $request, 'Ya', false);
+        $data['tanggal_awal']     = Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data['tanggal_akhir']    = Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data['printedBy']        = Auth::user()->name;
+        $data['printDate']        = date('d/m/Y H:i:s', strtotime(now()));
         $filename = "laporan_keuangan_klinik_integrasi" . date('ymdHis') . ".pdf";
         $content        = view('pages.printTemplate.print_laporan_klinik_integrasi', $data)->render();
         $html2pdf       = new Html2Pdf('L', 'A4', 'en');

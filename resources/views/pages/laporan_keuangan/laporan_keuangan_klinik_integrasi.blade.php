@@ -117,6 +117,7 @@
                                             <th style="text-align: center; vertical-align: middle;">DGM</th>
                                             <th style="text-align: center; vertical-align: middle;">Kode</th>
                                             <th style="text-align: center; vertical-align: middle;">Tindakan</th>
+                                            <th style="text-align: center; vertical-align: middle;">Jenis Pembayaran</th>
                                             <th style="text-align: center; vertical-align: middle;">Biaya</th>
                                             <th style="text-align: center; vertical-align: middle;">Jumlah</th>
                                             <th style="text-align: center; vertical-align: middle;">Total</th>
@@ -124,7 +125,7 @@
                                     </thead>
                                     <tbody></tbody>
                                     <tfoot>
-                                        <th colspan="7" style="text-align: center; vertical-align: middle; background-color: #d6d6d6;">GrandTotal</th>
+                                        <th colspan="8" style="text-align: center; vertical-align: middle; background-color: #d6d6d6;">GrandTotal</th>
                                         <th style="text-align: right; vertical-align: middle; background-color: #d6d6d6;">0</th>
                                         <th style="text-align: right; vertical-align: middle; background-color: #d6d6d6;">0</th>
                                         <th style="text-align: right; vertical-align: middle; background-color: #d6d6d6;">0</th>
@@ -185,6 +186,7 @@
                 },
                 { data: 'kode_tindakan' },
                 { data: 'nama_tindakan' },
+                { data: 'pembayaran_jenis' },
                 { data: 'tarif_pembulatan', class: 'text-right' },
                 { data: 'jumlah', class: 'text-right' },
                 { data: 'total_tarif', class: 'text-right', render: $.fn.dataTable.render.number(",", ".", 0) }
