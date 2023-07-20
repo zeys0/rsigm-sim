@@ -550,6 +550,12 @@ Route::group(
                     }
                 );
 
+                Route::prefix('satusehat')->group(
+                    function(){
+                        Route::get('/','SatusehatController@index');
+                    }
+                );
+
                 Route::prefix('rawatInap')->group(
                     function () {
                         Route::get('', 'RawatInapController@index');
