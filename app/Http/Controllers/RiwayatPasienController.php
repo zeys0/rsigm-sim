@@ -6,7 +6,7 @@ use App\LogSpesialis;
 use Illuminate\Http\Request;
 use App\RiwayatPasien;
 use Carbon\Carbon;
-use Datatables;
+use Yajra\DataTables\DataTables;
 
 // use Validator;
 
@@ -35,21 +35,54 @@ class RiwayatPasienController extends Controller
     {
         $data = LogSpesialis::where("pasien_id", $request->pasien_id)->with(['unit', 'tindakan'])->latest()->get();
         return Datatables::of($data)
+
+            ->addColumn(
+                'tanggal',
+                function ($data) {
+                    return Carbon::parse($data->datetime)->locale('id')->isoFormat('Do MMMM YYYY');
+                }
+            )
+            ->addColumn(
+                'subjective',
+                function ($data) {
+                    $info = json_decode($data->information);
+                    return (isset($info->subjective)) ? implode("<br>", explode("\r\n", $info->subjective)) : 'Belum ada data';
+                }
+            )
+            ->addColumn(
+                'objective',
+                function ($data) {
+                    $info = json_decode($data->information);
+                    return (isset($info->objective)) ? implode("<br>", explode("\r\n", $info->objective)) : 'Belum ada data';
+                }
+            )
+            ->addColumn(
+                'keterangan',
+                function ($data) {
+                    $info = json_decode($data->information);
+                    return (isset($info->keterangan)) ? implode("<br>", explode("\r\n", $info->keterangan)) : 'Belum ada data';
+                }
+            )
             ->addColumn(
                 'assesment',
                 function ($data) {
-                    $info = json_decode($data->information);
-                    return (isset($info->assesment)) ? implode("<br>", explode("\r\n", $info->assesment)) : 'Belum ada data';
+                    $result = '';
+                    foreach ($data->pendaftaran->icd10 as $icd10) {
+                        $result .= $icd10->kode_icd10 . ' - ' . $icd10->nama_icd10 . '<br>';
+                    }
+
+                    return $result;
                 }
             )
             ->addColumn(
                 'planning',
                 function ($data) {
-                    $tindakan = '';
-                    foreach ($data->tindakan as $detail_tindakan) {
-                        $tindakan .= "- $detail_tindakan->nama_tindakan<br/>";
+                    $result = '';
+                    foreach ($data->pendaftaran->icd9 as $icd9) {
+                        $result .= $icd9->kode_icd9 . ' - ' . $icd9->nama_icd9 . '<br>';
                     }
-                    return $tindakan;
+
+                    return $result;
                 }
             )
             ->addColumn(

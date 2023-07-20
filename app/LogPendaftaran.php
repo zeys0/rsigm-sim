@@ -143,4 +143,14 @@ class LogPendaftaran extends Model
     {
         return $this->hasOne('App\LogKontrol', 'log_pendaftaran_id', 'id')->orderBy('id', 'asc');
     }
+
+    public function icd10()
+    {
+        return $this->hasMany('App\LogIcd10', 'log_pendaftaran_id', 'id');
+    }
+
+    public function icd9()
+    {
+        return $this->hasMany('App\LogIcd9', 'log_pendaftaran_id', 'id');
+    }
 }
