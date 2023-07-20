@@ -647,6 +647,8 @@
                     <option value="Transfer/QRIS">Transfer/QRIS</option>
                     <option value="Prospektif Payment">Prospektif Payment</option>
                     <option value="Deposit">Deposit</option>
+                    <option value="JKN">JKN</option>
+                    <option value="Asuransi">Asuransi</option>
                   </select>
                 </div>
               </div>
