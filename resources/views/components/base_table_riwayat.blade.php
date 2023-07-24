@@ -24,6 +24,8 @@
             sort: true,
             processing: true,
             serverSide: true,
+            lengthMenu: [5,10,25],
+            pageLength: 5,
             oredr:[],
             ajax: {
                 headers: {'X-CSRF-TOKEN': "{{ csrf_token() }}"},
