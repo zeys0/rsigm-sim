@@ -10,7 +10,6 @@ use App\Repositories\MasterDataRepository;
 use App\Repositories\MasterObatRepository;
 use App\Repositories\MasterUnitRepository;
 use App\Repositories\MasterJenisTarifRepository;
-use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use App\Services\MasterDataService;
 use Illuminate\Support\Facades\View;
@@ -41,8 +40,9 @@ class AppServiceProvider extends ServiceProvider
         SidebarAuthRepository $sidebarAuthRepository,
         IcdRepository $icdRepository
     ) {
-        if(env('FORCE_HTTPS')==true) {
-            URL::forceScheme('https');
+        if(env('FORCE_HTTPS', true)==true) {
+            // URL::forceScheme('https');
+            $this->app['request']->server->set('HTTPS', true);
         }
 
         View::composer(
