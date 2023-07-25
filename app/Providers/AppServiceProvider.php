@@ -40,9 +40,9 @@ class AppServiceProvider extends ServiceProvider
         SidebarAuthRepository $sidebarAuthRepository,
         IcdRepository $icdRepository
     ) {
-
-        if($this->app->environment('development')) {
-            \URL::forceScheme('https');
+        if(env('FORCE_HTTPS', true)==true) {
+            // URL::forceScheme('https');
+            $this->app['request']->server->set('HTTPS', true);
         }
 
         View::composer(

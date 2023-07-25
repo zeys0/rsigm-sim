@@ -992,8 +992,8 @@ Route::group(
             }
         );
 
-        Route::get('/auth/google', 'AuthProviderController@authGoogle')->name('auth.google');
     }
 );
 
+Route::get('/auth/google', 'AuthProviderController@authGoogle')->name('auth.google');
 Route::get('/auth/google/callback', 'AuthProviderController@authGoogleCallback')->name('auth.google.callback');
