@@ -2002,13 +2002,6 @@
         $('#field-pendaftaran-klinik-integrasi').show();
         $('#field-pendaftaran-radiologi').hide();
         $('#btn-simpan-pasien-luar').hide();
-      @elseif($id == 5)
-        $('#pasienType').val('pasien_luar');
-        $('#field-pendaftaran').show();
-        $('#field-pendaftaran-rawat').hide();
-        $('#field-pendaftaran-radiologi').show();
-        $('#btn-simpan').hide();
-        $('#btn-simpan-pasien-luar').show();
       @else
         $('#field-pendaftaran').show();
         $('#field-pendaftaran-radiologi').hide();

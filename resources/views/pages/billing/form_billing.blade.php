@@ -88,7 +88,7 @@
                                                 $totalDiskon[$riwayatPasien->log_id] = 0;
                                               @endphp
                                             @if(\Request::is('billingAdmin/*'))
-                                                @if(in_array($riwayatPasien->log_id, $logPendaftaran->logTindakan))
+                                                @if(is_array($riwayatPasien->log_id))
                                                     @if($logPendaftaran->log_type == 'Radiologi')
                                                         <input type="hidden" name="cekDokterInterpretasi" value="{{ $idDokterInterpretasi == null ? 'false' : 'true' }}">
                                                     @endif
@@ -647,6 +647,8 @@
                     <option value="Transfer/QRIS">Transfer/QRIS</option>
                     <option value="Prospektif Payment">Prospektif Payment</option>
                     <option value="Deposit">Deposit</option>
+                    <option value="JKN">JKN</option>
+                    <option value="Asuransi">Asuransi</option>
                   </select>
                 </div>
               </div>
