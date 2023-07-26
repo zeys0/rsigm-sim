@@ -491,81 +491,127 @@
 </div>
 
 <div class="modal" id="modal-tindakan-edit">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div id="header-modal" class="modal-header">
-        <h4 class="modal-title" id="modal-title">Edit Data Tindakan</h4>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">×</span>
-        </button>
-      </div>
-      <div class="modal-body">
-        <form id="form-tindakan-edit" data-parsley-validate method="POST" action="{{ action('TindakanController@updateDiskonLogTindakanByID') }}">
-          @csrf
-          <div class="row">
-            <div class="col-md-12">
-              <div class="form-group form-inline">
-                <label class="col-md-4 col-form-label" style="text-align: left;">Kode</label>
-                <div class="col-md-8 p-0">
-                  <input id="log_tindakan_id" name="log_tindakan_id" type="hidden">
-                  <input type="text" id="kode_tindakan" class="form-control input-full" placeholder="Kode" readonly>
-                </div>
-              </div>
-              <div class="form-group form-inline">
-                <label class="col-md-4 col-form-label" style="text-align: left;">Nama Tindakan</label>
-                <div class="col-md-8 p-0">
-                  <input type="text" id="nama_tindakan" class="form-control input-full" placeholder="Nama Tindakan" readonly>
-                </div>
-              </div>
-              <div class="form-group form-inline hidden">
-                <label class="col-md-4 col-form-label" style="text-align: left;">Variable Cost</label>
-                <div class="col-md-8 p-0">
-                  <input type="text" id="variable_cost" name="variable_cost" class="form-control input-full rupiah" placeholder="" value="0" required data-parsley-errors-messages-disabled>
-                </div>
-              </div>
-              <div class="form-group form-inline hidden">
-                <label class="col-md-4 col-form-label" style="text-align: left;">Fix Cost</label>
-                <div class="col-md-8 p-0">
-                  <input type="text" id="fixed_cost" name="fixed_cost" class="form-control input-full rupiah" placeholder="" value="0" required data-parsley-errors-messages-disabled>
-                </div>
-              </div>
-              <div class="form-group form-inline hidden">
-                <label class="col-md-4 col-form-label" style="text-align: left;">DSC Cost</label>
-                <div class="col-md-8 p-0">
-                  <input type="text" id="dsc_cost" name="dsc_cost" class="form-control input-full rupiah" placeholder="" value="0" required data-parsley-errors-messages-disabled>
-                </div>
-              </div>
-              <div class="form-group form-inline hidden">
-                <label class="col-md-4 col-form-label" style="text-align: left;">Lab Cost</label>
-                <div class="col-md-8 p-0">
-                  <input type="text" id="lab_cost" name="lab_cost" class="form-control input-full rupiah" placeholder="" value="0" required data-parsley-errors-messages-disabled>
-                </div>
-              </div>
-              <div class="form-group form-inline hidden">
-                <label class="col-md-4 col-form-label" style="text-align: left;">Laba</label>
-                <div class="col-md-8 p-0">
-                  <input type="text" id="laba" name="laba" class="form-control input-full rupiah" placeholder="" value="0" required data-parsley-errors-messages-disabled>
-                </div>
-              </div>
-              <div class="form-group form-inline hidden">
-                <label class="col-md-4 col-form-label" style="text-align: left;">Jasa Medis</label>
-                <div class="col-md-8 p-0">
-                  <input type="text" id="jasa_medis" name="jasa_medis" class="form-control input-full rupiah" placeholder="" value="0" required data-parsley-errors-messages-disabled>
-                </div>
-              </div>
-              <div class="form-group form-inline">
-                <label class="col-md-4 col-form-label" style="text-align: left;">Tarif Awal</label>
-                <div class="col-md-8 p-0">
-                  <input type="text" id="tarif_awal" name="tarif_awal" class="form-control input-full rupiah readonly" placeholder="" value="0" disabled required data-parsley-errors-messages-disabled>
-                </div>
-              </div>
-              <div class="form-group form-inline">
-                <label class="col-md-4 col-form-label" style="text-align: left;">Diskon RSIGM</label>
-                <div class="col-md-3 col-4 pl-0 pr-2">
-                  <div class="input-group">
-                    <input type="text" id="diskon_rsigm_pr" name="diskon_rsigm_pr" class="form-control rupiah" placeholder="" value="0" onkeyup="hitungDiskonEdit('rsigm', 'persen');">
-                    <div class="input-group-append">
-                      <span class="input-group-text">%</span>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div id="header-modal" class="modal-header">
+                <h4 class="modal-title" id="modal-title">Edit Data Tindakan</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="form-tindakan-edit" data-parsley-validate method="POST" action="{{ action('TindakanController@updateDiskonLogTindakanByID') }}">
+                    @csrf
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group form-inline">
+                              <label class="col-md-4 col-form-label" style="text-align: left;">Kode</label>
+                              <div class="col-md-8 p-0">
+                                <input id="log_tindakan_id" name="log_tindakan_id" type="hidden">
+                                <input type="text" id="kode_tindakan" class="form-control input-full" placeholder="Kode" readonly>
+                              </div>
+                            </div>
+                            <div class="form-group form-inline">
+                              <label class="col-md-4 col-form-label" style="text-align: left;">Nama Tindakan</label>
+                              <div class="col-md-8 p-0">
+                                <input type="text" id="nama_tindakan" class="form-control input-full" placeholder="Nama Tindakan" readonly>
+                              </div>
+                            </div>
+                            <div class="form-group form-inline hidden">
+                              <label class="col-md-4 col-form-label" style="text-align: left;">Variable Cost</label>
+                              <div class="col-md-8 p-0">
+                                <input type="text" id="variable_cost" name="variable_cost" class="form-control input-full rupiah" placeholder="" value="0" required data-parsley-errors-messages-disabled>
+                              </div>
+                            </div>
+                            <div class="form-group form-inline hidden">
+                              <label class="col-md-4 col-form-label" style="text-align: left;">Fix Cost</label>
+                              <div class="col-md-8 p-0">
+                                <input type="text" id="fixed_cost" name="fixed_cost" class="form-control input-full rupiah" placeholder="" value="0" required data-parsley-errors-messages-disabled>
+                              </div>
+                            </div>
+                            <div class="form-group form-inline hidden">
+                              <label class="col-md-4 col-form-label" style="text-align: left;">DSC Cost</label>
+                              <div class="col-md-8 p-0">
+                                <input type="text" id="dsc_cost" name="dsc_cost" class="form-control input-full rupiah" placeholder="" value="0" required data-parsley-errors-messages-disabled>
+                              </div>
+                            </div>
+                            <div class="form-group form-inline hidden">
+                              <label class="col-md-4 col-form-label" style="text-align: left;">Lab Dental Cost</label>
+                              <div class="col-md-8 p-0">
+                                <input type="text" id="lab_cost" name="lab_cost" class="form-control input-full rupiah" placeholder="" value="0" required data-parsley-errors-messages-disabled>
+                              </div>
+                            </div>
+                            <div class="form-group form-inline hidden">
+                              <label class="col-md-4 col-form-label" style="text-align: left;">Laba</label>
+                              <div class="col-md-8 p-0">
+                                <input type="text" id="laba" name="laba" class="form-control input-full rupiah" placeholder="" value="0" required data-parsley-errors-messages-disabled>
+                              </div>
+                            </div>
+                            <div class="form-group form-inline hidden">
+                              <label class="col-md-4 col-form-label" style="text-align: left;">Jasa Medis</label>
+                              <div class="col-md-8 p-0">
+                                <input type="text" id="jasa_medis" name="jasa_medis" class="form-control input-full rupiah" placeholder="" value="0" required data-parsley-errors-messages-disabled>
+                              </div>
+                            </div>
+                            <div class="form-group form-inline">
+                              <label class="col-md-4 col-form-label" style="text-align: left;">Tarif Awal</label>
+                              <div class="col-md-8 p-0">
+                                <input type="text" id="tarif_awal" name="tarif_awal" class="form-control input-full rupiah readonly" placeholder="" value="0" disabled required data-parsley-errors-messages-disabled>
+                              </div>
+                            </div>
+                            <div class="form-group form-inline">
+                              <label class="col-md-4 col-form-label" style="text-align: left;">Diskon RSIGM</label>
+                              <div class="col-md-3 col-4 pl-0 pr-2">
+                                <div class="input-group">
+                                  <input type="text" id="diskon_rsigm_pr" name="diskon_rsigm_pr" class="form-control rupiah" placeholder="" value="0" onkeyup="hitungDiskonEdit('rsigm', 'persen');">
+                                  <div class="input-group-append">
+                                    <span class="input-group-text">%</span>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-md-5 col-8 pl-2 pr-0">
+                                <input type="text" id="diskon_rsigm_rp" name="diskon_rsigm_rp" class="form-control input-full rupiah" placeholder="" value="0" onkeyup="hitungDiskonEdit('rsigm', 'rupiah');" required data-parsley-errors-messages-disabled>
+                              </div>
+                            </div>
+                            <div class="form-group form-inline">
+                              <label class="col-md-4 col-form-label" style="text-align: left;">Diskon Jasa Medis</label>
+                              <div class="col-md-3 col-4 pl-0 pr-2">
+                                <div class="input-group">
+                                  <input type="text" id="diskon_jasa_medis_pr" name="diskon_jasa_medis_pr" class="form-control rupiah" placeholder="" value="0" onkeyup="hitungDiskonEdit('jasa_medis', 'persen');">
+                                  <div class="input-group-append">
+                                    <span class="input-group-text">%</span>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-md-5 col-8 pl-2 pr-0">
+                                <input type="text" id="diskon_jasa_medis_rp" name="diskon_jasa_medis_rp"  class="form-control input-full rupiah" placeholder="" value="0" onkeyup="hitungDiskonEdit('jasa_medis', 'rupiah');" required data-parsley-errors-messages-disabled>
+                              </div>
+                            </div>
+                            <div class="form-group form-inline">
+                              <label class="col-md-4 col-form-label" style="text-align: left;">Tarif Akhir</label>
+                              <div class="col-md-8 p-0">
+                                <input type="text" id="tarif_akhir" name="tarif_akhir" class="form-control input-full rupiah readonly" placeholder="" value="0" disabled required data-parsley-errors-messages-disabled>
+                              </div>
+                            </div>
+                            <div class="form-group form-inline">
+                              <label class="col-md-4 col-form-label" style="text-align: left;">Tarif Pembulatan</label>
+                              <div class="col-md-8 p-0">
+                                <input type="text" id="tarif_pembulatan" name="tarif_pembulatan" class="form-control input-full rupiah readonly" placeholder="" value="0" disabled required data-parsley-errors-messages-disabled>
+                              </div>
+                            </div>
+                            <div class="form-group form-inline">
+                              <label class="col-md-4 col-form-label" style="text-align: left;">Jumlah</label>
+                              <div class="col-md-8 p-0">
+                                <input type="text" id="jumlah" name="jumlah" class="form-control input-full readonly text-right" placeholder="" value="0" disabled required data-parsley-errors-messages-disabled>
+                              </div>
+                            </div>
+                            <div class="form-group form-inline">
+                              <label class="col-md-4 col-form-label" style="text-align: left;">Total Tarif</label>
+                              <div class="col-md-8 p-0">
+                                <input type="text" id="total_tarif" name="total_tarif" class="form-control input-full rupiah readonly" placeholder="" value="0" disabled required data-parsley-errors-messages-disabled>
+                              </div>
+                            </div>
+                        </div>
                     </div>
                   </div>
                 </div>
