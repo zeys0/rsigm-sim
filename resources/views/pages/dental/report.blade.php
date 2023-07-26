@@ -241,7 +241,6 @@
                       { data: 'indikator_mutu_checklist', class: 'text-center' },
                       { data: 'harga', class: 'text-center nowrap', width: '100px' },
                       { data: 'action', class: 'text-center'}
-
                   ],
                   "drawCallback": function (settings) {
                     // Here the response
