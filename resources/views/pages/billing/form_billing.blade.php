@@ -1015,7 +1015,7 @@
       })
     }
 
-    function simpanPembayaran() {S
+    function simpanPembayaran() {
       if ($('#form-pembayaran').parsley().validate() == true) {
         $('#overlay').show();
         $('#form-pembayaran').ajaxForm({
