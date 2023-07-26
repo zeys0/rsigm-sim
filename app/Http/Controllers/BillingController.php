@@ -249,7 +249,7 @@ class BillingController extends Controller
                 ];
             } catch (Exception $e) {
                 DB::rollback();
-                throw $e->getMessage();
+                throw new Exception($e->getMessage(), 1);
             }
         }
 
@@ -666,9 +666,9 @@ class BillingController extends Controller
     public function validationFormKlinikIntegrasi(Request $request)
     {
         $idodontogram    = $request->idodontogram;
-        $this->LogPendaftaranRepository = new LogPendaftaranRepository;
+        $LogPendaftaranRepository = new LogPendaftaranRepository;
 
-        if ($this->LogPendaftaranRepository->checkReferensiId($idodontogram) == false) {
+        if ($LogPendaftaranRepository->checkReferensiId($idodontogram) == false) {
             $response = [
                 'status' => false,
                 'message' => 'Data sudah pernah di import'
@@ -683,21 +683,15 @@ class BillingController extends Controller
         return response()->json($response);
     }
 
-    public function createBillingKlinikIntegrasi(Request $request)
-    {
-        $this->billingService->createLogBilling($pendaftaranId, 17, $pasienId);
-    }
-
     public function createFormKlinikIntegrasi(Request $request)
     {
         $dataKlinikIntegrasi    = (json_decode($request->data));
-        $this->LogPendaftaranRepository = new LogPendaftaranRepository;
-        $this->RiwayatPasienRepository  = new RiwayatPasienRepository;
-        $this->BillingRepository        = new BillingRepository;
-        $this->LogSpesialisRepository   = new LogSpesialisRepository;
-        $this->LogKlinikIntegrasiRepository   = new LogKlinikIntegrasiRepository;
+        $LogPendaftaranRepository = new LogPendaftaranRepository;
+        $RiwayatPasienRepository  = new RiwayatPasienRepository;
+        $BillingRepository        = new BillingRepository;
+        $LogKlinikIntegrasiRepository   = new LogKlinikIntegrasiRepository;
 
-        if ($this->LogPendaftaranRepository->checkReferensiId($dataKlinikIntegrasi[0]->idodontogram) == false) {
+        if ($LogPendaftaranRepository->checkReferensiId($dataKlinikIntegrasi[0]->idodontogram) == false) {
             $response = [
                 'status' => false,
                 'message' => 'Data sudah pernah di import'
@@ -710,7 +704,7 @@ class BillingController extends Controller
             try {
                 DB::beginTransaction();
                 //Create Pendaftaran & Riwayat Pasien
-                $pendaftaranId = $this->LogPendaftaranRepository->create(
+                $pendaftaranId = $LogPendaftaranRepository->create(
                     $pasienId->id,
                     4,                                      // Masuk ke Instalasi Klinik Integrasi => 4
                     17,                                     // Billing
@@ -718,7 +712,7 @@ class BillingController extends Controller
                     $dataKlinikIntegrasi[1]->idodontogram   // referensi id
                 )->id;
 
-                $this->RiwayatPasienRepository->create(
+                $RiwayatPasienRepository->create(
                     $pendaftaranId,
                     17,
                     $pasienId->id,
@@ -730,7 +724,7 @@ class BillingController extends Controller
                     'DONE'
                 );
 
-                $klinikIntegrasiId = $this->LogKlinikIntegrasiRepository->importData($pendaftaranId, $dataKlinikIntegrasi[1])->id;
+                $klinikIntegrasiId = $LogKlinikIntegrasiRepository->importData($pendaftaranId, $dataKlinikIntegrasi[1])->id;
 
                 $totalBilling   = 0;
                 foreach ($dataKlinikIntegrasi as $dataTindakan) {
@@ -774,7 +768,7 @@ class BillingController extends Controller
                 }
 
 
-                $this->RiwayatPasienRepository->create(
+                $RiwayatPasienRepository->create(
                     $pendaftaranId,
                     3,
                     $pasienId->id,
@@ -788,12 +782,12 @@ class BillingController extends Controller
                 );
 
                 //Create Billing & Riawayat Pasien
-                $billingId = $this->BillingRepository->create(
+                $billingId = $BillingRepository->create(
                     $pendaftaranId,
                     $pasienId->id
                 );
 
-                $this->RiwayatPasienRepository->create(
+                $RiwayatPasienRepository->create(
                     $pendaftaranId,
                     17,
                     $pasienId->id,
@@ -822,7 +816,7 @@ class BillingController extends Controller
 
     public function insertPembayaran(Request $request)
     {
-        $this->billingRepository        = new BillingRepository;
+        $billingRepository = new BillingRepository;
         try {
             DB::beginTransaction();
             if ($request->dengan_deposit) {
@@ -835,7 +829,7 @@ class BillingController extends Controller
                 }
             }
 
-            $data = $this->billingRepository->insertBillingBayar($request);
+            $data = $billingRepository->insertBillingBayar($request);
 
             DB::commit();
             $response = [
