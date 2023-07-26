@@ -101,7 +101,7 @@
                 <thead style="border-top: solid 1px #e5e5e5; border-bottom: solid 1px #e5e5e5;">
                   <th style="text-align: center !important;">Jenis Tarif</th>
                   <th style="text-align: center !important;">Harga Jual</th>
-                  <th style="text-align: center !important;">Lab Cost</th>
+                  <th style="text-align: center !important;">Lab Dental Cost</th>
                   <th style="text-align: center !important;">Jasa Medis</th>
                   <th style="text-align: center !important;">Tarif</th>
                   <th style="text-align: center !important;">Pembulatan</th>
@@ -190,9 +190,9 @@
             </div>
             <div class="col-md-6 col-12">
               <div class="form-group row">
-                <label class="col-md-4">Lab Cost</label>
+                <label class="col-md-4">Lab Dental Cost</label>
                 <div class="col-md-8">
-                  <input type="text" id="lab_cost" name="lab_cost" class="form-control rupiah required" placeholder="Lab Cost" value="0" onkeyup="hitung_tarif();">
+                  <input type="text" id="lab_cost" name="lab_cost" class="form-control rupiah required" placeholder="Lab Dental Cost" value="0" onkeyup="hitung_tarif();">
                 </div>
               </div>
               <div class="form-group row">
@@ -236,7 +236,7 @@
               <b>Keterangan :</b><br>
               Total Cost = Fixed Cost + DSC Cost<br>
               Harga Jual = Total Cost + Laba<br>
-              Total Tarif = Harga Jual + Jasa Medis + Lab Cost<br>
+              Total Tarif = Harga Jual + Jasa Medis + Lab Dental Cost<br>
               Pembulatan keatas per Rp. 1.000,-
             </div>
           </div>
