@@ -75,7 +75,7 @@
         <div class="card-header">
           <div class="card-title">Ketersediaan Kamar Rawat Inap</div>
         </div>
-        <div class="card-body pb-0">
+        <div class="card-body pb-0" style="max-height: 340px; overflow: auto;">
           @foreach($kamar as $kamar1)
             <div class="d-flex">
               <div class="avatar">
