@@ -49,7 +49,7 @@ class KlinikIntegrasiFormResponse implements Responsable
     {
         $data = $this->getMergedData();
         // $form = json_decode(MasterForm::find('klinik-integrasi')->fields, true);
-        $string = file_get_contents(base_path("etc/forms/klinik-integrasi-2.json"));
+        $string = file_get_contents(base_path("etc/forms/klinik-integrasi-3.json"));
         $form = json_decode( $string, true);
         $riwayatPasien = $this->riwayatPasien;
         $dataTindakan   = $this->klinikIntegrasi->tindakan;
