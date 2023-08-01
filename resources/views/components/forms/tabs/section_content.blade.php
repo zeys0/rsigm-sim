@@ -1,6 +1,9 @@
 <div class="col-md-{{ 12 / sizeof($tab) }}">
   @foreach ($column as $formItem)
     @switch($formItem['type'])
+      @case('line')
+        <hr>
+        @break
       @case('mukosa')
         @include(
           'pages.odontogram.form_mukosa',

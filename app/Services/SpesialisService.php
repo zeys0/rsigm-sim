@@ -66,6 +66,22 @@ class SpesialisService
         unset($information['_token']);
         unset($information['_method']);
         unset($information['spesialis_id']);
+
+        // handle upload file
+        foreach($information as $key => $value) {
+            if (is_object($information[$key])) {
+                $file = $request->file($key);
+                $filename = time() . '.' . $file->getClientOriginalExtension();
+                $file->move(base_path('/public/images/operasi'), $filename);
+                unset($information[$key]);
+                $keyArray = str_replace('file_', '', $key);
+                unset($information[$keyArray]);
+                $addNew = array($keyArray => url('/images/operasi/' . $filename));
+                $information = array_merge($information, $addNew);
+            }
+        }
+        // handle upload file
+
         DB::beginTransaction();
         try {
             if (isset($request->created_at)) {

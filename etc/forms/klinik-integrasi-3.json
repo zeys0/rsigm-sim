@@ -1,0 +1,101 @@
+{
+  "1. Mukosa Mulut & Odontogram": {
+    "type": "normal",
+    "content": [
+      [
+        {
+          "type": "mukosa"
+        },
+        {
+          "type": "odontogram"
+        }
+      ]
+    ]
+  },
+  "2. CPPT": {
+    "type": "normal",
+    "content": [
+      [
+        {
+          "type": "selects.mahasiswa",
+          "label": "Mahasiswa",
+          "name": "mahasiswa_id",
+          "readonly": true
+        },
+        {
+          "type": "selects.dokter",
+          "label": "Supervisor",
+          "name": "supervisor_id"
+        },
+        {
+          "type": "line"
+        },
+        {
+          "type": "textarea",
+          "label": "Subjective",
+          "name": "subjective"
+        },
+        {
+          "type": "textarea",
+          "label": "Objective",
+          "name": "objective"
+        },
+        {
+          "type": "icd10",
+          "label": "Assesment",
+          "name": "assesment"
+        },
+        {
+          "type": "icd9",
+          "label": "Planning",
+          "name": "planning"
+        },
+        {
+          "type": "textarea",
+          "label": "Keterangan",
+          "name": "keterangan"
+        }
+      ]
+    ]
+  },
+  "3. Tindakan": {
+    "type": "table",
+    "content": [
+      [
+        {
+          "type": "textarea",
+          "label": "Tindakan",
+          "name": "tindakan"
+        }
+      ]
+    ]
+  },
+  "4. Resep": {
+    "type": "resep",
+    "content": []
+  },
+  "5. Jadwal Kontrol": {
+    "type": "normal",
+    "content": [
+      [
+        {
+          "type": "input",
+          "label": "Tanggal Kontrol",
+          "name": "tanggal_kontrol",
+          "class": "tanggal"
+        },
+        {
+          "type": "input",
+          "label": "Jam Kontrol",
+          "name": "jam_kontrol",
+          "class": ""
+        },
+        {
+          "type": "textarea",
+          "label": "Keterangan",
+          "name": "keterangan_kontrol"
+        }
+      ]
+    ]
+  }
+}

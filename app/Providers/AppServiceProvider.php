@@ -40,6 +40,11 @@ class AppServiceProvider extends ServiceProvider
         SidebarAuthRepository $sidebarAuthRepository,
         IcdRepository $icdRepository
     ) {
+        if(env('FORCE_HTTPS', true)==true) {
+            // URL::forceScheme('https');
+            $this->app['request']->server->set('HTTPS', true);
+        }
+
         View::composer(
             'components.forms.selects.dokter',
             function ($view) use ($karyawanRepository) {

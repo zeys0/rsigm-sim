@@ -261,7 +261,16 @@
           @endif
 
           <div class="dropdown-divider mb-3"></div>
+          <div class="table-responsive">
+            @include(
+              'components.base_table_riwayat',
+              [
+                'pasien_id' => $logPendaftaran->pasien->id
+              ]
+            )
+          </div>
 
+          <div class="dropdown-divider mb-3"></div>
           <ul class="nav nav-pills nav-secondary nav-pills-no-bd mb-1" id="pills-tab" role="tablist">
             @foreach($riwayatPasienList as $riwayatPasien)
               @if(strpos(str_replace(url('/'), '', url()->previous()), '/billing') !== false || \Request::is('billingAdmin/*') || $tipe=='billing')
@@ -331,18 +340,6 @@
     </div>
   </div>
 </div>
-
-<div class="dropdown-divider mb-3"></div>
-<div class="container-fluid">
-    <div class="card">
-        <div class="card-body">
-            @include('components.base_table_riwayat', [
-            'pasien_id' => $logPendaftaran->pasien->id
-            ])
-        </div>
-    </div>
-</div>
-
 
 <!-- modal dental -->
 <div class="modal" id="modal-lab-dental">
