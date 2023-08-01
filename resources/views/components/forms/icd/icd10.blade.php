@@ -37,8 +37,11 @@
             <option value="sekunder" @if($data['icd10tipe'][$icd10DataIndex] == 'sekunder') selected="'selected" @endif>Sekunder</option>
           </select>
         </td>
-        <td width="20px" style="vertical-align: middle !important;">
+        <!-- <td width="20px" style="vertical-align: middle !important;">
           <button class="btn btn-danger btn-xs" type="button" onclick="removeIcd10('{{ $kodeicd10 }}')"><i class="fas fa-trash"></i></button>
+        </td> -->
+        <td width="20px" style="vertical-align: middle !important;">
+          <button class="btn btn-danger btn-xs" type="button" onclick="hapus_icd10(this)"><i class="fas fa-trash"></i></button>
         </td>
       </tr>
       @endfor
@@ -98,15 +101,21 @@
             <option value="sekunder">Sekunder</option>
           </select>
         </td>
-        <td width="20px" style="vertical-align: middle !important"><button class="btn btn-danger btn-xs" onclick="removeIcd10('${val[1]}')"><i class="fas fa-trash"></i></button></td>
+        <td width="20px" style="vertical-align: middle !important"><button class="btn btn-danger btn-xs" type="button" onclick="hapus_icd10(this)"><i class="fas fa-trash"></i></button></td>
       </tr>`
     $('#tableicd10data').append(element);
     $('#icd10select').val(null);
   })
 
-  function removeIcd10(code) {
-    $('#' + code).remove();
-    checkIfTableIcd10Empty();
+  function hapus_icd10(buttonElement){
+    // let i = r.parentNode.parentNode.rowIndex;
+    // document.getElementById("tableicd10data").deleteRow(i);
+    let row = buttonElement.closest('tr');
+
+    // Delete the row from the table
+    if (row) {
+        row.remove();
+    }
   }
 
   function checkIfTableIcd10Empty() {
