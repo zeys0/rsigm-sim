@@ -221,7 +221,7 @@
             ]
           },
           {
-            "type": "input",
+            "type": "file",
             "label": "No. Reg / Stiker Implan",
             "name": "catatan_operasi_no_reg_stiker_implan_post_bedah"
           },
