@@ -23,7 +23,7 @@
     {{ isset($required) && $required ? 'required' : '' }}
     data-parsley-errors-messages-disabled
   /><br>
-  @if(isset($value))
+  @if($value != '')
   <a href="{{ $value }}" target="_blank" class="form-control" style="margin-top: 10px; background-color: grey; color: white; font-weight: bold;">
     <i class="fas fa-paperclip" style="padding-right: 5px;"></i> Preview File Klik Disini
   </a>
