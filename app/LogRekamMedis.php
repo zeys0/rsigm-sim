@@ -72,6 +72,12 @@ class LogRekamMedis extends Model
             ->where('log_pendaftaran_id', $this->log_pendaftaran_id);
     }
 
+    public function tindakanLab()
+    {
+        return $this->hasMany('App\LogTindakan', 'log_pendaftaran_id', 'log_pendaftaran_id')
+            ->where('lab_cost', '>', 0);
+    }
+
     public function odontogram()
     {
         return $this->belongsTo('App\LogOdontogram', 'id', 'log_id')
