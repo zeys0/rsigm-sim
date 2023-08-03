@@ -28,10 +28,10 @@
                         <th style="width: 150px;">Total Tarif</th>
                       </tr>
                     </thead>
-                    @php
-                      $totDiskon  = 0;
-                      $totTarif   = 0;
-                    @endphp
+                      @php
+                        $totDiskon  = 0;
+                        $totTarif   = 0;
+                      @endphp
                     <tbody>
                     @foreach($logPendaftaran->logTindakan as $tindakan)
                       <tr>
@@ -41,14 +41,14 @@
                         <td>{{ $tindakan->log_type == 'Rekam Medis' ? 'Lab Dental' : $tindakan->log_type }}</td>
                         <td>{{ $tindakan->kode_tindakan }}</td>
                         <td>{{ $tindakan->nama_tindakan }}</td>
-                        <td>{{ number_format($tindakan->variable_cost + $tindakan->fixed_cost + $tindakan->laba + $tindakan->jasa_medis + $tindakan->dsc_cost + $tindakan->lab_cost) }}</td>
+                        <td>{{ $isMhsNew ? 0 : number_format($tindakan->variable_cost + $tindakan->fixed_cost + $tindakan->laba + $tindakan->jasa_medis + $tindakan->dsc_cost + $tindakan->lab_cost) }}</td>
                         <td>{{ $tindakan->jumlah }}</td>
                         <td style="width: 175px;">
                           {!! $tindakan->diskon_laba_rp>0 ? 'Diskon RSIGM ' . $tindakan->diskon_laba_pr . '%<br>' : '' !!}
                           {{ $tindakan->diskon_jasa_medis_rp>0 ? 'Diskon Jasa Medis ' . $tindakan->diskon_jasa_medis_pr . '%' : '' }}
                         </td>
                         <td class="text-right">{{ number_format($tindakan->diskon_laba_rp + $tindakan->diskon_jasa_medis_rp) }}</td>
-                        <td class="text-right">{{ number_format($tindakan->total_tarif) }}</td>
+                        <td class="text-right">{{ $isMhsNew ? 0 : number_format($tindakan->total_tarif) }}</td>
                       </tr>
                       @php
                         $totDiskon  = $totDiskon + $tindakan->diskon_laba_rp + $tindakan->diskon_jasa_medis_rp;
@@ -60,7 +60,7 @@
                       <tr>
                         <th colspan="8" class="text-right" style="font-size: 20px; font-weight: bold;">SubTotal : </th>
                         <!-- <th class="text-right" style="font-size: 20px; font-weight: bold;">{{ number_format($totDiskon) }}</th> -->
-                        <th class="text-right" style="font-size: 20px; font-weight: bold;">{{ number_format($totTarif) }}</th>
+                        <th class="text-right" style="font-size: 20px; font-weight: bold;">{{ $isMhsNew ? 0 : number_format($totTarif) }}</th>
                       </tr>
                     </tfoot>
                   </table>
@@ -355,21 +355,21 @@
                           <label for="billingSetelahDiskon" class="col-sm-4 col-form-label">Total Tagihan</label>
                           <div class="col-sm-8">
                             <input type="text" class="form-control rupiah readonly" id="billingSetelahDiskon" readonly
-                              value="{{ number_format($totalTagihan) }}">
+                              value="{{ $isMhsNew ? 0 : number_format($totalTagihan) }}">
                           </div>
                         </div>
                         <div class="form-group row">
                           <label for="billingPembayaran" class="col-sm-4 col-form-label">Total Pembayaran</label>
                           <div class="col-sm-8">
                             <input type="text" class="form-control rupiah readonly" id="billingPembayaran" readonly
-                              value="{{ number_format($logPendaftaran->logBilling->total_bayar) }}">
+                              value="{{ $isMhsNew ? 0 : number_format($logPendaftaran->logBilling->total_bayar) }}">
                           </div>
                         </div>
                         <div class="form-group row">
                           <label for="billingBelumBayar" class="col-sm-4 col-form-label">Belum Terbayar</label>
                           <div class="col-sm-8">
                             <input type="text" class="form-control rupiah readonly" id="billingBelumBayar" readonly
-                              value="{{ number_format($totalTagihan - $logPendaftaran->logBilling->total_bayar) }}">
+                              value="{{ $isMhsNew ? 0 : number_format($totalTagihan - $logPendaftaran->logBilling->total_bayar) }}">
                           </div>
                         </div>
                       </div>
@@ -423,9 +423,9 @@
                               <tr>
                                 <td style="width: 20px; text-align: center;">{{ $loop->iteration }}</td>
                                 <td style="text-align: center;">{{ Carbon\Carbon::create(date('Y-m-d', strtotime($logBayar->pembayaran_tanggal)))->locale('id')->isoFormat('Do MMMM YYYY') }}</td>
-                                <td style="text-align: right;">{{ number_format($logBayar->pembayaran_tunai) }}</td>
-                                <td style="text-align: right;">{{ number_format($logBayar->pembayaran_debit_nominal) }}</td>
-                                <td style="text-align: right;">{{ number_format($logBayar->pembayaran_tunai + $logBayar->pembayaran_debit_nominal) }}</td>
+                                <td style="text-align: right;">{{ $isMhsNew ? 0 : number_format($logBayar->pembayaran_tunai) }}</td>
+                                <td style="text-align: right;">{{ $isMhsNew ? 0 : number_format($logBayar->pembayaran_debit_nominal) }}</td>
+                                <td style="text-align: right;">{{ $isMhsNew ? 0 : number_format($logBayar->pembayaran_tunai + $logBayar->pembayaran_debit_nominal) }}</td>
                               </tr>
                               @endforeach
                             @endif
@@ -433,7 +433,7 @@
                           <tfoot>
                             <tr>
                               <td colspan="4" style="text-align: right; font-weight: bold; font-size: 20px;">Total Pembayaran</td>
-                              <td style="text-align: right; font-weight: bold; font-size: 20px;">{{ number_format($logPendaftaran->logBilling->total_bayar) }}</td>
+                              <td style="text-align: right; font-weight: bold; font-size: 20px;">{{ $isMhsNew ? 0 : number_format($logPendaftaran->logBilling->total_bayar) }}</td>
                             </tr>
                           </tfoot>
                         </table>
