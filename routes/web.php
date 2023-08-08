@@ -986,6 +986,8 @@ Route::group(
             }
         );
 
+        Route::get('getTindakanTambahanLabDental', 'TindakanController@getTindakanLabDental');
+        Route::post('insertTindakanTambahanLabDental', 'TindakanController@insertTindakanLabDental');
     }
 );
 
