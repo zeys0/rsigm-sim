@@ -239,4 +239,14 @@ class KlinikIntegrasiController extends Controller
     {
         return $klinikIntegrasiService->deleteResep($request);
     }
+
+    public function report()
+    {
+        return view('pages.klinik_integrasi.report_klinik_integrasi');
+    }
+
+    public function getKlinikIntegrasi()
+    {
+        return response()->json("okee");
+    }
 }

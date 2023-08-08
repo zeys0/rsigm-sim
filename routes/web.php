@@ -826,6 +826,8 @@ Route::group(
                 Route::post('store', 'KlinikIntegrasiController@getLogKlinikIntegrasi');
                 Route::post('update', 'KlinikIntegrasiController@update');
                 Route::post('delete_resep', 'KlinikIntegrasiController@deleteResep');
+                Route::get('/report', 'KlinikIntegrasiController@report');
+                Route::get('/getKlinikIntegrasi', 'KlinikIntegrasiController@getKlinikIntegrasi');
             }
         );
 
