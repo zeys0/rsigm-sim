@@ -78,4 +78,19 @@ class LogSpesialis extends Model
             ->where('log_table', '=', 'log_spesialis')
             ->orderBy('id', 'DESC');
     }
+
+    public function billing()
+    {
+        return $this->belongsTo('App\LogBilling','log_pendaftaran_id','id');
+    }
+
+    public function icd9()
+    {
+        return $this->hasMany('App\LogIcd9','log_pendaftaran_id','id');
+    }
+
+    public function icd10()
+    {
+        return $this->hasMany('App\LogIcd10','log_pendaftaran_id','id');
+    }
 }
