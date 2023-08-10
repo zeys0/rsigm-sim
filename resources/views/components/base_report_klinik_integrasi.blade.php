@@ -120,10 +120,10 @@
                                             <th style="text-align: center; vertical-align: middle;">Nomor RM</th>
                                             <th style="text-align: center; vertical-align: middle;">Umur</th>
                                             <th style="text-align: center; vertical-align: middle;">Jenis Kelamin</th>
-                                            <th style="text-align: center; vertical-align: middle;">Cara Pembayaran</th>
+                                            <!-- <th style="text-align: center; vertical-align: middle;">Cara Pembayaran</th> -->
                                             <th style="text-align: center; vertical-align: middle;">Kunjungan</th>
                                             <th style="text-align: center; vertical-align: middle;">Diagnosa ICD 10</th>
-                                            <th style="text-align: center; vertical-align: middle;">Tindakan ICD 9</th>
+                                            <!-- <th style="text-align: center; vertical-align: middle;">Tindakan ICD 9</th> -->
                                             <th style="text-align: center; vertical-align: middle;">Mahasiswa</th>
                                             <th style="text-align: center; vertical-align: middle;">Nama Dokter</th>
                                             <th style="text-align: center; vertical-align: middle;"><i
@@ -204,12 +204,19 @@
                 { data: 'pasien.nomor_rm',               class: 'text-center', width: '100px' },
                 { data: 'created_at',                    class: 'text-center', width: '100px' },
                 { data: 'pasien.kelamin' },
-                { data: 'logBilling.pembayaran_jenis' },
+                // { data: 'logBilling.pembayaran_jenis' },
                 { data: 'pendaftaran.status_pasien' },
                 { data: 'pasien.kelamin' },
-                { data: 'pasien.kelamin' },
+                // { data: 'icd10', render: function(data){
+                //     return data.map(icd10 => icd10.nama_icd10)
+                //   },
+                // },
+                // { data: 'icd9', render: function(data){
+                //     return data.map(icd9 => icd9.nama_icd9)
+                //   }
+                // },
                 { data: 'mahasiswa.name' },
-                { data: 'dokter.name' },
+                { data: 'dokter.nama', defaultContent: '' },
                 { data: 'action',                        class: 'text-center', width: '20px', orderable: false, searchable: false }
             ]
         });
