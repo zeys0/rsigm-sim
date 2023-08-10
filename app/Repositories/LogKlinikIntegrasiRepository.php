@@ -23,14 +23,20 @@ class LogKlinikIntegrasiRepository implements LogRepository
     public function getLog()
     {
         if(Auth()->user()->tipe == 'Mahasiswa') {
+            return "oke";
             return LogKlinikIntegrasi::with('pasien:id,nama,nomor_rm,kelamin')
                 ->with('pendaftaran:id,nomor_pendaftaran')
                 ->with('mahasiswa:id,name,username')
+                ->with('logBilling')
                 ->where('mahasiswa_id', '=', Auth()->user()->id)
                 ->where('status', '=', 'Ready');
         } else {
             return LogKlinikIntegrasi::with('pasien:id,nama,nomor_rm,kelamin')
-                ->with('pendaftaran:id,nomor_pendaftaran')
+                ->with('pendaftaran:id,nomor_pendaftaran,status_pasien')
+                ->with('logBilling')
+                ->with('icd10')
+                ->with('icd9')
+                ->with('dokter:id,name')
                 ->with('mahasiswa:id,name,username')
                 ->where('status', '=', 'Ready');
         }

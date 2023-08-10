@@ -149,7 +149,7 @@
         $('#filter_pasien').select2({
             minimalInputLength: 3,
             ajax: {
-                url: '{{ url("getKlinikIntegrasi") }}',
+                url: '{{ url("store") }}',
                 dataType: 'json',
                 type: 'GET',
                 delay: 500,
@@ -188,7 +188,7 @@
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
                 url: "{{ $url }}",
-                method: 'GET',
+                method: 'POST',
                 data: {
                     'tanggal_awal': $('#tanggal_awal').val(),
                     'tanggal_akhir': $('#tanggal_akhir').val(),
@@ -200,14 +200,16 @@
             columns: [
                 { data: 'DT_RowIndex',                   class: 'text-center', width: '20px', orderable: false, searchable: false },
                 { data: 'pendaftaran.nomor_pendaftaran', class: 'text-center', width: '110px' },
-                { data: 'created_at',                    class: 'text-center', width: '100px' },
-                { data: 'pasien.nomor_rm',               class: 'text-center', width: '100px' },
                 { data: 'pasien.nama' },
+                { data: 'pasien.nomor_rm',               class: 'text-center', width: '100px' },
+                { data: 'created_at',                    class: 'text-center', width: '100px' },
+                { data: 'pasien.kelamin' },
+                { data: 'logBilling.pembayaran_jenis' },
+                { data: 'pendaftaran.status_pasien' },
                 { data: 'pasien.kelamin' },
                 { data: 'pasien.kelamin' },
-                { data: 'pasien.kelamin' },
-                { data: 'pasien.kelamin' },
-                { data: 'pasien.kelamin' },
+                { data: 'mahasiswa.name' },
+                { data: 'dokter.name' },
                 { data: 'action',                        class: 'text-center', width: '20px', orderable: false, searchable: false }
             ]
         });
