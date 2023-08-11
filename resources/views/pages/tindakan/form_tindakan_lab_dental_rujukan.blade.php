@@ -41,7 +41,7 @@
                   {{ $tindakanDental->nama_tindakan }} ~ {{ $tindakanDental->total_tarif }} <br>
                 @endforeach
               </td>
-              <td class="text-right">{{ number_format($tindakan->lab_cost) }}</td>
+              <td class="text-right">{{ number_format($tindakan->lab_cost + $tindakan->tindakan_dental->sum('tarif_pembulatan')) }}</td>
             </tr>
             @endif
           @endforeach
@@ -59,7 +59,7 @@
                   {{ $tindakanDental->nama_tindakan }} ~ {{ $tindakanDental->total_tarif }} <br>
                 @endforeach
               </td>
-              <td class="text-right">{{ number_format($tindakan->lab_cost) }}</td>
+              <td class="text-right">{{ number_format($tindakan->lab_cost + $tindakan->tindakan_dental->sum('tarif_pembulatan')) }}</td>
             </tr>
           @endforeach
         @endif
