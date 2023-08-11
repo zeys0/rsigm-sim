@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\MasterTarif;
+use App\MasterTindakan;
 use App\Repositories\SidebarAuthRepository;
 use App\Repositories\KaryawanRepository;
 use App\Repositories\MahasiswaRepository;
@@ -254,6 +256,17 @@ class AppServiceProvider extends ServiceProvider
             'components.forms.icd.icd10',
             function ($view) use ($icdRepository) {
                 $view->with('dataIcd10', $icdRepository->getIcd10List());
+            }
+        );
+
+        View::composer(
+            'pages.tindakan.form_tindakan_lab_dental_rujukan',
+            function ($view) {
+                // $listTindakan = MasterTindakan::whereHas('masterTarif', function($masterTarif) {
+                //     $masterTarif->where('lab_cost', '>', 0);
+                // })
+                $listTindakan = MasterTarif::where('lab_cost', '>', 0)->get();
+                $view->with('listTindakan', $listTindakan);
             }
         );
     }

@@ -987,7 +987,9 @@ Route::group(
         );
 
         Route::get('getTindakanTambahanLabDental', 'TindakanController@getTindakanLabDental');
-        Route::post('insertTindakanTambahanLabDental', 'TindakanController@insertTindakanLabDental');
+        Route::get('getMasterTarif', 'TindakanController@getTarifByID');
+        Route::post('insertTindakanLabDental', 'TindakanController@insertTindakanLabDental');
+        Route::post('insertTindakanTambahanLabDental', 'TindakanController@insertTindakanTambahanLabDental');
     }
 );
 

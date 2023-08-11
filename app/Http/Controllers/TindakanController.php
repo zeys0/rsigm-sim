@@ -15,6 +15,7 @@ use App\LogTindakanDental;
 use App\Repositories\LogTindakanRepository;
 use Illuminate\View\View;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Auth;
 
 class TindakanController extends Controller
 {
@@ -634,6 +635,70 @@ class TindakanController extends Controller
     public function insertTindakanLabDental(Request $request)
     {
         $rules = [
+            'select_tindakan_lab_dental'=> 'required',
+            'log_pendaftaran_id'        => 'required',
+            'rekam_medis_id'            => 'required',
+            'pasien_id'                 => 'required'
+        ];
+
+        $validator = Validator::make($request->all(), $rules);
+
+        if ($validator->fails()) {
+            return response()
+                ->json(
+                    [
+                        'status' => false,
+                        'message'   => $validator->errors()
+                    ]
+                );
+        }
+        $infoTindakan = MasterTarif::where('id', $request->select_tindakan_lab_dental)->first();
+
+        $LogTindakanCreated = LogTindakan::create(
+            [
+                'log_type'          => 'Lab Dental',
+                'log_table'         => 'log_rekam_medis',
+                'log_pendaftaran_id'=> $request->log_pendaftaran_id,
+                'log_id'            => $request->rekam_medis_id,
+                'pasien_id'         => $request->pasien_id,
+                'keterangan'        => '',
+                'tindakan_id'       => $infoTindakan->tindakan_id,
+                'tarif_jenis_id'    => $infoTindakan->tarif_jenis_id,
+                'keterangan'        => '',
+                'kode_tindakan'     => $infoTindakan->masterTindakan->kode_tindakan,
+                'nama_tindakan'     => $infoTindakan->masterTindakan->tindakan,
+                'nama_tarif_jenis'  => $infoTindakan->jenisTarif->nama_tarif_jenis,
+                'fixed_cost'        => 0, // $infoTindakan->fixed_cost,
+                'variable_cost'     => 0, // $infoTindakan->variable_cost ,
+                'total_cost'        => 0, // $infoTindakan->total_cost,
+                'laba'              => 0, // $infoTindakan->laba,
+                'harga_jual'        => 0, // $infoTindakan->harga_jual,
+                'jasa_medis'        => 0, // $infoTindakan->jasa_medis,
+                'pph_pr'            => 0, // 0.05,
+                'pph_rp'            => 0, // $pph,
+                'tarif'             => $infoTindakan->lab_cost, // $infoTindakan->tarif,
+                'tarif_pembulatan'  => $infoTindakan->lab_cost, // $infoTindakan->tarif_pembulatan,
+                'jumlah'            => 1, // $request->jumlah,
+                'total_tarif'       => $infoTindakan->lab_cost, // $request->biaya_tindakan,
+                'user_id'           => Auth::user()->id,
+                'dsc_cost'          => 0, // $infoTindakan->dsc_cost,
+                'lab_cost'          => $infoTindakan->lab_cost,
+                'anestesi'          => $infoTindakan->masterTindakan->anastesi,
+                'tindakan_lab'      => $infoTindakan->masterTindakan->tindakan_lab
+            ]
+        )->id;
+
+        $response = [
+            'status'    => true,
+            'message'   => 'Request data sukses.',
+            'data'      => $LogTindakanCreated
+        ];
+        return response()->json($response);
+    }
+
+    public function insertTindakanTambahanLabDental(Request $request)
+    {
+        $rules = [
             'id_tindakan'               => 'required',
             'nama_tindakan_tambahan'    => 'required',
             'biaya_tindakan_tambahan'   => 'required'
@@ -719,6 +784,33 @@ class TindakanController extends Controller
         }
 
         $getData = LogTindakanDental::where('log_tindakan_id', $request->id_tindakan)->get();
+        $response = [
+            'status'    => true,
+            'message'   => 'Request data sukses.',
+            'data'      => $getData
+        ];
+        return response()->json($response);
+    }
+
+    public function getTarifByID(Request $request)
+    {
+        $rules = [
+            'id'   => 'required'
+        ];
+
+        $validator = Validator::make($request->all(), $rules);
+
+        if ($validator->fails()) {
+            return response()
+                ->json(
+                    [
+                        'status' => false,
+                        'message'   => $validator->errors()
+                    ]
+                );
+        }
+
+        $getData = MasterTarif::where('id', $request->id)->first();
         $response = [
             'status'    => true,
             'message'   => 'Request data sukses.',
