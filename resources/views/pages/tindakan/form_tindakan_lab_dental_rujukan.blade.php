@@ -1,14 +1,16 @@
 <div class="col-12" style="padding: 0px 30px;">
-  <div class="form-inline" style="margin-bottom: 16px; border-bottom: 1px solid #e9ecef; padding-bottom: 16px;">
-    <select id="select_tindakan_lab_dental" name="select_tindakan_lab_dental" class="select2 form-control" style="width: calc(100% - 290px); margin-right: 10px;">
-      <option value="" selected>-- Pilih Tindakan Lab Dental --</option>
-      @foreach($listTindakan as $tindakanLab)
-      <option value="{{ $tindakanLab->id }}">{{ $tindakanLab->jenisTarif->nama_tarif_jenis }} - {{ $tindakanLab->masterTindakan->tindakan }} - Rp. {{ number_format($tindakanLab->lab_cost) }}</option>
-      @endforeach
-    </select>
-    <input type="text" id="preview_lab_cost" name="preview_lab_cost" class="form-control rupiah" placeholder="biaya" style="width: 150px; margin-right: 10px;"/>
-    <button type="button" class="btn btn-info" style="width: 120px;" onclick="simpanTindakanLabDental();">Tambahkan</button>
-  </div>
+  @if($logRekamMedis->rujukan_ke == null)
+    <div class="form-inline" style="margin-bottom: 16px; border-bottom: 1px solid #e9ecef; padding-bottom: 16px;">
+      <select id="select_tindakan_lab_dental" name="select_tindakan_lab_dental" class="select2 form-control" style="width: calc(100% - 290px); margin-right: 10px;">
+        <option value="" selected>-- Pilih Tindakan Lab Dental --</option>
+        @foreach($listTindakan as $tindakanLab)
+        <option value="{{ $tindakanLab->id }}">{{ $tindakanLab->jenisTarif->nama_tarif_jenis }} - {{ $tindakanLab->masterTindakan->tindakan }} - Rp. {{ number_format($tindakanLab->lab_cost) }}</option>
+        @endforeach
+      </select>
+      <input type="text" id="preview_lab_cost" name="preview_lab_cost" class="form-control rupiah" placeholder="biaya" style="width: 150px; margin-right: 10px;"/>
+      <button type="button" class="btn btn-info" style="width: 120px;" onclick="simpanTindakanLabDental();">Tambahkan</button>
+    </div>
+  @endif
   <div class="table-responsive">
     <table id="tabel-data-{{$riwayatPasien->id}}" class="display table table-striped" width="100%">
       <thead>
