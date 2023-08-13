@@ -56,7 +56,7 @@
                 style="text-align: center; vertical-align: middle; border: 1px solid black; width:40px; background: #ddd;">
                 No</td>
             <td
-                style="text-align: center; vertical-align: middle; border: 1px solid black; width:120px; background: #ddd;">
+                style="text-align: center; vertical-align: middle; border: 1px solid black; width:80px; background: #ddd;">
                 Tgl. Daftar
             </td>
             <td
@@ -67,7 +67,7 @@
                 style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px; background: #ddd;">
                 Nomor RM</td>
             <td
-                style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;">
+                style="text-align: center; vertical-align: middle; border: 1px solid black; width:60px; background: #ddd;">
                 Umur
             </td>
             <td
@@ -91,7 +91,7 @@
                 Tindakan ICD 9
             </td>
             <td
-                style="text-align: center; vertical-align: middle; border: 1px solid black; width:150px; background: #ddd;">
+                style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;">
                 Nama Dokter
             </td>
         </tr>
@@ -105,14 +105,14 @@
         <tr>
             <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:40px">
                 {{$loop->iteration}}</td>
-            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">
+            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:80px">
                 {{ $detail->pendaftaran->nomor_pendaftaran }}</td>
             <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:120px">
                 {{ $detail->pasien->nama }}
             </td>
             <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px">
                 {{ $detail->pasien->nomor_rm }}</td>
-            <td style="vertical-align: middle; border: 1px solid black; width:100px">
+            <td style="vertical-align: middle; border: 1px solid black; width:60px">
                 {{ $diff->format('%y tahun') }}</td>
             <td style="vertical-align: middle; border: 1px solid black; width:100px">
                 {{ $detail->pasien->kelamin }}
@@ -140,7 +140,7 @@
                     Belum Terinput
                 @endif
             </td>
-            <td style="vertical-align: middle; border: 1px solid black; width:150px">
+            <td style="vertical-align: middle; border: 1px solid black; width:100px">
               @if(isset($detail->dokter->nama))
               {{ $detail->dokter->nama }}
               @else

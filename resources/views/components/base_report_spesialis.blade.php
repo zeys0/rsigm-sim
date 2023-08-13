@@ -205,6 +205,7 @@
                 { data: 'pasien.tanggal_lahir',
                   render: function(data, type, row) {
                       const birthDate = moment(data);
+                      console.log(data)
                       const now = moment();
                       const ageInYears = now.diff(birthDate, 'years');
                       return ageInYears + ' Tahun';
@@ -213,7 +214,7 @@
                 { data: 'pasien.kelamin' },
                 {
                   data: 'billing.pembayaran_jenis',
-                  defaultContent: '-',
+                  defaultContent: '',
                   class: 'text-center', width: '100px',
                 },
                 { data: 'pendaftaran.status_pasien' },
