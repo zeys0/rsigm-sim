@@ -251,6 +251,20 @@
                                 </div>
                               @endforeach
                             </div>
+                          @elseif ($tab['type'] == 'tindakan_dental')
+                            <div class="tab-pane fade {{ $loop->index == 0 ? 'show active' : '' }}" id="area-tab-{{ $loop->index }}-{{ $logRekamMedis->id }}" role="tabpanel" style="min-height: 300px;">
+                              <div class="row">
+                                @include('pages.tindakan.form_tindakan_lab_dental_rujukan',
+                                  [
+                                    'log_type'        => $logRekamMedis->tipe,
+                                    'riwayatId'       => $logRekamMedis->id,
+                                    'master_tarif_id' => $logRekamMedis->master_unit->tarif_jenis_id,
+                                    'status'          => $logRekamMedis->status,
+                                    'data'            => $logRekamMedis->tindakan,
+                                  ]
+                                )
+                              </div>
+                            </div>
                           @elseif ($tab['type'] == 'table')
                             <div class="tab-pane fade {{ $loop->index == 0 ? 'show active' : '' }}" id="area-tab-{{ $loop->index }}-{{ $logRekamMedis->id }}" role="tabpanel" style="min-height: 300px;">
                               <div class="row">

@@ -992,6 +992,10 @@ Route::group(
             }
         );
 
+        Route::get('getTindakanTambahanLabDental', 'TindakanController@getTindakanLabDental');
+        Route::get('getMasterTarif', 'TindakanController@getTarifByID');
+        Route::post('insertTindakanLabDental', 'TindakanController@insertTindakanLabDental');
+        Route::post('insertTindakanTambahanLabDental', 'TindakanController@insertTindakanTambahanLabDental');
     }
 );
 
