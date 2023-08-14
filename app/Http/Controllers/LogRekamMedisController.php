@@ -752,10 +752,18 @@ class LogRekamMedisController extends Controller
                                 IF(pasien.nomor_rm='blank', 'Pasien Lab Dental', pasien.nomor_rm) AS no_rm,
                                 IFNULL(master_faskes_eksternal.nama, master_unit.unit) AS poli_perujuk,
                                 COALESCE(master_dokter_eksternal.nama, u.name, u2.name, u3.name) AS dokter_perujuk,
-                                log_rekam_medis.status, log_rekam_medis.information, log_rekam_medis.tanggal_selesai, log_rekam_medis.log_pendaftaran_id
+                                log_rekam_medis.status, log_rekam_medis.information, log_rekam_medis.tanggal_selesai,
+                                log_rekam_medis.log_pendaftaran_id,
+                                IFNULL(SUM(view_tindakan.lab_cost), 0) AS total_lab_cost,
+                                IFNULL(SUM(view_tindakan.biaya_tambahan), 0) AS total_biaya_tamabahan,
+                                (IFNULL(SUM(view_tindakan.lab_cost), 0) + IFNULL(SUM(view_tindakan.biaya_tambahan), 0)) AS total_biaya_lab_dental
                             FROM log_rekam_medis
                                 INNER JOIN log_pendaftaran ON log_pendaftaran.id=log_rekam_medis.log_pendaftaran_id
                                 INNER JOIN master_unit ON master_unit.id=log_pendaftaran.unit_id
+                                LEFT JOIN
+                                    (SELECT lt.log_pendaftaran_id, lt.lab_cost, IFNULL(SUM(ltd.total_tarif),0) as biaya_tambahan
+                                    FROM log_tindakan lt LEFT JOIN log_tindakan_dental ltd ON lt.id=ltd.log_tindakan_id
+                                    GROUP BY lt.log_pendaftaran_id, lt.lab_cost) view_tindakan ON view_tindakan.log_pendaftaran_id=log_rekam_medis.log_pendaftaran_id
                                 LEFT JOIN master_faskes_eksternal ON log_pendaftaran.faskes_eksternal_id=master_faskes_eksternal.id
                                 LEFT JOIN master_dokter_eksternal ON log_pendaftaran.dokter_eksternal_id=master_dokter_eksternal.id
                                 LEFT JOIN (log_klinik_integrasi lk INNER JOIN users u ON lk.supervisor_id = u.id)
@@ -766,7 +774,19 @@ class LogRekamMedisController extends Controller
                                     ON log_pendaftaran.id = li.log_pendaftaran_id
                                 LEFT JOIN pasien ON log_rekam_medis.pasien_id=pasien.id
                             WHERE
-                                log_rekam_medis.unit_id = $request->unit_id AND LEFT(log_rekam_medis.created_at, 10)>='$tanggal_awal' AND LEFT(log_rekam_medis.created_at, 10)<='$tanggal_akhir'" . ($conditionWithIndikatorMutu !== '' ? " AND $conditionWithIndikatorMutu" : "") . ";";
+                                log_rekam_medis.unit_id = $request->unit_id AND LEFT(log_rekam_medis.created_at, 10)>='$tanggal_awal' AND
+                                LEFT(log_rekam_medis.created_at, 10)<='$tanggal_akhir'" . ($conditionWithIndikatorMutu !== '' ? " AND
+                                $conditionWithIndikatorMutu" : "") . "
+                            GROUP BY
+                                log_rekam_medis.id, log_pendaftaran.nomor_pendaftaran, log_pendaftaran.pasien_type,
+                                log_pendaftaran.datetime, log_pendaftaran.instalasi_id, log_pendaftaran.unit_id,
+                                log_rekam_medis.tipe, log_rekam_medis.tanggal_mulai, log_rekam_medis.pasien_id,
+                                IF(pasien.nama='~', log_rekam_medis.pasien, pasien.nama),
+                                IF(pasien.nomor_rm='blank', 'Pasien Lab Dental', pasien.nomor_rm),
+                                IFNULL(master_faskes_eksternal.nama, master_unit.unit),
+                                COALESCE(master_dokter_eksternal.nama, u.name, u2.name, u3.name),
+                                log_rekam_medis.status, log_rekam_medis.information, log_rekam_medis.tanggal_selesai,
+                                log_rekam_medis.log_pendaftaran_id;";
         } else {
             $sintaxQuery = "SELECT
                                 log_rekam_medis.id, log_pendaftaran.nomor_pendaftaran, log_pendaftaran.pasien_type,
@@ -776,10 +796,18 @@ class LogRekamMedisController extends Controller
                                 IF(pasien.nomor_rm='blank', 'Pasien Lab Dental', pasien.nomor_rm) AS no_rm,
                                 IFNULL(master_faskes_eksternal.nama, master_unit.unit) AS poli_perujuk,
                                 COALESCE(master_dokter_eksternal.nama, u.name, u2.name, u3.name) AS dokter_perujuk,
-                                log_rekam_medis.status, log_rekam_medis.information, log_rekam_medis.tanggal_selesai, log_rekam_medis.log_pendaftaran_id
+                                log_rekam_medis.status, log_rekam_medis.information, log_rekam_medis.tanggal_selesai,
+                                log_rekam_medis.log_pendaftaran_id,
+                                IFNULL(SUM(view_tindakan.lab_cost), 0) AS total_lab_cost,
+                                IFNULL(SUM(view_tindakan.biaya_tambahan), 0) AS total_biaya_tamabahan,
+                                (IFNULL(SUM(view_tindakan.lab_cost), 0) + IFNULL(SUM(view_tindakan.biaya_tambahan), 0)) AS total_biaya_lab_dental
                             FROM log_rekam_medis
                                 INNER JOIN log_pendaftaran ON log_pendaftaran.id=log_rekam_medis.log_pendaftaran_id
                                 INNER JOIN master_unit ON master_unit.id=log_pendaftaran.unit_id
+                                LEFT JOIN
+                                    (SELECT lt.log_pendaftaran_id, lt.lab_cost, IFNULL(SUM(ltd.total_tarif),0) as biaya_tambahan
+                                    FROM log_tindakan lt LEFT JOIN log_tindakan_dental ltd ON lt.id=ltd.log_tindakan_id
+                                    GROUP BY lt.log_pendaftaran_id, lt.lab_cost) view_tindakan ON view_tindakan.log_pendaftaran_id=log_rekam_medis.log_pendaftaran_id
                                 LEFT JOIN master_faskes_eksternal ON log_pendaftaran.faskes_eksternal_id=master_faskes_eksternal.id
                                 LEFT JOIN master_dokter_eksternal ON log_pendaftaran.dokter_eksternal_id=master_dokter_eksternal.id
                                 LEFT JOIN (log_klinik_integrasi lk INNER JOIN users u ON lk.supervisor_id = u.id)
@@ -790,9 +818,19 @@ class LogRekamMedisController extends Controller
                                     ON log_pendaftaran.id = li.log_pendaftaran_id
                                 LEFT JOIN pasien ON log_rekam_medis.pasien_id=pasien.id
                             WHERE
-                                log_rekam_medis.unit_id = $request->unit_id" . ($conditionWithIndikatorMutu !== '' ? " AND $conditionWithIndikatorMutu" : "") . ";";
+                                log_rekam_medis.unit_id = $request->unit_id" . ($conditionWithIndikatorMutu !== '' ? " AND
+                                $conditionWithIndikatorMutu" : "") . "
+                            GROUP BY
+                                log_rekam_medis.id, log_pendaftaran.nomor_pendaftaran, log_pendaftaran.pasien_type,
+                                log_pendaftaran.datetime, log_pendaftaran.instalasi_id, log_pendaftaran.unit_id,
+                                log_rekam_medis.tipe, log_rekam_medis.tanggal_mulai, log_rekam_medis.pasien_id,
+                                IF(pasien.nama='~', log_rekam_medis.pasien, pasien.nama),
+                                IF(pasien.nomor_rm='blank', 'Pasien Lab Dental', pasien.nomor_rm),
+                                IFNULL(master_faskes_eksternal.nama, master_unit.unit),
+                                COALESCE(master_dokter_eksternal.nama, u.name, u2.name, u3.name),
+                                log_rekam_medis.status, log_rekam_medis.information, log_rekam_medis.tanggal_selesai,
+                                log_rekam_medis.log_pendaftaran_id;";
         }
-
         return DB::select($sintaxQuery);
     }
 
