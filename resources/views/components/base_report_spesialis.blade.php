@@ -172,7 +172,6 @@
     });
 
     function refresh_data() {
-      console.log("{{ $url }}");
         tabel = $('#tabel-data').DataTable({
             destroy: true,
             paginate: true,
@@ -204,10 +203,10 @@
                 { data: 'pasien.nomor_rm',               class: 'text-center', width: '100px' },
                 { data: 'pasien.tanggal_lahir',
                   render: function(data, type, row) {
-                      const birthDate = moment(data);
-                      console.log(data)
-                      const now = moment();
-                      const ageInYears = now.diff(birthDate, 'years');
+                      const tgl_lahir = moment(data);
+                      const now = new Date(row.pendaftaran.datetime);
+                      const umur = now - tgl_lahir;
+                      const ageInYears = Math.floor(umur / (365.25 * 24 * 60 * 60 * 1000));
                       return ageInYears + ' Tahun';
                   }
                 },

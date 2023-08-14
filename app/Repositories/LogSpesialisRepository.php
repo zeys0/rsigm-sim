@@ -105,7 +105,7 @@ class LogSpesialisRepository implements LogRepository
                 ->where('log_spesialis.unit_id', $poli)
                 ->where(DB::raw('CONVERT(log_spesialis.pasien_id, CHAR(10))'), 'like', '%' . $pasienId . '%')
                 ->with('pasien:id,nomor_rm,nama,kelamin,tanggal_lahir')
-                ->with('pendaftaran:id,nomor_pendaftaran,status_pasien')
+                ->with('pendaftaran:id,nomor_pendaftaran,status_pasien,datetime')
                 ->with('billing')
                 ->with('icd9')
                 ->with('icd10')
