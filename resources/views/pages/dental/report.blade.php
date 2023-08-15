@@ -236,9 +236,9 @@
           { data: 'masuk', class: 'text-center nowrap', width: '150px' },
           { data: 'jadi', class: 'text-center nowrap', width: 'max-content' },
           { data: 'indikator_mutu_checklist', class: 'text-center' },
-          { data: 'total_lab_cost', class: 'text-center nowrap', width: '100px' },
-          { data: 'total_biaya_tamabahan', class: 'text-center nowrap', width: '100px' },
-          { data: 'total_biaya_lab_dental', class: 'text-center nowrap', width: '100px' },
+          { data: 'total_lab_cost', class: 'text-right nowrap',	render: $.fn.dataTable.render.number(",", ".", 0)},
+          { data: 'total_biaya_tambahan', class: 'text-right nowrap',	render: $.fn.dataTable.render.number(",", ".", 0)},
+          { data: 'total_biaya_lab_dental', class: 'text-right nowrap',	render: $.fn.dataTable.render.number(",", ".", 0)},
           { data: 'action', class: 'text-center'}
         ],
         "drawCallback": function (settings) {
