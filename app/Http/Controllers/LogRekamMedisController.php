@@ -649,12 +649,11 @@ class LogRekamMedisController extends Controller
 
     public function exportToExcel(Request $request, $id_unit = null)
     {
-        $dentalRepo = new LogLabDentalRepository();
         $request->request->add(['id_unit' => $id_unit]);
-        $data = $this->getDataReport($request);
-        // dd($data);
-        $template       = 'template_laporan_lab_dental.xlsx';
-        $filename       = 'Laporan_Lab_Dental_' . date('YmdHis') . '.xlsx';
+        $dentalRepo = new LogLabDentalRepository();
+        $data       = $this->getDataReport($request);
+        $template   = 'template_laporan_lab_dental.xlsx';
+        $filename   = 'Laporan_Lab_Dental_' . date('YmdHis') . '.xlsx';
 
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         header('Content-Disposition: attachment; filename="' . $filename . '"');
@@ -745,7 +744,6 @@ class LogRekamMedisController extends Controller
                                 LEFT JOIN riwayat_pasien rp ON r.riwayat_pasien_asal_id=rp.id AND r.riwayat_pasien_asal_type='riwayat_pasien'
                                 LEFT JOIN log_tindakan lt2 ON rp.log_pendaftaran_id=lt2.log_pendaftaran_id AND lt2.lab_cost>0
                                 LEFT JOIN log_tindakan_dental ltd2 ON lt2.id=ltd2.log_tindakan_id
-
                                 LEFT JOIN master_faskes_eksternal ON log_pendaftaran.faskes_eksternal_id=master_faskes_eksternal.id
                                 LEFT JOIN master_dokter_eksternal ON log_pendaftaran.dokter_eksternal_id=master_dokter_eksternal.id
                                 LEFT JOIN (log_klinik_integrasi lk INNER JOIN users u ON lk.supervisor_id = u.id)
