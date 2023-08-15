@@ -204,7 +204,7 @@
                 { data: 'pasien.nomor_rm',               class: 'text-center', width: '100px' },
                 { data: 'created_at',                    class: 'text-center', width: '100px' },
                 { data: 'pasien.kelamin' },
-                { data: 'logBilling.pembayaran_jenis', defaultContent: '' },
+                { data: 'log_billing.pembayaran_jenis', defaultContent: '' },
                 { data: 'pendaftaran.status_pasien' },
                 { data: 'icd10', render: function(data){
                     return data.map(icd10 => icd10.nama_icd10)

@@ -92,7 +92,7 @@ class LogKlinikIntegrasi extends Model
     }
 
     public function logBilling(){
-        return $this->hasMany('App\LogBilling','log_pendaftaran_id','id');
+        return $this->belongsTo('App\LogBilling','log_pendaftaran_id','log_pendaftaran_id');
     }
 
     public function icd10()

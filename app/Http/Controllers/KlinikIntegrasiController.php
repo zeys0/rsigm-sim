@@ -33,7 +33,6 @@ class KlinikIntegrasiController extends Controller
     public function getLogKlinikIntegrasi(Request $request, LogKlinikIntegrasiRepository $logKlinikIntegrasiRepository, DatatableService $datatableService)
     {
         $data = $logKlinikIntegrasiRepository->getLog();
-
         return $datatableService->logTransaction(
             $data,
             function ($datum) {
