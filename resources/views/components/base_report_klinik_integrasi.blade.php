@@ -149,7 +149,7 @@
         $('#filter_pasien').select2({
             minimalInputLength: 3,
             ajax: {
-                url: '{{ url("store") }}',
+                url: '{{ url("pasien/getPasien") }}',
                 dataType: 'json',
                 type: 'GET',
                 delay: 500,
@@ -193,7 +193,6 @@
                     'tanggal_awal': $('#tanggal_awal').val(),
                     'tanggal_akhir': $('#tanggal_akhir').val(),
                     'filter_pasien': $('#filter_pasien').val(),
-                    'status': 'Ready',
                     'unit_id': "{{ $unit_id }}"
                 }
             },
@@ -202,7 +201,15 @@
                 { data: 'pendaftaran.nomor_pendaftaran', class: 'text-center', width: '110px' },
                 { data: 'pasien.nama' },
                 { data: 'pasien.nomor_rm',               class: 'text-center', width: '100px' },
-                { data: 'created_at',                    class: 'text-center', width: '100px' },
+                { data: 'pasien.tanggal_lahir',
+                  render: function(data, type, row) {
+                      const tgl_lahir = moment(data);
+                      const now = new Date(row.pendaftaran.datetime);
+                      const umur = now - tgl_lahir;
+                      const ageInYears = Math.floor(umur / (365.25 * 24 * 60 * 60 * 1000));
+                      return ageInYears + ' Tahun';
+                  }
+                },
                 { data: 'pasien.kelamin' },
                 { data: 'log_billing.pembayaran_jenis', defaultContent: '' },
                 { data: 'pendaftaran.status_pasien' },
@@ -215,7 +222,7 @@
                   }
                 },
                 { data: 'mahasiswa.name' },
-                { data: 'dokter.nama', defaultContent: '' },
+                { data: 'dokter.name', defaultContent: '' },
                 { data: 'action',                        class: 'text-center', width: '20px', orderable: false, searchable: false }
             ]
         });
@@ -247,7 +254,7 @@
         var unit_id = "{{ $unit_id }}";
         var status_finalisasi = 'All';
 
-        window.open('{{ url("spesialis/pdf?") }}' +
+        window.open('{{ url("klinikIntegrasi/pdf?") }}' +
             'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir +
             '&status_finalisasi=' + status_finalisasi + '&filter_pasien=' + filter_pasien +
             '&unit_id=' + unit_id + '&_blank');

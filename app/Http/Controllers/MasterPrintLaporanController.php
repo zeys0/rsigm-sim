@@ -18,6 +18,7 @@ use PhpOffice\PhpSpreadsheet\Style\Border;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use Spipu\Html2Pdf\Html2Pdf;
 use App\Repositories\BillingRepository;
+use App\Repositories\LogKlinikIntegrasiRepository;
 use App\Repositories\LogLabDentalRepository;
 use App\Repositories\LogPendaftaranRepository;
 use stdClass;
@@ -410,7 +411,7 @@ class MasterPrintLaporanController extends Controller
     {
         $content        = view('pages.printTemplate.' . $template, $data)->render();
         $html2pdf       = new Html2Pdf('P', 'A4', 'en');
-        ob_end_clean();
+        // ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output($filename);
     }
@@ -927,5 +928,31 @@ class MasterPrintLaporanController extends Controller
         $writer = new Xlsx($spreadsheet);
         $writer->save('php://output');
         exit;
+    }
+
+    public function lapKlinikIntegrasiToPdf(Request $request, LogKlinikIntegrasiRepository $logKlinikIntegrasiRepository)
+    {
+        $data['data'] = $logKlinikIntegrasiRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $request->unit_id)->get();
+
+        if ($request->unit_id == "20") {
+            $data['data']->nama_laporan   = "Laporan Klinik Integrasi";
+            $filename       = 'Laporan_Klinik_Integrasi_' . date('YmdHis') . '.pdf';
+        }
+
+        $template                       = 'print_klinik_integrasi';
+
+        $template                       = 'print_klinik_integrasi';
+        $data['data']->tanggal_awal     = Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data['data']->tanggal_akhir    = Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data['data']->printedBy        = Auth::user()->name;
+        $data['data']->printDate        = date('d/m/Y H:i:s', strtotime(now()));
+        $data['data']->totalData        = $data['data']->count();
+        $data['dataDetail']             = json_decode($data['data']);
+
+        $this->exportPdf(
+            $data,
+            $filename,
+            $template
+        );
     }
 }
