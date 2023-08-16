@@ -98,11 +98,11 @@ class LogKlinikIntegrasiRepository implements LogRepository
      *
      * @return mixed
      */
-    public function getInRange($startDate, $endDate)
+    public function getInRange($startDate, $endDate, $pasienId)
     {
 
         return LogKlinikIntegrasi::where(
-            DB::raw('LEFT(`log_klinik_integrasi`.`tanggal`, 10)'),
+            DB::raw('LEFT(`log_klinik_integrasi`.`created_at`, 10)'),
             '>=',
             date(
                 'Y-m-d',
@@ -110,13 +110,14 @@ class LogKlinikIntegrasiRepository implements LogRepository
             )
         )
             ->where(
-                DB::raw('LEFT(`log_klinik_integrasi`.`tanggal`, 10)'),
+                DB::raw('LEFT(`log_klinik_integrasi`.`created_at`, 10)'),
                 '<=',
                 date(
                     'Y-m-d',
                     strtotime($endDate)
                 )
             )
+            ->where(DB::raw('CONVERT(log_klinik_integrasi.pasien_id, CHAR(10))'), 'like', '%' . $pasienId . '%')
             ->with('pasien:id,nomor_rm,nama,kelamin,tanggal_lahir')
             ->with('dokter:id,name')
             ->with('logBilling:id,pembayaran_jenis,log_pendaftaran_id,pasien_id')

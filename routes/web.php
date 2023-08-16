@@ -100,6 +100,7 @@ Route::group(
         Route::get('spesialis/excel', 'MasterPrintLaporanController@lapSpesialisToExcel');
         Route::get('spesialis/pdf', 'MasterPrintLaporanController@lapSpesialisToPdf');
         Route::get('klinikIntegrasi/pdf', 'MasterPrintLaporanController@lapKlinikIntegrasiToPdf');
+        Route::get('klinikIntegrasi/excel', 'MasterPrintLaporanController@lapKlinikIntegrasiToExcel');
         Route::get('karyawan/getDokter', 'KaryawanController@getDokter');
         Route::get('pasien/getPasien', 'PasienController@getPasien');
         Route::get('getMahasiswa', 'MahasiswaController@getMahasiswa');

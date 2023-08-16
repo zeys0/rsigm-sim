@@ -43,7 +43,7 @@ class KlinikIntegrasiController extends Controller
 
     public function list(Request $request, DatatableService $datatableService, LogKlinikIntegrasiRepository $logKlinikIntegrasiRepository)
     {
-        $data = $logKlinikIntegrasiRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir);
+        $data = $logKlinikIntegrasiRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien);
 
         return $datatableService->logTransaction(
             $data,

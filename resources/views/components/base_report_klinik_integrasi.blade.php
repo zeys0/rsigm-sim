@@ -236,11 +236,9 @@
             filter_pasien = '';
         }
         var unit_id = "{{ $unit_id }}";
-        var status_finalisasi = 'All';
 
-        window.location = '{{ url("spesialis/excel?") }}' +
-            'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir +
-            '&status_finalisasi=' + status_finalisasi + '&filter_pasien=' + filter_pasien + '&unit_id=' +
+        window.location = '{{ url("klinikIntegrasi/excel?") }}' +
+            'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&filter_pasien=' + filter_pasien + '&unit_id=' +
             unit_id;
     }
 
@@ -255,8 +253,7 @@
         var status_finalisasi = 'All';
 
         window.open('{{ url("klinikIntegrasi/pdf?") }}' +
-            'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir +
-            '&status_finalisasi=' + status_finalisasi + '&filter_pasien=' + filter_pasien +
+            'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&filter_pasien=' + filter_pasien +
             '&unit_id=' + unit_id + '&_blank');
     }
 
