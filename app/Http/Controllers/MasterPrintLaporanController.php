@@ -359,17 +359,21 @@ class MasterPrintLaporanController extends Controller
 
     public function lapDentalToPdf(Request $request)
     {
-        $dental_repo = new LogLabDentalRepository();
         $data = new stdClass();
-        $data->report = $dental_repo->reportData($request->tanggal_awal, $request->tanggal_akhir, 6);
+        $request->request->add(['id_unit' => 6]);
+        $dentalRepo             = new LogLabDentalRepository();
+        $logRekamMedisController= new LogRekamMedisController();
+        // $data->report           = $logRekamMedisController->getDataReport($request);
+        // $dental_repo = new LogLabDentalRepository();
+        $data->report = $dentalRepo->reportData($request->tanggal_awal, $request->tanggal_akhir, 6);
 
-        $filename                       = 'Laporan_Lab Dental_' . date('YmdHis') . '.pdf';
-        $template                       = 'print_laporan_lab_dental';
-        $data->tanggal_awal     = Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY');
-        $data->tanggal_akhir    = Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY');
-        $data->printedBy        = Auth::user()->name;
-        $data->printDate        = date('d/m/Y H:i:s', strtotime(now()));
-        $data->nama_laporan     = 'Laporan ' . $request->nama_laporan;
+        $filename           = 'Laporan_Lab Dental_' . date('YmdHis') . '.pdf';
+        $template           = 'print_laporan_lab_dental';
+        $data->tanggal_awal = Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data->tanggal_akhir= Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data->printedBy    = Auth::user()->name;
+        $data->printDate    = date('d/m/Y H:i:s', strtotime(now()));
+        $data->nama_laporan = 'Laporan ' . $request->nama_laporan;
         $data = array(
             "data" => $data
         );
