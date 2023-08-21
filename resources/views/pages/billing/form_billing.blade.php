@@ -535,7 +535,7 @@
                               </div>
                             </div>
                             <div class="form-group form-inline hidden">
-                              <label class="col-md-4 col-form-label" style="text-align: left;">Lab Cost</label>
+                              <label class="col-md-4 col-form-label" style="text-align: left;">Lab Dental Cost</label>
                               <div class="col-md-8 p-0">
                                 <input type="text" id="lab_cost" name="lab_cost" class="form-control input-full rupiah" placeholder="" value="0" required data-parsley-errors-messages-disabled>
                               </div>
