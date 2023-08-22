@@ -14,7 +14,7 @@ class MasterUnit extends Model
     const IGD_ID = 7;
     const RAWAT_INAP = 19;
 
-    protected $connection = 'mysql'; 
+    protected $connection = 'mysql';
     protected $table = 'master_unit';
 
     protected $fillable = [
@@ -25,6 +25,7 @@ class MasterUnit extends Model
         'log_table',
         'tarif_jenis_id',
         'deskripsi',
+        'master_form',
         'created_at',
         'updated_at',
         'deleted_at'
@@ -43,6 +44,4 @@ class MasterUnit extends Model
     {
         return $this->belongsTo('App\MasterJenisTarif', 'tarif_jenis_id', 'id');
     }
-
-
 }
