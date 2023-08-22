@@ -592,8 +592,9 @@ class PendaftaranController extends Controller
                     $riwayatPasienList[] = $riwayatPasien;
                     break;
 
-                case LogType::PEMERIKSAAN_KLINIK:
-                    $data['logRekamMedis']  = LogRekamMedis::where('id', '=', $id)->firstOrFail();
+                case LogType::PEMERIKSAAN_FISIK:
+                    // dd($riwayatPasien);
+                    $data['logRekamMedis']  = LogRekamMedis::where('id', '=', $riwayatPasien->log_id)->first();
                     $masterForm             = file_get_contents(base_path("etc/forms/" . $data['logRekamMedis']->master_form . ".json"));
                     $data['formRekamMedis'] = json_decode($masterForm, true);
                     $data['information']    = json_decode($data['logRekamMedis']->information, true);
