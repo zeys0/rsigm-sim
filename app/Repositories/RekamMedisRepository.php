@@ -5,16 +5,15 @@ namespace App\Repositories;
 use App\LogRekamMedis;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class RekamMedisRepository
 {
     public function create(Request $request, int $pendaftaranId, string $logType, $unit, $pasienId, $status='Ready')
     {
-        // dd($unit);
         $information = array_filter($request->all());
         unset($information['_token']);
         unset($information['_method']);
-
         $created = LogRekamMedis::create(
             [
                 'log_pendaftaran_id'=> $pendaftaranId,
@@ -41,7 +40,6 @@ class RekamMedisRepository
                 'tanggal_estimasi'  => isset($request->tanggal_selesai) ? date('Y-m-d H:i:s', strtotime($request->tanggal_selesai)) : null
             ]
         );
-
         return $created;
     }
 }
