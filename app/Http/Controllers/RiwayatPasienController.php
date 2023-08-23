@@ -109,7 +109,7 @@ class RiwayatPasienController extends Controller
                 }
             )
             ->addIndexColumn()
-            ->rawColumns(['action', 'assesment', 'planning'])
+            ->rawColumns(['action', 'assesment', 'planning','objective'])
             ->make(true);
     }
 }
