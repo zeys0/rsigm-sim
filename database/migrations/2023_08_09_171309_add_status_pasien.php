@@ -16,7 +16,7 @@ class AddStatusPasien extends Migration
         Schema::table(
             'log_pendaftaran',
             function (Blueprint $table) {
-                $table->string('status_pasien')->default('pasien lama')->comment('pasien baru / pasien lama')->after('noKartu');
+                $table->string('status_pasien')->default('Pasien Lama')->comment('Pasien Baru / Pasien Lama')->after('noKartu');
             }
         );
     }
@@ -28,11 +28,11 @@ class AddStatusPasien extends Migration
      */
     public function down()
     {
-        // Schema::table(
-        //     'log_pendaftaran',
-        //     function (Blueprint $table) {
-        //         $table->dropColumn('status_pasien');
-        //     }
-        // );
+        Schema::table(
+            'log_pendaftaran',
+            function (Blueprint $table) {
+                $table->dropColumn('status_pasien');
+            }
+        );
     }
 }
