@@ -3,27 +3,28 @@
 namespace App\Services;
 
 use App\LogOralScreening;
-use App\MasterUnit;
 use App\LogPendaftaran;
-use App\LogTindakan;
-use App\LogTindakanKaryawan;
 use App\MasterTarif;
 use App\MasterTindakan;
+use App\MasterUnit;
 use App\Pasien;
+use App\PasienSimLama;
+use App\RiwayatPasien;
 use App\Models\LogType;
+
 use App\Repositories\LogPendaftaranRepository;
 use App\Repositories\LogRadiologiRepository;
 use App\Repositories\LogSpesialisRepository;
-use App\Repositories\PasienRepository;
-use App\Repositories\RiwayatPasienRepository;
-use Auth;
-use DB;
-use Exception;
-use Illuminate\Http\Request;
-use App\PasienSimLama;
 use App\Repositories\LogTindakanRepository;
-use App\RiwayatPasien;
+use App\Repositories\PasienRepository;
+use App\Repositories\RekamMedisRepository;
+use App\Repositories\RiwayatPasienRepository;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
+use Exception;
 
 class PendaftaranService
 {
@@ -52,6 +53,8 @@ class PendaftaranService
     protected $farmasiService;
     protected $billingService;
     protected $bpjsVclaimService;
+    protected $logTindakanRepository;
+    protected $rekamMedisRepository;
 
     public function __construct(
         RiwayatPasienRepository $riwayatPasienRepository,
@@ -67,7 +70,8 @@ class PendaftaranService
         RadiologiService $radiologiService,
         FarmasiService $farmasiService,
         BillingService $billingService,
-        BpjsVclaimService $bpjsVclaimService
+        BpjsVclaimService $bpjsVclaimService,
+        RekamMedisRepository $rekamMedisRepository
     ) {
         $this->riwayatPasienRepository  = $riwayatPasienRepository;
         $this->igdService               = $igdService;
@@ -83,6 +87,7 @@ class PendaftaranService
         $this->farmasiService           = $farmasiService;
         $this->billingService           = $billingService;
         $this->bpjsVclaimService        = $bpjsVclaimService;
+        $this->rekamMedisRepository     = $rekamMedisRepository;
     }
 
     /**
@@ -188,8 +193,7 @@ class PendaftaranService
                     }
                     $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $request->tipe_pasien, $unitId, $information);
                 } else {
-                    $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
-                        ->orderBy('id', 'desc')->first();
+                    $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)->orderBy('id', 'desc')->first();
                     $newRiwayatPasien = $this->riwayatPasienRepository->create(
                         $pendaftaranId,
                         PendaftaranService::UNIT_ID_ORALSCREENING,
@@ -203,7 +207,7 @@ class PendaftaranService
                     $riwayatId = $newRiwayatPasien->id;
                     DB::update("UPDATE riwayat_pasien SET log_status='Done' WHERE id=$riwayatId;");
                 }
-
+                $this->createLogPemeriksaanFisik($request, $pendaftaranId, $pasienId);
                 $this->rawatInapService->createRawatInap($pendaftaranId, Auth::user()->id, $pasienId, $unitId);
                 break;
             case PendaftaranService::INSTALASI_RAWAT_JALAN:
@@ -237,9 +241,10 @@ class PendaftaranService
                         $riwayatId = $newRiwayatPasien->id;
                         DB::update("UPDATE riwayat_pasien SET log_status='Done' WHERE id=$riwayatId;");
                     }
-
+                    $this->createLogPemeriksaanFisik($request, $pendaftaranId, $pasienId);
                     $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->unit_id, $request);
                 } else {
+                    $this->createLogPemeriksaanFisik($request, $pendaftaranId, $pasienId);
                     $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->unit_id_luar, $request, $request->pasienType);
                 }
                 break;
@@ -265,7 +270,7 @@ class PendaftaranService
                     $riwayatId = $newRiwayatPasien->id;
                     DB::update("UPDATE riwayat_pasien SET log_status='Done' WHERE id=$riwayatId;");
                 }
-
+                $this->createLogPemeriksaanFisik($request, $pendaftaranId, $pasienId);
                 $this->klinikIntegrasiService->createKlinikIntegrasi($pendaftaranId, Auth::user()->id, $pasienId, $unitId, $request->mahasiswa_id, $request->supervisor_id);
                 break;
 
@@ -700,5 +705,24 @@ class PendaftaranService
                 throw new \Exception('Pasien sudah terdaftar');
             }
         }
+    }
+
+    public function createLogPemeriksaanFisik(Request $request, $pendaftaranId, $pasienId)
+    {
+        // BEGIN::Pemeriksaan Fisik
+            $informasiUnit = MasterUnit::where('id', 21)->first();
+            $createdPemeriksaanFisik = $this->rekamMedisRepository->create($request ,$pendaftaranId, 'Pemeriksaan Fisik', $informasiUnit, $pasienId, 'Ready');
+            $newRiwayatPasien = $this->riwayatPasienRepository->create(
+                $pendaftaranId,
+                21,
+                $pasienId,
+                '',
+                'Pemeriksaan Fisik',
+                'log_rekam_medis',
+                $createdPemeriksaanFisik->id,
+                ''
+            );
+        // END::Pemeriksaan Fisik
+        return true;
     }
 }
