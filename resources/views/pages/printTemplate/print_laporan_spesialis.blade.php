@@ -1,11 +1,11 @@
-<page backbottom="7mm" backtop="45mm" >
+<page backbottom="7mm" backtop="45mm">
     <page_header >
         <table cellpadding="0" cellspacing="0">
             <tr>
                 <td style="width: 90px; ">
                     <img src="assets/img/logo.png" style="width: 90px; margin-bottom: 10px;">
                 </td>
-                <td style="width: 630px;"> 
+                <td style="width: 630px;">
                     <table>
                         <tr>
                             <td style="text-align: center; width: 630px; color:#af5088; font-weight: bold; font-size: 20px;">RUMAH SAKIT ISLAM GIGI DAN MULUT SULTAN AGUNG</td>
@@ -21,8 +21,8 @@
                         </tr>
                     </table>
                 </td>
-            </tr> 
-            <tr> 
+            </tr>
+            <tr>
                 <td colspan="2" style="border-radius: 10px; border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; margin: 10px;"> <b style="margin-left: 10px;">a leading islamic dental education and service</b> </td>
             </tr>
         </table>
@@ -56,62 +56,107 @@
                 style="text-align: center; vertical-align: middle; border: 1px solid black; width:40px; background: #ddd;">
                 No</td>
             <td
-                style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;">
-                No Pendaftaran
+                style="text-align: center; vertical-align: middle; border: 1px solid black; width:80px; background: #ddd;">
+                Tgl. Daftar
             </td>
             <td
-                style="text-align: center; vertical-align: middle; border: 1px solid black; width:120px; background: #ddd;">
-                Tgl. Daftar
+                style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;">
+                Nama Pasien
             </td>
             <td
                 style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px; background: #ddd;">
                 Nomor RM</td>
             <td
-                style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;">
-                Nama Pasien
+                style="text-align: center; vertical-align: middle; border: 1px solid black; width:60px; background: #ddd;">
+                Umur
             </td>
             <td
                 style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;">
                 Jenis Kelamin
             </td>
             <td
-                style="text-align: center; vertical-align: middle; border: 1px solid black; width:150px; background: #ddd;">
+                style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;">
+                Cara Pembayaran
+            </td>
+            <td
+                style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;">
+                Kunjungan
+            </td>
+            <td
+                style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;">
+                Diagnosa ICD 10
+            </td>
+            <td
+                style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;">
+                Tindakan ICD 9
+            </td>
+            <td
+                style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;">
                 Nama Dokter
             </td>
         </tr>
         @foreach($data as $detail)
+        @php
+        $birthDate = \Carbon\Carbon::parse($detail->pasien->tanggal_lahir);
+        $dateTime = \Carbon\Carbon::parse($detail->datetime);
+
+        $diff = $birthDate->diff($dateTime);
+        @endphp
         <tr>
             <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:40px">
                 {{$loop->iteration}}</td>
-            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">
+            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:80px">
                 {{ $detail->pendaftaran->nomor_pendaftaran }}</td>
             <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:120px">
-                {{ \Carbon\Carbon::parse($detail->datetime)->locale('id')->isoFormat('Do MMMM YYYY, H:m') }}
+                {{ $detail->pasien->nama }}
             </td>
             <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px">
                 {{ $detail->pasien->nomor_rm }}</td>
-            <td style="vertical-align: middle; border: 1px solid black; width:100px">
-                {{ $detail->pasien->nama }}</td>
+            <td style="vertical-align: middle; border: 1px solid black; width:60px">
+                {{ $diff->format('%y tahun') }}</td>
             <td style="vertical-align: middle; border: 1px solid black; width:100px">
                 {{ $detail->pasien->kelamin }}
             </td>
-            <td style="vertical-align: middle; border: 1px solid black; width:150px">
-                @if(isset($detail->dokter->nama))
-                {{ $detail->dokter->nama }} 
-                @else 
+            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">
+              @if(isset($detail->billing->pembayaran_jenis))
+              {{ $detail->billing->pembayaran_jenis }}
+                @else
+                    Belum Terinput
+                @endif
+              </td>
+            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">
+              {{ $detail->pendaftaran->status_pasien }}</td>
+            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">
+              @if(isset($detail->dokter->nama))
+              {{ $detail->icd10->nama_icd10 }}
+                @else
                     Belum Terinput
                 @endif
             </td>
+            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">
+              @if(isset($detail->dokter->nama))
+              {{ $detail->icd9->nama_icd9 }}
+                @else
+                    Belum Terinput
+                @endif
+            </td>
+            <td style="vertical-align: middle; border: 1px solid black; width:100px">
+              @if(isset($detail->dokter->nama))
+              {{ $detail->dokter->nama }}
+              @else
+                  Belum Terinput
+              @endif
+          </td>
         </tr>
         @endforeach
 
         <tr>
-            
+
         </tr>
 
     </table>
     <table style="margin-bottom: 3em;">
-        <tr> 
+        <tr>
             @if(isset($total))
             @foreach($total as $dokter => $key)
             <tr>
