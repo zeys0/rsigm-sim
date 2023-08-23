@@ -78,7 +78,6 @@ class RiwayatPasienController extends Controller
                 'assesment',
                 function ($data) {
                     $result = '';
-                    // foreach ($data->icd10 as $icd10){
                     foreach ($data->pendaftaran->icd10 as $icd10){
                         $result .= $icd10->kode_icd10 . ' - ' . $icd10->nama_icd10 . '<br>';
                     }
@@ -90,7 +89,6 @@ class RiwayatPasienController extends Controller
                 'planning',
                 function ($data) {
                     $result = '';
-                    // foreach ($data->icd9 as $icd9){
                     foreach ($data->pendaftaran->icd9 as $icd9){
                         $result .= $icd9->kode_icd9 . ' - ' . $icd9->nama_icd9 . '<br>';
                     }
@@ -102,7 +100,6 @@ class RiwayatPasienController extends Controller
                 'unit',
                 function ($data) {
                     return $data->unit->unit;
-                    // return $data->masterUnit->unit;
                 }
             )
             ->addColumn(
