@@ -1364,6 +1364,60 @@
           "name": "catatan_kepercayaan"
         },
         {
+          "type": "column_title",
+          "label": "Pengkajian Spiritual"
+        },
+        {
+          "label": "Kemampuan Beribadah",
+          "type": "checkbox",
+          "options": [
+            {
+              "name": "baligh",
+              "label": "Baligh"
+            },
+            {
+              "name": "belum_baligh",
+              "label": "Belum Baligh"
+            },
+            {
+              "name": "halangan",
+              "label": "Halangan"
+            },
+            {
+              "name": "lain_lain",
+              "label": "Lain - lain"
+            }
+          ]
+        },
+        {
+          "label": "Thaharah",
+          "type": "checkbox",
+          "options": [
+            {
+              "name": "berwudhu",
+              "label": "Berwudhu"
+            },
+            {
+              "name": "tayamum",
+              "label": "Tayamum"
+            }
+          ]
+        },
+        {
+          "label": "Sholat",
+          "type": "checkbox",
+          "options": [
+            {
+              "name": "berdiri",
+              "label": "Berdiri"
+            },
+            {
+              "name": "duduk",
+              "label": "Duduk"
+            }
+          ]
+        },
+        {
           "label": "Kebiasaan teratur beribadah",
           "type": "radio",
           "name": "kebiasaan_teratur_beribadah",
@@ -1564,6 +1618,21 @@
             {
               "name": "masalah_keperawatan_gangguan_nutrisi",
               "label": "Nutrisi"
+            },
+            {
+              "name": "distress_spiritual",
+              "label": "Distress spiritual",
+              "value": "Distress spiritual"
+            },
+            {
+              "name": "risiko_distress_spiritual",
+              "label": "Risiko Distress spiritual",
+              "value": "Risiko Distress spiritual"
+            },
+            {
+              "name": "berduka",
+              "label": "Berduka",
+              "value": "Berduka"
             },
             {
               "name": "masalah_keperawatan_risiko_lainnya",
