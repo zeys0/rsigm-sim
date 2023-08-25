@@ -285,7 +285,7 @@ class MasterPrintLaporanController extends Controller
             }
 
             if ($content->dokter) {
-                $sheet->setCellValue('K' . $row, $content->dokter->nama);
+                $sheet->setCellValue('K' . $row, $content->dokter->name);
             } else {
                 $sheet->setCellValue('K' . $row, 'Belum ditentukan');
             }
