@@ -282,7 +282,7 @@ class LogLabDentalRepository implements LogRepository
         $information_json = json_decode($data->information, true);
         if (isset($information_json['pengerjaan']) && $information_json['pengerjaan']=='Eksternal') {
             if (isset($information_json['pengerjaan_tanggal_order'])) {
-                return $information_json['pengerjaan_tanggal_order'];
+                return date('Y-m-d', strtotime($information_json['pengerjaan_tanggal_order']));
             } else {
                 return '';
             }
