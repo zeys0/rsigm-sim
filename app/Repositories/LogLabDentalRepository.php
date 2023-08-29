@@ -280,10 +280,18 @@ class LogLabDentalRepository implements LogRepository
 
     public function getMasuk($data) {
         $information_json = json_decode($data->information, true);
-        if (isset($information_json['pengerjaan_tanggal_order'])) {
-            return $information_json['pengerjaan_tanggal_order'];
-        } else {
-            return '';
+        if (isset($information_json['pengerjaan']) && $information_json['pengerjaan']=='Eksternal') {
+            if (isset($information_json['pengerjaan_tanggal_order'])) {
+                return date('Y-m-d', strtotime($information_json['pengerjaan_tanggal_order']));
+            } else {
+                return '';
+            }
+        } else{
+            if (isset($data->tanggal_mulai)) {
+                return date('Y-m-d', strtotime($data->tanggal_mulai));
+            } else {
+                return '';
+            }
         }
     }
 
@@ -344,7 +352,8 @@ class LogLabDentalRepository implements LogRepository
             $tanggalAkhir = strtotime($information['pengerjaan_in_tanggal_selesai']);
             $total = floor(($tanggalAkhir - $tanggalAwal) / (60*60*24));
             return $total < $validRegulerDay;
-        } else if (isset($information['pengerjaan']) && $information['pengerjaan'] == 'Eksternal' && isset($information['pengerjaan_tanggal_order'])) {
+        } else if (isset($information['pengerjaan']) && $information['pengerjaan'] == 'Eksternal' && isset($information['pengerjaan_tanggal_order']) &&
+            isset($information['pengerjaan_eks_tanggal_selesai'])) {
             $tanggalAwal = strtotime($information['pengerjaan_tanggal_order']);
             $tanggalAkhir = strtotime($information['pengerjaan_eks_tanggal_selesai']);
             $total = floor(($tanggalAkhir - $tanggalAwal) / (60*60*24));

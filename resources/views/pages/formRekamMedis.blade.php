@@ -17,6 +17,7 @@
           {{ csrf_field() }} {{ method_field('POST') }}
           <input type="hidden" name="rekam_medis_id" value="{{ $logRekamMedis->id }}">
           <input type="hidden" name="pasien_id" value="{{ $logRekamMedis->pasien_id }}">
+          <input type="hidden" name="unit_id" value="{{ $logRekamMedis->unit_id }}">
           <input type="hidden" name="log_pendaftaran_id" value="{{ $logRekamMedis->log_pendaftaran_id }}">
 
           <div class="row">
