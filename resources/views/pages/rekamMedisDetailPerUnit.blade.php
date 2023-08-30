@@ -192,6 +192,7 @@
                 {{ csrf_field() }} {{ method_field('POST') }}
                 <input type="hidden" name="rekam_medis_id" value="{{ $logRekamMedis->id }}">
                 <input type="hidden" name="pasien_id" value="{{ $logRekamMedis->pasien_id }}">
+                <input type="hidden" name="unit_id" value="{{ $logRekamMedis->unit_id }}">
                 <input type="hidden" name="log_pendaftaran_id" value="{{ $logRekamMedis->log_pendaftaran_id }}">
 
                 <div class="row">
@@ -250,6 +251,20 @@
                                   </div>
                                 </div>
                               @endforeach
+                            </div>
+                          @elseif ($tab['type'] == 'tindakan_dental')
+                            <div class="tab-pane fade {{ $loop->index == 0 ? 'show active' : '' }}" id="area-tab-{{ $loop->index }}-{{ $logRekamMedis->id }}" role="tabpanel" style="min-height: 300px;">
+                              <div class="row">
+                                @include('pages.tindakan.form_tindakan_lab_dental_rujukan',
+                                  [
+                                    'log_type'        => $logRekamMedis->tipe,
+                                    'riwayatId'       => $logRekamMedis->id,
+                                    'master_tarif_id' => $logRekamMedis->master_unit->tarif_jenis_id,
+                                    'status'          => $logRekamMedis->status,
+                                    'data'            => $logRekamMedis->tindakan,
+                                  ]
+                                )
+                              </div>
                             </div>
                           @elseif ($tab['type'] == 'table')
                             <div class="tab-pane fade {{ $loop->index == 0 ? 'show active' : '' }}" id="area-tab-{{ $loop->index }}-{{ $logRekamMedis->id }}" role="tabpanel" style="min-height: 300px;">

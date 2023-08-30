@@ -115,11 +115,16 @@
                                     <thead>
                                         <tr>
                                             <th style="text-align: center; vertical-align: middle;">No</th>
-                                            <th style="text-align: center; vertical-align: middle;">No Pendaftaran</th>
-                                            <th style="text-align: center; vertical-align: middle;">Tgl. Daftar</th>
-                                            <th style="text-align: center; vertical-align: middle;">Nomor RM</th>
+                                            <th style="text-align: center; vertical-align: middle;">Tgl. Pendaftaran</th>
                                             <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
+                                            <th style="text-align: center; vertical-align: middle;">Nomor RM</th>
+                                            <th style="text-align: center; vertical-align: middle;">Umur</th>
                                             <th style="text-align: center; vertical-align: middle;">Jenis Kelamin</th>
+                                            <th style="text-align: center; vertical-align: middle;">Cara Pembayaran</th>
+                                            <th style="text-align: center; vertical-align: middle;">Kunjungan</th>
+                                            <th style="text-align: center; vertical-align: middle;">Diagnosa ICD10</th>
+                                            <th style="text-align: center; vertical-align: middle;">Tindakan ICD9</th>
+                                            <th style="text-align: center; vertical-align: middle;">Nama Dokter</th>
                                             <th style="text-align: center; vertical-align: middle;"><i
                                                     class="icon-grid"></i></th>
                                         </tr>
@@ -193,11 +198,36 @@
             },
             columns: [
                 { data: 'DT_RowIndex',                   class: 'text-center', width: '20px', orderable: false, searchable: false },
-                { data: 'pendaftaran.nomor_pendaftaran', class: 'text-center', width: '110px' },
                 { data: 'created_at',                    class: 'text-center', width: '100px' },
-                { data: 'pasien.nomor_rm',               class: 'text-center', width: '100px' },
                 { data: 'pasien.nama' },
+                { data: 'pasien.nomor_rm',               class: 'text-center', width: '100px' },
+                { data: 'pasien.tanggal_lahir',
+                  render: function(data, type, row) {
+                      const tgl_lahir = moment(data);
+                      const now = new Date(row.pendaftaran.datetime);
+                      const umur = now - tgl_lahir;
+                      const ageInYears = Math.floor(umur / (365.25 * 24 * 60 * 60 * 1000));
+                      return ageInYears + ' Tahun';
+                  }
+                },
                 { data: 'pasien.kelamin' },
+                {
+                  data: 'billing.pembayaran_jenis',
+                  defaultContent: '',
+                  class: 'text-center', width: '100px',
+                },
+                { data: 'pendaftaran.status_pasien' },
+                {
+                  data: 'icd10', render: function(data){
+                    return data.map(icd10 => icd10.nama_icd10);
+                  },
+                },
+                {
+                  data: 'icd9', render: function(data){
+                    return data.map(icd9 => icd9.nama_icd9);
+                  },
+                },
+                { data: 'dokter' },
                 { data: 'action',                        class: 'text-center', width: '20px', orderable: false, searchable: false }
             ]
         });

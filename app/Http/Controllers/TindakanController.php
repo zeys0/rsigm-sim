@@ -11,8 +11,11 @@ use App\RiwayatPasien;
 use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\Facades\DataTables;
 use App\Helpers\CustomHelpers;
+use App\LogTindakanDental;
 use App\Repositories\LogTindakanRepository;
 use Illuminate\View\View;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Auth;
 
 class TindakanController extends Controller
 {
@@ -262,13 +265,6 @@ class TindakanController extends Controller
         }
     }
 
-
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\JsonResponse
-     */
     public function create(Request $request)
     {
         $this->validate(
@@ -462,12 +458,6 @@ class TindakanController extends Controller
         return response()->json($response);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function delete(Request $request)
     {
         $tindakan = MasterTindakan::find($request->id);
@@ -640,5 +630,192 @@ class TindakanController extends Controller
             ->with(['jenisTarif'])
             ->first();
         return response()->json($dataDetail);
+    }
+
+    public function insertTindakanLabDental(Request $request)
+    {
+        $rules = [
+            'select_tindakan_lab_dental'=> 'required',
+            'log_pendaftaran_id'        => 'required',
+            'rekam_medis_id'            => 'required',
+            'pasien_id'                 => 'required'
+        ];
+
+        $validator = Validator::make($request->all(), $rules);
+
+        if ($validator->fails()) {
+            return response()
+                ->json(
+                    [
+                        'status' => false,
+                        'message'   => $validator->errors()
+                    ]
+                );
+        }
+        $infoTindakan = MasterTarif::where('id', $request->select_tindakan_lab_dental)->first();
+
+        $LogTindakanCreated = LogTindakan::create(
+            [
+                'log_type'          => 'Lab Dental',
+                'log_table'         => 'log_rekam_medis',
+                'log_pendaftaran_id'=> $request->log_pendaftaran_id,
+                'log_id'            => $request->rekam_medis_id,
+                'pasien_id'         => $request->pasien_id,
+                'keterangan'        => '',
+                'tindakan_id'       => $infoTindakan->tindakan_id,
+                'tarif_jenis_id'    => $infoTindakan->tarif_jenis_id,
+                'keterangan'        => '',
+                'kode_tindakan'     => $infoTindakan->masterTindakan->kode_tindakan,
+                'nama_tindakan'     => $infoTindakan->masterTindakan->tindakan,
+                'nama_tarif_jenis'  => $infoTindakan->jenisTarif->nama_tarif_jenis,
+                'fixed_cost'        => 0, // $infoTindakan->fixed_cost,
+                'variable_cost'     => 0, // $infoTindakan->variable_cost ,
+                'total_cost'        => 0, // $infoTindakan->total_cost,
+                'laba'              => 0, // $infoTindakan->laba,
+                'harga_jual'        => 0, // $infoTindakan->harga_jual,
+                'jasa_medis'        => 0, // $infoTindakan->jasa_medis,
+                'pph_pr'            => 0, // 0.05,
+                'pph_rp'            => 0, // $pph,
+                'tarif'             => $infoTindakan->lab_cost, // $infoTindakan->tarif,
+                'tarif_pembulatan'  => $infoTindakan->lab_cost, // $infoTindakan->tarif_pembulatan,
+                'jumlah'            => 1, // $request->jumlah,
+                'total_tarif'       => $infoTindakan->lab_cost, // $request->biaya_tindakan,
+                'user_id'           => Auth::user()->id,
+                'dsc_cost'          => 0, // $infoTindakan->dsc_cost,
+                'lab_cost'          => $infoTindakan->lab_cost,
+                'anestesi'          => $infoTindakan->masterTindakan->anastesi,
+                'tindakan_lab'      => $infoTindakan->masterTindakan->tindakan_lab
+            ]
+        )->id;
+
+        $response = [
+            'status'    => true,
+            'message'   => 'Request data sukses.',
+            'data'      => $LogTindakanCreated
+        ];
+        return response()->json($response);
+    }
+
+    public function insertTindakanTambahanLabDental(Request $request)
+    {
+        $rules = [
+            'id_tindakan'               => 'required',
+            'nama_tindakan_tambahan'    => 'required',
+            'biaya_tindakan_tambahan'   => 'required'
+        ];
+
+        $validator = Validator::make($request->all(), $rules);
+
+        if ($validator->fails()) {
+            return response()
+                ->json(
+                    [
+                        'status' => false,
+                        'message'   => $validator->errors()
+                    ]
+                );
+        }
+        $idTindakan = $request->id_tindakan;
+
+        DB::statement("DELETE FROM log_tindakan_dental WHERE log_tindakan_id=$idTindakan");
+        for ($countTindakanTambahan=0; $countTindakanTambahan < count($request->nama_tindakan_tambahan); $countTindakanTambahan++) {
+            LogTindakanDental::create(
+                [
+                    'log_tindakan_id'   => $idTindakan,
+                    // 'tindakan_id'       => $tindakan,
+                    'nama_tindakan'     => $request->nama_tindakan_tambahan[$countTindakanTambahan],
+                    // 'tarif_jenis_id'    => $infoTindakan['tarif_jenis_id'],
+                    // 'nama_tarif_jenis'  => $infoTindakan['jenis_tarif']['nama_tarif_jenis'],
+                    // 'kode_tindakan'     => $infoTindakan['master_tindakan']['kode_tindakan'],
+                    'fixed_cost'        => $request->biaya_tindakan_tambahan[$countTindakanTambahan],
+                    // 'variable_cost'     => $infoTindakan['variable_cost'],
+                    'total_cost'        => $request->biaya_tindakan_tambahan[$countTindakanTambahan],
+                    // 'laba'              => $infoTindakan['laba'],
+                    'harga_jual'        => $request->biaya_tindakan_tambahan[$countTindakanTambahan],
+                    // 'jasa_medis'        => $infoTindakan['jasa_medis'],
+                    // 'pph_pr'            => 0.05,
+                    // 'pph_rp'            => $pph,
+                    'jumlah'            => 1,
+                    'tarif'             => $request->biaya_tindakan_tambahan[$countTindakanTambahan],
+                    'tarif_pembulatan'  => $request->biaya_tindakan_tambahan[$countTindakanTambahan],
+                    'total_tarif'       => $request->biaya_tindakan_tambahan[$countTindakanTambahan]
+                ]
+            );
+        }
+
+        // if ($result) {
+            $response = [
+                'status' => true,
+                'message' => 'Request data sukses.',
+                // 'data' => $updateResult
+            ];
+        //     } else {
+        //         $response = [
+        //             'status' => false,
+        //             'message' => 'Update data gagal.',
+        //             'data' => ''
+        //         ];
+        //     }
+        // } catch (\Exception $e) {
+        //     $response   =  array(
+        //         'status' => false,
+        //         'message' => $e->getMessage()
+        //     );
+        // }
+        return response()->json($response);
+    }
+
+    public function getTindakanLabDental(Request $request)
+    {
+        $rules = [
+            'id_tindakan'   => 'required'
+        ];
+
+        $validator = Validator::make($request->all(), $rules);
+
+        if ($validator->fails()) {
+            return response()
+                ->json(
+                    [
+                        'status' => false,
+                        'message'   => $validator->errors()
+                    ]
+                );
+        }
+
+        $getData = LogTindakanDental::where('log_tindakan_id', $request->id_tindakan)->get();
+        $response = [
+            'status'    => true,
+            'message'   => 'Request data sukses.',
+            'data'      => $getData
+        ];
+        return response()->json($response);
+    }
+
+    public function getTarifByID(Request $request)
+    {
+        $rules = [
+            'id'   => 'required'
+        ];
+
+        $validator = Validator::make($request->all(), $rules);
+
+        if ($validator->fails()) {
+            return response()
+                ->json(
+                    [
+                        'status' => false,
+                        'message'   => $validator->errors()
+                    ]
+                );
+        }
+
+        $getData = MasterTarif::where('id', $request->id)->first();
+        $response = [
+            'status'    => true,
+            'message'   => 'Request data sukses.',
+            'data'      => $getData
+        ];
+        return response()->json($response);
     }
 }

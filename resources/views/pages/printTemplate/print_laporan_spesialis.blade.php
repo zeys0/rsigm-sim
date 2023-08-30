@@ -1,4 +1,4 @@
-<page backbottom="7mm" backtop="45mm" >
+<page backbottom="7mm" backtop="45mm">
     <page_header >
         <table cellpadding="0" cellspacing="0">
             <tr>
