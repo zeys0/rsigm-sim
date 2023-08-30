@@ -257,15 +257,39 @@ class MasterPrintLaporanController extends Controller
         foreach ($data as $content) {
             $row = 14 + $number;
             $sheet->setCellValue('A' . $row, $number)->getStyle('A' . $row)->getAlignment()->setHorizontal('center');
-            $sheet->setCellValue('B' . $row, $content->pendaftaran->nomor_pendaftaran)->getStyle('B' . $row)->getAlignment()->setHorizontal('center');
-            $sheet->setCellValue('C' . $row, Carbon::parse($content->datetime)->locale('id')->isoFormat('DD MMMM YYYY, HH:mm'))->getStyle('C' . $row);
+            $sheet->setCellValue('B' . $row, Carbon::parse($content->datetime)->locale('id')->isoFormat('DD MMMM YYYY, HH:mm'))->getStyle('B' . $row);
+            $sheet->setCellValue('C' . $row, $content->pasien->nama);
             $sheet->setCellValue('D' . $row, $content->pasien->nomor_rm)->getStyle('D' . $row)->getAlignment()->setHorizontal('center');
-            $sheet->setCellValue('E' . $row, $content->pasien->nama);
+            $sheet->setCellValue('E' . $row, Carbon::parse(date('Y-m-d', strtotime($content->pasien->tanggal_lahir)))->age)->getStyle('E' . $row)->getAlignment()->setHorizontal('center');
             $sheet->setCellValue('F' . $row, $content->pasien->kelamin);
-            if ($content->dokter) {
-                $sheet->setCellValue('G' . $row, $content->dokter->nama);
-            } else {
+            if($content->billing){
+                $sheet->setCellValue('G' . $row, $content->billing->pembayaran_jenis);
+            }else{
                 $sheet->setCellValue('G' . $row, 'Belum ditentukan');
+            }
+
+            $sheet->setCellValue('H' . $row, $content->pendaftaran->status_pasien);
+
+            foreach($content->icd10 as $icd10){
+                if($icd10->nama_icd10){
+                    $sheet->setCellValue('I' . $row, $icd10->nama_icd10);
+                }else{
+                    $sheet->setCellValue('I' . $row, 'Belum ditentukan');
+                }
+            }
+
+            foreach($content->icd9 as $icd9){
+                if($icd9->nama_icd9){
+                    $sheet->setCellValue('J' . $row, $icd9->nama_icd9);
+                }else{
+                    $sheet->setCellValue('J' . $row, 'Belum ditentukan');
+                }
+            }
+
+            if ($content->dokter) {
+                $sheet->setCellValue('K' . $row, $content->dokter->name);
+            } else {
+                $sheet->setCellValue('K' . $row, 'Belum ditentukan');
             }
             $sheet->getStyle('A' . $row)->applyFromArray($setStyle);
             $sheet->getStyle('B' . $row)->applyFromArray($setStyle);
@@ -274,6 +298,10 @@ class MasterPrintLaporanController extends Controller
             $sheet->getStyle('E' . $row)->applyFromArray($setStyle);
             $sheet->getStyle('F' . $row)->applyFromArray($setStyle);
             $sheet->getStyle('G' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('H' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('I' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('J' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('K' . $row)->applyFromArray($setStyle);
             $number++;
         }
 
@@ -361,17 +389,21 @@ class MasterPrintLaporanController extends Controller
 
     public function lapDentalToPdf(Request $request)
     {
-        $dental_repo = new LogLabDentalRepository();
         $data = new stdClass();
-        $data->report = $dental_repo->reportData($request->tanggal_awal, $request->tanggal_akhir, 6);
+        $request->request->add(['id_unit' => 6]);
+        $dentalRepo             = new LogLabDentalRepository();
+        $logRekamMedisController= new LogRekamMedisController();
+        // $data->report           = $logRekamMedisController->getDataReport($request);
+        // $dental_repo = new LogLabDentalRepository();
+        $data->report = $dentalRepo->reportData($request->tanggal_awal, $request->tanggal_akhir, 6);
 
-        $filename                       = 'Laporan_Lab Dental_' . date('YmdHis') . '.pdf';
-        $template                       = 'print_laporan_lab_dental';
-        $data->tanggal_awal     = Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY');
-        $data->tanggal_akhir    = Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY');
-        $data->printedBy        = Auth::user()->name;
-        $data->printDate        = date('d/m/Y H:i:s', strtotime(now()));
-        $data->nama_laporan     = 'Laporan ' . $request->nama_laporan;
+        $filename           = 'Laporan_Lab Dental_' . date('YmdHis') . '.pdf';
+        $template           = 'print_laporan_lab_dental';
+        $data->tanggal_awal = Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data->tanggal_akhir= Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY');
+        $data->printedBy    = Auth::user()->name;
+        $data->printDate    = date('d/m/Y H:i:s', strtotime(now()));
+        $data->nama_laporan = 'Laporan ' . $request->nama_laporan;
         $data = array(
             "data" => $data
         );

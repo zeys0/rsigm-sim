@@ -1,4 +1,4 @@
-<page backbottom="7mm" backtop="45mm" >
+<page backbottom="7mm" backtop="45mm">
     <page_header >
         <table cellpadding="0" cellspacing="0">
             <tr>
@@ -56,26 +56,42 @@
                 style="text-align: center; vertical-align: middle; border: 1px solid black; width:40px; background: #ddd;">
                 No</td>
             <td
-                style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;">
-                No Pendaftaran
+                style="text-align: center; vertical-align: middle; border: 1px solid black; width:80px; background: #ddd;">
+                Tgl. Daftar
             </td>
             <td
-                style="text-align: center; vertical-align: middle; border: 1px solid black; width:120px; background: #ddd;">
-                Tgl. Daftar
+                style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;">
+                Nama Pasien
             </td>
             <td
                 style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px; background: #ddd;">
                 Nomor RM</td>
             <td
-                style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;">
-                Nama Pasien
+                style="text-align: center; vertical-align: middle; border: 1px solid black; width:60px; background: #ddd;">
+                Umur
             </td>
             <td
                 style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;">
                 Jenis Kelamin
             </td>
             <td
-                style="text-align: center; vertical-align: middle; border: 1px solid black; width:150px; background: #ddd;">
+                style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;">
+                Cara Pembayaran
+            </td>
+            <td
+                style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;">
+                Kunjungan
+            </td>
+            <td
+                style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;">
+                Diagnosa ICD 10
+            </td>
+            <td
+                style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;">
+                Tindakan ICD 9
+            </td>
+            <td
+                style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px; background: #ddd;">
                 Nama Dokter
             </td>
         </tr>
@@ -84,15 +100,15 @@
         <tr>
             <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:40px">
                 {{$loop->iteration}}</td>
-            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">
+            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:80px">
                 {{ $detail->pendaftaran->nomor_pendaftaran }}</td>
             <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:120px">
-                {{ \Carbon\Carbon::parse($detail->datetime)->locale('id')->isoFormat('Do MMMM YYYY, H:m') }}
+                {{ $detail->pasien->nama }}
             </td>
             <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px">
                 {{ $detail->pasien->nomor_rm }}</td>
-            <td style="vertical-align: middle; border: 1px solid black; width:100px">
-                {{ $detail->pasien->nama }}</td>
+            <td style="vertical-align: middle; border: 1px solid black; width:60px">
+                {{ $diff->format('%y tahun') }}</td>
             <td style="vertical-align: middle; border: 1px solid black; width:100px">
                 {{ $detail->pasien->kelamin }}
             </td>
@@ -103,6 +119,22 @@
                     Belum Terinput
                 @endif
             </td>
+            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">
+              @if($detail->icd9->count() > 0)
+                    @foreach($detail->icd9 as $icd9)
+                        {{ $icd9->nama_icd9 }}<br>
+                    @endforeach
+                @else
+                    Belum Terinput
+                @endif
+            </td>
+            <td style="vertical-align: middle; border: 1px solid black; width:100px">
+              @if(isset($detail->dokter->name))
+                {{ $detail->dokter->name}}
+              @else
+                  Belum Terinput
+              @endif
+          </td>
         </tr>
           @endforeach
         @endforeach

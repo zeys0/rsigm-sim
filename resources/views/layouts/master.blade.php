@@ -44,7 +44,6 @@
     <script src="{{ asset('atlantis/js/plugin/select2/dist/js/select2.full.min.js')}}"></script>
     <script src="{{ asset('assets/plugins/moment/moment.min.js')}}"></script>
 
-
     <style>
         #overlay {
             background: rgba(225, 225, 225, 0.5);
