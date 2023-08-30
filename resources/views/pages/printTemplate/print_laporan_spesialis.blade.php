@@ -95,13 +95,8 @@
                 Nama Dokter
             </td>
         </tr>
-        @foreach($data as $detail)
-        @php
-        $birthDate = \Carbon\Carbon::parse($detail->pasien->tanggal_lahir);
-        $dateTime = \Carbon\Carbon::parse($detail->datetime);
-
-        $diff = $birthDate->diff($dateTime);
-        @endphp
+        @foreach($data->chunk(100) as $chunk)
+          @foreach($chunk as $detail)
         <tr>
             <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:40px">
                 {{$loop->iteration}}</td>
@@ -117,20 +112,9 @@
             <td style="vertical-align: middle; border: 1px solid black; width:100px">
                 {{ $detail->pasien->kelamin }}
             </td>
-            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">
-              @if(isset($detail->billing->pembayaran_jenis))
-              {{ $detail->billing->pembayaran_jenis }}
-                @else
-                    Belum Terinput
-                @endif
-              </td>
-            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">
-              {{ $detail->pendaftaran->status_pasien }}</td>
-            <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">
-              @if($detail->icd10->count() > 0)
-                    @foreach($detail->icd10 as $icd10)
-                        {{ $icd10->nama_icd10 }}<br>
-                    @endforeach
+            <td style="vertical-align: middle; border: 1px solid black; width:150px">
+                @if(isset($detail->dokter->nama))
+                {{ $detail->dokter->nama }}
                 @else
                     Belum Terinput
                 @endif
@@ -152,6 +136,7 @@
               @endif
           </td>
         </tr>
+          @endforeach
         @endforeach
 
         <tr>

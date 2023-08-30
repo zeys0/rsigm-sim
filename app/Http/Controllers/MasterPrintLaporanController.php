@@ -181,41 +181,43 @@ class MasterPrintLaporanController extends Controller
 
     public function lapSpesialisToExcel(Request $request, LogSpesialisRepository $logSpesialisRepository)
     {
+        $data = [];
+
+        $logSpesialisRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $request->status_finalisasi, $request->unit_id)->chunk(5000, function($chunkdata) use (&$data, $request){
+            $data = $chunkdata;
+
+            if ($request->unit_id == "9") {
+                $nama_laporan   = "Laporan Poli Prosto";
+                $filename       = 'Laporan_Spesialis_Poli_Prosto_' . date('YmdHis') . '.xlsx';
+            } else if ($request->unit_id == "10") {
+                $nama_laporan   = "Laporan Poli Konservasi";
+                $filename       = 'Laporan_Spesialis_Poli_Konservasi_' . date('YmdHis') . '.xlsx';
+            } else if ($request->unit_id == "11") {
+                $nama_laporan   = "Laporan Poli Orto";
+                $filename       = 'Laporan_Spesialis_Poli_Orto_' . date('YmdHis') . '.xlsx';
+            } else if ($request->unit_id == "12") {
+                $nama_laporan   = "Laporan Poli Perio";
+                $filename       = 'Laporan_Spesialis_Poli_Perio_' . date('YmdHis') . '.xlsx';
+            } else if ($request->unit_id == "13") {
+                $nama_laporan   = "Laporan Poli Bedah Mulut";
+                $filename       = 'Laporan_Spesialis_Poli_Bedah_Mulut_' . date('YmdHis') . '.xlsx';
+            } else if ($request->unit_id == "14") {
+                $nama_laporan   = "Laporan Poli Anak";
+                $filename       = 'Laporan_Spesialis_Poli_Anak_' . date('YmdHis') . '.xlsx';
+            } else if ($request->unit_id == "15") {
+                $nama_laporan   = "Laporan Poli Prosto";
+                $filename       = 'Laporan_Spesialis_Poli_Prosto_' . date('YmdHis') . '.xlsx';
+            } else if ($request->unit_id == "3") {
+                $nama_laporan   = "Laporan Poli Umum";
+                $filename       = 'Laporan_Spesialis_Poli_Umum_' . date('YmdHis') . '.pdf';
+            }
 
 
-        $data = $logSpesialisRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $request->status_finalisasi, $request->unit_id)->get();
+            $template       = 'template_laporan_poli_spesialis.xlsx';
+            $data->request  = $request;
+            $this->exportExcelSpesialis($data, $filename, $template, $nama_laporan);
 
-
-        if ($request->unit_id == "9") {
-            $nama_laporan   = "Laporan Poli Prosto";
-            $filename       = 'Laporan_Spesialis_Poli_Prosto_' . date('YmdHis') . '.xlsx';
-        } else if ($request->unit_id == "10") {
-            $nama_laporan   = "Laporan Poli Konservasi";
-            $filename       = 'Laporan_Spesialis_Poli_Konservasi_' . date('YmdHis') . '.xlsx';
-        } else if ($request->unit_id == "11") {
-            $nama_laporan   = "Laporan Poli Orto";
-            $filename       = 'Laporan_Spesialis_Poli_Orto_' . date('YmdHis') . '.xlsx';
-        } else if ($request->unit_id == "12") {
-            $nama_laporan   = "Laporan Poli Perio";
-            $filename       = 'Laporan_Spesialis_Poli_Perio_' . date('YmdHis') . '.xlsx';
-        } else if ($request->unit_id == "13") {
-            $nama_laporan   = "Laporan Poli Bedah Mulut";
-            $filename       = 'Laporan_Spesialis_Poli_Bedah_Mulut_' . date('YmdHis') . '.xlsx';
-        } else if ($request->unit_id == "14") {
-            $nama_laporan   = "Laporan Poli Anak";
-            $filename       = 'Laporan_Spesialis_Poli_Anak_' . date('YmdHis') . '.xlsx';
-        } else if ($request->unit_id == "15") {
-            $nama_laporan   = "Laporan Poli Prosto";
-            $filename       = 'Laporan_Spesialis_Poli_Prosto_' . date('YmdHis') . '.xlsx';
-        } else if ($request->unit_id == "3") {
-            $nama_laporan   = "Laporan Poli Umum";
-            $filename       = 'Laporan_Spesialis_Poli_Umum_' . date('YmdHis') . '.pdf';
-        }
-
-
-        $template       = 'template_laporan_poli_spesialis.xlsx';
-        $data->request  = $request;
-        $this->exportExcelSpesialis($data, $filename, $template, $nama_laporan);
+        });
     }
 
 
@@ -990,20 +992,24 @@ class MasterPrintLaporanController extends Controller
 
     public function lapKlinikIntegrasiToExcel(Request $request, LogKlinikIntegrasiRepository $logKlinikIntegrasiRepository)
     {
+        $unitId = $request->unit_id;
+        $data = [];
 
+        $logKlinikIntegrasiRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $unitId)
+            ->chunk(5000, function ($chunkData) use (&$data, $unitId, $request) {
+                $data = $chunkData;
 
-        $data = $logKlinikIntegrasiRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $request->unit_id)->get();
+                if ($unitId == "20") {
+                    $nama_laporan = "Laporan Klinik Integrasi";
+                    $filename = 'Laporan_Klinik_Integrasi_' . date('YmdHis') . '.xlsx';
+                }
 
-        if ($request->unit_id == "20") {
-            $nama_laporan   = "Laporan Klinik Integrasi";
-            $filename       = 'Laporan_Klinik_Integrasi_' . date('YmdHis') . '.xlsx';
-        }
-
-
-        $template       = 'template_laporan_klinik_integrasi.xlsx';
-        $data->request  = $request;
-        $this->exportExcelKlinikIntegrasi($data, $filename, $template, $nama_laporan);
+                $template = 'template_laporan_klinik_integrasi.xlsx';
+                $data->request = $request;
+                $this->exportExcelKlinikIntegrasi($data, $filename, $template, $nama_laporan);
+            });
     }
+
 
     public function exportExcelKlinikIntegrasi($data, $filename, $template, $nama_laporan)
     {

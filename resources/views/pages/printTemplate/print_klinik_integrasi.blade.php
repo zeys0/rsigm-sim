@@ -95,60 +95,57 @@
               Nama Dokter
           </td>
       </tr>
-      @foreach($data as $detail)
-      @php
-      $birthDate = \Carbon\Carbon::parse($detail->pasien->tanggal_lahir);
-      $dateTime = \Carbon\Carbon::parse($detail->datetime);
+      @foreach($data->chunk(100) as $chunk)
+        @foreach($chunk as $detail)
+          @php
+              $birthDate = \Carbon\Carbon::parse($detail->pasien->tanggal_lahir);
+              $dateTime = \Carbon\Carbon::parse($detail->datetime);
 
-      $diff = $birthDate->diff($dateTime);
-      @endphp
-      <tr>
-          <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:40px">
-              {{$loop->iteration}}</td>
-          <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:80px">
-              {{ $detail->pendaftaran->nomor_pendaftaran }}</td>
-          <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:120px">
-              {{ $detail->pasien->nama }}
-          </td>
-          <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px">
-              {{ $detail->pasien->nomor_rm }}</td>
-          <td style="vertical-align: middle; border: 1px solid black; width:60px">
-              {{ $diff->format('%y tahun') }}</td>
-          <td style="vertical-align: middle; border: 1px solid black; width:100px">
-              {{ $detail->pasien->kelamin }}
-          </td>
-          <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">
-            {{ $detail->pendaftaran->status_pasien }}</td>
-          <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">
-            @if(isset($detail->dokter->nama))
-            {{ $detail->icd10->nama_icd10 }}
-              @else
-                  Belum Terinput
-              @endif
-          </td>
-          <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">
-            @if(isset($detail->dokter->nama))
-            {{ $detail->icd9->nama_icd9 }}
-              @else
-                  Belum Terinput
-              @endif
-          </td>
-          <td style="vertical-align: middle; border: 1px solid black; width:100px">
-            @if(isset($detail->mahasiswa->name))
-            {{ $detail->mahasiswa->name }}
-            @else
-                Belum Terinput
-            @endif
-        </td>
-          <td style="vertical-align: middle; border: 1px solid black; width:100px">
-            @if(isset($detail->dokter->nama))
-            {{ $detail->dokter->nama }}
-            @else
-                Belum Terinput
-            @endif
-        </td>
-      </tr>
+              $diff = $birthDate->diff($dateTime);
+              $doctorName = isset($detail->dokter->nama) ? $detail->dokter->nama : 'Belum Terinput';
+              $icd10Name = isset($detail->dokter->nama) ? $detail->icd10->nama_icd10 : 'Belum Terinput';
+              $icd9Name = isset($detail->dokter->nama) ? $detail->icd9->nama_icd9 : 'Belum Terinput';
+              $mahasiswaName = isset($detail->mahasiswa->name) ? $detail->mahasiswa->name : 'Belum Terinput';
+              $statusPasien = $detail->pendaftaran->status_pasien;
+          @endphp
+          <tr>
+              <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:40px">
+                  {{$loop->iteration}}
+              </td>
+              <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:80px">
+                  {{ $detail->pendaftaran->nomor_pendaftaran }}
+              </td>
+              <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:120px">
+                  {{ $detail->pasien->nama }}
+              </td>
+              <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px">
+                  {{ $detail->pasien->nomor_rm }}
+              </td>
+              <td style="vertical-align: middle; border: 1px solid black; width:60px">
+                  {{ $diff->format('%y tahun') }}
+              </td>
+              <td style="vertical-align: middle; border: 1px solid black; width:100px">
+                  {{ $detail->pasien->kelamin }}
+              </td>
+              <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">
+                  {{ $statusPasien }}
+              </td>
+              <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">
+                  {{ $icd10Name }}
+              </td>
+              <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">
+                  {{ $icd9Name }}
+              </td>
+              <td style="vertical-align: middle; border: 1px solid black; width:100px">
+                  {{ $mahasiswaName }}
+              </td>
+              <td style="vertical-align: middle; border: 1px solid black; width:100px">
+                  {{ $doctorName }}
+              </td>
+          </tr>
+        @endforeach
       @endforeach
+
 
       <tr>
 
