@@ -29,7 +29,8 @@ class LogPendaftaran extends Model
         'faskes_eksternal_id',
         'noSep',        // ini digunakan untuk keperluan BPJS
         'noKartu',      // ini digunakan untuk keperluan BPJS
-        'sep_bpjs_id'   // ini digunakan untuk keperluan BPJS
+        'sep_bpjs_id',   // ini digunakan untuk keperluan BPJS
+        'status_pasien'
     ];
 
     protected $appends = ['tanggal'];

@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\LogKlinikIntegrasi;
+use App\LogPendaftaran;
 use App\LogSpesialis;
+use App\Models\LogType;
 use Illuminate\Http\Request;
 use App\RiwayatPasien;
 use Carbon\Carbon;
@@ -33,13 +36,21 @@ class RiwayatPasienController extends Controller
 
     public function getRiwayatPelayanan(Request $request)
     {
-        $data = LogSpesialis::where("pasien_id", $request->pasien_id)->with(['unit', 'tindakan'])->latest()->get();
+        $datas = LogPendaftaran::where('pasien_id',$request->pasien_id)->with(['masterUnit'])->latest()->get();
+        foreach($datas as $data){
+            if($data->masterUnit->unit == LogType::KLINIK_INTEGRASI){
+                $data = LogKlinikIntegrasi::where('pasien_id',$request->pasien_id)->with(['unit', 'tindakan'])->latest()->get();
+            }else{
+                $data = LogSpesialis::where("pasien_id", $request->pasien_id)->with(['unit', 'tindakan'])->latest()->get();
+            }
+        }
+
         return Datatables::of($data)
 
             ->addColumn(
                 'tanggal',
                 function ($data) {
-                    return Carbon::parse($data->datetime)->locale('id')->isoFormat('Do MMMM YYYY');
+                    return Carbon::parse($data->created_at)->locale('id')->isoFormat('Do MMMM YYYY');
                 }
             )
             ->addColumn(
@@ -67,7 +78,7 @@ class RiwayatPasienController extends Controller
                 'assesment',
                 function ($data) {
                     $result = '';
-                    foreach ($data->pendaftaran->icd10 as $icd10) {
+                    foreach ($data->pendaftaran->icd10 as $icd10){
                         $result .= $icd10->kode_icd10 . ' - ' . $icd10->nama_icd10 . '<br>';
                     }
 
@@ -78,7 +89,7 @@ class RiwayatPasienController extends Controller
                 'planning',
                 function ($data) {
                     $result = '';
-                    foreach ($data->pendaftaran->icd9 as $icd9) {
+                    foreach ($data->pendaftaran->icd9 as $icd9){
                         $result .= $icd9->kode_icd9 . ' - ' . $icd9->nama_icd9 . '<br>';
                     }
 
@@ -98,7 +109,7 @@ class RiwayatPasienController extends Controller
                 }
             )
             ->addIndexColumn()
-            ->rawColumns(['action', 'assesment', 'planning'])
+            ->rawColumns(['action', 'assesment', 'planning','objective'])
             ->make(true);
     }
 }

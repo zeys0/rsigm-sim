@@ -25,8 +25,6 @@ use App\Services\PendaftaranService;
 use App\Services\IgdService;
 use App\Services\MasterDataService;
 use App\Helpers\CustomHelpers;
-use App\Http\Responses\LabDentalFormResponse;
-use App\Users;
 use App\Pasien;
 use App\LogPendaftaran;
 use App\LogPendaftaranTemp;
@@ -39,17 +37,13 @@ use App\Kamar;
 use App\PasienPendidikan;
 use App\PasienPekerjaan;
 use App\Karyawan;
-use App\LogBahan;
 use App\LogRawatInap;
 use App\LogFarmasi;
-use App\LogBilling;
-use App\LogBillingBayar;
-use App\LogKlinikIntegrasi;
 use App\LogRadiologi;
-use App\LogTindakan;
 use App\MasterDokterEksternal;
 use App\MasterPasienLuar;
 use App\MasterRas;
+use App\LogRekamMedis;
 use App\Models\LogType;
 use App\Repositories\RawatInapRepository;
 use Datatables;
@@ -503,6 +497,7 @@ class PendaftaranController extends Controller
         $form               = array();
         $riwayatPasienList  = array();
         $idDokterInterpretasi = null;
+        $isMhsBaru = $this->checkIsMhsBaru();
 
         foreach ($logPendaftaran->riwayat_pasien as $riwayatPasien) {
 
@@ -598,6 +593,29 @@ class PendaftaranController extends Controller
                     $riwayatPasienList[] = $riwayatPasien;
                     break;
 
+                case LogType::PEMERIKSAAN_FISIK:
+                    $data['logRekamMedis']  = LogRekamMedis::where('id', '=', $riwayatPasien->log_id)->first();
+                    $masterForm             = file_get_contents(base_path("etc/forms/" . $data['logRekamMedis']->master_form . ".json"));
+                    $data['formRekamMedis'] = json_decode($masterForm, true);
+                    $data['information']    = json_decode($data['logRekamMedis']->information, true);
+                    $data['riwayatPasien']  = $data['logRekamMedis'];
+                    $data['finalisasi']     = $data['logRekamMedis'];
+                    $form[]                 = View::make('pages.formRekamMedisOld', $data);
+                    $riwayatPasienList[]    = $riwayatPasien;
+                    break;
+
+                case LogType::LAB_DENTAL:
+                    // $dataSpesialis['nama'] = $riwayatPasien->master_unit->unit;
+                    // $response = new KlinikIntegrasiFormResponse(
+                    //     $logKlinikIntegrasiRepository->get($riwayatPasien->log_id),
+                    //     $riwayatPasien
+                    // );
+                    // $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type . ' - ' . MasterUnit::where('id', '=', $riwayatPasien->unit_id)->first()->unit;
+                    // $dataLogId[] = $riwayatPasien->log_id;
+                    // $form[] = $response->toView();
+                    // $riwayatPasienList[] = $riwayatPasien;
+                    break;
+
                 case LogType::FARMASI:
                     $dataObat               = $logFarmasiRepository->getDataObat($logFarmasi->id);
                     $form[]                 = View::make('pages.farmasi.form_farmasi', compact('riwayatPasien', 'logFarmasi', 'dataSpesialis', 'dataObat'));
@@ -605,7 +623,8 @@ class PendaftaranController extends Controller
                     break;
 
                 case LogType::BILLING:
-                    $form[]                 = View::make('pages.billing.form_billing', compact('logPendaftaran', 'idDokterInterpretasi'));
+                    $isMhsNew = $this->checkIsMhsBaru();
+                    $form[]                 = View::make('pages.billing.form_billing', compact('logPendaftaran', 'idDokterInterpretasi','isMhsNew'));
                     $riwayatPasienList[]    = $riwayatPasien;
 
                 default:
@@ -613,7 +632,7 @@ class PendaftaranController extends Controller
             }
         }
 
-        return view('pages.pasien.form_kunjungan_pasien', compact('form', 'riwayatPasienList', 'unitList', 'logPendaftaran', 'teknikRadiologiList', 'logFarmasi', 'tipe'));
+        return view('pages.pasien.form_kunjungan_pasien', compact('form', 'riwayatPasienList', 'unitList', 'logPendaftaran', 'teknikRadiologiList', 'logFarmasi', 'tipe','isMhsBaru'));
     }
 
     public function pdfFormulir(Request $request, $id, $temp = null)
@@ -749,5 +768,12 @@ class PendaftaranController extends Controller
         ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output();
+    }
+
+    function checkIsMhsBaru()
+    {
+        $batasMhsBaru = Carbon::parse('2022-10-01');
+        $isMhsBaru = Auth()->user()->created_at && Auth()->user()->created_at != null ? Carbon::parse(Auth()->user()->created_at)->gte($batasMhsBaru) : false;
+        return $isMhsBaru;
     }
 }
