@@ -127,8 +127,8 @@
             <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">
               {{ $detail->pendaftaran->status_pasien }}</td>
             <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">
-              @if($detail->icd10->count() > 0)
-                    @foreach($detail->icd10 as $icd10)
+              @if($detail->getIcd10->count() > 0)
+                    @foreach($detail->getIcd10 as $icd10)
                         {{ $icd10->nama_icd10 }}<br>
                     @endforeach
                 @else
@@ -136,8 +136,8 @@
                 @endif
             </td>
             <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">
-              @if($detail->icd9->count() > 0)
-                    @foreach($detail->icd9 as $icd9)
+              @if($detail->getIcd9->count() > 0)
+                    @foreach($detail->getIcd9 as $icd9)
                         {{ $icd9->nama_icd9 }}<br>
                     @endforeach
                 @else

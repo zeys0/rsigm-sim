@@ -267,7 +267,7 @@ class MasterPrintLaporanController extends Controller
 
             $sheet->setCellValue('H' . $row, $content->pendaftaran->status_pasien);
 
-            foreach($content->icd10 as $icd10){
+            foreach($content->getIcd10 as $icd10){
                 if($icd10->nama_icd10){
                     $sheet->setCellValue('I' . $row, $icd10->nama_icd10);
                 }else{
@@ -275,7 +275,7 @@ class MasterPrintLaporanController extends Controller
                 }
             }
 
-            foreach($content->icd9 as $icd9){
+            foreach($content->getIcd9 as $icd9){
                 if($icd9->nama_icd9){
                     $sheet->setCellValue('J' . $row, $icd9->nama_icd9);
                 }else{
