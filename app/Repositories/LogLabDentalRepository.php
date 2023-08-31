@@ -298,7 +298,9 @@ class LogLabDentalRepository implements LogRepository
     public function getJadi($data) {
         $information_json = json_decode($data->information, true);
         if (isset($information_json['pengerjaan_eks_tanggal_selesai'])) {
-            return $information_json['pengerjaan_eks_tanggal_selesai'];
+            return date('Y-m-d', strtotime($information_json['pengerjaan_eks_tanggal_selesai']));
+        } elseif (isset($information_json['pengerjaan_in_tanggal_selesai'])) {
+            return date('Y-m-d', strtotime($information_json['pengerjaan_in_tanggal_selesai']));
         } else {
             return '';
         }
@@ -310,6 +312,12 @@ class LogLabDentalRepository implements LogRepository
         if (isset($information_json['pengerjaan_eks_tanggal_selesai']) && isset($information_json['pengerjaan_tanggal_order'])) {
             $tanggal_mulai = strtotime($information_json['pengerjaan_tanggal_order']);
             $tanggal_selesai = strtotime($information_json['pengerjaan_eks_tanggal_selesai']);
+            $datediff = $tanggal_selesai - $tanggal_mulai;
+
+            return ceil(round($datediff / (60 * 60 * 24)) / 7);
+        } elseif (isset($information_json['pengerjaan_in_tanggal_selesai']) && isset($data->tanggal_masuk)) {
+            $tanggal_mulai = strtotime($data->tanggal_masuk);
+            $tanggal_selesai = strtotime($information_json['pengerjaan_in_tanggal_selesai']);
             $datediff = $tanggal_selesai - $tanggal_mulai;
 
             return ceil(round($datediff / (60 * 60 * 24)) / 7);
