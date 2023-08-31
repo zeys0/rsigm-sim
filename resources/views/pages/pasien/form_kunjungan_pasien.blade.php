@@ -301,15 +301,26 @@
                     $tabBilingId = $riwayatPasien->id;
                   @endphp
                 @endif
+              @elseif(strpos(str_replace(url('/'), '', url()->previous()), '/spesialis') !== false || \Request::is('spesialis/*') || $tipe=='spesialis')
+
+                  <li class="nav-item">
+                    <a class="nav-link {{ $riwayatPasien->log_type == 'Spesialis' ? 'active' : '' }}"
+                      id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
+                      href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab"
+                      aria-controls="pills-home-nobd" aria-selected="true" onclick="setFormActive(this);">
+                      {{ $loop->iteration }}. {{ $riwayatPasien->master_unit->unit }}
+                    </a>
+                  </li>
+
               @else
-                <li class="nav-item">
-                  <a class="nav-link {{ $loop->iteration == 1 ? 'active' : '' }}"
-                    id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
-                    href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab"
-                    aria-controls="pills-home-nobd" aria-selected="true" onclick="setFormActive(this);">
-                    {{ $loop->iteration }}. {{ $riwayatPasien->master_unit->unit }}
-                  </a>
-                </li>
+              <li class="nav-item">
+                <a class="nav-link {{ $loop->iteration == 1 ? 'active' : '' }}"
+                  id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
+                  href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab"
+                  aria-controls="pills-home-nobd" aria-selected="true" onclick="setFormActive(this);">
+                  {{ $loop->iteration }}. {{ $riwayatPasien->master_unit->unit }}
+                </a>
+              </li>
               @endif
             @endforeach
           </ul>
@@ -328,6 +339,10 @@
                     {!! $form[$i] !!}
                   </div>
                 @endif
+              @elseif(strpos(str_replace(url('/'), '', url()->previous()), '/spesialis') !== false || \Request::is('spesialis/*') || $tipe=='spesialis')
+              <div class="tab-pane fade {{ $i == 1 ? 'show active' : '' }}" id="pills-kunjungan-{{ $riwayatPasienList[$i]->id }}" role="tabpanel" aria-labelledby="pills-tab-kunjungan-{{ $riwayatPasienList[$i]->id }}">
+                {!! $form[$i] !!}
+              </div>
               @else
                 <div class="tab-pane fade {{ $i == 0 ? 'show active' : '' }}" id="pills-kunjungan-{{ $riwayatPasienList[$i]->id }}" role="tabpanel" aria-labelledby="pills-tab-kunjungan-{{ $riwayatPasienList[$i]->id }}">
                   {!! $form[$i] !!}
@@ -385,9 +400,9 @@
                   <div class="form-group form-inline">
                     <label class="col-md-4 col-form-label" style="text-align: left;">Estimasi</label>
                     <div class="col-md-3 p-0">
-                      <input type="text" id="estimasi" name="estimasi" class="form-control input-full rupiah" value="0"
+                      <input type="text" id="estimasi" name="estimasi" class="form-control input-full rupiah readonly" value="0"
                         placeholder="Estimasi Jumlah Hari" onkeyup="getEstimatedDate(this);" required
-                        data-parsley-errors-messages-disabled>
+                        data-parsley-errors-messages-disabled disabled/>
                     </div>
                     <div class="col-md-3">
                       Hari
@@ -417,16 +432,16 @@
                     <label class="col-4">Form Order</label>
                     <div class="col-8 form-inline pl-0">
                       <label class="form-radio-label">
-                        <input class="form-radio-input" type="radio" id="pilih_form_master" name="pilih_form_master" value="lab-dental-gigi-tiruan-sebagian-lepasan" onclick="openForm(this);" required data-parsley-errors-messages-disabled>
-                        <span class="form-radio-sign"> &nbsp;&nbsp;Gigi Tiruan Lepasan</span>
+                        <input class="form-radio-input" type="radio" id="pilih_form_master" name="pilih_form_master" style="margin-right: 10px;" value="lab-dental-gigi-tiruan-sebagian-lepasan" onclick="openForm(this, 7);" required data-parsley-errors-messages-disabled>
+                        <span class="form-radio-sign" style="text-align: center;"> Gigi Tiruan Lepasan<br><div style="color: green;">( 7 Hari Kerja )</div></span>
                       </label>
                       <label class="form-radio-label ml-3">
-                        <input class="form-radio-input" type="radio" id="pilih_form_master" name="pilih_form_master" value="lab-dental-orthodontik-lepasan" onclick="openForm(this);" required data-parsley-errors-messages-disabled>
-                        <span class="form-radio-sign"> &nbsp;&nbsp;Orthodontik Lepasan</span>
+                        <input class="form-radio-input" type="radio" id="pilih_form_master" name="pilih_form_master" style="margin-right: 10px;" value="lab-dental-orthodontik-lepasan" onclick="openForm(this, 7);" required data-parsley-errors-messages-disabled>
+                        <span class="form-radio-sign" style="text-align: center;"> Orthodontik Lepasan<br><div style="color: green;">( 7 Hari Kerja )</div></span>
                       </label>
                       <label class="form-radio-label ml-3">
-                        <input class="form-radio-input" type="radio" id="pilih_form_master" name="pilih_form_master" value="lab-dental-gigi-tiruan-cekat" onclick="openForm(this);" required data-parsley-errors-messages-disabled>
-                        <span class="form-radio-sign"> &nbsp;&nbsp;Gigi Tiruan Cekat</span>
+                        <input class="form-radio-input" type="radio" id="pilih_form_master" name="pilih_form_master" style="margin-right: 10px;" value="lab-dental-gigi-tiruan-cekat" onclick="openForm(this, 5);" required data-parsley-errors-messages-disabled>
+                        <span class="form-radio-sign" style="text-align: center;"> Gigi Tiruan Cekat<br><div style="color: green;">( 5 Hari Kerja )</div></span>
                       </label>
                     </div>
                   </div>
@@ -900,8 +915,7 @@
     setListPemeriksaanRadiologi($('#rujukan_jenis_tarif_id').val());
   });
 
-  function openForm(a) {
-    // alert($(a).val());
+  function openForm(a, estimasi) {
     $('#overlay').show();
     $.ajax({
       url: "{{ action('LogRekamMedisController@getFormOrder') }}",
@@ -913,6 +927,7 @@
         $('#overlay').hide();
         $('#formOrder').html(response);
         $('#master_form').val($(a).val());
+        $('#estimasi').val(estimasi).trigger('keyup');
         $('.readonly').attr('disabled', 'disabled');
       },
       error: function (jqXHR, textStatus, errorThrown) {
@@ -920,7 +935,7 @@
         $('#overlay').hide();
       }
     });
-  }
+  };
 
   $(document).on('click', '.btn-delete-pemeriksaan-radiologi', function() {
     console.log($(this).parent());

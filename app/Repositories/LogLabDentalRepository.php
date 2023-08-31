@@ -148,7 +148,31 @@ class LogLabDentalRepository implements LogRepository
         $tanggal_awal = date('Y-m-d', strtotime($tanggal_awal));
         $tanggal_akhir = date('Y-m-d', strtotime($tanggal_akhir));
 
-        $sintaxQuery = "SELECT
+        // $sintaxQuery = "SELECT
+        //                     log_rekam_medis.id, log_pendaftaran.nomor_pendaftaran, log_pendaftaran.pasien_type,
+        //                     log_pendaftaran.datetime, log_pendaftaran.instalasi_id, log_pendaftaran.unit_id,
+        //                     log_rekam_medis.tipe, log_rekam_medis.tanggal_mulai, log_rekam_medis.pasien_id,
+        //                     IF(pasien.nama='~', log_rekam_medis.pasien, pasien.nama) AS nama_pasien,
+        //                     IF(pasien.nomor_rm='blank', 'Pasien Lab Dental', pasien.nomor_rm) AS no_rm,
+        //                     IFNULL(master_faskes_eksternal.nama, master_unit.unit) AS poli_perujuk,
+        //                     COALESCE(master_dokter_eksternal.nama, u.name, u2.name, u3.name) AS dokter_perujuk,
+        //                     log_rekam_medis.status, log_rekam_medis.information, log_rekam_medis.tanggal_selesai, log_rekam_medis.log_pendaftaran_id
+        //                 FROM log_rekam_medis
+        //                     INNER JOIN log_pendaftaran ON log_pendaftaran.id=log_rekam_medis.log_pendaftaran_id
+        //                     INNER JOIN master_unit ON master_unit.id=log_pendaftaran.unit_id
+        //                     LEFT JOIN master_faskes_eksternal ON log_pendaftaran.faskes_eksternal_id=master_faskes_eksternal.id
+        //                     LEFT JOIN master_dokter_eksternal ON log_pendaftaran.dokter_eksternal_id=master_dokter_eksternal.id
+        //                     LEFT JOIN (log_klinik_integrasi lk INNER JOIN users u ON lk.supervisor_id = u.id)
+        //                         ON log_pendaftaran.id = lk.log_pendaftaran_id
+        //                     LEFT JOIN (log_spesialis ls INNER JOIN users u2 ON ls.dokter_id = u2.id)
+        //                         ON log_pendaftaran.id = ls.log_pendaftaran_id
+        //                     LEFT JOIN (log_igd li INNER JOIN users u3 ON li.dokter_id = u3.id)
+        //                         ON log_pendaftaran.id = li.log_pendaftaran_id
+        //                     LEFT JOIN pasien ON log_rekam_medis.pasien_id=pasien.id
+        //                 WHERE
+        //                     log_rekam_medis.unit_id = $unit_id AND LEFT(log_rekam_medis.created_at, 10)>='$tanggal_awal' AND LEFT(log_rekam_medis.created_at, 10)<='$tanggal_akhir';";
+
+        $sintaxQuery =  "SELECT
                             log_rekam_medis.id, log_pendaftaran.nomor_pendaftaran, log_pendaftaran.pasien_type,
                             log_pendaftaran.datetime, log_pendaftaran.instalasi_id, log_pendaftaran.unit_id,
                             log_rekam_medis.tipe, log_rekam_medis.tanggal_mulai, log_rekam_medis.pasien_id,
@@ -156,21 +180,45 @@ class LogLabDentalRepository implements LogRepository
                             IF(pasien.nomor_rm='blank', 'Pasien Lab Dental', pasien.nomor_rm) AS no_rm,
                             IFNULL(master_faskes_eksternal.nama, master_unit.unit) AS poli_perujuk,
                             COALESCE(master_dokter_eksternal.nama, u.name, u2.name, u3.name) AS dokter_perujuk,
-                            log_rekam_medis.status, log_rekam_medis.information, log_rekam_medis.tanggal_selesai, log_rekam_medis.log_pendaftaran_id
+                            log_rekam_medis.status, log_rekam_medis.information, log_rekam_medis.tanggal_selesai,
+                            log_rekam_medis.log_pendaftaran_id,
+                            IFNULL(SUM(view_tindakan.lab_cost), 0) + IFNULL(SUM(lt2.lab_cost),0) AS total_lab_cost,
+                            IFNULL(SUM(view_tindakan.biaya_tambahan), 0) + IFNULL(SUM(ltd2.total_tarif),0) AS total_biaya_tambahan,
+                            (IFNULL(SUM(view_tindakan.lab_cost), 0) + IFNULL(SUM(view_tindakan.biaya_tambahan), 0)) +
+                            (IFNULL(SUM(lt2.lab_cost),0) + IFNULL(SUM(ltd2.total_tarif),0)) AS total_biaya_lab_dental
                         FROM log_rekam_medis
                             INNER JOIN log_pendaftaran ON log_pendaftaran.id=log_rekam_medis.log_pendaftaran_id
                             INNER JOIN master_unit ON master_unit.id=log_pendaftaran.unit_id
+                            LEFT JOIN
+                                (SELECT lt.log_pendaftaran_id, lt.lab_cost, IFNULL(SUM(ltd.total_tarif),0) as biaya_tambahan
+                                FROM log_tindakan lt LEFT JOIN log_tindakan_dental ltd ON lt.id=ltd.log_tindakan_id
+                                GROUP BY lt.log_pendaftaran_id, lt.lab_cost) view_tindakan ON view_tindakan.log_pendaftaran_id=log_rekam_medis.log_pendaftaran_id
+                            LEFT JOIN rujukan r ON r.riwayat_pasien_rujukan_id=log_rekam_medis.id AND r.riwayat_pasien_rujukan_type='log_rekam_medis'
+                            LEFT JOIN riwayat_pasien rp ON r.riwayat_pasien_asal_id=rp.id AND r.riwayat_pasien_asal_type='riwayat_pasien'
+                            LEFT JOIN log_tindakan lt2 ON rp.log_pendaftaran_id=lt2.log_pendaftaran_id AND lt2.lab_cost>0
+                            LEFT JOIN log_tindakan_dental ltd2 ON lt2.id=ltd2.log_tindakan_id
                             LEFT JOIN master_faskes_eksternal ON log_pendaftaran.faskes_eksternal_id=master_faskes_eksternal.id
                             LEFT JOIN master_dokter_eksternal ON log_pendaftaran.dokter_eksternal_id=master_dokter_eksternal.id
                             LEFT JOIN (log_klinik_integrasi lk INNER JOIN users u ON lk.supervisor_id = u.id)
-                                ON log_pendaftaran.id = lk.log_pendaftaran_id
+                            ON log_pendaftaran.id = lk.log_pendaftaran_id
                             LEFT JOIN (log_spesialis ls INNER JOIN users u2 ON ls.dokter_id = u2.id)
-                                ON log_pendaftaran.id = ls.log_pendaftaran_id
+                            ON log_pendaftaran.id = ls.log_pendaftaran_id
                             LEFT JOIN (log_igd li INNER JOIN users u3 ON li.dokter_id = u3.id)
-                                ON log_pendaftaran.id = li.log_pendaftaran_id
+                            ON log_pendaftaran.id = li.log_pendaftaran_id
                             LEFT JOIN pasien ON log_rekam_medis.pasien_id=pasien.id
                         WHERE
-                            log_rekam_medis.unit_id = $unit_id AND LEFT(log_rekam_medis.created_at, 10)>='$tanggal_awal' AND LEFT(log_rekam_medis.created_at, 10)<='$tanggal_akhir';";
+                            log_rekam_medis.unit_id = 6 AND LEFT(log_rekam_medis.created_at, 10)>='$tanggal_awal' AND
+                            LEFT(log_rekam_medis.created_at, 10)<='$tanggal_akhir'
+                        GROUP BY
+                            log_rekam_medis.id, log_pendaftaran.nomor_pendaftaran, log_pendaftaran.pasien_type,
+                            log_pendaftaran.datetime, log_pendaftaran.instalasi_id, log_pendaftaran.unit_id,
+                            log_rekam_medis.tipe, log_rekam_medis.tanggal_mulai, log_rekam_medis.pasien_id,
+                            IF(pasien.nama='~', log_rekam_medis.pasien, pasien.nama),
+                            IF(pasien.nomor_rm='blank', 'Pasien Lab Dental', pasien.nomor_rm),
+                            IFNULL(master_faskes_eksternal.nama, master_unit.unit),
+                            COALESCE(master_dokter_eksternal.nama, u.name, u2.name, u3.name),
+                            log_rekam_medis.status, log_rekam_medis.information, log_rekam_medis.tanggal_selesai,
+                            log_rekam_medis.log_pendaftaran_id;";
 
         $data = DB::select($sintaxQuery);
 
@@ -232,17 +280,27 @@ class LogLabDentalRepository implements LogRepository
 
     public function getMasuk($data) {
         $information_json = json_decode($data->information, true);
-        if (isset($information_json['pengerjaan_tanggal_order'])) {
-            return $information_json['pengerjaan_tanggal_order'];
-        } else {
-            return '';
+        if (isset($information_json['pengerjaan']) && $information_json['pengerjaan']=='Eksternal') {
+            if (isset($information_json['pengerjaan_tanggal_order'])) {
+                return date('Y-m-d', strtotime($information_json['pengerjaan_tanggal_order']));
+            } else {
+                return '';
+            }
+        } else{
+            if (isset($data->tanggal_mulai)) {
+                return date('Y-m-d', strtotime($data->tanggal_mulai));
+            } else {
+                return '';
+            }
         }
     }
 
     public function getJadi($data) {
         $information_json = json_decode($data->information, true);
         if (isset($information_json['pengerjaan_eks_tanggal_selesai'])) {
-            return $information_json['pengerjaan_eks_tanggal_selesai'];
+            return date('Y-m-d', strtotime($information_json['pengerjaan_eks_tanggal_selesai']));
+        } elseif (isset($information_json['pengerjaan_in_tanggal_selesai'])) {
+            return date('Y-m-d', strtotime($information_json['pengerjaan_in_tanggal_selesai']));
         } else {
             return '';
         }
@@ -254,6 +312,12 @@ class LogLabDentalRepository implements LogRepository
         if (isset($information_json['pengerjaan_eks_tanggal_selesai']) && isset($information_json['pengerjaan_tanggal_order'])) {
             $tanggal_mulai = strtotime($information_json['pengerjaan_tanggal_order']);
             $tanggal_selesai = strtotime($information_json['pengerjaan_eks_tanggal_selesai']);
+            $datediff = $tanggal_selesai - $tanggal_mulai;
+
+            return ceil(round($datediff / (60 * 60 * 24)) / 7);
+        } elseif (isset($information_json['pengerjaan_in_tanggal_selesai']) && isset($data->tanggal_masuk)) {
+            $tanggal_mulai = strtotime($data->tanggal_masuk);
+            $tanggal_selesai = strtotime($information_json['pengerjaan_in_tanggal_selesai']);
             $datediff = $tanggal_selesai - $tanggal_mulai;
 
             return ceil(round($datediff / (60 * 60 * 24)) / 7);
@@ -296,7 +360,8 @@ class LogLabDentalRepository implements LogRepository
             $tanggalAkhir = strtotime($information['pengerjaan_in_tanggal_selesai']);
             $total = floor(($tanggalAkhir - $tanggalAwal) / (60*60*24));
             return $total < $validRegulerDay;
-        } else if (isset($information['pengerjaan']) && $information['pengerjaan'] == 'Eksternal' && isset($information['pengerjaan_tanggal_order'])) {
+        } else if (isset($information['pengerjaan']) && $information['pengerjaan'] == 'Eksternal' && isset($information['pengerjaan_tanggal_order']) &&
+            isset($information['pengerjaan_eks_tanggal_selesai'])) {
             $tanggalAwal = strtotime($information['pengerjaan_tanggal_order']);
             $tanggalAkhir = strtotime($information['pengerjaan_eks_tanggal_selesai']);
             $total = floor(($tanggalAkhir - $tanggalAwal) / (60*60*24));

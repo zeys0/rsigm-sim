@@ -13,4 +13,5 @@ class LogType
     const BILLING           = 'Billing';
     const KLINIK_INTEGRASI  = 'Klinik Integrasi';
     const LAB_DENTAL        = 'Lab Dental';
+    const PEMERIKSAAN_FISIK = 'Pemeriksaan Fisik';
 }

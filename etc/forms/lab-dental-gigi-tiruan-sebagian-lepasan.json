@@ -314,16 +314,8 @@
         ]
     },
     "4. Tindakan": {
-        "type": "table",
-        "content": [
-            [
-                {
-                    "type": "textarea",
-                    "label": "Tindakan",
-                    "name": "tindakan"
-                }
-            ]
-        ]
+      "type": "tindakan_dental",
+      "content": []
     },
     "5. Pembayaran": {
         "type": "normal",
