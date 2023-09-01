@@ -97,16 +97,14 @@
       </tr>
       @foreach($data->chunk(100) as $chunk)
         @foreach($chunk as $detail)
-          @php
-              $birthDate = \Carbon\Carbon::parse($detail->pasien->tanggal_lahir);
-              $dateTime = \Carbon\Carbon::parse($detail->datetime);
+        @php
+            $birthDate = \Carbon\Carbon::parse($detail->pasien->tanggal_lahir);
+            $dateTime = \Carbon\Carbon::parse($detail->datetime);
 
-              $diff = $birthDate->diff($dateTime);
-              $doctorName = isset($detail->dokter->nama) ? $detail->dokter->nama : 'Belum Terinput';
-              $icd10Name = isset($detail->dokter->nama) ? $detail->icd10->nama_icd10 : 'Belum Terinput';
-              $icd9Name = isset($detail->dokter->nama) ? $detail->icd9->nama_icd9 : 'Belum Terinput';
-              $mahasiswaName = isset($detail->mahasiswa->name) ? $detail->mahasiswa->name : 'Belum Terinput';
-              $statusPasien = $detail->pendaftaran->status_pasien;
+            $diff = $birthDate->diff($dateTime);
+            $doctorName = isset($detail->getDokter) ? $detail->getDokter->name : 'Belum Terinput';
+            $mahasiswaName = isset($detail->mahasiswa->name) ? $detail->mahasiswa->name : 'Belum Terinput';
+            $statusPasien = $detail->pendaftaran->status_pasien;
           @endphp
           <tr>
               <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:40px">
@@ -131,10 +129,22 @@
                   {{ $statusPasien }}
               </td>
               <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">
-                  {{ $icd10Name }}
+                @if(isset($detail->dataIcd10))
+                  @foreach($detail->dataIcd10 as $icd10)
+                      {{ $icd10->nama_icd10 }}<br>
+                  @endforeach
+                @else
+                    Belum Terinput
+                @endif
               </td>
               <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">
-                  {{ $icd9Name }}
+                @if(isset($detail->dataIcd9))
+                  @foreach($detail->dataIcd9 as $icd9)
+                    {{ $icd9->nama_icd9 }}<br>
+                  @endforeach
+                @else
+                  Belum Terinput
+                @endif
               </td>
               <td style="vertical-align: middle; border: 1px solid black; width:100px">
                   {{ $mahasiswaName }}
@@ -145,8 +155,6 @@
           </tr>
         @endforeach
       @endforeach
-
-
       <tr>
 
       </tr>
