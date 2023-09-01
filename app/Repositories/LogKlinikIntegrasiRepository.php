@@ -34,7 +34,7 @@ class LogKlinikIntegrasiRepository implements LogRepository
                 ->with('logBilling:id,pembayaran_jenis,log_pendaftaran_id,pasien_id')
                 ->with('icd10:id,nama_icd10')
                 ->with('icd9:id,nama_icd9')
-                ->with('dokter')
+                ->with('getDokter')
                 ->with('mahasiswa:id,name,username')
                 ->where('status', '=', 'Ready');
         }
@@ -118,7 +118,14 @@ class LogKlinikIntegrasiRepository implements LogRepository
                 )
             )
             ->where(DB::raw('CONVERT(log_klinik_integrasi.pasien_id, CHAR(10))'), 'like', '%' . $pasienId . '%')
-            ->with(['pasien:id,nomor_rm,nama,kelamin,tanggal_lahir','dokter:id,name','logBilling:id,pembayaran_jenis,log_pendaftaran_id,pasien_id','mahasiswa:id,name,username','icd10:nama_icd10','icd9:nama_icd9','pendaftaran:id,nomor_pendaftaran,status_pasien,datetime']);
+            ->with('pasien:id,nomor_rm,nama,kelamin,tanggal_lahir')
+            ->with('getDokter:id,name')
+            ->with('pendaftaran:id,nomor_pendaftaran,status_pasien,datetime')
+            ->with('logBilling:id,pembayaran_jenis,log_pendaftaran_id,pasien_id')
+            ->with('mahasiswa:id,name,username')
+            ->with('dataIcd10')
+            ->with('dataIcd9');
+            // ->with(['pasien:id,nomor_rm,nama,kelamin,tanggal_lahir','dokter:id,name','logBilling:id,pembayaran_jenis,log_pendaftaran_id,pasien_id','mahasiswa:id,name,username','getDataIcd10','dataIcd9','pendaftaran:id,nomor_pendaftaran,status_pasien,datetime']);
     }
 
 

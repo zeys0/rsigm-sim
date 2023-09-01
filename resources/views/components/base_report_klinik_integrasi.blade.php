@@ -213,16 +213,16 @@
                 { data: 'pasien.kelamin' },
                 { data: 'log_billing.pembayaran_jenis', defaultContent: '' },
                 { data: 'pendaftaran.status_pasien' },
-                { data: 'icd10', render: function(data){
+                { data: 'data_icd10', render: function(data){
                     return data.map(icd10 => icd10.nama_icd10)
                   },
                 },
-                { data: 'icd9', render: function(data){
+                { data: 'data_icd9', render: function(data){
                     return data.map(icd9 => icd9.nama_icd9)
                   }
                 },
                 { data: 'mahasiswa.name' },
-                { data: 'dokter.name', defaultContent: '' },
+                { data: 'get_dokter.name', defaultContent: '' },
                 { data: 'action',                        class: 'text-center', width: '20px', orderable: false, searchable: false }
             ]
         });
