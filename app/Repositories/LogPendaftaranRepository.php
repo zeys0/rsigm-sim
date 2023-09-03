@@ -15,15 +15,16 @@ class LogPendaftaranRepository
     /**
      * Membuat log pendaftaran baru
      *
-     * @param mixed $pasienId     get id pasien
-     * @param int   $instalasiId  get instalasi id
-     * @param int   $unitId       get unit id
-     * @param array $information  get information
-     * @param int   $referensi_id get idodontogram
+     * @param mixed  $pasienId      get id pasien
+     * @param int    $instalasiId   get instalasi id
+     * @param int    $unitId        get unit id
+     * @param array  $information   get information
+     * @param string $status_pasien Pasien Baru atau Pasien Lama
+     * @param int    $referensi_id  get idodontogram
      *
      * @return mixed
      */
-    public function create($pasienId, int $instalasiId, int $unitId, array $information, int $referensi_id = null, string $pasienType = 'pasien', $dokterEksternal = null, $faskesEksternal = null, $noSep = null, $noKartu = null)
+    public function create($pasienId, int $instalasiId, int $unitId, array $information, string $status_pasien, int $referensi_id = null, string $pasienType = 'pasien', $dokterEksternal = null, $faskesEksternal = null, $noSep = null, $noKartu = null)
     {
         return LogPendaftaran::create(
             [
@@ -40,7 +41,8 @@ class LogPendaftaranRepository
                 'dokter_eksternal_id' => $dokterEksternal,
                 'faskes_eksternal_id' => $faskesEksternal,
                 'noSep' => $noSep,
-                'noKartu' => $noKartu
+                'noKartu' => $noKartu,
+                'status_pasien' => $status_pasien
             ]
         );
     }
