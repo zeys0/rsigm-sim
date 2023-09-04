@@ -29,12 +29,8 @@ class LogKlinikIntegrasiRepository implements LogRepository
                 ->where('mahasiswa_id', '=', Auth()->user()->id)
                 ->where('status', '=', 'Ready');
         } else {
-            return LogKlinikIntegrasi::with('pasien:id,nama,nomor_rm,kelamin,tanggal_lahir')
-                ->with('pendaftaran:id,nomor_pendaftaran,status_pasien,datetime')
-                ->with('logBilling:id,pembayaran_jenis,log_pendaftaran_id,pasien_id')
-                ->with('icd10:id,nama_icd10')
-                ->with('icd9:id,nama_icd9')
-                ->with('getDokter')
+            return LogKlinikIntegrasi::with('pasien:id,nama,nomor_rm,kelamin')
+                ->with('pendaftaran:id,nomor_pendaftaran')
                 ->with('mahasiswa:id,name,username')
                 ->where('status', '=', 'Ready');
         }
