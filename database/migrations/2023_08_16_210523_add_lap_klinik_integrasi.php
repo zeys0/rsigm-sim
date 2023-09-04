@@ -19,7 +19,7 @@ class AddLapKlinikIntegrasi extends Migration
             "INSERT INTO users_menu
             (menu_number, menu_name, menu_description, menu_icon, menu_link, menu_sort, menu_is_main, created_at, updated_at)
             VALUES
-            ($maxNumber, 'Report Klinik Integrasi', 'Menu report klinik integrasi.', 'fas fa-clipboard-list', '//klinikIntegrasi/report', 81, 0, now(), now());"
+            ($maxNumber, 'Laporan Klinik Integrasi', 'Menu report klinik integrasi.', 'fas fa-file-medical-alt', '/klinikIntegrasi/report', 29, 0, now(), now());"
         );
     }
 
@@ -31,7 +31,7 @@ class AddLapKlinikIntegrasi extends Migration
     public function down()
     {
         DB::statement(
-            "DELETE FROM users_menu WHERE menu_name = 'Report Klinik Integrasi';"
+            "DELETE FROM users_menu WHERE menu_name = 'Laporan Klinik Integrasi';"
         );
     }
 }
