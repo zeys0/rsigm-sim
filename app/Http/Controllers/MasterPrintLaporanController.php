@@ -1047,7 +1047,7 @@ class MasterPrintLaporanController extends Controller
         foreach ($data as $content) {
             $row = 14 + $number;
             $sheet->setCellValue('A' . $row, $number)->getStyle('A' . $row)->getAlignment()->setHorizontal('center');
-            $sheet->setCellValue('B' . $row, Carbon::parse($content->pendaftaran->datetime)->locale('id')->isoFormat('Do MMMM YYYY'))->getStyle('B' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('B' . $row, Carbon::parse($content->created_at)->locale('id')->isoFormat('Do MMMM YYYY'))->getStyle('B' . $row)->getAlignment()->setHorizontal('center');
             $sheet->setCellValue('C' . $row, $content->pasien->nama)->getStyle('C' . $row);
             $sheet->setCellValue('D' . $row, $content->pasien->nomor_rm)->getStyle('D' . $row)->getAlignment()->setHorizontal('center');
             $sheet->setCellValue('E' . $row, $content->pasien->nama);

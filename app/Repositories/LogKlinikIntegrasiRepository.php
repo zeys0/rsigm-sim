@@ -116,7 +116,7 @@ class LogKlinikIntegrasiRepository implements LogRepository
             ->where(DB::raw('CONVERT(log_klinik_integrasi.pasien_id, CHAR(10))'), 'like', '%' . $pasienId . '%')
             ->with('pasien:id,nomor_rm,nama,kelamin,tanggal_lahir')
             ->with('getDokter:id,name')
-            ->with('pendaftaran:id,nomor_pendaftaran,status_pasien,datetime')
+            ->with('pendaftaran:id,nomor_pendaftaran,status_pasien,datetime,created_at')
             ->with('logBilling:id,pembayaran_jenis,log_pendaftaran_id,pasien_id')
             ->with('mahasiswa:id,name,username')
             ->with('dataIcd10')
