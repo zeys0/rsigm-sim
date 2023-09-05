@@ -1296,6 +1296,11 @@
           ]
         },
         {
+          "type": "textarea",
+          "label": "Catatan Kemampuan Beribadah",
+          "name": "catatan_kemampuan_beribadah"
+        },
+        {
           "label": "Thaharah",
           "type": "checkbox",
           "options": [
