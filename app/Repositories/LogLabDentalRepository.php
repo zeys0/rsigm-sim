@@ -344,6 +344,9 @@ class LogLabDentalRepository implements LogRepository
     {
         // Regular time each services
         $information = json_decode($data->information, true);
+        // if ($data->nama_pasien=="Roni") {
+        //     dd($data);
+        // }
 
         if (isset($information['custom_check_indikator_mutu']) && isset($information['custom_check_indikator_mutu_value'])) {
             return $information['custom_check_indikator_mutu_value'] == "on";
@@ -351,7 +354,7 @@ class LogLabDentalRepository implements LogRepository
 
         if (isset($information['pengerjaan']) && $information['pengerjaan'] == 'Internal') {
             $tanggalAwal = strtotime($data->tanggal_mulai);
-            $tanggalAkhir = strtotime($data->tanggal_selesai);
+            $tanggalAkhir = strtotime($information['pengerjaan_in_tanggal_selesai']);
             $total = floor(($tanggalAkhir - $tanggalAwal) / (60*60*24));
             return $total <= $data->estimasi;
         } else if (isset($information['pengerjaan']) && $information['pengerjaan'] == 'Eksternal' &&
