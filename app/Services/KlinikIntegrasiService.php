@@ -24,6 +24,7 @@ use App\Repositories\LogTindakanRepository;
 use App\Services\OdontogramService;
 
 use App\Helpers\CustomHelpers;
+use App\Repositories\IcdRepository;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -36,6 +37,7 @@ class KlinikIntegrasiService
     protected $notificationService;
     protected $odontogramService;
     protected $logTindakanRepository;
+    protected $icdRepository;
     protected $logKontrolService;
 
     public function __construct(
@@ -44,6 +46,7 @@ class KlinikIntegrasiService
         LogTindakanRepository $logTindakanRepository,
         NotificationService $notificationService,
         OdontogramService $odontogramService,
+        IcdRepository $icdRepository,
         LogKontrolService $logKontrolService
     )
     {
@@ -52,6 +55,7 @@ class KlinikIntegrasiService
         $this->logTindakanRepository = $logTindakanRepository;
         $this->notificationService = $notificationService;
         $this->odontogramService = $odontogramService;
+        $this->icdRepository = $icdRepository;
         $this->logKontrolService = $logKontrolService;
     }
 
@@ -297,6 +301,10 @@ class KlinikIntegrasiService
                             'total_cost' => array_sum($request->harga_obat)
                         ]
                     );
+            }
+
+            if (isset($request->icd9id) || isset($request->icd10id)) {
+                $this->icdRepository->saveLogIcd($request);
             }
 
             if (isset($request->tanggal_kontrol) && isset($request->jam_kontrol) && isset($request->keterangan_kontrol)) {

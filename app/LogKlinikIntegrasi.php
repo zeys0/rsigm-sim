@@ -42,7 +42,7 @@ class LogKlinikIntegrasi extends Model
         return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
     }
 
-    public function dokter()
+    public function getDokter()
     {
         return $this->belongsTo('App\Karyawan', 'supervisor_id', 'id');
     }
@@ -89,6 +89,20 @@ class LogKlinikIntegrasi extends Model
             ->where('log_type', '=', 'Klinik Integrasi')
             ->where('log_table', '=', 'log_klinik_integrasi')
             ->orderBy('id', 'DESC');
+    }
+
+    public function logBilling(){
+        return $this->belongsTo('App\LogBilling','log_pendaftaran_id','log_pendaftaran_id');
+    }
+
+    public function dataIcd10()
+    {
+        return $this->hasMany('App\LogIcd10', 'log_pendaftaran_id','log_pendaftaran_id');
+    }
+
+    public function dataIcd9()
+    {
+        return $this->hasMany('App\LogIcd9', 'log_pendaftaran_id','log_pendaftaran_id');
     }
 
 }
