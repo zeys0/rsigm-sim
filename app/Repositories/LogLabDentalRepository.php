@@ -344,9 +344,6 @@ class LogLabDentalRepository implements LogRepository
     {
         // Regular time each services
         $information = json_decode($data->information, true);
-        // if ($data->nama_pasien=="Roni") {
-        //     dd($data);
-        // }
 
         if (isset($information['custom_check_indikator_mutu']) && isset($information['custom_check_indikator_mutu_value'])) {
             return $information['custom_check_indikator_mutu_value'] == "on";
