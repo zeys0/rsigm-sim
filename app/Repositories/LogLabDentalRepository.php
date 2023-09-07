@@ -344,28 +344,22 @@ class LogLabDentalRepository implements LogRepository
     {
         // Regular time each services
         $information = json_decode($data->information, true);
-        $timeInDays = [
-            'lab-dental-gigi-tiruan-sebagian-lepasan' => 7,
-            'lab-dental-orthodontik-lepasan' => 7,
-            'lab-dental-gigi-tiruan-cekat' => 5
-        ];
-        $validRegulerDay = isset($information['master_form']) ? $timeInDays[$information['master_form']] :  0;
 
         if (isset($information['custom_check_indikator_mutu']) && isset($information['custom_check_indikator_mutu_value'])) {
             return $information['custom_check_indikator_mutu_value'] == "on";
         }
 
-        if (isset($information['pengerjaan']) && $information['pengerjaan'] == 'Internal' && isset($information['pengerjaan_tanggal_order'])) {
-            $tanggalAwal = strtotime($information['pengerjaan_tanggal_order']);
+        if (isset($information['pengerjaan']) && $information['pengerjaan'] == 'Internal') {
+            $tanggalAwal = strtotime($data->tanggal_mulai);
             $tanggalAkhir = strtotime($information['pengerjaan_in_tanggal_selesai']);
             $total = floor(($tanggalAkhir - $tanggalAwal) / (60*60*24));
-            return $total < $validRegulerDay;
-        } else if (isset($information['pengerjaan']) && $information['pengerjaan'] == 'Eksternal' && isset($information['pengerjaan_tanggal_order']) &&
-            isset($information['pengerjaan_eks_tanggal_selesai'])) {
+            return $total <= $data->estimasi;
+        } else if (isset($information['pengerjaan']) && $information['pengerjaan'] == 'Eksternal' &&
+            isset($information['pengerjaan_tanggal_order']) && isset($information['pengerjaan_eks_tanggal_selesai'])) {
             $tanggalAwal = strtotime($information['pengerjaan_tanggal_order']);
             $tanggalAkhir = strtotime($information['pengerjaan_eks_tanggal_selesai']);
             $total = floor(($tanggalAkhir - $tanggalAwal) / (60*60*24));
-            return $total < $validRegulerDay;
+            return $total <= $data->estimasi;
         }
 
         return false;
