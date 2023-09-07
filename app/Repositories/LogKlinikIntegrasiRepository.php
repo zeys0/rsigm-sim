@@ -94,11 +94,11 @@ class LogKlinikIntegrasiRepository implements LogRepository
      *
      * @return mixed
      */
-    public function getInRange($startDate, $endDate)
+    public function getInRange($startDate, $endDate, $pasienId)
     {
 
         return LogKlinikIntegrasi::where(
-            DB::raw('LEFT(`log_klinik_integrasi`.`datetime`, 10)'),
+            DB::raw('LEFT(`log_klinik_integrasi`.`created_at`, 10)'),
             '>=',
             date(
                 'Y-m-d',
@@ -106,17 +106,24 @@ class LogKlinikIntegrasiRepository implements LogRepository
             )
         )
             ->where(
-                DB::raw('LEFT(`log_klinik_integrasi`.`datetime`, 10)'),
+                DB::raw('LEFT(`log_klinik_integrasi`.`created_at`, 10)'),
                 '<=',
                 date(
                     'Y-m-d',
                     strtotime($endDate)
                 )
             )
-            ->with('pasien:id,nomor_rm,nama,kelamin')
-            ->with('dokter:id,name')
-            ->with('pendaftaran:id,nomor_pendaftaran');
+            ->where(DB::raw('CONVERT(log_klinik_integrasi.pasien_id, CHAR(10))'), 'like', '%' . $pasienId . '%')
+            ->with('pasien:id,nomor_rm,nama,kelamin,tanggal_lahir')
+            ->with('getDokter:id,name')
+            ->with('pendaftaran:id,nomor_pendaftaran,status_pasien,datetime,created_at')
+            ->with('logBilling:id,pembayaran_jenis,log_pendaftaran_id,pasien_id')
+            ->with('mahasiswa:id,name,username')
+            ->with('dataIcd10')
+            ->with('dataIcd9');
+            // ->with(['pasien:id,nomor_rm,nama,kelamin,tanggal_lahir','dokter:id,name','logBilling:id,pembayaran_jenis,log_pendaftaran_id,pasien_id','mahasiswa:id,name,username','getDataIcd10','dataIcd9','pendaftaran:id,nomor_pendaftaran,status_pasien,datetime']);
     }
+
 
     public function importData($pendaftaranId, $data)
     {
