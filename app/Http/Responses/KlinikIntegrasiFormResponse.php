@@ -93,7 +93,7 @@ class KlinikIntegrasiFormResponse implements Responsable
             $dataResep     = [];
         }
 
-        $finalisasi  = LogKlinikIntegrasi::with('dokter:id,name')->where('log_pendaftaran_id', '=', $data['log_pendaftaran_id'])->first();
+        $finalisasi  = LogKlinikIntegrasi::with('getDokter:id,name')->where('log_pendaftaran_id', '=', $data['log_pendaftaran_id'])->first();
 
         return compact('data', 'form', 'riwayatPasien', 'dataTindakan', 'dataOdontogram', 'dataMukosa', 'finalisasi', 'dataBahan', 'dataResep');
     }
