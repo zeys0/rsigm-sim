@@ -382,7 +382,8 @@ class BillingController extends Controller
     {
         // $cetakPDF   = $this->cetakPDF( $dataLogId = $request->dataLogId, $dataPendaftaranId = $request->id );
         $data['logPendaftaran'] = LogPendaftaran::where('id', $request->id)->first();
-        $content    = view('pages.billing.cetak_billing_pdf', $data)->render();
+        $isMhsNew = $this->checkIsMhsBaru();
+        $content = view('pages.billing.cetak_billing_pdf',compact('isMhsNew'), $data)->render();
         $html2pdf   = new Html2Pdf('P', 'A4', 'en');
         $html2pdf->writeHTML($content);
         $html2pdf->output();
@@ -854,5 +855,12 @@ class BillingController extends Controller
         }
 
         return response()->json($response);
+    }
+
+    function checkIsMhsBaru()
+    {
+        $batasMhsBaru = Carbon::parse('2022-10-01');
+        $isMhsBaru = Auth()->user()->created_at && Auth()->user()->created_at != null ? Carbon::parse(Auth()->user()->created_at)->gte($batasMhsBaru) : false;
+        return $isMhsBaru;
     }
 }

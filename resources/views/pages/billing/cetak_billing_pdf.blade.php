@@ -125,13 +125,13 @@
           <tr>
             <td style="width: 20px; text-align: center; padding: 5px;">{{$loop->iteration}}</td>
             <td style="width: 300px; padding: 5px;">{{ $dataTindakan->nama_tindakan }}</td>
-            <td style="width: 73px; text-align: right; padding: 5px;">{{ number_format($hargaBruto) }}</td>
+            <td style="width: 73px; text-align: right; padding: 5px;">{{ $isMhsNew ? 0 : number_format($hargaBruto) }}</td>
             @if($logPendaftaran->unit_id == 6)
               <td style="width: 20px; text-align: center; padding: 5px;">1</td>
             @else
-              <td style="width: 20px; text-align: center; padding: 5px;">{{ number_format($dataTindakan->jumlah) }}</td>
+            <td style="width: 20px; text-align: center; padding: 5px;">{{ $isMhsNew ? 0 : number_format($dataTindakan->jumlah) }}</td>
             @endif
-            <td style="width: 80px; text-align: right; padding: 5px;">{{ number_format($hargaBruto * $dataTindakan->jumlah) }}</td>
+            <td style="width: 80px; text-align: right; padding: 5px;">{{ $isMhsNew ? 0 : number_format($hargaBruto * $dataTindakan->jumlah) }}</td>
           </tr>
           @php
             $totalDiskonLaba      += $diskonLaba * $dataTindakan->jumlah;
@@ -141,7 +141,7 @@
         @endforeach
         <tr>
           <td colspan="4" style="text-align: center; font-weight: bold; padding: 5px;">SubTotal </td>
-          <td style="text-align: right; font-weight: bold; padding: 5px;">{{ number_format($totalHargaBruto) }}</td>
+          <td style="text-align: right; font-weight: bold; padding: 5px;">{{ $isMhsNew ? 0 : number_format($totalHargaBruto) }}</td>
         </tr>
       </table>
     @endif
@@ -169,7 +169,7 @@
               <td style="text-align:right; padding: 5px;">{{ $dataFarmasi->jumlah }}</td>
               <td style="padding:5px">{{ $dataFarmasi->cara_pemberian }}</td>
               <td style="padding:5px">{{ $dataFarmasi->waktu_pemberian }}</td>
-              <td style="text-align:right; padding: 5px;">{{ number_format($dataFarmasi->harga_jual) }}</td>
+              <td style="text-align:right; padding: 5px;">{{ $isMhsNew ? 0 : number_format($dataFarmasi->harga_jual) }}</td>
             </tr>
             @php
               $subTotal = $subTotal + $dataFarmasi->harga_jual;
@@ -177,7 +177,7 @@
           @endforeach
           <tr>
             <td colspan="6" style="text-align: center; font-weight: bold; padding: 5px;">SubTotal</td>
-            <td style="text-align: right; font-weight: bold; padding: 5px;">{{ number_format($subTotal) }}</td>
+            <td style="text-align: right; font-weight: bold; padding: 5px;">{{ $isMhsNew ? 0 : number_format($subTotal) }}</td>
           </tr>
         </table>
       @endif
@@ -203,44 +203,44 @@
           <td style="width: 150px; text-align: right; padding: 4px;">Total</td>
           <td style="width: 6px; text-align: right; padding: 4px;">:</td>
           <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
-              {{ number_format($totalHargaBruto) }}
+            {{ $isMhsNew ? 0 : number_format($totalHargaBruto) }}
           </td>
       </tr>
       <tr>
           <td style="width: 150px; text-align: right; padding: 4px;">Diskon RSIGM</td>
           <td style="width: 6px; text-align: right; padding: 4px;">:</td>
           <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
-              {{ number_format($totalDiskonLaba) }}</td>
+            {{ $isMhsNew ? 0 : number_format($totalDiskonLaba) }}</td>
       </tr>
       <tr>
           <td style="width: 150px; text-align: right; padding: 4px;">Diskon JasMed</td>
           <td style="width: 6px; text-align: right; padding: 4px;">:</td>
           <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
-              {{ number_format($totalDiskonJasaMedis) }}</td>
+            {{ $isMhsNew ? 0 : number_format($totalDiskonJasaMedis) }}</td>
       </tr>
       <tr>
           <td style="width: 150px; text-align: right; padding: 4px;">Total Tagihan</td>
           <td style="width: 6px; text-align: right; padding: 4px;">:</td>
           <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
-              {{ number_format($logPendaftaran->logBilling->pembayaran_bersih) }}</td>
+            {{ $isMhsNew ? 0 : number_format($logPendaftaran->logBilling->pembayaran_bersih) }}</td>
       </tr>
       <tr>
           <td style="width: 150px; text-align: right; padding: 4px;">Total Pembayaran</td>
           <td style="width: 6px; text-align: right; padding: 4px;">:</td>
           <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
-              {{ number_format($logPendaftaran->logBilling->total_bayar) }}</td>
+            {{ $isMhsNew ? 0 : number_format($logPendaftaran->logBilling->total_bayar) }}</td>
       </tr>
       <tr>
         <td style="width: 150px; text-align: right; padding: 4px;">Sisa Tagihan</td>
         <td style="width: 6px; text-align: right; padding: 4px;">:</td>
         <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
-          {{ number_format($logPendaftaran->logBilling->pembayaran_bersih - $logPendaftaran->logBilling->total_bayar) }}</td>
+          {{ $isMhsNew ? 0 : number_format($logPendaftaran->logBilling->pembayaran_bersih - $logPendaftaran->logBilling->total_bayar) }}</td>
       </tr>
       <tr>
           <td style="width: 150px; text-align: right; padding: 4px;">Kembalian</td>
           <td style="width: 6px; text-align: right; padding: 4px;">:</td>
           <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
-              {{ number_format($logPendaftaran->logBilling->total_bayar - $logPendaftaran->logBilling->pembayaran_bersih < 0 ?? 0) }}
+            {{ $isMhsNew ? 0 : number_format($logPendaftaran->logBilling->total_bayar - $logPendaftaran->logBilling->pembayaran_bersih < 0 ?? 0) }}
           </td>
       </tr>
   </table>
@@ -261,7 +261,7 @@
       <td style="width: 20px; text-align: center; padding: 5px;">{{ $loop->iteration }}</td>
       <td style="width: 210px; padding: 5px; text-align: center;">{{ Carbon\Carbon::create(date('Y-m-d', strtotime($dataBayar->pembayaran_tanggal)))->locale('id')->isoFormat('Do MMMM YYYY') }}</td>
       <td style="width: 305px; text-align: left; padding: 5px;">{{ ($dataBayar->user_id != null) ? $dataBayar->karyawan->name : $logPendaftaran->logBilling->karyawan->name }}</td>
-      <td style="width: 80px; text-align: right; padding: 5px;">{{ number_format($dataBayar->pembayaran_tunai + $dataBayar->pembayaran_debit_nominal) }}</td>
+      <td style="width: 80px; text-align: right; padding: 5px;">{{ $isMhsNew ? 0 : number_format($dataBayar->pembayaran_tunai + $dataBayar->pembayaran_debit_nominal) }}</td>
     </tr>
     @php
     $subTotal = $subTotal + $dataBayar->pembayaran_tunai + $dataBayar->pembayaran_debit_nominal;
@@ -269,7 +269,7 @@
     @endforeach
     <tr>
       <td colspan="3" style="text-align: center; font-weight: bold; padding: 5px;">SubTotal </td>
-      <td style="text-align: right; font-weight: bold; padding: 5px;">{{ number_format($subTotal) }}</td>
+      <td style="text-align: right; font-weight: bold; padding: 5px;">{{ $isMhsNew ? 0 : number_format($subTotal) }}</td>
     </tr>
   </table>
   @endif
