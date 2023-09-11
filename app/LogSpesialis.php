@@ -84,13 +84,14 @@ class LogSpesialis extends Model
         return $this->belongsTo('App\LogBilling','log_pendaftaran_id','id');
     }
 
-    public function icd9()
+    public function getIcd10()
     {
-        return $this->hasMany('App\LogIcd9','log_pendaftaran_id','id');
+        return $this->hasMany('App\LogIcd10', 'log_pendaftaran_id','log_pendaftaran_id');
     }
 
-    public function icd10()
+    public function getIcd9()
     {
-        return $this->hasMany('App\LogIcd10','log_pendaftaran_id','id');
+        return $this->hasMany('App\LogIcd9', 'log_pendaftaran_id','log_pendaftaran_id');
     }
+
 }

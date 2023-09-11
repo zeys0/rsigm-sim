@@ -218,12 +218,12 @@
                 },
                 { data: 'pendaftaran.status_pasien' },
                 {
-                  data: 'icd10', render: function(data){
+                  data: 'get_icd10', render: function(data){
                     return data.map(icd10 => icd10.nama_icd10);
                   },
                 },
                 {
-                  data: 'icd9', render: function(data){
+                  data: 'get_icd9', render: function(data){
                     return data.map(icd9 => icd9.nama_icd9);
                   },
                 },
