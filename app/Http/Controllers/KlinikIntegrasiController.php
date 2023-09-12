@@ -33,7 +33,6 @@ class KlinikIntegrasiController extends Controller
     public function getLogKlinikIntegrasi(Request $request, LogKlinikIntegrasiRepository $logKlinikIntegrasiRepository, DatatableService $datatableService)
     {
         $data = $logKlinikIntegrasiRepository->getLog();
-
         return $datatableService->logTransaction(
             $data,
             function ($datum) {
@@ -44,7 +43,7 @@ class KlinikIntegrasiController extends Controller
 
     public function list(Request $request, DatatableService $datatableService, LogKlinikIntegrasiRepository $logKlinikIntegrasiRepository)
     {
-        $data = $logKlinikIntegrasiRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir);
+        $data = $logKlinikIntegrasiRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien);
 
         return $datatableService->logTransaction(
             $data,
@@ -238,5 +237,10 @@ class KlinikIntegrasiController extends Controller
     public function deleteResep(Request $request, KlinikIntegrasiService $klinikIntegrasiService)
     {
         return $klinikIntegrasiService->deleteResep($request);
+    }
+
+    public function report()
+    {
+        return view('pages.klinik_integrasi.report_klinik_integrasi');
     }
 }

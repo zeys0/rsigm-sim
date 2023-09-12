@@ -728,7 +728,7 @@ class LogRekamMedisController extends Controller
                                 IFNULL(master_faskes_eksternal.nama, master_unit.unit) AS poli_perujuk,
                                 COALESCE(master_dokter_eksternal.nama, u.name, u2.name, u3.name) AS dokter_perujuk,
                                 log_rekam_medis.status, log_rekam_medis.information, log_rekam_medis.tanggal_selesai,
-                                log_rekam_medis.log_pendaftaran_id,
+                                log_rekam_medis.log_pendaftaran_id, log_rekam_medis.estimasi,
                                 IFNULL(SUM(view_tindakan.lab_cost), 0) + IFNULL(SUM(lt2.lab_cost),0) AS total_lab_cost,
                                 IFNULL(SUM(view_tindakan.biaya_tambahan), 0) + IFNULL(SUM(ltd2.total_tarif),0) AS total_biaya_tambahan,
                                 (IFNULL(SUM(view_tindakan.lab_cost), 0) + IFNULL(SUM(view_tindakan.biaya_tambahan), 0)) +
@@ -766,7 +766,7 @@ class LogRekamMedisController extends Controller
                                 IFNULL(master_faskes_eksternal.nama, master_unit.unit),
                                 COALESCE(master_dokter_eksternal.nama, u.name, u2.name, u3.name),
                                 log_rekam_medis.status, log_rekam_medis.information, log_rekam_medis.tanggal_selesai,
-                                log_rekam_medis.log_pendaftaran_id;";
+                                log_rekam_medis.log_pendaftaran_id, log_rekam_medis.estimasi;";
         } else {
             $sintaxQuery = "SELECT
                                 log_rekam_medis.id, log_pendaftaran.nomor_pendaftaran, log_pendaftaran.pasien_type,
@@ -777,7 +777,7 @@ class LogRekamMedisController extends Controller
                                 IFNULL(master_faskes_eksternal.nama, master_unit.unit) AS poli_perujuk,
                                 COALESCE(master_dokter_eksternal.nama, u.name, u2.name, u3.name) AS dokter_perujuk,
                                 log_rekam_medis.status, log_rekam_medis.information, log_rekam_medis.tanggal_selesai,
-                                log_rekam_medis.log_pendaftaran_id,
+                                log_rekam_medis.log_pendaftaran_id, log_rekam_medis.estimasi,
                                 IFNULL(SUM(view_tindakan.lab_cost), 0) AS total_lab_cost,
                                 IFNULL(SUM(view_tindakan.biaya_tambahan), 0) AS total_biaya_tamabahan,
                                 (IFNULL(SUM(view_tindakan.lab_cost), 0) + IFNULL(SUM(view_tindakan.biaya_tambahan), 0)) AS total_biaya_lab_dental
@@ -809,7 +809,7 @@ class LogRekamMedisController extends Controller
                                 IFNULL(master_faskes_eksternal.nama, master_unit.unit),
                                 COALESCE(master_dokter_eksternal.nama, u.name, u2.name, u3.name),
                                 log_rekam_medis.status, log_rekam_medis.information, log_rekam_medis.tanggal_selesai,
-                                log_rekam_medis.log_pendaftaran_id;";
+                                log_rekam_medis.log_pendaftaran_id, log_rekam_medis.estimasi;";
         }
         return DB::select($sintaxQuery);
     }

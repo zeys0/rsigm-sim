@@ -497,6 +497,7 @@ class PendaftaranController extends Controller
         $form               = array();
         $riwayatPasienList  = array();
         $idDokterInterpretasi = null;
+        $isMhsBaru = $this->checkIsMhsBaru();
 
         foreach ($logPendaftaran->riwayat_pasien as $riwayatPasien) {
 
@@ -622,7 +623,8 @@ class PendaftaranController extends Controller
                     break;
 
                 case LogType::BILLING:
-                    $form[]                 = View::make('pages.billing.form_billing', compact('logPendaftaran', 'idDokterInterpretasi'));
+                    $isMhsNew = $this->checkIsMhsBaru();
+                    $form[]                 = View::make('pages.billing.form_billing', compact('logPendaftaran', 'idDokterInterpretasi','isMhsNew'));
                     $riwayatPasienList[]    = $riwayatPasien;
 
                 default:
@@ -630,7 +632,7 @@ class PendaftaranController extends Controller
             }
         }
 
-        return view('pages.pasien.form_kunjungan_pasien', compact('form', 'riwayatPasienList', 'unitList', 'logPendaftaran', 'teknikRadiologiList', 'logFarmasi', 'tipe'));
+        return view('pages.pasien.form_kunjungan_pasien', compact('form', 'riwayatPasienList', 'unitList', 'logPendaftaran', 'teknikRadiologiList', 'logFarmasi', 'tipe','isMhsBaru'));
     }
 
     public function pdfFormulir(Request $request, $id, $temp = null)
@@ -766,5 +768,12 @@ class PendaftaranController extends Controller
         ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output();
+    }
+
+    function checkIsMhsBaru()
+    {
+        $batasMhsBaru = Carbon::parse('2022-10-01');
+        $isMhsBaru = Auth()->user()->created_at && Auth()->user()->created_at != null ? Carbon::parse(Auth()->user()->created_at)->gte($batasMhsBaru) : false;
+        return $isMhsBaru;
     }
 }
