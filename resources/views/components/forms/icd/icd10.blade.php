@@ -38,7 +38,7 @@
           </select>
         </td>
         <td width="20px" style="vertical-align: middle !important;">
-          <button class="btn btn-danger btn-xs" type="button" onclick="removeIcd10('{{ $kodeicd10 }}')"><i class="fas fa-trash"></i></button>
+          <button class="btn btn-danger btn-xs" type="button" onclick="removeIcd10(this)"><i class="fas fa-trash"></i></button>
         </td>
       </tr>
       @endfor
@@ -98,19 +98,19 @@
             <option value="sekunder">Sekunder</option>
           </select>
         </td>
-        <td width="20px" style="vertical-align: middle !important"><button class="btn btn-danger btn-xs" onclick="removeIcd10('${val[1]}')"><i class="fas fa-trash"></i></button></td>
+        <td width="20px" style="vertical-align: middle !important"><button class="btn btn-danger btn-xs" onclick="removeIcd10(this)"><i class="fas fa-trash"></i></button></td>
       </tr>`
     $('#tableicd10data').append(element);
     $('#icd10select').val(null);
   })
 
-  function removeIcd10(code) {
-    $('#' + code).remove();
+  function removeIcd10(r) {
+    var i = r.parentNode.parentNode;
+    i.remove();
     checkIfTableIcd10Empty();
   }
 
   function checkIfTableIcd10Empty() {
-    console.log($('#tableicd10data').children().length);
     let background = $('#tableicd10data').children().length % 2 == 0 ? '#F2F2F2' : '#fff';
     if ($('#tableicd10data').children().length == 0) {
       let element = `<tr id="icd10nodata" style='background: ${background}'>

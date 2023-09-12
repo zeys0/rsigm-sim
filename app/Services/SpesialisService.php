@@ -13,6 +13,8 @@ use App\LogBahan;
 use App\LogFarmasiDetail;
 use App\RiwayatPasien;
 use App\User;
+use App\LogIcd9;
+use App\LogIcd10;
 
 use App\Repositories\IcdRepository;
 use App\Repositories\LogSpesialisRepository;
@@ -283,6 +285,9 @@ class SpesialisService
                     );
             }
 
+            // ada atau tdak dihapus dulu, kendala awalnya ada tapi dihapus semua maka jika hapus ada di dalam kondisi maka tetap tidak ada action hapusnya
+            LogIcd9::where('log_pendaftaran_id', $request->log_pendaftaran_id)->delete();
+            LogIcd10::where('log_pendaftaran_id', $request->log_pendaftaran_id)->delete();
             if (isset($request->icd9id) || isset($request->icd10id)) {
                 $this->icdRepository->saveLogIcd($request);
             }
