@@ -37,7 +37,7 @@ class DatatableService
             ->addColumn(
                 'dokter',
                 function ($datum) {
-                    if ($datum->dockter==null) {
+                    if ($datum->dokter==null) {
                         return "-";
                     } else {
                         return $datum->dokter->name;
