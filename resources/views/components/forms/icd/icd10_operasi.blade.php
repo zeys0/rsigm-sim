@@ -1,7 +1,7 @@
 <div class="form-group form-inline form-check mb-3">
   <label class="col-md-4 col-form-label" style="text-align: left;">{{ $label ?? 'ICD10' }}@if($required)<span class="text-danger" style="margin-left: 5px;">*</span>@endif</label>
   <div class="col-md-8">
-    <select id="icd10select" name="icd10select" class="form-control" style="width: 100%" data-parsley-errors-messages-disabled>
+    <select id="icd10operasiselect" name="icd10operasiselect" class="form-control" style="width: 100%" data-parsley-errors-messages-disabled>
     </select>
   </div>
 </div>
@@ -15,30 +15,30 @@
         <th class="text-center"><i class="icon-grid"></i></th>
       </tr>
     </thead>
-    <tbody id="tableicd10data">
-      @if(isset($data['icd10id']) && count($data['icd10id']) > 0)
-      @for($icd10DataIndex = 0; $icd10DataIndex < count($data['icd10id']); $icd10DataIndex++)
-      <tr id="{{ $data['icd10kode'][$icd10DataIndex] }}" style="background: @if($icd10DataIndex % 2 == 0) '#F2F2F2' @else '#FFFFF' @endif">
+    <tbody id="tableicd10operasidata">
+      @if(isset($data['icd10operasiid']) && count($data['icd10operasiid']) > 0)
+      @for($icd10operasiDataIndex = 0; $icd10operasiDataIndex < count($data['icd10operasiid']); $icd10operasiDataIndex++)
+      <tr id="{{ $data['icd10operasikode'][$icd10operasiDataIndex] }}" style="background: @if($icd10operasiDataIndex % 2 == 0) '#F2F2F2' @else '#FFFFF' @endif">
         <td>
-          <input type='hidden' name='icd10id[]' value='{{ $data["icd10id"][$icd10DataIndex] }}'>
-          <input type='hidden' name='icd10kode[]' value='{{ $data["icd10kode"][$icd10DataIndex] }}'>
-          {{ $data["icd10kode"][$icd10DataIndex] }}
+          <input type='hidden' name='icd10operasiid[]' value='{{ $data["icd10operasiid"][$icd10operasiDataIndex] }}'>
+          <input type='hidden' name='icd10operasikode[]' value='{{ $data["icd10operasikode"][$icd10operasiDataIndex] }}'>
+          {{ $data["icd10operasikode"][$icd10operasiDataIndex] }}
         </td>
         <td>
-          <input type='hidden' name='icd10nama[]' value='{{ $data["icd10nama"][$icd10DataIndex] }}'>
-          {{ $data["icd10nama"][$icd10DataIndex] }}
+          <input type='hidden' name='icd10operasinama[]' value='{{ $data["icd10operasinama"][$icd10operasiDataIndex] }}'>
+          {{ $data["icd10operasinama"][$icd10operasiDataIndex] }}
           @php
-          $kodeicd10 = $data["icd10kode"][$icd10DataIndex];
+          $kodeicd10operasi = $data["icd10operasikode"][$icd10operasiDataIndex];
           @endphp
         </td>
         <td width="50px">
-          <select name="icd10tipe[]" class="form-control">
-            <option value="primer" @if($data['icd10tipe'][$icd10DataIndex] == 'primer') selected="'selected" @endif>Primer</option>
-            <option value="sekunder" @if($data['icd10tipe'][$icd10DataIndex] == 'sekunder') selected="'selected" @endif>Sekunder</option>
+          <select name="icd10operasitipe[]" class="form-control">
+            <option value="primer" @if($data['icd10operasitipe'][$icd10operasiDataIndex] == 'primer') selected="'selected" @endif>Primer</option>
+            <option value="sekunder" @if($data['icd10operasitipe'][$icd10operasiDataIndex] == 'sekunder') selected="'selected" @endif>Sekunder</option>
           </select>
         </td>
         <td width="20px" style="vertical-align: middle !important;">
-          <button class="btn btn-danger btn-xs" type="button" onclick="removeIcd10('{{ $kodeicd10 }}')"><i class="fas fa-trash"></i></button>
+          <button class="btn btn-danger btn-xs" type="button" onclick="removeIcd10operasi('{{ $kodeicd10operasi }}')"><i class="fas fa-trash"></i></button>
         </td>
       </tr>
       @endfor
@@ -53,7 +53,7 @@
 <script>
   $(document).ready(function() {
     checkIfTableIcd10Empty();
-    $('#icd10select').select2({
+    $('#icd10operasiselect').select2({
       ajax: {
         url: '{{ url("dataIcd/getIcd10") }}',
         dataType: 'json',
@@ -78,30 +78,30 @@
     });
   })
 
-  $('#icd10select').on('change', function () {
+  $('#icd10operasiselect').on('change', function () {
     checkIfTableIcd10Empty();
     let val = $(this).val().split('|');
-    let background = $('#tableicd10data').children().length % 2 == 0 ? '#F2F2F2' : '#fff';
+    let background = $('#tableicd10operasidata').children().length % 2 == 0 ? '#F2F2F2' : '#fff';
     let element = `<tr id="${val[1]}" style='background: ${background}'>
         <td>
-          <input type='hidden' name='icd10id[]' value='${val[0]}'>
-          <input type='hidden' name='icd10kode[]' value='${val[1]}'>
+          <input type='hidden' name='icd10operasiid[]' value='${val[0]}'>
+          <input type='hidden' name='icd10operasikode[]' value='${val[1]}'>
           ${val[1]}
         </td>
         <td>
-          <input type='hidden' name='icd10nama[]' value='${val[2]}'>
+          <input type='hidden' name='icd10operasinama[]' value='${val[2]}'>
           ${val[2]}
         </td>
         <td width="50px">
-          <select name="icd10tipe[]" class="form-control">
+          <select name="icd10operasitipe[]" class="form-control">
             <option value="primer">Primer</option>
             <option value="sekunder">Sekunder</option>
           </select>
         </td>
-        <td width="20px" style="vertical-align: middle !important"><button class="btn btn-danger btn-xs" onclick="removeIcd10('${val[1]}')"><i class="fas fa-trash"></i></button></td>
+        <td width="20px" style="vertical-align: middle !important"><button class="btn btn-danger btn-xs" onclick="removeIcd10operasi('${val[1]}')"><i class="fas fa-trash"></i></button></td>
       </tr>`
-    $('#tableicd10data').append(element);
-    $('#icd10select').val(null);
+    $('#tableicd10operasidata').append(element);
+    $('#icd10operasiselect').val(null);
   })
 
   function removeIcd10(code) {
@@ -110,13 +110,13 @@
   }
 
   function checkIfTableIcd10Empty() {
-    console.log($('#tableicd10data').children().length);
-    let background = $('#tableicd10data').children().length % 2 == 0 ? '#F2F2F2' : '#fff';
-    if ($('#tableicd10data').children().length == 0) {
+    console.log($('#tableicd10operasidata').children().length);
+    let background = $('#tableicd10operasidata').children().length % 2 == 0 ? '#F2F2F2' : '#fff';
+    if ($('#tableicd10operasidata').children().length == 0) {
       let element = `<tr id="icd10nodata" style='background: ${background}'>
         <td colspan='4' class='text-center'>Belum ada data ICD10 yang tersimpan</td>
       </tr>`
-      $('#tableicd10data').append(element);
+      $('#tableicd10operasidata').append(element);
     } else {
       $('#icd10nodata').remove();
     }
