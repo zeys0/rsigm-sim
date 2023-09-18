@@ -40,7 +40,7 @@ class DatatableService
                     if (empty($datum->dokter_id)) {
                         return "-";
                     } else {
-                        return $datum->dokter->name;
+                        return optional($datum->dokter)->name;
                     }
                 }
             )
