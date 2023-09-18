@@ -18,7 +18,7 @@ class PoliPenyakitMulutController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function index()
-    { 
+    {
         return view('pages.spesialis.polipenyakitmulut_list');
     }
 
@@ -47,7 +47,7 @@ class PoliPenyakitMulutController extends Controller
     {
 
         $data = $logSpesialisRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $request->status_finalisasi, $request->unit_id);
-        
+
         return $datatableService->logTransaction(
             $data,
             function ($datum) {

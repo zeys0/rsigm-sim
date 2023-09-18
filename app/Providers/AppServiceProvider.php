@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\MasterTarif;
+use App\MasterTindakan;
 use App\Repositories\SidebarAuthRepository;
 use App\Repositories\KaryawanRepository;
 use App\Repositories\MahasiswaRepository;

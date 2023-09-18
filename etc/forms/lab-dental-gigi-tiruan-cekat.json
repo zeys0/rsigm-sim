@@ -298,16 +298,7 @@
         ]
     },
     "4. Tindakan": {
-        "type": "table",
-        "content": [
-            [
-                {
-                    "type": "textarea",
-                    "label": "Tindakan",
-                    "name": "tindakan"
-                }
-            ]
-        ]
+        "type": "tindakan_dental"
     },
     "6. Pengambilan": {
         "type": "normal",

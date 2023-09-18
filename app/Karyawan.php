@@ -83,10 +83,10 @@ class Karyawan extends Model
 
     public function getTunggakanKunjunganAttribute()
     {
-        if ($this->tipe='Mahasiswa') {
+        // if ($this->tipe='Mahasiswa') {
             $findId = $this->id;
             $getTunggakan = DB::select(
-                "SELECT a.id, a.username, a.name, a.email, a.tipe, a.deposit,
+                "SELECT a.id, a.username, a.name, a.email, a.deposit,
                     b.sebagai, c.total_tarif, d.log_status
                 FROM users a INNER JOIN log_tindakan_karyawan b ON a.id=b.karyawan_id
                     INNER JOIN log_tindakan c ON b.log_tindakan_id=c.id AND c.created_at>='2021-12-23'
@@ -97,8 +97,7 @@ class Karyawan extends Model
             );
 
             return $getTunggakan;
-        }
-
-        return [];
+        // }
+        // return [];
     }
 }

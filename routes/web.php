@@ -59,7 +59,7 @@ Route::group(
                 Route::get('/unit/detail/{id}', 'LogRekamMedisController@showUnit');
                 Route::view('/unit/6/report', 'pages.dental.report');
                 Route::get('print/pdf/logrekamMedis', 'MasterPrintLaporanController@lapDentalToPdf');
-                Route::get('/unit/6/report/toExcel', 'LogRekamMedisController@exportToExcel');
+                Route::get('/unit/{id_unit}/report/toExcel', 'LogRekamMedisController@exportToExcel');
                 Route::post('/updateCheckIndikatorMutu', 'LogRekamMedisController@updateCheckIndikatorMutu');
             }
         );
@@ -99,6 +99,8 @@ Route::group(
 
         Route::get('spesialis/excel', 'MasterPrintLaporanController@lapSpesialisToExcel');
         Route::get('spesialis/pdf', 'MasterPrintLaporanController@lapSpesialisToPdf');
+        Route::get('klinikIntegrasi/pdf', 'MasterPrintLaporanController@lapKlinikIntegrasiToPdf');
+        Route::get('klinikIntegrasi/excel', 'MasterPrintLaporanController@lapKlinikIntegrasiToExcel');
         Route::get('karyawan/getDokter', 'KaryawanController@getDokter');
         Route::get('pasien/getPasien', 'PasienController@getPasien');
         Route::get('getMahasiswa', 'MahasiswaController@getMahasiswa');
@@ -550,6 +552,12 @@ Route::group(
                     }
                 );
 
+                Route::prefix('satusehat')->group(
+                    function(){
+                        Route::get('/','SatusehatController@index');
+                    }
+                );
+
                 Route::prefix('rawatInap')->group(
                     function () {
                         Route::get('', 'RawatInapController@index');
@@ -820,6 +828,8 @@ Route::group(
                 Route::post('store', 'KlinikIntegrasiController@getLogKlinikIntegrasi');
                 Route::post('update', 'KlinikIntegrasiController@update');
                 Route::post('delete_resep', 'KlinikIntegrasiController@deleteResep');
+                Route::get('/report', 'KlinikIntegrasiController@report');
+                Route::post('/list', 'KlinikIntegrasiController@list');
             }
         );
 
@@ -986,6 +996,10 @@ Route::group(
             }
         );
 
+        Route::get('getTindakanTambahanLabDental', 'TindakanController@getTindakanLabDental');
+        Route::get('getMasterTarif', 'TindakanController@getTarifByID');
+        Route::post('insertTindakanLabDental', 'TindakanController@insertTindakanLabDental');
+        Route::post('insertTindakanTambahanLabDental', 'TindakanController@insertTindakanTambahanLabDental');
     }
 );
 
