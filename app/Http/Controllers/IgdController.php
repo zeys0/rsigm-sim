@@ -40,6 +40,7 @@ class IgdController extends Controller
         } else {
             $logIgdList = $igdRepository->getByDateWithStatus($request->status_finalisasi);
         }
+
         return $datatableService->logTransaction(
             $logIgdList,
             function ($datum) {

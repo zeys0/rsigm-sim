@@ -3,9 +3,11 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class LogKlinikIntegrasi extends Model
 {
+    use SoftDeletes;
     protected $connection   = 'mysql';
     protected $table        = 'log_klinik_integrasi';
 
