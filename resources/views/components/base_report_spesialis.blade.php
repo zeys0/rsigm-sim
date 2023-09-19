@@ -221,11 +221,13 @@
                   data: 'get_icd10', render: function(data){
                     return data.map(icd10 => icd10.nama_icd10);
                   },
+                  searchable: false
                 },
                 {
                   data: 'get_icd9', render: function(data){
                     return data.map(icd9 => icd9.nama_icd9);
                   },
+                  searchable: false
                 },
                 { data: 'dokter' },
                 { data: 'action',                        class: 'text-center', width: '20px', orderable: false, searchable: false }
