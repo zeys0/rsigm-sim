@@ -54,6 +54,23 @@
           ]
         )
         @break
+      @case('icd9_operasi')
+        @include('components.forms.icd.icd9_operasi',
+          [
+            'label' => $formItem['label'] ?? null,
+            'required' => isset($formItem['required']) ? true : false,
+          ]
+        )
+        @break
+
+      @case('icd10_operasi')
+        @include('components.forms.icd.icd10_operasi',
+          [
+            'label' => $formItem['label'] ?? null,
+            'required' => isset($formItem['required']) ? true : false,
+          ]
+        )
+        @break
 
       @default
         @include(

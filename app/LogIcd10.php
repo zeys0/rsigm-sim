@@ -16,5 +16,6 @@ class LogIcd10 extends Model
         'kode_icd10',
         'nama_icd10',
         'tipe_icd10',
+        'is_operasi'
     ];
 }
