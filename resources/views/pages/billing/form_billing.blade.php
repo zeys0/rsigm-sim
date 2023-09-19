@@ -747,6 +747,13 @@
 
 @push('javascript')
     @if($logPendaftaran->referensi_id != '' || $logPendaftaran->referensi_id != null || $logPendaftaran->instalasi_id == 4)
+
+      @if(auth()->user()->tipe === 'Mahasiswa')
+        <script>
+          $('#btn-finalisasi').hide();
+        </script>
+      @endif
+
         <script>
             $(document).ready(function() {
                 if (numeral($('#billingBelumBayar').val()).value() > 0) {
