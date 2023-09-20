@@ -196,6 +196,16 @@ class KlinikIntegrasiService
                 $caraPemberianObat  = $request->cara_pemberian_obat;
                 $waktuPemberianObat = $request->waktu_pemberian_obat;
                 $hargaJualObat      = $request->harga_obat;
+                
+                if (isset($request->spesialis_dokterid)) {
+                    $dokterId = $request->spesialis_dokterid;
+                } else {
+                    $dokterId = LogKlinikIntegrasi::where('log_pendaftaran_id', '=', $log_pendaftaran_id)->first()->supervisor_id;
+                }
+
+                if ($dokterId==null) {
+                    throw new \Exception('Supervisor atau Dokter harus diisi!', 1);
+                }
 
                 DB::delete(
                     "DELETE FROM log_resep_detail
@@ -212,11 +222,6 @@ class KlinikIntegrasiService
                     ->where('log_table', '=', 'log_klinik_integrasi')
                     ->first('id');
 
-                if (isset($request->spesialis_dokterid)) {
-                    $dokterId = $request->spesialis_dokterid;
-                } else {
-                    $dokterId = LogKlinikIntegrasi::where('log_pendaftaran_id', '=', $log_pendaftaran_id)->first()->supervisor_id;
-                }
 
                 if ($logResep == null) {
                     $logResep = LogResep::create(
