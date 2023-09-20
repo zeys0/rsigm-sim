@@ -3,12 +3,14 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class LogIgd extends Model
 { 
 
-    protected $connection = 'mysql';
-    protected $table = 'log_igd';
+    use SoftDeletes;
+    protected $connection   = 'mysql';
+    protected $table        = 'log_igd';
 
     protected $fillable = [
         'id',

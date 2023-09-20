@@ -100,7 +100,6 @@ class IcdRepository
     {
         try {
             DB::beginTransaction();
-            LogIcd10::where('log_pendaftaran_id', $request->log_pendaftaran_id)->delete();
             if (isset($request->icd10operasiid) && count($request->icd10operasiid) > 0) {
                 for ($index = 0; $index < count($request->icd10operasiid); $index++) {
                     LogIcd10::create(

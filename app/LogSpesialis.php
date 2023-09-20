@@ -93,4 +93,5 @@ class LogSpesialis extends Model
     {
         return $this->hasMany('App\LogIcd9', 'log_pendaftaran_id','log_pendaftaran_id');
     }
+
 }
