@@ -14,6 +14,10 @@ class RekamMedisRepository
         $information = array_filter($request->all());
         unset($information['_token']);
         unset($information['_method']);
+        $dokterDefault = null;
+        if ($unit->id==21) { // Pemeriksaan Fisik
+            $dokterDefault = Auth::user()->id;
+        }
         $created = LogRekamMedis::create(
             [
                 'log_pendaftaran_id'=> $pendaftaranId,
@@ -24,7 +28,7 @@ class RekamMedisRepository
                 'tanggal_mulai'     => isset($request->tanggal_mulai) ? $request->tanggal_mulai : null,
                 'tanggal_selesai'   => isset($request->tanggal_selesai) ? $request->tanggal_selesai : null,
                 'kamar_id'          => isset($request->kamar_id) ? $request->kamar_id : null,
-                'dokter_id'         => isset($request->dokter_id) ? $request->dokter_id : null,
+                'dokter_id'         => isset($request->dokter_id) ? $request->dokter_id : $dokterDefault,
                 'pasien_id'         => $pasienId,
                 'keluhan_utama'     => '',
                 'information'       => json_encode($information),

@@ -117,7 +117,7 @@ class PendaftaranService
             $pasien = Pasien::where('id', $pasienId)->first();
         }
         $request->request->add(['status_pasien' => $status_pasien]);
-        // dd($status_pasien);
+
         if (isset($request->penanggung_jawab_nama)) {
             $information_penannggungjawab = array(
                 'penanggung_jawab_nama'         => $request->penanggung_jawab_nama,
