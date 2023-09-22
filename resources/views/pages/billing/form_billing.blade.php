@@ -383,7 +383,9 @@
                                                     <div>
                                                         <button type="button" class="btn btn-lg btn-warning" onclick="open_reset_modal();">Reset</button>
                                                         <button id="btn-bayar" type="button" class="btn btn-lg btn-secondary" onclick="pembayaran();">Pembayaran</button>
+                                                        @if(auth()->user()->tipe !== 'Mahasiswa')
                                                         <button id="btn-finalisasi" type="button" class="btn btn-lg btn-success" onclick="billing_finalize_modal();">Finalisasi</button>
+                                                        @endif
                                                     </div>
                                                     @endif
                                                 </div>
@@ -747,12 +749,6 @@
 
 @push('javascript')
     @if($logPendaftaran->referensi_id != '' || $logPendaftaran->referensi_id != null || $logPendaftaran->instalasi_id == 4)
-
-      @if(auth()->user()->tipe === 'Mahasiswa')
-        <script>
-          $('#btn-finalisasi').hide();
-        </script>
-      @endif
 
         <script>
             $(document).ready(function() {
