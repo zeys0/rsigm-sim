@@ -147,11 +147,25 @@ class LogPendaftaran extends Model
 
     public function icd10()
     {
-        return $this->hasMany('App\LogIcd10', 'log_pendaftaran_id', 'id');
+        return $this->hasMany('App\LogIcd10', 'log_pendaftaran_id', 'id')
+            ->where('is_operasi', false);
     }
 
     public function icd9()
     {
-        return $this->hasMany('App\LogIcd9', 'log_pendaftaran_id', 'id');
+        return $this->hasMany('App\LogIcd9', 'log_pendaftaran_id', 'id')
+            ->where('is_operasi', false);
+    }
+
+    public function icd10Operasi()
+    {
+        return $this->hasMany('App\LogIcd10', 'log_pendaftaran_id', 'id')
+            ->where('is_operasi', true);
+    }
+
+    public function icd9Operasi()
+    {
+        return $this->hasMany('App\LogIcd9', 'log_pendaftaran_id', 'id')
+            ->where('is_operasi', true);
     }
 }

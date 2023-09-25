@@ -24,6 +24,8 @@ class IcdRepository
     {
         $this->saveLogIcd9($request);
         $this->saveLogIcd10($request);
+        $this->saveLogIcd9operasi($request);
+        $this->saveLogIcd10operasi($request);
     }
 
     public function saveLogIcd9($request)
@@ -48,6 +50,29 @@ class IcdRepository
         }
     }
 
+    public function saveLogIcd9operasi($request)
+    {
+        try {
+            DB::beginTransaction();
+            if (isset($request->icd9operasiid) && count($request->icd9operasiid) > 0) {
+                for ($index = 0; $index < count($request->icd9operasiid); $index++) {
+                    LogIcd9::create(
+                        [
+                            'log_pendaftaran_id'=> $request->log_pendaftaran_id,
+                            'icd9_id'           => $request->icd9operasiid[$index],
+                            'kode_icd9'         => $request->icd9operasikode[$index],
+                            'nama_icd9'         => $request->icd9operasinama[$index],
+                            'is_operasi'        => true
+                        ]
+                    );
+                }
+            }
+            DB::commit();
+        } catch (\Exception $err) {
+            DB::rollBack();
+        }
+    }
+
     public function saveLogIcd10($request)
     {
         try {
@@ -61,6 +86,30 @@ class IcdRepository
                             'kode_icd10' => $request->icd10kode[$index],
                             'nama_icd10' => $request->icd10nama[$index],
                             'tipe_icd10' => $request->icd10tipe[$index],
+                        ]
+                    );
+                }
+            }
+            DB::commit();
+        } catch (\Exception $err) {
+            DB::rollBack();
+        }
+    }
+
+    public function saveLogIcd10operasi($request)
+    {
+        try {
+            DB::beginTransaction();
+            if (isset($request->icd10operasiid) && count($request->icd10operasiid) > 0) {
+                for ($index = 0; $index < count($request->icd10operasiid); $index++) {
+                    LogIcd10::create(
+                        [
+                            'log_pendaftaran_id'=> $request->log_pendaftaran_id,
+                            'icd10_id'          => $request->icd10operasiid[$index],
+                            'kode_icd10'        => $request->icd10operasikode[$index],
+                            'nama_icd10'        => $request->icd10operasinama[$index],
+                            'tipe_icd10'        => $request->icd10operasitipe[$index],
+                            'is_operasi'        => true
                         ]
                     );
                 }

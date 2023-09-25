@@ -123,14 +123,14 @@
             "name": "catatan_operasi_estimasi_lama_tindakan_pra_bedah"
           },
           {
-            "type": "input",
+            "type": "icd10_operasi",
             "label": "Diagnosa Pra Bedah",
-            "name": "catatan_operasi_diagnosa_pra_bedah_laporan_operasi_minor"
+            "name": "assesment"
           },
           {
-            "type": "input",
+            "type": "icd9_operasi",
             "label": "Tindakan Bedah",
-            "name": "catatan_operasi_tindakan_bedah_laporan_operasi_minor"
+            "name": "planning"
           },
           {
             "type": "select",
