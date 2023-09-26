@@ -923,7 +923,6 @@
   };
 
   $(document).on('click', '.btn-delete-pemeriksaan-radiologi', function() {
-    console.log($(this).parent());
     $(this).parent().remove();
   })
 </script>

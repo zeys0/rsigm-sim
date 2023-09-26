@@ -31,7 +31,7 @@
           @endphp
         </td>
         <td width="20px" style="vertical-align: middle !important;">
-          <button class="btn btn-danger btn-xs" type="button" onclick="removeIcd9operasi('{{ $kode }}')"><i class="fas fa-trash"></i></button>
+          <button class="btn btn-danger btn-xs" type="button" onclick="removeIcd9operasi(this)"><i class="fas fa-trash"></i></button>
         </td>
       </tr>
       @endfor
@@ -85,14 +85,15 @@
           <input type='hidden' name='icd9operasinama[]' value='${val[2]}'>
           ${val[2]}
         </td>
-        <td width="20px" style="vertical-align: middle !important"><button class="btn btn-danger btn-xs" onclick="removeIcd9operasi('${val[1]}')"><i class="fas fa-trash"></i></button></td>
+        <td width="20px" style="vertical-align: middle !important"><button class="btn btn-danger btn-xs" onclick="removeIcd9operasi(this)"><i class="fas fa-trash"></i></button></td>
       </tr>`
     $('#tableicd9operasidata').append(element);
     $('#icd9operasiselect').val(null);
   })
 
-  function removeIcd9opeasi(code) {
-    $('#' + code).remove();
+  function removeIcd9operasi(r) {
+    var i = r.parentNode.parentNode;
+    i.remove();
     checkIfTableIcd9OperasiEmpty();
   }
 
