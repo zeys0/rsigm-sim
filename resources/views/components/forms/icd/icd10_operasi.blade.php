@@ -38,7 +38,7 @@
           </select>
         </td>
         <td width="20px" style="vertical-align: middle !important;">
-          <button class="btn btn-danger btn-xs" type="button" onclick="removeIcd10operasi('{{ $kodeicd10operasi }}')"><i class="fas fa-trash"></i></button>
+          <button class="btn btn-danger btn-xs" type="button" onclick="removeIcd10operasi(this)"><i class="fas fa-trash"></i></button>
         </td>
       </tr>
       @endfor
@@ -98,18 +98,19 @@
             <option value="sekunder">Sekunder</option>
           </select>
         </td>
-        <td width="20px" style="vertical-align: middle !important"><button class="btn btn-danger btn-xs" onclick="removeIcd10operasi('${val[1]}')"><i class="fas fa-trash"></i></button></td>
+        <td width="20px" style="vertical-align: middle !important"><button class="btn btn-danger btn-xs" onclick="removeIcd10operasi(this)"><i class="fas fa-trash"></i></button></td>
       </tr>`
     $('#tableicd10operasidata').append(element);
     $('#icd10operasiselect').val(null);
   })
 
-  function removeIcd10(code) {
-    $('#' + code).remove();
-    checkIfTableIcd10Empty();
+  function removeIcd10operasi(r) {
+    var i = r.parentNode.parentNode;
+    i.remove();
+    checkIfTableIcd10operasiEmpty();
   }
 
-  function checkIfTableIcd10Empty() {
+  function checkIfTableIcd10operasiEmpty() {
     console.log($('#tableicd10operasidata').children().length);
     let background = $('#tableicd10operasidata').children().length % 2 == 0 ? '#F2F2F2' : '#fff';
     if ($('#tableicd10operasidata').children().length == 0) {

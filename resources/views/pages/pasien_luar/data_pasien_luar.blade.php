@@ -216,7 +216,6 @@
                         async: true,
                         dataType: 'json',
                         success: function (response) {
-                            console.log(response);
                             tabel.ajax.reload();
                             swal({
                                 title: response.message,
@@ -226,7 +225,6 @@
                             $('#overlay').hide();
                         },
                         error: function () {
-                            console.log('ok');
                             tabel.ajax.reload();
                             swal({
                                 title: response.message,

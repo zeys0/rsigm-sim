@@ -294,7 +294,7 @@
                   </tr>
                 </thead>
                 <tbody>
-                  
+
                 </tbody>
               </table>
             </div>
@@ -445,7 +445,6 @@
       if (Confirm) {
         $('#overlay').show();
         var dataForm = $("#form_pendaftaran").serialize();
-        console.log(dataForm);
         $.ajax({
           headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
           url: "{{ url('rujukanEksternal/create') }}",
@@ -580,17 +579,17 @@
   }
 
   function addListIntoTable() {
-    $addItem  = '<tr>' + 
-                  '<td><input type="hidden" name="status_transfer[]" value="' + $('#status_transfer').val() + '">' + $('#status_transfer').val() + '</td>' + 
-                  '<td><input type="hidden" name="keadaan_umum[]" value="' + $('#keadaan_umum').val() + '">' + $('#keadaan_umum').val() + '</td>' +  
-                  '<td><input type="hidden" name="td[]" value="' + $('#td').val() + '">' + $('#td').val() + '</td>' +  
-                  '<td><input type="hidden" name="nadi[]" value="' + $('#nadi').val() + '">' + $('#nadi').val() + '</td>' + 
-                  '<td><input type="hidden" name="pernapasan[]" value="' + $('#pernapasan').val() + '">' + $('#pernapasan').val() + '</td>' +  
-                  '<td><input type="hidden" name="suhu[]" value="' + $('#suhu').val() + '">' + $('#suhu').val() + '</td>' +  
-                  '<td><input type="hidden" name="nyeri[]" value="' + $('#nyeri').val() + '">' + $('#nyeri').val() + '</td>' +  
-                  '<td><input type="hidden" name="spo2[]" value="' + $('#spo2').val() + '">' + $('#spo2').val() + '</td>' +  
-                  '<td><input type="hidden" name="keterangan[]" value="' + $('#keterangan').val() + '">' + $('#keterangan').val() + '</td>' + 
-                  '<td><button class="btn btn-xs btn-danger" onClick="$(this).parents(\'tr\').remove();"><i class="icon-trash"></i></button></td>' + 
+    $addItem  = '<tr>' +
+                  '<td><input type="hidden" name="status_transfer[]" value="' + $('#status_transfer').val() + '">' + $('#status_transfer').val() + '</td>' +
+                  '<td><input type="hidden" name="keadaan_umum[]" value="' + $('#keadaan_umum').val() + '">' + $('#keadaan_umum').val() + '</td>' +
+                  '<td><input type="hidden" name="td[]" value="' + $('#td').val() + '">' + $('#td').val() + '</td>' +
+                  '<td><input type="hidden" name="nadi[]" value="' + $('#nadi').val() + '">' + $('#nadi').val() + '</td>' +
+                  '<td><input type="hidden" name="pernapasan[]" value="' + $('#pernapasan').val() + '">' + $('#pernapasan').val() + '</td>' +
+                  '<td><input type="hidden" name="suhu[]" value="' + $('#suhu').val() + '">' + $('#suhu').val() + '</td>' +
+                  '<td><input type="hidden" name="nyeri[]" value="' + $('#nyeri').val() + '">' + $('#nyeri').val() + '</td>' +
+                  '<td><input type="hidden" name="spo2[]" value="' + $('#spo2').val() + '">' + $('#spo2').val() + '</td>' +
+                  '<td><input type="hidden" name="keterangan[]" value="' + $('#keterangan').val() + '">' + $('#keterangan').val() + '</td>' +
+                  '<td><button class="btn btn-xs btn-danger" onClick="$(this).parents(\'tr\').remove();"><i class="icon-trash"></i></button></td>' +
                 '</tr>';
     $('#tabel-data-detail').append($addItem);
   }

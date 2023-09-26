@@ -31,7 +31,7 @@
           @endphp
         </td>
         <td width="20px" style="vertical-align: middle !important;">
-          <button class="btn btn-danger btn-xs" type="button" onclick="removeIcd9('{{ $kode }}')"><i class="fas fa-trash"></i></button>
+          <button class="btn btn-danger btn-xs" type="button" onclick="removeIcd9(this)"><i class="fas fa-trash"></i></button>
         </td>
       </tr>
       @endfor
@@ -85,14 +85,15 @@
           <input type='hidden' name='icd9nama[]' value='${val[2]}'>
           ${val[2]}
         </td>
-        <td width="20px" style="vertical-align: middle !important"><button class="btn btn-danger btn-xs" onclick="removeIcd9('${val[1]}')"><i class="fas fa-trash"></i></button></td>
+        <td width="20px" style="vertical-align: middle !important"><button class="btn btn-danger btn-xs" onclick="removeIcd10(this)"><i class="fas fa-trash"></i></button></td>
       </tr>`
     $('#tableicd9data').append(element);
     $('#icd9select').val(null);
   })
 
-  function removeIcd9(code) {
-    $('#' + code).remove();
+  function removeIcd9(r) {
+    var i = r.parentNode.parentNode;
+    i.remove();
     checkIfTableIcd9Empty();
   }
 

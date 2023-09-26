@@ -116,7 +116,6 @@
 <script type="text/javascript">
   $('.track_id{{$riwayatPasien->id}}').click(function (obj) {
     var sector = $(obj.target);
-    console.log($(this).attr('id'));
     if (sector.attr('stroke') == 'red') {
       if ($(this).attr('id')=='M30_id{{$riwayatPasien->id}}' || $(this).attr('id')=='M30a_id{{$riwayatPasien->id}}') {
         $('#M30_id{{$riwayatPasien->id}}').attr('stroke', 'blue');
@@ -146,7 +145,6 @@
       }
       sector.attr('stroke', 'red');
     }
-    console.log(sector.attr('stroke'));
     addIntoTableMukosa_id{{$riwayatPasien->id}}( {{ $riwayatPasien->id }}, sector.attr('id') );
   });
 
