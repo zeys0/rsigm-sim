@@ -23,7 +23,7 @@
 <body style="font-size: 10px; padding: 0;">
 
     <!-- untuk mengatur jarak ke kanan tambah width -->
-    <table cellpadding="0" cellspacing="6" rowspacing="3" width="500" style="text-align: right">
+    <table cellpadding="0" cellspacing="6" rowspacing="3" width="500" style="text-align: left">
 
         <!-- untuk mengatur jarak ke bawah masih manual, tambahkan baris -->
         <tr>
