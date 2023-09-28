@@ -931,7 +931,6 @@
                     }
                 },
                 error: function (jqXHR, textStatus, errorThrown) {
-                    console.log(textStatus, errorThrown);
                 }
             });
         } else {
@@ -952,7 +951,6 @@
                     }
                 },
                 error: function (jqXHR, textStatus, errorThrown) {
-                    console.log(textStatus, errorThrown);
                 }
             });
         } else {
@@ -973,7 +971,6 @@
                     }
                 },
                 error: function (jqXHR, textStatus, errorThrown) {
-                    console.log(textStatus, errorThrown);
                 }
             });
         } else {
@@ -1419,7 +1416,6 @@
                 url: $('#source-get-data-pasien').val() + $('#pasien_id').val(),
                 type: "get",
                 success: function (response) {
-                  console.log(response.telp);
                     var informasi1 = '<b>' + response.nama + '</b><br>' +
                         response.alamat + '<br>' +
                         ((response.agama) ? response.agama + '<br>' : '') +
@@ -2258,7 +2254,6 @@
                   url: "{{ url('pendaftaran/checkKtpLuar?id=') }}" + $(this).val(),
                   type: "get",
                   success: function (response) {
-                    console.log(response);
                       if (response.status == true) {
                           $('#ktp_luar_icon').html(response.note);
                       } else {
@@ -2266,7 +2261,6 @@
                       }
                   },
                   error: function (jqXHR, textStatus, errorThrown) {
-                      console.log(textStatus, errorThrown);
                   }
               });
           } else {

@@ -213,7 +213,6 @@
 
     $('#custom_tindakan').on('click', function () {
       if (this.checked) {
-        console.log('check passed');
         this.value = 1;
         $('#tindakan_id').select2('destroy');
         $('#btn_tindakan').html(`<button class="btn btn-default btn-border" id="btn_addTindakanDentalCustom" type="button" onclick="addTindakanDentalCustom('tindakan_dental');"><i class="fas fa-plus"></i></button>`);

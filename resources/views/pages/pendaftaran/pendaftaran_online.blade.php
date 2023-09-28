@@ -68,7 +68,7 @@
                                     </div>
                                 </div>
                             </div>
-                            
+
                             <!-- nik telah terdaftar -->
                             <div class="nik_telah_terdaftar" style="display: none;">
                                 <div class="row justify-content-md-center" style="margin-top:30px;">
@@ -79,11 +79,11 @@
                                     </div>
                                 </div>
                             </div>
-                            
+
 
                         </div>
                     </fieldset>
-        
+
                     <h3 id="test">
                         Langkah 2
                     </h3>
@@ -271,7 +271,7 @@
                             </div>
                         </div>
                     </fieldset>
-        
+
                     <h3 id="test">
                         Langkah 3
                     </h3>
@@ -292,8 +292,8 @@
                             <div class="row justify-content-md-center">
                                 <div class="col-md-7">
                                     <div class="title-field text-center">Pastikan data yang saudara isi sudah benar:</div>
-                                    <div> 
-                                        <table> 
+                                    <div>
+                                        <table>
                                             <tbody>
                                                 <tr>
                                                     <td class="title">KTP/SIM/PASSPOR</td>
@@ -359,8 +359,8 @@
                                                     <td><div class="title">Alergi</div></td>
                                                     <td><div class="alergi"></div></td>
                                                 </tr>
-                                            </tbody> 
-                                        </table> 
+                                            </tbody>
+                                        </table>
                                     </div>
                                     <div class="title-field text-center">Melakukan pendaftaran untuk poli/unit:</div>
                                     <div class="btn btn-status poli_unit">DSC - Anak</div>
@@ -369,15 +369,15 @@
                         </div>
                     </fieldset>
 
-                    
+
                     <div class="actions-btn clearfix test">
                         <a id="btn-Selanjutnya" class="btn btn-Selanjutnya" onclick="cetak();" style="display:none;">
                             Selanjutnya
                         </a>
                     </div>
-                </form>    
+                </form>
             </div>
-            
+
             <div id="pendaftaran-success" class="text-center signup-form" style="display: none;">
                 <div class="row justify-content-md-center">
                     <div class="col-md-7">
@@ -392,7 +392,7 @@
                     </div>
                 </div>
             </div>
-            
+
         </div>
     </div>
 @endsection
@@ -445,7 +445,7 @@
                             $('#overlay').hide();
                             var log_daftar  = '<div class="title_pendaftaran">'+ response.data.nomor_pendaftaran +'</div>' +
                                               '<a href="/pendaftaranOnline/cetak?id='+response.data.id+'" style="text-decoration: none;"><div class="btn btn-status" style="margin:20px 0px;">Cetak Kartu Pendaftaran</div></a>';
-                
+
                             $('.informasi_pendaftaran').html(log_daftar);
                             cetak();
 
@@ -503,7 +503,7 @@
                 success: function (response) {
                     $('#overlay').hide();
                     if ( response.status == true ) {
-                        var informasi       =   '<input type="hidden" id="pasien_id" name="pasien_id" value="' + response.data.id + '"/>' + 
+                        var informasi       =   '<input type="hidden" id="pasien_id" name="pasien_id" value="' + response.data.id + '"/>' +
                                                 '<input type="hidden" id="nomor_rm" name="nomor_rm" value="' + response.data.nomor_rm + '"/>' +
                                                     '<div>' + '<table>' + '<tbody>' +
                                                     '<tr>' +
@@ -523,7 +523,7 @@
                                                         '<td>'+ response.data.alamat +'</td>' +
                                                     '</tr>' +
                                                     '</tbody>' + '</table>' + '</div>';
-                        
+
                         var log_daftar      = '';
 
                         for (let i = 0; i < response.data.log_pendaftaran_today.length; i++) {
@@ -555,11 +555,11 @@
                     });
                 }
 
-            }); 
+            });
     });
 
     var biodata = [
-        { name : 'nik_pasien', type  : 'text'}, 
+        { name : 'nik_pasien', type  : 'text'},
         { name : 'nama', type  : 'text'},
         { name : 'kelamin', type  : 'radio'},
         { name : 'status_pernikahan', type  : 'radio'},
@@ -578,7 +578,7 @@
     ];
 
     $.each(biodata, function( index, value ) {
-        
+
         if ( value.type == 'text' ) {
 
             $('#'+ value.name).on('change', function() {
@@ -610,10 +610,9 @@
             })
 
         }
-    }); 
+    });
 
     $('.unit_id').on('change', function() {
-        console.log($(this).select2('data')[0].text);
         $('.poli_unit').html($(this).select2('data')[0].text);
     });
 
@@ -657,7 +656,7 @@
 </script>
 
 <script type="text/javascript">
-    var idPendaftaran; 
+    var idPendaftaran;
     $('.select2').select2();
 
     $('#provinsi_id').select2({
@@ -810,7 +809,7 @@
         $container.find(".select2-result-repository__address").append('PROVINSI : ' + repo.wilayah_kota.wilayah_provinsi
             .nama);
         $container.find(".select2-result-repository__birthday").append('KOTA : ' + repo.wilayah_kota.nama);
-        
+
         return $container;
     }
 
@@ -891,7 +890,7 @@
                 .getDate())) {
             age--;
         }
-        $('#informasi_umur').html('Umur : ' + age + ' Tahun.'); 
+        $('#informasi_umur').html('Umur : ' + age + ' Tahun.');
     }
 
     function simpanPendaftaran() {
@@ -926,7 +925,7 @@
                     success: function (response) {
                         idPendaftaran = response.data.id;
                         $('#overlay').hide();
-                        if (response.status == true) {      
+                        if (response.status == true) {
                             swal({
                                 title: response.message,
                                 text: response.note,
@@ -964,5 +963,5 @@
         });
     }
 
-</script>    
+</script>
 @endpush

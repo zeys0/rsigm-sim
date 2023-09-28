@@ -13,7 +13,7 @@
         input::-webkit-inner-spin-button {
             /* display: none; <- Crashes Chrome on hover */
             -webkit-appearance: none;
-            margin: 0; 
+            margin: 0;
             /* <-- Apparently some margin are still there even though it's hidden */
         }
     </style>
@@ -89,7 +89,7 @@
                                     </div>
                                 </div>
                             </div>
-                            
+
                             <!-- nik telah terdaftar -->
                             <div class="nik_telah_terdaftar" style="display: none;">
                                 <div class="row justify-content-md-center" style="margin-top:30px;">
@@ -483,8 +483,8 @@
 </script>
 
 <script>
-    
-    var idPendaftaran; 
+
+    var idPendaftaran;
     $('.select2').select2();
 
     $('#provinsi_id').select2({
@@ -705,7 +705,7 @@
     function getUmur() {
         var today = new Date();
         var birthDate = $('#tanggal_lahir').val();
-        
+
         var tahun = birthDate.slice(0,4);
         var hari  = birthDate.slice(8,11);
         var bulan = birthDate.slice(5,7);
@@ -716,7 +716,7 @@
         if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
             age--;
         }
-        $('#informasi_umur').html('Umur : ' + age + ' Tahun.'); 
+        $('#informasi_umur').html('Umur : ' + age + ' Tahun.');
     }
 </script>
 
@@ -734,9 +734,8 @@
                 dataType: 'json',
                 success: function (response) {
                     $('#overlay').hide();
-                    console.log(response);
                     if ( response.status == true ) {
-                        var informasi = '<input type="hidden" id="pasien_id" name="pasien_id" value="' + response.data.id + '"/>' + 
+                        var informasi = '<input type="hidden" id="pasien_id" name="pasien_id" value="' + response.data.id + '"/>' +
                         '<input type="hidden" id="nomor_rm" name="nomor_rm" value="' + response.data.nomor_rm + '"/>' +
                         '<div>' + '<table>' + '<tbody>' +
                             '<tr>' +
@@ -756,7 +755,7 @@
                                 '<td>'+ response.data.alamat +'</td>' +
                             '</tr>' +
                         '</tbody>' + '</table>' + '</div>';
-                        
+
                         var log_daftar      = '';
                         var tombol_kartu      = '';
 
@@ -792,7 +791,7 @@
                         $('.informasi_pendaftaran_poli').html(informasi_poli);
                         $('.informasi_pendaftaran_nomor').html(log_daftar);
                         $('.informasi_pendaftaran_button').html(tombol_kartu);
-                        
+
                         if (response.data.log_pendaftaran_today.length==0) {
                             status_tercatat();
                         } else {
@@ -816,7 +815,7 @@
                     });
                 }
 
-            }); 
+            });
     });
 
     function status_tercatat() {
@@ -852,7 +851,7 @@
 
     $(document).ready(function() {
         var biodata = [
-            { name : 'nik_pasien', type  : 'text'}, 
+            { name : 'nik_pasien', type  : 'text'},
             { name : 'nama', type  : 'text'},
             { name : 'kelamin', type  : 'radio'},
             { name : 'status_pernikahan', type  : 'radio'},
@@ -887,7 +886,7 @@
         }
 
         $.each(biodata, function( index, value ) {
-            
+
             if ( value.type == 'text' ) {
                 $('#'+ value.name).on('keyup', function() {
                     $('.'+ value.name).html($(this).val());
@@ -930,7 +929,7 @@
                 })
             }
             updateKonfirmasi();
-        }); 
+        });
 
         $('#nik_pasien').on('change', function() {
             $.ajax({
@@ -1011,7 +1010,7 @@
                                     '<div class="col">'+
                                         '<a href="/pendaftaranOnline/cetak?id='+response.data.id+'" style="text-decoration: none;" target="_blank"><div class="btn btn-status" style="margin:20px 0px;">Cetak Kartu Pendaftaran</div></a>'+
                                     '</div></div>';
-                    
+
                                 $('.informasi_pendaftaran_tanggal').html(informasi_tanggal);
                                 $('.informasi_pendaftaran_poli').html(informasi_poli);
                                 $('.informasi_pendaftaran_nomor').html(log_daftar);
