@@ -117,6 +117,13 @@
                   </select>
                 </div>
               </div>
+              <div class="form-group form-inline">
+                <label for="dpjp_bpjs" class="col-md-4 col-form-label" style="text-align:left;">Dokter BPJS</label>
+                <div class="col-md-8 p-0">
+                  <select name="dpjp_bpjs" id="dpjp_bpjs" class="form-control select2" style="width: 100%;" placeholder='Pilih Dokter BPJS'>
+                  </select>
+                </div>
+              </div>
             </div>
           </div>
         </form>
@@ -141,6 +148,8 @@
   });
 
   $(document).ready(function () {
+    getDokterBpjs();
+
     var tabel = $('#tabel-data').DataTable({
       paginate: true,
       info: true,
@@ -295,5 +304,34 @@
       }
     });
   });
+
+  function getDokterBpjs() {
+    var tanggal = new Date;
+    $.ajax({
+      type: 'ajax',
+      method: 'GET',
+      url: '{{ url("/bpjsService/cariDpjpPoli") }}',
+      data: {
+        'tglSep': tanggal.toLocaleString('sv').substr(0, 10),
+        'poli_bpjs': 'IGD'
+      },
+      async: true,
+      success: function (response) {
+        if (response.code==200) {
+          var addOption;
+          for (let index = 0; index < response.data.list.length; index++) {
+            addOption = addOption + '<option value="' + response.data.list[index].kode + '">' + response.data.list[index].nama + '</option>';
+          }
+          $('#dpjp_bpjs').html(addOption);
+          $('#dpjp_bpjs').val(null).trigger('change');
+        } else {
+          console.log("DPJP tidak ditemukan.");
+        }
+      },
+      error: function () {
+        console.log("Error get DPJP");
+      }
+    });
+  };
 </script>
 @endpush
